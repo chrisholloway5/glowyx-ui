@@ -1,7 +1,10 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import { ChartPanelContext } from "../../hooks/chart-context.js";
-import { ChartFigure, type ChartFigurePartProps } from "./chart-figure.js";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { useRef, useState } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { type ChartHandle, ChartPanelContext } from "../../hooks/chart-context.js";
+import { useChartCursor } from "../../hooks/use-chart-cursor.js";
+import { ChartFigure, type ChartFigurePartProps, ChartFigurePlot } from "./chart-figure.js";
+import { ChartTooltip } from "./chart-tooltip.js";
 
 const table = (count: number) => ({
   head: ["Part", "Share"],
@@ -74,5 +77,101 @@ describe("ChartFigure", () => {
       </ChartPanelContext.Provider>,
     );
     expect(screen.queryByRole("table")).toBeNull();
+  });
+});
+
+const branches: Record<string, string[]> = {
+  House: ["Kitchen", "Garden"],
+  Kitchen: ["Lamp", "Oven"],
+};
+/** A chart without axes, with one level open at a time. */
+function Rings({ gone = false }: { gone?: boolean }) {
+  const [open, setOpen] = useState("House");
+  const plotRef = useRef<HTMLDivElement>(null);
+  const place = useRef<string | null>(null);
+  const names = gone ? [] : (branches[open] as string[]);
+  const cursor = useChartCursor({
+    items: names,
+    plotRef,
+    place,
+    start: 0,
+    locate: () => null,
+    textAt: (i) => `${names[i]}`,
+    onPick: (i) => {
+      const next = names[i];
+      if (!next || !branches[next]) return;
+      setOpen(next);
+      cursor.goTo("Lamp");
+    },
+  });
+  return (
+    <ChartFigure
+      slot="rings"
+      label="Rooms"
+      empty={gone}
+      summaryText="The kitchen leads."
+      handle={{
+        label: "Rooms",
+        rows: names,
+        series: [],
+        values: [],
+        visible: names.map((_, i) => i),
+        show: cursor.show,
+        hide: cursor.hide,
+      }}
+    >
+      <ChartFigurePlot
+        slot="rings"
+        label="Rooms"
+        cursor={cursor}
+        plotRef={plotRef}
+        aspect="1"
+        size="md"
+      >
+        {cursor.active === null ? null : (
+          <ChartTooltip x={50} y={50} title={names[cursor.active]} />
+        )}
+      </ChartFigurePlot>
+    </ChartFigure>
+  );
+}
+
+describe("ChartFigurePlot", () => {
+  const slider = () => screen.getByRole("slider", { name: "Rooms" });
+
+  it("is one tab stop with the chart's name and description, and goes down a branch", () => {
+    render(<Rings />);
+    expect(slider()).toHaveAccessibleDescription("The kitchen leads.");
+    act(() => slider().focus());
+    fireEvent.keyDown(slider(), { key: "Enter" });
+    expect(slider()).toHaveAttribute("aria-valuetext", "Lamp");
+    expect(document.querySelector('[data-slot="chart-tooltip"]')).toHaveTextContent("Lamp");
+  });
+
+  it("gives the focus back after a spell without marks", () => {
+    const { rerender } = render(<Rings />);
+    act(() => slider().focus());
+    fireEvent.change(slider(), { target: { value: "1" } });
+    rerender(<Rings gone />);
+    expect(screen.getByText("No data")).toHaveFocus();
+    rerender(<Rings />);
+    expect(slider()).toHaveFocus();
+    expect(slider()).toHaveAttribute("aria-valuetext", "Garden");
+  });
+
+  it("hands the chart over to the panel around it", () => {
+    const register = vi.fn<(chart: ChartHandle | null) => void>();
+    const { unmount } = render(
+      <ChartPanelContext.Provider value={{ register }}>
+        <Rings />
+      </ChartPanelContext.Provider>,
+    );
+    const chart = register.mock.calls[0]?.[0];
+    expect(chart?.element).toBe(screen.getByRole("figure"));
+    expect(chart?.rows).toEqual(["Kitchen", "Garden"]);
+    act(() => chart?.show(1));
+    expect(slider()).toHaveAttribute("aria-valuetext", "Garden");
+    unmount();
+    expect(register).toHaveBeenLastCalledWith(null);
   });
 });

@@ -87,6 +87,15 @@ describe("ChartLegend", () => {
   });
 });
 
+describe("ChartSwatch", () => {
+  it("tells two full fills apart without their colours, by the dash of their edge", () => {
+    render(<ChartLegend series={series} swatch="cell" />);
+    const [first, second] = document.querySelectorAll<SVGElement>('[data-slot="chart-swatch"]');
+    expect(first?.style.getPropertyValue("--chart-dash")).toBe("none");
+    expect(second?.style.getPropertyValue("--chart-dash")).toBe("6 4");
+  });
+});
+
 describe("ChartSizeLegend", () => {
   it("says what the circles stand for", () => {
     const { container } = render(

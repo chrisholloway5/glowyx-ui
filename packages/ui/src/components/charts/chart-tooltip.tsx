@@ -35,8 +35,7 @@ export type ChartTooltipPlacement = "beside" | "top" | "mark";
 export interface ChartTooltipOptions {
   /**
    * Beside the row; along the plot's upper edge, for marks that fill the plot; or above the one mark that is meant.
-   * Default "beside", and "mark" in a horizontal chart. In a plot under 20rem it is a strip along the bottom, or along
-   * the top for a mark in the lower half.
+   * Default "beside", and "mark" in a horizontal chart.
    */
   placement?: ChartTooltipPlacement | undefined;
   /** The series' order, the largest value first, or from the top layer of a stack down. Default "series". */
@@ -45,7 +44,10 @@ export interface ChartTooltipOptions {
   total?: boolean | undefined;
   /** The key of the series that the others are set against, in percent. */
   compare?: string | undefined;
-  /** Most rows. Of more, the largest stay and a last line counts the others. Default 8. */
+  /**
+   * Most rows. Of more, the largest stay, on an axis with small values on top the smallest, and a last line counts the
+   * others. A plot under 20rem has no room for more than four. Default 8.
+   */
   max?: number | undefined;
   /** Lets a click, a tap or Enter hold the tooltip, whose text can then be selected and whose links work. Default false. */
   pinnable?: boolean | undefined;
@@ -125,10 +127,16 @@ export function ChartTooltipDelta({
 export function ChartTooltipRow({
   item: { label, value, color, swatch, index = 0, note },
   total = false,
+  strong = false,
+  minor = false,
 }: {
   item: ChartTooltipItem;
   /** Whether it is the sum of the lines above. Default false. */
   total?: boolean | undefined;
+  /** Whether it is the one that the pointer or the keyboard is on. Default false. */
+  strong?: boolean | undefined;
+  /** Whether it goes in a plot under 20rem. Default false. */
+  minor?: boolean | undefined;
 }) {
   return (
     <div
@@ -136,6 +144,8 @@ export function ChartTooltipRow({
       data-total={total ? "" : undefined}
       className={cn(
         "flex min-w-0 items-center justify-between gap-x-4",
+        strong && "font-medium",
+        minor && "@max-xs:hidden",
         total && "border-border border-t pt-1 font-medium",
       )}
     >
@@ -147,7 +157,8 @@ export function ChartTooltipRow({
       </span>
       <span
         data-slot="chart-tooltip-value"
-        className="flex shrink-0 items-center gap-1.5 text-end tabular-nums"
+        // A long one, such as a date in full, leaves the name some room.
+        className="flex max-w-[65%] shrink-0 items-center gap-1.5 text-end tabular-nums"
       >
         <bdi>{value}</bdi>
         {note ? (
@@ -167,12 +178,11 @@ export interface ChartTooltipContent {
 
 /** For content of one's own: the name of the row that shows, and its values. Null while none does. */
 export function useChartTooltip(): ChartTooltipContent | null {
-  const frame = useChartFrame("useChartTooltip");
-  const { row } = useChartActive("useChartTooltip");
+  const { row, title, details } = useChartActive("useChartTooltip");
   if (row === null) return null;
   return {
-    title: frame.rows[row] ?? "",
-    rows: frame.details(row).map(({ key, label, value, text, series }) => ({
+    title,
+    rows: details.map(({ key, label, value, text, series }) => ({
       key,
       label,
       value,
@@ -244,20 +254,16 @@ function Card({
         : // The slider says the same.
           { "aria-hidden": true })}
       className={cn(
-        "wrap-break-word absolute z-10 max-w-full rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground text-xs print:hidden",
+        "wrap-break-word absolute z-10 rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground text-xs print:hidden",
         popupClasses.shadow,
         pinned ? "pointer-events-auto select-text" : "pointer-events-none",
-        // The strip of a narrow plot lies on the names below it first: its title says the one that counts.
-        // Where the marks are anywhere up and down, it keeps off the lower ones.
-        placement === "mark" && !below
-          ? "inset-x-0 top-0 @xs:top-auto"
-          : "inset-x-0 bottom-[calc(-1*var(--chart-foot,0px))] @xs:bottom-auto",
-        "@xs:inset-x-auto @xs:w-max @xs:max-w-[min(18rem,100%)]",
+        // In a narrow plot it leaves a part of the marks free, whatever is in it.
+        "w-max max-w-[min(100%,max(9rem,75%))] @xs:max-w-[min(18rem,100%)]",
         placement === "beside" &&
-          "@xs:top-0 @xs:data-[side=left]:right-(--chart-near) @xs:data-[side=right]:left-(--chart-near) @xs:data-[side=left]:translate-x-[calc(-1*var(--chart-clear))] @xs:data-[side=right]:translate-x-(--chart-clear)",
-        placement !== "beside" && "@xs:left-(--chart-left) @xs:translate-x-(--chart-x)",
-        placement === "top" && "@xs:top-0",
-        placement === "mark" && (below ? "@xs:top-(--chart-y)" : "@xs:bottom-(--chart-y)"),
+          "top-0 data-[side=left]:right-(--chart-near) data-[side=right]:left-(--chart-near) data-[side=left]:translate-x-[calc(-1*var(--chart-clear))] data-[side=right]:translate-x-(--chart-clear)",
+        placement !== "beside" && "left-(--chart-left) translate-x-(--chart-x)",
+        placement === "top" && "top-0",
+        placement === "mark" && (below ? "top-(--chart-y)" : "bottom-(--chart-y)"),
       )}
       style={{ ...style, "--chart-left": `${round(middle)}%` } as CSSProperties}
       // A press on it is none on the plot behind it.
@@ -279,6 +285,11 @@ function Card({
 }
 
 const list = "mt-1.5 flex flex-col gap-1";
+/** Most rows in a plot under 20rem. One more than these stays: a line that counts it would be as high. */
+const NARROW = 4;
+/** The rows that a narrow plot leaves out: those after the first four in the order of `ranked`. */
+const minorOf = <T,>(ranked: readonly T[]): ReadonlySet<T> =>
+  new Set(ranked.length > NARROW + 1 ? ranked.slice(NARROW) : []);
 
 function StandingTooltip({
   x = 50,
@@ -292,6 +303,8 @@ function StandingTooltip({
   moreLabel = "{count} more",
   children,
 }: ChartTooltipProps) {
+  const listed = rows.slice(0, max);
+  const minor = minorOf(listed);
   return (
     <Card
       anchor={{ left: x, right: x, top: y, bottom: y }}
@@ -302,10 +315,10 @@ function StandingTooltip({
       {children ??
         (rows.length > 0 ? (
           <div data-slot="chart-tooltip-list" className={list}>
-            {rows.slice(0, max).map((item) => (
-              <ChartTooltipRow key={item.key ?? item.label} item={item} />
+            {listed.map((item) => (
+              <ChartTooltipRow key={item.key ?? item.label} item={item} minor={minor.has(item)} />
             ))}
-            {rows.length > max ? <More label={moreLabel} count={rows.length - max} /> : null}
+            <More label={moreLabel} count={rows.length - max} minor={minor.size} />
           </div>
         ) : null)}
       {note ? <Note>{note}</Note> : null}
@@ -313,10 +326,23 @@ function StandingTooltip({
   );
 }
 
-const More = ({ label, count }: { label: string; count: number }) => (
-  <div data-slot="chart-tooltip-more" className="text-muted-foreground">
-    {fillTemplate(label, { count })}
-  </div>
+/** Counts the rows that aren't there, and in a narrow plot the `minor` ones too. */
+const More = ({ label, count, minor }: { label: string; count: number; minor: number }) => (
+  <>
+    {count > 0 ? (
+      <div
+        data-slot="chart-tooltip-more"
+        className={cn("text-muted-foreground", minor > 0 && "@max-xs:hidden")}
+      >
+        {fillTemplate(label, { count })}
+      </div>
+    ) : null}
+    {minor > 0 ? (
+      <div data-slot="chart-tooltip-more-narrow" className="text-muted-foreground @xs:hidden">
+        {fillTemplate(label, { count: Math.max(0, count) + minor })}
+      </div>
+    ) : null}
+  </>
 );
 
 const Note = ({ children }: { children: ReactNode }) => (
@@ -327,12 +353,24 @@ const Note = ({ children }: { children: ReactNode }) => (
 
 /** The place of a row's marks, as far as it can be seen. */
 function anchorOf(frame: ChartFrameView, active: ChartActiveView, row: number): Anchor {
-  const at = frame.x(row);
+  const { mark, series: meant } = active;
+  if (mark) {
+    const [across, down] = [(mark.width ?? 0) / 2, (mark.height ?? 0) / 2];
+    return {
+      left: active.inView(mark.x - across),
+      right: active.inView(mark.x + across),
+      top: Math.max(0, mark.y - down),
+      bottom: Math.min(100, mark.y + down),
+    };
+  }
   const upright = frame.orientation === "vertical";
   // As wide as a group of bars, which is 80% of its band.
-  const half = frame.band * 0.4;
+  const { from, to } = frame.extent(row);
+  const at = (from + to) / 2;
+  const half = (to - from) * 0.4;
   const ends = frame.series.flatMap(({ hidden, muted, index, axis }) => {
-    const span = hidden || muted ? null : frame.spanAt(index, row);
+    const other = meant !== null && meant !== index;
+    const span = hidden || muted || other ? null : frame.spanAt(index, row);
     return span ? [frame.y(span.to, axis)] : [];
   });
   const values = ends.length > 0 ? ends : [50];
@@ -361,21 +399,45 @@ function FrameTooltip({
 }: ChartTooltipProps) {
   const frame = useChartFrame("ChartTooltip");
   const active = useChartActive("ChartTooltip");
-  const { row } = active;
-  if (row === null || Number.isNaN(frame.x(row))) return null;
+  const { row, details } = active;
+  if (row === null || (!active.mark && Number.isNaN(frame.x(row)))) return null;
 
-  const details = frame.details(row);
   const totals = details.filter(({ total }) => total);
   let rows = details.filter(({ total }) => !total);
-  const bySize = (a: ChartDetail, b: ChartDetail) =>
-    (b.value ?? Number.NEGATIVE_INFINITY) - (a.value ?? Number.NEGATIVE_INFINITY);
+  // On an axis with small values on top, such as places in a ranking, the smallest come first.
+  const small = frame.detailRank === "smallest";
+  const sizeOf = ({ value }: ChartDetail) =>
+    value === null ? Number.NEGATIVE_INFINITY : small ? -value : value;
+  // Two without a value would make NaN.
+  const bySize = (a: ChartDetail, b: ChartDetail) => {
+    const [first, second] = [sizeOf(a), sizeOf(b)];
+    return first === second ? 0 : second - first;
+  };
+  // The line of the series that is meant stays, whatever its value.
+  const isMeant = ({ series }: ChartDetail) =>
+    active.series !== null && series?.index === active.series;
+  const ranked = (frame.detailRank === "first" ? [...rows] : [...rows].sort(bySize)).sort(
+    (a, b) => Number(isMeant(b)) - Number(isMeant(a)),
+  );
   const rest = rows.length - max;
   if (rest > 0) {
-    const kept = new Set([...rows].sort(bySize).slice(0, max));
+    const kept = new Set(ranked.slice(0, max));
     rows = rows.filter((detail) => kept.has(detail));
   }
+  const minor = minorOf(ranked.slice(0, max));
   if (sort === "value") rows = [...rows].sort(bySize);
-  else if (sort === "stack") rows = [...rows].reverse();
+  else if (sort === "stack") {
+    // As the layers lie, whatever the order of the series: the top one first.
+    const topOf = ({ series }: ChartDetail) => {
+      const span = series && frame.spanAt(series.index, row);
+      return span ? frame.y(span.to, series.axis) : Number.POSITIVE_INFINITY;
+    };
+    const tops = new Map(rows.map((detail) => [detail, topOf(detail)]));
+    rows = [...rows].reverse().sort((a, b) => {
+      const [first = 0, second = 0] = [tops.get(a), tops.get(b)];
+      return first === second ? 0 : first - second;
+    });
+  }
   const base = compare === undefined ? null : details.find(({ key }) => key === compare)?.value;
 
   const itemOf = ({ key, label, value, text, note, series }: ChartDetail): ChartTooltipItem => ({
@@ -398,16 +460,21 @@ function FrameTooltip({
       clear="0.75rem"
       placement={placement ?? (frame.orientation === "horizontal" ? "mark" : "beside")}
       pinned={active.pinned}
-      title={frame.rows[row]}
+      title={active.title}
     >
       {children ?? (
         <>
           {rows.length + totals.length > 0 ? (
             <div data-slot="chart-tooltip-list" className={list}>
               {rows.map((detail) => (
-                <ChartTooltipRow key={detail.key} item={itemOf(detail)} />
+                <ChartTooltipRow
+                  key={detail.key}
+                  item={itemOf(detail)}
+                  strong={isMeant(detail) && rows.length > 1}
+                  minor={minor.has(detail)}
+                />
               ))}
-              {rest > 0 ? <More label={moreLabel} count={rest} /> : null}
+              <More label={moreLabel} count={rest} minor={minor.size} />
               {totals.map((detail) => (
                 <ChartTooltipRow key={`total ${detail.key}`} item={itemOf(detail)} total />
               ))}

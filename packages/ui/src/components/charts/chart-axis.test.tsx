@@ -101,5 +101,10 @@ describe("chart axes", () => {
     const days = texts("index-major");
     expect(days.length).toBeGreaterThan(0);
     expect(new Set(days).size).toBe(days.length);
+    // Their boxes go by the plot, which isn't mirrored; the words in them by the page.
+    for (const day of slots("index-major")) {
+      expect(day).toHaveAttribute("dir", "ltr");
+      expect(day.querySelector("bdi")).not.toBeNull();
+    }
   });
 });

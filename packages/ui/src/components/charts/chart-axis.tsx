@@ -206,15 +206,18 @@ function LowerLabels({
               <span
                 key={major}
                 data-slot={`${slot}-${name}-major`}
+                dir="ltr"
                 className={cn(text, "absolute top-0 max-w-full truncate")}
                 style={{ left: `${round(place)}%`, translate: `${centredInside(place)} 0` }}
               >
-                {major}
+                <bdi>{major}</bdi>
               </span>
             ) : (
               <span
                 key={major}
                 data-slot={`${slot}-${name}-major`}
+                // The box goes by the plot, which isn't mirrored, and only the words in it by the page.
+                dir="ltr"
                 className={cn(text, wholeOrGone, "absolute top-0")}
                 style={{
                   left: `max(0px, ${round(place)}% - 1.25rem)`,
@@ -222,7 +225,7 @@ function LowerLabels({
                   width: `calc(${round(next - place)}% - ${i === majors.length - 2 ? 1.5 : 0}rem)`,
                 }}
               >
-                {major}
+                <bdi>{major}</bdi>
               </span>
             );
           })}
@@ -260,10 +263,10 @@ export function ChartIndexAxis({
   groups,
 }: Omit<ChartIndexAxisProps, "group"> & { groups?: readonly string[] | undefined }) {
   const frame = useChartFrame("ChartIndexAxis");
-  const { slot, rows, visible } = frame;
+  const { slot, visible } = frame;
   const listed = frame.indexTicks.map((tick) => ({
     ...tick,
-    icon: tick.row === null ? undefined : icons?.[rows[tick.row] as string],
+    icon: tick.row === null ? undefined : icons?.[tick.text],
   }));
 
   if (frame.orientation === "horizontal") {
@@ -342,7 +345,7 @@ export function ChartIndexAxis({
             <span
               key={from}
               data-slot={`${slot}-index-group`}
-              dir="auto"
+              dir="ltr"
               className={cn(
                 text,
                 wholeOrGone,
@@ -350,7 +353,7 @@ export function ChartIndexAxis({
               )}
               style={{ left: `${round(from)}%`, width: `calc(${round(to - from)}% - 4px)` }}
             >
-              {label}
+              <bdi>{label}</bdi>
             </span>
           ))}
         </div>
@@ -415,24 +418,27 @@ export function ChartValueAxis({
   if (hidden) return null;
   const inside = placement === "inside";
   const left = side === "start";
+  const [first, second] = ticks;
+  const apart = first && second ? Math.abs(first.place - second.place) : 100;
   return (
     <div
       aria-hidden="true"
       data-slot={`${slot}-value-axis`}
       data-side={side}
       className={cn(
-        "pointer-events-none absolute top-0 bottom-(--chart-foot)",
+        "pointer-events-none absolute top-0 bottom-(--chart-foot) [container-type:size]",
         inside && "inset-x-0",
         !inside && (left ? "right-full w-(--chart-gutter)" : "left-full w-(--chart-gutter-end)"),
       )}
     >
-      {ticks.map((tick) => (
+      {ticks.map((tick, i) => (
         <span
           key={tick.value}
           data-slot={`${slot}-tick`}
           className={cn(
             text,
             "absolute inset-x-0 tabular-nums",
+            i % 2 === 1 && "overflow-hidden",
             left !== inside ? "text-right" : "text-left",
             !inside && (left ? "pr-2" : "pl-2"),
           )}
@@ -440,6 +446,10 @@ export function ChartValueAxis({
             top: `${round(tick.place)}%`,
             // In the plot it stands on its line, and the highest one hangs from it.
             translate: `0 ${inside ? (tick.place < 10 ? "0" : "-100%") : "-50%"}`,
+            // In a low plot every other one goes, before they touch.
+            ...(i % 2 === 1
+              ? { maxHeight: `clamp(0px, (${round(apart)}cqb - 0.9rem) * 9999, 1.5rem)` }
+              : {}),
           }}
         >
           {/* A right-to-left page would move a minus sign to the number's other end. */}
@@ -531,15 +541,18 @@ const pill =
 /** The lines of the row one is on, or its band in a chart of bars. */
 export function ChartGuide({ show = "index" }: ChartGuideProps) {
   const frame = useChartFrame("ChartGuide");
-  const { row } = useChartActive("ChartGuide");
+  const { row, series: meant } = useChartActive("ChartGuide");
   if (row === null || show === "none") return null;
   const { slot, orientation, band } = frame;
   const at = frame.x(row);
   if (Number.isNaN(at)) return null;
+  const { from, to } = frame.extent(row);
   const upright = orientation === "vertical";
 
+  // The one that is meant, or the first with a value.
   const first = frame.series.find(
-    ({ hidden, index, muted }) => !hidden && !muted && frame.spanAt(index, row),
+    ({ hidden, index, muted }) =>
+      !hidden && !muted && (meant === null || meant === index) && frame.spanAt(index, row),
   );
   const span = first && frame.spanAt(first.index, row);
   const level = show === "index" || !first || !span ? null : frame.y(span.to, first.axis);
@@ -560,8 +573,8 @@ export function ChartGuide({ show = "index" }: ChartGuideProps) {
           )}
           style={
             upright
-              ? { left: `${round(at - band / 2)}%`, width: `${round(band)}%` }
-              : { top: `${round(at - band / 2)}%`, height: `${round(band)}%` }
+              ? { left: `${round(from)}%`, width: `${round(to - from)}%` }
+              : { top: `${round(from)}%`, height: `${round(to - from)}%` }
           }
         />
       ) : (
@@ -587,7 +600,11 @@ export function ChartGuide({ show = "index" }: ChartGuideProps) {
           className={cn(pill, first.axis === "end" ? "left-full -ml-1" : "right-full mr-1")}
           style={{ top: `${round(level)}%`, translate: "0 -50%" }}
         >
-          <bdi>{frame.formatValue((span as { to: number }).to, first.index)}</bdi>
+          <bdi>
+            {frame.stacked
+              ? frame.formatLevel((span as { to: number }).to, first.axis)
+              : frame.formatValue((span as { to: number }).to, first.index)}
+          </bdi>
         </span>
       )}
       {show !== "both" || !upright ? null : (

@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, type RefObject, useContext, useState } from "react";
+import {
+  createContext,
+  type RefObject,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import type { SeriesStyle } from "../lib/chart-marks.js";
 import type { ChartScale, IndexScale } from "../lib/chart-scales.js";
 import type { StackSpan } from "../lib/chart-shapes.js";
@@ -8,6 +16,9 @@ import type { Point } from "../lib/chart-utils.js";
 import type { ChartCursor } from "./use-chart-cursor.js";
 import type { ChartAnimate } from "./use-chart-motion.js";
 import type { ChartRange, ChartRangeState } from "./use-chart-range.js";
+
+/** `useLayoutEffect`, but on a server, where React 18 warns about it. */
+const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
 
 /** Which of a chart's two value axes: at the left, or at the right. Plots aren't mirrored. */
 export type ChartAxisSide = "start" | "end";
@@ -46,11 +57,38 @@ export interface ChartDetail {
   total?: boolean | undefined;
 }
 
+/** A line of the tooltip as a chart hands it over: `series` may be a place among the chart's series. */
+export interface ChartGivenDetail extends Omit<ChartDetail, "series"> {
+  /** The series it belongs to, whose swatch it then has. While that one is switched off, the line isn't there. */
+  series?: number | ChartSeriesView | undefined;
+}
+
 export interface ChartTick {
   value: number;
   /** In percent of the plot: from the top on a value axis that goes up, else from the left. */
   place: number;
   text: string;
+  /** On an axis of times that runs from left to right: the day or the year it is in, only where that changes. */
+  major?: string | undefined;
+}
+
+/** One mark that the reader can be on, in a chart that has several in a row, or marks that belong to no series. */
+export interface ChartFrameMark {
+  /** Tells it apart from all others, also when the data changes. */
+  id: string;
+  /** The row it stands for: the other charts of a group show that one, and the tooltip begins with its name. */
+  row: number;
+  /** The place of its series, when it has one. */
+  series?: number | undefined;
+  /** Its middle and its size in percent of the plot: from the left and from the top, whichever way the chart runs. */
+  x: number;
+  y: number;
+  width?: number | undefined;
+  height?: number | undefined;
+  /** Default the name of its row. */
+  title?: string | undefined;
+  /** Default the value of its series in that row, or what `details` of the chart has for the row. */
+  details?: readonly ChartGivenDetail[] | undefined;
 }
 
 export interface ChartIndexTick {
@@ -89,7 +127,7 @@ export interface ChartFrameView {
   mode: "point" | "band";
   size: "sm" | "md" | "lg";
   animate: ChartAnimate;
-  /** The names of all rows, as written. */
+  /** The names of all rows, in full. */
   rows: readonly string[];
   /** What tells the rows apart: the field `idKey` names, or else the name as the data holds it. */
   ids: readonly string[];
@@ -113,7 +151,9 @@ export interface ChartFrameView {
   placeOf(at: string | number): number | null;
   /** The same as the axis would write it: a time in full, a number in the index's format, a name as it is. */
   indexText(at: string | number): string;
-  /** The width of one row's band in percent. 0 for points. */
+  /** From where to where a row goes along the index axis: its band. A point begins and ends at its place. */
+  extent(row: number): { from: number; to: number };
+  /** The width of one row's band in percent, of the narrowest where they differ. 0 for points. */
   band: number;
   /** The value that bars and areas stand on: zero, or the end of the axis that is nearest to it. */
   base(axis?: ChartAxisSide): number;
@@ -127,17 +167,33 @@ export interface ChartFrameView {
   setHidden(keys: readonly string[]): void;
   /** Names the series that stands out while the others fade, or null. */
   setEmphasis(key: string | null): void;
-  /** The picked row, or null. */
+  /** The marks that the reader walks, where they aren't the rows. */
+  marks: readonly ChartFrameMark[] | null;
+  /** The id of the picked row or mark, or null. */
+  picked: string | null;
+  /** Picks a row or a mark by its id, or lets go of it. Undefined when nothing can be picked. */
+  pick: ((id: string) => void) | undefined;
+  /** The picked row, or null. Also null where marks are picked. */
   selected: number | null;
   /** Picks a row, or lets go of it when it is the picked one. Undefined when nothing can be picked. */
   select: ((row: number) => void) | undefined;
   /** Writes a value as the chart does. `series` is its place, for a series with a format of its own. */
   formatValue(value: number, series?: number): string;
+  /** Writes a place on the value axis, such as a limit. It is a value, unless the chart draws shares of them. */
+  formatLevel(value: number, axis?: ChartAxisSide): string;
+  /** Reads a place on the value axis: a number, or on an axis of times a date. Null for neither. */
+  readLevel(at: string | number): number | null;
+  /** Whether the series lie on one another, so that an average is one of the whole. */
+  stacked: boolean;
+  /** The name of the sum of a row, such as "Total". */
+  totalLabel: string;
   noValueLabel: string;
   locale: Intl.LocalesArgument;
   timeZone: string;
   /** What the tooltip lists for a row, and the slider says. */
   details(row: number): readonly ChartDetail[];
+  /** What counts most when a tooltip has no room for all of them: large values, small ones, or those that come first. */
+  detailRank: "largest" | "smallest" | "first";
   /** What is known of the row besides its values: events, notes, whether it is picked. */
   remarks(row: number): readonly string[];
   /** The box around the plot and the index axis. The pointer is followed on it. */
@@ -158,6 +214,16 @@ export interface ChartFrameView {
 export interface ChartActiveView {
   /** The row that shows, or null. */
   row: number | null;
+  /**
+   * The place of the series that is meant, or null: the one of the mark under a pointer in a chart with `pointer="mark"`,
+   * or the one that the keyboard went to in a chart with `cursor.series`.
+   */
+  series: number | null;
+  /** The mark that shows, in a chart with `marks`. */
+  mark: ChartFrameMark | null;
+  /** The name and the values of the row or the mark. Empty while none shows. */
+  title: string;
+  details: readonly ChartDetail[];
   /** The row of the slider, shown or not. */
   current: number;
   /** Whether `row` comes from this chart, and not from another one of its group. */
@@ -245,6 +311,48 @@ export function useChartFrame(part = "useChartFrame"): ChartFrameView {
 /** Where the reader is in the chart around a part. A component that calls it renders with every step of the pointer. */
 export function useChartActive(part = "useChartActive"): ChartActiveView {
   return within(useContext(ChartActiveContext), part);
+}
+
+/**
+ * Hands a finished chart over to the Chart Panel around it, and takes it back when it goes. ChartFrame and ChartFigure do
+ * it by themselves. The panel always reads the latest of `chart`. `null` hands over nothing.
+ */
+export function usePanelHandle(
+  chart: Omit<ChartHandle, "element"> | null,
+  find: () => HTMLElement | null | undefined,
+): void {
+  const register = useContext(ChartPanelContext)?.register;
+  const latest = useRef({ chart, find });
+  useBrowserLayoutEffect(() => {
+    latest.current = { chart, find };
+  });
+  const has = chart !== null;
+  useEffect(() => {
+    const element = latest.current.find();
+    if (!register || !has || !element) return;
+    const now = () => latest.current.chart as Omit<ChartHandle, "element">;
+    register({
+      element,
+      get label() {
+        return now().label;
+      },
+      get rows() {
+        return now().rows;
+      },
+      get series() {
+        return now().series;
+      },
+      get values() {
+        return now().values;
+      },
+      get visible() {
+        return now().visible;
+      },
+      show: (row) => now().show(row),
+      hide: () => now().hide(),
+    });
+    return () => register(null);
+  }, [register, has]);
 }
 
 /** A value that the caller holds, or else we do. `undefined` means that the caller doesn't. */

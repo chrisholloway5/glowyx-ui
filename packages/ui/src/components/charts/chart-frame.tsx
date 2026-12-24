@@ -25,7 +25,9 @@ import {
   ChartContext,
   type ChartContribution,
   type ChartDetail,
+  type ChartFrameMark,
   type ChartFrameView,
+  type ChartGivenDetail,
   ChartGroupContext,
   type ChartIndexTick,
   ChartPanelContext,
@@ -35,6 +37,7 @@ import {
   useChartActive,
   useChartFrame,
   useOwnState,
+  usePanelHandle,
 } from "../../hooks/chart-context.js";
 import {
   type ChartCursorKey,
@@ -59,9 +62,16 @@ import {
 import type { StackSpan } from "../../lib/chart-shapes.js";
 import { percentile } from "../../lib/chart-stats.js";
 import { type ChartSummaryText, fillTemplate, summarizeSeries } from "../../lib/chart-summary.js";
-import { formatTime, readTime, timeTickTexts } from "../../lib/chart-time.js";
+import {
+  formatTime,
+  readTime,
+  type TimeValue,
+  timeTickTexts,
+  timeUnit,
+} from "../../lib/chart-time.js";
 import {
   colorOf,
+  exactFormat,
   type LabelKey,
   labelledIndices,
   labelOf,
@@ -99,7 +109,7 @@ import { ChartLegend } from "./chart-legend.js";
 import { ChartTooltip, type ChartTooltipOptions } from "./chart-tooltip.js";
 import { MarkAction } from "./mark-action.js";
 
-// Physical sides: ml-(--chart-gutter) mr-(--chart-gutter-end). A plot runs from left to right on every page, with its value axis on the left.
+// Physical sides: ml-[…--chart-gutter…] mr-[…--chart-gutter-end…]. A plot runs from left to right on every page, with its value axis on the left.
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
 const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
@@ -124,6 +134,8 @@ export interface ChartFrameText extends ChartSummaryText {
   choose: string;
   /** What the slider adds on the picked row. Default "selected". */
   selected: string;
+  /** Stands in the plot when the reader has switched off all series. Default "Every series is switched off". */
+  allHidden: string;
   /** Said when the reader shows another part of the data. Default "Showing {from} to {to}, {count} of {total}". */
   range: string;
   /** The two ends of a shaded band. Default "{from} to {to}". */
@@ -147,6 +159,7 @@ const english: Omit<ChartFrameText, keyof ChartSummaryText> = {
   deselect: "Deselect {name}",
   choose: "Point at a row to select it",
   selected: "selected",
+  allHidden: "Every series is switched off",
   range: "Showing {from} to {to}, {count} of {total}",
   between: "{from} to {to}",
   series: "Series",
@@ -229,7 +242,23 @@ export interface ChartFrameOwnProps<T extends object = object> extends ChartBase
   indexScale?: IndexScaleKind | undefined;
   /** How a number on the index axis is written. */
   indexFormat?: Intl.NumberFormatOptions | undefined;
-  /** Default "linear". */
+  /**
+   * From where to where each row goes on an axis of times or numbers: the edges of a histogram's bins, or periods of
+   * unequal length. The axis then runs from the first edge to the last, and bars, guide and tooltip take the whole
+   * stretch. A row without `rowText` is called by its two edges.
+   */
+  extents?: readonly (readonly [from: TimeValue, to: TimeValue] | null)[] | undefined;
+  /** Where the index axis has its ticks, in place of round numbers: the edges of the bins, or some of the rows' names. */
+  indexTicks?: readonly TimeValue[] | undefined;
+  /**
+   * The name of a row in full, where the axis has a short one: for the tooltip, the slider, the table, the summary and
+   * the button below. Default what the axis writes.
+   */
+  rowText?: ((row: number) => string) | undefined;
+  /**
+   * What the values are: plain numbers, numbers on a scale of powers, or times ("time"), whose axis goes from the first to
+   * the last. Default "linear".
+   */
   valueScale?: ValueScaleKind | undefined;
   /** Whether the value axis always has zero, or fits the data. Bars and areas need zero. Default "zero". */
   baseline?: "zero" | "data" | undefined;
@@ -240,6 +269,18 @@ export interface ChartFrameOwnProps<T extends object = object> extends ChartBase
   mode?: "point" | "band" | undefined;
   /** "horizontal" has the rows below each other, and is as high as they need. Default "vertical". */
   orientation?: "vertical" | "horizontal" | undefined;
+  /** In a horizontal chart: the height of each row in rem, the same for all or each its own. Default by its bars. */
+  rowHeight?: number | ((row: number) => number) | undefined;
+  /**
+   * Room beside the plot for the names that ChartEndLabels writes there: the names, or how many characters. Each side takes
+   * at most 30% of a narrow chart. With both, the start side goes in one under 28rem, and in a horizontal chart always.
+   */
+  gutters?:
+    | {
+        start?: readonly string[] | number | undefined;
+        end?: readonly string[] | number | undefined;
+      }
+    | undefined;
   /** The axis of the series with `axis: "end"`. Both have their zero on one line unless `align` is "free". */
   secondAxis?:
     | {
@@ -259,37 +300,63 @@ export interface ChartFrameOwnProps<T extends object = object> extends ChartBase
    * `series` a list with one span for each row.
    */
   spans?: ((shown: readonly number[]) => readonly (readonly (StackSpan | null)[])[]) | undefined;
+  /** Whether the `spans` lie on one another. An average or a trend is then one of the whole. Default false. */
+  stacked?: boolean | undefined;
+  /** How a place on the value axis is written where it isn't one of the values: `{ style: "percent" }` for shares. */
+  levelFormat?: Intl.NumberFormatOptions | undefined;
   /** More values that the axis has to reach, such as the ends of error bars. */
   reach?: readonly number[] | undefined;
   /** Adds the sum of a row to tooltip, slider and table. Default false. */
   total?: boolean | undefined;
   /**
    * What stands after a value in grey, in the tooltip, the slider and the table, such as its share. `shown` are the
-   * places of the series that aren't hidden.
+   * places of the series that count: those that aren't hidden, and for the table all.
    */
   noteAt?:
     | ((series: number, row: number, shown: readonly number[]) => string | undefined)
     | undefined;
-  /** The lines of the tooltip and the slider, in place of the series' values. */
-  details?: ((row: number) => readonly ChartDetail[]) | undefined;
+  /**
+   * The lines of the tooltip and the slider, in place of the series' values. `shown` are the places of the series that
+   * aren't hidden. A line with the place of its series as `series` gets its swatch, and goes when that one is hidden. Of
+   * more lines than the tooltip's `max` the first stay.
+   */
+  details?: ((row: number, shown: readonly number[]) => readonly ChartGivenDetail[]) | undefined;
   /** The hidden table, in place of one with the series' values. */
   table?: ChartTableView | undefined;
   /** A sentence after the summary, or with `summaryText` in its place. */
   summaryNote?: string | undefined;
-  summaryText?: string | undefined;
+  /** Write your own where "highest" and "from … to …" say little, as in a ranking. */
+  summaryText?: string | ((shown: readonly number[]) => string) | undefined;
+  /** The key of the series that stands out while the others fade. One in the legend that is pointed at goes first. */
+  emphasis?: string | null | undefined;
+  /** The dots on lines and areas at the row one is on. Leave them out where the chart marks it itself. Default true. */
+  activeDots?: boolean | undefined;
   /**
-   * Which row a pointer means: the nearest along the index axis, or the row whose mark is nearest, within 24px.
-   * Default "index".
+   * The marks that the reader walks and picks, where a row has several or a mark belongs to no series: the bars of a plan,
+   * the cells of a grid. A pointer means the nearest within 24px. Left and Right go to the nearest mark of the next row,
+   * and Up and Down stay in the row; in a horizontal chart the other way round. `value` is then a mark's `id`.
+   */
+  marks?: ((frame: ChartFrameView) => readonly ChartFrameMark[]) | undefined;
+  /**
+   * Which row a pointer means: the nearest along the index axis, or the row whose mark is nearest, within 24px, whose
+   * series `useChartActive` then has. Default "index".
    */
   pointer?: "index" | "mark" | undefined;
-  /** The cursor's own ways, in row numbers. `locate` gets the pointer in pixels of the plot. */
+  /**
+   * The cursor's own ways, in row numbers, or with `marks` in places of that list. `locate` gets the pointer in pixels of
+   * the plot. `series` lets Up and Down go through the series of a row, by where they lie on the screen, and from the last
+   * back to all of them; in a horizontal chart Left and Right do. The slider then says the one, and the others fade.
+   */
   cursor?:
     | {
         locate?: ((pointer: ChartPointer) => number | null) | undefined;
         step?: ((from: number, key: ChartCursorKey) => number | null) | undefined;
-        textAt?: ((row: number) => string) | undefined;
+        textAt?:
+          | ((row: number, shown: readonly number[], series: number | null) => string)
+          | undefined;
         start?: number | null | undefined;
-        onPick?: ((row: number) => void) | undefined;
+        onPick?: ((row: number, series: number | null) => void) | undefined;
+        series?: boolean | undefined;
       }
     | undefined;
 }
@@ -316,7 +383,16 @@ interface Look {
   annotations: readonly ChartAnnotation[];
   text: ChartFrameText;
   rowWidth: string | undefined;
-  rowHeight: number;
+  /** The height in rem of all rows in sight, in a horizontal chart. */
+  rowsHeight: number;
+  /** The room for names beside the plot, as CSS lengths. */
+  namesStart: string | null;
+  namesEnd: string | null;
+  activeDots: boolean;
+  allHidden: boolean;
+  resolve(details: readonly ChartGivenDetail[]): ChartDetail[];
+  /** The height in rem that the plot keeps beside a legend. 0 without one, where the figure's height is the caller's. */
+  least: number;
   /** The width of the axes in characters, and the height of the one below in rem. */
   gutter: number;
   gutterEnd: number;
@@ -324,6 +400,8 @@ interface Look {
   pointer: "index" | "mark";
   cursor: NonNullable<ErasedProps["cursor"]>;
   startsAtEnd: boolean;
+  /** The id of the mark the reader is on, which outlasts a spell without rows. */
+  place: RefObject<string | null>;
   /** Refs that the plot sets, and the cursor reads. */
   innerRef: RefObject<HTMLDivElement | null>;
   scrollRef: RefObject<HTMLDivElement | null>;
@@ -341,6 +419,8 @@ const tickCounts = { sm: 3, md: 4, lg: 6 } as const;
 const withAction = { sm: "h-51", md: "h-75", lg: "h-107" } as const;
 /** The height of a row in rem, in a horizontal chart. */
 const rowHeights = { sm: 1.5, md: 2.25, lg: 3 } as const;
+/** The height in rem that a plot with a legend keeps, however many names that has: the figure then grows. */
+const leastHeights = { sm: 4.5, md: 6, lg: 8 } as const;
 /** Above this many rows the hidden table has one row for each series. */
 const FULL_TABLE = 500;
 /** Most names on an axis that a browser measures. */
@@ -354,16 +434,23 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     series: given,
     indexScale: indexKind = "label",
     indexFormat,
+    extents,
+    indexTicks: ownTicks,
+    rowText,
     valueScale: valueKind = "linear",
     baseline = "zero",
     min,
     max,
     mode = "point",
     orientation = "vertical",
+    rowHeight,
+    gutters,
     secondAxis,
     swatch = "line",
     values: givenValues,
     spans: spansOf,
+    stacked = false,
+    levelFormat,
     reach = [],
     total = false,
     noteAt,
@@ -371,6 +458,9 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     table: ownTable,
     summaryNote,
     summaryText,
+    emphasis: givenEmphasis = null,
+    activeDots = true,
+    marks: marksOf,
     pointer = "index",
     cursor = {},
     legend,
@@ -428,7 +518,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   );
   const [picked, setPicked] = useOwnState(value, defaultValue ?? null, onValueChange);
   const picks = value !== undefined || defaultValue !== undefined || onValueChange !== undefined;
-  const [emphasis, setEmphasis] = useState<string | null>(null);
+  const [pointedKey, setEmphasis] = useState<string | null>(null);
   const [added, setAdded] = useState<ReadonlyMap<string, ChartContribution>>(() => new Map());
   const contribute = useRef((part: string, contribution: ChartContribution | null) => {
     setAdded((before) => {
@@ -440,6 +530,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     });
   }).current;
 
+  const placeRef = useRef<string | null>(null);
   const plotRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -456,12 +547,30 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
 
   // The rows and where they stand.
   const raw = data.map((row) => (row as Record<string, unknown>)[index]);
+  const readAt = (at: TimeValue) => {
+    if (indexKind === "time") return readTime(at, timeZone);
+    const number = at === "" ? Number.NaN : Number(at);
+    return Number.isFinite(number) ? number : null;
+  };
+  const bounds =
+    indexKind === "label"
+      ? undefined
+      : extents?.map((ends) => {
+          const [from, to] = ends ? ends.map(readAt) : [];
+          return typeof from === "number" && typeof to === "number"
+            ? ([Math.min(from, to), Math.max(from, to)] as const)
+            : null;
+        });
+  const heights =
+    !upright && typeof rowHeight === "function" ? data.map((_, row) => rowHeight(row)) : undefined;
   const place = (range: ChartRange) =>
     placeRows(raw as IndexScaleRow<IndexScaleKind>[], {
       kind: indexKind,
       mode,
       range,
       timeZone,
+      extents: bounds,
+      sizes: heights,
       // A plot that scrolls shows a part at a time, which needs names of its own.
       ticks: Math.max(tickCounts[size] + 2, rowWidth ? data.length / 4 : 0),
     });
@@ -477,10 +586,16 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
       : null;
   const written = (at: number) =>
     numbers ? numbers.format(at) : formatTime(at, whole.rowUnit ?? "day", resolved, timeZone);
-  const rows = data.map((row, i) => {
+  /** What the axis calls the rows. */
+  const labels = data.map((row, i) => {
     const at = whole.values[i] ?? null;
-    return indexKind === "label" || at === null ? labelOf(row, index) : written(at);
+    if (indexKind === "label" || at === null) return labelOf(row, index);
+    const ends = bounds?.[i];
+    return ends
+      ? fillTemplate(text.between, { from: written(ends[0]), to: written(ends[1]) })
+      : written(at);
   });
+  const rows = rowText ? data.map((_, row) => rowText(row)) : labels;
   const ids = raw.map((field, i) => {
     if (idKey) return labelOf(data[i] as object, idKey);
     return field instanceof Date && !Number.isNaN(field.getTime())
@@ -489,9 +604,16 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   });
 
   const rowsIn = (range: ChartRange) =>
-    range ? known.filter(({ at }) => at >= range[0] && at <= range[1]) : known;
-  const nameAt = (at: number) =>
-    indexKind === "label" ? (rows[Math.round(at)] ?? "") : written(at);
+    range
+      ? known.filter(({ at, row }) => {
+          const ends = bounds?.[row];
+          return ends ? ends[1] > range[0] && ends[0] < range[1] : at >= range[0] && at <= range[1];
+        })
+      : known;
+  const nameOf = (row: number, end: 0 | 1) => {
+    const ends = rowText ? null : bounds?.[row];
+    return ends ? written(ends[end]) : (rows[row] ?? "");
+  };
   const range = useChartRange({
     full: indexKind === "label" ? [0, Math.max(0, data.length - 1)] : whole.domain,
     range: givenRange ?? (givenRange === undefined ? (panel?.range ?? groupValue?.range) : null),
@@ -507,8 +629,8 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
       const [from, to] = [shown[0], shown[shown.length - 1]];
       return from && to
         ? fillTemplate(text.range, {
-            from: nameAt(from.at),
-            to: nameAt(to.at),
+            from: nameOf(from.row, 0),
+            to: nameOf(to.row, 1),
             count: shown.length,
             total: known.length,
           })
@@ -519,7 +641,21 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   const visible = range.range ? rowsIn(range.range).map(({ row }) => row) : order;
 
   // The series, and from where to where each value goes.
-  const values = givenValues ?? given.map(({ key }) => data.map((row) => readValue(row, key)));
+  const times = valueKind === "time";
+  const values =
+    givenValues ??
+    given.map(({ key }) =>
+      data.map((row) =>
+        times
+          ? readTime((row as Record<string, TimeValue | undefined>)[key], timeZone)
+          : readValue(row, key),
+      ),
+    );
+  // One that is switched off or gone can't stand out, and must not leave the others faded.
+  const emphasis =
+    [pointedKey, givenEmphasis].find(
+      (key) => key !== null && !hidden.includes(key) && given.some((item) => item.key === key),
+    ) ?? null;
   const series = given.map(
     (item, i): ChartSeriesView => ({
       ...seriesStyle(i, item.color),
@@ -535,13 +671,19 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   );
   const shown = series.filter((item) => !item.hidden);
   const places = shown.map((item) => item.index);
+  const allHidden = series.length > 0 && shown.length === 0;
   const placed = spansOf?.(places);
   const spans = new Map(placed?.map((list, i) => [shown[i]?.index, list]));
 
   // The value axes.
+  const readLevel = (at: string | number) => {
+    if (times) return readTime(at, timeZone);
+    const number = at === "" ? Number.NaN : Number(at);
+    return Number.isFinite(number) ? number : null;
+  };
   const placedReach = [
     ...reach,
-    ...annotationReach(annotations),
+    ...annotationReach(annotations, readLevel),
     ...[...added.values()].flatMap((part) => part.reach ?? []),
   ];
   const reachOf = (side: ChartAxisSide) => {
@@ -562,7 +704,14 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     return all;
   };
   const count = valueAxis.ticks ?? tickCounts[size];
-  const scaling: ValueScaleOptions = { kind: valueKind, baseline, min, max, ticks: count };
+  const scaling: ValueScaleOptions = {
+    kind: valueKind,
+    baseline,
+    min,
+    max,
+    ticks: count,
+    timeZone,
+  };
   const ownReach = reachOf("start");
   const ownDomain = scaleOf(ownReach, scaling).domain;
   let start = groupValue?.least?.reach
@@ -588,6 +737,17 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   const ticksOf = (axis: ChartAxisSide): ChartTick[] => {
     const from = axis === "end" ? end : start;
     if (!from) return [];
+    if (from.unit) {
+      const words = timeTickTexts(from.ticks, from.unit, resolved, timeZone);
+      return from.ticks.map((tick, i) => {
+        const { text: short = "", major } = words[i] ?? {};
+        const at = { value: tick, place: y(tick, axis) };
+        // Beside a plot there is one line for each tick, and below it a second one for the days or years.
+        return upright
+          ? { ...at, text: major ? `${short} ${major}` : short }
+          : { ...at, text: short, major };
+      });
+    }
     const firstEnd = given.find((item) => item.axis === "end");
     const texts =
       axis === "end"
@@ -613,14 +773,33 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     const every = upright ? Math.ceil(visible.length / MOST_LABELS) : 1;
     indexTicks = labelledIndices(visible.length, every).map((i) => {
       const row = visible[i] as number;
-      return { place: x(row), text: rows[row] ?? "", row };
+      return { place: x(row), text: labels[row] ?? "", row };
     });
+    if (ownTicks) {
+      const wanted = new Set(ownTicks.map(String));
+      const chosen = visible.filter((row) => wanted.has(labels[row] as string));
+      const stride = upright ? Math.ceil(chosen.length / MOST_LABELS) : 1;
+      indexTicks = labelledIndices(chosen.length, stride).map((i) => {
+        const row = chosen[i] as number;
+        return { place: x(row), text: labels[row] ?? "", row };
+      });
+    }
   } else {
+    let marked = scale.ticks;
+    if (ownTicks) {
+      const inSight = ownTicks
+        .flatMap((tick) => readAt(tick) ?? [])
+        .filter((tick) => scale.at(tick) >= -1e-6 && scale.at(tick) <= 100 + 1e-6)
+        .sort((a, b) => a - b);
+      const stride = Math.ceil(inSight.length / MOST_LABELS);
+      marked = labelledIndices(inSight.length, stride).map((i) => inSight[i] as number);
+    }
+    const unit = scale.unit !== null && ownTicks ? timeUnit(marked, timeZone) : scale.unit;
     const texts =
-      scale.unit === null
-        ? axisTexts(scale.ticks, "linear", resolved, indexFormat).map((words) => ({ text: words }))
-        : timeTickTexts(scale.ticks, scale.unit, resolved, timeZone);
-    indexTicks = scale.ticks.map((tick, i) => ({
+      unit === null
+        ? axisTexts(marked, "linear", resolved, indexFormat).map((words) => ({ text: words }))
+        : timeTickTexts(marked, unit, resolved, timeZone);
+    indexTicks = marked.map((tick, i) => ({
       place: scale.at(tick),
       text: "",
       ...texts[i],
@@ -629,61 +808,80 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   }
 
   // Words.
-  const formats = given.map((item) =>
-    valueFormat(
-      resolved,
-      item.format ?? (item.axis === "end" ? (secondAxis?.format ?? format) : format),
-    ),
+  const formatOf = (axis: ChartAxisSide | undefined) =>
+    axis === "end" ? (secondAxis?.format ?? format) : format;
+  // Each with the digits that its own values need: 0.0001 to 0.0003 would all read 0.
+  const formats = given.map((item, s) =>
+    exactFormat(values[s] ?? [], resolved, item.format ?? formatOf(item.axis)),
   );
-  const plain = valueFormat(resolved, format);
+  const [plain, plainEnd] = (["start", "end"] as const).map((side) =>
+    exactFormat(
+      given.flatMap((item, s) => ((item.axis ?? "start") === side ? (values[s] ?? []) : [])),
+      resolved,
+      formatOf(side),
+    ),
+  ) as [Intl.NumberFormat, Intl.NumberFormat];
+  const timeText = (at: number) => formatTime(at, start.rowUnit ?? "day", resolved, timeZone);
   const formatValue = (number: number, s?: number) =>
-    ((s === undefined ? undefined : formats[s]) ?? plain).format(number);
+    times ? timeText(number) : ((s === undefined ? undefined : formats[s]) ?? plain).format(number);
+  const formatLevel = (level: number, axis: ChartAxisSide = "start") => {
+    if (times) return timeText(level);
+    if (levelFormat) return exactFormat([level], resolved, levelFormat).format(level);
+    return (axis === "end" ? plainEnd : plain).format(level);
+  };
   const cellText = (s: number, row: number) => {
     const own = values[s]?.[row] ?? null;
     return own === null ? noValueLabel : formatValue(own, s);
   };
-  const totalOf = (row: number) => {
+  const totalOf = (row: number, of: readonly ChartSeriesView[]) => {
     let sum: number | null = null;
-    for (const item of shown) {
+    for (const item of of) {
       const own = item.muted ? null : (values[item.index]?.[row] ?? null);
       if (own !== null) sum = (sum ?? 0) + own;
     }
     return sum;
   };
-  const details =
-    ownDetails ??
-    ((row: number): ChartDetail[] => {
-      const list = shown
-        .filter((item) => !item.muted)
-        .map((item): ChartDetail => {
-          const own = values[item.index]?.[row] ?? null;
-          return {
-            key: item.key,
-            label: item.label,
-            value: own,
-            text: cellText(item.index, row),
-            note: own === null ? undefined : noteAt?.(item.index, row, places),
-            series: item,
-          };
-        });
-      if (hasTotal && list.length > 1) {
-        const sum = totalOf(row);
-        list.push({
-          key: "total",
-          label: text.total,
-          value: sum,
-          text: sum === null ? noValueLabel : formatValue(sum),
-          total: true,
-        });
-      }
-      return list;
+  /** Gives lines of the chart's own the look of their series, and leaves out those of a hidden one. */
+  const resolve = (list: readonly ChartGivenDetail[]): ChartDetail[] =>
+    list.flatMap(({ series: of, ...detail }) => {
+      if (of === undefined) return [detail];
+      const item = series[typeof of === "number" ? of : of.index];
+      return item?.hidden ? [] : [{ ...detail, series: item }];
     });
+  const details = (row: number): ChartDetail[] => {
+    if (ownDetails) return resolve(ownDetails(row, places));
+    const list = shown
+      .filter((item) => !item.muted)
+      .map((item): ChartDetail => {
+        const own = values[item.index]?.[row] ?? null;
+        return {
+          key: item.key,
+          label: item.label,
+          value: own,
+          text: cellText(item.index, row),
+          note: own === null ? undefined : noteAt?.(item.index, row, places),
+          series: item,
+        };
+      });
+    if (hasTotal && list.length > 1) {
+      const sum = totalOf(row, shown);
+      list.push({
+        key: "total",
+        label: text.total,
+        value: sum,
+        text: sum === null ? noValueLabel : formatValue(sum),
+        total: true,
+      });
+    }
+    return list;
+  };
 
-  const selected = picks && picked !== null ? ids.indexOf(picked) : -1;
-  const select = picks
+  const selected = picks && !marksOf && picked !== null ? ids.indexOf(picked) : -1;
+  const pick = picks ? (next: string) => setPicked(next === picked ? null : next) : undefined;
+  const select = pick
     ? (row: number) => {
         const next = ids[row];
-        if (next !== undefined) setPicked(next === picked ? null : next);
+        if (next !== undefined) pick(next);
       }
     : undefined;
   const descriptionId = `${id}-description`;
@@ -716,18 +914,18 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
       upright ? { x: x(row), y: y(at, axis) } : { x: y(at, axis), y: x(row) },
     placeOf: (at) => {
       if (indexKind === "label") {
-        const row = rows.indexOf(String(at));
+        const row = labels.indexOf(String(at));
         return row < 0 ? null : x(row);
       }
-      const moment = indexKind === "time" ? readTime(at, timeZone) : Number(at);
+      const moment = readAt(at);
       const found = moment === null ? Number.NaN : scale.at(moment);
       return Number.isNaN(found) ? null : found;
     },
     indexText: (at) => {
-      const moment =
-        indexKind === "label" ? null : indexKind === "time" ? readTime(at, timeZone) : Number(at);
+      const moment = indexKind === "label" ? null : readAt(at);
       return moment === null ? String(at) : written(moment);
     },
+    extent: scale.extent,
     band: scale.band,
     base: (axis = "start") => {
       const [low, high] = ((axis === "end" && end) || start).domain;
@@ -735,20 +933,29 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     },
     indexScale: scale,
     valueScales: { start, end },
-    ticks,
-    endTicks,
+    // Without a series there is nothing that an axis could measure.
+    ticks: allHidden && placedReach.length === 0 ? [] : ticks,
+    endTicks: allHidden ? [] : endTicks,
     indexTicks,
     range,
     hidden,
     setHidden,
     setEmphasis,
+    marks: null,
+    picked: picks ? picked : null,
+    pick,
     selected: selected < 0 ? null : selected,
     select,
     formatValue,
+    formatLevel,
+    readLevel,
+    stacked,
+    totalLabel: text.total,
     noValueLabel,
     locale: resolved,
     timeZone,
     details,
+    detailRank: ownDetails ? "first" : valueAxis.reverse ? "smallest" : "largest",
     remarks: (row) => [
       ...annotationTexts(annotated, row),
       ...[...added.values()].flatMap((part) => part.textAt?.(row) ?? []),
@@ -758,21 +965,27 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     contribute,
   };
   annotated = placeAnnotations(annotations, view, text.between);
+  view.marks =
+    marksOf?.(view).filter(
+      (mark) =>
+        !(mark.series !== undefined && series[mark.series]?.hidden) &&
+        Number.isFinite(mark.x) &&
+        Number.isFinite(mark.y),
+    ) ?? null;
 
   // The room for the axes.
   const ownGutter = longestText(ticks.map((tick) => tick.text)) + 1;
   const outside = upright && !valueAxis.hidden && valueAxis.placement !== "inside";
   const firstSide = valueAxis.side ?? "start";
-  const gutters = { start: 0, end: 0 };
+  const room = { start: 0, end: 0 };
   if (outside) {
-    gutters[firstSide] = Math.max(ownGutter, groupValue?.least?.gutter ?? 0);
+    room[firstSide] = Math.max(ownGutter, groupValue?.least?.gutter ?? 0);
     if (end) {
       const other = firstSide === "start" ? "end" : "start";
-      gutters[other] = longestText(endTicks.map((tick) => tick.text)) + 1;
+      room[other] = longestText(endTicks.map((tick) => tick.text)) + 1;
     }
   } else if (!upright && indexAxis.labels !== "none") {
-    gutters.start =
-      longestText(indexTicks.map((tick) => tick.text)) + 2 + (indexAxis.icons ? 3 : 0);
+    room.start = longestText(indexTicks.map((tick) => tick.text)) + 2 + (indexAxis.icons ? 3 : 0);
   }
   const foot = upright
     ? footHeight({
@@ -785,6 +998,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
       })
     : footHeight({
         labels: valueAxis.hidden ? "none" : "auto",
+        majors: ticks.some((tick) => tick.major !== undefined),
         title: valueAxis.title !== undefined,
       });
 
@@ -795,7 +1009,9 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     return () => report?.(id, null);
   }, [report, id, ownGutter, low, high]);
 
-  const empty = !values.some((line) => line.some((own) => own !== null)) || order.length === 0;
+  const empty =
+    order.length === 0 ||
+    (!values.some((line) => line.some((own) => own !== null)) && !view.marks?.length);
   const beside = shown.filter((item) => !item.muted).length;
   const look: Look = {
     indexAxis,
@@ -809,19 +1025,33 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     annotations,
     text,
     rowWidth: upright ? rowWidth : undefined,
-    rowHeight: spansOf ? rowHeights[size] : Math.max(rowHeights[size], beside * 0.875 + 0.625),
-    gutter: gutters.start,
-    gutterEnd: gutters.end,
+    rowsHeight: heights
+      ? visible.reduce((sum, row) => sum + (heights[row] ?? 0), 0)
+      : visible.length *
+        (typeof rowHeight === "number"
+          ? rowHeight
+          : spansOf
+            ? rowHeights[size]
+            : Math.max(rowHeights[size], beside * 0.875 + 0.625)),
+    namesStart: upright ? namesRoom(gutters?.start) : null,
+    namesEnd: namesRoom(gutters?.end),
+    activeDots: activeDots && !marksOf,
+    allHidden,
+    resolve,
+    least: (legend ?? series.length > 1) ? leastHeights[size] : 0,
+    gutter: room.start,
+    gutterEnd: room.end,
     foot,
     pointer,
     cursor,
     startsAtEnd: indexKind === "time",
+    place: placeRef,
     innerRef,
     scrollRef,
   };
 
   const legendElement =
-    (legend ?? series.length > 1) ? (
+    look.least > 0 ? (
       <ChartLegend
         series={given}
         swatch={swatch}
@@ -839,12 +1069,16 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   if (firstSide === "end") titles.reverse();
 
   const sentences = [
-    summaryText ??
+    (typeof summaryText === "function" ? summaryText(places) : summaryText) ??
       summarizeSeries(
         order.map((row) => rows[row] as string),
         shown,
         shown.map((item) => order.map((row) => values[item.index]?.[row] ?? null)),
-        { formatValue: (number, s) => formatValue(number, shown[s]?.index), text: ownText },
+        {
+          formatValue: (number, s) => formatValue(number, shown[s]?.index),
+          text: ownText,
+          reverse: valueAxis.reverse,
+        },
       ),
     summaryNote,
     ...[...added.values()].map((part) => part.summary),
@@ -855,7 +1089,11 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
       {...props}
       ref={ref}
       slot={slot}
-      classes={upright ? (select ? withAction : chartHeights)[size] : undefined}
+      classes={cn(
+        upright && (select ? withAction : chartHeights)[size],
+        // Many names need several rows on a phone. The figure then grows, and the plot stays one.
+        upright && legendElement && "min-h-min",
+      )}
       empty={empty}
       summaryText={sentences.filter(Boolean).join(" ")}
       descriptionId={descriptionId}
@@ -889,7 +1127,11 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
             {legendPlacement === "end" ? (
               <div
                 data-slot={`${slot}-body`}
-                className="flex min-h-0 flex-auto flex-col gap-3 @sm:flex-row"
+                className={cn(
+                  "flex flex-auto flex-col gap-3 @sm:flex-row",
+                  // Beside the plot a long list scrolls, and asks for no height of its own.
+                  upright && "@sm:min-h-0 @sm:basis-0",
+                )}
               >
                 <Stage>{children}</Stage>
                 {legendElement}
@@ -931,23 +1173,26 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
         }),
       };
     }
+    // All series, whatever the legend shows: a table that changed with it would not add up.
+    const all = series.map((item) => item.index);
+    const sums = hasTotal && series.filter((item) => !item.muted).length > 1;
     return {
       head: [
         indexLabel ?? index,
         ...series.map((item) => item.label),
-        ...(hasTotal ? [text.total] : []),
+        ...(sums ? [text.total] : []),
       ],
       rows: rows.map((header, row) => {
-        const sum = hasTotal ? totalOf(row) : null;
+        const sum = sums ? totalOf(row, series) : null;
         return {
           header,
           cells: [
             ...series.map((item) => {
               const note =
-                values[item.index]?.[row] == null ? undefined : noteAt?.(item.index, row, places);
+                values[item.index]?.[row] == null ? undefined : noteAt?.(item.index, row, all);
               return `${cellText(item.index, row)}${note ? ` (${note})` : ""}`;
             }),
-            ...(hasTotal ? [sum === null ? noValueLabel : formatValue(sum)] : []),
+            ...(sums ? [sum === null ? noValueLabel : formatValue(sum)] : []),
           ],
         };
       }),
@@ -957,6 +1202,59 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
 
 const subscribeNothing = () => () => {};
 const nothing = () => null;
+
+/** The room for names, as a CSS length. In a narrow chart no more than its share. */
+function namesRoom(names: readonly string[] | number | undefined): string | null {
+  const characters = typeof names === "number" ? names : names?.length ? longestText(names) : 0;
+  return characters > 0 ? `min(${characters}ch + 1.25rem, 12rem, 30cqi)` : null;
+}
+
+/** The mark whose box is nearest to a pointer, no further away than 24px. Of several under it the one drawn last. */
+function nearestMark(pointer: ChartPointer, marks: readonly ChartFrameMark[]): number | null {
+  let nearest: number | null = null;
+  let least = 24 ** 2;
+  marks.forEach((mark, i) => {
+    const across = Math.abs((mark.x / 100) * pointer.width - pointer.x);
+    const down = Math.abs((mark.y / 100) * pointer.height - pointer.y);
+    const dx = Math.max(0, across - ((mark.width ?? 0) / 200) * pointer.width);
+    const dy = Math.max(0, down - ((mark.height ?? 0) / 200) * pointer.height);
+    const distance = dx * dx + dy * dy;
+    if (distance <= least) {
+      nearest = i;
+      least = distance;
+    }
+  });
+  return nearest;
+}
+
+/** The mark that an arrow key goes to: the nearest of the next row that has one, or the next one within the row. */
+function nextMark(
+  { marks, order, orientation }: ChartFrameView,
+  from: number,
+  by: number,
+  within: boolean,
+): number {
+  const all = marks ?? [];
+  const here = all[from];
+  if (!here) return from;
+  const across = (mark: ChartFrameMark) => (orientation === "vertical" ? mark.y : mark.x);
+  const rank = new Map(order.map((row, i) => [row, i]));
+  const rankOf = (mark: ChartFrameMark) => rank.get(mark.row) ?? 0;
+  let best = from;
+  let least = [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY] as const;
+  all.forEach((mark, i) => {
+    const rows = (rankOf(mark) - rankOf(here)) * by;
+    // Two at the very same place follow each other as they stand in the list.
+    const aside = (across(mark) - across(here)) * by || (i - from) * by * 1e-9;
+    if (within ? rows !== 0 || aside <= 0 : rows <= 0) return;
+    const distance = Math.abs(across(mark) - across(here));
+    if (rows < least[0] || (rows === least[0] && distance < least[1])) {
+      best = i;
+      least = [rows, distance];
+    }
+  });
+  return best;
+}
 
 /** Where the reader is. It holds the cursor's state, so that a moving pointer renders neither the frame nor the marks. */
 function Cursor({
@@ -970,10 +1268,13 @@ function Cursor({
 }) {
   const frame = useChartFrame("ChartPlot");
   const look = useLook();
-  const panel = useContext(ChartPanelContext);
-  const { visible, plotRef, rows, ids } = frame;
+  const { visible, plotRef, rows, ids, series, marks } = frame;
   const { cursor: own, innerRef, scrollRef } = look;
   const [, setScrolled] = useState(0);
+  /** The series of the mark under the pointer, and the key of the one that the keyboard went to. */
+  const [met, setMet] = useState<number | null>(null);
+  const [walked, setWalked] = useState<string | null>(null);
+  const level = frame.orientation === "horizontal";
 
   const others = useSyncExternalStore(
     group?.store.subscribe ?? subscribeNothing,
@@ -984,12 +1285,14 @@ function Cursor({
     const at = frame.indexScale.values[row];
     return look.startsAtEnd && typeof at === "number" ? at : (ids[row] as string);
   };
+  /** What the slider walks: the rows in sight, or the chart's marks. */
+  const stops = marks?.map((mark) => mark.row) ?? visible;
   const followedRow =
-    others && others.chart !== groupId
-      ? visible.findIndex((row) => placeIn(row) === others.at)
-      : -1;
+    others && others.chart !== groupId ? stops.findIndex((row) => placeIn(row) === others.at) : -1;
+  const placesShown = series.flatMap((item) => (item.hidden ? [] : [item.index]));
 
-  const rowAt = (pointer: ChartPointer): number | null => {
+  /** The row or the mark that a pointer means, as the cursor's own ways count them. */
+  const metBy = (pointer: ChartPointer): { at: number | null; series?: number | undefined } => {
     const outer = plotRef.current?.getBoundingClientRect();
     const box = innerRef.current?.getBoundingClientRect();
     const inner: ChartPointer =
@@ -1002,67 +1305,142 @@ function Cursor({
             height: box.height,
           }
         : pointer;
-    if (inner.y > inner.height) return null;
-    if (own.locate) return own.locate(inner);
+    if (inner.y > inner.height) return { at: null };
+    if (own.locate) return { at: own.locate(inner) };
+    if (marks) return { at: nearestMark(inner, marks) };
     if (look.pointer === "mark") {
-      const marks = frame.series.flatMap(({ hidden, muted, index, axis }) =>
+      const ends = series.flatMap(({ hidden, muted, index, axis }) =>
         hidden || muted
           ? []
           : visible.flatMap((row) => {
               const span = frame.spanAt(index, row);
-              return span ? [{ row, point: frame.point(row, span.to, axis) }] : [];
+              return span ? [{ row, index, point: frame.point(row, span.to, axis) }] : [];
             }),
       );
       const near = nearestPoint(
         inner,
-        marks.map(({ point }) => point),
+        ends.map(({ point }) => point),
       );
-      return near === null ? null : (marks[near]?.row ?? null);
+      const end = near === null ? undefined : ends[near];
+      return { at: end?.row ?? null, series: end?.index };
     }
-    const along = frame.orientation === "vertical" ? inner.x / inner.width : inner.y / inner.height;
-    return frame.indexScale.nearest(along * 100);
+    const along = level ? inner.y / inner.height : inner.x / inner.width;
+    return { at: frame.indexScale.nearest(along * 100) };
   };
-  const toIndex = (row: number | null | undefined) =>
-    row === null || row === undefined ? null : visible.indexOf(row);
+  // The cursor counts what is in sight, and the chart its rows. Marks have one place for both.
+  const toIndex = (at: number | null | undefined) =>
+    at === null || at === undefined ? null : marks ? at : visible.indexOf(at);
+  const fromIndex = (i: number) => (marks ? i : (visible[i] as number));
 
-  const textAt = (row: number) => {
-    if (own.textAt) return own.textAt(row);
-    const parts = [
-      ...frame
-        .details(row)
-        .map(({ label, text, note }) => `${label} ${text}${note ? ` ${note}` : ""}`),
-      ...frame.remarks(row),
-      ...(frame.selected === row ? [look.text.selected] : []),
-    ];
-    return `${rows[row]}: ${parts.join(", ")}`;
+  const walkedSeries = own.series
+    ? (series.find(({ key, hidden }) => key === walked && !hidden) ?? null)
+    : null;
+  /** The next series of a row, by where they lie on the screen. After the last come all of them again. */
+  const walk = (row: number, by: number) => {
+    const list = series
+      .flatMap(({ key, hidden, muted, index, axis }) => {
+        const span = hidden || muted ? null : frame.spanAt(index, row);
+        return span ? [{ key, at: frame.y(span.to, axis) }] : [];
+      })
+      .sort((a, b) => a.at - b.at);
+    const now = list.findIndex(({ key }) => key === walkedSeries?.key);
+    const next = now < 0 ? (by > 0 ? 0 : list.length - 1) : now + by;
+    setWalked(list[next]?.key ?? null);
   };
-  const pick = own.onPick ?? frame.select;
-  const { step } = own;
+  const stepTo = (from: number, key: ChartCursorKey): number | null => {
+    const asked = toIndex(own.step?.(fromIndex(from), key));
+    if (asked !== null && asked >= 0) return asked;
+    // As the eye goes: down is down, whichever way the rows run.
+    const [back, on, before, after] = level
+      ? (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"] as const)
+      : (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"] as const);
+    const along = key === on ? 1 : key === back ? -1 : 0;
+    const aside = key === after ? 1 : key === before ? -1 : 0;
+    if (marks && (along || aside)) return nextMark(frame, from, along || aside, aside !== 0);
+    if (own.series && aside) {
+      walk(fromIndex(from), aside);
+      return from;
+    }
+    return level && along ? Math.min(stops.length - 1, Math.max(0, from + along)) : null;
+  };
+
+  const titleAt = (i: number) => marks?.[i]?.title ?? rows[stops[i] as number] ?? "";
+  const detailsAt = (i: number): readonly ChartDetail[] => {
+    const mark = marks?.[i];
+    if (mark?.details) return look.resolve(mark.details);
+    const all = frame.details(stops[i] as number);
+    return mark?.series === undefined
+      ? all
+      : all.filter((detail) => detail.series?.index === mark.series);
+  };
+  const idAt = (i: number) => (marks ? marks[i]?.id : ids[visible[i] as number]) ?? "";
+  const textAt = (i: number) => {
+    const row = stops[i] as number;
+    if (own.textAt) return own.textAt(fromIndex(i), placesShown, walkedSeries?.index ?? null);
+    const details = detailsAt(i).filter(
+      ({ series: of }) => !walkedSeries || of?.key === walkedSeries.key,
+    );
+    const parts = [
+      ...(look.allHidden && details.length === 0 ? [look.text.allHidden] : []),
+      ...details.map(({ label, text, note }) => `${label} ${text}${note ? ` ${note}` : ""}`),
+      ...frame.remarks(row),
+      ...(frame.picked === idAt(i) ? [look.text.selected] : []),
+    ];
+    return `${titleAt(i)}${parts.length > 0 ? `: ${parts.join(", ")}` : ""}`;
+  };
+  const first = toIndex(
+    own.start ??
+      (marks && frame.picked !== null
+        ? marks.findIndex(({ id }) => id === frame.picked)
+        : frame.selected),
+  );
+  const { onPick } = own;
+  const { pick } = frame;
   const cursor = useChartCursor({
-    items: visible.map((row) => ids[row] as string),
+    items: stops.map((_, i) => idAt(i)),
     plotRef,
-    locate: (pointer) => toIndex(rowAt(pointer)),
-    textAt: (i) => textAt(visible[i] as number),
-    start: toIndex(own.start ?? frame.selected),
-    step: step
-      ? (from, key) => {
-          const to = step(visible[from] as number, key);
-          const at = toIndex(to);
-          return at === null || at < 0 ? null : at;
-        }
-      : undefined,
-    onPick: pick ? (i) => pick(visible[i] as number) : undefined,
+    locate: (pointer) => {
+      const found = metBy(pointer);
+      setMet(found.series ?? null);
+      return toIndex(found.at);
+    },
+    textAt,
+    start: first,
+    step: own.step || own.series || marks || level ? stepTo : undefined,
+    onPick: onPick
+      ? (i) => onPick(fromIndex(i), marks ? (marks[i]?.series ?? null) : seriesNow())
+      : pick
+        ? (i) => pick(idAt(i))
+        : undefined,
     pinnable: look.tooltip?.pinnable,
     followed: followedRow < 0 ? null : followedRow,
     onActiveChange: group
-      ? (i) => group.store.set(groupId, i === null ? null : placeIn(visible[i] as number))
+      ? (i) => group.store.set(groupId, i === null ? null : placeIn(stops[i] as number))
       : undefined,
+    place: look.place,
   });
 
-  const row = cursor.active === null ? null : (visible[cursor.active] ?? null);
-  const first = toIndex(own.start ?? frame.selected);
+  const now = cursor.active;
+  const row = now === null ? null : (stops[now] ?? null);
+  const mark = (now === null ? undefined : marks?.[now]) ?? null;
+  function seriesNow(): number | null {
+    const under = met !== null && !series[met]?.hidden ? met : null;
+    return cursor.byPointer ? under : (walkedSeries?.index ?? null);
+  }
+  const activeSeries = row === null ? null : mark ? (mark.series ?? null) : seriesNow();
   const current =
-    visible[cursor.index ?? (first !== null && first >= 0 ? first : visible.length - 1)] ?? 0;
+    stops[cursor.index ?? (first !== null && first >= 0 ? first : stops.length - 1)] ?? 0;
+
+  // The others fade while the keyboard is on one of them.
+  const lit = own.series && cursor.inUse && !cursor.byPointer ? (walkedSeries?.key ?? null) : null;
+  const { setEmphasis } = frame;
+  const wasLit = useRef<string | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new function at each render, which does the same
+  useEffect(() => {
+    if (lit === wasLit.current) return;
+    wasLit.current = lit;
+    setEmphasis(lit);
+  }, [lit]);
 
   const inView = (place: number) => {
     const box = scrollRef.current;
@@ -1072,11 +1450,15 @@ function Cursor({
   };
   const active: ChartActiveView = {
     row,
+    series: activeSeries,
+    mark,
+    title: now === null || row === null ? "" : titleAt(now),
+    details: now === null || row === null ? [] : detailsAt(now),
     current,
     own: cursor.inUse,
     pinned: cursor.pinned,
     show: (next) => {
-      const at = visible.indexOf(next);
+      const at = stops.indexOf(next);
       if (at >= 0) cursor.show(at);
     },
     hide: cursor.hide,
@@ -1096,7 +1478,7 @@ function Cursor({
   }, [scrolls, showing, scrollRef]);
 
   // The keyboard's row comes into view. A pointer is on one that is.
-  const at = row === null ? null : frame.x(row);
+  const at = row === null ? null : mark ? mark.x : frame.x(row);
   useBrowserLayoutEffect(() => {
     const box = scrollRef.current;
     if (!scrolls || at === null || !box) return;
@@ -1108,58 +1490,43 @@ function Cursor({
     }
   }, [scrolls, at, scrollRef]);
 
-  // For what works on the chart from outside: always the latest of it.
-  const latest = useRef({ frame, active });
-  useBrowserLayoutEffect(() => {
-    latest.current = { frame, active };
-  });
-  const register = panel?.register;
-  useEffect(() => {
-    const element = plotRef.current?.closest("figure");
-    if (!register || !element) return;
-    register({
-      element,
-      get label() {
-        return latest.current.frame.label;
-      },
-      get rows() {
-        return latest.current.frame.rows;
-      },
-      get series() {
-        return latest.current.frame.series;
-      },
-      get values() {
-        return latest.current.frame.values;
-      },
-      get visible() {
-        return latest.current.frame.visible;
-      },
-      show: (next) => latest.current.active.show(next),
-      hide: () => latest.current.active.hide(),
-    });
-    return () => register(null);
-  }, [register, plotRef]);
+  usePanelHandle(
+    {
+      label: frame.label,
+      rows,
+      series,
+      values: frame.values,
+      visible,
+      show: active.show,
+      hide: active.hide,
+    },
+    () => plotRef.current?.closest("figure"),
+  );
 
   return <ChartActiveContext.Provider value={active}>{children}</ChartActiveContext.Provider>;
 }
 
 /** The plot with its axes, and below it what is added to the chart. */
 function Stage({ children }: { children: ReactNode }) {
-  const { slot, orientation, visible } = useChartFrame("ChartFrame");
-  const { gutter, gutterEnd, rowHeight, foot } = useLook();
+  const { slot, orientation } = useChartFrame("ChartFrame");
+  const { gutter, gutterEnd, rowsHeight, foot, least, namesStart, namesEnd } = useLook();
   const level = orientation === "horizontal";
+  // Both sides in a narrow chart would leave the plot no room.
+  const start = namesStart && (namesEnd ? `var(--chart-both) * ${namesStart}` : namesStart);
   return (
     <div
       data-slot={`${slot}-stage`}
       // The base of a flexible height, so that one in the caller's className still wins.
       className="@container flex min-h-0 min-w-0 flex-auto flex-col"
       style={
-        level ? { flexBasis: `${visible.length * rowHeight + foot + 0.5}rem` } : { flexBasis: 0 }
+        level
+          ? { flexBasis: `${rowsHeight + foot + 0.5}rem` }
+          : { flexBasis: 0, ...(least ? { minHeight: `${least + foot}rem` } : {}) }
       }
     >
       <div
         data-slot={`${slot}-stage-grid`}
-        className="mr-(--chart-gutter-end) ml-(--chart-gutter) grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] [grid-template-areas:'above'_'plot']"
+        className="mr-[calc(var(--chart-gutter-end)+var(--chart-names-end))] ml-[calc(var(--chart-gutter)+var(--chart-names-start))] grid min-h-0 [--chart-both:0] @md:[--chart-both:1] flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] [grid-template-areas:'above'_'plot']"
         style={
           {
             "--chart-gutter": level
@@ -1168,6 +1535,9 @@ function Stage({ children }: { children: ReactNode }) {
                 : "0px"
               : gutterOf(gutter),
             "--chart-gutter-end": gutterOf(gutterEnd),
+            "--chart-names-start": start ? `calc(${start})` : "0px",
+            "--chart-names-end": namesEnd ?? "0px",
+            "--chart-foot": `${foot}rem`,
           } as CSSProperties
         }
       >
@@ -1211,10 +1581,11 @@ export function ChartPlot({ children }: { children?: ReactNode }) {
 function PlotShell({ children }: { children: ReactNode }) {
   const frame = useChartFrame("ChartPlot");
   const look = useLook();
-  const { cursor, own } = useChartActive("ChartPlot");
+  const { cursor, own, mark } = useChartActive("ChartPlot");
   const group = useContext(ChartGroupContext);
   const { slot, visible, orientation, plotRef } = frame;
-  const { gutter, gutterEnd, foot, rowWidth, scrollRef, innerRef, valueAxis, startsAtEnd } = look;
+  const { gutter, gutterEnd, rowWidth, scrollRef, innerRef, valueAxis, startsAtEnd } = look;
+  const { namesEnd, allHidden } = look;
   const upright = orientation === "vertical";
   const count = visible.length;
 
@@ -1229,7 +1600,22 @@ function PlotShell({ children }: { children: ReactNode }) {
   const { ticks: _ticks, reverse: _reverse, ...valueProps } = valueAxis;
   const names = <ChartIndexAxis {...indexProps} groups={groups} />;
   const numbers = <ChartValueAxis {...valueProps} />;
-  const tooltip = look.tooltip && (own || group?.tooltip === "each") ? look.tooltip : null;
+  const axes = (
+    <>
+      {numbers}
+      {frame.valueScales.end ? (
+        <ChartValueAxis
+          scale="end"
+          side={valueAxis.side === "end" ? "start" : "end"}
+          placement={valueAxis.placement}
+          hidden={valueAxis.hidden}
+        />
+      ) : null}
+    </>
+  );
+  const inside = valueAxis.placement === "inside";
+  const tooltip =
+    look.tooltip && !allHidden && (own || group?.tooltip === "each") ? look.tooltip : null;
 
   return (
     <div
@@ -1244,28 +1630,15 @@ function PlotShell({ children }: { children: ReactNode }) {
       style={
         {
           // The share of the stage in the units of the plot, which is that much narrower.
-          "--chart-gutter": upright ? gutterOf(gutter) : `min(${gutter}ch, 12rem, 66.667cqi)`,
+          "--chart-gutter": upright
+            ? gutterOf(gutter)
+            : `min(${gutter}ch, 12rem, 0.6667 * (100cqi + ${namesEnd?.replace("30cqi", "100cqi") ?? "0px"}))`,
           "--chart-gutter-end": gutterOf(gutterEnd),
-          "--chart-foot": `${foot}rem`,
         } as CSSProperties
       }
       {...cursor.plot}
     >
-      {upright ? (
-        <>
-          {numbers}
-          {frame.valueScales.end ? (
-            <ChartValueAxis
-              scale="end"
-              side={valueAxis.side === "end" ? "start" : "end"}
-              placement={valueAxis.placement}
-              hidden={valueAxis.hidden}
-            />
-          ) : null}
-        </>
-      ) : (
-        names
-      )}
+      {upright ? (inside ? null : axes) : names}
       <div
         ref={scrollRef}
         data-slot={`${slot}-scroll`}
@@ -1307,12 +1680,25 @@ function PlotShell({ children }: { children: ReactNode }) {
           >
             <Selected />
             {children}
-            <ChartGuide show={look.guide} />
-            <ActiveDots />
+            {/* A mark is its own guide: a band would point at all of its row. */}
+            {mark ? null : <ChartGuide show={look.guide} />}
+            {look.activeDots ? <ActiveDots /> : null}
           </div>
           {upright ? names : numbers}
         </div>
       </div>
+      {/* In the plot the numbers lie on the marks, or an area would cover them. */}
+      {upright && inside ? axes : null}
+      {allHidden ? (
+        <span
+          data-slot={`${slot}-all-hidden`}
+          // The slider says it.
+          aria-hidden="true"
+          className="wrap-anywhere pointer-events-none absolute inset-x-0 top-0 bottom-(--chart-foot) flex items-center justify-center text-center text-muted-foreground text-sm"
+        >
+          {look.text.allHidden}
+        </span>
+      ) : null}
       {tooltip ? (
         <div
           data-slot={`${slot}-tooltip-box`}
@@ -1335,9 +1721,9 @@ function PlotShell({ children }: { children: ReactNode }) {
 
 /** The picked row, for as long as it is. */
 function Selected() {
-  const { slot, selected, orientation, mode, band, x } = useChartFrame("ChartPlot");
-  const at = selected === null ? Number.NaN : x(selected);
-  if (!(at >= -1e-6 && at <= 100 + 1e-6)) return null;
+  const { slot, selected, orientation, mode, extent } = useChartFrame("ChartPlot");
+  const { from, to } = selected === null ? { from: Number.NaN, to: Number.NaN } : extent(selected);
+  if (!((from + to) / 2 >= -1e-6 && (from + to) / 2 <= 100 + 1e-6)) return null;
   const upright = orientation === "vertical";
   const bands = mode === "band";
   return (
@@ -1353,22 +1739,23 @@ function Selected() {
       )}
       style={
         upright
-          ? { left: `${round(at - band / 2)}%`, width: `${round(band)}%` }
-          : { top: `${round(at - band / 2)}%`, height: `${round(band)}%` }
+          ? { left: `${round(from)}%`, width: `${round(to - from)}%` }
+          : { top: `${round(from)}%`, height: `${round(to - from)}%` }
       }
     />
   );
 }
 
-/** A dot with a halo on each line, at the row one is on. */
+/** A dot with a halo on each line at the row one is on, or on the one line that is meant. */
 function ActiveDots() {
   const { slot, series, values, spanAt, point } = useChartFrame("ChartPlot");
-  const { row } = useChartActive("ChartPlot");
+  const { row, series: meant } = useChartActive("ChartPlot");
   if (row === null) return null;
   return (
     <>
       {series.map((item) => {
         const { hidden, muted, swatch, index, axis } = item;
+        if (meant !== null && meant !== index) return null;
         if (hidden || muted || (swatch !== "line" && swatch !== "area" && swatch !== "dot")) {
           return null;
         }
@@ -1392,14 +1779,21 @@ function ActiveDots() {
 
 /** A real button for the row one was on last: a slider has no press of its own on a touch screen. */
 function SelectAction() {
-  const { slot, rows, selected, select } = useChartFrame("ChartFrame");
-  const { row } = useChartActive("ChartFrame");
+  const { slot, rows, ids, marks, picked, pick } = useChartFrame("ChartFrame");
+  const { row, mark } = useChartActive("ChartFrame");
   const { text } = useLook();
   // It outlives the tooltip, which the press on the button takes away.
-  const [last, setLast] = useState<number | null>(null);
-  if (row !== null && row !== last) setLast(row);
-  const at = row ?? last ?? selected;
-  const name = at === null ? undefined : rows[at];
+  const [last, setLast] = useState<string | null>(null);
+  const now = mark ? mark.id : row === null ? null : (ids[row] ?? null);
+  if (now !== null && now !== last) setLast(now);
+  const nameOf = (id: string | null) => {
+    if (id === null) return undefined;
+    const found = marks?.find((one) => one.id === id);
+    return marks ? found && (found.title ?? rows[found.row]) : rows[ids.indexOf(id)];
+  };
+  // One that has gone with the data can't be picked any more.
+  const at = [now, last, picked].find((id) => nameOf(id ?? null) !== undefined) ?? null;
+  const name = nameOf(at);
   return (
     <MarkAction
       slot={`${slot}-action`}
@@ -1407,9 +1801,9 @@ function SelectAction() {
       actionLabel={
         name === undefined
           ? undefined
-          : fillTemplate(at === selected ? text.deselect : text.select, { name })
+          : fillTemplate(at === picked ? text.deselect : text.select, { name })
       }
-      onAction={at === null ? undefined : () => select?.(at)}
+      onAction={at === null ? undefined : () => pick?.(at)}
     />
   );
 }

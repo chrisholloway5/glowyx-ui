@@ -123,4 +123,28 @@ describe("ChartTooltipDelta", () => {
     rerender(<ChartTooltipDelta value={null} base={10} />);
     expect(container).toBeEmptyDOMElement();
   });
+
+  it("has at most four rows in a narrow plot, and counts the others there", () => {
+    const many = Array.from({ length: 10 }, (_, i) => ({ key: `s${i}`, label: `S${i}` }));
+    render(
+      <ChartFrame
+        data={[Object.fromEntries([["month", "Jan"], ...many.map(({ key }, i) => [key, i])])]}
+        index={"month" as never}
+        series={many as never}
+        label="Shop"
+        locale="en-US"
+      >
+        <ChartPlot />
+      </ChartFrame>,
+    );
+    fireEvent.focus(screen.getByRole("slider"));
+    const rows = [...document.querySelectorAll('[data-slot="chart-tooltip-row"]')];
+    expect(rows).toHaveLength(8);
+    // The largest stay.
+    const wide = rows.filter((row) => row.classList.contains("@max-xs:hidden"));
+    expect(wide.map((row) => row.textContent)).toEqual(["S22", "S33", "S44", "S55"]);
+    const more = (name: string) => document.querySelector(`[data-slot="chart-tooltip-${name}"]`);
+    expect(more("more")).toHaveTextContent("2 more");
+    expect(more("more-narrow")).toHaveTextContent("6 more");
+  });
 });

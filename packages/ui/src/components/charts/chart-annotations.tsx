@@ -48,9 +48,12 @@ export type ChartAnnotation =
   | { type: "note"; at: ChartIndexPlace; value: number; text: string }
   | {
       type: "average" | "median" | "trend";
-      /** The key of the series. Default the first that shows. */
+      /**
+       * The key of the series. Default the first that shows. In a stack leave it out: the line is then one of the whole,
+       * because the place of a single layer goes up and down with those below it.
+       */
       series?: string | undefined;
-      /** Default "Average", "Median" or "Trend". */
+      /** Default "Average", "Median" or "Trend", with the name of the series where there are several. */
       label?: string | undefined;
     };
 
@@ -75,15 +78,26 @@ export interface PlacedAnnotation {
   textAt: (row: number) => string | null;
 }
 
-/** The values that the axis has to reach, so that no target lies outside of the chart. */
-export function annotationReach(items: readonly ChartAnnotation[]): number[] {
+// The library has no Node types; bundlers replace this whole expression.
+declare const process: { env: { NODE_ENV?: string } };
+
+const warned = new Set<string>();
+
+/**
+ * The values that the axis has to reach, so that no target lies outside of the chart. `read` makes a value of a place, for
+ * an axis of times.
+ */
+export function annotationReach(
+  items: readonly ChartAnnotation[],
+  read: (at: ChartIndexPlace) => number | null = Number,
+): number[] {
   const values = items.flatMap((item) => {
     if (item.type === "note") return [item.value];
-    if (item.type === "line" && item.axis === "value") return [Number(item.at)];
-    if (item.type === "band" && item.axis === "value") return [Number(item.from), Number(item.to)];
+    if (item.type === "line" && item.axis === "value") return [read(item.at)];
+    if (item.type === "band" && item.axis === "value") return [read(item.from), read(item.to)];
     return [];
   });
-  return values.filter(Number.isFinite);
+  return values.filter((value): value is number => value !== null && Number.isFinite(value));
 }
 
 /**
@@ -108,10 +122,10 @@ export function placeAnnotations(
       const ends = item.type === "line" ? [item.at] : [item.from, item.to];
       const across = (axis === "value") === upright;
       if (axis === "value") {
-        const values = ends.map(Number).sort((a, b) => a - b);
-        if (!values.every(Number.isFinite)) return [];
+        const values = ends.flatMap((end) => frame.readLevel(end) ?? []).sort((a, b) => a - b);
+        if (values.length < ends.length) return [];
         const [from = 0, to = from] = values;
-        const texts = values.map((value) => frame.formatValue(value));
+        const texts = values.map((value) => frame.formatLevel(value));
         const said =
           texts.length > 1
             ? fillTemplate(between, { from: texts[0] ?? "", to: texts[1] ?? "" })
@@ -151,8 +165,15 @@ export function placeAnnotations(
           },
         ];
       }
-      const low = Math.min(from, to) - frame.band / 2;
-      const high = Math.max(from, to) + frame.band / 2;
+      // Whole bands, however wide the two at the ends are.
+      const edges = [from, to].flatMap((place) => {
+        const row = frame.band > 0 ? frame.indexScale.nearest(place) : null;
+        const own =
+          row === null || Math.abs(frame.x(row) - place) > 1e-6 ? null : frame.extent(row);
+        return own ? [own.from, own.to] : [place - frame.band / 2, place + frame.band / 2];
+      });
+      const low = Math.min(...edges);
+      const high = Math.max(...edges);
       return [
         {
           ...base,
@@ -197,18 +218,34 @@ export function placeAnnotations(
       ];
     }
 
+    const drawn = frame.series.filter(({ hidden, muted }) => !hidden && !muted);
     const series =
-      item.series === undefined
-        ? frame.series.find(({ hidden, muted }) => !hidden && !muted)
-        : frame.series.find(({ key }) => key === item.series);
+      item.series === undefined ? drawn[0] : frame.series.find(({ key }) => key === item.series);
     if (!series || series.hidden) return [];
+    const whole = frame.stacked && frame.series.length > 1;
+    if (whole && item.series !== undefined) {
+      const id = `${frame.label} ${item.type} ${item.series}`;
+      if (process.env.NODE_ENV !== "production" && !warned.has(id)) {
+        warned.add(id);
+        console.warn(
+          `The chart "${frame.label}" is stacked, where the ${item.type} of "${item.series}" alone has no place. Leave its series out for one of the whole.`,
+        );
+      }
+      return [];
+    }
+    const measured = whole ? drawn : [series];
     const pairs = frame.visible.flatMap((row) => {
-      const y = frame.values[series.index]?.[row] ?? null;
+      const parts = measured.flatMap(({ index }) => frame.values[index]?.[row] ?? []);
       const x = frame.indexScale.values[row] ?? null;
-      return x === null || y === null ? [] : [{ x, y, row }];
+      if (x === null || parts.length === 0) return [];
+      return [{ x, y: parts.reduce((sum, part) => sum + part, 0), row }];
     });
     if (pairs.length < 2) return [];
-    const write = (value: number) => frame.formatValue(value, series.index);
+    const write = (value: number) => frame.formatValue(value, whole ? undefined : series.index);
+    // Its height alone doesn't say whose it is.
+    const several = frame.series.filter(({ muted }) => !muted).length > 1;
+    const named = (word: string) =>
+      several ? `${word} (${whole ? frame.totalLabel : series.label})` : word;
     if (item.type === "trend") {
       const trend = linearTrend(pairs);
       const first = pairs[0];
@@ -218,7 +255,7 @@ export function placeAnnotations(
         number,
         number,
       ];
-      const label = item.label ?? "Trend";
+      const label = item.label ?? named("Trend");
       return [
         {
           ...base,
@@ -240,7 +277,7 @@ export function placeAnnotations(
     // To three figures or to whole numbers: an average of counts would be 82.16666.
     const digits = Math.max(0, 2 - Math.floor(Math.log10(Math.abs(exact) || 1)));
     const level = Number(exact.toFixed(Math.min(20, digits)));
-    const label = `${item.label ?? (item.type === "average" ? "Average" : "Median")}: ${write(level)}`;
+    const label = `${item.label ?? named(item.type === "average" ? "Average" : "Median")}: ${write(level)}`;
     return [
       {
         ...base,
@@ -279,6 +316,8 @@ const LINE = 20;
 
 const pill =
   "pointer-events-none absolute max-w-[45cqi] truncate rounded-sm border border-border bg-card px-1 text-foreground leading-4 [print-color-adjust:exact]";
+
+// All of it is hidden from screen readers, who have the list, where each name comes with its place.
 
 /** The names of lines and bands that run across, spread so that none covers the next; and of the upright ones, in rows. */
 function Labels({ placed }: { placed: readonly PlacedAnnotation[] }) {
@@ -352,6 +391,7 @@ function Labels({ placed }: { placed: readonly PlacedAnnotation[] }) {
         <span
           key={item.key}
           data-slot={`${slot}-annotation-label`}
+          aria-hidden="true"
           dir="auto"
           className={cn(pill, band ? "left-1" : "right-1")}
           style={{ top: `calc(${round(at)}% + ${round(shift)}px)` }}
@@ -363,6 +403,7 @@ function Labels({ placed }: { placed: readonly PlacedAnnotation[] }) {
         <span
           key={item.key}
           data-slot={`${slot}-annotation-label`}
+          aria-hidden="true"
           dir="auto"
           className={cn(pill, "left-0")}
           style={{
@@ -381,7 +422,7 @@ function Labels({ placed }: { placed: readonly PlacedAnnotation[] }) {
       ))}
       {placed.map(({ key, shape, label }) =>
         shape.kind === "note" && shape.x >= -1e-6 && shape.x <= 100 + 1e-6 ? (
-          <span key={key}>
+          <span key={key} aria-hidden="true">
             <span
               data-slot={`${slot}-annotation-note`}
               className="pointer-events-none absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-foreground bg-card [print-color-adjust:exact]"
@@ -470,6 +511,7 @@ function Events({ placed }: { placed: readonly PlacedAnnotation[] }) {
             key={first.key}
             data-slot={`${slot}-event`}
             data-count={group.length}
+            aria-hidden="true"
             className={cn(
               "pointer-events-none absolute flex",
               upright
@@ -624,12 +666,12 @@ export function ChartAnnotations({ items, layer, betweenLabel }: ChartAnnotation
   const { contribute } = frame;
   const alone = layer === undefined;
   const words = placed.map(({ words }) => words).join(". ");
-  const reach = annotationReach(items).join(" ");
+  const reach = annotationReach(items, frame.readLevel).join(" ");
   // biome-ignore lint/correctness/useExhaustiveDependencies: the words and the values stand for the items
   useEffect(() => {
     if (!alone) return;
     contribute(id, {
-      reach: annotationReach(items),
+      reach: annotationReach(items, frame.readLevel),
       summary: words && `${words}.`,
       textAt: (row) => annotationTexts(placed, row).join(", ") || null,
     });

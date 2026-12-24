@@ -107,6 +107,43 @@ describe("ChartAnnotations", () => {
     expect(listed()).toHaveLength(3);
   });
 
+  it("names the series of an average where there are several", () => {
+    const data = rows.map((row) => ({ ...row, cost: 5 }));
+    render(
+      <ChartFrame
+        data={data}
+        index="month"
+        series={[
+          { key: "sales", label: "Sales" },
+          { key: "cost", label: "Cost" },
+        ]}
+        label="Shop"
+        locale="en-US"
+        annotations={[
+          { type: "average", series: "cost" },
+          { type: "median", label: "Middle of sales" },
+        ]}
+      >
+        <ChartPlot />
+      </ChartFrame>,
+    );
+    expect(listed()).toEqual(["Average (Cost): 5", "Middle of sales: 30"]);
+  });
+
+  it("leaves the reading to the list", () => {
+    render(
+      chart([
+        { type: "line", axis: "value", at: 50, label: "Goal" },
+        { type: "line", axis: "index", at: "Feb", label: "Move" },
+        { type: "note", at: "Mar", value: 60, text: "Record" },
+        { type: "event", at: "Apr", label: "Launch", icon: "number" },
+      ]),
+    );
+    const drawn = [...slots("annotation-label"), ...slots("event")];
+    expect(drawn).toHaveLength(4);
+    for (const each of drawn) expect(each.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
   it("is in the server's page", () => {
     const html = renderToString(chart([{ type: "line", axis: "value", at: 95, label: "Goal" }]));
     expect(html).toContain("chart-frame-annotation-line");

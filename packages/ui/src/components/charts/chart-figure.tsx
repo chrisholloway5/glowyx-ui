@@ -1,11 +1,31 @@
 "use client";
 
 import { cn } from "cn";
-import { type ForwardedRef, forwardRef, type ReactNode, useContext, useId } from "react";
-import { ChartPanelContext } from "../../hooks/chart-context.js";
+import {
+  type CSSProperties,
+  createContext,
+  type FocusEvent,
+  type ForwardedRef,
+  forwardRef,
+  type ReactNode,
+  type RefObject,
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+} from "react";
+import { type ChartHandle, ChartPanelContext, usePanelHandle } from "../../hooks/chart-context.js";
+import type { ChartCursor } from "../../hooks/use-chart-cursor.js";
 import type { ChartAnimate } from "../../hooks/use-chart-motion.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
+
+/** `useLayoutEffect`, but on a server, where React 18 warns about it. */
+const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
+
+/** The id of the words that describe the chart, for its slider. */
+const DescriptionContext = createContext<string | undefined>(undefined);
 
 /** What every chart takes. One that has no use for a prop leaves it out by `Omit`. */
 export interface ChartFigureProps {
@@ -72,6 +92,11 @@ export interface ChartFigurePartProps
   descriptionId?: string | undefined;
   /** What a screen reader reads after the table, such as a list of targets. */
   after?: ReactNode;
+  /**
+   * What a Chart Panel around the chart gets of it, for a file of its numbers or its sound. A ChartFrame hands itself over
+   * already.
+   */
+  handle?: Omit<ChartHandle, "element"> | undefined;
   children?: ReactNode;
 }
 
@@ -155,7 +180,10 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
     moreRows = "{count} more rows",
     descriptionId,
     after,
+    handle,
     children,
+    onFocus,
+    onBlur,
     ...props
   },
   ref: ForwardedRef<HTMLElement>,
@@ -168,14 +196,42 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
   const namedBy = panel?.titleId ?? (showLabel ? captionId : undefined);
   const hiddenWords = words && !(showLabel && description);
 
+  const emptyRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLSpanElement>(null);
+  usePanelHandle(handle && !empty ? handle : null, () => endRef.current?.closest("figure"));
+
+  // The slider goes with the rows, and the focus with it to the top of the page. It waits in the empty box instead, and
+  // goes back when the rows are there again. React says nothing of a focus that it takes away itself, so `on` still
+  // knows of it afterwards.
+  const on = useRef<HTMLElement | null>(null);
+  const cursorSlot = `${slot}-cursor`;
+  useBrowserLayoutEffect(() => {
+    const figure = on.current;
+    if (!figure) return;
+    const next = empty
+      ? emptyRef.current
+      : figure.querySelector<HTMLElement>(`[data-slot="${cursorSlot}"]`);
+    if (!next?.contains(next.ownerDocument.activeElement)) next?.focus({ preventScroll: true });
+  }, [empty]);
+
   return usePart(
     "figure",
     slot,
     cn("relative @container flex min-w-0 break-inside-avoid flex-col gap-3 text-xs", classes),
     {
       ...props,
+      onFocus: (event: FocusEvent<HTMLElement>) => {
+        onFocus?.(event);
+        const { target } = event;
+        const waits = target === emptyRef.current || target.dataset.slot === cursorSlot;
+        on.current = waits ? event.currentTarget : null;
+      },
+      onBlur: (event: FocusEvent<HTMLElement>) => {
+        onBlur?.(event);
+        on.current = null;
+      },
       children: (
-        <>
+        <DescriptionContext.Provider value={words ? wordsId : undefined}>
           {showLabel ? (
             <figcaption data-slot={`${slot}-caption`} className="flex min-w-0 flex-col gap-0.5">
               <span
@@ -198,9 +254,11 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
           ) : null}
           {empty ? (
             <div
+              ref={emptyRef}
               data-slot={`${slot}-empty`}
+              tabIndex={-1}
               className={cn(
-                "wrap-anywhere relative flex min-h-16 flex-1 items-center justify-center rounded-md text-center text-muted-foreground text-sm",
+                "wrap-anywhere relative flex min-h-16 flex-1 items-center justify-center rounded-md text-center text-muted-foreground text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
                 loading && "animate-pulse bg-muted motion-reduce:animate-none forced-colors:border",
               )}
             >
@@ -224,7 +282,8 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
             <HiddenTable slot={slot} label={label} table={table} moreRows={moreRows} />
           ) : null}
           {empty ? null : after}
-        </>
+          {handle ? <span ref={endRef} data-slot={`${slot}-end`} hidden /> : null}
+        </DescriptionContext.Provider>
       ),
     },
     ref,
@@ -236,3 +295,69 @@ export const ChartFigure = forwardRef<HTMLElement, ChartFigurePartProps>(functio
     },
   );
 });
+
+/** The widths of a chart in a round or square plot, which is never as wide as its place. */
+const roundWidths = { sm: "max-w-48", md: "max-w-64", lg: "max-w-88" } as const;
+
+export interface ChartFigurePlotProps {
+  /** What the data-slots begin with, the same as the ChartFigure's. */
+  slot: string;
+  /** Names the slider: the chart's own label. */
+  label: string;
+  /** What `useChartCursor` answers. */
+  cursor: Pick<ChartCursor, "plot" | "input">;
+  /** The same ref that the cursor has. */
+  plotRef: RefObject<HTMLDivElement | null>;
+  /** The shape of the plot as CSS has it: "1" for a square, "16 / 9". Without one it fills the figure's height. */
+  aspect?: string | undefined;
+  /** At most 12, 16 or 22rem wide and in the middle, for a round chart. Default as wide as its place. */
+  size?: "sm" | "md" | "lg" | undefined;
+  /** The marks, with places in percent of the plot, and a ChartTooltip with an `x` and a `y`. */
+  children?: ReactNode;
+}
+
+/**
+ * The plot of a chart without axes: a box that is `relative` and `@container`, with the slider of `useChartCursor`, its
+ * focus ring, and what a finger needs. It stands inside a ChartFigure. A ChartFrame has a ChartPlot instead.
+ */
+export function ChartFigurePlot({
+  slot,
+  label,
+  cursor,
+  plotRef,
+  aspect,
+  size,
+  children,
+}: ChartFigurePlotProps) {
+  const descriptionId = useContext(DescriptionContext);
+  return (
+    <div
+      ref={plotRef}
+      data-slot={`${slot}-plot`}
+      // A finger that slides sideways moves the cursor, and not a drawer around the chart.
+      data-base-ui-swipe-ignore="x"
+      className={cn(
+        "@container relative w-full min-w-0 touch-pan-y touch-pinch-zoom",
+        aspect ? "shrink-0" : "min-h-0 flex-1",
+        size && cn("mx-auto", roundWidths[size]),
+      )}
+      style={aspect ? ({ aspectRatio: aspect } as CSSProperties) : undefined}
+      {...cursor.plot}
+    >
+      {/* As large as the plot, so that focus scrolls all of it into view. Unseen: the ring after it stands for it. */}
+      <input
+        data-slot={`${slot}-cursor`}
+        className="peer pointer-events-none absolute inset-0 m-0 size-full opacity-0 outline-none"
+        aria-label={label}
+        aria-describedby={descriptionId}
+        {...cursor.input}
+      />
+      <span
+        data-slot={`${slot}-ring`}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-1 rounded-md peer-focus-visible:outline-hidden peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring"
+      />
+      {children}
+    </div>
+  );
+}

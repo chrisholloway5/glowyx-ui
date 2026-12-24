@@ -20,7 +20,6 @@ import { colorOf } from "../../lib/chart-utils.js";
 
 const boxes = {
   bar: "size-2.5 rounded-[calc(var(--radius)/4)]",
-  cell: "size-2.5 rounded-[calc(var(--radius)/4)] bg-(--chart-color)",
   dot: "size-2.5 rounded-full bg-(--chart-color)",
 } as const;
 
@@ -60,6 +59,32 @@ export function ChartSwatch({ swatch, index, color, hollow = false }: ChartSwatc
           d="M0 1H14"
           strokeWidth="2"
           className="stroke-(--chart-color) forced-colors:stroke-[CanvasText] forced-colors:[stroke-dasharray:var(--chart-dash)]"
+        />
+      </svg>
+    );
+  }
+  if (swatch === "cell") {
+    // Without colours all full fills look alike, so its edge then has the dash that the marks' edges have.
+    return (
+      <svg
+        aria-hidden="true"
+        data-slot="chart-swatch"
+        viewBox="0 0 10 10"
+        className={cn("block size-2.5 shrink-0", hollow && "opacity-40")}
+        style={{ ...colorOf(style.color), "--chart-dash": style.dash || "none" } as CSSProperties}
+      >
+        <rect
+          data-slot="chart-swatch-cell"
+          x="0.75"
+          y="0.75"
+          width="8.5"
+          height="8.5"
+          rx="1.5"
+          strokeWidth="1.5"
+          className={cn(
+            "fill-(--chart-color) stroke-(--chart-color) forced-colors:fill-none forced-colors:stroke-[CanvasText] forced-colors:[stroke-dasharray:var(--chart-dash)]",
+            hollow && "fill-none",
+          )}
         />
       </svg>
     );
