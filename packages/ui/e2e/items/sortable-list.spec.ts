@@ -61,6 +61,8 @@ test("goes round an item that stays in the middle", everywhere, async ({ page })
   expect(await boxOf(itemOf(fixed, "b"))).toEqual(before);
   await page.mouse.up();
   expect(await orderOf(fixed)).toBe("d b a c");
+  // A drop eats the click that comes with it, so for a moment also that of a key.
+  await page.waitForTimeout(100);
 
   await handleOf(fixed, "d").focus();
   await page.keyboard.press("Alt+ArrowDown");
