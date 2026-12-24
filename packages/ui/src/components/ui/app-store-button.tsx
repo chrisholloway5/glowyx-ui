@@ -124,8 +124,7 @@ export const AppStoreButton = forwardRef<HTMLElement, AppStoreButtonProps>(funct
     qr,
     target,
     newTab = target === "_blank",
-    // Read by AppStoreButtons.
-    system: _system,
+    system = [],
     labels,
     href,
     rel,
@@ -217,6 +216,7 @@ export const AppStoreButton = forwardRef<HTMLElement, AppStoreButtonProps>(funct
   const own = {
     "data-variant": variant,
     "data-size": size,
+    "data-system": [system].flat().join(" ") || undefined,
     "data-state": leads ? undefined : "coming-soon",
   };
 
