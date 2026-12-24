@@ -2347,6 +2347,22 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
   ],
   "error-summary": ["components/ui/error-summary", "hooks/use-part", "lib/status-styles"],
+  "expanding-button": [
+    "components/ui/expanding-button",
+    "components/ui/button",
+    "hooks/use-part",
+    "lib/button-variants",
+    "lib/merge-class-name",
+  ],
+  "expanding-panels": [
+    "components/effects/expanding-panels",
+    "hooks/use-controllable-state",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-merged-refs",
+    "hooks/use-part",
+    "hooks/use-stable-callback",
+    "lib/effect-numbers",
+  ],
   "favorite-icons": ["components/icons/favorite-icons", "lib/state-icon"],
   field: [
     "components/ui/field",
@@ -2579,6 +2595,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
   ],
+  "hover-fill": ["components/effects/hover-fill", "hooks/use-attach", "lib/effect-numbers"],
   "hover-highlight": [
     "components/effects/hover-highlight",
     "hooks/use-attach",
@@ -2589,6 +2606,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/observe-size",
     "lib/offset-box",
+  ],
+  "hover-swap": [
+    "components/effects/hover-swap",
+    "lib/effect-numbers",
+    "lib/text-copies",
+    "lib/text-pieces",
   ],
   "icon-button": [
     "components/ui/icon-button",
@@ -2649,6 +2672,14 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
   ],
   "image-placeholder": ["components/ui/image-placeholder", "hooks/use-part"],
+  "image-trail": [
+    "components/effects/image-trail",
+    "hooks/use-attach",
+    "hooks/use-reduced-motion",
+    "hooks/use-section-pointer",
+    "lib/effect-numbers",
+    "lib/seeded-random",
+  ],
   indicator: [
     "components/ui/indicator",
     "hooks/use-announce",

@@ -28,6 +28,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Country Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/country-select/) | Picks a country by name in any language, by code or by an older name. |
 | [Email Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/email-field/) | An e-mail input that notices a mistyped provider and offers the right one. |
 | [Error Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
+| [Expanding Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/expanding-button/) | An icon button that opens to show its words when it matters. |
 | [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
 | [Field Trigger](https://chrisholloway5.github.io/glowyx-ui/docs/components/field-trigger/) | The closed look of a select for any popup: a table, a tree, a map or your own list. |
 | [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/) | A form that shows the error of every wrong field on submit and focuses the first. |
@@ -339,8 +340,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Border Beam](https://chrisholloway5.github.io/glowyx-ui/docs/components/border-beam/) | A light that travels around the edge of a card or button. |
 | [Click Burst](https://chrisholloway5.github.io/glowyx-ui/docs/components/click-burst/) | A small burst of light from the point you click. |
 | [Dock](https://chrisholloway5.github.io/glowyx-ui/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
+| [Expanding Panels](https://chrisholloway5.github.io/glowyx-ui/docs/components/expanding-panels/) | A row of panels in which the chosen one grows and the others make room. |
 | [Flip Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/flip-card/) | A card with two sides that turns over when it is asked to. |
+| [Hover Fill](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-fill/) | Colour that fills a button or row from the side the pointer comes in. |
 | [Hover Highlight](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-highlight/) | A soft pane that glides to the item under the pointer or the focus. |
+| [Hover Swap](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-swap/) | Button words that roll over to a second line on hover or focus. |
+| [Image Trail](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-trail/) | Pictures that appear along the pointer's way and fade behind it. |
 | [Magnetic](https://chrisholloway5.github.io/glowyx-ui/docs/components/magnetic/) | Makes a button lean towards the pointer, with a little light on that side. |
 | [Marquee](https://chrisholloway5.github.io/glowyx-ui/docs/components/marquee/) | A row or a column of logos, quotes or links that scrolls without end. |
 | [Orbit](https://chrisholloway5.github.io/glowyx-ui/docs/components/orbit/) | Icons or pictures that circle round something in the middle. |

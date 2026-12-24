@@ -11,6 +11,7 @@ export const serverSafe: readonly string[] = [
   "dist/components/charts/diagram-links.js",
   "dist/components/charts/polar-grid.js",
   "dist/components/charts/sequence-diagram-lines.js",
+  "dist/components/effects/hover-swap.js",
   "dist/components/effects/seeded-art.js",
   "dist/components/icons/chevron-toggle-icon.js",
   "dist/components/icons/copy-check-icon.js",

@@ -625,6 +625,14 @@
       "types": "./dist/lib/event-layout.d.ts",
       "default": "./dist/lib/event-layout.js"
     },
+    "./expanding-button": {
+      "types": "./dist/components/ui/expanding-button.d.ts",
+      "default": "./dist/components/ui/expanding-button.js"
+    },
+    "./expanding-panels": {
+      "types": "./dist/components/effects/expanding-panels.d.ts",
+      "default": "./dist/components/effects/expanding-panels.js"
+    },
     "./favorite-icons": {
       "types": "./dist/components/icons/favorite-icons.d.ts",
       "default": "./dist/components/icons/favorite-icons.js"
@@ -761,9 +769,17 @@
       "types": "./dist/components/ui/hover-card.d.ts",
       "default": "./dist/components/ui/hover-card.js"
     },
+    "./hover-fill": {
+      "types": "./dist/components/effects/hover-fill.d.ts",
+      "default": "./dist/components/effects/hover-fill.js"
+    },
     "./hover-highlight": {
       "types": "./dist/components/effects/hover-highlight.d.ts",
       "default": "./dist/components/effects/hover-highlight.js"
+    },
+    "./hover-swap": {
+      "types": "./dist/components/effects/hover-swap.d.ts",
+      "default": "./dist/components/effects/hover-swap.js"
     },
     "./icon-button": {
       "types": "./dist/components/ui/icon-button.d.ts",
@@ -804,6 +820,10 @@
     "./image-placeholder": {
       "types": "./dist/components/ui/image-placeholder.d.ts",
       "default": "./dist/components/ui/image-placeholder.js"
+    },
+    "./image-trail": {
+      "types": "./dist/components/effects/image-trail.d.ts",
+      "default": "./dist/components/effects/image-trail.js"
     },
     "./indicator": {
       "types": "./dist/components/ui/indicator.d.ts",

@@ -165,4 +165,8 @@ export default {
     "Each title is a button in a heading, and says whether its panel is open. The open one's says that it can't be closed. What is in a closed panel can't be reached by the keyboard or a screen reader. A pointer opens a panel after resting on it for a tenth of a second, and a tap or a press opens it at once. While the keyboard is in the open panel, such as in a field there, no pointer takes it away.",
   motion:
     "The panels change their share of the room in one movement of half a second, so they fill the row at every moment. With reduced motion they change at once.",
+  size: {
+    limit: 3_400,
+    why: "It is three parts in one file, and most of it is CSS: a row, a column and a row that becomes one where it is narrow, words and pictures that are uncovered without being laid out anew, and rules for paper, forced colours and reduced motion.",
+  },
 } as const satisfies Item;

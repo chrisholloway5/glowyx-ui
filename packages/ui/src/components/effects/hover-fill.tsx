@@ -35,7 +35,7 @@ interface Place {
   x: number;
   y: number;
   /** Nobody came from anywhere: the keyboard, or `from="center"`. */
-  middle?: boolean;
+  middle?: boolean | undefined;
 }
 
 const middle: Place = { x: 0.5, y: 0.5, middle: true };

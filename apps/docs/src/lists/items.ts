@@ -209,6 +209,8 @@ import emptyStateItem from "../content/items/empty-state.ts";
 import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
+import expandingButtonItem from "../content/items/expanding-button.ts";
+import expandingPanelsItem from "../content/items/expanding-panels.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
 import fieldItem from "../content/items/field.ts";
@@ -404,7 +406,9 @@ import horizonChartItem from "../content/items/horizon-chart.ts";
 import horizonChartBandsItem from "../content/items/horizon-chart-bands.ts";
 import hotkeyItem from "../content/items/hotkey.ts";
 import hoverCardItem from "../content/items/hover-card.ts";
+import hoverFillItem from "../content/items/hover-fill.ts";
 import hoverHighlightItem from "../content/items/hover-highlight.ts";
+import hoverSwapItem from "../content/items/hover-swap.ts";
 import iconButtonItem from "../content/items/icon-button.ts";
 import iconPartsItem from "../content/items/icon-parts.ts";
 import iconSwapItem from "../content/items/icon-swap.ts";
@@ -416,6 +420,7 @@ import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
 import imageMarksItem from "../content/items/image-marks.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
+import imageTrailItem from "../content/items/image-trail.ts";
 import indicatorItem from "../content/items/indicator.ts";
 import infoTipItem from "../content/items/info-tip.ts";
 import inlineEditItem from "../content/items/inline-edit.ts";
@@ -890,6 +895,7 @@ export const items: readonly Item[] = [
   countrySelectItem,
   emailFieldItem,
   errorSummaryItem,
+  expandingButtonItem,
   fieldItem,
   fieldTriggerItem,
   formItem,
@@ -1146,8 +1152,12 @@ export const items: readonly Item[] = [
   borderBeamItem,
   clickBurstItem,
   dockItem,
+  expandingPanelsItem,
   flipCardItem,
+  hoverFillItem,
   hoverHighlightItem,
+  hoverSwapItem,
+  imageTrailItem,
   magneticItem,
   marqueeItem,
   orbitItem,

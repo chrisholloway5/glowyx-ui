@@ -220,6 +220,18 @@
       ]
     },
     {
+      "name": "expanding-button",
+      "type": "registry:ui",
+      "title": "Expanding Button",
+      "description": "An icon button that opens to show its words when it matters.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/expanding-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
@@ -3297,6 +3309,18 @@
       ]
     },
     {
+      "name": "expanding-panels",
+      "type": "registry:ui",
+      "title": "Expanding Panels",
+      "description": "A row of panels in which the chosen one grows and the others make room.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/expanding-panels.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "flip-card",
       "type": "registry:ui",
       "title": "Flip Card",
@@ -3309,6 +3333,18 @@
       ]
     },
     {
+      "name": "hover-fill",
+      "type": "registry:ui",
+      "title": "Hover Fill",
+      "description": "Colour that fills a button or row from the side the pointer comes in.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/hover-fill.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "hover-highlight",
       "type": "registry:ui",
       "title": "Hover Highlight",
@@ -3316,6 +3352,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/hover-highlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-swap",
+      "type": "registry:ui",
+      "title": "Hover Swap",
+      "description": "Button words that roll over to a second line on hover or focus.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/hover-swap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-trail",
+      "type": "registry:ui",
+      "title": "Image Trail",
+      "description": "Pictures that appear along the pointer's way and fade behind it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/image-trail.tsx",
           "type": "registry:ui"
         }
       ]

@@ -361,6 +361,17 @@ export {
   type DockProps,
 } from "./components/effects/dock.js";
 export {
+  ExpandingPanel,
+  ExpandingPanelContent,
+  type ExpandingPanelContentProps,
+  type ExpandingPanelOwnProps,
+  type ExpandingPanelProps,
+  ExpandingPanels,
+  type ExpandingPanelsDetails,
+  type ExpandingPanelsOwnProps,
+  type ExpandingPanelsProps,
+} from "./components/effects/expanding-panels.js";
+export {
   FlipCard,
   FlipCardBack,
   type FlipCardBackProps,
@@ -383,6 +394,11 @@ export {
   type GridPatternProps,
 } from "./components/effects/grid-pattern.js";
 export {
+  HoverFill,
+  type HoverFillOwnProps,
+  type HoverFillProps,
+} from "./components/effects/hover-fill.js";
+export {
   HoverHighlight,
   HoverHighlightItem,
   type HoverHighlightItemOwnProps,
@@ -390,6 +406,16 @@ export {
   type HoverHighlightOwnProps,
   type HoverHighlightProps,
 } from "./components/effects/hover-highlight.js";
+export {
+  HoverSwap,
+  type HoverSwapOwnProps,
+  type HoverSwapProps,
+} from "./components/effects/hover-swap.js";
+export {
+  ImageTrail,
+  type ImageTrailOwnProps,
+  type ImageTrailProps,
+} from "./components/effects/image-trail.js";
 export {
   Magnetic,
   type MagneticOwnProps,
@@ -1613,6 +1639,11 @@ export {
   ErrorSummaryTitle,
   type ErrorSummaryTitleProps,
 } from "./components/ui/error-summary.js";
+export {
+  ExpandingButton,
+  type ExpandingButtonOwnProps,
+  type ExpandingButtonProps,
+} from "./components/ui/expanding-button.js";
 export {
   Field,
   FieldDescription,

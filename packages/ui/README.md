@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->344 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->349 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -131,7 +131,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- sync:groups -->
 
-- **Forms and inputs** (60): Autocomplete, Button, Button Group, Character Count, Checkbox, Checkbox List, Choice Card, Choice Chips, Code Field, Color Picker, Color Swatch Picker, Combobox [and 48 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#forms)
+- **Forms and inputs** (61): Autocomplete, Button, Button Group, Character Count, Checkbox, Checkbox List, Choice Card, Choice Chips, Code Field, Color Picker, Color Swatch Picker, Combobox [and 49 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#forms)
 - **Dates and times** (18): Calendar, Calendar Parts, Date Field, Date Presets, Date Range Field, Date Strip, Local Time, Month Picker, Opening Hours, Range Calendar, Relative Time, Time Field [and 6 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#dates)
 - **Data display** (32): Avatar, Badge, Card, Code Block, Command Snippet, Comment, Data Table Bulk Bar, Data Table Filters, Data Table Pagination, Data Table Toolbar, Data Table Views, Description List [and 20 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#data-display)
 - **Media** (19): Audio Player, Avatar Extras, Browser Frame, Call Grid, Camera Capture, Device Frame, Figure, Image, Image Cropper, Image Placeholder, Lightbox, Media Player [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#media)
@@ -142,7 +142,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Charts** (41): Area Chart, Bar Chart, Bar List, Box Plot, Bump Chart, Candlestick Chart, Cause Diagram, Chart Annotations, Chart Axis, Chart Frame, Chart Group, Chart Legend [and 29 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#charts)
 - **Text effects** (8): Blur Text, Count Up, Gradient Text, Rotating Text, Scramble Text, Shimmer Text, Split Text, Typewriter
 - **Background effects** (6): Aurora, Beams, Grid Pattern, Particles, Seeded Art, Waves
-- **Interactive effects** (15): Animated List, Auto Height, Beam Connector, Border Beam, Click Burst, Dock, Flip Card, Hover Highlight, Magnetic, Marquee, Orbit, Press Ripple [and 3 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#interactive-effects)
+- **Interactive effects** (19): Animated List, Auto Height, Beam Connector, Border Beam, Click Burst, Dock, Expanding Panels, Flip Card, Hover Fill, Hover Highlight, Hover Swap, Image Trail [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#interactive-effects)
 - **Animated icons** (17): Animated Icon, Chevron Toggle Icon, Copy Check Icon, Favourite Icons, Icon Swap, Menu Close Icon, Open Close Icons, Play Pause Icon, Plus Toggle Icon, Repeat Mode Icon, Search Close Icon, Send Stop Icon [and 5 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#icons)
 - **Chat and AI** (12): Agent Plan, Conversation List, Conversation Marker, Generated Image, Message, Microphone Picker, Model Mark, Prompt Commands, Prompt Input, Tool Approval, Voice Orb, Voice Picker
 - **Commerce** (22): Add to Cart Button, Add-on Picker, Address Display, Cart Button, Cart Line, Checkout Section, Coupon Field, Delivery Tracker, Order Summary, Pay Button, Payment Field Frame, Payment Mark [and 10 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#commerce)
@@ -153,7 +153,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->16,589 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->16,697 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 
