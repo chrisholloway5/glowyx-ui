@@ -15,6 +15,8 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
+import { serverSafe } from "../package/server-safe.ts";
+import { installedProblems } from "./installed.ts";
 import { startsWithUseClient } from "./lib.ts";
 import { serveDir } from "./serve.ts";
 
@@ -204,7 +206,7 @@ try {
   );
   if (build.status !== 0) throw new Error("registry build failed");
   const manifest = JSON.parse(readFileSync(join(registryOut, "r", "registry.json"), "utf8")) as {
-    items: { name: string; type: string }[];
+    items: { name: string; type: string; files?: { path: string; type: string }[] }[];
   };
   const items = manifest.items.filter((item) => item.type !== "registry:theme");
   const themes = manifest.items.filter((item) => item.type === "registry:theme");
@@ -223,7 +225,25 @@ try {
   // 4b. Every package is there now, so these run beside the steps that follow. Step 7 has the results.
   beside = Promise.allSettled([lintInstalled(app), addBesideShadcn(shadcnApp, app)]);
 
-  // 5. Files land on the user's aliases and bring the tokens they need.
+  // 5. Files land on the user's aliases and bring the tokens they need. Every one keeps the same
+  // rule, but for the block's: those go to a folder of their own, and are looked at below.
+  const folders: Record<string, string> = {
+    "registry:ui": "src/ui",
+    "registry:hook": "src/hooks",
+    "registry:lib": "src/lib",
+  };
+  const written = items
+    .filter((item) => item.type !== "registry:block")
+    .flatMap((item) => item.files ?? [])
+    .map(({ path, type }) => {
+      const folder = folders[type];
+      if (!folder) throw new Error(`no folder for ${path}, which is a ${type}`);
+      const file = `${folder}/${basename(path)}`;
+      const at = join(app, file);
+      return [file, existsSync(at) ? readFileSync(at, "utf8") : undefined] as const;
+    });
+  const broken = installedProblems(new Map(written), serverSafe);
+  if (broken.length > 0) throw new Error(broken.join("\n"));
   expectFile(app, "src/ui/dialog.tsx", (text) => {
     if (!text.includes('from "@/lib/dialog-frame"')) return 'does not import "@/lib/dialog-frame"';
     if (text.includes("@/registry/")) return "still imports from @/registry/";
@@ -282,11 +302,6 @@ try {
   );
   expectFile(app, "src/ui/toggle-group.tsx", (text) =>
     text.includes('from "@/lib/toggle-style"') ? undefined : 'does not import "@/lib/toggle-style"',
-  );
-  expectFile(app, "src/ui/aurora.tsx", (text) =>
-    text.includes('from "@/hooks/use-in-view"')
-      ? undefined
-      : 'does not import "@/hooks/use-in-view"',
   );
   expectFile(app, "src/ui/button.tsx", (text) =>
     text.includes('from "@/lib/button-variants"')

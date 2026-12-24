@@ -1,6 +1,23 @@
 import { posix } from "node:path";
 import { startsWithUseClient } from "../registry/lib.ts";
 
+/**
+ * The components and hooks with no state, no effects and no handlers: they have no "use client", so
+ * a server component renders them and the page ships none of their code.
+ */
+export const serverSafe: readonly string[] = [
+  "dist/components/ui/alert.js",
+  "dist/components/ui/badge.js",
+  "dist/components/ui/breadcrumbs.js",
+  "dist/components/ui/card.js",
+  "dist/components/ui/kbd.js",
+  "dist/components/ui/label.js",
+  "dist/components/ui/pagination.js",
+  "dist/components/ui/skeleton.js",
+  "dist/components/ui/spinner.js",
+  "dist/hooks/use-part.js",
+];
+
 /** What a server component can't call: createContext, and every hook but the two that only merge props. */
 const browserCall = /\b(?!usePart\b|useRender\b)(use[A-Z]\w*|createContext)\s*\(/g;
 
