@@ -122,6 +122,24 @@ describe("useChartCursor", () => {
     expect(tooltip()).toHaveTextContent("Fri");
   });
 
+  it("begins where it is told, and again there once the reader's mark is gone", () => {
+    const { rerender } = render(<Plot start={0} />);
+    expect(slider()).toHaveAttribute("aria-valuetext", "Mon, 1 of 5");
+    act(() => slider().focus());
+    expect(tooltip()).toHaveTextContent("Mon");
+    fireEvent.change(slider(), { target: { value: "3" } });
+    act(() => slider().blur());
+    rerender(<Plot start={1} />);
+    expect(slider()).toHaveValue("3");
+    rerender(<Plot start={1} items={["a", "b", "c", "d", "e"]} />);
+    expect(slider()).toHaveValue("1");
+  });
+
+  it.each([null, -1, 5, 1.5, Number.NaN])("begins at the last with a start of %s", (start) => {
+    render(<Plot start={start} />);
+    expect(slider()).toHaveValue("4");
+  });
+
   it("stands on its one mark, whatever is pressed", () => {
     render(<Plot items={["Mon"]} />);
     layOut();
@@ -134,10 +152,10 @@ describe("useChartCursor", () => {
 
   it("has nowhere to be without marks", () => {
     const step = vi.fn(() => 0);
-    const onSelect = vi.fn();
+    const onPick = vi.fn();
     const onActiveChange = vi.fn();
     const textAt = vi.fn(() => "");
-    render(<Plot items={[]} {...{ step, onSelect, onActiveChange, textAt }} followed={0} />);
+    render(<Plot items={[]} {...{ step, onPick, onActiveChange, textAt }} followed={0} />);
     layOut();
     act(() => slider().focus());
     for (const key of ["ArrowLeft", "PageUp", "Enter"]) press(key);
@@ -147,8 +165,7 @@ describe("useChartCursor", () => {
     expect(tooltip()).toBeNull();
     expect(slider()).toHaveAttribute("max", "0");
     expect(slider()).not.toHaveAttribute("aria-valuetext");
-    for (const call of [step, onSelect, onActiveChange, textAt])
-      expect(call).not.toHaveBeenCalled();
+    for (const call of [step, onPick, onActiveChange, textAt]) expect(call).not.toHaveBeenCalled();
   });
 
   it("finds points by rounding and bands by their box", () => {
@@ -317,15 +334,15 @@ describe("useChartCursor", () => {
 
   describe("picking a mark", () => {
     it("picks the slider's mark with Enter and Space, once for each press", () => {
-      const onSelect = vi.fn();
-      render(<Plot onSelect={onSelect} />);
+      const onPick = vi.fn();
+      render(<Plot onPick={onPick} />);
       act(() => slider().focus());
       fireEvent.change(slider(), { target: { value: "1" } });
       expect(press("Enter")).toBe(false);
       expect(press("Enter", { repeat: true })).toBe(false);
-      expect(onSelect).toHaveBeenCalledExactlyOnceWith(1);
+      expect(onPick).toHaveBeenCalledExactlyOnceWith(1);
       expect(press(" ")).toBe(false);
-      expect(onSelect).toHaveBeenCalledTimes(2);
+      expect(onPick).toHaveBeenCalledTimes(2);
     });
 
     it("leaves Enter alone where nothing can be picked", () => {
@@ -335,12 +352,12 @@ describe("useChartCursor", () => {
     });
 
     it("picks what a mouse clicks, and the keyboard goes on from there", () => {
-      const onSelect = vi.fn();
-      render(<Plot onSelect={onSelect} />);
+      const onPick = vi.fn();
+      render(<Plot onPick={onPick} />);
       layOut();
       move(100);
       click(100);
-      expect(onSelect).toHaveBeenCalledExactlyOnceWith(1);
+      expect(onPick).toHaveBeenCalledExactlyOnceWith(1);
       fireEvent.pointerLeave(plot(), at(500));
       expect(tooltip()).toBeNull();
       act(() => slider().focus());
@@ -348,32 +365,32 @@ describe("useChartCursor", () => {
     });
 
     it("doesn't take a drag, or a click that something else has used, for a pick", () => {
-      const onSelect = vi.fn();
-      render(<Plot onSelect={onSelect} />);
+      const onPick = vi.fn();
+      render(<Plot onPick={onPick} />);
       layOut();
       fireEvent.pointerDown(plot(), at(100));
       fireEvent.click(plot(), at(104));
-      expect(onSelect).not.toHaveBeenCalled();
+      expect(onPick).not.toHaveBeenCalled();
       fireEvent.pointerDown(plot(), at(100));
       fireEvent.click(plot(), at(103));
-      expect(onSelect).toHaveBeenCalledTimes(1);
+      expect(onPick).toHaveBeenCalledTimes(1);
       const click = new MouseEvent("click", { bubbles: true, cancelable: true, clientX: 200 });
       click.preventDefault();
       fireEvent(plot(), click);
-      expect(onSelect).toHaveBeenCalledTimes(1);
+      expect(onPick).toHaveBeenCalledTimes(1);
     });
 
     it("only shows the mark with the first tap, and picks it with the second", () => {
-      const onSelect = vi.fn();
-      render(<Plot onSelect={onSelect} />);
+      const onPick = vi.fn();
+      render(<Plot onPick={onPick} />);
       layOut();
       tap(100);
       expect(tooltip()).toHaveTextContent("Tue");
-      expect(onSelect).not.toHaveBeenCalled();
+      expect(onPick).not.toHaveBeenCalled();
       tap(200);
-      expect(onSelect).not.toHaveBeenCalled();
+      expect(onPick).not.toHaveBeenCalled();
       tap(200);
-      expect(onSelect).toHaveBeenCalledExactlyOnceWith(2);
+      expect(onPick).toHaveBeenCalledExactlyOnceWith(2);
     });
   });
 
@@ -461,6 +478,15 @@ describe("useChartCursor", () => {
       // Without it, the reader stays at the same place in the row.
       rerender(<Plot items={["Sun", "Mon", "Tue"]} />);
       expect(tooltip()).toHaveTextContent("Mon");
+    });
+
+    it("stays on the mark that it shows when rows get shorter and then longer", () => {
+      const { rerender } = render(<Plot />);
+      act(() => slider().focus());
+      rerender(<Plot items={["a", "b"]} />);
+      expect(tooltip()).toHaveTextContent("b");
+      rerender(<Plot items={["c", "d", "e", "f", "g"]} />);
+      expect(tooltip()).toHaveTextContent("d");
     });
 
     it("comes back to the reader's mark after an empty spell", () => {
@@ -555,6 +581,16 @@ describe("useChartCursor", () => {
       act(() => slider().focus());
       expect(slider()).toHaveValue("2");
       expect(tooltip()).toHaveAttribute("data-in-use", "true");
+    });
+
+    it("starts on the others' mark also after its own has gone while it showed", () => {
+      const { rerender } = render(<Plot pinnable />);
+      layOut();
+      click(100);
+      rerender(<Plot pinnable items={["a", "b", "c"]} followed={1} />);
+      expect(tooltip()).toHaveTextContent("b");
+      act(() => slider().focus());
+      expect(slider()).toHaveValue("1");
     });
 
     it("shows nothing for a mark that it hasn't, and keeps no Escape for the others'", () => {

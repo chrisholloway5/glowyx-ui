@@ -55,6 +55,11 @@ export interface UseChartCursorOptions {
   /** What the slider says on a mark. */
   textAt: (index: number) => string;
   /**
+   * Where the slider begins, and begins again when the reader's mark is gone: 0 for marks from large to small, or
+   * the mark that is picked. Default the last, the latest of rows in time; also for `null` and -1.
+   */
+  start?: number | null | undefined;
+  /**
    * Where a key goes from a mark, for charts that aren't one row of marks. `null` leaves the key to the
    * slider, which goes on or back by one, and by a tenth with the Page keys.
    */
@@ -63,7 +68,7 @@ export interface UseChartCursorOptions {
    * A mark was picked: by a click, by Enter or Space on the slider, or by a second tap. The first tap only
    * shows the mark.
    */
-  onSelect?: ((index: number) => void) | undefined;
+  onPick?: ((index: number) => void) | undefined;
   /** Lets a click, a tap or Enter pin the tooltip until Escape, the same again, or a press elsewhere. Default `false`. */
   pinnable?: boolean | undefined;
   /** The mark that other charts of a group are on. It shows here while this chart isn't being used itself. */
@@ -179,8 +184,9 @@ export function useChartCursor({
   plotRef,
   locate,
   textAt,
+  start,
   step,
-  onSelect,
+  onPick,
   pinnable = false,
   followed = null,
   onActiveChange,
@@ -217,7 +223,11 @@ export function useChartCursor({
   const own = shown ? index : null;
   const showing = own !== null;
   const pinned = pinnable && pin && showing;
-  const others = followed !== null && followed >= 0 && followed < count ? followed : null;
+  // -1 isn't one either, which is what a search answers when it finds nothing.
+  const isMark = (at: number | null | undefined): at is number =>
+    typeof at === "number" && Number.isInteger(at) && at >= 0 && at < count;
+  const others = isMark(followed) ? followed : null;
+  const first = isMark(start) ? start : count - 1;
 
   const clamp = (at: number) => Math.min(count - 1, Math.max(0, Math.round(at)));
 
@@ -231,7 +241,7 @@ export function useChartCursor({
   }, []);
 
   // Other marks: the reader's is the one with the same id. Without it, or with several, somebody who is on the
-  // slider stays at the same place in the row, and everybody else starts at the latest again. An empty spell
+  // slider stays at the same place in the row, and everybody else begins at the start again. An empty spell
   // changes nothing. The ids come out of the key, which changes when one of them does.
   useBrowserLayoutEffect(() => {
     const ids = itemsKey.split("\u0000").slice(1);
@@ -242,6 +252,9 @@ export function useChartCursor({
     } else if (!focused.current) {
       setSelected(null);
       setPin(false);
+    } else {
+      // On the one they see, or longer rows would later take them to where they were before these got shorter.
+      setSelected((now) => (now === null ? null : Math.min(now, ids.length - 1)));
     }
   }, [itemsKey]);
 
@@ -359,8 +372,7 @@ export function useChartCursor({
         return target instanceof Element ? target : null;
       },
     });
-    // -1 as well, which is what a search answers when it finds nothing.
-    return at !== null && Number.isInteger(at) && at >= 0 && at < count ? at : null;
+    return isMark(at) ? at : null;
   };
 
   const track = (event: PointerEvent) => {
@@ -383,7 +395,7 @@ export function useChartCursor({
     setShown(true);
   };
 
-  const current = index ?? count - 1;
+  const current = index ?? first;
 
   return {
     index,
@@ -418,7 +430,7 @@ export function useChartCursor({
       onClick: (event) => {
         const from = press.current;
         press.current = null;
-        if ((!onSelect && !pinnable) || event.defaultPrevented) return;
+        if ((!onPick && !pinnable) || event.defaultPrevented) return;
         // The browser itself tells a tap from a slide.
         const slip = from ? Math.hypot(event.clientX - from.x, event.clientY - from.y) : 0;
         if (!from?.touch && slip > CLICK_SLIP) return;
@@ -436,7 +448,7 @@ export function useChartCursor({
           setPin(!again);
           setShown(true);
         }
-        if (!from?.touch || from.before === at) onSelect?.(at);
+        if (!from?.touch || from.before === at) onPick?.(at);
       },
     },
     input: {
@@ -457,9 +469,8 @@ export function useChartCursor({
           currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" });
         escaped.current = false;
         // A tooltip that shows gives the slider its mark, also one of the group. Otherwise it is where it was left, or
-        // on the latest.
-        const at = shown ? index : (others ?? selected);
-        show(clamp(at ?? count - 1));
+        // at the start.
+        show(clamp(own ?? others ?? selected ?? first));
         if (!shown) setTouch(false);
       },
       onBlur: ({ currentTarget }) => {
@@ -482,13 +493,13 @@ export function useChartCursor({
         if (count === 0 || event.defaultPrevented || IGNORED_KEYS.includes(event.key)) return;
         escaped.current = false;
         const picks = event.key === "Enter" || event.key === " ";
-        if (picks && (onSelect || pinnable)) {
+        if (picks && (onPick || pinnable)) {
           // Enter would send a form around the chart.
           event.preventDefault();
           if (event.repeat) return;
           show(current);
           if (pinnable) setPin(!pinned);
-          onSelect?.(current);
+          onPick?.(current);
           return;
         }
         const key = step ? stepKey(event) : null;
