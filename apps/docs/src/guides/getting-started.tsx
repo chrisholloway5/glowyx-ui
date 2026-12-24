@@ -2,12 +2,13 @@ import type { ReactNode } from "react";
 import { movedSections } from "../content/moved.ts";
 import { npmVersion } from "../content/on-npm.ts";
 import { nameRegistry } from "../content/recipes.ts";
+import { shadcnFiles } from "../content/shadcn-files.ts";
 import { REGISTRY_URL } from "../content/site.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
 import { CodeBlock } from "../site/code-block";
-import { A, GuideLink, List, Snippet } from "../site/guide-parts";
+import { A, GuideLink, List, Names, Snippet } from "../site/guide-parts";
 import { InstallCommand } from "../site/install-command";
 import { MovedSection } from "../site/moved-section";
 import { InlineCode, P, PartLink, SubHeading } from "../site/prose";
@@ -32,6 +33,9 @@ const next = versionsAfter(npmVersion());
 
 /** A theme that an app adds to the one that it starts with. */
 const theme = items.find(({ id, kind }) => kind === "theme" && id.startsWith("theme-"));
+
+/** Ours whose file has the name of one of shadcn/ui's. A piece's file is named after its id. */
+const sameFile = items.filter(({ id }) => shadcnFiles.includes(id)).map(({ id }) => id);
 
 /** A section that has a page now. Its old address stays here, on the line that leads there. */
 function Moved({
@@ -362,12 +366,15 @@ ${sourceLine(files.button ?? [])}`}
           <ShadcnNames />
           <SubHeading id="beside-shadcn-ui">Keep both</SubHeading>
           <P>
-            Most of our components, apart from the effects and charts, share a file name with one of
-            shadcn/ui's. Copied into the same folder, ours would replace yours. To keep both, give
-            ours a folder. Change one alias in <InlineCode>components.json</InlineCode> before you
-            add them:
+            To keep both, give ours a folder. Change one alias in{" "}
+            <InlineCode>components.json</InlineCode> before you add them:
           </P>
           <CodeBlock lang="json" title="components.json" code={`"ui": "@/components/glowyx-ui"`} />
+          {/* Not a P, which can't hold a list that opens. */}
+          <div className="max-w-[36rem] text-pretty leading-7">
+            Some of our components have the same file name as one of shadcn/ui's:{" "}
+            <Names ids={sameFile} />. Copied into the same folder, ours would replace yours.
+          </div>
           <P>
             Leave the other aliases as they are, and change this one back before you next add a
             shadcn/ui component.
