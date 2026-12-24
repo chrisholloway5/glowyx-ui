@@ -131,17 +131,18 @@ export function useChartPlayer<Step extends ChartPlayerStep>({
 
   /** The step the frames have come to, and how much of the way to the next. It is ahead of React by a frame. */
   const now = useRef({ step, way: 0 });
-  const [way, setWay] = useState(0);
-  const arrive = (next: number, part = 0) => {
-    now.current = { step: next, way: part };
-    setWay(smooth ? part : 0);
+  /** The same for drawing, which only gliding needs. */
+  const [drawn, setDrawn] = useState({ step, way: 0 });
+  // Or a step that somebody else goes back to would still have the way it was left with.
+  if (smooth && drawn.step !== step) setDrawn({ step, way: 0 });
+  const arrive = (next: number, way = 0) => {
+    now.current = { step: next, way };
+    if (smooth) setDrawn(now.current);
     goTo(next);
   };
   useEffect(() => {
     // Somebody else has moved it, or kept it where it was.
-    if (now.current.step === step) return;
-    now.current = { step, way: 0 };
-    setWay(0);
+    if (now.current.step !== step) now.current = { step, way: 0 };
   });
 
   // By its value the current step stays the same when others come before it. If it is gone, the one before it follows.
@@ -191,7 +192,7 @@ export function useChartPlayer<Step extends ChartPlayerStep>({
   return {
     steps,
     step,
-    position: smooth && now.current.step === step ? Math.min(last, step + way) : step,
+    position: smooth ? Math.min(last, step + drawn.way) : step,
     playing,
     ended: !playing && !loop && last > 0 && step === last,
     speed,

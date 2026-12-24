@@ -157,6 +157,18 @@ describe("ChartPlayer", () => {
     expect(player.ended).toBe(true);
   });
 
+  it("stands on a whole step when its owner moves it, and comes back to one", () => {
+    const { rerender } = render(<Harness step={1} defaultPlaying glide />);
+    seen();
+    pass(500);
+    expect(player.position).toBeGreaterThan(1.3);
+    act(() => player.pause());
+    rerender(<Harness step={3} glide />);
+    expect(player.position).toBe(3);
+    rerender(<Harness step={1} glide />);
+    expect(player.position).toBe(1);
+  });
+
   it("keeps its place when the speed changes on the way", () => {
     render(<Harness defaultPlaying glide look={{ speeds: [0.5, 1, 2] }} />);
     seen();

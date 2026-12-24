@@ -110,6 +110,15 @@ export {
   type ChartPathProps,
 } from "./components/charts/chart-lines.js";
 export {
+  ChartPlayer,
+  type ChartPlayerOwnProps,
+  type ChartPlayerProps,
+  type ChartPlayerState,
+  type ChartPlayerStep,
+  type UseChartPlayerOptions,
+  useChartPlayer,
+} from "./components/charts/chart-player.js";
+export {
   type ChartPoint,
   ChartPointLabel,
   type ChartPointLabelProps,
@@ -160,6 +169,11 @@ export {
   type DonutChartProps,
 } from "./components/charts/donut-chart.js";
 export {
+  DumbbellChart,
+  type DumbbellChartOwnProps,
+  type DumbbellChartProps,
+} from "./components/charts/dumbbell-chart.js";
+export {
   EditableChart,
   type EditableChartDetails,
   type EditableChartOwnProps,
@@ -196,6 +210,11 @@ export {
   type LiveRowsOptions,
   useLiveRows,
 } from "./components/charts/live-chart.js";
+export {
+  LollipopChart,
+  type LollipopChartOwnProps,
+  type LollipopChartProps,
+} from "./components/charts/lollipop-chart.js";
 export {
   MirrorBarChart,
   type MirrorBarChartOwnProps,
@@ -236,6 +255,7 @@ export {
   Sparkline,
   type SparklineOwnProps,
   type SparklineProps,
+  type SparklineText,
 } from "./components/charts/sparkline.js";
 export {
   StackedBarChart,

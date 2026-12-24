@@ -2421,6 +2421,18 @@
       ]
     },
     {
+      "name": "chart-player",
+      "type": "registry:ui",
+      "title": "Chart Player",
+      "description": "Plays a chart through time: a play button, a slider and the date, large.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-player.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-selection-box",
       "type": "registry:ui",
       "title": "Chart Selection Box",
@@ -2493,6 +2505,18 @@
       ]
     },
     {
+      "name": "dumbbell-chart",
+      "type": "registry:ui",
+      "title": "Dumbbell Chart",
+      "description": "Two or more dots joined in each row, to show a gap or a change between them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/dumbbell-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "editable-chart",
       "type": "registry:ui",
       "title": "Editable Chart",
@@ -2548,6 +2572,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/live-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lollipop-chart",
+      "type": "registry:ui",
+      "title": "Lollipop Chart",
+      "description": "Dots on thin stems, or alone: a light ranking of many rows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/lollipop-chart.tsx",
           "type": "registry:ui"
         }
       ]

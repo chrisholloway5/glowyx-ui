@@ -84,6 +84,7 @@ import chartLinesItem from "../content/items/chart-lines.ts";
 import chartMarksItem from "../content/items/chart-marks.ts";
 import chartPartsItem from "../content/items/chart-parts.ts";
 import chartPatternsItem from "../content/items/chart-patterns.ts";
+import chartPlayerItem from "../content/items/chart-player.ts";
 import chartPointsItem from "../content/items/chart-points.ts";
 import chartRowNamesItem from "../content/items/chart-row-names.ts";
 import chartSamplingItem from "../content/items/chart-sampling.ts";
@@ -170,6 +171,7 @@ import downloadFileItem from "../content/items/download-file.ts";
 import drawerItem from "../content/items/drawer.ts";
 import drawerLayoutItem from "../content/items/drawer-layout.ts";
 import dropCapItem from "../content/items/drop-cap.ts";
+import dumbbellChartItem from "../content/items/dumbbell-chart.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
 import editableChartItem from "../content/items/editable-chart.ts";
@@ -420,6 +422,7 @@ import liveChartMathItem from "../content/items/live-chart-math.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
 import loadingOverlayItem from "../content/items/loading-overlay.ts";
+import lollipopChartItem from "../content/items/lollipop-chart.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import markActionItem from "../content/items/mark-action.ts";
 import markStepsItem from "../content/items/mark-steps.ts";
@@ -992,17 +995,20 @@ export const items: readonly Item[] = [
   chartFrameItem,
   chartGroupItem,
   chartLegendItem,
+  chartPlayerItem,
   chartSelectionBoxItem,
   chartTableItem,
   chartTooltipItem,
   chartZoomItem,
   differenceChartItem,
   donutChartItem,
+  dumbbellChartItem,
   editableChartItem,
   funnelChartItem,
   lineChartItem,
   linearGaugeItem,
   liveChartItem,
+  lollipopChartItem,
   mirrorBarChartItem,
   paretoChartItem,
   pieChartItem,

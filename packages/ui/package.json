@@ -257,6 +257,10 @@
       "types": "./dist/components/charts/chart-lines.d.ts",
       "default": "./dist/components/charts/chart-lines.js"
     },
+    "./chart-player": {
+      "types": "./dist/components/charts/chart-player.d.ts",
+      "default": "./dist/components/charts/chart-player.js"
+    },
     "./chart-points": {
       "types": "./dist/components/charts/chart-points.d.ts",
       "default": "./dist/components/charts/chart-points.js"
@@ -496,6 +500,10 @@
     "./drop-cap": {
       "types": "./dist/components/ui/drop-cap.d.ts",
       "default": "./dist/components/ui/drop-cap.js"
+    },
+    "./dumbbell-chart": {
+      "types": "./dist/components/charts/dumbbell-chart.d.ts",
+      "default": "./dist/components/charts/dumbbell-chart.js"
     },
     "./duration-format": {
       "types": "./dist/lib/duration-format.d.ts",
@@ -804,6 +812,10 @@
     "./loading-overlay": {
       "types": "./dist/components/ui/loading-overlay.d.ts",
       "default": "./dist/components/ui/loading-overlay.js"
+    },
+    "./lollipop-chart": {
+      "types": "./dist/components/charts/lollipop-chart.d.ts",
+      "default": "./dist/components/charts/lollipop-chart.js"
     },
     "./magnetic": {
       "types": "./dist/components/effects/magnetic.d.ts",
