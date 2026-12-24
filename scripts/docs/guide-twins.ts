@@ -14,7 +14,7 @@ import { loadItems } from "../items/load.ts";
 /** What says nothing outside the page: ways through it, controls, drawings. */
 const LEFT_OUT = [
   "nav, footer, script, style, template, svg, button, input, select, textarea, canvas, video, iframe",
-  "[aria-hidden=true], [inert], [role=tablist], [role=status], [data-needs-script], [data-slot=button]",
+  "[aria-hidden=true], [role=tablist], [role=status], [data-needs-script], [data-slot=button]",
 ].join(", ");
 const BLOCKS =
   /^(?:address|article|aside|blockquote|dd|details|div|dl|dt|figcaption|figure|h[1-6]|header|hr|li|main|ol|p|pre|section|summary|table|ul)$/;
@@ -31,10 +31,12 @@ const code = (text: string) => (text.includes("`") ? `\`\` ${text} \`\`` : `\`${
 
 /** A link that works from anywhere: to the Markdown of a page of ours, unless it names a part of it. */
 function addressOf(href: string, { url, twins }: Place): string {
-  const whole = new URL(href, url);
   const root = new URL(SITE_URL);
+  // A build for the root of a host writes "/docs/…" without the path that the site is deployed under.
+  const own = href.startsWith("/") && !href.startsWith(`${root.pathname}/`);
+  const whole = new URL(own ? `${root.pathname}${href}` : href, url);
   if (whole.origin !== root.origin || !whole.pathname.startsWith(`${root.pathname}/`)) return href;
-  const path = whole.pathname.slice(root.pathname.length) as SitePage["path"];
+  const path = whole.pathname.slice(root.pathname.length);
   return !whole.hash && twins.has(path) ? twinUrl(path) : whole.href;
 }
 
@@ -83,12 +85,12 @@ function langOf(text: string, title = ""): string {
   if (/^(?:npm|npx|pnpm|yarn|bun|git|cd|node)\s/.test(text)) return "bash";
   if (/^\s*[{[]\s*"/.test(text)) return "json";
   if (
-    /^\s*(?:@[a-z]|\/\*|[.:#\w-][^\n;()]*\{\n)/.test(text) &&
+    /^\s*(?:@[a-z]|\/\*|[.:#[\w-][^\n;()]*\{\n)/.test(text) &&
     !/^(?:export|function|import)/.test(text)
   )
     return "css";
   if (/^\s*<!?(?:doctype|html|script|link|meta)\b/i.test(text)) return "html";
-  return "tsx";
+  return /[;<]|=>/.test(text) && !/^[\w-]+: /.test(text) ? "tsx" : "text";
 }
 
 function table(element: Element, place: Place): string {
@@ -112,6 +114,41 @@ function list(element: Element, place: Place): string[] {
   return [written.join(written.some((each) => each.includes("\n\n")) ? "\n\n" : "\n")];
 }
 
+/** A line for each term, with what is said of it. */
+function terms(element: Element, place: Place): string[] {
+  const lines: { term: string; said: string[] }[] = [];
+  for (const part of element.querySelectorAll("dt, dd")) {
+    const text = blocksOf(part, place).join(" ");
+    if (tagOf(part) === "dt") lines.push({ term: text, said: [] });
+    else if (text) lines.at(-1)?.said.push(text);
+  }
+  return [lines.map(({ term, said }) => `- ${term}: ${said.join(", ")}`).join("\n")];
+}
+
+/** What is drawn on the page to be looked at or tried: pieces at work, and pictures of them. */
+const DRAWN = "[inert], [data-slot]:not([data-slot^=table], [data-slot^=tabs])";
+/** What isn't a scene, but a part of the text that has a piece in it, such as code with its Copy button. */
+const TEXT = "h2, h3, pre, code, table";
+const ON_THE_PAGE = "(The page shows it here.)";
+
+/** Puts a word in the place of each scene, so that the sentence before it doesn't lead to nothing. */
+function replaceScenes(main: Element, document: Document): void {
+  for (const part of main.querySelectorAll(DRAWN)) {
+    if (!main.contains(part)) continue;
+    let scene = part;
+    while (
+      scene.parentElement &&
+      !scene.parentElement.matches("main, section[aria-labelledby], li, [role=tabpanel]") &&
+      !scene.parentElement.querySelector(TEXT)
+    )
+      scene = scene.parentElement;
+    if (scene.parentElement?.matches("figure, a, p, li") || scene.querySelector(TEXT)) continue;
+    // A button beside code: its Copy button, which goes with the other controls.
+    if (scene.matches("button")) continue;
+    scene.replaceWith(Object.assign(document.createElement("p"), { textContent: ON_THE_PAGE }));
+  }
+}
+
 function block(element: Element, place: Place): string[] {
   const tag = tagOf(element);
   const text = () => squeeze(inline(element, place));
@@ -119,7 +156,8 @@ function block(element: Element, place: Place): string[] {
   if (tag === "ul" || tag === "ol") return list(element, place);
   if (tag === "table") return [table(element, place)];
   if (tag === "hr") return [];
-  if (tag === "dt" || tag === "summary") return [`**${text()}**`];
+  if (tag === "dl") return terms(element, place);
+  if (tag === "summary") return [`**${text()}**`];
   if (tag === "blockquote") return [blocksOf(element, place).join("\n\n").replace(/^/gm, "> ")];
   if (tag === "figcaption") return [`${text()}:`];
   if (tag === "pre") {
@@ -173,6 +211,7 @@ export function pageMarkdown(
     name.append(Object.assign(document.createElement("strong"), { textContent: tab?.textContent }));
     if (tab?.textContent) panel.prepend(name);
   }
+  replaceScenes(main, document);
   for (const element of main.querySelectorAll(LEFT_OUT)) element.remove();
   const url = `${SITE_URL}${path}`;
   const [title = "", ...rest] = blocksOf(main, { url, twins });

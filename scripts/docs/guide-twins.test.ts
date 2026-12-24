@@ -34,6 +34,10 @@ describe("a guide's page as Markdown", () => {
 
   it("leads links to the Markdown of our pages, to their parts, and to other sites", () => {
     const base = new URL(SITE_URL).pathname;
+    // As a build for the root of a host writes it.
+    expect(below('<p><a href="/docs/components/menu/">Menu</a></p>')).toBe(
+      `[Menu](${SITE_URL}/docs/components/menu/index.md)`,
+    );
     expect(
       below(
         `<p>See <a href="${base}/docs/components/menu/">Menu</a>, <a href="#a">below</a><!-- --> and <a href="https://react.dev/">React</a>.</p>`,
@@ -73,6 +77,22 @@ describe("a guide's page as Markdown", () => {
         "<div>In <details><summary>all 30</summary><a href='https://a.b/'>A</a></details>.</div>",
       ),
     ).toBe("In [A](https://a.b/).");
+  });
+
+  it("says where the page shows a piece at work, in place of its words", () => {
+    expect(
+      below(
+        '<section aria-labelledby="a"><h2>Try it</h2><p>Here it is:</p><div><p>Before</p><div data-slot="card"><span data-slot="badge">New</span></div></div><p>Go on.</p></section>',
+      ),
+    ).toBe("## Try it\n\nHere it is:\n\n(The page shows it here.)\n\nGo on.");
+  });
+
+  it("writes a term and what is said of it on one line", () => {
+    expect(
+      below(
+        "<dl><div><dt>The page</dt><dd><code>--background</code></dd><dd><code>--foreground</code></dd></div></dl>",
+      ),
+    ).toBe("- The page: `--background`, `--foreground`");
   });
 
   it("stops when the page has no text", () => {
