@@ -24,21 +24,8 @@ const github = "https://github.com/chrisholloway5/glowyx-ui";
 const registry = (JSON.parse(read("registry.json")) as { items: { name: string; type: string }[] })
   .items;
 
-// What the front pages name already and the rest of 0.1.0 brings. Delete this list, and the two
-// places that read it, once everything on it is here. The release pull request sets the version,
-// and from then on nothing may be missing: finish what is, or take it off the pages.
-const { version } = JSON.parse(read("packages/ui/package.json")) as { version: string };
-const onTheWay = [{ title: "Form", slug: "form", category: "forms" }];
-const landing =
-  version === "0.0.0"
-    ? onTheWay.filter(({ slug }) => !registry.some(({ name }) => name === slug))
-    : [];
-
-const components: { title: string; slug: string; category: string }[] = [
-  ...componentDocs,
-  ...landing,
-];
-const items = new Set([...registry.map(({ name }) => name), ...landing.map(({ slug }) => slug)]);
+const components: { title: string; slug: string; category: string }[] = componentDocs;
+const items = new Set(registry.map(({ name }) => name));
 const effects = components.filter(({ category }) => category.endsWith("-effects"));
 const charts = components.filter(({ category }) => category === "charts");
 const core = components.length - effects.length - charts.length;
