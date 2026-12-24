@@ -13,6 +13,8 @@ import {
   areaPath,
   type ChartSeries,
   colorOf,
+  type LabelKey,
+  labelOf,
   lineDashes,
   linePath,
   type NumericKey,
@@ -38,8 +40,8 @@ export interface LineChartSeries<K extends string = string> extends ChartSeries<
 export interface LineChartOwnProps<T extends object> {
   /** One row per point, in the order they are drawn. The chart never sorts. */
   data: readonly T[];
-  /** The field that names each row: shown as written on the x axis, in the tooltip and in the table. */
-  index: keyof T & string;
+  /** The text or number field that names each row: shown as written on the x axis, in the tooltip and in the table. */
+  index: LabelKey<T>;
   /** The number fields to draw, one line each, up to five. */
   series: readonly LineChartSeries<NumericKey<T>>[];
   /** Accessible name of the chart, and of its keyboard slider and table. */
@@ -259,7 +261,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
           label={label}
           description={description}
           descriptionId={descriptionId}
-          rows={data.map((row) => String((row as Record<string, unknown>)[index]))}
+          rows={data.map((row) => labelOf(row, index))}
           series={views}
           values={values}
           formatValue={(value) => formatValue.format(value)}

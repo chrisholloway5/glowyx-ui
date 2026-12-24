@@ -434,6 +434,37 @@ describe("LineChart", () => {
     );
   });
 
+  it("only takes a text or number field as its index", () => {
+    // A date reads differently on the server and in each visitor's time zone, so the page formats it.
+    const data = [{ at: new Date(0), paid: true, week: 1, day: "Mon", visits: 3 }];
+    const props = { data, series: [{ key: "visits", label: "Visits" }] as const, label: "x" };
+    render(
+      <>
+        <LineChart {...props} index="day" />
+        <LineChart {...props} index="week" />
+        {/* @ts-expect-error "at" holds dates */}
+        <LineChart {...props} index="at" />
+        {/* @ts-expect-error "paid" holds booleans */}
+        <LineChart {...props} index="paid" />
+      </>,
+    );
+  });
+
+  it("leaves a missing name empty", () => {
+    const data: { day?: string; visits: number }[] = [{ day: "Mon", visits: 2 }, { visits: 3 }];
+    const { container } = render(
+      <LineChart
+        data={data}
+        index="day"
+        series={[{ key: "visits", label: "Visits" }]}
+        label="x"
+        locale="en-US"
+      />,
+    );
+    expect(container).not.toHaveTextContent("undefined");
+    expect(slider().getAttribute("aria-valuetext")).not.toContain("undefined");
+  });
+
   it("formats values in the given locale", () => {
     render(<Visits locale="de-DE" />);
     expect(slider()).toHaveAttribute("aria-valuetext", expect.stringContaining("This week 1.720"));

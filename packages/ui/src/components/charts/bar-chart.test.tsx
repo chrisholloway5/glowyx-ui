@@ -563,6 +563,20 @@ describe("BarChart", () => {
     );
   });
 
+  it("only takes a text or number field as its index, and leaves a missing name empty", () => {
+    const data: { at: Date; day?: string; orders: number }[] = [{ at: new Date(0), orders: 3 }];
+    const props = { data, series: [{ key: "orders", label: "Orders" }] as const, label: "x" };
+    const { container } = render(
+      <>
+        <BarChart {...props} index="day" />
+        <BarChart {...props} index="day" orientation="horizontal" />
+      </>,
+    );
+    expect(container).not.toHaveTextContent("undefined");
+    // @ts-expect-error "at" holds dates
+    render(<BarChart {...props} index="at" />);
+  });
+
   it("lets the pointer through its band and bars, which can go while the mouse is on them", () => {
     render(<Customers />);
     act(() => slider().focus());

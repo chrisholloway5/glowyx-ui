@@ -1855,9 +1855,9 @@ const lineChartProps = {
       "One row per point, in the order they are drawn. The chart never sorts. It is built for up to a few hundred rows, so aggregate larger data first.",
   },
   index: {
-    type: "keyof T & string",
+    type: "LabelKey<T>",
     description:
-      "The field that names each row: shown as written on the x axis, in the tooltip and in the table. Format dates yourself, because there is no time scale.",
+      "The text or number field that names each row: shown as written on the x axis, in the tooltip and in the table. Format dates yourself, because there is no time scale.",
   },
   series: {
     type: "LineChartSeries[]",
@@ -1919,7 +1919,7 @@ const barChartProps = {
   index: {
     ...lineChartProps.index,
     description:
-      "The field that names each row: shown as written on the x axis, in the tooltip and in the table, or beside its bars in a horizontal chart. Format dates yourself, because there is no time scale.",
+      "The text or number field that names each row: shown as written on the x axis, in the tooltip and in the table, or beside its bars in a horizontal chart. Format dates yourself, because there is no time scale.",
   },
   series: {
     type: "ChartSeries[]",
@@ -1962,8 +1962,8 @@ const donutChartProps = {
       "One row per segment, drawn clockwise from the top in the order given. The chart never sorts. Zero, negative and missing values are listed but not drawn, and the total leaves them out.",
   },
   index: {
-    type: "keyof T & string",
-    description: "The field that names each segment.",
+    type: "LabelKey<T>",
+    description: "The text or number field that names each segment.",
   },
   series: {
     type: "{ key, label }",

@@ -495,6 +495,7 @@ const api = [
   "SpinnerOwnProps",
   "SpinnerProps",
   "ChartSeries",
+  "LabelKey",
   "NumericKey",
   "LineChart",
   "LineChartOwnProps",

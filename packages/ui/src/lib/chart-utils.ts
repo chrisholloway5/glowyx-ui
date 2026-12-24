@@ -6,6 +6,15 @@ export type NumericKey<T> = {
 }[keyof T] &
   string;
 
+/**
+ * The keys of `T` whose values are text or numbers, `null` or `undefined`: what may name a row. A date reads
+ * differently in another time zone or language, so the server's page wouldn't match the visitor's: write it as text first.
+ */
+export type LabelKey<T> = {
+  [K in keyof T]-?: T[K] extends string | number | null | undefined ? K : never;
+}[keyof T] &
+  string;
+
 /** One series: the row key it reads, its name, and an optional colour (any CSS colour). */
 export interface ChartSeries<K extends string = string> {
   key: K;
@@ -17,6 +26,11 @@ export interface ChartSeries<K extends string = string> {
 export function readValue(row: object, key: string): number | null {
   const value = (row as Record<string, unknown>)[key];
   return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+/** A row's name as written, or "" for null, undefined and a missing field. */
+export function labelOf(row: object, key: string): string {
+  return String((row as Record<string, unknown>)[key] ?? "");
 }
 
 const STEPS = [1, 2, 2.5, 5, 10];

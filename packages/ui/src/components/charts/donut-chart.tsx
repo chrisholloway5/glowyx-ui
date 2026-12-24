@@ -15,6 +15,8 @@ import {
   type ChartSeries,
   chartColors,
   colorOf,
+  type LabelKey,
+  labelOf,
   type NumericKey,
   readValue,
   ringDashes,
@@ -27,8 +29,8 @@ import { useChartLocale } from "./chart-parts.js";
 export interface DonutChartOwnProps<T extends object> {
   /** One row per segment, drawn clockwise from the top in the order given. The chart never sorts. */
   data: readonly T[];
-  /** The field that names each segment: shown as written in the legend and the centre. */
-  index: keyof T & string;
+  /** The text or number field that names each segment: shown as written in the legend and the centre. */
+  index: LabelKey<T>;
   /** The number field, and its column header in the legend. */
   series: Omit<ChartSeries<NumericKey<T>>, "color">;
   /** Accessible name of the chart, and of its legend table. */
@@ -161,7 +163,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   const rows = mergeRows(
     data.map((row, id) => ({
       id,
-      label: String((row as Record<string, unknown>)[index]),
+      label: labelOf(row, index),
       value: readValue(row, series.key),
     })),
     maxSegments,

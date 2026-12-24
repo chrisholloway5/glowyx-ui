@@ -7,7 +7,9 @@ import {
   chartColors,
   fitStride,
   indexAt,
+  type LabelKey,
   labelledIndices,
+  labelOf,
   labelSlot,
   lineDashes,
   linePath,
@@ -446,7 +448,34 @@ describe("colours and styles", () => {
   });
 });
 
+describe("labelOf", () => {
+  it("writes a name as it is, and a missing one as nothing", () => {
+    const row = { day: "Mon", week: 7, none: null, unset: undefined };
+    expect(["day", "week", "none", "unset", "typo"].map((key) => labelOf(row, key))).toEqual([
+      "Mon",
+      "7",
+      "",
+      "",
+      "",
+    ]);
+  });
+});
+
 describe("types", () => {
+  it("keeps only text and number fields as the names of the rows", () => {
+    interface Row {
+      name: string;
+      week: number;
+      note?: string | null;
+      plan: "free" | "pro";
+      at: Date;
+      paid: boolean;
+      owner: { name: string };
+    }
+    expectTypeOf<LabelKey<Row>>().toEqualTypeOf<"name" | "week" | "note" | "plan">();
+    expectTypeOf<LabelKey<Record<string, string | number>>>().toEqualTypeOf<string>();
+  });
+
   it("keeps only number fields as series keys", () => {
     expectTypeOf<NumericKey<{ a: number; b: string; c?: number | null }>>().toEqualTypeOf<
       "a" | "c"

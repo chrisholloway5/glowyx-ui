@@ -489,6 +489,15 @@ describe("DonutChart", () => {
     );
   });
 
+  it("only takes a text or number field as its index, and leaves a missing name empty", () => {
+    const data: { at: Date; source?: string; visits: number }[] = [{ at: new Date(0), visits: 3 }];
+    const props = { data, series: { key: "visits", label: "Visits" } as const, label: "x" };
+    const { container } = render(<DonutChart {...props} index="source" />);
+    expect(container).not.toHaveTextContent("undefined");
+    // @ts-expect-error "at" holds dates
+    render(<DonutChart {...props} index="at" />);
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<HTMLElement>();
     render(

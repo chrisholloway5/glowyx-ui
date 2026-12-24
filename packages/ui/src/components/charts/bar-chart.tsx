@@ -16,6 +16,8 @@ import {
   barFills,
   type ChartSeries,
   colorOf,
+  type LabelKey,
+  labelOf,
   type NumericKey,
   readValue,
   round,
@@ -34,8 +36,8 @@ import {
 export interface BarChartOwnProps<T extends object> {
   /** One row per category, in the order they are drawn. The chart never sorts. */
   data: readonly T[];
-  /** The field that names each row: shown as written beside its bars or under them, in the tooltip and in the table. */
-  index: keyof T & string;
+  /** The text or number field that names each row: shown as written beside its bars or under them, in the tooltip and in the table. */
+  index: LabelKey<T>;
   /** The number fields to draw, one bar in each group, up to three. */
   series: readonly ChartSeries<NumericKey<T>>[];
   /** Accessible name of the chart, and of its keyboard slider and table. */
@@ -327,7 +329,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
   const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
   const formatTicks = (ticks: readonly number[]) => tickTexts(ticks, resolved, format, axisFormat);
 
-  const rows = data.map((row) => String((row as Record<string, unknown>)[index]));
+  const rows = data.map((row) => labelOf(row, index));
   const views = series.map((item, s) => ({
     key: item.key,
     label: item.label,
