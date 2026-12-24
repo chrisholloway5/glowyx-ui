@@ -13,7 +13,7 @@ function Scene() {
   return (
     <div
       aria-hidden="true"
-      className="flex flex-1 flex-col gap-2 rounded-lg border border-border bg-card p-3 text-card-foreground shadow-xs"
+      className="flex flex-1 flex-col gap-2 rounded-lg border border-border bg-card p-3 text-card-foreground shadow-xs forced-color-adjust-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold text-lg tabular-nums leading-6">1,284</span>

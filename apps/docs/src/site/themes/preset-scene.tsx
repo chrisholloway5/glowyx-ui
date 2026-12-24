@@ -34,7 +34,12 @@ export function PresetScene({
   const id = useId();
   return (
     <div
-      className={cn("min-w-0 bg-background text-foreground", darkOnly && "dark", name, className)}
+      className={cn(
+        "min-w-0 bg-background text-foreground forced-color-adjust-none",
+        darkOnly && "dark",
+        name,
+        className,
+      )}
       {...(still
         ? { inert: true, "aria-hidden": true }
         : { role: "group", "aria-label": `A form with the class ${name}` })}

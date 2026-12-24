@@ -27,7 +27,10 @@ export function Swatch({
   // Glass is seen by what is behind it: colours that run and a hard edge that blurs.
   if (sample === "glass") {
     return (
-      <span aria-hidden="true" className={cn("block", plates.glass, className)}>
+      <span
+        aria-hidden="true"
+        className={cn("block forced-color-adjust-none", plates.glass, className)}
+      >
         <span className="absolute start-[55%] top-0 h-full w-3 bg-foreground" />
         <span
           className={cn(
@@ -41,7 +44,10 @@ export function Swatch({
     );
   }
   return (
-    <span aria-hidden="true" className={cn("block", plates[sample], name, className)}>
+    <span
+      aria-hidden="true"
+      className={cn("block forced-color-adjust-none", plates[sample], name, className)}
+    >
       {sample === "text" ? "Glow" : null}
       {sample === "chart"
         ? heights.map((height, at) => (

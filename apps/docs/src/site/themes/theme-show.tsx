@@ -37,7 +37,7 @@ function Scene({ mode, rows }: { mode: "light" | "dark"; rows: readonly ValueRow
     <div
       role="group"
       aria-label={title}
-      className={`${mode === "dark" ? "dark " : ""}@container flex min-w-0 flex-col gap-5 rounded-xl border border-border bg-background p-5 text-foreground sm:p-6 [.wireframe_&]:grayscale`}
+      className={`${mode === "dark" ? "dark " : ""}@container flex min-w-0 flex-col gap-5 rounded-xl border border-border bg-background p-5 text-foreground forced-color-adjust-none sm:p-6 [.wireframe_&]:grayscale`}
       style={{ ...valuesOf(rows, mode), colorScheme: mode }}
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">

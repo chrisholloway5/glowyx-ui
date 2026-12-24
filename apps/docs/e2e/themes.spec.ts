@@ -19,6 +19,42 @@ test("the gallery leads to the page of every theme, preset, mode and style", asy
   ).toHaveAttribute("aria-pressed", "true");
 });
 
+test("the first theme can be put on without a scroll, and the maker is in sight", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/docs/themes/");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("button", { name: "Use on this site: Glowyx theme" })).toBeInViewport(
+    {
+      ratio: 1,
+    },
+  );
+  await expect(main.getByRole("link", { name: "Make your own" })).toBeInViewport();
+});
+
+test("a theme's picture keeps its colours where the system sets those of a page", async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  const colours = (selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate(
+        (picture) =>
+          new Set(
+            [...picture.querySelectorAll("*")].map(
+              (part) => getComputedStyle(part).backgroundColor,
+            ),
+          ).size,
+      );
+  await page.goto("/docs/themes/");
+  expect(await colours('[data-wears="theme"] [aria-hidden="true"]')).toBeGreaterThan(8);
+  await page.goto("/docs/themes/theme/");
+  expect(await colours('main [role="group"][aria-label="Light"]')).toBeGreaterThan(8);
+});
+
 test("a theme's page draws it in both modes, whatever the page wears", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/docs/themes/theme/");
