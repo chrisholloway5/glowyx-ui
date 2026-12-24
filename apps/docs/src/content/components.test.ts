@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { examples } from "../examples/index";
+import { items } from "../lists/items";
 import { blockDocs } from "./blocks";
 import {
   chartColoursCode,
@@ -42,7 +43,9 @@ describe("componentDocs", () => {
       .filter((file) => file.endsWith(".tsx"))
       .map((file) => file.slice(0, -".tsx".length))
       .sort();
-    expect(componentDocs.flatMap((doc) => doc.examples).sort()).toEqual(files);
+    expect(items.flatMap((item) => ("examples" in item ? item.examples : [])).sort()).toEqual(
+      files,
+    );
     expect(Object.keys(examples).sort()).toEqual(files);
   });
 

@@ -1,0 +1,79 @@
+import type { DialogContentProps } from "glowyx-ui";
+import type { Item } from "../item.ts";
+import { descriptionNote } from "../shared/dialogs.ts";
+import { baseUi } from "../shared/parts.ts";
+import { containerRow } from "../shared/popups.ts";
+import type { PropDocs } from "../types.ts";
+
+const dialogContentProps: PropDocs<
+  Pick<DialogContentProps, "showCloseButton" | "closeLabel" | "container">
+> = {
+  showCloseButton: {
+    type: "boolean",
+    default: "true",
+    description:
+      "Shows an icon button that closes the dialog, in the top-right corner (top-left in right-to-left text).",
+  },
+  closeLabel: {
+    type: "string",
+    default: '"Close"',
+    description: "The close button's accessible name. Translate it for your language.",
+  },
+  container: containerRow("the dialog"),
+};
+
+export default {
+  kind: "component",
+  id: "dialog",
+  title: "Dialog",
+  description: "A window over the page that traps focus and returns it when it closes.",
+  category: "overlays",
+  keywords: ["modal", "popup window", "overlay", "lightbox", "window"],
+  imports: [
+    "Button",
+    "Dialog",
+    "DialogContent",
+    "DialogDescription",
+    "DialogHeader",
+    "DialogTitle",
+    "DialogTrigger",
+  ],
+  usage:
+    'export function DeleteDialog() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant="destructive" />}>\n        Delete project\n      </DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Delete project?</DialogTitle>\n          <DialogDescription>Its files and history go too.</DialogDescription>\n        </DialogHeader>\n      </DialogContent>\n    </Dialog>\n  );\n}',
+  examples: ["dialog-basic", "dialog-several-triggers"],
+  notes: [
+    {
+      id: "payload",
+      title: "One dialog, several triggers",
+      text: "Give each DialogTrigger a `payload`, and pass Dialog a function as its children: it receives the payload of the trigger that opened it. The Several triggers example below shows it. `Dialog<Member>` gives that payload its type. In Next.js, do this in a client component: a server component cannot pass a function. Alert Dialog and Drawer work the same way.",
+    },
+    {
+      id: "payload-values",
+      title: "What to pass as a payload",
+      text: "A payload has to be the same on every render, so pass an item of your data, a string or an id. An object written inside the function is new each time, and React stops with an error. If you set `open` yourself, the dialog still has the payload of the last trigger pressed. For a dialog that starts empty, such as New member, use a DialogTrigger without a payload.",
+    },
+    descriptionNote("DialogDescription"),
+  ],
+  props: [
+    {
+      component: "DialogContent",
+      rows: dialogContentProps,
+      inherits: {
+        text: "For open, onOpenChange and the other props of Dialog and its parts, see",
+        label: "Base UI Dialog",
+        href: baseUi("dialog"),
+      },
+    },
+  ],
+  variants: null,
+  keyboard: [
+    { keys: "Enter or Space", action: "On the trigger, opens the dialog." },
+    { keys: "Tab", action: "Moves to the next control inside the dialog." },
+    { keys: "Shift + Tab", action: "Moves to the previous control inside the dialog." },
+    { keys: "Escape", action: "Closes the dialog and returns focus to the trigger." },
+  ],
+  accessibility:
+    "The title names the dialog and the description describes it. Focus moves inside when it opens and stays there until it closes.",
+  motion:
+    "Fades and scales in over 150 ms. With reduced motion on, it appears and disappears at once.",
+} as const satisfies Item;
