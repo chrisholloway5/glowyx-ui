@@ -26,7 +26,8 @@ describe("The panel", () => {
   // What the guide says of the provider, and what its sentences ask the visitor to try.
   it("sends the left arrow the way it says", async () => {
     render(<DirectionPanel />);
-    const said = () => screen.getByRole("status").textContent;
+    // The slider's value is a status of its own.
+    const said = () => screen.getAllByRole("status").at(-1)?.textContent;
     expect(said()).toContain("goes left");
     await press("الأسبوع", "ArrowLeft");
     expect(document.activeElement?.textContent).toBe("الشهر");
