@@ -33,7 +33,7 @@ const capture: PropDocs<CameraCaptureOwnProps> = {
     type: '"none" | "face" | "document" | "square"',
     default: '"none"',
     description:
-      "A window over the picture to fit something in. The photo is cut to it, with a small margin.",
+      "A window over the picture to fit something in. The photo is cut to it, with a small margin. The one for a document has the shape of a page, and lies as the picture does: upright on a phone held upright.",
   },
   mirror: {
     type: "boolean",
@@ -55,7 +55,7 @@ const capture: PropDocs<CameraCaptureOwnProps> = {
   camera: {
     type: "UseCameraReturn",
     description:
-      "A camera from your own useCamera, to read its picture or to steer it from outside. Give that one the facing.",
+      "A camera from your own useCamera, to read its picture or to steer it from outside. Give that one the facing, and change it in onFacingChange: without that nobody is offered another camera.",
   },
   fallback: {
     type: "ReactNode",
@@ -164,7 +164,7 @@ export default {
   ],
   exampleTitles: {
     "camera-capture-profile": "A picture of yourself",
-    "camera-capture-document": "A card or a page",
+    "camera-capture-document": "A page of paper",
     "camera-capture-several": "Several photos",
     "camera-capture-in-a-form": "In a form",
     "camera-capture-own-look": "A look of your own",
