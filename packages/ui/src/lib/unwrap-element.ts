@@ -33,8 +33,8 @@ export function unwrapElement<Node>(node: Node): Node {
 /** What React keeps of a component until it is there, and how to ask for it. */
 interface Reference {
   $$typeof?: unknown;
-  _payload?: { then?: unknown } | null;
-  _init?: (payload: unknown) => unknown;
+  _payload?: { then?: unknown } | null | undefined;
+  _init?: ((payload: unknown) => unknown) | undefined;
 }
 
 /**
