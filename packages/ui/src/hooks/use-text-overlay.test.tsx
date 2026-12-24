@@ -147,6 +147,20 @@ describe("useTextOverlay", () => {
     expect(text()).not.toHaveAttribute("style");
   });
 
+  it.each(["print", "(forced-colors: active)"])("shows the text when %s comes", (query) => {
+    const list = Object.assign(new EventTarget(), { matches: false, media: query });
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (asked) => (asked === query ? list : new EventTarget()) as MediaQueryList,
+    );
+    render(<Line>Good morning</Line>);
+    expect(overlay.cover("word")).toHaveLength(2);
+    list.matches = true;
+    list.dispatchEvent(new Event("change"));
+    expect(layer()).toBeEmptyDOMElement();
+    expect(text()).not.toHaveAttribute("style");
+    expect(overlay.cover("word"), "as long as it lasts").toEqual([]);
+  });
+
   it("is the same object in each render, and leaves nothing when it goes", () => {
     const { rerender, unmount } = render(<Line>Good morning</Line>, { wrapper: StrictMode });
     const first = overlay;

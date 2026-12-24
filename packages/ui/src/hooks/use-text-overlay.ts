@@ -1,6 +1,7 @@
 "use client";
 
 import { type RefObject, useCallback, useMemo, useRef } from "react";
+import { mediaStore } from "../lib/media-store.js";
 import { type TextRect, textRects } from "../lib/text-rects.js";
 import { useAttach } from "./use-attach.js";
 
@@ -14,6 +15,12 @@ export interface TextOverlay {
   /** Shows the text and takes the copies away. Call it when the motion ends. */
   uncover: () => void;
 }
+
+/**
+ * Paper has other lines than the copies were measured on. Forced colours would show the text beside
+ * its copies.
+ */
+const uncovered = ["print", "(forced-colors: active)"];
 
 /** So many copies move without a jerk on a phone. */
 const MOST = 400;
@@ -127,7 +134,7 @@ function lay(pieces: TextRect[], text: HTMLElement, layer: HTMLElement, by: stri
  * ```
  *
  * The hook uncovers the text by itself when its size, its words or its font change, when the focus
- * comes into it, and when it unmounts. A copy's own animation may then still end: `uncover` again
+ * comes into it, for paper and forced colours, and when it unmounts. A copy's own animation may then still end: `uncover` again
  * does nothing. A gradient that is clipped to the text isn't inherited.
  */
 export function useTextOverlay(
@@ -149,10 +156,9 @@ export function useTextOverlay(
       const layer = layerRef.current;
       const view = text?.ownerDocument.defaultView;
       if (!text || !layer || !view) return [];
-      // Forced colours would show the text beside its copies, and a hidden focus helps nobody.
-      if (view.matchMedia?.("(forced-colors: active)").matches || text.matches(":focus-within")) {
-        return [];
-      }
+      if (uncovered.some((query) => view.matchMedia?.(query).matches)) return [];
+      // A hidden focus helps nobody.
+      if (text.matches(":focus-within")) return [];
       let way = by;
       let pieces = textRects(text, way);
       if (pieces.length > MOST) {
@@ -187,12 +193,14 @@ export function useTextOverlay(
       size?.observe(layer);
       fonts?.addEventListener("loadingdone", uncover);
       text.addEventListener("focusin", uncover);
+      const media = uncovered.map((query) => mediaStore(query).subscribe(uncover));
 
       undo.current = () => {
         words.disconnect();
         size?.disconnect();
         fonts?.removeEventListener("loadingdone", uncover);
         text.removeEventListener("focusin", uncover);
+        for (const unsubscribe of media) unsubscribe();
         text.style.opacity = opacity;
         if (!text.getAttribute("style")) text.removeAttribute("style");
         layer.replaceChildren();
