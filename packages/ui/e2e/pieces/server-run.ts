@@ -71,6 +71,14 @@ async function becomeBrowser(say: (text: string) => void): Promise<void> {
   URL.revokeObjectURL = () => {};
   window.Element.prototype.getAnimations ??= () => [];
   window.HTMLCanvasElement.prototype.getContext = () => null;
+  // In a browser a video that comes with `muted` in its HTML is muted. React compares the two.
+  const muted = Object.getOwnPropertyDescriptor(window.HTMLMediaElement.prototype, "muted");
+  Object.defineProperty(window.HTMLMediaElement.prototype, "muted", {
+    ...muted,
+    get(this: HTMLMediaElement) {
+      return muted?.get?.call(this) || this.defaultMuted;
+    },
+  });
   window.addEventListener("error", (event) => say(String(event.error ?? event.message)));
 
   const day = 26 * 60 * 60 * 1000;

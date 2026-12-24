@@ -13,7 +13,7 @@ import {
   ComboboxValue,
 } from "glowyx-ui";
 import { FolderIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CombinationOf } from "../content/item.ts";
 import type searchableSelect from "../content/items/searchable-select.ts";
 
@@ -27,13 +27,11 @@ export default function SearchableSelectVariant({
 }: CombinationOf<typeof searchableSelect>) {
   const drawn = state === "open" || state === "empty";
   const [box, setBox] = useState<HTMLDivElement | null>(null);
+  // By hand, because React 18 has no `inert` that is true.
+  useEffect(() => void box?.toggleAttribute("inert", drawn), [box, drawn]);
   return (
     // An open one is only looked at here: each would take the focus from the next.
-    <div
-      ref={setBox}
-      inert={drawn || undefined}
-      className={drawn ? "h-64 w-56" : "w-56 max-w-full"}
-    >
+    <div ref={setBox} className={drawn ? "h-64 w-56" : "w-56 max-w-full"}>
       <Combobox
         items={names}
         defaultValue={state === "placeholder" ? null : "Hillside"}

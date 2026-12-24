@@ -1,7 +1,7 @@
 "use client";
 
 import { LoadMore } from "glowyx-ui";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const messages = [
   "Has anyone got the key to the shed?",
@@ -26,7 +26,7 @@ export default function LoadMoreOlder() {
   const box = useRef<HTMLElement>(null);
 
   // A conversation begins at its lower end.
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (box.current) box.current.scrollTop = box.current.scrollHeight;
   }, []);
 
