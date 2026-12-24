@@ -175,10 +175,11 @@ describe("the field", () => {
       halos = [];
       pictures++;
     };
-    context.drawImage = (_: CanvasImageSource, x: number, y: number, width = 0, height = 0) => {
+    const drawHalo = (_: CanvasImageSource, x: number, y: number, width = 0, height = 0) => {
       const middle = { x: x + width / 2, y: y + height / 2 };
       halos.push({ ...middle, width, height, alpha: context.globalAlpha });
     };
+    context.drawImage = drawHalo;
     let path: Pick<Circle, "x" | "y" | "r"> = { x: 0, y: 0, r: 0 };
     context.arc = (x, y, r) => {
       path = { x, y, r };
