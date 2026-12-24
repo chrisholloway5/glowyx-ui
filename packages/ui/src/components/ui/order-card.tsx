@@ -64,7 +64,7 @@ export interface OrderCardAction {
   /** Your router's link. */
   render?: ReactElement | undefined;
   /** Default `"outline"`. */
-  variant?: ButtonOwnProps["variant"];
+  variant?: ButtonOwnProps["variant"] | undefined;
   icon?: ReactNode | undefined;
   disabled?: boolean | undefined;
 }

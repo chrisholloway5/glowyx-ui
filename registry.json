@@ -4391,6 +4391,18 @@
       ]
     },
     {
+      "name": "app-store-button",
+      "type": "registry:ui",
+      "title": "App Store Button",
+      "description": "Leads to your app for a phone or a computer, in a neutral look of its own.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/app-store-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cart-button",
       "type": "registry:ui",
       "title": "Cart Button",
@@ -4446,6 +4458,42 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/delivery-tracker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "free-shipping-meter",
+      "type": "registry:ui",
+      "title": "Free Shipping Meter",
+      "description": "Shows how much is missing until free delivery, a gift or a lower price.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/free-shipping-meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gift-options",
+      "type": "registry:ui",
+      "title": "Gift Options",
+      "description": "Makes an order a gift: wrapping, a message on a card, no prices in the parcel.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/gift-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "order-card",
+      "type": "registry:ui",
+      "title": "Order Card",
+      "description": "One past order in a list: its state, day, goods, total and what can be done.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/order-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4590,6 +4638,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/seat-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sticky-buy-bar",
+      "type": "registry:ui",
+      "title": "Sticky Buy Bar",
+      "description": "Keeps the buy button at hand once the main one has scrolled out of sight.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sticky-buy-bar.tsx",
           "type": "registry:ui"
         }
       ]

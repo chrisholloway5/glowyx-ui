@@ -445,11 +445,15 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Add to Cart Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/add-to-cart-button/) | Puts something in the cart and shows that it is on its way, in, or sold out. |
 | [Add-on Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/add-on-picker/) | Adds extras to a dish or a product within limits, each with its price. |
 | [Address Display](https://chrisholloway5.github.io/glowyx-ui/docs/components/address-display/) | Writes a postal address the way its country does, as text or a card to choose. |
+| [App Store Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/app-store-button/) | Leads to your app for a phone or a computer, in a neutral look of its own. |
 | [Cart Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
 | [Cart Line](https://chrisholloway5.github.io/glowyx-ui/docs/components/cart-line/) | One thing in a cart or an order: picture, choices, quantity, price and remove. |
 | [Checkout Section](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkout-section/) | One step of a checkout: open to fill in, then folded to what was entered. |
 | [Coupon Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/coupon-field/) | Takes a discount code, checks it, and lists the codes that count. |
 | [Delivery Tracker](https://chrisholloway5.github.io/glowyx-ui/docs/components/delivery-tracker/) | Shows how far an order or parcel has come, when it arrives and what went wrong. |
+| [Free Shipping Meter](https://chrisholloway5.github.io/glowyx-ui/docs/components/free-shipping-meter/) | Shows how much is missing until free delivery, a gift or a lower price. |
+| [Gift Options](https://chrisholloway5.github.io/glowyx-ui/docs/components/gift-options/) | Makes an order a gift: wrapping, a message on a card, no prices in the parcel. |
+| [Order Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/order-card/) | One past order in a list: its state, day, goods, total and what can be done. |
 | [Order Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/order-summary/) | What an order costs, row by row: goods, discount, delivery, tax and the total. |
 | [Pay Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/pay-button/) | The last button of a checkout: says the sum, pays once, and never leaves it unclear. |
 | [Payment Field Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-field-frame/) | Makes a payment provider's own card fields look and behave like your other fields. |
@@ -462,6 +466,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Rating Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
 | [Returns Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/returns-picker/) | Picks what to send back from an order: which, how many, why, and what comes back. |
 | [Seat Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/seat-picker/) | Chooses seats on a plan of a hall, a bus or a plane, by hand or the best ones free. |
+| [Sticky Buy Bar](https://chrisholloway5.github.io/glowyx-ui/docs/components/sticky-buy-bar/) | Keeps the buy button at hand once the main one has scrolled out of sight. |
 | [Stock Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
 | [Subscription Options](https://chrisholloway5.github.io/glowyx-ui/docs/components/subscription-options/) | Chooses between buying once and getting it regularly, with how often and what it saves. |
 | [Variant Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/variant-matrix/) | Orders many variants at once: sizes across, colours down, a number in each cell. |

@@ -9,7 +9,7 @@ const props: PropDocs<GiftOptionsOwnProps> = {
     type: "GiftOptionsValue",
     default: "{ gift: false }",
     description:
-      "What it begins with, and goes back to when its form is reset. Once it is a gift, prices are hidden unless hidePrices says false here.",
+      "What it begins with, and goes back to when its form is reset. Switching it on hides the prices, unless hidePrices is false here.",
   },
   onValueChange: {
     type: "(value: GiftOptionsValue) => void",
@@ -186,7 +186,7 @@ export default {
     {
       id: "prices",
       title: "Say what is in the parcel",
-      text: "People ask first whether the one who gets it sees the price. Prices are hidden from the start, and the line below says what is in the parcel instead. Change `pricesHidden` and `pricesShown` if it is otherwise with you, for instance because customs want a bill.",
+      text: "People ask first whether the one who gets it sees the price. Switching it on hides the prices, and the line below says what is in the parcel instead. If yours begins switched on, say `hidePrices: true` in `defaultValue` as well. Change `pricesHidden` and `pricesShown` if it is otherwise with you, for instance because customs want a bill.",
       code: '<GiftOptions labels={{ pricesHidden: "The parcel has no papers in it. You get the bill by mail." }} />',
     },
     {
@@ -203,7 +203,7 @@ export default {
     {
       id: "form",
       title: "In a form",
-      text: "It sends `gift`, `gift.hidePrices`, `gift.wrap`, `gift.to`, `gift.from` and `gift.message`. While the switch is off only `gift` can be there, and it isn't. Give each of several goods a `name` of its own.",
+      text: "It sends `gift`, `gift.hidePrices`, `gift.wrap`, `gift.to`, `gift.from` and `gift.message`. While the switch is off it sends none of them. Give each of several goods a `name` of its own.",
     },
   ],
   props: [

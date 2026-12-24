@@ -8,12 +8,10 @@ import {
   forwardRef,
   type ReactNode,
   useContext,
-  useEffect,
   useId,
   useRef,
 } from "react";
-import { useControllableState } from "../../hooks/use-controllable-state.js";
-import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { type MoneySettings, useMoney } from "../../hooks/use-money.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { countText } from "../../lib/count-text.js";
@@ -99,8 +97,8 @@ export interface GiftOptionsLabels {
 export interface GiftOptionsOwnProps extends Pick<MoneySettings, "currency" | "locale"> {
   value?: GiftOptionsValue | undefined;
   /**
-   * What it begins with, and goes back to when its form is reset. Default `{ gift: false }`. Once it is
-   * a gift, prices are hidden unless `hidePrices` says `false` here.
+   * What it begins with, and goes back to when its form is reset. Default `{ gift: false }`. Switching
+   * it on hides the prices, unless `hidePrices` is `false` here.
    */
   defaultValue?: GiftOptionsValue | undefined;
   onValueChange?: ((value: GiftOptionsValue) => void) | undefined;
@@ -228,29 +226,23 @@ export const GiftOptions = forwardRef<HTMLDivElement, GiftOptionsProps>(function
   forwardedRef,
 ) {
   const words = { ...defaultLabels, ...labels };
-  const [value, setValue] = useControllableState<GiftOptionsValue>({
-    value: givenValue,
-    defaultValue,
-    onValueChange,
-  });
   const { key, ref } = useFormReset(forwardedRef);
-  /** What was chosen before it was switched off, for when it is switched on again. */
-  const kept = useRef<GiftOptionsValue | null>(null);
-  const lastKey = useRef(key);
-  useEffect(() => {
-    if (lastKey.current === key) return;
-    lastKey.current = key;
-    kept.current = null;
-    if (givenValue === undefined) setValue(defaultValue);
-  });
+  const [value, setOwn] = useResetValue(key, givenValue, defaultValue);
+  const setValue = (next: GiftOptionsValue) => {
+    setOwn(next);
+    onValueChange?.(next);
+  };
+  /** What was chosen before it was switched off, for when it is switched on again before a reset. */
+  const kept = useRef<{ value: GiftOptionsValue; key: number } | null>(null);
 
   const setGift = (gift: boolean) => {
     if (gift) {
-      const { hidePrices = true, ...rest } = kept.current ?? value;
+      const last = kept.current?.key === key ? kept.current.value : value;
+      const { hidePrices = true, ...rest } = last;
       setValue(tidy({ ...rest, hidePrices, gift }));
       return;
     }
-    kept.current = value;
+    kept.current = { value, key };
     setValue(none);
   };
 
@@ -277,7 +269,7 @@ export const GiftOptions = forwardRef<HTMLDivElement, GiftOptionsProps>(function
     <GiftOptionsContext.Provider
       value={{
         value,
-        change: (patch) => setValue((last) => tidy({ ...last, ...patch })),
+        change: (patch) => setValue(tidy({ ...value, ...patch })),
         wraps,
         suggestions,
         maxLength,
@@ -369,7 +361,8 @@ function Summary({
   const { value, wraps, words } = useGiftOptions("GiftOptions");
   const wrap = wraps.find(({ id }) => id === value.wrap);
   const rows = [
-    [words.wrap, wrap?.label ?? value.wrap ?? words.noWrap],
+    // A shop without wrappings has nothing to say about them.
+    [words.wrap, wrap?.label ?? value.wrap ?? (wraps.length > 0 ? words.noWrap : undefined)],
     [words.to, value.to],
     [words.from, value.from],
     [words.message, value.message],
@@ -396,7 +389,7 @@ function Summary({
       >
         {rows.map(([term, text]) => (
           <div key={term} data-slot="gift-options-choice" className="contents">
-            <dt data-slot="gift-options-term" className="text-muted-foreground wrap-break-word">
+            <dt data-slot="gift-options-term" className="text-muted-foreground wrap-anywhere">
               {term}
             </dt>
             <dd data-slot="gift-options-text" className="m-0 whitespace-pre-line wrap-anywhere">
@@ -538,6 +531,12 @@ export const GiftOptionsWrap = forwardRef<HTMLElement, GiftOptionsWrapProps>(
                     layout={layout}
                     indicator={hasPictures ? "none" : "start"}
                     disabled={wrap.disabled}
+                    // A disabled card dims its parts to a half, and would show the mark it has hidden.
+                    className={
+                      hasPictures && wrap.disabled
+                        ? "has-[>[data-disabled]]:[&>[data-slot=choice-card-control][data-disabled]]:opacity-0!"
+                        : undefined
+                    }
                   >
                     {inside(wrap)}
                   </RadioCard>
@@ -588,7 +587,6 @@ export const GiftOptionsMessage = forwardRef<HTMLElement, GiftOptionsMessageProp
     } = useGiftOptions("GiftOptionsMessage");
     const money = useMoney({ locale }, "GiftOptions");
     const text = useRef<HTMLTextAreaElement>(null);
-    const suggestionsId = useId();
 
     const over = countText(message) - maxLength;
     const lines = message.split(/\r\n?|\n/).length;
@@ -659,7 +657,6 @@ export const GiftOptionsMessage = forwardRef<HTMLElement, GiftOptionsMessageProp
               <div
                 role="group"
                 aria-label={words.suggestions}
-                id={suggestionsId}
                 data-slot="gift-options-suggestions"
                 className="-mt-1 flex flex-wrap gap-2"
               >

@@ -3,6 +3,12 @@ import { fixture } from "../support.js";
 
 const open = fixture("../items/gift-options.fixture");
 
+test("a wrapping that is sold out shows no empty mark on its picture", async ({ page }) => {
+  await open(page);
+  await page.getByRole("switch", { name: "This is a gift" }).click();
+  await expect(page.getByRole("radio", { name: "Box" })).toHaveCSS("opacity", "0");
+});
+
 test("works by keyboard alone, and what is closed can't be reached", async ({ page }) => {
   await open(page);
   const after = page.locator("#after");

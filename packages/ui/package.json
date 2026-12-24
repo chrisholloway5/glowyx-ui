@@ -81,6 +81,10 @@
       "types": "./dist/components/ui/app-shell.d.ts",
       "default": "./dist/components/ui/app-shell.js"
     },
+    "./app-store-button": {
+      "types": "./dist/components/ui/app-store-button.d.ts",
+      "default": "./dist/components/ui/app-store-button.js"
+    },
     "./area-chart": {
       "types": "./dist/components/charts/area-chart.d.ts",
       "default": "./dist/components/charts/area-chart.js"
@@ -805,6 +809,10 @@
       "types": "./dist/lib/format-usage.d.ts",
       "default": "./dist/lib/format-usage.js"
     },
+    "./free-shipping-meter": {
+      "types": "./dist/components/ui/free-shipping-meter.d.ts",
+      "default": "./dist/components/ui/free-shipping-meter.js"
+    },
     "./funnel-chart": {
       "types": "./dist/components/charts/funnel-chart.d.ts",
       "default": "./dist/components/charts/funnel-chart.js"
@@ -816,6 +824,10 @@
     "./geo-projection": {
       "types": "./dist/lib/geo-projection.d.ts",
       "default": "./dist/lib/geo-projection.js"
+    },
+    "./gift-options": {
+      "types": "./dist/components/ui/gift-options.d.ts",
+      "default": "./dist/components/ui/gift-options.js"
     },
     "./gradient-text": {
       "types": "./dist/components/effects/gradient-text.d.ts",
@@ -1200,6 +1212,10 @@
     "./orbit": {
       "types": "./dist/components/effects/orbit.d.ts",
       "default": "./dist/components/effects/orbit.js"
+    },
+    "./order-card": {
+      "types": "./dist/components/ui/order-card.d.ts",
+      "default": "./dist/components/ui/order-card.js"
     },
     "./order-summary": {
       "types": "./dist/components/ui/order-summary.d.ts",
@@ -1736,6 +1752,10 @@
     "./sticky-bar": {
       "types": "./dist/components/ui/sticky-bar.d.ts",
       "default": "./dist/components/ui/sticky-bar.js"
+    },
+    "./sticky-buy-bar": {
+      "types": "./dist/components/ui/sticky-buy-bar.d.ts",
+      "default": "./dist/components/ui/sticky-buy-bar.js"
     },
     "./stock-status": {
       "types": "./dist/components/ui/stock-status.d.ts",

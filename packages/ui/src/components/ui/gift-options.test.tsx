@@ -214,19 +214,23 @@ describe("in a form", () => {
   });
 
   it("goes back to its start when the form is reset, and forgets what was typed", async () => {
+    const onValueChange = vi.fn();
     render(
       <form>
-        <GiftOptions />
+        <GiftOptions onValueChange={onValueChange} />
         <button type="reset">Reset</button>
       </form>,
     );
     await userEvent.click(theSwitch());
     await userEvent.type(screen.getByLabelText("To"), "Ada");
+    onValueChange.mockClear();
     await userEvent.click(screen.getByRole("button", { name: "Reset" }));
     await act(async () => {
       await new Promise((done) => setTimeout(done, 5));
     });
     expect(theSwitch()).not.toBeChecked();
+    // Like every other control: a reset is the form's own doing.
+    expect(onValueChange).not.toHaveBeenCalled();
     await userEvent.click(theSwitch());
     expect(screen.getByLabelText("To")).toHaveValue("");
   });
@@ -261,6 +265,13 @@ describe("read only", () => {
     expect(onEdit).toHaveBeenCalledTimes(1);
     await expectNoA11yViolations(container);
   });
+});
+
+it("read only, says nothing of wrappings in a shop that has none", () => {
+  const { rerender } = render(<GiftOptions readOnly value={{ gift: true, to: "Ada" }} />);
+  expect(screen.queryByText("Wrapping")).toBeNull();
+  rerender(<GiftOptions readOnly value={{ gift: true, to: "Ada" }} wraps={wraps} />);
+  expect(screen.getByText("No wrapping")).toBeInTheDocument();
 });
 
 it("says where a part belongs that stands alone", () => {

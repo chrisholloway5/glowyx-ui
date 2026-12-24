@@ -8,6 +8,7 @@ function App() {
         wraps={[
           { id: "a", label: "Paper", price: 2, image: <svg viewBox="0 0 10 10" /> },
           { id: "b", label: "Cloth in a colour of the season", price: 6 },
+          { id: "c", label: "Box", disabled: true },
         ]}
         suggestions={["Thank you!"]}
         currency="EUR"

@@ -20,6 +20,7 @@ import animatedListItem from "../content/items/animated-list.ts";
 import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
 import appShellItem from "../content/items/app-shell.ts";
+import appStoreButtonItem from "../content/items/app-store-button.ts";
 import arcPathItem from "../content/items/arc-path.ts";
 import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
@@ -422,10 +423,12 @@ import formDataItem from "../content/items/form-data.ts";
 import formLayoutItem from "../content/items/form-layout.ts";
 import formValueItem from "../content/items/form-value.ts";
 import formatUsageItem from "../content/items/format-usage.ts";
+import freeShippingMeterItem from "../content/items/free-shipping-meter.ts";
 import funnelChartItem from "../content/items/funnel-chart.ts";
 import funnelChartStepsItem from "../content/items/funnel-chart-steps.ts";
 import generatedImageItem from "../content/items/generated-image.ts";
 import geoProjectionItem from "../content/items/geo-projection.ts";
+import giftOptionsItem from "../content/items/gift-options.ts";
 import globeLandItem from "../content/items/globe-land.ts";
 import glowItem from "../content/items/glow.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
@@ -553,6 +556,7 @@ import openingHoursItem from "../content/items/opening-hours.ts";
 import opinionScaleItem from "../content/items/opinion-scale.ts";
 import optionTreeItem from "../content/items/option-tree.ts";
 import orbitItem from "../content/items/orbit.ts";
+import orderCardItem from "../content/items/order-card.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
@@ -732,6 +736,7 @@ import statusItem from "../content/items/status.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
 import stepperItem from "../content/items/stepper.ts";
 import stickyBarItem from "../content/items/sticky-bar.ts";
+import stickyBuyBarItem from "../content/items/sticky-buy-bar.ts";
 import stockStatusItem from "../content/items/stock-status.ts";
 import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
@@ -1334,11 +1339,15 @@ export const items: readonly Item[] = [
   addToCartButtonItem,
   addOnPickerItem,
   addressDisplayItem,
+  appStoreButtonItem,
   cartButtonItem,
   cartLineItem,
   checkoutSectionItem,
   couponFieldItem,
   deliveryTrackerItem,
+  freeShippingMeterItem,
+  giftOptionsItem,
+  orderCardItem,
   orderSummaryItem,
   payButtonItem,
   paymentFieldFrameItem,
@@ -1351,6 +1360,7 @@ export const items: readonly Item[] = [
   ratingSummaryItem,
   returnsPickerItem,
   seatPickerItem,
+  stickyBuyBarItem,
   stockStatusItem,
   subscriptionOptionsItem,
   variantMatrixItem,
