@@ -608,6 +608,7 @@ import virtualListItem from "../content/items/virtual-list.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
+import worldOutlineItem from "../content/items/world-outline.ts";
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
 export const items: readonly Item[] = [
@@ -1218,4 +1219,5 @@ export const items: readonly Item[] = [
   useTightRowItem,
   variantOptionsItem,
   webvttItem,
+  worldOutlineItem,
 ];

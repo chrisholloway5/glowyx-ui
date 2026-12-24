@@ -125,6 +125,25 @@ function withoutSpikes(ring: readonly number[][]): number[][] {
   return left;
 }
 
+const rounded = (line: readonly Flat[]) =>
+  withoutSpikes(
+    line.map(([, , [longitude, latitude]]) => [
+      Math.round(longitude * UNIT),
+      Math.round(latitude * UNIT),
+    ]),
+  );
+
+/** Whether nothing lies inside a ring of whole numbers: no fill would paint it. */
+function isFlat(ring: readonly number[][]): boolean {
+  let area = 0;
+  let [ax = 0, ay = 0] = ring.at(-1) ?? [];
+  for (const [bx = 0, by = 0] of ring) {
+    area += ax * by - bx * ay;
+    [ax, ay] = [bx, by];
+  }
+  return area === 0;
+}
+
 /** Six bits to a character, the last of them saying that more follow; the sign is the lowest bit of the number. */
 function write(value: number): string {
   let rest = value < 0 ? ~(value << 1) : value << 1;
@@ -160,15 +179,15 @@ for (const ring of join180(rings)) {
     const off = (p: Flat) => Math.hypot(p[0] - start[0], p[1] - start[1]);
     return off(point) > off(flat[best] as Flat) ? i : best;
   }, 0);
-  const kept = [
-    ...simplify(flat.slice(0, far + 1), tolerance).slice(0, -1),
-    ...simplify([...flat.slice(far), start], tolerance).slice(0, -1),
-  ].map(([, , [longitude, latitude]]) => [
-    Math.round(longitude * UNIT),
-    Math.round(latitude * UNIT),
-  ]);
-  const apart = withoutSpikes(kept);
-  if (apart.length < 3) continue;
+  const within = (most: number) =>
+    rounded([
+      ...simplify(flat.slice(0, far + 1), most).slice(0, -1),
+      ...simplify([...flat.slice(far), start], most).slice(0, -1),
+    ]);
+  // Rounding may press the few corners of a small island into a line. A corner or two more mostly hold it open.
+  let apart = within(tolerance);
+  for (let part = 2; part <= 16 && isFlat(apart); part *= 2) apart = within(tolerance / part);
+  if (isFlat(apart)) continue;
   let word = "";
   for (const [longitude = 0, latitude = 0] of apart) {
     word += write(longitude - x) + write(latitude - y);

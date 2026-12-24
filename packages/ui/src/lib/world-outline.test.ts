@@ -172,6 +172,21 @@ describe("outlinePath", () => {
     ).toBe(true);
   });
 
+  it("has no island that rounding has pressed into a line", () => {
+    // Degrees as they are, so that a tenth of one is a unit here.
+    const view = projection("equirectangular").fit("world", { width: 3600 });
+    const flat = ringsOf(outlinePath(view, 0.01)).filter((ring) => {
+      let a = ring[ring.length - 1] as Point;
+      let area = 0;
+      for (const b of ring) {
+        area += (a.x - b.x) * (a.y + b.y);
+        a = b;
+      }
+      return Math.abs(area) < 0.5;
+    });
+    expect(flat.map(([first]) => first && view.invert(first))).toEqual([]);
+  });
+
   it("has no land on a plane", () => {
     expect(outlinePath(projection("plane").fit([0, 0, 10, 10], { width: 100 }))).toBe("");
   });

@@ -7785,6 +7785,18 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "world-outline",
+      "type": "registry:lib",
+      "title": "World Outline",
+      "description": "The land of the world as one SVG path, for maps that load nothing.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/world-outline.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }
