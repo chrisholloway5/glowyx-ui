@@ -81,6 +81,7 @@ export const ChevronToggleIcon = forwardRef<SVGSVGElement, ChevronToggleIconProp
           { on, size, weight, label },
           // Closed, it points along the text, so it changes sides with it and turns the other way.
           cn(motion === "quarter" && "rtl:-scale-x-100", className),
+          props,
         )}
         {...props}
       >

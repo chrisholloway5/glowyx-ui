@@ -29,7 +29,15 @@ const themes = existsSync(themesFolder)
 const scales = readdirSync(join(ui, "src", "styles", "colors")).map((name) => `colors/${name}`);
 
 for (const folder of ["themes/plain", "colors"]) mkdirSync(join(dist, folder), { recursive: true });
-for (const name of ["tokens.css", "theme-only.css", "theme.css", "colors.css", ...scales]) {
+const extras = ["language-styles.css", "system-fonts.css", "type-scale.css"];
+for (const name of [
+  "tokens.css",
+  "theme-only.css",
+  "theme.css",
+  "colors.css",
+  ...extras,
+  ...scales,
+]) {
   copyFileSync(join(ui, "src", "styles", name), join(dist, name));
 }
 for (const name of themes) copyFileSync(join(themesFolder, name), join(dist, "themes", name));
@@ -41,7 +49,7 @@ const plain = Object.entries(sheets).map(([id, make]) => {
 
 const styles = join(dist, "styles.css");
 writeFileSync(styles, scopeStyles(readFileSync(styles, "utf8")));
-const imported = ["styles.css", "theme.css", "theme-only.css", "colors.css", ...scales];
+const imported = ["styles.css", "theme.css", "theme-only.css", "colors.css", ...extras, ...scales];
 for (const name of [...imported, ...[...themes, ...plain].map((theme) => `themes/${theme}`)]) {
   writeFileSync(join(dist, `${name}.d.ts`), "export {};\n");
 }

@@ -99,7 +99,9 @@ export const IconSwap = forwardRef<HTMLSpanElement, IconSwapProps>(function Icon
     <span
       ref={ref}
       data-slot="icon-swap"
-      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+      {...(label || props["aria-label"] || props["aria-labelledby"]
+        ? { role: "img", "aria-label": label || undefined }
+        : { "aria-hidden": true })}
       className={cn(
         "inline-grid shrink-0 align-middle",
         // As important as it is because a Button sizes each svg without "size-" in its classes.

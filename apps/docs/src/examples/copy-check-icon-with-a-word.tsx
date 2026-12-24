@@ -1,30 +1,16 @@
 "use client";
 
-import { Button, CopyCheckIcon } from "glowyx-ui";
-import { useEffect, useState } from "react";
+import { Button, CopyCheckIcon, useCopy } from "glowyx-ui";
 
 const address = "https://example.com/recipes/rye-bread";
 
 export default function CopyCheckIconWithAWord() {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timer);
-  }, [copied]);
+  // Takes itself back after a moment, and copies on a page without https too.
+  const { copy, copied } = useCopy();
 
   return (
     <div className="relative">
-      <Button
-        variant="outline"
-        onClick={() =>
-          navigator.clipboard.writeText(address).then(
-            () => setCopied(true),
-            () => setCopied(false),
-          )
-        }
-      >
+      <Button variant="outline" onClick={() => copy(address)}>
         <CopyCheckIcon shape="link" on={copied} />
         {/* Both words lie in one cell, so the button is as wide as the longer one from the start. */}
         <span className="grid text-start *:col-start-1 *:row-start-1">

@@ -65,6 +65,7 @@ export const PlusToggleIcon = forwardRef<SVGSVGElement, PlusToggleIconProps>(
               : "[--glowyx-plus-toggle-icon-half:5px]",
             className,
           ),
+          props,
         )}
         {...props}
       >

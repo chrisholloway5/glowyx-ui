@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "../clipboard.js";
 import { fixture } from "../support.js";
 
 const render = fixture("../items/use-copy.fixture");

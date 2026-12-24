@@ -44,7 +44,10 @@ export function stateIconProps(
   slot: string,
   { on, size, weight = "regular", label }: StateIconOwnProps,
   className?: string,
+  /** The rest of the icon's props, which may name it in place of `label`. */
+  props?: { "aria-label"?: string | undefined; "aria-labelledby"?: string | undefined },
 ) {
+  const named = label || props?.["aria-label"] || props?.["aria-labelledby"];
   // In rem, so that the icon grows with the reader's text, as an icon in a Button does.
   const side = `${(typeof size === "number" ? size : iconSizes[size ?? "md"]) / 16}rem`;
   return {
@@ -60,7 +63,7 @@ export function stateIconProps(
     strokeWidth: iconWeights[weight],
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    ...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true }),
+    ...(named ? { role: "img", "aria-label": label || undefined } : { "aria-hidden": true }),
     className: cn(
       "shrink-0 motion-reduce:**:transition-none",
       on === undefined ? follow : on ? "[--glowyx-icon-on:1]" : "[--glowyx-icon-on:0]",
