@@ -2,7 +2,7 @@
 import { Checkbox, choiceClasses, RadioGroup, RadioGroupItem } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
-const { surface, size, selected, states } = choiceClasses;
+const { surface, size, selected, states, mark } = choiceClasses;
 const card = `${surface} ${size.md} ${selected} ${states}`;
 
 createRoot(document.getElementById("root") as HTMLElement).render(
@@ -22,6 +22,10 @@ createRoot(document.getElementById("root") as HTMLElement).render(
     </label>
     <div data-slot="card" data-testid="wrong" data-selected="" data-invalid="" className={card}>
       Wrong
+    </div>
+    <div data-slot="card" data-selected="" data-disabled="" className={card}>
+      <span data-slot="mark" data-testid="off-mark" className={mark.square} />
+      Off, chosen
     </div>
   </main>,
 );

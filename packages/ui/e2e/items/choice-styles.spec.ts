@@ -61,5 +61,8 @@ test.describe("in forced colours", () => {
     const off = page.getByTestId("off");
     await expect(off).toHaveCSS("border-top-color", await computedColor(page, "GrayText"));
     await expect(off).toHaveCSS("opacity", "1");
+    const mark = page.getByTestId("off-mark");
+    await expect(mark).toHaveCSS("background-color", await computedColor(page, "GrayText"));
+    await expect(mark).toHaveCSS("border-top-color", await computedColor(page, "GrayText"));
   });
 });

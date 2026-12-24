@@ -5,6 +5,10 @@ const mark = [
   // Forced colours paint over the fill, and leave a tick in the colour of the page.
   "forced-colors:data-checked:bg-[Highlight] forced-colors:data-checked:text-[HighlightText]",
   "forced-colors:in-data-selected:bg-[Highlight] forced-colors:in-data-selected:text-[HighlightText]",
+  // Classes that begin with `[&` stand last in the stylesheet, so these win over a chosen mark's.
+  "forced-colors:[&:is([data-disabled],[data-disabled]_*)]:border-[GrayText]",
+  "forced-colors:[&:is([data-disabled][data-checked],[data-disabled][data-selected]_*)]:bg-[GrayText]",
+  "forced-colors:[&:is([data-disabled][data-checked],[data-disabled][data-selected]_*)]:text-[Canvas]",
   "[&_svg]:size-3 [&_svg]:shrink-0",
 ].join(" ");
 
