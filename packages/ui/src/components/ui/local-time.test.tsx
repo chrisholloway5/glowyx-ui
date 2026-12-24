@@ -92,6 +92,33 @@ describe("LocalTime", () => {
     expect(textOf({ start: MOMENT, end: null })).toBe("24 Dec 2026, 20:00 –");
   });
 
+  it("says times over midnight in the order they were given", () => {
+    expect(textOf({ start: "22:00", end: "06:00" })).toBe("22:00–06:00");
+    expect(textOf({ start: "22:00", end: "06:00", locale: "en-US" })).toBe("10:00 PM – 6:00 AM");
+  });
+
+  it("writes a day also where only the time is asked for", () => {
+    expect(textOf({ value: "2026-12-24", dateStyle: "none" })).toBe("24 Dec 2026");
+    expect(textOf({ start: "2026-12-24", end: "2026-12-26", dateStyle: "none" })).toBe(
+      "24–26 Dec 2026",
+    );
+    expect(textOf({ value: "2026-12-24T14:30", dateStyle: "none" })).toBe("14:30");
+  });
+
+  it("takes a server's text of another age as it is", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    for (const zonesIn of ["list", "tooltip"] as const) {
+      const page = <At value={MOMENT} dateStyle="full" zones={["Asia/Tokyo"]} zonesIn={zonesIn} />;
+      const box = document.createElement("div");
+      box.innerHTML = renderToString(page).replaceAll(" at ", ", ");
+      const onRecoverableError = vi.fn();
+      const root = await act(async () => hydrateRoot(box, page, { onRecoverableError }));
+      expect(onRecoverableError, zonesIn).not.toHaveBeenCalled();
+      act(() => root.unmount());
+    }
+    expect(errors).not.toHaveBeenCalled();
+  });
+
   it("writes only what the styles and parts ask for", () => {
     expect(textOf({ value: MOMENT, dateStyle: "none" })).toBe("20:00");
     expect(textOf({ value: MOMENT, timeStyle: "none", dateStyle: "long" })).toBe(
@@ -108,7 +135,10 @@ describe("LocalTime", () => {
     expect(warn).not.toHaveBeenCalled();
     expect(textOf({ value: "next week" })).toBe("Not set");
     expect(textOf({ start: MOMENT, end: "14:30" })).toBe("Not set");
+    expect(textOf({ start: "14:00", end: "2026-12-26" })).toBe("Not set");
     expect(warn).toHaveBeenCalledTimes(2);
+    // The zero of many databases. In New York it is a day in the year 0.
+    expect(textOf({ value: "0001-01-01T00:00:00Z", timeZone: "America/New_York" })).toBe("Not set");
     // A zone nobody knows leaves the reader's own time, which is true.
     expect(textOf({ value: MOMENT, timeZone: "Mars/Olympus" })).toBe("24 Dec 2026, 20:00");
   });
@@ -138,6 +168,14 @@ describe("LocalTime", () => {
       .getAllByRole("listitem")
       .map((row) => row.querySelector("[data-slot=local-time-day]")?.textContent);
     expect(days).toEqual([undefined, "previous day", "previous day"]);
+  });
+
+  it("lists two places of one zone", () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const zones = ["Pune", "Delhi"].map((label) => ({ timeZone: "Asia/Kolkata", label }));
+    render(<At value={MOMENT} zones={zones} zonesIn="list" />);
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(errors).not.toHaveBeenCalled();
   });
 
   it("shows them in a tooltip on focus, and tells a screen reader", async () => {

@@ -124,6 +124,8 @@ const english: LocalTimeLabels = {
   city: (_, city) => city,
 };
 
+const DAY = 86_400_000;
+
 /** Milliseconds for a moment, or the text of what has no zone. `null` for nothing, and for what is neither. */
 function read(value: LocalTimeValue | null | undefined): number | string | null {
   if (value === null || value === undefined) return null;
@@ -136,14 +138,20 @@ function read(value: LocalTimeValue | null | undefined): number | string | null 
       }
     }
     const ms = epochOf(value);
-    // Throws outside the years 1 to 9999, as with nanoseconds.
-    toWallTime(ms, "UTC");
+    // Throws outside the years 1 to 9999, as with nanoseconds. No zone is a day away from UTC, so what
+    // stands a day inside can be written in all of them. The zero dates of databases can't.
+    toWallTime(ms - DAY, "UTC");
+    toWallTime(ms + DAY, "UTC");
     return ms;
   } catch (error) {
     warn(`LocalTime shows its fallback: ${(error as Error).message}.`);
     return null;
   }
 }
+
+/** What a value says: a moment, a time of day, or a day with or without a time. */
+const kindOf = (time: number | string | null) =>
+  typeof time === "number" ? "moment" : time?.indexOf(":") === 2 ? "time" : "day";
 
 function isZone(zone: TimeZoneId): boolean {
   try {
@@ -184,10 +192,20 @@ type Styles = Pick<LocalTimeOwnProps, "dateStyle" | "timeStyle" | "parts" | "hou
 
 /** One or two wall-clock times as a text. A span says once what both ends share. */
 function write(times: readonly (string | null)[], isSpan: boolean, styles: Styles): string {
-  const { dateStyle, timeStyle, parts, hourCycle, locale } = styles;
+  const { timeStyle, parts, hourCycle, locale } = styles;
   const [first = null, last = null] = times;
   const seconds = timeStyle === "medium";
-  const isTime = (first ?? last ?? "").indexOf(":") === 2;
+  const isTime = kindOf(first ?? last) === "time";
+  // Without its date a day alone would say nothing.
+  const isDay = !times.some((time) => time?.includes(":"));
+  const dateStyle = isDay && styles.dateStyle === "none" ? "medium" : styles.dateStyle;
+  // Over midnight. Intl would put the earlier time first, and close a bar before it opens.
+  if (isTime && first && last && last < first) {
+    const [from, to] = [first, last].map((time) =>
+      formatTimeOfDay(time, { locale, hourCycle, seconds }),
+    ) as [string, string];
+    return `${from}${/\s/.test(from) ? " – " : "–"}${to}`;
+  }
   if ((isTime || (dateStyle === "none" && !parts)) && !isSpan) {
     return formatTimeOfDay(first ?? "", { locale, hourCycle, seconds });
   }
@@ -218,7 +236,8 @@ export const LocalTime = forwardRef<HTMLElement, LocalTimeProps>(function LocalT
     return <Clock ref={ref} {...props} timeStyle={timeStyle} now={now} />;
   }
   const times = (isSpan ? [start, end] : [value]).map(read);
-  const isMixed = isSpan && typeof times[0] !== typeof times[1] && !times.includes(null);
+  const [first = null, last = null] = times;
+  const isMixed = first !== null && last !== null && kindOf(first) !== kindOf(last);
   if (isMixed) warn("LocalTime shows its fallback: start and end are of two kinds.");
   if (isMixed || times.every((time) => time === null)) {
     return <Fallback ref={ref} {...props} fallback={fallback} />;
@@ -357,7 +376,9 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
         const Icon = isLight ? SunIcon : MoonIcon;
         return (
           <li
-            key={timeZone}
+            // Two places can share a zone.
+            // biome-ignore lint/suspicious/noArrayIndexKey: a row keeps nothing of its own
+            key={index}
             data-slot="local-time-row"
             className={cn(
               "relative flex flex-wrap items-center border-border not-first:border-t forced-colors:border-[CanvasText]",
@@ -376,8 +397,6 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
               dateTime={dateTime}
               data-slot="local-time-value"
               className={cn("ms-auto text-end tabular-nums", unknown && "invisible")}
-              // Engines of another age put other marks between the parts.
-              suppressHydrationWarning
             >
               <span aria-hidden="true" data-slot="local-time-seen">
                 {days !== 0 && (
@@ -388,12 +407,16 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
                     {words.dayOffset(days)}
                   </span>
                 )}
-                <bdi data-slot="local-time-clock">
+                <bdi data-slot="local-time-clock" suppressHydrationWarning>
                   {index === 0 && !live ? write(at(timeZone), isSpan, styles) : short}
                 </bdi>
               </span>
               {/* Not selected, or both would be copied. */}
-              <span data-slot="local-time-label" className="sr-only select-none">
+              <span
+                data-slot="local-time-label"
+                className="sr-only select-none"
+                suppressHydrationWarning
+              >
                 {`, ${full}`}
               </span>
             </time>
@@ -408,6 +431,8 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
         id={hasTooltip ? id : undefined}
         data-slot="local-time-value"
         className={cn(unknown && "invisible")}
+        // Engines of another age put other words and marks between the parts: "at", or a comma.
+        suppressHydrationWarning
       >
         {main}
       </span>
@@ -453,6 +478,7 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
           ...(hasTooltip && {
             tabIndex: 0,
             "aria-labelledby": props["aria-label"] ? undefined : id,
+            suppressHydrationWarning: true,
             "aria-description": rows.map(({ label, full }) => `${label}, ${full}`).join("; "),
           }),
         },
@@ -466,8 +492,9 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
           data-slot="local-time-zones"
           className="grid grid-cols-[auto_auto] items-baseline gap-x-6 gap-y-1"
         >
-          {rows.map(({ timeZone, label, days, short }) => (
-            <Fragment key={timeZone}>
+          {rows.map(({ label, days, short }, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: two places can share a zone
+            <Fragment key={index}>
               <span data-slot="local-time-city">{label}</span>
               <span data-slot="local-time-clock" className="text-end tabular-nums">
                 {days !== 0 && (

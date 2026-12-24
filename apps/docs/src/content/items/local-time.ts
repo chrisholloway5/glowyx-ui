@@ -133,7 +133,7 @@ export default {
     {
       id: "spans",
       title: "Spans",
-      text: "Pass `start` and `end`. What both share is said once. When the span goes over midnight where the reader is, both days stand there, even if it stays within one day for you. The machine's date of the element is the start.",
+      text: "Pass `start` and `end`. What both share is said once. When the span goes over midnight where the reader is, both days stand there, even if it stays within one day for you. Two times without a day stay in their order, so `22:00` to `06:00` goes over midnight. The machine's date of the element is the start.",
     },
     {
       id: "cities",
@@ -141,7 +141,13 @@ export default {
       text: "Zones are called by the city in their id, which is in English and may not be yours: Asia/Kolkata is also the time of Delhi. Pass `{ timeZone, label }` to say what the place is to your readers. The reader's own zone stands first in a list, unless it is one of `zones`.",
     },
   ],
-  props: [{ component: "LocalTime", rows, inherits: renderNote("span") }],
+  props: [
+    {
+      component: "LocalTime",
+      rows,
+      inherits: { ...renderNote("span"), text: "Also takes any time attribute. More on render in" },
+    },
+  ],
   variants: {
     axes: {
       zones: ["none", "tooltip", "list"],
