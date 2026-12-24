@@ -392,8 +392,8 @@ function focusStart() {
 
 /** As wide as each other, and what is too long goes on in a second line. */
 const choiceSizes = {
-  sm: "h-auto min-h-8 min-w-0 whitespace-normal wrap-anywhere py-1",
-  md: "h-auto min-h-10 min-w-0 whitespace-normal wrap-anywhere py-1.5",
+  sm: "h-auto min-h-(--glowyx-control-sm,--spacing(8)) min-w-0 whitespace-normal wrap-anywhere py-1",
+  md: "h-auto min-h-(--glowyx-control-md,--spacing(10)) min-w-0 whitespace-normal wrap-anywhere py-1.5",
 };
 
 /** Accepting and refusing are one component, so that neither can look like more than the other. */

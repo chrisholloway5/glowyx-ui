@@ -2,7 +2,7 @@ import { Badge, Button, Input, Progress, ThemeScope, themeSettings } from "glowy
 
 export default function PresetNightAll() {
   return (
-    <div className="grid w-full gap-4 sm:grid-cols-3">
+    <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-4">
       {themeSettings.night.map((night) => (
         <ThemeScope
           key={night}
