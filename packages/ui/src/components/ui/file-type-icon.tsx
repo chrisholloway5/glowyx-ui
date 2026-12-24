@@ -90,7 +90,7 @@ const paint = [
   "[print-color-adjust:exact]",
 ].join(" ");
 
-/** A line icon's lines get finer as it grows: 1.5, 2 and 2.4px. */
+/** In units of 32, so that a line icon's lines are 1.5, 2 and 2.4px: they grow slower than the icon. */
 const lineWidths = { sm: 2.4, md: 2, lg: 1.6 };
 
 const sizeClasses = { sm: "size-5", md: "size-8", lg: "size-12" };
