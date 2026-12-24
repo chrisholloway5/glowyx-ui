@@ -95,6 +95,14 @@ describe("AvatarMark", () => {
     vi.mocked(console.warn).mockClear();
   });
 
+  it("asks no count of a mark that isn't one, and asks for words instead", () => {
+    render(<Marked label={(count) => `${count} unread`} />);
+    expect(slot("avatar-mark-badge")).toBeInTheDocument();
+    expect(slot("avatar-mark-label")).toBeNull();
+    // The warning comes once, here only when this test runs alone.
+    vi.mocked(console.warn).mockClear();
+  });
+
   it("merges className last, forwards its ref and takes render", () => {
     const ref = createRef<HTMLSpanElement>();
     render(

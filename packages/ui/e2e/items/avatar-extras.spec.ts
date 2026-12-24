@@ -87,6 +87,33 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+test("an avatar keeps the ring it has around it", { tag: "@engines" }, async ({ page }) => {
+  await open(page);
+  const beside = await page.getByTestId("ringed").evaluateAll((roots) =>
+    roots.flatMap((root) => {
+      const { left, top, width, height } = root.getBoundingClientRect();
+      const middle = { x: left + width / 2, y: top + height / 2 };
+      return [
+        { x: left - 3, y: middle.y },
+        { x: left + width + 3, y: middle.y },
+        { x: middle.x, y: top - 3 },
+      ];
+    }),
+  );
+  expect(beside).toHaveLength(6);
+  expect(await coloursAt(page, beside)).toEqual(Array(6).fill("blue"));
+  // The room for the ring is no part of the avatar: it takes no place and no clicks.
+  const boxes = await page.getByTestId("ringed").evaluateAll((roots) =>
+    roots.map((root) => {
+      root.scrollIntoView();
+      const { left, top, width, height } = root.getBoundingClientRect();
+      const at = (x: number) => root.contains(document.elementFromPoint(x, top + height / 2));
+      return { width, height, inside: at(left + 2), outside: at(left - 3) };
+    }),
+  );
+  expect(boxes).toEqual(Array(2).fill({ width: 40, height: 40, inside: true, outside: false }));
+});
+
 test("in a group each mark stands before the next avatar", { tag: "@engines" }, async ({
   page,
 }) => {

@@ -34,10 +34,13 @@ type MarkLabel = string | ((count: number) => string);
 /** What a screen reader hears of a mark, after the avatar's name. */
 function markWords(mark: ReactNode, label: MarkLabel | undefined): string {
   if (!isMark(mark)) return "";
-  if (typeof label === "function") return label(Number(mark));
-  if (label === undefined) warnWithoutLabel();
+  if (typeof label === "string") return label;
+  const count = Number(mark);
+  // A dot has no number to give to the function: "NaN unread" is no label.
+  if (label && !Number.isNaN(count)) return label(count);
+  warnWithoutLabel();
   // Without words, at least the count itself, and not the "99+" that is drawn.
-  return label ?? (typeof mark === "number" ? String(mark) : "");
+  return typeof mark === "number" ? String(mark) : "";
 }
 
 const hiddenWords = (words: string) =>
@@ -87,16 +90,20 @@ const middles = {
 
 /**
  * The hole. What lies behind the avatar shows in it, so the gap is right on a card, in a striped row
- * and on a photo. While something inside has the focus there is none, or it would cut off the ring.
+ * and on a photo. While something inside has the focus there is none, or it would cut the focus ring.
  */
 const holes = {
+  // A mask cuts off what stands outside its box, such as a ring the avatar has of its own. So the box
+  // is 6px larger all round, which moves nothing and takes no clicks. `mask-clip: no-clip` isn't
+  // enough: Safari always clips all the same, Chrome at times.
+  room: "-m-1.5 p-1.5 pointer-events-none [:where(&>*)]:pointer-events-auto [mask-origin:border-box,content-box,content-box] [mask-repeat:no-repeat]",
+  // The whole, and a circle taken from it.
   round:
-    "[mask-image:radial-gradient(circle_at_var(--glowyx-avatar-mark-x)_var(--glowyx-avatar-mark-y),#0000_calc(var(--glowyx-avatar-mark-hole)-0.5px),#000_var(--glowyx-avatar-mark-hole))]",
-  // For a mark that is wider than high: a circle and a band from its middle to the avatar's end,
-  // taken from the whole.
+    "[mask-image:linear-gradient(#000,#000),radial-gradient(circle_at_var(--glowyx-avatar-mark-x)_var(--glowyx-avatar-mark-y),#000_calc(var(--glowyx-avatar-mark-hole)-0.5px),#0000_var(--glowyx-avatar-mark-hole))] [mask-composite:exclude,add]",
+  // For a mark that is wider than high, also a band from the circle's middle to the avatar's end.
   long: cn(
     "[mask-image:linear-gradient(#000,#000),radial-gradient(circle_at_var(--glowyx-avatar-mark-x)_var(--glowyx-avatar-mark-y),#000_calc(var(--glowyx-avatar-mark-hole)-0.5px),#0000_var(--glowyx-avatar-mark-hole)),linear-gradient(#0000_calc(var(--glowyx-avatar-mark-y)-var(--glowyx-avatar-mark-hole)),#000_0,#000_calc(var(--glowyx-avatar-mark-y)+var(--glowyx-avatar-mark-hole)),#0000_0)]",
-    "[mask-size:100%_100%,100%_100%,var(--glowyx-avatar-mark-end)_100%] [mask-position:0_0,0_0,100%_0] rtl:[mask-position:0_0] [mask-repeat:no-repeat] [mask-composite:exclude,add,add]",
+    "[mask-size:100%_100%,100%_100%,var(--glowyx-avatar-mark-end)_100%] [mask-position:0_0,0_0,100%_0] rtl:[mask-position:0_0] [mask-composite:exclude,add,add]",
   ),
 } as const;
 
@@ -157,7 +164,10 @@ export const AvatarMark = forwardRef<HTMLSpanElement, AvatarMarkProps>(function 
         <>
           <span
             data-slot="avatar-mark-content"
-            className={cn("flex", shown && [holes[form], "has-focus-visible:[mask-image:none]"])}
+            className={cn(
+              "flex",
+              shown && [holes.room, holes[form], "has-focus-visible:[mask-image:none]"],
+            )}
           >
             {children}
           </span>

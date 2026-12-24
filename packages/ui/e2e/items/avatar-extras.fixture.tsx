@@ -42,6 +42,19 @@ export function Group() {
   );
 }
 
+/** Avatars with a blue ring of 6px of their own, outside their box. */
+export function Ringed() {
+  return (
+    <div style={{ display: "flex", gap: 24, padding: 16, background: "red" }}>
+      {[dot, 12].map((mark) => (
+        <AvatarMark key={typeof mark} data-testid="ringed" mark={mark} label="Online">
+          <Avatar style={{ boxShadow: "0 0 0 6px blue" }} />
+        </AvatarMark>
+      ))}
+    </div>
+  );
+}
+
 export function Names() {
   return (
     <div style={{ width: 200 }}>
@@ -65,6 +78,7 @@ if (root) {
     <main>
       <Marks />
       <Group />
+      <Ringed />
       <Names />
     </main>,
   );
