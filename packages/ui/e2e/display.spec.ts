@@ -164,7 +164,7 @@ function offsets(page: Page) {
 test("a checkbox in a table cell lines up with the text of its row", async ({ page }) => {
   await open(page);
   const found = await offsets(page);
-  expect(found).toHaveLength(8);
+  expect(found).toHaveLength(10);
   for (const [name, offset] of found) expect(Math.abs(offset), name ?? "").toBeLessThanOrEqual(0.5);
 });
 
