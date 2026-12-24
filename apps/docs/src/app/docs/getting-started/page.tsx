@@ -135,6 +135,14 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;`;
 
+const postcssConfig = `const config = {
+  plugins: {
+    "@tailwindcss/postcss": {},
+  },
+};
+
+export default config;`;
+
 const jestConfig = `transformIgnorePatterns: [
   "/node_modules/(?!.pnpm|glowyx-ui)",
 ],`;
@@ -468,6 +476,12 @@ export default function GettingStarted() {
           <InlineCode>glowyx-ui/button-variants</InlineCode>: a single import from{" "}
           <InlineCode>glowyx-ui</InlineCode> in a server component can bring the rest back.
         </P>
+        <P>
+          Tailwind CSS needs the package <InlineCode>@tailwindcss/postcss</InlineCode> with webpack,
+          and this <InlineCode>postcss.config.mjs</InlineCode>, because a new app is set up for
+          Turbopack only:
+        </P>
+        <CodeBlock lang="tsx" code={postcssConfig} />
       </Section>
 
       <Section id="tests-with-jest" title="Tests with Jest">

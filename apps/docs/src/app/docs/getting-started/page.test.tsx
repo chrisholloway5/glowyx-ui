@@ -28,6 +28,12 @@ beforeAll(async () => {
   snippets = [...page.querySelectorAll("pre")].map((pre) => pre.textContent);
 });
 
+/** What a config file of the page exports. */
+async function configWith(text: string) {
+  const { code } = await transformWithOxc(snippetWith(text), "config.ts");
+  return new Function(code.replace("export default", "return"))();
+}
+
 /** The one snippet of the page that holds `text`. */
 function snippetWith(text: string): string {
   const found = snippets.filter((snippet) => snippet.includes(text));
@@ -147,6 +153,26 @@ describe("Getting started", () => {
       expect([turnsDark(null, true), turnsDark(null, false)]).toEqual([true, false]);
       expect([turnsDark("dark", false), turnsDark("light", true)]).toEqual([true, false]);
     }
+  });
+
+  it("gives webpack a PostCSS config that builds Tailwind", async () => {
+    const { plugins } = await configWith("@tailwindcss/postcss");
+    expect(Object.keys(plugins)).toEqual(["@tailwindcss/postcss"]);
+    const require = createRequire(import.meta.url);
+    const { default: tailwind } = await import("@tailwindcss/postcss");
+    const postcss = createRequire(require.resolve("@tailwindcss/postcss"))("postcss");
+    const { css } = await postcss([
+      tailwind({ base: styles, ...plugins["@tailwindcss/postcss"] }),
+    ]).process('@import "tailwindcss"; @source inline("flex");', {
+      from: join(import.meta.dirname, "app.css"),
+    });
+    expect(css).toContain(".flex");
+  });
+
+  it("names our package, and only that, in the Next.js config for webpack", async () => {
+    expect(await configWith("optimizePackageImports")).toEqual({
+      experimental: { optimizePackageImports: ["glowyx-ui"] },
+    });
   });
 
   it("names only variables that the theme sets", () => {
