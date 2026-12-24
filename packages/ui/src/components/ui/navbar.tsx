@@ -96,9 +96,11 @@ function useKeptRoom(
     if (!away || !bar.current) return;
     const { style } = target?.current ?? document.documentElement;
     const before = style.scrollPaddingTop;
+    // The gap of a floating one is its margin.
+    const gap = Number.parseFloat(getComputedStyle(bar.current).marginTop) || 0;
     style.setProperty(
       "scroll-padding-top",
-      `calc(${before || "0px"} + ${bar.current.offsetHeight}px + 0.5rem)`,
+      `calc(${before || "0px"} + ${bar.current.offsetHeight + gap}px + 0.5rem)`,
     );
     const kept = style.scrollPaddingTop;
     return () => {
@@ -377,10 +379,10 @@ export const NavbarLink = forwardRef<HTMLElement, NavbarLinkProps>(function Navb
     cn(
       navItemClasses({ variant: "plain", size: "md" }),
       "w-auto shrink-0 whitespace-nowrap font-medium [&[aria-current]:not([aria-current=false])]:font-medium",
-    ),
-    {
       // In forced colours the current row has a ::before, and in the row it would push the name aside.
       "forced-colors:before:absolute",
+    ),
+    {
       ...props,
       children: (
         <>

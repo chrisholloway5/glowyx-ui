@@ -77,21 +77,27 @@ test.describe("in a wide window", () => {
     await expect(bar(page)).not.toHaveAttribute("data-away");
   });
 
-  test("it never lies on what gets the focus, also when it comes back for it", {
-    tag: "@engines",
-  }, async ({ page }) => {
-    await open(page, "leaves");
-    const link = page.getByRole("link", { name: "In the middle" });
-    await page.getByRole("link", { name: "At the end" }).focus();
-    await expect(bar(page)).toHaveAttribute("data-away");
-    // As the browser does for Shift + Tab, and WebKit only when asked.
-    await link.evaluate((element) => {
-      element.focus({ preventScroll: true });
-      element.scrollIntoView({ block: "start" });
+  for (const [scene, top] of [
+    ["leaves", 0],
+    ["floating", 12],
+  ] as const) {
+    test(`it never lies on what gets the focus, also when it comes back for it, ${scene}`, {
+      tag: "@engines",
+    }, async ({ page }) => {
+      await open(page, scene);
+      const link = page.getByRole("link", { name: "In the middle" });
+      await page.getByRole("link", { name: "At the end" }).focus();
+      // Until it is gone: on its way out it is still where it is waited for below.
+      await expect.poll(async () => (await boxOf(bar(page))).bottom).toBeLessThanOrEqual(0);
+      // As the browser does for Shift + Tab, and WebKit only when asked.
+      await link.evaluate((element) => {
+        element.focus({ preventScroll: true });
+        element.scrollIntoView({ block: "start" });
+      });
+      await expect.poll(async () => (await boxOf(bar(page))).y).toBe(top);
+      expect((await boxOf(link)).y).toBeGreaterThanOrEqual((await boxOf(bar(page))).bottom);
     });
-    await expect.poll(async () => (await boxOf(bar(page))).y).toBe(0);
-    expect((await boxOf(link)).y).toBeGreaterThanOrEqual((await boxOf(bar(page))).bottom);
-  });
+  }
 
   test("floating it keeps its gap at the top and leaves whole", async ({ page }) => {
     await open(page, "floating");
@@ -119,12 +125,6 @@ test.describe("in a wide window", () => {
   });
 });
 
-test.describe("on a narrow phone", () => {
-  test.use({ viewport: { width: 320, height: 600 } });
-
-  test("a long name is cut, and the button stays on the screen", { tag: "@engines" }, async ({
-    page,
-  }) => {
 test.describe("in forced colours", () => {
   test.use({ viewport: { width: 1000, height: 600 }, forcedColors: "active" });
 
@@ -142,6 +142,12 @@ test.describe("in forced colours", () => {
   });
 });
 
+test.describe("on a narrow phone", () => {
+  test.use({ viewport: { width: 320, height: 600 } });
+
+  test("a long name is cut, and the button stays on the screen", { tag: "@engines" }, async ({
+    page,
+  }) => {
     await open(page, "long");
     await expect(nav(page)).toBeHidden();
     const button = await boxOf(bar(page).getByRole("button"));
