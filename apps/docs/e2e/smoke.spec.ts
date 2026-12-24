@@ -769,6 +769,16 @@ test("the block page has its sections in order, with names from the code set as 
   await expect(makeItYours).not.toContainText("`");
 });
 
+test("the headings and names in the docs' tables start where their cells do", async ({ page }) => {
+  await page.goto("/docs/components/menu/");
+  const tables = page.locator("main").getByRole("region", { name: /^(Props|Keyboard)/ });
+  const alignments = await tables
+    .locator("th")
+    .evaluateAll((cells) => cells.map((cell) => getComputedStyle(cell).textAlign));
+  expect(alignments.length).toBeGreaterThan(20);
+  expect(new Set(alignments)).toEqual(new Set(["start"]));
+});
+
 test("nothing on the block page takes focus under the site header", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/docs/blocks/analytics-dashboard/");
