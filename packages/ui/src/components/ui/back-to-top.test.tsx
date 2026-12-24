@@ -161,6 +161,8 @@ describe("BackToTop", () => {
     expect(button()).toHaveTextContent("Back to top");
     expect(button()).not.toHaveAttribute("aria-label");
     expect(button()).toHaveClass("mine");
+    // Long words of another language take a second line on a phone.
+    expect(button()).not.toHaveClass("whitespace-nowrap");
     expect(button().style.color).toBe("red");
     expect(button().style.marginBottom).toContain("2");
   });

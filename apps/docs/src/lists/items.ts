@@ -13,12 +13,14 @@ import auroraItem from "../content/items/aurora.ts";
 import avatarItem from "../content/items/avatar.ts";
 import avatarExtrasItem from "../content/items/avatar-extras.ts";
 import avatarInitialsItem from "../content/items/avatar-initials.ts";
+import backToTopItem from "../content/items/back-to-top.ts";
 import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
 import barChartItem from "../content/items/bar-chart.ts";
 import beamsItem from "../content/items/beams.ts";
 import blurTextItem from "../content/items/blur-text.ts";
 import borderBeamItem from "../content/items/border-beam.ts";
+import bottomNavItem from "../content/items/bottom-nav.ts";
 import boxGeometryItem from "../content/items/box-geometry.ts";
 import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import buttonItem from "../content/items/button.ts";
@@ -41,6 +43,7 @@ import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
+import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
 import copyCheckIconItem from "../content/items/copy-check-icon.ts";
 import copyTextItem from "../content/items/copy-text.ts";
@@ -273,6 +276,7 @@ import numberFieldItem from "../content/items/number-field.ts";
 import numberTextItem from "../content/items/number-text.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
+import overflowListItem from "../content/items/overflow-list.ts";
 import overlayFrameItem from "../content/items/overlay-frame.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
@@ -308,6 +312,7 @@ import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
+import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
 import seededRandomItem from "../content/items/seeded-random.ts";
 import segmentedControlItem from "../content/items/segmented-control.ts";
@@ -332,6 +337,7 @@ import stateIconItem from "../content/items/state-icon.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
 import switchItem from "../content/items/switch.ts";
+import tabNavItem from "../content/items/tab-nav.ts";
 import tabbableItem from "../content/items/tabbable.ts";
 import tableItem from "../content/items/table.ts";
 import tableFileItem from "../content/items/table-file.ts";
@@ -367,6 +373,7 @@ import useBreakpointItem from "../content/items/use-breakpoint.ts";
 import useClickOutsideItem from "../content/items/use-click-outside.ts";
 import useControllableStateItem from "../content/items/use-controllable-state.ts";
 import useCopyItem from "../content/items/use-copy.ts";
+import useCurrentLinkItem from "../content/items/use-current-link.ts";
 import useDateSettingsItem from "../content/items/use-date-settings.ts";
 import useDeadlineItem from "../content/items/use-deadline.ts";
 import useDebouncedCallbackItem from "../content/items/use-debounced-callback.ts";
@@ -425,6 +432,7 @@ import useStepUpItem from "../content/items/use-step-up.ts";
 import useStepsItem from "../content/items/use-steps.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
 import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
+import useTightRowItem from "../content/items/use-tight-row.ts";
 import useTimeoutItem from "../content/items/use-timeout.ts";
 import useToggleItem from "../content/items/use-toggle.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
@@ -471,15 +479,20 @@ export const items: readonly Item[] = [
   avatarExtrasItem,
   imagePlaceholderItem,
   accordionItem,
+  backToTopItem,
+  bottomNavItem,
   breadcrumbsItem,
   collapsibleItem,
   commandItem,
   navListItem,
   paginationItem,
   skipLinkItem,
+  tabNavItem,
   tabsItem,
+  containerItem,
   labelledSeparatorItem,
   layoutItemItem,
+  overflowListItem,
   resizablePanelsItem,
   scrollAreaItem,
   separatorItem,
@@ -834,6 +847,7 @@ export const items: readonly Item[] = [
   sampleScenesItem,
   sampleSeriesItem,
   scrollRangeItem,
+  scrollToStartItem,
   seededRandomItem,
   skipLinkTargetItem,
   stateIconItem,
@@ -853,6 +867,7 @@ export const items: readonly Item[] = [
   typeClassesItem,
   typeScaleItem,
   useAttachItem,
+  useCurrentLinkItem,
   useFormatLocaleItem,
   useFormResetItem,
   useFrameItem,
@@ -864,6 +879,7 @@ export const items: readonly Item[] = [
   useRevealInvalidItem,
   useRunningItem,
   useSectionPointerItem,
+  useTightRowItem,
   variantOptionsItem,
   webvttItem,
 ];

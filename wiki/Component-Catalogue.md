@@ -61,20 +61,25 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Accordion](https://chrisholloway5.github.io/glowyx-ui/docs/components/accordion/) | A stack of sections that each open to show more. |
+| [Back to Top](https://chrisholloway5.github.io/glowyx-ui/docs/components/back-to-top/) | A button that shows up on long pages and brings people back to the start. |
+| [Bottom Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/bottom-nav/) | The three to five main places of an app, at the bottom of a phone's screen. |
 | [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/) | The trail of pages that leads to the current one. |
 | [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/) | One section that opens and closes from a trigger. |
 | [Command](https://chrisholloway5.github.io/glowyx-ui/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
 | [Nav List](https://chrisholloway5.github.io/glowyx-ui/docs/components/nav-list/) | A vertical list of links with groups, icons, counts and nested levels. |
 | [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |
 | [Skip Link](https://chrisholloway5.github.io/glowyx-ui/docs/components/skip-link/) | Lets keyboard users jump past the navigation, straight to the page's content. |
+| [Tab Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/tab-nav/) | Links that look like tabs, for the pages of one thing: overview, activity, settings. |
 | [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/) | Panels of content shown one at a time, chosen from a row of tabs. |
 
 ## Layout
 
 | Name | What it is |
 |---|---|
+| [Container](https://chrisholloway5.github.io/glowyx-ui/docs/components/container/) | Keeps a page's content at a readable width, with a margin at the sides. |
 | [Labelled Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/labelled-separator/) | A line with a word in it: "or" between two ways to sign in, or a date in a chat. |
 | [Layout Item](https://chrisholloway5.github.io/glowyx-ui/docs/components/layout-item/) | A child of Stack or Grid that hugs its content, fills the space or keeps a size. |
+| [Overflow List](https://chrisholloway5.github.io/glowyx-ui/docs/components/overflow-list/) | A row that shows what fits and gathers the rest under a "more" button. |
 | [Resizable Panels](https://chrisholloway5.github.io/glowyx-ui/docs/components/resizable-panels/) | Panes beside or above each other whose borders can be dragged or moved by keys. |
 | [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/) | A scrolling region with a slim scrollbar drawn in the theme. |
 | [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/) | A thin line between sections, across or down. |

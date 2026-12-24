@@ -240,7 +240,23 @@ export {
   type AvatarNameOwnProps,
   type AvatarNameProps,
 } from "./components/ui/avatar-extras.js";
+export {
+  BackToTop,
+  type BackToTopOwnProps,
+  type BackToTopProps,
+} from "./components/ui/back-to-top.js";
 export { Badge, type BadgeOwnProps, type BadgeProps } from "./components/ui/badge.js";
+export {
+  BottomNav,
+  BottomNavAction,
+  type BottomNavActionOwnProps,
+  type BottomNavActionProps,
+  BottomNavItem,
+  type BottomNavItemOwnProps,
+  type BottomNavItemProps,
+  type BottomNavOwnProps,
+  type BottomNavProps,
+} from "./components/ui/bottom-nav.js";
 export {
   Breadcrumbs,
   BreadcrumbsEllipsis,
@@ -362,6 +378,14 @@ export {
   CommandStatus,
   type CommandStatusProps,
 } from "./components/ui/command.js";
+export {
+  Container,
+  ContainerBleed,
+  type ContainerBleedOwnProps,
+  type ContainerBleedProps,
+  type ContainerOwnProps,
+  type ContainerProps,
+} from "./components/ui/container.js";
 export {
   ContextMenu,
   ContextMenuContent,
@@ -629,6 +653,12 @@ export {
   type OTPFieldSlotProps,
 } from "./components/ui/otp-field.js";
 export {
+  OverflowList,
+  type OverflowListLabels,
+  type OverflowListOwnProps,
+  type OverflowListProps,
+} from "./components/ui/overflow-list.js";
+export {
   Pagination,
   PaginationEllipsis,
   type PaginationEllipsisOwnProps,
@@ -826,6 +856,18 @@ export { SpamTrap, type SpamTrapOwnProps, type SpamTrapProps } from "./component
 export { Spinner, type SpinnerOwnProps, type SpinnerProps } from "./components/ui/spinner.js";
 export { Stack, type StackOwnProps, type StackProps } from "./components/ui/stack.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
+export {
+  TabNav,
+  TabNavCount,
+  type TabNavCountOwnProps,
+  type TabNavCountProps,
+  type TabNavLabels,
+  TabNavLink,
+  type TabNavLinkOwnProps,
+  type TabNavLinkProps,
+  type TabNavOwnProps,
+  type TabNavProps,
+} from "./components/ui/tab-nav.js";
 export {
   Table,
   TableBody,

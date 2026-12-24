@@ -61,6 +61,10 @@
       "types": "./dist/lib/avatar-initials.d.ts",
       "default": "./dist/lib/avatar-initials.js"
     },
+    "./back-to-top": {
+      "types": "./dist/components/ui/back-to-top.d.ts",
+      "default": "./dist/components/ui/back-to-top.js"
+    },
     "./badge": {
       "types": "./dist/components/ui/badge.d.ts",
       "default": "./dist/components/ui/badge.js"
@@ -80,6 +84,10 @@
     "./border-beam": {
       "types": "./dist/components/effects/border-beam.d.ts",
       "default": "./dist/components/effects/border-beam.js"
+    },
+    "./bottom-nav": {
+      "types": "./dist/components/ui/bottom-nav.d.ts",
+      "default": "./dist/components/ui/bottom-nav.js"
     },
     "./breadcrumbs": {
       "types": "./dist/components/ui/breadcrumbs.d.ts",
@@ -144,6 +152,10 @@
     "./complete-markdown": {
       "types": "./dist/lib/complete-markdown.d.ts",
       "default": "./dist/lib/complete-markdown.js"
+    },
+    "./container": {
+      "types": "./dist/components/ui/container.d.ts",
+      "default": "./dist/components/ui/container.js"
     },
     "./context-menu": {
       "types": "./dist/components/ui/context-menu.d.ts",
@@ -413,6 +425,10 @@
       "types": "./dist/components/ui/otp-field.d.ts",
       "default": "./dist/components/ui/otp-field.js"
     },
+    "./overflow-list": {
+      "types": "./dist/components/ui/overflow-list.d.ts",
+      "default": "./dist/components/ui/overflow-list.js"
+    },
     "./pagination": {
       "types": "./dist/components/ui/pagination.d.ts",
       "default": "./dist/components/ui/pagination.js"
@@ -604,6 +620,10 @@
     "./switch": {
       "types": "./dist/components/ui/switch.d.ts",
       "default": "./dist/components/ui/switch.js"
+    },
+    "./tab-nav": {
+      "types": "./dist/components/ui/tab-nav.d.ts",
+      "default": "./dist/components/ui/tab-nav.js"
     },
     "./tabbable": {
       "types": "./dist/lib/tabbable.d.ts",
