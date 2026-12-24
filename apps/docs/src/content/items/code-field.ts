@@ -90,8 +90,9 @@ export default {
     why: "It draws its lines, moves indents, follows the caret, lists problems and has a JSON reader of its own.",
   },
   imports: ["CodeField", "Field", "FieldLabel", "jsonRules"],
+  usageImports: [{ names: ["useState"], from: "react" }],
   usage:
-    'export function SettingsField() {\n  return (\n    <Field name="settings">\n      <FieldLabel>Settings</FieldLabel>\n      <CodeField {...jsonRules} />\n    </Field>\n  );\n}',
+    'export function SettingsField() {\n  const [text, setText] = useState("{}");\n  return (\n    <Field name="settings">\n      <FieldLabel>Settings</FieldLabel>\n      <CodeField {...jsonRules} value={text} onValueChange={setText} />\n    </Field>\n  );\n}',
   clientUsage: true,
   examples: ["code-field-json", "code-field-css", "code-field-formula", "code-field-read-only"],
   exampleTitles: {

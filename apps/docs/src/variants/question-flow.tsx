@@ -32,6 +32,8 @@ export default function QuestionFlowVariant({
   return (
     <QuestionFlow
       ref={form}
+      // Until the button has been pressed, this is all that tells the later states from the first.
+      data-becomes={state === "question" ? undefined : state}
       aria-label="Survey"
       size={size}
       align={align}

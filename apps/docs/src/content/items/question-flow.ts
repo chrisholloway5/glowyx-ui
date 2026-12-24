@@ -6,7 +6,7 @@ import type {
   UseQuestionFlowReturn,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { renderNote } from "../shared/parts.ts";
+import { classNameRow, renderNote, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const flowProps: PropDocs<QuestionFlowOwnProps> = {
@@ -251,7 +251,7 @@ export default {
     },
     { component: "FlowQuestion", rows: questionProps },
     { component: "FlowProgress", rows: progressProps, inherits: renderNote("div") },
-    { component: "FlowActions", rows: {}, inherits: renderNote("div") },
+    { component: "FlowActions", rows: { render: renderRow, className: classNameRow } },
     { component: "QuestionFlowLabels", rows: labels },
     { component: "useQuestionFlow", rows: returned },
   ],
