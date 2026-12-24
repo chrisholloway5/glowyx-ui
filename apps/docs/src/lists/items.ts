@@ -9,6 +9,7 @@ import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
+import appShellItem from "../content/items/app-shell.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import auroraItem from "../content/items/aurora.ts";
@@ -371,6 +372,7 @@ import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
+import sidebarItem from "../content/items/sidebar.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
 import skeletonLayoutsItem from "../content/items/skeleton-layouts.ts";
@@ -570,6 +572,7 @@ export const items: readonly Item[] = [
   mediaPlayerItem,
   waveformItem,
   accordionItem,
+  appShellItem,
   backToTopItem,
   bottomNavItem,
   breadcrumbsItem,
@@ -580,6 +583,7 @@ export const items: readonly Item[] = [
   navListItem,
   pagerItem,
   paginationItem,
+  sidebarItem,
   skipLinkItem,
   tabNavItem,
   tabsItem,

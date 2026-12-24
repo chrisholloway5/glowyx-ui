@@ -43,9 +43,9 @@ export default function SidebarTwoSides() {
       </Sidebar>
       <main className="min-w-0 flex-1 overflow-y-auto p-4">
         <div className="flex items-center gap-2">
-          <SidebarTrigger size="sm" label="Toggle folders" />
+          <SidebarTrigger size="sm" label="Toggle folders" className="-ms-2" />
           <h3 className="min-w-0 flex-1 font-semibold text-lg">To the harbour office</h3>
-          <SidebarTrigger size="sm" sidebar="details" label="Toggle details" />
+          <SidebarTrigger size="sm" sidebar="details" label="Toggle details" className="-me-2" />
         </div>
         <p className="mt-3 max-w-prose text-sm">
           Thank you for the berth on the east quay. We arrive on the evening tide and need water and

@@ -87,6 +87,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Accordion](https://chrisholloway5.github.io/glowyx-ui/docs/components/accordion/) | A stack of sections that each open to show more. |
+| [App Shell](https://chrisholloway5.github.io/glowyx-ui/docs/components/app-shell/) | The frame of an app: header, sidebar, page, details and footer in their places. |
 | [Back to Top](https://chrisholloway5.github.io/glowyx-ui/docs/components/back-to-top/) | A button that shows up on long pages and brings people back to the start. |
 | [Bottom Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/bottom-nav/) | The three to five main places of an app, at the bottom of a phone's screen. |
 | [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/) | The trail of pages that leads to the current one. |
@@ -97,6 +98,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Nav List](https://chrisholloway5.github.io/glowyx-ui/docs/components/nav-list/) | A vertical list of links with groups, icons, counts and nested levels. |
 | [Pager](https://chrisholloway5.github.io/glowyx-ui/docs/components/pager/) | Pages through a list from numbers alone: buttons, range, page size, phone form. |
 | [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |
+| [Sidebar](https://chrisholloway5.github.io/glowyx-ui/docs/components/sidebar/) | The side of an app: opens, folds to icons, can be resized, and is a drawer on phones. |
 | [Skip Link](https://chrisholloway5.github.io/glowyx-ui/docs/components/skip-link/) | Lets keyboard users jump past the navigation, straight to the page's content. |
 | [Tab Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/tab-nav/) | Links that look like tabs, for the pages of one thing: overview, activity, settings. |
 | [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/) | Panels of content shown one at a time, chosen from a row of tabs. |

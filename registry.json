@@ -689,6 +689,18 @@
       ]
     },
     {
+      "name": "app-shell",
+      "type": "registry:ui",
+      "title": "App Shell",
+      "description": "The frame of an app: header, sidebar, page, details and footer in their places.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/app-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "back-to-top",
       "type": "registry:ui",
       "title": "Back to Top",
@@ -809,6 +821,18 @@
         }
       ],
       "registryDependencies": ["pagination-range"]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "The side of an app: opens, folds to icons, can be resized, and is a drawer on phones.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "skip-link",

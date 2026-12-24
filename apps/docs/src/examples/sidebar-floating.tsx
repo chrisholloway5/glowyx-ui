@@ -39,7 +39,7 @@ export default function SidebarFloating() {
       </Sidebar>
       <main className="min-w-0 flex-1 overflow-y-auto p-4">
         <div className="flex items-center gap-2">
-          <SidebarTrigger size="sm" />
+          <SidebarTrigger size="sm" className="-ms-2" />
           <h3 className="font-semibold text-lg">Routes</h3>
         </div>
         <p className="mt-3 max-w-prose text-muted-foreground text-sm">

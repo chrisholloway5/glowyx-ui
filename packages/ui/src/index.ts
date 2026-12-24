@@ -248,6 +248,22 @@ export {
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
 export {
+  AppShell,
+  AppShellBody,
+  type AppShellBodyProps,
+  AppShellFooter,
+  type AppShellFooterOwnProps,
+  type AppShellFooterProps,
+  AppShellHeader,
+  type AppShellHeaderOwnProps,
+  type AppShellHeaderProps,
+  AppShellMain,
+  type AppShellMainOwnProps,
+  type AppShellMainProps,
+  type AppShellOwnProps,
+  type AppShellProps,
+} from "./components/ui/app-shell.js";
+export {
   Autocomplete,
   AutocompleteContent,
   type AutocompleteContentProps,
@@ -1198,6 +1214,30 @@ export {
   type SettingsRowOwnProps,
   type SettingsRowProps,
 } from "./components/ui/settings-list.js";
+export {
+  Sidebar,
+  SidebarContent,
+  type SidebarContentProps,
+  SidebarFooter,
+  type SidebarFooterProps,
+  SidebarHeader,
+  type SidebarHeaderProps,
+  type SidebarMemory,
+  type SidebarOwnProps,
+  type SidebarProps,
+  SidebarProvider,
+  type SidebarProviderOwnProps,
+  type SidebarProviderProps,
+  SidebarRail,
+  type SidebarRailOwnProps,
+  type SidebarRailProps,
+  SidebarTrigger,
+  type SidebarTriggerOwnProps,
+  type SidebarTriggerProps,
+  type SidebarWidth,
+  type UseSidebarReturn,
+  useSidebar,
+} from "./components/ui/sidebar.js";
 export { Skeleton, type SkeletonProps } from "./components/ui/skeleton.js";
 export {
   type SkeletonAnimation,

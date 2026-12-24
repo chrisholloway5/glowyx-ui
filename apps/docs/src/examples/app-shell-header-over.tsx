@@ -33,8 +33,8 @@ export default function AppShellHeaderOver() {
       <AppShellHeader>
         <SidebarTrigger />
         <span className="flex min-w-0 flex-1 items-center gap-2 font-semibold">
-          <Leaf aria-hidden="true" className="size-4.5 text-primary" />
-          Allotment
+          <Leaf aria-hidden="true" className="size-4.5 shrink-0 text-primary max-sm:hidden" />
+          <span className="truncate">Garden</span>
         </span>
         <Button size="sm">Add a bed</Button>
       </AppShellHeader>
