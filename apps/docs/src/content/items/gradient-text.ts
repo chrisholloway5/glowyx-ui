@@ -55,4 +55,12 @@ export default {
   accessibility:
     "Screen readers read the words as usual, and people can select and copy them. The default colours keep 4.5:1 contrast in light and dark mode.",
   motion: `Only the background position moves, which is cheap to paint. ${pausesNote}`,
+  variables: [
+    {
+      name: "--glowyx-gradient-text-duration",
+      type: "time",
+      default: "6s",
+      description: "How long the colours take to pass once; the duration prop comes before it.",
+    },
+  ],
 } as const satisfies Item;

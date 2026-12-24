@@ -52,4 +52,17 @@ export default {
   accessibility:
     "Decorative: hidden from assistive tech, and clicks pass through it. Check your text's contrast over the brightest part of the light.",
   motion: `Three blurred layers drift using transform only; the blur is the costly part. ${pausesNote}`,
+  variables: [
+    {
+      name: "--glowyx-aurora-strength",
+      type: "number",
+      default: "0.35",
+      description: "How strong the light is, from 0 to 1.",
+    },
+    {
+      name: "--glowyx-aurora-blur",
+      default: "80px",
+      description: "How soft the light is; the blur prop comes before it.",
+    },
+  ],
 } as const satisfies Item;

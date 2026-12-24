@@ -118,7 +118,11 @@ describe("GradientText", () => {
     );
     const seconds = (id: string) =>
       screen.getByTestId(id).style.getPropertyValue("--glowyx-gradient-text-duration");
-    expect(seconds("default")).toBe("6s");
+    // Left to the styles, so that a variable set around it counts.
+    expect(seconds("default")).toBe("");
+    expect(document.head.innerHTML + document.body.innerHTML).toContain(
+      "var(--glowyx-gradient-text-duration,6s)",
+    );
     expect(seconds("slow")).toBe("8s");
   });
 
