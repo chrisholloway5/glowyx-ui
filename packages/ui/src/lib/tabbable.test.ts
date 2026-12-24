@@ -92,6 +92,28 @@ describe("tabbableIn", () => {
     ).toEqual(["m", "green", "other-form", "nameless-1", "nameless-2"]);
   });
 
+  it("takes the first of a group whose chosen button is disabled or hidden", () => {
+    expect(
+      stops(`
+        <input type="radio" name="size" checked disabled>
+        <input type="radio" name="size" id="m"><input type="radio" name="size" id="l">
+        <input type="radio" name="colour" id="red"><input type="radio" name="colour" id="green">
+        <input type="radio" name="colour" checked hidden>`),
+    ).toEqual(["m", "red"]);
+  });
+
+  it("takes an editor only for one that says so", () => {
+    expect(
+      stops(`
+        <div id="inherits" contenteditable="inherit"><a id="link" href="/">x</a></div>
+        <div id="nonsense" contenteditable="maybe">x</div>
+        <div id="plain" contenteditable="PLAINTEXT-ONLY">x</div>
+        <div id="editor" contenteditable="true">
+          <p id="part" contenteditable="inherit"><a id="link-in-editor" href="/">x</a></p>
+        </div>`),
+    ).toEqual(["link", "plain", "editor"]);
+  });
+
   it("passes a group by when its chosen button is somewhere else", () => {
     page(`
       <input type="radio" name="size" checked>

@@ -17,8 +17,13 @@ function tabIndexOf(element: Element): number | undefined {
 
 /** Whether people can type in what stands directly in this element. */
 function isEditable(element: Element | null): boolean {
-  const nearest = element?.closest("[contenteditable]")?.getAttribute("contenteditable");
-  return nearest != null && nearest.toLowerCase() !== "false";
+  for (let at = element; at; at = at.parentElement) {
+    const value = at.getAttribute("contenteditable")?.toLowerCase();
+    if (value === "false") return false;
+    if (value === "" || value === "true" || value === "plaintext-only") return true;
+    // Any other word, such as "inherit", leaves it to the element round this one.
+  }
+  return false;
 }
 
 /** Whether this is the line of a `<details>` that opens it. Any further summary is plain text. */
@@ -130,7 +135,7 @@ const inOneGroup = (a: HTMLInputElement, b: HTMLInputElement) =>
 /**
  * The elements inside `root` that Tab stops at, in the order it reaches them. Radio buttons of one
  * group are one stop: the chosen one, or the first while none is. Open shadow roots are looked into;
- * closed ones and frames can't be. `root` itself isn't in the list.
+ * closed ones and frames can't be. `root` itself isn't in the list, nor are the areas of an image map.
  *
  * It reads the page as it is, so call it in an event or an effect, never while rendering. A box that
  * scrolls is only in it with a `tabindex` of its own: browsers disagree on whether Tab stops there.
@@ -142,9 +147,10 @@ export function tabbableIn(root: Element): HTMLElement[] {
     if (!isGroupedRadio(element)) return true;
     const scope = element.getRootNode() as Document | ShadowRoot;
     const chosen = [...scope.querySelectorAll<HTMLInputElement>('input[type="radio" i]')].find(
-      (radio) => radio.checked && inOneGroup(radio, element),
+      // One that is disabled or hidden can't stand for its group: Chrome and Firefox take the first then.
+      (radio) => radio.checked && inOneGroup(radio, element) && isFocusable(radio),
     );
-    // Also when the chosen one lies outside root or is hidden: Tab passes the others by all the same.
+    // Also when the chosen one lies outside root: Tab passes the others by all the same.
     if (chosen) return chosen === element;
     if (seen.some((radio) => inOneGroup(radio, element))) return false;
     seen.push(element);

@@ -12,6 +12,7 @@ const controls = `
   <div id="editor" contenteditable="true" role="textbox" aria-label="Editor">
     Words <a id="link-in-editor" href="#x">and a link</a>
   </div>
+  <div id="inherits" contenteditable="inherit">Not an editor</div>
   <iframe id="frame" title="Frame" srcdoc="<p>Nothing to press</p>" height="40"></iframe>
   <div inert><button id="inert">Inert</button></div>
   <div hidden><button id="hidden">Hidden</button></div>
@@ -35,6 +36,9 @@ const controls = `
   <input type="radio" name="colour" id="red" aria-label="Red" disabled>
   <input type="radio" name="colour" id="green" aria-label="Green">
   <input type="radio" name="colour" id="blue" aria-label="Blue">
+  <input type="radio" name="gone" id="chosen-gone" aria-label="Sold out" checked disabled>
+  <input type="radio" name="gone" id="left" aria-label="Left">
+  <input type="radio" name="gone" id="also-left" aria-label="Also left">
   <div id="host"><button id="slotted">Slotted</button><button slot="none" id="lost">Lost</button></div>
   <div id="handing-on"></div>
   <div id="passed-by" tabindex="-1"></div>
