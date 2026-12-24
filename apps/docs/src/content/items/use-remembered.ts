@@ -86,13 +86,13 @@ export default {
     {
       id: "script",
       title: "Right from the first paint, on a static page",
-      text: '`rememberedScript` gives the text of a small script for the `<head>`. For each key that has a value it puts an attribute on `<html>`, such as `data-remembered-filters-open="false"`, so that CSS can show the right thing at once. The hook keeps the attribute true afterwards. Give a key its `version`, `days` and `store` when the hook has them: `{ key, version: 2 }`. Capitals in a key become small letters, and other signs a hyphen. With a Content Security Policy the script needs your nonce.',
+      text: '`rememberedScript` gives the text of a small script for the `<head>`. For each key that has a value it puts an attribute on `<html>`, such as `data-remembered-filters-open="false"`, so that CSS can show the right thing at once. The hook then keeps an attribute that is there true, but adds none, so use it only for what would jump before React runs. Give a key its `version`, `days` and `store` when the hook has them: `{ key, version: 2 }`. Capitals in a key become small letters, and other signs a hyphen. With a Content Security Policy the script needs your nonce.',
       code: '<html lang="en" suppressHydrationWarning>\n  <head>\n    <script dangerouslySetInnerHTML={{ __html: rememberedScript(["filters-open"]) }} />\n  </head>\n  <body>{children}</body>\n</html>',
     },
     {
       id: "own-store",
       title: "A store of your own",
-      text: "`get` may answer later: `known` stays false until then, for 3 seconds at most. Create the store outside your components. `set` gets `null` when the value is forgotten.",
+      text: "`get` may answer later: `known` stays false until then, for 3 seconds at most. Create the store outside your components. Another store is taken up only together with another key, so where people can change accounts on one page, put the account's id in the key. `set` is called again only when the last call has finished, or when the page is left. It gets `null` when the value is forgotten.",
       code: 'const account: RememberedStore = {\n  get: async (key) => (await fetch("/api/settings/" + key)).text(),\n  set: (key, text) => fetch("/api/settings/" + key, { method: "PUT", body: text, keepalive: true }),\n};',
     },
     {
