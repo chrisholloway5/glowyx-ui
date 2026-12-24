@@ -779,6 +779,45 @@ test("the headings and names in the docs' tables start where their cells do", as
   expect(new Set(alignments)).toEqual(new Set(["start"]));
 });
 
+test("Tab goes through the whole sidebar without leaving the window or moving the page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/docs/components/button/");
+  const links = page.getByRole("navigation", { name: "Docs" }).getByRole("link");
+  const count = await links.count();
+  expect(count).toBeGreaterThan(componentDocs.length);
+  await links.first().focus();
+  const lost: string[] = [];
+  for (let i = 0; i < count; i += 1) {
+    if (i > 0) await page.keyboard.press("Tab");
+    await expect(links.nth(i)).toBeFocused();
+    const { name, seen } = await links.nth(i).evaluate((link) => {
+      const { top, bottom } = link.getBoundingClientRect();
+      const header = document.querySelector("body > header") as HTMLElement;
+      const inside = top >= header.getBoundingClientRect().bottom && bottom <= innerHeight;
+      return { name: link.textContent, seen: inside && scrollY === 0 };
+    });
+    if (!seen) lost.push(name);
+  }
+  expect(lost).toEqual([]);
+});
+
+test("the sidebar opens at the page you are on, however far down its list", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/docs/blocks/analytics-dashboard/");
+  const nav = page.getByRole("navigation", { name: "Docs" });
+  await expect(nav.getByRole("link", { name: "Analytics dashboard" })).toBeInViewport({ ratio: 1 });
+  await page.getByRole("link", { name: "Glowyx UI" }).first().click();
+  await page.getByRole("link", { name: "Browse components" }).click();
+  await expect(nav.getByRole("link", { name: "Components", exact: true })).toBeInViewport({
+    ratio: 1,
+  });
+  await page.locator("main").getByRole("link", { name: "Sparkline" }).click();
+  await expect(page.locator("main h1")).toHaveText("Sparkline");
+  await expect(nav.getByRole("link", { name: "Sparkline" })).toBeInViewport({ ratio: 1 });
+});
+
 test("nothing on the block page takes focus under the site header", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/docs/blocks/analytics-dashboard/");
