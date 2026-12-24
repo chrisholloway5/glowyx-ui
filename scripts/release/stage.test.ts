@@ -13,7 +13,8 @@ const integrityOf = (text: string) => `sha512-${hash("sha512", text, "base64")}`
 let folder: string;
 beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), "glowyx-stage-"));
-  // A stand-in for npm. It says that it is new enough, and writes down what it was asked to do.
+  // A stand-in for npm. It says that it is new enough, writes down what it was asked to do, and prints
+  // a line for each file of a large package.
   writeFileSync(
     join(folder, "npm.mjs"),
     `import { writeFileSync } from "node:fs";
@@ -21,6 +22,7 @@ const args = process.argv.slice(2);
 if (args[0] === "--version") console.log("11.21.3");
 else {
   writeFileSync(${JSON.stringify(join(folder, "asked.json"))}, JSON.stringify(args));
+  console.error("npm notice 1.2kB dist/button.js\\n".repeat(50_000));
   console.log("+ glowyx-ui@0.1.0 (staged with id 1234-5678)");
 }
 `,
@@ -57,7 +59,10 @@ function run(...args: string[]) {
     GITHUB_OUTPUT: join(folder, "output"),
     GITHUB_STEP_SUMMARY: join(folder, "summary"),
   };
-  const { status } = spawnSync(process.execPath, [script, folder, ...args], { env });
+  const { status } = spawnSync(process.execPath, [script, folder, ...args], {
+    env,
+    stdio: "ignore",
+  });
   const read = (name: string) =>
     existsSync(join(folder, name)) ? readFileSync(join(folder, name), "utf8") : "";
   const asked = read("asked.json");
