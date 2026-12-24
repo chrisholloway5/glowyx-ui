@@ -101,10 +101,12 @@ const OWN_HUE = own.light.primary[2];
 /**
  * The most of each glow that lies under text, over the background: Beams, and in light mode a speck
  * of Particles in its own pool of light. Waves is stronger on paper, but its blur keeps it below.
+ * Measured on pictures of the effects, which show a little more than their own numbers say:
+ * e2e/theme-glows.spec.ts holds these to it.
  */
 export const glowUnderText: Record<Mode, readonly [number, number, number]> = {
-  light: [0.27, 0.3, 0.36],
-  dark: [0.34, 0.26, 0.05],
+  light: [0.27, 0.3, 0.38],
+  dark: [0.35, 0.26, 0.05],
 };
 /** The most of a glow that Tilt Card and Spotlight Card let through, over a card. */
 export const GLOW_ON_CARD = 0.2;
