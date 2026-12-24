@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "glowyx-ui/theme.css";
 @import "./styles/page.css";
+@import "./styles/panel.css";
 @import "./styles/found.css";
 @import "./styles/nav.css";
 @import "./styles/themes.css";

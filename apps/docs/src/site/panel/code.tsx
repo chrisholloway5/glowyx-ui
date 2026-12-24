@@ -2,7 +2,6 @@
 
 import { Button } from "glowyx-ui";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { codeColorVars } from "../code-colors";
 import { CopyButton } from "../copy-button";
 import { copyOf, type Printed, type Run } from "./print.ts";
 
@@ -73,7 +72,7 @@ export function PanelCode({
     });
   const { runs, head } = printed;
   return (
-    <div dir="ltr" style={codeColorVars} className="code relative bg-(--shiki-background)">
+    <div dir="ltr" className="code relative bg-muted">
       {/* The strip for the Copy button is outside the part that scrolls, so no code runs under it. */}
       <div
         id="usage"

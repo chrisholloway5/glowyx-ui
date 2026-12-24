@@ -40,6 +40,14 @@
   }
 }
 
+/* A stage that its own button holds. Written out, because :is() can't hold a pseudo-element. */
+[data-stopped] *,
+[data-stopped] *::before,
+[data-stopped] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: it stops the motion of any piece */
+  animation-play-state: paused !important;
+}
+
 /* The stage stands over the controls there. */
 [data-panel-stage].sticky ~ *,
 .contents:has(> [data-panel-stage].sticky) ~ [data-panel-controls] :is(button, input) {
@@ -65,11 +73,11 @@
   }
   &::before {
     top: 0;
-    background: linear-gradient(var(--shiki-background), transparent);
+    background: linear-gradient(var(--muted), transparent);
   }
   &::after {
     bottom: 0;
-    background: linear-gradient(transparent, var(--shiki-background));
+    background: linear-gradient(transparent, var(--muted));
   }
   &[data-above]::before,
   &[data-below]::after {
@@ -89,20 +97,17 @@
   }
 }
 
-/* A stage or an example that nobody has started yet while motion is paused for the site, and one that
-   its own button holds. No :is(): it can't hold a pseudo-element. */
+/* One that nobody has started yet while motion is paused for the site. What plays once shows its end. */
 html[data-motion] [data-moves="always"]:not([data-told]) *,
 html[data-motion] [data-moves="always"]:not([data-told]) *::before,
-html[data-motion] [data-moves="always"]:not([data-told]) *::after,
-[data-stopped] *,
-[data-stopped] *::before,
-[data-stopped] *::after {
+html[data-motion] [data-moves="always"]:not([data-told]) *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: it stops the motion of any piece */
   animation-play-state: paused !important;
 }
-/* What plays once shows how it ends. */
 html[data-motion] [data-moves="once"]:not([data-told]) *,
 html[data-motion] [data-moves="once"]:not([data-told]) *::before,
 html[data-motion] [data-moves="once"]:not([data-told]) *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: it stops the motion of any piece */
   animation: none !important;
 }
 

@@ -43,7 +43,7 @@ const read = (path: string) => readFileSync(path, "utf8").replaceAll("\r\n", "\n
 const readText = (path: string) => (existsSync(path) ? read(path) : undefined);
 
 /** Without the lines that are for this repository's linter. */
-const withoutNotes = (code: string) =>
+export const withoutNotes = (code: string) =>
   code.replaceAll(/^[ \t]*(?:\/\/ biome-ignore .*|\{\/\* biome-ignore .*\*\/\})\n/gm, "");
 
 /** The code of a scene, by its key. */
