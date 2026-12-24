@@ -171,6 +171,14 @@ export function useDatePopupFrame() {
       event.preventDefault();
       if (!open) button.current?.click();
     },
+    onFocusCapture: (event: FocusEvent<HTMLElement>) => {
+      const { target, relatedTarget } = event;
+      if (!target.hasAttribute("data-base-ui-focus-guard")) return;
+      if (isWithin(frame.current, relatedTarget) || isWithin(popup.current, relatedTarget)) return;
+      // Tab comes from elsewhere while the popup is open. The guard would send it back there.
+      event.stopPropagation();
+      (startOf(popup.current) ?? button.current)?.focus();
+    },
     onBlur: (event: FocusEvent<HTMLElement>) => {
       if (!open) return;
       // Before the field's own handler, which mergeProps runs after this one.
@@ -238,8 +246,8 @@ export interface DatePopupTriggerProps
     UseFieldGroupReturn<FieldGroupList>,
     "rootProps" | "inputProps" | "disabled" | "invalid"
   >;
-  /** What is chosen, in words. */
-  text: ReactNode;
+  /** What is chosen, in words. `children` stand in its place. */
+  text?: ReactNode | undefined;
   /** Its name where no Field and no `aria-label` gives it one. */
   label: string;
   clearable?: boolean | undefined;
@@ -260,12 +268,13 @@ export const DatePopupTrigger = forwardRef<HTMLButtonElement, DatePopupTriggerPr
       "aria-label": ownLabel,
       "aria-labelledby": ownLabelledBy,
       "aria-describedby": ownDescribedBy,
+      children,
       ...props
     },
     ref,
   ) {
     const { button } = useDatePopup();
-    const { ref: frameRef, onBlur, onKeyDown } = useDatePopupFrame();
+    const { ref: frameRef, ...frameProps } = useDatePopupFrame();
     const buttonRef = useMergedRefs<HTMLButtonElement>(button, ref);
     const {
       "aria-labelledby": fieldLabel,
@@ -277,7 +286,7 @@ export const DatePopupTrigger = forwardRef<HTMLButtonElement, DatePopupTriggerPr
     const labelledBy = ownLabelledBy ?? (ownLabel ? undefined : fieldLabel);
     return (
       <div
-        {...mergeProps<"div">(rootProps as ComponentPropsWithoutRef<"div">, { onBlur, onKeyDown })}
+        {...mergeProps<"div">(rootProps as ComponentPropsWithoutRef<"div">, frameProps)}
         ref={frameRef}
         data-slot="date-popup-frame"
         className={cn("relative w-full min-w-0", className)}
@@ -299,7 +308,12 @@ export const DatePopupTrigger = forwardRef<HTMLButtonElement, DatePopupTriggerPr
               aria-labelledby={labelledBy}
               aria-describedby={[described, ownDescribedBy].filter(Boolean).join(" ") || undefined}
             >
-              <FieldTriggerValue>{text}</FieldTriggerValue>
+              {children ?? (
+                // On a page that runs the other way "24 Dec 2026" would begin with its month.
+                <FieldTriggerValue>
+                  {text ? <bdi data-slot="date-popup-text">{text}</bdi> : null}
+                </FieldTriggerValue>
+              )}
             </FieldTrigger>
           )}
         />

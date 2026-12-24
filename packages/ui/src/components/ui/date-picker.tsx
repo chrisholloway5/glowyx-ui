@@ -248,6 +248,7 @@ export const DatePickerField = forwardRef<HTMLDivElement, DatePickerFieldProps>(
           onKeyDown?.(event);
           frame.onKeyDown(event);
         }}
+        onFocusCapture={frame.onFocusCapture}
         onBlur={(event) => {
           onBlur?.(event);
           frame.onBlur(event);
