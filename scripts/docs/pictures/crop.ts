@@ -10,28 +10,30 @@ const CLOSEST = 256;
 /** What would need more than this only because it is long is shown from its beginning instead, in less. */
 const LONG = { most: 560, instead: 480 };
 
-const between = (low: number, value: number, high: number) => Math.max(low, Math.min(value, high));
-
 /** How wide a crop has to be to hold all of a box, with room round it. */
 export const widthFor = ({ width, height }: Pick<Box, "width" | "height">) =>
   Math.max(CLOSEST, width + 2 * ROOM, (height + 2 * ROOM) * SHAPE);
 
-/** The crop that shows a piece as large as it can. It never leaves the window. */
-export function cropRound(box: Box, window: { width: number; height: number }): Box {
+/**
+ * The crop that shows a piece as large as it can, its beginning or its end when it is long. It may be
+ * larger than the window: the ground goes on round it.
+ */
+export function cropRound(box: Box, end = false): Box {
   const all = widthFor(box);
   const wide = Math.max(CLOSEST, box.width + 2 * ROOM);
-  const most = Math.min(window.width, window.height * SHAPE);
   const long = all > Math.max(wide, LONG.most);
-  const width = Math.min(long ? Math.max(wide, LONG.instead) : all, most);
+  const width = long ? Math.max(wide, LONG.instead) : all;
   const height = width / SHAPE;
-  // Something long begins where the picture begins, and goes on below it.
-  const top = long ? box.y - ROOM : box.y + (box.height - height) / 2;
-  return {
-    x: between(0, box.x + (box.width - width) / 2, window.width - width),
-    y: between(0, top, window.height - height),
-    width,
-    height,
-  };
+  const middle = box.y + (box.height - height) / 2;
+  const edge = end ? box.y + box.height + ROOM - height : box.y - ROOM;
+  return { x: box.x + (box.width - width) / 2, y: long ? edge : middle, width, height };
+}
+
+/** Whether two boxes are so far apart that a picture of both would show mostly what is between them. */
+export function farApart(a: Box, b: Box): boolean {
+  const gap = (one: number, size: number, other: number, otherSize: number) =>
+    Math.max(other - (one + size), one - (other + otherSize));
+  return Math.max(gap(a.x, a.width, b.x, b.width), gap(a.y, a.height, b.y, b.height)) > 80;
 }
 
 /** The largest crop inside a box, for what fills the place it gets: a background. */

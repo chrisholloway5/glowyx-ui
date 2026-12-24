@@ -1,26 +1,26 @@
 /** Looks at finished pictures: which say little, and all of them on one sheet for people to look at. */
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 
 /** Small and grey, which is enough to tell pictures apart. */
 const SMALL = { width: 64, height: 40 };
 /** When what is painted lies within less than this share of the plate, the plate is nearly empty. */
-const LITTLE = 0.12;
+const LITTLE = 0.05;
 /** Pictures whose points differ by less than this, out of 255, look the same. */
-const SAME = 1.5;
+const SAME = 1;
+
+/** Sharp keeps a file that it opened itself open for a while, and then Windows can't remove it. */
+const open = (file: string) => sharp(readFileSync(file));
 
 async function grey(file: string): Promise<Uint8Array> {
   const { width, height } = SMALL;
-  return sharp(file).resize(width, height, { fit: "fill" }).greyscale().raw().toBuffer();
+  return open(file).resize(width, height, { fit: "fill" }).greyscale().raw().toBuffer();
 }
 
 /** The share of the plate that holds all that isn't its ground, which is the colour of its corner. */
 async function filled(file: string): Promise<number> {
-  const { data, info } = await sharp(file)
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
+  const { data, info } = await open(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const ground = data.subarray(0, 3);
   let [left, top, right, bottom] = [info.width, info.height, 0, 0];
   for (let at = 0; at < data.length; at += 3) {
@@ -76,7 +76,7 @@ export async function sheet(folder: string, ids: readonly string[], file: string
     for (const [i, mode] of ["light", "dark"].entries()) {
       const picture = join(folder, `${id}-${mode}.webp`);
       if (!existsSync(picture)) continue;
-      const input = await sharp(picture).resize(width, height, { fit: "contain" }).toBuffer();
+      const input = await open(picture).resize(width, height, { fit: "contain" }).toBuffer();
       parts.push({ input, left: left + i * (width + 2), top: top + line });
     }
   }

@@ -47,6 +47,7 @@ export default {
   examples: ["click-burst-like", "click-burst-save-button"],
   props: [{ component: "ClickBurst", rows: clickBurstProps, inherits: renderNote("span") }],
   // Its props take any colour, number and distance, and at rest it looks like nothing at all.
+  picture: { press: "Like", after: 220 },
   variants: null,
   accessibility:
     "The burst is hidden from assistive tech and never gets in the way of the click. Enter and Space set it off too. Don't let it be the only sign that something worked: change the label or show a message.",

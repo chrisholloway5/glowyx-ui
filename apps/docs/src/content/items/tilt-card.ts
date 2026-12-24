@@ -58,6 +58,7 @@ export default {
   examples: ["tilt-card-pricing-card", "tilt-card-whole-card-as-a-link"],
   props: [{ component: "TiltCard", rows: tiltCardProps, inherits: renderNote("div") }],
   // At rest every combination of its props looks like a Card, so there are no looks to list.
+  picture: { hover: "Team" },
   variants: null,
   accessibility:
     "Tilt Card is a Card, and screen readers and the keyboard use it as one. The light stays behind the words: on the card's own background, the default colours leave muted, link and error text at 4.5:1 or more, in light and dark mode. Touch leaves it flat.",

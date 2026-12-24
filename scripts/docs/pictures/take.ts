@@ -8,17 +8,19 @@ import { pictureSizes } from "../../../apps/docs/src/site/picture-src.ts";
 import type { Box, Drawn } from "../../../packages/ui/e2e/pieces/app/probes/picture.ts";
 import { openPiece } from "../../../packages/ui/e2e/pieces/page.ts";
 import { repo } from "../../items/load.ts";
-import { cropInside, cropRound, widthFor } from "./crop.ts";
+import { cropInside, cropRound, farApart, SHAPE, widthFor } from "./crop.ts";
 import { exampleOf, type Mode, modes, pictureFile, type Shot } from "./shots.ts";
 
 const plate = pictureSizes.piece;
 
 /** What a piece is laid out in: a window with room for a menu below it, and for the picture above it. */
-const ROOMY = { width: 640, height: 1000 };
+const ROOMY = { width: 688, height: 1000 };
 /** The sharpness that the closest crop needs. */
 const SHARP = 2.5;
 /** For what is as wide as its place: narrower windows, in which it comes out larger. */
 const NARROWER = [400, 480];
+/** For a background, whose words have to fit in as well. */
+const BACKGROUNDS = [528, 640, 752, 880];
 /** For what covers the page, such as a dialog: the whole window is the picture. */
 const PAGES = [440, 520, 600, 720, 880].map((width) => ({ width, height: (width * 5) / 8 }));
 
@@ -63,6 +65,11 @@ async function resize(page: Page, window: { width: number; height: number }): Pr
   return drawn(page);
 }
 
+const scrollToEnd = (page: Page) =>
+  page.evaluate(() => {
+    for (const el of document.querySelectorAll("main *")) el.scrollTop = el.scrollHeight;
+  });
+
 const round = (a: Box | undefined, b: Box | undefined): Box | undefined => {
   if (!a || !b) return a ?? b;
   const [x, y] = [Math.min(a.x, b.x), Math.min(a.y, b.y)];
@@ -89,26 +96,44 @@ async function layOut(page: Page): Promise<void> {
   await resize(page, { ...ROOMY, width: best.width });
 }
 
+/** Lays a background out so that it has the shape of the picture, or as nearly as it comes to it. */
+async function layOutBackground(page: Page): Promise<void> {
+  for (const width of BACKGROUNDS) {
+    const { piece } = await resize(page, { ...ROOMY, width });
+    if (piece && piece.width / piece.height >= SHAPE * 0.97) return;
+  }
+}
+
 /** Opens what the piece opens: what the entry says, else what the page finds by itself. */
-async function act(page: Page, id: string, { press, hover, after }: PictureNotes): Promise<void> {
+async function act(page: Page, id: string, notes: PictureNotes, wait: number): Promise<void> {
+  const { press, hover, after } = notes;
   const main = page.getByRole("main");
-  if (hover) await main.getByText(hover).or(main.getByLabel(hover)).first().hover();
-  else if (press) await main.getByRole("button", { name: press }).first().click();
-  else if (press !== false) {
-    const how = await page.evaluate((id) => window.probes.opener(id), id);
+  let acted = true;
+  if (hover) {
+    const named = main
+      .getByText(hover)
+      .or(main.getByLabel(hover))
+      .or(main.getByRole("link", { name: hover }));
+    await named.filter({ visible: true }).first().hover();
+  } else if (press) await main.getByRole("button", { name: press }).first().click();
+  else {
+    const find = (id: string) => window.probes.opener(id);
+    const how = press === false ? undefined : await page.evaluate(find, id);
     const part = page.locator("[data-picture]");
     if (how === "hover") await part.hover();
     if (how === "press") await part.click();
     if (how === "menu") await part.click({ button: "right" });
-    if (!how && !after) return;
+    acted = how !== undefined;
   }
+  // Told when to look, look then: a moment later it may be over.
+  if (after !== undefined) return page.waitForTimeout(after);
   // A tooltip waits a moment before it opens.
-  await page.waitForTimeout(after ?? 700);
+  await page.waitForTimeout(Math.max(wait, acted ? 700 : 0));
   await settle(page);
 }
 
 /** The crop for what can be seen now. For what covers the page it changes the window first. */
-async function frame(page: Page, fills: boolean): Promise<Box> {
+async function frame(page: Page, fills: boolean, end = false): Promise<Box> {
   const now = await drawn(page);
   if (now.popup && now.covered) {
     for (const window of PAGES) {
@@ -116,14 +141,43 @@ async function frame(page: Page, fills: boolean): Promise<Box> {
       if (!long || window === PAGES.at(-1)) return { x: 0, y: 0, ...window };
     }
   }
-  const box = round(now.piece, now.popup);
+  // A message in the corner of the window is all there is to show of it.
+  const alone = now.piece && now.popup && farApart(now.piece, now.popup);
+  const box = alone ? now.popup : round(now.piece, now.popup);
   if (!box) throw new Error("draws nothing");
-  if (fills) return cropInside(box);
-  return cropRound(box, page.viewportSize() ?? ROOMY);
+  return fills ? cropInside(box) : cropRound(box, end);
 }
 
-const png = (page: Page, clip?: Box) =>
-  page.screenshot({ ...(clip && { clip }), scale: "device", animations: "allow", caret: "hide" });
+/** Photographs a crop. Where it is larger than the window, the page's ground goes on. */
+async function photograph(page: Page, crop: Box): Promise<Buffer> {
+  const window = page.viewportSize() ?? ROOMY;
+  const [left, top] = [Math.max(0, crop.x), Math.max(0, crop.y)];
+  const clip = {
+    x: left,
+    y: top,
+    width: Math.min(window.width, crop.x + crop.width) - left,
+    height: Math.min(window.height, crop.y + crop.height) - top,
+  };
+  const png = await page.screenshot({ clip, scale: "device", animations: "allow", caret: "hide" });
+  const scale = await page.evaluate(() => devicePixelRatio);
+  const over = (length: number) => Math.max(0, Math.round(length * scale));
+  const around = {
+    left: over(left - crop.x),
+    top: over(top - crop.y),
+    right: over(crop.x + crop.width - window.width),
+    bottom: over(crop.y + crop.height - window.height),
+  };
+  if (Object.values(around).every((length) => length === 0)) return png;
+  const [r = 0, g = 0, b = 0] = await sharp(png)
+    .extract({ left: 0, top: 0, width: 1, height: 1 })
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+  return sharp(png)
+    .extend({ ...around, background: { r, g, b } })
+    .png()
+    .toBuffer();
+}
 
 /** A window's picture, made as small as the site shows it. */
 const small = (image: Buffer, { width, height }: { width: number; height: number }) =>
@@ -134,33 +188,34 @@ const small = (image: Buffer, { width, height }: { width: number; height: number
 
 export type Pictures = Map<string, Buffer>;
 
-async function takeModes(page: Page, take: (mode: Mode) => Promise<void>): Promise<void> {
-  for (const mode of modes) {
-    await page.evaluate((mode) => window.probes.setMode(mode === "dark" ? mode : ""), mode);
-    await take(mode);
-  }
-}
+const setMode = (page: Page, mode: Mode) =>
+  page.evaluate((mode) => window.probes.setMode(mode === "dark" ? mode : ""), mode);
 
 /** The two pictures of a component, chart, effect or animated icon. */
 export async function takePiece(browser: Browser, item: DrawnItem): Promise<Pictures> {
   const { id, picture = {} } = item;
-  const page = await open(browser, { id, show: exampleOf(item) }, ROOMY, SHARP);
-  try {
-    const fills = item.category === "background-effects";
-    if (fills) await resize(page, { ...ROOMY, width: 528 });
-    else await layOut(page);
-    // What an effect ends with is what it leaves on the page. One that never ends is on its way by then.
-    const after = picture.after ?? (item.kind === "effect" ? 2000 : undefined);
-    await act(page, id, { ...picture, ...(after !== undefined && { after }) });
-    const clip = await frame(page, fills);
-    const taken: Pictures = new Map();
-    await takeModes(page, async (mode) => {
-      taken.set(pictureFile({ id }, mode), await small(await png(page, clip), plate));
-    });
-    return taken;
-  } finally {
-    await page.close();
+  const taken: Pictures = new Map();
+  const fills = item.category === "background-effects";
+  // What is over in a moment has to happen once for each mode.
+  const times = picture.after === undefined ? [modes] : modes.map((mode) => [mode]);
+  for (const once of times) {
+    const page = await open(browser, { id, show: exampleOf(item) }, ROOMY, SHARP);
+    try {
+      if (once[0]) await setMode(page, once[0]);
+      await (fills ? layOutBackground(page) : layOut(page));
+      if (picture.end) await scrollToEnd(page);
+      // An effect is shown as it leaves the page. One that never ends is on its way by then.
+      await act(page, id, picture, item.kind === "effect" ? 2000 : 0);
+      const crop = await frame(page, fills, picture.end);
+      for (const mode of once) {
+        if (mode !== once[0]) await setMode(page, mode);
+        taken.set(pictureFile({ id }, mode), await small(await photograph(page, crop), plate));
+      }
+    } finally {
+      await page.close();
+    }
   }
+  return taken;
 }
 
 /** The pictures of a template: its first window on a desktop, a tablet and a phone. */
@@ -179,9 +234,11 @@ export async function takeTemplate(
     try {
       await page.waitForTimeout(600);
       await settle(page);
-      await takeModes(page, async (mode) => {
-        taken.set(pictureFile(shot, mode), await small(await png(page), size));
-      });
+      for (const mode of modes) {
+        await setMode(page, mode);
+        const image = await photograph(page, { x: 0, y: 0, ...window });
+        taken.set(pictureFile(shot, mode), await small(image, size));
+      }
     } finally {
       await page.close();
     }

@@ -129,6 +129,8 @@ export interface PictureNotes {
   press?: string | false;
   hover?: string;
   after?: number;
+  /** Shows the end of what is too long for a picture, and scrolls to the end of what scrolls. */
+  end?: true;
 }
 
 /** Its file: components/ui/<id>.tsx. */
