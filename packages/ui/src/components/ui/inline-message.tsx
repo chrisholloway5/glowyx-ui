@@ -61,7 +61,8 @@ export const InlineMessage = forwardRef<HTMLSpanElement, InlineMessageProps>(fun
   },
   ref,
 ) {
-  const empty = Children.toArray(children).length === 0;
+  // "" is how many a state says that there is no message.
+  const empty = Children.toArray(children).every((child) => child === "");
   const word = toneLabel === undefined ? toneLabels[tone] : toneLabel;
   let mark = icon;
   if (icon === undefined) {

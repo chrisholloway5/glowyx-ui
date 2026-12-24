@@ -42,7 +42,7 @@ describe("InlineMessage", () => {
 
   it("is empty for every child that draws nothing, with an icon too", () => {
     const { rerender } = render(<InlineMessage tone="error" />);
-    for (const nothing of [null, false, undefined]) {
+    for (const nothing of [null, false, undefined, ""]) {
       rerender(<InlineMessage tone="error">{nothing}</InlineMessage>);
       expect(message()).toBeEmptyDOMElement();
     }
