@@ -1,8 +1,15 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
 
 const open = fixture("../items/fit-text.fixture");
 const everywhere = { tag: "@engines" };
+
+const repo = join(import.meta.dirname, "../../../..");
+const archivo = readFileSync(join(repo, "apps/docs/src/fonts/archivo.woff2")).toString("base64");
+/** The font of our site, for a test that a system's own fonts would pass on Linux whatever we do. */
+const webFont = `@font-face{font-family:Archivo;font-weight:100 900;src:url(data:font/woff2;base64,${archivo})}body{font-family:Archivo!important}`;
 
 /** What each line of a Fit Text takes of the place it has, as it is drawn. */
 const lines = (page: Page, id: string) =>
@@ -24,7 +31,7 @@ const lines = (page: Page, id: string) =>
     );
 
 /** As a browser without `text-fit` sees the page: the script and the size it writes are all there is. */
-async function withoutTextFit(page: Page) {
+async function withoutTextFit(page: Page, host = "") {
   await page.addInitScript(() => {
     const { supports } = CSS;
     CSS.supports = (...args: string[]) =>
@@ -32,12 +39,12 @@ async function withoutTextFit(page: Page) {
   });
   await page.goto("about:blank");
   await open(page, {
-    host: "[data-slot=fit-text-line]{text-fit:none!important;font-size:var(--glowyx-fit-text-size)!important}",
+    host: `${host}[data-slot=fit-text-line]{text-fit:none!important;font-size:var(--glowyx-fit-text-size)!important}`,
   });
 }
 
 for (const [name, start] of [
-  ["by itself", (page: Page) => open(page)],
+  ["by itself", (page: Page, host?: string) => open(page, { host })],
   ["with the script", withoutTextFit],
 ] as const) {
   test.describe(name, () => {
@@ -51,6 +58,26 @@ for (const [name, start] of [
           const [line] = await lines(page, "line");
           expect(line?.part, `at ${width}px`).toBeGreaterThan(0.98);
           expect(line?.part, `at ${width}px`).toBeLessThanOrEqual(1.001);
+        }
+      },
+    );
+
+    test(
+      "makes its line as tall as the letters are, so that it covers nothing",
+      everywhere,
+      async ({ page }) => {
+        await start(page, webFont);
+        const below = page.getByTestId("below");
+        for (const width of [1000, 500, 320]) {
+          await page.setViewportSize({ width, height: 800 });
+          await page.evaluate(() => document.fonts.ready);
+          const [line] = await lines(page, "line");
+          // Line height by width: the same at every size.
+          expect((line?.height ?? 0) / (line?.width ?? 1), `at ${width}px`).toBeCloseTo(0.19, 1);
+          const shown = await below.screenshot();
+          await page.getByTestId("line").evaluate((el) => el.style.setProperty("opacity", "0"));
+          expect(shown.equals(await below.screenshot()), `bare at ${width}px`).toBe(true);
+          await page.getByTestId("line").evaluate((el) => el.style.removeProperty("opacity"));
         }
       },
     );
