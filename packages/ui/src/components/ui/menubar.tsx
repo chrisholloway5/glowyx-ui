@@ -16,6 +16,7 @@ import {
   useContext,
   useState,
 } from "react";
+import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -105,6 +106,7 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(function Menubar
   const isVertical = orientation === "vertical";
   const folds = overflow === "menu" && !isVertical;
   const scrolls = overflow === "scroll" && !isVertical;
+  const hydrated = useHydrated();
   const menus = menusOf(children);
   const {
     ref: rowRef,
@@ -143,6 +145,9 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(function Menubar
             isVertical ? "flex-col py-1" : "items-center px-1",
             // Once something is hidden, it has to know how much room there is for it to come back.
             hidden.size > 0 ? "w-full" : "w-fit",
+            // Until it is known what fits, or the page would scroll sideways. Then the focus ring needs
+            // the room.
+            folds && !hydrated && "overflow-hidden",
             variant === "framed" && "rounded-md border border-border bg-background",
           ),
           className,
@@ -240,7 +245,18 @@ export const MenubarTrigger = forwardRef<HTMLButtonElement, MenubarTriggerProps>
     const place = useContext(PlaceContext);
     const ref = useMergedRefs<HTMLElement>(place.ref, forwardedRef as RefCallback<HTMLElement>);
     if (place.in === "more") {
-      return <MenuSubTrigger disabled={props.disabled}>{props.children}</MenuSubTrigger>;
+      // What names a word goes with it. The rest was made for a button in the bar.
+      return (
+        <MenuSubTrigger
+          disabled={props.disabled}
+          title={props.title}
+          aria-label={props["aria-label"]}
+          aria-labelledby={props["aria-labelledby"]}
+          aria-describedby={props["aria-describedby"]}
+        >
+          {props.children}
+        </MenuSubTrigger>
+      );
     }
     return (
       <BaseMenu.Trigger

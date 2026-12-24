@@ -123,6 +123,31 @@ describe("Menubar", () => {
     );
   });
 
+  it("keeps the name of a word that is only an icon under More", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <style>{`[data-slot=menubar]{width:50px}[data-slot=menubar-trigger]{width:50px}`}</style>
+        <Menubar label="Document">
+          <OneMenu name="File" />
+          <MenubarMenu>
+            <MenubarTrigger aria-label="Account">
+              <svg aria-hidden="true" />
+            </MenubarTrigger>
+            <MenuContent>
+              <MenuItem>Sign out</MenuItem>
+            </MenuContent>
+          </MenubarMenu>
+        </Menubar>
+      </>,
+    );
+    await user.click(word("More"));
+    expect(await screen.findByRole("menuitem", { name: "Account" })).toHaveAttribute(
+      "aria-haspopup",
+      "menu",
+    );
+  });
+
   it("closes a menu whose word goes out of sight, also one that the app opened", async () => {
     const onOpenChange = vi.fn();
     const menuProps = { open: true, onOpenChange };
@@ -180,6 +205,8 @@ describe("Menubar", () => {
     const html = renderToString(<Example />);
     for (const name of names) expect(html).toContain(`>${name}<`);
     expect(html).not.toContain("More");
+    // Cut off until it is known what fits, or the page would scroll sideways.
+    expect(html).toContain("overflow-hidden");
   });
 
   it("has no axe violations", async () => {
