@@ -1,0 +1,408 @@
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { type ReactNode, StrictMode, useState } from "react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import type { FormResult } from "../../hooks/use-form-submit.js";
+import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
+import { Input } from "./input.js";
+import { SaveBar } from "./save-bar.js";
+import {
+  SettingsForm,
+  type SettingsFormProps,
+  SettingsPanel,
+  SettingsPanelBody,
+  SettingsPanelDescription,
+  SettingsPanelFooter,
+  SettingsPanelHeader,
+  SettingsPanelLock,
+  SettingsPanelTitle,
+  useSettingsBar,
+  useSettingsLock,
+} from "./settings-parts.js";
+import { Switch } from "./switch.js";
+
+type Values = { [name: string]: unknown };
+
+function Text({ name, defaultValue }: { name: string; defaultValue?: string }) {
+  return (
+    <Field name={name}>
+      <FieldLabel>{name}</FieldLabel>
+      <Input defaultValue={defaultValue} required {...useSettingsLock()} />
+      <FieldDescription>About {name}</FieldDescription>
+      <FieldError />
+    </Field>
+  );
+}
+
+function News({ defaultChecked }: { defaultChecked: boolean }) {
+  return (
+    <Field name="news">
+      <FieldLabel>news</FieldLabel>
+      <Switch defaultChecked={defaultChecked} {...useSettingsLock()} />
+    </Field>
+  );
+}
+
+function Panel({
+  title,
+  lock,
+  extra,
+  ...props
+}: Omit<SettingsFormProps<Values>, "children" | "title"> & {
+  title: string;
+  lock?: ReactNode;
+  extra?: ReactNode;
+}) {
+  return (
+    <SettingsForm<Values> {...props}>
+      {(first) => (
+        <>
+          <SettingsPanelHeader>
+            <SettingsPanelTitle>{title}</SettingsPanelTitle>
+          </SettingsPanelHeader>
+          {lock}
+          <SettingsPanelBody>
+            {Object.entries(first).map(([name, value]) =>
+              typeof value === "boolean" ? (
+                <News key={name} defaultChecked={value} />
+              ) : (
+                <Text key={name} name={name} defaultValue={String(value)} />
+              ),
+            )}
+            {extra}
+          </SettingsPanelBody>
+          <SettingsPanelFooter />
+        </>
+      )}
+    </SettingsForm>
+  );
+}
+
+/** Keeps what was saved, as a page does that hears from its server. */
+function Page({ reply }: { reply: (values: Values) => Values }) {
+  const [values, setValues] = useState<Values>({ name: "Ada", city: "Leeds" });
+  return (
+    <>
+      <Panel
+        title="Profile"
+        values={values}
+        action={async (given) => {
+          setValues(reply(given));
+        }}
+      />
+      <button type="button" onClick={() => setValues({ name: "Bo", city: "York" })}>
+        Somebody else
+      </button>
+    </>
+  );
+}
+
+const Plan = () => <SettingsPanelLock reason="Part of the Studio plan" />;
+const Bar = () => <SaveBar {...useSettingsBar()} />;
+
+const ok = async () => {};
+const field = (name: string) => screen.getByRole<HTMLInputElement>("textbox", { name });
+const panel = (name: string) => within(screen.getByRole("region", { name }));
+const save = (name: string) => userEvent.click(panel(name).getByRole("button", { name: "Save" }));
+const state = (name: string) => screen.getByRole("region", { name }).getAttribute("data-state");
+const type = async (name: string, text: string) => {
+  await userEvent.clear(field(name));
+  await userEvent.type(field(name), text);
+};
+/** What stands beside its Save, and not what is only said. */
+const beside = (name: string) =>
+  screen.getByRole("region", { name }).querySelector("[data-slot=settings-panel-actions] > span")
+    ?.textContent;
+const reaches = (name: string, wanted: string) => waitFor(() => expect(state(name)).toBe(wanted));
+
+describe("SettingsPanel", () => {
+  it("is a section named by its title, whose level can change", async () => {
+    const { container } = render(
+      <SettingsPanel id="team" className="mine" tone="danger" layout="plain">
+        <SettingsPanelHeader>
+          <SettingsPanelTitle render={<h3 />}>Delete the team</SettingsPanelTitle>
+          <SettingsPanelDescription>There is no way back.</SettingsPanelDescription>
+        </SettingsPanelHeader>
+        <SettingsPanelBody>Everything goes.</SettingsPanelBody>
+        <SettingsPanelFooter note="In 14 days">
+          <button type="button">Delete</button>
+        </SettingsPanelFooter>
+      </SettingsPanel>,
+    );
+    const region = screen.getByRole("region", { name: "Delete the team" });
+    expect(region).toHaveAttribute("id", "team");
+    expect(region).toHaveClass("mine");
+    expect(region).toHaveAttribute("data-tone", "danger");
+    expect(screen.getByRole("heading", { level: 3 })).toBeInTheDocument();
+    // Without a form there is nothing to save.
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+    await expectNoA11yViolations(container);
+  });
+
+  it("draws no foot with nothing in it", () => {
+    render(
+      <SettingsPanel aria-label="Empty">
+        <SettingsPanelFooter data-testid="foot" />
+      </SettingsPanel>,
+    );
+    expect(screen.queryByTestId("foot")).toBeNull();
+    expect(screen.getByRole("region", { name: "Empty" })).toBeInTheDocument();
+  });
+});
+
+describe("SettingsPanelLock", () => {
+  const locked = (
+    action: () => Promise<void>,
+    reason: string | null = "Managed by your school",
+  ) => (
+    <Panel
+      title="Profile"
+      values={{ name: "Ada", news: true }}
+      action={action}
+      lock={<SettingsPanelLock reason={reason} action={<a href="/who">Who?</a>} />}
+    />
+  );
+
+  it("describes each field by its reason, leaves them readable and sends nothing", async () => {
+    const action = vi.fn(ok);
+    const { container } = render(locked(action));
+    expect(state("Profile")).toBe("locked");
+    expect(field("name")).toHaveAttribute("readonly");
+    expect(field("name")).toBeEnabled();
+    expect(field("name")).toHaveAccessibleDescription("Managed by your school About name");
+    expect(screen.getByRole("switch")).toHaveAttribute("aria-readonly", "true");
+    expect(screen.getByRole("switch")).toHaveAccessibleDescription("Managed by your school");
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+    fireEvent.submit(field("name"));
+    expect(action).not.toHaveBeenCalled();
+    await expectNoA11yViolations(container);
+  });
+
+  it("is locked in a server's page already", () => {
+    expect(renderToString(locked(ok))).toMatch(/<input[^>]*readonly=""/i);
+  });
+
+  it("locks from inside a component of one's own, and not without a reason", async () => {
+    const { rerender } = render(
+      <Panel title="Look" values={{ a: "1" }} action={ok} lock={<Plan />} />,
+    );
+    await reaches("Look", "locked");
+    expect(field("a")).toHaveAttribute("readonly");
+    rerender(<Panel title="Look" values={{ a: "1" }} action={ok} />);
+    await reaches("Look", "clean");
+    expect(field("a")).not.toHaveAttribute("readonly");
+    rerender(locked(ok, null));
+    expect(screen.queryByText("Who?")).toBeNull();
+    expect(screen.getByRole("button", { name: "Save" })).toBeInTheDocument();
+  });
+});
+
+describe("SettingsForm", () => {
+  it("saves its own values, and leaves what was typed in another", async () => {
+    const action = vi.fn(ok);
+    const other = vi.fn(ok);
+    render(
+      <StrictMode>
+        <Panel title="Profile" values={{ name: "Ada", news: true }} action={action} />
+        <Panel title="Address" values={{ city: "Leeds" }} action={other} />
+      </StrictMode>,
+    );
+    expect(panel("Address").getByRole("button")).toHaveAccessibleDescription("Address");
+    await type("name", "Bo");
+    await userEvent.click(screen.getByRole("switch"));
+    await type("city", "York");
+    await reaches("Address", "changed");
+    await save("Profile");
+    await reaches("Profile", "saved");
+    expect(action).toHaveBeenCalledTimes(1);
+    expect(action.mock.calls[0]).toEqual([{ name: "Bo", news: false }, expect.anything()]);
+    expect(beside("Profile")).toBe("Saved");
+    expect(other).not.toHaveBeenCalled();
+    expect(field("city")).toHaveValue("York");
+    expect(state("Address")).toBe("changed");
+    // Until the next change.
+    await type("name", "Cy");
+    await reaches("Profile", "changed");
+    expect(beside("Profile")).toBeUndefined();
+  });
+
+  it("says that there is nothing to save, and sends nothing", async () => {
+    const action = vi.fn(ok);
+    render(<Panel title="Profile" values={{ name: "Ada" }} action={action} />);
+    const button = screen.getByRole("button", { name: "Save" });
+    expect(button).toBeEnabled();
+    await userEvent.click(button);
+    expect(beside("Profile")).toBe("Nothing to save");
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Nothing to save"));
+    // Typed and taken back is no change.
+    await userEvent.type(field("name"), "x{Backspace}");
+    await userEvent.click(button);
+    expect(action).not.toHaveBeenCalled();
+  });
+
+  it("shows what the server kept, whether it answers with it or the page does", async () => {
+    render(
+      <>
+        <Panel
+          title="Address"
+          values={{ street: "Mill Lane" }}
+          action={async ({ street }) => ({ ok: true, data: { street: String(street).trim() } })}
+        />
+        <Page reply={({ name, city }) => ({ name: String(name).trim(), city })} />
+      </>,
+    );
+    // The same as before, so the page's values would say nothing.
+    await userEvent.type(field("street"), "  ");
+    await reaches("Address", "changed");
+    await save("Address");
+    await reaches("Address", "saved");
+    expect(field("street").value).toBe("Mill Lane");
+    await type("name", " Bo ");
+    await save("Profile");
+    await reaches("Profile", "saved");
+    expect(field("name").value).toBe("Bo");
+    expect(screen.queryByRole("button", { name: "Show the new values" })).toBeNull();
+    await save("Profile");
+    expect(beside("Profile")).toBe("Nothing to save");
+  });
+
+  it("keeps what somebody types when others save, and offers theirs", async () => {
+    render(<Page reply={(values) => values} />);
+    await type("name", "Ada B");
+    await reaches("Profile", "changed");
+    await userEvent.click(screen.getByRole("button", { name: "Somebody else" }));
+    // The one that nobody has touched follows by itself.
+    expect(field("city")).toHaveValue("York");
+    expect(field("name")).toHaveValue("Ada B");
+    expect(panel("Profile").getByText(/changed elsewhere/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Show the new values" }));
+    expect(field("name")).toHaveValue("Bo");
+    expect(field("name")).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Show the new values" })).toBeNull();
+    await reaches("Profile", "clean");
+  });
+
+  it("says why it failed, keeps what was typed and goes to the field that is wrong", async () => {
+    const replies: FormResult<Values>[] = [
+      { ok: false, message: "The name is locked for a day." },
+      { ok: false, retryAfter: 30 },
+      { ok: false, errors: { name: "Somebody has that name." } },
+    ];
+    render(
+      <Panel
+        title="Profile"
+        values={{ name: "Ada" }}
+        action={async () => replies.shift()}
+        labels={{ failed: "Try later." }}
+      />,
+    );
+    await type("name", "Bo");
+    await save("Profile");
+    await waitFor(() =>
+      expect(screen.getByRole("alert")).toHaveTextContent("The name is locked for a day."),
+    );
+    expect(state("Profile")).toBe("error");
+    await save("Profile");
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Try later."));
+    await save("Profile");
+    expect(await screen.findByText("Somebody has that name.")).toBeInTheDocument();
+    await waitFor(() => expect(field("name")).toHaveFocus());
+    expect(field("name")).toHaveValue("Bo");
+    expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+  });
+
+  it("asks once before leaving, however many panels have changes", async () => {
+    const onLeave = vi.fn((event: Event) => event.preventDefault());
+    render(
+      <>
+        <Panel title="Profile" values={{ name: "Ada" }} action={ok} />
+        <Panel title="Address" values={{ city: "Leeds" }} action={ok} />
+        <a href="/plans">Plans</a>
+      </>,
+    );
+    screen.getByRole("link").addEventListener("click", onLeave);
+    await type("name", "Bo");
+    await type("city", "York");
+    await reaches("Address", "changed");
+    await userEvent.click(screen.getByRole("link"));
+    expect(onLeave).not.toHaveBeenCalled();
+    expect(await screen.findAllByRole("alertdialog")).toHaveLength(1);
+    await userEvent.click(screen.getByRole("button", { name: "Keep editing" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    await userEvent.click(screen.getByRole("link"));
+    await userEvent.click(await screen.findByRole("button", { name: "Leave" }));
+    await waitFor(() => expect(onLeave).toHaveBeenCalledTimes(1));
+    await act(() => new Promise((done) => setTimeout(done, 50)));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+  });
+
+  it("asks nobody when it is saved, or with guard off", async () => {
+    const onLeave = vi.fn((event: Event) => event.preventDefault());
+    render(
+      <>
+        <Panel title="Profile" values={{ name: "Ada" }} action={ok} />
+        <Panel title="Draft" values={{ note: "" }} guard={false} action={ok} />
+        <a href="/plans">Plans</a>
+      </>,
+    );
+    screen.getByRole("link").addEventListener("click", onLeave);
+    await type("name", "Bo");
+    await type("note", "Later");
+    await save("Profile");
+    await reaches("Profile", "saved");
+    await userEvent.click(screen.getByRole("link"));
+    expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("useSettingsBar", () => {
+  const three = (actions: Record<"a" | "b" | "c", SettingsFormProps<Values>["action"]>) => (
+    <>
+      <Panel save="bar" title="A" values={{ a: "1" }} action={actions.a} />
+      <Panel save="bar" title="B" values={{ b: "1" }} action={actions.b} />
+      <Panel save="bar" title="C" values={{ c: "1" }} action={actions.c} />
+      <Bar />
+    </>
+  );
+  const bar = () => screen.findByRole("region", { name: "Unsaved changes" });
+
+  it("saves the panels that changed with one press, also what the server trims", async () => {
+    const actions = {
+      a: vi.fn(async ({ a }: Values) => ({ ok: true as const, data: { a: String(a).trim() } })),
+      b: vi.fn(ok),
+      c: vi.fn(ok),
+    };
+    render(three(actions));
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+    await type("a", "2 ");
+    await type("b", "2");
+    await waitFor(async () => expect(await bar()).toHaveTextContent("2 unsaved changes"));
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(async () => expect(await bar()).toHaveTextContent("Saved"));
+    expect([actions.a, actions.b, actions.c].map((action) => action.mock.calls.length)).toEqual([
+      1, 1, 0,
+    ]);
+    expect(field("a").value).toBe("2");
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Save" })).toBeNull(), {
+      timeout: 4000,
+    });
+  });
+
+  it("stays with the panel that failed, and puts it back with Discard", async () => {
+    render(three({ a: ok, b: async () => ({ ok: false, message: "B is closed today." }), c: ok }));
+    await type("a", "2");
+    await type("b", "2");
+    await userEvent.click(within(await bar()).getByRole("button", { name: "Save" }));
+    await waitFor(async () => expect(await bar()).toHaveTextContent("B is closed today."));
+    expect(state("A")).toBe("saved");
+    expect(state("B")).toBe("error");
+    // The bar has said it aloud.
+    expect(screen.queryByRole("alert")).toBeNull();
+    await userEvent.click(within(await bar()).getByRole("button", { name: "Discard" }));
+    await reaches("B", "clean");
+    expect(field("b")).toHaveValue("1");
+    expect(field("a")).toHaveValue("2");
+  });
+});
