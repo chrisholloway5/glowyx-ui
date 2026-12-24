@@ -39,8 +39,6 @@ export interface AxisRangeProps {
   className?: string | undefined;
 }
 
-/** How far from its middle a grip can be taken, in pixels. */
-const REACH = 12;
 /** How far a pointer goes before it drags. Up to there it is a click. */
 const SLIP = 3;
 
@@ -144,12 +142,13 @@ export function AxisRange({
     const at = vertical ? point.y : point.x;
     return flipped ? 1 - at : at;
   };
-  const length = () => {
-    const box = rootRef.current?.getBoundingClientRect();
-    return (vertical ? box?.height : box?.width) || 1;
+  /** The pixels along the axis and across it. */
+  const measure = () => {
+    const { width = 0, height = 0 } = rootRef.current?.getBoundingClientRect() ?? {};
+    return vertical ? [height || 1, width] : [width || 1, height];
   };
   /** The nearest value that a drag stops at. */
-  const stop = (place: number) => stopAt(place, { min, max, step, length: length() });
+  const stop = (place: number) => stopAt(place, { min, max, step, length: measure()[0] as number });
   const focus = (grip: Grip) => inputs.current[grip]?.focus({ preventScroll: true });
 
   const press = usePointerDrag({
@@ -157,10 +156,12 @@ export function AxisRange({
     disabled: empty,
     onStart: (from) => {
       const share = shareAt(from);
-      const far = ends.map((end) => Math.abs((end - min) / span - share) * length());
+      const [length, across] = measure() as [number, number];
+      const far = ends.map((end) => Math.abs((end - min) / span - share) * length);
       const least = Math.min(...far);
+      // A grip is as wide as the band, which grows with the reader's text.
       const near = ([LOW, HIGH] as const).filter(
-        (grip) => least <= REACH && (far[grip] as number) - least < 1,
+        (grip) => least <= across / 2 && (far[grip] as number) - least < 1,
       );
       const place = min + share * span;
       const onBar = narrowed && place > low && place < high;

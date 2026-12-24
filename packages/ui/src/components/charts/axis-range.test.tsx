@@ -34,13 +34,13 @@ const press = (el: HTMLElement, ...keys: string[]) => {
 const last = () => told.mock.lastCall?.[0];
 
 /** The axis is 200 pixels long: two for each euro. The pointer goes to each value in turn. */
-const at = (value: number, vertical = true) => ({
+const at = (value: number) => ({
   pointerId: 1,
   pointerType: "mouse",
   button: 0,
   buttons: 1,
-  clientX: vertical ? 12 : value * 2,
-  clientY: vertical ? 200 - value * 2 : 12,
+  clientX: 12,
+  clientY: 200 - value * 2,
 });
 const down = (value: number) => fireEvent.pointerDown(root(), at(value));
 const move = (...values: number[]) => {
@@ -56,7 +56,7 @@ const drag = (from: number, ...to: number[]) => {
 beforeEach(() => {
   told.mockClear();
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
-    new DOMRect(0, 0, 200, 200),
+    new DOMRect(0, 0, 24, 200),
   );
 });
 afterEach(() => vi.restoreAllMocks());
@@ -142,6 +142,15 @@ describe("AxisRange", () => {
     expect(last()).toEqual([30, 70]);
     drag(28, 8);
     expect(last()).toEqual([10, 70]);
+  });
+
+  it("takes a grip that has grown with the text by its edge", () => {
+    vi.mocked(HTMLElement.prototype.getBoundingClientRect).mockReturnValue(
+      new DOMRect(0, 0, 48, 200),
+    );
+    render(<Price from={[30, 60]} />);
+    drag(70, 80);
+    expect(last()).toEqual([30, 70]);
   });
 
   it("moves the bar whole, up to the ends", () => {
