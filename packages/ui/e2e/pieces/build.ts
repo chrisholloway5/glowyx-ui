@@ -7,9 +7,12 @@ import { build, type InlineConfig, type Plugin } from "vite";
 const here = import.meta.dirname;
 export const repo = resolve(here, "..", "..", "..", "..");
 
-/** Where the app is built to. A run that shares its worktree with another names a folder of its own. */
+/**
+ * Where the app is built to, a folder that is emptied first. A run that shares its worktree with another
+ * names a folder of its own. An empty name counts as none: it would be the folder the run started in.
+ */
 export const appDir = resolve(
-  process.env.PIECES_DIR ?? join(repo, "node_modules", ".cache", "glowyx", "pieces"),
+  process.env.PIECES_DIR || join(repo, "node_modules", ".cache", "glowyx", "pieces"),
 );
 
 const examples =
