@@ -37,7 +37,7 @@ export default function ConversationMarkerDays() {
       aria-label="Bakery"
       // biome-ignore lint/a11y/noNoninteractiveTabindex: what scrolls must be reachable
       tabIndex={0}
-      className="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-border px-4 pb-4 text-sm outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="h-72 w-full max-w-md overflow-y-auto rounded-xl border border-border px-4 pb-4 text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
     >
       {/* Each day in an element of its own: so the next one pushes the last one away. */}
       {days.map(({ ago, messages }) => (

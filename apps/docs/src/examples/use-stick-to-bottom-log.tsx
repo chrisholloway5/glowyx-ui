@@ -41,7 +41,7 @@ export default function UseStickToBottomLog() {
           aria-label="Build log"
           // biome-ignore lint/a11y/noNoninteractiveTabindex: what scrolls must be reachable
           tabIndex={0}
-          className="h-56 overflow-y-auto rounded-lg border border-border bg-card outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="h-56 overflow-y-auto rounded-lg border border-border bg-card focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
         >
           <ol ref={contentRef} className="flex flex-col gap-1 p-4 font-mono text-xs">
             {Array.from({ length: count }, (_, index) => {

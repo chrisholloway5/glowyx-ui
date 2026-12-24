@@ -47,7 +47,7 @@ export default function UseStickToBottomChat() {
         aria-label="Messages"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: what scrolls must be reachable
         tabIndex={0}
-        className="h-72 overflow-y-auto outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring/50"
+        className="h-72 overflow-y-auto focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring"
       >
         <ol ref={contentRef} className="flex flex-col gap-2 p-4 text-sm">
           {messages.map(({ mine, text }, index) => (
