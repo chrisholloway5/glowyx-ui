@@ -153,8 +153,8 @@ export const JourneyMap = forwardRef<HTMLElement, JourneyMapProps>(function Jour
   const keyOf = ({ id, cells }: Row) => `${cells ? "lane" : "mood"} ${id}`;
 
   const moodWords = (stage: number) =>
-    (moods[stage] ?? []).map(({ value, note, at }) => {
-      const Face = faces[Math.round(value) + 2] as (typeof faces)[number];
+    (moods[stage] ?? []).map(({ value, word, note, at }) => {
+      const Face = faces[word] as (typeof faces)[number];
       return (
         <span key={at} data-slot={`${slot}-feeling`} className="flex min-w-0 items-start gap-1.5">
           <Face
@@ -167,7 +167,7 @@ export const JourneyMap = forwardRef<HTMLElement, JourneyMapProps>(function Jour
           />
           <span data-slot={`${slot}-words`} className="relative min-w-0">
             <span data-slot={`${slot}-word`} className="font-medium">
-              {moodLabels[Math.round(value) + 2]}
+              {moodLabels[word]}
             </span>
             {note ? (
               <>
@@ -353,7 +353,7 @@ export const JourneyMap = forwardRef<HTMLElement, JourneyMapProps>(function Jour
   const sections = (
     <>
       {headTitle ? (
-        <div data-slot={`${slot}-title`} className="font-medium">
+        <div data-slot={`${slot}-title`} className="wrap-break-word font-medium">
           {headTitle}
         </div>
       ) : null}

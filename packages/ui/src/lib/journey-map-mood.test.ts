@@ -26,6 +26,15 @@ describe("placeMoods", () => {
     const moods = place(["find", 9], ["book", -9], ["pack", Number.NaN], ["fly", 1]);
     expect(moods.map((points) => points.map(({ value }) => value))).toEqual([[2], [-2], [], []]);
   });
+
+  it("takes the nearest word, and halfway the stronger one on both sides", () => {
+    const words = (...values: number[]) =>
+      place(...values.map((value): [string, number] => ["find", value]))[0]?.map(
+        ({ word }) => word,
+      );
+    expect(words(-2, -1.4, -0.5, -0.4, 0)).toEqual([0, 1, 1, 2, 2]);
+    expect(words(2, 1.4, 0.5, 0.4)).toEqual([4, 3, 3, 2]);
+  });
 });
 
 describe("moodSegments", () => {

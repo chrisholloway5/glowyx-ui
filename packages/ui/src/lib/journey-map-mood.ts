@@ -16,6 +16,8 @@ export interface JourneyMapMoodPoint {
 
 export interface PlacedMood {
   value: number;
+  /** Which of the five words is nearest, from 0. Halfway between two it is the stronger one, above and below alike. */
+  word: number;
   note?: string | undefined;
   /** Its place along the way: 2.5 is the middle of the third stage. */
   at: number;
@@ -32,7 +34,8 @@ export function placeMoods(
     const own = points.filter(({ stage, value }) => stage === id && Number.isFinite(value));
     return own.map(({ value: given, note }, i) => {
       const value = Math.max(-2, Math.min(2, given));
-      return { value, note, at: place + (i + 0.5) / own.length, y: 50 - value * 20 };
+      const word = 2 + Math.sign(value) * Math.round(Math.abs(value));
+      return { value, word, note, at: place + (i + 0.5) / own.length, y: 50 - value * 20 };
     });
   });
 }

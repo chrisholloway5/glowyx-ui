@@ -115,7 +115,7 @@ const pointRows = {
   value: {
     type: "number",
     description:
-      "From -2, very bad, to 2, very good. Numbers between two words are drawn where they are, and named by the nearer one.",
+      "From -2, very bad, to 2, very good. Numbers between two words are drawn where they are, and named by the nearer one, halfway by the stronger.",
   },
   note: { type: "string", description: "Why, below the word." },
 } satisfies PropDocs<JourneyMapMoodPoint>;

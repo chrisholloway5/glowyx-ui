@@ -28,6 +28,7 @@ if (root)
         ],
       }}
       defaultValue="find"
+      headTitle="Donaudampfschifffahrtsgesellschaftskapitänswitwe"
       label="Buying a cap"
     />,
   );
