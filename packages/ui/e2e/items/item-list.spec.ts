@@ -101,6 +101,21 @@ test("a narrow row cuts a long title and puts the time below it", async ({ page 
   expect(time.x).toBeGreaterThan(name.x + name.width);
 });
 
+test("a title alone in a narrow row stands in the middle of it", async ({ page }) => {
+  await open(page, "Page");
+  const row = page.getByTestId("alone");
+  const [frame, title] = [await rect(row), await rect(row.getByRole("link"))];
+  expect(title.y + title.height / 2).toBeCloseTo(frame.y + frame.height / 2, 0);
+});
+
+test("only the corners of a card are round, however many columns it has", async ({ page }) => {
+  await open(page, "Page");
+  const corners = (id: string) =>
+    page.getByTestId(id).evaluate((row) => getComputedStyle(row).borderRadius);
+  expect(await corners("card-first")).toMatch(/^[1-9][\d.]*px 0px 0px$/);
+  expect(await corners("card-last")).toBe("0px");
+});
+
 test("rows are as high as they say, and the lines between them start at the text", async ({
   page,
 }) => {

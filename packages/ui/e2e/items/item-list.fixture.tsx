@@ -49,6 +49,14 @@ export function Page() {
       <div style={{ width: 288 }} data-testid="narrow">
         <ItemList variant="card" size="lg" aria-label="Narrow">
           <Row id="long" name={long} />
+          <Item href="#alone" data-testid="alone">
+            <ItemMedia>
+              <svg viewBox="0 0 24 24" aria-hidden="true" />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>Alone</ItemTitle>
+            </ItemContent>
+          </Item>
         </ItemList>
       </div>
       <ItemList variant="card" aria-label="Empty" data-testid="empty">
@@ -63,6 +71,13 @@ export function Page() {
               </ItemContent>
             </Item>
           ))}
+        </ItemList>
+      </div>
+      <div style={{ width: 640 }}>
+        <ItemList columns="auto" variant="card" aria-label="Card with columns">
+          <Row id="card-first" name="One" />
+          <Row id="card-second" name="Two" />
+          <Row id="card-last" name="Three" />
         </ItemList>
       </div>
       <p data-testid="pressed">{pressed}</p>

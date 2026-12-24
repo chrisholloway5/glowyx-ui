@@ -239,8 +239,7 @@ const hairline =
 
 const rowVariants: Record<Variant, string> = {
   lines: hairline,
-  // The corners of the card, where a row stands in one.
-  card: cn(hairline, "first:rounded-t-[inherit] last:rounded-b-[inherit]"),
+  card: hairline,
   separated:
     "rounded-lg border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
   plain: "rounded-md",
@@ -258,7 +257,7 @@ export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
   { value, href, onClick, selected: ownSelected, disabled = false, children, ...props },
   ref,
 ) {
-  const { variant, size, selected: chosen, select } = useContext(ListContext);
+  const { variant, size, columns, selected: chosen, select } = useContext(ListContext);
   const selected = ownSelected ?? (value !== undefined && value === chosen);
   const press =
     href !== undefined ? "link" : onClick || value !== undefined ? ("button" as const) : null;
@@ -285,6 +284,11 @@ export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
       "[contain-intrinsic-inline-size:min(18rem,65vw)]",
       rowSizes[size],
       rowVariants[variant],
+      // The corners of the card, where a row stands in one. With several columns only the first surely does.
+      variant === "card" &&
+        (columns === "1"
+          ? "first:rounded-t-[inherit] last:rounded-b-[inherit]"
+          : "first:rounded-ss-[inherit]"),
       press && [
         // The row shows the focus, inside itself: a card would cut it off. The line under the title says that
         // it is the title's and no action's.
@@ -361,8 +365,9 @@ export const ItemContent = forwardRef<HTMLElement, ItemContentProps>(
       cn(
         "col-start-2 row-span-2 row-start-1 flex min-w-0 flex-col",
         besideLongText,
-        // The two halves of the row, above and below its middle: a picture may be higher than both together.
-        "@max-[20rem]/item:row-span-1 @max-[20rem]/item:self-end",
+        // With the time below it, the two halves of the row, above and below its middle: a picture may be
+        // higher than both together.
+        "@max-[20rem]/item:group-has-data-[slot=item-meta]/item:row-span-1 @max-[20rem]/item:group-has-data-[slot=item-meta]/item:self-end",
       ),
       props,
       ref,
