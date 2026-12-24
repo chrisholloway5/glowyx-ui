@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -437,6 +437,57 @@ describe("Table, its looks", () => {
       "data-pin",
       "start",
     );
+  });
+
+  it("leaves nothing behind of a column that isn't pinned any more", () => {
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(800);
+    vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(1200);
+    const table = (pin?: "start") => (
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead pin={pin}>Order</TableHead>
+          </TableRow>
+        </TableHeader>
+      </Table>
+    );
+    const { container, rerender } = render(table("start"));
+    const box = container.firstElementChild as HTMLElement;
+    box.scrollLeft = 50;
+    fireEvent.scroll(box);
+    const left = () => [
+      box.style.scrollPaddingInlineStart,
+      box.style.getPropertyValue("--glowyx-table-start-edge-0"),
+    ];
+    expect(left()).toEqual(["99px", "1"]);
+    rerender(table());
+    expect(left()).toEqual(["", "0"]);
+  });
+
+  it("takes a shadow away that an earlier header left", () => {
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      const scrolled = this.closest("[data-slot=table-container]")?.scrollTop ?? 0;
+      return new DOMRect(0, this.tagName === "TBODY" ? 40 - scrolled : 0, 100, 40);
+    });
+    const table = (sticky: boolean) => (
+      <Table stickyHeader={sticky} maxHeight={100}>
+        <TableHeader />
+        <TableBody />
+      </Table>
+    );
+    const { container, rerender } = render(table(true));
+    const box = container.firstElementChild as HTMLElement;
+    const edge = () => box.style.getPropertyValue("--glowyx-table-top-edge") || "0";
+    box.scrollTop = 30;
+    fireEvent.scroll(box);
+    expect(edge()).toBe("1");
+    rerender(table(false));
+    box.scrollTop = 0;
+    rerender(table(true));
+    expect(edge()).toBe("0");
   });
 
   it("holds a cut text in a box of its own", () => {

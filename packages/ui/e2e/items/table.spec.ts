@@ -195,6 +195,15 @@ test("a cut text stays in its column, and shows all of itself", async ({ page })
   await expect(page.locator("[data-slot=tooltip-content]")).toContainText("and its garden");
 });
 
+test("a table that scrolls is printed whole", async ({ page }) => {
+  await open(page, "Page");
+  const box = boxOf(page, "wide");
+  expect((await rect(box)).height).toBe(240);
+  await page.emulateMedia({ media: "print" });
+  const { height } = await rect(box.locator("table"));
+  expect((await rect(box)).height).toBeGreaterThanOrEqual(height);
+});
+
 test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test("a tone and the selection show together", async ({ page }) => {

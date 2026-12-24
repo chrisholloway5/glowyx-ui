@@ -34,7 +34,8 @@ const tableOwnProps: PropDocs<TableOwnProps> = {
   },
   maxHeight: {
     type: "number | string",
-    description: "The most height the box takes, in px or as CSS. It then scrolls both ways.",
+    description:
+      "The most height the box takes, in px or as CSS. It then scrolls both ways, and is printed whole.",
   },
   surface: {
     type: '"plain" | "card"',

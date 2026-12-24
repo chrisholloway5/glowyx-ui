@@ -31,7 +31,7 @@ export interface TableOwnProps {
    * page scrolls, as long as the table isn't wider than its box. Default `false`.
    */
   stickyHeader?: boolean | "page" | undefined;
-  /** The most height the box takes, in px or as CSS. It then scrolls both ways. */
+  /** The most height the box takes, in px or as CSS. It then scrolls both ways, and is printed whole. */
   maxHeight?: number | string | undefined;
   /** `card` puts the table on a card, with a border. Default `"plain"`. */
   surface?: "plain" | "card" | undefined;
@@ -101,11 +101,8 @@ function pinnedCells(table: HTMLTableElement): HTMLTableCellElement[] {
  * Rows read them from CSS alone, so none renders again, however many there are.
  */
 function trackEdges(box: HTMLElement, table: HTMLTableElement, sticky: boolean) {
-  const written = new Map<string, string>();
   const write = (name: string, value: string) => {
-    if (written.get(name) === value || (value === "0" && !written.has(name))) return;
-    written.set(name, value);
-    box.style.setProperty(name, value);
+    if ((box.style.getPropertyValue(name) || "0") !== value) box.style.setProperty(name, value);
   };
   /** How many columns stay at each side, and how wide they are together. */
   const kept = { start: 0, end: 0 };
@@ -134,10 +131,8 @@ function trackEdges(box: HTMLElement, table: HTMLTableElement, sticky: boolean) 
         offset += Math.max(0, width - 1);
       }
       covered[side] = offset;
-      if (pinned.length) {
-        box.style[side === "start" ? "scrollPaddingInlineStart" : "scrollPaddingInlineEnd"] =
-          `${offset}px`;
-      }
+      box.style[side === "start" ? "scrollPaddingInlineStart" : "scrollPaddingInlineEnd"] =
+        pinned.length ? `${offset}px` : "";
     }
     if (sticky && table.tHead) {
       const height = table.tHead.offsetHeight;
@@ -219,6 +214,9 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
     const table = box?.firstElementChild as HTMLTableElement | null | undefined;
     if (!box) return;
     const edges = table?.tBodies ? trackEdges(box, table, sticky) : undefined;
+    /** Whether anything stays, or did until now: then what was said of it has to go. */
+    const holds = (pinned: readonly Element[]) =>
+      sticky || pinned.length > 0 || Boolean(box.style.scrollPaddingInlineStart);
     const observed = new Set<Element>();
     let observer: ResizeObserver | undefined;
 
@@ -233,7 +231,7 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
       if (scrolls) setCaptionId(table?.caption?.id || undefined);
       if (!edges || !table) return;
       const pinned = pinnedCells(table);
-      if (!sticky && pinned.length === 0) return;
+      if (!holds(pinned)) return;
       edges.place(pinned);
       edges.look();
       for (const element of [...pinned, table.tHead]) {
@@ -250,7 +248,7 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
     }
     measure();
     update.current = () => {
-      if (sticky || (table?.tBodies && pinnedCells(table).length > 0)) measure();
+      if (edges && table && holds(pinnedCells(table))) measure();
     };
 
     const look = () => edges?.look();
@@ -298,7 +296,8 @@ export const Table = forwardRef<HTMLElement, TableProps>(function Table(
           ? "overflow-clip"
           : maxHeight === undefined
             ? "overflow-x-auto"
-            : "overflow-auto",
+            : // Paper doesn't scroll.
+              "overflow-auto print:max-h-none!",
         // What lies behind the table, for cells that others scroll under. Of a table around this one,
         // nothing holds here.
         "[--glowyx-table-fill:transparent] [--glowyx-table-surface:--theme(--color-background)] in-data-[slot=card]:[--glowyx-table-surface:--theme(--color-card)] in-data-[slot=dialog-content]:[--glowyx-table-surface:--theme(--color-popover)]",
