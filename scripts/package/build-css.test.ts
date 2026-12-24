@@ -11,16 +11,68 @@ const leftOut = Array.from(
   ([, names = ""]) => names.split(/\s+/),
 ).flat();
 
-/** These are also a prop, a tag, a slot or a variant. Alone in a string, that is what they are. */
+/** These are also a prop, a tag, a slot or a variant, which a string may hold alone. */
 const names = /^(container|hidden|outline|table(-caption|-cell|-row)?)$/;
 
-/** The words in the source's strings, but for a name that stands alone. */
+/**
+ * What stands before one of these names when it is no class: `variant: "`, `variant: current ? "`,
+ * `=== "`, `data-slot="`, an input's `type="`, the tag and the slot of `usePart("`, and in types
+ * `Pick<Portal.Props, "`, `PartProps<"` and `| "`.
+ */
+const notClass =
+  /(\bvariant:\s*(\w+ \? )?|[=!]==\s*|\b(data-slot|type)=|\busePart\(\s*("\w+",\s*)?|\.Props,\s*|\bPartProps<|(?<!\|)\|\s*)$/;
+
+/** The words in the source's strings that could be classes. */
 function words(source: string): string[] {
   const code = source.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
-  return Array.from(code.matchAll(/"([^"\n]*)"/g), ([, text = ""]) => text)
-    .filter((text) => !names.test(text))
-    .flatMap((text) => text.split(/\s+/));
+  const strings = Array.from(code.matchAll(/"([^"\n]*)"/g))
+    .filter(({ index, 1: text = "" }) => !(names.test(text) && notClass.test(code.slice(0, index))))
+    .map(([, text = ""]) => text);
+  // What stands in a template's ${…} is code, and its strings are in the list above.
+  const templates = Array.from(code.matchAll(/`([^`]*)`/g), ([, text = ""]) =>
+    text.replace(/\$\{[^}]*\}/g, " "),
+  );
+  return [...strings, ...templates].flatMap((text) => text.split(/\s+/));
 }
+
+describe("words", () => {
+  it("finds a class that stands alone, wherever it is written", () => {
+    for (const source of [
+      '<i className="hidden" />',
+      'cn("flex", open && "hidden")',
+      'cn(open ? "flex" : "hidden")',
+      'mergeClassName("hidden", className)',
+      'cva("flex", { variants: { open: { false: "hidden" } } })',
+      'usePart("div", "card", "hidden", props, ref)',
+      `cn(\`flex \${wide} hidden\`)`,
+      `<i className={\`flex \${open ? "" : "hidden"}\`} />`,
+    ]) {
+      expect(words(source), source).toContain("hidden");
+    }
+  });
+
+  it("leaves out the same word as a prop, a tag, a slot or a variant", () => {
+    for (const source of [
+      'interface P extends Pick<Base.Portal.Props, "container"> {}',
+      'type P = PartProps<"table">;',
+      'variant?: "default" | "outline" | undefined;',
+      'variant?:\n    | "outline"\n    | "ghost";',
+      'buttonVariants({ variant: "outline" })',
+      'buttonVariants({ variant: current ? "outline" : "ghost" })',
+      'if (variant === "outline") return;',
+      'usePart("table", "table", "w-full", props, ref)',
+      'usePart("tr", "table-row", "border-b", props, ref)',
+      'usePart(\n    "tr",\n    "table-row",\n    "border-b",\n    props,\n  )',
+      '<div data-slot="table" />',
+      '<input type="hidden" />',
+    ]) {
+      expect(
+        words(source).filter((word) => names.test(word)),
+        source,
+      ).toEqual([]);
+    }
+  });
+});
 
 describe("build.css", () => {
   // A class it leaves out does nothing on the prebuilt route, and nothing else would tell.
