@@ -142,28 +142,37 @@ export function ResponsivePopover<Payload = unknown>({
   const open = openProp ?? ownOpen;
 
   /** One press asks both of them to open. The one that isn't meant says no. */
-  const rootOf = (form: ResponsivePopoverMode) => ({
-    open: open && mode === form,
-    onOpenChangeComplete,
-    onOpenChange(next: boolean, details: ResponsivePopoverChangeDetails) {
-      if (mode !== form) {
-        details.cancel();
-        return;
-      }
-      onOpenChange?.(next, details);
-      if (details.isCanceled) return;
-      if (next && details.trigger) trigger.current = details.trigger;
-      setOwnOpen(next);
-    },
-  });
+  function change(
+    form: ResponsivePopoverMode,
+    next: boolean,
+    details: ResponsivePopoverChangeDetails,
+  ) {
+    if (mode !== form) {
+      details.cancel();
+      return;
+    }
+    onOpenChange?.(next, details);
+    if (details.isCanceled) return;
+    if (next && details.trigger) trigger.current = details.trigger;
+    setOwnOpen(next);
+  }
 
   return (
     <ModeContext.Provider value={value}>
       {/* Both are always there: a root that comes and goes would make the trigger anew, and the focus
           would be lost. */}
-      <BottomSheet<Payload> snapPoints={snapPoints} {...rootOf("sheet")}>
+      <BottomSheet<Payload>
+        snapPoints={snapPoints}
+        open={open && mode === "sheet"}
+        onOpenChange={(next, details) => change("sheet", next, details)}
+        onOpenChangeComplete={onOpenChangeComplete}
+      >
         {(sheet) => (
-          <Popover<Payload> {...rootOf("popover")}>
+          <Popover<Payload>
+            open={open && mode === "popover"}
+            onOpenChange={(next, details) => change("popover", next, details)}
+            onOpenChangeComplete={onOpenChangeComplete}
+          >
             {(popover) =>
               typeof children === "function"
                 ? children(mode === "sheet" ? sheet : popover)
@@ -198,9 +207,10 @@ export const ResponsivePopoverTrigger = forwardRef<
   const setOwn = useMergedRefs<HTMLButtonElement>(own, ref);
   useEffect(() => {
     // For one that begins open, or that its owner opens: no press says whose it is.
-    trigger.current ??= own.current;
+    const element = own.current;
+    trigger.current ??= element;
     return () => {
-      if (trigger.current === own.current) trigger.current = null;
+      if (trigger.current === element) trigger.current = null;
     };
   }, [trigger]);
   const shared = { payload, id, disabled, nativeButton };
@@ -242,12 +252,18 @@ export const ResponsivePopoverClose = forwardRef<HTMLButtonElement, ResponsivePo
 
 /** Names the window after its trigger, until it has a title. */
 interface Naming {
-  /** How many titles there are, as one may take another's place. Known before any effect asks. */
-  titles: MutableRefObject<number>;
+  /** Says that there is a title, and gives back what says that it has gone. */
+  addTitle: () => () => void;
+  /** Known before any effect asks. */
+  hasTitle: () => boolean;
   /** The id of what names it in place of a title. */
   setName: (id: string | undefined) => void;
 }
-const NamingContext = createContext<Naming>({ titles: { current: 0 }, setName: () => {} });
+const NamingContext = createContext<Naming>({
+  addTitle: () => () => {},
+  hasTitle: () => true,
+  setName: () => {},
+});
 
 function warnOfNoName(): void {
   try {
@@ -264,16 +280,16 @@ function warnOfNoName(): void {
 /** Is in the page as long as the window is, its way out included. */
 function Inside({ mode, named }: { mode: ResponsivePopoverMode; named: boolean }) {
   const { hold, trigger } = useContext(ModeContext);
-  const { titles, setName } = useContext(NamingContext);
+  const { hasTitle, setName } = useContext(NamingContext);
   useIsomorphicLayoutEffect(() => {
     hold(mode);
     return () => hold(null);
   }, [hold, mode]);
   useEffect(() => {
-    if (named || titles.current > 0) return;
+    if (named || hasTitle()) return;
     setName(trigger.current?.id);
     warnOfNoName();
-  }, [named, titles, setName, trigger]);
+  }, [named, hasTitle, setName, trigger]);
   return null;
 }
 
@@ -323,9 +339,23 @@ export const ResponsivePopoverContent = forwardRef<HTMLDivElement, ResponsivePop
     const { mode } = useContext(ModeContext);
     const sheet = useRef<HTMLDivElement>(null);
     const sheetRef = useMergedRefs<HTMLDivElement>(sheet, ref as Ref<HTMLDivElement>);
+    /** How many there are, as one may take another's place. */
     const titles = useRef(0);
     const [name, setName] = useState<string>();
-    const naming = useMemo(() => ({ titles, setName }), []);
+    const naming = useMemo<Naming>(
+      () => ({
+        addTitle() {
+          titles.current += 1;
+          setName(undefined);
+          return () => {
+            titles.current -= 1;
+          };
+        },
+        hasTitle: () => titles.current > 0,
+        setName,
+      }),
+      [],
+    );
     if (mode === null) return null;
     const named = Boolean(props["aria-label"] || props["aria-labelledby"]);
     // Only when it is needed: an empty one would take the title's place.
@@ -383,14 +413,8 @@ export type ResponsivePopoverTitleProps = PopoverTitleProps;
 /** The heading and the accessible name. */
 export const ResponsivePopoverTitle = forwardRef<HTMLHeadingElement, ResponsivePopoverTitleProps>(
   function ResponsivePopoverTitle(props, ref) {
-    const { titles, setName } = useContext(NamingContext);
-    useIsomorphicLayoutEffect(() => {
-      titles.current += 1;
-      setName(undefined);
-      return () => {
-        titles.current -= 1;
-      };
-    }, [titles, setName]);
+    const { addTitle } = useContext(NamingContext);
+    useIsomorphicLayoutEffect(addTitle, [addTitle]);
     return useSheet() ? (
       <BottomSheetTitle ref={ref} {...props} />
     ) : (
