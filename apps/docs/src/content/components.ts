@@ -236,7 +236,8 @@ const textareaOwnProps: PropDocs<TextareaOwnProps> = {
 const textareaProps = {
   rows: {
     type: "number",
-    description: "How many lines tall the field is before it scrolls or grows.",
+    description:
+      "How many lines tall the field is. It is never under 5rem, about three lines, unless you pass a smaller min-h-* class. With autoGrow it has no effect: set a min-h-* class instead.",
   },
   onValueChange: {
     type: "(value: string, details) => void",
