@@ -18,7 +18,7 @@ export default function UseAnnounceFilter() {
   const shown = matching(query);
 
   return (
-    <div className="flex w-full max-w-sm flex-col gap-2">
+    <div className="relative flex w-full max-w-sm flex-col gap-2">
       <Label htmlFor={id}>Find a tool</Label>
       <Input
         id={id}

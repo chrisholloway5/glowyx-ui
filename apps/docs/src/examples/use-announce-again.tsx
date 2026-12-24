@@ -8,7 +8,7 @@ export default function UseAnnounceAgain() {
   const { announce, region } = useAnnounce();
 
   return (
-    <div className="flex w-full max-w-sm items-center justify-between gap-4 rounded-lg border border-border p-4 text-sm">
+    <div className="relative flex w-full max-w-sm items-center justify-between gap-4 rounded-lg border border-border p-4 text-sm">
       <div className="min-w-0">
         <p className="font-medium">Oat bread</p>
         <p className="text-muted-foreground">{loaves} in your basket</p>
