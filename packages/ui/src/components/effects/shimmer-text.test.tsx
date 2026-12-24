@@ -52,6 +52,7 @@ describe("ShimmerText", () => {
     for (const duration of [-1, Number.NaN, Number.POSITIVE_INFINITY]) {
       rerender(<ShimmerText duration={duration}>x</ShimmerText>);
       expect(read("duration"), String(duration)).toBe("0s");
+      expect(root(), String(duration)).toHaveAttribute("data-paused", "asked");
     }
   });
 

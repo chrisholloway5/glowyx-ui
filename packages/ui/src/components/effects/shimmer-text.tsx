@@ -5,8 +5,12 @@ import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { pausedValue, useRunning } from "../../hooks/use-running.js";
-import { seconds } from "../../lib/effect-numbers.js";
+import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
 import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
+
+// Where nothing moves the words are plain text: in a tall block the slant of the waiting light would
+// leave letters of the first lines lit.
+const plain = "background-image:none;-webkit-text-fill-color:currentColor";
 
 // The light crosses in the first 60% of a cycle and then rests outside the text. The two rules for
 // data-paused stand outside @media, in this order: the second has the last word on what was asked.
@@ -14,7 +18,10 @@ const styles = [
   "@keyframes glowyx-shimmer-text-sweep{0%{background-position:var(--glowyx-shimmer-text-from,100%) 0}60%,100%{background-position:var(--glowyx-shimmer-text-to,0%) 0}}",
   "@media screen and (prefers-reduced-motion: no-preference){[data-glowyx-shimmer-text]{animation:glowyx-shimmer-text-sweep var(--glowyx-shimmer-text-duration) cubic-bezier(.45,0,.55,1) infinite}}",
   "[data-glowyx-shimmer-text][data-paused]{animation-play-state:paused}",
-  "[data-glowyx-shimmer-text][data-paused=asked]{animation:none}",
+  `[data-glowyx-shimmer-text][data-paused=asked]{animation:none;${plain}}`,
+  `@media (prefers-reduced-motion: reduce),(scripting: none){[data-glowyx-shimmer-text]{${plain}}}`,
+  // Our own components, such as Kbd and Badge, cover the painted words with a background.
+  "[data-glowyx-shimmer-text] [data-slot]{-webkit-text-fill-color:currentColor}",
 ].join("");
 
 export interface ShimmerTextOwnProps {
@@ -34,13 +41,14 @@ export const ShimmerText = forwardRef<HTMLElement, ShimmerTextProps>(function Sh
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
-  const running = useRunning(ref, paused);
+  const stopped = paused || safeSeconds(duration) === 0;
+  const running = useRunning(ref, stopped);
   // Between the two the blend is lighter than either. With coral at 70% it would fall below 4.5:1.
   const [body, edge] = pickColors(colors, [deepen(cobalt, 90), deepen(coral, 68)]);
 
   const own: Record<string, unknown> = {
     "data-glowyx-shimmer-text": "",
-    "data-paused": pausedValue(paused, running),
+    "data-paused": pausedValue(stopped, running),
     className: cn(
       // The words are see-through by their fill, so that currentColor still paints the gradient.
       "glowyx bg-clip-text bg-no-repeat text-muted-foreground [-webkit-text-fill-color:transparent]",
