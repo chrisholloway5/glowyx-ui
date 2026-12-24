@@ -96,7 +96,8 @@ function ComboboxRoot({
   ...props
 }: RootProps) {
   const { key, ref } = useFormReset<HTMLInputElement>(undefined, {
-    part: "[data-slot=combobox-frame]",
+    // The second one is a ComboboxTrigger that is drawn as another button, without a frame.
+    part: "[data-slot=combobox-frame],[data-slot=searchable-select-trigger]",
   });
   const { itemToStringLabel, locale } = props;
   // What has been typed since the list opened. The value's own text, once chosen, isn't.
@@ -277,8 +278,14 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
             className={mergeClassName(
               cn(
                 popupClasses.surface,
+                "flex w-(--combobox-width,var(--anchor-width)) flex-col",
                 // This height cuts a row through its text, which says that the list goes on.
-                "flex max-h-[min(var(--available-height),19.5rem)] w-(--anchor-width) flex-col",
+                "max-h-[min(var(--available-height),var(--combobox-max-height,19.5rem))]",
+                // With a ComboboxSearch in it, which measures the whole list and sets the width. Only
+                // the variables change, so that a size in className still wins.
+                "min-h-(--combobox-min-height,auto)",
+                "has-[[data-slot=combobox-search]]:[--combobox-max-height:22.25rem] has-[[data-slot=combobox-search]]:[--combobox-width:max-content]",
+                "data-[side=top]:has-[[data-slot=combobox-search]]:[--combobox-min-height:min(var(--combobox-height,0px),var(--available-height),22.25rem)]",
               ),
               className,
             )}
