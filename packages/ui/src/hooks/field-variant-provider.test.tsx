@@ -97,3 +97,17 @@ describe("FieldVariantProvider", () => {
     expect(container.firstElementChild).toHaveClass(fill.plain);
   });
 });
+
+// An app upgraded from Tailwind v3 holds bare numbers in --muted: read raw, the button would show no hover.
+it.each([
+  ["a Number Field", "number-field-increment", <NumberField key="n" aria-label="Guests" />],
+  [
+    "a Combobox",
+    "combobox-trigger",
+    <Combobox key="c" items={["Berlin"]}>
+      <ComboboxInput aria-label="City" />
+    </Combobox>,
+  ],
+])("the buttons in %s take their hover from the app's own @theme", (_name, slot, control) => {
+  expect(classesOf(slot, control)).toContain("hover:bg-(--field-hover,--theme(--color-muted))");
+});
