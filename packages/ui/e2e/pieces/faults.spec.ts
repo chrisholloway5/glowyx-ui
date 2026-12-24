@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import type { CheckName } from "../../../../apps/docs/src/content/item.ts";
 import { checks } from "./checks.ts";
+import { serverProblems } from "./server.ts";
 
 const faults: Readonly<Record<string, RegExp>> = {
   "console-warning": /^warning: this was not expected$/,
@@ -25,6 +26,16 @@ const faults: Readonly<Record<string, RegExp>> = {
   "marked-forgotten": /^i "unmarked" has inline-flex px-2, and neither/,
 };
 
+/** What server.ts says of the pages that a server and a browser don't agree on. */
+const serverFaults: Readonly<Record<string, RegExp>> = {
+  "server-random": /^faults server-random \(React 19, hydrating\): .*Hydration failed/,
+  "server-visitor": /^faults server-visitor \(React 18, hydrating\): .*Text content does not match/,
+  "server-today": /^faults server-today \(React 19, hydrating\): .*Hydration failed/,
+  "server-layout-effect":
+    /^faults server-layout-effect \(React 18, on the server\): .*useLayoutEffect/,
+  "server-window": /^faults server-window \(React 19, on the server\): .*window is not defined/,
+};
+
 type Checked = keyof typeof checks;
 const names = Object.keys(checks) as Checked[];
 const page = (show: string) => ({ id: "faults", kind: "component" as const, show });
@@ -34,7 +45,7 @@ test("every check has a fault to see, and every fault a check", () => {
     name.endsWith(".tsx"),
   );
   expect(files.sort()).toEqual(
-    ["sound", ...Object.keys(faults)].map((name) => `${name}.tsx`).sort(),
+    ["sound", ...Object.keys({ ...faults, ...serverFaults })].map((name) => `${name}.tsx`).sort(),
   );
   const seen = names.filter((name) => Object.keys(faults).some((f) => f.startsWith(`${name}-`)));
   expect(seen).toEqual(names satisfies CheckName[]);
@@ -47,6 +58,18 @@ for (const [fault, problem] of Object.entries(faults)) {
     expect(problems.filter((line) => problem.test(line))).not.toEqual([]);
   });
 }
+
+test("the check server sees what a server and a browser don't agree on, and nothing else", async () => {
+  test.setTimeout(180_000);
+  const problems = await serverProblems(["sound", ...Object.keys(serverFaults)].map(page));
+  for (const [fault, problem] of Object.entries(serverFaults)) {
+    expect(
+      problems.filter((line) => problem.test(line)),
+      fault,
+    ).not.toEqual([]);
+  }
+  expect(problems.filter((line) => line.includes(" sound "))).toEqual([]);
+});
 
 for (const name of names) {
   test(`the check ${name} has nothing to say about a sound page`, async ({ page: tab }) => {
