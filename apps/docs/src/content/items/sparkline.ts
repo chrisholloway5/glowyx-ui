@@ -135,11 +135,6 @@ export default {
   },
   notes: [
     {
-      id: "layout",
-      title: "Size and layout",
-      text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. `size` has a smaller and a larger one, and `className` any other, such as `h-6 w-16`. Without Tailwind, set `width` and `height` in `style` instead. To fill what text leaves of a flex row, use `flex-1`: `w-full` would push the text or the line out of it. The line runs from the lowest value to the highest, not from zero, so a small change can fill the whole height. It doesn't mirror in right-to-left pages, so time runs left to right.",
-    },
-    {
       id: "one-scale",
       title: "One scale or each its own",
       text: "By itself each Sparkline fills its height, which answers how each row moved. In a table where people also ask which row is larger, give all of them the same `min` and `max`: then a low line is a small number, and a flat one hardly changed.",
@@ -148,6 +143,11 @@ export default {
       id: "bars",
       title: "Bars",
       text: "Bars always stand on zero, because they are read by their length. A Sparkline has room for 20, 30 or 60 of them, by `size`. With more values each bar is the mean of a few neighbours.",
+    },
+    {
+      id: "layout",
+      title: "Size and layout",
+      text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. With `size` it is 4 or 10rem wide. Pass `className` to change that, such as `h-6 w-16`. Without Tailwind, set `width` and `height` in `style` instead. To fill what text leaves of a flex row, use `flex-1`: `w-full` would push the text or the line out of it. The line runs from the lowest value to the highest, not from zero, so a small change can fill the whole height. It doesn't mirror in right-to-left pages, so time runs left to right.",
     },
     chartColoursNote,
   ],
