@@ -100,7 +100,7 @@ export default {
     {
       id: "cut-off",
       title: "When it ends too early",
-      text: "If the microphone is pulled out or the recording fails halfway, `onComplete` still gets what there is, and the state is `error`. After `stop` it gets the recording even if the component has gone by then.",
+      text: "If the microphone is pulled out, the recording ends as after `stop`, and `onComplete` gets what there is. It gets that too when the recording fails halfway, and then the state is `error`. After `stop` it gets the recording even if the component has gone by then.",
     },
     {
       id: "format",

@@ -65,11 +65,13 @@ export default function UseVoiceRecorderPause() {
       <p role="status" className="text-muted-foreground text-sm">
         {state === "error"
           ? "We can't record. Check that a microphone is there and allowed."
-          : state === "paused"
-            ? "Paused."
-            : state === "recording"
-              ? "Recording."
-              : message}
+          : state === "asking"
+            ? "Allow the microphone to begin."
+            : state === "paused"
+              ? "Paused."
+              : state === "recording"
+                ? "Recording."
+                : message}
       </p>
     </div>
   );
