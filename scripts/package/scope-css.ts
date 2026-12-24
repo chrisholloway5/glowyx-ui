@@ -59,6 +59,8 @@ function scope(selector: Selector, name: string): Selector {
   });
 }
 
+const isTextSize = ({ name }: { name: string }) => name.startsWith("--text-");
+
 /**
  * Limits each utility in the prebuilt stylesheet to the elements our components draw, so that its
  * `.flex` or `.p-4` never touches an element of the page that loads it. The condition is a
@@ -69,6 +71,9 @@ function scope(selector: Selector, name: string): Selector {
  * `@property`, and repeats them for a shadow root, where `@property` does nothing in any browser. On
  * the page itself they stay behind Tailwind's `@supports`: they would undo the classes of an app
  * whose Tailwind has no layer called `properties`, as 4.0 hasn't.
+ *
+ * It leaves out the text sizes that theme-only.css works out again for a part with a factor of its own:
+ * here each class does so itself, and a `--text-sm` is the page's.
  */
 export function scopeStyles(css: string): string {
   let fallbacks = 0;
@@ -78,6 +83,12 @@ export function scopeStyles(css: string): string {
     minify: true,
     visitor: {
       Rule: {
+        style(rule) {
+          const { declarations = [], importantDeclarations = [] } = rule.value.declarations ?? {};
+          const all = [...declarations, ...importantDeclarations];
+          const sizes = all.filter((each) => each.property === "custom" && isTextSize(each.value));
+          return sizes.length > 0 && sizes.length === all.length ? [] : undefined;
+        },
         "layer-block"(rule) {
           if (rule.value.name?.join(".") !== "properties") return;
           const [support, ...rest] = rule.value.rules;

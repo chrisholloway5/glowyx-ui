@@ -9,10 +9,24 @@ export type FieldSize = "sm" | "md" | "lg";
 
 export const fieldClasses = {
   box: [
-    "w-full min-w-0 rounded-(--glowyx-radius-field,--theme(--radius-md)) border-(length:--glowyx-line,1px) border-input text-foreground shadow-xs",
+    "w-full min-w-0 rounded-(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))) border-(length:--glowyx-line,1px) text-foreground",
+    // What a `fields-…` class of the page says, or an outline. The pointer changes the variable, not the
+    // class, so that the edge of a state (focus, invalid, disabled) wins.
+    "border-(color:--field-line) border-b-(color:--glowyx-fields-line-below,var(--input))",
+    "[--field-line:var(--glowyx-fields-line,var(--input))] hover:[--field-line:var(--glowyx-fields-line-hover,var(--input))]",
+    "shadow-[shadow:var(--glowyx-fields-shadow,var(--glowyx-shadow-control,0_1px_2px_0_rgb(0_0_0_/_0.05)))]",
     // A state changes the variable, not the class, so that any `bg-*` in className still wins.
-    "bg-(--field-bg) [--field-bg:var(--background)]",
+    "bg-(--field-bg) [--field-bg:var(--glowyx-fields-fill,var(--background))]",
     "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+  ].join(" "),
+  /**
+   * After `box`, for one that holds several lines: with a line below alone nobody would see where it ends,
+   * so there it has its whole edge, its corners and its padding.
+   */
+  area: [
+    "rounded-(--glowyx-radius-field,--theme(--radius-md))",
+    "[--field-line:var(--glowyx-fields-line-area,var(--glowyx-fields-line,var(--input)))]",
+    "hover:[--field-line:var(--glowyx-fields-line-area,var(--glowyx-fields-line-hover,var(--input)))]",
   ].join(" "),
   height: {
     sm: "h-(--glowyx-control-sm,--spacing(8))",
@@ -20,20 +34,20 @@ export const fieldClasses = {
     lg: "h-(--glowyx-control-lg,--spacing(11))",
   },
   padding: {
-    sm: "px-(--glowyx-pad-field-sm,--spacing(2.5))",
-    md: "px-(--glowyx-pad-field-md,--spacing(3))",
-    lg: "px-(--glowyx-pad-field-lg,--spacing(4))",
+    sm: "px-(--glowyx-fields-pad,var(--glowyx-pad-field-sm,--spacing(2.5)))",
+    md: "px-(--glowyx-fields-pad,var(--glowyx-pad-field-md,--spacing(3)))",
+    lg: "px-(--glowyx-fields-pad,var(--glowyx-pad-field-lg,--spacing(4)))",
   },
-  // iOS zooms into a field whose text is under 16px, so a small screen and a finger both get 16px.
+  // iOS zooms into a field whose text is under 16px, so a small screen and a finger both get 16px or more.
   // Those change variables, so that any `text-*` size in className wins on every screen.
   text: {
-    sm: "text-(length:--field-text)/normal [--field-text:1rem] sm:[--field-text:var(--glowyx-control-text-sm,0.8125rem)] pointer-coarse:[--field-text:1rem]",
+    sm: "text-(length:--field-text)/normal [--field-text:max(1rem,--theme(--text-base))] sm:[--field-text:var(--glowyx-control-text-sm,0.8125rem)] pointer-coarse:[--field-text:max(1rem,--theme(--text-base))]",
     md: [
       "text-(length:--field-text)/(--field-leading)",
-      "[--field-text:1rem] sm:[--field-text:var(--glowyx-control-text-md,0.875rem)] pointer-coarse:[--field-text:1rem]",
+      "[--field-text:max(1rem,--theme(--text-base))] sm:[--field-text:var(--glowyx-control-text-md,0.875rem)] pointer-coarse:[--field-text:max(1rem,--theme(--text-base))]",
       "[--field-leading:1.5rem] sm:[--field-leading:1.25rem] pointer-coarse:[--field-leading:1.5rem]",
     ].join(" "),
-    lg: "text-(length:--field-text)/[var(--tw-leading,--theme(--text-base--line-height))] [--field-text:--theme(--text-base)] sm:[--field-text:var(--glowyx-control-text-lg,--theme(--text-base))] pointer-coarse:[--field-text:--theme(--text-base)]",
+    lg: "text-(length:--field-text)/[var(--tw-leading,--theme(--text-base--line-height))] [--field-text:max(1rem,--theme(--text-base))] sm:[--field-text:var(--glowyx-control-text-lg,--theme(--text-base))] pointer-coarse:[--field-text:max(1rem,--theme(--text-base))]",
   },
   typing:
     "placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",

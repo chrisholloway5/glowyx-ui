@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import type { ReactElement, ReactNode } from "react";
 import { describe, expect, it } from "vitest";
+import { defaultClasses } from "../../test/default-classes.js";
 import { Combobox, ComboboxInput } from "../components/ui/combobox.js";
 import { Input } from "../components/ui/input.js";
 import { NumberField } from "../components/ui/number-field.js";
@@ -39,13 +40,9 @@ const controls: [string, string, (props: Look) => ReactElement][] = [
   ],
 ];
 
-/** Input alone has a variable of its own for it. */
-const outlineFill = (slot: string) =>
-  slot === "input"
-    ? "[--field-bg:var(--glowyx-input-bg,var(--background))]"
-    : "[--field-bg:var(--background)]";
-
+/** Without a `fields-…` class on the page. */
 const fill = {
+  outline: "[--field-bg:var(--background)]",
   soft: "[--field-bg:var(--muted)]",
   plain: "[--field-bg:transparent]",
 };
@@ -53,7 +50,7 @@ const fill = {
 function classesOf(slot: string, children: ReactNode) {
   const { container, unmount } = render(children);
   const { classList } = container.querySelector(`[data-slot="${slot}"]`) as Element;
-  const classes = [...classList];
+  const classes = defaultClasses([...classList].join(" "));
   unmount();
   return classes;
 }
@@ -61,10 +58,15 @@ function classesOf(slot: string, children: ReactNode) {
 describe.each(controls)("the look of %s", (_name, slot, control) => {
   it("is the outline by itself", () => {
     const classes = classesOf(slot, control({}));
-    expect(classes).toContain(outlineFill(slot));
-    expect(classes).toContain("border-input");
-    expect(classes).toContain("shadow-xs");
-    expect(classesOf(slot, control({ variant: "outline" }))).toEqual(classes);
+    expect(classes).toContain(fill.outline);
+    expect(classes).toContain("border-(color:--field-line)");
+    expect(classes).toContain("[--field-line:var(--input)]");
+    expect(classes).toContain("shadow-[shadow:0_1px_2px_0_rgb(0_0_0_/_0.05)]");
+    // Asked for, it is the same, and it takes back what a `fields-…` class of the page says.
+    const asked = classesOf(slot, control({ variant: "outline" }));
+    expect(asked).toEqual(expect.arrayContaining(classes));
+    for (const name of asked.filter((name) => !classes.includes(name)))
+      expect(name).toMatch(/^\[--glowyx-fields-[\w-]+:initial\]$/);
   });
 
   it("comes from its variant", () => {
@@ -78,7 +80,7 @@ describe.each(controls)("the look of %s", (_name, slot, control) => {
     expect(inSoft({})).toContain(fill.soft);
     expect(inSoft({ variant: undefined })).toContain(fill.soft);
     expect(inSoft({ variant: "plain" })).toContain(fill.plain);
-    expect(inSoft({ variant: "outline" })).toContain(outlineFill(slot));
+    expect(inSoft({ variant: "outline" })).toContain(fill.outline);
   });
 });
 

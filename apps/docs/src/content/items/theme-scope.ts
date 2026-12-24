@@ -88,24 +88,30 @@ export default {
   imports: ["Button", "ThemeScope"],
   usage:
     '<ThemeScope mode="dark" className="rounded-lg p-6">\n  <Button>Play</Button>\n</ThemeScope>',
-  examples: ["theme-scope-basic", "theme-scope-side-by-side", "theme-scope-popups"],
+  examples: [
+    "theme-scope-basic",
+    "theme-scope-dense",
+    "theme-scope-side-by-side",
+    "theme-scope-popups",
+  ],
   exampleTitles: {
     "theme-scope-basic": "A dark player, its menu too",
+    "theme-scope-dense": "A compact table in a normal page",
     "theme-scope-side-by-side": "One card in three looks",
     "theme-scope-popups": "A dialog that looks like the page",
   },
   notes: [
     {
       id: "files",
-      title: "What has no stylesheet yet",
-      text: "`mode` and `wireframe` are in the theme that you have already. This version has no stylesheet for the other settings: each gives a class, such as `theme-forest` or `density-compact`, and changes nothing until your own CSS styles it.",
+      title: "Import what you use",
+      text: "`mode` and `wireframe` are in the theme that you have already. Every other setting is a file of its own in `glowyx-ui/themes/`; without it the prop only gives a class that nothing answers to. `theme` is for a theme of your own, which your CSS styles by its class.",
       lang: "css",
-      code: ".theme-forest {\n  --primary: oklch(0.5 0.13 155);\n}",
+      code: '@import "glowyx-ui/theme.css";\n@import "glowyx-ui/themes/preset-density.css";\n@import "glowyx-ui/themes/preset-radius.css";\n\n.theme-forest {\n  --primary: oklch(0.5 0.13 155);\n}',
     },
     {
       id: "nesting",
       title: "One in another",
-      text: "What is left out goes on from outside: a compact table in a dark part is dark and compact.",
+      text: 'What is left out goes on from outside: a compact table in a dark part is dark and compact. The default takes a part back: `density="normal"` in a compact one.',
     },
     {
       id: "background",

@@ -227,7 +227,7 @@ const toolClasses = [
 ].join(" ");
 
 const pressedClasses = [
-  "data-pressed:bg-primary/12 data-pressed:text-primary",
+  "data-pressed:bg-primary/12 data-pressed:text-[color-mix(in_oklab,--theme(--color-primary)_75%,--theme(--color-foreground))]",
   "[:where(&:not([data-disabled]))]:data-pressed:hover:bg-primary/18 [:where(&:not([data-disabled]))]:data-pressed:active:bg-primary/24",
   // Forced colours take a fill away, so a pressed tool keeps its own, in system colours. Important, as
   // the hover and active ones come after it in the CSS.

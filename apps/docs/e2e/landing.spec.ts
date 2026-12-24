@@ -244,6 +244,33 @@ test.describe("the lamp", () => {
     await expect(page.locator(".home-say")).toHaveText(/, hue \d+\./);
   });
 
+  test("leaves under the header with the first view, and not over the buttons in it", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(live(page)).toBeVisible();
+    const thumb = page.locator(".home-lamp [data-slot=slider-thumb]");
+    const onTop = () =>
+      thumb.evaluate((el) => {
+        const { x, y, width, height } = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(x + width / 2, y + height / 2);
+        return hit?.closest("header") ? "header" : hit?.closest(".home-lamp") ? "lamp" : "page";
+      });
+    await expect.poll(onTop).toBe("lamp");
+    // To where the first view ends in the middle of the header.
+    await page.evaluate(() => {
+      const [first, header] = [".home-top", "header"].map(
+        (part) => document.querySelector(part)?.getBoundingClientRect() ?? new DOMRect(),
+      );
+      scrollBy({
+        top: (first?.bottom ?? 0) - (header?.height ?? 0) / 2,
+        behavior: "instant",
+      });
+    });
+    await expect.poll(onTop).toBe("header");
+  });
+
   test("says why a button has another shade than the colour chosen", async ({ page }) => {
     await page.goto("/");
     await light(page, 100);

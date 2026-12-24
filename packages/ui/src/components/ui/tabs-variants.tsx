@@ -62,7 +62,7 @@ export const TabsCount = forwardRef<HTMLElement, TabsCountProps>(function TabsCo
       data-slot="tabs-count"
       variant="secondary"
       className={cn(
-        "min-w-5 justify-center bg-foreground/8 px-1.5 py-0 text-inherit tabular-nums [[data-active]>&]:bg-primary/8 [[data-active]>&]:text-primary",
+        "min-w-5 justify-center bg-foreground/8 px-1.5 py-0 text-inherit tabular-nums [[data-active]>&]:bg-primary/8 [[data-active]>&]:text-[color-mix(in_oklab,--theme(--color-primary)_75%,--theme(--color-foreground))]",
         as === "menu" && "ms-auto",
         className,
       )}

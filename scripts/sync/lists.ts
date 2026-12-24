@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { type Library, loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { componentGroups, loadGroups, tokenProblems } from "../theme/tokens.ts";
-import { themeOnlyCss, tokensCss } from "../theme/write-css.ts";
+import { themeCss, themeOnlyCss, tokensCss } from "../theme/write-css.ts";
 import { tokenSource } from "../theme/write-lists.ts";
 import {
   blocksList,
@@ -48,6 +48,7 @@ const whole: Readonly<Record<string, (library: Library) => string>> = {
 /** The same for CSS, where a comment of its own says who writes it: from the lists of variables alone. */
 const sheets: Readonly<Record<string, (library: Library) => string>> = {
   "packages/ui/src/styles/tokens.css": ({ root }) => tokensCss(loadGroups(root)),
+  "packages/ui/src/styles/theme.css": ({ root }) => themeCss(loadGroups(root)),
   "packages/ui/src/styles/theme-only.css": ({ root }) => themeOnlyCss(loadGroups(root)),
 };
 

@@ -1,6 +1,6 @@
 /**
- * The CSS that is written from the list of variables: tokens.css and theme-only.css whole, and the rule
- * of a theme. How the modes and themes nest is said in the first comment of tokens.css.
+ * The CSS that is written from the list of variables: tokens.css, theme.css and theme-only.css whole, and
+ * the rule of a theme. How the modes and themes nest is said in the first comment of tokens.css.
  */
 import { withChartText } from "./chart-text.ts";
 import {
@@ -242,21 +242,78 @@ function utilityLines(groups: readonly TokenGroup[]): string[] {
   ];
 }
 
+/** Tailwind's steps of text. The first three stop at 12px, however small the factor. */
+const TEXT_STEPS = "xs sm base lg xl 2xl 3xl 4xl 5xl 6xl 7xl 8xl 9xl".split(" ");
+
+const textLines = TEXT_STEPS.map((step, at) => {
+  const size = `calc(--theme(--text-${step} inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))`;
+  return `--text-${step}: ${at < 3 ? `max(0.75rem, ${size})` : size};`;
+});
+
+/** The linter's word for the two sheets below, in their first line. */
+const LINT =
+  "/* biome-ignore-all lint/correctness/noMissingVarFunction: --theme() takes the name alone. */";
+
+/**
+ * What both ways into Tailwind have: the tokens, the names that its classes are made from, and its text
+ * sizes for a part with a factor of its own. scope-css.ts leaves those out of styles.css.
+ */
+function themeLines(groups: readonly TokenGroup[]): string {
+  return `@import "./tokens.css";
+
+/* Default: a colour or corner that the app gives in a @theme of its own wins, before or after this. */
+@theme default inline {
+${utilityLines(groups).join("\n")}
+}
+
+/*
+ * Tailwind works its text sizes out once, on the root. A part with a factor of its own, such as
+ * \`letters-large\` or a theme, gets them anew: your sizes, times the reader's factor and the theme's.
+ */
+${LAYER} {
+${rule([':host([class*="letters-"])', '[class*="letters-"]', '[class*="theme-"]'], textLines)}
+}`;
+}
+
+/** packages/ui/src/styles/theme.css. */
+export function themeCss(groups: readonly TokenGroup[]): string {
+  return `${LINT}
+/*
+ * Tailwind v4 route: \`@import "tailwindcss"; @import "glowyx-ui/theme.css";\`
+ * Adds the tokens and the token utilities (bg-primary, rounded-lg …), and tells
+ * Tailwind to scan this package for class names. The app's own \`dark:\` classes
+ * keep following whatever they followed: ours read the tokens instead.
+ *
+ * Written by \`npm run sync\` from packages/ui/src/tokens. Don't edit it.
+ */
+${themeLines(groups)}
+
+/*
+ * The classes of every component. Not in one line for the whole folder: that one counts in node_modules
+ * alone, and the package may be a folder of the app. The icons are path data and nothing else: their one
+ * class is in lib. theme-only.css has the same theme, and isn't imported here for its last line, which
+ * stops Tailwind 4.0.
+ */
+@source "./components/charts/*.js";
+@source "./components/effects/*.js";
+@source "./components/icons/*.js";
+@source "./components/ui/*.js";
+@source "./hooks/*.js";
+@source "./lib/*.js";
+`;
+}
+
 /** packages/ui/src/styles/theme-only.css. */
 export function themeOnlyCss(groups: readonly TokenGroup[]): string {
-  return `/*
+  return `${LINT}
+/*
  * The theme without the classes of any component, for a Tailwind v4 app that wants no more CSS than
  * it needs: \`@import "tailwindcss"; @import "glowyx-ui/theme-only.css";\`, and below them one \`@source\`
  * line for each component it uses, which stands on that component's page in the docs.
  *
  * Written by \`npm run sync\` from packages/ui/src/tokens. Don't edit it.
  */
-@import "./tokens.css";
-
-/* Default: a colour or corner that the app gives in a @theme of its own wins, before or after this. */
-@theme default inline {
-${utilityLines(groups).join("\n")}
-}
+${themeLines(groups)}
 
 /*
  * A line for one file makes Tailwind read every other file in the same folder too, unless the app

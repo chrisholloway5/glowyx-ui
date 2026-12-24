@@ -60,7 +60,8 @@ export default {
     {
       name: "--glowyx-input-radius",
       type: "radius",
-      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      default:
+        "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
       description: "The corner.",
     },
     {
@@ -80,23 +81,23 @@ export default {
     },
     {
       name: "--glowyx-input-pad-sm",
-      default: "var(--glowyx-pad-field-sm, 0.625rem)",
+      default: "var(--glowyx-fields-pad, var(--glowyx-pad-field-sm, 0.625rem))",
       description: "The space at the sides of a small one.",
     },
     {
       name: "--glowyx-input-pad-md",
-      default: "var(--glowyx-pad-field-md, 0.75rem)",
+      default: "var(--glowyx-fields-pad, var(--glowyx-pad-field-md, 0.75rem))",
       description: "The space at the sides of the middle one.",
     },
     {
       name: "--glowyx-input-pad-lg",
-      default: "var(--glowyx-pad-field-lg, 1rem)",
+      default: "var(--glowyx-fields-pad, var(--glowyx-pad-field-lg, 1rem))",
       description: "The space at the sides of a large one.",
     },
     {
       name: "--glowyx-input-bg",
       type: "color",
-      default: "var(--background)",
+      default: "var(--glowyx-fields-fill, var(--background))",
       description: "The fill.",
     },
     {

@@ -75,6 +75,7 @@ export type ResizableTextareaProps = Omit<
 const frameClasses = [
   "group/resizable-textarea relative flex cursor-text flex-col",
   fieldClasses.box,
+  fieldClasses.area,
   fieldClasses.frameStates,
   // The shared states ask for an input, which a textarea isn't.
   "has-[textarea:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[textarea:disabled]:opacity-50 has-[textarea:disabled]:[--field-edge:transparent]",

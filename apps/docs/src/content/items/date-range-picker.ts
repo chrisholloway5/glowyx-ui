@@ -220,7 +220,7 @@ export default {
   description: "A first and a last day in one field, with two months and ready periods.",
   category: "dates",
   keywords: [
-    "daterangepicker",
+    "date range",
     "start and end date",
     "check-in",
     "booking",

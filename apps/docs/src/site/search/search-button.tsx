@@ -18,10 +18,7 @@ const never = () => () => {};
 const notApple = () => false;
 
 /** What is typed while the dialog is on its way. */
-interface Early {
-  query: string;
-  enter: boolean;
-}
+type Early = SearchDialogProps["begin"];
 
 /**
  * Keeps what is typed until the field of the dialog has the focus, so that Ctrl+K and a word right
@@ -51,10 +48,11 @@ export function SearchButton() {
   const [Dialog, setDialog] = useState<ComponentType<SearchDialogProps>>();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [begin, setBegin] = useState<Early>({ query: "", enter: false });
+  const [begin, setBegin] = useState<Early>({ id: 0, query: "", enter: false });
   const stopKeeping = useRef<() => void>(undefined);
   /** The opening that is under way. */
   const early = useRef<Early>(undefined);
+  const openings = useRef(0);
 
   const settle = useCallback(() => {
     stopKeeping.current?.();
@@ -67,7 +65,7 @@ export function SearchButton() {
   const show = useCallback(
     async (query: string) => {
       if (early.current) return;
-      const mine: Early = { query, enter: false };
+      const mine: Early = { id: ++openings.current, query, enter: false };
       early.current = mine;
       setLoading(true);
       stopKeeping.current = keepKeys(mine, () => {

@@ -216,7 +216,7 @@ describe("ResizableTextarea", () => {
     const frame = box().parentElement as HTMLElement;
     expect(frame).toHaveStyle({ width: "300px" });
     expect(frame).toHaveClass("shadow-none");
-    expect(frame).not.toHaveClass("shadow-xs");
+    expect(frame.className).not.toMatch(/shadow-\[/);
     expect(frame).toHaveAttribute("data-readonly");
   });
 

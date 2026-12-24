@@ -105,8 +105,9 @@ export default {
   category: "navigation",
   keywords: [
     "header",
-    "top bar",
+    "navigation menu",
     "navigation bar",
+    "top bar",
     "sticky header",
     "transparent header",
     "app bar",

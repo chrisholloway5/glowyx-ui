@@ -467,6 +467,7 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
         dir="ltr"
         className={cn(
           fieldClasses.box,
+          fieldClasses.area,
           fieldClasses.frameStates,
           fieldVariants[look],
           "isolate cursor-text overflow-auto overscroll-x-contain [--code-leading:1.5rem] [--code-text:1rem]",
@@ -517,7 +518,7 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
             <div
               aria-hidden="true"
               data-slot="code-field-gutter"
-              className="sticky start-0 z-10 col-start-1 row-start-1 border-border border-e bg-[color-mix(in_oklab,var(--code-bg)_96%,var(--foreground))]"
+              className="sticky start-0 z-10 col-start-1 row-start-1 border-border border-e bg-background [background-image:linear-gradient(var(--code-gutter-bg),var(--code-gutter-bg))] [--code-gutter-bg:color-mix(in_oklab,var(--code-bg)_96%,var(--foreground))] forced-colors:[background-image:none]"
             />
           )}
           <div

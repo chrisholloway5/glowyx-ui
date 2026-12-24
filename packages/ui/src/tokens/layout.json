@@ -32,10 +32,60 @@
       "description": "At the sides inside a large field.",
       "derives": "1rem"
     },
+    "glowyx-fields-fill": {
+      "type": "color",
+      "utility": false,
+      "description": "The fill of every field, unless its variant prop says one.",
+      "derives": "var(--background)"
+    },
+    "glowyx-fields-line": {
+      "type": "color",
+      "utility": false,
+      "description": "The edge of a field at rest; its focus and an error have their own.",
+      "derives": "var(--input)"
+    },
+    "glowyx-fields-line-hover": {
+      "type": "color",
+      "utility": false,
+      "description": "The edge of a field under the pointer, where --glowyx-fields-line is set.",
+      "derives": "var(--input)"
+    },
+    "glowyx-fields-line-below": {
+      "type": "color",
+      "utility": false,
+      "description": "The lower edge of a field at rest; keep it 3:1 from the page if the other edges go.",
+      "derives": "var(--input)"
+    },
+    "glowyx-fields-line-area": {
+      "type": "color",
+      "utility": false,
+      "description": "The edge of a field that holds several lines, where it differs from the others.",
+      "derives": "var(--glowyx-fields-line, var(--input))"
+    },
+    "glowyx-fields-shadow": {
+      "type": "shadow",
+      "description": "The shadow of a field.",
+      "derives": "var(--glowyx-shadow-control, 0 1px 2px 0 rgb(0 0 0 / 0.05))"
+    },
+    "glowyx-fields-corner": {
+      "type": "radius",
+      "description": "The corner of fields of one line, before --glowyx-radius-field.",
+      "derives": "var(--glowyx-radius-field, calc(var(--radius) * 0.875))"
+    },
+    "glowyx-fields-pad": {
+      "type": "size",
+      "description": "At the sides inside a field, at every size.",
+      "derives": "var(--glowyx-pad-field-md, 0.75rem)"
+    },
     "glowyx-pad-cell": {
       "type": "size",
-      "description": "At the sides of a table's cell, in a table of the middle size.",
+      "description": "At the sides of a table's cell, in a table of the middle size; a small one has no more, a large one no less.",
       "derives": "0.75rem"
+    },
+    "glowyx-pad-cell-y": {
+      "type": "size",
+      "description": "Above and below the text in a table's cell, in a table of the middle size; a small one has no more, a large one no less.",
+      "derives": "0.625rem"
     },
     "glowyx-pad-card": {
       "type": "size",
@@ -46,6 +96,11 @@
       "type": "size",
       "description": "Between the edge of a menu or list and its rows.",
       "derives": "0.25rem"
+    },
+    "glowyx-pad-item": {
+      "type": "size",
+      "description": "Above and below the text of a row in a menu or list.",
+      "derives": "0.375rem"
     },
     "glowyx-pad-dialog": {
       "type": "size",

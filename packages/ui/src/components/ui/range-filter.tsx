@@ -18,7 +18,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
@@ -215,7 +214,6 @@ export const RangeFilter = forwardRef<HTMLFieldSetElement, RangeFilterProps>(fun
 ) {
   const { key, ref } = useFormReset(forwardedRef);
   const [value, setValue] = useResetValue(key, valueProp, defaultValue, isSame);
-  const inherited = useContext(FieldVariantContext);
   const locale = useFormatLocale(localeProp);
   /** The newest value, which may not be drawn yet when it is committed. `null` when it has been. */
   const uncommitted = useRef<RangeFilterValue | null>(null);
@@ -242,7 +240,7 @@ export const RangeFilter = forwardRef<HTMLFieldSetElement, RangeFilterProps>(fun
         locale: localeProp,
         scale,
         size,
-        variant: variant ?? inherited,
+        variant,
         invalid,
         swapOnBlur,
         labels,

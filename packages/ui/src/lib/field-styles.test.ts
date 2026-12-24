@@ -33,7 +33,7 @@ describe("fieldClasses", () => {
 
   it.each(sizes)("keeps its text at 16px under a finger, so iOS doesn't zoom in: %s", (size) => {
     const classes = fieldClasses.text[size].split(" ");
-    const base = size === "lg" ? "--theme(--text-base)" : "1rem";
+    const base = "max(1rem,--theme(--text-base))";
     expect(classes).toContain(`[--field-text:${base}]`);
     // It undoes the smaller step from a breakpoint up.
     expect(classes).toContain(`pointer-coarse:[--field-text:${base}]`);
