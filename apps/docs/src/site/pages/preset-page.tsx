@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ThemeItem } from "../../content/item.ts";
 import { REGISTRY_URL, sourceUrl } from "../../content/site.ts";
+import { inMode } from "../../theme/theme-file.ts";
 import { codeFile } from "../code/code-file";
 import { LateCode } from "../code/late-code";
 import { CodeBlock, type CodeLang } from "../code-block";
@@ -9,7 +10,7 @@ import { PageFoot } from "../page-foot";
 import { InlineCode, P, TextLink } from "../prose";
 import { hasItem } from "../registry-item";
 import { Tabs } from "../tabs";
-import { inMode, readTheme, tokensOf } from "../theme-tokens";
+import { readTheme, tokensOf } from "../theme-tokens";
 import { classesOf, type ThemeClass, variablesIn } from "../themes/class-file.ts";
 import { ClassGrid } from "../themes/class-grid";
 import { CopyName } from "../themes/copy-name";
