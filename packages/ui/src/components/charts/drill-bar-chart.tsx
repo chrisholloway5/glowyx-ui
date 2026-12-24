@@ -428,8 +428,10 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
     };
     setLoads((now) => new Map(now).set(id, "loading"));
     // In a promise of its own, so that one that throws at once has failed too.
-    new Promise<readonly HierarchyNode[]>((done) => done(loadChildren(id, node))).then(settle, () =>
-      settle("failed"),
+    new Promise<readonly HierarchyNode[]>((done) => done(loadChildren(id, node))).then(
+      // Somebody's server says nothing where there is nothing.
+      (nodes) => settle(nodes ?? []),
+      () => settle("failed"),
     );
   };
   // biome-ignore lint/correctness/useExhaustiveDependencies: once for each branch that opens, also one that failed before
@@ -496,7 +498,7 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
 
   // One height for all levels, or the page below would jump with each.
   const { upright, row } = sizes[size];
-  const most = Math.max(FEWEST, ...records.map((record) => barsOf(record).length));
+  const most = records.reduce((best, record) => Math.max(best, barsOf(record).length), FEWEST);
   // The values stand at the rows, and an axis would say them again.
   const bare = level && labels !== "none";
   const room = most * row;

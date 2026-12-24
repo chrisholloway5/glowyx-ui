@@ -331,6 +331,17 @@ describe("DrillBarChart that loads", () => {
     expect(loadChildren).toHaveBeenCalledTimes(2);
   });
 
+  it("has no bars for a branch that came back with nothing", async () => {
+    const user = userEvent.setup();
+    const { loadChildren, answer } = request();
+    render(chart({ data: lazy, loadChildren }));
+    await user.tab();
+    await user.keyboard("{Enter}");
+    await answer("/Europe", undefined as unknown as HierarchyNode[]);
+    expect(empty()).toHaveTextContent("No data");
+    expect(screen.getByRole("figure")).not.toHaveAttribute("aria-busy");
+  });
+
   it("asks only for those that have parts", async () => {
     const user = userEvent.setup();
     const { loadChildren } = request();
