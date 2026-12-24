@@ -1,8 +1,7 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { cn } from "cn";
 import { clampRgb, converter, differenceCiede2000, interpolate, wcagContrast } from "culori";
 import { describe, expect, expectTypeOf, it } from "vitest";
+import { defaultTheme as modes } from "../../test/themes.js";
 import {
   areaFills,
   type ChartTone,
@@ -14,18 +13,6 @@ import {
 } from "./chart-marks.js";
 import { barFills, chartColors, lineDashes } from "./chart-utils.js";
 
-// jsdom replaces the global URL, which node:fs rejects, so read by directory path.
-const css = readFileSync(join(import.meta.dirname, "..", "styles", "tokens.css"), "utf8");
-
-/** Every token of tokens.css in one mode. */
-function tokens(selector: string): Record<string, string> {
-  const start = css.indexOf(`${selector} {`);
-  const block = css.slice(start, css.indexOf("}", start));
-  return Object.fromEntries(
-    [...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]),
-  );
-}
-const modes = { light: tokens(":root"), dark: tokens(".dark") };
 const surfaces = ["background", "card", "popover"] as const;
 
 /** The colour a browser finds for `var(--a, var(--b, oklch(…)))`, given the tokens an app has. */

@@ -91,6 +91,7 @@ import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import confirmItem from "../content/items/confirm.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
+import contrastCheckItem from "../content/items/contrast-check.ts";
 import conversationMarkerItem from "../content/items/conversation-marker.ts";
 import copyButtonItem from "../content/items/copy-button.ts";
 import copyCheckIconItem from "../content/items/copy-check-icon.ts";
@@ -497,6 +498,7 @@ import textRectsItem from "../content/items/text-rects.ts";
 import textareaItem from "../content/items/textarea.ts";
 import themeItem from "../content/items/theme.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
+import themeSettingsItem from "../content/items/theme-settings.ts";
 import tiltCardItem from "../content/items/tilt-card.ts";
 import timeFieldItem from "../content/items/time-field.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
@@ -508,6 +510,7 @@ import toastItem from "../content/items/toast.ts";
 import toggleItem from "../content/items/toggle.ts";
 import toggleGroupItem from "../content/items/toggle-group.ts";
 import toggleStyleItem from "../content/items/toggle-style.ts";
+import tokenSourceItem from "../content/items/token-source.ts";
 import toneStylesItem from "../content/items/tone-styles.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
@@ -1086,6 +1089,7 @@ export const items: readonly Item[] = [
   colorMathItem,
   columnMatchItem,
   completeMarkdownItem,
+  contrastCheckItem,
   copyTextItem,
   countTextItem,
   createIconItem,
@@ -1213,9 +1217,11 @@ export const items: readonly Item[] = [
   textMaskItem,
   textPiecesItem,
   textRectsItem,
+  themeSettingsItem,
   timeZoneItem,
   timeZoneSelectDataItem,
   toggleStyleItem,
+  tokenSourceItem,
   toneStylesItem,
   traceTreeItem,
   treeDataItem,

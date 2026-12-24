@@ -285,6 +285,10 @@
       "types": "./dist/components/ui/context-menu.d.ts",
       "default": "./dist/components/ui/context-menu.js"
     },
+    "./contrast-check": {
+      "types": "./dist/lib/contrast-check.d.ts",
+      "default": "./dist/lib/contrast-check.js"
+    },
     "./conversation-marker": {
       "types": "./dist/components/ui/conversation-marker.d.ts",
       "default": "./dist/components/ui/conversation-marker.js"
@@ -1053,6 +1057,10 @@
       "types": "./dist/components/icons/theme-icon.d.ts",
       "default": "./dist/components/icons/theme-icon.js"
     },
+    "./theme-settings": {
+      "types": "./dist/lib/theme-settings.d.ts",
+      "default": "./dist/lib/theme-settings.js"
+    },
     "./tilt-card": {
       "types": "./dist/components/effects/tilt-card.d.ts",
       "default": "./dist/components/effects/tilt-card.js"
@@ -1088,6 +1096,10 @@
     "./toggle-group": {
       "types": "./dist/components/ui/toggle-group.d.ts",
       "default": "./dist/components/ui/toggle-group.js"
+    },
+    "./token-source": {
+      "types": "./dist/lib/token-source.d.ts",
+      "default": "./dist/lib/token-source.js"
     },
     "./tone-styles": {
       "types": "./dist/lib/tone-styles.d.ts",
@@ -1461,6 +1473,8 @@
       "types": "./dist/icons/*.d.ts",
       "default": "./dist/icons/*.js"
     },
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens.resolver.json": "./dist/tokens.resolver.json",
     "./package.json": "./package.json"
   },
   "files": [

@@ -2469,6 +2469,14 @@ export {
   type RgbColor,
 } from "./lib/color-math.js";
 export { completeMarkdown, splitMarkdownBlocks } from "./lib/complete-markdown.js";
+export {
+  type CheckedTheme,
+  type ContrastUse,
+  checkPair,
+  checkTheme,
+  type PairResult,
+  type ThemePairResult,
+} from "./lib/contrast-check.js";
 export { type CopySource, copyText } from "./lib/copy-text.js";
 export { countText, type TextUnit } from "./lib/count-text.js";
 export {
@@ -2858,6 +2866,7 @@ export {
   unmask,
 } from "./lib/text-mask.js";
 export { type TextRect, textRects } from "./lib/text-rects.js";
+export { type ThemeSettings, themeClasses, themeSettings } from "./lib/theme-settings.js";
 export {
   type ClockChange,
   dayBounds,
@@ -2874,6 +2883,7 @@ export {
   toInstant,
   toWallTime,
 } from "./lib/time-zone.js";
+export { type ThemePair, type TokenName, themePairs, tokenNames } from "./lib/token-source.js";
 export {
   type Tone,
   type ToneVariant,

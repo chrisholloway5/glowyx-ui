@@ -6162,6 +6162,18 @@
       ]
     },
     {
+      "name": "contrast-check",
+      "type": "registry:lib",
+      "title": "Contrast Check",
+      "description": "Measures a pair of colours, or a whole theme, by WCAG and by a second measure.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/contrast-check.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "copy-text",
       "type": "registry:lib",
       "title": "Copy Text",
@@ -7674,6 +7686,18 @@
       ]
     },
     {
+      "name": "theme-settings",
+      "type": "registry:lib",
+      "title": "Theme Settings",
+      "description": "The names of all looks an app can switch, and the classes that belong to them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/theme-settings.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "time-zone",
       "type": "registry:lib",
       "title": "Time Zone",
@@ -7705,6 +7729,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/toggle-style.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "token-source",
+      "type": "registry:lib",
+      "title": "Token Source",
+      "description": "The names of every variable of the theme, and the pairs of colours that have to stand out.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/token-source.ts",
           "type": "registry:lib"
         }
       ]

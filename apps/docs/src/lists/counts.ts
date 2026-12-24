@@ -15,7 +15,7 @@ export const counts = {
     block: 1,
     theme: 1,
     font: 150,
-    lib: 199,
+    lib: 202,
   },
   categories: {
     forms: 40,
@@ -40,4 +40,8 @@ export const counts = {
     typography: 156,
     hooks: 73,
   },
+  /** CSS variables that an app may set. */
+  variables: 36,
+  /** Ready values for them: the colours of each theme, by day and by night, and each named shadow. */
+  styles: 136,
 } as const;
