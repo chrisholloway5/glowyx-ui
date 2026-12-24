@@ -54,6 +54,24 @@ function Chosen() {
   );
 }
 
+function Emptied({ sorted = false }: { sorted?: boolean }) {
+  const [value, setValue] = useState<string[]>([]);
+  return (
+    <>
+      <Cities
+        multiple={sorted ? "extended" : true}
+        value={value}
+        onValueChange={(next) =>
+          setValue(sorted ? [...(next as string[])].sort() : (next as string[]))
+        }
+      />
+      <button type="button" onClick={() => setValue([])}>
+        Clear
+      </button>
+    </>
+  );
+}
+
 const list = () => screen.getByRole("listbox");
 const option = (name: string) => screen.getByRole("option", { name });
 /** What the keys are at, as a screen reader hears it. */
@@ -284,6 +302,27 @@ describe("Listbox with several choices", () => {
   });
 });
 
+describe("Listbox with a range after the choice was changed from outside", () => {
+  it("doesn't bring back what was taken out", async () => {
+    const user = userEvent.setup();
+    render(<Emptied />);
+    await user.click(option("New York"));
+    await user.click(option("Amsterdam"));
+    await user.click(screen.getByText("Clear"));
+    await user.keyboard("{Shift>}");
+    await user.click(option("Berlin"));
+    await user.keyboard("{/Shift}");
+    expect(chosen()).toEqual(["Amsterdam", "Antwerp", "Berlin"]);
+  });
+
+  it("goes on from the same place when the owner only sorts the values", async () => {
+    render(<Emptied sorted />);
+    await userEvent.tab();
+    await userEvent.keyboard("{End}{Shift>}{ArrowUp}{ArrowUp}{/Shift}");
+    expect(chosen()).toEqual(["New Delhi", "New York", "Ålesund"]);
+  });
+});
+
 describe("Listbox like a file manager", () => {
   it("chooses one by click, adds with Ctrl and takes a range with Shift", async () => {
     const user = userEvent.setup();
@@ -441,6 +480,22 @@ describe("Listbox with a search", () => {
     await userEvent.type(search(), "zz");
     expect(onQueryChange).toHaveBeenLastCalledWith("zz");
     expect(screen.getAllByRole("option")).toHaveLength(cities.length);
+  });
+
+  it("chooses the first result with Enter that a server sends later", async () => {
+    const { rerender } = render(<Cities {...searchable} filter={null} names={["Bern", "Bonn"]} />);
+    await userEvent.type(search(), "new");
+    // None while it looks, and then others.
+    await act(async () => rerender(<Cities {...searchable} filter={null} names={[]} />));
+    expect(activeOf(search())).toBeUndefined();
+    const names = ["Newark", "New York"];
+    await act(async () =>
+      rerender(<Cities {...searchable} filter={null} names={names} off={["Newark"]} />),
+    );
+    expect(activeOf(search())).toBe("New York");
+    expect(highlighted()).toEqual(["New York"]);
+    await userEvent.keyboard("{Enter}");
+    expect(chosen()).toEqual(["New York"]);
   });
 
   it("takes neither the label nor the error of the Field", async () => {

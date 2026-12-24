@@ -327,6 +327,8 @@ function ListboxRoot(
   const lost = useRef<{ value: unknown; next: string[]; before: string[] } | null>(null);
   /** Where a range begins, and what was chosen besides it. */
   const anchor = useRef<{ value: unknown; base: readonly unknown[] } | null>(null);
+  /** The choice as people left it here. */
+  const left = useRef<readonly unknown[]>([]);
   /** Whether the last key took a range too. */
   const ranging = useRef(false);
   /** What presses the list now: `"mouse"`, `"touch"` or `"pen"`. */
@@ -344,7 +346,10 @@ function ListboxRoot(
   // A native fieldset disables too.
   const isOff = () => list.current?.matches("[aria-disabled=true],fieldset:disabled *") !== false;
 
-  /** After options came or went. The focus stays with its option, or goes to the one beside it. */
+  /**
+   * After options came or went. The focus stays with its option, or goes to the one beside it. For what
+   * a server finds it goes to the first, which is what Enter takes.
+   */
   const settle = useStableCallback(() => {
     const now = store.get();
     let next = now.active;
@@ -360,6 +365,9 @@ function ListboxRoot(
       if (element && list.current && now.shown) reveal(list.current, element);
     }
     lost.current = null;
+    if (next === null && query.trim()) {
+      next = readOptions().find((option) => !option.disabled)?.id ?? null;
+    }
     store.set({ active: next, count: registry.size });
   });
   const register = useStableCallback((option: Option) => {
@@ -400,10 +408,6 @@ function ListboxRoot(
     store.set({ active: first ? first.id : null, shown: isHere });
     if (element) element.scrollTop = 0;
   }, [query]);
-  // A reset begins again.
-  useIsomorphicLayoutEffect(() => {
-    anchor.current = null;
-  }, [key]);
 
   const commit = (
     next: readonly unknown[],
@@ -411,6 +415,7 @@ function ListboxRoot(
     { nativeEvent }: { nativeEvent: Event },
   ) => {
     if (readOnly) return;
+    left.current = next;
     if (next.length === selected.length && next.every((value, i) => equal(value, selected[i]))) {
       return;
     }
@@ -438,6 +443,10 @@ function ListboxRoot(
   };
   /** All from the anchor to this one, or from `start` if there is no anchor. */
   const takeRange = (start: Option, end: Option, reason: Reason, event: Cause) => {
+    // Emptied or reset by the page since: what was chosen before must not come back with the range.
+    const isOurs =
+      selected.length === left.current.length && selected.every((each) => has(left.current, each));
+    if (!isOurs) anchor.current = null;
     anchor.current ??= { value: start.value, base: extended ? [] : selected };
     const { value, base } = anchor.current;
     const options = readOptions();
@@ -695,8 +704,12 @@ function ListboxRoot(
                   aria-readonly={readOnly || undefined}
                   style={{ maxHeight: horizontal ? undefined : maxHeight }}
                   className={cn(
-                    "relative min-h-0 flex-auto overscroll-contain p-1 focus-visible:outline-hidden",
-                    horizontal ? "flex gap-1 overflow-x-auto" : "overflow-y-auto",
+                    "relative min-h-0 flex-auto p-1 focus-visible:outline-hidden",
+                    // Sideways, a swipe at the end would else be the browser's Back. Downwards the
+                    // page has to go on, or a list that fits would hold the wheel for nothing.
+                    horizontal
+                      ? "flex gap-1 overflow-x-auto overscroll-x-contain"
+                      : "overflow-y-auto",
                     // Only the message then.
                     "not-has-[[role=option]]:p-0",
                   )}

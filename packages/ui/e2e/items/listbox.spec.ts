@@ -45,16 +45,11 @@ test("the keys scroll the list and never the page", async ({ page }) => {
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
-test("a wheel at the end of the list leaves the page where it is", async ({ page }) => {
+test("a wheel over a list without more to show scrolls the page", async ({ page }) => {
   await open(page);
-  const box = list(page, "One");
-  await box.focus();
-  await page.keyboard.press("End");
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await box.hover();
+  await list(page, "Short").hover();
   await page.mouse.wheel(0, 300);
-  await page.waitForTimeout(200);
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });
 
 test("Space goes on with a word, and chooses once typing rests", async ({ page }) => {

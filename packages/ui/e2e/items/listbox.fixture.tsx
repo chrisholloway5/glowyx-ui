@@ -44,6 +44,7 @@ createRoot(document.getElementById("root") as HTMLElement).render(
     <Listbox aria-label="Across" orientation="horizontal">
       {rows}
     </Listbox>
+    <Listbox aria-label="Short">{rows.slice(0, 2)}</Listbox>
     <Dialog>
       <DialogTrigger>Open</DialogTrigger>
       <DialogContent>
