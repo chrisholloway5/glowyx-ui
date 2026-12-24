@@ -335,6 +335,20 @@ describe("usePointerFollow", () => {
     expect(last(apply)).toMatchObject({ x: 50, y: 25, presence: 0 });
   });
 
+  // Any panel on the page that scrolls by itself has the box read again.
+  it('stays where it is on "hold" when something scrolls', () => {
+    const apply: Apply = vi.fn();
+    const answer = vi.fn<() => "follow" | "hold">(() => "follow");
+    render(<Probe apply={apply} answer={answer} direct />);
+    move(probe(), 150, 125);
+    settle();
+    answer.mockReturnValue("hold");
+    move(probe(), 250, 175);
+    window.dispatchEvent(new Event("scroll"));
+    settle();
+    expect(last(apply)).toMatchObject({ x: 50, y: 25, presence: 1 });
+  });
+
   it("has no lag with direct", () => {
     const apply: Apply = vi.fn();
     const { rerender } = render(<Probe apply={apply} direct />);

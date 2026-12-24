@@ -86,7 +86,7 @@ export function usePointerFollow(
       let tx = 0; // Where the light should be, and whether it should show.
       let ty = 0;
       let tp = 0;
-      let cx = 0; // The pointer, in viewport pixels.
+      let cx = 0; // The pointer where it was last followed, in viewport pixels.
       let cy = 0;
       let source: "pointer" | "focus" = "pointer";
       let gliding = false;
@@ -113,9 +113,9 @@ export function usePointerFollow(
       const holds = (target: EventTarget | null | undefined) =>
         target instanceof Node && el.contains(target);
       /** Another element that shares the light is nearer. In a tie, the one that has it keeps it. */
-      const beaten = (own: number) => {
+      const beaten = (px: number, py: number, own: number) => {
         for (const [other, its] of rivals ?? []) {
-          const far = other === el ? Infinity : its(cx, cy);
+          const far = other === el ? Infinity : its(px, py);
           if (far < own || (far === own && far < Infinity && !tp)) return true;
         }
         return false;
@@ -223,19 +223,21 @@ export function usePointerFollow(
         let current = box;
         const arriving = event.type === "pointerenter" || performance.now() - readAt > 250;
         if (dirty || !current || (tp === 0 && arriving)) current = measure();
-        cx = event.clientX;
-        cy = event.clientY;
-        const own = gap(cx, cy);
+        const { clientX: px, clientY: py } = event;
+        const own = gap(px, py);
         // The box at rest decides, not the browser's hit test alone: an edge that tilts away from
         // under the pointer is not a leave.
         const here = own < Infinity || holds(event.target);
         const reply =
-          here && !beaten(own) ? (latest.current.answer?.(event) ?? "follow") : "release";
+          here && !beaten(px, py, own) ? (latest.current.answer?.(event) ?? "follow") : "release";
         if (reply === "hold") return;
         if (reply === "release") {
           drop();
           return;
         }
+        // Not on "hold": the next scroll comes back to this place.
+        cx = px;
+        cy = py;
         source = "pointer";
         aim(current, !direct);
         // Adding the same listener again changes nothing.
