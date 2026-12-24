@@ -3,12 +3,17 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, forwardRef, useContext } from "react";
+import { type ComponentPropsWithoutRef, forwardRef, useContext, useEffect, useRef } from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
-import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import {
+  type NumberScrubTarget,
+  numberScrubTargets,
+  scrubDetails,
+} from "../../lib/number-scrub-target.js";
 
 // The frame is the root, where a caller's className goes. The steppers sit inside it, so it has less
 // padding at its sides than Input.
@@ -98,11 +103,37 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     maxLength,
     tabIndex,
     className,
+    value,
+    defaultValue = null,
+    onValueChange,
     ...props
   },
   forwardedRef,
 ) {
   const { key, ref } = useFormReset(forwardedRef);
+  // Held here and not by Base UI, so that a Number Scrub in the field's label can change it.
+  const [current, setCurrent] = useResetValue(key, value, defaultValue);
+  const change: NonNullable<NumberFieldProps["onValueChange"]> = (next, details) => {
+    onValueChange?.(next, details);
+    if (!details.isCanceled) setCurrent(next);
+  };
+  const input = useRef<HTMLInputElement>(null);
+  const target: { current: NumberScrubTarget } = useRef({
+    value: current,
+    change: () => {},
+    commit: () => {},
+  });
+  useEffect(() => {
+    const { min, max, step, smallStep, largeStep, onValueCommitted } = props;
+    target.current = {
+      ...{ value: current, min, max, step, smallStep, largeStep },
+      change: (next, event) => change(next, scrubDetails(event)),
+      commit: (next, event) =>
+        onValueCommitted?.(next, scrubDetails(event) as BaseNumberField.Root.CommitEventDetails),
+    };
+    // A reset of the form brings another input.
+    if (input.current) numberScrubTargets.set(input.current, target);
+  });
   const inherited = useContext(FieldVariantContext);
   // Only those that are given: Base UI's input has an autoComplete and an inputMode of its own,
   // which an undefined would take away.
@@ -130,6 +161,8 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
         className,
       )}
       {...props}
+      value={current}
+      onValueChange={change}
     >
       <BaseNumberField.Group
         data-slot="number-field-group"
@@ -137,6 +170,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
       >
         {/* First in the document, because a label around the field belongs to the first control in it. */}
         <BaseNumberField.Input
+          ref={input}
           data-slot="number-field-input"
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
