@@ -37,6 +37,7 @@ import checkboxItem from "../content/items/checkbox.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
 import choiceStylesItem from "../content/items/choice-styles.ts";
+import circularProgressItem from "../content/items/circular-progress.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
@@ -45,6 +46,7 @@ import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
+import confirmItem from "../content/items/confirm.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
 import copyButtonItem from "../content/items/copy-button.ts";
@@ -308,6 +310,7 @@ import relativeFormatItem from "../content/items/relative-format.ts";
 import relativeTimeItem from "../content/items/relative-time.ts";
 import rememberedItem from "../content/items/remembered.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
+import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
 import rotatingTextItem from "../content/items/rotating-text.ts";
@@ -409,6 +412,7 @@ import useInViewItem from "../content/items/use-in-view.ts";
 import useIntervalItem from "../content/items/use-interval.ts";
 import useIsCutItem from "../content/items/use-is-cut.ts";
 import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layout-effect.ts";
+import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
 import useMediaQueryItem from "../content/items/use-media-query.ts";
 import useMediaStateItem from "../content/items/use-media-state.ts";
@@ -514,6 +518,7 @@ export const items: readonly Item[] = [
   separatorItem,
   stackItem,
   alertDialogItem,
+  confirmItem,
   contextMenuItem,
   dialogItem,
   dialogHostItem,
@@ -527,8 +532,10 @@ export const items: readonly Item[] = [
   alertItem,
   alertActionsItem,
   calloutItem,
+  circularProgressItem,
   inlineMessageItem,
   progressItem,
+  resultItem,
   resultMarkItem,
   skeletonItem,
   skeletonLayoutsItem,
@@ -752,6 +759,7 @@ export const items: readonly Item[] = [
   useInViewItem,
   useIsCutItem,
   useIsomorphicLayoutEffectItem,
+  useLeaveGuardItem,
   useMediaQueryItem,
   useMediaStateItem,
   useMergedRefsItem,

@@ -328,6 +328,15 @@ export {
   type CheckboxProps,
 } from "./components/ui/checkbox.js";
 export {
+  CircularProgress,
+  CircularProgressLabel,
+  type CircularProgressLabelProps,
+  type CircularProgressOwnProps,
+  type CircularProgressProps,
+  CircularProgressValue,
+  type CircularProgressValueProps,
+} from "./components/ui/circular-progress.js";
+export {
   Collapsible,
   CollapsibleContent,
   type CollapsibleContentProps,
@@ -387,6 +396,20 @@ export {
   CommandStatus,
   type CommandStatusProps,
 } from "./components/ui/command.js";
+export {
+  type ConfirmAnswer,
+  type ConfirmContext,
+  ConfirmDialog,
+  type ConfirmDialogOwnProps,
+  type ConfirmDialogProps,
+  type ConfirmLabels,
+  type ConfirmOptions,
+  type ConfirmWithCheckboxOptions,
+  confirm,
+  type PromptTextLabels,
+  type PromptTextOptions,
+  promptText,
+} from "./components/ui/confirm.js";
 export {
   Container,
   ContainerBleed,
@@ -776,6 +799,22 @@ export {
   useResizablePanels,
 } from "./components/ui/resizable-panels.js";
 export {
+  Result,
+  ResultActions,
+  type ResultActionsProps,
+  ResultDescription,
+  type ResultDescriptionProps,
+  ResultDetails,
+  type ResultDetailsProps,
+  ResultIcon,
+  type ResultIconProps,
+  type ResultOwnProps,
+  type ResultProps,
+  type ResultStatus,
+  ResultTitle,
+  type ResultTitleProps,
+} from "./components/ui/result.js";
+export {
   ResultMark,
   type ResultMarkOwnProps,
   type ResultMarkProps,
@@ -1088,6 +1127,12 @@ export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { type UseIntervalOptions, useInterval } from "./hooks/use-interval.js";
 export { type UseIsCutOptions, type UseIsCutReturn, useIsCut } from "./hooks/use-is-cut.js";
 export { useIsomorphicLayoutEffect } from "./hooks/use-isomorphic-layout-effect.js";
+export {
+  type LeaveRouter,
+  type UseLeaveGuardOptions,
+  type UseLeaveGuardReturn,
+  useLeaveGuard,
+} from "./hooks/use-leave-guard.js";
 export { type LoaderOwnProps, loaderFill, useLoader } from "./hooks/use-loader.js";
 export { type UseMediaQueryOptions, useMediaQuery } from "./hooks/use-media-query.js";
 export {

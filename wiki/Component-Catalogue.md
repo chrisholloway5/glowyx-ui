@@ -98,6 +98,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Alert Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-dialog/) | Asks the user to confirm before an action happens. |
+| [Confirm](https://chrisholloway5.github.io/glowyx-ui/docs/components/confirm/) | Asks before something happens, in one line of code or as a ready dialog. |
 | [Context Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/context-menu/) | A menu of actions that opens at the pointer on right-click or long press. |
 | [Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog/) | A window over the page that traps focus and returns it when it closes. |
 | [Dialog Host](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog-host/) | Opens any dialog from code and waits for its answer. |
@@ -116,8 +117,10 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Alert](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert/) | A message that stands out from the page, with an optional status. |
 | [Alert Actions](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-actions/) | Buttons, a close button and three looks for Alert. |
 | [Callout](https://chrisholloway5.github.io/glowyx-ui/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
+| [Circular Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
 | [Inline Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
 | [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
+| [Result](https://chrisholloway5.github.io/glowyx-ui/docs/components/result/) | Says how something ended: paid, sent, failed, not found, no access. |
 | [Result Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/result-mark/) | A large tick, cross or sign that draws itself for the end of a task. |
 | [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/) | A placeholder in the shape of content that is still loading. |
 | [Skeleton Layouts](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton-layouts/) | Loading shapes for text, rows and cards, or for any content you already have. |
@@ -386,6 +389,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useInView](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-in-view/) | Whether an element is on screen. |
 | [useIsCut](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-is-cut/) | Tells whether a text is cut off by its box, and keeps telling as either changes. |
 | [useIsomorphicLayoutEffect](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-isomorphic-layout-effect/) | A layout effect that doesn't warn when a server renders it on React 18. |
+| [useLeaveGuard](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-leave-guard/) | Asks before unsaved work is lost by a link, the back button or a closed tab. |
 | [useMediaQuery](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-media-query/) | Tells whether a CSS media query matches, and follows it while it changes. |
 | [useMediaState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-media-state/) | Follows a video or audio element: playing, time, length, volume, speed, errors. |
 | [useMergedRefs](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-merged-refs/) | Gives one element to several refs: the caller's, your own and a hook's. |

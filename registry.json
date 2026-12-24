@@ -702,6 +702,18 @@
       ]
     },
     {
+      "name": "confirm",
+      "type": "registry:ui",
+      "title": "Confirm",
+      "description": "Asks before something happens, in one line of code or as a ready dialog.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
@@ -859,6 +871,18 @@
       ]
     },
     {
+      "name": "circular-progress",
+      "type": "registry:ui",
+      "title": "Circular Progress",
+      "description": "How far something has got, as a ring, with the number or an icon in it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/circular-progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "inline-message",
       "type": "registry:ui",
       "title": "Inline Message",
@@ -878,6 +902,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "result",
+      "type": "registry:ui",
+      "title": "Result",
+      "description": "Says how something ended: paid, sent, failed, not found, no access.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/result.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4060,6 +4096,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-isomorphic-layout-effect.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-leave-guard",
+      "type": "registry:hook",
+      "title": "useLeaveGuard",
+      "description": "Asks before unsaved work is lost by a link, the back button or a closed tab.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-leave-guard.ts",
           "type": "registry:hook"
         }
       ]

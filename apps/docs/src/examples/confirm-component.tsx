@@ -3,27 +3,27 @@
 import { Button, ConfirmDialog } from "glowyx-ui";
 import { useState } from "react";
 
+const newCode = () => Math.random().toString(36).slice(2, 10);
+
 export default function ConfirmComponent() {
-  const [members, setMembers] = useState(["Ada Lovelace", "Grace Hopper", "Mary Shelley"]);
+  const [code, setCode] = useState("7q2mn8vx");
 
   return (
-    <ul className="w-full max-w-sm divide-y divide-border">
-      {members.map((name) => (
-        <li key={name} className="flex items-center justify-between gap-3 py-3">
-          <span className="min-w-0 wrap-anywhere text-sm">{name}</span>
-          <ConfirmDialog
-            variant="destructive"
-            title={`Remove ${name}?`}
-            description="They lose access to every project of the team."
-            action="Remove"
-            onConfirm={() => setMembers((all) => all.filter((each) => each !== name))}
-          >
-            <Button size="sm" variant="outline" aria-label={`Remove ${name}`}>
-              Remove
-            </Button>
-          </ConfirmDialog>
-        </li>
-      ))}
-    </ul>
+    <div className="flex w-full max-w-sm flex-wrap items-center justify-between gap-3">
+      <div className="grid min-w-0 gap-0.5 text-sm">
+        <span className="font-medium">Invite link</span>
+        <output className="wrap-anywhere text-muted-foreground">example.com/join/{code}</output>
+      </div>
+      <ConfirmDialog
+        title="Make a new invite link?"
+        description="The old one stops working at once. Whoever has joined already stays."
+        action="Make a new link"
+        onConfirm={() => setCode(newCode())}
+      >
+        <Button size="sm" variant="outline">
+          New link
+        </Button>
+      </ConfirmDialog>
+    </div>
   );
 }

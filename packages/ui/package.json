@@ -137,6 +137,10 @@
       "types": "./dist/lib/choice-styles.d.ts",
       "default": "./dist/lib/choice-styles.js"
     },
+    "./circular-progress": {
+      "types": "./dist/components/ui/circular-progress.d.ts",
+      "default": "./dist/components/ui/circular-progress.js"
+    },
     "./click-burst": {
       "types": "./dist/components/effects/click-burst.d.ts",
       "default": "./dist/components/effects/click-burst.js"
@@ -160,6 +164,10 @@
     "./complete-markdown": {
       "types": "./dist/lib/complete-markdown.d.ts",
       "default": "./dist/lib/complete-markdown.js"
+    },
+    "./confirm": {
+      "types": "./dist/components/ui/confirm.d.ts",
+      "default": "./dist/components/ui/confirm.js"
     },
     "./container": {
       "types": "./dist/components/ui/container.d.ts",
@@ -533,6 +541,10 @@
       "types": "./dist/components/ui/resizable-panels.d.ts",
       "default": "./dist/components/ui/resizable-panels.js"
     },
+    "./result": {
+      "types": "./dist/components/ui/result.d.ts",
+      "default": "./dist/components/ui/result.js"
+    },
     "./result-mark": {
       "types": "./dist/components/ui/result-mark.d.ts",
       "default": "./dist/components/ui/result-mark.js"
@@ -856,6 +868,10 @@
     "./use-isomorphic-layout-effect": {
       "types": "./dist/hooks/use-isomorphic-layout-effect.d.ts",
       "default": "./dist/hooks/use-isomorphic-layout-effect.js"
+    },
+    "./use-leave-guard": {
+      "types": "./dist/hooks/use-leave-guard.d.ts",
+      "default": "./dist/hooks/use-leave-guard.js"
     },
     "./use-loader": {
       "types": "./dist/hooks/use-loader.d.ts",
