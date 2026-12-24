@@ -1,0 +1,93 @@
+import { expect, type Page, test } from "@playwright/test";
+import { itemPage } from "./page.js";
+
+const { open } = itemPage("scroll-to");
+
+const top = (page: Page, id: string) =>
+  page.evaluate((id) => document.getElementById(id)?.getBoundingClientRect().top ?? Number.NaN, id);
+const places = (page: Page) =>
+  page.evaluate(() => ({
+    page: Math.round(scrollY),
+    own: document.getElementById("own-list")?.scrollTop,
+    fixed: document.getElementById("fixed-list")?.scrollTop,
+  }));
+
+test("glides to a heading below the sticky header, and gives it the focus", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Page");
+  const seen = await page.evaluate(async () => {
+    const places = new Set<number>();
+    const note = () => places.add(scrollY);
+    addEventListener("scroll", note);
+    const arrived = await window.go("prices", { offset: 60, focus: true });
+    return { arrived, steps: places.size };
+  });
+  expect(seen.arrived).toBe(true);
+  expect(seen.steps).toBeGreaterThan(3);
+  expect(await top(page, "prices")).toBeCloseTo(70, 0);
+  await expect(page.locator("#prices")).toBeFocused();
+  // Tab goes on from there.
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Terms" })).toBeFocused();
+  expect(await page.locator("#prices").getAttribute("tabindex")).toBeNull();
+});
+
+test("keeps a row in view and leaves the page where it is", async ({ page }) => {
+  await open(page, "Page");
+  await page.evaluate(() => scrollTo(0, 50));
+  expect(await page.evaluate(() => window.go("own-20", { block: "nearest" }, "own-list"))).toBe(
+    true,
+  );
+  expect(await places(page)).toEqual({ page: 50, own: 600, fixed: 0 });
+  // A box that stands still while the page scrolls isn't followed by it.
+  expect(await page.evaluate(() => window.go("fixed-20"))).toBe(true);
+  expect(await places(page)).toEqual({ page: 50, own: 600, fixed: 760 });
+});
+
+test("moves the box and the page to bring a row to the middle", async ({ page }) => {
+  await open(page, "Page");
+  await page.evaluate(() => scrollTo(0, 900));
+  expect(await page.evaluate(() => window.go("own-20", { block: "nearest", offset: 60 }))).toBe(
+    true,
+  );
+  const row = await top(page, "own-20");
+  expect(row).toBeGreaterThanOrEqual(59);
+  expect(row).toBeLessThan(700);
+});
+
+test("a wheel on the way ends it", async ({ page }) => {
+  await open(page, "Page");
+  await page.mouse.move(100, 500);
+  const way = page.evaluate(() => window.go("terms", { focus: true }));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await page.mouse.wheel(0, -40);
+  expect(await way).toBe(false);
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+  expect(await top(page, "terms")).toBeGreaterThan(700);
+});
+
+test("goes on when a picture above has pushed the heading off", async ({ page }) => {
+  await open(page, "Page");
+  const arrived = await page.evaluate(async () => {
+    document.documentElement.style.overflowAnchor = "none";
+    const way = window.go("prices");
+    const picture = document.getElementById("picture");
+    if (picture) setTimeout(() => (picture.style.height = "300px"), 50);
+    return way;
+  });
+  expect(arrived).toBe(true);
+  expect(await top(page, "prices")).toBeCloseTo(10, 0);
+});
+
+test.describe("with reduced motion", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+  test("is there in one step", async ({ page }) => {
+    await open(page, "Page");
+    const place = await page.evaluate(() => {
+      void window.go("prices");
+      return scrollY;
+    });
+    expect(place).toBeGreaterThan(500);
+  });
+});
