@@ -186,9 +186,9 @@ const layouts = {
   tile: { base: "flex max-w-full flex-col rounded-lg", sm: "w-32", md: "w-40", lg: "w-48" },
   chip: {
     base: "inline-flex max-w-full items-center rounded-md align-middle",
-    sm: "min-h-7 gap-1 ps-1 pe-0.5",
-    md: "min-h-8 gap-1.5 ps-1.5 pe-1",
-    lg: "min-h-10 gap-2 ps-2 pe-1.5",
+    sm: "min-h-7 gap-1 ps-1 pe-2",
+    md: "min-h-8 gap-1.5 ps-1.5 pe-2.5",
+    lg: "min-h-10 gap-2 ps-2 pe-3",
   },
 };
 
@@ -231,7 +231,7 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
     variant = "outline",
     size = "md",
     state = "ready",
-    progress = null,
+    progress: ownProgress,
     error,
     actions,
     onRemove,
@@ -288,6 +288,8 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
 
   const kind = labels.kind(fileKind(name, type));
   const known = formatBytes(bytes, { locale });
+  // 0 of 0 bytes is NaN: nobody knows how far that is.
+  const progress = Number.isFinite(ownProgress) ? (ownProgress as number) : null;
   const percent =
     progress === null
       ? null
@@ -463,6 +465,8 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
             "flex shrink-0 items-center",
             layout === "tile" && "absolute end-1.5 top-1.5 gap-1",
             layout === "row" && "-me-1",
+            // A button has room around its icon, and stands nearer to the end than a text.
+            chip && "-me-1.5",
           )}
         >
           {actions}
@@ -504,7 +508,11 @@ export const FileItem = forwardRef<HTMLDivElement, FileItemProps>(function FileI
             value={progress}
             locale={locale}
             aria-label={labels.progress(name)}
-            className="absolute inset-x-0 bottom-0 [&_[data-slot=progress-track]]:h-0.75 [&_[data-slot=progress-track]]:rounded-none forced-colors:[&_[data-slot=progress-track]]:border-0"
+            className={cn(
+              "absolute inset-x-0 bottom-0 [&_[data-slot=progress-track]]:h-0.75 [&_[data-slot=progress-track]]:rounded-none forced-colors:[&_[data-slot=progress-track]]:border-0",
+              // A small row has no more room below its text.
+              size === "sm" && "[&_[data-slot=progress-track]]:h-0.5",
+            )}
           />
         </span>
       )}

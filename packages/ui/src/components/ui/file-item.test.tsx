@@ -97,6 +97,10 @@ describe("FileItem", () => {
     expect(screen.getByRole("progressbar")).not.toHaveAttribute("aria-valuenow");
     rerender(<FileItem {...lease} state="uploading" progress={140} />);
     expect(meta()).toHaveTextContent("Uploading, 100%");
+    // 0 of 0 bytes.
+    rerender(<FileItem {...lease} state="uploading" progress={Number.NaN} />);
+    expect(meta()).toHaveTextContent(/^Uploading$/);
+    expect(screen.getByRole("progressbar")).not.toHaveAttribute("aria-valuenow");
   });
 
   it("says the end of an upload and its error once, and nothing when the page opens", () => {
