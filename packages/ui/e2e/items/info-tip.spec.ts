@@ -10,7 +10,11 @@ test("the mouse opens it, can go into it, and closes it by leaving", async ({ pa
   await tip(page, "About the secret").hover();
   const shown = popup(page, "About the secret");
   await expect(shown).toBeVisible();
-  await shown.getByRole("link").hover();
+  // Playwright's own hover may scroll the page when the popup still grows, and then it turns over.
+  await shown.evaluate((el) => Promise.all(el.getAnimations().map(({ finished }) => finished)));
+  const link = await shown.getByRole("link").boundingBox();
+  if (!link) throw new Error("The link has no place.");
+  await page.mouse.move(link.x + link.width / 2, link.y + link.height / 2, { steps: 5 });
   await page.waitForTimeout(400);
   await expect(shown).toBeVisible();
   await page.getByText("Last line").hover();

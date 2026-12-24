@@ -120,6 +120,22 @@ describe("InfoTip", () => {
     await waitFor(() => expect(popup()).toBeNull());
   });
 
+  it("closes one that was open from the start when another opens", async () => {
+    const user = userEvent.setup();
+    render(
+      <StrictMode>
+        <Tip defaultOpen />
+        <InfoTip label="About the name" delay={0}>
+          As on your passport.
+        </InfoTip>
+      </StrictMode>,
+    );
+    expect(popup()).toBeInTheDocument();
+    await user.hover(screen.getByRole("button", { name: "About the name" }));
+    await waitFor(() => expect(popup()).toBeNull());
+    expect(screen.getByRole("dialog", { name: "About the name" })).toBeInTheDocument();
+  });
+
   it("can be controlled, and disabled", async () => {
     const user = userEvent.setup();
     const { rerender } = render(<Tip open={false} />);

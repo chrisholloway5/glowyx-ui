@@ -10,6 +10,7 @@ import {
   forwardRef,
   isValidElement,
   type ReactNode,
+  useEffect,
   useRef,
   useState,
 } from "react";
@@ -189,6 +190,14 @@ export const InfoTip = forwardRef<HTMLButtonElement, InfoTipProps>(function Info
       if (last === handle) last = undefined;
     }
   };
+
+  // One that is open from the start opens without a word, and one that goes from the page closes so.
+  useEffect(() => {
+    if (handle.isOpen) last ??= handle;
+    return () => {
+      if (last === handle) last = undefined;
+    };
+  }, [handle]);
 
   /** Where the focus goes. It stays on the button, unless there is something to do in the popup. */
   const enter: BasePopover.Popup.Props["initialFocus"] = (openedBy) => {
