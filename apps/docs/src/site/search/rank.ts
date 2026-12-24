@@ -81,8 +81,10 @@ const weights: Readonly<Partial<Record<Folder, number>>> = {
   hooks: 0.98,
 };
 
-/** "Text icons" and the like: whoever types "text" rarely means them. */
+/** "Text icons" and the like: whoever types "text" rarely means them, unless they type it all. */
 const A_PART_OF_A_LIST = /^\/docs\/(?:icons|variables)\/./;
+/** Of "Text effects" and "Text Highlight" the category goes first: it leads to all of them. */
+const A_CATEGORY = /^\/docs\/categories\/./;
 
 /** A page has to fit this well before a thing on it counts. */
 const A_PAGE = 50;
@@ -383,10 +385,10 @@ function slippedIn(
 function hitsIn(folder: Folder, library: Library, reading: Reading, slips: boolean): Hit[] {
   const rows = library.rows[folder] ?? [];
   const found = slips ? slippedIn(folder, rows, reading) : findIn(folder, rows, library, reading);
-  for (const [at, { score }] of folder === "pages" ? found : []) {
-    if (A_PART_OF_A_LIST.test((rows[at] as NameRow)[0])) {
-      found.set(at, { ...(found.get(at) as Found), score: score * 0.9 });
-    }
+  for (const [at, page] of folder === "pages" ? found : []) {
+    const [address] = rows[at] as NameRow;
+    if (A_PART_OF_A_LIST.test(address) && page.score < 100) page.score *= 0.9;
+    if (A_CATEGORY.test(address) && page.score >= A_FIT) page.score += 0.1;
   }
   return [...found]
     .sort(([a, one], [b, other]) => other.score - one.score || a - b)
