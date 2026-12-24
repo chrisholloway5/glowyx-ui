@@ -1,0 +1,20 @@
+{
+  "id": "task",
+  "title": "Task",
+  "category": "work",
+  "tags": ["to do", "ticket", "issue", "job", "assignment"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 5.25, 19.5, 13.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "points": [[6, 12.25], [8, 14.25], [11.5, 10]]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 12, 17.75, 12]
+    }
+  ]
+}

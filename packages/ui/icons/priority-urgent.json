@@ -1,0 +1,15 @@
+{
+  "id": "priority-urgent",
+  "title": "Urgent",
+  "category": "work",
+  "tags": ["hot", "critical", "on fire", "escalate"],
+  "shapes": [
+    {
+      "part": "square"
+    },
+    {
+      "role": "hole",
+      "path": "M12.75 6.75c0 2.25 3.75 3.25 3.75 6.5a4.25 4 0 0 1-8.5 0c0-1.5.5-2.5 1.25-3.5.5.75 1 1.25 1.75 1.5 1-1.5 1.75-2.5 1.75-4.5z"
+    }
+  ]
+}

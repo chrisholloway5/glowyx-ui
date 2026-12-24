@@ -1,0 +1,41 @@
+{
+  "id": "priority-low",
+  "title": "Low priority",
+  "category": "work",
+  "tags": ["minor", "severity", "later", "importance"],
+  "shapes": [
+    {
+      "role": "dot",
+      "rect": [2.25, 15.75, 4.5, 4.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "rect": [2.25, 15.75, 4.5, 4.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 15.75, 4.5, 4.5, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [9.75, 9.75, 4.5, 10.5, 1.5]
+    },
+    {
+      "role": "hole",
+      "rect": [10.5, 10.5, 3, 9, 0.75],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [17.25, 3.75, 4.5, 16.5, 1.5]
+    },
+    {
+      "role": "hole",
+      "rect": [18, 4.5, 3, 15, 0.75],
+      "only": "solid"
+    }
+  ]
+}

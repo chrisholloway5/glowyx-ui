@@ -1,0 +1,32 @@
+{
+  "id": "binder",
+  "title": "Binder",
+  "category": "work",
+  "tags": ["records", "office file", "documents", "archive"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 7.5, 16.5, 1.5]
+    },
+    {
+      "role": "dot",
+      "rect": [4.5, 6.75, 3, 4.5, 0.5]
+    },
+    {
+      "role": "dot",
+      "circle": [6, 16.25, 1.25]
+    },
+    {
+      "role": "body",
+      "rect": [14.25, 3.75, 7.5, 16.5, 1.5]
+    },
+    {
+      "role": "dot",
+      "rect": [16.5, 6.75, 3, 4.5, 0.5]
+    },
+    {
+      "role": "dot",
+      "circle": [18, 16.25, 1.25]
+    }
+  ]
+}

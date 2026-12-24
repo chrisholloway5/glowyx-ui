@@ -1,0 +1,26 @@
+{
+  "id": "paper-tray",
+  "title": "Paper tray",
+  "category": "work",
+  "tags": ["in tray", "out tray", "documents", "office"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 18.75], [2.25, 21.75], [21.75, 21.75], [21.75, 3.75]],
+      "r": 1.5
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 8.25], [2.25, 11.25], [21.75, 11.25, 0]],
+      "r": 1.5
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 3.75, 10.5, 4.5, 1]
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 14.25, 10.5, 4.5, 1]
+    }
+  ]
+}

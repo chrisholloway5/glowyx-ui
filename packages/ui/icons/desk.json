@@ -1,0 +1,34 @@
+{
+  "id": "desk",
+  "title": "Desk",
+  "category": "work",
+  "tags": ["workspace", "workplace", "home office", "study"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [12.75, 12.75, 7.5, 9, 1.5]
+    },
+    {
+      "role": "cut",
+      "line": [15.75, 17.25, 17.25, 17.25]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12.75, 21.75, 12.75]
+    },
+    {
+      "role": "line",
+      "line": [3.75, 12.75, 3.75, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [6.75, 8.25, 6.75, 12.75]
+    },
+    {
+      "role": "body",
+      "points": [[5, 2.25], [8.5, 2.25], [10.5, 8.25], [3, 8.25]],
+      "r": 0.75,
+      "close": true
+    }
+  ]
+}
