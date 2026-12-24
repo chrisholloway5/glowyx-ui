@@ -66,7 +66,7 @@ export default {
     {
       id: "prose",
       title: "Inside prose",
-      text: "Paragraphs, lists, code blocks and links in a Callout are styled by the Callout, also inside the `prose` class of Tailwind's typography plugin, whose colours can't be read on every tone. Links have the colour of the text and an underline. A class on any of them wins.",
+      text: "Paragraphs, lists, code blocks and links in a Callout are styled by the Callout, also inside the `prose` class of Tailwind's typography plugin, whose colours can't be read on every tone. Links have the colour of the text and an underline. A class on any of them wins. For a table that may be wider than the Callout, use `Table`, which scrolls.",
     },
     {
       id: "buttons",
