@@ -6,17 +6,19 @@
 import * as parser from "@babel/eslint-parser";
 import reactHooks from "eslint-plugin-react-hooks";
 
-export default [
-  {
-    files: ["**/*.{ts,tsx}"],
-    languageOptions: {
-      // typescript-eslint's parser needs TypeScript 6, and this repository is on 7.
-      parser,
-      parserOptions: {
-        requireConfigFile: false,
-        babelOptions: { parserOpts: { plugins: ["typescript", "jsx"] } },
-      },
-    },
+/** How the files with this extension are read. */
+const read = (extension, plugins) => ({
+  files: [`**/*.${extension}`],
+  languageOptions: {
+    // typescript-eslint's parser needs TypeScript 6, and this repository is on 7.
+    parser,
+    parserOptions: { requireConfigFile: false, babelOptions: { parserOpts: { plugins } } },
   },
+});
+
+export default [
+  // A .ts file holds no JSX: `<T>(items: T[]) => …` is a generic function there, not a tag.
+  read("ts", ["typescript"]),
+  read("tsx", ["typescript", "jsx"]),
   { files: ["**/*.{ts,tsx}"], ...reactHooks.configs.flat.recommended },
 ];
