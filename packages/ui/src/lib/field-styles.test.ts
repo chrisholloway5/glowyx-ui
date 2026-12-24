@@ -25,6 +25,13 @@ describe("fieldClasses", () => {
     expect(cn(raw).split(" ").sort()).toEqual(raw.split(" ").sort());
   });
 
+  // `shadow-red-500` gives the colour in a variable of Tailwind's, which only its own shadows read by themselves.
+  it("lets a caller colour its shadow", () => {
+    const shadow = fieldClasses.box.split(" ").find((name) => name.startsWith("shadow-"));
+    expect(shadow).toContain("0_1px_2px_0_var(--tw-shadow-color,rgb(0_0_0_/_0.05))");
+    expect(cn(shadow, "shadow-red-500").split(" ")).toEqual([shadow, "shadow-red-500"]);
+  });
+
   it.each(sizes)("is as high as a button of the same size: %s", (size) => {
     expect(defaultClasses(buttonVariants({ size }))).toEqual(
       expect.arrayContaining(defaultClasses(fieldClasses.height[size])),
