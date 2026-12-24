@@ -2,6 +2,8 @@ import type { SeatPickerMapOwnProps, SeatPickerOwnProps, SeatPickerSeatOwnProps 
 import type { Item } from "../item.ts";
 import type { PropDocs } from "../types.ts";
 
+const DIV = "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div";
+
 const props: PropDocs<SeatPickerOwnProps> = {
   seats: {
     type: "readonly Seat[]",
@@ -155,8 +157,9 @@ export default {
     limit: 9000,
     why: "A whole plan: seats in four states with their keys, zoom by press, pinch and button, zones and prices, a legend, the choice as a list, the best seats, and the words for all of it.",
   },
+  usageImports: [{ from: "react", names: ["useState"] }],
   usage:
-    'const seats = seatBlock({ rows: 6, perRow: 10, aisleAfter: 5, zone: "stalls" });\nconst zones = [{ id: "stalls", label: "Stalls", price: 28 }];\n\nexport function Seats() {\n  return <SeatPicker seats={seats} zones={zones} currency="EUR" max={4} name="seats" />;\n}',
+    'const seats = seatBlock({ rows: 6, perRow: 10, aisleAfter: 5, zone: "stalls" });\nconst zones = [{ id: "stalls", label: "Stalls", price: 28 }];\n\nexport function Seats() {\n  const [chosen, setChosen] = useState<string[]>([]);\n  return (\n    <SeatPicker\n      seats={seats}\n      zones={zones}\n      currency="EUR"\n      max={4}\n      value={chosen}\n      onValueChange={setChosen}\n    />\n  );\n}',
   examples: [
     "seat-picker-basic",
     "seat-picker-hall",
@@ -171,6 +174,11 @@ export default {
     "seat-picker-round": "Your own places round a ring",
   },
   notes: [
+    {
+      id: "parts",
+      title: "Parts in your own order",
+      text: "`SeatPickerLegend` tells the zones with their prices and the signs that occur, `SeatPickerList` the choice in words with a cross for each seat and the sum, and `SeatPickerZoom` has the three buttons, for when `showZoom` is off and they belong elsewhere. They have no props besides the attributes of their element.",
+    },
     {
       id: "places",
       title: "Where the seats come from",
@@ -202,38 +210,23 @@ export default {
       component: "SeatPicker",
       rows: props,
       inherits: {
-        text: "className, ref and any other attribute of a div go to the element around it, aria-label, aria-labelledby and aria-describedby to the plan.",
+        text: "aria-label, aria-labelledby and aria-describedby go to the plan, className, ref and the rest to the element around it, a",
+        label: "div",
+        href: DIV,
       },
     },
     {
       component: "SeatPickerMap",
       rows: mapProps,
-      inherits: { text: "The plan itself, and any attribute of a div." },
+      inherits: { text: "It also takes the attributes of a", label: "div", href: DIV },
     },
     {
       component: "SeatPickerSeat",
       rows: seatProps,
-      inherits: { text: "Any attribute of an SVG group. It stands in renderSeat only." },
-    },
-    {
-      component: "SeatPickerLegend",
-      rows: {},
       inherits: {
-        text: "The zones with their prices, and the signs that occur. Any attribute of a ul.",
-      },
-    },
-    {
-      component: "SeatPickerZoom",
-      rows: {},
-      inherits: {
-        text: "The three buttons, to put them elsewhere in the picker. Any attribute of a div.",
-      },
-    },
-    {
-      component: "SeatPickerList",
-      rows: {},
-      inherits: {
-        text: "The choice in words with a cross for each seat, and the sum. Any attribute of a div.",
+        text: "It stands in renderSeat only, and takes the attributes of an SVG",
+        label: "g",
+        href: "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/g",
       },
     },
   ],
