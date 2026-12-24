@@ -70,7 +70,7 @@ test("cards, lines, fields and words follow, in the part alone", async ({ page }
   const scene = renderToStaticMarkup(
     h(
       "div",
-      { className: "bg-background" },
+      { className: "glowyx bg-background" },
       h(Card, null, h(CardDescription, null, "Quiet"), h(Input, { "aria-label": "Name" })),
       h(Badge, { variant: "secondary" }, "New"),
     ),
