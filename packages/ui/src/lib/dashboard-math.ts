@@ -301,8 +301,9 @@ export interface Contribution {
   /** How much of the change is its own, rounded. `null` when one of its figures isn't known. */
   amount: number | null;
   /**
-   * The amount as a share of the whole change. More than 1 or below 0 where parts pull against each
-   * other. `null` when the whole change is 0, or a part isn't known.
+   * Its part of the whole change, from the figures before they are rounded. More than 1 or below 0
+   * where parts pull against each other. `null` when the whole change is 0 once rounded, or a part
+   * isn't known.
    */
   share: number | null;
 }
@@ -329,14 +330,14 @@ export function contributionOf(
     isKnown(before) && isKnown(now) ? toUnits(now - before) : null,
   );
   const units = apportion(changes.map((change) => change ?? 0));
-  const total = units.reduce((sum, value) => sum + value, 0);
-  const hasWhole = total !== 0 && !changes.includes(null);
+  const hasWhole = units.reduce((sum, value) => sum + value, 0) !== 0 && !changes.includes(null);
+  const whole = changes.reduce<number>((sum, change) => sum + (change ?? 0), 0);
   return parts.map(({ key }, i) => {
-    const own = units[i] ?? 0;
+    const change = changes[i] ?? null;
     return {
       key,
-      amount: changes[i] === null ? null : fromUnits(own),
-      share: hasWhole ? own / total : null,
+      amount: change === null ? null : fromUnits(units[i] ?? 0),
+      share: change !== null && hasWhole ? clean(change / whole) + 0 : null,
     };
   });
 }

@@ -275,6 +275,16 @@ describe("contributionOf", () => {
     expect(add(rows.map(({ share }) => share))).toBeCloseTo(1, 10);
   });
 
+  it("gives equal causes equal shares, however the amounts are rounded", () => {
+    const parts = ["price", "amount", "mix"].map((key) => ({ key, before: 0, now: 1.4 }));
+    for (const { share } of contributionOf(parts)) expect(share).toBeCloseTo(1 / 3, 10);
+    const pulling = contributionOf([
+      { key: "more", before: 0, now: 30 },
+      { key: "less", before: 10, now: 0 },
+    ]);
+    expect(pulling.map(({ share }) => share)).toEqual([1.5, -0.5]);
+  });
+
   it("does so for falls, for halves and for hundreds", () => {
     const amounts = (changes: readonly number[], round?: number) =>
       contributionOf(
