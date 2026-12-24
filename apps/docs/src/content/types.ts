@@ -5,7 +5,8 @@ export type Category =
   | "navigation"
   | "text-effects"
   | "background-effects"
-  | "interactive-effects";
+  | "interactive-effects"
+  | "charts";
 
 /** Sidebar group names, in the order the spec lists the categories. */
 export const categoryTitles: Record<Category, string> = {
@@ -16,6 +17,7 @@ export const categoryTitles: Record<Category, string> = {
   "text-effects": "Text effects",
   "background-effects": "Background effects",
   "interactive-effects": "Interactive effects",
+  charts: "Charts and dashboard",
 };
 
 export interface PropRow {
@@ -48,6 +50,8 @@ export interface ComponentDoc {
   usageImports?: { from: string; names: string[] }[];
   /** The JSX of the usage snippet, after the import line. */
   usage: string;
+  /** Set when a server component can't render the usage snippet: it then starts with "use client". */
+  clientUsage?: true;
   /** Keys of examples/index.ts. The first is the page's main preview. */
   examples: string[];
   props: PropsTable[];
@@ -56,4 +60,28 @@ export interface ComponentDoc {
   accessibility?: string;
   /** Effects and animated parts: reduced-motion behaviour and performance. */
   motion?: string;
+  /** Sections shown after Usage, in order. What `text` has between backticks is shown as code; `code` goes below it, as TSX unless `lang` says CSS. */
+  notes?: { id: string; title: string; text: string; code?: string; lang?: "css" }[];
+}
+
+/** A block: a whole page to copy, made of the components. */
+export interface BlockDoc {
+  slug: string;
+  title: string;
+  description: string;
+  /** The sidebar group its page is in, after that group's components. */
+  category: Category;
+  /** A registry:block in registry.json. */
+  registryName: string;
+  /** Its files in src/blocks/<slug>/, the component first. */
+  files: string[];
+  /** How to render it, imported from where the CLI puts it. */
+  usage: string;
+  /** Each region of the block, with the slugs of the components it uses. */
+  builtWith: { region: string; components: string[] }[];
+  /** What to change, and where. A name between backticks is shown as code. `code` is TSX unless `lang` says CSS. */
+  makeItYours: { text: string; code?: string; lang?: "css" }[];
+  keyboard: { keys: string; action: string }[];
+  accessibility: string;
+  motion: string;
 }

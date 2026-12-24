@@ -1,8 +1,8 @@
 # Getting Glowyx UI seen
 
-Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React developers find it. Written 2026-12-23, when milestones 0–2 are live and nothing is on npm yet.
+Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React developers find it. Written on 2026-12-23. The order has changed since: `0.1.0` now comes first, with the components, the charts and two effects. The other effects (`0.2.0`, milestone 6) and the complete docs (milestone 7) follow.
 
-**The rule:** launch once, loudly, when people can install it. That means `0.1.0` is on npm and the docs are complete (milestone 7). A Show HN or a Reddit post about something people can't install yet uses up the one chance to be new. Until then, do the quiet steps below. Each one helps later.
+**The rule:** launch once, loudly, when people can install it. Make `0.1.0` a quiet release, and launch when milestones 6 and 7 are done too: the effects are what a launch shows. A Show HN or a Reddit post about something unfinished uses up the one chance to be new. Until then, do the quiet steps below. Each one helps later.
 
 ## Already in place
 
@@ -19,7 +19,7 @@ Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React d
 
 | What | Why it helps | When | Who |
 |---|---|---|---|
-| A short screen recording of the effects at the top of the README, plus badges (npm version, CI, licence, Scorecard) | The README is the landing page for everyone who arrives from a link or a search | Milestone 8 (release prep) | me |
+| A short screen recording of the effects at the top of the README. The badges are there already | The README is the landing page for everyone who arrives from a link or a search | With `0.2.0` | me |
 | A **GitHub Release** for each version, with notes from the changelog | Watchers get notified. Releases show in the repo's sidebar and in feeds and newsletters that track releases | From `0.1.0` | me |
 | An **Announcements** post in Discussions for each milestone, with a GIF | Notifies everyone watching the repo. Issue #1's comment reaches only that issue's subscribers | From milestone 3 | me |
 | **Starter apps** in the repo (`examples/vite`, `examples/next`), with "Open in StackBlitz" and "Open in CodeSandbox" links. Both sites open a GitHub folder directly | "Try it in ten seconds, no install" turns a visitor into a user | Milestone 7 (docs complete) | me |
@@ -49,8 +49,7 @@ Milestone 7 (docs completeness) should include:
 ## Package registries, after `0.1.0` is on npm
 
 - **npm:**
-  - **For you:** publish `0.1.0` with your 2FA code (`npm publish -w glowyx-ui --access public`).
-  - **For me:** after that, set up npm trusted publishing from CI, so each later release carries a provenance badge on npm.
+  - **For you:** set up the trusted publisher, publish the GitHub Release and approve the staged version on npmjs.com. [Releasing](releasing.md) has the steps.
   - **No sign-up needed:** jsDelivr and unpkg mirror the package automatically. Socket, libraries.io and npm trends list it by themselves.
 - **shadcn registry directory:** a pull request to `shadcn-ui/ui` that adds `@glowyx` to `apps/v4/registry/directory.json`. After that, `npx shadcn add @glowyx/aurora` works without a URL, and the registry appears in the directory at ui.shadcn.com. The directory needs a public registry index at `/r/registry.json`, and Glowyx's is already live. The design doc lists this as a post-launch step. I can open the PR. ([how to submit](https://ui.shadcn.com/docs/registry/registry-index))
 - **21st.dev:** a large community catalog of React and Tailwind components that design engineers browse. Publish the effects there with its CLI (`21st publish`), then submit each one for featuring. Every listing links back. It needs your 21st.dev account. ([publishing guide](https://help.21st.dev/publishing/quick-start))
@@ -65,7 +64,7 @@ Each is a pull request or a short form. Read each list's contributing rules firs
 - [Best of JS](https://bestofjs.org): suggest it with a GitHub issue on their repo
 - [best-of-react](https://github.com/LukasMasuch/best-of-react): pull request to its project list
 
-## Launch week, after milestone 7 and `0.1.0`
+## Launch week, after `0.2.0` and milestone 7
 
 Spread the posts over a week, each linking the docs. Every post needs your accounts. I can draft each one.
 
@@ -93,8 +92,8 @@ Spread the posts over a week, each linking the docs. Every post needs your accou
 
 | You (your accounts) | Me (in this repo) |
 |---|---|
-| Upload the social preview image | README recording and badges (milestone 8) |
-| Publish `0.1.0` to npm with your 2FA code | Releases, changelog, trusted publishing (milestone 8) |
+| Upload the social preview image | README recording (with `0.2.0`) |
+| Approve `0.1.0` on npm with your second factor ([how](releasing.md)) | The changelog, and the notes of each GitHub Release |
 | GitHub Sponsors; OpenSSF Best Practices badge | Discussions announcements per milestone |
 | Search Console and Bing verification; optional custom domain | Sitemap, page descriptions, OpenGraph images, StackBlitz/CodeSandbox starters (milestone 7) |
 | 21st.dev account; launch-week posts (HN, X, Reddit, Product Hunt, newsletters) | Drafts of every post; the shadcn directory and curated-list pull requests |

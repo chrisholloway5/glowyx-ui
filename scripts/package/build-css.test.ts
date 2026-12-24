@@ -1,0 +1,93 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const src = join(import.meta.dirname, "..", "..", "packages", "ui", "src");
+const buildCss = readFileSync(join(src, "styles", "build.css"), "utf8");
+
+/** The classes build.css keeps out of styles.css. */
+const leftOut = Array.from(
+  buildCss.matchAll(/@source not inline\("([^"]+)"\)/g),
+  ([, names = ""]) => names.split(/\s+/),
+).flat();
+
+/** These are also a prop, a tag, a slot or a variant, which a string may hold alone. */
+const names = /^(container|hidden|outline|table(-caption|-cell|-row)?)$/;
+
+/**
+ * What stands before one of these names when it is no class: `variant: "`, `variant: current ? "`,
+ * `=== "`, `data-slot="`, an input's `type="`, the tag and the slot of `usePart("`, and in types
+ * `Pick<Portal.Props, "`, `PartProps<"` and `| "`.
+ */
+const notClass =
+  /(\bvariant:\s*(\w+ \? )?|[=!]==\s*|\b(data-slot|type)=|\busePart\(\s*("\w+",\s*)?|\.Props,\s*|\bPartProps<|(?<!\|)\|\s*)$/;
+
+/** The words in the source's strings that could be classes. */
+function words(source: string): string[] {
+  const code = source.replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
+  const strings = Array.from(code.matchAll(/"([^"\n]*)"/g))
+    .filter(({ index, 1: text = "" }) => !(names.test(text) && notClass.test(code.slice(0, index))))
+    .map(([, text = ""]) => text);
+  // What stands in a template's ${…} is code, and its strings are in the list above.
+  const templates = Array.from(code.matchAll(/`([^`]*)`/g), ([, text = ""]) =>
+    text.replace(/\$\{[^}]*\}/g, " "),
+  );
+  return [...strings, ...templates].flatMap((text) => text.split(/\s+/));
+}
+
+describe("words", () => {
+  it("finds a class that stands alone, wherever it is written", () => {
+    for (const source of [
+      '<i className="hidden" />',
+      'cn("flex", open && "hidden")',
+      'cn(open ? "flex" : "hidden")',
+      'mergeClassName("hidden", className)',
+      'cva("flex", { variants: { open: { false: "hidden" } } })',
+      'usePart("div", "card", "hidden", props, ref)',
+      `cn(\`flex \${wide} hidden\`)`,
+      `<i className={\`flex \${open ? "" : "hidden"}\`} />`,
+    ]) {
+      expect(words(source), source).toContain("hidden");
+    }
+  });
+
+  it("leaves out the same word as a prop, a tag, a slot or a variant", () => {
+    for (const source of [
+      'interface P extends Pick<Base.Portal.Props, "container"> {}',
+      'type P = PartProps<"table">;',
+      'variant?: "default" | "outline" | undefined;',
+      'variant?:\n    | "outline"\n    | "ghost";',
+      'buttonVariants({ variant: "outline" })',
+      'buttonVariants({ variant: current ? "outline" : "ghost" })',
+      'if (variant === "outline") return;',
+      'usePart("table", "table", "w-full", props, ref)',
+      'usePart("tr", "table-row", "border-b", props, ref)',
+      'usePart(\n    "tr",\n    "table-row",\n    "border-b",\n    props,\n  )',
+      '<div data-slot="table" />',
+      '<input type="hidden" />',
+    ]) {
+      expect(
+        words(source).filter((word) => names.test(word)),
+        source,
+      ).toEqual([]);
+    }
+  });
+});
+
+describe("build.css", () => {
+  // A class it leaves out does nothing on the prebuilt route, and nothing else would tell.
+  it("leaves out no class that a component uses", () => {
+    expect(leftOut).toContain("hidden");
+    const files = ["components", "lib"].flatMap((dir) =>
+      readdirSync(join(src, dir), { recursive: true, encoding: "utf8" })
+        .filter((name) => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name))
+        .map((name) => join(dir, name)),
+    );
+    const used = files.flatMap((file) =>
+      words(readFileSync(join(src, file), "utf8"))
+        .filter((word) => leftOut.includes(word))
+        .map((word) => `${file}: ${word}`),
+    );
+    expect(used).toEqual([]);
+  });
+});

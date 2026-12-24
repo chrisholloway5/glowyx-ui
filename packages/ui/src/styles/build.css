@@ -5,14 +5,44 @@
  *
  * Unlayered, so an ordinary unlayered reset on the host page cannot beat the
  * utilities. No preflight, so the host page keeps its own base styles.
+ *
+ * Tailwind's theme goes into the utilities (inline) and stays out of the root (reference), where the
+ * host page may have a --spacing of its own. scripts/package/scope-css.ts then limits each utility
+ * to our own elements.
  */
-@import "tailwindcss/theme.css";
+@import "tailwindcss/theme.css" theme(inline reference);
 @import "tailwindcss/utilities.css" source(none);
 @import "./theme.css";
 
+/* A keyframe name belongs to the whole page, so Tailwind's spin and pulse get names of our own. */
+@theme inline reference {
+  --animate-spin: glowyx-spin 1s linear infinite;
+  --animate-pulse: glowyx-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes glowyx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glowyx-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
 @source "../components";
 @source "../lib";
-@source not "../**/*.test.tsx";
+@source not "../**/*.test.{ts,tsx}";
+
+/*
+ * Words from comments, props and slot names that no component has as a class. Take a word off when
+ * one does. isolate, h-72 and max-h-72 are words from comments too, and stay, for a className on our
+ * own components: the docs give a ScrollArea a height with the last two, and a Card needs isolate to
+ * keep an Aurora inside it in front of its background.
+ */
+@source not inline("blur container filter hidden inline outline ring shadow shrink sticky table table-caption table-cell table-row transform transition");
 
 /*
  * The part of Tailwind's preflight the components are drawn for, on their own
@@ -25,7 +55,14 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border: 0 solid;
+  /* Without the colour: an app with shadcn/ui sets one for every element, and marks its own as we do. */
+  border-width: 0;
+  border-style: solid;
+}
+
+/* The browser has a border colour of its own for these. */
+:where(button[data-slot], fieldset[data-slot], input[data-slot], textarea[data-slot]) {
+  border-color: currentcolor;
 }
 
 :where(button[data-slot], input[data-slot], textarea[data-slot]) {

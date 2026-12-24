@@ -16,7 +16,7 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: { default: "Glowyx UI", template: "%s | Glowyx UI" },
   description:
-    "Free, accessible React components and animated effects. Install the package or copy the source.",
+    "Free, accessible React components, charts and animated effects. Install the package or copy the source.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-dvh font-sans antialiased">
         <a
           href="#content"
-          className="fixed top-3 left-3 z-50 -translate-y-24 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm outline-hidden focus-visible:translate-y-0 focus-visible:ring-[3px] focus-visible:ring-ring motion-safe:transition-transform"
+          className="fixed start-3 top-3 z-50 -translate-y-24 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground text-sm focus-visible:outline-hidden focus-visible:translate-y-0 focus-visible:ring-[3px] focus-visible:ring-ring motion-safe:transition-transform print:hidden"
         >
           Skip to content
         </a>

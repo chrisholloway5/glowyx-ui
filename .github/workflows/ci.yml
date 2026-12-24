@@ -5,12 +5,13 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call: # release.yml runs all of this before it stages a version
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,14 +51,20 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm run lint --if-present
-      - run: npm run typecheck --if-present
-      - run: npm test --if-present
-      - run: npm run build --if-present
-      - run: npm run registry:check --if-present
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run package:check
+      - run: npm run registry:check
       - run: npm run docs:build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # As docs.yml builds it for GitHub Pages. Last, because it replaces the site that the tests open.
+      - run: npm run docs:build
+        env:
+          DOCS_BASE_PATH: /glowyx-ui
+          REGISTRY_BASE_URL: https://chrisholloway5.github.io/glowyx-ui
 
   react18:
     name: Component tests (React 18)

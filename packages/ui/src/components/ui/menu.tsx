@@ -3,10 +3,10 @@
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { cn } from "cn";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { popupClasses } from "../../lib/popup-styles.js";
+import { menuContentClasses, popupClasses } from "../../lib/popup-styles.js";
 
 /** Holds the open state of a menu and the button that opens it. */
 export const Menu = BaseMenu.Root;
@@ -21,12 +21,6 @@ export const MenuTrigger = forwardRef<HTMLButtonElement, MenuTriggerProps>(
   },
 );
 
-/** The popup's classes, which the context menu's popup shares. */
-export const menuContentClasses = cn(
-  popupClasses.surface,
-  "min-w-32 max-h-(--available-height) overflow-y-auto",
-);
-
 export interface MenuContentProps
   extends BaseMenu.Popup.Props,
     Pick<
@@ -35,6 +29,7 @@ export interface MenuContentProps
     >,
     Pick<BaseMenu.Portal.Props, "container"> {}
 
+/** The menu that opens, with the items inside. Placement props such as `side` and `align` go here. */
 export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function MenuContent(
   {
     className,
@@ -73,12 +68,25 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function
 });
 
 /** What an action item, a link item and a submenu trigger share. */
-const itemClasses = cn(popupClasses.item, "pr-2 [&_svg]:size-4 [&_svg]:shrink-0");
+const itemClasses = cn(
+  popupClasses.item,
+  "pe-2 [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+);
 
 export interface MenuItemProps extends BaseMenu.Item.Props {
-  variant?: "default" | "destructive";
+  /**
+   * How the item looks: `destructive` is red, for an action that removes something.
+   * @default "default"
+   */
+  variant?: "default" | "destructive" | undefined;
 }
 
+/**
+ * An action: pass `onClick`. For another page use MenuLinkItem.
+ *
+ * A mark of a set size that holds text or an icon, such as a circle with initials, needs `shrink-0`
+ * to keep its width beside a label that wraps. Avatar, Badge, Kbd and icons have it already.
+ */
 export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem(
   { className, variant = "default", ...props },
   ref,
@@ -97,17 +105,25 @@ export const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(function MenuI
   );
 });
 
-export type MenuLinkItemProps = BaseMenu.LinkItem.Props;
+export interface MenuLinkItemProps extends BaseMenu.LinkItem.Props {
+  /**
+   * Whether choosing the item closes the menu.
+   * @default true
+   */
+  closeOnClick?: boolean | undefined;
+}
 
 /** An item that goes to another page. */
 export const MenuLinkItem = forwardRef<HTMLAnchorElement, MenuLinkItemProps>(function MenuLinkItem(
-  { className, ...props },
+  // Base UI leaves the menu open, over the new page of an app that changes pages by itself.
+  { className, closeOnClick = true, ...props },
   ref,
 ) {
   return (
     <BaseMenu.LinkItem
       ref={ref}
       data-slot="menu-link-item"
+      closeOnClick={closeOnClick}
       className={mergeClassName(itemClasses, className)}
       {...props}
     />
@@ -116,6 +132,7 @@ export const MenuLinkItem = forwardRef<HTMLAnchorElement, MenuLinkItemProps>(fun
 
 export type MenuCheckboxItemProps = BaseMenu.CheckboxItem.Props;
 
+/** An item that turns something on or off. The menu stays open, unless you pass `closeOnClick`. */
 export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps>(
   function MenuCheckboxItem({ className, children, ...props }, ref) {
     return (
@@ -130,23 +147,33 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps
           data-slot="menu-checkbox-item-indicator"
           className={popupClasses.itemIndicator}
         >
-          <CheckIcon aria-hidden="true" className="size-4" />
+          <CheckIcon aria-hidden="true" />
         </BaseMenu.CheckboxItemIndicator>
       </BaseMenu.CheckboxItem>
     );
   },
 );
 
-export type MenuRadioGroupProps = BaseMenu.RadioGroup.Props;
+// biome-ignore lint/suspicious/noExplicitAny: Base UI's own default, for a group without a value.
+export type MenuRadioGroupProps<Value = any> = BaseMenu.RadioGroup.Props<Value>;
 
+/** Holds the MenuRadioItems of one choice, and which of them is chosen. */
 export const MenuRadioGroup = forwardRef<HTMLDivElement, MenuRadioGroupProps>(
   function MenuRadioGroup(props, ref) {
     return <BaseMenu.RadioGroup ref={ref} data-slot="menu-radio-group" {...props} />;
   },
-);
+  // forwardRef drops the type parameter, which ties `value` to what onValueChange is called with.
+  // biome-ignore lint/suspicious/noExplicitAny: Base UI's own default, as above.
+) as <Value = any>(
+  props: MenuRadioGroupProps<Value> & RefAttributes<HTMLDivElement>,
+) => ReactElement;
 
 export type MenuRadioItemProps = BaseMenu.RadioItem.Props;
 
+/**
+ * One option of a MenuRadioGroup, chosen by its `value`. The menu stays open, unless you pass
+ * `closeOnClick`.
+ */
 export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(function MenuRadioItem(
   { className, children, ...props },
   ref,
@@ -161,9 +188,9 @@ export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(func
       {children}
       <BaseMenu.RadioItemIndicator
         data-slot="menu-radio-item-indicator"
-        className={popupClasses.itemIndicator}
+        className={cn(popupClasses.itemIndicator, "[&>svg]:size-2 [&>svg]:fill-current")}
       >
-        <CircleIcon aria-hidden="true" className="size-2 fill-current" />
+        <CircleIcon aria-hidden="true" />
       </BaseMenu.RadioItemIndicator>
     </BaseMenu.RadioItem>
   );
@@ -171,12 +198,17 @@ export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(func
 
 export type MenuGroupProps = BaseMenu.Group.Props;
 
+/** Items that belong together. A MenuGroupLabel inside names them. */
 export const MenuGroup = forwardRef<HTMLDivElement, MenuGroupProps>(function MenuGroup(props, ref) {
   return <BaseMenu.Group ref={ref} data-slot="menu-group" {...props} />;
 });
 
 export type MenuGroupLabelProps = BaseMenu.GroupLabel.Props;
 
+/**
+ * The heading of a group, read out with its items. Must sit inside a MenuGroup or a
+ * MenuRadioGroup: anywhere else the menu throws when it opens.
+ */
 export const MenuGroupLabel = forwardRef<HTMLDivElement, MenuGroupLabelProps>(
   function MenuGroupLabel({ className, ...props }, ref) {
     return (
@@ -212,17 +244,29 @@ export type MenuSubProps = BaseMenu.SubmenuRoot.Props;
 
 export type MenuSubTriggerProps = BaseMenu.SubmenuTrigger.Props;
 
+/** The item that opens a submenu, with an arrow at its end. Goes first in a MenuSub. */
 export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
   function MenuSubTrigger({ className, children, ...props }, ref) {
     return (
       <BaseMenu.SubmenuTrigger
         ref={ref}
         data-slot="menu-sub-trigger"
-        className={mergeClassName(cn(itemClasses, "data-popup-open:bg-muted"), className)}
+        className={mergeClassName(
+          cn(
+            itemClasses,
+            "data-popup-open:bg-muted data-popup-open:inset-ring data-popup-open:inset-ring-input",
+            "forced-colors:data-popup-open:bg-[Highlight] forced-colors:data-popup-open:text-[HighlightText] forced-colors:data-popup-open:forced-color-adjust-none forced-colors:data-popup-open:inset-ring-0 forced-colors:data-popup-open:**:bg-transparent",
+          ),
+          className,
+        )}
         {...props}
       >
         {children}
-        <ChevronRightIcon aria-hidden="true" className="ml-auto" />
+        <ChevronRightIcon
+          aria-hidden="true"
+          data-slot="menu-sub-icon"
+          className="ms-auto rtl:rotate-180"
+        />
       </BaseMenu.SubmenuTrigger>
     );
   },
@@ -230,15 +274,18 @@ export const MenuSubTrigger = forwardRef<HTMLDivElement, MenuSubTriggerProps>(
 
 export type MenuShortcutProps = PartProps<"span">;
 
-/** The keys that run an item, shown at its right edge. Decoration only: it binds no keys. */
-export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(
-  function MenuShortcut(props, ref) {
-    return usePart(
-      "span",
-      "menu-shortcut",
-      "ml-auto pl-4 text-muted-foreground text-xs tracking-widest",
-      props,
-      ref,
-    );
-  },
-);
+/** The keys that run an item, shown at its end. Decoration only: it binds no keys. */
+export const MenuShortcut = forwardRef<HTMLSpanElement, MenuShortcutProps>(function MenuShortcut(
+  { children, ...props },
+  ref,
+) {
+  return usePart(
+    "span",
+    "menu-shortcut",
+    "ms-auto shrink-0 ps-4 text-muted-foreground text-xs tracking-widest",
+    // `bdi` keeps the keys in order in a right-to-left page. On the padded span itself, WebKit
+    // would draw them a padding's width away from the item's end.
+    { ...props, children: <bdi>{children}</bdi> },
+    ref,
+  );
+});

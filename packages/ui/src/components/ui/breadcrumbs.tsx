@@ -1,12 +1,10 @@
-"use client";
-
 import { ChevronRightIcon, EllipsisIcon } from "lucide-react";
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 
 export interface BreadcrumbsOwnProps {
   /** Accessible name of the navigation landmark. Default "Breadcrumbs". */
-  label?: string;
+  label?: string | undefined;
 }
 export type BreadcrumbsProps = BreadcrumbsOwnProps & PartProps<"nav">;
 
@@ -20,6 +18,7 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
 
 export type BreadcrumbsListProps = PartProps<"ol">;
 
+/** The trail. Put a `BreadcrumbsSeparator` between its `BreadcrumbsItem`s. */
 export const BreadcrumbsList = forwardRef<HTMLElement, BreadcrumbsListProps>(
   function BreadcrumbsList(props, ref) {
     return usePart(
@@ -34,6 +33,7 @@ export const BreadcrumbsList = forwardRef<HTMLElement, BreadcrumbsListProps>(
 
 export type BreadcrumbsItemProps = PartProps<"li">;
 
+/** One place in the trail: it holds a link, the current page or a `BreadcrumbsEllipsis`. */
 export const BreadcrumbsItem = forwardRef<HTMLElement, BreadcrumbsItemProps>(
   function BreadcrumbsItem(props, ref) {
     return usePart(
@@ -54,7 +54,8 @@ export const BreadcrumbsLink = forwardRef<HTMLElement, BreadcrumbsLinkProps>(
     return usePart(
       "a",
       "breadcrumbs-link",
-      "min-w-0 cursor-pointer rounded-sm outline-hidden transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none",
+      // The first class holds hidden text, which would otherwise escape a scrolling container.
+      "[:where(&:has(.sr-only))]:relative min-w-0 cursor-pointer rounded-sm focus-visible:outline-hidden transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none",
       props,
       ref,
     );
@@ -74,6 +75,7 @@ export const BreadcrumbsPage = forwardRef<HTMLElement, BreadcrumbsPageProps>(
 
 export type BreadcrumbsSeparatorProps = PartProps<"li">;
 
+/** The arrow between two items, hidden from screen readers. Pass children to replace it. */
 export const BreadcrumbsSeparator = forwardRef<HTMLElement, BreadcrumbsSeparatorProps>(
   function BreadcrumbsSeparator({ children, ...props }, ref) {
     return usePart(
@@ -89,22 +91,27 @@ export const BreadcrumbsSeparator = forwardRef<HTMLElement, BreadcrumbsSeparator
 
 export interface BreadcrumbsEllipsisOwnProps {
   /** Accessible name of the pages it stands for. Default "More pages". */
-  label?: string;
+  label?: string | undefined;
 }
-export type BreadcrumbsEllipsisProps = BreadcrumbsEllipsisOwnProps & PartProps<"span">;
+export type BreadcrumbsEllipsisProps = BreadcrumbsEllipsisOwnProps &
+  Omit<PartProps<"span">, "children">;
 
+/** Stands for the pages left out of the trail. It is not a link; `label` names it. */
 export const BreadcrumbsEllipsis = forwardRef<HTMLElement, BreadcrumbsEllipsisProps>(
   function BreadcrumbsEllipsis({ label = "More pages", ...props }, ref) {
     return usePart(
       "span",
       "breadcrumbs-ellipsis",
-      "flex size-5 items-center justify-center [&>svg]:size-4",
+      // relative holds the hidden label, or it would escape a scrolling container.
+      "relative flex size-5 items-center justify-center [&>svg]:size-4",
       {
         ...props,
         children: (
           <>
             <EllipsisIcon aria-hidden="true" />
-            <span className="sr-only">{label}</span>
+            <span data-slot="breadcrumbs-ellipsis-label" className="sr-only">
+              {label}
+            </span>
           </>
         ),
       },

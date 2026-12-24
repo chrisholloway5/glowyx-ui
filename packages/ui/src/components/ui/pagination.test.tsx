@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { type ComponentProps, createRef, forwardRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -43,6 +43,18 @@ function Example(props: Partial<PaginationProps>) {
   );
 }
 
+/** Stands for a router's link: a component of its own that needs an href. */
+const RouterLink = forwardRef<HTMLAnchorElement, ComponentProps<"a"> & { href: string }>(
+  function RouterLink(props, ref) {
+    return <a ref={ref} data-router="" {...props} />;
+  },
+);
+
+/** A link of an app's own: it works out the href, and what else it is given comes after. */
+const AppLink = ({ to, ...props }: ComponentProps<"a"> & { to: string }) => (
+  <a href={`/app${to}`} {...props} />
+);
+
 describe("Pagination", () => {
   it("is a navigation landmark named Pagination, with the current page marked", () => {
     const { rerender } = render(<Example />);
@@ -60,6 +72,7 @@ describe("Pagination", () => {
       ["Next", "lucide-chevron-right"],
     ] as const) {
       const link = screen.getByRole("link", { name });
+      expect(link).toHaveClass("[:where(&:has(.sr-only))]:relative");
       const text = screen.getByText(name);
       expect(text.tagName).toBe("SPAN");
       expect(text).toHaveClass("sr-only", "sm:not-sr-only");
@@ -113,9 +126,90 @@ describe("Pagination", () => {
     expect(link).not.toHaveAttribute("href");
   });
 
+  it.each([
+    ["PaginationLink", PaginationLink],
+    ["PaginationPrevious", PaginationPrevious],
+    ["PaginationNext", PaginationNext],
+  ])("draws a disabled %s plain, whatever it is rendered as", async (name, Part) => {
+    const onClick = vi.fn();
+    const ref = createRef<HTMLElement>();
+    const { rerender } = render(
+      <Part
+        ref={ref}
+        disabled
+        tabIndex={0}
+        aria-label={name}
+        className="mt-1"
+        onClick={onClick}
+        render={<RouterLink href="#page-13" onClick={onClick} />}
+      />,
+    );
+    const link = screen.getByRole("link", { name });
+    expect(link.outerHTML).toMatch(/^<a /);
+    expect(ref.current).toBe(link);
+    expect(link).not.toHaveAttribute("href");
+    expect(link).not.toHaveAttribute("data-router");
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(link).toHaveAttribute("data-disabled");
+    expect(link).toHaveClass("mt-1");
+    await userEvent.click(link);
+    link.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(onClick).not.toHaveBeenCalled();
+
+    // A render function gets no say either.
+    rerender(
+      <Part disabled aria-label={name} render={(props) => <a href="#page-13" {...props} />} />,
+    );
+    expect(screen.getByRole("link", { name })).not.toHaveAttribute("href");
+
+    // In use again, it is the caller's link, and both handlers run.
+    rerender(
+      <Part
+        ref={ref}
+        aria-label={name}
+        onClick={onClick}
+        render={<RouterLink href="#page-13" onClick={onClick} />}
+      />,
+    );
+    const inUse = screen.getByRole("link", { name });
+    expect(ref.current).toBe(inUse);
+    expect(inUse).toHaveAttribute("href", "#page-13");
+    expect(inUse).toHaveAttribute("data-router");
+    expect(inUse).not.toHaveAttribute("aria-disabled");
+    await userEvent.click(inUse);
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ["PaginationLink", PaginationLink],
+    ["PaginationPrevious", PaginationPrevious],
+    ["PaginationNext", PaginationNext],
+  ])("keeps the address that the link in a %s works out itself", (name, Part) => {
+    render(<Part aria-label={name} render={<AppLink to="/2" />} />);
+    expect(screen.getByRole("link", { name })).toHaveAttribute("href", "/app/2");
+  });
+
+  it("takes no children where label is the way in", () => {
+    render(
+      <>
+        {/* @ts-expect-error label names it */}
+        <PaginationPrevious href="#4">Zurück</PaginationPrevious>
+        {/* @ts-expect-error label names it */}
+        <PaginationNext href="#6">Weiter</PaginationNext>
+        {/* @ts-expect-error label names it */}
+        <PaginationEllipsis>Mehr</PaginationEllipsis>
+      </>,
+    );
+    expect(screen.getByRole("link", { name: "Previous" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Next" })).toBeInTheDocument();
+    expect(screen.queryByText("Mehr")).toBeNull();
+  });
+
   it("says what the ellipsis stands for", () => {
     const { container, rerender } = render(<PaginationEllipsis />);
     expect(screen.getByText("More pages")).toHaveClass("sr-only");
+    expect(container.querySelector("[data-slot=pagination-ellipsis]")).toHaveClass("relative");
     const icon = container.querySelector("svg");
     expect(icon).toHaveClass("lucide-ellipsis");
     expect(icon).toHaveAttribute("aria-hidden", "true");
@@ -173,10 +267,13 @@ describe("Pagination", () => {
       "pagination-list",
       "pagination-item",
       "pagination-previous",
+      "pagination-previous-icon",
+      "pagination-previous-label",
       "pagination-item",
       "pagination-link",
       "pagination-item",
       "pagination-ellipsis",
+      "pagination-ellipsis-label",
       "pagination-item",
       "pagination-link",
       "pagination-item",
@@ -185,10 +282,13 @@ describe("Pagination", () => {
       "pagination-link",
       "pagination-item",
       "pagination-ellipsis",
+      "pagination-ellipsis-label",
       "pagination-item",
       "pagination-link",
       "pagination-item",
       "pagination-next",
+      "pagination-next-label",
+      "pagination-next-icon",
     ]);
   });
 

@@ -4,9 +4,9 @@ import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon } from "lucid
 /** The looks Alert, Toast and Badge share. `error` is drawn in `destructive`. */
 export type Status = "default" | "info" | "success" | "warning" | "error";
 
-/** The chip's shape: a 24px circle that holds a 14px icon. */
+/** The chip's shape: a 24px circle that holds a 14px icon. It prints: the icon is drawn for the fill. */
 export const statusChip =
-  "flex size-6 shrink-0 items-center justify-center rounded-full [&>svg]:size-3.5";
+  "flex size-6 shrink-0 items-center justify-center rounded-full [print-color-adjust:exact] [&>svg]:size-3.5";
 
 /** A filled chip: each status colour sits behind its own -foreground, never as text on a surface. */
 export const statusClasses: Record<Status, string> = {

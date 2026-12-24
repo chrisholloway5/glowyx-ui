@@ -3,81 +3,45 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { dialogClasses } from "../../lib/dialog-frame.js";
+import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { popupClasses } from "../../lib/popup-styles.js";
-import { buttonVariants } from "./button.js";
+
+export type DialogProps<Payload = unknown> = BaseDialog.Root.Props<Payload>;
 
 /**
- * The frame Dialog, Alert Dialog and Drawer share, by part. Not exported from the package.
- * The close button's position and size are here so every frame that has one matches.
+ * Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. With several
+ * triggers, give each a `payload` and pass a function as `children`: it gets the payload of the one
+ * that opened it.
+ *
+ * A payload has to be the same on every render: pass an item of your data, a string or an id. An
+ * object written inside the function is new each time, and React stops with an error. Opened through
+ * `open`, the dialog still has the last trigger's payload: a trigger without a payload clears it.
  */
-export const dialogClasses = {
-  backdrop: [
-    "fixed inset-0 z-50 bg-foreground/22 dark:bg-black/60",
-    "transition-opacity duration-150 ease-out motion-reduce:transition-none",
-    "data-ending-style:opacity-0 data-starting-style:opacity-0",
-    // iOS Safari: keep the backdrop covering the page while the toolbar resizes.
-    "supports-[-webkit-touch-callout:none]:absolute",
-  ].join(" "),
-  viewport:
-    "fixed inset-0 z-50 grid place-items-center overflow-y-auto overscroll-contain p-4 sm:p-6",
-  popup: [
-    // min-w-0: as the viewport's grid item, content wider than the screen would otherwise widen it.
-    "relative flex w-full min-w-0 max-w-lg flex-col gap-5 rounded-xl bg-popover p-6 text-popover-foreground outline-hidden",
-    popupClasses.shadow,
-    "transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
-    "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
-  ].join(" "),
-  header: "flex flex-col gap-1.5",
-  footer: "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-  title: "wrap-break-word font-semibold text-lg leading-snug tracking-tight",
-  description: "wrap-break-word text-muted-foreground text-sm",
-  close: cn(
-    buttonVariants({ variant: "ghost", size: "icon" }),
-    "absolute top-4 right-4 size-8 text-muted-foreground hover:text-foreground",
-  ),
-};
-
-/**
- * Wraps `onOpenChange` so a popup stays open when the press that would close it landed on a toast.
- * Base UI counts a toast, which sits outside the popup, as an outside press. Not exported from the package.
- */
-export function keepOpenOnToastPress<
-  Details extends { reason: string; event: Event; cancel(): void },
->(
-  onOpenChange?: (open: boolean, details: Details) => void,
-): (open: boolean, details: Details) => void {
-  return (open, details) => {
-    const target = details.event.target;
-    if (
-      !open &&
-      details.reason === "outside-press" &&
-      target instanceof Element &&
-      target.closest('[data-slot="toast-viewport"]')
-    ) {
-      details.cancel();
-      return;
-    }
-    onOpenChange?.(open, details);
-  };
-}
-
-export type DialogProps = BaseDialog.Root.Props;
-
-/** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
-export function Dialog({ onOpenChange, ...props }: DialogProps) {
+export function Dialog<Payload = unknown>({ onOpenChange, ...props }: DialogProps<Payload>) {
   return <BaseDialog.Root onOpenChange={keepOpenOnToastPress(onOpenChange)} {...props} />;
 }
 
-export const DialogTrigger = forwardRef<HTMLButtonElement, BaseDialog.Trigger.Props>(
+export type DialogTriggerProps<Payload = unknown> = BaseDialog.Trigger.Props<Payload>;
+
+/** Opens the dialog. It has no classes of its own: render a Button through `render`. */
+export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
   function DialogTrigger(props, ref) {
     return <BaseDialog.Trigger ref={ref} data-slot="dialog-trigger" {...props} />;
   },
-);
+) as {
+  <Payload = unknown>(
+    props: DialogTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
+  ): ReactElement;
+  displayName?: string | undefined;
+};
 
-export const DialogClose = forwardRef<HTMLButtonElement, BaseDialog.Close.Props>(
+export type DialogCloseProps = BaseDialog.Close.Props;
+
+/** Closes the dialog. It has no classes of its own: render a Button through `render`. */
+export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
   function DialogClose(props, ref) {
     return <BaseDialog.Close ref={ref} data-slot="dialog-close" {...props} />;
   },
@@ -86,10 +50,10 @@ export const DialogClose = forwardRef<HTMLButtonElement, BaseDialog.Close.Props>
 export interface DialogContentProps
   extends BaseDialog.Popup.Props,
     Pick<BaseDialog.Portal.Props, "container"> {
-  /** Shows an icon button, named by `closeLabel`, in the top-right corner. Default `true`. */
-  showCloseButton?: boolean;
+  /** Shows an icon button, named by `closeLabel`, in the top-right corner (top-left in right-to-left text). Default `true`. */
+  showCloseButton?: boolean | undefined;
   /** Accessible name of the close button. Default `"Close"`. */
-  closeLabel?: string;
+  closeLabel?: string | undefined;
 }
 
 /** The dialog itself, with its backdrop, centred in a scrollable viewport. */
@@ -99,7 +63,12 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
 ) {
   return (
     <BaseDialog.Portal container={container}>
-      <BaseDialog.Backdrop data-slot="dialog-overlay" className={dialogClasses.backdrop} />
+      {/* forceRender: inside another dialog or drawer, Base UI would leave the backdrop out. */}
+      <BaseDialog.Backdrop
+        forceRender
+        data-slot="dialog-backdrop"
+        className={dialogClasses.backdrop}
+      />
       <BaseDialog.Viewport data-slot="dialog-viewport" className={dialogClasses.viewport}>
         <BaseDialog.Popup
           ref={ref}
@@ -123,37 +92,45 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
   );
 });
 
-/** Props of DialogHeader and DialogFooter: a `div`'s props plus Base UI's `render` prop. */
-export type DialogPartProps = PartProps<"div">;
+export type DialogHeaderProps = PartProps<"div">;
 
 /** Title and description, kept clear of the close button. */
-export const DialogHeader = forwardRef<HTMLElement, DialogPartProps>(
+export const DialogHeader = forwardRef<HTMLElement, DialogHeaderProps>(
   function DialogHeader(props, ref) {
-    return usePart("div", "dialog-header", cn(dialogClasses.header, "pr-10"), props, ref);
+    return usePart("div", "dialog-header", cn(dialogClasses.header, "pe-10"), props, ref);
   },
 );
 
+export type DialogFooterProps = PartProps<"div">;
+
 /** Actions, stacked on small screens with the main action on top, in a row from `sm` up. */
-export const DialogFooter = forwardRef<HTMLElement, DialogPartProps>(
+export const DialogFooter = forwardRef<HTMLElement, DialogFooterProps>(
   function DialogFooter(props, ref) {
     return usePart("div", "dialog-footer", dialogClasses.footer, props, ref);
   },
 );
 
-export const DialogTitle = forwardRef<HTMLHeadingElement, BaseDialog.Title.Props>(
-  function DialogTitle({ className, ...props }, ref) {
-    return (
-      <BaseDialog.Title
-        ref={ref}
-        data-slot="dialog-title"
-        className={mergeClassName(dialogClasses.title, className)}
-        {...props}
-      />
-    );
-  },
-);
+export type DialogTitleProps = BaseDialog.Title.Props;
 
-export const DialogDescription = forwardRef<HTMLParagraphElement, BaseDialog.Description.Props>(
+/** The dialog's heading and its accessible name. */
+export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(function DialogTitle(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <BaseDialog.Title
+      ref={ref}
+      data-slot="dialog-title"
+      className={mergeClassName(dialogClasses.title, className)}
+      {...props}
+    />
+  );
+});
+
+export type DialogDescriptionProps = BaseDialog.Description.Props;
+
+/** What a screen reader reads after the dialog's name. A paragraph: for a list or several paragraphs, pass `render={<div />}`. */
+export const DialogDescription = forwardRef<HTMLParagraphElement, DialogDescriptionProps>(
   function DialogDescription({ className, ...props }, ref) {
     return (
       <BaseDialog.Description

@@ -14,6 +14,19 @@ function layers(root: HTMLElement): HTMLElement[] {
   return [...root.querySelectorAll<HTMLElement>("[data-aurora-layer]")];
 }
 
+const palette = ["#a00", "#0a0", "#00a"] as const;
+
+/** Checked by tsc, never rendered. */
+export function TypeChecks() {
+  return (
+    <>
+      <Aurora colors={palette} />
+      {/* @ts-expect-error one colour for each of the three layers */}
+      <Aurora colors={["#a00", "#0a0"]} />
+    </>
+  );
+}
+
 describe("Aurora", () => {
   afterEach(() => {
     Reflect.deleteProperty(document, "visibilityState");
@@ -95,6 +108,42 @@ describe("Aurora", () => {
     expect(first?.style.getPropertyValue("--glowyx-aurora-duration")).toBe("10s");
   });
 
+  it.each([0, -1, Number.NaN])("holds still at speed %s", (speed) => {
+    render(<Aurora data-testid="a" speed={speed} />);
+    const a = screen.getByTestId("a");
+    act(() => triggerIntersection(a, true));
+    expect(a).toHaveAttribute("data-paused");
+    // Still a real time, so the light rests on a frame of its drift.
+    expect(layers(a)[0]?.style.getPropertyValue("--glowyx-aurora-duration")).toBe("20s");
+  });
+
+  it("keeps its pace when speed goes to 0, so the light stops where it is", () => {
+    const { rerender } = render(<Aurora data-testid="a" speed={2} />);
+    const a = screen.getByTestId("a");
+    const duration = () => layers(a)[0]?.style.getPropertyValue("--glowyx-aurora-duration");
+    act(() => triggerIntersection(a, true));
+    rerender(<Aurora data-testid="a" speed={0} />);
+    expect(a).toHaveAttribute("data-paused");
+    // Another duration would move the light to another place.
+    expect(duration()).toBe("10s");
+    rerender(<Aurora data-testid="a" speed={4} />);
+    expect(a).not.toHaveAttribute("data-paused");
+    expect(duration()).toBe("5s");
+  });
+
+  it("stays paused while paused is set, and goes on at its own speed when it isn't", () => {
+    const { rerender } = render(<Aurora data-testid="a" speed={2} paused />);
+    const a = screen.getByTestId("a");
+    const duration = () => layers(a)[0]?.style.getPropertyValue("--glowyx-aurora-duration");
+    act(() => triggerIntersection(a, true));
+    expect(a).toHaveAttribute("data-paused");
+    // The same duration in both states: another one would move the light to another place.
+    expect(duration()).toBe("10s");
+    rerender(<Aurora data-testid="a" speed={2} />);
+    expect(a).not.toHaveAttribute("data-paused");
+    expect(duration()).toBe("10s");
+  });
+
   it("sets the blur radius", () => {
     render(<Aurora data-testid="a" blur={40} />);
     expect(screen.getByTestId("a").style.getPropertyValue("--glowyx-aurora-blur")).toBe("40px");
@@ -106,6 +155,14 @@ describe("Aurora", () => {
     const a = screen.getByTestId("a");
     expect(ref.current).toBe(a);
     expect(a.className).toContain("opacity-50");
+  });
+
+  it("marks itself as ours with the class glowyx, before the caller's own", () => {
+    render(<Aurora data-testid="a" className="opacity-50" />);
+    const a = screen.getByTestId("a");
+    expect(a).not.toHaveAttribute("data-slot");
+    expect(a.classList[0]).toBe("glowyx");
+    expect(a).toHaveClass("opacity-50");
   });
 
   it("server-renders paused without touching window", () => {

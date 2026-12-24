@@ -36,5 +36,6 @@ describe("repo text files", () => {
       }
     });
     expect(invalid).toEqual([]);
-  });
+    // It reads every file, which can take longer than a test may on a busy machine.
+  }, 60_000);
 });

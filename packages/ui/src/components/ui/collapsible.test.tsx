@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Collapsible,
   CollapsibleContent,
@@ -55,7 +56,7 @@ describe("Collapsible", () => {
 
   it("keeps its content in the page with keepMounted", () => {
     render(<Example keepMounted />);
-    const content = screen.getByText(items, { selector: "[data-slot=collapsible-content]" });
+    const content = screen.getByText(items).closest("[data-slot=collapsible-content]");
     expect(content).toHaveAttribute("hidden");
     expect(content).not.toBeVisible();
   });
@@ -70,7 +71,7 @@ describe("Collapsible", () => {
 
   it("sets its content in the accordion panel's text size and wraps long words", () => {
     render(<Example defaultOpen />);
-    const content = screen.getByText(items, { selector: "[data-slot=collapsible-content]" });
+    const content = screen.getByText(items).closest("[data-slot=collapsible-content]");
     expect(content).toHaveClass("text-sm");
     expect(content).toHaveClass("wrap-break-word");
   });
@@ -81,7 +82,7 @@ describe("Collapsible", () => {
     const contentRef = createRef<HTMLDivElement>();
     render(
       <Collapsible ref={rootRef} className="flex-col" defaultOpen>
-        <CollapsibleTrigger ref={triggerRef} className="outline-solid">
+        <CollapsibleTrigger ref={triggerRef} className="focus-visible:outline-solid">
           Show items
         </CollapsibleTrigger>
         <CollapsibleContent ref={contentRef} className="overflow-visible">
@@ -92,9 +93,9 @@ describe("Collapsible", () => {
     expect(rootRef.current).toBeInstanceOf(HTMLDivElement);
     expect(rootRef.current).toHaveClass("flex-col");
     expect(triggerRef.current).toBeInstanceOf(HTMLButtonElement);
-    expect(triggerRef.current).toHaveClass("outline-solid");
-    expect(triggerRef.current).not.toHaveClass("outline-hidden");
-    expect(contentRef.current).toHaveClass("overflow-visible");
+    expect(triggerRef.current).toHaveClass("focus-visible:outline-solid");
+    expect(triggerRef.current).not.toHaveClass("focus-visible:outline-hidden");
+    expect(contentRef.current).toHaveClass(holdHiddenInputs, "overflow-visible");
     expect(contentRef.current).not.toHaveClass("overflow-hidden");
   });
 
@@ -102,7 +103,7 @@ describe("Collapsible", () => {
     const { container } = render(<Example defaultOpen />);
     expect(
       [...container.querySelectorAll("[data-slot]")].map((el) => el.getAttribute("data-slot")),
-    ).toEqual(["collapsible", "collapsible-trigger", "collapsible-content"]);
+    ).toEqual(["collapsible", "collapsible-trigger", "collapsible-content", "collapsible-body"]);
   });
 
   it("server-renders without touching window", () => {

@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import { cn } from "cn";
+import Link from "next/link";
+import { type ComponentPropsWithoutRef, Fragment, type ReactNode } from "react";
 
 /** Page title and the sentence that says what the page is for. */
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
@@ -21,7 +23,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="flex max-w-3xl scroll-mt-24 flex-col gap-4">
+    <section aria-labelledby={id} className="flex max-w-3xl flex-col gap-4">
       <h2 id={id} className="font-bold text-2xl tracking-tight">
         {title}
       </h2>
@@ -40,6 +42,33 @@ export function P({ children }: { children: ReactNode }) {
 
 export function InlineCode({ children }: { children: ReactNode }) {
   return (
-    <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]">{children}</code>
+    <code className="wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]">
+      {children}
+    </code>
+  );
+}
+
+/** Running text from the content files. What it has between backticks is shown as code. */
+export function TextWithCode({ children }: { children: string }) {
+  return children.split("`").map((part, i) =>
+    // biome-ignore lint/suspicious/noArrayIndexKey: the parts of a fixed text, never reordered
+    i % 2 === 1 ? <InlineCode key={i}>{part}</InlineCode> : <Fragment key={i}>{part}</Fragment>,
+  );
+}
+
+const textLinkClasses =
+  "rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
+
+/** A link in running text. */
+export function TextLink({ className, ...props }: ComponentPropsWithoutRef<typeof Link>) {
+  return <Link className={cn(textLinkClasses, className)} {...props} />;
+}
+
+/** A link to a part of the same page. The browser follows it, so Tab goes on from that part. */
+export function PartLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <a href={`#${to}`} className={textLinkClasses}>
+      {children}
+    </a>
   );
 }

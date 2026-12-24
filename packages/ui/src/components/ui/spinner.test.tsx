@@ -17,12 +17,18 @@ describe("Spinner", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Chargement");
   });
 
+  it("takes its text from label, and refuses children", () => {
+    // @ts-expect-error children would be thrown away: label is the way in.
+    render(<Spinner>Saving</Spinner>);
+    expect(screen.getByRole("status")).toHaveTextContent("Loading");
+  });
+
   it("merges className last and forwards ref", () => {
     const ref = createRef<HTMLElement>();
     render(<Spinner ref={ref} className="size-6" data-testid="spinner" />);
     const spinner = screen.getByTestId("spinner");
     expect(ref.current).toBe(spinner);
-    expect(spinner.className).toContain("size-6");
+    expect(spinner).toHaveClass("[:where(&)]:relative", "size-6");
     expect(spinner.className).not.toMatch(/(^|\s)size-4(\s|$)/);
   });
 
@@ -31,7 +37,7 @@ describe("Spinner", () => {
     const slots = [...document.querySelectorAll("[data-slot]")].map((el) =>
       el.getAttribute("data-slot"),
     );
-    expect(slots).toEqual(["spinner"]);
+    expect(slots).toEqual(["spinner", "spinner-icon", "spinner-label"]);
   });
 
   it("server-renders without touching window", () => {

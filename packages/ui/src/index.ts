@@ -1,3 +1,24 @@
+export {
+  BarChart,
+  type BarChartOwnProps,
+  type BarChartProps,
+} from "./components/charts/bar-chart.js";
+export {
+  DonutChart,
+  type DonutChartOwnProps,
+  type DonutChartProps,
+} from "./components/charts/donut-chart.js";
+export {
+  LineChart,
+  type LineChartOwnProps,
+  type LineChartProps,
+  type LineChartSeries,
+} from "./components/charts/line-chart.js";
+export {
+  Sparkline,
+  type SparklineOwnProps,
+  type SparklineProps,
+} from "./components/charts/sparkline.js";
 export { Aurora, type AuroraOwnProps, type AuroraProps } from "./components/effects/aurora.js";
 export {
   GradientText,
@@ -32,8 +53,9 @@ export {
   AlertDialogDescription,
   type AlertDialogDescriptionProps,
   AlertDialogFooter,
+  type AlertDialogFooterProps,
   AlertDialogHeader,
-  type AlertDialogPartProps,
+  type AlertDialogHeaderProps,
   type AlertDialogProps,
   AlertDialogTitle,
   type AlertDialogTitleProps,
@@ -73,12 +95,18 @@ export { Button, type ButtonOwnProps, type ButtonProps } from "./components/ui/b
 export {
   Card,
   CardAction,
+  type CardActionProps,
   CardContent,
+  type CardContentProps,
   CardDescription,
+  type CardDescriptionProps,
   CardFooter,
+  type CardFooterProps,
   CardHeader,
-  type CardPartProps,
+  type CardHeaderProps,
+  type CardProps,
   CardTitle,
+  type CardTitleProps,
 } from "./components/ui/card.js";
 export {
   Checkbox,
@@ -125,15 +153,20 @@ export {
 export {
   Dialog,
   DialogClose,
+  type DialogCloseProps,
   DialogContent,
   type DialogContentProps,
   DialogDescription,
+  type DialogDescriptionProps,
   DialogFooter,
+  type DialogFooterProps,
   DialogHeader,
-  type DialogPartProps,
+  type DialogHeaderProps,
   type DialogProps,
   DialogTitle,
+  type DialogTitleProps,
   DialogTrigger,
+  type DialogTriggerProps,
 } from "./components/ui/dialog.js";
 export {
   Drawer,
@@ -144,8 +177,9 @@ export {
   DrawerDescription,
   type DrawerDescriptionProps,
   DrawerFooter,
+  type DrawerFooterProps,
   DrawerHeader,
-  type DrawerPartProps,
+  type DrawerHeaderProps,
   type DrawerProps,
   type DrawerSide,
   DrawerTitle,
@@ -169,7 +203,8 @@ export {
   type FieldsetLegendProps,
   type FieldsetProps,
 } from "./components/ui/field.js";
-export { Input, type InputProps } from "./components/ui/input.js";
+export { Form, type FormProps } from "./components/ui/form.js";
+export { Input, type InputOwnProps, type InputProps } from "./components/ui/input.js";
 export { Kbd, type KbdProps } from "./components/ui/kbd.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export {
@@ -268,14 +303,14 @@ export {
   Select,
   SelectContent,
   type SelectContentProps,
+  SelectFieldLabel,
+  type SelectFieldLabelProps,
   SelectGroup,
   SelectGroupLabel,
   type SelectGroupLabelProps,
   type SelectGroupProps,
   SelectItem,
   type SelectItemProps,
-  SelectLabel,
-  type SelectLabelProps,
   type SelectProps,
   SelectSeparator,
   type SelectSeparatorProps,
@@ -338,15 +373,20 @@ export {
   type TextareaProps,
 } from "./components/ui/textarea.js";
 export {
-  type Toast,
   Toaster,
+  type ToasterOwnProps,
   type ToasterProps,
   type ToastOptions,
   type ToastPosition,
   type ToastPromiseMessages,
   toast,
 } from "./components/ui/toast.js";
-export { Toggle, type ToggleOwnProps, type ToggleProps } from "./components/ui/toggle.js";
+export {
+  Toggle,
+  type ToggleOwnProps,
+  type ToggleProps,
+  toggleVariants,
+} from "./components/ui/toggle.js";
 export { ToggleGroup, type ToggleGroupProps } from "./components/ui/toggle-group.js";
 export {
   Tooltip,
@@ -362,6 +402,8 @@ export { type UseInViewOptions, useInView } from "./hooks/use-in-view.js";
 export { usePageVisible } from "./hooks/use-page-visible.js";
 export { useReducedMotion } from "./hooks/use-reduced-motion.js";
 export { buttonVariants } from "./lib/button-variants.js";
+export type { ChartSeries, LabelKey, NumericKey } from "./lib/chart-utils.js";
+export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";
 export {
   type PaginationRangeItem,
   type PaginationRangeOptions,

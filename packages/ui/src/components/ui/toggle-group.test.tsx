@@ -1,11 +1,35 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Toggle } from "./toggle.js";
-import { ToggleGroup } from "./toggle-group.js";
+import { ToggleGroup, type ToggleGroupProps } from "./toggle-group.js";
+
+// The type checker is what tests this: see "keeps the type of its values".
+type Mark = "bold" | "italic";
+function Marks() {
+  const [marks, setMarks] = useState<Mark[]>(["bold"]);
+  const [fixed, setFixed] = useState<readonly Mark[]>([]);
+  const ref = createRef<HTMLDivElement>();
+  const start: Mark[] = ["bold"];
+  return (
+    <>
+      <ToggleGroup ref={ref} multiple value={marks} onValueChange={setMarks} />
+      <ToggleGroup value={fixed} onValueChange={(value) => setFixed(value)} />
+      <ToggleGroup defaultValue={["bold"]} onValueChange={setMarks} />
+      <ToggleGroup defaultValue={["bold"]} onValueChange={(value) => setMarks(value)} />
+      <ToggleGroup defaultValue={start} onValueChange={(value) => setMarks(value)} />
+      <ToggleGroup onValueChange={(value) => value[0]?.toUpperCase()} />
+      <ToggleGroup />
+      {/* @ts-expect-error a mark is "bold" or "italic" */}
+      <ToggleGroup<Mark> defaultValue={["underline"]} />
+      {/* @ts-expect-error the values are strings, not numbers */}
+      <ToggleGroup onValueChange={(value) => value[0]?.toFixed()} />
+    </>
+  );
+}
 
 describe("ToggleGroup", () => {
   it("keeps one toggle pressed at a time by default", async () => {
@@ -68,13 +92,20 @@ describe("ToggleGroup", () => {
     render(
       <ToggleGroup aria-label="Align" variant="outline" size="sm">
         <Toggle value="left" aria-label="Left" />
-        <Toggle value="right" aria-label="Right" size="lg" />
+        <Toggle value="right" aria-label="Right" size="icon-lg" />
       </ToggleGroup>,
     );
     const left = screen.getByRole("button", { name: "Left" });
     expect(left).toHaveAttribute("data-variant", "outline");
     expect(left).toHaveAttribute("data-size", "sm");
-    expect(screen.getByRole("button", { name: "Right" })).toHaveAttribute("data-size", "lg");
+    expect(screen.getByRole("button", { name: "Right" })).toHaveAttribute("data-size", "icon-lg");
+  });
+
+  it("keeps the type of its values", () => {
+    render(<Marks />);
+    expect(screen.getAllByRole("group")).toHaveLength(9);
+    const props: ToggleGroupProps = { onValueChange: (value: string[]) => value };
+    expect(props).toBeDefined();
   });
 
   it("merges className last and forwards ref", () => {
@@ -87,7 +118,18 @@ describe("ToggleGroup", () => {
     const group = screen.getByRole("group", { name: "Align" });
     expect(ref.current).toBe(group);
     expect(group.className).toContain("gap-4");
-    expect(group.className).not.toMatch(/(^|\s)gap-1(\s|$)/);
+    expect(group.className).not.toMatch(/(^|\s)gap-1\.5(\s|$)/);
+  });
+
+  it("leaves a vertical group's width and alignment to the caller", () => {
+    render(
+      <ToggleGroup aria-label="Align" orientation="vertical" className="w-full items-center" />,
+    );
+    const { className } = screen.getByRole("group", { name: "Align" });
+    expect(className.split(" ")).toEqual(
+      expect.arrayContaining(["flex-col", "w-full", "items-center"]),
+    );
+    expect(className).not.toContain("w-fit");
   });
 
   it("puts data-slot on every part", () => {

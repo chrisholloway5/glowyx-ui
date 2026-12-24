@@ -1,7 +1,5 @@
 # Glowyx UI: Look & Feel + Foundation (Milestones 0–1) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** The owner chooses a visual direction. Then six components (Button, Input, Card, Dialog, Gradient Text, Aurora) ship end to end:
 - as the `glowyx-ui` npm package (built, not yet published)
 - as a shadcn-compatible copy registry
@@ -55,7 +53,7 @@ These come from the spec, with exact values:
 - **Accessibility:** WCAG 2.2 AA. Default theme text contrast is at least 4.5:1, and focus rings are always visible.
 - **No copying:** no code or distinctive visuals copied from other libraries (spec §4). Learning conventions such as import paths and file layouts is fine.
 - **Commits:**
-  - authored as `chrisholloway5` only, with **no `Co-Authored-By` or AI trailers**
+  - authored as `chrisholloway5` only, with no `Co-Authored-By` line.
   - commit at every "Commit" step and push at the end of every task (the owner wants frequent, visible commits)
   - work happens on `main`, and CI must stay green after each push
 - **UI process:** run the `ui-consistency:finding-patterns` skill before Task 1. Run `ui-consistency:verifying` after Task 15.
@@ -130,7 +128,7 @@ These are the failure modes the spec implies but no single component test exerci
 **Interfaces:**
 - Produces: the exact OKLCH value of every token in Global Constraints, for light and dark. Also the font families (open-licensed), the `--radius` value and one sentence of rationale. Task 3 copies these values verbatim.
 
-- [ ] **Step 1:** Run `ui-consistency:finding-patterns`. This is a new project, so it records the conventions from the spec as the checklist. Read the claude-artifacts `guide` topics `pages` and `design`.
+- [ ] **Step 1:** Run `ui-consistency:finding-patterns`. This is a new project, so it records the conventions from the spec as the checklist.
 - [ ] **Step 2:** Design **three** distinct directions. Each one has:
   - a full light + dark token set
   - a type pairing from onlyfonts or Google Fonts (OFL or Apache only)

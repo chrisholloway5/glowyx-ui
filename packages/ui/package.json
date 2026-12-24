@@ -1,23 +1,239 @@
 {
   "name": "glowyx-ui",
   "version": "0.0.0",
-  "description": "Accessible React components and animated effects. Install the package or copy the source.",
+  "description": "Accessible React components, charts and animated effects. Install the package or copy the source.",
   "license": "MIT",
   "type": "module",
   "sideEffects": [
     "*.css"
   ],
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
-    "./theme.css": "./dist/theme.css",
+    "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./theme.css": {
+      "types": "./dist/theme.css.d.ts",
+      "default": "./dist/theme.css"
+    },
+    "./accordion": {
+      "types": "./dist/components/ui/accordion.d.ts",
+      "default": "./dist/components/ui/accordion.js"
+    },
+    "./alert": {
+      "types": "./dist/components/ui/alert.d.ts",
+      "default": "./dist/components/ui/alert.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/components/ui/alert-dialog.d.ts",
+      "default": "./dist/components/ui/alert-dialog.js"
+    },
+    "./aurora": {
+      "types": "./dist/components/effects/aurora.d.ts",
+      "default": "./dist/components/effects/aurora.js"
+    },
+    "./avatar": {
+      "types": "./dist/components/ui/avatar.d.ts",
+      "default": "./dist/components/ui/avatar.js"
+    },
+    "./badge": {
+      "types": "./dist/components/ui/badge.d.ts",
+      "default": "./dist/components/ui/badge.js"
+    },
+    "./bar-chart": {
+      "types": "./dist/components/charts/bar-chart.d.ts",
+      "default": "./dist/components/charts/bar-chart.js"
+    },
+    "./breadcrumbs": {
+      "types": "./dist/components/ui/breadcrumbs.d.ts",
+      "default": "./dist/components/ui/breadcrumbs.js"
+    },
+    "./button": {
+      "types": "./dist/components/ui/button.d.ts",
+      "default": "./dist/components/ui/button.js"
+    },
+    "./button-variants": {
+      "types": "./dist/lib/button-variants.d.ts",
+      "default": "./dist/lib/button-variants.js"
+    },
+    "./card": {
+      "types": "./dist/components/ui/card.d.ts",
+      "default": "./dist/components/ui/card.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/ui/checkbox.d.ts",
+      "default": "./dist/components/ui/checkbox.js"
+    },
+    "./collapsible": {
+      "types": "./dist/components/ui/collapsible.d.ts",
+      "default": "./dist/components/ui/collapsible.js"
+    },
+    "./combobox": {
+      "types": "./dist/components/ui/combobox.d.ts",
+      "default": "./dist/components/ui/combobox.js"
+    },
+    "./context-menu": {
+      "types": "./dist/components/ui/context-menu.d.ts",
+      "default": "./dist/components/ui/context-menu.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/ui/dialog.d.ts",
+      "default": "./dist/components/ui/dialog.js"
+    },
+    "./direction-provider": {
+      "types": "./dist/lib/direction-provider.d.ts",
+      "default": "./dist/lib/direction-provider.js"
+    },
+    "./donut-chart": {
+      "types": "./dist/components/charts/donut-chart.d.ts",
+      "default": "./dist/components/charts/donut-chart.js"
+    },
+    "./drawer": {
+      "types": "./dist/components/ui/drawer.d.ts",
+      "default": "./dist/components/ui/drawer.js"
+    },
+    "./field": {
+      "types": "./dist/components/ui/field.d.ts",
+      "default": "./dist/components/ui/field.js"
+    },
+    "./form": {
+      "types": "./dist/components/ui/form.d.ts",
+      "default": "./dist/components/ui/form.js"
+    },
+    "./gradient-text": {
+      "types": "./dist/components/effects/gradient-text.d.ts",
+      "default": "./dist/components/effects/gradient-text.js"
+    },
+    "./input": {
+      "types": "./dist/components/ui/input.d.ts",
+      "default": "./dist/components/ui/input.js"
+    },
+    "./kbd": {
+      "types": "./dist/components/ui/kbd.d.ts",
+      "default": "./dist/components/ui/kbd.js"
+    },
+    "./label": {
+      "types": "./dist/components/ui/label.d.ts",
+      "default": "./dist/components/ui/label.js"
+    },
+    "./line-chart": {
+      "types": "./dist/components/charts/line-chart.d.ts",
+      "default": "./dist/components/charts/line-chart.js"
+    },
+    "./menu": {
+      "types": "./dist/components/ui/menu.d.ts",
+      "default": "./dist/components/ui/menu.js"
+    },
+    "./number-field": {
+      "types": "./dist/components/ui/number-field.d.ts",
+      "default": "./dist/components/ui/number-field.js"
+    },
+    "./pagination": {
+      "types": "./dist/components/ui/pagination.d.ts",
+      "default": "./dist/components/ui/pagination.js"
+    },
+    "./pagination-range": {
+      "types": "./dist/lib/pagination-range.d.ts",
+      "default": "./dist/lib/pagination-range.js"
+    },
+    "./popover": {
+      "types": "./dist/components/ui/popover.d.ts",
+      "default": "./dist/components/ui/popover.js"
+    },
+    "./preview-card": {
+      "types": "./dist/components/ui/preview-card.d.ts",
+      "default": "./dist/components/ui/preview-card.js"
+    },
+    "./progress": {
+      "types": "./dist/components/ui/progress.d.ts",
+      "default": "./dist/components/ui/progress.js"
+    },
+    "./radio-group": {
+      "types": "./dist/components/ui/radio-group.d.ts",
+      "default": "./dist/components/ui/radio-group.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/components/ui/scroll-area.d.ts",
+      "default": "./dist/components/ui/scroll-area.js"
+    },
+    "./select": {
+      "types": "./dist/components/ui/select.d.ts",
+      "default": "./dist/components/ui/select.js"
+    },
+    "./separator": {
+      "types": "./dist/components/ui/separator.d.ts",
+      "default": "./dist/components/ui/separator.js"
+    },
+    "./skeleton": {
+      "types": "./dist/components/ui/skeleton.d.ts",
+      "default": "./dist/components/ui/skeleton.js"
+    },
+    "./slider": {
+      "types": "./dist/components/ui/slider.d.ts",
+      "default": "./dist/components/ui/slider.js"
+    },
+    "./sparkline": {
+      "types": "./dist/components/charts/sparkline.d.ts",
+      "default": "./dist/components/charts/sparkline.js"
+    },
+    "./spinner": {
+      "types": "./dist/components/ui/spinner.d.ts",
+      "default": "./dist/components/ui/spinner.js"
+    },
+    "./switch": {
+      "types": "./dist/components/ui/switch.d.ts",
+      "default": "./dist/components/ui/switch.js"
+    },
+    "./table": {
+      "types": "./dist/components/ui/table.d.ts",
+      "default": "./dist/components/ui/table.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/ui/tabs.d.ts",
+      "default": "./dist/components/ui/tabs.js"
+    },
+    "./textarea": {
+      "types": "./dist/components/ui/textarea.d.ts",
+      "default": "./dist/components/ui/textarea.js"
+    },
+    "./toast": {
+      "types": "./dist/components/ui/toast.d.ts",
+      "default": "./dist/components/ui/toast.js"
+    },
+    "./toggle": {
+      "types": "./dist/components/ui/toggle.d.ts",
+      "default": "./dist/components/ui/toggle.js"
+    },
+    "./toggle-group": {
+      "types": "./dist/components/ui/toggle-group.d.ts",
+      "default": "./dist/components/ui/toggle-group.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/ui/tooltip.d.ts",
+      "default": "./dist/components/ui/tooltip.js"
+    },
+    "./use-in-view": {
+      "types": "./dist/hooks/use-in-view.d.ts",
+      "default": "./dist/hooks/use-in-view.js"
+    },
+    "./use-page-visible": {
+      "types": "./dist/hooks/use-page-visible.d.ts",
+      "default": "./dist/hooks/use-page-visible.js"
+    },
+    "./use-reduced-motion": {
+      "types": "./dist/hooks/use-reduced-motion.d.ts",
+      "default": "./dist/hooks/use-reduced-motion.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "author": "chrisholloway5",
   "homepage": "https://chrisholloway5.github.io/glowyx-ui/",
@@ -38,7 +254,8 @@
     "accessibility"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts",
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts && node ../../scripts/package/check-size.ts",
+    "prepack": "npm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "peerDependencies": {

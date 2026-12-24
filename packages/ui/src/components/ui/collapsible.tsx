@@ -2,6 +2,9 @@
 
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { forwardRef } from "react";
+import { useRevealInvalid } from "../../hooks/use-reveal-invalid.js";
+import { clipWhileMoving } from "../../lib/clip-while-moving.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export type CollapsibleProps = BaseCollapsible.Root.Props;
@@ -27,8 +30,11 @@ export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTrigg
         data-slot="collapsible-trigger"
         className={mergeClassName(
           [
-            "outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-            "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+            // disabled: is for a disabled fieldset, which sets no data-disabled on the buttons in it.
+            "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+            "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
           ],
           className,
         )}
@@ -40,21 +46,32 @@ export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTrigg
 
 export type CollapsibleContentProps = BaseCollapsible.Panel.Props;
 
+/**
+ * What the section shows while it is open. Its children sit in one element of ours, so classes that
+ * lay them out, such as `flex` and `gap-2`, go on an element of your own inside it. Kept in the page
+ * while closed, it opens when its form is sent and the form's first invalid field is in here.
+ */
 export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentProps>(
-  function CollapsibleContent({ className, ...props }, ref) {
+  function CollapsibleContent({ className, children, ...props }, ref) {
+    const body = useRevealInvalid<HTMLDivElement>();
     return (
       <BaseCollapsible.Panel
         ref={ref}
         data-slot="collapsible-content"
         className={mergeClassName(
           [
-            "h-(--collapsible-panel-height) overflow-hidden text-sm wrap-break-word transition-[height] duration-150 ease-out",
-            "data-starting-style:h-0 data-ending-style:h-0 motion-reduce:transition-none",
+            holdHiddenInputs,
+            clipWhileMoving,
+            "h-(--collapsible-panel-height) text-sm wrap-break-word data-starting-style:h-0 data-ending-style:h-0",
           ],
           className,
         )}
         {...props}
-      />
+      >
+        <div ref={body} data-slot="collapsible-body" className="flow-root">
+          {children}
+        </div>
+      </BaseCollapsible.Panel>
     );
   },
 );

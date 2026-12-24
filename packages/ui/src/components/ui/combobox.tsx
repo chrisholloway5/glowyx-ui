@@ -3,82 +3,210 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { createContext, forwardRef, useContext, useMemo, useState } from "react";
+import { useFormReset } from "../../hooks/use-form-reset.js";
+import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
-const frameClasses = [
-  "relative flex h-10 w-full min-w-0 items-center rounded-md border border-input bg-background text-foreground shadow-xs",
-  "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring",
-  "has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/25",
-  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
-  // Focused while invalid: the ring turns full-strength red, so focus still shows.
-  "has-aria-invalid:focus-within:ring-destructive data-invalid:focus-within:ring-destructive",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  // A disabled frame dims its input and buttons with it, so the buttons do not dim themselves again.
-  "data-disabled:[&_[data-slot][data-disabled]]:opacity-100",
-];
+const frameClasses = ["relative flex items-center", fieldClasses.box, fieldClasses.frameStates];
 
 const inputClasses = [
-  "h-full min-w-0 flex-1 border-0 bg-transparent py-1 pr-1 pl-3 text-foreground",
-  // 16px on small screens stops iOS zooming into the field on focus.
-  "text-base sm:text-sm",
-  "outline-hidden placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
-  "disabled:cursor-not-allowed",
+  "h-full min-w-0 flex-1 text-ellipsis border-0 bg-transparent py-1 text-foreground",
+  // The browser paints an autofilled input in a colour of its own, right into its corners.
+  "rounded-s-[inherit]",
+  "outline-none disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  fieldClasses.typing,
 ];
 
-// Button's ghost look at size-7: the hover fill and the full-strength focus ring.
+// Button's ghost look: the hover fill and the full-strength focus ring.
 const iconButtonClasses = [
-  "mr-1 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
-  "outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-muted hover:text-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  // The frame dims them. `disabled:` is for a native disabled fieldset, which sets no data-disabled.
+  "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
 
-/** Holds the value and the open state. Pass `items` to filter them as the user types. */
-export const Combobox = BaseCombobox.Root;
-export type ComboboxProps<Value = unknown> = BaseCombobox.Root.Props<Value>;
+// Buttons of 24, 28 and 32px. The last one's margin puts the arrow as far from the frame's end as
+// the text is from its start, which is where Select's arrow is.
+const iconButtonSizes: Record<FieldSize, string> = {
+  sm: "size-6 last:me-[5px] [&_svg]:size-3.5",
+  md: "me-1 size-7 last:me-1.5 [&_svg]:size-4",
+  lg: "me-1 size-8 last:me-2 [&_svg]:size-4",
+};
 
-export interface ComboboxInputProps extends BaseCombobox.Input.Props {
-  /** Shows a button that clears the choice. Default `false`. */
-  showClear?: boolean;
+type RootProps = BaseCombobox.Root.Props<unknown, boolean | undefined>;
+type ItemGroup = { items: readonly unknown[] };
+
+const isGroup = (entry: unknown): entry is ItemGroup =>
+  Array.isArray((entry as Partial<ItemGroup> | null | undefined)?.items);
+
+/** The text Base UI shows for an item. */
+function labelOf(item: unknown, itemToStringLabel: RootProps["itemToStringLabel"]): string {
+  if (item == null) return "";
+  if (itemToStringLabel) return itemToStringLabel(item);
+  if (typeof item !== "object") return String(item);
+  const { label, value } = item as { label?: unknown; value?: unknown };
+  return String(label ?? value);
+}
+
+/**
+ * Puts the item whose whole label is `name` first. Enter takes the first match, and "Kansas" would
+ * give "Arkansas" if that came earlier.
+ */
+function putNamedFirst(
+  items: readonly unknown[],
+  name: string,
+  { itemToStringLabel, locale }: Pick<RootProps, "itemToStringLabel" | "locale">,
+): readonly unknown[] {
+  const groups = isGroup(items[0]) ? (items as readonly ItemGroup[]) : [{ items }];
+  const labels = groups.map((group) => group.items.map((item) => labelOf(item, itemToStringLabel)));
+  const { compare } = new Intl.Collator(locale, { usage: "search", sensitivity: "base" });
+  for (const isNamed of [
+    (label: string) => label === name,
+    // The filter ignores case and accents too.
+    (label: string) => compare(label.trim(), name) === 0,
+  ]) {
+    const at = labels.findIndex((group) => group.some(isNamed));
+    const group = groups[at];
+    if (!group) continue;
+    const index = labels[at]?.findIndex(isNamed);
+    const reordered = [group.items[index as number], ...group.items.filter((_, i) => i !== index)];
+    if (group.items === items) return reordered;
+    return [{ ...group, items: reordered }, ...groups.filter((other) => other !== group)];
+  }
+  return items;
+}
+
+/** Whether a reset of the form has started the Combobox again. */
+const RestartedContext = createContext(false);
+
+function ComboboxRoot({
+  autoHighlight = true,
+  defaultOpen,
+  items,
+  onInputValueChange,
+  onOpenChange,
+  onOpenChangeComplete,
+  ...props
+}: RootProps) {
+  const { key, ref } = useFormReset<HTMLInputElement>(undefined, {
+    part: "[data-slot=combobox-frame]",
+  });
+  const { itemToStringLabel, locale } = props;
+  // What has been typed since the list opened. The value's own text, once chosen, isn't.
+  const [typed, setTyped] = useState("");
+  const ordered = useMemo(
+    () =>
+      typed && Array.isArray(items)
+        ? putNamedFirst(items, typed, { itemToStringLabel, locale })
+        : items,
+    [items, typed, itemToStringLabel, locale],
+  );
+  return (
+    <RestartedContext.Provider value={key > 0}>
+      <BaseCombobox.Root
+        key={key}
+        autoHighlight={autoHighlight}
+        // Starting again after a reset must not open the list again.
+        defaultOpen={key === 0 && defaultOpen}
+        {...props}
+        items={ordered}
+        onInputValueChange={(text, details) => {
+          const { inputType } = details.event as InputEvent;
+          // Spaces alone don't open the list, so nothing would clear them, and they hide the placeholder.
+          if (text !== "" && text.trim() === "" && inputType?.startsWith("insert")) {
+            details.cancel();
+            return;
+          }
+          onInputValueChange?.(text, details);
+          if (details.reason === "input-change" && !details.isCanceled) setTyped(text.trim());
+        }}
+        onOpenChange={(open, details) => {
+          onOpenChange?.(open, details);
+          if (open && details.reason !== "input-change") setTyped("");
+        }}
+        onOpenChangeComplete={(open) => {
+          onOpenChangeComplete?.(open);
+          // Not before: the options would change places while the list fades out.
+          if (!open) setTyped("");
+        }}
+      />
+      {/* Knows the form. Base UI's own input would turn into a text field if it were given this ref,
+          and a second text field stops Enter from submitting a form that has no submit button. */}
+      <input ref={ref} type="hidden" form={props.form} />
+    </RestartedContext.Provider>
+  );
+}
+
+/**
+ * Holds the value and the open state. Pass `items` to filter them as the user types. The first match
+ * is highlighted, so Enter takes it: `autoHighlight={false}` stops that. An item whose whole label was
+ * typed comes first. When its form resets, it goes back to `defaultValue`.
+ */
+// The cast keeps Base UI's type parameters, which a component of our own would lose.
+export const Combobox = ComboboxRoot as typeof BaseCombobox.Root;
+/** `Multiple` is `true` for several values. `Item` is for items that are not the values themselves. */
+export type ComboboxProps<
+  Value = unknown,
+  Multiple extends boolean | undefined = false,
+  Item = Value,
+> = BaseCombobox.Root.Props<Value, Multiple, Item>;
+
+/** `disabled`, `readOnly` and `required` go on Combobox, so that its buttons know of them too. */
+export interface ComboboxInputProps
+  extends Omit<BaseCombobox.Input.Props, "size" | "disabled" | "readOnly" | "required"> {
+  /** The height, as Button's: `sm` is 32px, `md` 40px and `lg` 44px. Default `"md"`. */
+  size?: FieldSize | undefined;
+  /** Shows a button that clears the choice, or all of them with `multiple`. Default `false`. */
+  showClear?: boolean | undefined;
   /** Accessible name of the clear button. Default `"Clear selection"`. */
-  clearLabel?: string;
+  clearLabel?: string | undefined;
   /** Accessible name of the button that opens the list. Default `"Show options"`. */
-  triggerLabel?: string;
+  triggerLabel?: string | undefined;
 }
 
 /** The text field, with its buttons. `className` styles the frame; every other prop goes to the input. */
 export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
   function ComboboxInput(
     {
+      size = "md",
       className,
       showClear = false,
       clearLabel = "Clear selection",
       triggerLabel = "Show options",
+      autoFocus,
       ...props
     },
     ref,
   ) {
+    const restarted = useContext(RestartedContext);
     return (
       <BaseCombobox.InputGroup
         data-slot="combobox-frame"
-        className={mergeClassName(frameClasses, className)}
+        className={mergeClassName([...frameClasses, fieldClasses.height[size]], className)}
       >
         <BaseCombobox.Input
           ref={ref}
           data-slot="combobox-input"
-          className={inputClasses.join(" ")}
+          className={cn(inputClasses, fieldClasses.padding[size], "pe-1", fieldClasses.text[size])}
+          // Starting again after a reset must not take the focus from where it is.
+          autoFocus={autoFocus && !restarted}
           {...props}
         />
         {showClear ? (
           <BaseCombobox.Clear
             data-slot="combobox-clear"
             aria-label={clearLabel}
-            className={cn(iconButtonClasses)}
+            // It keeps its place when it can't be used, so the frame's text doesn't shift.
+            className={cn(
+              iconButtonClasses,
+              iconButtonSizes[size],
+              "[[data-readonly]>&]:invisible",
+            )}
           >
             <XIcon aria-hidden="true" />
           </BaseCombobox.Clear>
@@ -86,7 +214,9 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
         <BaseCombobox.Trigger
           data-slot="combobox-trigger"
           aria-label={triggerLabel}
-          className={cn(iconButtonClasses)}
+          // Base UI points it at the field's label, which would win over the name above.
+          aria-labelledby={undefined}
+          className={cn(iconButtonClasses, iconButtonSizes[size])}
         >
           <ChevronDownIcon aria-hidden="true" />
         </BaseCombobox.Trigger>
@@ -103,12 +233,14 @@ export interface ComboboxContentProps
     >,
     Pick<BaseCombobox.Portal.Props, "container"> {}
 
+/** The popup that holds the list, as wide as the field. Put ComboboxEmpty and ComboboxList in it. */
 export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   function ComboboxContent(
     {
       className,
       side,
-      sideOffset = 4,
+      // The field keeps the focus while the list is open: 4 would touch its ring.
+      sideOffset = 6,
       align,
       alignOffset,
       collisionPadding,
@@ -136,7 +268,8 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
             className={mergeClassName(
               cn(
                 popupClasses.surface,
-                "flex max-h-[min(var(--available-height),20rem)] w-(--anchor-width) flex-col",
+                // This height cuts a row through its text, which says that the list goes on.
+                "flex max-h-[min(var(--available-height),19.5rem)] w-(--anchor-width) flex-col",
               ),
               className,
             )}
@@ -150,6 +283,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
 
 export type ComboboxListProps = BaseCombobox.List.Props;
 
+/** The options. With `items` on Combobox, its child is a function that renders each one that matches. */
 export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(function ComboboxList(
   { className, ...props },
   ref,
@@ -159,7 +293,7 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
       ref={ref}
       data-slot="combobox-list"
       className={mergeClassName(
-        "min-h-0 flex-1 overflow-y-auto outline-hidden data-empty:p-0",
+        "min-h-0 flex-1 overflow-y-auto outline-none data-empty:p-0",
         className,
       )}
       {...props}
@@ -169,6 +303,12 @@ export const ComboboxList = forwardRef<HTMLDivElement, ComboboxListProps>(functi
 
 export type ComboboxItemProps = BaseCombobox.Item.Props;
 
+/**
+ * An option. `value` is what choosing it gives to `onValueChange`; the chosen one has a tick.
+ *
+ * A mark of a set size that holds text or an icon, such as a circle with initials, needs `shrink-0`
+ * to keep its width beside a label that wraps. Avatar, Badge, Kbd and icons have it already.
+ */
 export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(function ComboboxItem(
   { className, children, ...props },
   ref,
@@ -185,7 +325,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
         data-slot="combobox-item-indicator"
         className={popupClasses.itemIndicator}
       >
-        <CheckIcon aria-hidden="true" className="size-4" />
+        <CheckIcon aria-hidden="true" />
       </BaseCombobox.ItemIndicator>
     </BaseCombobox.Item>
   );
@@ -193,6 +333,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
 
 export type ComboboxEmptyProps = BaseCombobox.Empty.Props;
 
+/** What shows when nothing matches the text. Leave it in place always, so that screen readers read it out. */
 export const ComboboxEmpty = forwardRef<HTMLDivElement, ComboboxEmptyProps>(function ComboboxEmpty(
   { className, ...props },
   ref,
@@ -217,6 +358,7 @@ export const ComboboxGroup = forwardRef<HTMLDivElement, ComboboxGroupProps>(
 
 export type ComboboxGroupLabelProps = BaseCombobox.GroupLabel.Props;
 
+/** Names a group of options. Must sit inside a ComboboxGroup. */
 export const ComboboxGroupLabel = forwardRef<HTMLDivElement, ComboboxGroupLabelProps>(
   function ComboboxGroupLabel({ className, ...props }, ref) {
     return (

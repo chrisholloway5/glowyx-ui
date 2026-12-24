@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -114,6 +114,15 @@ describe("NumberField", () => {
     expect(screen.getByRole("textbox", { name: "Guests" })).toHaveAttribute("id", "guests");
   });
 
+  it("is named by a Label around it", () => {
+    render(
+      <Label>
+        Guests <NumberField defaultValue={2} />
+      </Label>,
+    );
+    expect(screen.getByRole("textbox", { name: /^Guests/ })).toHaveValue("2");
+  });
+
   it("sends aria-describedby to the input and every other prop to the root", () => {
     const { container } = render(
       <>
@@ -150,6 +159,74 @@ describe("NumberField", () => {
     }
   });
 
+  it("sends the attributes that only an input can use to its input, not the root", () => {
+    const { container } = render(
+      <NumberField
+        aria-label="Guests"
+        autoComplete="on"
+        inputMode="decimal"
+        enterKeyHint="next"
+        maxLength={3}
+        tabIndex={-1}
+      />,
+    );
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    const root = container.querySelector("[data-slot=number-field]");
+    for (const [name, value] of [
+      ["autocomplete", "on"],
+      ["inputmode", "decimal"],
+      ["enterkeyhint", "next"],
+      ["maxlength", "3"],
+      ["tabindex", "-1"],
+    ] as const) {
+      expect.soft(input, name).toHaveAttribute(name, value);
+      expect.soft(root, name).not.toHaveAttribute(name);
+    }
+  });
+
+  it("holds a paste to maxLength, as typing is", async () => {
+    render(<NumberField aria-label="Guests" name="guests" locale="en-US" maxLength={4} />);
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    const submitted = () => document.querySelector("[name=guests]");
+    await userEvent.click(input);
+    await userEvent.paste("1234567");
+    expect(input).toHaveValue("1234");
+    expect(submitted()).toHaveValue(1234);
+    // What a paste replaces makes room for it.
+    input.focus();
+    (input as HTMLInputElement).setSelectionRange(0, 3);
+    await userEvent.paste("98");
+    expect(input).toHaveValue("984");
+    expect(submitted()).toHaveValue(984);
+  });
+
+  it("keeps the input's own attributes when it is given none, or undefined", () => {
+    render(<NumberField aria-label="Guests" autoComplete={undefined} inputMode={undefined} />);
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    expect(input).toHaveAttribute("autocomplete", "off");
+    expect(input).toHaveAttribute("inputmode", "numeric");
+  });
+
+  it("takes the focus with autoFocus, and from code through inputRef", async () => {
+    const ref = createRef<HTMLInputElement>();
+    render(
+      <>
+        <NumberField aria-label="Guests" autoFocus />
+        <NumberField aria-label="Rooms" inputRef={ref} />
+      </>,
+    );
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveFocus();
+    act(() => ref.current?.focus());
+    expect(screen.getByRole("textbox", { name: "Rooms" })).toHaveFocus();
+  });
+
+  // Its type check runs in npm run typecheck; Vitest itself does not check types.
+  it("does not take children, which it would drop", () => {
+    // @ts-expect-error it draws its own parts
+    const withChildren = <NumberField aria-label="Guests">Guests</NumberField>;
+    expect(withChildren.props).toHaveProperty("children");
+  });
+
   it("still takes its invalid state from an invalid Field", () => {
     render(
       <Field invalid>
@@ -166,6 +243,61 @@ describe("NumberField", () => {
     expect(ref.current).toHaveAttribute("data-slot", "number-field");
     expect(ref.current?.className).toContain("w-48");
     expect(ref.current?.className.endsWith("w-48")).toBe(true);
+  });
+
+  it("takes its height from size, and lets a height in className win", () => {
+    const ref = createRef<HTMLDivElement>();
+    const { rerender } = render(<NumberField ref={ref} aria-label="Guests" />);
+    expect(ref.current).toHaveClass("h-10");
+    rerender(<NumberField ref={ref} aria-label="Guests" size="sm" />);
+    expect(ref.current).toHaveClass("h-8");
+    rerender(<NumberField ref={ref} aria-label="Guests" size="lg" />);
+    expect(ref.current).toHaveClass("h-11");
+    rerender(<NumberField ref={ref} aria-label="Guests" size="lg" className="h-14" />);
+    expect(ref.current).toHaveClass("h-14");
+    expect(ref.current).not.toHaveClass("h-11");
+  });
+
+  it("starts again from its default when its form resets, and keeps the focus", async () => {
+    const { container } = render(
+      <form>
+        <NumberField aria-label="Guests" name="guests" defaultValue={2} />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    const input = () => screen.getByRole("textbox", { name: "Guests" });
+    await userEvent.clear(input());
+    await userEvent.type(input(), "7");
+    expect(new FormData(form).get("guests")).toBe("7");
+    await act(async () => form.reset());
+    expect(input()).toHaveValue("2");
+    expect(new FormData(form).get("guests")).toBe("2");
+    expect(input()).toHaveFocus();
+  });
+
+  it("keeps a controlled number when its form resets", async () => {
+    const { container } = render(
+      <form>
+        <NumberField aria-label="Guests" name="guests" value={4} />
+      </form>,
+    );
+    const form = container.querySelector("form") as HTMLFormElement;
+    await act(async () => form.reset());
+    expect(screen.getByRole("textbox", { name: "Guests" })).toHaveValue("4");
+    expect(new FormData(form).get("guests")).toBe("4");
+  });
+
+  it("does not take the focus back with autoFocus when its form resets", async () => {
+    render(
+      <form>
+        <Field>
+          <NumberField aria-label="Guests" defaultValue={2} autoFocus />
+        </Field>
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(screen.getByRole("button", { name: "Reset" })).toHaveFocus();
   });
 
   it("puts data-slot on every part", () => {

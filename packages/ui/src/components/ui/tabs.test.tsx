@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Tabs,
   TabsContent,
@@ -98,6 +99,18 @@ describe("Tabs", () => {
     expect(screen.getByRole("tab", { name: "Password" })).toHaveAttribute("aria-selected", "true");
   });
 
+  it("keeps a vertical list from stretching, unless the caller asks", () => {
+    const { rerender } = render(<Example orientation="vertical" />);
+    const list = screen.getByRole("tablist");
+    expect(list).toHaveClass("self-start");
+    rerender(<Example orientation="vertical" list={{ className: "self-stretch" }} />);
+    expect(list).toHaveClass("self-stretch");
+    expect(list).not.toHaveClass("self-start");
+    // Horizontal, the list goes where the caller's items-center on Tabs puts it.
+    rerender(<Example />);
+    expect(list).not.toHaveClass("self-start");
+  });
+
   it("keeps a scrolled tab as far from the list's edge as its padding", () => {
     render(
       <Tabs defaultValue="a">
@@ -132,7 +145,7 @@ describe("Tabs", () => {
     expect(triggerRef.current).toBeInstanceOf(HTMLButtonElement);
     expect(triggerRef.current).toHaveClass("px-8");
     expect(triggerRef.current).not.toHaveClass("px-3.5");
-    expect(screen.getByRole("tabpanel")).toHaveClass("p-8");
+    expect(screen.getByRole("tabpanel")).toHaveClass(holdHiddenInputs, "p-8");
   });
 
   it("puts data-slot on every part", () => {

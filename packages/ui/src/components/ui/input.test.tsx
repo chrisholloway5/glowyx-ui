@@ -32,6 +32,49 @@ describe("Input", () => {
     expect(input.className).not.toMatch(/(^|\s)border-input(\s|$)/);
   });
 
+  it("is as high as a button of the same size, and lets a height in className win", () => {
+    render(
+      <>
+        <Input aria-label="Small" size="sm" />
+        <Input aria-label="Middle" />
+        <Input aria-label="Large" size="lg" />
+        <Input aria-label="Tall" size="lg" className="h-14" />
+      </>,
+    );
+    expect(screen.getByLabelText("Small")).toHaveClass("h-8");
+    expect(screen.getByLabelText("Middle")).toHaveClass("h-10");
+    expect(screen.getByLabelText("Large")).toHaveClass("h-11");
+    expect(screen.getByLabelText("Tall")).toHaveClass("h-14");
+    expect(screen.getByLabelText("Tall")).not.toHaveClass("h-11");
+    // HTML's size is a number of characters.
+    expect(screen.getByLabelText("Small")).not.toHaveAttribute("size");
+  });
+
+  it("lets a text size and a background in className win, at every width and when read-only", () => {
+    render(
+      <>
+        <Input aria-label="Size" className="text-lg" />
+        <Input aria-label="Background" readOnly className="bg-transparent" />
+        <Input aria-label="File" type="file" className="px-6" />
+      </>,
+    );
+    const classes = (name: string, part: RegExp) =>
+      screen
+        .getByLabelText(name)
+        .className.split(" ")
+        .filter((one) => part.test(one) && !/file:|selection:|GrayText/.test(one));
+    expect(classes("Size", /(^|:)text-(base|sm|lg|\[|\()/)).toEqual(["text-lg"]);
+    expect(classes("Background", /(^|:)bg-/)).toEqual(["bg-transparent"]);
+    expect(classes("File", /(^|:)p[xse]-/)).toEqual(["px-6"]);
+  });
+
+  // Its type check runs in npm run typecheck; Vitest itself does not check types.
+  it("does not take HTML's size", () => {
+    // @ts-expect-error size is "sm", "md" or "lg"
+    const characters = <Input aria-label="Postcode" size={20} />;
+    expect(characters.props).toHaveProperty("size", 20);
+  });
+
   it("marks invalid state for assistive tech", () => {
     render(<Input aria-label="Email" aria-invalid="true" />);
     expect(screen.getByLabelText("Email")).toBeInvalid();

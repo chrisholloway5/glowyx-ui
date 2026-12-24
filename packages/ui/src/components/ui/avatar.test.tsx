@@ -141,15 +141,15 @@ describe("Avatar", () => {
     expect(image.className).not.toMatch(/(^|\s)object-cover(\s|$)/);
   });
 
-  it("overlaps its avatars with a ring in the page's background", () => {
+  it("overlaps its children with a ring in the page's background, whatever their data-slot", () => {
     render(<AvatarGroup data-testid="group" />);
     const group = screen.getByTestId("group");
     for (const name of [
       "flex",
       "items-center",
-      "[&>[data-slot=avatar]]:ring-2",
-      "[&>[data-slot=avatar]]:ring-background",
-      "[&>[data-slot=avatar]:not(:first-child)]:-ms-2",
+      "[:where(&>*):not(br)]:ring-2",
+      "[:where(&>*):not(br)]:ring-background",
+      "[:where(&>:not([style*=fixed])~:not([style*=fixed])):not(br)]:-ms-(--glowyx-avatar-overlap)",
     ]) {
       expect(group, name).toHaveClass(name);
     }

@@ -39,9 +39,10 @@ export async function CodeBlock({ code, lang, title }: CodeBlockProps) {
           {title}
         </figcaption>
       ) : null}
-      <div className="relative">
+      {/* The strip for the Copy button is outside the part that scrolls, so no code runs under it. */}
+      <div className="relative rounded-lg border border-border bg-(--shiki-background) pe-11 has-[pre:focus-visible]:ring-[3px] has-[pre:focus-visible]:ring-ring">
         <div
-          className="font-mono text-code leading-relaxed [&_pre:focus-visible]:ring-[3px] [&_pre:focus-visible]:ring-ring [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-border [&_pre]:py-3 [&_pre]:pr-14 [&_pre]:pl-4 [&_pre]:outline-hidden"
+          className="font-mono text-code leading-relaxed [&_pre:focus-visible]:outline-hidden [&_pre]:overflow-x-auto [&_pre]:rounded-s-lg [&_pre]:py-3 [&_pre]:ps-4"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: shiki escapes the code; the source is this repo's own files
           dangerouslySetInnerHTML={{ __html: html }}
         />

@@ -6,15 +6,30 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
-import { Toggle, toggleVariants } from "./toggle.js";
+import { Toggle, type ToggleProps, toggleVariants } from "./toggle.js";
 
 const variants = ["default", "outline"] as const;
-const sizes = ["sm", "md", "lg"] as const;
+const sizes = ["sm", "md", "default", "lg", "icon-sm", "icon", "icon-lg"] as const;
 const variantsBySizes = variants.flatMap((variant) =>
   sizes.map((size) => [variant, size] as const),
 );
 
+// The type checker is what tests this, as in toggle-group.test.tsx.
+type Mark = "bold" | "italic";
+const typedToggles = [
+  <Toggle<Mark> key="bold" value="bold" ref={createRef<HTMLButtonElement>()} />,
+  // @ts-expect-error a mark is "bold" or "italic"
+  <Toggle<Mark> key="underline" value="underline" />,
+];
+
 describe("Toggle", () => {
+  it("takes the type of its value", () => {
+    render(typedToggles);
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+    const props: ToggleProps<Mark> = { value: "italic" };
+    expect(props).toBeDefined();
+  });
+
   it("is pressed and released with a click, Enter and Space", async () => {
     render(<Toggle>Bold</Toggle>);
     const toggle = screen.getByRole("button", { name: "Bold" });
@@ -67,6 +82,17 @@ describe("Toggle", () => {
     expect(cn(toggleVariants({ variant, size })).split(" ").sort()).toEqual(raw);
   });
 
+  // shadcn/ui calls its middle size "default".
+  it("takes default as another name for md", () => {
+    expect(toggleVariants({ size: "default" })).toBe(toggleVariants({ size: "md" }));
+    expect(toggleVariants({ size: "default" })).toBe(toggleVariants());
+  });
+
+  // A toggle of the caller's own has no data-slot, so this is what styles.css knows it by.
+  it("starts with the class glowyx", () => {
+    expect(toggleVariants().split(" ")[0]).toBe("glowyx");
+  });
+
   it("draws its focus ring clear of its fill", () => {
     const classes = toggleVariants().split(" ");
     expect(classes).toContain("focus-visible:ring-offset-2");
@@ -75,7 +101,7 @@ describe("Toggle", () => {
 
   it("an icon-only toggle is named by its aria-label", async () => {
     const { container } = render(
-      <Toggle aria-label="Bold">
+      <Toggle size="icon" aria-label="Bold">
         <Bold aria-hidden="true" />
       </Toggle>,
     );
@@ -96,6 +122,29 @@ describe("Toggle", () => {
     expect(toggle.className).not.toMatch(/(^|\s)h-10(\s|$)/);
   });
 
+  it("leaves a caller's own padding and press fill alone", () => {
+    render(<Toggle className="px-2 active:bg-muted">Bold</Toggle>);
+    const { className } = screen.getByRole("button", { name: "Bold" });
+    expect(className).toMatch(/(^|\s)px-2(\s|$)/);
+    expect(className).not.toMatch(/(^|\s)px-4(\s|$)/);
+    expect(className.match(/(^|\s)active:bg-\S+/g)).toEqual([" active:bg-muted"]);
+  });
+
+  // The docs tell people to write these.
+  it("takes a caller's own pressed border and fills in place of ours", () => {
+    const own =
+      "data-pressed:border-foreground data-pressed:bg-green-700 data-pressed:hover:bg-green-700 data-pressed:active:bg-green-700";
+    render(
+      <Toggle defaultPressed className={own}>
+        Bold
+      </Toggle>,
+    );
+    const { className } = screen.getByRole("button", { name: "Bold" });
+    expect(className).toContain(own);
+    // Ours for the pointer and the press are still there, and lose to these: toggles.spec.ts.
+    expect(className).not.toMatch(/(^|\s)data-pressed:\S*-primary/);
+  });
+
   it("merges a className function with the state", () => {
     render(
       <Toggle defaultPressed className={(state) => (state.pressed ? "is-on" : "is-off")}>
@@ -113,7 +162,7 @@ describe("Toggle", () => {
   it("server-renders without touching window", () => {
     expect(() =>
       renderToString(
-        <Toggle aria-label="Bold">
+        <Toggle size="icon" aria-label="Bold">
           <Bold aria-hidden="true" />
         </Toggle>,
       ),

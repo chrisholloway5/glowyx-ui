@@ -2,7 +2,7 @@
 
 Thanks for wanting to help! Glowyx UI is a free, open-source React component library. Every component ships two ways: as an npm package and as copy-paste source through the shadcn CLI.
 
-> **Early days:** the foundation is in place and forms and inputs are arriving (see the [roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap)). **Code contributions are welcome.** Please [open or find an issue first](#making-a-change) so we can agree on the approach, and follow the steps under "Making a change". Ideas, component requests and feedback on the design still help just as much.
+**Code contributions are welcome.** Please [open or find an issue first](#making-a-change) so we can agree on the approach, and follow the steps under "Making a change". Ideas, component requests and feedback on the design help just as much. The [roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) shows what is planned.
 
 ## Ways to help
 
@@ -27,25 +27,36 @@ Thanks for wanting to help! Glowyx UI is a free, open-source React component lib
 git clone https://github.com/chrisholloway5/glowyx-ui.git
 cd glowyx-ui
 npm install
-npm run docs:dev   # starts the docs site with live components
-npm test           # runs the test suite
-npm run lint       # lint + format check
-npm run typecheck
-npm run verify     # everything CI runs
+npm run build            # builds the package, which the docs site imports
+npm run registry:build   # builds the copy registry, which the component pages read
+npm run docs:dev         # starts the docs site on http://localhost:4321
 ```
 
-Requirements: Node.js 22 or newer and npm 10 or newer.
+After you change a component, run `npm run build` again and reload the page.
+
+```bash
+npm test            # runs the unit tests
+npm run lint        # lint + format check
+npm run typecheck
+npm run verify      # what CI runs, except the tests on React 18 and the docs build for GitHub Pages
+npm run media       # takes the README's pictures again, after a change to how things look
+```
+
+`npm run verify` also tests in a browser. Install it once with `npx playwright install chromium`.
+
+Requirements: Node.js 22.18 or newer and npm 10 or newer.
 
 ## Making a change
 
 1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
 2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
 3. Make your change with tests. New components need:
-   - the component in `packages/ui/src/components/` (core) or `packages/ui/src/components/effects/` (effects)
+   - the component in `packages/ui/src/components/`: `ui/` (core), `charts/` or `effects/`
    - tests covering rendering, variants, keyboard use and an automated accessibility check
-   - a docs page with a live preview, examples and a props table
+   - a docs page with a live preview, examples and a props table, a link to it in the README and the [component catalogue](wiki/Component-Catalogue.md), and its name in the [package README](packages/ui/README.md)
+   - its exports in `packages/ui/src/index.ts`, and a path of its own in `packages/ui/package.json`: `npm run build` prints the line for a path that is missing
    - a registry entry so the copy route works
-4. Add a changeset (`npx changeset`) describing the change for the changelog (from milestone 8; skip it until then).
+4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. **Before 1.0, a breaking change is `minor` too, never `major`**; start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
 5. Open a pull request and fill in the template. CI must be green.
 
 ### Commit messages

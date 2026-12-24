@@ -16,7 +16,7 @@ import {
   TableSortButton,
 } from "./table.js";
 
-function Example({ sort }: { sort?: "ascending" | "descending" }) {
+function Example({ sort }: { sort?: "ascending" | "descending" | undefined }) {
   return (
     <Table>
       <TableCaption>Recent orders</TableCaption>
@@ -93,6 +93,29 @@ describe("Table", () => {
     }
   });
 
+  it("marks a selected row, and drops a data-selected that is false", () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow data-selected={true} className="data-selected:bg-accent" />
+          <TableRow data-selected={false} />
+          <TableRow aria-selected={false} />
+          <TableRow data-state="selected" className="data-[state=selected]:bg-accent" />
+          <TableRow data-state="selected" />
+        </TableBody>
+      </Table>,
+    );
+    const [selected, plain, unselected, fromShadcn, withoutClass] = screen.getAllByRole("row");
+    expect(selected).toHaveAttribute("data-selected", "true");
+    expect(selected).toHaveClass("data-selected:bg-accent");
+    expect(selected).not.toHaveClass("data-selected:bg-primary/12");
+    expect(plain).not.toHaveAttribute("data-selected");
+    expect(unselected).toHaveAttribute("aria-selected", "false");
+    expect(fromShadcn).toHaveClass("data-[state=selected]:bg-accent");
+    expect(fromShadcn).not.toHaveClass("data-[state=selected]:bg-primary/12");
+    expect(withoutClass).toHaveClass("data-[state=selected]:bg-primary/12");
+  });
+
   it("doesn't submit a surrounding form", async () => {
     const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
     render(
@@ -113,7 +136,38 @@ describe("Table", () => {
 
   it("adds no tab stop to a table that fits", () => {
     const { container } = render(<Example />);
-    expect(container.querySelector("[data-slot=table-container]")).not.toHaveAttribute("tabindex");
+    const box = container.querySelector("[data-slot=table-container]");
+    expect(box).not.toHaveAttribute("tabindex");
+    expect(box).not.toHaveAttribute("role");
+    expect(box).not.toHaveAttribute("aria-labelledby");
+  });
+
+  it("names the box that scrolls after its table, by a label or by the caption", async () => {
+    vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(800);
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(300);
+    const { container } = render(
+      <>
+        <Example />
+        <Table>
+          <TableCaption id="own">Own id</TableCaption>
+        </Table>
+        <Table aria-label="By label">
+          <TableCaption>Not this</TableCaption>
+        </Table>
+        <h2 id="heading">By heading</h2>
+        <Table aria-labelledby="heading" />
+        <Table data-testid="nameless" />
+      </>,
+    );
+    for (const name of ["Recent orders", "Own id", "By label", "By heading"]) {
+      const box = screen.getByRole("group", { name });
+      expect(box).toHaveAttribute("data-slot", "table-container");
+      expect(box).toContainElement(screen.getByRole("table", { name }));
+    }
+    const nameless = screen.getByTestId("nameless").parentElement;
+    expect(nameless).toHaveAttribute("role", "group");
+    expect(nameless).not.toHaveAttribute("aria-labelledby");
+    await expectNoA11yViolations(container);
   });
 
   it("takes and drops its tab stop as the table is resized", () => {

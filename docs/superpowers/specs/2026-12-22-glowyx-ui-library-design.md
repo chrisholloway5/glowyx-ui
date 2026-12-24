@@ -35,7 +35,7 @@ The owner's requirements, as stated: it is for other users, and it is free. Ever
 
 ## 2. Goals
 
-1. About **39 core components** (list in §6), accessible and themeable, with light and dark mode.
+1. About **40 core components** (list in §6), accessible and themeable, with light and dark mode.
 2. About **21 effect components** (list in §6).
 3. **Both install routes** for every component, from one source of truth.
 4. A **docs site** with these features:
@@ -87,8 +87,8 @@ These would make v1 a failure even if it technically works:
 
 ## 6. Component list (v1)
 
-### Core — forms and inputs (14)
-Button (incl. icon-only size and loading state), Input, Textarea, Label, Field (label + description + error message wrapper), Checkbox, Radio Group, Switch, Slider, Select, Combobox (searchable select / autocomplete), Toggle, Toggle Group, Number Field.
+### Core — forms and inputs (15)
+Button (incl. icon-only size and loading state), Input, Textarea, Label, Field (label + description + error message wrapper), Form (validation on submit, errors from a server), Checkbox, Radio Group, Switch, Slider, Select, Combobox (searchable select / autocomplete), Toggle, Toggle Group, Number Field.
 
 ### Core — data display (9)
 Avatar (+ group), Badge, Card, Table (styled, semantic, sortable-header helper; no virtualisation), Kbd, Separator, Skeleton, Progress, Spinner.
@@ -109,7 +109,11 @@ Aurora (soft moving colour fields), Particles (canvas field, optional cursor int
 Magnetic (wrapper that pulls toward the cursor), Tilt Card (3D tilt with glare), Spotlight Card (cursor-following glow), Border Beam (light travelling around a border), Marquee (infinite scroll, pause on hover), Dock (icon bar that magnifies on hover), Click Burst (particle burst on click), Animated List (items enter one by one).
 
 ### Charts and dashboard (milestone 5)
-Chart components, and one dashboard block built from them and the core components. Which charts, their API, how they draw and the block's look are designed with the owner when milestone 5 starts (§8, §10).
+Line Chart, Bar Chart (vertical and horizontal), Donut Chart and Sparkline. They are drawn in SVG and HTML, with no charting dependency, on five chart colour tokens.
+
+The milestone also adds one dashboard block, `analytics-dashboard`, built from the charts and the core components.
+
+The design is in [the charts and dashboard design](2026-12-23-glowyx-ui-charts-dashboard-design.md). It was approved on 2026-12-23 on the owner's behalf, as they delegated (§8, §10).
 
 The exact counts may move by one or two during building. Merging or splitting a component is the builder's call. Dropping a category is not.
 
@@ -147,7 +151,7 @@ These are recorded so the plan follows them. Each one is the builder's call, not
 - **Pausing:** effects pause when off-screen (IntersectionObserver) and when the tab is hidden.
 - **Screen readers:** text effects keep the real text available to screen readers (the full string in the accessible name, decorative split spans `aria-hidden`). Background effects are `aria-hidden` and `pointer-events: none` unless interaction is the point.
 - **Server rendering:** no `window` or `document` access at module scope. Canvas and WebGL set up in effects.
-- **Props:** each effect exposes its key tuning props, such as speed, colours, direction and intensity, with good defaults.
+- **Props:** each effect exposes its key tuning props, such as speed, colours, direction and intensity, with good defaults. `speed` is a multiplier: 1 is the designed pace, a bigger number is faster, 0 or less holds still. `duration` is seconds. `paused` stops an effect that keeps moving, on the frame it is on. *(Settled 2026-12-23.)*
 
 ### Repository layout
 npm workspaces monorepo. npm, because pnpm is not installed; switching later is easy.
@@ -276,6 +280,10 @@ Each milestone ends with everything green in CI and a short demo to the owner.
   - **Follow-up:** the owner can reserve the npm name by publishing a `0.0.0` placeholder from their npm account. That also lets npm trusted publishing be configured ahead of 0.1.0.
 - **Repository:** `chrisholloway5/glowyx-ui` (renamed from `glint-ui`; GitHub redirects the old URL).
 - **Dashboard: settled.** On 2026-12-23 the owner asked for an analytics dashboard in the style of one they had seen, and chose to have it as an installable block after milestone 4. It became milestone 5, and the later milestones moved down one: Effects is 6, Docs completeness 7 and Release prep 8. The block is an original Glowyx design, not a copy of the one shown (§4).
+- **Charts and dashboard design: settled.** It was approved on 2026-12-23 on the owner's behalf, as they delegated: [the charts and dashboard design](2026-12-23-glowyx-ui-charts-dashboard-design.md). It covers:
+  - four charts, drawn in SVG and HTML with no charting dependency;
+  - five chart colour tokens, each at least 3:1 against every surface a chart sits on;
+  - the `analytics-dashboard` block.
 - **Visual direction: settled.** See the [visual-direction doc](2026-12-22-glowyx-ui-visual-direction.md). On 2026-12-22 the owner chose Signal's colours (cobalt primary; cobalt, coral and sun glows) with Bloom's corners (`--radius: 1rem` and pill buttons). Type and shadows come from Signal: Archivo, with Archivo Expanded for display.
 
 ### Still to come

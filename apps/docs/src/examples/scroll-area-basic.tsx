@@ -13,7 +13,10 @@ const events = [
 
 export default function ScrollAreaBasic() {
   return (
-    <ScrollArea className="h-64 w-full max-w-sm rounded-md border border-border">
+    <ScrollArea
+      aria-label="Tracking"
+      className="h-64 w-full max-w-sm rounded-md border border-border"
+    >
       <div className="flex flex-col gap-4 p-4">
         <p className="font-medium text-sm">Tracking for order #5306</p>
         <ol className="flex flex-col gap-4">

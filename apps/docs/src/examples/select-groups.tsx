@@ -2,10 +2,10 @@ import {
   Field,
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectGroup,
   SelectGroupLabel,
   SelectItem,
-  SelectLabel,
   SelectSeparator,
   SelectTrigger,
   SelectValue,
@@ -22,7 +22,7 @@ export default function SelectGroups() {
   return (
     <Field className="w-full max-w-sm">
       <Select items={items}>
-        <SelectLabel>Produce</SelectLabel>
+        <SelectFieldLabel>Produce</SelectFieldLabel>
         <SelectTrigger>
           <SelectValue placeholder="Pick something to order" />
         </SelectTrigger>

@@ -1,3 +1,4 @@
+import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
@@ -5,7 +6,30 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
-import { PreviewCard, PreviewCardContent, PreviewCardTrigger } from "./preview-card.js";
+import {
+  PreviewCard,
+  PreviewCardContent,
+  type PreviewCardProps,
+  PreviewCardTrigger,
+  type PreviewCardTriggerProps,
+} from "./preview-card.js";
+
+interface Member {
+  name: string;
+  email: string;
+}
+
+const ada: Member = { name: "Ada Lovelace", email: "ada@example.com" };
+const grace: Member = { name: "Grace Hopper", email: "grace@example.com" };
+
+// A wrapper that names our props types keeps the payload's type.
+function MemberPreviewCard(props: PreviewCardProps<Member>) {
+  return <PreviewCard {...props} />;
+}
+
+function MemberTrigger(props: PreviewCardTriggerProps<Member>) {
+  return <PreviewCardTrigger {...props} />;
+}
 
 function Demo({ defaultOpen }: { defaultOpen?: boolean }) {
   return (
@@ -107,6 +131,63 @@ describe("PreviewCard", () => {
     );
     expect(card).toHaveAttribute("data-slot", "preview-card-content");
     expect(card.closest("[data-slot=preview-card-positioner]")).not.toBeNull();
+  });
+
+  // The type checks run in npm run typecheck; Vitest itself does not check types.
+  it("gives its children the payload of the trigger that opened it, with its type", async () => {
+    render(
+      <PreviewCard<Member>>
+        {({ payload }) => (
+          <>
+            <PreviewCardTrigger href="#member" delay={0} payload={ada}>
+              Ada
+            </PreviewCardTrigger>
+            <PreviewCardTrigger href="#member" delay={0} payload={grace}>
+              Grace
+            </PreviewCardTrigger>
+            <PreviewCardContent>
+              {/* @ts-expect-error a Member has no phone, so the payload has its type */}
+              <p title={payload?.phone}>{payload?.name}</p>
+            </PreviewCardContent>
+          </>
+        )}
+      </PreviewCard>,
+    );
+    await userEvent.hover(screen.getByRole("link", { name: "Grace" }));
+    expect(await screen.findByText("Grace Hopper")).toBeInTheDocument();
+  });
+
+  it("takes a Base UI handle, whose type its triggers and its children follow", async () => {
+    const handle = BasePreviewCard.createHandle<Member>();
+    render(
+      <>
+        <MemberTrigger handle={handle} href="#member" delay={0} payload={ada}>
+          Ada
+        </MemberTrigger>
+        <PreviewCardTrigger handle={handle} href="#member" delay={0} payload={grace}>
+          Grace
+        </PreviewCardTrigger>
+        {/* @ts-expect-error the handle is for a Member, and this payload lacks its email */}
+        <PreviewCardTrigger handle={handle} payload={{ name: "Ada Lovelace" }} />
+        <MemberPreviewCard handle={handle}>
+          {({ payload }) => (
+            <PreviewCardContent>
+              <p>{payload?.email}</p>
+            </PreviewCardContent>
+          )}
+        </MemberPreviewCard>
+      </>,
+    );
+    await userEvent.hover(screen.getByRole("link", { name: "Ada" }));
+    expect(await screen.findByText("ada@example.com")).toBeInTheDocument();
+  });
+
+  it("leaves the payload unknown when nothing names its type", () => {
+    const props: PreviewCardProps = {
+      // @ts-expect-error unknown until it is narrowed
+      children: ({ payload }) => payload.name,
+    };
+    expect(props.children).toBeTypeOf("function");
   });
 
   it("renders nothing on the server while closed", () => {

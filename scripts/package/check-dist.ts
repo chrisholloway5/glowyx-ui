@@ -1,10 +1,32 @@
 /**
  * Verifies packages/ui/dist after a build. It only reads; it never fixes.
  * Exits non-zero with one line per problem, or prints `dist ok (<n> files)`.
+ * check-package.ts checks the packed file.
  */
-import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join, relative, sep } from "node:path";
+import { startsWithUseClient } from "../registry/lib.ts";
+import { type Exports, entryPointProblems, exportedNames, extraNames } from "./entry-points.ts";
+import { unscopedSelectors } from "./scope-css.ts";
+import { serverSafeProblems } from "./server-safe.ts";
+
+/**
+ * The components and hooks with no state, no effects and no handlers: they have no "use client", so
+ * a server component renders them and the page ships none of their code.
+ */
+const serverSafe = [
+  "dist/components/ui/alert.js",
+  "dist/components/ui/badge.js",
+  "dist/components/ui/breadcrumbs.js",
+  "dist/components/ui/card.js",
+  "dist/components/ui/kbd.js",
+  "dist/components/ui/label.js",
+  "dist/components/ui/pagination.js",
+  "dist/components/ui/skeleton.js",
+  "dist/components/ui/spinner.js",
+  "dist/hooks/use-part.js",
+];
 
 const dist = join(import.meta.dirname, "..", "..", "packages", "ui", "dist");
 const problems: string[] = [];
@@ -24,22 +46,18 @@ function rel(path: string): string {
 for (const required of ["index.js", "index.d.ts", "styles.css", "theme.css", "tokens.css"]) {
   if (!existsSync(join(dist, required))) problems.push(`missing dist/${required}`);
 }
+// Blocks import this package, so only the registry ships them.
+if (existsSync(join(dist, "blocks"))) problems.push("dist/blocks must not exist");
 
 const files = walk(dist);
 const scripts = files.filter((file) => file.endsWith(".js"));
 
-for (const file of scripts) {
-  const source = readFileSync(file, "utf8");
-  const path = rel(file);
+const sources = new Map(scripts.map((file) => [rel(file), readFileSync(file, "utf8")]));
+problems.push(...serverSafeProblems(sources, serverSafe));
 
-  if (
-    /^dist\/(components\/.+|hooks\/[^/]+)\.js$/.test(path) &&
-    !source.startsWith('"use client";')
-  ) {
-    problems.push(`${path} does not start with "use client";`);
-  }
+for (const [path, source] of sources) {
   // lib/ holds plain functions a server component may call, such as buttonVariants.
-  if (path.startsWith("dist/lib/") && source.startsWith('"use client";')) {
+  if (path.startsWith("dist/lib/") && startsWithUseClient(source)) {
     problems.push(`${path} starts with "use client", so server components could not call it`);
   }
 
@@ -53,31 +71,66 @@ for (const file of scripts) {
   }
 }
 
-// Prebuilt route: the utilities and both modes' tokens, without Tailwind's
-// preflight reset (its `*,:after,:before` rule), so the host page keeps its base styles.
+// Prebuilt route: the utilities and both modes' tokens, and nothing that could match an element of
+// the host page, such as a utility of its own name or Tailwind's preflight reset.
 const styles = existsSync(join(dist, "styles.css"))
   ? readFileSync(join(dist, "styles.css"), "utf8")
   : "";
 if (styles) {
-  if (!styles.includes(".bg-primary{")) problems.push("dist/styles.css lacks .bg-primary");
+  if (!styles.includes(".bg-primary:where(")) problems.push("dist/styles.css lacks .bg-primary");
   if (!/\.dark\s?\{/.test(styles)) problems.push("dist/styles.css lacks the .dark token block");
   // Classes that only tests use (className overrides) must not ship.
   if (styles.includes(".bg-red-500")) problems.push("dist/styles.css contains test-only classes");
-  if (/\*\s*,\s*:?:after\s*,\s*:?:before/.test(styles)) {
-    problems.push("dist/styles.css contains Tailwind's preflight reset");
+  // Words in the source that Tailwind takes for classes: build.css leaves them out.
+  for (const name of ["container", "hidden", "table"]) {
+    if (new RegExp(`\\.${name}[:{,]`).test(styles)) {
+      problems.push(`dist/styles.css has .${name}, which no component uses`);
+    }
+  }
+  for (const selector of unscopedSelectors(styles)) {
+    problems.push(`dist/styles.css could restyle the host page: ${selector} isn't limited to ours`);
+  }
+}
+
+// Tailwind's own theme is written into the utilities. As variables on the root, its --spacing and
+// --text-sm would change the page's own, or be changed by them. --radius is a token of ours, and
+// reading a variable with a fallback, as Donut Chart does, needs no definition.
+const tailwindTheme = new Set(
+  readFileSync(createRequire(import.meta.url).resolve("tailwindcss/theme.css"), "utf8").match(
+    /--[\w-]+(?=:)/g,
+  ),
+);
+tailwindTheme.delete("--radius");
+for (const [path, source] of [...sources, ["dist/styles.css", styles] as const]) {
+  const used = new Set(
+    Array.from(
+      source.matchAll(/var\((--[\w-]+)\)|[{;](--[\w-]+):/g),
+      ([, read, set]) => read ?? set,
+    ),
+  );
+  for (const name of used) {
+    if (name && tailwindTheme.has(name)) {
+      problems.push(`${path} uses Tailwind's own variable ${name}`);
+    }
+  }
+}
+
+// A keyframe name belongs to the whole page, so ours start with "glowyx-".
+for (const [rule] of styles.matchAll(/@keyframes [\w-]+|\banimation:[^;}]+/g)) {
+  if (rule !== "animation:none" && !/\bglowyx-/.test(rule)) {
+    problems.push(`dist/styles.css has "${rule}", a keyframe name the page may use too`);
   }
 }
 
 /**
- * Tailwind route: compile `@import "tailwindcss"; @import "<dist>/theme.css";` as a
+ * Tailwind route: compile `@import "tailwindcss"; @import "glowyx-ui/theme.css";` as a
  * Tailwind v4 app would. `source(none)` turns off scanning the app itself, so any
  * component class in the output was found through theme.css's own `@source`.
  */
 async function compileTailwindRoute(): Promise<string> {
   const { compile } = await import("@tailwindcss/node");
   const { Scanner } = await import("@tailwindcss/oxide");
-  const theme = join(dist, "theme.css").split(sep).join("/");
-  const input = `@import "tailwindcss" source(none);\n@import "${theme}";\n`;
+  const input = `@import "tailwindcss" source(none);\n@import "glowyx-ui/theme.css";\n`;
   const compiler = await compile(input, { base: join(dist, ".."), onDependency: () => {} });
   const scanner = new Scanner({ sources: compiler.sources });
   return compiler.build(scanner.scan());
@@ -91,13 +144,10 @@ if (existsSync(join(dist, "theme.css"))) {
 }
 
 // Public API: everything the docs' props tables and users import.
-const declared = new Set<string>();
 const indexTypes = existsSync(join(dist, "index.d.ts"))
   ? readFileSync(join(dist, "index.d.ts"), "utf8")
   : "";
-for (const [, names] of indexTypes.matchAll(/export\s*\{([^}]*)\}/g)) {
-  for (const name of (names ?? "").split(",")) declared.add(name.replace(/^\s*type\s+/, "").trim());
-}
+const declared = new Set(exportedNames(indexTypes));
 const api = [
   "Button",
   "buttonVariants",
@@ -107,12 +157,15 @@ const api = [
   "DialogContent",
   "GradientText",
   "Aurora",
+  "DirectionProvider",
+  "DirectionProviderProps",
   "useReducedMotion",
   "useInView",
   "usePageVisible",
   "ButtonProps",
   "ButtonOwnProps",
   "InputProps",
+  "InputOwnProps",
   "Textarea",
   "TextareaProps",
   "TextareaOwnProps",
@@ -137,7 +190,7 @@ const api = [
   "ComboboxSeparator",
   "Select",
   "SelectProps",
-  "SelectLabel",
+  "SelectFieldLabel",
   "SelectTrigger",
   "SelectValue",
   "SelectValueProps",
@@ -160,6 +213,7 @@ const api = [
   "Toggle",
   "ToggleProps",
   "ToggleOwnProps",
+  "toggleVariants",
   "ToggleGroup",
   "ToggleGroupProps",
   "Label",
@@ -178,12 +232,18 @@ const api = [
   "AuroraProps",
   "GradientTextProps",
   "CardAction",
+  "CardActionProps",
   "CardContent",
+  "CardContentProps",
   "CardDescription",
+  "CardDescriptionProps",
   "CardFooter",
+  "CardFooterProps",
   "CardHeader",
-  "CardPartProps",
+  "CardHeaderProps",
+  "CardProps",
   "CardTitle",
+  "CardTitleProps",
   "ComboboxContentProps",
   "ComboboxEmptyProps",
   "ComboboxGroupLabelProps",
@@ -192,23 +252,30 @@ const api = [
   "ComboboxListProps",
   "ComboboxSeparatorProps",
   "DialogClose",
+  "DialogCloseProps",
   "DialogContentProps",
   "DialogDescription",
+  "DialogDescriptionProps",
   "DialogFooter",
+  "DialogFooterProps",
   "DialogHeader",
-  "DialogPartProps",
+  "DialogHeaderProps",
   "DialogTitle",
+  "DialogTitleProps",
   "DialogTrigger",
+  "DialogTriggerProps",
   "DialogProps",
   "FieldDescriptionProps",
   "FieldItemProps",
   "FieldLabelProps",
   "FieldsetLegendProps",
   "FieldsetProps",
+  "Form",
+  "FormProps",
   "SelectGroupLabelProps",
   "SelectGroupProps",
   "SelectItemProps",
-  "SelectLabelProps",
+  "SelectFieldLabelProps",
   "SelectSeparatorProps",
   "SelectTriggerProps",
   "SliderLabelProps",
@@ -232,7 +299,8 @@ const api = [
   "AlertDialogProps",
   "AlertDialogTriggerProps",
   "AlertDialogContentProps",
-  "AlertDialogPartProps",
+  "AlertDialogHeaderProps",
+  "AlertDialogFooterProps",
   "AlertDialogTitleProps",
   "AlertDialogDescriptionProps",
   "AlertDialogCloseProps",
@@ -248,7 +316,8 @@ const api = [
   "DrawerProps",
   "DrawerTriggerProps",
   "DrawerContentProps",
-  "DrawerPartProps",
+  "DrawerHeaderProps",
+  "DrawerFooterProps",
   "DrawerTitleProps",
   "DrawerDescriptionProps",
   "DrawerCloseProps",
@@ -314,7 +383,7 @@ const api = [
   "ContextMenuContentProps",
   "Toaster",
   "toast",
-  "Toast",
+  "ToasterOwnProps",
   "ToasterProps",
   "ToastOptions",
   "ToastPosition",
@@ -425,6 +494,22 @@ const api = [
   "Spinner",
   "SpinnerOwnProps",
   "SpinnerProps",
+  "ChartSeries",
+  "LabelKey",
+  "NumericKey",
+  "LineChart",
+  "LineChartOwnProps",
+  "LineChartProps",
+  "LineChartSeries",
+  "BarChart",
+  "BarChartOwnProps",
+  "BarChartProps",
+  "DonutChart",
+  "DonutChartOwnProps",
+  "DonutChartProps",
+  "Sparkline",
+  "SparklineOwnProps",
+  "SparklineProps",
 ];
 // buttonVariants must reach users from a directive-free module, or a Next.js server
 // component that styles a link with it would get an uncallable client reference.
@@ -445,27 +530,25 @@ for (const name of declared) {
   if (name && !listed.has(name)) problems.push(`api lacks ${name}`);
 }
 
-// What npm would publish: dist and package.json, plus the README and LICENSE npm shows on the
-// package page and an MIT package must carry. Nothing else, such as sources or tests.
-const pack = spawnSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
-  cwd: join(dist, ".."),
-  encoding: "utf8",
-  shell: process.platform === "win32",
-});
-const packed = new Set<string>(
-  pack.status === 0
-    ? (JSON.parse(pack.stdout) as { files: { path: string }[] }[])[0]?.files.map((f) => f.path)
-    : [],
+const manifest: { exports: Exports } = JSON.parse(
+  readFileSync(join(dist, "..", "package.json"), "utf8"),
 );
-if (pack.status !== 0) problems.push(`npm pack --dry-run failed: ${pack.stderr.trim()}`);
-for (const required of ["package.json", "README.md", "LICENSE"]) {
-  if (pack.status === 0 && !packed.has(required))
-    problems.push(`the npm tarball lacks ${required}`);
-}
-for (const path of packed) {
-  if (!/^(dist\/|package\.json$|README\.md$|LICENSE$)/.test(path)) {
-    problems.push(`the npm tarball should not contain ${path}`);
-  }
+const written = new Set(["./package.json", ...files.map((file) => `./${rel(file)}`)]);
+problems.push(...entryPointProblems(manifest.exports, indexJs, written));
+
+// A path gives everything its file exports, so a helper in a component's file would be public API.
+const pathTypes = new Map(
+  Object.entries(manifest.exports).flatMap(([path, entry]) => {
+    const types = typeof entry === "string" ? undefined : entry.types;
+    if (!types || !written.has(types)) return [];
+    return [[path, readFileSync(join(dist, "..", types), "utf8")] as const];
+  }),
+);
+for (const extra of extraNames(pathTypes, indexTypes)) {
+  const [path, name] = extra.split(" ");
+  problems.push(
+    `package.json's "${path}" makes ${name} public: export it from the index, or move it to src/lib`,
+  );
 }
 
 if (problems.length > 0) {

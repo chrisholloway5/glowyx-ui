@@ -24,7 +24,14 @@ function themeTokens(selector: string): Record<string, string> {
 }
 
 function colorsOf(el: HTMLElement): string {
-  return el.style.getPropertyValue("--glowyx-gradient-colors");
+  return el.style.getPropertyValue("--glowyx-gradient-text-colors");
+}
+
+const palette = ["#a00", "#0a0", "#00a"] as const;
+
+/** Checked by tsc, never rendered. */
+export function TypeChecks() {
+  return <GradientText colors={palette}>brilliant</GradientText>;
 }
 
 describe("GradientText", () => {
@@ -101,22 +108,54 @@ describe("GradientText", () => {
     expect(colorsOf(screen.getByTestId("g"))).toBe("red, blue, red");
   });
 
-  it("sets the cycle length from speed", () => {
+  it("takes the seconds for one pass from duration, 6 by default", () => {
     render(
-      <GradientText data-testid="g" speed={4}>
-        x
-      </GradientText>,
+      <>
+        <GradientText data-testid="default">x</GradientText>
+        <GradientText data-testid="slow" duration={8}>
+          x
+        </GradientText>
+      </>,
     );
-    expect(screen.getByTestId("g").style.getPropertyValue("--glowyx-gradient-duration")).toBe("4s");
+    const seconds = (id: string) =>
+      screen.getByTestId(id).style.getPropertyValue("--glowyx-gradient-text-duration");
+    expect(seconds("default")).toBe("6s");
+    expect(seconds("slow")).toBe("8s");
   });
 
-  it("can be static", () => {
-    render(
-      <GradientText data-testid="g" animate={false}>
+  it("stays paused while paused is set, and goes on when it isn't", () => {
+    const { rerender } = render(
+      <GradientText data-testid="g" paused>
         x
       </GradientText>,
     );
-    expect(screen.getByTestId("g")).toHaveAttribute("data-animate", "false");
+    const el = screen.getByTestId("g");
+    act(() => triggerIntersection(el, true));
+    expect(el).toHaveAttribute("data-paused");
+    rerender(<GradientText data-testid="g">x</GradientText>);
+    expect(el).not.toHaveAttribute("data-paused");
+    rerender(
+      <GradientText data-testid="g" paused>
+        x
+      </GradientText>,
+    );
+    expect(el).toHaveAttribute("data-paused");
+  });
+
+  it("goes on when render puts the words in another element", () => {
+    const { rerender } = render(<GradientText data-testid="g">x</GradientText>);
+    act(() => triggerIntersection(screen.getByTestId("g"), true));
+    rerender(
+      <GradientText data-testid="g" render={<strong />}>
+        x
+      </GradientText>,
+    );
+    const el = screen.getByTestId("g");
+    expect(el.tagName).toBe("STRONG");
+    act(() => triggerIntersection(el, false));
+    expect(el).toHaveAttribute("data-paused");
+    act(() => triggerIntersection(el, true));
+    expect(el).not.toHaveAttribute("data-paused");
   });
 
   it("pauses off-screen and while the tab is hidden", () => {
@@ -133,7 +172,7 @@ describe("GradientText", () => {
     render(<GradientText data-testid="g">x</GradientText>);
     expect(screen.getByTestId("g").className).toContain("motion-reduce:animate-none");
     const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
-    expect(css).toContain("@keyframes glowyx-gradient-pan");
+    expect(css).toContain("@keyframes glowyx-gradient-text-pan");
     expect(css).toContain("prefers-reduced-motion: no-preference");
   });
 
@@ -142,8 +181,19 @@ describe("GradientText", () => {
   it("keeps its CSS free of characters React 18 escapes", () => {
     render(<GradientText>x</GradientText>);
     const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
-    expect(css).toContain("@keyframes glowyx-gradient-pan");
+    expect(css).toContain("@keyframes glowyx-gradient-text-pan");
     expect(css).not.toMatch(/[&<>"']/);
+  });
+
+  it("marks itself as ours with the class glowyx, before the caller's own", () => {
+    render(<GradientText className="italic">brilliant</GradientText>);
+    expect(screen.getByText("brilliant").classList[0]).toBe("glowyx");
+    expect(screen.getByText("brilliant")).toHaveClass("italic");
+  });
+
+  it("has no data-slot, as styles.css takes the size and weight off a heading that has one", () => {
+    render(<GradientText render={<h1 />}>Ship it</GradientText>);
+    expect(screen.getByRole("heading", { name: "Ship it" })).not.toHaveAttribute("data-slot");
   });
 
   it("server-renders without touching window", () => {

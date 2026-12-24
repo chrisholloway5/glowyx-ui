@@ -4,11 +4,15 @@ import { examples } from "../examples";
 import { CodeBlock } from "./code-block";
 import { Tabs } from "./tabs";
 
+/** An example's file, as it is. */
+export function readExample(key: string): string {
+  return readFileSync(join(process.cwd(), "src", "examples", `${key}.tsx`), "utf8");
+}
+
 /** An example running live, with a Code tab that shows its file exactly as it is. */
 export function Preview({ exampleKey, label }: { exampleKey: string; label: string }) {
   const Example = examples[exampleKey];
   if (!Example) throw new Error(`No example "${exampleKey}" in src/examples/index.ts`);
-  const code = readFileSync(join(process.cwd(), "src", "examples", `${exampleKey}.tsx`), "utf8");
   return (
     <Tabs
       label={label}
@@ -21,7 +25,7 @@ export function Preview({ exampleKey, label }: { exampleKey: string; label: stri
             </div>
           ),
         },
-        { title: "Code", content: <CodeBlock lang="tsx" code={code} /> },
+        { title: "Code", content: <CodeBlock lang="tsx" code={readExample(exampleKey)} /> },
       ]}
     />
   );

@@ -1,13 +1,19 @@
-"use client";
-
 import { cn } from "cn";
 import { type ForwardedRef, forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { statusClasses } from "../../lib/status-styles.js";
 
 export interface BadgeOwnProps {
-  /** Default "default". */
-  variant?: "default" | "secondary" | "outline" | "info" | "success" | "warning" | "error";
+  /** The look: a fill, an outline or a status. Default "default". */
+  variant?:
+    | "default"
+    | "secondary"
+    | "outline"
+    | "info"
+    | "success"
+    | "warning"
+    | "error"
+    | undefined;
 }
 
 export type BadgeProps = BadgeOwnProps & PartProps<"span">;
@@ -22,7 +28,7 @@ const variantClasses: Record<NonNullable<BadgeOwnProps["variant"]>, string> = {
   error: statusClasses.error,
 };
 
-/** A short label for a status, a count or a category. Render it as a link with `render`. */
+/** A short label for a status, a count or a category, on one line. Render it as a link with `render`. */
 export const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
   { variant = "default", ...props },
   ref,
@@ -31,7 +37,9 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
     "span",
     "badge",
     cn(
-      "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-[calc(var(--radius)*4)] border border-transparent px-2 py-0.5 font-medium text-xs tabular-nums outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
+      // Holds hidden text, which would otherwise escape a scrolling container. Only then, as in Button.
+      "[:where(&:has(.sr-only))]:relative",
+      "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-[calc(var(--radius)*4)] border border-transparent px-2 py-0.5 font-medium text-xs tabular-nums [print-color-adjust:exact] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
       variantClasses[variant],
     ),
     props,

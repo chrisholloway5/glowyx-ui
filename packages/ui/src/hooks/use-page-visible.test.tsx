@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { usePageVisible } from "./use-page-visible.js";
 
 function setVisibility(state: DocumentVisibilityState): void {
@@ -25,6 +25,19 @@ describe("usePageVisible", () => {
     expect(result.current).toBe(false);
     act(() => setVisibility("visible"));
     expect(result.current).toBe(true);
+  });
+
+  it("leaves no listener on the document when it unmounts", () => {
+    const add = vi.spyOn(document, "addEventListener");
+    const remove = vi.spyOn(document, "removeEventListener");
+    const visibility = (spy: typeof add | typeof remove) =>
+      spy.mock.calls.filter(([type]) => type === "visibilitychange");
+    const { unmount } = renderHook(() => usePageVisible());
+    expect(visibility(add)).toHaveLength(1);
+    unmount();
+    expect(visibility(remove)).toEqual(visibility(add));
+    add.mockRestore();
+    remove.mockRestore();
   });
 
   it("is true during server rendering", () => {

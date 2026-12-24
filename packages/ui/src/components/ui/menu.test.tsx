@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -14,6 +14,7 @@ import {
   MenuItem,
   MenuLinkItem,
   MenuRadioGroup,
+  type MenuRadioGroupProps,
   MenuRadioItem,
   MenuSeparator,
   MenuShortcut,
@@ -56,6 +57,31 @@ function Demo({
           </MenuContent>
         </MenuSub>
         <MenuItem variant="destructive">Delete</MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+// The type checker is what tests this: see "keeps the type of a radio group's value".
+type Sort = "name" | "date";
+function Sorts() {
+  const [sort, setSort] = useState<Sort>("name");
+  const [size, setSize] = useState(10);
+  const ref = createRef<HTMLDivElement>();
+  return (
+    <Menu defaultOpen>
+      <MenuContent>
+        <MenuRadioGroup ref={ref} value={sort} onValueChange={setSort} />
+        <MenuRadioGroup value={size} onValueChange={(value) => setSize(value + 1)} />
+        <MenuRadioGroup defaultValue="name" onValueChange={setSort} />
+        <MenuRadioGroup defaultValue="name" onValueChange={(value) => value === "date"} />
+        <MenuRadioGroup />
+        {/* @ts-expect-error a sort has no such method */}
+        <MenuRadioGroup value={sort} onValueChange={(value) => value.nonsense()} />
+        {/* @ts-expect-error a sort is "name" or "date" */}
+        <MenuRadioGroup<Sort> defaultValue="size" />
+        {/* @ts-expect-error the value is a number, not a sort */}
+        <MenuRadioGroup value={size} onValueChange={setSort} />
       </MenuContent>
     </Menu>
   );
@@ -110,6 +136,14 @@ describe("Menu", () => {
     expect(onValueChange).toHaveBeenCalledWith("date", expect.anything());
   });
 
+  it("keeps the type of a radio group's value", async () => {
+    render(<Sorts />);
+    await screen.findByRole("menu");
+    expect(document.querySelectorAll("[data-slot=menu-radio-group]")).toHaveLength(8);
+    const props: MenuRadioGroupProps<Sort> = { value: "date" };
+    expect(props.value).toBe("date");
+  });
+
   it("opens a submenu with ArrowRight and closes it with ArrowLeft", async () => {
     render(<Demo defaultOpen />);
     await screen.findByRole("menu");
@@ -123,11 +157,40 @@ describe("Menu", () => {
     await waitFor(() => expect(subTrigger).toHaveFocus());
   });
 
+  it("points a submenu's chevron the way the page reads", async () => {
+    render(<Demo defaultOpen />);
+    const trigger = await screen.findByRole("menuitem", { name: "Send to" });
+    const chevron = trigger.querySelector("[data-slot=menu-sub-icon]");
+    expect(chevron).toHaveClass("lucide-chevron-right", "rtl:rotate-180");
+  });
+
   it("renders a link item as a link in the menu", async () => {
     render(<Demo defaultOpen />);
     const link = await screen.findByRole("menuitem", { name: "Settings" });
     expect(link.tagName).toBe("A");
     expect(link).toHaveAttribute("href", "/settings");
+  });
+
+  it("closes when a link item is chosen, unless closeOnClick is false", async () => {
+    render(
+      <Menu>
+        <MenuTrigger>Account</MenuTrigger>
+        <MenuContent>
+          <MenuLinkItem href="#settings">Settings</MenuLinkItem>
+          <MenuLinkItem href="#help" closeOnClick={false}>
+            Help
+          </MenuLinkItem>
+        </MenuContent>
+      </Menu>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Account" }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Help" }));
+    expect(window.location.hash).toBe("#help");
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("menuitem", { name: "Settings" }));
+    expect(window.location.hash).toBe("#settings");
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    window.location.hash = "";
   });
 
   it("marks a destructive item", async () => {
@@ -217,7 +280,10 @@ describe("Menu", () => {
       expect(menu.closest("[data-slot=menu-positioner]")).not.toBeNull();
     }
     expect(slot(screen.getByRole("menuitem", { name: /Edit/ }))).toBe("menu-item");
-    expect(screen.getByText("⌘E")).toHaveAttribute("data-slot", "menu-shortcut");
+    // The keys have an element of their own for their direction: see MenuShortcut.
+    const keys = screen.getByText("⌘E");
+    expect(keys.tagName).toBe("BDI");
+    expect(keys.parentElement).toHaveAttribute("data-slot", "menu-shortcut");
     expect(slot(screen.getByRole("menuitem", { name: "Settings" }))).toBe("menu-link-item");
     const checkbox = screen.getByRole("menuitemcheckbox", { name: "Grid" });
     expect(slot(checkbox)).toBe("menu-checkbox-item");

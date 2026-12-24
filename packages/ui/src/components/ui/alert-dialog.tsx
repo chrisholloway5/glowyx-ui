@@ -2,23 +2,37 @@
 
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import { cn } from "cn";
-import { forwardRef } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { dialogClasses } from "../../lib/dialog-frame.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { dialogClasses } from "./dialog.js";
 
-/** Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. */
+/**
+ * Holds the open state. Pass `open` and `onOpenChange` to control it, or `defaultOpen`. With several
+ * triggers, give each a `payload` and pass a function as `children`: it gets the payload of the one
+ * that opened it.
+ *
+ * A payload has to be the same on every render: pass an item of your data, a string or an id. An
+ * object written inside the function is new each time, and React stops with an error. Opened through
+ * `open`, the alert dialog still has the last trigger's payload: a trigger without a payload clears it.
+ */
 export const AlertDialog = BaseAlertDialog.Root;
 
-export type AlertDialogProps = BaseAlertDialog.Root.Props;
+export type AlertDialogProps<Payload = unknown> = BaseAlertDialog.Root.Props<Payload>;
 
-export type AlertDialogTriggerProps = BaseAlertDialog.Trigger.Props;
+export type AlertDialogTriggerProps<Payload = unknown> = BaseAlertDialog.Trigger.Props<Payload>;
 
+/** Opens the alert dialog. It has no classes of its own: render a Button through `render`. */
 export const AlertDialogTrigger = forwardRef<HTMLButtonElement, AlertDialogTriggerProps>(
   function AlertDialogTrigger(props, ref) {
     return <BaseAlertDialog.Trigger ref={ref} data-slot="alert-dialog-trigger" {...props} />;
   },
-);
+) as {
+  <Payload = unknown>(
+    props: AlertDialogTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
+  ): ReactElement;
+  displayName?: string | undefined;
+};
 
 export interface AlertDialogContentProps
   extends BaseAlertDialog.Popup.Props,
@@ -29,7 +43,9 @@ export const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentP
   function AlertDialogContent({ className, container, ...props }, ref) {
     return (
       <BaseAlertDialog.Portal container={container}>
+        {/* forceRender: inside another dialog or drawer, Base UI would leave the backdrop out. */}
         <BaseAlertDialog.Backdrop
+          forceRender
           data-slot="alert-dialog-backdrop"
           className={dialogClasses.backdrop}
         />
@@ -49,18 +65,19 @@ export const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentP
   },
 );
 
-/** Props of AlertDialogHeader and AlertDialogFooter: a `div`'s props plus Base UI's `render` prop. */
-export type AlertDialogPartProps = PartProps<"div">;
+export type AlertDialogHeaderProps = PartProps<"div">;
 
 /** The title and description. */
-export const AlertDialogHeader = forwardRef<HTMLElement, AlertDialogPartProps>(
+export const AlertDialogHeader = forwardRef<HTMLElement, AlertDialogHeaderProps>(
   function AlertDialogHeader(props, ref) {
     return usePart("div", "alert-dialog-header", dialogClasses.header, props, ref);
   },
 );
 
+export type AlertDialogFooterProps = PartProps<"div">;
+
 /** The actions, stacked on small screens with the main action on top, in a row from `sm` up. */
-export const AlertDialogFooter = forwardRef<HTMLElement, AlertDialogPartProps>(
+export const AlertDialogFooter = forwardRef<HTMLElement, AlertDialogFooterProps>(
   function AlertDialogFooter(props, ref) {
     return usePart("div", "alert-dialog-footer", dialogClasses.footer, props, ref);
   },
@@ -68,6 +85,7 @@ export const AlertDialogFooter = forwardRef<HTMLElement, AlertDialogPartProps>(
 
 export type AlertDialogTitleProps = BaseAlertDialog.Title.Props;
 
+/** The alert dialog's heading and its accessible name. */
 export const AlertDialogTitle = forwardRef<HTMLHeadingElement, AlertDialogTitleProps>(
   function AlertDialogTitle({ className, ...props }, ref) {
     return (
@@ -83,6 +101,7 @@ export const AlertDialogTitle = forwardRef<HTMLHeadingElement, AlertDialogTitleP
 
 export type AlertDialogDescriptionProps = BaseAlertDialog.Description.Props;
 
+/** What a screen reader reads after the alert dialog's name. A paragraph: for a list or several paragraphs, pass `render={<div />}`. */
 export const AlertDialogDescription = forwardRef<HTMLParagraphElement, AlertDialogDescriptionProps>(
   function AlertDialogDescription({ className, ...props }, ref) {
     return (

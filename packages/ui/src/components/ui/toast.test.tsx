@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -22,6 +23,17 @@ const iconClasses = {
   warning: "lucide-triangle-alert",
   error: "lucide-circle-x",
 } as const;
+
+/** How many live regions read `text` out: an alert, or a polite region the text isn't switched off in. */
+function announcements(text: string): number {
+  return Array.from(document.querySelectorAll("body *")).filter((el) => {
+    if (el.childElementCount > 0 || el.textContent !== text) return false;
+    const live = el.closest("[aria-live], [role=alert]");
+    return (
+      live !== null && live.getAttribute("aria-live") !== "off" && !el.closest("[aria-hidden]")
+    );
+  }).length;
+}
 
 describe("Toaster", () => {
   it("shows a toast with its title and description in the Notifications region", async () => {
@@ -67,12 +79,81 @@ describe("Toaster", () => {
     act(() => {
       toast.error("Payment failed");
     });
-    // Base UI hides a high-priority toast from the tree until it has focus, and announces it from a separate alert.
-    const toastElement = await screen.findByRole("alertdialog", { hidden: true });
+    const toastElement = await screen.findByRole("alertdialog", { name: "Payment failed" });
     expect(toastElement).toHaveTextContent("Payment failed");
-    expect(toastElement).toHaveAttribute("aria-labelledby");
     // What makes it read at once: Base UI renders a visually hidden alert with its text.
     expect(screen.getByRole("alert")).toHaveTextContent(/^Payment failed$/);
+  });
+
+  describe.each(["plain", "loading", ...statuses] as const)("%s toasts", (type) => {
+    const role = type === "error" ? "alertdialog" : "dialog";
+    const action = { label: "Retry", onClick() {} };
+    function show(title: string) {
+      if (type === "loading") {
+        toast.promise(new Promise(() => {}), { loading: title, success: "", error: "" });
+      } else {
+        const make = type === "plain" ? toast : toast[type];
+        make(title, { description: `More on ${title}`, timeout: 0, action });
+      }
+    }
+
+    it.each([1, 3])(
+      "shows a screen reader its buttons without focus, %s on screen",
+      async (count) => {
+        const titles = ["First", "Second", "Third"].slice(0, count);
+        render(<Toaster />);
+        act(() => {
+          for (const title of titles) show(title);
+        });
+        // findByRole and getByRole leave out what assistive technology can't reach.
+        const region = screen.getByRole("region", { name: "Notifications" });
+        for (const title of titles) {
+          const item = within(await within(region).findByRole(role, { name: title }));
+          expect(item.getByRole("button", { name: "Close" })).toBeInTheDocument();
+          if (type !== "loading") {
+            expect(item.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+          }
+        }
+        await expectNoA11yViolations(document.body);
+      },
+    );
+
+    it("are announced once", async () => {
+      render(<Toaster />);
+      act(() => {
+        for (const title of ["First", "Second", "Third"]) show(title);
+      });
+      await screen.findByRole(role, { name: "Third" });
+      for (const title of ["First", "Second", "Third"]) {
+        expect(announcements(title), title).toBe(1);
+        if (type !== "loading") expect(announcements(`More on ${title}`)).toBe(1);
+      }
+    });
+  });
+
+  it("reads an error over an open modal, with another error on screen before it opened", async () => {
+    render(
+      <>
+        <Toaster />
+        <Dialog>
+          <DialogTrigger>Open</DialogTrigger>
+          <DialogContent>
+            <DialogTitle>Edit profile</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </>,
+    );
+    act(() => {
+      toast.error("Upload failed");
+    });
+    await screen.findByRole("alert");
+    await userEvent.click(screen.getByRole("button", { name: "Open" }));
+    await screen.findByRole("dialog", { name: "Edit profile" });
+    act(() => {
+      toast.error("Save failed");
+    });
+    await screen.findByRole("alertdialog", { name: "Save failed" });
+    expect(announcements("Save failed")).toBe(1);
   });
 
   it("reads an error at once when its options leave priority undefined", async () => {
@@ -89,7 +170,7 @@ describe("Toaster", () => {
       toast.error("Payment failed", { priority: "low" });
     });
     expect(await screen.findByRole("dialog", { name: "Payment failed" })).toBeInTheDocument();
-    expect(screen.queryByRole("alertdialog", { hidden: true })).toBeNull();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
   it("runs its action, then closes", async () => {
@@ -101,6 +182,76 @@ describe("Toaster", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
     expect(onClick).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(screen.queryByText("Archived")).toBeNull());
+  });
+
+  it("runs its action once when it is double-clicked", async () => {
+    const onClick = vi.fn();
+    render(<Toaster />);
+    act(() => {
+      toast("Archived", { action: { label: "Undo", onClick } });
+    });
+    const undo = await screen.findByRole("button", { name: "Undo" });
+    // Both presses land before the toast has faded.
+    act(() => {
+      undo.click();
+      undo.click();
+    });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByText("Archived")).toBeNull());
+  });
+
+  it("runs the action of a toast shown again with its id", async () => {
+    const onClick = vi.fn();
+    const retry = { label: "Retry", onClick };
+    render(<Toaster />);
+    act(() => {
+      toast.error("Upload failed", { id: "upload", action: retry });
+    });
+    await userEvent.click(await screen.findByRole("button", { name: "Retry" }));
+    act(() => {
+      toast.error("Failed again", { id: "upload", action: retry });
+    });
+    const again = await screen.findByRole("alertdialog", { name: "Failed again" });
+    await userEvent.click(within(again).getByRole("button", { name: "Retry" }));
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps a toast that its action shows with the same id", async () => {
+    const calls: string[] = [];
+    render(<Toaster />);
+    act(() => {
+      toast("Archived", {
+        id: "archive",
+        action: { label: "Undo", onClick: () => toast("Restored", { id: "archive" }) },
+      });
+      toast("Moved", {
+        id: "move",
+        onClose: () => calls.push("close"),
+        action: { label: "Put back", onClick: () => calls.push("action") },
+      });
+    });
+    await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+    expect(await screen.findByText("Restored")).toBeInTheDocument();
+    // An action that shows nothing with its own id closes its toast, and runs before onClose.
+    await userEvent.click(screen.getByRole("button", { name: "Put back" }));
+    await waitFor(() => expect(screen.queryByText("Moved")).toBeNull());
+    expect(calls).toEqual(["action", "close"]);
+    expect(document.querySelector("[data-slot=toast]:not([data-ending-style])")).toHaveTextContent(
+      "Restored",
+    );
+  });
+
+  it("answers a click on another toast's button straight after the last", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(<Toaster />);
+    act(() => {
+      toast("Archived", { action: { label: "Undo", onClick } });
+      toast("Moved", { action: { label: "Put back", onClick } });
+    });
+    await user.click(await screen.findByRole("button", { name: "Undo" }));
+    await user.click(screen.getByRole("button", { name: "Put back" }));
+    expect(onClick).toHaveBeenCalledTimes(2);
   });
 
   it("closes with its close button, named by closeLabel", async () => {
@@ -149,6 +300,88 @@ describe("Toaster", () => {
     expect(screen.getByText("Stays")).toBeInTheDocument();
   });
 
+  it("keeps a toast with an action until it is closed, unless the call names a timeout", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const action = { label: "Undo", onClick() {} };
+    render(<Toaster />);
+    act(() => {
+      toast("Archived", { action });
+      toast("Moved", { action, timeout: undefined });
+      toast("Copied", { action, timeout: 5000 });
+    });
+    await screen.findByText("Copied");
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    await waitFor(() => expect(screen.queryByText("Copied")).toBeNull());
+    expect(screen.getByText("Archived")).toBeInTheDocument();
+    expect(screen.getByText("Moved")).toBeInTheDocument();
+  });
+
+  it("brings back a toast with an action that newer ones pushed past the limit", async () => {
+    const onClick = vi.fn();
+    render(<Toaster limit={1} />);
+    act(() => {
+      toast("Archived", { action: { label: "Undo", onClick } });
+      toast("Moved", { action: { label: "Undo", onClick() {} } });
+    });
+    const older = (await screen.findByText("Archived")).closest("[data-slot=toast]");
+    expect(older).toHaveAttribute("data-limited");
+    await userEvent.click(
+      within(screen.getByRole("dialog", { name: "Moved" })).getByRole("button", { name: "Undo" }),
+    );
+    await waitFor(() => expect(older).not.toHaveAttribute("data-limited"));
+    await userEvent.click(await screen.findByRole("button", { name: "Undo" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows the message of an Error given as its title or description", async () => {
+    render(<Toaster />);
+    act(() => {
+      toast.error(new Error("Card declined"), { description: new TypeError("Try another card") });
+    });
+    const failure = await screen.findByRole("alertdialog", { name: "Card declined" });
+    expect(within(failure).getByText("Try another card")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("Card declinedTry another card");
+  });
+
+  it.each([
+    ["error function", (error: unknown) => error as Error],
+    ["error message", new Error("no network")],
+  ])("shows the message of an Error that is toast.promise's %s", async (_, error) => {
+    const failed = Promise.reject(new Error("no network"));
+    failed.catch(() => {});
+    render(<Toaster />);
+    act(() => {
+      toast.promise(failed, { loading: "Uploading…", success: "Uploaded", error });
+    });
+    expect(await screen.findByRole("alertdialog", { name: "no network" })).toBeInTheDocument();
+  });
+
+  it("shows the message of anything thrown that has one", async () => {
+    render(<Toaster />);
+    // What `throw await response.json()` gives a .catch, where the reason is `any` too.
+    const reason = JSON.parse('{ "message": "No rows", "code": 1 }');
+    act(() => {
+      toast.error(reason, { description: reason });
+    });
+    const failure = await screen.findByRole("alertdialog", { name: "No rows" });
+    expect(failure).toHaveAccessibleDescription("No rows");
+  });
+
+  it.each([
+    ["undefined", undefined],
+    ["an empty string", ""],
+    ["an Error without a message", new Error("")],
+  ])("says that something failed when an error's title is %s", async (_, title) => {
+    render(<Toaster />);
+    act(() => {
+      toast.error(title);
+    });
+    expect(await screen.findByRole("alertdialog", { name: "Error" })).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent(/^Error$/);
+  });
+
   it("calls onClose when the toast closes", async () => {
     const onClose = vi.fn();
     render(<Toaster />);
@@ -180,6 +413,7 @@ describe("Toaster", () => {
       expect(chip, name).toHaveClass(name);
     }
     expect(chip?.querySelector("svg")).toHaveClass("lucide-loader-circle", "animate-spin");
+    expect(chip?.querySelector("svg")).toHaveAttribute("data-slot", "toast-spinner");
     await act(async () => {
       resolve("photo.png");
       await upload;
@@ -203,7 +437,7 @@ describe("Toaster", () => {
         })
         .catch(() => {});
     });
-    const failure = await screen.findByRole("alertdialog", { hidden: true });
+    const failure = await screen.findByRole("alertdialog");
     expect(failure).toHaveTextContent("Failed: no network");
     expect(document.querySelectorAll("[data-slot=toast]")).toHaveLength(1);
   });
@@ -383,11 +617,10 @@ describe("Toaster", () => {
   it("puts the viewport at its position", async () => {
     const { unmount } = render(<Toaster />);
     const viewport = document.querySelector("[data-slot=toast-viewport]");
-    expect(viewport).toHaveClass("bottom-4", "right-4", "flex-col-reverse");
+    expect(viewport).toHaveClass("right-4", "flex-col-reverse");
     unmount();
     render(<Toaster position="top-center" />);
     expect(document.querySelector("[data-slot=toast-viewport]")).toHaveClass(
-      "top-4",
       "left-1/2",
       "-translate-x-1/2",
       "flex-col",
@@ -396,8 +629,8 @@ describe("Toaster", () => {
 
   // Base UI already leaves a modal open when the press isn't on its backdrop, so the modal=true cases pin
   // that. A non-modal popup is closed twice over by a toast press: as an outside press, and, once the
-  // toast's button takes focus, as focus leaving it. The guard cancels only the outside press; the
-  // toast buttons' mousedown preventDefault keeps focus where it was, so focus never leaves.
+  // toast's button takes focus, as focus leaving it. The guard cancels both, and the toast buttons'
+  // mousedown preventDefault keeps focus where it was, so that the popup can return it later.
   async function pressUndoOver(name: string, onOpenChange: ReturnType<typeof vi.fn>) {
     const onClick = vi.fn();
     await userEvent.click(screen.getByRole("button", { name: "Open" }));
@@ -522,6 +755,46 @@ describe("Toaster", () => {
     expect(viewport).toHaveAttribute("data-slot", "toast-viewport");
   });
 
+  it("passes its ref, attributes and handlers to the viewport", async () => {
+    const ref = createRef<HTMLDivElement>();
+    const onKeyDown = vi.fn();
+    render(
+      <Toaster
+        ref={ref}
+        id="toasts"
+        style={{ zIndex: 100 }}
+        data-testid="toasts"
+        data-slot="mine"
+        aria-describedby="hint"
+        onKeyDown={onKeyDown}
+      />,
+    );
+    const viewport = screen.getByRole("region", { name: "Notifications" });
+    expect(ref.current).toBe(viewport);
+    expect(viewport).toHaveAttribute("id", "toasts");
+    expect(viewport).toHaveStyle({ zIndex: "100" });
+    expect(viewport).toHaveAttribute("data-testid", "toasts");
+    expect(viewport).toHaveAttribute("aria-describedby", "hint");
+    // An open Dialog knows a press on a toast by it.
+    expect(viewport).toHaveAttribute("data-slot", "toast-viewport");
+    act(() => viewport.focus());
+    await userEvent.keyboard("a");
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+  });
+
+  it("puts the toasts in its container", async () => {
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = host.attachShadow({ mode: "open" });
+    const { unmount } = render(<Toaster container={root} />);
+    act(() => {
+      toast("Saved");
+    });
+    await waitFor(() => expect(root.querySelector("[data-slot=toast]")).toHaveTextContent("Saved"));
+    expect(document.querySelector("[data-slot=toast-viewport]")).toBeNull();
+    unmount();
+    host.remove();
+  });
+
   it("puts data-slot on every part", async () => {
     render(<Toaster />);
     act(() => {
@@ -533,6 +806,7 @@ describe("Toaster", () => {
       "toast",
       "toast-icon",
       "toast-content",
+      "toast-text",
       "toast-title",
       "toast-description",
       "toast-action",

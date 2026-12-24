@@ -2,15 +2,15 @@
 
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import { cn } from "cn";
-import { forwardRef } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
 /** Holds the open state of a link and the preview of where it goes. */
 export const PreviewCard = BasePreviewCard.Root;
-export type PreviewCardProps = BasePreviewCard.Root.Props;
+export type PreviewCardProps<Payload = unknown> = BasePreviewCard.Root.Props<Payload>;
 
-export type PreviewCardTriggerProps = BasePreviewCard.Trigger.Props;
+export type PreviewCardTriggerProps<Payload = unknown> = BasePreviewCard.Trigger.Props<Payload>;
 
 /** The link. Its colour is inherited, so it reads as part of the sentence around it. */
 export const PreviewCardTrigger = forwardRef<HTMLAnchorElement, PreviewCardTriggerProps>(
@@ -20,14 +20,16 @@ export const PreviewCardTrigger = forwardRef<HTMLAnchorElement, PreviewCardTrigg
         ref={ref}
         data-slot="preview-card-trigger"
         className={mergeClassName(
-          "rounded-xs font-medium underline underline-offset-4 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "rounded-xs font-medium underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
           className,
         )}
         {...props}
       />
     );
   },
-);
+) as <Payload = unknown>(
+  props: PreviewCardTriggerProps<Payload> & RefAttributes<HTMLAnchorElement>,
+) => ReactElement;
 
 export interface PreviewCardContentProps
   extends BasePreviewCard.Popup.Props,
@@ -37,6 +39,7 @@ export interface PreviewCardContentProps
     >,
     Pick<BasePreviewCard.Portal.Props, "container"> {}
 
+/** The card, for sighted mouse and keyboard users: put nothing in it that the linked page doesn't have. */
 export const PreviewCardContent = forwardRef<HTMLDivElement, PreviewCardContentProps>(
   function PreviewCardContent(
     {
@@ -67,7 +70,17 @@ export const PreviewCardContent = forwardRef<HTMLDivElement, PreviewCardContentP
           <BasePreviewCard.Popup
             ref={ref}
             data-slot="preview-card-content"
-            className={mergeClassName(cn(popupClasses.surface, "w-80 p-4"), className)}
+            className={mergeClassName(
+              cn(
+                popupClasses.surface,
+                // `relative` holds what is absolute inside it, such as `sr-only` text, which would
+                // escape the scrolling and make the page longer.
+                "relative max-h-(--available-height) w-80 overflow-y-auto p-4",
+                // Browsers draw a scrollbar's track square, over the round corners.
+                "[scrollbar-color:var(--input)_transparent]",
+              ),
+              className,
+            )}
             {...props}
           />
         </BasePreviewCard.Positioner>

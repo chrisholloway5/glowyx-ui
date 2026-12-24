@@ -1,11 +1,14 @@
 import { Kbd } from "glowyx-ui";
 import { Fragment } from "react";
 import type { ComponentDoc, PropsTable as PropsTableDoc } from "../content/types";
+import { TextLink } from "./prose";
 
+// relative holds the hidden "None" of a prop with no default, or it would widen a phone's page.
 const scroller =
-  "overflow-x-auto rounded-lg border border-border outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
-const headCell = "border-border border-b px-4 py-2.5 font-medium text-muted-foreground";
-const cell = "border-border border-t px-4 py-3 align-top";
+  "relative overflow-x-auto rounded-lg border border-border focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
+// text-start on the cells themselves: browsers centre a th whatever its table says.
+const headCell = "border-border border-b px-4 py-2.5 text-start font-medium text-muted-foreground";
+const cell = "border-border border-t px-4 py-3 text-start align-top";
 const code = "font-mono text-code";
 
 /** A component's props, with the type and default of each, captioned "<component> props". */
@@ -14,8 +17,8 @@ export function PropsTable({ table }: { table: PropsTableDoc }) {
     <div className="flex flex-col gap-2">
       {/* biome-ignore lint/a11y/noNoninteractiveTabindex: lets keyboard users scroll a wide table */}
       <div tabIndex={0} className={scroller}>
-        <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-          <caption className="px-4 pt-3 pb-2 text-left font-semibold">
+        <table className="w-full min-w-[36rem] border-collapse text-sm">
+          <caption className="px-4 pt-3 pb-2 text-start font-semibold">
             {table.component} props
           </caption>
           <thead>
@@ -62,12 +65,9 @@ export function PropsTable({ table }: { table: PropsTableDoc }) {
       {table.inherits ? (
         <p className="text-muted-foreground text-sm">
           {table.inherits.text}{" "}
-          <a
-            href={table.inherits.href}
-            className="rounded-sm text-foreground underline underline-offset-4 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
-          >
+          <TextLink href={table.inherits.href} className="text-foreground">
             {table.inherits.label}
-          </a>
+          </TextLink>
           .
         </p>
       ) : null}
@@ -91,7 +91,7 @@ function Keys({ keys }: { keys: string }) {
 export function KeyboardTable({ keys }: { keys: NonNullable<ComponentDoc["keyboard"]> }) {
   return (
     <div className="overflow-hidden rounded-lg border border-border">
-      <table className="w-full border-collapse text-left text-sm">
+      <table className="w-full border-collapse text-sm">
         <caption className="sr-only">Keys</caption>
         <thead>
           <tr>

@@ -21,7 +21,9 @@ import {
   AvatarGroup,
   AvatarImage,
   Badge,
+  BarChart,
   Breadcrumbs,
+  BreadcrumbsEllipsis,
   BreadcrumbsItem,
   BreadcrumbsLink,
   BreadcrumbsList,
@@ -30,10 +32,12 @@ import {
   Button,
   buttonVariants,
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
   Checkbox,
+  CheckboxGroup,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
@@ -48,6 +52,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DonutChart,
   Drawer,
   DrawerContent,
   DrawerDescription,
@@ -60,6 +65,7 @@ import {
   Input,
   Kbd,
   Label,
+  LineChart,
   Menu,
   MenuContent,
   MenuItem,
@@ -94,6 +100,7 @@ import {
   Separator,
   Skeleton,
   Slider,
+  Sparkline,
   Spinner,
   Switch,
   Table,
@@ -120,10 +127,63 @@ import { createRoot } from "react-dom/client";
 
 const seats = Array.from({ length: 30 }, (_, row) => `Row ${row + 1}`);
 const cities = Array.from({ length: 40 }, (_, city) => `City ${city + 1}`);
-// The kind of text an error message holds: its long id has nowhere a line may break.
 const sections = ["1", "2", "3", "4", "5", "6", "7", "8"];
 
+// The kind of text an error message holds: its long id has nowhere a line may break.
 const longUrl = `https://files.example.com/uploads/${"8f14e45fceea167a5a36dedd4bea2543".repeat(3)}`;
+
+// Thirty weeks of sales, in the tens of thousands of dollars: one series has a week with no figure.
+// The labels are long on purpose: at 320px they overflow their slot in any font.
+const sales = Array.from({ length: 30 }, (_, week) => ({
+  week: `Week ${week + 1} of 30`,
+  online: (40 + Math.round(18 * Math.sin(week / 3)) + week) * 1000,
+  stores:
+    week === 12 ? null : (55 + Math.round(12 * Math.cos(week / 4)) + Math.floor(week / 2)) * 1000,
+}));
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// A year of new and lost subscribers: August is the one month with more leaving than joining.
+const subscribers = months.map((month, i) => ({
+  month: `${month} 2026`,
+  net: month === "Aug" ? -40 : 60 + i * 10,
+  paid: 30 + i * 5,
+}));
+
+// Three series over a year, the most that fit a phone. Refunds are tiny beside sales, and June's aren't in yet.
+const takings = months.map((month, i) => ({
+  month,
+  online: 8200 + i * 300,
+  shop: 6100 + i * 150,
+  refunds: month === "Jun" ? null : -(20 + i * 5),
+}));
+
+// Best sellers, one of them named by a 60-character word with nowhere to break.
+const products = [
+  { product: "Stoneware teapot", sold: 1840 },
+  { product: "Extraordinarily".repeat(4), sold: 1210 },
+  { product: "Enamel kettle", sold: 870 },
+  { product: "Linen tea towels, pack of three", sold: 460 },
+  { product: "Trivet", sold: 95 },
+];
+
+// A quarter's thirteen weeks, named in full: on a phone two names don't fit side by side in any font.
+const weeks = [5, 12, 19, 26, 2, 9, 16, 23, 2, 9, 16, 23, 30].map((day, i) => ({
+  week: `Week from Monday ${day} ${i < 4 ? "January" : i < 8 ? "February" : "March"}`,
+  visits: 20 + i * 5,
+}));
+
+// A month of days, as a chart of daily figures has: every label is wider than its band.
+const days = Array.from({ length: 30 }, (_, i) => ({
+  day: `${i + 1} Dec 2026`,
+  orders: 40 + ((i * 7) % 25),
+}));
+
+// Profit by product, in two years. Trivets' losses are tiny beside what the kettles make.
+const profits = [
+  { product: "Enamel kettle", profit: 12400, before: 9800 },
+  { product: "Trivet", profit: -40, before: -60 },
+  { product: "Bamboo tray", profit: -2800, before: 1900 },
+];
 
 function GrowingPanel() {
   const [rows, setRows] = useState(0);
@@ -142,9 +202,12 @@ function GrowingPanel() {
   );
 }
 
+// Named, because a control's hidden input is absolute only when it has a name, and the
+// scrolling-shell check looks for those. Name a control only inside a part that holds its input,
+// such as a Field, a Card or an open panel: on its own, nothing would.
 function InvalidField({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <Field invalid>
+    <Field invalid name={label.toLowerCase()}>
       <FieldLabel>{label}</FieldLabel>
       {children}
     </Field>
@@ -230,10 +293,10 @@ function DisabledControls() {
   return (
     <div style={{ width: 300 }}>
       <Label>
-        <Switch data-testid="switch-disabled-in-label" disabled /> Wi-Fi
+        <Switch data-testid="switch-disabled-in-label" name="wi-fi" disabled /> Wi-Fi
       </Label>
       <Label>
-        <Checkbox data-testid="checkbox-disabled-in-label" disabled /> Subscribe
+        <Checkbox data-testid="checkbox-disabled-in-label" name="subscribe" disabled /> Subscribe
       </Label>
       <Field disabled>
         <FieldLabel>
@@ -253,6 +316,51 @@ function DisabledControls() {
       />
       {/* Enabled, at its minimum: only the minus button is disabled. */}
       <NumberField data-testid="number-field-at-min" aria-label="Rooms" defaultValue={1} min={1} />
+    </div>
+  );
+}
+
+/** A named control straight inside each part that isn't a form part, for the scrolling-shell check. */
+function NamedControls() {
+  return (
+    <div style={{ width: 300 }}>
+      <Card>
+        <CardContent>
+          {/* A multiple Select has no name on its absolute input: only the style tells. */}
+          <Select multiple name="card">
+            <SelectTrigger aria-label="In a card">
+              <SelectValue placeholder="Pick some" />
+            </SelectTrigger>
+          </Select>
+        </CardContent>
+      </Card>
+      <Alert>
+        <AlertDescription>
+          <Switch name="alert" aria-label="In an alert" />
+        </AlertDescription>
+      </Alert>
+      <Tabs defaultValue="open">
+        <TabsList aria-label="Panels">
+          <TabsTrigger value="open">Open</TabsTrigger>
+        </TabsList>
+        <TabsContent value="open">
+          <Switch name="tabs" aria-label="In a tab panel" />
+        </TabsContent>
+      </Tabs>
+      <Accordion defaultValue={["open"]}>
+        <AccordionItem value="open">
+          <AccordionTrigger>Open</AccordionTrigger>
+          <AccordionContent>
+            <Switch name="accordion" aria-label="In an accordion panel" />
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <Collapsible defaultOpen>
+        <CollapsibleTrigger>Open</CollapsibleTrigger>
+        <CollapsibleContent>
+          <Switch name="collapsible" aria-label="In a collapsible" />
+        </CollapsibleContent>
+      </Collapsible>
     </div>
   );
 }
@@ -300,10 +408,14 @@ function App() {
             <FieldLabel>Street</FieldLabel>
             <Input />
           </Field>
+          <Checkbox name="gift" aria-label="This is a gift" />
         </Fieldset>
       </div>
       <Checkbox data-testid="checkbox" aria-label="Subscribe" />
-      <RadioGroup aria-label="Plan" defaultValue="pro">
+      <CheckboxGroup aria-label="Toppings">
+        <Checkbox name="toppings" value="ham" aria-label="Ham" />
+      </CheckboxGroup>
+      <RadioGroup aria-label="Plan" name="plan" defaultValue="pro">
         <RadioGroupItem data-testid="radio" aria-label="Pro" value="pro" />
       </RadioGroup>
       <div style={{ width: 300 }}>
@@ -440,6 +552,7 @@ function App() {
           </BreadcrumbsList>
         </Breadcrumbs>
       </div>
+      <BreadcrumbsEllipsis />
       {/* No width of its own: ten pages, with Previous and Next, take the page's. */}
       <div data-testid="pagination">
         <Pagination>
@@ -496,6 +609,7 @@ function App() {
             {seat}
           </p>
         ))}
+        <Checkbox name="seats" aria-label="All seats" />
       </ScrollArea>
       {/* No width of its own: the box takes the page's, and the table inside asks for 576px. */}
       <div data-testid="table-wide">
@@ -530,6 +644,30 @@ function App() {
       </Label>
       <InvalidControls />
       <DisabledControls />
+      <NamedControls />
+      {/* No name, so there is no input to hold, and these parts need no position. */}
+      <Field data-testid="field-unnamed">
+        <FieldLabel>
+          <Checkbox /> Weekly summary
+        </FieldLabel>
+      </Field>
+      <Label data-testid="label-unnamed">
+        <Checkbox /> Product news
+      </Label>
+      {/* Parts the caller hides. The box is relative because hidden text needs that in a scrolling shell. */}
+      <div
+        data-testid="hidden-parts"
+        style={{ position: "relative", display: "flex", flexDirection: "column", gap: 16 }}
+      >
+        <Label className="sr-only" htmlFor="search">
+          Search
+        </Label>
+        <Field className="sr-only" name="website">
+          <Switch aria-label="Leave this off" />
+        </Field>
+        <Spinner className="sr-only" />
+        <Input id="search" />
+      </div>
       <Card>
         <CardHeader>
           {/* biome-ignore lint/a11y/useHeadingContent: CardTitle puts its children in the heading */}
@@ -641,6 +779,142 @@ function App() {
           ))}
         </DrawerContent>
       </Drawer>
+      <div data-testid="line-chart" style={{ width: "100%" }}>
+        <LineChart
+          data={sales}
+          index="week"
+          series={[
+            { key: "online", label: "Online", area: true },
+            { key: "stores", label: "Stores" },
+          ]}
+          label="Sales by week"
+          format={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart" style={{ width: "100%" }}>
+        <BarChart
+          data={subscribers}
+          index="month"
+          series={[
+            { key: "net", label: "Net" },
+            { key: "paid", label: "Paid" },
+          ]}
+          label="Subscribers by month"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart-three-series" style={{ width: "100%" }}>
+        <BarChart
+          data={takings}
+          index="month"
+          series={[
+            { key: "online", label: "Online" },
+            { key: "shop", label: "Shop" },
+            { key: "refunds", label: "Refunds" },
+          ]}
+          label="Takings by month"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart-long-labels" style={{ width: "100%" }}>
+        <BarChart
+          data={weeks}
+          index="week"
+          series={[{ key: "visits", label: "Visits" }]}
+          label="Visits by week"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart-days" style={{ width: "100%" }}>
+        <BarChart
+          data={days}
+          index="day"
+          series={[{ key: "orders", label: "Orders" }]}
+          label="Orders by day"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="bar-chart-horizontal" style={{ width: "100%" }}>
+        <BarChart
+          data={products}
+          index="product"
+          series={[{ key: "sold", label: "Sold" }]}
+          orientation="horizontal"
+          label="Best sellers"
+          locale="en-US"
+        />
+      </div>
+      <div data-testid="donut-chart" style={{ width: "100%" }}>
+        <DonutChart
+          data={[
+            { source: "Search", visits: 4200 },
+            { source: "Direct", visits: 2600 },
+            { source: "Social", visits: 1500 },
+            { source: "Email", visits: 700 },
+          ]}
+          index="source"
+          series={{ key: "visits", label: "Visits" }}
+          label="Traffic sources"
+          locale="en-US"
+        />
+      </div>
+      {/* In any font, the first name is wider than a phone, the second fits beside the ring, and the total and its label are wider than the ring's hole. */}
+      <div data-testid="donut-chart-long" style={{ width: "100%" }}>
+        <DonutChart
+          data={[
+            { file: longUrl, bytes: 8245678901 },
+            { file: "Spreadsheets", bytes: 4100200300 },
+          ]}
+          index="file"
+          series={{ key: "bytes", label: "Bytes" }}
+          label="Storage"
+          totalLabel="Bytes stored for every project this year"
+          locale="en-US"
+        />
+      </div>
+      {/* German, for its long words and the space before its signs. In any font, the missing value's text is much wider than a name, and one of its words is wider than 5.5rem. */}
+      <div data-testid="donut-chart-missing" style={{ width: "100%" }}>
+        <DonutChart
+          data={[
+            { product: "Downloads", sales: 4200 },
+            { product: "Lizenzen", sales: null },
+            { product: "Retouren", sales: -700 },
+          ]}
+          index="product"
+          series={{ key: "sales", label: "Umsatz" }}
+          label="Umsatz nach Produkt"
+          noValueLabel="Im Erhebungszeitraum nicht gemessen"
+          format={{ style: "currency", currency: "EUR", maximumFractionDigits: 0 }}
+          locale="de-DE"
+        />
+      </div>
+      <div data-testid="donut-chart-empty" style={{ width: "100%" }}>
+        <DonutChart
+          data={[] as { product: string; sales: number }[]}
+          index="product"
+          series={{ key: "sales", label: "Sales" }}
+          label="Sales by product"
+          emptyLabel={`No sales yet. Import the first ones from ${longUrl}`}
+        />
+      </div>
+      {/* The first value stands alone, so it is a point; the last is the highest, so its dot is in the corner. */}
+      <p>
+        Revenue <Sparkline data-testid="sparkline" data={[12, null, 14, 18, 16, 21, 26]} /> $48,920
+      </p>
+      <div data-testid="bar-chart-horizontal-losses" style={{ width: "100%" }}>
+        <BarChart
+          data={profits}
+          index="product"
+          series={[
+            { key: "profit", label: "This year" },
+            { key: "before", label: "Last year" },
+          ]}
+          orientation="horizontal"
+          label="Profit by product"
+          locale="en-US"
+        />
+      </div>
       {/* A pointer press on a toast's action must leave this open, with focus where it was. */}
       <Dialog modal={false}>
         <DialogTrigger data-testid="non-modal-dialog-trigger">Share link</DialogTrigger>

@@ -1,5 +1,3 @@
-"use client";
-
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 
@@ -10,7 +8,7 @@ export const Skeleton = forwardRef<HTMLElement, SkeletonProps>(function Skeleton
   return usePart(
     "div",
     "skeleton",
-    "animate-pulse rounded-md bg-muted motion-reduce:animate-none",
+    "animate-pulse rounded-md bg-muted motion-reduce:animate-none forced-colors:border",
     props,
     ref,
     { "aria-hidden": "true" },

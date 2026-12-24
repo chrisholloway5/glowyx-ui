@@ -1,10 +1,13 @@
 // Imports every installed item so the production build compiles all of them.
 import { forwardRef, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { AnalyticsDashboard } from "@/components/analytics-dashboard/analytics-dashboard";
+import { useFormReset } from "@/hooks/use-form-reset";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { type PartProps, usePart } from "@/hooks/use-part";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useRevealInvalid } from "@/hooks/use-reveal-invalid";
 import { paginationRange } from "@/lib/pagination-range";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
@@ -20,6 +23,7 @@ import {
 import { Aurora } from "@/ui/aurora";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/ui/avatar";
 import { Badge } from "@/ui/badge";
+import { BarChart } from "@/ui/bar-chart";
 import {
   Breadcrumbs,
   BreadcrumbsItem,
@@ -30,6 +34,7 @@ import {
 } from "@/ui/breadcrumbs";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
+import { useChartLocale } from "@/ui/chart-parts";
 import { Checkbox, CheckboxGroup } from "@/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/collapsible";
 import {
@@ -42,6 +47,7 @@ import {
 } from "@/ui/combobox";
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "@/ui/context-menu";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/ui/dialog";
+import { DonutChart } from "@/ui/donut-chart";
 import {
   Drawer,
   DrawerClose,
@@ -52,10 +58,12 @@ import {
   DrawerTrigger,
 } from "@/ui/drawer";
 import { Field, FieldDescription, FieldLabel } from "@/ui/field";
+import { Form } from "@/ui/form";
 import { GradientText } from "@/ui/gradient-text";
 import { Input } from "@/ui/input";
 import { Kbd } from "@/ui/kbd";
 import { Label } from "@/ui/label";
+import { LineChart } from "@/ui/line-chart";
 import {
   Menu,
   MenuCheckboxItem,
@@ -97,14 +105,15 @@ import { ScrollArea } from "@/ui/scroll-area";
 import {
   Select,
   SelectContent,
+  SelectFieldLabel,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/ui/select";
 import { Separator } from "@/ui/separator";
 import { Skeleton } from "@/ui/skeleton";
 import { Slider, SliderLabel, SliderValue } from "@/ui/slider";
+import { Sparkline } from "@/ui/sparkline";
 import { Spinner } from "@/ui/spinner";
 import { Switch } from "@/ui/switch";
 import {
@@ -129,12 +138,20 @@ const Note = forwardRef<HTMLElement, PartProps<"p">>(function Note(props, ref) {
   return usePart("p", "note", "text-muted-foreground text-sm", props, ref);
 });
 
+function ChartLocale() {
+  return <Note>{String(useChartLocale(undefined))}</Note>;
+}
+
 function App() {
   const reduced = useReducedMotion();
   const visible = usePageVisible();
   const inView = useInView({ current: null });
+  const { key, ref } = useFormReset<HTMLDivElement>();
+  const body = useRevealInvalid<HTMLDivElement>();
   return (
     <main className="relative isolate p-8">
+      <div key={key} ref={ref} />
+      <div ref={body} />
       <Aurora />
       <Card>
         <CardHeader>
@@ -151,10 +168,12 @@ function App() {
             <Input type="email" />
             <FieldDescription>We send receipts here.</FieldDescription>
           </Field>
-          <Field>
-            <FieldLabel>Message</FieldLabel>
-            <Textarea />
-          </Field>
+          <Form aria-label="Message">
+            <Field name="message">
+              <FieldLabel>Message</FieldLabel>
+              <Textarea />
+            </Field>
+          </Form>
           <Label>
             <Checkbox /> Subscribe
           </Label>
@@ -178,8 +197,8 @@ function App() {
             <SliderValue />
           </Slider>
           <Select items={[{ value: "apple", label: "Apple" }]}>
-            <SelectLabel>Fruit</SelectLabel>
-            <SelectTrigger>
+            <SelectFieldLabel>Fruit</SelectFieldLabel>
+            <SelectTrigger size="sm">
               <SelectValue placeholder="Pick a fruit" />
             </SelectTrigger>
             <SelectContent>
@@ -200,7 +219,9 @@ function App() {
             </ComboboxContent>
           </Combobox>
           <NumberField aria-label="Guests" defaultValue={2} />
-          <Toggle aria-label="Bold">B</Toggle>
+          <Toggle size="icon" aria-label="Bold">
+            B
+          </Toggle>
           <ToggleGroup aria-label="Align" variant="outline">
             <Toggle value="left">Left</Toggle>
             <Toggle value="right">Right</Toggle>
@@ -372,8 +393,41 @@ function App() {
           </ScrollArea>
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
+          <ChartLocale />
+          <LineChart
+            data={[
+              { day: "Mon", visits: 12 },
+              { day: "Tue", visits: 18 },
+            ]}
+            index="day"
+            series={[{ key: "visits", label: "Visits" }]}
+            label="Visits"
+            locale="en-US"
+          />
+          <BarChart
+            data={[
+              { day: "Mon", orders: 3 },
+              { day: "Tue", orders: 5 },
+            ]}
+            index="day"
+            series={[{ key: "orders", label: "Orders" }]}
+            label="Orders"
+            locale="en-US"
+          />
+          <DonutChart
+            data={[
+              { source: "Search", visits: 18 },
+              { source: "Direct", visits: 12 },
+            ]}
+            index="source"
+            series={{ key: "visits", label: "Visits" }}
+            label="Visits by source"
+            locale="en-US"
+          />
+          <Sparkline data={[12, 18, 15, 21]} label="Visits, rising over four days" />
         </CardContent>
       </Card>
+      <AnalyticsDashboard />
     </main>
   );
 }

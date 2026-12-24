@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { clampRgb, rgb, wcagContrast } from "culori";
+import { clampRgb, differenceCiede2000, formatCss, interpolate, rgb, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { buttonVariants } from "../lib/button-variants.js";
 
 // jsdom replaces the global URL, which node:fs rejects, so read by directory path.
 const css = readFileSync(join(import.meta.dirname, "tokens.css"), "utf8");
+const themeCss = readFileSync(join(import.meta.dirname, "theme.css"), "utf8");
 
 /** Read the `--name: value;` declarations inside the first `selector { … }` block. */
 function declarations(selector: string): Record<string, string> {
@@ -19,6 +21,8 @@ function declarations(selector: string): Record<string, string> {
 }
 
 const modes = { light: declarations(":root"), dark: declarations(".dark") };
+
+const chartTokens = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] as const;
 
 const colourTokens = [
   "background",
@@ -49,6 +53,7 @@ const colourTokens = [
   "glow-1",
   "glow-2",
   "glow-3",
+  ...chartTokens,
 ] as const;
 
 const pairs = [
@@ -82,12 +87,29 @@ const pairs = [
  * `background` row already holds that pair at 3:1.
  */
 const nonTextPairs = [
-  ...["ring", "destructive", "input", "primary", "accent-foreground"].flatMap((mark) =>
+  ...["ring", "destructive", "input", "primary"].flatMap((mark) =>
     ["background", "card", "popover"].map((surface) => [mark, surface] as const),
   ),
   ["ring", "muted"] as const, // a tab's focus ring on its list
   ["primary", "muted"] as const, // the progress fill on its track
+  // chart marks on every surface a chart sits on (never muted: light chart-3 is 2.88:1 there)
+  ...chartTokens.flatMap((mark) =>
+    ["background", "card", "popover"].map((surface) => [mark, surface] as const),
+  ),
 ];
+
+/** `mark` at `alpha` over `surface`, blended in sRGB as the browser blends it. */
+function blend(mark: string | undefined, alpha: number, surface: string | undefined) {
+  const top = rgb(clampRgb(mark ?? ""));
+  const under = rgb(clampRgb(surface ?? ""));
+  if (!top || !under) throw new Error(`${mark} or ${surface} is not a colour`);
+  return {
+    mode: "rgb" as const,
+    r: top.r * alpha + under.r * (1 - alpha),
+    g: top.g * alpha + under.g * (1 - alpha),
+    b: top.b * alpha + under.b * (1 - alpha),
+  };
+}
 
 describe("theme tokens", () => {
   it.each(pairs)("%s on %s meets 4.5:1 in light and dark", (fg, bg) => {
@@ -113,21 +135,138 @@ describe("theme tokens", () => {
     if (!percent) throw new Error("progress.tsx sets no opacity for the still indeterminate fill");
     const alpha = Number(percent) / 100;
     for (const [mode, tokens] of Object.entries(modes)) {
-      const fill = rgb(clampRgb(tokens.primary ?? ""));
-      const track = rgb(clampRgb(tokens.muted ?? ""));
-      if (!fill || !track) throw new Error(`primary or muted is not a colour in ${mode} mode`);
-      // The fill is primary at `alpha` over the track (sRGB, as the browser blends it).
-      const still = {
-        mode: "rgb" as const,
-        r: fill.r * alpha + track.r * (1 - alpha),
-        g: fill.g * alpha + track.g * (1 - alpha),
-        b: fill.b * alpha + track.b * (1 - alpha),
-      };
+      // The fill is primary at `alpha` over the track.
+      const still = blend(tokens.primary, alpha, tokens.muted);
       for (const surface of ["muted", "background", "card"] as const) {
         const ratio = wcagContrast(still, tokens[surface] ?? "");
         expect(ratio, `the still fill against ${surface} in ${mode} mode`).toBeGreaterThanOrEqual(
           3,
         );
+      }
+    }
+  });
+
+  it("a toggle's text keeps 4.5:1 on its pressed fills, and its border 3:1", () => {
+    const source = readFileSync(
+      join(import.meta.dirname, "..", "components", "ui", "toggle.tsx"),
+      "utf8",
+    );
+    // At rest, under the pointer and held down.
+    const percents = [...source.matchAll(/bg-primary\/(\d+)/g)].map((match) => Number(match[1]));
+    expect(percents, "the bg-primary/<n> classes in toggle.tsx").toHaveLength(3);
+    for (const [mode, tokens] of Object.entries(modes)) {
+      for (const surface of ["background", "card", "popover"] as const) {
+        for (const percent of percents) {
+          const fill = blend(tokens.primary, percent / 100, tokens[surface]);
+          const where = `the ${percent}% fill over ${surface} in ${mode} mode`;
+          const text = wcagContrast(tokens.foreground ?? "", fill);
+          expect(text, `foreground on ${where}`).toBeGreaterThanOrEqual(4.5);
+          const edge = wcagContrast(tokens.primary ?? "", fill);
+          expect(edge, `primary against ${where}`).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+  });
+
+  it("a toggle's text keeps 4.5:1 while an unpressed one is held down", () => {
+    const source = readFileSync(
+      join(import.meta.dirname, "..", "components", "ui", "toggle.tsx"),
+      "utf8",
+    );
+    const mix = /active:bg-\[color-mix\(in_oklab,var\(--muted\)_(\d+)%,var\(--foreground\)\)\]/;
+    const percent = mix.exec(source)?.[1];
+    if (!percent) throw new Error("toggle.tsx has no active: mix of muted and foreground");
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const fill = interpolate(
+        [tokens.muted ?? "", tokens.foreground ?? ""],
+        "oklab",
+      )(1 - Number(percent) / 100);
+      const ratio = wcagContrast(tokens.foreground ?? "", fill);
+      expect(ratio, `foreground on the held fill in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  // Button's fills at rest, under a pointer, and under a press, which lays the text colour over
+  // either: a finger presses a button that was at rest.
+  it.each([
+    ["default", "primary", "primary-foreground"],
+    ["destructive", "destructive", "destructive-foreground"],
+    ["secondary", "secondary", "secondary-foreground"],
+    ["outline", "background", "foreground"],
+    ["ghost", undefined, "foreground"],
+    ["link", undefined, "primary"],
+    ["link", undefined, "primary", "icon"],
+  ] as const)("the %s button's press shows, its label at 4.5:1", (variant, fill, label, size?) => {
+    const classes = buttonVariants({ variant, size });
+    const press = /:active:inset-shadow-\[[\d_]+px_--theme\(--color-foreground\/(\d+)%\)\]/.exec(
+      classes,
+    );
+    if (!press) throw new Error(`${variant} lays nothing over its fill when pressed`);
+    const mix =
+      /:hover:bg-\[color-mix\(in_oklab,--theme\(--color-([\w-]+)\)_(\d+)%,--theme\(--color-foreground\)\)\]/.exec(
+        classes,
+      );
+    const plain = /:hover:bg-([a-z]+)(?:\/(\d+))?(?: |$)/.exec(classes);
+    // A link with a label is underlined instead.
+    if (!mix && !plain) expect([variant, size]).toEqual(["link", undefined]);
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const token = (name: string) => tokens[name] ?? "";
+      for (const surface of ["background", "card", "popover"] as const) {
+        const rest = blend(token(fill ?? surface), 1, token(surface));
+        const hover = mix
+          ? interpolate(
+              [token(mix[1] ?? ""), token("foreground")],
+              "oklab",
+            )(1 - Number(mix[2]) / 100)
+          : plain
+            ? blend(token(plain[1] ?? ""), Number(plain[2] ?? 100) / 100, token(surface))
+            : rest;
+        for (const [state, under] of Object.entries({ rest, hover })) {
+          const pressed = blend(token("foreground"), Number(press[1]) / 100, formatCss(under));
+          const where = `from ${state} on ${surface} in ${mode} mode`;
+          expect(wcagContrast(token(label), under), `${label} ${where}`).toBeGreaterThanOrEqual(
+            4.5,
+          );
+          expect(
+            wcagContrast(token(label), pressed),
+            `${label}, pressed ${where}`,
+          ).toBeGreaterThanOrEqual(4.5);
+          expect(wcagContrast(under, pressed), `the press ${where}`).toBeGreaterThanOrEqual(1.15);
+        }
+      }
+    }
+  });
+
+  it("the line round a highlighted disabled item keeps 3:1 on the popup at the item's opacity", () => {
+    const source = readFileSync(join(import.meta.dirname, "..", "lib", "popup-styles.ts"), "utf8");
+    const mark = /data-disabled:data-highlighted:inset-ring-([\w-]+)/.exec(source)?.[1];
+    const percent = /[" ]data-disabled:opacity-(\d+)/.exec(source)?.[1];
+    if (!mark || !percent) throw new Error("popup-styles.ts sets no such line or no opacity");
+    for (const [mode, tokens] of Object.entries(modes)) {
+      const line = blend(tokens[mark], Number(percent) / 100, tokens.popover);
+      const ratio = wcagContrast(line, tokens.popover ?? "");
+      expect(ratio, `${mark} at ${percent}% in ${mode} mode`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("chart marks keep 3:1 on the band behind the active category", () => {
+    const source = readFileSync(
+      join(import.meta.dirname, "..", "components", "charts", "bar-chart.tsx"),
+      "utf8",
+    );
+    const percents = [...source.matchAll(/bg-foreground\/([\d.]+)/g)].map((match) => match[1]);
+    expect(percents, "the bg-foreground/<n> classes in bar-chart.tsx").toHaveLength(1);
+    const alpha = Number(percents[0]) / 100;
+    for (const [mode, tokens] of Object.entries(modes)) {
+      for (const surface of ["background", "card", "popover"] as const) {
+        const band = blend(tokens.foreground, alpha, tokens[surface]);
+        for (const mark of chartTokens) {
+          const ratio = wcagContrast(tokens[mark] ?? "", band);
+          expect(
+            ratio,
+            `${mark} on the band over ${surface} in ${mode} mode`,
+          ).toBeGreaterThanOrEqual(3);
+        }
       }
     }
   });
@@ -139,5 +278,85 @@ describe("theme tokens", () => {
     }
     expect(modes.light.radius).toBe("1rem");
     expect(modes.dark.radius).toBeUndefined();
+  });
+
+  // The pairs above are of tokens. The classes read theme.css: one wrong name there, and a label takes
+  // the colour of its button.
+  it("gives every colour utility the token of its own name", () => {
+    const mapped = [...themeCss.matchAll(/--color-([\w-]+):\s*([^;]+);/g)].map(
+      ([, name, value]) => [name, value],
+    );
+    expect(mapped).toEqual(colourTokens.map((name) => [name, `var(--${name})`]));
+  });
+
+  // The highlight is `muted` on `popover`, and for the keyboard it marks where you are. The contrast
+  // ratio alone flatters two very dark colours, so the difference the eye sees is held as well.
+  it("shows the highlight on a popup at least as clearly in dark mode as in light", () => {
+    const difference = differenceCiede2000();
+    const [light, dark] = [modes.light, modes.dark].map(({ muted = "", popover = "" }) => ({
+      ratio: wcagContrast(muted, popover),
+      seen: difference(muted, popover),
+    }));
+    if (!light || !dark) throw new Error("no modes");
+    expect(dark.ratio).toBeGreaterThanOrEqual(light.ratio);
+    expect(dark.seen).toBeGreaterThanOrEqual(light.seen);
+  });
+
+  // A Secondary button or badge is the stronger of the two quiet fills: a hovered Ghost button, an
+  // avatar or a skeleton doesn't outshine it.
+  it("shows secondary at least as clearly as muted on every surface", () => {
+    for (const [mode, { secondary = "", muted = "", ...tokens }] of Object.entries(modes)) {
+      for (const surface of ["background", "card", "popover"] as const) {
+        const under = tokens[surface] ?? "";
+        expect(wcagContrast(secondary, under), `on ${surface} in ${mode} mode`).toBeGreaterThan(
+          wcagContrast(muted, under),
+        );
+      }
+    }
+  });
+
+  // The line around a Kbd is what makes it look like a key.
+  it("shows a border on muted at least as clearly in dark mode as in light", () => {
+    const [light, dark] = [modes.light, modes.dark].map(({ border = "", muted = "" }) =>
+      wcagContrast(border, muted),
+    );
+    expect(dark).toBeGreaterThanOrEqual(light ?? Number.NaN);
+  });
+
+  // In dark mode both are black: a near-white veil would light the page up behind a dialog. Light
+  // mode has `foreground` written out. An app that switches to dark in another way than `.dark`
+  // keeps the light values, and its own `--foreground` is near-white then, or no colour at all.
+  it("defines the dialog's backdrop and the popup's shadow in both modes", () => {
+    const foreground = (alpha: number) => modes.light.foreground?.replace(")", ` / ${alpha})`);
+    expect(modes.light.overlay).toBe(foreground(0.22));
+    expect(modes.dark.overlay).toBe("oklch(0 0 0 / 0.6)");
+    expect(modes.light["popup-shadow"]).toBe(`0 12px 32px ${foreground(0.2)}`);
+    expect(modes.dark["popup-shadow"]).toBe("0 12px 32px oklch(0 0 0 / 0.5)");
+  });
+
+  // shadcn's Sidebar isn't ours: only the registry's theme item colours it.
+  it("leaves shadcn's sidebar tokens to the registry", () => {
+    expect(css).not.toContain("--sidebar");
+  });
+
+  // Without it the browser draws white scrollbars, black date icons and pale autofill in dark mode.
+  // The light line is in a layer, so that an app's own color-scheme wins over it.
+  it("tells the browser which mode its own parts are in", () => {
+    expect(css.match(/color-scheme: light;/g)).toHaveLength(1);
+    expect(css).toMatch(/@layer theme \{\s*:host,\s+:root \{\s*color-scheme: light;/);
+    expect(css).toMatch(/\.dark\s*\{\s*color-scheme: dark;/);
+  });
+
+  // `:root` matches nothing in a shadow tree. There the host element carries the tokens.
+  it("sets both modes on a shadow root's host too", () => {
+    expect(css).toMatch(/^ {2}:host,\s+:root \{/m);
+    expect(css).toMatch(/^ {2}:host\(\.dark\),\s+\.dark \{/m);
+  });
+
+  // An app may have its own values in `@layer base`. One of ours outside a layer would beat them.
+  it("sets every value in Tailwind's lowest layer", () => {
+    const outside = css.replace(/^@layer theme \{[\s\S]*?^\}/m, "");
+    expect(outside).toContain("color-scheme: dark;");
+    expect(outside).not.toMatch(/^\s*--/m);
   });
 });

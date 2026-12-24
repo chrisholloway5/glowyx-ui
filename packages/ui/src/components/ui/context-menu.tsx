@@ -3,8 +3,7 @@
 import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import { forwardRef } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { popupClasses } from "../../lib/popup-styles.js";
-import { menuContentClasses } from "./menu.js";
+import { menuContentClasses, popupClasses } from "../../lib/popup-styles.js";
 
 /** Holds the open state of a menu that opens at the pointer. Its items are Menu's parts. */
 export const ContextMenu = BaseContextMenu.Root;
@@ -27,6 +26,7 @@ export interface ContextMenuContentProps
     >,
     Pick<BaseContextMenu.Portal.Props, "container"> {}
 
+/** The menu that opens, with Menu's items inside. A MenuGroupLabel must sit inside a MenuGroup. */
 export const ContextMenuContent = forwardRef<HTMLDivElement, ContextMenuContentProps>(
   function ContextMenuContent(
     { className, side, sideOffset, align, alignOffset, collisionPadding, container, ...props },

@@ -1,6 +1,7 @@
+import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -12,10 +13,52 @@ import {
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
+  type DrawerProps,
   type DrawerSide,
   DrawerTitle,
   DrawerTrigger,
+  type DrawerTriggerProps,
 } from "./drawer.js";
+
+interface Member {
+  name: string;
+  email: string;
+}
+
+const ada: Member = { name: "Ada Lovelace", email: "ada@example.com" };
+const grace: Member = { name: "Grace Hopper", email: "grace@example.com" };
+
+// A wrapper that names our props types keeps the payload's type.
+function MemberDrawer(props: DrawerProps<Member>) {
+  return <Drawer {...props} />;
+}
+
+function MemberTrigger(props: DrawerTriggerProps<Member>) {
+  return <DrawerTrigger {...props} />;
+}
+// Wrappers often take the display name of the part they wrap.
+MemberTrigger.displayName = DrawerTrigger.displayName;
+
+// A trigger with a payload, one without, and a button that opens it through its state.
+function Members() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Drawer<Member> open={open} onOpenChange={setOpen}>
+      {({ payload }) => (
+        <>
+          <DrawerTrigger payload={ada}>Ada</DrawerTrigger>
+          <DrawerTrigger>New member</DrawerTrigger>
+          <button type="button" onClick={() => setOpen(true)}>
+            Open through state
+          </button>
+          <DrawerContent>
+            <DrawerTitle>{payload?.name ?? "Nobody yet"}</DrawerTitle>
+          </DrawerContent>
+        </>
+      )}
+    </Drawer>
+  );
+}
 
 interface DemoProps {
   defaultOpen?: boolean;
@@ -206,6 +249,88 @@ describe("Drawer", () => {
     expect(screen.getByTestId("header")).toHaveClass("gap-4");
     expect(screen.getByTestId("header")).not.toHaveClass("gap-1.5");
     expect(screen.getByTestId("footer")).toHaveClass("flex", "mt-auto", "extra");
+  });
+
+  // The type checks run in npm run typecheck; Vitest itself does not check types.
+  it("gives its children the payload of the trigger that opened it, with its type", async () => {
+    render(
+      <Drawer<Member>>
+        {({ payload }) => (
+          <>
+            <DrawerTrigger payload={ada}>Ada</DrawerTrigger>
+            <DrawerTrigger payload={grace}>Grace</DrawerTrigger>
+            <DrawerContent>
+              {/* @ts-expect-error a Member has no phone, so the payload has its type */}
+              <p>{payload?.phone}</p>
+              <DrawerTitle>{payload?.name}</DrawerTitle>
+            </DrawerContent>
+          </>
+        )}
+      </Drawer>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Grace" }));
+    expect(await screen.findByRole("dialog", { name: "Grace Hopper" })).toBeInTheDocument();
+  });
+
+  it("keeps the last trigger's payload when opened through open, until a trigger without one", async () => {
+    render(<Members />);
+    for (const [button, title] of [
+      ["Ada", "Ada Lovelace"],
+      ["Open through state", "Ada Lovelace"],
+      ["New member", "Nobody yet"],
+      ["Open through state", "Nobody yet"],
+    ] as const) {
+      await userEvent.click(screen.getByRole("button", { name: button }));
+      expect(await screen.findByRole("dialog", { name: title })).toBeInTheDocument();
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    }
+  });
+
+  it("takes a Base UI handle, whose type its triggers and its children follow", async () => {
+    const handle = BaseDrawer.createHandle<Member>();
+    render(
+      <>
+        <MemberTrigger handle={handle} payload={ada}>
+          Ada
+        </MemberTrigger>
+        <DrawerTrigger handle={handle} payload={grace}>
+          Grace
+        </DrawerTrigger>
+        {/* @ts-expect-error the handle is for a Member, and this payload lacks its email */}
+        <DrawerTrigger handle={handle} payload={{ name: "Ada Lovelace" }} />
+        <MemberDrawer handle={handle}>
+          {({ payload }) => (
+            <DrawerContent>
+              <DrawerTitle>{payload?.email}</DrawerTitle>
+            </DrawerContent>
+          )}
+        </MemberDrawer>
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Ada" }));
+    expect(await screen.findByRole("dialog", { name: "ada@example.com" })).toBeInTheDocument();
+  });
+
+  it("leaves the payload unknown when nothing names its type", () => {
+    const props: DrawerProps = {
+      // @ts-expect-error unknown until it is narrowed
+      children: ({ payload }) => payload.name,
+    };
+    expect(props.children).toBeTypeOf("function");
+  });
+
+  // Our popup does not follow Base UI's snap points: the drawer would open at full height.
+  it("does not offer Base UI's snap points", () => {
+    type SnapProp =
+      | "snapPoints"
+      | "snapPoint"
+      | "defaultSnapPoint"
+      | "onSnapPointChange"
+      | "snapToSequentialPoints";
+    // Lacks a property, and fails to compile, as soon as DrawerProps has one of the five.
+    const offered: Record<Extract<keyof DrawerProps, SnapProp>, true> = {};
+    expect(offered).toEqual({});
   });
 
   it("renders nothing on the server while closed", () => {

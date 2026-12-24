@@ -1,10 +1,11 @@
 {
-  "//": "Typechecks against the package source, so it needs no build first. next build still checks against the built package.",
+  "//": "Typechecks against the package source, and leaves out the files a build makes, so it needs no build first and says the same on every machine. next build still checks against the built package.",
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
       "glowyx-ui": ["../../packages/ui/src/index.ts"]
     }
-  }
+  },
+  "include": ["src", "e2e"]
 }

@@ -12,7 +12,7 @@ const notifications = ["comments", "mentions", "releases"];
 
 export default function CheckboxGroupExample() {
   return (
-    <Field className="w-full max-w-sm">
+    <Field name="notifications" className="w-full max-w-sm">
       <Fieldset render={<CheckboxGroup allValues={notifications} defaultValue={["comments"]} />}>
         <FieldsetLegend>Email notifications</FieldsetLegend>
         <FieldItem>

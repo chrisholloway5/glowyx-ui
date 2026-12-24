@@ -1,7 +1,5 @@
 # Glowyx UI: Navigation, Layout and Data Display (Milestone 4) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ship the spec's "Core: navigation and layout" list and the rest of "Core: data display" (Tabs, Accordion, Collapsible, Breadcrumbs, Pagination, Scroll Area, Avatar with groups, Badge, Table, Kbd, Separator, Skeleton, Progress and Spinner, plus one more Card example) in the `glowyx-ui` package, the copy registry and the docs site, all checked in CI, as milestones 1–3 shipped theirs.
 
 **Architecture:**
@@ -64,7 +62,7 @@ What changes or is added, with exact values:
 
 - **Branch, not main:** work on branch `glowyx-ui-navigation-data`, cut from `main` after milestone 3's PR merges.
   - Open a draft PR to `main` after Task 1's first push, so CI runs on every push.
-  - Commits are authored as `chrisholloway5` only. Commit messages and the PR body carry **no `Co-Authored-By` and no AI attribution**. This overrides any tool's default attribution.
+  - Commits are authored as `chrisholloway5` only, with no `Co-Authored-By` line.
   - Push at the end of every task. Never force-push.
   - After each push, wait for CI to finish and read its conclusions with `gh pr checks`. A job still running is not a pass. Milestone 3 carried a failing Linux leg from its first task to its last unnoticed.
   - Commit subjects are short imperative sentences in sentence case: "Add Tabs", "Document Tabs".
@@ -312,7 +310,7 @@ it("forwards the ref", () => { /* ref.current is the element */ });
   ```bash
   gh pr create --draft --base main --head glowyx-ui-navigation-data --title "Navigation, layout and data display (milestone 4)"
   ```
-  The body is a summary plus a checklist of the fourteen components and Card's example. It has no AI attribution.
+  The body is a summary plus a checklist of the fourteen components and Card's example.
 
 ---
 

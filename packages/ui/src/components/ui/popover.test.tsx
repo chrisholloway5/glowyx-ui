@@ -1,8 +1,9 @@
+import { Popover as BasePopover } from "@base-ui/react/popover";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import {
@@ -10,9 +11,28 @@ import {
   PopoverClose,
   PopoverContent,
   PopoverDescription,
+  type PopoverProps,
   PopoverTitle,
   PopoverTrigger,
+  type PopoverTriggerProps,
 } from "./popover.js";
+
+interface Member {
+  name: string;
+  email: string;
+}
+
+const ada: Member = { name: "Ada Lovelace", email: "ada@example.com" };
+const grace: Member = { name: "Grace Hopper", email: "grace@example.com" };
+
+// A wrapper that names our props types keeps the payload's type.
+function MemberPopover(props: PopoverProps<Member>) {
+  return <Popover {...props} />;
+}
+
+function MemberTrigger(props: PopoverTriggerProps<Member>) {
+  return <PopoverTrigger {...props} />;
+}
 
 function Demo({ defaultOpen }: { defaultOpen?: boolean }) {
   return (
@@ -133,6 +153,79 @@ describe("Popover", () => {
       "data-slot",
       "popover-close",
     );
+  });
+
+  // The type checks run in npm run typecheck; Vitest itself does not check types.
+  it("gives its children the payload of the trigger that opened it, with its type", async () => {
+    render(
+      <Popover<Member>>
+        {({ payload }) => (
+          <>
+            <PopoverTrigger payload={ada}>Ada</PopoverTrigger>
+            <PopoverTrigger payload={grace}>Grace</PopoverTrigger>
+            <PopoverContent>
+              {/* @ts-expect-error a Member has no phone, so the payload has its type */}
+              <PopoverTitle title={payload?.phone}>{payload?.name}</PopoverTitle>
+            </PopoverContent>
+          </>
+        )}
+      </Popover>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Grace" }));
+    expect(await screen.findByText("Grace Hopper")).toBeInTheDocument();
+  });
+
+  it("takes a Base UI handle, whose type its triggers and its children follow", async () => {
+    const handle = BasePopover.createHandle<Member>();
+    render(
+      <>
+        <MemberTrigger handle={handle} payload={ada}>
+          Ada
+        </MemberTrigger>
+        <PopoverTrigger handle={handle} payload={grace}>
+          Grace
+        </PopoverTrigger>
+        {/* @ts-expect-error the handle is for a Member, and this payload lacks its email */}
+        <PopoverTrigger handle={handle} payload={{ name: "Ada Lovelace" }} />
+        <MemberPopover handle={handle}>
+          {({ payload }) => (
+            <PopoverContent>
+              <PopoverTitle>{payload?.email}</PopoverTitle>
+            </PopoverContent>
+          )}
+        </MemberPopover>
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Ada" }));
+    expect(await screen.findByText("ada@example.com")).toBeInTheDocument();
+  });
+
+  it("leaves the payload unknown when nothing names its type", () => {
+    const props: PopoverProps = {
+      // @ts-expect-error unknown until it is narrowed
+      children: ({ payload }) => payload.name,
+    };
+    expect(props.children).toBeTypeOf("function");
+  });
+
+  it("takes a list in its description when that renders a div", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <Popover defaultOpen>
+        <PopoverContent>
+          <PopoverTitle>Delete project</PopoverTitle>
+          <PopoverDescription render={<div />}>
+            <ul>
+              <li>12 files</li>
+            </ul>
+          </PopoverDescription>
+        </PopoverContent>
+      </Popover>,
+    );
+    const dialog = await screen.findByRole("dialog", { name: "Delete project" });
+    expect(dialog).toHaveAccessibleDescription("12 files");
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
   });
 
   it("renders nothing on the server while closed", () => {

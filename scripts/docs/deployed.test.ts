@@ -1,0 +1,79 @@
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { siteProblems, siteSettings } from "./deployed.ts";
+
+describe("siteSettings", () => {
+  it("builds the plain site for this machine when nothing is set", () => {
+    expect(siteSettings({})).toEqual({ basePath: "", registryBaseUrl: "http://localhost:4320" });
+  });
+
+  it("takes a base path with the address that ends in it", () => {
+    const registryBaseUrl = "https://example.com/glowyx-ui";
+    expect(
+      siteSettings({ DOCS_BASE_PATH: "/glowyx-ui", REGISTRY_BASE_URL: registryBaseUrl }),
+    ).toEqual({ basePath: "/glowyx-ui", registryBaseUrl });
+  });
+
+  it.each([undefined, ""])("refuses a base path when the registry address is %j", (address) => {
+    const env = { DOCS_BASE_PATH: "/glowyx-ui", REGISTRY_BASE_URL: address };
+    expect(() => siteSettings(env)).toThrow("REGISTRY_BASE_URL");
+  });
+
+  it.each([undefined, "/other"])(
+    "refuses an address under /glowyx-ui for the base path %j",
+    (path) => {
+      const env = { DOCS_BASE_PATH: path, REGISTRY_BASE_URL: "https://example.com/glowyx-ui" };
+      expect(() => siteSettings(env)).toThrow("DOCS_BASE_PATH");
+    },
+  );
+});
+
+describe("siteProblems", () => {
+  let out: string;
+
+  beforeEach(async () => {
+    out = await mkdtemp(join(tmpdir(), "glowyx-site-"));
+    await put(
+      "index.html",
+      '<a href="/glowyx-ui/docs/">Docs</a><a href="#top">Top</a><a href="https://example.com/">Out</a>' +
+        '<a href="//example.com/">Out</a><script src="/glowyx-ui/_next/a.js"></script>',
+    );
+    await put(
+      "r/button.json",
+      '{"registryDependencies":["https://example.com/glowyx-ui/r/a.json"]}',
+    );
+  });
+  afterEach(() => rm(out, { recursive: true, force: true }));
+
+  async function put(path: string, body: string): Promise<void> {
+    await mkdir(join(out, path, ".."), { recursive: true });
+    await writeFile(join(out, path), body);
+  }
+
+  it("finds nothing wrong with a site that keeps to its base path", async () => {
+    expect(await siteProblems(out, "/glowyx-ui")).toEqual([]);
+  });
+
+  it("finds a link and a file outside the base path, on any page", async () => {
+    await put(
+      "docs/a/index.html",
+      '<a class="b" href="/blocks/">B</a><img src="/glowyx-ui-2/b.png">',
+    );
+    expect(await siteProblems(out, "/glowyx-ui")).toEqual([
+      "docs/a/index.html points to /blocks/, outside /glowyx-ui",
+      "docs/a/index.html points to /glowyx-ui-2/b.png, outside /glowyx-ui",
+    ]);
+  });
+
+  it("finds a registry item that points to this machine", async () => {
+    await put("r/card.json", '{"registryDependencies":["http://localhost:4320/r/a.json"]}');
+    expect(await siteProblems(out, "/glowyx-ui")).toEqual(["r/card.json points to localhost"]);
+  });
+
+  it("lets the plain site point anywhere on this machine", async () => {
+    await put("r/card.json", '{"registryDependencies":["http://localhost:4320/r/a.json"]}');
+    expect(await siteProblems(out, "")).toEqual([]);
+  });
+});

@@ -35,7 +35,7 @@ export function CopyButton({ code }: { code: string }) {
         size="icon"
         aria-label="Copy"
         onClick={copy}
-        className="absolute top-1.5 right-1.5 size-8 bg-muted text-muted-foreground hover:bg-background hover:text-foreground"
+        className="absolute end-1.5 top-1.5 size-8 bg-muted text-muted-foreground hover:bg-background hover:text-foreground"
       >
         {status === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
       </Button>

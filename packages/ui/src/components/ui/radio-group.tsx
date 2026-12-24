@@ -2,46 +2,73 @@
 
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import { forwardRef } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
+import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-export type RadioGroupProps = BaseRadioGroup.Props;
+export type RadioGroupProps<Value = unknown> = BaseRadioGroup.Props<Value>;
 
-export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
-  { className, ...props },
-  ref,
+const Group = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
+  { className, value, defaultValue = null, onValueChange, ...props },
+  forwardedRef,
 ) {
+  const { key, ref } = useFormReset(forwardedRef);
+  const [current, setCurrent] = useResetValue(key, value, defaultValue);
   return (
     <BaseRadioGroup
       ref={ref}
       data-slot="radio-group"
-      className={mergeClassName("flex flex-col gap-3", className)}
+      className={mergeClassName([holdHiddenInputs, "flex flex-col gap-3"], className)}
       {...props}
+      value={current}
+      onValueChange={(next, details) => {
+        onValueChange?.(next, details);
+        if (!details.isCanceled) setCurrent(next);
+      }}
     />
   );
 });
 
-export type RadioGroupItemProps = BaseRadio.Root.Props;
+// forwardRef loses the type of the value, so that onValueChange would not know what it is given.
+export const RadioGroup = Group as <Value>(
+  props: RadioGroupProps<Value> & RefAttributes<HTMLDivElement>,
+) => ReactElement;
+
+export type RadioGroupItemProps = Omit<BaseRadio.Root.Props, "children">;
 
 export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(function RadioGroupItem(
   { className, ...props },
-  ref,
+  forwardedRef,
 ) {
+  const { key, ref } = useFormReset(forwardedRef);
   return (
     <BaseRadio.Root
+      key={key}
       ref={ref}
       data-slot="radio-group-item"
       className={mergeClassName(
         [
           "peer inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-input bg-background p-0 text-primary-foreground shadow-xs",
-          "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+          "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
           "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "data-checked:border-primary data-checked:bg-primary",
           "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
+          "not-forced-colors:aria-invalid:data-checked:border-destructive",
           "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
-          "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          // The fill says what is on, so it prints without the browser's "background graphics" too.
+          // An empty one does without: from the dark theme it would come out as a black one.
+          "data-checked:[print-color-adjust:exact]",
+          // Forced colours keep only the system's: the fill marks it as on, and dashes as invalid.
+          // The outline names its colour, or Firefox would draw it in the text's, unseen on the page.
+          "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:opacity-100",
+          "forced-colors:data-checked:border-[CanvasText] forced-colors:data-checked:bg-[Highlight] forced-colors:data-checked:text-[HighlightText] forced-colors:data-checked:outline-[Highlight]",
+          "forced-colors:data-checked:data-disabled:border-[GrayText] forced-colors:data-checked:data-disabled:bg-[GrayText] forced-colors:data-checked:data-disabled:text-[Canvas]",
+          "forced-colors:aria-invalid:border-2 forced-colors:aria-invalid:border-dashed forced-colors:aria-invalid:bg-clip-padding",
+          "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed forced-colors:data-invalid:bg-clip-padding",
         ],
         className,
       )}
@@ -52,7 +79,11 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
         className="flex items-center justify-center"
         render={(indicatorProps) => (
           <span {...indicatorProps}>
-            <span aria-hidden="true" className="size-2 rounded-full bg-current" />
+            <span
+              aria-hidden="true"
+              data-slot="radio-group-dot"
+              className="size-2 rounded-full bg-current forced-color-adjust-none"
+            />
           </span>
         )}
       />

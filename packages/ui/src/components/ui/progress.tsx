@@ -2,12 +2,41 @@
 
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { Children, forwardRef } from "react";
+import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { labelClasses } from "./label.js";
 
 // The direction property is 1, or -1 in a right-to-left page, so the bar runs from the inline start to the inline end.
 const keyframes =
   "@keyframes glowyx-progress-indeterminate{from{transform:translateX(calc(-100% * var(--glowyx-progress-dir, 1)))}to{transform:translateX(calc(250% * var(--glowyx-progress-dir, 1)))}}";
+
+const headerClasses = [
+  "flex items-start justify-between gap-3",
+  // The value takes what the label leaves. Short of room it wraps first, down to 5rem or its longest
+  // word, so that a one-word label stays whole. Only then does the label wrap. A value on its own, or
+  // with a width or flex class of the user's, is left as it is.
+  "[&>[data-slot=progress-value]:not(:only-child,[class*='w-'],[class*='flex-'],[class*='basis-'],[class*='grow'])]:max-w-max",
+  "[&>[data-slot=progress-value]:not(:only-child,[class*='w-'],[class*='flex-'],[class*='basis-'],[class*='grow'])]:flex-[1_0_5rem]",
+].join(" ");
+
+const trackClasses = [
+  "relative h-2 w-full overflow-hidden rounded-[calc(var(--radius)*4)] bg-muted",
+  // The fill is inside the track, and inherits this: the two colours are the value.
+  "[print-color-adjust:exact]",
+  // On white paper an empty track is all but invisible from light mode, and from dark mode it looks full.
+  "print:border print:border-input print:bg-transparent",
+  "forced-colors:border forced-colors:border-[CanvasText]",
+].join(" ");
+
+const indicatorClasses = [
+  // Base UI gives it the track's own height inline, which is too high once the track has a border.
+  "forced-colors:h-full! print:h-full!",
+  "h-full rounded-[calc(var(--radius)*4)] bg-primary transition-[width] duration-150 motion-reduce:transition-none forced-colors:bg-[Highlight]",
+  "rtl:[--glowyx-progress-dir:-1] data-indeterminate:w-2/5 data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite]",
+  "motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70 forced-colors:motion-reduce:data-indeterminate:opacity-100",
+  // Held still it fills the track, so stripes tell it from a finished bar, in forced colours too.
+  "motion-reduce:data-indeterminate:[mask-image:repeating-linear-gradient(-45deg,#000_0_6px,transparent_6px_12px)]",
+  "print:data-indeterminate:w-full print:data-indeterminate:animate-none print:data-indeterminate:[mask-image:repeating-linear-gradient(-45deg,#000_0_6px,transparent_6px_12px)]",
+].join(" ");
 
 export type ProgressProps = BaseProgress.Root.Props;
 
@@ -26,18 +55,12 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
       {...props}
     >
       {hasChildren ? (
-        <div data-slot="progress-header" className="flex items-center justify-between gap-3">
+        <div data-slot="progress-header" className={headerClasses}>
           {children}
         </div>
       ) : null}
-      <BaseProgress.Track
-        data-slot="progress-track"
-        className="relative h-2 w-full overflow-hidden rounded-full bg-muted"
-      >
-        <BaseProgress.Indicator
-          data-slot="progress-indicator"
-          className="h-full rounded-full bg-primary transition-[width] duration-150 motion-reduce:transition-none data-indeterminate:w-2/5 rtl:[--glowyx-progress-dir:-1] data-indeterminate:animate-[glowyx-progress-indeterminate_1.5s_ease-in-out_infinite] motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-70"
-        />
+      <BaseProgress.Track data-slot="progress-track" className={trackClasses}>
+        <BaseProgress.Indicator data-slot="progress-indicator" className={indicatorClasses} />
       </BaseProgress.Track>
       {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
       {value === null ? (
@@ -46,6 +69,9 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
     </BaseProgress.Root>
   );
 });
+
+// A name without spaces, such as a file's, wraps and leaves the value its place.
+const longText = "min-w-0 wrap-anywhere";
 
 export type ProgressLabelProps = BaseProgress.Label.Props;
 
@@ -58,7 +84,7 @@ export const ProgressLabel = forwardRef<HTMLSpanElement, ProgressLabelProps>(fun
     <BaseProgress.Label
       ref={ref}
       data-slot="progress-label"
-      className={mergeClassName(labelClasses, className)}
+      className={mergeClassName([labelClasses, longText], className)}
       {...props}
     />
   );
@@ -74,7 +100,11 @@ export const ProgressValue = forwardRef<HTMLSpanElement, ProgressValueProps>(fun
     <BaseProgress.Value
       ref={ref}
       data-slot="progress-value"
-      className={mergeClassName("text-muted-foreground text-sm tabular-nums", className)}
+      className={mergeClassName(
+        // The label's line height, so that their first lines stand on one baseline.
+        "text-end text-muted-foreground text-sm leading-snug tabular-nums",
+        className,
+      )}
       {...props}
     />
   );

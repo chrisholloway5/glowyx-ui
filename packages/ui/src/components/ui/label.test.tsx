@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import { Label } from "./label.js";
 
 describe("Label", () => {
@@ -44,7 +45,7 @@ describe("Label", () => {
     );
     const label = screen.getByTestId("label");
     expect(ref.current).toBe(label);
-    expect(label.className).toContain("font-bold");
+    expect(label).toHaveClass(holdHiddenInputs, "font-bold");
     expect(label.className).not.toMatch(/(^|\s)font-medium(\s|$)/);
   });
 

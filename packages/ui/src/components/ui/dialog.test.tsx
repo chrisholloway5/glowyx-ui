@@ -1,8 +1,16 @@
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from "./alert-dialog.js";
 import {
   Dialog,
   DialogClose,
@@ -10,10 +18,52 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
+  type DialogProps,
   DialogTitle,
   DialogTrigger,
-  keepOpenOnToastPress,
+  type DialogTriggerProps,
 } from "./dialog.js";
+import { Drawer, DrawerContent, DrawerDescription, DrawerTitle } from "./drawer.js";
+
+interface Member {
+  name: string;
+  email: string;
+}
+
+const ada: Member = { name: "Ada Lovelace", email: "ada@example.com" };
+const grace: Member = { name: "Grace Hopper", email: "grace@example.com" };
+
+// A wrapper that names our props types keeps the payload's type.
+function MemberDialog(props: DialogProps<Member>) {
+  return <Dialog {...props} />;
+}
+
+function MemberTrigger(props: DialogTriggerProps<Member>) {
+  return <DialogTrigger {...props} />;
+}
+// Wrappers often take the display name of the part they wrap.
+MemberTrigger.displayName = DialogTrigger.displayName;
+
+// A trigger with a payload, one without, and a button that opens it through its state.
+function Members() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Dialog<Member> open={open} onOpenChange={setOpen}>
+      {({ payload }) => (
+        <>
+          <DialogTrigger payload={ada}>Ada</DialogTrigger>
+          <DialogTrigger>New member</DialogTrigger>
+          <button type="button" onClick={() => setOpen(true)}>
+            Open through state
+          </button>
+          <DialogContent>
+            <DialogTitle>{payload?.name ?? "Nobody yet"}</DialogTitle>
+          </DialogContent>
+        </>
+      )}
+    </Dialog>
+  );
+}
 
 interface DemoProps {
   defaultOpen?: boolean;
@@ -136,6 +186,149 @@ describe("Dialog", () => {
     await waitFor(() => expect(dialog).toHaveAttribute("data-closed"));
   });
 
+  // The backdrop has no prop, so its slot is the only way to style it: one selector,
+  // [data-slot$="-backdrop"], has to reach all three.
+  it("names its backdrop as Alert Dialog and Drawer name theirs", async () => {
+    render(
+      <>
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Dialog</DialogTitle>
+          </DialogContent>
+        </Dialog>
+        <AlertDialog defaultOpen>
+          <AlertDialogContent>
+            <AlertDialogTitle>Alert dialog</AlertDialogTitle>
+          </AlertDialogContent>
+        </AlertDialog>
+        <Drawer defaultOpen>
+          <DrawerContent>
+            <DrawerTitle>Drawer</DrawerTitle>
+          </DrawerContent>
+        </Drawer>
+      </>,
+    );
+    await screen.findByText("Drawer");
+    const backdrops = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-slot$="-backdrop"]'),
+      (el) => el.dataset.slot,
+    );
+    expect(backdrops.sort()).toEqual([
+      "alert-dialog-backdrop",
+      "dialog-backdrop",
+      "drawer-backdrop",
+    ]);
+  });
+
+  // React logs invalid nesting: a list cannot go inside a paragraph.
+  it("takes a list in its description with render, as Alert Dialog and Drawer do", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const list = (
+      <ul>
+        <li>12 files</li>
+      </ul>
+    );
+    render(
+      <>
+        <Dialog defaultOpen>
+          <DialogContent>
+            <DialogTitle>Dialog</DialogTitle>
+            <DialogDescription render={<div />}>{list}</DialogDescription>
+          </DialogContent>
+        </Dialog>
+        <AlertDialog defaultOpen>
+          <AlertDialogContent>
+            <AlertDialogTitle>Alert dialog</AlertDialogTitle>
+            <AlertDialogDescription render={<div />}>{list}</AlertDialogDescription>
+          </AlertDialogContent>
+        </AlertDialog>
+        <Drawer defaultOpen>
+          <DrawerContent>
+            <DrawerTitle>Drawer</DrawerTitle>
+            <DrawerDescription render={<div />}>{list}</DrawerDescription>
+          </DrawerContent>
+        </Drawer>
+      </>,
+    );
+    for (const name of ["Dialog", "Alert dialog", "Drawer"]) {
+      const popup = (await screen.findByText(name)).closest(
+        '[role="dialog"], [role="alertdialog"]',
+      );
+      await waitFor(() => expect(popup).toHaveAccessibleDescription("12 files"));
+    }
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
+  });
+
+  // The type checks run in npm run typecheck; Vitest itself does not check types.
+  it("gives its children the payload of the trigger that opened it, with its type", async () => {
+    render(
+      <Dialog<Member>>
+        {({ payload }) => (
+          <>
+            <DialogTrigger payload={ada}>Ada</DialogTrigger>
+            <DialogTrigger payload={grace}>Grace</DialogTrigger>
+            <DialogContent>
+              {/* @ts-expect-error a Member has no phone, so the payload has its type */}
+              <p>{payload?.phone}</p>
+              <DialogTitle>{payload?.name}</DialogTitle>
+            </DialogContent>
+          </>
+        )}
+      </Dialog>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Grace" }));
+    expect(await screen.findByRole("dialog", { name: "Grace Hopper" })).toBeInTheDocument();
+  });
+
+  it("keeps the last trigger's payload when opened through open, until a trigger without one", async () => {
+    render(<Members />);
+    for (const [button, title] of [
+      ["Ada", "Ada Lovelace"],
+      ["Open through state", "Ada Lovelace"],
+      ["New member", "Nobody yet"],
+      ["Open through state", "Nobody yet"],
+    ] as const) {
+      await userEvent.click(screen.getByRole("button", { name: button }));
+      expect(await screen.findByRole("dialog", { name: title })).toBeInTheDocument();
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    }
+  });
+
+  it("takes a Base UI handle, whose type its triggers and its children follow", async () => {
+    const handle = BaseDialog.createHandle<Member>();
+    render(
+      <>
+        <MemberTrigger handle={handle} payload={ada}>
+          Ada
+        </MemberTrigger>
+        <DialogTrigger handle={handle} payload={grace}>
+          Grace
+        </DialogTrigger>
+        {/* @ts-expect-error the handle is for a Member, and this payload lacks its email */}
+        <DialogTrigger handle={handle} payload={{ name: "Ada Lovelace" }} />
+        <MemberDialog handle={handle}>
+          {({ payload }) => (
+            <DialogContent>
+              <DialogTitle>{payload?.email}</DialogTitle>
+            </DialogContent>
+          )}
+        </MemberDialog>
+      </>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Ada" }));
+    expect(await screen.findByRole("dialog", { name: "ada@example.com" })).toBeInTheDocument();
+  });
+
+  it("leaves the payload unknown when nothing names its type", () => {
+    const props: DialogProps = {
+      // @ts-expect-error unknown until it is narrowed
+      children: ({ payload }) => payload.name,
+    };
+    expect(props.children).toBeTypeOf("function");
+  });
+
   it("renders nothing on the server while closed", () => {
     expect(renderToString(<Demo />)).not.toContain("Edit profile");
   });
@@ -161,38 +354,5 @@ describe("Dialog", () => {
     expect(header).toHaveClass("flex", "extra");
     expect(header).not.toHaveAttribute("render");
     expect(footer).not.toHaveAttribute("render");
-  });
-});
-
-describe("keepOpenOnToastPress", () => {
-  function press(target: Element, reason = "outside-press") {
-    return { reason, event: { target } as unknown as Event, cancel: vi.fn() };
-  }
-
-  it("cancels an outside press that landed inside the toast viewport", () => {
-    const viewport = document.createElement("div");
-    viewport.dataset.slot = "toast-viewport";
-    const button = viewport.appendChild(document.createElement("button"));
-    const onOpenChange = vi.fn();
-    const details = press(button);
-    keepOpenOnToastPress(onOpenChange)(false, details);
-    expect(details.cancel).toHaveBeenCalledTimes(1);
-    expect(onOpenChange).not.toHaveBeenCalled();
-  });
-
-  it("passes every other change through", () => {
-    const outside = document.createElement("div");
-    const onOpenChange = vi.fn();
-    const outsidePress = press(outside);
-    keepOpenOnToastPress(onOpenChange)(false, outsidePress);
-    const escapeKey = press(outside, "escape-key");
-    keepOpenOnToastPress(onOpenChange)(false, escapeKey);
-    expect(onOpenChange).toHaveBeenCalledTimes(2);
-    expect(outsidePress.cancel).not.toHaveBeenCalled();
-    expect(escapeKey.cancel).not.toHaveBeenCalled();
-  });
-
-  it("works without an onOpenChange", () => {
-    expect(() => keepOpenOnToastPress()(true, press(document.body))).not.toThrow();
   });
 });

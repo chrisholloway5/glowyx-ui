@@ -2,27 +2,47 @@
 
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { cva } from "class-variance-authority";
-import { createContext, forwardRef, useContext } from "react";
+import { forwardRef, type ReactElement, type RefAttributes, useContext } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { type ToggleOwnProps, ToggleStyleContext } from "../../lib/toggle-style.js";
 
-export interface ToggleOwnProps {
-  /** `"default"` has no border until pressed; `"outline"` has an input-coloured border. Default `"default"`. */
-  variant?: "default" | "outline";
-  /** Height: sm 32px, md 40px, lg 44px. An icon-only toggle is square. Default `"md"`. */
-  size?: "sm" | "md" | "lg";
-}
+export type { ToggleOwnProps };
 
-export type ToggleProps = BaseToggle.Props & ToggleOwnProps;
+export type ToggleProps<Value extends string = string> = BaseToggle.Props<Value> & ToggleOwnProps;
 
+const middleSize = "h-10 min-w-10 gap-2 px-4 text-sm";
+
+/**
+ * The classes of a Toggle, for a toggle of your own. Call it in a client component: it comes from a
+ * file with "use client".
+ */
 export const toggleVariants = cva(
   [
+    // Marks a toggle of the caller's own, which has no data-slot, for styles.css, as in Button.
+    "glowyx",
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
+    // Holds hidden text, which would otherwise escape a scrolling container. Only then, as in Button.
+    "[:where(&:has(.sr-only))]:relative",
     "rounded-[calc(var(--radius)*4)] border font-medium text-foreground",
-    "outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-    "hover:bg-muted",
+    "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
+    // Still while it is out of use, in a disabled fieldset too, as in Button. No specificity of its
+    // own, so that the caller's hover: and active: win.
+    "[:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted [:where(&:not(:disabled,[data-disabled]))]:active:bg-[color-mix(in_oklab,var(--muted)_90%,var(--foreground))]",
     "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-    "data-pressed:border-accent-foreground data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:hover:bg-accent",
-    "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "data-pressed:border-primary data-pressed:bg-primary/10 data-pressed:text-foreground",
+    "[:where(&:not(:disabled,[data-disabled]))]:data-pressed:hover:bg-primary/15 [:where(&:not(:disabled,[data-disabled]))]:data-pressed:active:bg-primary/20",
+    // disabled: is for a disabled fieldset, which sets no data-disabled on the toggles in it.
+    "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    // Forced colours take a fill away, so a pressed toggle keeps its own, in system colours. The
+    // fills are important because the hover and active ones above come after them in the CSS.
+    "forced-colors:data-pressed:border-[Highlight] forced-colors:data-pressed:bg-[Highlight]! forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none",
+    "forced-colors:data-pressed:outline-[CanvasText] forced-colors:data-pressed:[box-shadow:none]",
+    // What is inside takes the toggle's colours: a count or a Badge would keep its own on the Highlight.
+    "forced-colors:data-pressed:**:border-current! forced-colors:data-pressed:**:bg-transparent! forced-colors:data-pressed:**:text-inherit!",
+    "forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+    "forced-colors:disabled:data-pressed:border-[GrayText] forced-colors:disabled:data-pressed:bg-[GrayText]! forced-colors:disabled:data-pressed:text-[Canvas]",
+    "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
+    "forced-colors:data-disabled:data-pressed:border-[GrayText] forced-colors:data-disabled:data-pressed:bg-[GrayText]! forced-colors:data-disabled:data-pressed:text-[Canvas]",
     "[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
@@ -32,17 +52,19 @@ export const toggleVariants = cva(
         outline: "border-input bg-background shadow-xs",
       },
       size: {
-        sm: "h-8 min-w-8 gap-1.5 px-2 text-[0.8125rem]",
-        md: "h-10 min-w-10 gap-2 px-2.5 text-sm",
-        lg: "h-11 min-w-11 gap-2 px-3 text-base",
+        sm: "h-8 min-w-8 gap-1.5 px-3 text-[0.8125rem]",
+        md: middleSize,
+        // shadcn/ui's name for its middle size, which its own Toggle Group passes to toggleVariants.
+        default: middleSize,
+        lg: "h-11 min-w-11 gap-2 px-5 text-base",
+        "icon-sm": "size-8 gap-1.5 text-[0.8125rem]",
+        icon: "size-10 gap-2 text-sm",
+        "icon-lg": "size-11 gap-2 text-base",
       },
     },
     defaultVariants: { variant: "default", size: "md" },
   },
 );
-
-/** Lets a ToggleGroup set the variant and size of the toggles inside it. */
-export const ToggleStyleContext = createContext<ToggleOwnProps>({});
 
 export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
   { variant, size, className, ...props },
@@ -51,17 +73,18 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
   const group = useContext(ToggleStyleContext);
   const resolvedVariant = variant ?? group.variant ?? "default";
   const resolvedSize = size ?? group.size ?? "md";
+  const classes = toggleVariants({ variant: resolvedVariant, size: resolvedSize });
   return (
     <BaseToggle
       ref={ref}
       data-slot="toggle"
       data-variant={resolvedVariant}
       data-size={resolvedSize}
-      className={mergeClassName(
-        toggleVariants({ variant: resolvedVariant, size: resolvedSize }),
-        className,
-      )}
+      className={mergeClassName(classes, className)}
       {...props}
     />
   );
-});
+  // forwardRef drops the type parameter, which checks `value` against the group's values.
+}) as <Value extends string = string>(
+  props: ToggleProps<Value> & RefAttributes<HTMLButtonElement>,
+) => ReactElement;

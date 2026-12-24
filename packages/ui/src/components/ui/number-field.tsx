@@ -3,59 +3,80 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
-import { forwardRef } from "react";
+import { type ComponentPropsWithoutRef, forwardRef } from "react";
+import { useFormReset } from "../../hooks/use-form-reset.js";
+import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-// The field frame without horizontal padding: the steppers sit inside it, the input is centred.
-const groupClasses = [
-  "relative flex h-10 w-full min-w-0 items-center gap-1 rounded-md border border-input bg-background px-1 text-foreground shadow-xs",
-  "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring",
-  "has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/25",
-  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
-  // Focused while invalid: the ring turns full-strength red, so focus still shows.
-  "has-aria-invalid:focus-within:ring-destructive data-invalid:focus-within:ring-destructive",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-  // A disabled frame dims its input and buttons with it, so the buttons do not dim themselves again.
-  "data-disabled:[&_[data-slot][data-disabled]]:opacity-100",
-];
+// The frame is the root, where a caller's className goes. The steppers sit inside it, so it has less
+// padding at its sides than Input.
+const frameClasses = [fieldClasses.box, fieldClasses.frameStates, "px-1 text-center"];
 
 const inputClasses = [
-  "h-full min-w-0 flex-1 border-0 bg-transparent text-center tabular-nums text-foreground",
-  // 16px on small screens stops iOS zooming into the field on focus.
-  "text-base sm:text-sm",
-  "outline-hidden placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground",
-  "disabled:cursor-not-allowed",
+  fieldClasses.typing,
+  // The text is the frame's. The width is there for narrow rows: without it, the input asks for the
+  // browser's 20 characters.
+  "h-full min-h-6 w-full min-w-0 flex-1 border-0 bg-transparent text-[length:inherit] text-inherit tabular-nums [text-align:inherit]",
+  // A number that is cut off would read as another number.
+  "text-ellipsis outline-none disabled:cursor-not-allowed",
 ];
 
-// Button's ghost look at size-8: the hover fill and the full-strength focus ring.
+// Button's ghost look: the hover fill and the full-strength focus ring. A square 3px clear of the
+// frame, so 24, 32 or 36px at the three sizes, and never less than the 24px a finger needs.
 const stepperClasses = [
-  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
-  "outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
+  "inline-flex aspect-square h-[calc(100%-6px)] min-h-6 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-muted hover:text-foreground",
   "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:invisible",
+  "forced-colors:data-disabled:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];
 
-export interface NumberFieldOwnProps {
-  /** Accessible name of the minus button. Default "Decrease". */
-  decrementLabel?: string;
-  /** Accessible name of the plus button. Default "Increase". */
-  incrementLabel?: string;
-  /** Shown while the input is empty. */
-  placeholder?: string;
+/**
+ * Base UI puts a paste into the input from code, which maxLength doesn't limit. A paste that is too
+ * long is left to the browser instead, which cuts it as it does in any other input.
+ */
+function holdPasteTo(maxLength: number): BaseNumberField.Input.Props["onPaste"] {
+  return (event) => {
+    const { value, selectionStart, selectionEnd } = event.currentTarget;
+    const kept = value.length - ((selectionEnd ?? 0) - (selectionStart ?? 0));
+    if (kept + event.clipboardData.getData("text/plain").length > maxLength) {
+      event.preventBaseUIHandler();
+    }
+  };
 }
 
-export type NumberFieldProps = BaseNumberField.Root.Props & NumberFieldOwnProps;
+export interface NumberFieldOwnProps {
+  /** The height and the text, as Button's: 32, 40 or 44px high. Default `"md"`. */
+  size?: FieldSize | undefined;
+  /** Accessible name of the minus button. Default "Decrease". */
+  decrementLabel?: string | undefined;
+  /** Accessible name of the plus button. Default "Increase". */
+  incrementLabel?: string | undefined;
+  /** Shown while the input is empty. */
+  placeholder?: string | undefined;
+  /** What the browser may fill in. Default `"off"`. */
+  autoComplete?: ComponentPropsWithoutRef<"input">["autoComplete"] | undefined;
+  /**
+   * The most characters a person can type or paste. Signs and separators count, so leave room for
+   * them: 1,234 takes five.
+   */
+  maxLength?: number | undefined;
+}
+
+/** Every prop of Base UI's Root but `children`: Number Field draws its own parts. */
+export type NumberFieldProps = Omit<BaseNumberField.Root.Props, "children"> & NumberFieldOwnProps;
 
 /**
  * A number input with minus and plus buttons. `aria-label`, `aria-labelledby`, `aria-describedby`,
- * `aria-invalid`, `aria-required`, `aria-errormessage` and `placeholder` go to the input; every
- * other prop goes to the root.
+ * `aria-invalid`, `aria-required`, `aria-errormessage`, `placeholder`, `autoFocus`, `autoComplete`,
+ * `inputMode`, `enterKeyHint`, `maxLength` and `tabIndex` go to the input; every other prop, and
+ * `ref`, goes to the root. To focus the field from code, use `inputRef`.
  */
 export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberField(
   {
+    size = "md",
     decrementLabel = "Decrease",
     incrementLabel = "Increase",
     placeholder,
@@ -65,26 +86,45 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     "aria-invalid": ariaInvalid,
     "aria-required": ariaRequired,
     "aria-errormessage": ariaErrorMessage,
+    autoFocus,
+    autoComplete,
+    inputMode,
+    enterKeyHint,
+    maxLength,
+    tabIndex,
     className,
     ...props
   },
-  ref,
+  forwardedRef,
 ) {
+  const { key, ref } = useFormReset(forwardedRef);
+  // Only those that are given: Base UI's input has an autoComplete and an inputMode of its own,
+  // which an undefined would take away.
+  const inputProps = {
+    // Not when a reset has drawn the field again: the focus stays where it is.
+    ...(autoFocus !== undefined && { autoFocus: autoFocus && key === 0 }),
+    ...(autoComplete !== undefined && { autoComplete }),
+    ...(inputMode !== undefined && { inputMode }),
+    ...(enterKeyHint !== undefined && { enterKeyHint }),
+    ...(maxLength !== undefined && { maxLength, onPaste: holdPasteTo(maxLength) }),
+    ...(tabIndex !== undefined && { tabIndex }),
+  };
   return (
     <BaseNumberField.Root
+      key={key}
       ref={ref}
       data-slot="number-field"
-      className={mergeClassName("w-full", className)}
+      className={mergeClassName(
+        cn(frameClasses, fieldClasses.height[size], fieldClasses.text[size]),
+        className,
+      )}
       {...props}
     >
-      <BaseNumberField.Group data-slot="number-field-group" className={cn(groupClasses)}>
-        <BaseNumberField.Decrement
-          data-slot="number-field-decrement"
-          aria-label={decrementLabel}
-          className={cn(stepperClasses)}
-        >
-          <MinusIcon aria-hidden="true" />
-        </BaseNumberField.Decrement>
+      <BaseNumberField.Group
+        data-slot="number-field-group"
+        className="relative flex h-full items-center gap-1"
+      >
+        {/* First in the document, because a label around the field belongs to the first control in it. */}
         <BaseNumberField.Input
           data-slot="number-field-input"
           aria-label={ariaLabel}
@@ -94,8 +134,16 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
           aria-required={ariaRequired}
           aria-errormessage={ariaErrorMessage}
           placeholder={placeholder}
+          {...inputProps}
           className={cn(inputClasses)}
         />
+        <BaseNumberField.Decrement
+          data-slot="number-field-decrement"
+          aria-label={decrementLabel}
+          className={cn(stepperClasses, "-order-1")}
+        >
+          <MinusIcon aria-hidden="true" />
+        </BaseNumberField.Decrement>
         <BaseNumberField.Increment
           data-slot="number-field-increment"
           aria-label={incrementLabel}

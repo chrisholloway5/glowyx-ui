@@ -1,0 +1,141 @@
+import { describe, expect, it } from "vitest";
+import { entryPointProblems, exportedNames, extraNames } from "./entry-points.ts";
+
+const index =
+  'export { Button } from "./components/ui/button.js";\nexport { Card, CardTitle, } from "./components/ui/card.js";\n';
+const entry = (module: string) => ({
+  types: `./dist/${module}.d.ts`,
+  default: `./dist/${module}.js`,
+});
+const good = {
+  ".": entry("index"),
+  "./button": entry("components/ui/button"),
+  "./card": entry("components/ui/card"),
+  "./styles.css": { types: "./dist/styles.css.d.ts", default: "./dist/styles.css" },
+  "./theme.css": { types: "./dist/theme.css.d.ts", default: "./dist/theme.css" },
+  "./package.json": "./package.json",
+};
+const files = new Set(
+  Object.values(good).flatMap((each) => (typeof each === "string" ? [each] : Object.values(each))),
+);
+
+describe("entryPointProblems", () => {
+  it("passes one entry for each module the barrel takes something from", () => {
+    expect(entryPointProblems(good, index, files)).toEqual([]);
+  });
+
+  it("names a module that has no entry", () => {
+    const { "./card": _, ...exports } = good;
+    expect(entryPointProblems(exports, index, files)).toEqual([
+      'package.json lacks the export "./card": {"types":"./dist/components/ui/card.d.ts","default":"./dist/components/ui/card.js"}',
+    ]);
+  });
+
+  it("names an entry for something the barrel doesn't have", () => {
+    const exports = { ...good, "./merge-class-name": entry("lib/merge-class-name") };
+    const all = new Set([...files, ...Object.values(entry("lib/merge-class-name"))]);
+    expect(entryPointProblems(exports, index, all)).toEqual([
+      'package.json exports "./merge-class-name", which dist/index.js doesn\'t',
+    ]);
+  });
+
+  it("names an entry that leads to another module, lacks its types or has a pattern", () => {
+    for (const wrong of [
+      entry("components/ui/card"),
+      "./dist/components/ui/button.js",
+      { default: "./dist/components/ui/button.js" },
+      { default: "./dist/components/ui/button.js", types: "./dist/components/ui/button.d.ts" },
+    ]) {
+      expect(entryPointProblems({ ...good, "./button": wrong }, index, files)).toEqual([
+        expect.stringMatching(/^package\.json lacks the export "\.\/button": /),
+      ]);
+    }
+    expect(entryPointProblems({ ...good, "./*": entry("components/ui/*") }, index, files)).toEqual([
+      'package.json exports "./*", which dist/index.js doesn\'t',
+      "package.json exports ./dist/components/ui/*.d.ts, which the build didn't write",
+      "package.json exports ./dist/components/ui/*.js, which the build didn't write",
+    ]);
+  });
+
+  // TypeScript 7 rejects `import "glowyx-ui/styles.css"` when nothing says what it is.
+  it("names a stylesheet without types", () => {
+    for (const wrong of ["./dist/styles.css", { default: "./dist/styles.css" }]) {
+      expect(entryPointProblems({ ...good, "./styles.css": wrong }, index, files)).toEqual([
+        'package.json lacks the export "./styles.css": {"types":"./dist/styles.css.d.ts","default":"./dist/styles.css"}',
+      ]);
+    }
+  });
+
+  // Each is a documented import that nothing else in the build looks up by its name.
+  it("names a stylesheet, the barrel or package.json when it has no entry", () => {
+    for (const path of [".", "./styles.css", "./theme.css", "./package.json"] as const) {
+      const { [path]: _, ...exports } = good;
+      expect(entryPointProblems(exports, index, files)).toEqual([
+        expect.stringContaining(`package.json lacks the export "${path}": `),
+      ]);
+    }
+  });
+
+  it("names a file that isn't there", () => {
+    const some = new Set([...files].filter((file) => file !== "./dist/styles.css.d.ts"));
+    expect(entryPointProblems(good, index, some)).toEqual([
+      "package.json exports ./dist/styles.css.d.ts, which the build didn't write",
+    ]);
+  });
+
+  it("names two modules that would share a path", () => {
+    const twice = `${index}export { button } from "./lib/button.js";\n`;
+    expect(entryPointProblems(good, twice, files)).toContain(
+      'dist/index.js takes from two modules called "button"',
+    );
+  });
+});
+
+describe("exportedNames", () => {
+  it("reads every way a .d.ts names an export", () => {
+    const types = `import { type VariantProps } from "x";
+export { Button, type ButtonProps, } from "./button.js";
+export type { ToggleOwnProps };
+export { a as b };
+export declare const Menu: typeof Base.Root;
+export declare function useInView(): boolean;
+export interface MenuProps extends Base.Props {
+    export?: string;
+}
+export type Side = "left" | "right";
+declare const own: number;
+export {};
+`;
+    expect(exportedNames(types)).toEqual([
+      "Button",
+      "ButtonProps",
+      "ToggleOwnProps",
+      "b",
+      "Menu",
+      "useInView",
+      "MenuProps",
+      "Side",
+    ]);
+  });
+
+  it("takes an export that it can't read the names of for a name of its own", () => {
+    expect(exportedNames('export * from "./a.js";\nexport default Button;\n')).toEqual([
+      "*",
+      "default",
+    ]);
+  });
+});
+
+describe("extraNames", () => {
+  const barrel = 'export { Menu, type MenuProps } from "./components/ui/menu.js";\n';
+
+  it("passes a path that gives nothing the barrel lacks", () => {
+    const menu = "export declare const Menu: 1;\nexport type MenuProps = {};\n";
+    expect(extraNames(new Map([["./menu", menu]]), barrel)).toEqual([]);
+  });
+
+  it("names what a path gives and the barrel doesn't", () => {
+    const menu = "export declare const Menu: 1;\nexport declare const menuClasses: string;\n";
+    expect(extraNames(new Map([["./menu", menu]]), barrel)).toEqual(["./menu menuClasses"]);
+  });
+});

@@ -3,13 +3,17 @@
  * then the static Next.js export in apps/docs/out. Environment:
  *   DOCS_BASE_PATH     URL prefix of the site, e.g. "/glowyx-ui" on GitHub Pages (default "")
  *   REGISTRY_BASE_URL  absolute URL the registry items point at (default http://localhost:4320)
+ * With a base path, the address must end in it, and the result is checked for links outside the
+ * path and for localhost.
  */
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
+import { siteProblems, siteSettings } from "./deployed.ts";
 import { flattenSegmentDirs } from "./flatten-segments.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
-const registryBaseUrl = process.env.REGISTRY_BASE_URL ?? "http://localhost:4320";
+const out = join(repo, "apps", "docs", "out");
+const { basePath, registryBaseUrl } = siteSettings(process.env);
 
 function run(command: string, args: string[]): void {
   console.log(`\n$ ${command} ${args.join(" ")}`);
@@ -32,5 +36,11 @@ run(process.execPath, [
 ]);
 run("npm", ["run", "build", "-w", "docs"]);
 
-const flattened = await flattenSegmentDirs(join(repo, "apps", "docs", "out"));
+const flattened = await flattenSegmentDirs(out);
 if (flattened > 0) console.log(`\nflattened ${flattened} prefetch segment files`);
+
+const problems = await siteProblems(out, basePath);
+if (problems.length > 0) {
+  for (const problem of problems) console.error(problem);
+  process.exit(1);
+}

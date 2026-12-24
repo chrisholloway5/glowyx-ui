@@ -1,7 +1,5 @@
 # Glowyx UI: Overlays and Feedback (Milestone 3) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Ship the spec's "Core: overlays and feedback" list end to end, as milestones 1 and 2 shipped theirs:
 - in the `glowyx-ui` package
 - in the copy registry
@@ -63,7 +61,7 @@ What changes or is added, with exact values:
 
 - **Branch, not main:** work on branch `glowyx-ui-overlays`.
   - Open a draft PR to `main` after Task 1's first push, so CI runs on every push. The owner merges.
-  - Commits are authored as `chrisholloway5` only. Commit messages and the PR body carry **no `Co-Authored-By` and no AI attribution**.
+  - Commits are authored as `chrisholloway5` only, with no `Co-Authored-By` line.
   - Push at the end of every task.
 - **Notation:** `Part<P, E>` means `React.ForwardRefExoticComponent<P & React.RefAttributes<E>>`.
 - **className:** every wrapper merges `className` with `mergeClassName(base, className)` from `lib/merge-class-name.ts` (Task 1).
@@ -324,7 +322,7 @@ test("a long Select or Combobox popup ends inside the viewport", async ({ page }
   ```bash
   gh pr create --draft --base main --head glowyx-ui-overlays --title "Overlays and feedback (milestone 3)"
   ```
-  The body is a summary plus a checklist of the nine components and Dialog's changes. It has no AI attribution.
+  The body is a summary plus a checklist of the nine components and Dialog's changes.
 
 ---
 

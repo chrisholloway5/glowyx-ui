@@ -1,62 +1,138 @@
 # glowyx-ui
 
-Accessible React components and animated effects, built on [Base UI](https://base-ui.com) and styled with Tailwind CSS. Free and open source under the MIT licence.
+46 components for React: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
-**[Documentation](https://chrisholloway5.github.io/glowyx-ui/)** · [Components](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
+Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
-> The API may change before 0.1.0.
+[Docs](https://chrisholloway5.github.io/glowyx-ui/) · [All components](https://github.com/chrisholloway5/glowyx-ui#whats-in-it) · [Changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
 
-## Install
+<img src="https://raw.githubusercontent.com/chrisholloway5/glowyx-ui/main/.github/assets/components-light.png" width="960" alt="A pottery studio's page for a kiln, built with Glowyx UI: the temperature over a soft glow, a line chart of the firing against its plan, and a table of the next firings with progress bars and status badges. A popover is open in front, with toggles, a slider, a number field, a switch and two buttons.">
+
+## Install the package
+
+You need React 18.2 or later. TypeScript types are included. The oldest supported browsers are Chrome and Edge 111, Safari 16.4 and Firefox 128, the same as Tailwind CSS v4.
 
 ```bash
 npm install glowyx-ui
 ```
 
-Glowyx UI needs React 18.2 or later.
+In an app you already have, keep your stylesheet. In a new app, replace the one it came with (`src/index.css` in Vite, `app/globals.css` in Next.js), because its colours would mix with the library's:
 
-## Add the styles
+```css
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, sans-serif;
+}
+```
 
-With Tailwind CSS v4, import the theme after Tailwind in your main stylesheet:
+**If the app uses Tailwind CSS v4**, its stylesheet has to start with these lines, above any rules:
 
 ```css
 @import "tailwindcss";
 @import "glowyx-ui/theme.css";
+
+/* Your dark: classes follow .dark,
+   as the components do. Leave this
+   out if yours follow the system. */
+@custom-variant dark
+  (&:where(.dark, .dark *));
 ```
 
-Without Tailwind, import the prebuilt stylesheet once, for example in your app's entry file:
+**Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then the classes you pass with `className` win over ours.
 
 ```tsx
 import "glowyx-ui/styles.css";
+import "./index.css"; // "./globals.css" in Next.js
 ```
 
-Dark mode follows the `dark` class on `<html>`.
-
-## Use
+Then make this your `src/App.tsx` (Vite) or `app/page.tsx` (Next.js):
 
 ```tsx
-import { Button, Dialog, DialogContent, DialogTitle, DialogTrigger } from "glowyx-ui";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "glowyx-ui";
 
-export function Welcome() {
+export default function App() {
   return (
-    <Dialog>
-      <DialogTrigger render={<Button />}>Get started</DialogTrigger>
-      <DialogContent>
-        <DialogTitle>Welcome</DialogTitle>
-      </DialogContent>
-    </Dialog>
+    <main style={{ padding: 32 }}>
+      <Dialog>
+        <DialogTrigger render={<Button />}>Open the dialog</DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>It works</DialogTitle>
+            <DialogDescription>
+              Press Tab and focus stays in here. Press Escape and it goes back to the button.
+            </DialogDescription>
+          </DialogHeader>
+        </DialogContent>
+      </Dialog>
+    </main>
   );
 }
 ```
 
-Every component has a live preview, its props and its keyboard support in the [documentation](https://chrisholloway5.github.io/glowyx-ui/).
+`glowyx-ui/styles.css` reaches the components only. The other classes in the docs' examples, such as `flex`, `gap-4` and `sr-only`, are yours to write if you don't use Tailwind.
 
-## Prefer to own the source?
+With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#install-the-package).
 
-Copy any component into your project with the shadcn CLI instead:
+**For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#change-the-theme).
+
+**If you test with Jest**, it needs [one setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#tests-with-jest). Vitest needs none.
+
+## Next.js with webpack
+
+If you build with webpack, the default before Next.js 16, a server component that imports an interactive component, such as Button, sends every component to the browser. Name the package in your Next.js config to send only what the page uses:
+
+```js
+// next.config.mjs
+export default {
+  experimental: { optimizePackageImports: ["glowyx-ui"] },
+};
+```
+
+Without the setting, import everything from its own path instead, such as `glowyx-ui/button` and `glowyx-ui/button-variants`: a single import from `glowyx-ui` in a server component can bring the rest back. Turbopack needs neither.
+
+## Or copy the source
+
+This route needs Tailwind CSS v4 and a `components.json`. If you don't have one, run this first:
 
 ```bash
-npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/button.json
+npx shadcn@latest init
 ```
+
+Then copy a component:
+
+```bash
+npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
+```
+
+The files are then yours to edit, and they take the colours of the shadcn/ui theme your project already has. Every component's page in the docs has its command.
+
+## Components
+
+- **Forms and inputs:** Button, Input, Textarea, Label, Field, Form, Checkbox, Radio Group, Switch, Slider, Select, Combobox, Toggle, Toggle Group, Number Field
+- **Data display:** Avatar, Badge, Card, Table, Kbd, Separator, Skeleton, Progress, Spinner
+- **Overlays and feedback:** Alert, Toast, Dialog, Alert Dialog, Drawer, Popover, Tooltip, Preview Card, Menu, Context Menu
+- **Navigation and layout:** Tabs, Accordion, Collapsible, Breadcrumbs, Pagination, Scroll Area
+- **Charts:** Line Chart, Bar Chart, Donut Chart, Sparkline
+- **Effects:** Gradient Text, Aurora
+
+Each has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/) with a live preview, its props and accessibility notes.
+
+## Versions
+
+Until 1.0, names and props may change in a minor version, such as 0.2.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.1.1, never break anything.
+
+## Help
+
+[Report a bug](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=bug_report.yml), [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml) or [ask a question](https://github.com/chrisholloway5/glowyx-ui/discussions).
 
 ## Licence
 

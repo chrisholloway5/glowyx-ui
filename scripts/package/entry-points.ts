@@ -1,0 +1,81 @@
+import { posix } from "node:path";
+
+/** What package.json says under "exports": a file, or a file for each condition. */
+export type Exports = Record<string, string | Record<string, string>>;
+
+/**
+ * Compares the package's entry points with its barrel. Each module that dist/index.js takes
+ * something from has a path of its own, named like its file: `glowyx-ui/button`. In Next.js with
+ * webpack, a server component that takes a Button from the barrel ships every component, and one
+ * such import undoes the rest, so none may be missing. A module that gives the barrel only types needs
+ * none: types add nothing to a page. The two stylesheets have types beside them, because TypeScript 7
+ * rejects an import it knows nothing about. `files` holds the package's files, each starting with "./".
+ */
+export function entryPointProblems(
+  exports: Exports,
+  index: string,
+  files: ReadonlySet<string>,
+): string[] {
+  const problems: string[] = [];
+  const expected = new Map([
+    [".", JSON.stringify({ types: "./dist/index.d.ts", default: "./dist/index.js" })],
+    ["./package.json", JSON.stringify("./package.json")],
+  ]);
+  for (const name of ["styles.css", "theme.css"]) {
+    const entry = { types: `./dist/${name}.d.ts`, default: `./dist/${name}` };
+    expected.set(`./${name}`, JSON.stringify(entry));
+  }
+  for (const [, module = ""] of index.matchAll(/\bfrom\s*["']\.\/([^"']+)\.js["']/g)) {
+    const name = posix.basename(module);
+    if (expected.has(`./${name}`)) {
+      problems.push(`dist/index.js takes from two modules called "${name}"`);
+    }
+    // In this order: TypeScript takes the first condition that matches.
+    const entry = { types: `./dist/${module}.d.ts`, default: `./dist/${module}.js` };
+    expected.set(`./${name}`, JSON.stringify(entry));
+  }
+
+  for (const [path, entry] of expected) {
+    if (JSON.stringify(exports[path]) !== entry) {
+      problems.push(`package.json lacks the export "${path}": ${entry}`);
+    }
+  }
+  for (const [path, entry] of Object.entries(exports)) {
+    if (!expected.has(path)) {
+      problems.push(`package.json exports "${path}", which dist/index.js doesn't`);
+    }
+    for (const file of typeof entry === "string" ? [entry] : Object.values(entry)) {
+      if (!files.has(file)) {
+        problems.push(`package.json exports ${file}, which the build didn't write`);
+      }
+    }
+  }
+  return problems;
+}
+
+/** The names a .d.ts file exports, as tsc writes it. */
+export function exportedNames(types: string): string[] {
+  const statement =
+    /^export (?:(?:type )?\{([^}]*)\}|(\*|default\b)|(?:declare )?(?:abstract )?[a-z]+ ([\w$]+))/gm;
+  return Array.from(types.matchAll(statement), ([, list, whole, name]) =>
+    list === undefined
+      ? [whole ?? name ?? ""]
+      : list.split(",").map((each) => each.replace(/^\s*type\s|^.*\sas\s/g, "").trim()),
+  )
+    .flat()
+    .filter((name) => name !== "");
+}
+
+/**
+ * What a path gives and the barrel doesn't, as "./menu menuClasses". Whatever a path gives is public,
+ * so a helper that two components share belongs in a file of its own in lib/, which has no path.
+ * `entries` holds the types of each path.
+ */
+export function extraNames(entries: ReadonlyMap<string, string>, index: string): string[] {
+  const barrel = new Set(exportedNames(index));
+  return Array.from(entries, ([path, types]) =>
+    exportedNames(types)
+      .filter((name) => !barrel.has(name))
+      .map((name) => `${path} ${name}`),
+  ).flat();
+}

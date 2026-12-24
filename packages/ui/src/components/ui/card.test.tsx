@@ -1,16 +1,24 @@
 import { render, screen } from "@testing-library/react";
-import { createRef } from "react";
+import { type ComponentProps, createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Card,
   CardAction,
+  type CardActionProps,
   CardContent,
+  type CardContentProps,
   CardDescription,
+  type CardDescriptionProps,
   CardFooter,
+  type CardFooterProps,
   CardHeader,
+  type CardHeaderProps,
+  type CardProps,
   CardTitle,
+  type CardTitleProps,
 } from "./card.js";
 
 function FullCard() {
@@ -59,12 +67,24 @@ describe("Card", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Plan" })).toBeInTheDocument();
   });
 
+  it("has a props type for every part, for a wrapper to take", () => {
+    type Own<Part extends React.ElementType> = Omit<ComponentProps<Part>, "ref">;
+    expectTypeOf<CardProps>().toEqualTypeOf<Own<typeof Card>>();
+    expectTypeOf<CardHeaderProps>().toEqualTypeOf<Own<typeof CardHeader>>();
+    expectTypeOf<CardTitleProps>().toEqualTypeOf<Own<typeof CardTitle>>();
+    expectTypeOf<CardDescriptionProps>().toEqualTypeOf<Own<typeof CardDescription>>();
+    expectTypeOf<CardActionProps>().toEqualTypeOf<Own<typeof CardAction>>();
+    expectTypeOf<CardContentProps>().toEqualTypeOf<Own<typeof CardContent>>();
+    expectTypeOf<CardFooterProps>().toEqualTypeOf<Own<typeof CardFooter>>();
+  });
+
   it("merges className last", () => {
     render(
       <Card data-testid="card" className="p-0 bg-muted">
         x
       </Card>,
     );
+    expect(screen.getByTestId("card")).toHaveClass(holdHiddenInputs);
     const cls = screen.getByTestId("card").className;
     expect(cls).toContain("bg-muted");
     expect(cls).not.toMatch(/(^|\s)bg-card(\s|$)/);

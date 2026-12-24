@@ -1,0 +1,107 @@
+name: Release
+
+# Publishing a GitHub Release stages that version on npm. The owner then approves it on
+# npmjs.com, and only that makes it public. docs/releasing.md has the steps.
+# Run by hand on main, it is a rehearsal: everything but the staging.
+#
+# npm trusts this file by its name, release.yml, and the environment npm. Don't rename either.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the version
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+      stage: ${{ steps.check.outputs.stage }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # to see whether the tagged commit is on main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - id: check
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: node scripts/release/check.ts --tag="$TAG"
+
+  gate:
+    name: Gate
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    uses: ./.github/workflows/ci.yml
+
+  # Packed once, here. The stage job sends this same file to npm, and knows it by the outputs:
+  # another job in this run could replace the artifact, but not these.
+  # No cache and no install scripts: a poisoned one could reach what people install.
+  pack:
+    name: Build and pack
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      integrity: ${{ steps.package.outputs.integrity }}
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm run package:check -- --out "$RUNNER_TEMP/package"
+      - id: package
+        name: Describe the file
+        run: node scripts/release/stage.ts "$RUNNER_TEMP/package"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: ${{ runner.temp }}/package
+          if-no-files-found: error
+          retention-days: 30
+
+  # The only job npm trusts, so it installs nothing and runs no package script.
+  stage:
+    name: Stage on npm
+    needs: [check, gate, pack]
+    if: github.event_name == 'release' && needs.check.outputs.stage == 'true'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm's trusted publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.pack.outputs.artifact-id }}
+          path: ${{ runner.temp }}/package
+      - env:
+          TAG: ${{ github.event.release.tag_name }}
+          INTEGRITY: ${{ needs.pack.outputs.integrity }}
+        run: node scripts/release/stage.ts "$RUNNER_TEMP/package" --stage --tag="$TAG" --integrity="$INTEGRITY"

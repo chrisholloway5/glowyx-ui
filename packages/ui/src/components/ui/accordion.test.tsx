@@ -1,9 +1,10 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Accordion,
   AccordionContent,
@@ -36,6 +37,31 @@ function Example({
         <AccordionContent>{refunds}</AccordionContent>
       </AccordionItem>
     </Accordion>
+  );
+}
+
+// The type checker is what tests this: see "keeps the type of its values".
+type Step = "address" | "payment";
+function Steps() {
+  const [steps, setSteps] = useState<Step[]>(["address"]);
+  const ref = createRef<HTMLDivElement>();
+  return (
+    <>
+      <Accordion ref={ref} multiple value={steps} onValueChange={setSteps} />
+      <Accordion value={steps} onValueChange={(value) => setSteps(value)} />
+      <Accordion defaultValue={["address"]} onValueChange={setSteps} />
+      <Accordion defaultValue={[1]} onValueChange={(value) => value[0]?.toFixed()} />
+      {/* A start value does not narrow the type to itself. */}
+      <Accordion defaultValue={["address"]} onValueChange={(value) => value[0] === "payment"} />
+      <Accordion onValueChange={(value: string[]) => value} />
+      <Accordion />
+      {/* @ts-expect-error with no value to go by, the type is unknown */}
+      <Accordion onValueChange={(value) => value[0]?.toUpperCase()} />
+      {/* @ts-expect-error a step is "address" or "payment" */}
+      <Accordion<Step> value={["shipping"]} />
+      {/* @ts-expect-error the values are steps, not numbers */}
+      <Accordion value={steps} onValueChange={(value) => value[0]?.toFixed()} />
+    </>
   );
 }
 
@@ -78,6 +104,63 @@ describe("Accordion", () => {
     expect(screen.queryByText(refunds)).toBeNull();
   });
 
+  it("names a section as a region only while it is open", async () => {
+    render(<Example />);
+    expect(screen.queryAllByRole("region", { hidden: true })).toEqual([]);
+    const panel = screen.getByText(free).closest("[data-slot=accordion-content]");
+    expect(panel).not.toHaveAttribute("aria-labelledby");
+    await userEvent.click(trigger("Is there a free plan?"));
+    expect(screen.getAllByRole("region", { hidden: true })).toEqual([panel]);
+    expect(panel).toHaveAccessibleName("Is there a free plan?");
+    await userEvent.click(trigger("Is there a free plan?"));
+    expect(panel).toBeInTheDocument();
+    expect(screen.queryAllByRole("region", { hidden: true })).toEqual([]);
+  });
+
+  it("draws a panel as the caller's render says, open and closed", async () => {
+    const ref = createRef<HTMLDivElement>();
+    const own = createRef<HTMLElement>();
+    render(
+      <Accordion>
+        <AccordionItem value="a">
+          <AccordionTrigger>A</AccordionTrigger>
+          <AccordionContent ref={ref} render={<section ref={own} className="mine" />}>
+            One
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="b">
+          <AccordionTrigger>B</AccordionTrigger>
+          <AccordionContent
+            render={(props, state) => <article {...props} data-state={String(state.open)} />}
+          >
+            Two
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="c">
+          <AccordionTrigger>C</AccordionTrigger>
+          <AccordionContent role="group">Three</AccordionContent>
+        </AccordionItem>
+      </Accordion>,
+    );
+    const panel = (text: string) => screen.getByText(text).parentElement;
+    expect(panel("One")?.localName).toBe("section");
+    expect(panel("One")).toHaveClass("mine", "text-sm");
+    expect(ref.current).toBe(panel("One"));
+    expect(own.current).toBe(panel("One"));
+    expect(panel("Two")?.localName).toBe("article");
+    expect(panel("Two")).toHaveAttribute("data-state", "false");
+    // A role of the caller's own stays.
+    expect(panel("Three")).toHaveAttribute("role", "group");
+    expect(screen.queryAllByRole("region", { hidden: true })).toEqual([]);
+    const two = panel("Two");
+    await userEvent.click(trigger("B"));
+    expect(panel("Two")).toBe(two);
+    expect(two).toHaveAttribute("data-state", "true");
+    expect(screen.getByRole("region", { name: "B" })).toBe(two);
+    await userEvent.click(trigger("A"));
+    expect(screen.getByRole("region", { name: "A" })).toBe(panel("One"));
+  });
+
   it("wraps each trigger in a heading at headingLevel", () => {
     render(<Example />);
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(3);
@@ -94,6 +177,13 @@ describe("Accordion", () => {
     expect(onValueChange.mock.calls[0]?.[0]).toEqual(["cancel"]);
     expect(trigger("Is there a free plan?")).toHaveAttribute("aria-expanded", "true");
     expect(trigger("Can I cancel at any time?")).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("keeps the type of its values", () => {
+    const { container } = render(<Steps />);
+    expect(container.querySelectorAll("[data-slot=accordion]")).toHaveLength(10);
+    const props: AccordionProps<Step> = { onValueChange: (value: Step[]) => value };
+    expect(props).toBeDefined();
   });
 
   it("turns its chevron when open", async () => {
@@ -128,6 +218,7 @@ describe("Accordion", () => {
     expect(triggerRef.current).toHaveClass("py-8");
     expect(triggerRef.current).not.toHaveClass("py-4");
     expect(screen.getByText("Panel").closest("[data-slot=accordion-content]")).toHaveClass(
+      holdHiddenInputs,
       "text-lg",
     );
     expect(document.querySelector("[data-slot=accordion-item]")).toHaveClass("border-t");
@@ -139,6 +230,7 @@ describe("Accordion", () => {
       "accordion-item",
       "accordion-header",
       "accordion-trigger",
+      "accordion-icon",
       "accordion-content",
       "accordion-body",
     ];

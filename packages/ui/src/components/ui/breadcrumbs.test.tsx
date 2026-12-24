@@ -59,6 +59,8 @@ describe("Breadcrumbs", () => {
       expect(separator).toHaveAttribute("aria-hidden", "true");
       expect(separator).toHaveAttribute("role", "presentation");
       expect(separator.querySelector("svg")).toHaveClass("lucide-chevron-right");
+      // In right-to-left text it points on to the next item too.
+      expect(separator).toHaveClass("rtl:[&>svg]:rotate-180");
     }
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
     rerender(
@@ -77,11 +79,20 @@ describe("Breadcrumbs", () => {
     const { container, rerender } = render(<BreadcrumbsEllipsis />);
     const name = screen.getByText("More pages");
     expect(name).toHaveClass("sr-only");
+    expect(name).toHaveAttribute("data-slot", "breadcrumbs-ellipsis-label");
+    expect(container.querySelector("[data-slot=breadcrumbs-ellipsis]")).toHaveClass("relative");
     const icon = container.querySelector("svg");
     expect(icon).toHaveClass("lucide-ellipsis");
     expect(icon).toHaveAttribute("aria-hidden", "true");
     rerender(<BreadcrumbsEllipsis label="Plus de pages" />);
     expect(screen.getByText("Plus de pages")).toHaveClass("sr-only");
+  });
+
+  it("takes no children in the ellipsis, where label is the way in", () => {
+    // @ts-expect-error label names it
+    render(<BreadcrumbsEllipsis>Mehr</BreadcrumbsEllipsis>);
+    expect(screen.getByText("More pages")).toBeInTheDocument();
+    expect(screen.queryByText("Mehr")).toBeNull();
   });
 
   it("lets a long word shrink inside its item", () => {
@@ -115,7 +126,7 @@ describe("Breadcrumbs", () => {
       <Breadcrumbs ref={navRef} className="w-full">
         <BreadcrumbsList>
           <BreadcrumbsItem>
-            <BreadcrumbsLink ref={linkRef} href="/" className="outline-solid">
+            <BreadcrumbsLink ref={linkRef} href="/" className="focus-visible:outline-solid">
               Home
             </BreadcrumbsLink>
           </BreadcrumbsItem>
@@ -126,8 +137,8 @@ describe("Breadcrumbs", () => {
     expect(navRef.current?.tagName).toBe("NAV");
     expect(navRef.current).toHaveClass("w-full");
     expect(linkRef.current?.tagName).toBe("A");
-    expect(linkRef.current).toHaveClass("outline-solid");
-    expect(linkRef.current).not.toHaveClass("outline-hidden");
+    expect(linkRef.current).toHaveClass("focus-visible:outline-solid");
+    expect(linkRef.current).not.toHaveClass("focus-visible:outline-hidden");
   });
 
   it("puts data-slot on every part", () => {

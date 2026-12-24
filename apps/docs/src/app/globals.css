@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "glowyx-ui/theme.css";
 
+/* The site's `dark:` classes follow the class that the theme switch sets. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
@@ -10,12 +13,9 @@
   --text-code: 0.8125rem;
 }
 
-:root {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
+/* Keeps what takes focus, and the heading a link leads to, clear of the sticky site header. */
+html {
+  scroll-padding-top: 5rem;
 }
 
 body {
