@@ -348,7 +348,7 @@ export const FeedbackPrompt = forwardRef<HTMLDivElement, FeedbackPromptProps>(
       run(wanted.current);
     };
 
-    const hasFailed = error !== null && !pending;
+    const hasFailed = error !== null && !pending && !isOver;
     const isSending = pending && isFinal;
     const next = value === null ? null : (followUp?.(value) ?? null);
     const isThanked = !next && !pending && arrived !== null && arrived === value;

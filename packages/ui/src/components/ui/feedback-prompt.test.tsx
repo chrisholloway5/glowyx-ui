@@ -206,6 +206,21 @@ describe("FeedbackPrompt", () => {
     expect(thanks()).toBeInTheDocument();
   });
 
+  it("says nothing of a failure once a comment that failed is given up", async () => {
+    const { calls, onSubmit } = slow();
+    render(<FeedbackPrompt followUp={missing} onSubmit={onSubmit} />);
+    await press(radio("No"));
+    await act(async () => calls[0]?.resolve());
+    fireEvent.change(box(), { target: { value: "A picture." } });
+    await press(button("Send"));
+    await act(async () => calls[1]?.reject());
+    fireEvent.change(box(), { target: { value: "" } });
+    await press(button("Try again"));
+    expect(calls).toHaveLength(2);
+    expect(thanks()).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+  });
+
   it("doesn't send an empty comment, and leaves the focus where the reader has gone", async () => {
     const onSubmit = vi.fn();
     render(
