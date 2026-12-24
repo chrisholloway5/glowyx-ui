@@ -104,6 +104,15 @@ describe("steps", () => {
     expect(() => addMonths("2026-13", 1)).toThrow(RangeError);
     expect(() => monthOf("24/12/2026")).toThrow(RangeError);
     expect(() => timeToMinutes("24:00")).toThrow('"24:00" is not a time');
+    expect(() => roundTime("2026-02-30T10:07", 15)).toThrow('"2026-02-30" is not a date');
+    expect(() => roundTime("T10:07", 15)).toThrow(RangeError);
+  });
+
+  it("refuses NaN instead of writing it into a text", () => {
+    expect(() => addDays("2026-12-24", Number.NaN)).toThrow(RangeError);
+    expect(() => addMonths("2026-12-24", Number.NaN)).toThrow(RangeError);
+    expect(() => addYears("2026-12", Number.NaN)).toThrow(RangeError);
+    expect(() => minutesToTime(Number.NaN)).toThrow(RangeError);
   });
 });
 
@@ -331,5 +340,7 @@ describe("times", () => {
     expect(roundTime("2026-12-31T14:07", 15)).toBe("2026-12-31T14:00");
     expect(roundTime("23:55", 15)).toBe("23:45");
     expect(roundTime("23:55", 15, "up")).toBe("23:45");
+    // The last day has no next one, and midnight of the same day would be earlier.
+    expect(roundTime("9999-12-31T23:55", 15)).toBe("9999-12-31T23:45");
   });
 });

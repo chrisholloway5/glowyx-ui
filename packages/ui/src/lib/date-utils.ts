@@ -27,6 +27,12 @@ const DAY = 86_400_000;
 const pad = (value: number, length = 2) => String(value).padStart(length, "0");
 const mod = (value: number, by: number) => ((value % by) + by) % by;
 
+/** Without its fraction. NaN, from a field left empty, would end up in the text of a date. */
+function whole(value: number): number {
+  if (Number.isNaN(value)) throw new RangeError("NaN is not a number of days, months or minutes");
+  return Math.trunc(value);
+}
+
 /** Days since 1970. A month or a day that is too large runs over into the next, as in Date. */
 function serial(year: number, month: number, day: number): number {
   // Not Date.UTC alone, which reads the years 0 to 99 as 1900 to 1999.
@@ -70,7 +76,7 @@ export function isPlainDate(value: unknown): value is PlainDate {
 
 /** The day `days` later, or earlier with a number below 0. */
 export function addDays(date: PlainDate, days: number): PlainDate {
-  return dayText(serialOf(date) + Math.trunc(days));
+  return dayText(serialOf(date) + whole(days));
 }
 
 /**
@@ -81,7 +87,7 @@ export function addDays(date: PlainDate, days: number): PlainDate {
 export function addMonths(date: PlainDate | PlainMonth, months: number): string {
   const isMonth = date.length === 7;
   const [year, month, day] = partsOf(isMonth ? `${date}-01` : date);
-  const total = Math.min(Math.max(year * 12 + month - 1 + Math.trunc(months), 12), 119_999);
+  const total = Math.min(Math.max(year * 12 + month - 1 + whole(months), 12), 119_999);
   const toYear = Math.floor(total / 12);
   const toMonth = (total % 12) + 1;
   const text = `${pad(toYear, 4)}-${pad(toMonth)}`;
@@ -90,7 +96,7 @@ export function addMonths(date: PlainDate | PlainMonth, months: number): string 
 
 /** The same day `years` later. 29 February becomes the 28th in a year without one. Takes a month as well. */
 export function addYears(date: PlainDate | PlainMonth, years: number): string {
-  return addMonths(date, Math.trunc(years) * 12);
+  return addMonths(date, whole(years) * 12);
 }
 
 /** How many days `to` is after `from`: 1 from today to tomorrow, below 0 when it is before. */
@@ -253,7 +259,7 @@ export function timeToMinutes(time: PlainTime): number {
 
 /** The time so many minutes after midnight. It goes round: 1440 is "00:00" and -30 is "23:30". */
 export function minutesToTime(minutes: number): PlainTime {
-  const total = mod(Math.trunc(minutes), 1440);
+  const total = mod(whole(minutes), 1440);
   return `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
 }
 
@@ -268,14 +274,16 @@ export function roundTime(
   direction: "nearest" | "up" | "down" = "nearest",
 ): string {
   const at = value.indexOf("T");
+  const day = at < 0 ? undefined : value.slice(0, at);
   const { hours, minutes, seconds } = timeOf(value.slice(at + 1));
   const by = Math.min(Math.max(Math.trunc(step) || 1, 1), 1440);
   const exact = hours * 60 + minutes + seconds / 60;
   const round = { nearest: Math.round, up: Math.ceil, down: Math.floor }[direction];
   const total = round(exact / by) * by;
-  if (at < 0) return minutesToTime(total < 1440 ? total : Math.floor(1439 / by) * by);
+  // The same day again when there is no next one: after 9999-12-31, or for a time alone.
+  const next = day === undefined ? day : addDays(day, 1);
   // A step that doesn't divide the day would run past midnight: the next day begins its own steps.
-  return total < 1440
-    ? `${value.slice(0, at)}T${minutesToTime(total)}`
-    : `${addDays(value.slice(0, at), 1)}T00:00`;
+  if (total >= 1440 && next !== day) return `${next}T00:00`;
+  const time = minutesToTime(total < 1440 ? total : Math.floor(1439 / by) * by);
+  return day === undefined ? time : `${day}T${time}`;
 }
