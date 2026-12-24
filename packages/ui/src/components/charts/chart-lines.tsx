@@ -442,7 +442,9 @@ function Layers({ keys, curve = "linear", fill = "soft" }: ChartAreasProps) {
                 "stroke-(--chart-color)",
                 item.dash && "forced-colors:[stroke-dasharray:var(--chart-dash)]",
               )}
-              style={{ ...colorOf(item.color), "--chart-dash": item.dash } as CSSProperties}
+              style={
+                { ...colorOf(item.color), "--chart-dash": item.dash || undefined } as CSSProperties
+              }
             />
           </g>
         ))}
