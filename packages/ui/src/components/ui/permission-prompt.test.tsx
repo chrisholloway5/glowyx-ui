@@ -125,6 +125,17 @@ describe("PermissionPrompt", () => {
     expect(getUserMedia).toHaveBeenCalledTimes(2);
   });
 
+  it("gives way when it is allowed in the browser's settings after a closed question", async () => {
+    getUserMedia.mockRejectedValue(refusal("Permission dismissed"));
+    render(<PermissionPrompt {...camera}>On</PermissionPrompt>);
+    await region();
+    await userEvent.click(allow());
+    await screen.findByText(/You can try again/);
+    act(() => entries.camera?.become("granted"));
+    expect(await screen.findByText("On")).toBeInTheDocument();
+    expect(screen.queryByRole("region")).toBeNull();
+  });
+
   it("doesn't take a camera that is missing for a no", async () => {
     getUserMedia.mockImplementation(async () => {
       entries.camera?.become("granted");
@@ -238,6 +249,40 @@ describe("usePermission", () => {
     expect(result.current.state).toBe("denied");
     await act(async () => void window.dispatchEvent(new Event("focus")));
     expect(result.current.state).toBe("denied");
+  });
+
+  it("can ask for the clipboard again where the browser asks each time", async () => {
+    install("clipboard", { readText: vi.fn().mockRejectedValue(refusal()) });
+    const { result } = renderHook(() => usePermission("clipboard-read"));
+    await waitFor(() => expect(result.current.known).toBe(true));
+    let answer: unknown;
+    await act(async () => {
+      answer = await result.current.request();
+    });
+    expect(answer).toEqual({ state: "prompt" });
+  });
+
+  it("keeps the answer about one thing apart from another", async () => {
+    let arrive = (_: Stream) => {};
+    getUserMedia.mockReturnValueOnce(
+      new Promise((done) => {
+        arrive = done;
+      }),
+    );
+    const { result, rerender } = renderHook(({ name }) => usePermission(name), {
+      initialProps: { name: "camera" as "camera" | "microphone" },
+    });
+    await waitFor(() => expect(result.current.known).toBe(true));
+    act(() => void result.current.request());
+    expect(result.current.pending).toBe(true);
+    rerender({ name: "microphone" });
+    await waitFor(() => expect(result.current.state).toBe("prompt"));
+    expect(result.current.pending).toBe(false);
+    await act(async () => arrive(new Stream()));
+    expect(result.current.state).toBe("prompt");
+    getUserMedia.mockResolvedValue(new Stream());
+    await act(async () => void (await result.current.request()));
+    expect(getUserMedia).toHaveBeenLastCalledWith({ video: false, audio: true });
   });
 
   it("stops a stream that comes when nobody is left", async () => {

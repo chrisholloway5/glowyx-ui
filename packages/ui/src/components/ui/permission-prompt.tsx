@@ -214,12 +214,15 @@ export function usePermission<Name extends PermissionName>(
   { constraints }: UsePermissionOptions = {},
 ): UsePermissionReturn<Name> {
   const [found, setFound] = useState<(Found & { name: PermissionName }) | null>(null);
-  const [pending, setPending] = useState(false);
-  const running = useRef<Promise<PermissionAnswer<Name>> | null>(null);
+  // With its name, since another permission may be asked for while the browser's question is open.
+  const [asking, setAsking] = useState<PermissionName | null>(null);
+  const running = useRef<{ of: PermissionName; answer: Promise<PermissionAnswer<Name>> } | null>(
+    null,
+  );
   const isHere = useRef(false);
 
-  const take = useStableCallback((now: Found) => {
-    if (!isHere.current) return;
+  const take = useStableCallback((now: Found, of: PermissionName) => {
+    if (!isHere.current || of !== name) return;
     // A browser that doesn't tell knows nothing new: what was answered here still holds.
     setFound((last) => (now.state === "unknown" && last?.name === name ? last : { ...now, name }));
   });
@@ -233,7 +236,7 @@ export function usePermission<Name extends PermissionName>(
 
   useEffect(() => {
     let isCurrent = true;
-    const read = () => void look(name).then((now) => isCurrent && take(now));
+    const read = () => void look(name).then((now) => isCurrent && take(now, name));
     read();
     const lists = listsOf(name);
     lists.then((all) => {
@@ -251,17 +254,17 @@ export function usePermission<Name extends PermissionName>(
   }, [name, take]);
 
   const request = useStableCallback(() => {
-    if (running.current) return running.current;
+    if (running.current?.of === name) return running.current.answer;
     const run = async (): Promise<PermissionAnswer<Name>> => {
       const obstacle = obstacleTo(name);
       if (obstacle) {
-        take({ state: "unsupported", obstacle });
+        take({ state: "unsupported", obstacle }, name);
         return { state: "unsupported" };
       }
-      setPending(true);
+      setAsking(name);
       try {
         const result = (await ask(name, constraints)) as PermissionResults[Name];
-        take({ state: "granted", obstacle: undefined });
+        take({ state: "granted", obstacle: undefined }, name);
         if (isHere.current) return { state: "granted", result };
         // Nobody is left to switch the camera off.
         stop(result);
@@ -269,27 +272,33 @@ export function usePermission<Name extends PermissionName>(
       } catch (error) {
         const now = await look(name);
         if (!isRefusal(error)) {
-          take(now);
+          take(now, name);
           return { state: now.state, error };
         }
         // After a no the browser's list still says "prompt" when the question was only closed. One
         // that has no list says so in its message, or not at all. "granted" is a no of the computer's.
+        // Without a list for the clipboard a browser asks at each press, and keeps no answer.
         const isClosed =
           now.state === "prompt" ||
-          (now.state === "unknown" && /dismiss/i.test(String((error as Error).message)));
+          (now.state === "unknown" &&
+            (name === "clipboard-read" || /dismiss/i.test(String((error as Error).message))));
         const answer: Found =
           now.state === "unsupported"
             ? now
             : { state: isClosed ? "prompt" : "denied", obstacle: undefined };
-        take(answer);
+        take(answer, name);
         return { state: answer.state };
-      } finally {
-        running.current = null;
-        if (isHere.current) setPending(false);
       }
     };
-    running.current = run();
-    return running.current;
+    const mine = {
+      of: name,
+      answer: run().finally(() => {
+        if (running.current === mine) running.current = null;
+        setAsking((last) => (last === name ? null : last));
+      }),
+    };
+    running.current = mine;
+    return mine.answer;
   });
 
   const isKnown = found?.name === name;
@@ -297,7 +306,7 @@ export function usePermission<Name extends PermissionName>(
     state: isKnown ? found.state : "unknown",
     obstacle: isKnown ? found.obstacle : undefined,
     known: isKnown,
-    pending,
+    pending: asking === name,
     request,
   };
 }
@@ -406,7 +415,8 @@ export interface PermissionPromptDetails {
 
 /** What a function as children gets. */
 export interface PermissionPromptContext<Name extends PermissionName = PermissionName> {
-  state: Exclude<PermissionStatusName, "unknown"> | "unknown" | "asking";
+  /** `asking`: the browser's question is open. */
+  state: PermissionStatusName | "asking";
   obstacle: PermissionObstacle | undefined;
   /** Makes the browser ask. For a press only. */
   request: () => Promise<PermissionAnswer<Name>>;
@@ -462,8 +472,7 @@ const sizeClasses = {
     text: "text-[0.8125rem] leading-5",
     gap: "gap-3",
     pad: "p-4",
-    chip: "size-8",
-    icon: "size-4",
+    chip: "size-8 [&>svg]:size-4",
   },
   md: { text: "text-sm leading-5", gap: "gap-4", pad: "p-5", chip: "size-10 [&>svg]:size-5" },
 };
@@ -514,7 +523,10 @@ export const PermissionPrompt = forwardRef<HTMLElement, PermissionPromptProps>(
       name: "open",
     });
     /** What came of the last question, where that isn't a state. */
-    const [note, setNote] = useState<string | undefined>(undefined);
+    const [outcome, setOutcome] = useState<
+      { of: PermissionName; text: string; failed: boolean } | undefined
+    >(undefined);
+    const note = outcome?.of === permission ? outcome : undefined;
     const { announce, region } = useAnnounce();
 
     const now = stateProp ?? (pending ? "asking" : state);
@@ -541,7 +553,7 @@ export const PermissionPrompt = forwardRef<HTMLElement, PermissionPromptProps>(
     }, [answered, pending]);
 
     const run = async () => {
-      setNote(undefined);
+      setOutcome(undefined);
       const answer = await request();
       setAnswered((count) => count + 1);
       if (answer.result !== undefined) {
@@ -550,11 +562,11 @@ export const PermissionPrompt = forwardRef<HTMLElement, PermissionPromptProps>(
         onGranted?.(answer.result);
       } else if (answer.error !== undefined) {
         const text = say.failed(permission);
-        setNote(text);
+        setOutcome({ of: permission, text, failed: true });
         announce(text);
         onError?.(answer.error);
       } else if (answer.state === "prompt") {
-        setNote(say.unanswered);
+        setOutcome({ of: permission, text: say.unanswered, failed: false });
         announce(say.unanswered);
       } else if (answer.state === "denied") {
         announce(say.denied(permission));
@@ -569,7 +581,7 @@ export const PermissionPrompt = forwardRef<HTMLElement, PermissionPromptProps>(
     const why = now === "unsupported" ? (obstacleProp ?? obstacle ?? "browser") : undefined;
     const isHelp = now === "denied" || why !== undefined;
     // A camera that fails is granted, and yet the question isn't settled.
-    const isGranted = now === "granted" && note === undefined;
+    const isGranted = now === "granted" && !note?.failed;
     const titleClasses = cn("min-w-0 font-medium text-foreground", text);
     const textClasses = cn("text-muted-foreground", text);
 
@@ -652,7 +664,7 @@ export const PermissionPrompt = forwardRef<HTMLElement, PermissionPromptProps>(
               ))}
             {!isHelp && note !== undefined && (
               <p data-slot="permission-prompt-note" className={cn("mt-2 text-foreground", text)}>
-                {note}
+                {note.text}
               </p>
             )}
             {isHelp && (
