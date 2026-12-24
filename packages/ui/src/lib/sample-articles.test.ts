@@ -19,6 +19,10 @@ describe("sampleArticles", () => {
     expect(Math.min(...lengths)).toBe(3);
     expect(lengths.filter((length) => length > 15)).toHaveLength(2);
     expect(sampleArticles.filter(({ scene }) => !scene)).toHaveLength(1);
+    expect(sampleArticles.filter(({ words }) => !words).map(({ kind }) => kind)).toEqual([
+      "sound",
+      "film",
+    ]);
     expect(sampleArticles.some(({ authors }) => authors.length > 1)).toBe(true);
     expect(sampleArticles.filter(({ featured }) => featured)).toHaveLength(1);
   });

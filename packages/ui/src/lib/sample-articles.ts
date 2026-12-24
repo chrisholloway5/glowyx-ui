@@ -3,8 +3,8 @@ import type { Article, Author, Topic } from "./article-data.js";
 /**
  * Twelve invented articles about looking after boats, tools and gardens, so that every blog template
  * is seen with the same uneven text: titles of three to eighteen words, summaries of one line and of
- * four, two written on one day, one by two people, one without a picture, one without minutes. Data
- * only. A template that is copied brings what it shows in a file of its own.
+ * four, two written on one day, one by two people, one without a picture, a film and a sound without
+ * words to count. Data only. A template that is copied brings what it shows in a file of its own.
  */
 
 /** A scene of Sample Pictures, which stands in for a photograph. */
