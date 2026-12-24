@@ -7,6 +7,12 @@ const ours: SelectorComponent = {
   selectors: [[{ type: "attribute", name: "data-slot" }], [{ type: "class", name: "glowyx" }]],
 };
 
+/** `:host `, with the space: what follows is an element in a shadow root. */
+const inShadowRoot: Selector = [
+  { type: "pseudo-class", kind: "host" },
+  { type: "combinator", value: "descendant" },
+];
+
 /** Classes that a variant looks for on another element. They are no utilities. */
 const marker = /^(dark|group|peer)(\/|$)/;
 
@@ -50,8 +56,10 @@ function scope(selector: Selector, name: string): Selector {
  * `:where()`, which leaves the specificity as it was, and it stands right behind the class: what a
  * variant such as `[&>svg]:` draws inside such an element needs no mark of its own.
  *
- * It does the same for the initial values Tailwind keeps in `--tw-…` variables, and gives them to
- * every browser: `@property`, which normally sets them, does nothing inside a shadow root.
+ * It does the same for the initial values Tailwind keeps in `--tw-…` variables for browsers without
+ * `@property`, and repeats them for a shadow root, where `@property` does nothing in any browser. On
+ * the page itself they stay behind Tailwind's `@supports`: they would undo the classes of an app
+ * whose Tailwind has no layer called `properties`, as 4.0 hasn't.
  */
 export function scopeStyles(css: string): string {
   let fallbacks = 0;
@@ -77,7 +85,14 @@ export function scopeStyles(css: string): string {
           });
           if (selectors.some((selector) => selector[0] !== ours)) return;
           fallbacks += 1;
-          rule.value.rules = [{ ...initial, value: { ...initial.value, selectors } }];
+          const limited = (to: Selector[]) => ({
+            ...initial,
+            value: { ...initial.value, selectors: to },
+          });
+          rule.value.rules = [
+            { ...support, value: { ...support.value, rules: [limited(selectors)] } },
+            limited(selectors.map((selector) => [...inShadowRoot, ...selector])),
+          ];
           return rule;
         },
       },

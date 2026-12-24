@@ -110,6 +110,23 @@ test("an app's own variables don't change our components", async ({ page }) => {
   expect(differences(before, await computed(page, "parts"))).toEqual([]);
 });
 
+// Tailwind before 4.1 declares no `properties` layer, so ours comes after its utilities. What our
+// sheet sets there, as every sheet of Tailwind's does, would undo the app's own classes.
+test("an app's Tailwind 4.0 classes work on our components when ours load last", async ({
+  page,
+}) => {
+  await open(page, {
+    host: `@layer theme,base,components,utilities;
+      @layer utilities{.app-dashed{--tw-border-style:dashed}.app-moved{--tw-translate-x:16px;
+      translate:var(--tw-translate-x) 0}}`,
+  });
+  await ours(page, "last");
+  const button = page.getByTestId("parts").getByRole("button", { name: "Save" });
+  await button.evaluate((el) => el.classList.add("app-dashed", "app-moved"));
+  await expect(button).toHaveCSS("border-style", "dashed");
+  await expect(button).toHaveCSS("translate", "16px");
+});
+
 test("Aurora fills its section, behind the text and out of the pointer's way", async ({ page }) => {
   await open(page);
   const aurora = page.getByTestId("aurora");

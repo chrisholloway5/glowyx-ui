@@ -7,9 +7,12 @@ const ours = ":where([data-slot],.glowyx)";
 function fallback(selectors = "*,:before,:after,::backdrop"): string {
   return `@layer properties{@supports (-webkit-hyphens:none){${selectors}{--tw-border-style:solid}}}`;
 }
-const scopedFallback =
-  `@layer properties{:where([data-slot],.glowyx),${ours}:before,${ours}:after,` +
-  `${ours}::backdrop{--tw-border-style:solid}}`;
+/** Our elements and what they draw around themselves, in a tree that `root` limits. */
+function every(root: string): string {
+  const selectors = ["", ":before", ":after", "::backdrop"].map((part) => root + ours + part);
+  return `${selectors.join()}{--tw-border-style:solid}`;
+}
+const scopedFallback = `@layer properties{@supports ((-webkit-hyphens:none)){${every("")}}${every(":host ")}}`;
 
 /** The stylesheet's rules once they are scoped, without the fallback that every sheet has. */
 function scoped(css: string): string {
@@ -74,8 +77,8 @@ describe("scopeStyles", () => {
     );
   });
 
-  // A shadow root has no @property defaults, so our elements there need the fallback in every browser.
-  it("gives our elements Tailwind's initial values in every browser, and the page's own none", () => {
+  // A shadow root has no @property defaults, so our elements there need them from the sheet itself.
+  it("gives our elements Tailwind's initial values, in a shadow root without its condition", () => {
     expect(scopeStyles(fallback())).toBe(scopedFallback);
   });
 
