@@ -186,5 +186,5 @@ export default {
   accessibility:
     "A header element with one heading in it. Inside main it is no landmark of its own. The small bar holds the same buttons as the header and not copies, so the focus stays where it is when the bar appears; the title in it is hidden from screen readers, as the heading has said it. What gets the focus by keyboard further down is scrolled clear of the bar. The picture before the title is hidden from screen readers unless it has a label.",
   motion:
-    "The title in the small bar fades in over 150ms, and is there at once when reduced motion is on. Nothing else moves.",
+    "The title in the small bar fades in over 150 ms, and is there at once when reduced motion is on. Nothing else moves.",
 } as const satisfies Item;

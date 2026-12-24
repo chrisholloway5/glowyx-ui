@@ -234,5 +234,5 @@ export default {
   accessibility:
     "The button opens a menu, and is read as such. It opens on a press only, never under a pointer or with the focus, so that a tap doesn't choose an action by accident. After choosing, or with Escape, the focus goes back to the button. A press beside the actions closes them and presses nothing else. Each action has its name in the page, also when only a tooltip shows it. A button that hides while scrolling stays reachable: the focus brings it back.",
   motion:
-    "The actions come out one after another, 30ms apart, and the icon turns into a cross. With reduced motion they are there at once.",
+    "The actions come out one after another, 30 ms apart, and the icon turns into a cross. With reduced motion they are there at once.",
 } as const satisfies Item;

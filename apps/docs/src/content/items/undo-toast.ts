@@ -180,6 +180,7 @@ export default {
       text: "Eight seconds aren't enough for everybody. Have another way back as well, such as an archive or a bin. For what can't be brought back at all, ask first, with Confirm.",
     },
   ],
+  picture: { press: "Archive", after: 900 },
   props: [
     { component: "toastUndo()", rows: options },
     { component: "What it returns", rows: handle },

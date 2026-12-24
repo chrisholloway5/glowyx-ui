@@ -7,7 +7,7 @@ const props: PropDocs<VoiceOrbOwnProps> = {
   state: {
     type: '"idle" | "connecting" | "listening" | "thinking" | "speaking" | "muted"',
     default: '"idle"',
-    description: "What the assistant is doing. One state turns into the next within 400ms.",
+    description: "What the assistant is doing. One state turns into the next within 400 ms.",
   },
   source: {
     type: "MediaStream | RefObject<HTMLMediaElement | null> | null",
