@@ -9,7 +9,6 @@ import {
   isValidElement,
   type ReactElement,
   type ReactNode,
-  type RefObject,
   useContext,
   useEffect,
   useRef,
@@ -75,7 +74,7 @@ export interface LoadStateOwnProps {
   /** Whether new content is on its way while the present one stands. Default `false`. */
   refetching?: boolean | undefined;
   /** What went wrong. Its `message` is shown, or the text itself. */
-  error?: unknown;
+  error?: unknown | undefined;
   /**
    * Tries again. The button shows that it works while `status` is `"pending"`, while `refetching`, and
    * until a promise that this returns is settled. Without it there is no button.
@@ -104,7 +103,7 @@ export interface LoadStateOwnProps {
    */
   keepContent?: boolean | undefined;
   /** For the time in the message over old content. Default the visitor's own. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** The words, for another language. */
   labels?: Partial<LoadStateLabels> | undefined;
   /**
@@ -195,7 +194,7 @@ const holdsFocus = (element: Element) =>
 interface StageProps {
   slot: string;
   /** The height of the last content, for the skeleton that takes its place. */
-  height: RefObject<number | undefined>;
+  height: { current: number | undefined };
   /** Leaves its own height behind as it goes, takes that height over, or makes it be forgotten. */
   size?: "leaves" | "takes" | "forgets" | undefined;
   className?: string | undefined;

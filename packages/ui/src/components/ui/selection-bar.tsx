@@ -91,7 +91,7 @@ export interface SelectionBarOwnProps {
   /** The words, for another language. */
   labels?: Partial<SelectionBarLabels> | undefined;
   /** For the numbers. Default the visitor's own. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /**
    * The list, where Escape clears the selection and to which the focus goes back. Default: the element
    * around the bar.
