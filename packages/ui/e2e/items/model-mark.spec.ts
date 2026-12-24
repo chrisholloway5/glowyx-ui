@@ -18,6 +18,19 @@ for (const dark of [false, true]) {
   });
 }
 
+test("letters don't blot out the outline of a small hexagon in forced colours", async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  const root = await open(page, "Letters");
+  // The browser puts a plate behind all text that it colours itself.
+  const plates = await root
+    .locator("[data-shape=hexagon] [data-slot=model-mark-letters]")
+    .evaluateAll((all) => all.map((el) => getComputedStyle(el).forcedColorAdjust));
+  expect(plates).toHaveLength(16);
+  expect(new Set(plates)).toEqual(new Set(["none"]));
+});
+
 test("even the widest letters stay inside, in every size and shape", async ({ page }) => {
   const root = await open(page, "Letters");
   const over = await root.locator("[data-slot=model-mark]").evaluateAll((marks) =>

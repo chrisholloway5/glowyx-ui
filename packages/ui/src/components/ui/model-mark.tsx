@@ -181,7 +181,11 @@ export const ModelMark = forwardRef<HTMLElement, ModelMarkProps>(function ModelM
     (shown.length > 0 ? (
       <span
         data-slot="model-mark-letters"
-        className={cn("whitespace-nowrap", lengthClasses[shown.length])}
+        className={cn(
+          // Without the plate that forced colours put behind text: it covers the outline of a small mark.
+          "whitespace-nowrap forced-colors:text-[CanvasText] forced-colors:forced-color-adjust-none",
+          lengthClasses[shown.length],
+        )}
       >
         {shown.join("")}
       </span>
