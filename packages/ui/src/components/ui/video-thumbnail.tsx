@@ -117,13 +117,19 @@ function usePreview(possible: boolean) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const mine = useRef<(() => void) | undefined>(undefined);
 
-  const stop = useCallback(() => {
+  // Asked to stand still while it runs. It doesn't go on by itself when it may run again.
+  if (running && !possible) setRunning(false);
+
+  const letGo = useCallback(() => {
     clearTimeout(timer.current);
     timer.current = undefined;
     if (mine.current && stopRunning === mine.current) stopRunning = undefined;
     mine.current = undefined;
-    setRunning(false);
   }, []);
+  const stop = useCallback(() => {
+    letGo();
+    setRunning(false);
+  }, [letGo]);
 
   const start = () => {
     if (!possible || timer.current !== undefined || mine.current || savesData()) return;
@@ -137,10 +143,9 @@ function usePreview(possible: boolean) {
   };
 
   useEffect(() => stop, [stop]);
-  // Asked to stand still while it runs.
   useEffect(() => {
-    if (!possible) stop();
-  }, [possible, stop]);
+    if (!possible) letGo();
+  }, [possible, letGo]);
 
   return { running: running && possible, start, stop };
 }

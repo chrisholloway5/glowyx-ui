@@ -42,6 +42,7 @@ import bottomSheetItem from "../content/items/bottom-sheet.ts";
 import boxGeometryItem from "../content/items/box-geometry.ts";
 import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import breadcrumbsMenuItem from "../content/items/breadcrumbs-menu.ts";
+import browserFrameItem from "../content/items/browser-frame.ts";
 import bumpChartItem from "../content/items/bump-chart.ts";
 import bumpChartPathsItem from "../content/items/bump-chart-paths.ts";
 import bumpChartRanksItem from "../content/items/bump-chart-ranks.ts";
@@ -172,6 +173,7 @@ import fieldTriggerItem from "../content/items/field-trigger.ts";
 import fieldTriggerStylesItem from "../content/items/field-trigger-styles.ts";
 import fieldVariantProviderItem from "../content/items/field-variant-provider.ts";
 import fieldVariantsItem from "../content/items/field-variants.ts";
+import figureItem from "../content/items/figure.ts";
 import fileItemItem from "../content/items/file-item.ts";
 import fileKindItem from "../content/items/file-kind.ts";
 import fileRulesItem from "../content/items/file-rules.ts";
@@ -728,6 +730,8 @@ import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWakeLockItem from "../content/items/use-wake-lock.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
+import videoEmbedItem from "../content/items/video-embed.ts";
+import videoThumbnailItem from "../content/items/video-thumbnail.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
 import volumeIconItem from "../content/items/volume-icon.ts";
 import waveformItem from "../content/items/waveform.ts";
@@ -820,9 +824,11 @@ export const items: readonly Item[] = [
   timelineItem,
   virtualListItem,
   avatarExtrasItem,
+  browserFrameItem,
   callGridItem,
   cameraCaptureItem,
   deviceFrameItem,
+  figureItem,
   imageItem,
   imageCropperItem,
   imagePlaceholderItem,
@@ -831,6 +837,8 @@ export const items: readonly Item[] = [
   mediaPlayerOptionsItem,
   photoCollageItem,
   transcriptItem,
+  videoEmbedItem,
+  videoThumbnailItem,
   waveformItem,
   accordionItem,
   appShellItem,

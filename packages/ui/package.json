@@ -153,6 +153,10 @@
       "types": "./dist/components/ui/breadcrumbs-menu.d.ts",
       "default": "./dist/components/ui/breadcrumbs-menu.js"
     },
+    "./browser-frame": {
+      "types": "./dist/components/ui/browser-frame.d.ts",
+      "default": "./dist/components/ui/browser-frame.js"
+    },
     "./bump-chart": {
       "types": "./dist/components/charts/bump-chart.d.ts",
       "default": "./dist/components/charts/bump-chart.js"
@@ -504,6 +508,10 @@
     "./field-variants": {
       "types": "./dist/lib/field-variants.d.ts",
       "default": "./dist/lib/field-variants.js"
+    },
+    "./figure": {
+      "types": "./dist/components/ui/figure.d.ts",
+      "default": "./dist/components/ui/figure.js"
     },
     "./file-item": {
       "types": "./dist/components/ui/file-item.d.ts",
@@ -1792,6 +1800,14 @@
     "./variant-options": {
       "types": "./dist/lib/variant-options.d.ts",
       "default": "./dist/lib/variant-options.js"
+    },
+    "./video-embed": {
+      "types": "./dist/components/ui/video-embed.d.ts",
+      "default": "./dist/components/ui/video-embed.js"
+    },
+    "./video-thumbnail": {
+      "types": "./dist/components/ui/video-thumbnail.d.ts",
+      "default": "./dist/components/ui/video-thumbnail.js"
     },
     "./virtual-list": {
       "types": "./dist/components/ui/virtual-list.d.ts",

@@ -665,6 +665,15 @@ export {
   type BreadcrumbsTrailOwnProps,
   type BreadcrumbsTrailProps,
 } from "./components/ui/breadcrumbs-menu.js";
+export {
+  BrowserFrame,
+  type BrowserFrameOwnProps,
+  type BrowserFrameProps,
+  BrowserFrameScreen,
+  type BrowserFrameScreenOwnProps,
+  type BrowserFrameScreenProps,
+  type BrowserFrameTab,
+} from "./components/ui/browser-frame.js";
 export { Button, type ButtonOwnProps, type ButtonProps } from "./components/ui/button.js";
 export {
   ButtonGroup,
@@ -1163,6 +1172,17 @@ export {
   type FieldTriggerValueOwnProps,
   type FieldTriggerValueProps,
 } from "./components/ui/field-trigger.js";
+export {
+  Figure,
+  FigureCaption,
+  type FigureCaptionOwnProps,
+  type FigureCaptionProps,
+  FigureCredit,
+  type FigureCreditOwnProps,
+  type FigureCreditProps,
+  type FigureOwnProps,
+  type FigureProps,
+} from "./components/ui/figure.js";
 export {
   FileItem,
   type FileItemLabels,
@@ -2750,6 +2770,19 @@ export {
   type TranscriptSearchProps,
 } from "./components/ui/transcript.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
+export {
+  VideoEmbed,
+  type VideoEmbedLabels,
+  type VideoEmbedOwnProps,
+  type VideoEmbedProps,
+} from "./components/ui/video-embed.js";
+export {
+  VideoThumbnail,
+  type VideoThumbnailLabels,
+  type VideoThumbnailOwnProps,
+  type VideoThumbnailPreview,
+  type VideoThumbnailProps,
+} from "./components/ui/video-thumbnail.js";
 export {
   VirtualList,
   type VirtualListGroup,

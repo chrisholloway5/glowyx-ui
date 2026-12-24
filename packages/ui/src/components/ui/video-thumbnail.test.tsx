@@ -170,6 +170,24 @@ it("goes back to the still when the browser refuses to play, but not when it onl
   expect(root()).not.toHaveAttribute("data-previewing");
 });
 
+it("stops when it is locked while it runs, and starts again only when asked", () => {
+  const film = (status: "none" | "locked") => (
+    <VideoThumbnail href="/a" title="A film" status={status} preview={{ src: "/clip.mp4" }} />
+  );
+  const { rerender } = render(film("none"));
+  enter(root());
+  wait(300);
+  expect(clip()).not.toBeNull();
+  rerender(film("locked"));
+  expect(clip()).toBeNull();
+  rerender(film("none"));
+  wait(1000);
+  expect(clip()).toBeNull();
+  enter(root());
+  wait(300);
+  expect(clip()).not.toBeNull();
+});
+
 it("runs only one preview on a page", () => {
   render(
     <>

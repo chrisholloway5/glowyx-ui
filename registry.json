@@ -965,6 +965,18 @@
       ]
     },
     {
+      "name": "browser-frame",
+      "type": "registry:ui",
+      "title": "Browser Frame",
+      "description": "Puts a page of yours in a plain browser or app window, live or as a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/browser-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "call-grid",
       "type": "registry:ui",
       "title": "Call Grid",
@@ -996,6 +1008,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/device-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "figure",
+      "type": "registry:ui",
+      "title": "Figure",
+      "description": "A picture, chart or video with its caption and the credit it needs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/figure.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1092,6 +1116,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/transcript.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "video-embed",
+      "type": "registry:ui",
+      "title": "Video Embed",
+      "description": "Another site's video that loads only when somebody presses play.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/video-embed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "video-thumbnail",
+      "type": "registry:ui",
+      "title": "Video Thumbnail",
+      "description": "The still of a video with its length, how much was watched, and a short preview.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/video-thumbnail.tsx",
           "type": "registry:ui"
         }
       ]
