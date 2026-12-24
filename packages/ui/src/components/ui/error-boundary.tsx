@@ -202,7 +202,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, BoundaryState> 
 
   /** What has the focus before the page changes: it may be in the part that goes. */
   override getSnapshotBeforeUpdate(_: ErrorBoundaryProps, before: BoundaryState): Element | null {
-    return Boolean(before.failure) === Boolean(this.state.failure) ? null : document.activeElement;
+    // `thrown` is another for each crash: a try that fails at once takes the last fallback away too.
+    return before.thrown === this.state.thrown ? null : document.activeElement;
   }
 
   override componentDidUpdate(

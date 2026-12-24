@@ -246,6 +246,20 @@ describe("ErrorBoundary", () => {
       expect(screen.queryByText("Shown again")).toBeNull();
     });
 
+    it("goes to the next fallback when another try fails as well", async () => {
+      const user = userEvent.setup();
+      render(
+        <ErrorBoundary>
+          <Chart />
+        </ErrorBoundary>,
+      );
+      act(() => retry().focus());
+      await user.keyboard("{Enter}");
+      expect(document.querySelector("[data-slot=error-fallback]")).toHaveFocus();
+      await user.tab();
+      expect(screen.getByRole("button", { name: "Reload the page" })).toHaveFocus();
+    });
+
     it("stays where it is when it was elsewhere", () => {
       const page = (route: string) => (
         <>
