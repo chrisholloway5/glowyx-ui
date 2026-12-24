@@ -5,7 +5,7 @@ import { counts } from "../lists/counts.ts";
 import { items } from "../lists/items.ts";
 import { categories, itemHref } from "./kinds.ts";
 
-/** What people read before they reach the docs: the two READMEs, the contributor files and the wiki. */
+/** What people read before they reach the docs: the two READMEs, the guides for contributors and the wiki. */
 
 const repo = join(import.meta.dirname, "..", "..", "..", "..");
 const read = (path: string) => readFileSync(join(repo, path), "utf8");
@@ -15,6 +15,7 @@ const pages = [
   "CONTRIBUTING.md",
   "SECURITY.md",
   "SUPPORT.md",
+  "docs/adding-a-piece.md",
   ...readdirSync(join(repo, "wiki"))
     .filter((file) => file.endsWith(".md"))
     .map((file) => `wiki/${file}`),

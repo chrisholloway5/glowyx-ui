@@ -8,14 +8,21 @@ glowyx-ui/
 │  ├─ src/components/ui/       core components (one file each)
 │  ├─ src/components/charts/   charts
 │  ├─ src/components/effects/  animated effects
-│  ├─ src/hooks/               shared hooks (reduced motion, in view, …)
+│  ├─ src/components/icons/    icons that move or change
+│  ├─ src/hooks/               hooks (reduced motion, in view, …)
 │  ├─ src/lib/                 what several components share
-│  └─ src/styles/              theme tokens and the two stylesheets
+│  ├─ src/themes/              themes beside the default one
+│  └─ src/styles/              the default theme's tokens and the stylesheets
 ├─ apps/docs/                  the docs site (Next.js, static export → GitHub Pages)
+│  ├─ src/content/items/       one entry for each piece: its page and every list come from it
+│  ├─ src/examples/            the examples on the pages
+│  └─ src/blocks/              templates
 ├─ scripts/                    builds and checks for the package, the registry and the docs
-├─ registry.json               copy-registry manifest
+├─ registry.json               copy-registry manifest, written by a script
 └─ wiki/                       this wiki's source (published by a GitHub Action)
 ```
+
+A piece of the library adds files of its own only. `npm run sync` writes every list from them: the package's exports, `registry.json`, the docs' lists and the counts on the front pages. [Adding a piece](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/adding-a-piece.md) says how.
 
 ## Building blocks
 
