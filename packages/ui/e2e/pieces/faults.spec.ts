@@ -15,6 +15,8 @@ const faults: Readonly<Record<string, RegExp>> = {
   "axe-target": /^target-size: /,
   "narrow-wide": /^at 320px, the page is \d+px wide in 320px: div "Wide" by \d+px$/,
   "narrow-cut": /^at 320px, div "Words that nobody gets to read" is cut off by div/,
+  "narrow-lifting-card": /^at 320px, p "Everything in Starter.*" is cut off by section/,
+  "narrow-lifting-row": /^at 320px, span "€420" is cut off by ul/,
   "large-text-height": /^div "Fits at first" is cut off by div/,
   "large-text-wide": /^the page is \d+px wide in 640px: div "Wide when text is large" by \d+px$/,
   "rtl-wide": /^the page is \d+px wide in 320px: div "Moves out on the left" by/,

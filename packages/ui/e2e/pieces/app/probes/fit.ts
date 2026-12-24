@@ -21,14 +21,10 @@ function texts(): { node: Node; parent: Element; boxes: DOMRect[] }[] {
   return found;
 }
 
-/** Whether a box can move by a transform: it has one, or would get there smoothly. */
-function movable(el: Element): boolean {
-  const { transform, translate, transitionProperty } = getComputedStyle(el);
-  return (
-    transform !== "none" ||
-    translate !== "none" ||
-    /\b(transform|translate)\b/.test(transitionProperty)
-  );
+/** Whether a transform puts a box where it is. What only lifts under the mouse has none until then. */
+function moved(el: Element): boolean {
+  const { transform, translate } = getComputedStyle(el);
+  return transform !== "none" || translate !== "none";
 }
 
 const runsOn = (el: Element) =>
@@ -57,8 +53,8 @@ function within(el: Element, clip: DOMRect): boolean {
 
 /**
  * Whether a text that a box cuts off only waits its turn there: a slide that can't be reached yet, a
- * line of a marquee that runs, a part of a row that moves while another part shows. When nothing of the
- * row shows, it was moved to the wrong place.
+ * line of a marquee that runs, or a part of a row that a transform moves, wholly outside while another
+ * part shows. When nothing of the row shows, it was moved to the wrong place.
  */
 function waits(text: Element, by: Element): boolean {
   if (text.closest("[inert]")) return true;
@@ -75,7 +71,8 @@ function waits(text: Element, by: Element): boolean {
   for (let el: Element | null = text; el && el !== by; el = el.parentElement) {
     if (runsOn(el)) return true;
     const others = Array.from(el.children).filter((child) => child !== part);
-    if (el !== text && movable(el) && others.some((other) => within(other, clip))) return true;
+    if (outside && el !== text && moved(el) && others.some((other) => within(other, clip)))
+      return true;
     part = el;
   }
   return false;
