@@ -24,7 +24,7 @@ Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React d
 | A short screen recording of the effects at the top of the README. The badges are there already | The README is the landing page for everyone who arrives from a link or a search | With `0.2.0` | repository |
 | A **GitHub Release** for each version, with notes from the changelog | Watchers get notified. Releases show in the repo's sidebar and in feeds and newsletters that track releases | Done for `0.1.0`; each version from now | owner publishes it |
 | An **Announcements** post in Discussions for each release, with a GIF | Notifies everyone watching the repo. None posted yet | From `0.2.0` | repository drafts, owner posts |
-| **Starter apps** in the repo (`examples/vite`, `examples/next`), with "Open in StackBlitz" and "Open in CodeSandbox" links. Both sites open a GitHub folder directly | "Try it in ten seconds, no install" turns a visitor into a user | Open | repository |
+| A **starter app** in the repo (`examples/vite`), with an "Open in StackBlitz" link. StackBlitz opens a GitHub folder directly | "Try it in ten seconds, no install" turns a visitor into a user | Open | repository |
 | `good first issue` and `help wanted` labels on small, real tasks. The labels exist; no issue has one yet | GitHub lists them on the repo's `/contribute` page, and goodfirstissue.dev and up-for-grabs.net list projects that add themselves. Contributors bring their own networks | When there are small tasks to hand out | repository |
 | A **social preview image** (Settings → General → Social preview), such as `.github/assets/social-preview.png` | It's the picture shown when the repo link is shared on X, LinkedIn, Slack or Discord | Open. GitHub has no API for it, so it's an upload | **owner** |
 | GitHub Trending | It comes from a burst of stars in a short time, which only launch day produces (below) | Launch | — |
@@ -87,4 +87,4 @@ Spread the posts over a week, each linking the docs. Every post needs your accou
 | Approve `0.2.0` on npm with the second factor ([how](releasing.md)) | The changelog and the notes of its GitHub Release |
 | OpenSSF Best Practices badge | Drafts of the announcements and posts |
 | Search Console and Bing verification | The shadcn directory and curated-list pull requests |
-| 21st.dev account; launch-week posts (HN, X, Reddit, Product Hunt, newsletters) | StackBlitz and CodeSandbox starters |
+| 21st.dev account; launch-week posts (HN, X, Reddit, Product Hunt, newsletters) | A StackBlitz starter |
