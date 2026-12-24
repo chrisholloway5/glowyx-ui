@@ -17,6 +17,7 @@ import {
   DialogClose,
   DialogContent,
   DialogTitle,
+  isApple,
   Kbd,
 } from "glowyx-ui";
 import { ArrowRight, X } from "lucide-react";
@@ -36,7 +37,7 @@ import { focusPage } from "../focus-on-navigate";
 import { SiteLink } from "../site-link";
 import { IconDrawing, Outline } from "./drawing";
 import { BROWSE, type Entry, type EntryGroup, entriesOf, sayCount, start, TRY } from "./entries";
-
+import { CopyKeys, InstallButton, useInstall } from "./install";
 import { noteOn } from "./notes";
 import { Preview } from "./preview";
 import { rank } from "./rank";
@@ -257,6 +258,7 @@ function Search({
   const entry = typed
     ? found.flatMap(({ items }) => items).find(({ id }) => id === current)
     : undefined;
+  const install = useInstall(entry);
 
   useEffect(() => {
     if (waiting || entered.current === undefined) return;
@@ -301,6 +303,7 @@ function Search({
         ref={field}
         placeholder="A name, a prop or a job"
         className="h-14 pe-16"
+        {...(install.command && { "aria-keyshortcuts": isApple() ? "Meta+C" : "Control+C" })}
         onFocus={() => {
           if (isReady.current) return;
           isReady.current = true;
@@ -312,6 +315,7 @@ function Search({
           if (event.key === "Enter" && waiting && !event.repeat && !event.nativeEvent.isComposing) {
             entered.current = typed;
           }
+          install.onKeyDown(event);
         }}
       />
       {note && (
@@ -340,16 +344,35 @@ function Search({
         {typed && found.length > 0 && (
           <div
             aria-hidden="true"
-            className="w-80 shrink-0 overflow-hidden border-border border-s bg-muted/40 max-lg:hidden"
+            className="flex w-80 shrink-0 flex-col border-border border-s bg-muted/40 max-lg:hidden"
           >
-            <Preview entry={entry} texts={library.texts} />
+            <div className="min-h-0 flex-1 overflow-hidden">
+              <Preview entry={entry} texts={library.texts} />
+            </div>
+            {install.command && (
+              <div className="border-border border-t p-2">
+                <InstallButton install={install} />
+              </div>
+            )}
           </div>
         )}
       </div>
       <CommandFooter className="min-h-9 max-sm:hidden">
         <span aria-hidden="true" className="flex items-center gap-1.5">
           <Kbd>↑</Kbd>
-          <Kbd>↓</Kbd> to move, <Kbd>Enter</Kbd> to open
+          <Kbd>↓</Kbd> to move, <Kbd>Enter</Kbd>
+          <span>
+            to open
+            {install.command && (
+              <span className="lg:hidden">
+                , <CopyKeys /> {install.status === "copied" ? "copied" : "to copy its command"}
+              </span>
+            )}
+          </span>
+        </span>
+        <span role="status" className="sr-only">
+          {install.status === "copied" && `Copied: ${install.command}`}
+          {install.status === "failed" && "The command couldn’t be copied."}
         </span>
         <CommandStatus className="ms-auto" />
       </CommandFooter>

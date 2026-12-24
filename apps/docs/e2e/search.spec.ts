@@ -87,6 +87,34 @@ test("the arrow keys move, and Ctrl opens a tab and leaves search open", async (
   await expect(field(page)).toHaveValue("dialog");
 });
 
+test("Ctrl+C copies the command that installs what the row stands for", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.addInitScript(() => localStorage.setItem("glowyx-packages", "pnpm"));
+  const copied = () => page.evaluate(() => navigator.clipboard.readText());
+  await openSearch(page);
+  await page.keyboard.type("modal");
+  await expect(chosen(page)).toHaveAttribute("href", "/docs/components/dialog/");
+  await page.keyboard.press("Control+c");
+  // First what is said, which is gone after two seconds.
+  await expect(dialog(page).getByRole("status").filter({ hasText: "Copied: pnpm" })).toBeAttached();
+  await expect.poll(copied).toMatch(/^pnpm dlx shadcn@latest add https:.*\/r\/dialog\.json$/);
+  await expect(field(page)).toBeFocused();
+
+  // With the mouse, from the row it points at.
+  await page.getByRole("option", { name: /^Alert Dialog/ }).hover();
+  await dialog(page).getByText("Copy install command").click();
+  await expect.poll(copied).toMatch(/alert-dialog\.json$/);
+  await expect(field(page)).toBeFocused();
+
+  // What is marked is what they want.
+  await page.keyboard.press("Control+a");
+  await page.keyboard.press("Control+c");
+  await expect.poll(copied).toBe("modal");
+});
+
 test("Escape closes, clears and returns the focus", async ({ page }) => {
   await openSearch(page);
   await page.keyboard.type("dialog");
