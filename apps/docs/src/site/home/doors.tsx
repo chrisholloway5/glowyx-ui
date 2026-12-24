@@ -1,0 +1,126 @@
+import type { ReactNode } from "react";
+import { counts } from "../../lists/counts.ts";
+import { Picture } from "../picture";
+import type { Width } from "../picture-src";
+import { SiteLink } from "../site-link";
+import { fontCount, inDigits, isThere, pick, templates } from "./facts";
+import { AllOf } from "./links";
+
+/** Words beside a thing: four columns and seven. */
+export function Door({
+  id,
+  title,
+  words,
+  all,
+  children,
+}: {
+  id: string;
+  title: string;
+  words: ReactNode;
+  /** Where the rest is. */
+  all: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className="home-section">
+      <div className="home-say-side">
+        <h2 id={id}>{title}</h2>
+        <p>{words}</p>
+        <p>{all}</p>
+      </div>
+      <div className="home-do">{children}</div>
+    </section>
+  );
+}
+
+/** Two rows of the same height, a desktop beside a tablet and a phone, and the same turned round. */
+const screens: readonly (readonly Width[])[] = [
+  [1280, 768, 360],
+  [360, 768, 1280],
+];
+
+export function TemplatesDoor() {
+  const count = templates.length;
+  const shown = pick(
+    [
+      "landing-restaurant",
+      "sign-in-split",
+      "shop-home",
+      "analytics-dashboard",
+      "pricing-page",
+      "chat-app",
+    ],
+    templates,
+    6,
+  ).map((id) => templates.find((item) => item.id === id) ?? templates[0]);
+  // With fewer than six, one shows itself at all three widths.
+  const rows = screens
+    .slice(0, shown.length < 6 ? 1 : 2)
+    .map((widths, row) =>
+      widths.map((width, at) => ({ width, item: shown[row * 3 + at] ?? shown[0] })),
+    );
+  return (
+    <Door
+      id="whole-page"
+      title="Start from a whole page"
+      words={
+        count === 1
+          ? "An analytics dashboard, put together from the charts and the controls. See it at phone, tablet and desktop width, then copy it."
+          : `${inDigits(count)} templates, from a sign-in form to a shop. See one at phone, tablet and desktop width, then copy it.`
+      }
+      all={
+        <AllOf href="/docs/blocks/">
+          {count === 1 ? "The template" : `All ${inDigits(count)} templates`}
+        </AllOf>
+      }
+    >
+      <div className="home-screens">
+        {rows.map((row) => (
+          // biome-ignore lint/a11y/noRedundantRoles: Safari drops a list's role with its bullets
+          <ul key={row.map(({ width }) => width).join()} role="list">
+            {row.map(({ width, item }) =>
+              item ? (
+                <li key={width} data-width={width}>
+                  <SiteLink href={`/docs/blocks/${item.id}/`}>
+                    <div className="home-screen">
+                      <Picture id={item.id} width={width} />
+                    </div>
+                    <span>{item.title}</span>
+                  </SiteLink>
+                </li>
+              ) : null,
+            )}
+          </ul>
+        ))}
+      </div>
+    </Door>
+  );
+}
+
+export function IconsDoor() {
+  return (
+    <Door
+      id="icons"
+      title="What icon do you need?"
+      words={`${inDigits(counts.drawings)} drawings, each in five styles. Type a thing or a job.`}
+      all={<AllOf href="/docs/icons/">All {inDigits(counts.drawings)} icons</AllOf>}
+    >
+      <p>…</p>
+    </Door>
+  );
+}
+
+export function FontsDoor() {
+  return (
+    <Door
+      id="fonts"
+      title="Your words, four typefaces"
+      words="Open fonts, served from this site."
+      all={<AllOf href="/docs/fonts/">All {inDigits(fontCount)} fonts</AllOf>}
+    >
+      <p>…</p>
+    </Door>
+  );
+}
+
+export const iconsAreThere = isThere("/docs/icons/");

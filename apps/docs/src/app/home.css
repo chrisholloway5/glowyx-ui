@@ -1,1 +1,405 @@
-/* The front page's own styles. app/page.tsx loads them, and no other page does. */
+/*
+ * The front page's own styles: the lamp, the first view and the wall. app/page.tsx loads them, and no
+ * other page does. Every class starts with home-, for what stands on this page is the library itself.
+ */
+@property --home-reach {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 160px;
+}
+
+:root {
+  --t: 0.7382; /* where the lamp stands: 265 of 359 */
+  /* How strongly each colour of the light is laid down. */
+  --home-w1: 46%;
+  --home-w2: 34%;
+  --home-w3: 42%;
+}
+.dark {
+  --home-w1: 52%;
+  --home-w2: 30%;
+  --home-w3: 22%;
+}
+
+/*
+ * The widths below are the page's own and not the window's: these also count the size of the text, so
+ * whoever reads at twice the size gets the layout that has room for it.
+ */
+.home {
+  container: home / inline-size;
+}
+.home-first,
+.home-wall,
+.home-section,
+.home-footer {
+  --gut: 1.5rem;
+  width: 100%;
+  max-width: 80rem; /* the header's column */
+  margin-inline: auto;
+  padding-inline: var(--gut);
+}
+
+/* The first view: what it is and how to have it, beside sixteen components at work. */
+.home-top {
+  position: relative;
+  overflow-x: clip; /* the light goes on past the edge of a window that is no wider than the page */
+}
+.home-first {
+  display: grid;
+  grid-template:
+    "words show" auto
+    "numbers made" auto
+    / minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.75rem 3rem;
+  padding-block: 3.25rem 2.75rem;
+}
+.home-words {
+  grid-area: words;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.home :is(h1, h2) {
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere; /* for a visitor who sets letters far apart on a phone */
+}
+.home h1 {
+  margin-inline-start: -0.05em;
+  font-size: clamp(2.375rem, min(4.2vw, 7svh), 3.5rem);
+}
+.home-words > p {
+  max-width: 34em;
+  margin-top: 1rem;
+}
+.home-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.home-npm {
+  width: auto;
+}
+.home-small,
+.home-numbers,
+.home-made-of {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+.home-words > .home-small {
+  margin-top: 0.75rem;
+}
+.home-numbers {
+  grid-area: numbers;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0 1rem;
+}
+.home-numbers b {
+  color: var(--foreground);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.home-made-of {
+  grid-area: made;
+}
+.home-made-of a,
+.home-numbers a {
+  border-radius: calc(var(--radius) * 0.25);
+  text-underline-offset: 4px;
+}
+.home-made-of a {
+  color: var(--foreground);
+}
+
+/* The light: one pool of the theme's three glows behind the cards. No text ever stands on it. */
+.home-show {
+  position: relative;
+  grid-area: show;
+  min-width: 0;
+  isolation: isolate;
+}
+.home-pool {
+  position: absolute;
+  inset: -3.25rem -2.5rem -1.5rem -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+}
+.home-pool i {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc((var(--t) - 0.62) * 34%));
+  background:
+    radial-gradient(
+      closest-side at 62% 42%,
+      color-mix(in oklab, var(--glow-1) var(--home-w1), transparent),
+      color-mix(in oklab, var(--glow-1) calc(var(--home-w1) * 0.42), transparent) 55%,
+      transparent
+    ),
+    radial-gradient(
+      closest-side at 30% 62%,
+      color-mix(in oklab, var(--glow-2) var(--home-w2), transparent),
+      color-mix(in oklab, var(--glow-2) calc(var(--home-w2) * 0.42), transparent) 55%,
+      transparent
+    ),
+    radial-gradient(
+      closest-side at 72% 74%,
+      color-mix(in oklab, var(--glow-3) var(--home-w3), transparent),
+      color-mix(in oklab, var(--glow-3) calc(var(--home-w3) * 0.42), transparent) 55%,
+      transparent
+    );
+}
+
+/* The wall: the name of a category on two columns, its pictures on ten. */
+.home-wall {
+  padding-bottom: 1rem;
+}
+.home-wall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.home h2 {
+  font-size: clamp(min(1.875rem, 9.4vw), 3.1vw, 2.5rem);
+}
+.home-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 10fr);
+  gap: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-block: 1.25rem;
+}
+.home-row h3 {
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+.home-row p {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--muted-foreground);
+}
+.home-row ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+}
+.home-piece a,
+.home-screens a {
+  display: block;
+  border-radius: calc(var(--radius) * 0.625);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+}
+.home-piece a > span,
+.home-screens a > span {
+  display: block;
+  margin-top: 0.375rem;
+  overflow-wrap: anywhere;
+}
+.home-plate,
+.home-screen {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.625);
+  background: var(--muted);
+  transition: border-color 150ms;
+}
+
+/* Below the wall: words on four columns, things on seven. */
+.home-section {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  padding-top: 8rem;
+}
+.home-say-side {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.125rem;
+  padding-inline-end: 3.5rem;
+}
+.home-say-side > p {
+  max-width: 31em;
+}
+.home-do {
+  grid-column: span 7;
+  min-width: 0;
+}
+.home-screens {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.home-screens ul {
+  display: flex;
+  gap: 1rem;
+}
+/* Widths in the proportion of the three screens, so that a row has one height. */
+.home-screens li {
+  flex: 1.6 1 0;
+  min-width: 0;
+}
+.home-screens li[data-width="768"] {
+  flex-grow: 0.7494;
+}
+.home-screens li[data-width="360"] {
+  flex-grow: 0.4865;
+}
+
+.home-route {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.home-route + .home-route {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  padding-top: 2rem;
+}
+.home-route h3 {
+  margin-bottom: -0.5rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.home-facts {
+  margin-top: 2.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+.home-facts > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 2px 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-block: 0.875rem;
+}
+.home-facts dt {
+  font-weight: 600;
+}
+.home-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-top: 8rem;
+  padding-block: 1.75rem 2.5rem;
+  font-size: 0.875rem;
+}
+.home-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-inline-start: auto;
+}
+
+/* What answers the pointer and the keyboard. */
+.home-made-of a:hover,
+.home-numbers a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+.home :is(.home-made-of, .home-numbers, .home-piece, .home-screens) a:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.home :is(.home-piece, .home-screens li) a:hover {
+  color: var(--foreground);
+  & > :is(.home-plate, .home-screen) {
+    border-color: var(--foreground);
+  }
+}
+
+@container home (width < 60rem) {
+  .home-first {
+    grid-template: "words" auto "show" auto "made" auto "numbers" auto / minmax(0, 1fr);
+    padding-block: 2.75rem 3.5rem;
+  }
+  .home-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.25rem 1.75rem;
+  }
+  .home-row > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .home-row ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .home-piece:nth-child(n + 5) {
+    display: none;
+  }
+  .home-section {
+    padding-top: 6rem;
+  }
+  .home-say-side,
+  .home-do {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+  .home-do {
+    margin-top: 2.25rem;
+  }
+  .home-footer {
+    margin-top: 6rem;
+  }
+}
+@container home (width < 40rem) {
+  .home-first,
+  .home-wall,
+  .home-section,
+  .home-footer {
+    --gut: 1rem;
+  }
+  .home h1 {
+    font-size: min(
+      3rem,
+      (100cqi - 2rem) *
+      0.122
+    ); /* the longest word fits, whatever the size of the text */
+  }
+  .home-npm {
+    width: 100%;
+  }
+  .home-row ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-screens ul {
+    flex-wrap: wrap;
+  }
+  .home-screens li[data-width="1280"] {
+    flex-basis: 100%;
+  }
+}
+
+/* A phone at twice the text size. */
+@container home (width < 14rem) {
+  .home-row ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (scripting: none) {
+  [data-needs-script] {
+    display: none;
+  }
+}

@@ -13,8 +13,8 @@ const Drawn: ComponentType | undefined =
 
 const canFocus = "a[href], button, input:not([type=hidden]), [tabindex='0']";
 
-/** As high as the live form, so that nothing moves when it comes late. */
-const room = "min-h-96";
+/** Without a drawing the box keeps the live form's height, so that nothing moves when it comes late. */
+const room = "empty:min-h-92";
 
 /**
  * The order form: the HTML that the build drew, until it can be seen. Then its script arrives and the
