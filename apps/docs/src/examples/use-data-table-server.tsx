@@ -74,7 +74,7 @@ export default function UseDataTableServer() {
         <TableHeader>
           <TableRow>
             <TableHead>Parcel</TableHead>
-            <TableHead className="text-end" sort={state.sort[0]?.direction}>
+            <TableHead numeric sort={state.sort[0]?.direction}>
               <TableSortButton onClick={() => table.toggleSort("weight")}>
                 Weight in kg
               </TableSortButton>
@@ -87,7 +87,7 @@ export default function UseDataTableServer() {
               <TableHead scope="row" className="font-normal text-foreground">
                 {parcel.id}
               </TableHead>
-              <TableCell className="text-end tabular-nums">{parcel.weight.toFixed(1)}</TableCell>
+              <TableCell numeric>{parcel.weight.toFixed(1)}</TableCell>
             </TableRow>
           ))}
         </TableBody>

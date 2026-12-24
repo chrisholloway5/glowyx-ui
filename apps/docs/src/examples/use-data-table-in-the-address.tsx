@@ -32,7 +32,7 @@ const plants: Plant[] = [
 ];
 const columns: DataColumn<Plant>[] = [
   { id: "name", header: "Plant", sortable: true },
-  { id: "height", header: "Height in cm", sortable: true },
+  { id: "height", header: "Height in cm", sortable: true, align: "end" },
 ];
 
 /** A sort as one word: "height", or "-height" for downwards. */
@@ -71,8 +71,12 @@ export default function UseDataTableInTheAddress() {
         <TableCaption className="sr-only">Plants</TableCaption>
         <TableHeader>
           <TableRow>
-            {table.visibleColumns.map(({ id, header }) => (
-              <TableHead key={id} sort={sort[0]?.column === id ? sort[0].direction : undefined}>
+            {table.visibleColumns.map(({ id, header, align }) => (
+              <TableHead
+                key={id}
+                numeric={align === "end"}
+                sort={sort[0]?.column === id ? sort[0].direction : undefined}
+              >
                 <TableSortButton onClick={() => table.toggleSort(id)}>{header}</TableSortButton>
               </TableHead>
             ))}
@@ -84,7 +88,7 @@ export default function UseDataTableInTheAddress() {
               <TableHead scope="row" className="font-normal text-foreground">
                 {plant.name}
               </TableHead>
-              <TableCell>{plant.height}</TableCell>
+              <TableCell numeric>{plant.height}</TableCell>
             </TableRow>
           ))}
         </TableBody>

@@ -38,8 +38,8 @@ const rooms: Room[] = [
 // Outside the component, so that they are the same ones in every render.
 const columns: DataColumn<Room>[] = [
   { id: "name", header: "Room", sortable: true },
-  { id: "floor", header: "Floor", sortable: true },
-  { id: "seats", header: "Seats", sortable: true },
+  { id: "floor", header: "Floor", sortable: true, align: "end" },
+  { id: "seats", header: "Seats", sortable: true, align: "end" },
 ];
 
 export default function UseDataTableClient() {
@@ -67,8 +67,12 @@ export default function UseDataTableClient() {
         <TableCaption className="sr-only">Meeting rooms</TableCaption>
         <TableHeader>
           <TableRow>
-            {table.visibleColumns.map(({ id, header }) => (
-              <TableHead key={id} sort={sort[0]?.column === id ? sort[0].direction : undefined}>
+            {table.visibleColumns.map(({ id, header, align }) => (
+              <TableHead
+                key={id}
+                numeric={align === "end"}
+                sort={sort[0]?.column === id ? sort[0].direction : undefined}
+              >
                 <TableSortButton onClick={() => table.toggleSort(id)}>{header}</TableSortButton>
               </TableHead>
             ))}
@@ -80,8 +84,8 @@ export default function UseDataTableClient() {
               <TableHead scope="row" className="font-normal text-foreground">
                 {room.name}
               </TableHead>
-              <TableCell>{room.floor}</TableCell>
-              <TableCell>{room.seats}</TableCell>
+              <TableCell numeric>{room.floor}</TableCell>
+              <TableCell numeric>{room.seats}</TableCell>
             </TableRow>
           ))}
         </TableBody>
