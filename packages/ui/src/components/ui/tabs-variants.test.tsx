@@ -164,6 +164,53 @@ describe("TabsList with a menu", () => {
     expect(shownTabs()).toEqual(["Overview", "Reports"]);
   });
 
+  /** Tabs that people can close, or open more of. */
+  const files = (open: string[], value: string) => (
+    <>
+      <style>{css}</style>
+      <Tabs value={value}>
+        <TabsList aria-label="Files" overflow="menu">
+          {open.map((name) => (
+            <TabsTrigger key={name} value={name}>
+              {name}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
+    </>
+  );
+
+  it("keeps the selected tab and its focus when one before it is closed", () => {
+    const { rerender } = render(files(names, "Reports"));
+    const tab = screen.getByRole("tab", { name: "Reports" });
+    tab.focus();
+    rerender(files(names.slice(1), "Reports"));
+    expect(tab).toBeInTheDocument();
+    expect(tab).toHaveFocus();
+    expect(shownTabs()).toEqual(["Orders", "Reports"]);
+  });
+
+  it("keeps a selected tab in the row that is drawn anew", async () => {
+    const { rerender } = render(files(names, "Reports"));
+    // The same tab for the app, another element for the page.
+    const again = (
+      <>
+        <style>{css}</style>
+        <Tabs value="Reports">
+          <TabsList aria-label="Files" overflow="menu">
+            {names.map((name) => (
+              <TabsTrigger key={`${name}-2`} value={name}>
+                {name}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      </>
+    );
+    rerender(again);
+    await vi.waitFor(() => expect(shownTabs()).toEqual(["Overview", "Reports"]));
+  });
+
   it("walks the tabs in the row only", async () => {
     render(<Shop list={{ overflow: "menu" }} />);
     await userEvent.click(screen.getByRole("tab", { name: "Overview" }));

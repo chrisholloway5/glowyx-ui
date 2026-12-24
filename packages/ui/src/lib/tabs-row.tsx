@@ -328,7 +328,12 @@ export const TabsRow = forwardRef<HTMLDivElement, TabsRowProps>(function TabsRow
     onSelection(true);
     if (!list.current || typeof MutationObserver === "undefined") return;
     const observer = new MutationObserver(() => onSelection(false));
-    observer.observe(list.current, { attributeFilter: ["aria-selected"], subtree: true });
+    // childList for a selected tab that is drawn anew: another element, but selected from the start.
+    observer.observe(list.current, {
+      attributeFilter: ["aria-selected"],
+      childList: true,
+      subtree: true,
+    });
     return () => observer.disconnect();
   }, [onSelection, crowd]);
 
@@ -483,13 +488,14 @@ function ArrowsBox({
   );
 }
 
-/** The children, also those in a fragment. */
-function flatten(children: ReactNode): ReactNode[] {
-  return Children.toArray(children).flatMap((child) =>
-    isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
-      ? flatten(child.props.children)
-      : [child],
-  );
+/** The children, out of their fragments. In each of those the keys begin anew, so theirs goes before. */
+function flatten(children: ReactNode, around = ""): { key: string; child: ReactNode }[] {
+  return Children.toArray(children).flatMap((child, at) => {
+    const key = `${around}${isValidElement(child) ? child.key : at}`;
+    return isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
+      ? flatten(child.props.children, key)
+      : [{ key, child }];
+  });
 }
 
 const inMenu: TabPlace = { as: "menu" };
@@ -507,13 +513,14 @@ function MenuBox({
   labels: TabsRowProps["labels"];
 }) {
   const all = flatten(children);
-  const [elements] = useState(() => new Map<number, HTMLElement>());
+  const [elements] = useState(() => new Map<string, HTMLElement>());
   const chosen = useRef<HTMLElement | null>(null);
   const box = useRef<HTMLElement | null>(null);
   const { ref, itemRef, moreRef, hidden } = useOverflowItems({
     count: all.length,
     priority(index) {
-      const tab = elements.get(index);
+      // By its key: while rendering, its place may still be that of another tab.
+      const tab = elements.get(all[index]?.key ?? "");
       if (!tab) return 0;
       if (tab === stay.selected) return Number.POSITIVE_INFINITY;
       return tab === stay.brought ? 1 : 0;
@@ -539,11 +546,11 @@ function MenuBox({
       )}
     >
       {row(
-        all.map((child, index) => (
+        all.map(({ key, child }, index) => (
           <RowPlace
-            // biome-ignore lint/suspicious/noArrayIndexKey: toArray gave each tab its own key, inside
-            key={index}
-            index={index}
+            // Its own, so that a tab keeps the focus when one before it comes or goes.
+            key={key}
+            id={key}
             itemRef={itemRef(index)}
             elements={elements}
             className={cn(
@@ -603,13 +610,13 @@ function MenuBox({
                   value={{
                     ...inMenu,
                     choose() {
-                      chosen.current = elements.get(index) ?? null;
+                      chosen.current = elements.get(all[index]?.key ?? "") ?? null;
                       // The tab itself does the rest, with its own onClick.
                       chosen.current?.click();
                     },
                   }}
                 >
-                  {all[index]}
+                  {all[index]?.child}
                 </PlaceContext.Provider>
               ))}
             </MenuContent>
@@ -621,26 +628,26 @@ function MenuBox({
 }
 
 function RowPlace({
-  index,
+  id,
   itemRef,
   elements,
   className,
   children,
 }: {
-  index: number;
+  id: string;
   itemRef: RefCallback<HTMLElement>;
-  elements: Map<number, HTMLElement>;
+  elements: Map<string, HTMLElement>;
   className: string;
   children: ReactNode;
 }) {
   // The same function each time: another one would let go of the tab, and the row be measured again.
   const ref = useCallback(
     (element: HTMLElement | null) => {
-      if (element) elements.set(index, element);
-      else elements.delete(index);
+      if (element) elements.set(id, element);
+      else elements.delete(id);
       itemRef(element);
     },
-    [index, itemRef, elements],
+    [id, itemRef, elements],
   );
   const place = useMemo<TabPlace>(
     () => ({
