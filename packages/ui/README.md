@@ -65,9 +65,9 @@ export default function App() {
 }
 ```
 
-`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, above your own stylesheet in `src/main.tsx` or `app/layout.tsx`. Then a class you pass with `className` wins over ours. Its classes reach the components only, so the layout classes in the docs' examples, such as `flex` and `gap-4`, are yours to write if you don't use Tailwind.
+`glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, above your own stylesheet in `src/main.tsx` or `app/layout.tsx`. Then a class you pass with `className` wins over ours. Its classes reach the components only, so the other classes in the docs' examples, such as `flex`, `gap-4` and `sr-only`, are yours to write if you don't use Tailwind.
 
-An app with Tailwind CSS v4 or shadcn/ui needs the theme above, not this file: it takes shadcn/ui's own components for ours and restyles them.
+If your Tailwind CSS v4 has no prefix, use the theme above, not this file. Never import it as it is beside shadcn/ui: it takes shadcn/ui's own components for ours and restyles them.
 
 **For dark mode**, add the class `dark` to `<html>`.
 
