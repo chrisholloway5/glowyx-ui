@@ -20,6 +20,7 @@ export default function StatusDotAlone() {
           </li>
         ))}
       </ul>
+      <p className="text-muted-foreground text-xs">Failed on Wed, saved in part on Thu.</p>
     </div>
   );
 }
