@@ -107,6 +107,10 @@ function readFilter<Row>(isNot: boolean, text: string, field: QueryField<Row>) {
     : undefined;
 }
 
+/** The day a `Date` is here, as everywhere else in a table. JSON would write the day it is in London. */
+const plainDay = (value: unknown) =>
+  value instanceof Date ? value.toLocaleDateString("sv") : value;
+
 /** A condition as the text of a parameter, or `undefined` while it isn't whole. */
 function writeFilter<Row>(
   { operator, value }: QueryCondition,
@@ -116,8 +120,7 @@ function writeFilter<Row>(
     id: "x",
     field: "x",
     operator,
-    // The day it is here, as everywhere else in a table. JSON would write the day it is in London.
-    value: value instanceof Date ? value.toLocaleDateString("sv") : value,
+    value: Array.isArray(value) ? value.map(plainDay) : plainDay(value),
   };
   if (!isConditionComplete(condition, [plainly(field)])) return undefined;
   const said = conditionsToSearch([condition]);

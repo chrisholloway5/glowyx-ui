@@ -120,6 +120,12 @@ describe("tableToSearch", () => {
     expect(there({ page: 2 }, { search })).toBe("tab=open&tag=a&tag=b&page=2");
   });
 
+  it("takes the two Dates of a range as the days they are here", () => {
+    const days = [new Date(2026, 11, 1, 0, 30), new Date(2026, 11, 24, 23, 30)];
+    const { filters } = back(there({ filters: [filter("due", "between", days)] }));
+    expect(filters).toMatchObject([{ operator: "between", value: ["2026-12-01", "2026-12-24"] }]);
+  });
+
   it("takes a Date in a filter as the day it is here", () => {
     const text = there({ filters: [filter("due", "is", new Date(2026, 11, 24, 23, 30))] });
     expect(text).toBe("due=2026-12-24");
