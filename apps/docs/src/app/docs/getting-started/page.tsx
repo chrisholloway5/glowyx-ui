@@ -66,8 +66,11 @@ const tailwindStyles = `@import "tailwindcss";
 /* Your dark: classes follow .dark,
    as the components do. Leave this
    out if yours follow the system. */
-@custom-variant dark
-  (&:where(.dark, .dark *));`;
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+}`;
 
 const prefixStyles = `@layer theme, base, glowyx,
   components, utilities;

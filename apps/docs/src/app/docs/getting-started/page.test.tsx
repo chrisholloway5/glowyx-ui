@@ -66,6 +66,24 @@ describe("Getting started", () => {
     expect(css).toMatch(/\.rounded-lg \{\s*border-radius: var\(--radius\)/);
   });
 
+  // Tailwind's own parser takes a line break after a variant's name, PostCSS doesn't, and Next.js
+  // apps go through PostCSS. The READMEs give the same lines: front-pages.test.ts compares them.
+  it("gives stylesheets that Tailwind compiles through PostCSS too", async () => {
+    const plugin = createRequire(import.meta.url).resolve("@tailwindcss/postcss");
+    const postcss = createRequire(plugin)("postcss");
+    const sheets = snippets.filter((snippet) => snippet.includes('@import "tailwindcss"'));
+    expect(sheets).toHaveLength(2);
+    for (const sheet of sheets) {
+      // Only their own lines: the package's stylesheets aren't built when this runs.
+      const css = sheet.replace(/@import "glowyx-ui\/[^;]*;/g, "");
+      const { default: tailwind } = await import("@tailwindcss/postcss");
+      const result = await postcss([tailwind({ base: styles, optimize: false })]).process(css, {
+        from: join(import.meta.dirname, "app.css"),
+      });
+      expect(result.css).toContain("@layer theme");
+    }
+  });
+
   it("puts the prebuilt styles below an app's own prefixed classes", async () => {
     const { build } = await compile(snippetWith("prefix(tw)"), {
       loadStylesheet: async (id, base) => ({

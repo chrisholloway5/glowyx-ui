@@ -35,8 +35,11 @@ body {
 /* Your dark: classes follow .dark,
    as the components do. Leave this
    out if yours follow the system. */
-@custom-variant dark
-  (&:where(.dark, .dark *));
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+}
 ```
 
 **Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then the classes you pass with `className` win over ours.
