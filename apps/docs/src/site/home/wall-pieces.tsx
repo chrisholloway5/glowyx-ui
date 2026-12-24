@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { pictureSrc } from "../picture-src";
 import { SiteLink } from "../site-link";
 import { LivePiece } from "./live-piece";
@@ -7,8 +8,17 @@ import { LivePiece } from "./live-piece";
 /** A piece of the wall: its id, its title, and `true` where no picture of it has been taken. */
 export type Tile = readonly [id: string, title: string, bare?: true];
 
-/** These two are drawn on the page itself, in the visitor's colour, once they are near. */
-const live = { "line-chart": "chart", aurora: "light" } as const;
+/** These are drawn on the page itself, in the visitor's colour, once they are near. */
+const live = {
+  "line-chart": "line",
+  "donut-chart": "donut",
+  "bar-chart": "bars",
+  sparkline: "sparkline",
+  aurora: "light",
+} as const;
+
+/** A row with a gap at its end looks unfinished: a few pieces fill it with larger pictures. */
+const across = (count: number) => Math.max(4, Math.min(6, count));
 
 /**
  * The pictures of a row, each a link. The pictures are `Picture` without its class names: the page has
@@ -19,7 +29,7 @@ export function WallPieces({ tiles }: { tiles: readonly Tile[] }) {
   return (
     // Safari drops a list's role with its bullets.
     // biome-ignore lint/a11y/noRedundantRoles: for Safari
-    <ul role="list">
+    <ul role="list" style={{ "--across": across(tiles.length) } as CSSProperties}>
       {tiles.map(([id, title, bare]) => {
         const runs = live[id as keyof typeof live];
         const picture = bare

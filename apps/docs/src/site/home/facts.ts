@@ -177,10 +177,10 @@ const picks: Readonly<Record<string, readonly string[]>> = {
   ],
   charts: [
     "line-chart",
-    "sankey-chart",
     "donut-chart",
-    "heatmap",
     "bar-chart",
+    "sankey-chart",
+    "heatmap",
     "radar-chart",
     "area-chart",
     "treemap",
@@ -268,18 +268,43 @@ export interface WallRow {
 /** Across from a wide window to a phone's: six pictures, then four. */
 export const ACROSS = 6;
 
+/**
+ * The wall begins with what shows itself best, and sets loud rows between quiet ones. The rest follow
+ * as everywhere else.
+ */
+const wallOrder: readonly string[] = [
+  "charts",
+  "forms",
+  "background-effects",
+  "overlays",
+  "interactive-effects",
+  "data-display",
+  "text-effects",
+  "navigation",
+  "commerce",
+  "dates",
+  "ai",
+  "feedback",
+  "icons",
+  "layout",
+  "media",
+];
+const inOrder = (id: string) => (wallOrder.includes(id) ? wallOrder.indexOf(id) : wallOrder.length);
+
 /** Every category of drawn pieces, with the few that stand for it. */
 export const wall: readonly WallRow[] = (
   Object.entries(categories) as [DrawnItem["category"], string][]
-).flatMap(([id, title]) => {
-  const all = drawn.filter(({ category }) => category === id);
-  const wanted = picks[id];
-  if (all.length === 0 || !wanted) return [];
-  const chosen = wanted.flatMap((name) => all.find((item) => item.id === name) ?? []);
-  const rest = all.filter((item) => !chosen.includes(item));
-  const pieces = [...chosen, ...rest].slice(0, ACROSS);
-  return [{ id, title, count: all.length, href: categoryHref(id), pieces }];
-});
+)
+  .sort(([one], [other]) => inOrder(one) - inOrder(other))
+  .flatMap(([id, title]) => {
+    const all = drawn.filter(({ category }) => category === id);
+    const wanted = picks[id];
+    if (all.length === 0 || !wanted) return [];
+    const chosen = wanted.flatMap((name) => all.find((item) => item.id === name) ?? []);
+    const rest = all.filter((item) => !chosen.includes(item));
+    const pieces = [...chosen, ...rest].slice(0, ACROSS);
+    return [{ id, title, count: all.length, href: categoryHref(id), pieces }];
+  });
 
 const pages = items.filter(hasPage);
 

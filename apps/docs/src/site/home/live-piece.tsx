@@ -10,11 +10,16 @@ import { useWidth } from "../use-width";
  * picture, which doesn't change with the size of the text around it.
  */
 const WIDTH = 20;
-const HEIGHT = 12.5;
+/** The ring needs this much to have its legend beside it. */
+const WIDER: Partial<Record<keyof typeof pieces, number>> = { donut: 26 };
+const PLATE = 8 / 5;
 const rem = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
 
 const pieces = {
-  chart: () => import("./live-chart").then((file) => file.LiveChart),
+  line: () => import("./live-chart").then((file) => file.LiveLine),
+  donut: () => import("./live-chart").then((file) => file.LiveDonut),
+  bars: () => import("./live-chart").then((file) => file.LiveBars),
+  sparkline: () => import("./live-chart").then((file) => file.LiveSparkline),
   light: () => import("./live-light").then((file) => file.LiveLight),
 };
 
@@ -26,6 +31,7 @@ export function LivePiece({ runs, children }: { runs: keyof typeof pieces; child
   const [box, width] = useWidth<HTMLDivElement>();
   const near = useInView(box, { rootMargin: "200px 0px" });
   const still = useStill();
+  const laid = WIDER[runs] ?? WIDTH;
   const [Piece, setPiece] = useState<ComponentType<{ still: boolean }>>();
 
   useEffect(() => {
@@ -53,9 +59,9 @@ export function LivePiece({ runs, children }: { runs: keyof typeof pieces; child
           data-live-piece={runs}
           className="absolute top-0 left-0 origin-top-left bg-background"
           style={{
-            width: `${WIDTH}rem`,
-            height: `${HEIGHT}rem`,
-            transform: `scale(${width / (WIDTH * rem())})`,
+            width: `${laid}rem`,
+            height: `${laid / PLATE}rem`,
+            transform: `scale(${width / (laid * rem())})`,
           }}
         >
           <Piece still={still || !near} />

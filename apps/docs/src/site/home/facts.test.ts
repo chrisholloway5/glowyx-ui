@@ -59,6 +59,15 @@ describe("the wall", () => {
     expect(wall.reduce((sum, { count }) => sum + count, 0)).toBe(drawn.length);
   });
 
+  it("begins with the charts, which are live and wear the visitor's colour", () => {
+    expect(wall[0]?.id).toBe("charts");
+    expect(wall[0]?.pieces.slice(0, 3).map(({ id }) => id)).toEqual([
+      "line-chart",
+      "donut-chart",
+      "bar-chart",
+    ]);
+  });
+
   it("shows each piece once, six to a row where there are six", () => {
     for (const { count, pieces } of wall) expect(pieces).toHaveLength(Math.min(count, ACROSS));
     const shown = wall.flatMap(({ pieces }) => pieces.map(({ id }) => id));
