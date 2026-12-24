@@ -29,7 +29,8 @@ const faults: Readonly<Record<string, RegExp>> = {
   "reduced-motion-css": /^spin runs on div$/,
   "reduced-motion-script": /^div moves or changes by itself, at \d+,\d+ \(\d+ × \d+ px\)$/,
   "reduced-motion-carousel": /^div moves by itself \(transform\)$/,
-  "reduced-motion-pictures": /^div moves or changes by itself, at \d+,\d+ \(80 × 80 px\)$/,
+  "reduced-motion-pictures":
+    /^div "Holiday" moves or changes by itself, at \d+,\d+ \(80 × 80 px\)$/,
   "reduced-motion-typing": /^the words of p.* change more than once a second$/,
   "forced-colors-bar": /^div can't be seen in forced colours$/,
   "forced-colors-track": /^span can't be seen in forced colours$/,
@@ -39,7 +40,13 @@ const faults: Readonly<Record<string, RegExp>> = {
 };
 
 /** Pages with nothing wrong, so no check may say anything of them. */
-const soundPages = ["sound", "sound-carousel", "sound-countdown", "sound-marquee", "sound-ticker"];
+const soundPages = [
+  "sound",
+  "sound-carousel",
+  "sound-countdown",
+  "sound-marquee",
+  "sound-ticker",
+];
 
 /** What server.ts says of the pages that a server and a browser don't agree on. */
 const serverFaults: Readonly<Record<string, RegExp>> = {
@@ -72,7 +79,10 @@ for (const [fault, problem] of Object.entries(faults)) {
   const name = names.find((name) => fault.startsWith(`${name}-`)) as Checked;
   test(`the check ${name} sees ${fault}`, async ({ page: tab }) => {
     const problems = await checks[name](tab, page(fault));
-    expect(problems.filter((line) => problem.test(line))).not.toEqual([]);
+    expect(
+      problems.filter((line) => problem.test(line)),
+      `it says: ${problems.join(" | ") || "nothing"}`,
+    ).not.toEqual([]);
   });
 }
 
