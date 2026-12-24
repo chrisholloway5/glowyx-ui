@@ -43,6 +43,20 @@ it("answers where the active mark is, and again when the marks scroll", () => {
   expect(place()).toBeNull();
 });
 
+it("goes with a mark that new data moves", () => {
+  let left = 60;
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+    return this.getAttribute("data-slot") === "x-active"
+      ? new DOMRect(left, 40, 20, 20)
+      : new DOMRect(20, 0, 200, 100);
+  });
+  const { rerender } = render(<Plot at={3} />);
+  expect(place().x).toBe(25);
+  left = 160;
+  rerender(<Plot at={3} />);
+  expect(place().x).toBe(75);
+});
+
 it("has a place while nothing can be measured", () => {
   render(<Plot at={0} />);
   expect(place()).toEqual({ x: 50, y: 50, clear: 12 });
