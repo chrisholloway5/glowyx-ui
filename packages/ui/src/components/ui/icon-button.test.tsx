@@ -165,6 +165,18 @@ describe("IconButton", () => {
     await waitFor(() => expect(tooltip()).toHaveTextContent("Our code"));
   });
 
+  it("keeps the tooltip of a link that is told to be disabled, and hands it no prop of a button", async () => {
+    const onError = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <IconButton label="Our code" disabled nativeButton={false} render={<a href="#code" />} />,
+    );
+    expect(onError).not.toHaveBeenCalled();
+    onError.mockRestore();
+    await userEvent.tab();
+    expect(screen.getByRole("link", { name: "Our code" })).toHaveFocus();
+    await waitFor(() => expect(tooltip()).toHaveTextContent("Our code"));
+  });
+
   it("passes its size, shape, id, slot, ref, classes and props on", () => {
     const ref = createRef<HTMLElement>();
     render(<IconButton ref={ref} label="Copy" size="xs" shape="square" id="copy" name="copy" />);

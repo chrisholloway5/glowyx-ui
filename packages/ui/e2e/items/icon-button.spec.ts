@@ -31,6 +31,35 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+test.describe("in forced colours", () => {
+  test.use({ contextOptions: { forcedColors: "active" } });
+
+  test("a dot is filled and stands out on every button", async ({ page }) => {
+    await open(page);
+    const picture = (await page.screenshot()).toString("base64");
+    const differs = await page.getByTestId("dots").evaluate(async (box, picture) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${picture}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      [canvas.width, canvas.height] = [image.width, image.height];
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      context?.drawImage(image, 0, 0);
+      const scale = image.width / innerWidth;
+      const at = (x: number, y: number) =>
+        String(context?.getImageData(Math.round(x * scale), Math.round(y * scale), 1, 1).data);
+      return Array.from(box.querySelectorAll("button"), (button) => {
+        const outer = button.getBoundingClientRect();
+        const dot = button.querySelector("[data-slot=icon-button-badge]")?.getBoundingClientRect();
+        if (!dot) return "no dot";
+        const middle = at(dot.x + dot.width / 2, dot.y + dot.height / 2);
+        return middle !== at(outer.x + outer.width / 2, outer.y + outer.height / 2);
+      });
+    }, picture);
+    expect(differs).toEqual([true, true, true, true]);
+  });
+});
+
 test("shows its name on hover and at once to the keyboard, and Escape hides it", async ({
   page,
 }) => {

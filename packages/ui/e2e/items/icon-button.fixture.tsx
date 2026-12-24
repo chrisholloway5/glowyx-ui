@@ -41,6 +41,18 @@ export function Badges() {
   );
 }
 
+/** A dot on what forced colours paint in their own way: a filled button and a pressed toggle. */
+export function Dots() {
+  return (
+    <div data-testid="dots">
+      <IconButton label="Filled" variant="default" badge tooltip={false} />
+      <IconButton label="Red" variant="destructive" badge tooltip={false} />
+      <IconButton label="Plain" badge tooltip={false} />
+      <IconToggle label="Pressed" defaultPressed badge tooltip={false} />
+    </div>
+  );
+}
+
 export function Saves() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(0);
@@ -83,6 +95,7 @@ if (root) {
         <IconButton label="Home" shortcut="g" render={<a href="#home">Home</a>}>
           {icon}
         </IconButton>
+        <Dots />
       </div>
     </TooltipProvider>,
   );

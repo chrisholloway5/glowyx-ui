@@ -110,6 +110,9 @@ const badgeClasses = {
     "group-data-[variant=default]/icon-button:bg-background group-data-[variant=default]/icon-button:text-foreground group-data-[variant=default]/icon-button:ring-primary",
     "group-data-[variant=destructive]/icon-button:bg-background group-data-[variant=destructive]/icon-button:text-foreground group-data-[variant=destructive]/icon-button:ring-destructive",
   ].join(" "),
+  // In forced colours it is all border: the one thing that a filled button and a pressed toggle, which
+  // both take the fills off what is in them, leave in the colour of the text.
+  forcedDot: "forced-colors:border-4",
   dot: {
     xs: "end-0.5 top-0.5 size-1.5",
     sm: "end-1.5 top-1.5 size-2",
@@ -207,7 +210,7 @@ const WithTooltip = forwardRef<HTMLButtonElement, WithTooltipProps>(function Wit
               className={cn(
                 badgeClasses.base,
                 dot
-                  ? [badgeClasses.dot[size], "forced-colors:bg-[CanvasText]"]
+                  ? [badgeClasses.dot[size], badgeClasses.forcedDot]
                   : [badgeClasses.written, badgeClasses.count[size]],
               )}
             />
@@ -267,6 +270,7 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(function Icon
     loading = false,
     disabled,
     focusableWhenDisabled,
+    nativeButton,
     className,
     render,
     id,
@@ -277,8 +281,9 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(function Icon
 ) {
   const own = { "data-slot": "icon-button", "data-variant": variant, "data-size": size };
   const classes = sharedClasses(size, shape, badge);
+  const link = isLink(render);
   let control: ReactElement;
-  if (isLink(render)) {
+  if (link) {
     const merged = mergeClassName(
       [buttonVariants({ variant, size: buttonSizes[size] }), classes],
       className,
@@ -300,6 +305,7 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(function Icon
         loading={loading}
         disabled={disabled}
         focusableWhenDisabled={focusableWhenDisabled}
+        nativeButton={nativeButton}
         render={render}
         className={mergeClassName(classes, className)}
         {...props}
@@ -310,7 +316,10 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(function Icon
     <WithTooltip
       ref={ref as ForwardedRef<HTMLButtonElement>}
       control={control}
-      quiet={isExpanded(props["aria-expanded"]) || Boolean(disabled && !focusableWhenDisabled)}
+      // A link can't be disabled, so its tooltip can always be reached.
+      quiet={
+        isExpanded(props["aria-expanded"]) || Boolean(disabled && !focusableWhenDisabled && !link)
+      }
       describedBy={describedBy}
       {...{ id, label, size, tooltip, tooltipSide, tooltipCloseOnPress }}
       {...{ shortcut, badge, badgeMax, badgeLabel }}
