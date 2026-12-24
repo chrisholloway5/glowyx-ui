@@ -19,13 +19,15 @@ const calls = [
 export default function DotMapBackdrop() {
   return (
     <section className="relative isolate flex min-h-96 w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-card p-6">
-      <DotMap
-        decorative
-        points={cities}
-        links={calls}
-        density="fine"
-        className="absolute top-1/2 left-1/2 -z-10 w-[56rem] max-w-none -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(closest-side,transparent_40%,black)]"
-      />
+      <div className="absolute inset-0 -z-10 flex items-center justify-center">
+        <DotMap
+          decorative
+          points={cities}
+          links={calls}
+          density="fine"
+          className="w-[56rem] max-w-none shrink-0 [mask-image:radial-gradient(closest-side,transparent_40%,black)]"
+        />
+      </div>
       <div className="flex max-w-md flex-col items-center gap-4 text-center">
         <h2 className="text-balance font-semibold text-3xl">Talk to anyone, anywhere</h2>
         <p className="text-pretty text-muted-foreground">

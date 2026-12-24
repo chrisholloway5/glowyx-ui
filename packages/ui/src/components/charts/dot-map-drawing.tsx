@@ -12,7 +12,7 @@ const slot = "dot-map";
 /** A marked place, and where it is drawn in units of the map. */
 export interface DotMapMark extends Point {
   id: string;
-  tone: Tone | undefined;
+  tone?: Tone | undefined;
 }
 
 export interface DotMapLine {
