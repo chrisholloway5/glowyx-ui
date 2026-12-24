@@ -194,6 +194,8 @@ function useShown(target: string | undefined) {
   }, [shown]);
 
   useEffect(() => {
+    // What couldn't be loaded may be there now: a second try can have the same address.
+    setBroken(null);
     if (!target) {
       setShown(null);
       return;
@@ -255,6 +257,7 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
       children,
       className,
       style,
+      onKeyDown,
       ...props
     },
     forwardedRef,
@@ -315,7 +318,11 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
     }, [fail]);
 
     const chooses = group?.choice === true;
-    const opens = !chooses && phase !== "failed" && (href !== undefined || render !== undefined);
+    const opens =
+      !chooses &&
+      phase !== "failed" &&
+      shown !== null &&
+      (href !== undefined || render !== undefined);
     const enter = shown?.enters ? (ready ? "final" : "rough") : undefined;
     const pictureClasses = "absolute inset-0 size-full object-contain";
     const pictures = phase !== "failed" && shown && (
@@ -383,6 +390,7 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
     );
 
     return (
+      // biome-ignore lint/a11y/noStaticElementInteractions: it only keeps the arrow keys of its buttons from the group
       <div
         ref={ref}
         tabIndex={-1}
@@ -391,7 +399,6 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
         data-variant={variant}
         data-size={size}
         data-paused={busy && !running ? "" : undefined}
-        aria-busy={busy || undefined}
         className={cn(
           "relative isolate grid aspect-(--glowyx-generated-image-ratio) w-full min-w-0 rounded-xl bg-muted text-foreground forced-colors:border",
           surround,
@@ -402,6 +409,16 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
           { "--glowyx-generated-image-ratio": ratio > 0 ? ratio : 1, ...style } as CSSProperties
         }
         {...props}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          // The arrows choose from a radio button, not from a button that lies over a picture.
+          if (
+            chooses &&
+            event.key.startsWith("Arrow") &&
+            !(event.target as Element).closest("[role=radio]")
+          )
+            event.stopPropagation();
+        }}
       >
         {opens ? opener : pictures}
         {(busy || enter === "final") && (
@@ -461,6 +478,8 @@ export const GeneratedImage = forwardRef<HTMLDivElement, GeneratedImageProps>(
         {(busy || phase === "stopped") && (
           <div
             data-slot="generated-image-status"
+            // Not on the tile: a screen reader keeps quiet about the live region in a busy element.
+            aria-busy={busy || undefined}
             className="z-1 m-2 flex min-w-0 flex-wrap items-center gap-2 self-end"
           >
             <span

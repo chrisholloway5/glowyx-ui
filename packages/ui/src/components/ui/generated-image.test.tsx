@@ -56,12 +56,12 @@ describe("GeneratedImage", () => {
 
   it("shows the last one when it can be drawn, and takes the wait away over it", async () => {
     const { rerender } = render(<GeneratedImage status="running" alt={alt} />);
-    expect(slot("")).toHaveAttribute("aria-busy", "true");
+    expect(slot("-status")).toHaveAttribute("aria-busy", "true");
     expect(screen.getByText("Making a picture")).toBeInTheDocument();
     rerender(<GeneratedImage status="done" src="/boat.png" alt={alt} />);
     // Its address is known, and nothing of it is there.
     expect(drawn()).toEqual([]);
-    expect(slot("")).toHaveAttribute("aria-busy", "true");
+    expect(slot("-status")).toHaveAttribute("aria-busy", "true");
     await arrive("/boat.png");
     expect(drawn()).toEqual(["/boat.png"]);
     expect(screen.getByRole("img", { name: alt })).toHaveAttribute("data-enter", "final");
@@ -94,6 +94,8 @@ describe("GeneratedImage", () => {
     const { rerender } = render(<GeneratedImage status="pending" alt={alt} />);
     rerender(<GeneratedImage status="running" progress={10} alt={alt} />);
     await waitFor(() => expect(spoken()).not.toBe(""));
+    // A screen reader keeps quiet about what is said inside something busy.
+    expect(document.querySelector("[data-slot=announcer]")?.closest("[aria-busy=true]")).toBeNull();
     rerender(<GeneratedImage status="done" src="/boat.png" alt={alt} />);
     await arrive("/boat.png");
     await waitFor(() => expect(spoken()).toBe("The picture is ready"));
@@ -132,6 +134,24 @@ describe("GeneratedImage", () => {
     await break_("/bad.png");
     // A rough one that is broken is no failure: the last one is still to come.
     expect(screen.getByText("Making a picture")).toBeInTheDocument();
+  });
+
+  it("shows a picture that couldn't be loaded once it can, under the same address", async () => {
+    const { rerender } = render(<GeneratedImage src="/late.png" alt={alt} />);
+    fireEvent.error(screen.getByRole("img", { name: alt }));
+    rerender(<GeneratedImage status="running" src="/late.png" alt={alt} />);
+    rerender(<GeneratedImage src="/late.png" alt={alt} />);
+    expect(screen.queryByText("The picture couldn’t be loaded.")).toBeNull();
+    await arrive("/late.png");
+    expect(screen.getByRole("img", { name: alt })).toHaveAttribute("src", "/late.png");
+  });
+
+  it("is no link while there is nothing to open", async () => {
+    const { rerender } = render(<GeneratedImage status="running" alt={alt} href="/large" />);
+    expect(screen.queryByRole("link")).toBeNull();
+    rerender(<GeneratedImage status="running" previewSrc="/1.png" alt={alt} href="/large" />);
+    await arrive("/1.png");
+    expect(screen.getByRole("link", { name: alt })).toBeInTheDocument();
   });
 
   it("offers the prompt as a description and opens large", () => {
@@ -238,6 +258,23 @@ describe("GeneratedImageGroup", () => {
     expect(radios[1]).toBeChecked();
     await userEvent.keyboard("{ArrowUp}");
     expect(change).toHaveBeenLastCalledWith("1");
+  });
+
+  it("chooses nothing with the arrow keys on a button over a picture", async () => {
+    const change = vi.fn();
+    render(
+      <GeneratedImageGroup defaultValue="1" onValueChange={change}>
+        <GeneratedImage src="/1.png" alt="One" value="1">
+          <GeneratedImageActions onUse={() => {}} />
+        </GeneratedImage>
+        <GeneratedImage src="/2.png" alt="Two" value="2" />
+      </GeneratedImageGroup>,
+    );
+    const button = screen.getByRole("button", { name: "Download" });
+    act(() => button.focus());
+    await userEvent.keyboard("{ArrowRight}{ArrowDown}");
+    expect(button).toHaveFocus();
+    expect(change).not.toHaveBeenCalled();
   });
 
   it("says once for all that they are ready", async () => {
