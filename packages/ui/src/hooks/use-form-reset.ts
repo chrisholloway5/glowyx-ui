@@ -139,7 +139,7 @@ export function useFormReset<E extends Element>(
       const twin = was.path ? own.querySelector(was.path) : own;
       (twin as HTMLElement | null)?.focus({ preventScroll: true });
     });
-  }, [key]);
+  }, [key, part]);
 
   return { key, ref };
 }
