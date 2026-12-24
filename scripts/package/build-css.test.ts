@@ -77,7 +77,7 @@ describe("words", () => {
 describe("build.css", () => {
   // A class it leaves out does nothing on the prebuilt route, and nothing else would tell.
   it("leaves out no class that a component uses", () => {
-    expect(leftOut).toContain("hidden");
+    expect(leftOut).toContain("container");
     const files = ["components", "lib"].flatMap((dir) =>
       readdirSync(join(src, dir), { recursive: true, encoding: "utf8" })
         .filter((name) => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name))

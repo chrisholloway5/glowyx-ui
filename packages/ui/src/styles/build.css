@@ -38,11 +38,11 @@
 
 /*
  * Words from comments, props and slot names that no component has as a class. Take a word off when
- * one does. isolate, h-72 and max-h-72 are words from comments too, and stay, for a className on our
+ * one does, or when a component has it as an ordinary word in a string: a rule more costs a few bytes. isolate, h-72 and max-h-72 are words from comments too, and stay, for a className on our
  * own components: the docs give a ScrollArea a height with the last two, and a Card needs isolate to
  * keep an Aurora inside it in front of its background.
  */
-@source not inline("blur container divide-y filter hidden inline outline ring shadow shrink sticky table table-caption table-cell table-row transform transition");
+@source not inline("container divide-y filter shadow shrink sticky table-caption table-cell table-row transform transition");
 
 /*
  * The part of Tailwind's preflight the components are drawn for, on their own

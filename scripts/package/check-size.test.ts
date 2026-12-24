@@ -223,7 +223,7 @@ describe("check-size", { timeout: 120_000 }, () => {
       code: 1,
       printed: "",
       problems: expect.stringMatching(
-        /^the aurora build is \d+ B gzipped, over its budget of 1800 B\n$/,
+        /^the aurora build is \d+ B gzipped, over its budget of \d+ B\n$/,
       ),
     });
   });

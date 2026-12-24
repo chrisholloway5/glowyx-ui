@@ -126,7 +126,8 @@ describe("an app that uses three pieces", { timeout: 180_000 }, () => {
         names.replaceAll("&amp;", "&").replaceAll("&gt;", ">").replaceAll("&quot;", '"').split(" "),
       ).flat(),
     );
-    const styled = [...used].filter((name) => whole.has(name));
+    // glowyx is a mark that other pieces' classes ask for, and no class with a style.
+    const styled = [...used].filter((name) => name !== "glowyx" && whole.has(name));
     expect(styled.length).toBeGreaterThan(40);
     expect(styled.filter((name) => !light.has(name))).toEqual([]);
 
