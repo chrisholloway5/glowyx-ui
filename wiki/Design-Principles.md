@@ -22,7 +22,7 @@ Every effect honours `prefers-reduced-motion`:
 An effect that keeps moving also pauses when it's off-screen or the tab is hidden. It takes `paused`, so that a page can have [a button that stops them all](https://glowyx-ui.com/docs/motion/#one-button-for-a-page). The real text always stays readable by screen readers.
 
 ## 3. Yours to change
-Components take `className`, and your classes win over ours. One that draws nothing itself, such as Dialog, leaves that to its parts. With `glowyx-ui/styles.css`, that takes the right order: import it above your own stylesheet, and style the states too, such as `.mine:hover`, or ours show there. Theme values are CSS variables, which you [set in your own stylesheet](https://glowyx-ui.com/docs/theming/) or get from the [Theme maker](https://glowyx-ui.com/theme/). If you prefer, copy the source and change anything.
+Components take `className`, and your classes win over ours. One that draws nothing itself, such as Dialog, leaves that to its parts. With `glowyx-ui/styles.css`, that takes the right order: import it above your own stylesheet, and style the states too, such as `.mine:hover`, or ours may show there. Theme values are CSS variables, which you [set in your own stylesheet](https://glowyx-ui.com/docs/theming/) or get from the [Theme maker](https://glowyx-ui.com/theme/). If you prefer, copy the source and change anything.
 
 ## 4. Drop-in for shadcn users
 Theme token names match shadcn/ui (`background`, `primary`, `muted`, `ring`…), and multi-part components use shadcn-style part names (`DialogTrigger`, `DialogContent`). Copied components pick up your existing theme without changes.

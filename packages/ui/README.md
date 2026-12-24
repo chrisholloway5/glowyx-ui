@@ -44,7 +44,7 @@ body {
 }
 ```
 
-**Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then the classes you pass with `className` win over ours. Style the states too, such as `.mine:hover`, or ours show there.
+**Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then the classes you pass with `className` win over ours. Style the states too, such as `.mine:hover`, or ours may show there.
 
 ```tsx
 import "glowyx-ui/styles.css";
