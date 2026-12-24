@@ -30,6 +30,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { drawnGuide } from "../site/drawn-guide.test-util";
 import { SettingsForm } from "../snippets/late-values";
 import { PublishButton } from "../snippets/stop-action";
+import { PublishPanel } from "./publish-panel";
 
 /** What Common tasks says. Most of it comes from Base UI: these fail if it changes. */
 
@@ -64,6 +65,19 @@ describe("stopping a component's own action", () => {
     render(dialog(undefined, (_open, details) => details.cancel()));
     await press();
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
+
+describe("the panel beside that code", () => {
+  it("opens the dialog only once its switch says saved", async () => {
+    render(<PublishPanel />);
+    const publish = () =>
+      act(async () => void fireEvent.click(screen.getByRole("button", { name: "Publish" })));
+    await publish();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(screen.getByRole("switch", { name: "saved" }));
+    await publish();
+    expect(screen.queryByRole("dialog")).not.toBeNull();
   });
 });
 

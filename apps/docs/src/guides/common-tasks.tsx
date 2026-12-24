@@ -1,6 +1,7 @@
 import { CodeBlock } from "../site/code-block";
 import { List, Snippet } from "../site/guide-parts";
 import { InlineCode, P } from "../site/prose";
+import { PublishPanel } from "./publish-panel";
 import type { Guide } from "./types";
 
 export const guide: Guide = {
@@ -17,6 +18,7 @@ export const guide: Guide = {
             <InlineCode>details</InlineCode> is the second argument. This button opens the dialog
             only once the page is saved:
           </P>
+          <PublishPanel />
           <Snippet file="stop-action.tsx" title="publish-button.tsx" />
           <P>
             <InlineCode>event.preventDefault()</InlineCode> in <InlineCode>onClick</InlineCode>{" "}
