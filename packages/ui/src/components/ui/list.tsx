@@ -132,7 +132,8 @@ export const List = forwardRef<HTMLElement, ListProps>(function List(
     "list",
     cn(
       // An item may be a component that draws nothing.
-      "grid min-w-0 empty:hidden",
+      // In a grid or a flex row it may be higher than its items, which must not drift apart in it.
+      "grid min-w-0 content-start empty:hidden",
       type && numberColumn,
       listClasses[marker],
       spacings[spacing],
@@ -278,6 +279,13 @@ export const ListItem = forwardRef<HTMLElement, ListItemProps>(function ListItem
         ),
     },
     ref,
-    { ...(counts && value !== undefined && { value }) },
+    {
+      ...(counts &&
+        value !== undefined && {
+          value,
+          // Chrome numbers the item by its value and doesn't tell the counter, which the column's width needs.
+          style: { counterSet: `list-item ${value}` },
+        }),
+    },
   );
 });

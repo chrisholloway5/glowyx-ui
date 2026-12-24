@@ -23,6 +23,13 @@ function Page() {
         <ListItem>Hundred</ListItem>
         <ListItem>Ninety-nine</ListItem>
       </List>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", overflow: "hidden" }}>
+        <List data-testid="jump" marker="number">
+          <ListItem>One</ListItem>
+          <ListItem value={12040}>Many</ListItem>
+        </List>
+        <p style={{ height: 300 }}>Something high</p>
+      </div>
       <List data-testid="ticks" marker="check">
         <ListItem>Backups</ListItem>
         <ListItem>

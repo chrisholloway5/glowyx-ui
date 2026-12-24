@@ -54,6 +54,20 @@ describe("List", () => {
     expect(mark(items()[0])).toBeNull();
   });
 
+  it("tells the numbers in its column of a value too, which Chrome doesn't by itself", () => {
+    render(
+      <List marker="number">
+        <ListItem value={1204} style={{ color: "red" }}>
+          Big
+        </ListItem>
+        <ListItem>Next</ListItem>
+      </List>,
+    );
+    expect(items()[0]?.getAttribute("style")).toContain("counter-set: list-item 1204");
+    expect(items()[0]?.style.color).toBe("red");
+    expect(items()[1]).not.toHaveAttribute("style");
+  });
+
   it("keeps start, reversed and value from a list that doesn't count", () => {
     render(
       <List start={3} reversed>

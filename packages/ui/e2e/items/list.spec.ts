@@ -40,6 +40,22 @@ test(
   },
 );
 
+test(
+  "a value widens the column too, and a high neighbour doesn't part the items",
+  everywhere,
+  async ({ page }) => {
+    await open(page);
+    const list = page.getByTestId("jump");
+    const { starts, width } = await column(list, "12040");
+    expect(starts[0]).toBeGreaterThan(width);
+    const gap = await list.evaluate(({ children: [one, two] }) => {
+      if (!one || !two) return Number.NaN;
+      return two.getBoundingClientRect().top - one.getBoundingClientRect().bottom;
+    });
+    expect(gap).toBeLessThan(20);
+  },
+);
+
 for (const dir of ["ltr", "rtl"] as const) {
   test(`marks stand before the text, ${dir}`, everywhere, async ({ page }) => {
     await open(page, { dir });
