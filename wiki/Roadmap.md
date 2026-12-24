@@ -29,9 +29,9 @@ The copy registry also has the [Analytics dashboard](https://chrisholloway5.gith
 - Search
 - Guides
 
-## Asked for, not planned yet
+## Not planned yet
 
-👍 the matching [component request](https://github.com/chrisholloway5/glowyx-ui/issues?q=label%3A%22component+request%22) to vote, or open one if there isn't any:
+Want one of these? [Open a component request](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml), or 👍 it if somebody already has.
 
 - Date picker and calendar
 - Data grid with sorting, filtering and virtualisation
