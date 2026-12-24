@@ -138,10 +138,13 @@ it("moves, resizes and deletes a mark by key, and says so", async () => {
   expect(names()).toEqual(["Box 1", "Arrow 1, points to the lower right", "Number 1", "Number 2"]);
   act(() => button("Box 1").focus());
   expect(markup.selected).toBe("a");
+  // Keys within half a second are one step, however slow the computer is that runs this.
+  const clock = vi.spyOn(Date, "now").mockReturnValue(1_000_000);
   fireEvent.keyDown(button("Box 1"), { key: "ArrowRight" });
   fireEvent.keyDown(button("Box 1"), { key: "ArrowRight" });
   fireEvent.keyDown(button("Box 1"), { key: "ArrowDown", shiftKey: true });
   expect(markup.marks[0]).toMatchObject({ x: 120, y: 100, width: 200, height: 110 });
+  clock.mockRestore();
   // The two moves are one step, the size is another.
   act(markup.undo);
   act(markup.undo);
