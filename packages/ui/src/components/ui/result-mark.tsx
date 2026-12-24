@@ -154,6 +154,8 @@ export const ResultMark = forwardRef<HTMLElement, ResultMarkProps>(function Resu
 
   const filled = variant !== "ring";
   const width = lineWidths[size];
+  // Or a mark named in the usual way would stay hidden without a word.
+  const named = label || props["aria-label"] || props["aria-labelledby"];
 
   return usePart(
     "span",
@@ -195,7 +197,6 @@ export const ResultMark = forwardRef<HTMLElement, ResultMarkProps>(function Resu
           >
             {filled ? (
               <path
-                key={variant}
                 data-slot="result-mark-disc"
                 d={variant === "seal" ? seal : "M36 0a36 36 0 0 1 0 72 36 36 0 0 1 0-72Z"}
                 fill="currentColor"
@@ -245,7 +246,7 @@ export const ResultMark = forwardRef<HTMLElement, ResultMarkProps>(function Resu
       "data-result": result,
       "data-variant": variant,
       "data-size": size,
-      ...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true }),
+      ...(named ? { role: "img", "aria-label": label || undefined } : { "aria-hidden": true }),
     },
   );
 });

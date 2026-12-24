@@ -1,4 +1,4 @@
-import { act, render } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { createRef, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -35,6 +35,18 @@ describe("ResultMark", () => {
     expect(mark()).not.toHaveAttribute("aria-hidden");
     expect(mark()).toHaveAttribute("role", "img");
     expect(mark()).toHaveAccessibleName("Paid");
+  });
+
+  it("also takes its name from an aria-label or another element", () => {
+    const { rerender } = render(<ResultMark aria-label="Paid" />);
+    expect(screen.getByRole("img", { name: "Paid" })).toBe(mark());
+    rerender(
+      <>
+        <ResultMark aria-labelledby="words" />
+        <p id="words">Order placed</p>
+      </>,
+    );
+    expect(screen.getByRole("img", { name: "Order placed" })).toBe(mark());
   });
 
   it("gives each result a drawing of its own", () => {
@@ -120,6 +132,16 @@ describe("ResultMark", () => {
     expect(part("stroke")).not.toBe(stroke);
     expect(wait("stroke")).toEqual([0]);
     expect(onDrawn).toHaveBeenCalledTimes(2);
+  });
+
+  it("doesn't draw itself again when only its look changes", () => {
+    const { rerender } = render(<ResultMark variant="solid" />);
+    const [disc, stroke] = [part("disc"), part("stroke")];
+    rerender(<ResultMark variant="seal" />);
+    expect(part("disc")).toBe(disc);
+    rerender(<ResultMark variant="ring" />);
+    expect(part("ring")).toBe(disc);
+    expect(part("stroke")).toBe(stroke);
   });
 
   it("passes props, a ref and classes to its root, and leaves the halo out", () => {
