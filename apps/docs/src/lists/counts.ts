@@ -10,7 +10,7 @@ export const counts = {
   drawings: 1245,
   drawnIcons: 6225,
   /** CSS variables that an app may set. */
-  variables: 97,
+  variables: 96,
   /** Fonts that go together. `kinds.font` counts them too. */
   pairings: 20,
   /** By sort. What people call a theme is `theme`: colours for everything. */

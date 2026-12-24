@@ -50,7 +50,7 @@ export const iconGroups: Readonly<Record<string, Group>> = {
 export const variableGroups: Readonly<Record<string, Group>> = {
   colors: { title: "Colours", count: 26 },
   charts: { title: "Chart colours", count: 5 },
-  glow: { title: "Glow", count: 4 },
+  glow: { title: "Glow", count: 3 },
   shape: { title: "Corners and shadows", count: 2 },
   text: { title: "Text styles", count: 60 },
 };
