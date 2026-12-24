@@ -13,9 +13,16 @@ const newAppStyles = `body {
 }`;
 
 const followSystem = `<script>
-  const saved = localStorage.getItem("theme");
-  const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  document.documentElement.classList.toggle("dark", dark);
+  const saved =
+    localStorage.getItem("theme");
+  const system = matchMedia(
+    "(prefers-color-scheme: dark)",
+  );
+  const dark = saved
+    ? saved === "dark"
+    : system.matches;
+  document.documentElement
+    .classList.toggle("dark", dark);
 </script>`;
 
 const scrollingLayout = `.main {
@@ -32,9 +39,11 @@ const scrollingLayout = `.main {
 const tailwindStyles = `@import "tailwindcss";
 @import "glowyx-ui/theme.css";
 
-/* Your own dark: classes follow the same .dark class as the components.
-   Leave this out if yours follow the system setting. */
-@custom-variant dark (&:where(.dark, .dark *));`;
+/* Your dark: classes follow .dark,
+   as the components do. Leave this
+   out if yours follow the system. */
+@custom-variant dark
+  (&:where(.dark, .dark *));`;
 
 const aliases = `{
   "aliases": {
@@ -74,7 +83,11 @@ const rightToLeft = `import {
 const nextConfig = `import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  experimental: { optimizePackageImports: ["glowyx-ui"] },
+  experimental: {
+    optimizePackageImports: [
+      "glowyx-ui",
+    ],
+  },
 };
 
 export default nextConfig;`;
@@ -151,7 +164,7 @@ export default function GettingStarted() {
           lang="json"
           code={`{\n  "registries": {\n    "@glowyx": "${REGISTRY}/{name}.json"\n  }\n}`}
         />
-        <CodeBlock lang="bash" code="npx shadcn@latest add @glowyx/button @glowyx/dialog" />
+        <CodeBlock lang="bash" code="npx shadcn@latest add @glowyx/dialog" />
         <P>
           Components use shadcn&apos;s token names, so they pick up the theme you already have. To
           use the Glowyx colours as well, add the theme:

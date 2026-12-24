@@ -75,6 +75,13 @@ describe("Getting started", () => {
     expect(css).toMatch(/\.rounded-lg \{\s*border-radius: var\(--radius\)/);
   });
 
+  // A code block is 356px wide on a 390px phone: 39 characters, less its padding. A URL can't break.
+  it("keeps its code within the width of a phone", () => {
+    const lines = snippets.flatMap((snippet) => snippet.split("\n"));
+    expect(lines.length).toBeGreaterThan(50);
+    expect(lines.filter((line) => line.length > 39 && !line.includes("https://"))).toEqual([]);
+  });
+
   it("shows the three aliases that components.json needs", () => {
     expect(Object.keys(JSON.parse(snippetWith('"aliases"')).aliases)).toEqual([
       "ui",
