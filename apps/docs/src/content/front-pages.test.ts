@@ -202,6 +202,7 @@ describe("the front pages", () => {
       [...text.matchAll(/```css\n([\s\S]*?)\n```/g)].map(([, css = ""]) => css);
     const given = stylesheets(read("README.md"));
     expect(given).toHaveLength(2);
+    expect(given[1]).toContain("@custom-variant dark");
     expect(stylesheets(read("packages/ui/README.md"))).toEqual(given);
     const guide = read("apps/docs/src/app/docs/getting-started/page.tsx").replaceAll("\\n", "\n");
     expect(given.filter((css) => !guide.includes(css))).toEqual([]);

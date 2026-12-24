@@ -76,11 +76,17 @@ body {
 }
 ```
 
-**If the app uses Tailwind CSS v4**, its stylesheet has to start with these two lines, above any rules:
+**If the app uses Tailwind CSS v4**, its stylesheet has to start with these lines, above any rules:
 
 ```css
 @import "tailwindcss";
 @import "glowyx-ui/theme.css";
+
+/* Your dark: classes follow .dark,
+   as the components do. Leave this
+   out if yours follow the system. */
+@custom-variant dark
+  (&:where(.dark, .dark *));
 ```
 
 Then make this your `src/App.tsx` (Vite) or `app/page.tsx` (Next.js):
