@@ -22,6 +22,13 @@ function Scene() {
       >
         {(name) => <Button size="sm">{name}</Button>}
       </OverflowList>
+      <OverflowList
+        items={["A name that is much longer than the row", "x", "y"]}
+        data-testid="short"
+        more={(hidden) => <Button size="sm">{hidden.length} more</Button>}
+      >
+        {(name) => <Badge>{name}</Badge>}
+      </OverflowList>
     </div>
   );
 }

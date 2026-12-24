@@ -19,6 +19,7 @@ import { flushSync } from "react-dom";
 import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useTightRow } from "../../hooks/use-tight-row.js";
 import { layoutStyle, type Responsive, type Space } from "../../lib/layout-props.js";
 import { Badge } from "./badge.js";
 
@@ -225,6 +226,7 @@ const List = forwardRef<HTMLElement, OverflowListProps>(function OverflowList(
   const root = useRef<HTMLElement | null>(null);
   useImperativeHandle(forwardedRef, () => root.current as HTMLElement, []);
   const leaving = useLines(root, severalRows ? { maxRows, order, kept, morePlace } : null);
+  useTightRow(root, "overflow-list-more");
   const { ref, itemRef, moreRef, hidden } = useOverflowItems({
     count,
     direction: from,
@@ -244,7 +246,7 @@ const List = forwardRef<HTMLElement, OverflowListProps>(function OverflowList(
   const hydrated = useHydrated();
   const Tag = itemTag(props.render);
   // Nobody is left to give way, so those that stay get narrower.
-  const tight = hidden.size >= count - kept.size;
+  const tight = hidden.size > 0 && hidden.size >= count - kept.size;
   const box = layoutStyle({ gap }, { gap: 2 });
 
   const cells: ReactNode[] = items.map((item, index) => (
@@ -258,7 +260,7 @@ const List = forwardRef<HTMLElement, OverflowListProps>(function OverflowList(
         tight && kept.has(index)
           ? // Text gets an ellipsis: bare, or alone in an element such as a Badge.
             "min-w-0 flex-initial [&:not(:has(*))]:truncate [&>*]:max-w-full [&>:not(:has(*))]:block [&>:not(:has(*))]:content-center [&>:not(:has(*))]:truncate"
-          : "flex-none",
+          : cn("flex-none", tight && "min-w-(--glowyx-tight-row-hold)"),
       )}
     >
       {children(item, { hidden: hidden.has(index) })}
