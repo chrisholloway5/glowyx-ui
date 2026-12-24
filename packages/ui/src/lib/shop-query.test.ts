@@ -145,6 +145,11 @@ describe("a change", () => {
     expect(changeShopQuery(coats, far, { brand: ["a", "b"], sort: "suggested" })).toEqual(far);
   });
 
+  it("to undefined takes the default, so that a list in state still has a value", () => {
+    expect(changeShopQuery(coats, far, { brand: undefined, page: undefined })).toEqual(nothing);
+    expect(changeShopQuery(coats, far, { page: undefined })).toEqual({ ...far, page: 1 });
+  });
+
   it("of the page keeps the filters, and a page that is asked for wins", () => {
     expect(changeShopQuery(coats, far, { page: 8 })).toEqual({ ...far, page: 8 });
     expect(changeShopQuery(coats, far, { sort: "newest", page: 2 }).page).toBe(2);
@@ -168,6 +173,9 @@ describe("a change", () => {
     for (const path of [
       "//evil.example/coats",
       "/\\evil.example/coats",
+      // Browsers leave out tabs and new lines.
+      "/\t/evil.example/coats",
+      "/\n\\evil.example/coats",
       "http://x//evil.example/coats",
     ]) {
       const href = shopQueryHref(coats, nothing, { brand: ["a"] }, path);

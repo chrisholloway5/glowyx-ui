@@ -94,7 +94,8 @@ function takeApart(address: ShopAddress): [path: string, params: URLSearchParams
   if (!host && !rest.startsWith("/")) return ["", new URLSearchParams(rest)];
   const [, path = "", search = ""] = /^([^?]*)(.*)/s.exec(rest) ?? [];
   // "//elsewhere.example" would be a link to another host, and anybody can send a server that path.
-  return [`/${path.replace(/^[/\\]+/, "")}`, new URLSearchParams(search)];
+  // Browsers leave out a tab or a new line between the two.
+  return [`/${path.replace(/^[/\\\s]+/, "")}`, new URLSearchParams(search)];
 }
 
 const unique = (values: readonly string[]) => [...new Set(values)].filter((one) => one.trim());
@@ -180,16 +181,21 @@ export function writeShopQuery<const Schema extends ShopQuerySchema>(
 
 /**
  * The query after a change. When something else than the page has changed, the page is 1 again, or
- * people would land on an empty page 7. For a list that keeps its query in state; a link takes
- * `shopQueryHref`.
+ * people would land on an empty page 7. A group that is changed to `undefined` has its default again.
+ * For a list that keeps its query in state; a link takes `shopQueryHref`.
  */
 export function changeShopQuery<const Schema extends ShopQuerySchema>(
   schema: Schema,
   query: ShopQuery<Schema>,
   change: Partial<ShopQuery<Schema>>,
 ): ShopQuery<Schema> {
-  const next = { ...query, ...change };
   const names = Object.keys(schema);
+  const next = { ...query, ...change };
+  for (const name of names) {
+    if (next[name] === undefined) {
+      Object.assign(next, { [name]: read(schema[name] as ShopQueryGroup, []) });
+    }
+  }
   const moved = names.some((name) => {
     const group = schema[name] as ShopQueryGroup;
     const [before, after] = [query, next].map((one) => write(group, one[name]));
