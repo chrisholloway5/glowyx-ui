@@ -96,11 +96,14 @@ Both pause when they are off-screen or you set `paused`, and stay still for peop
 
 This is for you if you installed 0.0.0 from npm or copied components from the docs. Your copies keep working: the files are yours. To update one, copy all of yours again together, because they share files that have changed.
 
-- `SelectLabel` is now `SelectFieldLabel`.
-- Gradient Text takes `duration` instead of `speed`, still in seconds, and `paused` instead of `animate={false}`.
-- A Toggle with only an icon needs `size="icon"`. Without it, it is now wider than it is high.
+- `SelectLabel` and `SelectLabelProps` are now `SelectFieldLabel` and `SelectFieldLabelProps`.
+- `size` on Input and ComboboxInput is now `"sm"`, `"md"` or `"lg"`, no longer a number of characters. Set the width with a class.
+- Gradient Text takes `duration` instead of `speed`, still in seconds, and `paused` instead of `animate={false}`. In your own CSS, `data-glowyx-gradient` is now `data-glowyx-gradient-text`, and its variables start with `--glowyx-gradient-text-`.
+- A Toggle with only an icon needs `size="icon"`, or `"icon-sm"` for `"sm"` and `"icon-lg"` for `"lg"`. Without it, it is now wider than it is high.
 - `theme.css` no longer decides what your own `dark:` classes follow. If yours follow the class `dark`, add `@custom-variant dark (&:where(.dark, .dark *));` to your stylesheet.
 - `styles.css` now reaches the components only. If your own elements used its classes, such as `flex`, write those yourself.
 - Combobox now highlights the first match as you type, and Enter takes it. `autoHighlight={false}` stops that.
-- `disabled`, `readOnly` and `required` go on Combobox, no longer on ComboboxInput.
+- `disabled`, `readOnly` and `required` go on Combobox, no longer on ComboboxInput. A `max-h-*` for a taller list goes on ComboboxContent, no longer on ComboboxList.
+- Radio Group's values are no longer `any`. If TypeScript rejects your `onValueChange`, give its value a type, such as `(value: string) => setPlan(value)`.
 - `CardPartProps` and `DialogPartProps` are now a type for each part, such as `CardHeaderProps`.
+- In your own CSS, the `data-slot` called `dialog-overlay` is now `dialog-backdrop`, and `select-label` is `select-field-label`. Number Field's border has moved from `number-field-group` to `number-field`.
