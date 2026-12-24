@@ -126,6 +126,7 @@ export function Controls({
   fieldKey,
   onChange,
   onKeep,
+  ready = true,
   children,
   className,
   ref,
@@ -137,6 +138,8 @@ export function Controls({
   fieldKey: number;
   onChange: (part: Partial<ThemeSettings>) => void;
   onKeep: (on: boolean) => void;
+  /** Not while the address is still being read. */
+  ready?: boolean;
   /** At the end. */
   children?: ReactNode;
   className?: string;
@@ -150,119 +153,130 @@ export function Controls({
       ref={ref}
       aria-label="Theme"
       data-needs-script=""
+      data-ready={ready ? "" : undefined}
       onSubmit={(event) => event.preventDefault()}
-      className={cn("flex min-w-0 flex-col gap-6", className)}
-    >
-      {themeStarts.length > 1 && (
-        <Choose
-          label="Start from"
-          description="Its surfaces stay when you change the colour."
-          items={themeStarts}
-          value={start}
-          none="No theme has that name."
-          onChoose={(from) => {
-            const next = themeStarts.find(({ id }) => id === from);
-            if (next) onChange({ from, brand: next.brand, radius: next.radius });
-          }}
-        >
-          {({ title, brand }) => (
-            <span className="flex items-center gap-2">
-              <Swatch hex={brand} className="size-4" />
-              {title}
-            </span>
-          )}
-        </Choose>
+      className={cn(
+        "flex min-w-0 flex-col gap-6 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-12",
+        className,
       )}
+    >
+      <div className="flex min-w-0 flex-col gap-6">
+        {themeStarts.length > 1 && (
+          <Choose
+            label="Start from"
+            description="Its surfaces stay when you change the colour."
+            items={themeStarts}
+            value={start}
+            none="No theme has that name."
+            onChoose={(from) => {
+              const next = themeStarts.find(({ id }) => id === from);
+              if (next) onChange({ from, brand: next.brand, radius: next.radius });
+            }}
+          >
+            {({ title, brand }) => (
+              <span className="flex items-center gap-2">
+                <Swatch hex={brand} className="size-4" />
+                {title}
+              </span>
+            )}
+          </Choose>
+        )}
 
-      <div className="flex min-w-0 flex-col gap-3">
-        <ColorField
-          key={fieldKey}
-          label="Brand colour"
-          description="Any CSS colour: a hex, a name or oklch()."
-          format="hex"
-          value={settings.brand}
-          onValueChange={(brand) => onChange({ brand })}
+        <div className="flex min-w-0 flex-col gap-3">
+          <ColorField
+            key={fieldKey}
+            label="Brand colour"
+            description="Any CSS colour: a hex, a name or oklch()."
+            format="hex"
+            value={settings.brand}
+            onValueChange={(brand) => onChange({ brand })}
+          />
+          <ToggleGroup
+            aria-label="Colours to start from"
+            value={[settings.brand]}
+            // Pressing the pressed one again leaves none, and there is always one.
+            onValueChange={([hex]) => hex && onChange({ brand: hex })}
+            className="-ms-1.5 flex-wrap gap-1"
+          >
+            {starters.map(({ name, hex }) => (
+              <Toggle
+                key={hex}
+                value={hex}
+                size="icon-sm"
+                aria-label={name}
+                title={name}
+                className={swatchToggleClass}
+              >
+                <Swatch hex={hex} className={swatchRingClass} />
+              </Toggle>
+            ))}
+          </ToggleGroup>
+          {/* The sentence changes with the outcome alone, so a dragged colour doesn't make it chatter. */}
+          <p role="status" className="text-sm">
+            {start && start.id !== defaultSettings.from && start.brand === settings.brand
+              ? `These are ${start.title}'s own colours. Another brand colour changes its buttons, links and first glow.`
+              : explain(theme)}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-6">
+        <Slider
+          value={settings.radius}
+          min={0}
+          max={MAX_RADIUS}
+          step={RADIUS_STEP}
+          onValueChange={(radius) => onChange({ radius: radius as number })}
+        >
+          <SliderLabel>Radius in rem</SliderLabel>
+          <SliderValue />
+        </Slider>
+
+        <Choose
+          label="Font"
+          description={
+            settings.font === defaultSettings.font
+              ? "Components use whatever font your page has."
+              : "Free and open source, from npm."
+          }
+          items={fontGroups}
+          value={fonts.find(({ id }) => id === settings.font)}
+          none="No font has that name."
+          onChoose={(font) => onChange({ font })}
         />
-        <ToggleGroup
-          aria-label="Colours to start from"
-          value={[settings.brand]}
-          // Pressing the pressed one again leaves none, and there is always one.
-          onValueChange={([hex]) => hex && onChange({ brand: hex })}
-          className="-ms-1.5 flex-wrap gap-1"
-        >
-          {starters.map(({ name, hex }) => (
-            <Toggle
-              key={hex}
-              value={hex}
-              size="icon-sm"
-              aria-label={name}
-              title={name}
-              className={swatchToggleClass}
-            >
-              <Swatch hex={hex} className={swatchRingClass} />
+
+        <div className="flex flex-col gap-1.5">
+          <span className="font-medium text-sm" id="show-in">
+            Show it in
+          </span>
+          <ToggleGroup
+            aria-labelledby="show-in"
+            value={[dark ? "dark" : "light"]}
+            onValueChange={([mode]) => mode && setMode(mode === "dark")}
+            className="flex-wrap"
+          >
+            <Toggle value="light" className={chipClass}>
+              <Sun aria-hidden="true" /> Light
             </Toggle>
-          ))}
-        </ToggleGroup>
-        {/* The sentence changes with the outcome alone, so a dragged colour doesn't make it chatter. */}
-        <p role="status" className="text-sm">
-          {explain(theme)}
-        </p>
+            <Toggle value="dark" className={chipClass}>
+              <Moon aria-hidden="true" /> Dark
+            </Toggle>
+          </ToggleGroup>
+        </div>
+
+        <Field>
+          <FieldLabel>
+            <Switch checked={on} onCheckedChange={(next) => onKeep(next)} /> Use it across these
+            docs
+          </FieldLabel>
+          <FieldDescription className="ps-12">
+            {leadsBack(shown)
+              ? "You have kept another theme. Turning this on puts this one in its place."
+              : "Kept in this browser. Reset brings the Glowyx theme back."}
+          </FieldDescription>
+        </Field>
+        {children}
       </div>
-
-      <Slider
-        value={settings.radius}
-        min={0}
-        max={MAX_RADIUS}
-        step={RADIUS_STEP}
-        onValueChange={(radius) => onChange({ radius: radius as number })}
-      >
-        <SliderLabel>Radius in rem</SliderLabel>
-        <SliderValue />
-      </Slider>
-
-      <Choose
-        label="Font"
-        description={
-          settings.font === defaultSettings.font
-            ? "Components use whatever font your page has."
-            : "Free and open source, from npm."
-        }
-        items={fontGroups}
-        value={fonts.find(({ id }) => id === settings.font)}
-        none="No font has that name."
-        onChoose={(font) => onChange({ font })}
-      />
-
-      <div className="flex flex-col gap-1.5">
-        <span className="font-medium text-sm" id="show-in">
-          Show it in
-        </span>
-        <ToggleGroup
-          aria-labelledby="show-in"
-          value={[dark ? "dark" : "light"]}
-          onValueChange={([mode]) => mode && setMode(mode === "dark")}
-          className="flex-wrap"
-        >
-          <Toggle value="light" className={chipClass}>
-            <Sun aria-hidden="true" /> Light
-          </Toggle>
-          <Toggle value="dark" className={chipClass}>
-            <Moon aria-hidden="true" /> Dark
-          </Toggle>
-        </ToggleGroup>
-      </div>
-
-      <Field>
-        <FieldLabel>
-          <Switch checked={on} onCheckedChange={onKeep} /> Use it across these docs
-        </FieldLabel>
-        <FieldDescription className="ps-12">
-          {leadsBack(shown)
-            ? "You have kept another theme. Turning this on puts this one in its place."
-            : "Kept in this browser. Reset brings the Glowyx theme back."}
-        </FieldDescription>
-      </Field>
-      {children}
     </form>
   );
 }

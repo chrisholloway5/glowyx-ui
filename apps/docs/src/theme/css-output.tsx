@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "cn";
 import { memo, type ReactNode } from "react";
 import type { ThemeValues } from "../content/theme-css.ts";
 import { Command } from "../site/command";
@@ -9,6 +8,7 @@ import { InlineCode, P, Section, TextLink } from "../site/prose";
 import { Tabs } from "../site/tabs";
 import { valuesOf } from "./make-theme.ts";
 import { closestPair, ratioText } from "./pairs.ts";
+import { Palette } from "./palette";
 import type { ThemeSettings } from "./settings.ts";
 import type { MakerFont } from "./starts.ts";
 import { themeCss } from "./theme-css.ts";
@@ -18,8 +18,11 @@ const colored = (code: string): ReactNode[] =>
   code.split(/(?<=\n)/).map((line, index) => {
     const [, name, value] = /^( +[\w-]+:)( .+;\n?)$/.exec(line) ?? [];
     return (
-      // biome-ignore lint/suspicious/noArrayIndexKey: a line has no other name than its place
-      <span key={index} className={name ? undefined : "text-muted-foreground"}>
+      <span
+        // biome-ignore lint/suspicious/noArrayIndexKey: a line has no other name than its place
+        key={index}
+        className={name || line.startsWith("import") ? undefined : "text-muted-foreground"}
+      >
         {name ? <span className="text-muted-foreground">{name}</span> : line}
         {value}
       </span>
@@ -74,79 +77,81 @@ export function CssOutput({
   settings,
   start,
   font,
-  className,
 }: {
   settings: ThemeSettings;
   start?: ThemeValues | undefined;
   font?: MakerFont | undefined;
-  className?: string;
 }) {
-  const { name, ratio, mode } = closestPair(valuesOf(settings, start));
+  const values = valuesOf(settings, start);
+  const { name, ratio, mode } = closestPair(values);
   const given = { start, font };
   return (
-    <div className={cn("flex min-w-0 flex-col", className)}>
-      <Section id="css" title="Copy the CSS">
-        <P>
-          It holds light and dark, and its first line links back here with these settings. How did
-          you add Glowyx UI?
-        </P>
-        <Tabs
-          label="How you added Glowyx UI"
-          items={[
-            {
-              title: "Package",
-              content: (
-                <div className="flex min-w-0 flex-col gap-4 pt-2">
-                  <P>
-                    For a project that installs the package. Paste this at the end of the stylesheet
-                    that imports <InlineCode>glowyx-ui/theme.css</InlineCode>. Without Tailwind, put
-                    it in a stylesheet of your own and import that after{" "}
-                    <InlineCode>glowyx-ui/styles.css</InlineCode>.
-                  </P>
-                  <LiveCode
-                    label="Theme CSS, Package"
-                    code={themeCss(settings, "package", given)}
-                  />
-                </div>
-              ),
-            },
-            {
-              title: "CLI",
-              content: (
-                <div className="flex min-w-0 flex-col gap-4 pt-2">
-                  <P>
-                    For a project that copies the source, with the CLI or by hand. Paste this at the
-                    end of the stylesheet that <InlineCode>components.json</InlineCode> names, such
-                    as <InlineCode>app/globals.css</InlineCode>. It takes over from the colours and
-                    corners above it, shadcn&apos;s Sidebar included, and leaves your other tokens
-                    alone. It holds everything our <InlineCode>theme</InlineCode> item does, so you
-                    don&apos;t need to add that.
-                  </P>
-                  <P>
-                    It needs Tailwind CSS v4 and a <InlineCode>components.json</InlineCode>. First
-                    time? <TextLink href="/docs/getting-started/">Getting started</TextLink> has the
-                    steps.
-                  </P>
-                  <LiveCode label="Theme CSS, CLI" code={themeCss(settings, "copy", given)} />
-                </div>
-              ),
-            },
-          ]}
-        />
-        <p className="text-muted-foreground text-sm">
-          Every text pair is at 4.5:1 or better in both modes. The closest is {name} at{" "}
-          {ratioText(ratio)}:1, in {mode} mode.
-        </p>
-        <P>
-          Does your dark mode hang on something else? Put that in place of{" "}
-          <InlineCode>.dark</InlineCode>, such as <InlineCode>{'[data-theme="dark"]'}</InlineCode>.
-          If your site follows the system&apos;s setting, write{" "}
-          <InlineCode>{"@media (prefers-color-scheme: dark) { :root { … } }"}</InlineCode> round
-          those lines instead. Left as it is, the first rule would give your dark mode light
-          colours.
-        </P>
-        {font && <Install font={font} />}
-      </Section>
+    <div className="flex min-w-0 flex-wrap gap-x-12 gap-y-14">
+      <div className="min-w-0 max-w-3xl flex-[4_1_min(100%,40rem)]">
+        <Section id="css" title="Copy the CSS">
+          <P>
+            It holds light and dark, and its first line links back here with these settings. How did
+            you add Glowyx UI?
+          </P>
+          <Tabs
+            label="How you added Glowyx UI"
+            items={[
+              {
+                title: "Package",
+                content: (
+                  <div className="flex min-w-0 flex-col gap-4 pt-2">
+                    <P>
+                      For a project that installs the package. Paste this at the end of the
+                      stylesheet that imports <InlineCode>glowyx-ui/theme.css</InlineCode>. Without
+                      Tailwind, put it in a stylesheet of your own and import that after{" "}
+                      <InlineCode>glowyx-ui/styles.css</InlineCode>.
+                    </P>
+                    <LiveCode
+                      label="Theme CSS, Package"
+                      code={themeCss(settings, "package", given)}
+                    />
+                  </div>
+                ),
+              },
+              {
+                title: "CLI",
+                content: (
+                  <div className="flex min-w-0 flex-col gap-4 pt-2">
+                    <P>
+                      For a project that copies the source, with the CLI or by hand. Paste this at
+                      the end of the stylesheet that <InlineCode>components.json</InlineCode> names,
+                      such as <InlineCode>app/globals.css</InlineCode>. It takes over from the
+                      colours and corners above it, shadcn&apos;s Sidebar included, and leaves your
+                      other tokens alone. It holds everything our <InlineCode>theme</InlineCode>{" "}
+                      item does, so you don&apos;t need to add that.
+                    </P>
+                    <P>
+                      It needs Tailwind CSS v4 and a <InlineCode>components.json</InlineCode>. First
+                      time? <TextLink href="/docs/getting-started/">Getting started</TextLink> has
+                      the steps.
+                    </P>
+                    <LiveCode label="Theme CSS, CLI" code={themeCss(settings, "copy", given)} />
+                  </div>
+                ),
+              },
+            ]}
+          />
+          <p className="text-muted-foreground text-sm">
+            Every text pair is at 4.5:1 or better in both modes. The closest is {name} at{" "}
+            {ratioText(ratio)}:1, in {mode} mode.
+          </p>
+          <P>
+            Does your dark mode hang on something else? Put that in place of{" "}
+            <InlineCode>.dark</InlineCode>, such as <InlineCode>{'[data-theme="dark"]'}</InlineCode>
+            . If your site follows the system&apos;s setting, write{" "}
+            <InlineCode>{"@media (prefers-color-scheme: dark) { :root { … } }"}</InlineCode> round
+            those lines instead. Left as it is, the first rule would give your dark mode light
+            colours.
+          </P>
+          {font && <Install font={font} />}
+        </Section>
+      </div>
+      <Palette values={values} brand={settings.brand} />
     </div>
   );
 }

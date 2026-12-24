@@ -292,6 +292,7 @@ export function Customiser({ children }: { children: ReactNode }) {
             shown={shown}
             theme={theme}
             fieldKey={fieldKey}
+            ready={ready}
             onChange={(part) => void go(change(wanted.current, part))}
             onKeep={onKeep}
             className="lg:sticky lg:top-[min(calc(var(--head)+2rem),calc(100dvh-var(--controls,0px)-2rem))] lg:w-80 lg:shrink-0 lg:self-start print:hidden"

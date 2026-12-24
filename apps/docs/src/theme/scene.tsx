@@ -33,7 +33,6 @@ import {
   Switch,
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -65,12 +64,15 @@ const levels = [
   { value: "open", label: "Open studio" },
 ];
 
-const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
+/** At twice the text size a phone has no room for the words on one line. */
+const roomy = "h-auto min-h-10 max-w-full whitespace-normal py-2";
 
 function BookingDialog() {
   return (
     <Dialog>
-      <DialogTrigger render={<Button />}>Take a booking</DialogTrigger>
+      <DialogTrigger render={<Button className={roomy} />}>Take a booking</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Take a booking</DialogTitle>
@@ -101,9 +103,14 @@ export function Scene() {
       <Card className="relative isolate overflow-hidden">
         <Aurora blur={48} paused />
         <CardHeader>
-          <CardTitle className="font-extrabold font-stretch-expanded text-3xl tracking-tight">
-            <GradientText paused>Friday throwing</GradientText>
-          </CardTitle>
+          <CardTitle
+            render={
+              <h2>
+                <GradientText paused>Friday throwing</GradientText>
+              </h2>
+            }
+            className="font-extrabold font-stretch-expanded text-3xl tracking-tight"
+          />
           <CardDescription className="text-foreground">
             Kiln Lane studio, 18:30 to 20:30
           </CardDescription>
@@ -116,6 +123,7 @@ export function Scene() {
             <BookingDialog />
             <Button
               variant="secondary"
+              className={roomy}
               onClick={() => toast.info("Reminder sent", { description: "18 people will get it." })}
             >
               Remind the class
@@ -124,10 +132,10 @@ export function Scene() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_17rem]">
-        <Card>
+      <div className="flex flex-wrap gap-5">
+        <Card className="min-w-0 flex-[3_1_min(100%,24rem)]">
           <CardHeader>
-            <CardTitle>Places booked</CardTitle>
+            <CardTitle render={<h2>Places booked</h2>} />
           </CardHeader>
           <CardContent>
             <LineChart
@@ -141,12 +149,13 @@ export function Scene() {
               label="Places booked each week, by class"
               indexLabel="Week"
               locale="en-GB"
+              className="xl:min-h-72"
             />
           </CardContent>
         </Card>
-        <Card>
+        <Card className="min-w-0 flex-[1_1_min(100%,18rem)]">
           <CardHeader>
-            <CardTitle>Class settings</CardTitle>
+            <CardTitle render={<h2>Class settings</h2>} />
           </CardHeader>
           <CardContent className="flex flex-col gap-5">
             <Field>
@@ -167,14 +176,14 @@ export function Scene() {
             <ToggleGroup
               aria-label="Days it runs"
               multiple
-              size="sm"
+              size="icon"
               variant="outline"
-              defaultValue={["Wed", "Fri"]}
+              defaultValue={["Wednesday", "Friday"]}
               className="flex-wrap"
             >
               {days.map((day) => (
-                <Toggle key={day} value={day}>
-                  {day}
+                <Toggle key={day} value={day} aria-label={day} title={day}>
+                  {day.charAt(0)}
                 </Toggle>
               ))}
             </ToggleGroup>
@@ -192,9 +201,11 @@ export function Scene() {
       </div>
 
       <Card>
+        <CardHeader>
+          <CardTitle render={<h2 id="newest-bookings">Friday&apos;s newest bookings</h2>} />
+        </CardHeader>
         <CardContent>
-          <Table>
-            <TableCaption className="px-3">Friday&apos;s newest bookings</TableCaption>
+          <Table aria-labelledby="newest-bookings">
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
