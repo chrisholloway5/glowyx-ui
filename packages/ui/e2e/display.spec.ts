@@ -344,7 +344,11 @@ for (const colorScheme of ["light", "dark"] as const) {
         .evaluateAll((all) =>
           all.map((row) => {
             const s = getComputedStyle(row);
-            const looks = Array.from(row.querySelectorAll("td, a, span"), (el) => {
+            // A ticked box is filled in any row: choices.spec.ts has its colours.
+            const held = [...row.querySelectorAll("td, a, span")].filter(
+              (el) => !el.closest("[data-slot=checkbox]"),
+            );
+            const looks = held.map((el) => {
               const { color, backgroundColor, forcedColorAdjust } = getComputedStyle(el);
               return `${color} ${backgroundColor} ${forcedColorAdjust}`;
             });
