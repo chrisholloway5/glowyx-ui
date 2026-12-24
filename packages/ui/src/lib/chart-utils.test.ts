@@ -313,6 +313,11 @@ describe("number formats", () => {
     expect(tickFormat(2_500, "en-US", currency).format(12_500)).toBe("$12.5K");
     const fixed = { ...currency, minimumFractionDigits: 2 } as const;
     expect(tickFormat(2_500, "en-US", fixed).format(12_500)).toBe("$12.5K");
+    // Intl takes an increment only with as many digits at least as at most, which the ticks' digits aren't.
+    const to5Cents = { ...currency, roundingIncrement: 5, minimumFractionDigits: 2 } as const;
+    expect(
+      tickFormat(2_500, "en-US", { ...to5Cents, maximumFractionDigits: 2 }).format(5_000),
+    ).toBe("$5K");
     const german = tickFormat(2_500, "de-DE", currency).resolvedOptions();
     expect(german.locale).toBe("de-DE");
     expect(german.notation).toBe("compact");

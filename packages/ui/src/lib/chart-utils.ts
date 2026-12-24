@@ -289,9 +289,11 @@ export function tickFormat(
       notation: written ? format?.notation : "compact",
       minimumFractionDigits: digits > 1 ? Math.min(20, digits) : 0,
       maximumFractionDigits: Math.min(20, Math.max(1, digits)),
-      // These would win over the fraction digits.
+      // These would win over the fraction digits, or refuse them.
       minimumSignificantDigits: undefined,
       maximumSignificantDigits: undefined,
+      // Spread, because TypeScript knows the name only from its ES2023 library on.
+      ...{ roundingIncrement: undefined },
     },
   );
 }
