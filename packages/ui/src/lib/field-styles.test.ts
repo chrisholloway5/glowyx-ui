@@ -43,7 +43,11 @@ describe("fieldClasses", () => {
 
   it.each(sizes)("keeps its text at 16px under a finger, so iOS doesn't zoom in: %s", (size) => {
     const classes = fieldClasses.text[size].split(" ");
-    const base = "max(1rem,--theme(--text-base))";
+    // A --text-base of the app's own is for `lg` alone, which has that size on every screen.
+    const base =
+      size === "lg"
+        ? "max(1rem,--theme(--text-base))"
+        : "max(1rem,1rem*var(--glowyx-type-scale,1)*var(--glowyx-type-base,1))";
     expect(classes).toContain(`[--field-text:${base}]`);
     // It undoes the smaller step from a breakpoint up.
     expect(classes).toContain(`pointer-coarse:[--field-text:${base}]`);

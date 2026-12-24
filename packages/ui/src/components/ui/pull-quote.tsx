@@ -10,6 +10,7 @@ import {
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { textClasses } from "../../lib/type-classes.js";
 import type { TextStyle } from "../../lib/type-scale.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 
 export interface PullQuoteOwnProps {
   /**
@@ -70,7 +71,8 @@ const variantClasses = {
 } as const;
 
 /** The words in what was passed as children, to know how many there are and how they begin. */
-function wordsIn(node: ReactNode): string {
+function wordsIn(given: ReactNode): string {
+  const node = unwrapElement(given);
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (Array.isArray(node)) return node.map(wordsIn).join("");
   if (!isValidElement<{ children?: ReactNode }>(node)) return "";

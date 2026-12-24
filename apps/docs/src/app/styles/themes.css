@@ -23,13 +23,15 @@ html[data-dressing]::view-transition-new(root) {
   }
 }
 
-/* The theme maker's bar at the foot of the window hides nothing that has the focus, and no toast lies over it. */
+/*
+ * The theme maker's bar at the foot of the window hides nothing that has the focus, and no toast lies over
+ * it: site-toaster.tsx reads --over-foot. A `body:has() …` would do that too, but a browser then looks at
+ * all of the page again whenever anything that some `:has()` asks for changes on it.
+ */
 @media (min-width: 17.01rem) and (max-width: 63.99rem) and (min-height: 26.01rem) {
   html:has([data-foot-bar]) {
+    --over-foot: calc(var(--foot, 4.5rem) + 15px);
     scroll-padding-bottom: calc(var(--foot, 4.5rem) + 1rem);
-  }
-  body:has([data-foot-bar]) [data-slot="toast-viewport"] {
-    bottom: calc(var(--foot, 4.5rem) + 15px);
   }
 }
 

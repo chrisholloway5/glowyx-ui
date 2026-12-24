@@ -40,9 +40,10 @@ test("the gallery sets each line in its font as it comes near, from this site al
   const { files, hosts } = watchFonts(page);
   await page.goto("/docs/fonts/");
   await expect.poll(() => isLoaded(page, "Bodoni Moda Variable", "Quay")).toBe(true);
-  await page.waitForLoadState("networkidle");
+  await expect.poll(() => files.size).toBeGreaterThan(3);
+  // The network can have been idle once already, before the first line asked for its font.
+  await page.evaluate(() => document.fonts.ready.then(() => {}));
   const bytes = [...files.values()].reduce((sum, size) => sum + size, 0);
-  expect(files.size).toBeGreaterThan(3);
   expect(bytes).toBeLessThan(400 * 1024);
   expect([...hosts]).toEqual([new URL(page.url()).host]);
 

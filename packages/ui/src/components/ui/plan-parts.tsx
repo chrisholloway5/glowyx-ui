@@ -521,7 +521,11 @@ export const PlanAction = forwardRef<HTMLAnchorElement, PlanActionProps>(functio
       buttonVariants({ variant, size }),
       // A long label breaks, as the card can't grow with it.
       "h-auto w-full min-w-0 whitespace-normal text-center",
-      { sm: "min-h-8 py-1", md: "min-h-10 py-2", lg: "min-h-11 py-2" }[size],
+      {
+        sm: "min-h-(--glowyx-control-sm,--spacing(8)) py-1",
+        md: "min-h-(--glowyx-control-md,--spacing(10)) py-2",
+        lg: "min-h-(--glowyx-control-lg,--spacing(11)) py-2",
+      }[size],
     ),
     { ...props, children: label },
     ref as ForwardedRef<HTMLElement>,

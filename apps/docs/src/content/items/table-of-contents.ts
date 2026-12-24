@@ -174,5 +174,5 @@ export default {
   accessibility:
     'A nav named by its heading, with lists in lists as the headings are nested, and `aria-current="location"` on one link. A link moves the focus to its heading, so the next Tab goes on from there. Nothing is announced while one scrolls. The bar is a button with `aria-expanded`. The current entry is also marked by a line, a longer dot or heavier text, not by colour alone. The names behind the dots are always there for screen readers. The progress line is decoration.',
   motion:
-    "The light glides to the next entry over 150ms, and a click scrolls smoothly. With reduced motion both are there at once.",
+    "The light glides to the next entry over 150 ms, and a click scrolls smoothly. With reduced motion both are there at once.",
 } as const satisfies Item;

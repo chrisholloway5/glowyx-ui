@@ -145,5 +145,5 @@ export default {
   accessibility:
     'Without panelId a named group of buttons, "Go to 3 of 6", the current one with aria-current="true". It stays a stop of Tab and says that it can\'t be pressed. With panelId a tablist, whose tabs name their panels with aria-controls. When nothing can be pressed it is one picture, "3 of 6". The current one is larger, so it isn\'t told by colour alone, and in forced colours it has the colour of a selection. Dots outside the window can be reached with the keyboard, and the window goes to them.',
   motion:
-    "The mark glides to the new page over 200ms, and a long row moves along with it. With reduced motion both are there at once, and nothing fills by itself.",
+    "The mark glides to the new page over 200 ms, and a long row moves along with it. With reduced motion both are there at once, and nothing fills by itself.",
 } as const satisfies Item;

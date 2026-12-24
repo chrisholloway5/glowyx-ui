@@ -120,6 +120,23 @@ describe.each(ofSort("mode").map((item) => [item.id, item] as const))(
   },
 );
 
+it.each([
+  ["preset", PresetPage, "Presets"],
+  ["mode", ModePage, "Modes"],
+  ["style", StylePage, "Styles"],
+] as const)("the page of a %s leads to the gallery, and to its part of it", (sort, Page, part) => {
+  const [item] = ofSort(sort);
+  if (!item) throw new Error(`There is no ${sort}`);
+  const examples = Object.fromEntries(item.examples.map((name) => [name, () => null]));
+  const page = document.createElement("div");
+  page.innerHTML = renderToStaticMarkup(<Page item={item} examples={examples} />);
+  const links = Array.from(page.querySelectorAll("nav[aria-label=Path] a"));
+  expect(links.map(({ textContent }) => textContent)).toEqual(["Themes", part]);
+  expect(links[1]?.getAttribute("href")).toMatch(
+    new RegExp(`^/docs/themes/?#${part.toLowerCase()}$`),
+  );
+});
+
 it("there are four files of ready styles", () => {
   expect(styles).toHaveLength(4);
 });

@@ -26,6 +26,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import type { InstantLike } from "../../lib/time-zone.js";
+import { isLink, typeOf } from "../../lib/unwrap-element.js";
 import { Button, type ButtonProps } from "./button.js";
 import { IconButton, type IconButtonProps } from "./icon-button.js";
 import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuTrigger } from "./menu.js";
@@ -333,13 +334,7 @@ type ActionProps = Partial<Omit<ButtonProps, "size"> & Omit<IconButtonProps, "si
 };
 type Action = ReactElement<ActionProps>;
 
-const isButton = (child: Action) => child.type === Button || child.type === IconButton;
-
-/** Whether `render` is a link: a plain one, or a router's, which has its address in `href` or `to`. */
-function isLink(render: unknown): render is ReactElement {
-  if (!isValidElement<Record<string, unknown>>(render)) return false;
-  return render.type === "a" || "href" in render.props || "to" in render.props;
-}
+const isButton = (child: Action) => [Button, IconButton].includes(typeOf(child) as typeof Button);
 
 /** What names it in a menu. A button with only an icon has its name in a prop. */
 function nameOf({ props }: Action): string | undefined {
@@ -405,7 +400,7 @@ export const DataTableActions = forwardRef<HTMLDivElement, DataTableActionsProps
     /** What goes first has the lowest. */
     const rankOf = (child: ReactNode) => {
       if (!isFoldable(child)) return Number.POSITIVE_INFINITY;
-      const { variant = child.type === Button ? "default" : undefined } = child.props;
+      const { variant = typeOf(child) === Button ? "default" : undefined } = child.props;
       return isButton(child) && variant === "default" ? 1 : 0;
     };
     const keep = Math.max(0, max ?? all.length);

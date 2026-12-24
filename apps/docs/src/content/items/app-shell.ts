@@ -191,5 +191,5 @@ export default {
   accessibility:
     "Header, sidebars, main and footer are landmarks, in the order of the document, and the skip link is the first stop of Tab. Focus never ends up under the sticky header or footer. A sticky header that would take more than a third of a low window, as at 400% zoom, scrolls away with the page instead. A main part that scrolls by itself is a stop of Tab with a name. Print shows the main part alone.",
   motion:
-    "A header with `hideOnScroll` takes 200ms to leave and to come back, and none with reduced motion. It stays while the focus of a keyboard is in it. Nothing moves when the page loads.",
+    "A header with `hideOnScroll` takes 200 ms to leave and to come back, and none with reduced motion. It stays while the focus of a keyboard is in it. Nothing moves when the page loads.",
 } as const satisfies Item;

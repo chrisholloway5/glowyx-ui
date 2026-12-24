@@ -391,9 +391,9 @@ const inputHeights: Record<FieldSize, string> = {
 };
 
 const clearSizes: Record<FieldSize, string> = {
-  sm: "end-[3px] top-[3px] size-6 [&_svg]:size-3.5",
-  md: "end-[5px] top-[5px] size-7 [&_svg]:size-4",
-  lg: "end-[5px] top-[5px] size-8 [&_svg]:size-4",
+  sm: "end-[3px] top-[min(3px,(var(--glowyx-control-sm,--spacing(8))_-_2px_-_--spacing(6))/2)] size-6 [&_svg]:size-3.5",
+  md: "end-[5px] top-[min(5px,(var(--glowyx-control-md,--spacing(10))_-_2px_-_--spacing(7))/2)] size-7 [&_svg]:size-4",
+  lg: "end-[5px] top-[min(5px,(var(--glowyx-control-lg,--spacing(11))_-_2px_-_--spacing(8))/2)] size-8 [&_svg]:size-4",
 };
 
 interface ValidityProps {

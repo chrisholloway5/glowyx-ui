@@ -175,5 +175,5 @@ export default {
   accessibility:
     "A region with a name, which people can jump to. It is never announced as a page loads. One that comes later, by open, is read out once, politely. The icon is decorative, and toneLabel puts its meaning into words. The close button is 32px and comes after the actions. Text is never cut off: it takes as many lines as it needs.",
   motion:
-    "On closing, its height folds away in 150ms, so that the page doesn't jump. One that was closed at an earlier visit is never drawn. With reduced motion it goes at once.",
+    "On closing, its height folds away in 150 ms, so that the page doesn't jump. One that was closed at an earlier visit is never drawn. With reduced motion it goes at once.",
 } as const satisfies Item;

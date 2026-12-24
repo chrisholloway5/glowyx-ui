@@ -23,6 +23,7 @@ import {
   spaceSteps,
   stepsOf,
 } from "../../lib/layout-props.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 
 type Direction = "row" | "column";
 type Align = "start" | "center" | "end" | "stretch" | "baseline";
@@ -199,7 +200,8 @@ const isPlaced = (child: ReactNode) =>
 
 /** An element that may stand among the children of `render`. */
 function dividerTag(render: StackProps["render"]): "li" | "div" | "span" {
-  const type = isValidElement(render) ? render.type : undefined;
+  const element = unwrapElement(render);
+  const type = isValidElement(element) ? element.type : undefined;
   if (type === "ul" || type === "ol" || type === "menu") return "li";
   return type === "dl" ? "div" : "span";
 }

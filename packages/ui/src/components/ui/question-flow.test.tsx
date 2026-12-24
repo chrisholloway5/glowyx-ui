@@ -4,6 +4,7 @@ import { type ReactNode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { referenceTo } from "../../../test/from-server.js";
 import { CheckboxGroup } from "./checkbox.js";
 import { CheckboxCard, ChoiceCardTitle, RadioCard } from "./choice-card.js";
 import { Input } from "./input.js";
@@ -109,6 +110,22 @@ describe("QuestionFlow", () => {
     expect(shown).toHaveLength(1);
     expect(shown[0]).toHaveTextContent("Which pet do you have?");
     expect(html.querySelectorAll("fieldset.noscript\\:flex")).toHaveLength(3);
+  });
+
+  it("tells the title from the control when a server component hands them over", async () => {
+    const Title = referenceTo(FlowQuestionTitle);
+    const Field = referenceTo(Input);
+    const onAnswersChange = vi.fn();
+    render(
+      <QuestionFlow onAnswersChange={onAnswersChange}>
+        <FlowQuestion name="called">
+          <Title>What is it called?</Title>
+          <Field />
+        </FlowQuestion>
+      </QuestionFlow>,
+    );
+    await userEvent.type(screen.getByRole("textbox", { name: "What is it called?" }), "Rex");
+    expect(onAnswersChange).toHaveBeenLastCalledWith({ called: "Rex" });
   });
 
   it("goes on 300 ms after a press on a choice, and puts the focus on the question", () => {

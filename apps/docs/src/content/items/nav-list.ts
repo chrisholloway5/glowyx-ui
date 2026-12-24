@@ -117,7 +117,7 @@ const linkProps: PropDocs<NavListLinkOwnProps> = {
     type: "boolean",
     default: "false",
     description:
-      "Whether its page is on the way. After 150ms a spinner takes the icon's place, so a quick page doesn't flicker.",
+      "Whether its page is on the way. After 150 ms a spinner takes the icon's place, so a quick page doesn't flicker.",
   },
   label: {
     type: "string",
@@ -277,5 +277,5 @@ export default {
   accessibility:
     'A nav with a name and lists in it, one link with aria-current="page". Branches are buttons with aria-expanded and not a tree or a menu, as people expect of links. The arrow beside a link is named after it: "Show pages in Projects". Only the branches of a list of icons are menus, and there the button carries aria-current="true" when the page is inside. When the list folds or unfolds, the focus stays on the same entry. The links of a closed branch are left out of the Tab order, but the browser\'s find in page reaches them and opens the branch.',
   motion:
-    "Branches open over 150ms, and at once when reduced motion is on or the page has just started. The spinner of a pending link then stands still.",
+    "Branches open over 150 ms, and at once when reduced motion is on or the page has just started. The spinner of a pending link then stands still.",
 } as const satisfies Item;

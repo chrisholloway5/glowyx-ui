@@ -37,6 +37,26 @@ test("each density has its heights, also inside another one", everywhere, async 
   }
 });
 
+test("each field is as high as the buttons of its size", everywhere, async ({ page }) => {
+  await open(page, "Fields");
+  for (const density of all) {
+    await wear(page, { root: `density-${density}` });
+    const { "button-sm": sm, button: md, "button-lg": lg } = expected[density];
+    const other = await page.locator("[data-field]").evaluateAll(
+      (fields, heights) =>
+        fields
+          .map((field) => ({
+            name: field.getAttribute("data-field") ?? "",
+            height: Math.round(field.getBoundingClientRect().height),
+          }))
+          .filter(({ name, height }) => height !== heights[name.split(" ")[1] ?? ""])
+          .map(({ name, height }) => `${name}: ${height}px`),
+      { sm, md, lg } as Record<string, number>,
+    );
+    expect(other, `${density}, where ${sm}, ${md} and ${lg}px are right`).toEqual([]);
+  }
+});
+
 test("cards, gaps and marks go along, and the text keeps its size", async ({ page }) => {
   await open(page, "Nested");
   const texts: unknown[] = [];

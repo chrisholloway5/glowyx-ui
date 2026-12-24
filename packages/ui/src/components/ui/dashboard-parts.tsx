@@ -28,6 +28,7 @@ import { formatDate } from "../../lib/date-format.js";
 import { formatRelativeTime, nextRelativeChange } from "../../lib/relative-format.js";
 import { sampleNow } from "../../lib/sample-series.js";
 import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import {
   CardAction,
   CardContent,
@@ -523,7 +524,7 @@ export const DashboardCard = forwardRef<HTMLElement, DashboardCardProps>(functio
   if (!bare) {
     const list = Children.toArray(children);
     const isHead = (child: ReactNode) =>
-      isValidElement(child) && child.type === DashboardCardHeader;
+      isValidElement(child) && typeOf(child) === DashboardCardHeader;
     const hasHead = title != null || description != null || action != null;
     const name = label ?? (typeof title === "string" ? title : labels.figures);
     content = (
