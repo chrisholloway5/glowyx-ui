@@ -291,7 +291,9 @@ export default function GettingStarted() {
         </P>
         <CodeBlock lang="tsx" code={'import {\n  Button,\n} from "@/components/ui/button";'} />
         <P>
-          To install by name, add the Glowyx registry to <InlineCode>components.json</InlineCode>:
+          To install by name, add the Glowyx registry to <InlineCode>components.json</InlineCode>.
+          If the file has <InlineCode>registries</InlineCode> already, as a new one does, put the{" "}
+          <InlineCode>@glowyx</InlineCode> line inside it:
         </P>
         <CodeBlock
           lang="json"
@@ -303,6 +305,10 @@ export default function GettingStarted() {
           use the Glowyx colours as well, add the theme:
         </P>
         <CodeBlock lang="bash" code="npx shadcn@latest add @glowyx/theme" />
+        <P>
+          The CLI warns that it overwrites variables and components. Answer{" "}
+          <InlineCode>y</InlineCode>: only your stylesheet changes.
+        </P>
         <P>
           It changes your own corners with <InlineCode>rounded-sm</InlineCode> to{" "}
           <InlineCode>rounded-xl</InlineCode> as well.
