@@ -54,7 +54,7 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
   { title: "Search: props and headings", files: /^search\/parts\.json$/, most: 80 * kB },
   { title: "The sidebar's list", files: /^(?:.+\/)?(?:nav|sidebar)\.json$/, most: 12 * kB },
   { title: "Icons in one style", files: /^icons\/[^/]+\.json$/, most: 250 * kB },
-  { title: "Code file", files: /^code\/.+\.json$/, most: 60 * kB },
+  { title: "Code file", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
 ];
 
 /** GitHub Pages takes 1 GB. */

@@ -15,6 +15,8 @@ const plate = pictureSizes.piece;
 const ROOMY = { width: 688, height: 1000 };
 /** The sharpness that the closest crop needs. */
 const SHARP = 2.5;
+/** A piece of this width takes the place it gets, up to the most that its example allows. */
+const WIDE = 540;
 /** For what is as wide as its place: narrower windows, in which it comes out larger. */
 const NARROWER = [400, 480];
 /** For a background, whose words have to fit in as well. */
@@ -56,8 +58,20 @@ const drawn = (page: Page): Promise<Drawn> => page.evaluate(() => window.probes.
 
 async function resize(page: Page, window: { width: number; height: number }): Promise<Drawn> {
   await page.setViewportSize(window);
+  return calm(page);
+}
+
+/** Where everything is once it stays there: a chart draws itself again a moment after its place has changed. */
+async function calm(page: Page): Promise<Drawn> {
   await settle(page);
-  return drawn(page);
+  let before = await drawn(page);
+  for (let tries = 0; tries < 10; tries++) {
+    await page.waitForTimeout(80);
+    const now = await drawn(page);
+    if (JSON.stringify(now) === JSON.stringify(before)) return now;
+    before = now;
+  }
+  return before;
 }
 
 const scrollToEnd = (page: Page) =>
@@ -78,8 +92,8 @@ const round = (a: Box | undefined, b: Box | undefined): Box | undefined => {
 
 /** Lays the piece out so that it comes out as large as it can: what fills its place gets less of it. */
 async function layOut(page: Page): Promise<void> {
-  const { piece } = await drawn(page);
-  if (!piece || piece.width < ROOMY.width - 80) return;
+  const { piece } = await calm(page);
+  if (!piece || piece.width < WIDE) return;
   let best = { width: ROOMY.width, needs: widthFor(piece) };
   for (const width of NARROWER) {
     const { piece: now, sideways } = await resize(page, { ...ROOMY, width });
@@ -132,8 +146,9 @@ const wordsOf = (page: Page) =>
   page.evaluate(() => document.querySelector("main :is(h1,h2,h3,p)")?.getBoundingClientRect().y);
 
 /** The crop for what can be seen now. For what covers the page it changes the window first. */
-async function frame(page: Page, fills: boolean, end = false): Promise<Box> {
-  const now = await drawn(page);
+async function frame(page: Page, fills: boolean, { end, after }: PictureNotes): Promise<Box> {
+  // What is over in a moment doesn't wait for anything to come to rest.
+  const now = await (after === undefined ? calm(page) : drawn(page));
   if (now.popup && now.covered) {
     for (const window of PAGES) {
       const { long } = await resize(page, window);
@@ -205,7 +220,7 @@ export async function takePiece(browser: Browser, item: DrawnItem): Promise<Pict
       if (picture.end) await scrollToEnd(page);
       // An effect is shown as it leaves the page. One that never ends is on its way by then.
       await act(page, id, picture, item.kind === "effect" ? 2000 : 0);
-      const crop = await frame(page, fills, picture.end);
+      const crop = await frame(page, fills, picture);
       for (const mode of once) {
         if (mode !== once[0]) await setMode(page, mode);
         taken.set(pictureFile({ id }, mode), await small(await photograph(page, crop), plate));
