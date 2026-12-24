@@ -27,6 +27,7 @@ import avatarInitialsItem from "../content/items/avatar-initials.ts";
 import backToTopItem from "../content/items/back-to-top.ts";
 import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
+import bannerItem from "../content/items/banner.ts";
 import barChartItem from "../content/items/bar-chart.ts";
 import beamsItem from "../content/items/beams.ts";
 import blurTextItem from "../content/items/blur-text.ts";
@@ -355,6 +356,7 @@ import listItem from "../content/items/list.ts";
 import listDetailItem from "../content/items/list-detail.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
+import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import markActionItem from "../content/items/mark-action.ts";
 import marqueeItem from "../content/items/marquee.ts";
@@ -480,6 +482,7 @@ import sliderItem from "../content/items/slider.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
 import spamTrapItem from "../content/items/spam-trap.ts";
 import sparklineItem from "../content/items/sparkline.ts";
+import speedDialItem from "../content/items/speed-dial.ts";
 import spinnerItem from "../content/items/spinner.ts";
 import splitButtonItem from "../content/items/split-button.ts";
 import splitTextItem from "../content/items/split-text.ts";
@@ -769,15 +772,18 @@ export const items: readonly Item[] = [
   menuItem,
   popoverItem,
   previewCardItem,
+  speedDialItem,
   tooltipItem,
   tooltipExtrasItem,
   alertItem,
   alertActionsItem,
+  bannerItem,
   calloutItem,
   circularProgressItem,
   emptyStateItem,
   inlineMessageItem,
   loadStateItem,
+  loadingOverlayItem,
   progressItem,
   resultItem,
   resultMarkItem,

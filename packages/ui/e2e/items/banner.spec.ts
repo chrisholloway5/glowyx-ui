@@ -126,3 +126,15 @@ for (const dir of ["ltr", "rtl"] as const) {
     expect(link.y).toBeGreaterThanOrEqual(text.y + text.height);
   });
 }
+
+test("a button with long words stays in a narrow banner", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await open(page, "LongAction");
+  const button = page.getByRole("button");
+  expect((await button.boundingBox())?.height).toBe(32);
+  await page.addStyleTag({ content: "html{font-size:200%}" });
+  const at = await button.boundingBox();
+  if (!at) throw new Error("no button");
+  expect(at.x + at.width).toBeLessThanOrEqual(320);
+  expect(await button.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
+});

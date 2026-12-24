@@ -154,6 +154,10 @@ export default {
       inherits: everyPropOf("button", "Base UI Button"),
     },
   ],
+  size: {
+    limit: 3_200,
+    why: "Four positions, folding away, handing on the focus, and what is remembered between visits.",
+  },
   variants: {
     axes: {
       variant: ["solid", "soft", "outline"],

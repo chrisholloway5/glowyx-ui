@@ -3,11 +3,11 @@
 /** What the library holds. */
 export const counts = {
   /** Components, charts, effects and animated icons. */
-  components: 212,
+  components: 215,
   /** Each of them in each combination of its variants. */
-  looks: 9983,
+  looks: 10108,
   kinds: {
-    component: 166,
+    component: 169,
     chart: 13,
     effect: 21,
     icon: 12,
@@ -24,8 +24,8 @@ export const counts = {
     media: 10,
     navigation: 22,
     layout: 12,
-    overlays: 15,
-    feedback: 15,
+    overlays: 16,
+    feedback: 17,
     charts: 13,
     "text-effects": 8,
     "background-effects": 5,

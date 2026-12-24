@@ -1497,6 +1497,18 @@
       ]
     },
     {
+      "name": "speed-dial",
+      "type": "registry:ui",
+      "title": "Speed Dial",
+      "description": "A floating button for the main action, or one that opens a few of them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/speed-dial.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
@@ -1540,6 +1552,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/alert-actions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "A message for the whole app or page, across its full width.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/banner.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1600,6 +1624,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/load-state.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "loading-overlay",
+      "type": "registry:ui",
+      "title": "Loading Overlay",
+      "description": "Covers one part of a page while it works, and keeps clicks and keys out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/loading-overlay.tsx",
           "type": "registry:ui"
         }
       ]

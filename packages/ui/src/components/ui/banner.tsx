@@ -409,7 +409,9 @@ export const BannerActions = forwardRef<HTMLDivElement, BannerActionsProps>(
       "banner-actions",
       cn(
         "flex min-h-8 flex-wrap items-center gap-x-3 gap-y-2 empty:hidden @min-[40rem]/banner:shrink-0",
-        "@max-[40rem]/banner:basis-full @max-[40rem]/banner:pb-1",
+        "min-w-0 @max-[40rem]/banner:basis-full @max-[40rem]/banner:pb-1",
+        // Large or long words of a button take a second line there, instead of leaving the banner.
+        "@max-[40rem]/banner:[&>.glowyx]:h-auto @max-[40rem]/banner:[&>.glowyx]:min-h-8 @max-[40rem]/banner:[&>.glowyx]:max-w-full @max-[40rem]/banner:[&>.glowyx]:whitespace-normal @max-[40rem]/banner:[&>.glowyx]:py-1 @max-[40rem]/banner:[&>.glowyx]:wrap-anywhere",
         align === "center" && "justify-center @max-[40rem]/banner:[[data-icon]+&]:justify-start",
         // Level with the text, and not with the icon.
         "@max-[40rem]/banner:[[data-icon]+&]:ps-7.5",

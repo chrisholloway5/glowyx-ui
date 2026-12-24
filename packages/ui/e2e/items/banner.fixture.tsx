@@ -1,4 +1,11 @@
-import { Banner, BannerActions, BannerClose, BannerContent, type BannerProps } from "glowyx-ui";
+import {
+  Banner,
+  BannerActions,
+  BannerClose,
+  BannerContent,
+  type BannerProps,
+  Button,
+} from "glowyx-ui";
 
 function Notice({ children, ...props }: BannerProps) {
   return (
@@ -48,6 +55,19 @@ export function Sticky() {
       </Notice>
       {fields}
     </>
+  );
+}
+
+export function LongAction() {
+  return (
+    <Banner label="first" tone="default">
+      <BannerContent>You see the app as Ada does.</BannerContent>
+      <BannerActions>
+        <Button size="sm" variant="outline">
+          Back to my own account
+        </Button>
+      </BannerActions>
+    </Banner>
   );
 }
 

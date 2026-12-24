@@ -105,6 +105,10 @@
       "types": "./dist/components/ui/badge.d.ts",
       "default": "./dist/components/ui/badge.js"
     },
+    "./banner": {
+      "types": "./dist/components/ui/banner.d.ts",
+      "default": "./dist/components/ui/banner.js"
+    },
     "./bar-chart": {
       "types": "./dist/components/charts/bar-chart.d.ts",
       "default": "./dist/components/charts/bar-chart.js"
@@ -641,6 +645,10 @@
       "types": "./dist/components/ui/load-state.d.ts",
       "default": "./dist/components/ui/load-state.js"
     },
+    "./loading-overlay": {
+      "types": "./dist/components/ui/loading-overlay.d.ts",
+      "default": "./dist/components/ui/loading-overlay.js"
+    },
     "./magnetic": {
       "types": "./dist/components/effects/magnetic.d.ts",
       "default": "./dist/components/effects/magnetic.js"
@@ -1004,6 +1012,10 @@
     "./sparkline": {
       "types": "./dist/components/charts/sparkline.d.ts",
       "default": "./dist/components/charts/sparkline.js"
+    },
+    "./speed-dial": {
+      "types": "./dist/components/ui/speed-dial.d.ts",
+      "default": "./dist/components/ui/speed-dial.js"
     },
     "./spinner": {
       "types": "./dist/components/ui/spinner.d.ts",

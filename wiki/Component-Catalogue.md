@@ -164,6 +164,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu/) | A list of actions that opens from a button. |
 | [Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover/) | Extra content or controls in a panel that opens from a button. |
 | [Preview Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/preview-card/) | A preview of a link's destination that appears on hover. |
+| [Speed Dial](https://chrisholloway5.github.io/glowyx-ui/docs/components/speed-dial/) | A floating button for the main action, or one that opens a few of them. |
 | [Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip/) | A short visual label that appears when a control is hovered or focused. |
 | [Tooltip: arrow, shortcut and reasons](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip-extras/) | An arrow, a shortcut, a second line, and the reason why a button is disabled. |
 
@@ -173,11 +174,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 |---|---|
 | [Alert](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert/) | A message that stands out from the page, with an optional status. |
 | [Alert Actions](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-actions/) | Buttons, a close button and three looks for Alert. |
+| [Banner](https://chrisholloway5.github.io/glowyx-ui/docs/components/banner/) | A message for the whole app or page, across its full width. |
 | [Callout](https://chrisholloway5.github.io/glowyx-ui/docs/components/callout/) | A note, tip or warning set apart from the text around it, part of the page. |
 | [Circular Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
 | [Empty State](https://chrisholloway5.github.io/glowyx-ui/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
 | [Inline Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
 | [Load State](https://chrisholloway5.github.io/glowyx-ui/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
+| [Loading Overlay](https://chrisholloway5.github.io/glowyx-ui/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
 | [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
 | [Result](https://chrisholloway5.github.io/glowyx-ui/docs/components/result/) | Says how something ended: paid, sent, failed, not found, no access. |
 | [Result Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/result-mark/) | A large tick, cross or sign that draws itself for the end of a task. |

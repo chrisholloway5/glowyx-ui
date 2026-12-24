@@ -446,6 +446,19 @@ export {
 } from "./components/ui/back-to-top.js";
 export { Badge, type BadgeOwnProps, type BadgeProps } from "./components/ui/badge.js";
 export {
+  Banner,
+  BannerActions,
+  type BannerActionsProps,
+  BannerClose,
+  type BannerCloseOwnProps,
+  type BannerCloseProps,
+  BannerContent,
+  type BannerContentProps,
+  type BannerOpenChangeDetails,
+  type BannerOwnProps,
+  type BannerProps,
+} from "./components/ui/banner.js";
+export {
   BottomNav,
   BottomNavAction,
   type BottomNavActionOwnProps,
@@ -1192,6 +1205,13 @@ export {
   type LoadStateOwnProps,
   type LoadStateProps,
 } from "./components/ui/load-state.js";
+export {
+  LoadingOverlay,
+  LoadingOverlayIndicator,
+  type LoadingOverlayIndicatorProps,
+  type LoadingOverlayOwnProps,
+  type LoadingOverlayProps,
+} from "./components/ui/loading-overlay.js";
 export {
   MediaButton,
   type MediaButtonOwnProps,
@@ -1955,6 +1975,24 @@ export {
   type SortableOptions,
 } from "./components/ui/sortable-list.js";
 export { SpamTrap, type SpamTrapOwnProps, type SpamTrapProps } from "./components/ui/spam-trap.js";
+export {
+  FloatingButton,
+  type FloatingButtonOwnProps,
+  type FloatingButtonProps,
+  SpeedDial,
+  SpeedDialContent,
+  type SpeedDialContentOwnProps,
+  type SpeedDialContentProps,
+  SpeedDialItem,
+  type SpeedDialItemOwnProps,
+  type SpeedDialItemProps,
+  SpeedDialLinkItem,
+  type SpeedDialLinkItemProps,
+  type SpeedDialProps,
+  SpeedDialTrigger,
+  type SpeedDialTriggerOwnProps,
+  type SpeedDialTriggerProps,
+} from "./components/ui/speed-dial.js";
 export { Spinner, type SpinnerOwnProps, type SpinnerProps } from "./components/ui/spinner.js";
 export {
   SplitButton,
