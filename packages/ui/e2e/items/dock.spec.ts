@@ -108,6 +108,16 @@ test("grown icons stay edge to edge, inside a bar that grows with them", async (
   expect(await boxOf(root)).toEqual(before);
 });
 
+test("every target is at least 44 px each way", async ({ page }) => {
+  const root = await open(page, "Few");
+  // With the labels out of the way, the icon alone gives an item its height.
+  for (let i = 0; i < 5; i++) {
+    const { width, height } = await boxOf(items(root).nth(i));
+    expect(width).toBeGreaterThanOrEqual(44);
+    expect(height).toBeGreaterThanOrEqual(44);
+  }
+});
+
 test("the pointer on one item and focus on another show two labels, and Escape hides both", async ({
   page,
   browserName,
