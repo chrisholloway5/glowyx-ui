@@ -134,12 +134,28 @@ describe("definePageLook", () => {
     ["a bracket", { radius: "1rem}" }],
     ["an open quotation mark", { displayFont: '"Fraunces, serif' }],
     ["an open parenthesis", { displayFont: "var(--font-text" }],
+    ["parentheses the wrong way round", { displayFont: "serif)(" }],
+    ["an open square bracket", { textFont: "serif[" }],
+    ["a length without a unit", { radius: "8" }],
     ["a comment", { monoFont: "mono/*" }],
     ["nothing", { radius: " " }],
   ])("refuses %s", (_, extra) => {
     expect(() => definePageLook({ name: "x", ...plain, ...extra })).toThrow(
       /of the look "x" can't be/,
     );
+  });
+
+  it("refuses a typeface that reads the variable it sets, which would leave none", () => {
+    const own = [
+      { displayFont: "var(--font-heading), serif" },
+      { textFont: "var( --font-sans )" },
+      { monoFont: "var(--font-mono)" },
+    ];
+    for (const font of own) {
+      expect(() => definePageLook({ name: "x", ...plain, ...font })).toThrow(/sets itself/);
+    }
+    const other = { displayFont: "var(--font-sans)", textFont: "var(--font-sans-text, (serif))" };
+    expect(() => definePageLook({ name: "x", ...plain, ...other })).not.toThrow();
   });
 
   it("refuses a colour in another form, and one without its other mode", () => {

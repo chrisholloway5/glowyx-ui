@@ -123,17 +123,37 @@ export type PageLookScope = "document" | "element";
  * that stays open, would end or swallow what comes after it. `what` names the value in the error.
  */
 export function cssValue(value: string, what: string): string {
-  const bare = value.replace(/"[^"]*"|'[^']*'/g, "");
-  const open = bare.split("(").length !== bare.split(")").length;
-  if (!value.trim() || /[<{};\\\n\r\f]|\/\*/.test(value) || /["']/.test(bare) || open) {
+  let bare = value.replace(/"[^"]*"|'[^']*'/g, "");
+  // From the inside out, until only what has no partner is left.
+  for (let before = ""; before !== bare; ) {
+    before = bare;
+    bare = bare.replace(/\([^()[\]]*\)|\[[^()[\]]*\]/g, "");
+  }
+  if (!value.trim() || /[<{};\\\n\r\f]|\/\*/.test(value) || /["'()[\]]/.test(bare)) {
     throw new Error(`${what} can't be ${JSON.stringify(value)}: that is no single value of CSS.`);
   }
   return value;
 }
 
-/** The same for a length. A 0 gets a unit, without which `calc()` can't add to it. */
+/** The same for a length. A 0 gets a unit, without which `calc()` can't add to it. Any other number needs its own. */
 export function cssLength(value: string, what: string): string {
-  return /^\s*0+(\.0*)?\s*$/.test(value) ? "0rem" : cssValue(value, what);
+  if (/^\s*0+(\.0*)?\s*$/.test(value)) return "0rem";
+  if (/^\s*[+-]?[\d.]+\s*$/.test(value)) {
+    throw new Error(
+      `${what} can't be ${JSON.stringify(value)}: a length has a unit, as "4rem" has.`,
+    );
+  }
+  return cssValue(value, what);
+}
+
+/** The same for a typeface. next/font often loads one into the very variable that a look sets. */
+function cssFont(value: string, variable: string, what: string): string {
+  if (new RegExp(`var\\(\\s*${variable}\\s*[,)]`).test(value)) {
+    throw new Error(
+      `${what} can't read ${variable}, which it sets itself. Load the font into a variable with another name.`,
+    );
+  }
+  return `${variable}:${cssValue(value, what)};`;
 }
 
 /** Any text between the quotation marks of a selector. */
@@ -181,10 +201,10 @@ function rulesOf(look: PageLook, scope: PageLookScope): string {
   const value = (name: "radius" | "displayFont" | "textFont" | "monoFont") =>
     `The ${name} of the look "${look.name}"`;
   const fonts = [
-    displayFont !== undefined && `--font-heading:${cssValue(displayFont, value("displayFont"))};`,
-    monoFont !== undefined && `--font-mono:${cssValue(monoFont, value("monoFont"))};`,
+    displayFont !== undefined && cssFont(displayFont, "--font-heading", value("displayFont")),
+    monoFont !== undefined && cssFont(monoFont, "--font-mono", value("monoFont")),
     textFont !== undefined &&
-      `--font-sans:${cssValue(textFont, value("textFont"))};font-family:${textFont};`,
+      `${cssFont(textFont, "--font-sans", value("textFont"))}font-family:${textFont};`,
   ]
     .filter(Boolean)
     .join("");
