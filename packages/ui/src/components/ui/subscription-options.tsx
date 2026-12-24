@@ -9,6 +9,8 @@ import {
   type ReactNode,
   useEffect,
   useId,
+  useMemo,
+  useRef,
 } from "react";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { type MoneySettings, useMoney } from "../../hooks/use-money.js";
@@ -16,6 +18,7 @@ import { choiceClasses } from "../../lib/choice-styles.js";
 import { type MoneyAmount, percentOff } from "../../lib/money.js";
 import { Badge } from "./badge.js";
 import { ChoiceCardDescription, ChoiceCardTitle, RadioCard } from "./choice-card.js";
+import { FormValue } from "./form-value.js";
 import { Price } from "./price.js";
 import { RadioGroup } from "./radio-group.js";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./select.js";
@@ -190,6 +193,16 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
     forwardedRef,
   ) {
     const everyId = useId();
+    const alone = useRef<HTMLDivElement>(null);
+    // The one thing to press where there is only one way. The label of a Field leads to it.
+    const onlyList = useMemo(
+      () => ({
+        get current() {
+          return alone.current?.querySelector<HTMLElement>("button") ?? null;
+        },
+      }),
+      [],
+    );
     const { key, ref } = useFormReset(forwardedRef);
     const [value, setValue] = useResetValue(key, valueProp, defaultValue);
     // Kept while the other way is chosen, so that it is still there when people come back.
@@ -203,7 +216,9 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
     }, [hasTerms]);
 
     const intervals = regular?.intervals ?? [];
-    const every = (value?.type === "regular" ? value.every : kept) ?? intervals[0]?.value ?? "";
+    // Another product may not come as often as the one before.
+    const still = intervals.some((interval) => interval.value === kept) ? kept : undefined;
+    const every = (value?.type === "regular" ? value.every : still) ?? intervals[0]?.value ?? "";
     const rhythm = intervals.find((interval) => interval.value === every)?.label ?? every;
     const isAlone = !once || !regular;
 
@@ -270,28 +285,35 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
             <span data-slot="subscription-options-interval" className="-ms-1 font-medium">
               {rhythm}
             </span>
-            {sentName && <input type="hidden" name={sentName} value={every} />}
+            {sentName && (
+              <BaseField.Root render={contentsOnly}>
+                <FormValue name={sentName} value={every} disabled={!canChoose} focusRef={onlyList}>
+                  {() => null}
+                </FormValue>
+              </BaseField.Root>
+            )}
           </>
         )}
       </div>
     );
 
-    const isOut = (type: SubscriptionValue["type"]) =>
-      disabled || (type === "once" ? once : regular)?.unavailable !== undefined;
-    const settingsOf = (type: SubscriptionValue["type"]) =>
+    /** `off`: the whole is out of use, by itself or by its Field. */
+    const isOut = (type: SubscriptionValue["type"], off = disabled) =>
+      off || (type === "once" ? once : regular)?.unavailable !== undefined;
+    const settingsOf = (type: SubscriptionValue["type"], off: boolean) =>
       ({
         currency,
         locale,
         size,
         free: false,
-        tone: isOut(type) ? "muted" : "default",
+        tone: isOut(type, off) ? "muted" : "default",
         // As high as the line of the title beside it.
         className: "leading-5",
       }) as const;
-    const drawPrice = (type: SubscriptionValue["type"]) =>
+    const drawPrice = (type: SubscriptionValue["type"], off: boolean) =>
       type === "once" ? (
         <span data-slot="subscription-options-price" className={priceClasses}>
-          {once && <Price value={once.price} {...settingsOf(type)} />}
+          {once && <Price value={once.price} {...settingsOf(type, off)} />}
         </span>
       ) : (
         <span data-slot="subscription-options-price" className={priceClasses}>
@@ -300,7 +322,8 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
               data-slot="subscription-options-trial"
               className="block font-semibold tabular-nums"
             >
-              {words.trial(money.format(trial.price), trial.length)}
+              {/* On a page from right to left "€9.00 for the first box" would change its order. */}
+              <bdi>{words.trial(money.format(trial.price), trial.length)}</bdi>
             </span>
           )}
           {regular && trial ? (
@@ -308,11 +331,13 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
               data-slot="subscription-options-later"
               className="block font-semibold tabular-nums"
             >
-              {words.later(
-                regular.period
-                  ? words.per(money.format(regular.price), regular.period)
-                  : money.format(regular.price),
-              )}
+              <bdi>
+                {words.later(
+                  regular.period
+                    ? words.per(money.format(regular.price), regular.period)
+                    : money.format(regular.price),
+                )}
+              </bdi>
             </span>
           ) : (
             regular && (
@@ -321,7 +346,7 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
                 was={regular.was}
                 period={regular.period}
                 labels={{ per: words.per }}
-                {...settingsOf(type)}
+                {...settingsOf(type, off)}
               />
             )
           )}
@@ -340,14 +365,11 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
 
     if (isAlone) {
       const type = regular ? "regular" : "once";
+      const { "aria-describedby": ariaDescribedBy, ...rest } = props;
       if (!once && !regular) return null;
       return (
-        // biome-ignore lint/a11y/useSemanticElements: a fieldset has a look and a least width of its own
         <div
           ref={ref as ForwardedRef<HTMLDivElement>}
-          role="group"
-          aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? words.name)}
-          aria-labelledby={ariaLabelledBy}
           data-slot="subscription-options"
           data-variant={variant}
           data-size={size}
@@ -355,28 +377,50 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
             choiceClasses.surface,
             choiceClasses.size[size],
             "relative w-full cursor-auto flex-col gap-0",
-            isOut(type) && "text-muted-foreground",
             className,
           )}
-          {...props}
+          {...rest}
         >
-          <div data-slot="subscription-options-line" className="flex items-start justify-between">
-            <span
-              data-slot="subscription-options-title"
-              className={cn(titleClasses, "font-medium")}
-            >
-              {words[type]}
-              {type === "regular" && chip}
-            </span>
-            {drawPrice(type)}
-          </div>
-          {type === "regular" && drawRhythm(!isOut(type), name && `${name}-every`)}
-          {terms(type) && (
-            <div data-slot="subscription-options-terms" className={cn("mt-2", muted)}>
-              {terms(type)}
-            </div>
-          )}
-          {name && <input type="hidden" name={name} value={type} disabled={disabled} />}
+          <FormValue value={type} name={name} disabled={isOut(type)} focusRef={onlyList}>
+            {(field) => {
+              const labelledBy = ariaLabelledBy ?? field["aria-labelledby"];
+              const describedBy = [ariaDescribedBy, field["aria-describedby"]].filter(Boolean);
+              return (
+                // biome-ignore lint/a11y/useSemanticElements: a fieldset has a look and a least width of its own
+                <div
+                  ref={alone}
+                  role="group"
+                  aria-label={labelledBy ? undefined : (ariaLabel ?? words.name)}
+                  aria-labelledby={labelledBy}
+                  aria-describedby={describedBy.join(" ") || undefined}
+                  data-slot="subscription-options-way"
+                  className={cn("min-w-0", field.disabled && "text-muted-foreground")}
+                  onFocus={field.onFocus}
+                  onBlur={field.onBlur}
+                >
+                  <div
+                    data-slot="subscription-options-line"
+                    className="flex items-start justify-between"
+                  >
+                    <span
+                      data-slot="subscription-options-title"
+                      className={cn(titleClasses, "font-medium")}
+                    >
+                      {words[type]}
+                      {type === "regular" && chip}
+                    </span>
+                    {drawPrice(type, field.disabled)}
+                  </div>
+                  {type === "regular" && drawRhythm(!field.disabled, name && `${name}-every`)}
+                  {terms(type) && (
+                    <div data-slot="subscription-options-terms" className={cn("mt-2", muted)}>
+                      {terms(type)}
+                    </div>
+                  )}
+                </div>
+              );
+            }}
+          </FormValue>
         </div>
       );
     }
@@ -384,6 +428,48 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
     const types =
       order === "once-first" ? (["once", "regular"] as const) : (["regular", "once"] as const);
     const isRegular = value?.type === "regular";
+
+    const drawCard = (type: SubscriptionValue["type"], i: number, off: boolean) => {
+      const unavailable = (type === "once" ? once : regular)?.unavailable !== undefined;
+      const written = money.format((type === "once" ? once : regular)?.price ?? 0);
+      return (
+        <RadioCard
+          key={type}
+          value={type}
+          size={size}
+          disabled={unavailable}
+          className={cn(
+            disabledClasses,
+            variant === "rows" && rowClasses[i === 0 ? "first" : "last"],
+          )}
+          aria-label={
+            type === "once"
+              ? words.onceName({ title: words.once, price: written })
+              : words.regularName({
+                  title: words.regular,
+                  price: regular?.period ? words.per(written, regular.period) : written,
+                  every: rhythm,
+                  period: regular?.period,
+                  trial: trial && words.trial(money.format(trial.price), trial.length),
+                  saving,
+                })
+          }
+        >
+          <ChoiceCardTitle className={titleClasses}>
+            <span data-slot="subscription-options-title">{words[type]}</span>
+            {type === "regular" && chip}
+          </ChoiceCardTitle>
+          {drawPrice(type, off)}
+          {type === "regular" &&
+            drawRhythm(!off && !unavailable, isRegular && name ? `${name}-every` : undefined)}
+          {terms(type) && (
+            <ChoiceCardDescription render={<div />} className={cn("col-span-2 mt-2", muted)}>
+              {terms(type)}
+            </ChoiceCardDescription>
+          )}
+        </RadioCard>
+      );
+    };
 
     return (
       <RadioGroup<SubscriptionValue["type"] | null>
@@ -404,52 +490,11 @@ export const SubscriptionOptions = forwardRef<HTMLDivElement, SubscriptionOption
         }}
         className={cn("w-full", variant === "rows" && "gap-0", className)}
         {...props}
-      >
-        {types.map((type, i) => {
-          const unavailable = (type === "once" ? once : regular)?.unavailable !== undefined;
-          const written = money.format((type === "once" ? once : regular)?.price ?? 0);
-          return (
-            <RadioCard
-              key={type}
-              value={type}
-              size={size}
-              disabled={unavailable}
-              className={cn(
-                disabledClasses,
-                variant === "rows" && rowClasses[i === 0 ? "first" : "last"],
-              )}
-              aria-label={
-                type === "once"
-                  ? words.onceName({ title: words.once, price: written })
-                  : words.regularName({
-                      title: words.regular,
-                      price: regular?.period ? words.per(written, regular.period) : written,
-                      every: rhythm,
-                      period: regular?.period,
-                      trial: trial && words.trial(money.format(trial.price), trial.length),
-                      saving,
-                    })
-              }
-            >
-              <ChoiceCardTitle className={titleClasses}>
-                <span data-slot="subscription-options-title">{words[type]}</span>
-                {type === "regular" && chip}
-              </ChoiceCardTitle>
-              {drawPrice(type)}
-              {type === "regular" &&
-                drawRhythm(
-                  !disabled && !unavailable,
-                  isRegular && name ? `${name}-every` : undefined,
-                )}
-              {terms(type) && (
-                <ChoiceCardDescription render={<div />} className={cn("col-span-2 mt-2", muted)}>
-                  {terms(type)}
-                </ChoiceCardDescription>
-              )}
-            </RadioCard>
-          );
-        })}
-      </RadioGroup>
+        // Only here is it known whether a Field around it takes it out of use.
+        render={(group, { disabled: off }) => (
+          <div {...group}>{types.map((type, i) => drawCard(type, i, off))}</div>
+        )}
+      />
     );
   },
 );

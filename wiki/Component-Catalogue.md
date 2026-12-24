@@ -33,6 +33,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Like Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/like-button/) | A like with its count, that answers at once and can be taken back. |
 | [Native Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
+| [Number Pad](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-pad/) | Large number keys for an amount or a code, at a till, on a tablet or a phone. |
 | [OTP Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/otp-field/) | Boxes for a one-time code that fills from a text message, a paste or typing. |
 | [Password Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/password-field/) | A password input with a button that shows or hides what was typed. |
 | [Phone Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/phone-input/) | A phone number in any form people write it, stored as one international number. |
@@ -336,9 +337,11 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Payment Field Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-field-frame/) | Makes a payment provider's own card fields look and behave like your other fields. |
 | [Payment Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-mark/) | A small neutral mark for a way to pay: card, bank, wallet, invoice or cash. |
 | [Price](https://chrisholloway5.github.io/glowyx-ui/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
+| [Price Tiers](https://chrisholloway5.github.io/glowyx-ui/docs/components/price-tiers/) | Shows how the price falls with the number, and which step you are on. |
 | [Quantity Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
 | [Rating Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
 | [Stock Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
+| [Subscription Options](https://chrisholloway5.github.io/glowyx-ui/docs/components/subscription-options/) | Chooses between buying once and getting it regularly, with how often and what it saves. |
 | [Wishlist Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
 
 ## App templates

@@ -280,6 +280,18 @@
       ]
     },
     {
+      "name": "number-pad",
+      "type": "registry:ui",
+      "title": "Number Pad",
+      "description": "Large number keys for an amount or a code, at a till, on a tablet or a phone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/number-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "otp-field",
       "type": "registry:ui",
       "title": "OTP Field",
@@ -3081,6 +3093,18 @@
       ]
     },
     {
+      "name": "price-tiers",
+      "type": "registry:ui",
+      "title": "Price Tiers",
+      "description": "Shows how the price falls with the number, and which step you are on.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/price-tiers.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "quantity-stepper",
       "type": "registry:ui",
       "title": "Quantity Stepper",
@@ -3112,6 +3136,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/stock-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "subscription-options",
+      "type": "registry:ui",
+      "title": "Subscription Options",
+      "description": "Chooses between buying once and getting it regularly, with how often and what it saves.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/subscription-options.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8773,6 +8809,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/scroll-to-start.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "seat-plan",
+      "type": "registry:lib",
+      "title": "Seat Plan",
+      "description": "Lays out the seats of a hall, finds the next one over and the best free together.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/seat-plan.ts",
           "type": "registry:lib"
         }
       ]

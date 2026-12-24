@@ -105,6 +105,18 @@ it("follows its owner", () => {
   expect(list()).toHaveTextContent("month");
 });
 
+it("goes to an interval that is there when the kept one is gone", async () => {
+  const onValueChange = vi.fn();
+  const { rerender } = render(<Options onValueChange={onValueChange} />);
+  await pick("month");
+  await userEvent.click(once());
+  const intervals = [{ value: "3m", label: "three months" }];
+  rerender(<Options onValueChange={onValueChange} regular={{ ...regular, intervals }} />);
+  expect(often()).toHaveAccessibleName(/every three months/);
+  await userEvent.click(often());
+  expect(onValueChange).toHaveBeenLastCalledWith({ type: "regular", every: "3m" });
+});
+
 it("writes a single interval as text", () => {
   const single = { ...regular, intervals: [{ value: "1m", label: "month" }] };
   render(<Options regular={single} />);
@@ -116,7 +128,8 @@ it("shows and reads the later price of a trial beside the first", () => {
   render(<Options trial={{ price: 9, length: "the first box" }} />);
   const first = screen.getByText("€9.00 for the first box");
   const later = screen.getByText("then €17.00");
-  expect(later.className).toBe(first.className);
+  expect(later.parentElement?.className).toBe(first.parentElement?.className);
+  expect(later.parentElement).toHaveClass("font-semibold");
   expect(often()).toHaveAccessibleName(
     "Regularly, €9.00 for the first box, then €17.00 every other week, save 15%",
   );
@@ -180,6 +193,64 @@ describe("in a form", () => {
     await userEvent.click(screen.getByText("Again"));
     await vi.waitFor(() => expect(data()).toEqual({ buy: "once" }));
     expect(list()).toHaveTextContent("other week");
+  });
+
+  it.each([1, 2])("sends nothing while it is disabled, with %i intervals", (count) => {
+    const some = { ...regular, intervals: regular.intervals.slice(0, count) };
+    const defaultValue = { type: "regular", every: "2w" } as const;
+    render(
+      <form>
+        <Options name="buy" disabled regular={some} defaultValue={defaultValue} />
+        <Options name="alone" disabled regular={some} once={undefined} />
+        <Options name="out" regular={{ ...some, unavailable: "Sold out." }} once={undefined} />
+        <Field disabled>
+          <Options name="field" regular={some} defaultValue={defaultValue} />
+        </Field>
+        <Field disabled>
+          <Options name="single" regular={some} once={undefined} />
+        </Field>
+      </form>,
+    );
+    expect(data()).toEqual({});
+  });
+
+  it("can't be changed in a disabled Field, by its list either", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Field disabled>
+        <Options onValueChange={onValueChange} />
+      </Field>,
+    );
+    expect(list()).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(list());
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("hands both parts to onFormSubmit, also with one interval or one way", async () => {
+    const onFormSubmit = vi.fn();
+    const single = { ...regular, intervals: regular.intervals.slice(0, 1) };
+    render(
+      <Form onFormSubmit={onFormSubmit}>
+        <Field name="buy">
+          <Options name="buy" regular={single} defaultValue={{ type: "regular", every: "2w" }} />
+        </Field>
+        <Field name="box">
+          <FieldLabel>Your box</FieldLabel>
+          <Options name="box" once={undefined} />
+        </Field>
+        <button type="submit">Next</button>
+      </Form>,
+    );
+    expect(screen.getByRole("group", { name: "Your box" })).toBeInTheDocument();
+    await userEvent.click(screen.getByText("Your box"));
+    expect(list()).toHaveFocus();
+    await userEvent.click(screen.getByText("Next"));
+    expect(onFormSubmit.mock.calls[0]?.[0]).toEqual({
+      buy: "regular",
+      "buy-every": "2w",
+      box: "regular",
+      "box-every": "2w",
+    });
   });
 
   it("takes the label of a Field, and can be required", async () => {

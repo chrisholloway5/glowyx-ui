@@ -425,6 +425,7 @@ import navLevelsItem from "../content/items/nav-levels.ts";
 import navListItem from "../content/items/nav-list.ts";
 import nearControlItem from "../content/items/near-control.ts";
 import numberFieldItem from "../content/items/number-field.ts";
+import numberPadItem from "../content/items/number-pad.ts";
 import numberTextItem from "../content/items/number-text.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
 import offsetBoxItem from "../content/items/offset-box.ts";
@@ -471,6 +472,7 @@ import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import previewCardItem from "../content/items/preview-card.ts";
 import previousNextItem from "../content/items/previous-next.ts";
 import priceItem from "../content/items/price.ts";
+import priceTiersItem from "../content/items/price-tiers.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
 import processStepsItem from "../content/items/process-steps.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
@@ -526,6 +528,7 @@ import searchCloseIconItem from "../content/items/search-close-icon.ts";
 import searchFieldItem from "../content/items/search-field.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
 import searchableSelectItem from "../content/items/searchable-select.ts";
+import seatPlanItem from "../content/items/seat-plan.ts";
 import seededArtItem from "../content/items/seeded-art.ts";
 import seededRandomItem from "../content/items/seeded-random.ts";
 import segmentedControlItem from "../content/items/segmented-control.ts";
@@ -569,6 +572,7 @@ import stickyBarItem from "../content/items/sticky-bar.ts";
 import stockStatusItem from "../content/items/stock-status.ts";
 import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
+import subscriptionOptionsItem from "../content/items/subscription-options.ts";
 import successIllustrationsItem from "../content/items/success-illustrations.ts";
 import switchItem from "../content/items/switch.ts";
 import systemFontsItem from "../content/items/system-fonts.ts";
@@ -767,6 +771,7 @@ export const items: readonly Item[] = [
   likeButtonItem,
   nativeSelectItem,
   numberFieldItem,
+  numberPadItem,
   otpFieldItem,
   passwordFieldItem,
   phoneInputItem,
@@ -1000,9 +1005,11 @@ export const items: readonly Item[] = [
   paymentFieldFrameItem,
   paymentMarkItem,
   priceItem,
+  priceTiersItem,
   quantityStepperItem,
   ratingSummaryItem,
   stockStatusItem,
+  subscriptionOptionsItem,
   wishlistButtonItem,
   analyticsDashboardItem,
   themeItem,
@@ -1424,6 +1431,7 @@ export const items: readonly Item[] = [
   scrollBoxItem,
   scrollRangeItem,
   scrollToStartItem,
+  seatPlanItem,
   seededRandomItem,
   useSeekSliderItem,
   sheetHeightsItem,
