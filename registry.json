@@ -796,6 +796,42 @@
       ]
     },
     {
+      "name": "glow",
+      "type": "registry:lib",
+      "title": "Glow",
+      "description": "The theme's three lights, with help to deepen one for text and to fill in missing colours.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/glow.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "effect-numbers",
+      "type": "registry:lib",
+      "title": "Effect numbers",
+      "description": "Makes the speeds, lengths and seconds an effect is given safe to calculate with.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/effect-numbers.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "text-pieces",
+      "type": "registry:lib",
+      "title": "Text pieces",
+      "description": "Cuts text into words and letters, the same way on the server and in every browser.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/text-pieces.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "card-classes",
       "type": "registry:lib",
       "title": "Card classes",
