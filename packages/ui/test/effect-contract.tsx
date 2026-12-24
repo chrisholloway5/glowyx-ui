@@ -248,7 +248,6 @@ export function testEffectContract({
     });
 
     it("hydrates in StrictMode without a word in the console", async () => {
-      // From before the server's render: React 18 warns there about useLayoutEffect.
       const said = [vi.spyOn(console, "error"), vi.spyOn(console, "warn")];
       const app = <StrictMode>{render({})}</StrictMode>;
       const container = document.createElement("div");
@@ -256,7 +255,13 @@ export function testEffectContract({
       document.body.append(container);
       const onRecoverableError = vi.fn();
       const root = await act(async () => hydrateRoot(container, app, { onRecoverableError }));
-      expect(said.flatMap((spy) => spy.mock.calls)).toEqual([]);
+      // This server runs in jsdom, so an effect finds a document and takes useLayoutEffect, as in a
+      // browser. React 18 warns about that. scripts/package/layout-effects.test.ts holds what a real
+      // server gets.
+      const calls = said
+        .flatMap((spy) => spy.mock.calls)
+        .filter(([text]) => !/^Warning: useLayoutEffect does nothing/.test(String(text)));
+      expect(calls).toEqual([]);
       expect(onRecoverableError).not.toHaveBeenCalled();
       await act(async () => root.unmount());
       container.remove();

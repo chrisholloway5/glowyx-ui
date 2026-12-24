@@ -1,7 +1,14 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import { type CSSProperties, forwardRef, type ReactElement, useRef } from "react";
+import {
+  type CSSProperties,
+  forwardRef,
+  type ReactElement,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useInView } from "../src/hooks/use-in-view.js";
 import { usePageVisible } from "../src/hooks/use-page-visible.js";
@@ -58,6 +65,9 @@ it("losesItsWords finds words that only the eye gets", () => {
   expect(losesItsWords(hidden)).toBe(true);
 });
 
+/** As an effect that measures before the first paint has it. */
+const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
+
 // The smallest effect that keeps every rule: if the contract is wrong, this fails with it.
 const Lamp = forwardRef<HTMLElement, Record<string, unknown>>(function Lamp(
   { render, className, style, speed, paused, ...props },
@@ -66,6 +76,7 @@ const Lamp = forwardRef<HTMLElement, Record<string, unknown>>(function Lamp(
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref);
   const visible = usePageVisible();
+  useBrowserLayoutEffect(() => {}, []);
   const stopped = paused === true || !(Number(speed ?? 1) > 0);
   const own: Record<string, unknown> = {
     "aria-hidden": "true",
