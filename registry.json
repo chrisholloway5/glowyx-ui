@@ -592,6 +592,42 @@
       ]
     },
     {
+      "name": "use-attach",
+      "type": "registry:hook",
+      "title": "useAttach",
+      "description": "Runs a function on an element and undoes it again, also when another element takes its place.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-attach.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-running",
+      "type": "registry:hook",
+      "title": "useRunning",
+      "description": "Whether an effect should move: on screen, in a visible tab and not stopped by its speed or by the page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-running.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-frame",
+      "type": "registry:hook",
+      "title": "useFrame",
+      "description": "Calls a function once a frame, with the seconds since the last one, while an effect runs.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-format-locale",
       "type": "registry:hook",
       "title": "useFormatLocale",

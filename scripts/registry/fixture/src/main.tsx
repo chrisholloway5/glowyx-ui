@@ -1,14 +1,17 @@
 // Imports every installed item so the production build compiles all of them.
-import { forwardRef, StrictMode } from "react";
+import { forwardRef, StrictMode, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { AnalyticsDashboard } from "@/components/analytics-dashboard/analytics-dashboard";
+import { useAttach } from "@/hooks/use-attach";
 import { useFormReset } from "@/hooks/use-form-reset";
 import { useFormatLocale } from "@/hooks/use-format-locale";
+import { useFrame } from "@/hooks/use-frame";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { type PartProps, usePart } from "@/hooks/use-part";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useRevealInvalid } from "@/hooks/use-reveal-invalid";
+import { pausedValue, useRunning, useSpeed } from "@/hooks/use-running";
 import { paginationRange } from "@/lib/pagination-range";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/ui/alert";
@@ -144,6 +147,29 @@ function ChartLocale() {
     <Note>
       {String(useFormatLocale(undefined))}
       <ChartSwatch swatch="line" index={0} color="var(--chart-1)" />
+    </Note>
+  );
+}
+
+/** Marks an element while it is watched. */
+function mark(element: HTMLElement) {
+  element.setAttribute("data-watched", "");
+  return () => element.removeAttribute("data-watched");
+}
+
+function showDelta(delta: number) {
+  document.documentElement.style.setProperty("--delta", `${delta}s`);
+}
+
+function Moving() {
+  const ref = useRef<HTMLElement>(null);
+  const { rate, stopped } = useSpeed(2);
+  const running = useRunning(ref, stopped);
+  useAttach(ref, mark);
+  useFrame(showDelta, running);
+  return (
+    <Note ref={ref} data-paused={pausedValue(stopped, running)}>
+      {rate}
     </Note>
   );
 }
@@ -400,6 +426,7 @@ function App() {
           <Button onClick={() => toast.success("Saved")}>Save</Button>
           <Note>{String(reduced && visible && inView)}</Note>
           <ChartLocale />
+          <Moving />
           <LineChart
             data={[
               { day: "Mon", visits: 12 },
