@@ -1,0 +1,14 @@
+{
+  "id": "user-pencil",
+  "title": "User edit",
+  "category": "people",
+  "tags": ["edit profile", "change name", "update account", "rename user"],
+  "shapes": [
+    {
+      "part": "user"
+    },
+    {
+      "part": "badge-pencil"
+    }
+  ]
+}

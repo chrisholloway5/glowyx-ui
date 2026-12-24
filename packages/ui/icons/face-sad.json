@@ -1,0 +1,15 @@
+{
+  "id": "face-sad",
+  "title": "Sad face",
+  "category": "people",
+  "tags": ["unhappy", "dissatisfied", "frown", "emoji"],
+  "shapes": [
+    {
+      "part": "face"
+    },
+    {
+      "role": "cut",
+      "arc": [12, 18.75, 4.25, 215, 325]
+    }
+  ]
+}

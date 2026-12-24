@@ -1,0 +1,24 @@
+{
+  "id": "face-love",
+  "title": "Face with heart eyes",
+  "category": "people",
+  "tags": ["adore", "in love", "amazing", "emoji"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 9.75]
+    },
+    {
+      "role": "dot",
+      "path": "M8.25 7.5a1.75 1.75 0 0 1 2.5 2.5l-2 2a.75.75 0 0 1-1 0l-2-2a1.75 1.75 0 0 1 2.5-2.5z"
+    },
+    {
+      "role": "dot",
+      "path": "M15.75 7.5a1.75 1.75 0 0 1 2.5 2.5l-2 2a.75.75 0 0 1-1 0l-2-2a1.75 1.75 0 0 1 2.5-2.5z"
+    },
+    {
+      "role": "cut",
+      "arc": [12, 12.25, 4.5, 35, 145]
+    }
+  ]
+}

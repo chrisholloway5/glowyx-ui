@@ -1,0 +1,14 @@
+{
+  "id": "user-clock",
+  "title": "User with clock",
+  "category": "people",
+  "tags": ["pending invite", "waiting", "shift", "last seen"],
+  "shapes": [
+    {
+      "part": "user"
+    },
+    {
+      "part": "badge-clock"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "face-neutral",
+  "title": "Neutral face",
+  "category": "people",
+  "tags": ["meh", "indifferent", "okay", "emoji", "average"],
+  "shapes": [
+    {
+      "part": "face"
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 15.75, 15.75, 15.75]
+    }
+  ],
+  "allow": {
+    "lucide": "a circle, two eyes and a level line"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "user-arrow",
+  "title": "Assign user",
+  "category": "people",
+  "tags": ["assign", "delegate", "transfer", "reassign", "hand over"],
+  "mirror": true,
+  "shapes": [
+    {
+      "part": "user-beside"
+    },
+    {
+      "role": "line",
+      "line": [15.75, 9.75, 21.75, 9.75]
+    },
+    {
+      "role": "line",
+      "points": [[18.75, 6.75], [21.75, 9.75], [18.75, 12.75]]
+    }
+  ]
+}

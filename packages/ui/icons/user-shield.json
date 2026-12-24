@@ -1,0 +1,14 @@
+{
+  "id": "user-shield",
+  "title": "User with shield",
+  "category": "people",
+  "tags": ["administrator", "moderator", "protected user", "security role"],
+  "shapes": [
+    {
+      "part": "user"
+    },
+    {
+      "part": "badge-shield"
+    }
+  ]
+}

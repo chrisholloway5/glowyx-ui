@@ -1,7 +1,14 @@
 {
   "id": "user-plus",
-  "title": "Person with plus",
+  "title": "User with plus",
   "category": "people",
-  "tags": ["person", "invite", "add member", "new account", "sign up"],
-  "shapes": [{ "part": "user" }, { "part": "badge-plus" }]
+  "tags": ["add user", "invite", "sign up", "follow", "new member", "new account"],
+  "shapes": [
+    {
+      "part": "user"
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
 }

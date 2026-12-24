@@ -4,7 +4,15 @@
   "category": "people",
   "tags": ["smiley", "happy", "emoji", "mood", "satisfied"],
   "shapes": [
-    { "part": "face" },
-    { "role": "cut", "points": [[8.25, 15], [12, 17], [15.75, 15]], "r": 4 }
-  ]
+    {
+      "part": "face"
+    },
+    {
+      "role": "cut",
+      "arc": [12, 11.25, 5.25, 30, 150]
+    }
+  ],
+  "allow": {
+    "lucide": "a circle, two eyes and an arc: the face every smiley has"
+  }
 }
