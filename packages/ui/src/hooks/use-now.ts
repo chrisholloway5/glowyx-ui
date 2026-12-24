@@ -119,8 +119,12 @@ function stop(ticker: Ticker): void {
   window.removeEventListener("focus", look);
 }
 
-/** A time that moves on by itself while somebody listens and it isn't paused. */
-function createTicker(value: number) {
+/**
+ * A time that moves on by itself while somebody listens and it isn't paused. Without a value it looks
+ * at the clock when it is first read, which no server does: Next.js refuses pages that read the
+ * clock while they are made ahead.
+ */
+function createTicker(value = Number.NaN) {
   const listeners = new Set<() => void>();
   const ticker: Ticker = {
     value,
@@ -130,8 +134,12 @@ function createTicker(value: number) {
       for (const listener of listeners) listener();
     },
   };
+  const read = () => {
+    if (Number.isNaN(ticker.value)) ticker.value = Date.now();
+    return ticker.value;
+  };
   return {
-    read: () => ticker.value,
+    read,
     subscribe: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -139,7 +147,7 @@ function createTicker(value: number) {
     /** Goes on with a rhythm. It counts from the time it shows, so a new function each render delays nothing. */
     run: (every: NowRhythm) => {
       ticker.every = every;
-      ticker.due = ticker.value + untilNext(ticker.value, every);
+      ticker.due = read() + untilNext(read(), every);
       start(ticker);
       return () => stop(ticker);
     },
@@ -147,7 +155,7 @@ function createTicker(value: number) {
 }
 
 function useTicker(every: NowRhythm, now: number | null, paused: boolean) {
-  const [ticker] = useState(() => createTicker(paused && now !== null ? now : Date.now()));
+  const [ticker] = useState(() => createTicker(paused && now !== null ? now : undefined));
   useEffect(() => (paused ? undefined : ticker.run(every)), [ticker, every, paused]);
   return ticker;
 }

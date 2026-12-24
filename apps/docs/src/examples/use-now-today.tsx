@@ -2,7 +2,15 @@
 
 import { addDays, formatDate, startOfWeek, useToday } from "glowyx-ui";
 
-const plans = ["Stocktake", "Deliveries", "Team lunch", "Window display", "Late opening"];
+const plans = [
+  "Stocktake",
+  "Deliveries",
+  "Team lunch",
+  "Window display",
+  "Late opening",
+  "Workshop",
+  "Closed",
+];
 
 export default function UseNowToday() {
   const today = useToday();

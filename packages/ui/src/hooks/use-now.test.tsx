@@ -263,6 +263,12 @@ describe("on a server", () => {
     return { before: text, after: box.textContent };
   }
 
+  it("doesn't read the clock there, which Next.js refuses in a page made ahead", () => {
+    const clock = vi.spyOn(Date, "now");
+    renderToString(<Probe />);
+    expect(clock).not.toHaveBeenCalled();
+  });
+
   it("is null, and hydrates without a warning", async () => {
     const { before, after } = await hydrate();
     expect(before).toBe("null null null");
