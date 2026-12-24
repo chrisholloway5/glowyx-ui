@@ -6,7 +6,8 @@ import { addDays, daysBetween, type PlainDate, startOfWeek } from "./date-utils.
  * or a locale. `null` is "not known": it is left out and never turns into 0.
  *
  * For money, give whole cents (toMinor of Money) and write the result with fromMinor: whole numbers
- * add up exactly, and 19.99 doesn't.
+ * add up exactly, and 19.99 doesn't. A mean, a pace or a forecast falls between two cents: put it
+ * through Math.round first, since fromMinor takes whole ones only.
  */
 
 /** A figure, or `null` when it isn't known. */
@@ -201,6 +202,13 @@ const mean = (values: readonly number[]) =>
   values.reduce((sum, value) => sum + value, 0) / values.length;
 
 /**
+ * How many times its own spread a guess may be off in 8 of 10 cases: 1.28 for many days, 3 for two.
+ * A spread that is itself read from a few days is often too small (Student's t, by its series).
+ */
+const reachOf = (freedom: number) =>
+  1.2816 + 0.8465 / freedom + 0.573 / freedom ** 2 + 0.26 / freedom ** 3;
+
+/**
  * Where a period will end when it goes on as it began. One row for each day that is over; a day
  * whose figure isn't known is estimated like those to come. Show the range, not the middle alone: if
  * the days differ by chance only, the end is between `low` and `high` in about 8 of 10 cases. It
@@ -230,7 +238,8 @@ export function projectTotal(
 
   const groups = new Set(known.map(({ at }) => alike(at)));
   const squares = known.reduce((sum, { at, value }) => sum + (value - mean(alike(at))) ** 2, 0);
-  const variance = squares / (known.length - groups.size);
+  const freedom = known.length - groups.size;
+  const variance = squares / freedom;
 
   const counted = new Set(known.map(({ at }) => at));
   const ahead = new Map<readonly number[], number>();
@@ -245,7 +254,7 @@ export function projectTotal(
     // The days to come differ, and the mean they are taken from is itself a guess.
     spread += variance * (days + days ** 2 / group.length);
   }
-  const reach = 1.28 * Math.sqrt(spread);
+  const reach = reachOf(freedom) * Math.sqrt(spread);
   // What has been counted stays, unless figures can go below 0.
   const least = all.some((value) => value < 0) ? Number.NEGATIVE_INFINITY : sum;
   return {

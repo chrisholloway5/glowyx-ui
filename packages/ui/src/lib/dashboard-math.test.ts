@@ -16,6 +16,7 @@ import {
   weightedMean,
 } from "./dashboard-math.js";
 import { addDays } from "./date-utils.js";
+import { seeded } from "./seeded-random.js";
 
 const unknown = { kind: "unknown", value: null };
 const same = { kind: "same", value: 0 };
@@ -193,6 +194,21 @@ describe("projectTotal", () => {
     expect(total?.low).toBeLessThan(290);
     expect(total?.high).toBeGreaterThan(310);
     expect(total?.low).toBeGreaterThan(260);
+  });
+
+  it("holds the end in about 8 of 10 cases, from three days too", () => {
+    const random = seeded(7);
+    const day = () => 100 + 10 * (random() + random() + random() + random() + random() + random());
+    const runs = 600;
+    let held = 0;
+    for (let run = 0; run < runs; run++) {
+      const week = Array.from({ length: 7 }, day);
+      const total = projectTotal(days(week.slice(0, 3)), { until: "2026-06-07" });
+      const end = add(week);
+      if (total && total.low <= end && end <= total.high) held++;
+    }
+    expect(held / runs).toBeGreaterThan(0.75);
+    expect(held / runs).toBeLessThan(0.85);
   });
 
   it("knows the weekends when it goes by weekday", () => {
