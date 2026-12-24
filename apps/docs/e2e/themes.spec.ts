@@ -87,6 +87,18 @@ withClipboard(
   },
 );
 
+for (const path of ["/docs/themes/", ...themes.map(itemHref)]) {
+  test(`${path} fits a phone and a small window with text at 200%`, async ({ page }) => {
+    await page.goto(path);
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    // In the units that grow with the text, 640 px are as wide as a phone of 320 px.
+    for (const width of [640, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  });
+}
+
 /** One page of each sort that there is. */
 const some = [...new Map(themes.map((item) => [themeSort(item.id), itemHref(item)])).values()];
 for (const path of ["/docs/themes/", ...some]) {

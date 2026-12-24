@@ -47,7 +47,7 @@ export default function PresetFocusSwitch() {
           <p className="text-sm">
             We keep it to ourselves. <Link href="#privacy">Read how</Link>
           </p>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button>Join</Button>
             <Button variant="outline">Not now</Button>
           </div>

@@ -7,7 +7,7 @@ import { LateCode } from "../code/late-code";
 import { CodeBlock, type CodeLang } from "../code-block";
 import { DocsPage, type DocsSection } from "../docs-page";
 import { PageFoot } from "../page-foot";
-import { InlineCode, P, TextLink } from "../prose";
+import { InlineCode, P } from "../prose";
 import { hasItem } from "../registry-item";
 import { Tabs } from "../tabs";
 import { readTheme, tokensOf } from "../theme-tokens";
@@ -19,9 +19,18 @@ import { NpmNote, ThemeCommand } from "../themes/theme-install";
 import { shownOn } from "../themes/theme-list.ts";
 import type { ValueRow } from "../themes/theme-show";
 import { ValueTable } from "../themes/value-table";
+import { Trail } from "../trail";
 import { accessibilitySection, type Examples, moreExamples, noteSections } from "./sections";
 
-const back = <TextLink href="/docs/themes/">Themes</TextLink>;
+/** "Themes / Presets": the gallery, and the part of it that holds the page. */
+const trail = (title: "Presets" | "Modes" | "Styles") => (
+  <Trail
+    steps={[
+      ["Themes", "/docs/themes/"],
+      [title, `/docs/themes/#${title.toLowerCase()}`],
+    ]}
+  />
+);
 
 const classes = (count: number) => (count === 1 ? "1 class" : `${count} classes`);
 
@@ -224,7 +233,7 @@ export function PresetPage({ item, examples }: FilePage) {
     <DocsPage
       title={item.title}
       lead={item.description}
-      path={back}
+      path={trail("Presets")}
       facts={`${classes(all.length)}, for a page or a part of it, over any theme. A click on a name copies it.${hints[item.id] ?? ""}`}
       wide={
         <ul className="grid gap-x-5 gap-y-9 sm:grid-cols-[repeat(auto-fill,minmax(18rem,1fr))]">
@@ -286,7 +295,7 @@ export function StylePage({ item, examples }: FilePage) {
     <DocsPage
       title={item.title}
       lead={item.description}
-      path={back}
+      path={trail("Styles")}
       facts={`${classes(all.length)}. A click on one copies its name${moves ? " and plays it" : ""}.`}
       wide={<ClassGrid groups={grouped(all)} />}
       sections={[
@@ -337,7 +346,7 @@ export function ModePage({ item, examples }: FilePage) {
     <DocsPage
       title={item.title}
       lead={item.description}
-      path={back}
+      path={trail("Modes")}
       facts="For a page or a part of it, over any theme."
       sections={[
         {
