@@ -83,10 +83,19 @@ describe("NumberText", () => {
     });
   });
 
+  it("reads a small number as it is seen, not rounded to zero", () => {
+    expect(write({ value: 0.00042, compact: true })).toEqual({ seen: "0.00042", read: "0.00042" });
+    expect(write({ value: 0.00042, compact: true, unit: "meter" })).toEqual({
+      seen: "0.00042 m",
+      read: "0.00042 meters",
+    });
+    expect(write({ value: 0.00042, format: { notation: "scientific" } }).read).toBe("4.2E-4");
+  });
+
   it("writes what is seen once when a screen reader reads the same", () => {
     const { container } = render(<NumberText value={842} compact locale="en-US" />);
     expect(container.innerHTML).toBe(
-      '<span data-slot="number-text" dir="auto" class="whitespace-nowrap tabular-nums">842</span>',
+      '<span data-slot="number-text" dir="auto" class="tabular-nums whitespace-nowrap">842</span>',
     );
   });
 
@@ -96,6 +105,27 @@ describe("NumberText", () => {
     );
     expect(write({ value: 1284000, compact: true, label: null }).read).toBe("1.3M");
     expect(write({ value: null, label: "about 1.3 million" }).read).toBe("–");
+  });
+
+  it("gives a measure the direction of its unit, also after a sign", () => {
+    for (const [locale, dir] of [
+      ["he-IL", "rtl"],
+      ["fa-IR", "rtl"],
+      ["en-US", "auto"],
+    ] as const) {
+      for (const value of [12, -12]) {
+        const { container, unmount } = render(
+          <NumberText value={value} unit="kilometer" locale={locale} />,
+        );
+        expect(container.firstElementChild, `${locale} ${value}`).toHaveAttribute("dir", dir);
+        unmount();
+      }
+    }
+  });
+
+  it("lets a fallback of several words wrap", () => {
+    const { container } = render(<NumberText value={null} fallback="Not measured yet" />);
+    expect(container.firstElementChild).not.toHaveClass("whitespace-nowrap");
   });
 
   it("writes units short and reads them in full", () => {

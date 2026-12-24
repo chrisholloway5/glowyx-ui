@@ -13,6 +13,9 @@ function Scenes() {
       <p>
         <NumberText data-testid="hebrew" value={12} unit="kilometer" locale="he-IL" />
       </p>
+      <p>
+        <NumberText data-testid="hebrew-minus" value={-12} unit="kilometer" locale="he-IL" />
+      </p>
       <p data-testid="narrow" style={{ width: 40 }}>
         in <NumberText value={-1240} unit="kilometer-per-hour" signed locale="en-US" />
       </p>

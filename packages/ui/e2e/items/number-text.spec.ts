@@ -31,6 +31,9 @@ test("a Hebrew unit stands left of its number in a left-to-right page", {
   await open(page);
   const hebrew = page.getByTestId("hebrew");
   expect(await left(hebrew, "ק")).toBeLessThan(await left(hebrew, "12"));
+  const minus = page.getByTestId("hebrew-minus");
+  expect(await left(minus, "ק")).toBeLessThan(await left(minus, "\u2212"));
+  expect(await left(minus, "\u2212")).toBeLessThan(await left(minus, "12"));
 });
 
 test("a number never breaks, not even before or in its unit", { tag: "@engines" }, async ({

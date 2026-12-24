@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { type ForwardedRef, forwardRef, type ReactNode } from "react";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -160,7 +161,8 @@ function write(
       });
 
   const parts = partsOf(options);
-  const shortened = options.notation !== undefined && options.notation !== "standard";
+  // 0.00042 is not shortened by "compact", and in full it would be read as 0.
+  const shortened = parts.some(({ type }) => type === "compact");
   const longUnit = options.style === "unit" && !rename;
   if (!shortened && !longUnit) return { parts, full: join(parts) };
   const read = { ...options };
@@ -181,6 +183,9 @@ function write(
 }
 
 const join = (parts: Intl.NumberFormatPart[]) => parts.map(({ value }) => value).join("");
+
+/** A letter of Hebrew, Arabic, Persian or Urdu, not a digit. */
+const rightToLeftLetter = /(?=\p{L})[\u0590-\u08ff]/u;
 
 /** The value when it is a number, else null. */
 function numberIn(value: NumberTextOwnProps["value"]): number | bigint | string | null {
@@ -211,6 +216,8 @@ export const NumberText = forwardRef<HTMLSpanElement, NumberTextProps>(function 
   const number = numberIn(value);
   let children: ReactNode = fallback;
   let hidden = false;
+  // On its own from the text around: in a right-to-left line "12 km" would be "km 12".
+  let dir = "auto";
   if (number !== null) {
     const written = write(number, locale, {
       compact,
@@ -222,6 +229,8 @@ export const NumberText = forwardRef<HTMLSpanElement, NumberTextProps>(function 
       format,
     });
     const seen = join(written.parts);
+    // Before a sign Intl puts a left-to-right mark, which "auto" would take for the direction of it all.
+    if (rightToLeftLetter.test(seen)) dir = "rtl";
     const read = label === undefined ? written.full : label;
     children = draw ? draw(written.parts) : seen;
     // A number in several elements would be read as several numbers.
@@ -243,10 +252,9 @@ export const NumberText = forwardRef<HTMLSpanElement, NumberTextProps>(function 
   return usePart(
     "span",
     "number-text",
-    hidden ? "relative whitespace-nowrap tabular-nums" : "whitespace-nowrap tabular-nums",
+    cn("tabular-nums", number !== null && "whitespace-nowrap", hidden && "relative"),
     { ...props, children },
     ref as ForwardedRef<HTMLElement>,
-    // On its own from the text around: in a right-to-left line "12 km" would be "km 12".
-    { dir: "auto" },
+    { dir },
   );
 });
