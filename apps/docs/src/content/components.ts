@@ -1182,7 +1182,8 @@ const progressProps = {
   },
   format: {
     type: "Intl.NumberFormatOptions",
-    description: "How ProgressValue and the value read by screen readers are formatted.",
+    description:
+      "How ProgressValue and the value read by screen readers are formatted. Without it, both are the percentage of the way from min to max. With it, the value itself is written, so a percent style needs values from 0 to 1 and max={1}.",
   },
 } satisfies Partial<PropDocs<ProgressProps>>;
 
@@ -2719,7 +2720,7 @@ export const componentDocs: ComponentDoc[] = [
       },
     ],
     accessibility:
-      'Name every bar with a ProgressLabel, or with aria-label on Progress. Screen readers read the value as a percentage, and a bar with no value as "indeterminate progress".',
+      'Name every bar with a ProgressLabel, or with aria-label on Progress. Screen readers read the value as a percentage, unless you pass format, and a bar with no value as "indeterminate progress".',
     motion:
       "The bar moves to a new value over 150 ms. A bar with no value slides across the track, again and again, from the start of the line to its end; with reduced motion it holds still, as pale stripes across the whole track. It prints as stripes too.",
   },
