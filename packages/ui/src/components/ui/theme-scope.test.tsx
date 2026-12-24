@@ -133,9 +133,11 @@ describe("popups", () => {
       .map((file) => [file, readFileSync(join(components, file), "utf8")] as const)
       .filter(([, code]) => /<\w+\.Portal[\s>]/.test(code)),
   )("%s hands the classes to its portal", (_, code) => {
-    // className={useThemeScope()} on each: without it, what opens in a dark part is light.
+    // On each: without it, what opens in a dark part is light. By a name where the portal is drawn on a
+    // condition, since a hook can't be.
+    expect(code).toContain("useThemeScope()");
     for (const [portal] of code.matchAll(/<\w+\.Portal(?=[\s>])[^>]*/g)) {
-      expect(portal).toContain("useThemeScope()");
+      expect(portal).toMatch(/className=\{(useThemeScope\(\)|themeScope)\}/);
     }
   });
 });

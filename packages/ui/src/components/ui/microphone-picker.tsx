@@ -15,6 +15,7 @@ import {
 import { useAudioLevel } from "../../hooks/use-audio-level.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import type { FieldSize } from "../../lib/field-styles.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import { Button } from "./button.js";
@@ -553,6 +554,7 @@ export const MicrophonePicker = forwardRef<HTMLDivElement, MicrophonePickerProps
     const [Icon, OffIcon] = icons[kind];
     const hopeless = error === "no-device" || error === "insecure" || error === "unsupported";
     const quiet = variant === "ghost";
+    const themeScope = useThemeScope();
 
     return (
       <div
@@ -611,7 +613,7 @@ export const MicrophonePicker = forwardRef<HTMLDivElement, MicrophonePickerProps
                 {shown}
               </SelectValue>
             </SelectTrigger>
-            <BaseSelect.Portal>
+            <BaseSelect.Portal className={themeScope}>
               <BaseSelect.Positioner
                 data-slot="microphone-picker-positioner"
                 className={popupClasses.positioner}
