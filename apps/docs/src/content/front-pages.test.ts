@@ -1,6 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { componentName } from "../../../../scripts/icons/build.ts";
+import { drawingIds } from "../../../../scripts/icons/drawing.ts";
+import { styles } from "../../../../scripts/icons/styles.ts";
+import { type ManifestItem, parseBarrel } from "../../../../scripts/registry/lib.ts";
 import { counts } from "../lists/counts.ts";
 import { items } from "../lists/items.ts";
 import { guideHref, guideList } from "./guides.ts";
@@ -28,8 +32,9 @@ const pages = [
 const site = "https://glowyx-ui.com";
 const github = "https://github.com/chrisholloway5/glowyx-ui";
 
-const registry = (JSON.parse(read("registry.json")) as { items: { name: string }[] }).items;
+const registry = (JSON.parse(read("registry.json")) as { items: ManifestItem[] }).items;
 const registryItems = new Set(registry.map(({ name }) => name));
+const exported = parseBarrel(read("packages/ui/src/index.ts"), registry);
 
 const pieces = items.flatMap((item) => (item.kind === "lib" ? [] : [item]));
 
@@ -56,6 +61,22 @@ function ownTarget(page: string, target: string): { file: string; section?: stri
   if (/^(?:https?:|mailto:)/.test(path)) return undefined;
   return { file: `${dirname(page)}/${path}${page.startsWith("wiki/") ? ".md" : ""}`, section };
 }
+
+/** The names of a drawing's icons, one for each style. */
+const iconNames = (id: string) => styles.map((style) => componentName(id, style));
+const icons = new Map(drawingIds().map((id) => [id, iconNames(id)]));
+const everyIcon = new Set([...icons.values()].flat());
+
+/** What a page's code imports from the package: each name, with the path that it comes from. */
+const imports = (text: string) =>
+  [...text.matchAll(/^import (?:type )?\{([^}]*)\} from "(glowyx-ui[^"]*)";/gm)].flatMap(
+    ([, list = "", from = ""]) =>
+      list
+        .split(",")
+        .map((name) => name.trim())
+        .filter(Boolean)
+        .map((name) => ({ name, from })),
+  );
 
 /** The sections a link can name: Markdown headings, the way GitHub turns them into anchors, and the ids of a docs page. */
 const sections = (text: string) => [
@@ -185,6 +206,32 @@ describe("the front pages", () => {
     expect(named.filter((name) => name !== "registry" && !registryItems.has(name))).toEqual([]);
   });
 
+  it.each(pages)("%s imports only what the package exports", (page) => {
+    const known = ({ name, from }: { name: string; from: string }) => {
+      if (from === "glowyx-ui/icons") return everyIcon.has(name);
+      const drawing = from.match(/^glowyx-ui\/icons\/(.+)$/)?.[1];
+      return drawing ? icons.get(drawing)?.includes(name) : exported.has(name);
+    };
+    expect(imports(read(page)).filter((each) => !known(each))).toEqual([]);
+  });
+
+  it.each(["README.md", "packages/ui/README.md"])("%s names icons that exist", (page) => {
+    const text = read(page);
+    expect(imports(text).some(({ from }) => from.startsWith("glowyx-ui/icons"))).toBe(true);
+    const named = [...text.matchAll(/`([A-Z]\w*Icon)`/g)].map(([, name = ""]) => name);
+    expect(named.filter((name) => !everyIcon.has(name))).toEqual([]);
+  });
+
+  it.each(pages)("%s names paths that the package has", (page) => {
+    const { exports } = JSON.parse(read("packages/ui/package.json")) as { exports: object };
+    const known = (path: string) =>
+      `./${path}` in exports || (path.startsWith("icons/") && icons.has(path.slice(6)));
+    const paths = [
+      ...read(page).matchAll(/(?<![\w.-]\/)\bglowyx-ui\/([a-z][\w./-]*)(?=["`])/g),
+    ].map(([, path = ""]) => path);
+    expect(paths.filter((path) => !known(path))).toEqual([]);
+  });
+
   it("README.md copies every component that the example on the copied files imports", () => {
     const text = read("README.md");
     const copied = [...text.matchAll(/^npx shadcn@latest add .+\/r\/([\w-]+)\.json$/gm)].map(
@@ -252,6 +299,14 @@ describe("the front pages", () => {
       );
     },
   );
+
+  it("the FAQ says that shadcn/ui has only what the library still lacks", () => {
+    const [, list] =
+      read("wiki/FAQ.md").match(/shadcn\/ui has (.+), which Glowyx UI doesn't/) ?? [];
+    expect(list).toBeDefined();
+    const there = new Set(pieces.map(({ title }) => title.toLowerCase()));
+    expect(names(list).filter((name) => there.has(name.replace(/^an? /, "")))).toEqual([]);
+  });
 
   // A new Next.js app has Tailwind CSS set up for Turbopack only.
   it.each(["packages/ui/README.md", "apps/docs/src/guides/nextjs.tsx", "wiki/FAQ.md"])(
