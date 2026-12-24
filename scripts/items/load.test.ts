@@ -47,6 +47,9 @@ describe("loadItems", () => {
     const folder = folderWith({
       "a.ts": lib("b", "B"),
       "c.ts": "export const c = 1;",
+      "e.ts": 'export default { kind: "lib", id: "e", title: "E" };',
+      "f.ts":
+        'export default { kind: "hook", id: "f", title: "F", description: "X.", category: "hoks" };',
       "d.ts": 'throw new Error("no luck\\nat all");',
     });
     await expect(loadItems(folder)).rejects.toThrow(
@@ -54,6 +57,8 @@ describe("loadItems", () => {
         `${ENTRIES}/a.ts: its id is "b", which isn't its name`,
         `${ENTRIES}/c.ts: has no entry as its default export`,
         `${ENTRIES}/d.ts: no luck`,
+        `${ENTRIES}/e.ts: has no title or no description`,
+        `${ENTRIES}/f.ts: its category is "hoks", and there is none by that name`,
       ].join("\n"),
     );
   });

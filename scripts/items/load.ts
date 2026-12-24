@@ -3,7 +3,7 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Item } from "../../apps/docs/src/content/item.ts";
-import { inOrder, kinds } from "../../apps/docs/src/content/kinds.ts";
+import { categories, inOrder, kinds } from "../../apps/docs/src/content/kinds.ts";
 
 export const repo = join(import.meta.dirname, "..", "..");
 
@@ -28,6 +28,10 @@ export async function loadItems(folder = join(repo, ENTRIES)): Promise<Item[]> {
         const item = module.default;
         if (!item || !(item.kind in kinds)) return say("has no entry as its default export");
         if (`${item.id}.ts` !== file) return say(`its id is "${item.id}", which isn't its name`);
+        if (!item.title || !item.description) return say("has no title or no description");
+        if (item.kind !== "lib" && !(item.category in categories)) {
+          return say(`its category is "${item.category}", and there is none by that name`);
+        }
         return [item];
       } catch (error) {
         return say(error instanceof Error ? (error.message.split("\n")[0] ?? "") : String(error));
