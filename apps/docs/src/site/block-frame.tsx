@@ -43,7 +43,8 @@ export function BlockFrame({
           onValueChange={([next]) => choose((next as Width | undefined) ?? width)}
         >
           <Toggle value="full">Full</Toggle>
-          <Toggle value="tablet" className="@max-3xl:hidden">
+          {/* It stays while it is chosen or is the switch's one tab stop, or Tab would skip the switch. */}
+          <Toggle value="tablet" className="@max-3xl:not-data-pressed:not-[[tabindex='0']]:hidden">
             Tablet 768
           </Toggle>
           <Toggle value="phone">Phone 360</Toggle>

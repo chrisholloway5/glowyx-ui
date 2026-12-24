@@ -557,6 +557,32 @@ test("the block page offers only the preview widths that fit", async ({ page }) 
   await expect(page.getByRole("link", { name: "Open full page" })).toBeVisible();
 });
 
+test("the preview switch stays in the Tab order when the page narrows", async ({ page }) => {
+  const button = (name: string) => page.getByRole("button", { name });
+  // The switch's one tab stop is the last button focused, whether it was chosen or not.
+  for (const chosen of [true, false]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/docs/blocks/analytics-dashboard/");
+    await button("Full").focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(button("Tablet 768")).toBeFocused();
+    if (chosen) await page.keyboard.press("Enter");
+    await expect(button("Tablet 768")).toHaveAttribute("aria-pressed", String(chosen));
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Open full page" })).toBeFocused();
+
+    await page.setViewportSize({ width: 1024, height: 900 });
+    await page.getByRole("tabpanel", { name: "Preview" }).focus();
+    await page.keyboard.press("Tab");
+    await expect(button("Tablet 768")).toBeFocused();
+    // Once another width is chosen, it goes.
+    await page.keyboard.press("ArrowRight");
+    await expect(button("Phone 360")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(button("Tablet 768")).toBeHidden();
+  }
+});
+
 test("the block page has its sections in order, with names from the code set as code", async ({
   page,
 }) => {
