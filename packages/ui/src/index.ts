@@ -381,7 +381,12 @@ export {
   type ToastPromiseMessages,
   toast,
 } from "./components/ui/toast.js";
-export { Toggle, type ToggleOwnProps, type ToggleProps } from "./components/ui/toggle.js";
+export {
+  Toggle,
+  type ToggleOwnProps,
+  type ToggleProps,
+  toggleVariants,
+} from "./components/ui/toggle.js";
 export { ToggleGroup, type ToggleGroupProps } from "./components/ui/toggle-group.js";
 export {
   Tooltip,

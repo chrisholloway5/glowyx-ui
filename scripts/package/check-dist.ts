@@ -213,6 +213,7 @@ const api = [
   "Toggle",
   "ToggleProps",
   "ToggleOwnProps",
+  "toggleVariants",
   "ToggleGroup",
   "ToggleGroupProps",
   "Label",
@@ -543,11 +544,8 @@ const pathTypes = new Map(
   }),
 );
 const extras = new Set(extraNames(pathTypes, indexTypes));
-// Two are still to be settled, one way or the other. They are excused only until the version is a
-// real one.
-const unsettled = new Set(
-  manifest.version === "0.0.0" ? ["./menu menuContentClasses", "./toggle toggleVariants"] : [],
-);
+// One is still to be settled, one way or the other. It is excused only until the version is a real one.
+const unsettled = new Set(manifest.version === "0.0.0" ? ["./menu menuContentClasses"] : []);
 for (const extra of extras) {
   if (!unsettled.has(extra)) {
     const [path, name] = extra.split(" ");

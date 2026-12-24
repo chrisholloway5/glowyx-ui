@@ -12,6 +12,10 @@ export type ToggleProps<Value extends string = string> = BaseToggle.Props<Value>
 
 const middleSize = "h-10 min-w-10 gap-2 px-4 text-sm";
 
+/**
+ * The classes of a Toggle, for a toggle of your own. Call it in a client component: it comes from a
+ * file with "use client".
+ */
 export const toggleVariants = cva(
   [
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
