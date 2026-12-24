@@ -14,7 +14,7 @@ Every effect honours `prefers-reduced-motion`:
 Effects also pause when they're off-screen or the tab is hidden, and the real text always stays readable by screen readers.
 
 ## 3. Yours to change
-Every component accepts `className`, and your classes win over ours. With `glowyx-ui/styles.css`, that takes the right order: import it above your own stylesheet. Theme values are CSS variables, which you [set in your own stylesheet](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#change-the-theme). If you prefer, copy the source and change anything.
+Every component accepts `className`, and your classes win over ours. With `glowyx-ui/styles.css`, that takes the right order: import it above your own stylesheet, and style the states too, such as `.mine:hover`, or ours show there. Theme values are CSS variables, which you [set in your own stylesheet](https://chrisholloway5.github.io/glowyx-ui/docs/theming/). If you prefer, copy the source and change anything.
 
 ## 4. Drop-in for shadcn users
 Theme token names match shadcn/ui (`background`, `primary`, `muted`, `ring`…), and multi-part components use shadcn-style part names (`DialogTrigger`, `DialogContent`). Copied components pick up your existing theme without changes.

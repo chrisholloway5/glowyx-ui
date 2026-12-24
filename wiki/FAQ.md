@@ -21,7 +21,7 @@ Only to copy the source. The npm package comes with a prebuilt stylesheet, `glow
 ### Does it work with Next.js?
 Yes, including the App Router. Interactive components carry `"use client"`, and the ones that are only markup, such as Card and Badge, render on the server. Nothing touches the browser when a module loads. The docs site itself is built with Next.js.
 
-If you build with webpack instead of Turbopack, add the package to `experimental.optimizePackageImports` in your Next.js config. Without it, a server component that imports an interactive component, such as Button, sends every component to the browser. Tailwind CSS needs `@tailwindcss/postcss` and a `postcss.config.mjs` with webpack, because a new app is set up for Turbopack only: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#nextjs-with-webpack).
+If you build with webpack instead of Turbopack, add the package to `experimental.optimizePackageImports` in your Next.js config. Without it, a server component that imports an interactive component, such as Button, sends every component to the browser. Tailwind CSS needs `@tailwindcss/postcss` and a `postcss.config.mjs` with webpack, because a new app is set up for Turbopack only: see [Next.js in the docs](https://chrisholloway5.github.io/glowyx-ui/docs/nextjs/#with-webpack).
 
 ### What about accessibility and motion sensitivity?
 Interactive components are built on Base UI, which handles keyboard, focus and screen reader behaviour. Every core component and chart is tested with axe, and WCAG 2.2 AA is what we test for. Effects respect reduced-motion settings. See [Design Principles](Design-Principles).

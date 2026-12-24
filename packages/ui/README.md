@@ -42,7 +42,7 @@ body {
 }
 ```
 
-**Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then the classes you pass with `className` win over ours.
+**Without Tailwind CSS**, import the ready-made styles once, in `src/main.tsx` (Vite) or `app/layout.tsx` (Next.js). Put them above your own stylesheet: then the classes you pass with `className` win over ours. Style the states too, such as `.mine:hover`, or ours show there.
 
 ```tsx
 import "glowyx-ui/styles.css";
@@ -85,9 +85,9 @@ export default function App() {
 
 With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#install-the-package).
 
-**For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#change-the-theme).
+**For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://chrisholloway5.github.io/glowyx-ui/docs/theming/).
 
-**If you test with Jest**, it needs [one setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#tests-with-jest). Vitest needs none.
+**If you test with Jest**, it needs [one setting](https://chrisholloway5.github.io/glowyx-ui/docs/common-tasks/#tests-with-jest). Vitest needs none.
 
 ## Next.js with webpack
 
@@ -97,11 +97,7 @@ If you build with webpack, the default before Next.js 16, a server component tha
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  experimental: {
-    optimizePackageImports: [
-      "glowyx-ui",
-    ],
-  },
+  experimental: { optimizePackageImports: ["glowyx-ui"] },
 };
 
 export default nextConfig;
@@ -109,7 +105,7 @@ export default nextConfig;
 
 Without the setting, import everything from its own path instead, such as `glowyx-ui/button` and `glowyx-ui/button-variants`: a single import from `glowyx-ui` in a server component can bring the rest back. Turbopack needs neither.
 
-Tailwind CSS needs `@tailwindcss/postcss` and a `postcss.config.mjs` with webpack, because a new app is set up for Turbopack only: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#nextjs-with-webpack).
+Tailwind CSS needs `@tailwindcss/postcss` and a `postcss.config.mjs` with webpack, because a new app is set up for Turbopack only: see [Next.js](https://chrisholloway5.github.io/glowyx-ui/docs/nextjs/#with-webpack).
 
 ## Or copy the source
 

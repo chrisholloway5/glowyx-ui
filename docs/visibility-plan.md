@@ -22,7 +22,7 @@ Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React d
 | A short screen recording of the effects at the top of the README. The badges are there already | The README is the landing page for everyone who arrives from a link or a search | With `0.2.0` | me |
 | A **GitHub Release** for each version, with notes from the changelog | Watchers get notified. Releases show in the repo's sidebar and in feeds and newsletters that track releases | From `0.1.0` | me |
 | An **Announcements** post in Discussions for each milestone, with a GIF | Notifies everyone watching the repo. Issue #1's comment reaches only that issue's subscribers | From milestone 3 | me |
-| **Starter apps** in the repo (`examples/vite`, `examples/next`), with "Open in StackBlitz" and "Open in CodeSandbox" links. Both sites open a GitHub folder directly | "Try it in ten seconds, no install" turns a visitor into a user | Milestone 7 (docs complete) | me |
+| A **starter app** in the repo (`examples/vite`), with an "Open in StackBlitz" link. StackBlitz opens a GitHub folder directly | "Try it in ten seconds, no install" turns a visitor into a user | Milestone 7 (docs complete) | me |
 | `good first issue` and `help wanted` labels on small, real tasks | GitHub lists them on the repo's `/contribute` page, and goodfirstissue.dev and up-for-grabs.net list projects that add themselves. Contributors bring their own networks | After `0.1.0`, when there are small tasks to hand out | me |
 | A **social preview image** (Settings → General → Social preview) | It's the picture shown when the repo link is shared on X, LinkedIn, Slack or Discord | Now. GitHub has no API for it, so it's an upload | **you** |
 | **GitHub Sponsors** button | Lets people support it. A visible Sponsors button also reads as "maintained" | Whenever you like | **you** |
@@ -38,7 +38,7 @@ Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React d
 Milestone 7 (docs completeness) should include:
 
 - **For me to add:**
-  - a `sitemap.xml` and `robots.txt`
+  - a `sitemap.xml`. No `robots.txt` while the site is under a path: search engines read it at the top of a domain only
   - a title and description on every page
   - one OpenGraph image per component page, rendered at build time, so every shared link shows that component
   - canonical URLs
@@ -95,5 +95,5 @@ Spread the posts over a week, each linking the docs. Every post needs your accou
 | Upload the social preview image | README recording (with `0.2.0`) |
 | Approve `0.1.0` on npm with your second factor ([how](releasing.md)) | The changelog, and the notes of each GitHub Release |
 | GitHub Sponsors; OpenSSF Best Practices badge | Discussions announcements per milestone |
-| Search Console and Bing verification; optional custom domain | Sitemap, page descriptions, OpenGraph images, StackBlitz/CodeSandbox starters (milestone 7) |
+| Search Console and Bing verification; optional custom domain | Sitemap, page descriptions, OpenGraph images, a StackBlitz starter (milestone 7) |
 | 21st.dev account; launch-week posts (HN, X, Reddit, Product Hunt, newsletters) | Drafts of every post; the shadcn directory and curated-list pull requests |
