@@ -1,0 +1,189 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import { cn } from "cn";
+import { type AnimationEvent, type CSSProperties, forwardRef, useMemo, useRef } from "react";
+import { useReveal } from "../../hooks/use-reveal.js";
+import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
+import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
+import { cutInOrder, type TextChildren, textOf } from "../../lib/text-pieces.js";
+
+// Signs and not letters, so the noise never spells anything.
+const wide = "+×−";
+const narrow = "·:";
+const isNarrow = /^[ijlftrIJ1.,:;'’!|()[\]]$/;
+
+/** The same number for the same place, on the server and in every browser. */
+function scatter(i: number, k: number): number {
+  let x = Math.imul(i + 1, 374761393) + Math.imul(k + 1, 668265263);
+  x = Math.imul(x ^ (x >>> 13), 1274126177);
+  return (x ^ (x >>> 16)) >>> 0;
+}
+
+/** What letter `i`'s place shows before the letter: one still mark, then three that flicker. */
+function marks(letter: string, i: number, characters: string | undefined): string[] {
+  // Each sign once: a mark that followed itself would look like a longer one.
+  const from = [...new Set(characters || (isNarrow.test(letter) ? narrow : wide))];
+  // A piece that is a whole word gets a mark for about every other letter.
+  const length = Math.max(1, Math.ceil(Array.from(letter).length * 0.6));
+  return [0, 1, 2, 3].map((row) =>
+    Array.from({ length }, (_, j) => from[(scatter(i + j, 0) + row) % from.length]).join(""),
+  );
+}
+
+interface Cell {
+  letter: string;
+  still: string;
+  noise: string;
+  /** Seconds, so that the front is ragged. */
+  jitter: number;
+}
+
+/** The visible copy: a cell for each letter, and the spaces between them as they are. */
+function cellsOf(text: string, characters: string | undefined) {
+  const { ltr, pieces } = cutInOrder(text);
+  let count = 0;
+  const parts = pieces.map((letter): string | Cell => {
+    if (!letter.trim()) return letter;
+    const i = count++;
+    const [still = "", ...noise] = marks(letter, i, characters);
+    return { letter, still, noise: noise.join("\n"), jitter: (scatter(i, 9) % 160) / 1000 };
+  });
+  return { ltr, parts, count };
+}
+
+const waits = "color:color-mix(in srgb,currentColor .2%,transparent)";
+
+/** All its timing is here, so it plays from first paint, before the script or without it. */
+const styles = [
+  // The first frame hides the letter by its colour: with opacity it wouldn't count as painted.
+  `@keyframes glowyx-scramble-text-ink{0%{${waits};animation-timing-function:step-end}.01%{color:var(--glowyx-scramble-text-light)}}`,
+  "@keyframes glowyx-scramble-text-still{from,to{visibility:visible;opacity:.45}}",
+  "@keyframes glowyx-scramble-text-lit{from,to{visibility:visible}}",
+  "@keyframes glowyx-scramble-text-noise{from{transform:translateY(0)}to{transform:translateY(-100%)}}",
+  "[data-glowyx-scramble-text] [data-scramble-text-cell]{position:relative}",
+  "[data-glowyx-scramble-text] [data-scramble-text-noise],[data-glowyx-scramble-text] [data-scramble-text-cell]::after{position:absolute;left:0;right:0;display:flex;justify-content:center;top:50%;height:1.2em;margin-top:-.6em;overflow-x:visible;overflow-y:clip;line-height:1.2;white-space:pre;letter-spacing:0;text-align:center;text-indent:0;color:var(--glowyx-scramble-text-front);visibility:hidden}",
+  "[data-glowyx-scramble-text] [data-scramble-text-cell]::after{content:attr(data-still);color:var(--glowyx-scramble-text-light)}",
+  "[data-glowyx-scramble-text] [data-scramble-text-noise]::before{content:attr(data-noise);display:block;height:3.6em}",
+  "@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none){",
+  // It starts .1ms before the last mark ends, so that no frame falls between the two.
+  "[data-glowyx-scramble-text] [data-scramble-text-cell]{animation:glowyx-scramble-text-ink min(.6s,max(.24s,20 * var(--glowyx-scramble-text-stagger))) ease-out calc(var(--glowyx-scramble-text-at) + var(--glowyx-scramble-text-duration) - .1ms) backwards}",
+  "[data-glowyx-scramble-text] [data-scramble-text-cell]::after{animation:glowyx-scramble-text-still 1ms linear var(--glowyx-scramble-text-at) backwards}",
+  "[data-glowyx-scramble-text] [data-scramble-text-noise]{animation:glowyx-scramble-text-lit var(--glowyx-scramble-text-duration) linear var(--glowyx-scramble-text-at)}",
+  "[data-glowyx-scramble-text] [data-scramble-text-noise]::before{animation:glowyx-scramble-text-noise var(--glowyx-scramble-text-duration) steps(3) var(--glowyx-scramble-text-at) both}",
+  ["armed", "done"]
+    .flatMap((state) =>
+      ["*", "*::before", "*::after"].map(
+        (all) => `[data-glowyx-scramble-text][data-reveal=${state}] ${all}`,
+      ),
+    )
+    .join(","),
+  "{animation:none!important}",
+  `[data-glowyx-scramble-text][data-reveal=armed] [data-scramble-text-cell]{${waits}}`,
+  "[data-glowyx-scramble-text][data-reveal=armed] [data-scramble-text-cell]::after{visibility:visible;opacity:.45}}",
+].join("");
+
+export interface ScrambleTextOwnProps {
+  /** The text to resolve: a string, a number, or a mix such as `Hello {name}`. No elements. */
+  children?: TextChildren | undefined;
+  /** Characters to draw the noise from. Default: `+ × −`, and `· :` for narrow letters. */
+  characters?: string | undefined;
+  /** Two lights: the noise as it resolves, and the one a letter cools from. Default: the theme's coral and cobalt. */
+  colors?: readonly string[] | undefined;
+  /** Seconds each letter flickers before it resolves. Default `0.18`. */
+  duration?: number | undefined;
+  /** Seconds between one letter and the next. Default `0.022`, less in texts of more than 109 letters. */
+  stagger?: number | undefined;
+  /** Seconds to wait before the first letter. Default `0`. */
+  delay?: number | undefined;
+  /** Play again each time the text comes back into view. Default `false`: once. */
+  replay?: boolean | undefined;
+}
+
+export type ScrambleTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+  ScrambleTextOwnProps;
+
+/** Text that comes through as static and resolves into words. Screen readers get the words alone. */
+export const ScrambleText = forwardRef<HTMLElement, ScrambleTextProps>(function ScrambleText(
+  {
+    children,
+    characters,
+    colors,
+    duration = 0.18,
+    stagger,
+    delay = 0,
+    replay = false,
+    render,
+    className,
+    style,
+    ...props
+  },
+  forwardedRef,
+) {
+  const ref = useRef<HTMLElement>(null);
+  const text = textOf(children);
+  const [state, settle] = useReveal(ref, { replay, subject: text });
+  const { ltr, parts, count } = useMemo(() => cellsOf(text, characters), [text, characters]);
+  const [front, light] = pickColors(colors, [coral, deepen(cobalt, 90)]);
+
+  const gap =
+    stagger === undefined ? Math.min(0.022, 2.4 / Math.max(1, count)) : safeSeconds(stagger);
+  const from = safeSeconds(delay) + 0.08;
+  let i = 0;
+  const starts = parts.map((part) =>
+    typeof part === "string" ? -1 : from + i++ * gap + part.jitter,
+  );
+  // Not always the last letter, because of the jitter.
+  const latest = starts.reduce((best, at, k) => (at > (starts[best] ?? -1) ? k : best), 0);
+  const onInkEnd = (event: AnimationEvent) => {
+    if (event.animationName === "glowyx-scramble-text-ink") settle();
+  };
+
+  const own: Record<string, unknown> = {
+    "data-glowyx-scramble-text": "",
+    "data-reveal": state === "auto" ? undefined : state,
+    className: cn("glowyx relative", className),
+    style: {
+      "--glowyx-scramble-text-front": front,
+      "--glowyx-scramble-text-light": light,
+      "--glowyx-scramble-text-duration": seconds(duration),
+      "--glowyx-scramble-text-stagger": seconds(gap),
+      ...style,
+    } as CSSProperties,
+    children: (
+      <>
+        <span className="glowyx sr-only select-none">{text}</span>
+        {/* The key: new text is a new copy, so its letters come out of the static as well. */}
+        <span key={text} aria-hidden="true" dir={ltr ? "ltr" : undefined}>
+          {parts.map((part, k) =>
+            typeof part === "string" ? (
+              part
+            ) : (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: a place in the text is what a cell is
+                key={k}
+                data-scramble-text-cell=""
+                data-still={part.still}
+                style={{ "--glowyx-scramble-text-at": seconds(starts[k] ?? 0) } as CSSProperties}
+                onAnimationEnd={k === latest ? onInkEnd : undefined}
+              >
+                {part.letter}
+                <span data-scramble-text-noise="" data-noise={part.noise} />
+              </span>
+            ),
+          )}
+        </span>
+        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+        <style {...{ href: "glowyx-scramble-text", precedence: "default" }}>{styles}</style>
+      </>
+    ),
+  };
+
+  return useRender({
+    defaultTagName: "span",
+    render,
+    ref: [forwardedRef, ref],
+    props: mergeProps<"span">(props, own),
+  });
+});
