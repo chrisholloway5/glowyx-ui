@@ -85,7 +85,10 @@ Row, render 4: nothing you named has changed, so it was other state, a context o
     },
     "options.log": options.log,
   },
-  returns: { type: "void", description: "Nothing. In production it writes nothing either." },
+  returns: {
+    type: "void",
+    description: "Nothing. In production it writes nothing either, unless you pass a log.",
+  },
   size: {
     limit: 2000,
     why: "It compares two values of any kind part by part, safely round circles, and puts the difference into words. It is for development and isn't meant to stay in an app.",
