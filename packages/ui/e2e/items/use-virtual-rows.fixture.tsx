@@ -1,5 +1,5 @@
 import { useVirtualRows, type VirtualRow, type VirtualRowsOptions } from "glowyx-ui";
-import { StrictMode, useEffect, useRef, useState } from "react";
+import { type ReactNode, StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 declare global {
@@ -12,6 +12,8 @@ declare global {
       go: ReturnType<typeof useVirtualRows>["scrollToIndex"];
       renders: number;
       atEnd: boolean;
+      /** Opens and closes the scene that is in something like a dialog. */
+      show?: (open: boolean) => void;
     };
   }
 }
@@ -28,15 +30,30 @@ interface Scene extends Pick<VirtualRowsOptions, "anchor" | "keep" | "overscan">
   /** Something above the rows, in the same scroller. */
   above?: number;
   table?: boolean;
+  /** In something that opens later, without a render of the list, and grows from half its size. */
+  dialog?: boolean;
   /** The box's own height. Default 400px. */
   box?: string;
+}
+
+let show: ((open: boolean) => void) | undefined;
+
+function Dialog({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  show = setOpen;
+  return (
+    <div>
+      <style>{"@keyframes grow { from { transform: scale(0.5) } }"}</style>
+      {open ? <div style={{ animation: "grow 0.3s", marginTop: 7 }}>{children}</div> : null}
+    </div>
+  );
 }
 
 const heightOf = (id: number) => 20 + ((Math.abs(id) * 7919) % 161);
 
 function List(first: Scene) {
   const [scene, setScene] = useState(first);
-  const { ids, estimate, tall, grown, page, above, table, box = "400px", ...rest } = scene;
+  const { ids, estimate, tall, grown, page, above, table, dialog, box = "400px", ...rest } = scene;
   const scroller = useRef<HTMLDivElement>(null);
   const { items, before, after, scrollToIndex, atEnd } = useVirtualRows({
     ...rest,
@@ -53,6 +70,7 @@ function List(first: Scene) {
       go: scrollToIndex,
       renders: renders.current,
       atEnd,
+      ...(show && { show }),
     };
   });
   const row = ({ index }: VirtualRow) => {
@@ -65,7 +83,7 @@ function List(first: Scene) {
       <td style={{ height, padding: 0 }} />
     </tr>
   );
-  return (
+  const list = (
     <div
       ref={scroller}
       data-testid="box"
@@ -106,6 +124,7 @@ function List(first: Scene) {
       )}
     </div>
   );
+  return dialog ? <Dialog>{list}</Dialog> : list;
 }
 
 const upTo = (length: number, from = 0) => Array.from({ length }, (_, index) => index + from);
@@ -116,6 +135,7 @@ const scenes: Record<string, Scene> = {
   table: { ids: upTo(10_000), estimate: 60, table: true },
   page: { ids: upTo(10_000), estimate: 60, page: true, above: 300 },
   end: { ids: upTo(300), estimate: 60, anchor: "end" },
+  dialog: { ids: upTo(3000), estimate: 60, anchor: "end", dialog: true },
   short: { ids: upTo(3), estimate: 40, tall: 40, anchor: "end" },
   // 80 million px, more than any browser can scroll.
   huge: { ids: upTo(1_000_000), estimate: 80, tall: 80 },

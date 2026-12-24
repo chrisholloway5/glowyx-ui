@@ -154,12 +154,27 @@ function heightOf(element: Element): number {
   return Math.abs(height - offsetHeight) < 1 ? height : offsetHeight;
 }
 
+/** How far an element is below the top of its scroller's content, whatever is being scaled around them. */
+function depthOf(element: Element, scroller: HTMLElement): number {
+  let y = 0;
+  for (let at = element as HTMLElement; ; ) {
+    y += at.offsetTop;
+    const parent = at.offsetParent as HTMLElement | null;
+    if (parent === scroller) return y;
+    if (!parent || parent.contains(scroller)) return y - scroller.offsetTop - scroller.clientTop;
+    y += parent.clientTop;
+    at = parent;
+  }
+}
+
 /** The part that outlives a render: what was measured, and where the view is. */
 function createRows(render: () => void) {
   const rows = new Map<string | number, Known>();
   let options: VirtualRowsOptions | undefined;
   let drawing: Drawing | undefined;
   let scroller: Element | null = null;
+  /** The last one there was. */
+  let former: Element | null = null;
   let observer: ResizeObserver | undefined;
 
   let seen = false; // Whether the view was read since there are rows.
@@ -186,6 +201,9 @@ function createRows(render: () => void) {
             made.watched = undefined;
           }
           made.element = element ?? undefined;
+          // A dialog brings the list into the page without a render of the hook's component, so no
+          // effect of ours has seen this row. By then the scroller's own ref is set as well.
+          if (element) queueMicrotask(() => made.element && !made.watched && arrive());
         },
       };
       known = made;
@@ -335,14 +353,21 @@ function createRows(render: () => void) {
     const element = first && rows.get(first.key)?.element;
     if (!drawing || !scroller || !element?.getClientRects().length) return undefined;
     const page = options?.scroller === "page";
-    const y = page ? 0 : scroller.getBoundingClientRect().top + scroller.clientTop;
+    const box = scroller.getBoundingClientRect();
+    const y = page ? 0 : box.top + scroller.clientTop;
+    // Whole pixels, so only for a box in something that is being scaled, as a dialog that opens.
+    const scaled = !page && Math.abs(box.height - (scroller as HTMLElement).offsetHeight) >= 1;
     const tall = scroller.clientHeight;
     if (!tall) return undefined;
     const { innerHeight } = window;
     return {
       scroll: scroller.scrollTop,
       height: tall,
-      place: y - element.getBoundingClientRect().top + drawing.before,
+      place:
+        drawing.before +
+        (scaled
+          ? scroller.scrollTop - depthOf(element, scroller as HTMLElement)
+          : y - element.getBoundingClientRect().top),
       // A box without a height of its own is as tall as its rows. Then the window is what limits them.
       clip: tall > innerHeight ? [clamp(-y, 0, tall), clamp(innerHeight - y, 0, tall)] : [0, tall],
     };
@@ -566,6 +591,12 @@ function createRows(render: () => void) {
     detach();
     scroller = next;
     if (!next) return;
+    // Another element, as in a dialog that opens again, begins where a new list does.
+    if (former && former !== next) {
+      seen = false;
+      top = shift = scroll = 0;
+    }
+    former = next;
     observer = new ResizeObserver(onResize);
     if (options?.scroller !== "page") {
       observer.observe(next);
@@ -578,6 +609,19 @@ function createRows(render: () => void) {
     window.addEventListener("resize", onResize);
     window.addEventListener("beforeprint", onPrint);
     window.addEventListener("afterprint", onPrint);
+  }
+
+  const attachNow = (): void => {
+    if (options)
+      attach(options.scroller === "page" ? document.scrollingElement : options.scroller.current);
+  };
+
+  /** For rows that came into the page by themselves. */
+  function arrive(): void {
+    attachNow();
+    claim();
+    // Before the browser paints, since the rows may be those of another place.
+    flushSync(() => settle());
   }
 
   /** Tells the browser's own scroll anchoring to leave the list to us: both would move it twice. */
@@ -597,7 +641,7 @@ function createRows(render: () => void) {
       drawing = drawn;
       top += topBy;
       shift += shiftBy;
-      attach(now.scroller === "page" ? document.scrollingElement : now.scroller.current);
+      attachNow();
       if (drawn.items.length === 0) seen = false;
       const { keys } = drawn.layout;
       // Asked for beside the state that adds the row, so it may only be here now. Or it doesn't exist.
@@ -608,7 +652,7 @@ function createRows(render: () => void) {
         for (const [key, { element }] of rows) if (!element && !live.has(key)) rows.delete(key);
       }
       claim();
-      settle(topBy - shiftBy);
+      settle(seen ? topBy - shiftBy : 0);
     },
     scrollToIndex(index: number, align: Align): void {
       target = { index, align };
@@ -624,6 +668,8 @@ function createRows(render: () => void) {
  * table can use it.
  */
 export function useVirtualRows(options: VirtualRowsOptions): VirtualRows {
+  // React's compiler would keep the last drawing for as long as the options are the same.
+  "use no memo";
   const [, render] = useReducer((count: number) => count + 1, 0);
   const [rows] = useState(() => createRows(render));
   const drawing = rows.draw(options);

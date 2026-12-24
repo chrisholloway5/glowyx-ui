@@ -322,6 +322,24 @@ test("a list that starts at its end follows new rows, until somebody scrolls up"
   await expectAtEnd(360);
 });
 
+test("a list in a dialog begins at its end, while the dialog still grows", async ({ page }) => {
+  await open(page, "dialog");
+  for (let time = 0; time < 2; time += 1) {
+    await page.evaluate(() => window.list.show?.(true));
+    await settled(page);
+    await page.waitForFunction(() => document.getAnimations().length === 0);
+    await settled(page);
+    await expectFull(page);
+    const { seen, height } = await rows(page);
+    expect(seen.at(-1)?.id).toBe(2999);
+    expect(Math.abs((seen.at(-1)?.bottom ?? 0) - height)).toBeLessThan(1);
+    await scrollBy(page, -50_000);
+    await settled(page);
+    await expectFull(page);
+    await page.evaluate(() => window.list.show?.(false));
+  }
+});
+
 test("a short list at its end grows until it scrolls", async ({ page }) => {
   await open(page, "short");
   expect(await topOf(page, 0)).toBe(0);

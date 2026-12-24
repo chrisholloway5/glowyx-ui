@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { StrictMode, useRef } from "react";
+import { type ReactNode, StrictMode, useRef, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,14 +12,23 @@ interface ListProps extends Partial<Omit<VirtualRowsOptions, "scroller" | "getKe
   ids?: number[];
   /** The height each row turns out to have. */
   tall?: number;
+  /** In something that opens later, without a render of the list's component. */
+  later?: boolean;
 }
 
 const upTo = (length: number) => Array.from({ length }, (_, index) => index);
 
 let list: VirtualRows;
 let renders = 0;
+let show: (open: boolean) => void;
 
-function List({ ids = upTo(1000), tall = 40, ...options }: ListProps) {
+function Later({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  show = setOpen;
+  return open ? children : null;
+}
+
+function List({ ids = upTo(1000), tall = 40, later, ...options }: ListProps) {
   const scroller = useRef<HTMLDivElement>(null);
   renders += 1;
   list = useVirtualRows({
@@ -29,7 +38,7 @@ function List({ ids = upTo(1000), tall = 40, ...options }: ListProps) {
     scroller,
     ...options,
   });
-  return (
+  const box = (
     <div ref={scroller} data-testid="box">
       <ul style={{ paddingTop: list.before, paddingBottom: list.after }}>
         {list.items.map(({ index, key, gap, measure }) => (
@@ -40,6 +49,7 @@ function List({ ids = upTo(1000), tall = 40, ...options }: ListProps) {
       </ul>
     </div>
   );
+  return later ? <Later>{box}</Later> : box;
 }
 
 const drawn = () => screen.queryAllByRole("listitem").map((row) => Number(row.textContent));
@@ -132,7 +142,7 @@ describe("useVirtualRows in a box of 400px", () => {
     vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (
       this: HTMLElement,
     ) {
-      return Number(this.dataset.tall ?? 0);
+      return isBox(this) ? 400 : Number(this.dataset.tall ?? 0);
     });
     vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
       this: Element,
@@ -187,6 +197,23 @@ describe("useVirtualRows in a box of 400px", () => {
     above = 90;
     render(<List estimate={30} />, { wrapper: StrictMode });
     expect(scroll).toBe(0);
+  });
+
+  it("takes a list that comes and goes without a render, as in a dialog", async () => {
+    const open = async (value: boolean) => {
+      scroll = 0;
+      await act(async () => show(value));
+    };
+    render(<List later />);
+    await open(true);
+    scrollTo(4010);
+    expect([drawn()[0], drawn().at(-1)]).toEqual([94, 116]);
+    await open(false);
+    await open(true);
+    expect(scroll).toBe(0);
+    expect(drawn()).toEqual(upTo(17));
+    scrollTo(4010);
+    expect([drawn()[0], drawn().at(-1)]).toEqual([94, 116]);
   });
 
   it("moves with rows that are put in front", () => {

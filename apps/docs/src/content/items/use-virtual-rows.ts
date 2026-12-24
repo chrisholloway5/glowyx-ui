@@ -177,7 +177,7 @@ export default {
   motion:
     "Nothing moves by itself. scrollToIndex goes there at once, also on a page with smooth scrolling.",
   size: {
-    limit: 3700,
+    limit: 3800,
     why: "Rows of unknown height, a list that keeps its place when it changes, one that follows its end, and lists taller than a browser allows all share the same few numbers.",
   },
 } as const satisfies Item;
