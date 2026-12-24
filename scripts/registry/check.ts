@@ -1,108 +1,309 @@
 /**
- * Installs every registry item into a fresh Vite app through the shadcn CLI, then lints, type-checks
- * and builds that app. Beside it, adds some of the items to an app that already has shadcn's own
- * components, which must keep them. Run: `node scripts/registry/check.ts [--keep]`.
+ * Installs registry items into fresh apps through the shadcn CLI, and checks what it wrote by one set
+ * of rules for every item (installed.ts). `node scripts/registry/check.ts` runs
+ * - every item in one Vite app, with the examples of all of them, linted, type-checked and built;
+ * - one item of each kind alone, so that nothing another item brings can hide what it lacks;
+ * - some items in an app that already has shadcn's own components, which must keep them;
+ * - a theme and fonts, in a Vite app and in a Next.js one.
+ *
+ * `--only <id>[,<id>]` installs those items alone in one app. `--port <n>` serves the registry there.
+ * `--keep` leaves the apps of a failed run. Each problem is a line on stdout, `<path or place>:
+ * <problem>`, and all else goes to stderr.
  */
-import { spawn, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import {
   cpSync,
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
   rmSync,
-  symlinkSync,
+  writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join } from "node:path";
-import { startsWithUseClient } from "./lib.ts";
+import { basename, dirname, join, relative } from "node:path";
+import { parseArgs } from "node:util";
+import {
+  add,
+  buildApp,
+  expectNone,
+  install,
+  linkedApp,
+  Problems,
+  quietNpm,
+  run,
+  sharedPackages,
+  typecheck,
+} from "./apps.ts";
+import { type CliFont, fontProblems, googleFonts } from "./font.ts";
+import {
+  type Folders,
+  fontInstallProblems,
+  installedProblems,
+  servedFiles,
+  themeProblems,
+  tokenProblems,
+} from "./installed.ts";
+import {
+  buildItem,
+  type ManifestItem,
+  parseBarrel,
+  parseTokens,
+  type RegistryItem,
+  SRC_ROOT,
+  splitBarrelImports,
+} from "./lib.ts";
 import { serveDir } from "./serve.ts";
 
 const PORT = 4319;
-const BASE_URL = `http://127.0.0.1:${PORT}`;
 const here = import.meta.dirname;
-const keep = process.argv.includes("--keep");
-const isWindows = process.platform === "win32";
+const repo = join(here, "..", "..");
+const { values } = parseArgs({
+  options: { keep: { type: "boolean" }, only: { type: "string" }, port: { type: "string" } },
+});
+const port = Number(values.port ?? PORT);
+const BASE_URL = `http://127.0.0.1:${port}`;
 
-/**
- * Runs a command and waits for it. Async on purpose: the registry server lives in this
- * process, and a blocking spawnSync would stop it answering the shadcn CLI.
- */
-function run(command: string, args: string[], cwd: string): Promise<void> {
-  console.log(`\n$ ${command} ${args.join(" ")}`);
-  return new Promise((resolveRun, reject) => {
-    // No stdin, so nothing can wait on a prompt. npm and npx are .cmd shims on
-    // Windows, which only start through a shell.
-    const child = spawn(command, args, {
-      cwd,
-      stdio: ["ignore", "inherit", "inherit"],
-      shell: isWindows,
-    });
-    child.once("error", reject);
-    child.once("exit", (code) => {
-      if (code === 0) resolveRun();
-      else reject(new Error(`${command} ${args[0] ?? ""} exited with ${code}`));
-    });
-  });
+const work = mkdtempSync(join(tmpdir(), "glowyx-registry-"));
+const registryOut = join(work, "registry");
+const fixture = join(here, "fixture");
+const read = (path: string) => readFileSync(join(repo, path), "utf8");
+const say = (text: string) => console.error(text);
+
+const manifest = JSON.parse(read("registry.json")) as { items: ManifestItem[] };
+const tokens = parseTokens(read(`${SRC_ROOT}/styles/tokens.css`));
+const ours = Object.keys(tokens.light).filter((name) => name !== "radius");
+
+/** Where the fixture's app has its folders, by its components.json. */
+const folders: Folders = {
+  ui: "src/ui",
+  hooks: "src/hooks",
+  lib: "src/lib",
+  components: "src/components",
+};
+const addressOf = (name: string) => `${BASE_URL}/r/${name}.json`;
+const served = (name: string) =>
+  JSON.parse(readFileSync(join(registryOut, "r", `${name}.json`), "utf8")) as RegistryItem;
+
+/** Puts an item into the served registry that isn't one of ours. */
+function serveToo(item: RegistryItem): void {
+  writeFileSync(join(registryOut, "r", `${item.name}.json`), JSON.stringify(item));
+}
+
+const readFrom = (app: string) => (path: string) =>
+  existsSync(join(app, path)) ? readFileSync(join(app, path), "utf8") : undefined;
+const stylesOf = (app: string) => readFrom(app)("src/index.css") ?? "";
+
+/** Every item that installing these brings, themselves first. */
+function withNeeds(names: readonly string[]): string[] {
+  const all = new Set(names);
+  for (const name of all)
+    for (const url of served(name).registryDependencies) all.add(basename(url, ".json"));
+  return [...all];
+}
+
+/** The rules for the files and tokens of these items, all of which the app has. */
+function expectInstalled(app: string, names: readonly string[]): void {
+  const files = servedFiles(names, served, folders);
+  const sources = new Map(
+    Array.from(files.keys(), (path) => [path, readFrom(app)(path) ?? ""] as const),
+  );
+  expectNone([
+    ...installedProblems(files, readFrom(app), folders),
+    ...tokenProblems(stylesOf(app), withNeeds(names).map(served), sources, ours),
+  ]);
 }
 
 /**
- * Like `run`, for a command that runs beside others: what it says is printed in one piece at the
- * end, and returned.
+ * Writes the app's own code: it uses every installed file, so that the build compiles all of them, and
+ * draws every example of ours that the installed files are enough for. An example is written for
+ * the package, so its imports become the app's, as somebody who copies one does. Says how many
+ * examples it draws, and which not.
  */
-function runBeside(
-  command: string,
-  args: string[],
-  cwd: string,
-  env: Record<string, string> = {},
-): Promise<string> {
-  return new Promise((resolveRun, reject) => {
-    const child = spawn(command, args, {
-      cwd,
-      env: { ...process.env, ...env },
-      stdio: ["ignore", "pipe", "pipe"],
-      // Node itself starts without a shell, which would split a path with a space in it.
-      shell: isWindows && command !== process.execPath,
-    });
-    let output = "";
-    for (const stream of [child.stdout, child.stderr]) {
-      stream.setEncoding("utf8").on("data", (text: string) => {
-        output += text;
-      });
-    }
-    child.once("error", reject);
-    child.once("close", (code) => {
-      const line = `${basename(command)} ${args.join(" ")}`;
-      console.log(`\n[beside] $ ${line}\n${output}`);
-      if (code === 0) resolveRun(output);
-      else reject(new Error(`${line} exited with ${code}`));
-    });
+function writeMain(app: string, names: readonly string[]): { drawn: number; left: string[] } {
+  const files = [...servedFiles(names, served, folders).keys()];
+  const aliasOf = (path: string) => path.replace(/^src\//, "@/").replace(/\.tsx?$/, "");
+  const there = new Set(files.map(aliasOf));
+  const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);
+  const examples = "apps/docs/src/examples";
+  mkdirSync(join(app, "src/examples"), { recursive: true });
+  const ours = readdirSync(join(repo, examples)).filter((file) => file.endsWith(".tsx"));
+  const drawn = ours.filter((file) => {
+    const { content } = splitBarrelImports(
+      read(`${examples}/${file}`),
+      `${examples}/${file}`,
+      barrel,
+    );
+    const text = content.replaceAll("@/registry/glowyx/", "@/");
+    const needed = Array.from(text.matchAll(/from "(@\/[^"]+)"/g), ([, name = ""]) => name);
+    if (!needed.every((name) => there.has(name))) return false;
+    writeFileSync(join(app, "src/examples", file), text);
+    return true;
   });
+  const lines = [
+    'import { StrictMode } from "react";',
+    'import { createRoot } from "react-dom/client";',
+    'import "./index.css";',
+    ...files.map((path, i) => `import * as file${i} from "${aliasOf(path)}";`),
+    ...drawn.map((file, i) => `import Example${i} from "@/examples/${basename(file, ".tsx")}";`),
+    "",
+    `console.log([${files.map((_, i) => `file${i}`).join(", ")}].map((file) => Object.keys(file)));`,
+    'const root = document.getElementById("root");',
+    "if (root)",
+    "  createRoot(root).render(",
+    `    <StrictMode>${drawn.map((_, i) => `<Example${i} />`).join("")}</StrictMode>,`,
+    "  );",
+    "",
+  ];
+  writeFileSync(join(app, "src/main.tsx"), lines.join("\n"));
+  const left = ours.filter((file) => !drawn.includes(file)).map((file) => `${examples}/${file}`);
+  return { drawn: drawn.length, left };
 }
 
-function expectFile(app: string, path: string, check?: (text: string) => string | undefined): void {
-  const file = join(app, path);
-  if (!existsSync(file)) throw new Error(`${path} was not installed`);
-  const problem = check?.(readFileSync(file, "utf8"));
-  if (problem) throw new Error(`${path}: ${problem}`);
+/** The React rules of shadcn's own templates, over every installed file. A warning fails too. */
+async function lintInstalled(app: string): Promise<void> {
+  const eslint = join(repo, "node_modules/eslint/bin/eslint.js");
+  const options = ["-c", join(here, "eslint.config.mjs"), "--format", "json"];
+  options.push("--concurrency", "auto");
+  for (const own of ["src/main.tsx", "src/examples/**"]) options.push("--ignore-pattern", own);
+  const { code, output, stdout } = await run(process.execPath, [eslint, ...options, "src"], app, {
+    silent: true,
+  });
+  if (!stdout.startsWith("[")) throw new Problems([`eslint: ${output.trim().split("\n")[0]}`]);
+  const results = JSON.parse(stdout) as {
+    filePath: string;
+    messages: { line?: number; column?: number; ruleId: string | null; message: string }[];
+  }[];
+  const problems = results.flatMap(({ filePath, messages }) =>
+    messages.map(({ line, column, ruleId, message }) => {
+      const file = relative(app, filePath).replaceAll("\\", "/");
+      return `${file}:${line}:${column}: ${message.split("\n")[0]} (${ruleId})`;
+    }),
+  );
+  if (code !== 0 && problems.length === 0) problems.push(`eslint: exited with ${code}`);
+  expectNone(problems);
 }
 
 /** The built stylesheet must hold the class, so a token that never reached the app fails here. */
-function expectBuiltCss(app: string, selector: string): void {
+function expectBuiltCss(app: string, selectors: readonly string[]): void {
   const dir = join(app, "dist", "assets");
   const css = readdirSync(dir)
     .filter((name) => name.endsWith(".css"))
     .map((name) => readFileSync(join(dir, name), "utf8"))
     .join("\n");
-  if (!css.includes(selector)) throw new Error(`the built CSS lacks ${selector}`);
+  expectNone(
+    selectors
+      .filter((selector) => !css.includes(selector))
+      .map((selector) => `the built CSS: lacks ${selector}`),
+  );
 }
 
-/** The React rules of shadcn's own templates, over every installed file. A warning fails too. */
-async function lintInstalled(app: string): Promise<void> {
-  const eslint = join(here, "../../node_modules/eslint/bin/eslint.js");
-  const config = join(here, "eslint.config.mjs");
-  const options = ["--max-warnings", "0", "--ignore-pattern", "src/main.tsx"];
-  await runBeside(process.execPath, [eslint, "-c", config, ...options, "src"], app);
+let apps = 0;
+/** An app that shares its packages with others, and what it asked npm for. */
+function smallApp(packages: string, name: string, ...fixtures: string[]) {
+  apps += 1;
+  const app = linkedApp(join(work, `${name}-${apps}`), packages, fixture, ...fixtures);
+  return { app, npm: quietNpm(join(work, `npm-${apps}`)) };
+}
+
+/** The CLI must have asked npm for every package that these items need. */
+function expectAsked(names: readonly string[], asked: readonly string[]): void {
+  const packages = new Set(asked);
+  expectNone(
+    withNeeds(names).flatMap((name) =>
+      served(name)
+        .dependencies.filter((dependency) => !packages.has(dependency))
+        .map((dependency) => `${name}: didn't bring ${dependency}`),
+    ),
+  );
+}
+
+/**
+ * Installs these items and nothing else, and checks, type-checks and builds the app. `lint` too,
+ * for items that no other app of this run lints.
+ */
+async function tryAlone(names: readonly string[], packages: string, lint = false): Promise<void> {
+  const { app, npm } = smallApp(packages, "alone");
+  await add(app, names.map(addressOf), { flags: ["--yes"], env: npm.env });
+  expectInstalled(app, names);
+  expectAsked(names, npm.asked());
+  const { drawn } = writeMain(app, names);
+  say(`${names.join(", ")}: alone with ${drawn} examples`);
+  await together([
+    ...(lint ? [() => lintInstalled(app)] : []),
+    () => typecheck(app),
+    () => buildApp(app),
+  ]);
+}
+
+/** Installs a theme over the fixture's plain one, and builds the app with it. */
+async function tryTheme(names: readonly string[], packages: string): Promise<void> {
+  const { app, npm } = smallApp(packages, "theme");
+  for (const name of names) {
+    await add(app, [addressOf(name)], { flags: ["--yes", "--overwrite"], env: npm.env });
+    expectNone(themeProblems(stylesOf(app), served(name)));
+  }
+  writeFileSync(
+    join(app, "src/main.tsx"),
+    'import "./index.css";\n\nexport const look = "bg-card text-success rounded-xl";\nconsole.log(look);\n',
+  );
+  await buildApp(app);
+  expectBuiltCss(app, [".bg-card", ".text-success", ".rounded-xl", ".wireframe"]);
+}
+
+/** Installs fonts, whose packages nobody fetches, in a Vite app and in what the CLI takes for a Next.js one. */
+async function tryFonts(names: readonly string[], packages: string): Promise<void> {
+  const vite = smallApp(packages, "fonts");
+  const next = smallApp(packages, "next-fonts");
+  rmSync(join(next.app, "vite.config.ts"));
+  rmSync(join(next.app, "index.html"));
+  writeFileSync(join(next.app, "next.config.ts"), "export default {};\n");
+  mkdirSync(join(next.app, "src/app"));
+  const layout = join(next.app, "src/app/layout.tsx");
+  writeFileSync(
+    layout,
+    'import "../index.css";\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang="en">\n      <body>{children}</body>\n    </html>\n  );\n}\n',
+  );
+  const packageJson = join(next.app, "package.json");
+  const own = JSON.parse(readFileSync(packageJson, "utf8"));
+  own.dependencies.next = "^16.0.0";
+  writeFileSync(packageJson, JSON.stringify(own));
+
+  for (const name of names) {
+    const item = served(name);
+    const flags = ["--yes"];
+    await add(vite.app, [addressOf(name)], { flags, env: vite.npm.env });
+    expectNone(fontInstallProblems(stylesOf(vite.app), item));
+    await add(next.app, [addressOf(name)], { flags, env: next.npm.env });
+    const written = readFileSync(layout, "utf8");
+    const { import: google = "", variable = "" } = item.font ?? {};
+    const lacks = [`${google}({`, `variable:'${variable}'`].filter(
+      (text) => !written.includes(text),
+    );
+    expectNone(lacks.map((text) => `src/app/layout.tsx: lacks ${text}, which ${name} brings`));
+  }
+}
+
+/** Fetches a font's package, and looks whether it has the family and the weights that the item names. */
+async function fetchFont({ name, font }: RegistryItem): Promise<void> {
+  if (!font) throw new Problems([`${name}: has no font`]);
+  expectNone(fontProblems(font, googleFonts()).map((problem) => `${name}: ${problem}`));
+  const folder = join(work, `font-${name}`);
+  mkdirSync(folder);
+  const manifest = { private: true, dependencies: { [font.dependency]: "*" } };
+  writeFileSync(join(folder, "package.json"), JSON.stringify(manifest));
+  await install(folder);
+  const family = /^'([^']+)'/.exec(font.family)?.[1];
+  const sheets = font.dependency.startsWith("@fontsource/")
+    ? (font.weight ?? []).map((weight) => `${weight}.css`)
+    : ["index.css"];
+  const brought = readFrom(join(folder, "node_modules", font.dependency));
+  expectNone(
+    sheets
+      .filter((sheet) => !brought(sheet)?.includes(`font-family: '${family}'`))
+      .map((sheet) => `${font.dependency}/${sheet}: isn't there, or names no family '${family}'`),
+  );
 }
 
 /** What is added to the app that has shadcn's button, dialog, label and toggle. */
@@ -118,366 +319,201 @@ const ADDED_BESIDE_SHADCN = [
 ];
 
 /**
- * The files the CLI writes for these items and everything they need. Each is mapped to the item it is
- * from and, if that item wasn't asked for, the one that needs it.
- */
-function filesOf(names: string[]): Map<string, string> {
-  const folders: Record<string, string> = { ui: "components/ui", hooks: "hooks", lib: "lib" };
-  const files = new Map<string, string>();
-  const seen = new Set<string>();
-  const queue = names.map((name) => ({ name, from: `the item "${name}"` }));
-  for (let next = queue.pop(); next !== undefined; next = queue.pop()) {
-    const { name, from } = next;
-    if (seen.has(name)) continue;
-    seen.add(name);
-    const item = JSON.parse(readFileSync(join(registryOut, "r", `${name}.json`), "utf8")) as {
-      files: { path: string }[];
-      registryDependencies: string[];
-    };
-    for (const { path } of item.files) {
-      const folder = folders[basename(dirname(path))];
-      if (!folder) throw new Error(`${name}: no folder for ${path}`);
-      files.set(`src/${folder}/${basename(path)}`, from);
-    }
-    for (const url of item.registryDependencies) {
-      const needed = basename(url, ".json");
-      queue.push({ name: needed, from: `the item "${needed}", which "${name}" needs` });
-    }
-  }
-  return files;
-}
-
-/**
  * Most people who copy a component have shadcn's already. Adding ours must ask them nothing, leave
- * their files alone and compile beside them. `fresh` is the other app, which has every item: its
- * packages serve this one too.
+ * their files alone and compile beside them. `fresh` is the app that has every item.
  */
-async function addBesideShadcn(app: string, fresh: string): Promise<void> {
-  cpSync(join(here, "fixture"), app, { recursive: true });
-  rmSync(join(app, "src/main.tsx"));
-  cpSync(join(here, "fixture-shadcn"), app, { recursive: true });
-  cpSync(join(fresh, "package.json"), join(app, "package.json"));
-  symlinkSync(join(fresh, "node_modules"), join(app, "node_modules"), "junction");
-
+async function addBesideShadcn(packages: string, fresh: string): Promise<void> {
+  const { app, npm } = smallApp(packages, "beside-shadcn", join(here, "fixture-shadcn"));
   const sources = readdirSync(join(app, "src"), { recursive: true, encoding: "utf8" })
     .filter((path) => /\.tsx?$/.test(path))
     .map((path) => `src/${path.replaceAll("\\", "/")}`);
   const before = new Map(sources.map((path) => [path, readFileSync(join(app, path), "utf8")]));
-  const added = filesOf(ADDED_BESIDE_SHADCN);
-  for (const [path, from] of added) {
-    if (before.has(path))
-      throw new Error(`the CLI would ask to overwrite ${path}. It is from ${from}`);
-  }
+  const added = servedFiles(ADDED_BESIDE_SHADCN, served, { ...folders, ui: "src/components/ui" });
+  expectNone(
+    Array.from(added)
+      .filter(([path]) => before.has(path))
+      .map(([path, { from }]) => `${path}: the CLI would ask to overwrite it. It is from ${from}`),
+  );
 
-  // No --yes and no --overwrite. At a question the CLI finds no stdin, and stops there with exit 0.
-  // Its npm install is a dry run: the packages are there, and belong to the other app.
-  const urls = ADDED_BESIDE_SHADCN.map((name) => `${BASE_URL}/r/${name}.json`);
-  const output = await runBeside("npx", ["shadcn", "add", ...urls], app, {
-    npm_config_dry_run: "true",
-  });
-  if (/would you like/i.test(output)) throw new Error("shadcn add asked a question");
-  for (const path of added.keys()) {
-    if (!existsSync(join(app, path))) throw new Error(`${path} was not added`);
-  }
-  for (const [path, text] of before) {
-    if (readFileSync(join(app, path), "utf8") !== text) throw new Error(`${path} was changed`);
-  }
-  await runBeside("npx", ["tsc", "--noEmit"], app);
+  // No --yes and no --overwrite.
+  await add(app, ADDED_BESIDE_SHADCN.map(addressOf), { env: npm.env });
+  expectNone([
+    ...installedProblems(added, readFrom(app), { ...folders, ui: "src/components/ui" }),
+    ...Array.from(before)
+      .filter(([path, text]) => readFrom(app)(path) !== text)
+      .map(([path]) => `${path}: was changed`),
+  ]);
+  await typecheck(app);
 
   // Someone else takes our Button instead of shadcn's. The calls in button-calls.tsx still compile.
   cpSync(join(fresh, "src/ui/button.tsx"), join(app, "src/components/ui/button.tsx"));
-  await runBeside("npx", ["tsc", "--noEmit"], app);
+  await typecheck(app);
 }
 
-const registryOut = mkdtempSync(join(tmpdir(), "glowyx-registry-"));
-const app = mkdtempSync(join(tmpdir(), "glowyx-app-"));
-const shadcnApp = mkdtempSync(join(tmpdir(), "glowyx-shadcn-app-"));
+/** Runs all of these, a few at a time, and fails with every problem of every one. */
+async function together(steps: readonly (() => Promise<void>)[], atOnce = 4): Promise<void> {
+  const failures: unknown[] = [];
+  const queue = [...steps];
+  const worker = async () => {
+    for (let step = queue.shift(); step; step = queue.shift())
+      await step().catch((error: unknown) => failures.push(error));
+  };
+  await Promise.all(Array.from({ length: atOnce }, worker));
+  const other = failures.find((failure) => !(failure instanceof Problems));
+  if (other) throw other;
+  expectNone(failures.flatMap((failure) => (failure as Problems).lines));
+}
+
+/** The packages of the fixture and all that our items may bring. */
+function allPackages(): object {
+  const app = JSON.parse(readFileSync(join(fixture, "package.json"), "utf8"));
+  const { dependencies } = JSON.parse(read("packages/ui/package.json"));
+  return { ...app, dependencies: { ...app.dependencies, ...dependencies } };
+}
+
+/** The items called for by name. */
+async function checkOnly(names: readonly string[]): Promise<void> {
+  const types = new Map(manifest.items.map(({ name, type }) => [name, type]));
+  expectNone(
+    names
+      .filter((name) => !types.has(name))
+      .map((name) => `registry.json: has no item called "${name}"`),
+  );
+  const packages = await sharedPackages(allPackages());
+  const themes = names.filter((name) => types.get(name) === "registry:theme");
+  const fonts = names.filter((name) => types.get(name) === "registry:font");
+  const rest = names.filter((name) => !themes.includes(name) && !fonts.includes(name));
+  await together([
+    ...(rest.length > 0 ? [() => tryAlone(rest, packages, true)] : []),
+    ...(themes.length > 0 ? [() => tryTheme(themes, packages)] : []),
+    ...(fonts.length > 0 ? [() => tryFonts(fonts, packages)] : []),
+    ...fonts.map((name) => () => fetchFont(served(name))),
+  ]);
+}
+
+/** The first item of each source folder, and the first block. */
+function oneOfEach(items: readonly ManifestItem[]): string[] {
+  const first = new Map<string, string>();
+  for (const { name, type, files } of items) {
+    const kind = type === "registry:block" ? type : dirname(files[0]?.path ?? "");
+    if (!first.has(kind)) first.set(kind, name);
+  }
+  return [...first.values()];
+}
+
+/** Items of ours that nobody publishes: another theme, a variable font and one with weights. */
+function madeUp(): { theme: string; fonts: string[] } {
+  const theme = served("theme");
+  serveToo({
+    ...theme,
+    name: "check-theme",
+    cssVars: {
+      ...theme.cssVars,
+      light: { ...theme.cssVars?.light, background: "oklch(0.98 0.02 150)", radius: "0.5rem" },
+      dark: { ...theme.cssVars?.dark, background: "oklch(0.2 0.02 150)" },
+    },
+  });
+  const font = (name: string, font: CliFont) => {
+    const item = { name, type: "registry:font", title: name, description: name, files: [], font };
+    const context = { baseUrl: BASE_URL, tokens, pkgDeps: {}, barrel: new Map(), read };
+    serveToo(buildItem(item, context));
+    return name;
+  };
+  const common = { provider: "google", subsets: ["latin"] } as const;
+  return {
+    theme: "check-theme",
+    fonts: [
+      font("check-font", {
+        ...common,
+        family: "'Inter Variable', sans-serif",
+        import: "Inter",
+        variable: "--font-sans",
+        dependency: "@fontsource-variable/inter",
+      }),
+      font("check-font-weights", {
+        ...common,
+        family: "'IBM Plex Mono', monospace",
+        import: "IBM_Plex_Mono",
+        variable: "--font-mono",
+        weight: ["400", "700"],
+        dependency: "@fontsource/ibm-plex-mono",
+      }),
+    ],
+  };
+}
+
+/** Every item, and one of each kind in every other way. */
+async function checkAll(): Promise<void> {
+  const items = manifest.items.filter(
+    ({ type }) => type !== "registry:theme" && type !== "registry:font",
+  );
+  const names = items.map(({ name }) => name);
+  const invented = madeUp();
+  // One item that needs all the others: hundreds of addresses are too many for a command on Windows.
+  const everything = "check-everything";
+  serveToo({
+    ...served("theme"),
+    name: everything,
+    type: "registry:item",
+    registryDependencies: names.map(addressOf),
+    cssVars: undefined,
+    css: undefined,
+  } as unknown as RegistryItem);
+
+  const packages = await sharedPackages(allPackages());
+  const { app, npm } = smallApp(packages, "all");
+  const options = { flags: ["--yes", "--overwrite"], env: npm.env };
+  await add(app, [addressOf(everything)], options);
+  expectInstalled(app, names);
+  expectAsked(names, npm.asked());
+  // After the items, so that the rules above see the tokens that they bring on their own.
+  await add(app, [addressOf("theme")], options);
+  expectNone(themeProblems(stylesOf(app), served("theme")));
+  const { drawn, left } = writeMain(app, names);
+  expectNone(left.map((path) => `${path}: imports what no item brings`));
+  say(`${names.length} items together with ${drawn} examples`);
+
+  await together([
+    () => lintInstalled(app),
+    () => typecheck(app),
+    async () => {
+      await buildApp(app);
+      expectBuiltCss(app, [".bg-success", ".text-destructive-foreground"]);
+    },
+    () => addBesideShadcn(packages, app),
+    () => tryTheme([invented.theme], packages),
+    () => tryFonts(invented.fonts, packages),
+    ...oneOfEach(items).map((name) => () => tryAlone([name], packages)),
+  ]);
+  say(`\nregistry check passed (${manifest.items.length} items)`);
+}
+
 let server: { close(): Promise<void> } | undefined;
-let beside: Promise<PromiseSettledResult<void>[]> | undefined;
-
 try {
-  // 1. Build the registry with URLs that point at the local server.
-  const build = spawnSync(
-    process.execPath,
-    [join(here, "build.ts"), "--base-url", BASE_URL, "--out", registryOut],
-    { stdio: "inherit" },
-  );
-  if (build.status !== 0) throw new Error("registry build failed");
-  const manifest = JSON.parse(readFileSync(join(registryOut, "r", "registry.json"), "utf8")) as {
-    items: { name: string; type: string }[];
-  };
-  const items = manifest.items.filter((item) => item.type !== "registry:theme");
-  const themes = manifest.items.filter((item) => item.type === "registry:theme");
-
-  // 2. Serve it.
-  server = await serveDir(registryOut, PORT);
-
-  // 3. A fresh app with a plain shadcn theme and a custom `ui` alias.
-  cpSync(join(here, "fixture"), app, { recursive: true });
-  await run("npm", ["install", "--no-audit", "--no-fund"], app);
-
-  // 4. Install every item.
-  const urls = items.map((item) => `${BASE_URL}/r/${item.name}.json`);
-  await run("npx", ["shadcn", "add", ...urls, "--yes", "--overwrite"], app);
-
-  // 4b. Every package is there now, so these run beside the steps that follow. Step 7 has the results.
-  beside = Promise.allSettled([lintInstalled(app), addBesideShadcn(shadcnApp, app)]);
-
-  // 5. Files land on the user's aliases and bring the tokens they need.
-  expectFile(app, "src/ui/dialog.tsx", (text) => {
-    if (!text.includes('from "@/lib/dialog-frame"')) return 'does not import "@/lib/dialog-frame"';
-    if (text.includes("@/registry/")) return "still imports from @/registry/";
-    return undefined;
-  });
-  expectFile(app, "src/ui/alert-dialog.tsx", (text) =>
-    text.includes('from "@/lib/dialog-frame"') ? undefined : 'does not import "@/lib/dialog-frame"',
-  );
-  expectFile(app, "src/ui/drawer.tsx", (text) =>
-    text.includes('from "@/lib/dialog-frame"') ? undefined : 'does not import "@/lib/dialog-frame"',
-  );
-  expectFile(app, "src/ui/popover.tsx", (text) => {
-    if (!text.includes('from "@/lib/popup-styles"')) return 'does not import "@/lib/popup-styles"';
-    if (!text.includes('from "@/lib/keep-open-on-toast-press"'))
-      return 'does not import "@/lib/keep-open-on-toast-press"';
-    return undefined;
-  });
-  expectFile(app, "src/ui/tooltip.tsx", (text) =>
-    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
-  );
-  expectFile(app, "src/ui/preview-card.tsx", (text) =>
-    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
-  );
-  expectFile(app, "src/ui/menu.tsx", (text) =>
-    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
-  );
-  expectFile(app, "src/ui/context-menu.tsx", (text) =>
-    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
-  );
-  expectFile(app, "src/ui/field.tsx", (text) =>
-    text.includes('from "@/lib/label-classes"')
-      ? undefined
-      : 'does not import "@/lib/label-classes"',
-  );
-  expectFile(app, "src/ui/slider.tsx", (text) =>
-    text.includes('from "@/lib/label-classes"')
-      ? undefined
-      : 'does not import "@/lib/label-classes"',
-  );
-  expectFile(app, "src/ui/progress.tsx", (text) =>
-    text.includes('from "@/lib/label-classes"')
-      ? undefined
-      : 'does not import "@/lib/label-classes"',
-  );
-  expectFile(app, "src/ui/select.tsx", (text) => {
-    if (!text.includes('from "@/lib/popup-styles"')) return 'does not import "@/lib/popup-styles"';
-    if (!text.includes('from "@/lib/label-classes"'))
-      return 'does not import "@/lib/label-classes"';
-    if (!text.includes('from "@/lib/field-styles"')) return 'does not import "@/lib/field-styles"';
-    if (!text.includes('from "@/hooks/use-form-reset"'))
-      return 'does not import "@/hooks/use-form-reset"';
-    return undefined;
-  });
-  expectFile(app, "src/ui/combobox.tsx", (text) =>
-    text.includes('from "@/lib/popup-styles"') ? undefined : 'does not import "@/lib/popup-styles"',
-  );
-  expectFile(app, "src/ui/toggle-group.tsx", (text) =>
-    text.includes('from "@/lib/toggle-style"') ? undefined : 'does not import "@/lib/toggle-style"',
-  );
-  expectFile(app, "src/ui/aurora.tsx", (text) =>
-    text.includes('from "@/hooks/use-in-view"')
-      ? undefined
-      : 'does not import "@/hooks/use-in-view"',
-  );
-  expectFile(app, "src/ui/button.tsx", (text) =>
-    text.includes('from "@/lib/button-variants"')
-      ? undefined
-      : 'does not import "@/lib/button-variants"',
-  );
-  expectFile(app, "src/lib/button-variants.ts", (text) =>
-    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
-  );
-  expectFile(app, "src/ui/pagination.tsx", (text) =>
-    text.includes('from "@/lib/button-variants"')
-      ? undefined
-      : 'does not import "@/lib/button-variants"',
-  );
-  // Pagination doesn't import its range helper: the item ships it beside the component.
-  expectFile(app, "src/lib/pagination-range.ts", (text) =>
-    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
-  );
-  expectFile(app, "src/ui/input.tsx", (text) =>
-    text.includes('from "@/lib/merge-class-name"')
-      ? undefined
-      : 'does not import "@/lib/merge-class-name"',
-  );
-  expectFile(app, "src/lib/merge-class-name.ts", (text) =>
-    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
-  );
-  expectFile(app, "src/lib/hold-hidden-inputs.ts", (text) =>
-    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
-  );
-  // This holds only because shadcn 4.24.1 keeps "use client"; under `rsc: false`. If it fails,
-  // the CLI dropped the directive, and copied hooks would break in server components.
-  expectFile(app, "src/hooks/use-in-view.ts", (text) =>
-    startsWithUseClient(text) ? undefined : 'must start with "use client"',
-  );
-  expectFile(app, "src/ui/card.tsx", (text) =>
-    text.includes('from "@/hooks/use-part"') ? undefined : 'does not import "@/hooks/use-part"',
-  );
-  // Card and the other parts that only draw markup are server components, and use-part with them.
-  expectFile(app, "src/hooks/use-part.ts", (text) =>
-    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
-  );
-  expectFile(app, "src/ui/alert.tsx", (text) =>
-    text.includes('from "@/lib/status-styles"')
-      ? undefined
-      : 'does not import "@/lib/status-styles"',
-  );
-  expectFile(app, "src/ui/badge.tsx", (text) =>
-    text.includes('from "@/lib/status-styles"')
-      ? undefined
-      : 'does not import "@/lib/status-styles"',
-  );
-  expectFile(app, "src/ui/toast.tsx", (text) => {
-    for (const path of ["@/lib/status-styles", "@/lib/button-variants"]) {
-      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
-    }
-    return undefined;
-  });
-  expectFile(app, "src/lib/status-styles.ts", (text) =>
-    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
-  );
-  expectFile(app, "src/index.css", (text) =>
-    text.includes("--glow-1") ? undefined : "lacks --glow-1",
-  );
-  expectFile(app, "src/ui/chart-parts.tsx", (text) => {
-    if (!startsWithUseClient(text)) return 'must start with "use client"';
-    for (const path of ["@/lib/chart-utils", "@/lib/popup-styles"]) {
-      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
-    }
-    return undefined;
-  });
-  expectFile(app, "src/lib/chart-utils.ts", (text) =>
-    startsWithUseClient(text) ? 'must not start with "use client"' : undefined,
-  );
-  expectFile(app, "src/ui/line-chart.tsx", (text) => {
-    for (const path of ["@/ui/chart-parts", "@/lib/chart-utils", "@/hooks/use-part"]) {
-      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
-    }
-    return undefined;
-  });
-  expectFile(app, "src/ui/bar-chart.tsx", (text) => {
-    for (const path of ["@/ui/chart-parts", "@/lib/chart-utils"]) {
-      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
-    }
-    return undefined;
-  });
-  expectFile(app, "src/ui/donut-chart.tsx", (text) => {
-    for (const path of ["@/ui/chart-parts", "@/lib/chart-utils"]) {
-      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
-    }
-    return undefined;
-  });
-  expectFile(app, "src/ui/sparkline.tsx", (text) => {
-    for (const path of ["@/lib/chart-utils", "@/hooks/use-part"]) {
-      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
-    }
-    return undefined;
-  });
-  // The block's two files stay together, beside the user's own components, and its one "glowyx-ui"
-  // import becomes one import per copied component.
-  const block = "src/components/analytics-dashboard/analytics-dashboard";
-  const leftOver = (text: string) => {
-    for (const source of ["glowyx-ui", "@/registry/"]) {
-      if (text.includes(source)) return `still holds ${source}`;
-    }
-    return undefined;
-  };
-  expectFile(app, `${block}.tsx`, (text) => {
-    for (const path of ["@/ui/card", "@/ui/line-chart"]) {
-      if (!text.includes(`from "${path}"`)) return `does not import "${path}"`;
-    }
-    return leftOver(text);
-  });
-  expectFile(app, `${block}-data.ts`, (text) =>
-    startsWithUseClient(text) ? 'must not start with "use client"' : leftOver(text),
-  );
-  // Alert alone must bring its status colours: without them `bg-success` draws nothing. The items
-  // must also bring --destructive-foreground, which shadcn's own theme lacks: without it
-  // `text-destructive-foreground` draws nothing. chart-utils must bring the chart colours,
-  // because the charts read them through var(--chart-<n>).
-  expectFile(app, "src/index.css", (text) => {
-    const names = ["success", "warning", "info", "destructive-foreground"];
-    for (const name of [...names, "chart-1", "chart-2", "chart-3", "chart-4", "chart-5"]) {
-      const declared = (block: RegExp) => new RegExp(`${block.source}[^}]*--${name}:`).test(text);
-      if (!declared(/:root\s*\{/) || !declared(/\.dark\s*\{/)) return `lacks --${name}`;
-      if (!new RegExp(`@theme inline\\s*\\{[^}]*--color-${name}:\\s*var\\(--${name}\\)`).test(text))
-        return `lacks --color-${name} in @theme inline`;
-    }
-    return undefined;
-  });
-
-  // 5b. The theme goes in last, so the check above sees what the effects bring on their own.
-  // Its radius must land in :root, where it overrides the value shadcn init wrote, and the corners
-  // that follow from it in @theme inline. The rest is what the theme sets for both modes.
-  const themeUrls = themes.map((item) => `${BASE_URL}/r/${item.name}.json`);
-  await run("npx", ["shadcn", "add", ...themeUrls, "--yes", "--overwrite"], app);
-  expectFile(app, "src/index.css", (text) => {
-    if (!/:root\s*\{[^}]*--radius:\s*1rem;/.test(text)) return "has no --radius: 1rem in :root";
-    if (!/@theme inline\s*\{[^}]*--radius-xl:\s*calc\(var\(--radius\) \* 1\.25\);/.test(text))
-      return "has no --radius-xl of 1.25 times --radius in @theme inline";
-    for (const name of ["--sidebar", "--overlay", "--popup-shadow", "color-scheme"]) {
-      for (const block of [":root", "\\.dark"]) {
-        if (!new RegExp(`${block}\\s*\\{[^}]*\\s${name}:`).test(text))
-          return `lacks ${name} in ${block.replaceAll("\\", "")}`;
-      }
-    }
-    return undefined;
-  });
-
-  // 5c. The fixture's main.tsx imports every installed file, so step 6 compiles all of them.
-  const main = readFileSync(join(app, "src/main.tsx"), "utf8");
-  for (const [dir, alias, extension] of [
-    ["src/ui", "@/ui", ".tsx"],
-    ["src/hooks", "@/hooks", ".ts"],
-  ] as const) {
-    for (const file of readdirSync(join(app, dir)).filter((name) => name.endsWith(extension))) {
-      const stem = basename(file, extension);
-      if (!main.includes(`from "${alias}/${stem}"`))
-        throw new Error(`src/main.tsx does not import ${alias}/${stem}`);
-    }
+  const only = values.only
+    ?.split(",")
+    .map((name) => name.trim())
+    .filter(Boolean);
+  // The addresses in it lead to the server below.
+  const args = [join(here, "build.ts"), "--base-url", BASE_URL, "--out", registryOut];
+  const build = spawnSync(process.execPath, args, { encoding: "utf8" });
+  say(build.stdout);
+  if (build.status !== 0) {
+    say(build.stderr);
+    const [, reason = "failed"] = /^\w*Error: (.+)$/m.exec(build.stderr) ?? [];
+    throw new Problems([`scripts/registry/build.ts: ${reason}`]);
   }
-
-  // 6. The app type-checks and builds.
-  await run("npx", ["tsc", "--noEmit"], app);
-  await run("npx", ["vite", "build"], app);
-  expectBuiltCss(app, ".bg-success");
-  expectBuiltCss(app, ".text-destructive-foreground");
-
-  // 7. The installed files lint clean, and shadcn's own components keep working beside them.
-  for (const result of await beside) {
-    if (result.status === "rejected") throw result.reason;
-  }
-
-  console.log(`\nregistry check passed (${items.length + themes.length} items)`);
+  server = await serveDir(registryOut, port);
+  await (only ? checkOnly(only) : checkAll());
 } catch (error) {
-  // What ran beside may have failed as well, whichever came first.
-  const failures = new Set([error]);
-  for (const result of (await beside) ?? []) {
-    if (result.status === "rejected") failures.add(result.reason);
-  }
-  for (const failure of failures) {
-    const message = failure instanceof Error ? failure.message : String(failure);
-    console.error(`\nregistry check failed: ${message}`);
-  }
-  if (keep) console.error(`apps kept at ${app} and ${shadcnApp}`);
+  if (error instanceof Problems) for (const line of error.lines) console.log(line);
+  else console.log(`scripts/registry/check.ts: ${error instanceof Error ? error.stack : error}`);
+  if (values.keep) say(`\napps kept in ${work}`);
   process.exitCode = 1;
 } finally {
   await server?.close();
-  rmSync(registryOut, { recursive: true, force: true });
-  if (!keep) {
-    // First the app whose node_modules is a link to the other's.
-    rmSync(shadcnApp, { recursive: true, force: true });
-    rmSync(app, { recursive: true, force: true });
+  // The apps' node_modules are links, which this removes without what they lead to.
+  if (!(values.keep && process.exitCode)) {
+    rmSync(work, { recursive: true, force: true });
   }
 }
