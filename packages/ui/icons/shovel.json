@@ -1,0 +1,29 @@
+{
+  "id": "shovel",
+  "title": "Shovel",
+  "category": "tools",
+  "tags": ["dig", "garden", "spade", "construction"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.25 14.25h7.5a1 1 0 0 1 1 1V18.75c0 3-2 4.75-4.25 5.75a1.25 1.25 0 0 1-1 0C9.25 23.5 7.25 21.75 7.25 18.75v-3.5a1 1 0 0 1 1-1z",
+      "turn": 45
+    },
+    {
+      "role": "cut",
+      "line": [12, 14.25, 12, 18.5],
+      "turn": 45
+    },
+    {
+      "role": "line",
+      "line": [12, 14.25, 12, 4.75],
+      "turn": 45
+    },
+    {
+      "role": "line",
+      "points": [[8.75, 0.25, 1], [15.25, 0.25, 1], [12, 4.75, 0]],
+      "close": true,
+      "turn": 45
+    }
+  ]
+}

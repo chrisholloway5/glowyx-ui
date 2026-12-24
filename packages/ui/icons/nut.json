@@ -1,0 +1,18 @@
+{
+  "id": "nut",
+  "title": "Hex nut",
+  "category": "tools",
+  "tags": ["fastener", "hardware", "bolt", "mechanics"],
+  "shapes": [
+    {
+      "role": "body",
+      "polygon": [12, 12, 10.25, 6],
+      "r": 3.5,
+      "turn": 30
+    },
+    {
+      "role": "hole",
+      "circle": [12, 12, 3.75]
+    }
+  ]
+}

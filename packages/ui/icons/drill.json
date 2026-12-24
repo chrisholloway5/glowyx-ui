@@ -1,0 +1,51 @@
+{
+  "id": "drill",
+  "title": "Power drill",
+  "category": "tools",
+  "tags": ["bore", "diy", "power tool", "screw"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[6, 11.25], [11.25, 11.25], [10.25, 14.25], [5, 14.25]],
+      "close": true,
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "points": [[6, 11.25], [11.25, 11.25], [9.75, 15.75], [4.5, 15.75]],
+      "close": true,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 12, 7.5, 2.25]
+    },
+    {
+      "role": "body",
+      "points": [[14.25, 5.25, 0], [17.25, 6, 0.75], [17.25, 9, 0.75], [14.25, 9.75, 0]],
+      "close": true
+    },
+    {
+      "role": "line",
+      "line": [17.25, 7.5, 21.75, 7.5]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 15.75, 10.5, 4.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [6, 7.5, 9.75, 7.5]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 17.25, 10.5, 3, 1.25],
+      "only": "solid"
+    }
+  ],
+  "allow": {
+    "pixels": "the bit runs through the middle of the chuck"
+  }
+}

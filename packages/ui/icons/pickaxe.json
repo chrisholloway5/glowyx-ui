@@ -1,0 +1,19 @@
+{
+  "id": "pickaxe",
+  "title": "Pickaxe",
+  "category": "tools",
+  "tags": ["mining", "dig", "quarry", "crypto mining"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[10, 7.5, 0], [14, 7.5, 0], [14, 24.75, 1.5], [10, 24.75, 1.5]],
+      "close": true,
+      "turn": 45
+    },
+    {
+      "role": "body",
+      "path": "M2.5 10C5 5 8 2.75 12 2.75s7 2.25 9.5 7.25C18 8 15 7.5 12 7.5s-6 .5-9.5 2.5z",
+      "turn": 45
+    }
+  ]
+}

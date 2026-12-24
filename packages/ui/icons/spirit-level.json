@@ -1,0 +1,20 @@
+{
+  "id": "spirit-level",
+  "title": "Spirit level",
+  "category": "tools",
+  "tags": ["horizontal", "balance", "straight", "tool"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 6.75, 19.5, 10.5, 2.25]
+    },
+    {
+      "role": "hole",
+      "path": "M6.75 6.75h10.5v3.75a2.25 2.25 0 0 1-2.25 2.25h-6a2.25 2.25 0 0 1-2.25-2.25z"
+    },
+    {
+      "role": "dot",
+      "ellipse": [12, 9.75, 2, 1]
+    }
+  ]
+}

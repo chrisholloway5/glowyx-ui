@@ -1,0 +1,30 @@
+{
+  "id": "tape-measure",
+  "title": "Tape measure",
+  "category": "tools",
+  "tags": ["measure", "length", "dimensions", "size"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [9.75, 17.25, 12, 4.5, 0.75]
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 2.25, 6], [17.25, 2.25, 6], [17.25, 17.25, 0], [2.25, 17.25, 1.5]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "circle": [9.75, 9.75, 3]
+    },
+    {
+      "role": "cut",
+      "line": [13.5, 17.25, 13.5, 19.5]
+    },
+    {
+      "role": "cut",
+      "line": [17.25, 17.25, 17.25, 19.5]
+    }
+  ]
+}

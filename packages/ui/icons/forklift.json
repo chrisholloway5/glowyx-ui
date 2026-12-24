@@ -1,0 +1,36 @@
+{
+  "id": "forklift",
+  "title": "Forklift",
+  "category": "tools",
+  "tags": ["warehouse", "logistics", "lift truck", "loading"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[5.25, 9.75], [5.25, 3.75, 1.5], [9.75, 3.75, 1.5], [12.75, 9.75]]
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 9.75, 2.25], [14.25, 9.75, 1.5], [14.25, 18.75, 1.5], [2.25, 18.75, 2.25]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "circle": [4.25, 18.25, 2],
+      "clear": 1.5
+    },
+    {
+      "role": "body",
+      "circle": [12.25, 18.25, 2],
+      "clear": 1.5
+    },
+    {
+      "role": "line",
+      "line": [17.25, 3.75, 17.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [17.25, 14.25, 21.75, 14.25]
+    }
+  ]
+}
