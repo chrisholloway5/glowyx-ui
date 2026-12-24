@@ -19,6 +19,11 @@ const visible = () => root().querySelector<HTMLElement>("[aria-hidden]") as HTML
 const read = (el: HTMLElement, name: string) =>
   el.style.getPropertyValue(`--glowyx-scramble-text-${name}`);
 const cells = () => [...root().querySelectorAll<HTMLElement>("[data-scramble-text-cell]")];
+/** The visible copy, with "|" wherever a line may break besides the spaces. */
+const breaks = () =>
+  [...visible().childNodes]
+    .map((node) => (node.nodeName === "WBR" ? "|" : node.textContent))
+    .join("");
 const starts = () => cells().map((cell) => read(cell, "at"));
 /** The still mark, then the three of the noise. */
 const marks = (cell: HTMLElement) => [
@@ -139,9 +144,52 @@ describe("ScrambleText", () => {
     expect(cells().map((cell) => cell.textContent)).toEqual(["وصلنا", "12,480.50"]);
     expect(cells().map((cell) => marks(cell).map((row) => row.length))).toEqual([
       [3, 3, 3, 3],
-      [6, 6, 6, 6],
+      [5, 5, 5, 5],
     ]);
     expect(visible()).not.toHaveAttribute("dir");
+  });
+
+  it.each([
+    ["Japanese", "はっきり「届く」。ア", "はっ|き|り|「届|く」。|ア"],
+    ["Chinese and Latin", "用React写（A）", "用|React|写|（A）"],
+    ["Korean", "신호가 도착", "신|호|가 도|착"],
+    ["a letter with its mark apart", "か\u3099か", "か\u3099|か"],
+    ["an address", "https://a.com/b?c=1/2", "https://|a.com/|b?|c=1/2"],
+    ["a hyphen", "state-of -5", "state-|of -5"],
+    ["a plain line", "Hi, (il) “no”: 12,480.50!", "Hi, (il) “no”: 12,480.50!"],
+  ])("says where a line may break, in %s", (_, text, broken) => {
+    render(<ScrambleText>{text}</ScrambleText>);
+    expect(breaks()).toBe(broken);
+    expect(visible().textContent).toBe(text);
+  });
+
+  it.each([
+    ["Thai", "สัญญาณที่ชัดเจน"],
+    ["Japanese with an emoji", "信号が届く✨"],
+    ["a long address in Arabic", "https://example.com/a/very/long/path وصلنا"],
+  ])("lays no strip of marks over a run that may wrap: %s", (_, text) => {
+    render(<ScrambleText>{text}</ScrambleText>);
+    const runs = [...root().querySelectorAll<HTMLElement>("[data-scramble-text-run]")];
+    expect(runs.map((run) => run.innerHTML)).toEqual([text.split(" ")[0]]);
+    expect(read(runs[0] as HTMLElement, "at")).toBe("0.153s");
+    expect(visible().textContent).toBe(text);
+  });
+
+  it("is done when a run has cooled", () => {
+    render(<ScrambleText>สัญญาณที่ชัดเจน</ScrambleText>);
+    const run = root().querySelector<HTMLElement>("[data-scramble-text-run]") as HTMLElement;
+    end(run, "glowyx-scramble-text-run");
+    expect(root()).not.toHaveAttribute("data-reveal");
+    end(run);
+    expect(root()).toHaveAttribute("data-reveal", "done");
+  });
+
+  it("draws one mark for a letter, though its accent stands apart", () => {
+    render(<ScrambleText>{"e\u0301か\u3099"}</ScrambleText>);
+    expect(cells().map((cell) => marks(cell).map((row) => row.length))).toEqual([
+      [1, 1, 1, 1],
+      [1, 1, 1, 1],
+    ]);
   });
 
   it("reads a left-to-right text from the left on any page", () => {

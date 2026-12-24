@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, testEffectPage } from "./page.js";
+import { effectPage, picture, testEffectPage } from "./page.js";
 
 const { open } = effectPage("scramble-text");
 testEffectPage("scramble-text", open, { scene: "Headline" });
@@ -89,58 +89,72 @@ const noteFirstFrame = (page: Page) =>
 
 const text = "Clear signal, out of the static";
 
-/** What each place shows now: "still", "mark 0" to "mark 2", "letter", or two of them at once. */
-const shown = (root: Locator) =>
-  root.evaluate((el) =>
-    [...el.querySelectorAll("[data-scramble-text-cell]")].map((cell) => {
-      const noise = cell.querySelector("[data-scramble-text-noise]") as Element;
-      return [
-        getComputedStyle(cell, "::after").visibility === "visible" ? "still" : "",
-        getComputedStyle(noise).visibility === "visible" ? "noise" : "",
-        / 0\.00\d*\)$/.test(getComputedStyle(cell).color) ? "" : "letter",
-      ]
-        .filter(Boolean)
-        .join(" and ");
-    }),
-  );
-
-test("a place is never empty, and goes through five states and no more", async ({ page }) => {
-  const root = await open(page, "Headline", { hydrate: "never" });
-  const states = await root.evaluate((el) => {
+/** Starts every animation of the effect again and stops it, for `setTime`. One that has ended is on no list. */
+const rewind = (root: Locator) =>
+  root.evaluate((el) => {
     (el as HTMLElement).style.display = "none";
     el.getBoundingClientRect();
     (el as HTMLElement).style.display = "";
-    const all = el.getAnimations({ subtree: true });
-    for (const animation of all) animation.pause();
+    const animations = el.getAnimations({ subtree: true });
+    for (const animation of animations) animation.pause();
+    Object.assign(window, {
+      setTime: (at: number) => {
+        for (const animation of animations) animation.currentTime = at;
+      },
+    });
+  });
+
+/**
+ * What each place shows now: "still", "mark 0" to "mark 2", "letter", or nothing. With `times`,
+ * everything it shows at these moments of the effect's own clock, in order and once each. Call `rewind` first.
+ */
+const shown = (root: Locator, times?: number[]) =>
+  root.evaluate((el, times) => {
+    const seen = (style: CSSStyleDeclaration) =>
+      style.visibility === "visible" && Number(style.opacity) > 0;
+    const alpha = (colour: string) =>
+      Number(/(?:\/ |^rgba\(.*, )([\d.e-]+)\)$/.exec(colour)?.[1] ?? 1);
+    const look = (cell: Element) => {
+      const noise = cell.querySelector("[data-scramble-text-noise]") as Element;
+      const strip = getComputedStyle(noise, "::before");
+      const row = (-new DOMMatrix(strip.transform).m42 * 3) / Number.parseFloat(strip.height);
+      const now = [
+        seen(getComputedStyle(cell, "::after")) && "still",
+        seen(getComputedStyle(noise)) && `mark ${Math.round(row)}`,
+        alpha(getComputedStyle(cell).color) > 0.01 && "letter",
+      ].filter((state) => typeof state === "string");
+      return now.length > 0 ? now : ["nothing"];
+    };
+    const { setTime } = window as unknown as { setTime: (at: number) => void };
     const cells = [...el.querySelectorAll("[data-scramble-text-cell]")];
-    const states = cells.map(() => [] as string[]);
-    for (let at = 0; at < 1600; at += 1000 / 240) {
-      for (const animation of all) animation.currentTime = at;
+    const states = cells.map(() => new Set<string>());
+    for (const at of times ?? [undefined]) {
+      if (at !== undefined) setTime(at);
       cells.forEach((cell, i) => {
-        const noise = cell.querySelector("[data-scramble-text-noise]") as Element;
-        const strip = getComputedStyle(noise, "::before");
-        const y = -new DOMMatrix(strip.transform).m42;
-        const now = [];
-        if (getComputedStyle(cell, "::after").visibility === "visible") now.push("still");
-        if (getComputedStyle(noise).visibility === "visible") {
-          now.push(`mark ${Math.round((y * 3) / Number.parseFloat(strip.height))}`);
-        }
-        if (!/ 0\.00\d*\)$/.test(getComputedStyle(cell).color)) now.push("letter");
-        states[i]?.push(...(now.length > 0 ? now : ["nothing"]));
+        for (const state of look(cell)) states[i]?.add(state);
       });
     }
-    return states.map((all) => [...new Set(all)]);
-  });
-  expect(states).toHaveLength(26);
-  for (const place of states) {
-    expect(place).toEqual(["still", "mark 0", "mark 1", "mark 2", "letter"]);
-  }
+    return states.map((each) => [...each]);
+  }, times);
+
+/** Expects the same in every place. */
+async function expectShown(root: Locator, states: string[], times?: number[]): Promise<void> {
+  const places = await shown(root, times);
+  expect(places.length).toBeGreaterThan(0);
+  for (const place of places) expect(place).toEqual(states);
+}
+
+test("a place is never empty, and goes through five states and no more", async ({ page }) => {
+  const root = await open(page, "Headline", { hydrate: "never" });
+  await rewind(root);
+  const times = Array.from({ length: 384 }, (_, i) => (i * 1000) / 240);
+  await expectShown(root, ["still", "mark 0", "mark 1", "mark 2", "letter"], times);
 });
 
 test("ends whole without script, and is copied once, without marks", async ({ page }) => {
   const root = await open(page, "Headline", { hydrate: "never" });
   await expect.poll(() => running(root)).toBe(0);
-  expect(new Set(await shown(root))).toEqual(new Set(["letter"]));
+  await expectShown(root, ["letter"]);
   expect(await copied(page.locator("h1"))).toBe(`${text} now`);
 });
 
@@ -164,14 +178,17 @@ test("a new status comes out of the static as well", async ({ page }) => {
   expect(await running(root)).toBeGreaterThan(0);
   await expect(page.getByRole("status")).toContainText("Deployed");
   await expect(root).toHaveAttribute("data-reveal", "done");
-  expect(new Set(await shown(root))).toEqual(new Set(["letter"]));
+  await expectShown(root, ["letter"]);
 });
 
 test("waits below the fold as still marks, and plays when it is seen", async ({ page }) => {
   const root = await open(page, "Below");
   await expect(root).toHaveAttribute("data-reveal", "armed");
   expect(await running(root)).toBe(0);
-  expect(new Set(await shown(root))).toEqual(new Set(["still"]));
+  await expectShown(root, ["still"]);
+  // The second one is a single run, which has its marks in its background.
+  const run = page.locator("[data-scramble-text-run]");
+  expect(await run.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain("gradient");
   await root.scrollIntoViewIfNeeded();
   await expect(root).toHaveAttribute("data-reveal", "playing");
   await expect(root).toHaveAttribute("data-reveal", "done");
@@ -185,7 +202,7 @@ test("the text is simply there under reduced motion and in print", async ({ page
     await page.emulateMedia(media);
     const root = await open(page, "Headline");
     expect(await running(root)).toBe(0);
-    expect(new Set(await shown(root))).toEqual(new Set(["letter"]));
+    await expectShown(root, ["letter"]);
   }
 });
 
@@ -196,7 +213,7 @@ test.describe("in forced colours", () => {
   test("the text is simply there", async ({ page }) => {
     const root = await open(page, "Headline");
     expect(await running(root)).toBe(0);
-    expect(new Set(await shown(root))).toEqual(new Set(["letter"]));
+    await expectShown(root, ["letter"]);
   });
 });
 
@@ -209,6 +226,106 @@ test("large type at a phone's margin makes no sideways scroll", async ({ page })
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, "Edge");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+/** Where each character of the page's pairs stands from the top of its paragraph: ours, then plain text. */
+const lines = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll("[data-plain]")].map((plain) =>
+      [plain.parentElement?.querySelector("[aria-hidden]"), plain].map((el) => {
+        if (!el) return "";
+        const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let top = Number.NaN;
+        let text = "";
+        while (texts.nextNode()) {
+          const node = texts.currentNode as Text;
+          for (let i = 0; i < node.length; i++) {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const box = range.getBoundingClientRect();
+            // A space at the end of a line has no box of its own in some engines.
+            if (box.width === 0 || !node.data[i]?.trim()) continue;
+            if (box.top > top + 8) text += "|";
+            top = box.top;
+            text += node.data[i];
+          }
+        }
+        return text;
+      }),
+    ),
+  );
+
+/** How wide the page is, and how wide plain text alone makes it: an address may stick out by itself. */
+const widths = (page: Page) =>
+  page.evaluate(() => ({
+    page: document.documentElement.scrollWidth,
+    plain: Math.max(
+      innerWidth,
+      ...[...document.querySelectorAll("[data-plain]")].map(
+        (el) => el.getBoundingClientRect().left + el.scrollWidth,
+      ),
+    ),
+  }));
+
+for (const scene of ["Unspaced", "RightToLeft", "Thai"]) {
+  test(`breaks its lines where plain text does, on a phone too: ${scene}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    const root = await open(page, scene, { hydrate: "never" });
+    for (const when of ["at the start", "at the end"]) {
+      for (const [ours, plain] of await lines(page)) {
+        expect(plain, when).toContain("|");
+        expect(ours, when).toBe(plain);
+      }
+      const { page: all, plain } = await widths(page);
+      expect(all, when).toBeLessThanOrEqual(plain);
+      if (scene !== "Unspaced") expect(all, when).toBe(320);
+      await expect.poll(() => running(root)).toBe(0);
+    }
+  });
+}
+
+test("keeps to where the page allows a line to break", async ({ page, browserName }) => {
+  // Firefox needs our own marks for it, and those know nothing of keep-all.
+  test.skip(browserName === "firefox", "Firefox breaks inside words under keep-all");
+  await page.setViewportSize({ width: 320, height: 900 });
+  await open(page, "Kept");
+  for (const [ours, plain] of await lines(page)) expect(ours).toBe(plain);
+});
+
+test("shows its marks on every line of a run without spaces", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  const root = await open(page, "Thai", { hydrate: "never" });
+  await rewind(root);
+  const run = root.locator("[data-scramble-text-run]");
+  /** How many pixels of each line aren't the page's, at a moment of the effect's clock. */
+  const inked = async (at: number) => {
+    await page.evaluate(
+      (at) => (window as unknown as { setTime: (at: number) => void }).setTime(at),
+      at,
+    );
+    const boxes = await run.evaluate((el) =>
+      [...el.getClientRects()].map(({ x, y, width, height }) => ({ x, y, width, height })),
+    );
+    expect(boxes.length).toBeGreaterThan(2);
+    const counts: number[] = [];
+    for (const box of boxes) {
+      const { width, height, at: pixel } = await picture(page, box);
+      const paper = pixel(0, 0);
+      let count = 0;
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          if (pixel(x, y).some((c, i) => Math.abs(c - (paper[i] ?? 0)) > 24)) count++;
+        }
+      }
+      counts.push(count);
+    }
+    return counts;
+  };
+  // Its one start is at .153 s, and each of the three marks after it stands for 60 ms.
+  for (const at of [0, 180, 240, 300]) {
+    for (const count of await inked(at)) expect(count, `at ${at} ms`).toBeGreaterThan(20);
+  }
 });
 
 test("counts as painted from the start, though its letters still wait", async ({

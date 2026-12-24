@@ -1,5 +1,15 @@
 import { ScrambleText } from "glowyx-ui";
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
+
+/** Lines that plain text breaks. Each stands above the same text as plain text. */
+const lines = {
+  japanese: "静けさの中から、はっきりとした信号が「届く」。ゆっくりと、確かに。",
+  korean: "대한민국임시정부수립기념일행사장안내 신호가 도착합니다",
+  address: "https://example.com/a/very/long/path?query=string",
+  hyphens: "Out-of-the-ordinary, state-of-the-art",
+  arabic: "إِشَارَةٌ وَاضِحَةٌ مِنْ وَسَطِ الضَّجِيجِ",
+  thai: "สัญญาณที่ชัดเจนจากความเงียบงันของคลื่นรบกวนมาถึงคุณแล้ววันนี้",
+};
 
 export function Headline() {
   return (
@@ -30,6 +40,7 @@ export function Below() {
   return (
     <div style={{ paddingTop: "150vh", paddingBottom: "150vh" }}>
       <Headline />
+      <ScrambleText>{lines.thai}</ScrambleText>
     </div>
   );
 }
@@ -55,4 +66,41 @@ export function Edge() {
       <ScrambleText>static</ScrambleText>
     </p>
   );
+}
+
+function Pairs({ texts, style }: { texts: string[]; style?: CSSProperties }) {
+  return texts.map((text) => (
+    <div key={text} style={{ margin: 16, fontSize: 32, ...style }}>
+      <p style={{ margin: 0 }}>
+        <ScrambleText>{text}</ScrambleText>
+      </p>
+      <p data-plain="" style={{ margin: 0 }}>
+        {text}
+      </p>
+    </div>
+  ));
+}
+
+export function Unspaced() {
+  const { japanese, korean, address, hyphens } = lines;
+  return <Pairs texts={[japanese, korean, address, hyphens]} />;
+}
+
+/** Words with many marks above and below, up to the margins of a page that runs the other way. */
+export function RightToLeft() {
+  return <Pairs texts={[lines.arabic]} style={{ direction: "rtl", margin: 0 }} />;
+}
+
+/** A page that says where its lines break: at spaces alone, or nowhere. */
+export function Kept() {
+  return (
+    <>
+      <Pairs texts={["신호가 도착합니다 천천히"]} style={{ wordBreak: "keep-all" }} />
+      <Pairs texts={["신호가 도착합니다 천천히"]} style={{ whiteSpace: "nowrap" }} />
+    </>
+  );
+}
+
+export function Thai() {
+  return <Pairs texts={[lines.thai]} />;
 }
