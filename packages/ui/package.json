@@ -833,6 +833,10 @@
       "types": "./dist/components/ui/rating.d.ts",
       "default": "./dist/components/ui/rating.js"
     },
+    "./reactions": {
+      "types": "./dist/components/ui/reactions.d.ts",
+      "default": "./dist/components/ui/reactions.js"
+    },
     "./read-spam-trap": {
       "types": "./dist/lib/read-spam-trap.d.ts",
       "default": "./dist/lib/read-spam-trap.js"
@@ -972,6 +976,10 @@
     "./slider": {
       "types": "./dist/components/ui/slider.d.ts",
       "default": "./dist/components/ui/slider.js"
+    },
+    "./sortable-list": {
+      "types": "./dist/components/ui/sortable-list.d.ts",
+      "default": "./dist/components/ui/sortable-list.js"
     },
     "./spam-trap": {
       "types": "./dist/components/ui/spam-trap.d.ts",

@@ -1664,6 +1664,22 @@ export {
   type RatingProps,
 } from "./components/ui/rating.js";
 export {
+  defaultReactions,
+  ReactionAdd,
+  type ReactionAddOwnProps,
+  type ReactionAddProps,
+  ReactionButton,
+  type ReactionButtonOwnProps,
+  type ReactionButtonProps,
+  type ReactionChoice,
+  type ReactionItem,
+  type ReactionPeople,
+  Reactions,
+  type ReactionsLabels,
+  type ReactionsOwnProps,
+  type ReactionsProps,
+} from "./components/ui/reactions.js";
+export {
   RelativeTime,
   type RelativeTimeOwnProps,
   type RelativeTimeProps,
@@ -1870,6 +1886,21 @@ export {
   SliderValue,
   type SliderValueProps,
 } from "./components/ui/slider.js";
+export {
+  SortableGroup,
+  type SortableGroupOwnProps,
+  type SortableGroupProps,
+  SortableHandle,
+  type SortableHandleProps,
+  SortableItem,
+  type SortableItemOwnProps,
+  type SortableItemProps,
+  SortableList,
+  type SortableListLabels,
+  type SortableListOwnProps,
+  type SortableListProps,
+  type SortableOptions,
+} from "./components/ui/sortable-list.js";
 export { SpamTrap, type SpamTrapOwnProps, type SpamTrapProps } from "./components/ui/spam-trap.js";
 export { Spinner, type SpinnerOwnProps, type SpinnerProps } from "./components/ui/spinner.js";
 export {

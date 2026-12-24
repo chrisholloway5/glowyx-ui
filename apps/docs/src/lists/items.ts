@@ -419,6 +419,7 @@ import queryConditionsItem from "../content/items/query-conditions.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
 import rateLimitItem from "../content/items/rate-limit.ts";
 import ratingItem from "../content/items/rating.ts";
+import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import regionDataItem from "../content/items/region-data.ts";
 import regionListItem from "../content/items/region-list.ts";
@@ -471,6 +472,7 @@ import skipLinkItem from "../content/items/skip-link.ts";
 import skipLinkTargetItem from "../content/items/skip-link-target.ts";
 import slashToggleIconsItem from "../content/items/slash-toggle-icons.ts";
 import sliderItem from "../content/items/slider.ts";
+import sortableListItem from "../content/items/sortable-list.ts";
 import spamTrapItem from "../content/items/spam-trap.ts";
 import sparklineItem from "../content/items/sparkline.ts";
 import spinnerItem from "../content/items/spinner.ts";
@@ -695,7 +697,9 @@ export const items: readonly Item[] = [
   itemListItem,
   kbdItem,
   pollItem,
+  reactionsItem,
   showMoreItem,
+  sortableListItem,
   statItem,
   statusItem,
   tableItem,

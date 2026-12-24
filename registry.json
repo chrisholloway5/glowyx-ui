@@ -701,6 +701,18 @@
       ]
     },
     {
+      "name": "reactions",
+      "type": "registry:ui",
+      "title": "Reactions",
+      "description": "Small reactions with counts below a message, a comment or a post.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/reactions.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "show-more",
       "type": "registry:ui",
       "title": "Show More",
@@ -708,6 +720,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/show-more.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sortable List",
+      "description": "A list people put in order by dragging, by a menu or with the keyboard.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sortable-list.tsx",
           "type": "registry:ui"
         }
       ]

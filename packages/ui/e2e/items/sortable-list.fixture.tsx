@@ -4,7 +4,7 @@ import {
   SortableHandle,
   SortableItem,
   SortableList,
-  type SortableListOwnProps,
+  type SortableListProps,
 } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
@@ -16,7 +16,7 @@ declare global {
 }
 window.orders = [];
 
-function Letters(props: Partial<SortableListOwnProps>) {
+function Letters(props: Partial<SortableListProps>) {
   return (
     <SortableList
       label="Letters"
