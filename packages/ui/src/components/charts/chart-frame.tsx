@@ -109,6 +109,9 @@ import { ChartLegend } from "./chart-legend.js";
 import { ChartTooltip, type ChartTooltipOptions } from "./chart-tooltip.js";
 import { MarkAction } from "./mark-action.js";
 
+// People draw their marks with these two. The rest of that file is between our own parts.
+export { useChartActive, useChartFrame };
+
 // Physical sides: ml-[calc(var(--chart-gutter)+var(--chart-names-start))] mr-[calc(var(--chart-gutter-end)+var(--chart-names-end))]. A plot runs from left to right on every page, with its value axis on the left.
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */

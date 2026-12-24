@@ -20,7 +20,5 @@ export default {
     "ChartSeriesView",
     "ChartSwatchKind",
     "ChartTick",
-    "useChartActive",
-    "useChartFrame",
   ],
 } as const satisfies Item;
