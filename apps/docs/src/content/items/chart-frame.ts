@@ -216,6 +216,16 @@ export default {
       state: ["default", "empty", "selected"],
       orientation: ["vertical", "horizontal"],
     },
+    except: [
+      {
+        when: { state: ["empty"], legendPlacement: ["bottom", "end"] },
+        why: "Without rows there is no legend to place.",
+      },
+      {
+        when: { state: ["empty"], orientation: ["horizontal"] },
+        why: "Without rows a horizontal chart has no height of its own, so every size looks the same.",
+      },
+    ],
   },
   notes: [
     {
