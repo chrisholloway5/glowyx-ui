@@ -49,6 +49,21 @@ export default {
       title: "Emoji",
       text: "Keep emoji outside the component: inside it they lose their colours and show as a flat shape.",
     },
+    {
+      id: "inside",
+      title: "Elements inside it",
+      text: 'Bold words, links and other plain inline elements are lit with the rest. Kbd, Badge and our other components keep their own colours. The words disappear in an element of your own that has a background, and in Safari also in an inline-block or inline-flex one. Give such an element `style={{ WebkitTextFillColor: "currentColor" }}`.',
+    },
+    {
+      id: "long-text",
+      title: "Long text",
+      text: "It is for a line or a heading. In a block made with `render` that has more than about ten lines, a few letters stay lit while the light rests.",
+    },
+    {
+      id: "cut-off",
+      title: "A line that is cut off",
+      text: "Put `truncate` on Shimmer Text itself, with `render={<p />}`. On an element around it, Firefox paints letters under the three dots. On Shimmer Text itself, Firefox cuts the line cleanly but shows no dots.",
+    },
   ],
   examples: ["shimmer-text-working-on-it", "shimmer-text-your-own-light"],
   props: [{ component: "ShimmerText", rows: shimmerTextProps, inherits: renderNote("span") }],
