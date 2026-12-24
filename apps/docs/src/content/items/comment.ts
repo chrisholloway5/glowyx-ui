@@ -329,4 +329,8 @@ export default {
     "Each comment is an article named by its author and time, in nested lists, so a screen reader jumps from one to the next and says how deep it is. Reply is called “Reply to Ana Silva” and says whether its box is open. The box takes the focus, and gives it back to the button when it goes. Comment sent, and that it wasn't, are said once, politely. Every state is a word and not only a colour. The line that folds replies is for the pointer alone: the button with their number does the same. Folded replies are found by the browser's search where it can.",
   motion:
     "Replies fold over 150 ms, and the tint of a comment that a link led to fades after two seconds. With reduced motion both are instant, and the spinner stands still.",
+  size: {
+    limit: 6_300,
+    why: "It is a thread in five parts: a comment, its actions, its replies, and the box that writes, changes and answers.",
+  },
 } as const satisfies Item;

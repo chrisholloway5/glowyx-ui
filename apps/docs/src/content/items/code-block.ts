@@ -292,4 +292,8 @@ export default {
     "A figure named by its title, or by its language. The box can be reached by Tab only while there is something to scroll, and has the same name. Marked lines begin and end with words for screen readers, such as “Added:” and “End of added lines”, which aren't copied. Line numbers aren't read. Copied or Not copied is said once, politely; when the browser refuses, the lines are selected, ready for Ctrl or Command with C. Lines out of focus lose their colours, but keep a contrast of 4.5:1. Code reads from left to right on any page.",
   motion:
     "Nothing moves but the tick of the copy button and the line under a tab, and neither with reduced motion.",
+  size: {
+    limit: 3_600,
+    why: "It has files in tabs, marked lines, line numbers, wrapping and copying in one figure.",
+  },
 } as const satisfies Item;

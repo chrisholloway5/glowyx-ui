@@ -220,4 +220,8 @@ export default {
   accessibility:
     "The search is a landmark, and its field has a name. The bar is no toolbar for screen readers: Tab goes through what is in it, as people expect beside a text field. Buttons that have no room are out of reach in the row and in the menu with the same names, and the focus goes along with them. While the rows load again, the button keeps the focus and its name, and Refreshed is said once, politely, but only to people who pressed it. How many rows were found is for the table to say.",
   motion: "Nothing moves but the spinners. With reduced motion they stand still or fade.",
+  size: {
+    limit: 3_500,
+    why: "It holds the search, the filters, the count and the buttons, and moves those without room into a menu.",
+  },
 } as const satisfies Item;
