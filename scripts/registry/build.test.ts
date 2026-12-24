@@ -51,16 +51,24 @@ const importsOf = ({ files }: RegistryItem) =>
     Array.from(content.matchAll(/from "@\/registry\/glowyx\/([^"]+)"/g), ([, file = ""]) => file),
   );
 
-it("lets no component import a file that a project may have of its own", () => {
+/** These use nothing of the other component but what shadcn's own has too, so either file will do. */
+const withEither = [
+  "command imports ui/kbd",
+  "hover-card imports ui/button",
+  "hover-card imports ui/skeleton",
+];
+
+it("lets no component that shadcn has too import a file that a project may have of its own", () => {
   // shadcn asks before it replaces a file. Whoever keeps their own dialog.tsx must still be able
-  // to add Drawer, so what components share is in a file whose name shadcn doesn't use. A block is
-  // made of whole components, so it has to import them.
+  // to add Drawer, so what components share is in a file whose name shadcn doesn't use. A block, or a
+  // component that only we have, may be made of whole components, and then needs ours.
   const imported = items()
-    .filter(({ type }) => type !== "registry:block")
+    .filter(({ name }) => shadcnNames.has(name))
     .flatMap((item) =>
       importsOf(item)
         .filter((file) => file.startsWith("ui/") && shadcnNames.has(file.slice(3)))
-        .map((file) => `${item.name} imports ${file}`),
+        .map((file) => `${item.name} imports ${file}`)
+        .filter((line) => !withEither.includes(line)),
     );
   expect(imported).toEqual([]);
 });
