@@ -1,0 +1,155 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { items } from "../lists/items.ts";
+import type { PageItem } from "./item.ts";
+import { hasPage, isDrawn } from "./kinds.ts";
+import { fence, listMarkdown, llmsText, neededFor, pieceMarkdown } from "./markdown.ts";
+import { allPages } from "./pages.ts";
+import { REGISTRY_URL, SITE_URL } from "./site.ts";
+import { hasTwin } from "./twins.ts";
+
+const pieces = items.filter(hasPage);
+const texts = new Map(pieces.map((item) => [item.id, pieceMarkdown(item)]));
+const textOf = (id: string) => texts.get(id) ?? "";
+const ids = new Set(items.map(({ id }) => id));
+const pages = allPages(items);
+
+/** The text without its blocks of code. */
+const prose = (text: string) => text.replace(/^(`{3,})[\s\S]*?^\1$/gm, "```");
+const headingsOf = (text: string) => [...prose(text).matchAll(/^(#+) (.+)$/gm)];
+
+/** Every piece whose Markdown fails, by id: one test for all of them, which names each that is wrong. */
+const wrong = (fails: (text: string, item: PageItem) => boolean) =>
+  pieces.filter((item) => fails(textOf(item.id), item)).map(({ id }) => id);
+
+afterEach(() => vi.unstubAllEnvs());
+
+describe("a piece's page as Markdown", () => {
+  it("starts with its name, what it is for and where the page is", () => {
+    expect(
+      wrong(
+        (text, { title, description }) =>
+          !text.startsWith(`# ${title}\n\n${description}\n\n- Page: ${SITE_URL}`),
+      ),
+    ).toEqual([]);
+  });
+
+  it("has nothing in it that a mistake leaves behind", () => {
+    expect(wrong((text) => /\[object |^undefined|: undefined/m.test(prose(text)))).toEqual([]);
+  });
+
+  it("has no empty section, and no heading twice", () => {
+    const empty = /^(#+) .+\n\n(?=(#+) )/gm;
+    expect(
+      wrong((text) =>
+        [...prose(text).matchAll(empty)].some(
+          ([, one = "", next = ""]) => next.length <= one.length,
+        ),
+      ),
+    ).toEqual([]);
+    expect(
+      wrong((text) => {
+        const seconds = headingsOf(text).flatMap(([, level, title]) =>
+          level === "##" ? [title] : [],
+        );
+        return new Set(seconds).size < seconds.length;
+      }),
+    ).toEqual([]);
+  });
+
+  it("has as many cells in each row of a table as in its head", () => {
+    const cells = (line: string) => line.replaceAll("\\|", "").split("|").length;
+    expect(
+      wrong((text) =>
+        prose(text)
+          .split("\n\n")
+          .filter((part) => part.startsWith("| "))
+          .some((part) => new Set(part.trim().split("\n").map(cells)).size > 1),
+      ),
+    ).toEqual([]);
+  });
+
+  it("names every piece that its code needs, and only pieces there are", () => {
+    const named = (text: string) =>
+      [...text.matchAll(new RegExp(`${REGISTRY_URL}/([\\w-]+)\\.json`, "g"))].map(
+        ([, id = ""]) => id,
+      );
+    expect(
+      wrong(
+        (text, { id }) => !named(text).includes(id) || named(text).some((each) => !ids.has(each)),
+      ),
+    ).toEqual([]);
+    expect(
+      neededFor("dialog", [
+        'import { Button, Dialog } from "glowyx-ui";\nimport { Bold } from "lucide-react";',
+      ]),
+    ).toEqual({
+      pieces: ["button"],
+      packages: ["lucide-react"],
+    });
+  });
+
+  it("marks the props that have to be there, and puts them first", () => {
+    const required = pieces.filter(isDrawn).flatMap(({ id, props }) =>
+      props.flatMap(({ component, rows }) => {
+        const names = Object.entries(rows).flatMap(([name, row]) => (row.required ? [name] : []));
+        return names.length > 0 ? [{ id, component, names }] : [];
+      }),
+    );
+    for (const { id, component, names } of required) {
+      const table =
+        textOf(id).split(`### ${component}\n\n`).at(-1)?.split("\n\n")[0]?.split("\n").slice(2) ??
+        [];
+      expect(table.slice(0, names.length).every((line) => line.includes("| required |"))).toBe(
+        true,
+      );
+    }
+  });
+
+  it("keeps the order of the page", () => {
+    const order = ["Installation", "Usage", "Examples", "Props", "Keyboard and accessibility"];
+    const there = headingsOf(textOf("dialog")).map(([, , title = ""]) => title);
+    expect(there.filter((title) => order.includes(title))).toEqual(order);
+  });
+
+  it("writes an address that starts from the page as a whole one", () => {
+    expect(textOf("context-menu")).toContain(`(${SITE_URL}/docs/components/menu/)`);
+  });
+
+  it("says when npm hasn't got it yet, and then only", () => {
+    vi.stubEnv("NPM_EXPORTS", ". ./dialog ./button-variants");
+    const item = (id: string) => pieces.find((each) => each.id === id) as PageItem;
+    expect(pieceMarkdown(item("button"))).toContain("Button isn't in the version on npm yet.");
+    expect(pieceMarkdown(item("dialog"))).not.toContain("on npm yet");
+    expect(pieceMarkdown(item("analytics-dashboard"))).not.toContain("on npm yet");
+    const list = listMarkdown(
+      pages.find(({ path }) => path === "/docs/components/") as (typeof pages)[number],
+      pieces.filter(isDrawn),
+    );
+    expect(list).toMatch(/^- \[Button\].+ Not in the version on npm yet\.$/m);
+    expect(list).not.toMatch(/^- \[Dialog\].+ Not in the version on npm yet\.$/m);
+  });
+});
+
+describe("a block of code", () => {
+  it("stays whole when it has a fence of its own", () => {
+    expect(fence("md", "```\na\n```\n")).toBe("````md\n```\na\n```\n````");
+  });
+});
+
+describe("llms.txt", () => {
+  const twins = pages.filter(
+    (page) => hasTwin(page) && !pieces.some(({ title }) => title === page.title),
+  );
+  const text = llmsText(twins, () => 7);
+
+  it("names every guide and every list once, and stays short enough to be read whole", () => {
+    for (const { path } of twins.filter(({ group }) => group === "guides" || group === "browse"))
+      expect(text.split(`${SITE_URL}${path}index.md)`)).toHaveLength(2);
+    expect(text.length).toBeLessThan(12_000);
+  });
+
+  it("leaves out what has no page yet", () => {
+    for (const { path } of pages.filter(({ soon }) => soon))
+      expect(text).not.toContain(`${SITE_URL}${path}index.md`);
+  });
+});
