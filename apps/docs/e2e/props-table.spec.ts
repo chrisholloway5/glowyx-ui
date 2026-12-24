@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
-import { componentDocs } from "../src/content/components";
+import { isDrawn } from "../src/content/kinds";
+import { items } from "../src/lists/items";
 
 /** The props tables of a page: whether they scroll sideways, and which of their cells aren't all in sight. */
 function readTables(page: Page) {
@@ -30,9 +31,9 @@ function readTables(page: Page) {
     });
 }
 
-for (const { slug, props } of componentDocs) {
-  test(`${slug}: a phone shows all of every prop, without scrolling sideways`, async ({ page }) => {
-    await page.goto(`/docs/components/${slug}/`);
+for (const { id, props } of items.filter(isDrawn)) {
+  test(`${id}: a phone shows all of every prop, without scrolling sideways`, async ({ page }) => {
+    await page.goto(`/docs/components/${id}/`);
     const whole = props.map(({ component, rows }) => ({
       name: `${component} props`,
       scrolls: false,
