@@ -31,6 +31,7 @@
       oklch(0.758 0.113 27.8) 77.5%,
       oklch(0.68 0.13 10) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -45,6 +46,7 @@
       oklch(0.741 0.12 238.6) 77.5%,
       oklch(0.66 0.14 245) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -59,6 +61,7 @@
       oklch(0.647 0.174 38.6) 77.5%,
       oklch(0.55 0.17 25) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -72,6 +75,7 @@
       oklch(0.373 0.125 279) 77.5%,
       oklch(0.27 0.1 285) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -88,6 +92,7 @@
       oklch(0.455 0.155 326.2) 88.8%,
       oklch(0.4 0.16 310) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -101,6 +106,7 @@
       oklch(0.189 0.056 270.9) 77.5%,
       oklch(0.14 0.04 265) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -116,6 +122,7 @@
       oklch(0.738 0.099 201.3) 77.5%,
       oklch(0.65 0.1 215) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -129,6 +136,7 @@
       oklch(0.278 0.072 247.3) 77.5%,
       oklch(0.2 0.06 255) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -143,6 +151,7 @@
       oklch(0.822 0.064 215.7) 77.5%,
       oklch(0.76 0.08 225) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -161,6 +170,7 @@
       oklch(0.408 0.072 265.9) 88.8%,
       oklch(0.38 0.09 285) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -179,6 +189,7 @@
       oklch(0.469 0.15 313.6) 77.5%,
       oklch(0.5 0.16 340) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -193,6 +204,7 @@
       oklch(0.851 0.053 229.8) 77.5%,
       oklch(0.8 0.07 240) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -208,6 +220,7 @@
       oklch(0.763 0.169 134.3) 77.5%,
       oklch(0.68 0.16 142) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -221,6 +234,7 @@
       oklch(0.308 0.063 160.9) 77.5%,
       oklch(0.24 0.047 170) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -235,6 +249,7 @@
       oklch(0.52 0.071 122.4) 77.5%,
       oklch(0.42 0.06 130) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -248,6 +263,7 @@
       oklch(0.438 0.081 148.4) 77.5%,
       oklch(0.36 0.06 160) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -261,6 +277,7 @@
       oklch(0.787 0.126 352.3) 77.5%,
       oklch(0.72 0.16 350) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -276,6 +293,7 @@
       oklch(0.514 0.045 202.2) 88.8%,
       oklch(0.48 0.09 165) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -292,6 +310,7 @@
       oklch(0.444 0.158 29.7) 88.8%,
       oklch(0.38 0.14 25) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -305,6 +324,7 @@
       oklch(0.205 0.044 24.3) 77.5%,
       oklch(0.14 0.01 30) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -322,6 +342,7 @@
       oklch(0.704 0.171 53.6) 94.4%,
       oklch(0.68 0.179 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -339,6 +360,7 @@
       oklch(0.566 0.216 8.6) 94.4%,
       oklch(0.55 0.22 5) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -352,6 +374,7 @@
       oklch(0.434 0.11 32.5) 77.5%,
       oklch(0.35 0.08 30) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -366,6 +389,7 @@
       oklch(0.495 0.187 272.7) 77.5%,
       oklch(0.42 0.2 285) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -379,6 +403,7 @@
       oklch(0.743 0.084 58.9) 77.5%,
       oklch(0.66 0.09 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -392,6 +417,7 @@
       oklch(0.516 0.088 36.8) 77.5%,
       oklch(0.43 0.07 35) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -405,6 +431,7 @@
       oklch(0.263 0.023 56.8) 77.5%,
       oklch(0.2 0.015 55) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -419,6 +446,7 @@
       oklch(0.585 0.11 61.9) 77.5%,
       oklch(0.5 0.1 55) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -432,6 +460,7 @@
       oklch(0.418 0.03 256.9) 77.5%,
       oklch(0.32 0.03 260) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -447,6 +476,7 @@
       oklch(0.6 0.073 165.5) 88.8%,
       oklch(0.6 0.09 180) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -462,6 +492,7 @@
       oklch(0.643 0.121 20.6) 88.8%,
       oklch(0.72 0.16 40) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -475,6 +506,7 @@
       oklch(0.673 0.136 163.3) 77.5%,
       oklch(0.78 0.17 155) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -490,6 +522,7 @@
       oklch(0.566 0.232 305.5) 77.5%,
       oklch(0.65 0.22 320) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -503,6 +536,7 @@
       oklch(0.453 0.06 263.8) 77.5%,
       oklch(0.28 0.06 270) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -518,6 +552,7 @@
       oklch(0.276 0.132 283.6) 77.5%,
       oklch(0.16 0.06 275) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -537,6 +572,7 @@
       oklch(0.59 0.154 253.4) 97.2%,
       oklch(0.6 0.16 250) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -551,6 +587,7 @@
       oklch(0.814 0.104 11.8) 77.5%,
       oklch(0.78 0.14 350) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -564,6 +601,7 @@
       oklch(0.721 0.176 342.5) 77.5%,
       oklch(0.66 0.2 340) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -577,6 +615,7 @@
       oklch(0.852 0.096 173.8) 77.5%,
       oklch(0.8 0.11 180) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -591,6 +630,7 @@
       oklch(0.509 0.15 282.1) 77.5%,
       oklch(0.42 0.15 285) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -604,6 +644,7 @@
       oklch(0.847 0.078 46.9) 77.5%,
       oklch(0.8 0.09 35) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -617,6 +658,7 @@
       oklch(0.831 0.076 252.3) 77.5%,
       oklch(0.85 0.08 215) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -630,6 +672,7 @@
       oklch(0.685 0.176 19.8) 77.5%,
       oklch(0.62 0.2 12) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -645,6 +688,7 @@
       oklch(0.791 0.194 131.4) 77.5%,
       oklch(0.7 0.18 140) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -658,6 +702,7 @@
       oklch(0.339 0.107 329.8) 77.5%,
       oklch(0.26 0.08 320) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -671,6 +716,7 @@
       oklch(0.741 0.166 51.7) 77.5%,
       oklch(0.68 0.19 40) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -685,6 +731,7 @@
       oklch(0.514 0.082 53.3) 77.5%,
       oklch(0.62 0.1 95) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -702,6 +749,7 @@
       oklch(0.678 0.131 146.2) 94.4%,
       oklch(0.65 0.15 150) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -717,6 +765,7 @@
       oklch(0.68 0.018 253.4) 77.5%,
       oklch(0.78 0.015 250) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -732,6 +781,7 @@
       oklch(0.633 0.103 76.8) 77.5%,
       oklch(0.55 0.09 70) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -745,6 +795,7 @@
       oklch(0.68 0.081 25.8) 77.5%,
       oklch(0.6 0.08 20) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -759,6 +810,7 @@
       oklch(0.357 0.017 260.6) 77.5%,
       oklch(0.42 0.02 255) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -773,6 +825,7 @@
       oklch(0.459 0.077 54.9) 77.5%,
       oklch(0.36 0.06 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -788,6 +841,7 @@
       oklch(0.849 0.014 249.4) 77.5%,
       oklch(0.93 0.02 210) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -805,6 +859,7 @@
       oklch(0.878 0.048 203.1) 88.8%,
       oklch(0.86 0.081 235) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -820,6 +875,7 @@
       oklch(0.926 0.056 134.8) 77.5%,
       oklch(0.92 0.07 95) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -834,6 +890,7 @@
       oklch(0.422 0.085 168.4) 77.5%,
       oklch(0.33 0.063 172) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -847,6 +904,7 @@
       oklch(0.275 0.011 56.2) 77.5%,
       oklch(0.2 0.01 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -861,6 +919,7 @@
       oklch(0.938 0.022 351.7) 77.5%,
       oklch(0.95 0.035 80) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -875,6 +934,7 @@
       oklch(0.389 0.197 267.2) 77.5%,
       oklch(0.3 0.16 270) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -888,6 +948,7 @@
       oklch(0.871 0.011 87.4) 77.5%,
       oklch(0.84 0.012 85) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -901,6 +962,7 @@
       oklch(0.901 0.047 78.3) 77.5%,
       oklch(0.87 0.055 75) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -914,6 +976,7 @@
       oklch(0.891 0.038 247.7) 77.5%,
       oklch(0.86 0.045 250) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -927,6 +990,7 @@
       oklch(0.871 0.047 5.4) 77.5%,
       oklch(0.84 0.055 10) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -940,6 +1004,7 @@
       oklch(0.901 0.042 157.3) 77.5%,
       oklch(0.87 0.05 155) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -953,6 +1018,7 @@
       oklch(0.841 0.055 53.9) 77.5%,
       oklch(0.8 0.06 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -973,6 +1039,7 @@
       oklch(0.597 0.19 257) 97.2%,
       oklch(0.6 0.19 255) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -988,6 +1055,7 @@
       oklch(0.824 0.149 71.5) 77.5%,
       oklch(0.9 0.158 95) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1009,6 +1077,7 @@
       oklch(0.783 0.127 207.3) 97.2%,
       oklch(0.8 0.136 200) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1028,6 +1097,7 @@
       oklch(0.757 0.128 190.6) 97.2%,
       oklch(0.75 0.127 195) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1049,6 +1119,7 @@
       oklch(0.899 0.079 125.6) 88.8%,
       oklch(0.93 0.1 100) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1070,6 +1141,7 @@
       oklch(0.522 0.218 307.1) 94.4%,
       oklch(0.5 0.24 300) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1083,6 +1155,7 @@
       oklch(0.758 0.113 27.8) 77.5%,
       oklch(0.68 0.13 10) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1097,6 +1170,7 @@
       oklch(0.741 0.12 238.6) 77.5%,
       oklch(0.66 0.14 245) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1111,6 +1185,7 @@
       oklch(0.647 0.174 38.6) 77.5%,
       oklch(0.55 0.17 25) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1124,6 +1199,7 @@
       oklch(0.373 0.125 279) 77.5%,
       oklch(0.27 0.1 285) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1140,6 +1216,7 @@
       oklch(0.455 0.155 326.2) 88.8%,
       oklch(0.4 0.16 310) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1153,6 +1230,7 @@
       oklch(0.189 0.056 270.9) 77.5%,
       oklch(0.14 0.04 265) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -1168,6 +1246,7 @@
       oklch(0.738 0.099 201.3) 77.5%,
       oklch(0.65 0.1 215) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1181,6 +1260,7 @@
       oklch(0.278 0.072 247.3) 77.5%,
       oklch(0.2 0.06 255) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -1195,6 +1275,7 @@
       oklch(0.822 0.064 215.7) 77.5%,
       oklch(0.76 0.08 225) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1213,6 +1294,7 @@
       oklch(0.408 0.072 265.9) 88.8%,
       oklch(0.38 0.09 285) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1231,6 +1313,7 @@
       oklch(0.469 0.15 313.6) 77.5%,
       oklch(0.5 0.16 340) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -1245,6 +1328,7 @@
       oklch(0.851 0.053 229.8) 77.5%,
       oklch(0.8 0.07 240) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1260,6 +1344,7 @@
       oklch(0.763 0.169 134.3) 77.5%,
       oklch(0.68 0.16 142) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1273,6 +1358,7 @@
       oklch(0.308 0.063 160.9) 77.5%,
       oklch(0.24 0.047 170) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -1287,6 +1373,7 @@
       oklch(0.52 0.071 122.4) 77.5%,
       oklch(0.42 0.06 130) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1300,6 +1387,7 @@
       oklch(0.438 0.081 148.4) 77.5%,
       oklch(0.36 0.06 160) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1313,6 +1401,7 @@
       oklch(0.787 0.126 352.3) 77.5%,
       oklch(0.72 0.16 350) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1328,6 +1417,7 @@
       oklch(0.514 0.045 202.2) 88.8%,
       oklch(0.48 0.09 165) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1344,6 +1434,7 @@
       oklch(0.444 0.158 29.7) 88.8%,
       oklch(0.38 0.14 25) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1357,6 +1448,7 @@
       oklch(0.205 0.044 24.3) 77.5%,
       oklch(0.14 0.01 30) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -1374,6 +1466,7 @@
       oklch(0.704 0.171 53.6) 94.4%,
       oklch(0.68 0.179 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1391,6 +1484,7 @@
       oklch(0.566 0.216 8.6) 94.4%,
       oklch(0.55 0.22 5) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1404,6 +1498,7 @@
       oklch(0.434 0.11 32.5) 77.5%,
       oklch(0.35 0.08 30) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1418,6 +1513,7 @@
       oklch(0.495 0.187 272.7) 77.5%,
       oklch(0.42 0.2 285) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1431,6 +1527,7 @@
       oklch(0.743 0.084 58.9) 77.5%,
       oklch(0.66 0.09 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1444,6 +1541,7 @@
       oklch(0.516 0.088 36.8) 77.5%,
       oklch(0.43 0.07 35) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1457,6 +1555,7 @@
       oklch(0.263 0.023 56.8) 77.5%,
       oklch(0.2 0.015 55) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -1471,6 +1570,7 @@
       oklch(0.585 0.11 61.9) 77.5%,
       oklch(0.5 0.1 55) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1484,6 +1584,7 @@
       oklch(0.418 0.03 256.9) 77.5%,
       oklch(0.32 0.03 260) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1499,6 +1600,7 @@
       oklch(0.6 0.073 165.5) 88.8%,
       oklch(0.6 0.09 180) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1514,6 +1616,7 @@
       oklch(0.643 0.121 20.6) 88.8%,
       oklch(0.72 0.16 40) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1527,6 +1630,7 @@
       oklch(0.673 0.136 163.3) 77.5%,
       oklch(0.78 0.17 155) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1542,6 +1646,7 @@
       oklch(0.566 0.232 305.5) 77.5%,
       oklch(0.65 0.22 320) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1555,6 +1660,7 @@
       oklch(0.453 0.06 263.8) 77.5%,
       oklch(0.28 0.06 270) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1570,6 +1676,7 @@
       oklch(0.276 0.132 283.6) 77.5%,
       oklch(0.16 0.06 275) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1589,6 +1696,7 @@
       oklch(0.59 0.154 253.4) 97.2%,
       oklch(0.6 0.16 250) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1603,6 +1711,7 @@
       oklch(0.814 0.104 11.8) 77.5%,
       oklch(0.78 0.14 350) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1616,6 +1725,7 @@
       oklch(0.721 0.176 342.5) 77.5%,
       oklch(0.66 0.2 340) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1629,6 +1739,7 @@
       oklch(0.852 0.096 173.8) 77.5%,
       oklch(0.8 0.11 180) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1643,6 +1754,7 @@
       oklch(0.509 0.15 282.1) 77.5%,
       oklch(0.42 0.15 285) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1656,6 +1768,7 @@
       oklch(0.847 0.078 46.9) 77.5%,
       oklch(0.8 0.09 35) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1669,6 +1782,7 @@
       oklch(0.831 0.076 252.3) 77.5%,
       oklch(0.85 0.08 215) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1682,6 +1796,7 @@
       oklch(0.685 0.176 19.8) 77.5%,
       oklch(0.62 0.2 12) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1697,6 +1812,7 @@
       oklch(0.791 0.194 131.4) 77.5%,
       oklch(0.7 0.18 140) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1710,6 +1826,7 @@
       oklch(0.339 0.107 329.8) 77.5%,
       oklch(0.26 0.08 320) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1723,6 +1840,7 @@
       oklch(0.741 0.166 51.7) 77.5%,
       oklch(0.68 0.19 40) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1737,6 +1855,7 @@
       oklch(0.514 0.082 53.3) 77.5%,
       oklch(0.62 0.1 95) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1754,6 +1873,7 @@
       oklch(0.678 0.131 146.2) 94.4%,
       oklch(0.65 0.15 150) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1769,6 +1889,7 @@
       oklch(0.68 0.018 253.4) 77.5%,
       oklch(0.78 0.015 250) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1784,6 +1905,7 @@
       oklch(0.633 0.103 76.8) 77.5%,
       oklch(0.55 0.09 70) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1797,6 +1919,7 @@
       oklch(0.68 0.081 25.8) 77.5%,
       oklch(0.6 0.08 20) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1811,6 +1934,7 @@
       oklch(0.357 0.017 260.6) 77.5%,
       oklch(0.42 0.02 255) 100%
     );
+    background-origin: border-box;
     print-color-adjust: exact;
   }
 }
@@ -1825,6 +1949,7 @@
       oklch(0.459 0.077 54.9) 77.5%,
       oklch(0.36 0.06 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1840,6 +1965,7 @@
       oklch(0.849 0.014 249.4) 77.5%,
       oklch(0.93 0.02 210) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1857,6 +1983,7 @@
       oklch(0.878 0.048 203.1) 88.8%,
       oklch(0.86 0.081 235) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1872,6 +1999,7 @@
       oklch(0.926 0.056 134.8) 77.5%,
       oklch(0.92 0.07 95) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1886,6 +2014,7 @@
       oklch(0.422 0.085 168.4) 77.5%,
       oklch(0.33 0.063 172) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1899,6 +2028,7 @@
       oklch(0.275 0.011 56.2) 77.5%,
       oklch(0.2 0.01 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1913,6 +2043,7 @@
       oklch(0.938 0.022 351.7) 77.5%,
       oklch(0.95 0.035 80) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1927,6 +2058,7 @@
       oklch(0.389 0.197 267.2) 77.5%,
       oklch(0.3 0.16 270) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1940,6 +2072,7 @@
       oklch(0.871 0.011 87.4) 77.5%,
       oklch(0.84 0.012 85) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1953,6 +2086,7 @@
       oklch(0.901 0.047 78.3) 77.5%,
       oklch(0.87 0.055 75) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1966,6 +2100,7 @@
       oklch(0.891 0.038 247.7) 77.5%,
       oklch(0.86 0.045 250) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1979,6 +2114,7 @@
       oklch(0.871 0.047 5.4) 77.5%,
       oklch(0.84 0.055 10) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -1992,6 +2128,7 @@
       oklch(0.901 0.042 157.3) 77.5%,
       oklch(0.87 0.05 155) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -2005,6 +2142,7 @@
       oklch(0.841 0.055 53.9) 77.5%,
       oklch(0.8 0.06 50) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -2025,6 +2163,7 @@
       oklch(0.597 0.19 257) 97.2%,
       oklch(0.6 0.19 255) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -2040,6 +2179,7 @@
       oklch(0.824 0.149 71.5) 77.5%,
       oklch(0.9 0.158 95) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -2061,6 +2201,7 @@
       oklch(0.783 0.127 207.3) 97.2%,
       oklch(0.8 0.136 200) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -2080,6 +2221,7 @@
       oklch(0.757 0.128 190.6) 97.2%,
       oklch(0.75 0.127 195) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -2101,6 +2243,7 @@
       oklch(0.899 0.079 125.6) 88.8%,
       oklch(0.93 0.1 100) 100%
     );
+    background-origin: border-box;
   }
 }
 
@@ -2122,5 +2265,6 @@
       oklch(0.522 0.218 307.1) 94.4%,
       oklch(0.5 0.24 300) 100%
     );
+    background-origin: border-box;
   }
 }

@@ -105,6 +105,8 @@ function stopsOf(gradient: Gradient): string {
 
 const image = (geometry: string, gradient: Gradient): Styles => ({
   "background-image": `${geometry}, ${stopsOf(gradient)})`,
+  // Or the run would start again under a border that one can see through.
+  "background-origin": "border-box",
   // White words on paper, where a browser leaves the fill out, would be gone.
   ...(gradient[3] === "paper" && { "print-color-adjust": "exact" }),
 });
