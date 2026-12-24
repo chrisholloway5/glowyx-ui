@@ -55,7 +55,10 @@ async function listen(page: Page) {
     const announced: string[] = [];
     Object.assign(window, { announced });
     new MutationObserver((changes) => {
-      for (const node of changes.flatMap((change) => [...change.addedNodes])) {
+      const read = changes.flatMap(({ addedNodes, target, type }) =>
+        type === "characterData" ? [target] : [...addedNodes],
+      );
+      for (const node of read) {
         const texts = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
         for (let text: Node | null = texts.currentNode; text; text = texts.nextNode()) {
           if (text.nodeType !== Node.TEXT_NODE || text.parentElement?.closest("button")) continue;
@@ -64,7 +67,7 @@ async function listen(page: Page) {
           if (live !== "off") announced.push(`${live}: ${text.textContent}`);
         }
       }
-    }).observe(document.body, { childList: true, subtree: true });
+    }).observe(document.body, { childList: true, characterData: true, subtree: true });
   });
 }
 const announced = (page: Page) =>
@@ -203,6 +206,42 @@ test("an error is read once, wherever focus is and wherever it goes", async ({ p
   await page.keyboard.press("F6");
   await page.keyboard.press("F6");
   expect(await announced(page)).toEqual(["assertive: Still failing", "assertive: Disk full"]);
+});
+
+test("a link in an error is in the page once, and is one Tab stop", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => window.showLinkedError());
+  // Its lines stay apart, or they are read as one word.
+  await expect(page.getByRole("alert")).toHaveText(/^Upload failedToo large\s+See the limits$/);
+  await expect(page.locator("#limits")).toHaveCount(1);
+  await page.keyboard.press("F6");
+  const stops: string[] = [];
+  for (let n = 0; n < 4; n++) {
+    await page.keyboard.press("Tab");
+    stops.push(
+      await page.evaluate(() => {
+        const { dataset, id, tagName } = document.activeElement as HTMLElement;
+        return dataset.slot ?? (id || tagName);
+      }),
+    );
+  }
+  expect(stops.slice(0, 3)).toEqual(["toast", "limits", "toast-close"]);
+  expect(stops[3]).not.toBe("limits");
+});
+
+test("an error is not read again when the limit hides it or shows it", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => window.showLinkedError());
+  await expect(page.getByRole("alert")).toHaveText(/See the limits$/);
+  await listen(page);
+  await page.evaluate(() => {
+    for (const title of ["One", "Two", "Three"]) window.show(title, { id: title, timeout: 0 });
+  });
+  const error = toasts(page).filter({ hasText: "Upload failed" });
+  await expect(error).toBeHidden();
+  await page.evaluate(() => window.show.dismiss("Two"));
+  await expect(error).toBeVisible();
+  expect(await announced(page)).toEqual(["polite: Three", "polite: Two", "polite: One"]);
 });
 
 for (const [name, left] of [

@@ -110,6 +110,7 @@ const toastClasses = {
 type Status = "info" | "success" | "warning" | "error";
 /** `high` toasts are read at once, by Alerts. */
 type ToastData = { high: boolean };
+type ToastItem = BaseToast.Root.ToastObject<ToastData>;
 type AddOptions = ToastManagerAddOptions<ToastData>;
 
 const manager = BaseToast.createToastManager<ToastData>();
@@ -452,6 +453,30 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
 }
 
 /**
+ * One toast's words, for a screen reader. Not its title and description themselves: a link in them
+ * would be a second Tab stop, which nobody sees, and an id would be in the page twice.
+ */
+function ToastAlert({ item }: { item: ToastItem }) {
+  const [words, setWords] = useState<string[]>([]);
+  // Not whenever the toast changes: innerText is another while the limit hides it, and is read again.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the title and description are what it reads
+  useEffect(() => {
+    const parts = item.ref?.current?.querySelectorAll<HTMLElement>(
+      "[data-slot=toast-title], [data-slot=toast-description]",
+    );
+    // innerText keeps lines apart, where textContent runs them together. jsdom has only the second.
+    // biome-ignore lint/performance/useDomNodeTextContent: see above
+    setWords(Array.from(parts ?? [], (part) => part.innerText ?? part.textContent));
+  }, [item.ref, item.title, item.description]);
+  return (
+    <div role="alert" aria-atomic="true" data-slot="toast-alert" className="sr-only">
+      <div>{words[0]}</div>
+      <div>{words[1]}</div>
+    </div>
+  );
+}
+
+/**
  * Reads the high-priority toasts out, each once, as it arrives. Base UI does so for toasts with its
  * `priority`, but takes its alerts away while focus is in the stack: an error that arrives then goes
  * unread, and every error on screen is read again when focus leaves. It also hides those toasts from
@@ -459,21 +484,7 @@ function ToastList({ position, closeLabel }: { position: ToastPosition; closeLab
  */
 function Alerts() {
   const { toasts } = BaseToast.useToastManager<ToastData>();
-  return toasts.map(
-    (item) =>
-      item.data?.high && (
-        <div
-          key={item.id}
-          role="alert"
-          aria-atomic="true"
-          data-slot="toast-alert"
-          className="sr-only"
-        >
-          <div>{item.title}</div>
-          <div>{item.description}</div>
-        </div>
-      ),
-  );
+  return toasts.map((item) => item.data?.high && <ToastAlert key={item.id} item={item} />);
 }
 
 export interface ToasterOwnProps extends Pick<BaseToast.Portal.Props, "container"> {
