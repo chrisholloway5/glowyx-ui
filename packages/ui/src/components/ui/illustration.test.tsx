@@ -64,6 +64,8 @@ describe("Illustration", () => {
     expect(html).toContain('data-animated=""');
     expect(html).toContain("@media (prefers-reduced-motion: no-preference)");
     expect(html).toContain("<rect");
+    // React doesn't hoist a style out of an svg, so what is for that would only be stray attributes.
+    expect(html).toContain("<style>");
     expect(html).not.toMatch(/style="[^"]*(opacity|visibility)/);
   });
 

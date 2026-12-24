@@ -43,6 +43,24 @@ test("its marked parts move once, for no longer than 600 ms", { tag: "@engines" 
   ]);
 });
 
+test("a part with a transform of its own stays where it was drawn", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  /** Its middle, as a share of the picture. */
+  const middle = (id: string) =>
+    page.getByTestId(id).evaluate((svg) => {
+      for (const animation of document.getAnimations()) animation.finish();
+      const picture = svg.getBoundingClientRect();
+      const part = (svg.querySelector("[transform]") as Element).getBoundingClientRect();
+      return [
+        (part.x + part.width / 2 - picture.x) / picture.width,
+        (part.y + part.height / 2 - picture.y) / picture.height,
+      ].map((share) => share.toFixed(2));
+    });
+  expect(await middle("moving")).toEqual(await middle("small"));
+});
+
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 

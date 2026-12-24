@@ -62,7 +62,7 @@ export default {
     {
       id: "moving",
       title: "Moving parts",
-      text: "With `animated`, a line with `data-draw` draws itself and a part with `data-pop` grows into its place. A line that draws itself needs `pathLength={1}` and otherwise fades in. Leave `animated` out of a list that people filter: the picture would move each time the list is empty.",
+      text: "With `animated`, a line with `data-draw` draws itself and a part with `data-pop` grows into its place. A line that draws itself needs `pathLength={1}` and otherwise fades in. So does a part with a `transform` of its own: put `data-pop` on a `g` around it and it grows. Leave `animated` out of a list that people filter: the picture would move each time the list is empty.",
       code: '<path data-draw="" pathLength={1} d="M60 80l12 12 24-24" />',
     },
     {

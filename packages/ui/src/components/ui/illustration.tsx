@@ -44,12 +44,16 @@ const sizes = {
   lg: "w-60",
 };
 
-/** 550 ms in all. The dash needs a line whose pathLength is 1; a line without one fades in. */
+/**
+ * 550 ms in all. The dash needs a line whose pathLength is 1; a line without one fades in. So does a
+ * part with a transform attribute: growing around its own middle would move the point the transform
+ * is counted from, and the part with it.
+ */
 const movement = [
   "@media (prefers-reduced-motion: no-preference){",
-  "[data-slot=illustration][data-animated] [data-draw]{animation:glowyx-illustration-fade .4s ease-out backwards}",
+  "[data-slot=illustration][data-animated] :is([data-draw],[data-pop]){animation:glowyx-illustration-fade .4s ease-out backwards}",
   "[data-slot=illustration][data-animated] [data-draw][pathLength]{animation:glowyx-illustration-draw .4s ease-in-out backwards}",
-  "[data-slot=illustration][data-animated] [data-pop]{transform-box:fill-box;transform-origin:center;",
+  "[data-slot=illustration][data-animated] [data-pop]:not([transform]){transform-box:fill-box;transform-origin:center;",
   "animation:glowyx-illustration-pop .3s cubic-bezier(.3,1.4,.6,1) .25s backwards}}",
   "@keyframes glowyx-illustration-fade{from{opacity:0}}",
   "@keyframes glowyx-illustration-draw{from{stroke-dasharray:1 2;stroke-dashoffset:1.05}to{stroke-dasharray:1 2;stroke-dashoffset:0}}",
@@ -95,10 +99,8 @@ export const Illustration = forwardRef<SVGSVGElement, IllustrationProps>(functio
       {...props}
     >
       {children}
-      {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
-      {animated && (
-        <style {...{ href: "glowyx-illustration", precedence: "default" }}>{movement}</style>
-      )}
+      {/* Without href and precedence: React hoists no style out of an svg. */}
+      {animated && <style>{movement}</style>}
     </svg>
   );
 });
