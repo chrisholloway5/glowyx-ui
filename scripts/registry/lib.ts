@@ -1,10 +1,11 @@
 /**
- * Pure functions that turn packages/ui source files, and the docs' blocks, into shadcn registry
+ * Functions that turn packages/ui source files, and the docs' blocks, into shadcn registry
  * items. The registry and the npm package are built from the same files; blocks are only in the
  * registry.
  */
-import { posix } from "node:path";
-import { sourceOf } from "../items/load.ts";
+import { readFileSync } from "node:fs";
+import { join, posix } from "node:path";
+import { repo, sourceOf } from "../items/load.ts";
 import type { CliFont } from "./font.ts";
 
 export const SRC_ROOT = "packages/ui/src";
@@ -177,7 +178,7 @@ export type BarrelEntry =
       item: string;
     }
   /** The module of a package that ours only passes on, such as `"@base-ui/react/direction-provider"`. */
-  | { from: string };
+  | { from: string; path?: undefined; item?: undefined };
 
 /** The barrel's one form of export: a name it renames, or exports another way, isn't read. */
 const BARREL_EXPORT = /^export\s+(?:type\s+)?\{([^}]*)\}\s*from\s*(["'])([^"']+)\2/gm;
@@ -210,7 +211,7 @@ function readOrNothing(read: (path: string) => string, path: string): string {
 export function parseBarrel(
   indexSource: string,
   items: readonly ManifestItem[],
-  read: (path: string) => string,
+  read = (path: string) => readFileSync(join(repo, path), "utf8"),
 ): Map<string, BarrelEntry> {
   const shipped = new Map<string, BarrelEntry>();
   for (const item of items) {
@@ -288,8 +289,8 @@ export function splitBarrelImports(
         throw new Error(
           `${repoPath} imports "${exported}" from glowyx-ui, which its barrel doesn't export`,
         );
-      if ("item" in entry) registryNames.add(entry.item);
-      const from = "item" in entry ? aliasFor(entry.path) : entry.from;
+      if (entry.item) registryNames.add(entry.item);
+      const from = entry.item !== undefined ? aliasFor(entry.path) : entry.from;
       namesByModule.set(from, [...(namesByModule.get(from) ?? []), name]);
     }
     const imports = [...namesByModule].map(([from, names]) =>
