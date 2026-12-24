@@ -105,7 +105,8 @@ const option: PropDocs<AddOnOptionOwnProps> = {
   disabled: {
     type: "boolean",
     default: "false",
-    description: "It can't be chosen now. It keeps its place.",
+    description:
+      "It can't be chosen now, nor taken out: leave what is sold out out of the value you start with. It keeps its place.",
   },
   reason: { type: "ReactNode", description: 'Why it can\'t, such as "Sold out".' },
   max: { type: "number", description: 'The most of this one, with type="amounts".' },
@@ -141,7 +142,7 @@ export default {
     {
       id: "price",
       title: "The price is a difference",
-      text: "`price` is what an option adds, and `extra` in `onValueChange` is the exact sum of them, as text. Add it to the price of the dish with `sumMoney`. It is for showing: work out again on your server what is to be paid.",
+      text: "`price` is what an option adds, and `extra` in `onValueChange` is the exact sum of them, as text. Add it to the price of the dish with `sumMoney`. It comes with the first change, so with something chosen from the start, start with its price too. It is for showing: work out again on your server what is to be paid.",
       code: '<AddOnPicker onValueChange={(value, { extra }) => setExtra(extra)}>…</AddOnPicker>\n<Price value={sumMoney(["9.50", extra], "EUR")} />',
     },
     {
