@@ -183,7 +183,9 @@ describe("LockedContent", () => {
 
   it("passes its ref, className and props on, and takes another element", () => {
     const ref = createRef<HTMLDivElement>();
-    render(<Locked ref={ref} id="part" className="my-4" render={<section />} />);
+    render(
+      <LockedContent ref={ref} message={message} id="part" className="my-4" render={<section />} />,
+    );
     expect(ref.current).toBe(part(""));
     expect(ref.current?.tagName).toBe("SECTION");
     expect(ref.current).toHaveClass("my-4");

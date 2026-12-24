@@ -570,6 +570,9 @@ export function EditConflictDialog({
 }: EditConflictDialogProps) {
   const actions = useRef<Actions | null>(null);
   const saving = useRef(false);
+  const setSaving = (now: boolean) => {
+    saving.current = now;
+  };
   return (
     <Dialog
       open={open}
@@ -585,7 +588,7 @@ export function EditConflictDialog({
       {children && <DialogTrigger render={children} />}
       <DialogContent size="lg" scroll="body" className={className}>
         {/* It goes with the dialog, so that the next opening starts with nothing chosen. */}
-        <ConflictForm {...form} saving={saving} close={() => actions.current?.close()} />
+        <ConflictForm {...form} setSaving={setSaving} close={() => actions.current?.close()} />
       </DialogContent>
     </Dialog>
   );
@@ -596,7 +599,7 @@ interface ConflictFormProps
     EditConflictDialogProps,
     "fields" | "value" | "defaultValue" | "onValueChange" | "onResolve" | "theirName" | "labels"
   > {
-  saving: { current: boolean };
+  setSaving: (now: boolean) => void;
   close: () => void;
 }
 
@@ -608,7 +611,7 @@ function ConflictForm({
   onResolve,
   theirName,
   labels,
-  saving,
+  setSaving,
   close,
 }: ConflictFormProps) {
   const words = { ...conflictLabels, ...labels };
@@ -639,11 +642,11 @@ function ConflictForm({
               : "theirs";
         return [field.name, side === "mine" ? field.mine : field.theirs];
       });
-      saving.current = true;
+      setSaving(true);
       try {
         await onResolve?.(Object.fromEntries(values));
       } finally {
-        saving.current = false;
+        setSaving(false);
       }
     },
     { onSuccess: close },
@@ -660,11 +663,9 @@ function ConflictForm({
     }
     setAsked(true);
     announce(words.missing(open.map(({ label }) => label)));
-    const at = conflicts.indexOf(first);
-    form.current
-      ?.querySelectorAll<HTMLElement>("[data-slot=edit-conflict-field]")
-      [at]?.querySelector<HTMLElement>("[role=radio]")
-      ?.focus();
+    const groups = form.current?.querySelectorAll("[data-slot=edit-conflict-field]");
+    const group = groups?.[conflicts.indexOf(first)];
+    group?.querySelector<HTMLElement>("[role=radio]")?.focus();
   }
 
   return (
