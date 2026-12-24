@@ -343,6 +343,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CandlestickChart(
     onRangeChange,
     annotations = [],
     value,
+    defaultValue,
+    onValueChange,
     indexLabel,
     text,
     valueAxis = {},
@@ -365,6 +367,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CandlestickChart(
       if (shares) group?.onRangeChange?.(next);
     },
   );
+
+  // Held here as well: the frame has a candle's first row, and the picked one may be any of its rows.
+  const picks = value !== undefined || defaultValue !== undefined || onValueChange !== undefined;
+  const [picked, setPicked] = useOwnState(value, defaultValue ?? null, onValueChange);
 
   const closeOnly = type === "close-line";
   const prices = data.map(
@@ -404,7 +410,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CandlestickChart(
     id: ids[period.from],
   }));
   /** A picked row is in the candle that has it. */
-  const pickedRow = value ? ids.indexOf(value) : -1;
+  const pickedRow = picked === null ? -1 : ids.indexOf(picked);
 
   const { reach, digits } = candlestickReach(
     shown.map((i) => periods[i] as CandlestickPeriod),
@@ -505,7 +511,14 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CandlestickChart(
       annotations={placed}
       text={text}
       noValueLabel={noValueLabel}
-      value={pickedRow < 0 ? value : ids[periods[Math.floor(pickedRow / size)]?.from ?? 0]}
+      value={
+        picks
+          ? pickedRow < 0
+            ? picked
+            : ids[periods[Math.floor(pickedRow / size)]?.from ?? 0]
+          : undefined
+      }
+      onValueChange={picks ? setPicked : undefined}
       range={convert(range, (at) => Math.floor(at / size))}
       onRangeChange={(next) =>
         setRange(

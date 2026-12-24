@@ -156,6 +156,18 @@ describe("CandlestickChart", () => {
     expect(onValueChange).toHaveBeenCalledWith("2026-02-09");
   });
 
+  it("keeps a picked row picked in the candle that several rows went into", () => {
+    const data = many(900);
+    const props = { data, defaultValue: data[4]?.day };
+    const { rerender } = render(chart(props));
+    expect(slots("selected")).toHaveLength(1);
+    moveTo(1);
+    expect(said()).toMatch(/^Jan 4, 2020 to Jan 6, 2020, 3 rows: .*, selected$/);
+    rerender(chart({ ...props, range: [0, 9] }));
+    moveTo(4);
+    expect(said()).toMatch(/^Jan 5, 2020: .*, selected$/);
+  });
+
   it("writes the same chart on a server, without a size", () => {
     const html = renderToString(chart({ volumeKey: "volume" }));
     expect(html).toContain("candlestick-chart-candle");
