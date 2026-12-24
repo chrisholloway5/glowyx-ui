@@ -2997,6 +2997,18 @@
       ]
     },
     {
+      "name": "add-on-picker",
+      "type": "registry:ui",
+      "title": "Add-on Picker",
+      "description": "Adds extras to a dish or a product within limits, each with its price.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/add-on-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "address-display",
       "type": "registry:ui",
       "title": "Address Display",
@@ -3148,6 +3160,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/rating-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "returns-picker",
+      "type": "registry:ui",
+      "title": "Returns Picker",
+      "description": "Picks what to send back from an order: which, how many, why, and what comes back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/returns-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6781,6 +6805,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/above-keyboard.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "add-on-rules",
+      "type": "registry:lib",
+      "title": "Add-on Rules",
+      "description": "What extras cost, which are free and which are missing, for Add-on Picker.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/add-on-rules.ts",
           "type": "registry:lib"
         }
       ]

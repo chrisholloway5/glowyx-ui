@@ -29,6 +29,10 @@
       "types": "./dist/components/ui/accordion.d.ts",
       "default": "./dist/components/ui/accordion.js"
     },
+    "./add-on-picker": {
+      "types": "./dist/components/ui/add-on-picker.d.ts",
+      "default": "./dist/components/ui/add-on-picker.js"
+    },
     "./add-to-cart-button": {
       "types": "./dist/components/ui/add-to-cart-button.d.ts",
       "default": "./dist/components/ui/add-to-cart-button.js"
@@ -1080,6 +1084,10 @@
     "./retry": {
       "types": "./dist/lib/retry.d.ts",
       "default": "./dist/lib/retry.js"
+    },
+    "./returns-picker": {
+      "types": "./dist/components/ui/returns-picker.d.ts",
+      "default": "./dist/components/ui/returns-picker.js"
     },
     "./rotating-text": {
       "types": "./dist/components/effects/rotating-text.d.ts",

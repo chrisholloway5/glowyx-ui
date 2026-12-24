@@ -6,6 +6,11 @@ import type { ComponentType } from "react";
 export const examples = {
   "accordion-basic": () => import("../examples/accordion-basic.tsx"),
   "accordion-multiple": () => import("../examples/accordion-multiple.tsx"),
+  "add-on-picker-amounts": () => import("../examples/add-on-picker-amounts.tsx"),
+  "add-on-picker-basic": () => import("../examples/add-on-picker-basic.tsx"),
+  "add-on-picker-cards": () => import("../examples/add-on-picker-cards.tsx"),
+  "add-on-picker-included": () => import("../examples/add-on-picker-included.tsx"),
+  "add-on-picker-nested": () => import("../examples/add-on-picker-nested.tsx"),
   "add-to-cart-button-basic": () => import("../examples/add-to-cart-button-basic.tsx"),
   "add-to-cart-button-becomes-a-stepper": () =>
     import("../examples/add-to-cart-button-becomes-a-stepper.tsx"),
@@ -838,6 +843,11 @@ export const examples = {
   "result-mark-second-try": () => import("../examples/result-mark-second-try.tsx"),
   "result-not-found": () => import("../examples/result-not-found.tsx"),
   "result-success": () => import("../examples/result-success.tsx"),
+  "returns-picker-basic": () => import("../examples/returns-picker-basic.tsx"),
+  "returns-picker-damaged": () => import("../examples/returns-picker-damaged.tsx"),
+  "returns-picker-exchange": () => import("../examples/returns-picker-exchange.tsx"),
+  "returns-picker-refund": () => import("../examples/returns-picker-refund.tsx"),
+  "returns-picker-too-late": () => import("../examples/returns-picker-too-late.tsx"),
   "rotating-text-headline-ending": () => import("../examples/rotating-text-headline-ending.tsx"),
   "rotating-text-last-word-stays": () => import("../examples/rotating-text-last-word-stays.tsx"),
   "save-bar-basic": () => import("../examples/save-bar-basic.tsx"),

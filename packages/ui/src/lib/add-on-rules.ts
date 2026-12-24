@@ -91,7 +91,9 @@ export function choose(
   type: AddOnType,
 ): AddOnChoices {
   if (type === "single") return { ...choices, [group]: amount > 0 ? { [option]: 1 } : {} };
-  const { [option]: _, ...others } = choices[group] ?? {};
+  const others = Object.fromEntries(
+    Object.entries(choices[group] ?? {}).filter(([each]) => each !== option),
+  );
   if (amount <= 0) return { ...choices, [group]: others };
   // One more of what is there already doesn't change its place.
   const selection = has(choices[group], option) ? choices[group] : others;

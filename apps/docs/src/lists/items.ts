@@ -3,6 +3,8 @@
 import type { Item } from "../content/item.ts";
 import aboveKeyboardItem from "../content/items/above-keyboard.ts";
 import accordionItem from "../content/items/accordion.ts";
+import addOnPickerItem from "../content/items/add-on-picker.ts";
+import addOnRulesItem from "../content/items/add-on-rules.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
 import addressDisplayItem from "../content/items/address-display.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
@@ -503,6 +505,7 @@ import resizablePanelsItem from "../content/items/resizable-panels.ts";
 import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
+import returnsPickerItem from "../content/items/returns-picker.ts";
 import rotatingTextItem from "../content/items/rotating-text.ts";
 import runStatusItem from "../content/items/run-status.ts";
 import safeReturnPathItem from "../content/items/safe-return-path.ts";
@@ -999,6 +1002,7 @@ export const items: readonly Item[] = [
   modelMarkItem,
   promptInputItem,
   addToCartButtonItem,
+  addOnPickerItem,
   addressDisplayItem,
   cartButtonItem,
   cartLineItem,
@@ -1012,6 +1016,7 @@ export const items: readonly Item[] = [
   priceTiersItem,
   quantityStepperItem,
   ratingSummaryItem,
+  returnsPickerItem,
   stockStatusItem,
   subscriptionOptionsItem,
   wishlistButtonItem,
@@ -1263,6 +1268,7 @@ export const items: readonly Item[] = [
   useWakeLockItem,
   useWindowSizeItem,
   aboveKeyboardItem,
+  addOnRulesItem,
   addressFormatsItem,
   arcPathItem,
   articleDataItem,

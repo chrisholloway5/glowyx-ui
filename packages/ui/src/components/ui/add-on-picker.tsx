@@ -438,6 +438,7 @@ const Picker = forwardRef<HTMLDivElement, Omit<AddOnPickerProps, "currency" | "l
     // biome-ignore lint/correctness/useExhaustiveDependencies: labels stands for the words made of it.
     const context = useMemo(
       () => latest,
+      // eslint-disable-next-line -- labels stands for the words made of it, and the functions stay the same
       [rules, plate, layout, size, showLimits, disabled, checked, labels, quantityLabels],
     );
 

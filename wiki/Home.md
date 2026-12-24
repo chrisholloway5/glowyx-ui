@@ -1,12 +1,12 @@
 # Welcome to the Glowyx UI wiki
 
-**Glowyx UI** is a free, open-source library of <!-- sync:components -->275 components<!-- /sync:components --> for React:
+**Glowyx UI** is a free, open-source library of <!-- sync:components -->277 components<!-- /sync:components --> for React:
 
 - **Everyday components:** buttons, form controls, dialogs, menus, tabs, tables. They're accessible, themeable and have light and dark mode built in.
 - **Charts:** line, bar and donut charts, and sparklines.
 - **Effects:** animated text and backgrounds that respect reduced-motion settings.
 
-Counted in every variant, size and state, that makes <!-- sync:looks -->12,817 components and variants<!-- /sync:looks -->.
+Counted in every variant, size and state, that makes <!-- sync:looks -->12,895 components and variants<!-- /sync:looks -->.
 
 Every component can be used **two ways**:
 

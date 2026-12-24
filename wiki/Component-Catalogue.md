@@ -329,6 +329,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Add to Cart Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/add-to-cart-button/) | Puts something in the cart and shows that it is on its way, in, or sold out. |
+| [Add-on Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/add-on-picker/) | Adds extras to a dish or a product within limits, each with its price. |
 | [Address Display](https://chrisholloway5.github.io/glowyx-ui/docs/components/address-display/) | Writes a postal address the way its country does, as text or a card to choose. |
 | [Cart Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/cart-button/) | Opens the cart from anywhere and shows how much is in it. |
 | [Cart Line](https://chrisholloway5.github.io/glowyx-ui/docs/components/cart-line/) | One thing in a cart or an order: picture, choices, quantity, price and remove. |
@@ -342,6 +343,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Price Tiers](https://chrisholloway5.github.io/glowyx-ui/docs/components/price-tiers/) | Shows how the price falls with the number, and which step you are on. |
 | [Quantity Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
 | [Rating Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
+| [Returns Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/returns-picker/) | Picks what to send back from an order: which, how many, why, and what comes back. |
 | [Stock Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
 | [Subscription Options](https://chrisholloway5.github.io/glowyx-ui/docs/components/subscription-options/) | Chooses between buying once and getting it regularly, with how often and what it saves. |
 | [Wishlist Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |

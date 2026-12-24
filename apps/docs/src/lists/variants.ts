@@ -5,6 +5,7 @@ import type { ComponentType } from "react";
 /** What draws one combination of a piece's variants, for each piece that has some. */
 export const drawings = {
   accordion: () => import("../variants/accordion.tsx"),
+  "add-on-picker": () => import("../variants/add-on-picker.tsx"),
   "add-to-cart-button": () => import("../variants/add-to-cart-button.tsx"),
   "address-display": () => import("../variants/address-display.tsx"),
   alert: () => import("../variants/alert.tsx"),
@@ -175,6 +176,7 @@ export const drawings = {
   "resizable-panels": () => import("../variants/resizable-panels.tsx"),
   result: () => import("../variants/result.tsx"),
   "result-mark": () => import("../variants/result-mark.tsx"),
+  "returns-picker": () => import("../variants/returns-picker.tsx"),
   "save-bar": () => import("../variants/save-bar.tsx"),
   "save-status": () => import("../variants/save-status.tsx"),
   "scroll-fade": () => import("../variants/scroll-fade.tsx"),
