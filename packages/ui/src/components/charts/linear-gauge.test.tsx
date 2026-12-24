@@ -163,6 +163,28 @@ describe("LinearGauge", () => {
     expect(screen.getByRole("meter")).toHaveAccessibleDescription(/^Cold up to/);
   });
 
+  it("says No data for no readings at all, and where the value isn't shown", () => {
+    const { rerender } = render(gauge({ values: [] }));
+    expect(screen.getByRole("figure", { name: "Living room" })).toHaveTextContent("No data");
+    rerender(gauge({ value: null, showValue: false }));
+    expect(all("no-value")).toHaveLength(0);
+    expect(screen.getByRole("group")).toHaveAccessibleDescription("No data");
+  });
+
+  it("reads a band without an end up to the end of the scale", () => {
+    render(
+      gauge({
+        bands: [
+          { to: 18, label: "Cold", tone: "neutral" },
+          { to: Number.POSITIVE_INFINITY, label: "Warm", tone: "success" },
+        ],
+      }),
+    );
+    expect(screen.getByRole("meter")).toHaveAccessibleDescription(
+      "Cold up to 18°C, Warm up to 40°C",
+    );
+  });
+
   it("merges className last, forwards ref and draws on a server", () => {
     const ref = createRef<HTMLElement>();
     render(<LinearGauge ref={ref} label="Charge" value={40} className="w-40" />);

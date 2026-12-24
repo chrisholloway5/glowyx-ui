@@ -37,6 +37,22 @@ function Upright() {
   );
 }
 
+function Narrow() {
+  return (
+    <div style={{ width: "11rem" }}>
+      <LinearGauge
+        label="Response time"
+        data-testid="narrow"
+        orientation="vertical"
+        values={speeds}
+        max={800}
+        format={milliseconds}
+        locale="en-US"
+      />
+    </div>
+  );
+}
+
 function End() {
   return (
     <LinearGauge
@@ -54,6 +70,7 @@ createRoot(document.getElementById("root") as HTMLElement).render(
   <>
     <Close />
     <Upright />
+    <Narrow />
     <End />
   </>,
 );

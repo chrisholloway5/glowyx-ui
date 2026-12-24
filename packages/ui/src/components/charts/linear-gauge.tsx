@@ -78,6 +78,7 @@ export type LinearGaugeProps = Omit<LinearGaugeOwnProps, "value" | "values"> &
 const slot = "linear-gauge";
 const MOST = 4;
 
+/** `track` and `foot` are in pixels at the usual text size, and grow with larger text. */
 const sizes = {
   sm: { across: "h-1", along: "w-1", height: "min-h-32", rem: 8, track: 4, foot: 14 },
   md: { across: "h-2", along: "w-2", height: "min-h-48", rem: 12, track: 8, foot: 20 },
@@ -214,7 +215,9 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
           )}
           style={{
             ...place(at),
-            ...(overflow || filled ? {} : { [upright ? "width" : "height"]: track + 10 }),
+            ...(overflow || filled
+              ? {}
+              : { [upright ? "width" : "height"]: `${(track + 10) / 16}rem` }),
           }}
         >
           {overflow ? (
@@ -313,7 +316,11 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
             "left-1/2 -translate-x-1/2 rounded-full",
             single ? cn(liquid, "forced-colors:bg-[Highlight]") : "bg-muted",
           )}
-          style={{ width: foot, height: foot, top: `calc(100% - ${round(track / 4)}px)` }}
+          style={{
+            width: `${foot / 16}rem`,
+            height: `${foot / 16}rem`,
+            top: `calc(100% - ${track / 64}rem)`,
+          }}
         />
       ) : null}
       {scale.target === null ? null : (
@@ -331,16 +338,26 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
     </div>
   );
 
+  const empty = values ? values.length === 0 : !single;
   const missing = readings.filter(({ fraction }) => fraction === null);
   const targetText =
     scale.target === null ? null : `${targetLabel} ${numbers.format(target as number)}`;
   const gaps = values ? missing.map(({ label }) => `${label}: ${noValueLabel}`) : [];
   const words = [
     ...scale.bands.flatMap(({ band }) =>
-      band ? [fillTemplate(bandText, { label: band.label, to: numbers.format(band.to) })] : [],
+      band
+        ? [
+            fillTemplate(bandText, {
+              label: band.label,
+              // A last band may go on without an end.
+              to: numbers.format(Math.min(max, band.to)),
+            }),
+          ]
+        : [],
     ),
     ...(targetText ? [targetText] : []),
     ...gaps,
+    ...(empty && !showValue ? [noValueLabel] : []),
   ].join(", ");
 
   const keyed = (key: string, sample: ReactNode, text: string, strong = false) => (
@@ -387,7 +404,6 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
     ...gaps.map((text) => keyed(text, null, text)),
   ];
 
-  const empty = !values && !single;
   return usePart(
     "div",
     slot,
@@ -410,7 +426,7 @@ export const LinearGauge = forwardRef<HTMLElement, LinearGaugeProps>(function Li
                 ? cn("my-2 flex-1 flex-row-reverse justify-end gap-x-1", height)
                 : "mx-1 flex-col gap-y-1",
             )}
-            style={bulb ? { marginBottom: foot } : undefined}
+            style={bulb ? { marginBottom: `${foot / 16}rem` } : undefined}
           >
             {showValue ? (
               <LinearGaugeLabels

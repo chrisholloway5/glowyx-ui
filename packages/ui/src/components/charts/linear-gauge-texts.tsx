@@ -24,14 +24,28 @@ export const scalePlace = (at: number, upright: boolean): CSSProperties =>
 const centred = (at: number, upright: boolean) =>
   upright ? "translateY(50%)" : `translateX(${centredInside(at * 100, "(100cqi - 0.5rem)")})`;
 
-/** As wide as the widest of the texts, for a column whose own texts are placed and so have no width for it. */
-function Widest({ slot, texts }: { slot: string; texts: readonly string[] }) {
+/**
+ * As wide as the widest of the texts, for a column whose own texts are placed and so have no width for it. Labels are
+ * bold in part and have gaps, so they ask for a little more.
+ */
+function Widest({
+  slot,
+  texts,
+  labels = false,
+}: {
+  slot: string;
+  texts: readonly string[];
+  labels?: boolean | undefined;
+}) {
   return [...new Set(texts)].map((text) => (
     <span
       key={text}
       data-slot={`${slot}-widest`}
       aria-hidden="true"
-      className="invisible block h-0 whitespace-nowrap"
+      className={cn(
+        "invisible block h-0 overflow-hidden whitespace-nowrap",
+        labels && "pe-2 font-semibold",
+      )}
     >
       {text}
     </span>
@@ -165,7 +179,8 @@ export function LinearGaugeLabels({
 }) {
   // Below each other a label is a line high. Beside each other all are as wide as the longest, and no wider than their part.
   const most = EXTENTS[0] as number;
-  const part = most / Math.max(1, readings.length) - 0.25;
+  const share = most / Math.max(1, readings.length);
+  const part = share - 0.25;
   const widest = Math.max(
     ...readings.flatMap(({ label, text }) => [
       longestText([label]) * 0.42,
@@ -181,7 +196,7 @@ export function LinearGaugeLabels({
       )
     : moveLabels(
         readings.map(({ at }) => at),
-        Math.min(part, widest + 0.5),
+        Math.min(share, widest + 0.5),
         most,
       );
 
@@ -290,7 +305,9 @@ export function LinearGaugeLabels({
       <div
         data-slot={`${slot}-labels`}
         className={cn(
-          "relative shrink-0",
+          "relative",
+          // Beside an upright scale a long name gives way, and not the page.
+          upright ? "min-w-0" : "shrink-0",
           !upright && (named ? (widest > part ? "h-13" : "h-9") : "h-5"),
           upright && !named && "ms-1.5 text-sm",
         )}
@@ -298,6 +315,7 @@ export function LinearGaugeLabels({
         {upright ? (
           <Widest
             slot={slot}
+            labels
             texts={readings.flatMap(({ label, text, secondText = "", band }) => [
               `${label} ${text} ${secondText} `,
               named ? "" : (band?.label ?? ""),
