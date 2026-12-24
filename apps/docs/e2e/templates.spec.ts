@@ -141,7 +141,49 @@ test("the preview shows a template as a desktop, a tablet or a phone does", asyn
   await phone.click();
   await expect(phone).toHaveAttribute("aria-pressed", "true");
   await expect.poll(inner).toBe(360);
+
+  // So does whoever gets the address.
+  await expect(page).toHaveURL(/\?size=phone$/);
+  await page.reload();
+  await expect.poll(inner).toBe(360);
 });
+
+test("the frame of a low template is no higher than it needs", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.route(/\/blocks\/analytics-dashboard\/$/, async (route) => {
+    if (new URL(route.request().url()).pathname.includes("/docs/")) return route.fallback();
+    const answer = await route.fetch();
+    const low = "<style>#content > * { height: 200px !important; overflow: hidden }</style>";
+    await route.fulfill({ response: answer, body: (await answer.text()) + low });
+  });
+  await page.goto("/docs/blocks/analytics-dashboard/");
+  const height = async () => (await page.locator("iframe").boundingBox())?.height ?? 0;
+  // Its menus would still have room.
+  await expect.poll(height).toBeLessThan(390);
+  expect(await height()).toBeGreaterThan(370);
+});
+
+test("the command to install a template is one press away from its preview", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/docs/blocks/analytics-dashboard/");
+  await page.getByRole("button", { name: "Copy command" }).click();
+  await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/analytics-dashboard.json",
+  );
+});
+
+for (const path of ["/docs/blocks/", "/docs/blocks/analytics-dashboard/"])
+  test(`${path} fits a phone with text at 200%`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(path);
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    await expect(page.locator("main h1")).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
 
 test("a template in its frame has no header of the site's, and alone on a page it has", async ({
   page,
