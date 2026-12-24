@@ -149,6 +149,8 @@ describe("PolarGrid", () => {
       undefined,
       "@max-[12rem]:hidden",
     ]);
+    // Numbers in place of long names leave a small grid more room.
+    expect(at([0.25, 0.5, 0.75, 1])[1]).toBe("@max-[12rem]:hidden");
     // The rings of a scale by area lie closer towards the rim.
     expect(at([0.25, 0.5, 0.75, 1].map(Math.sqrt), bare)[1]).toBe("@max-[16rem]:hidden");
     expect(at([0.95, 1], bare)).toEqual([undefined]);

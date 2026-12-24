@@ -123,18 +123,21 @@ const thinned = [
   [16, "@max-[16rem]:hidden"],
   [20, "@max-[20rem]:hidden"],
   [24, "@max-[24rem]:hidden"],
+  [28, "@max-[28rem]:hidden"],
 ] as const;
 
 /**
  * The class for every second ring's number, or null to leave it out at any width: numbers on rings that lie close would
  * cover each other in a small grid.
  */
-function thinRings(radii: readonly number[], side: number): string | null {
+function thinRings(radii: readonly number[], side: number, numbered: boolean): string | null {
   const sorted = [...radii].sort((a, b) => a - b);
   const closest = Math.min(...sorted.slice(1).map((at, i) => at - (sorted[i] as number)));
   // The radius that gives each number its line, and the width that leaves it beside the names or their 30%.
-  const needed = Math.min((2 * LINE) / closest + 2 * side, (100 * LINE) / closest / (50 - SIDE));
-  return thinned.find(([width]) => needed <= width)?.[1] ?? null;
+  let needed = Math.min((2 * LINE) / closest + 2 * side, (100 * LINE) / closest / (50 - SIDE));
+  // Where the names fit from 20rem on, only a grid with numbers in their place can be too small: `p-7` is its margin.
+  if (numbered && needed <= NAMED + 1e-9) needed = Math.min(needed, (2 * LINE) / closest + 3.5);
+  return thinned.find(([width]) => needed <= width + 1e-9)?.[1] ?? null;
 }
 
 /** Where a name stands: outside the rim, and with the side that faces the circle at its spoke. */
@@ -183,6 +186,7 @@ export function PolarGrid({
   const thin = thinRings(
     numbers.map(({ at }) => at),
     side,
+    numbered,
   );
 
   return (
