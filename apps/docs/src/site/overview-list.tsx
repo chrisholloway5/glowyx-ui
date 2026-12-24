@@ -1,9 +1,10 @@
 "use client";
 
 import { Input, Label } from "glowyx-ui";
-import { useDeferredValue, useId, useMemo, useState } from "react";
+import { useDeferredValue, useId, useMemo } from "react";
 import { BlockThumbnail } from "./block-thumbnail";
 import { findPieces, type NameRow } from "./find-pieces";
+import { useListQuery } from "./list-query";
 import { PartLink, TextLink } from "./prose";
 
 /** A piece in the list of a page such as All components. */
@@ -36,6 +37,9 @@ function filtered(groups: readonly EntryGroup[], rows: readonly NameRow[], query
     .filter(({ entries }) => entries.length > 0);
 }
 
+/** Only the words are in the address. */
+const NONE: readonly string[] = [];
+
 /** From this many pieces on, a filter helps more than it is in the way. */
 const FILTER_FROM = 12;
 
@@ -55,7 +59,7 @@ export function OverviewList({
   previews?: boolean;
 }) {
   const inputId = useId();
-  const [query, setQuery] = useState("");
+  const [{ q: query }, change] = useListQuery(NONE);
   // Typing stays quick with hundreds of pieces: the list follows a moment later.
   const rows = useMemo(() => rowsOf(groups), [groups]);
   const shown = filtered(groups, rows, useDeferredValue(query));
@@ -74,7 +78,7 @@ export function OverviewList({
               autoComplete="off"
               placeholder="A name or a job, such as modal"
               value={query}
-              onValueChange={setQuery}
+              onValueChange={(q) => change({ q })}
               className="max-w-sm"
             />
             <p role="status" className="text-muted-foreground text-sm">
@@ -125,7 +129,7 @@ export function OverviewList({
             {entries.map((entry) => (
               <li key={entry.id} className="flex min-w-0 flex-col items-start gap-1">
                 {previews ? <BlockThumbnail id={entry.id} /> : null}
-                <TextLink href={entry.href} prefetch={false} className="font-medium">
+                <TextLink href={entry.href} className="font-medium">
                   {entry.title}
                 </TextLink>
                 <p className="text-muted-foreground text-sm">{entry.description}</p>
