@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentPropsWithoutRef, createRef, useState } from "react";
+import { type ComponentPropsWithoutRef, createRef, type ReactNode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -526,6 +526,28 @@ function Resettable({ children, ...props }: ComponentPropsWithoutRef<"form">) {
   );
 }
 
+/** Resets its form and shows something new in one step, as a page does after it has saved. */
+function Saving({ children }: { children: ReactNode }) {
+  const [saved, setSaved] = useState(false);
+  return (
+    <form
+      aria-label="Order"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        // React draws both changes at once only after the event.
+        await Promise.resolve();
+        form.reset();
+        setSaved(true);
+      }}
+    >
+      {saved && children}
+      <Demo name="fruit" />
+      <button type="submit">Save</button>
+    </form>
+  );
+}
+
 function Controlled(props: Partial<ComboboxProps<string>>) {
   const [value, setValue] = useState<string | null>(null);
   return <Demo value={value} onValueChange={setValue} {...props} />;
@@ -700,6 +722,27 @@ describe("Combobox in a form that resets", () => {
       expect(after).not.toBe(before);
       expect(after).toHaveFocus();
     }
+  });
+
+  it.each([
+    [
+      "a message focused by its ref",
+      <p key="new" data-testid="new" tabIndex={-1} ref={(element) => element?.focus()} />,
+    ],
+    // biome-ignore lint/a11y/noAutofocus: it is what this tests
+    ["a field with autoFocus", <input key="new" data-testid="new" autoFocus />],
+    [
+      "another Combobox with autoFocus",
+      <Combobox key="new" items={fruits}>
+        <ComboboxInput data-testid="new" autoFocus />
+      </Combobox>,
+    ],
+  ])("leaves the focus in %s that appears as the form resets", async (_, added) => {
+    render(<Saving>{added}</Saving>);
+    const before = fruitInput();
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(fruitInput()).not.toBe(before);
+    expect(screen.getByTestId("new")).toHaveFocus();
   });
 
   it("stays closed when it started open", async () => {
