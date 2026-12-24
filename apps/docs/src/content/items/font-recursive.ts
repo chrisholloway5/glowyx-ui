@@ -4,7 +4,7 @@ export default {
   kind: "font",
   id: "font-recursive",
   title: "Recursive",
-  description: "One family that slides from sans to casual, and from even to fixed widths.",
+  description: "One family that slides from strict to casual, and from natural to fixed widths.",
   category: "typography",
   keywords: ["variable font", "casual", "developer site", "code font"],
   notes: [

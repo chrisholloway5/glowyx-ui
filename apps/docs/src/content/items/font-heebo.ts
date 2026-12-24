@@ -34,8 +34,8 @@ export default {
     suits: "apps and sites in Hebrew and English",
     goesWith: [
       {
-        font: "font-roboto",
-        for: "Latin letters",
+        font: "font-frank-ruhl-libre",
+        for: "reading",
       },
     ],
     copyright: "Copyright 2014 The Heebo Project Authors (https://github.com/OdedEzer/heebo)",

@@ -4,7 +4,8 @@ export default {
   kind: "font",
   id: "font-big-shoulders",
   title: "Big Shoulders",
-  description: "Condensed letters after Chicago's city signs, for events and large figures.",
+  description:
+    "Tall, condensed letters drawn for the city of Chicago, for events and large figures.",
   category: "typography",
   keywords: ["chicago", "condensed", "event", "music", "large numbers"],
   font: {

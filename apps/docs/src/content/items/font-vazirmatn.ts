@@ -35,8 +35,8 @@ export default {
     suits: "interfaces and texts in Persian",
     goesWith: [
       {
-        font: "font-roboto",
-        for: "Latin letters",
+        font: "font-roboto-mono",
+        for: "code",
       },
     ],
     copyright:
