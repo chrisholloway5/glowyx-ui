@@ -70,12 +70,20 @@ export default {
       component: "Drawer",
       rows: drawerProps,
       inherits: {
-        text: "side takes the place of Base UI's swipeDirection, and there are no snap points. For the other props of Drawer and its parts, see",
+        text: "side takes the place of Base UI's swipeDirection, and Bottom Sheet has the snap points. For the other props of Drawer and its parts, see",
         label: "Base UI Drawer",
         href: baseUi("drawer"),
       },
     },
-    { component: "DrawerContent", rows: drawerContentProps },
+    {
+      component: "DrawerContent",
+      rows: drawerContentProps,
+      inherits: {
+        text: "Its sizes, a body that scrolls between a head and a foot, and drawers that leave the page in use are on the page of",
+        label: "Drawer Layout",
+        href: "/docs/components/drawer-layout/",
+      },
+    },
   ],
   // Closed, only its trigger shows, and how it looks open is in the examples.
   variants: null,
@@ -88,4 +96,8 @@ export default {
     "Read as a dialog named by DrawerTitle. Focus moves in when it opens and back to the trigger when it closes. Swiping is extra: the close button and Escape always work.",
   motion:
     "Slides in from its edge over 150 ms. With reduced motion it appears at once. A swipe moves it with the finger, and the backdrop fades as it goes.",
+  size: {
+    limit: 3800,
+    why: "Four sides, each with its swipe and its sizes, and an edge that resizes it.",
+  },
 } as const satisfies Item;
