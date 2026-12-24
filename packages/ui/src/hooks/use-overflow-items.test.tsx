@@ -14,12 +14,14 @@ function Row({
   labels = names,
   itemWidth = 50,
   itemStyle,
+  moreWidth = () => 30,
   ...options
 }: Partial<UseOverflowItemsOptions> & {
   width?: number | "auto";
   labels?: readonly string[];
   itemWidth?: number | "auto";
   itemStyle?: CSSProperties;
+  moreWidth?: (hidden: number) => number;
 }) {
   const { ref, itemRef, moreRef, hidden } = useOverflowItems({ count: labels.length, ...options });
   return (
@@ -36,7 +38,11 @@ function Row({
           </button>
         ))}
         {hidden.size > 0 && (
-          <button ref={moreRef} type="button" style={{ boxSizing: "border-box", width: 30 }}>
+          <button
+            ref={moreRef}
+            type="button"
+            style={{ boxSizing: "border-box", width: moreWidth(hidden.size) }}
+          >
             More
           </button>
         )}
@@ -73,7 +79,7 @@ describe("useOverflowItems", () => {
     expect(item("Archive")).toBeVisible();
     expect(item("Move")).not.toBeVisible();
     expect(item("Move")).toHaveAttribute("inert");
-    expect(item("Move").style.position).toBe("absolute");
+    expect(item("Move").style.position).toBe("fixed");
   });
 
   it("brings the last item back when exactly its width is free", () => {
@@ -91,11 +97,37 @@ describe("useOverflowItems", () => {
   it("gives a hidden item its own style back", () => {
     const style: CSSProperties = { position: "relative", visibility: "visible" };
     const { rerender } = render(<Row width={210} itemStyle={style} />);
-    expect(item("Delete").style.position).toBe("absolute");
+    expect(item("Delete").style.position).toBe("fixed");
     rerender(<Row width={210} itemStyle={style} labels={["Reply", "Delete"]} />);
     expect(hidden()).toBe("");
     expect(item("Delete").style.position).toBe("relative");
-    expect(item("Delete").style.insetInlineStart).toBe("");
+    expect(item("Delete").style.left).toBe("");
+  });
+
+  it("puts what it hides where no box can be scrolled to, whatever the item's own direction", () => {
+    const { unmount } = render(<Row width={210} itemStyle={{ direction: "rtl" }} />);
+    expect(item("Delete").style.position).toBe("fixed");
+    expect(item("Delete").style.left).toBe("-99999px");
+    unmount();
+    const from = document.body.appendChild(document.createElement("div"));
+    from.style.direction = "rtl";
+    render(<Row width={210} itemStyle={{ direction: "ltr" }} />, { container: from });
+    expect(item("Delete").style.right).toBe("-99999px");
+    expect(item("Delete").style.left).toBe("auto");
+  });
+
+  it("comes to rest when the button gets narrower with more hidden", () => {
+    // As "+11" is narrower than "+10": either answer asks for the other one.
+    const moreWidth = (hidden: number) => (hidden === 2 ? 31 : 30);
+    render(<Row width={210} moreWidth={moreWidth} />);
+    const seen: (string | null)[] = [];
+    for (let i = 0; i < 8; i++) {
+      const button = more();
+      if (button) act(() => triggerResize(button));
+      act(() => vi.advanceTimersByTime(16));
+      seen.push(hidden());
+    }
+    expect(new Set(seen.slice(4))).toEqual(new Set(["Archive,Move,Delete"]));
   });
 
   it("measures an item whose size changes, once a frame", () => {

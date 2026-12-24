@@ -39,15 +39,17 @@ export interface UseOverflowItemsReturn {
 const none: ReadonlySet<number> = new Set();
 
 /**
- * Out of the row but still laid out, so that it can be measured again. Far off before the start,
- * where no box can be scrolled to, it also has the room not to wrap.
+ * Out of the row but still laid out, so that it can be measured again. Far off, it has the room not to
+ * wrap. Fixed, it makes nothing scroll, except inside a transform: there only the side before the
+ * start of what is around the row is out of reach, whatever the direction of the item itself.
  */
-const away = {
-  position: "absolute",
+const away = (rtl: boolean) => ({
+  position: "fixed",
   visibility: "hidden",
-  "inset-block-start": "0",
-  "inset-inline-start": "-99999px",
-};
+  top: "0",
+  left: rtl ? "auto" : "-99999px",
+  right: rtl ? "-99999px" : "auto",
+});
 
 const isSame = (a: ReadonlySet<number>, b: ReadonlySet<number>) =>
   a.size === b.size && [...a].every((index) => b.has(index));
@@ -120,11 +122,13 @@ function createRow(measureSoon: () => void) {
       return;
     }
     const { style } = element;
+    const around = row.box?.parentElement;
+    const styles = Object.entries(away(!!around && getComputedStyle(around).direction === "rtl"));
     before.set(
       element,
-      Object.keys(away).map((name) => [name, style.getPropertyValue(name)]),
+      styles.map(([name]) => [name, style.getPropertyValue(name)]),
     );
-    for (const [name, value] of Object.entries(away)) style.setProperty(name, value);
+    for (const [name, value] of styles) style.setProperty(name, value);
   };
   const forget = (element: HTMLElement | undefined) => {
     if (!element) return;
@@ -195,6 +199,8 @@ export function useOverflowItems({
   const [row] = useState(() => createRow(() => measure.current(flushSync)));
   /** The width of the "more" button when it was last there. */
   const moreWidth = useRef(0);
+  /** The sizes of the last measure, and how often they were met in a row. */
+  const met = useRef({ sizes: "", times: 0 });
   const focusMore = useRef(false);
 
   const ranks = Array.from({ length: count }, (_, index) => priority?.(index) ?? 0);
@@ -222,7 +228,12 @@ export function useOverflowItems({
         // and the observer calls again when it shows.
         else if (getComputedStyle(item).display !== "none") return;
       }
-      if (more) moreWidth.current = widthOf(more) || moreWidth.current;
+      const sizes = [asked, room, gap, ...widths].join();
+      met.current = { sizes, times: sizes === met.current.sizes ? met.current.times + 1 : 0 };
+      const now = (more && widthOf(more)) || moreWidth.current;
+      // "+11" may be narrower than "+10", and each then asks for the other. When only the button goes
+      // on changing, its widest holds.
+      moreWidth.current = met.current.times > 2 ? Math.max(moreWidth.current, now) : now;
       row.stale = false;
       answered.current = asked;
 

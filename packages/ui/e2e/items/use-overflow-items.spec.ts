@@ -54,6 +54,24 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`words of the other direction make no ${dir} page scroll`, { tag: "@engines" }, async ({
+    page,
+  }) => {
+    await open(page, { dir });
+    const other = dir === "ltr" ? "rtl" : "ltr";
+    // Names in Arabic on an English page, or the other way round. Inside a transform nothing is
+    // fixed to the window any more.
+    for (const box of ["", "; transform: scale(1)"]) {
+      await page.getByTestId("row").evaluate((row, direction) => {
+        for (const item of row.children) (item as HTMLElement).dir = direction;
+      }, other);
+      expect((await resize(page, `width: 200px${box}`)).at(-1)).toMatch(/more$/);
+      expect(await resize(page, `width: 600px${box}`)).toHaveLength(6);
+    }
+  });
+}
+
 test("the last item is back at exactly the width of all", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   // A row that shrinks to its items is as wide as all of them.

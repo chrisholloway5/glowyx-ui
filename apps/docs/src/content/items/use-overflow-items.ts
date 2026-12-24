@@ -82,7 +82,7 @@ export default {
   accessibility:
     'When an item that has the focus gets hidden, the focus goes to the "more" button. When everything fits again and that button goes, it goes to the first item that came back. Give an icon button a name, such as "More actions".',
   size: {
-    limit: 1800,
+    limit: 1900,
     why: "It measures, hides and brings back the items itself, and carries the focus along, so that no component that uses it has to.",
   },
 } as const satisfies Item;
