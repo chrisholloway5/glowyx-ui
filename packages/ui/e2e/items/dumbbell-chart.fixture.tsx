@@ -21,6 +21,15 @@ createRoot(document.getElementById("root") as HTMLElement).render(
     </div>
     <div style={{ width: 640 }}>
       <DumbbellChart {...shared} label="Wide" labels="gap" direction />
+      <DumbbellChart
+        {...shared}
+        data={[{ place: "At the end", from: 9600, to: 9800 }]}
+        series={[
+          { key: "from", label: "Women" },
+          { key: "to", label: "WWWWWW MMMMMM" },
+        ]}
+        label="Names"
+      />
     </div>
   </>,
 );

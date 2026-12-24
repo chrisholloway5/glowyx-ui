@@ -66,6 +66,21 @@ test("writes each change once, on the line or beside it, and an arrow only with 
   }
 });
 
+test("writes wide names in full, and side by side where their dots are close", async ({ page }) => {
+  await open(page);
+  const chart = page.getByRole("figure", { name: "Names" });
+  const texts = part(chart, "head-text");
+  await expect(texts).toHaveCount(2);
+  for (const text of await texts.all()) {
+    expect(await text.evaluate((one) => one.scrollWidth - one.clientWidth)).toBeLessThanOrEqual(0);
+  }
+  const [first, last] = await boxes(texts);
+  const frame = await chart.boundingBox();
+  if (!first || !last || !frame) throw new Error("A part has no box");
+  expect(last.x).toBeGreaterThan(first.x + first.width + 10);
+  expect(last.x + last.width).toBeLessThanOrEqual(frame.x + frame.width + 0.5);
+});
+
 test("puts each name over its dot in the first row, and a legend in a narrow chart", async ({
   page,
 }) => {

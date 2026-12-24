@@ -137,6 +137,28 @@ describe("DumbbellChart", () => {
     expect(slots("line")).toHaveLength(3);
   });
 
+  it("writes the change between the series that show, and names only those", () => {
+    const data = rows.slice(1, 2);
+    render(chart({ series: three, data, labels: "gap", hiddenSeries: ["after"] }));
+    expect(slots("gap").map((gap) => gap.textContent)).toEqual(["+6", "+6"]);
+    expect(slots("head-label").map((name) => name.textContent)).toEqual(["2015", "2020"]);
+  });
+
+  it("neither points nor judges where the first or the last value is missing", () => {
+    render(chart({ series: three, data: rows.slice(3), direction: true, goodWhen: "up" }));
+    expect(slots("line")).toHaveLength(1);
+    expect(slots("line")[0]?.style.getPropertyValue("--chart-color")).toBe("");
+    expect(slots("head")).toHaveLength(0);
+  });
+
+  it("writes the change in the widest stretch, and not over the dot between", () => {
+    const data = [{ city: "Oslo", before: 0, between: 60, after: 100 }];
+    render(chart({ series: three, data, labels: "gap", baseline: "zero" }));
+    const [first, between] = slots("dot").map((dot) => Number.parseFloat(dot.style.left));
+    const at = Number.parseFloat(slots("gap")[0]?.style.left ?? "");
+    expect(at).toBeCloseTo(((first as number) + (between as number)) / 2, 1);
+  });
+
   it("picks a sorted row by its name", async () => {
     const onValueChange = vi.fn();
     render(chart({ sort: "gap", onValueChange }));

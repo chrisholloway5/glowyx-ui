@@ -124,7 +124,7 @@ export default {
     {
       id: "equal-values",
       title: "Equal values",
-      text: "Dots at the same place all stay in sight: the earlier one grows and stands as a ring around the later one. A row that lacks a value has its other dots, and its line joins only those.",
+      text: "Dots at the same place all stay in sight: the earlier one grows and stands as a ring around the later one. A row that lacks a value has its other dots, and its line joins only those. Without its first or last value it has no change, and so no arrow and no colour for better or worse.",
     },
     layoutNote(
       "A horizontal chart is as high as its rows need: 1.5, 1.75 or 2.25rem each, by `size`. A vertical one is 10, 16 or 24rem high, and a height in `className` wins.",

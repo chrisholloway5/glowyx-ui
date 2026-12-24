@@ -4,7 +4,6 @@ import { cn } from "cn";
 import {
   type CSSProperties,
   type ForwardedRef,
-  Fragment,
   forwardRef,
   type ReactElement,
   type RefAttributes,
@@ -86,8 +85,7 @@ interface Look {
   direction: boolean;
   labels: NonNullable<ErasedProps["labels"]>;
   goodWhen: NonNullable<ErasedProps["goodWhen"]>;
-  /** The change of each row as text. Null where a value is missing. */
-  changes: readonly (string | null)[];
+  writeChange: (change: number) => string;
 }
 
 interface Dot {
@@ -99,8 +97,25 @@ interface Dot {
 
 const percent = (n: number) => `${round(n)}%`;
 
+/** The last of a row's values less the first. Null where one of those two is missing. */
+function changeOf(values: readonly (number | null | undefined)[]): number | null {
+  const [first] = values;
+  const last = values[values.length - 1];
+  return values.length < 2 || first == null || last == null ? null : last - first;
+}
+
 /** A row's dots with the line behind them. */
-function Dumbbell({ row, dots, look }: { row: number; dots: readonly Dot[]; look: Look }) {
+function Dumbbell({
+  row,
+  dots,
+  change,
+  look,
+}: {
+  row: number;
+  dots: readonly Dot[];
+  change: number | null;
+  look: Look;
+}) {
   const { slot, orientation, band, x, formatValue } = useChartFrame("DumbbellChart");
   const [first] = dots;
   const last = dots[dots.length - 1];
@@ -113,15 +128,22 @@ function Dumbbell({ row, dots, look }: { row: number; dots: readonly Dot[]; look
   const middle = percent(x(row));
   const [low, ...others] = [...dots].sort((a, b) => a.at - b.at) as [Dot, ...Dot[]];
   const high = others[others.length - 1] ?? low;
-  const gap = `${round(high.at - low.at)}${unit}`;
+  // The widest stretch of the line without a dot, which has room for the change.
+  let [free, centre] = [0, low.at];
+  others.forEach(({ at }, i) => {
+    const before = (others[i - 1] ?? low).at;
+    if (at - before > free) [free, centre] = [at - before, (at + before) / 2];
+  });
+  const gap = `${round(free)}${unit}`;
 
-  // "up" is more, which in a column lies higher: at a smaller distance from the top.
-  const change = last.value - first.value;
-  const better = look.goodWhen === "none" || change === 0 ? null : change > 0;
+  const better = look.goodWhen === "none" || !change ? null : change > 0;
   const tone =
     better === null ? null : toneStyle(better === (look.goodWhen === "up") ? "up" : "down").color;
+  // "up" is more, which in a column lies higher: at a smaller distance from the top.
   const onwards = last.at >= first.at;
-  const wedge = look.direction && dots.length === 2;
+  // Without the first or the last value nobody knows which way it went.
+  const arrow = look.direction && change !== null;
+  const wedge = arrow && dots.length === 2;
   // Which way the arrow looks, as the place of its point in the polygons below.
   const cut = (narrow: number, blunt: number) => {
     const corners = [
@@ -161,18 +183,17 @@ function Dumbbell({ row, dots, look }: { row: number; dots: readonly Dot[]; look
     );
   };
   const wide = (content: string) => `${longestText([content]) + 0.5}ch`;
-  const outside = (name: string, dot: Dot, side: -1 | 1) => {
-    const content =
-      name === "gap" ? (look.changes[row] ?? "") : formatValue(dot.value, dot.item.index);
+  const outside = (dot: Dot, side: -1 | 1) => {
+    const content = formatValue(dot.value, dot.item.index);
     const room = level
       ? // At the end the frame keeps a gutter for it. On the other side are the names of the rows.
         side > 0
         ? "1px"
         : `${round(dot.at)}cqi - ${CLEAR - 8}px - ${wide(content)}`
       : `${round(band)}cqi - ${wide(content)}`;
-    return text(name, content, dot.at, side, room);
+    return text("value", content, dot.at, side, room);
   };
-  const changed = look.labels === "gap" ? look.changes[row] : null;
+  const changed = look.labels === "gap" && change !== null ? look.writeChange(change) : null;
   const needed = changed ? (level ? `${wide(changed)} + 48px` : "56px") : "0px";
   // Up is the start of a column, so there the number goes over the dots.
   const beyond = level ? high : low;
@@ -203,7 +224,7 @@ function Dumbbell({ row, dots, look }: { row: number; dots: readonly Dot[]; look
           }}
         />
       ) : null}
-      {look.direction && dots.length > 1 ? (
+      {arrow ? (
         <span
           data-slot={`${slot}-head`}
           data-towards={level ? (onwards ? "right" : "left") : onwards ? "down" : "up"}
@@ -263,13 +284,13 @@ function Dumbbell({ row, dots, look }: { row: number; dots: readonly Dot[]; look
       })}
       {look.labels === "values" ? (
         <>
-          {outside("value", high, 1)}
-          {dots.length > 1 ? outside("value", low, -1) : null}
+          {outside(high, 1)}
+          {dots.length > 1 ? outside(low, -1) : null}
         </>
       ) : null}
       {changed ? (
         <>
-          {text("gap", changed, (low.at + high.at) / 2, 0, `${gap} - (${needed})`)}
+          {text("gap", changed, centre, 0, `${gap} - (${needed})`)}
           {/* The one or the other: this one goes when the line has room for it. */}
           {text(
             "gap",
@@ -306,7 +327,8 @@ function Active({ look }: { look: Look }) {
   if (row === null) return null;
   const { slot, orientation, values, x, y } = frame;
   const level = orientation === "horizontal";
-  const dots = dotsOf(shownSeries(frame, undefined, slot), values, row, (_, value) => y(value));
+  const shown = shownSeries(frame, undefined, slot);
+  const dots = dotsOf(shown, values, row, (_, value) => y(value));
   return (
     <div data-slot={`${slot}-active`} className="absolute inset-0 print:hidden">
       {dots.map(({ item, at }) => (
@@ -321,7 +343,12 @@ function Active({ look }: { look: Look }) {
           }}
         />
       ))}
-      <Dumbbell row={row} dots={dots} look={look} />
+      <Dumbbell
+        row={row}
+        dots={dots}
+        change={changeOf(shown.map(({ index }) => values[index]?.[row]))}
+        look={look}
+      />
     </div>
   );
 }
@@ -367,7 +394,8 @@ function Dumbbells(look: Look) {
         // The dots come apart from the middle of their row.
         const middle = dots.reduce((sum, { at }) => sum + at, 0) / dots.length;
         const now = dots.map((dot) => ({ ...dot, at: middle + (dot.at - middle) * reveal }));
-        return <Dumbbell key={row} row={row} dots={now} look={look} />;
+        const change = changeOf(shown.map(({ index }) => values[index]?.[row]));
+        return <Dumbbell key={row} row={row} dots={now} change={change} look={look} />;
       })}
       <Active look={look} />
     </div>
@@ -377,23 +405,27 @@ function Dumbbells(look: Look) {
 /** The names over the dots of the first row, moved on where those are close. Without room for them it is a legend. */
 function Heads({ legendLabel }: { legendLabel: string | undefined }) {
   const frame = useChartFrame("DumbbellChart");
-  const { slot, series, visible, values, y } = frame;
+  const { slot, series, hidden, visible, values, y } = frame;
   const [row] = visible;
   if (row === undefined) return null;
-  const dots = dotsOf(series, values, row, (_, value) => y(value)).sort((a, b) => a.at - b.at);
-  const whole = dots.length === series.length;
+  const shown = shownSeries(frame, undefined, slot);
+  const dots = dotsOf(shown, values, row, (_, value) => y(value)).sort((a, b) => a.at - b.at);
+  const [first] = dots;
+  const whole = first !== undefined && dots.length === shown.length;
   const plot =
     "(100cqi - var(--chart-gutter) - var(--chart-gutter-end) - var(--chart-names-end)) / 100";
   // From the gutter for the rows' names to the end of the one for the numbers.
   const across =
     "mr-[calc((var(--chart-gutter-end)+var(--chart-names-end))*-1)] ml-[calc(var(--chart-gutter)*-1)] min-w-0 [grid-area:above]";
-  /** The room for a name with its shape. */
-  const wide = (dot: Dot) => `(${longestText([dot.item.label]) + 1}ch + 16px)`;
+  // When they don't all fit, each has its share of the row, by its letters.
+  const lengths = dots.map(({ item }) => longestText([item.label]) + 2);
+  const letters = lengths.reduce((sum, length) => sum + length, 0);
   return (
     <>
       <ChartLegend
         series={series}
         swatch="point"
+        hidden={hidden}
         label={legendLabel}
         className={cn(across, whole && "@xs:[display:none]")}
       />
@@ -404,31 +436,43 @@ function Heads({ legendLabel }: { legendLabel: string | undefined }) {
           dir="ltr"
           className={cn(across, "[display:none] @xs:flex")}
         >
-          {dots.map((dot, i) => {
-            const before = dots[i - 1];
-            const away = round(dot.at - (before?.at ?? 0));
+          {/* Half a shape less, so that each shape stands over its dot, with its name after it. */}
+          <span
+            data-slot={`${slot}-head-space`}
+            style={{
+              flexBasis: `calc(${plot} * ${round(first.at)} + var(--chart-gutter) - 0.3125rem)`,
+            }}
+          />
+          {dots.map(({ item, at }, i) => {
+            const next = dots[i + 1];
             return (
-              <Fragment key={dot.item.key}>
+              // As wide as the way to the next dot, and never narrower than its name, which then moves the next one on.
+              <span
+                key={item.key}
+                data-slot={`${slot}-head-label`}
+                data-series={item.key}
+                className={cn(
+                  "flex items-center gap-1.5 text-foreground leading-4",
+                  next && "pe-3",
+                )}
+                style={{
+                  flexBasis: next ? `calc(${plot} * ${round(next.at - at)})` : undefined,
+                  // The room between names goes before the one in front of them.
+                  flexShrink: 99,
+                }}
+              >
+                <ChartSwatch swatch="point" index={item.index} color={item.color} />
                 <span
-                  data-slot={`${slot}-head-space`}
-                  className={cn("shrink", before && "min-w-3")}
+                  data-slot={`${slot}-head-text`}
+                  dir="auto"
+                  className="truncate"
                   style={{
-                    // Each shape stands over its dot, and its name after it.
-                    flexBasis: `calc(${plot} * ${away} - 5px ${before ? `- (${wide(before)} - 5px)` : "+ var(--chart-gutter)"})`,
+                    maxWidth: `calc(${round(((lengths[i] ?? 0) / letters) * 100)}cqi - 1.75rem)`,
                   }}
-                />
-                <span
-                  data-slot={`${slot}-head-label`}
-                  data-series={dot.item.key}
-                  className="flex min-w-0 items-center gap-1.5 text-foreground leading-4"
-                  style={{ flexBasis: `calc${wide(dot)}` }}
                 >
-                  <ChartSwatch swatch="point" index={dot.item.index} color={dot.item.color} />
-                  <span data-slot={`${slot}-head-text`} dir="auto" className="truncate">
-                    {dot.item.label}
-                  </span>
+                  {item.label}
                 </span>
-              </Fragment>
+              </span>
             );
           })}
         </div>
@@ -461,12 +505,6 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DumbbellChart(
   const locale = useFormatLocale(props.locale);
   const level = orientation === "horizontal";
 
-  /** The last of these series less the first. */
-  const changeOf = (values: readonly (number | null | undefined)[]) => {
-    const [first] = values;
-    const last = values[values.length - 1];
-    return values.length < 2 || first == null || last == null ? null : last - first;
-  };
   const listed = data.map((row, place) => {
     const values = series.map(({ key }) => readValue(row, key));
     const change = changeOf(values);
@@ -486,13 +524,15 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DumbbellChart(
     locale,
     { ...format, signDisplay: "exceptZero" },
   );
-  const changes = listed.map(({ change }) => (change === null ? null : signed.format(change)));
   const write = (value: number | null | undefined) =>
     value === null || value === undefined ? noValueLabel : number.format(value);
 
   // Room for the numbers beyond the outer dots: in a gutter at the right, and on the axis everywhere else.
   const known = values.flat().filter((value): value is number => value !== null);
-  const texts = labels === "gap" ? changes.map((change) => change ?? "") : known.map(write);
+  const texts =
+    labels === "gap"
+      ? listed.map(({ change }) => (change === null ? "" : signed.format(change)))
+      : known.map(write);
   const longest = labels === "none" ? 0 : longestText(texts);
   const reach: number[] = [];
   if (longest > 0 && known.length > 0) {
@@ -556,7 +596,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DumbbellChart(
     >
       {heads ? <Heads legendLabel={text?.legend} /> : null}
       <ChartPlot>
-        <Dumbbells direction={direction} labels={labels} goodWhen={goodWhen} changes={changes} />
+        <Dumbbells
+          direction={direction}
+          labels={labels}
+          goodWhen={goodWhen}
+          writeChange={signed.format}
+        />
       </ChartPlot>
       {children}
     </ChartFrame>
