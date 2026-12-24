@@ -238,6 +238,14 @@ export type { Side } from "./lib/types.js";
     await expect(lists(broken)).rejects.toThrow("items/new.ts: has no entry as its default export");
   });
 
+  it("say what to do when a merge has left its marks in one", async () => {
+    const merged = `<<<<<<< HEAD\n${read("registry.json")}`;
+    const tree = folderOf({ ...madeUp, "registry.json": merged });
+    await expect(lists(tree)).rejects.toThrow(
+      /^registry\.json: isn't JSON.*Take either side of a merge, and run npm run sync\.$/,
+    );
+  });
+
   it("have names, for git add", () => {
     const { stdout } = spawnSync(process.execPath, ["scripts/sync/run.ts", "--list"], {
       cwd: repo,

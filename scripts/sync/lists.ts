@@ -46,9 +46,17 @@ export const written = [
   ...Object.keys(pageParts({ items: [] })),
 ];
 
-/** Another value for a key, in its place. */
-function withKey(json: string, key: string, value: unknown): string {
-  return JSON.stringify({ ...JSON.parse(json), [key]: value }, null, 2);
+/** The text of a JSON file with another value for a key, in its place. */
+function withKey(library: Library, path: string, key: string, value: unknown): string {
+  let json: object;
+  try {
+    json = JSON.parse(library.read(path));
+  } catch {
+    throw new Problems(
+      `${path}: isn't JSON any more. Take either side of a merge, and run npm run sync.`,
+    );
+  }
+  return JSON.stringify({ ...json, [key]: value }, null, 2);
 }
 
 export interface Lists {
@@ -80,8 +88,8 @@ export async function lists(root = repo): Promise<Lists> {
     ...Object.entries(whole).map(
       ([path, make]) => [path, `${FIRST_LINE}\n\n${make(library)}\n`] as const,
     ),
-    [MANIFEST, withKey(library.read(MANIFEST), "exports", packageExports(library))] as const,
-    [REGISTRY, withKey(library.read(REGISTRY), "items", registryItems(library))] as const,
+    [MANIFEST, withKey(library, MANIFEST, "exports", packageExports(library))] as const,
+    [REGISTRY, withKey(library, REGISTRY, "items", registryItems(library))] as const,
   ];
   const current = (path: string) =>
     existsSync(join(root, path)) ? readFileSync(join(root, path), "utf8") : undefined;
