@@ -142,9 +142,13 @@ export const InlineList = forwardRef<HTMLElement, InlineListProps>(function Inli
   const firstNew = useRef<HTMLElement | null>(null);
   useIsomorphicLayoutEffect(() => {
     const element = firstNew.current;
-    if (goTo.current === null || !element) return;
+    // Whoever keeps `expanded` may take a while to answer. Until then the button is there.
+    if (goTo.current === null || !element || rest > 0) return;
     goTo.current = null;
-    // The button is gone, and Tab would start again at the top of the page.
+    // The button is gone, and Tab would start again at the top of the page. Unless somebody has gone on
+    // to something else meanwhile.
+    const { activeElement, body } = element.getRootNode() as Document;
+    if (activeElement && activeElement !== body) return;
     const [link] = tabbableIn(element);
     if (link) {
       link.focus({ preventScroll: true });

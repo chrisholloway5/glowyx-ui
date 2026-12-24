@@ -79,7 +79,7 @@ describe("InlineList", () => {
       true,
       expect.objectContaining({ reason: "trigger-press" }),
     );
-    expect(document.activeElement).toHaveTextContent("Chen,");
+    expect(document.activeElement).toBe(screen.getByText(/^Chen/));
     await user.tab();
     expect(document.querySelector("[tabindex]")).toBeNull();
   });
@@ -122,6 +122,30 @@ describe("InlineList", () => {
     expect(onExpandedChange).toHaveBeenCalledOnce();
     rerender(list(true));
     expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("waits for a slow answer, and leaves the focus where somebody has taken it", async () => {
+    const user = userEvent.setup();
+    const list = (expanded: boolean, label = "Crew") => (
+      <>
+        <InlineList items={names} max={2} more="button" expanded={expanded} aria-label={label} />
+        <input />
+      </>
+    );
+    const { rerender } = render(list(false));
+    await user.click(screen.getByRole("button"));
+    // Something else changes first, as when the rest is being fetched.
+    rerender(list(false, "Crew, loading"));
+    rerender(list(true));
+    expect(document.activeElement).toBe(screen.getByText(/^Chen/));
+
+    rerender(list(false));
+    await user.click(screen.getByRole("button"));
+    await user.click(screen.getByRole("textbox"));
+    rerender(list(false, "Crew, loading"));
+    expect(screen.getByRole("textbox")).toHaveFocus();
+    rerender(list(true));
+    expect(screen.getByRole("textbox")).toHaveFocus();
   });
 
   it("parts facts by signs for the eye, and by a comma for the ear", () => {
