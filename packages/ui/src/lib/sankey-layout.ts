@@ -289,6 +289,9 @@ export function sankeyLayout(graph: Graph, options: SankeyOptions): SankeyLayout
       const to = (tops[target] as number) + (arrives[link] as number);
       return total + Math.abs(from - to) * (widths[link] as number);
     }, 0);
+  /** Whether nothing is linked to it. Such nodes stand last. */
+  const alone = (node: number) =>
+    nodes[node]?.incoming.length === 0 && nodes[node]?.outgoing.length === 0;
   /** Brings a column level with what it is linked to on one side. */
   const level = (column: number[], before: boolean) => {
     const wanted = new Map<number, { top: number; middle: number }>();
@@ -310,7 +313,7 @@ export function sankeyLayout(graph: Graph, options: SankeyOptions): SankeyLayout
         node,
         weight > 0
           ? { top: top / weight, middle: center / weight }
-          : { top: tops[node] as number, middle: middle(node) },
+          : { top: tops[node] as number, middle: alone(node) ? Number.MAX_VALUE : middle(node) },
       );
     }
     const want = (node: number) => wanted.get(node) as { top: number; middle: number };
@@ -327,12 +330,7 @@ export function sankeyLayout(graph: Graph, options: SankeyOptions): SankeyLayout
   };
 
   for (const column of columns) {
-    // Nodes that nothing is linked to stand last.
-    if (order === "auto") {
-      const alone = (node: number) =>
-        Number(nodes[node]?.incoming.length === 0 && nodes[node]?.outgoing.length === 0);
-      column.sort((a, b) => alone(a) - alone(b));
-    }
+    if (order === "auto") column.sort((a, b) => Number(alone(a)) - Number(alone(b)));
     let top = (room - sum(column, heights) - gap * (column.length - 1)) / 2;
     for (const node of column) {
       tops[node] = Math.max(0, top);

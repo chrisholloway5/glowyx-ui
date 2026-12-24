@@ -287,6 +287,13 @@ describe("the order", () => {
     expect(crossings(lay(links))).toBe(0);
   });
 
+  it("keeps nodes without links last, also when another is drawn down to its target", () => {
+    const nodes = [..."xabcd"].map((id) => ({ id }));
+    const { at } = lay(flow("a>c 11, c>d 19, b>d 2"), box, nodes);
+    expect(at.x?.column).toBe(at.b?.column);
+    expect(at.x?.y).toBeGreaterThan(at.b?.y as number);
+  });
+
   it("is the nodes' own on request", () => {
     const { data, layout } = lay(stages(4, 8, 2), { ...box, order: "data" });
     const tops = new Map<number, number>();
