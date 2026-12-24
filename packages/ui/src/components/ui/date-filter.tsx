@@ -95,7 +95,7 @@ const english = {
   incomplete: "Fill this in to filter.",
 } satisfies OwnLabels;
 
-/** `container` is the element its lists, and the form of DateFilter, are rendered into. Default: the page's body. */
+/** The container is what its lists, and the form of DateFilter, are rendered into. Default: the page's body. */
 interface SharedProps extends Pick<PopoverContentProps, "container"> {
   /** The condition, when you keep it yourself. `null` is none. */
   value?: DateFilterValue | null | undefined;
