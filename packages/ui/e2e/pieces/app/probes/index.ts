@@ -4,5 +4,5 @@ export { frames, setMode, settle } from "./calm.ts";
 export { cutOff, largeText, sideways } from "./fit.ts";
 export { focusProblems } from "./focus.ts";
 export { strays } from "./marked.ts";
-export { endless } from "./motion.ts";
+export { type Box, look, restless, running, watch, whose } from "./motion.ts";
 export { type Graphic, graphics, hide } from "./paint.ts";

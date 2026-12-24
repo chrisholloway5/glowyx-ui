@@ -10,6 +10,7 @@ const faults: Readonly<Record<string, RegExp>> = {
   "console-warning": /^warning: this was not expected$/,
   "console-second": /^error: only one at a time$/,
   "console-request": /^asks for https:\/\/example\.com\/portrait\.png/,
+  "console-late": /^error: a late complaint$/,
   "axe-dark": /^in dark mode, color-contrast: /,
   "axe-target": /^target-size: /,
   "narrow-wide": /^at 320px, the page is \d+px wide in 320px: div "Wide" by \d+px$/,
@@ -19,13 +20,19 @@ const faults: Readonly<Record<string, RegExp>> = {
   "focus-hidden": /^button "Where am I\?" doesn't show its focus$/,
   "focus-nameless": /^button takes focus and has no name$/,
   "reduced-motion-css": /^spin runs on div$/,
-  "reduced-motion-script": /^the picture changes though nobody touches the page$/,
+  "reduced-motion-script": /^div moves or changes by itself, at \d+,\d+ \(\d+ × \d+ px\)$/,
+  "reduced-motion-carousel": /^div moves by itself \(transform\)$/,
+  "reduced-motion-pictures": /^div moves or changes by itself, at \d+,\d+ \(80 × 80 px\)$/,
+  "reduced-motion-typing": /^the words of p.* change more than once a second$/,
   "forced-colors-bar": /^div can't be seen in forced colours$/,
   "forced-colors-track": /^span can't be seen in forced colours$/,
   "forced-colors-words": /^p "Words that go stay" can't be seen in forced colours$/,
   "wireframe-contrast": /^color-contrast: /,
   "marked-forgotten": /^i "unmarked" has inline-flex px-2, and neither/,
 };
+
+/** Pages with nothing wrong, so no check may say anything of them. */
+const soundPages = ["sound", "sound-countdown"];
 
 /** What server.ts says of the pages that a server and a browser don't agree on. */
 const serverFaults: Readonly<Record<string, RegExp>> = {
@@ -46,7 +53,9 @@ test("every check has a fault to see, and every fault a check", () => {
     name.endsWith(".tsx"),
   );
   expect(files.sort()).toEqual(
-    ["sound", ...Object.keys({ ...faults, ...serverFaults })].map((name) => `${name}.tsx`).sort(),
+    [...soundPages, ...Object.keys({ ...faults, ...serverFaults })]
+      .map((name) => `${name}.tsx`)
+      .sort(),
   );
   const seen = names.filter((name) => Object.keys(faults).some((f) => f.startsWith(`${name}-`)));
   expect(seen).toEqual(names satisfies CheckName[]);
@@ -62,18 +71,20 @@ for (const [fault, problem] of Object.entries(faults)) {
 
 test("the check server sees what a server and a browser don't agree on, and nothing else", async () => {
   test.setTimeout(180_000);
-  const problems = await serverProblems(["sound", ...Object.keys(serverFaults)].map(page));
+  const problems = await serverProblems([...soundPages, ...Object.keys(serverFaults)].map(page));
   for (const [fault, problem] of Object.entries(serverFaults)) {
     expect(
       problems.filter((line) => problem.test(line)),
       fault,
     ).not.toEqual([]);
   }
-  expect(problems.filter((line) => line.includes(" sound "))).toEqual([]);
+  expect(problems.filter((line) => /^faults sound/.test(line))).toEqual([]);
 });
 
-for (const name of names) {
-  test(`the check ${name} has nothing to say about a sound page`, async ({ page: tab }) => {
-    expect(await checks[name](tab, page("sound"))).toEqual([]);
-  });
+for (const sound of soundPages) {
+  for (const name of names) {
+    test(`the check ${name} has nothing to say about ${sound}`, async ({ page: tab }) => {
+      expect(await checks[name](tab, page(sound))).toEqual([]);
+    });
+  }
 }

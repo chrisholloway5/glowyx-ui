@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 import sharp from "sharp";
 import type { CheckName } from "../../../../apps/docs/src/content/item.ts";
+import type { Box } from "./app/probes/index.ts";
 import type { Shown } from "./list.ts";
 import { openPiece, type PieceOptions } from "./page.ts";
 
@@ -12,11 +13,16 @@ async function openCalm(page: Page, shown: Shown, options: PieceOptions = {}): P
 
 const calm = (page: Page) => page.emulateMedia({ reducedMotion: "reduce" });
 
-/** The pixels of what the window shows, four numbers each. */
-async function pixels(page: Page) {
+/** A picture of the window: where it is, and its pixels with four numbers each. */
+interface Picture extends Box {
+  png: Buffer;
+  data: Buffer;
+}
+
+async function pixels(page: Page): Promise<Picture> {
   const png = await page.screenshot({ scale: "css" });
   const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  return { data, width: info.width, height: info.height };
+  return { png, data, x: 0, y: 0, width: info.width, height: info.height };
 }
 
 /** Makes the window as tall as the page, so that a picture holds all of it, at the places the page says. */
@@ -27,24 +33,47 @@ async function wholePage(page: Page): Promise<void> {
   await page.evaluate(() => window.probes.settle());
 }
 
-type Picture = Awaited<ReturnType<typeof pixels>>;
-type Box = { x: number; y: number; width: number; height: number };
+const holds = (box: Box, x: number, y: number) =>
+  x >= box.x - 1 && x < box.x + box.width + 1 && y >= box.y - 1 && y < box.y + box.height + 1;
 
-/** Whether any colour in a box differs between two pictures by more than `slack`, out of 255. */
-function differ(a: Picture, b: Picture, box: Box, slack = 12): boolean {
-  if (a.width !== b.width || a.height !== b.height) return true;
-  const [left, top] = [Math.max(0, Math.floor(box.x)), Math.max(0, Math.floor(box.y))];
-  const right = Math.min(a.width, b.width, Math.ceil(box.x + box.width));
-  const bottom = Math.min(a.height, b.height, Math.ceil(box.y + box.height));
+interface Compared {
+  /** Where to look. Default all of it. */
+  box?: Box;
+  /** Places that may change. */
+  except?: readonly Box[];
+  /** By how much a colour may differ, out of 255. */
+  slack?: number;
+}
+
+/** The part in which two pictures of the same place differ, if they do. */
+function changed(
+  a: Picture,
+  b: Picture,
+  { box = a, except = [], slack = 12 }: Compared = {},
+): Box | undefined {
+  if (a.width !== b.width || a.height !== b.height) return a;
+  if (a.png.equals(b.png)) return undefined;
+  const left = Math.max(0, Math.floor(box.x - a.x));
+  const top = Math.max(0, Math.floor(box.y - a.y));
+  const right = Math.min(a.width, Math.ceil(box.x - a.x + box.width));
+  const bottom = Math.min(a.height, Math.ceil(box.y - a.y + box.height));
+  let [x0, y0, x1, y1] = [right, bottom, left, top];
   for (let y = top; y < bottom; y++) {
     for (let x = left; x < right; x++) {
-      const [i, j] = [(y * a.width + x) * 4, (y * b.width + x) * 4];
-      for (let c = 0; c < 3; c++) {
-        if (Math.abs((a.data[i + c] ?? 0) - (b.data[j + c] ?? 0)) > slack) return true;
-      }
+      const i = (y * a.width + x) * 4;
+      const off = (c: number) => Math.abs((a.data[i + c] ?? 0) - (b.data[i + c] ?? 0)) > slack;
+      if (!off(0) && !off(1) && !off(2)) continue;
+      if (except.some((place) => holds(place, x + a.x, y + a.y))) continue;
+      [x0, y0, x1, y1] = [
+        Math.min(x0, x),
+        Math.min(y0, y),
+        Math.max(x1, x + 1),
+        Math.max(y1, y + 1),
+      ];
     }
   }
-  return false;
+  if (x0 >= x1) return undefined;
+  return { x: x0 + a.x, y: y0 + a.y, width: x1 - x0, height: y1 - y0 };
 }
 
 /** Everything drawn on the page, by its number, and whether hiding it changes the picture. */
@@ -60,9 +89,19 @@ async function drawn(page: Page): Promise<Map<number, { name: string; seen: bool
     const ats = group.map(({ at }) => at);
     await page.evaluate((ats) => window.probes.hide(ats), ats);
     const without = await pixels(page);
-    for (const { at, name, box } of group) found.set(at, { name, seen: differ(all, without, box) });
+    for (const { at, name, box } of group) {
+      found.set(at, { name, seen: changed(all, without, { box }) !== undefined });
+    }
   }
   return found;
+}
+
+/**
+ * Lets time pass on the page's own clock, which nobody has to wait for. In steps, because React answers
+ * a timer only when the browser gets its turn, and the next timer is often set by the answer.
+ */
+async function pass(page: Page, ms: number): Promise<void> {
+  for (let left = ms; left > 0; left -= 250) await page.clock.runFor(Math.min(left, 250));
 }
 
 /**
@@ -74,12 +113,15 @@ export const checks: Readonly<
 > = {
   async console(page, shown) {
     const said: string[] = [];
+    await page.clock.install();
     page.on("pageerror", (error) => said.push(`error: ${error.message}`));
     page.on("console", (message) => said.push(`${message.type()}: ${message.text()}`));
     await openPiece(page, shown, {
       twice: true,
       onForeign: (url) => said.push(`asks for ${url}: put what an example needs into the example`),
     });
+    // Some complaints come later.
+    await pass(page, 5000);
     await page.evaluate(() => window.probes.settle());
     return said;
   },
@@ -126,21 +168,42 @@ export const checks: Readonly<
     return page.evaluate(() => window.probes.focusProblems());
   },
 
+  /**
+   * On a clock of its own the page gets ten seconds to come to rest, and is watched for ten more. What
+   * may still change is a text, such as a countdown's, once a second at most and where it stands.
+   */
   async "reduced-motion"(page, shown) {
     await calm(page);
-    await openCalm(page, shown);
-    const endless = await page.evaluate(() => window.probes.endless());
-    if (endless.length > 0) return endless;
+    await page.clock.install({ time: "2026-01-05T09:00:00" });
+    await page.clock.pauseAt("2026-01-05T10:00:00");
+    await openPiece(page, shown);
+    await pass(page, 9000);
     await wholePage(page);
-    // What script draws has no animation to find, so look at the page twice.
+    await pass(page, 1000);
+    await page.evaluate(() => window.probes.settle());
+    const running = await page.evaluate(() => window.probes.running());
+    if (running.length > 0) return running;
     await pixels(page); // The first one after a change of size smooths its letters differently.
-    const before = await pixels(page);
-    await page.waitForTimeout(400);
-    const after = await pixels(page);
-    const all = { x: 0, y: 0, width: before.width, height: before.height };
-    return differ(before, after, all, 2)
-      ? ["the picture changes though nobody touches the page"]
-      : [];
+    let before = await pixels(page);
+    await page.evaluate(() => window.probes.watch());
+    // Unevenly, so that what comes back to the same place is met on its way.
+    for (const ms of [250, 500, 1250, 1500, 1750, 2250, 2500]) {
+      await pass(page, ms);
+      const { moved, words } = await page.evaluate(async () => {
+        await window.probes.frames(2);
+        return window.probes.look();
+      });
+      if (moved.length > 0) return moved;
+      const after = await pixels(page);
+      const place = changed(before, after, { slack: 2, except: words });
+      if (place) {
+        const is = await page.evaluate((place) => window.probes.whose(place), place);
+        const { x, y, width, height } = place;
+        return [`${is} moves or changes by itself, at ${x},${y} (${width} × ${height} px)`];
+      }
+      before = after;
+    }
+    return page.evaluate(() => window.probes.restless(15));
   },
 
   async "forced-colors"(page, shown) {
