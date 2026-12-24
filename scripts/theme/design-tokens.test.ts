@@ -65,8 +65,13 @@ describe("the tokens for design tools", () => {
       token("soft", { type: "color", derives: "color-mix(in srgb, var(--ink) 10%, transparent)" }),
       token("zero", { value: "0" }),
       token("fluid", { value: "clamp(1rem, 4vw, 2rem)" }),
+      token("step", { type: "size", derives: "1.125rem" }),
+      token("body", { type: "size", derives: "var(--step, 1.125rem)" }),
+      token("wide", { type: "size", derives: "clamp(1rem, 5cqi, var(--step, 1.125rem))" }),
       token("quick", { type: "time", value: "150ms" }),
       token("out", { type: "ease", value: "cubic-bezier(0, 0, 0.2, 1)" }),
+      token("even", { type: "ease", derives: "linear" }),
+      token("spring", { type: "ease", derives: "linear(0, 1.1, 1)" }),
       token("strength", { type: "number", value: "0.5" }),
       token("two", { type: "shadow", value: "0 1px 2px #0003, 0 4px 8px 2px oklch(0 0 0 / 0.1)" }),
       token("stroke", { type: "keyword", value: "solid" }),
@@ -80,13 +85,16 @@ describe("the tokens for design tools", () => {
       token("inner", { type: "shadow", derives: "0 1px 2px currentColor" }),
     );
     expect(Object.keys(tokens)).toEqual([
-      ...["$description", "ink", "soft", "zero", "quick", "out", "strength", "two", "sans", "line"],
+      ...["$description", "ink", "soft", "zero", "step", "body", "quick", "out", "even"],
+      ...["strength", "two", "sans", "line"],
     ]);
     expect(tokens.sans).toMatchObject({ $type: "fontFamily", $value: ["Inter", "sans-serif"] });
     expect(tokens.soft?.$value).toMatchObject({ components: [0, 0, 0], alpha: 0.1 });
     expect(tokens.zero?.$value).toEqual({ value: 0, unit: "px" });
+    expect(tokens.body?.$value).toEqual({ value: 1.125, unit: "rem" });
     expect(tokens.quick).toMatchObject({ $type: "duration", $value: { value: 150, unit: "ms" } });
     expect(tokens.out).toMatchObject({ $type: "cubicBezier", $value: [0, 0, 0.2, 1] });
+    expect(tokens.even).toMatchObject({ $type: "cubicBezier", $value: [0, 0, 1, 1] });
     expect(tokens.strength?.$value).toBe(0.5);
     expect(tokens.line?.$value).toBe(1.4286);
     expect(tokens.two?.$value).toHaveLength(2);

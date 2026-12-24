@@ -39,6 +39,12 @@ function length(value: string): Json | undefined {
     : { value: Number(number), unit };
 }
 
+/** A size that is a step of a ladder, `var(--glowyx-size-lg, 1rem)`, is as long as that step. */
+function size(value: string, values: Values): Json | undefined {
+  const [, name = "", step] = /^var\(--([\w-]+),\s*([^(),]+)\)$/.exec(value) ?? [];
+  return length(step === undefined ? value : (values[name] ?? step.trim()));
+}
+
 /** "0 12px 32px oklch(0 0 0 / 0.2)", one shadow or several. */
 function shadow(value: string, values: Values): Json | Json[] | undefined {
   const all = value.split(/,(?![^(]*\))/).map((one) => {
@@ -66,8 +72,8 @@ const forms: Partial<
   Record<TokenType, readonly [type: string, make: (value: string, values: Values) => unknown]>
 > = {
   color: ["color", colour],
-  size: ["dimension", length],
-  radius: ["dimension", length],
+  size: ["dimension", size],
+  radius: ["dimension", size],
   shadow: ["shadow", shadow],
   time: [
     "duration",
@@ -78,7 +84,10 @@ const forms: Partial<
   ],
   ease: [
     "cubicBezier",
-    (value) => /^cubic-bezier\(([-\d.\s,]+)\)$/.exec(value)?.[1]?.split(",").map(Number),
+    (value) =>
+      value === "linear"
+        ? [0, 0, 1, 1]
+        : /^cubic-bezier\(([-\d.\s,]+)\)$/.exec(value)?.[1]?.split(",").map(Number),
   ],
   number: ["number", number],
   font: [
