@@ -122,6 +122,7 @@ import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
+import conditionalFieldsItem from "../content/items/conditional-fields.ts";
 import confirmItem from "../content/items/confirm.ts";
 import confirmPopoverItem from "../content/items/confirm-popover.ts";
 import containerItem from "../content/items/container.ts";
@@ -382,6 +383,7 @@ import imageExportItem from "../content/items/image-export.ts";
 import imageMarksItem from "../content/items/image-marks.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import indicatorItem from "../content/items/indicator.ts";
+import infoTipItem from "../content/items/info-tip.ts";
 import inlineListItem from "../content/items/inline-list.ts";
 import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
@@ -408,6 +410,7 @@ import linkItem from "../content/items/link.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
 import listItem from "../content/items/list.ts";
 import listDetailItem from "../content/items/list-detail.ts";
+import listboxItem from "../content/items/listbox.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
 import loadingOverlayItem from "../content/items/loading-overlay.ts";
@@ -449,6 +452,7 @@ import offsetBoxItem from "../content/items/offset-box.ts";
 import openCloseIconsItem from "../content/items/open-close-icons.ts";
 import openingHoursItem from "../content/items/opening-hours.ts";
 import opinionScaleItem from "../content/items/opinion-scale.ts";
+import optionTreeItem from "../content/items/option-tree.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
@@ -783,6 +787,7 @@ export const items: readonly Item[] = [
   colorPickerItem,
   colorSwatchPickerItem,
   comboboxItem,
+  conditionalFieldsItem,
   copyButtonItem,
   copyFieldItem,
   countrySelectItem,
@@ -793,10 +798,12 @@ export const items: readonly Item[] = [
   formItem,
   formLayoutItem,
   iconButtonItem,
+  infoTipItem,
   inputItem,
   inputGroupItem,
   labelItem,
   likeButtonItem,
+  listboxItem,
   mentionTextItem,
   nativeSelectItem,
   numberFieldItem,
@@ -1434,6 +1441,7 @@ export const items: readonly Item[] = [
   nearControlItem,
   observeSizeItem,
   offsetBoxItem,
+  optionTreeItem,
   useOverlayBodyItem,
   overlayFrameItem,
   packingLayoutItem,

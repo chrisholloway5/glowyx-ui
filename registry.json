@@ -136,6 +136,18 @@
       ]
     },
     {
+      "name": "conditional-fields",
+      "type": "registry:ui",
+      "title": "Conditional Fields",
+      "description": "Shows further questions when an answer asks for them, and forgets them otherwise.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/conditional-fields.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy Button",
@@ -256,6 +268,18 @@
       ]
     },
     {
+      "name": "info-tip",
+      "type": "registry:ui",
+      "title": "Info Tip",
+      "description": "A small button beside a label that explains a term, by mouse, finger and keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/info-tip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -299,6 +323,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/like-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "A list that is always open, to choose one or many with mouse or keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/listbox.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8557,6 +8593,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/offset-box.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "option-tree",
+      "type": "registry:lib",
+      "title": "Option Tree",
+      "description": "Walks, searches and ticks nested options: the logic behind tree choices.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/option-tree.ts",
           "type": "registry:lib"
         }
       ]

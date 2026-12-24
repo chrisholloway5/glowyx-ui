@@ -349,6 +349,10 @@
       "types": "./dist/lib/complete-markdown.d.ts",
       "default": "./dist/lib/complete-markdown.js"
     },
+    "./conditional-fields": {
+      "types": "./dist/components/ui/conditional-fields.d.ts",
+      "default": "./dist/components/ui/conditional-fields.js"
+    },
     "./confirm": {
       "types": "./dist/components/ui/confirm.d.ts",
       "default": "./dist/components/ui/confirm.js"
@@ -689,6 +693,10 @@
       "types": "./dist/components/ui/indicator.d.ts",
       "default": "./dist/components/ui/indicator.js"
     },
+    "./info-tip": {
+      "types": "./dist/components/ui/info-tip.d.ts",
+      "default": "./dist/components/ui/info-tip.js"
+    },
     "./inline-list": {
       "types": "./dist/components/ui/inline-list.d.ts",
       "default": "./dist/components/ui/inline-list.js"
@@ -768,6 +776,10 @@
     "./list-detail": {
       "types": "./dist/components/ui/list-detail.d.ts",
       "default": "./dist/components/ui/list-detail.js"
+    },
+    "./listbox": {
+      "types": "./dist/components/ui/listbox.d.ts",
+      "default": "./dist/components/ui/listbox.js"
     },
     "./load-more": {
       "types": "./dist/components/ui/load-more.d.ts",
@@ -896,6 +908,10 @@
     "./opinion-scale": {
       "types": "./dist/components/ui/opinion-scale.d.ts",
       "default": "./dist/components/ui/opinion-scale.js"
+    },
+    "./option-tree": {
+      "types": "./dist/lib/option-tree.d.ts",
+      "default": "./dist/lib/option-tree.js"
     },
     "./order-summary": {
       "types": "./dist/components/ui/order-summary.d.ts",

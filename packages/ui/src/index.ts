@@ -1049,6 +1049,11 @@ export {
   type CommandStatusProps,
 } from "./components/ui/command.js";
 export {
+  ConditionalFields,
+  type ConditionalFieldsOwnProps,
+  type ConditionalFieldsProps,
+} from "./components/ui/conditional-fields.js";
+export {
   type ConfirmAnswer,
   type ConfirmContext,
   ConfirmDialog,
@@ -1437,6 +1442,13 @@ export {
   type IndicatorProps,
 } from "./components/ui/indicator.js";
 export {
+  InfoTip,
+  InfoTipLabel,
+  type InfoTipLabelProps,
+  type InfoTipOwnProps,
+  type InfoTipProps,
+} from "./components/ui/info-tip.js";
+export {
   InlineList,
   type InlineListChangeDetails,
   type InlineListOwnProps,
@@ -1557,6 +1569,29 @@ export {
   type UseListDetailReturn,
   useListDetail,
 } from "./components/ui/list-detail.js";
+export {
+  Listbox,
+  type ListboxChangeDetails,
+  ListboxEmpty,
+  type ListboxEmptyProps,
+  ListboxGroup,
+  ListboxGroupLabel,
+  type ListboxGroupLabelProps,
+  type ListboxGroupProps,
+  ListboxItem,
+  ListboxItemIndicator,
+  type ListboxItemIndicatorProps,
+  type ListboxItemOwnProps,
+  type ListboxItemProps,
+  type ListboxMark,
+  type ListboxMultiple,
+  type ListboxOwnProps,
+  type ListboxProps,
+  ListboxSearch,
+  type ListboxSearchOwnProps,
+  type ListboxSearchProps,
+  type ListboxValue,
+} from "./components/ui/listbox.js";
 export {
   LoadMore,
   type LoadMoreLabels,
@@ -3787,6 +3822,22 @@ export {
 export { isCurrentPath, navItemClasses } from "./lib/nav-item-classes.js";
 export { nearControl, nearControlHover } from "./lib/near-control.js";
 export { observeSize, type SizeEntry } from "./lib/observe-size.js";
+export {
+  type CheckState,
+  checkedLeaves,
+  checkedValues,
+  checkState,
+  type FlattenOptionsOptions,
+  findPath,
+  flattenOptions,
+  leavesOf,
+  type OptionMatch,
+  type OptionNode,
+  type OptionRow,
+  type OptionSearch,
+  searchTree,
+  toggleNode,
+} from "./lib/option-tree.js";
 export {
   type PaginationRangeItem,
   type PaginationRangeOptions,

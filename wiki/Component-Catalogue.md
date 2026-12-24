@@ -21,6 +21,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Color Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-picker/) | Chooses any colour by area, sliders, number, swatch or from the screen. |
 | [Color Swatch Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-swatch-picker/) | Picks one colour, or several, from a set of swatches with names. |
 | [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/) | A select you can type in to filter the options. |
+| [Conditional Fields](https://chrisholloway5.github.io/glowyx-ui/docs/components/conditional-fields/) | Shows further questions when an answer asks for them, and forgets them otherwise. |
 | [Copy Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
 | [Copy Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-field/) | Shows a link, a key or a command to take away, with a button that copies it. |
 | [Country Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/country-select/) | Picks a country by name in any language, by code or by an older name. |
@@ -31,10 +32,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/) | A form that shows the error of every wrong field on submit and focuses the first. |
 | [Form Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/form-layout/) | Sections, columns and action rows that keep long forms easy to read. |
 | [Icon Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-button/) | A button with only an icon, that always has a name and shows it in a tooltip. |
+| [Info Tip](https://chrisholloway5.github.io/glowyx-ui/docs/components/info-tip/) | A small button beside a label that explains a term, by mouse, finger and keys. |
 | [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/) | A text field with a visible focus ring and an invalid state. |
 | [Input Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/input-group/) | One frame around an input with icons, text, buttons or a select at its sides. |
 | [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/) | A form label that dims when its control is disabled. |
 | [Like Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/like-button/) | A like with its count, that answers at once and can be taken back. |
+| [Listbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/listbox/) | A list that is always open, to choose one or many with mouse or keys. |
 | [Mention Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/mention-text/) | Shows a stored text with its mentions as names or links, on a server too. |
 | [Native Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -548,7 +548,7 @@ describe("Listbox in a form", () => {
     expect(screen.getByText("Choose a city.")).toBeInTheDocument();
     expect(list()).toHaveFocus();
     await userEvent.keyboard(" ");
-    expect(screen.queryByText("Choose a city.")).toBeNull();
+    await waitFor(() => expect(screen.queryByText("Choose a city.")).toBeNull());
   });
 
   it("doesn't change while it is disabled or read-only", async () => {
