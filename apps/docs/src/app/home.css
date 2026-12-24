@@ -724,7 +724,7 @@ html:not(.dark) .home-plate img:last-of-type {
   .home-wall,
   .home-section,
   .home-footer {
-    --gut: 1rem;
+    --gut: var(--gutter);
   }
   .home h1 {
     font-size: min(

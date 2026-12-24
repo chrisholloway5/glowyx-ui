@@ -161,7 +161,7 @@ function Families({
       value={[value ?? kind]}
       // Pressing the chosen one again goes back to the whole kind.
       onValueChange={([next]) => onChoose(next ?? kind)}
-      className="gap-1 border-border max-lg:-mx-4 max-lg:max-w-none max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:px-4 max-lg:py-1 lg:border-t lg:pt-3"
+      className="gap-1 border-border max-lg:-mx-(--gutter) max-lg:max-w-none max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:px-(--gutter) max-lg:py-1 lg:border-t lg:pt-3"
     >
       <Toggle value={kind} className={quietChip}>
         All <Count>{count}</Count>

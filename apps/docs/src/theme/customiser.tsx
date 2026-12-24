@@ -297,7 +297,7 @@ export function Customiser({ children }: { children: ReactNode }) {
         <div
           ref={foot}
           data-foot-bar=""
-          className="sticky bottom-0 z-10 -mx-4 flex flex-wrap gap-2 border-border border-t bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:-mx-6 sm:px-6 lg:hidden print:hidden [@media(max-height:26rem)]:static [@media(max-width:17rem)]:static"
+          className="sticky bottom-0 z-10 -mx-(--gutter) flex flex-wrap gap-2 border-border border-t bg-background/95 px-(--gutter) pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden print:hidden [@media(max-height:26rem)]:static [@media(max-width:17rem)]:static"
         >
           {take}
         </div>

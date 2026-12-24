@@ -216,7 +216,7 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
         <div
           data-needs-script=""
           data-words-bar=""
-          className="sticky top-(--head) z-20 -mx-4 flex items-end gap-3 sm:gap-6 border-border border-b bg-background px-4 pt-3 pb-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0"
+          className="sticky top-(--head) z-20 -mx-(--gutter) flex items-end gap-3 sm:gap-6 border-border border-b bg-background px-(--gutter) pt-3 pb-4 md:mx-0 md:px-0"
         >
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <WordsField typed={typed} onType={(next) => set("text", next)} own={LINE} />
@@ -258,7 +258,7 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
             variant="outline"
             value={[kind ?? "all"]}
             onValueChange={([next]) => set("class", !next || next === "all" ? "" : next)}
-            className="max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1"
+            className="max-sm:-mx-(--gutter) max-sm:w-[calc(100%+2*var(--gutter))] max-sm:max-w-none max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-(--gutter) max-sm:py-1"
           >
             {[{ id: "all", title: "All" }, ...classes].map((each) => (
               <Toggle key={each.id} value={each.id} className={chipClass}>

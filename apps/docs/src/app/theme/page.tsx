@@ -15,7 +15,7 @@ export default function ThemePage() {
       <main
         id="content"
         tabIndex={-1}
-        className="mx-auto flex max-w-7xl flex-col gap-14 px-4 py-10 outline-none sm:px-6"
+        className="mx-auto flex max-w-7xl flex-col gap-14 px-(--gutter) py-10 outline-none"
       >
         <Customiser>
           <Scene />

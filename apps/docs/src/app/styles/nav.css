@@ -1,3 +1,14 @@
+@layer base {
+  /* The space at either side of every page. Large text on a phone takes no more of the window for it. */
+  :root {
+    --gutter: min(1rem, 5vw);
+
+    @variant sm {
+      --gutter: 1.5rem;
+    }
+  }
+}
+
 /*
  * The header's links, the sidebar and the lists of pieces. These classes stand in the stylesheet and
  * not on each link, because a page may have hundreds of them.
@@ -143,7 +154,7 @@
   }
 
   .filter-bar {
-    @apply sticky top-(--head) z-10 -mx-4 flex min-h-14 items-center gap-2 border-border border-b bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:gap-4 sm:px-6 lg:mx-0 lg:px-0 print:hidden;
+    @apply sticky top-(--head) z-10 -mx-(--gutter) flex min-h-14 items-center gap-2 border-border border-b bg-background/90 px-(--gutter) py-2 backdrop-blur sm:gap-4 lg:mx-0 lg:px-0 print:hidden;
   }
 
   /* The categories, in one line that follows the page. What is chosen is neutral here (site/chosen.ts). */

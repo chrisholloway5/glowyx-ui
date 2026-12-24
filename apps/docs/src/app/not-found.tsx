@@ -22,7 +22,7 @@ export default function NotFound() {
       <main
         id="content"
         tabIndex={-1}
-        className="mx-auto grid max-w-7xl items-start gap-10 *:min-w-0 px-4 py-14 outline-none sm:px-6 md:grid-cols-2 md:gap-12 md:py-20"
+        className="mx-auto grid max-w-7xl items-start gap-10 *:min-w-0 px-(--gutter) py-14 outline-none md:grid-cols-2 md:gap-12 md:py-20"
       >
         <div className="flex flex-col gap-8">
           <PageHeader title="Page not found">
