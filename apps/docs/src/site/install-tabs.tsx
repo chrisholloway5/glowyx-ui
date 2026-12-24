@@ -165,7 +165,7 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
           title: "Package",
           content: (
             <div className="flex flex-col gap-3">
-              {onNpm(item.id) ? null : <P>{notOnNpm(item.title)}</P>}
+              {onNpm(item.id) ? null : <P>{notOnNpm()}</P>}
               <InstallCommand
                 command={["npm install glowyx-ui", ...used.packages].join(" ")}
                 what="the npm command"

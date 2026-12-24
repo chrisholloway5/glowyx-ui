@@ -18,8 +18,8 @@ describe("what npm has", () => {
   });
 
   it("is said in one sentence", () => {
-    expect(notOnNpm("Dock")).toBe(
-      "Dock isn't in the version on npm yet. It comes with the next one. Until then, copy the source.",
+    expect(notOnNpm()).toBe(
+      "This isn't in the version on npm yet. It comes with the next one. Until then, copy the source.",
     );
   });
 
@@ -40,7 +40,7 @@ describe("what npm has", () => {
     vi.stubEnv("NPM_VERSION", "0.0.0");
     vi.stubEnv("NPM_EXPORTS", ". ./theme.css");
     expect(npmVersion()).toBe(JSON.parse(readRepo("packages/ui/package.json")).version);
-    expect(notOnNpm("Dock")).toMatch(/^The package isn't on npm yet\./);
+    expect(notOnNpm()).toMatch(/^The package isn't on npm yet\./);
     // Where everything is new, saying so of each says nothing.
     expect([onNpm("button"), isNew("button")]).toEqual([false, false]);
   });

@@ -5,12 +5,11 @@ import { P } from "../prose";
 
 interface Piece {
   id: string;
-  title: string;
 }
 
 /** Says so where npm doesn't have a theme's file yet. */
-export function NpmNote({ item: { id, title } }: { item: Piece }) {
-  return onNpm(id === "theme" ? "theme.css" : `themes/${id}.css`) ? null : <P>{notOnNpm(title)}</P>;
+export function NpmNote({ item: { id } }: { item: Piece }) {
+  return onNpm(id === "theme" ? "theme.css" : `themes/${id}.css`) ? null : <P>{notOnNpm()}</P>;
 }
 
 /** The CLI's line for a theme, in the words of the visitor's package manager. */
