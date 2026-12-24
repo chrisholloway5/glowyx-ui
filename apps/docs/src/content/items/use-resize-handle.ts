@@ -42,7 +42,7 @@ const options: PropDocs<UseResizeHandleOptions> = {
   onPress: {
     type: "() => void",
     description:
-      "Called on a click that moves nothing. With onReset too, it waits 250ms for a second click.",
+      "Called on a click that moves nothing. With onReset too, it waits 250 ms for a second click.",
   },
   disabled: { type: "boolean", default: "false", description: "Holds the line where it is." },
 };

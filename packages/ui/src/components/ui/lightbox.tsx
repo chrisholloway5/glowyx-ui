@@ -56,6 +56,7 @@ import { buttonVariants } from "../../lib/button-variants.js";
 import { isEditable } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { safeUrl } from "../../lib/safe-url.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Dialog } from "./dialog.js";
 import { ScrollBox } from "./scroll-box.js";
@@ -1155,7 +1156,7 @@ const controlClasses =
 /** A round button with an icon, and its name in a tooltip that also shows in full screen. */
 function Control({ label, side = "bottom", className, render, children, ...props }: ControlProps) {
   const { popup } = useViewer();
-  const button = render ?? <Button variant="ghost" size="icon-lg" />;
+  const button = unwrapElement(render) ?? <Button variant="ghost" size="icon-lg" />;
   return (
     <Tooltip>
       {/* All on the button: a trigger would take `disabled` for its own. */}

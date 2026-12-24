@@ -20,6 +20,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useThrottledCallback } from "../../hooks/use-throttled-callback.js";
 import { type Tone, toneRing } from "../../lib/tone-styles.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 
 export interface IndicatorOwnProps {
   /**
@@ -154,14 +155,13 @@ export const Indicator = forwardRef<HTMLSpanElement, IndicatorProps>(function In
 
   const describes = shown && label !== "";
   const wraps = children != null && children !== false;
+  const child = unwrapElement(children);
   const control =
-    describes &&
-    isValidElement<{ "aria-describedby"?: string }>(children) &&
-    children.type !== Fragment
-      ? cloneElement(children, {
-          "aria-describedby": [children.props["aria-describedby"], id].filter(Boolean).join(" "),
+    describes && isValidElement<{ "aria-describedby"?: string }>(child) && child.type !== Fragment
+      ? cloneElement(child, {
+          "aria-describedby": [child.props["aria-describedby"], id].filter(Boolean).join(" "),
         })
-      : children;
+      : child;
 
   // A control says its description itself. Everything else, such as a picture, doesn't, and there the
   // label has to be read as text.

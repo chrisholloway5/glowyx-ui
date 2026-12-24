@@ -22,6 +22,7 @@ import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { observeSize } from "../../lib/observe-size.js";
 import { tabbableIn } from "../../lib/tabbable.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 import { ChevronToggleIcon } from "../icons/chevron-toggle-icon.js";
 import { Button, type ButtonProps } from "./button.js";
 
@@ -274,7 +275,7 @@ export const ShowMore = forwardRef<HTMLElement, ShowMoreProps>(function ShowMore
   const canFold = lessLabel !== false;
   const shown = need === true ? !open || canFold : need === null && (!open || canFold);
   const label = open && lessLabel ? lessLabel : moreLabel;
-  const own = button ?? (
+  const own = unwrapElement(button) ?? (
     <Button
       variant={align === "center" ? "outline" : "link"}
       size="sm"

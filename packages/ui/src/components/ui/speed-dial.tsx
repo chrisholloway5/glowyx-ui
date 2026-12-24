@@ -7,7 +7,6 @@ import {
   type CSSProperties,
   createContext,
   forwardRef,
-  isValidElement,
   type ReactElement,
   type ReactNode,
   type RefObject,
@@ -25,6 +24,7 @@ import { edgeInsetStyle } from "../../lib/edge-inset.js";
 import { type Space, spaceSteps } from "../../lib/layout-props.js";
 import { type ClassName, mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { isLink } from "../../lib/unwrap-element.js";
 import { PlusToggleIcon } from "../icons/plus-toggle-icon.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.js";
@@ -91,12 +91,6 @@ const away = {
 
 /** For a button that doesn't care where the page is. */
 const nothing: RefObject<HTMLElement | null> = { current: null };
-
-/** Whether `render` is a link: a plain one, or a router's, which has its address in `href` or `to`. */
-function isLink(render: FloatingButtonProps["render"]): render is ReactElement {
-  if (!isValidElement<Record<string, unknown>>(render)) return false;
-  return render.type === "a" || "href" in render.props || "to" in render.props;
-}
 
 /** A link that looks like the button. It stays a link: a Button would give it the role of a button. */
 const FloatingLink = forwardRef<HTMLElement, PartProps<"a">>(function FloatingLink(props, ref) {

@@ -25,6 +25,7 @@ import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { seconds } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";
+import { unwrapElement } from "../../lib/unwrap-element.js";
 
 const ORDER = "--glowyx-animated-list-order";
 const LATE = "data-animated-list-late";
@@ -171,7 +172,8 @@ function makeRoom(list: HTMLElement, old: Map<HTMLElement, Place>): void {
 
 /** Safari drops the role from a list without markers. Any other element says itself what it is. */
 function isList(render: AnimatedListProps["render"]): boolean {
-  const type = isValidElement(render) ? render.type : render ? undefined : "ul";
+  const element = unwrapElement(render);
+  const type = isValidElement(element) ? element.type : element ? undefined : "ul";
   return type === "ul" || type === "ol";
 }
 

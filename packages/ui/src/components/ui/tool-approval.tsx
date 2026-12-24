@@ -34,6 +34,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import type { InstantLike } from "../../lib/time-zone.js";
 import { approvalTextParts } from "../../lib/tool-approval-text.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import { Button } from "./button.js";
 import { Input } from "./input.js";
 import { MenuRadioItem } from "./menu.js";
@@ -622,7 +623,7 @@ export const ToolApprovalDetails = forwardRef<HTMLElement, ToolApprovalDetailsPr
     const isText = parts.length > 0 && parts.every((part) => typeof part !== "object");
     // A list of terms may hold nothing but its rows.
     const isList = parts.every(
-      (part) => isValidElement(part) && (part.type as unknown) === ToolApprovalDetail,
+      (part) => isValidElement(part) && typeOf(part) === ToolApprovalDetail,
     );
     const List = isList ? "dl" : "div";
     return (

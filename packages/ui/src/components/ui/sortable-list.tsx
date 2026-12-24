@@ -34,6 +34,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import { FormValue, type FormValueField } from "./form-value.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger, type MenuTriggerProps } from "./menu.js";
 
@@ -577,7 +578,7 @@ const itemClasses = {
 
 /** What stands at an edge of a row. CSS can't tell: a text before a handle is no element. */
 const edgeOf = (child: ReactNode) =>
-  isValidElement(child) && child.type === SortableHandle ? "handle" : "text";
+  isValidElement(child) && typeOf(child) === SortableHandle ? "handle" : "text";
 
 const numberClasses = {
   base: "flex shrink-0 items-center justify-center rounded-full border border-border bg-muted px-1 font-medium text-foreground text-xs tabular-nums",

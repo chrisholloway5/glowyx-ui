@@ -26,6 +26,7 @@ import { buttonVariants } from "../../lib/button-variants.js";
 import { edgeInsetStyle } from "../../lib/edge-inset.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import {
   Accordion,
   AccordionContent,
@@ -209,7 +210,7 @@ function flat(children: ReactNode): ReactNode[] {
 }
 
 const isPart = (node: ReactNode, part: unknown): node is ReactElement<{ children?: ReactNode }> =>
-  isValidElement(node) && node.type === part;
+  isValidElement(node) && typeOf(node) === part;
 
 /** An item, or a component of the app that takes an item's props and hands them on. */
 const isItem = (node: ReactNode): node is ReactElement<SetupChecklistItemProps> =>
@@ -302,7 +303,7 @@ export const SetupChecklist = forwardRef<HTMLElement, SetupChecklistProps>(funct
         isOptional: optional,
         lockedBy: isDone ? undefined : (disabledReason ?? waitsFor),
         // What a component of the app will draw can't be known here.
-        canOpen: node.type !== SetupChecklistItem || hasChildren(node.props.children),
+        canOpen: typeOf(node) !== SetupChecklistItem || hasChildren(node.props.children),
       });
       if (!isDone && !optional) first ??= node.props.title;
       rows.push(node);

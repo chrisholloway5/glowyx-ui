@@ -3,6 +3,7 @@ import { createRef, type Ref, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import { ShowMore } from "./show-more.js";
 
 // Lines, places on screen and the browser's search are in e2e/items/show-more.spec.ts. Here the
@@ -218,6 +219,12 @@ describe("ShowMore", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
     expect(button()?.getAttribute("aria-expanded")).toBe("true");
     rerender(<ShowMore button={<button type="button">Read on</button>}>Text</ShowMore>);
+    expect(screen.getByRole("button", { name: "Read on" })).toBeTruthy();
+  });
+
+  it.runIf(hasServerComponents)("takes one from a server component", async () => {
+    const own = await fromServer(<button type="button">Read on</button>);
+    render(<ShowMore button={own}>Text</ShowMore>);
     expect(screen.getByRole("button", { name: "Read on" })).toBeTruthy();
   });
 

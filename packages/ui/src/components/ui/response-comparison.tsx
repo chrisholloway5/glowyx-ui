@@ -34,6 +34,7 @@ import {
   runStatusLabels,
   toRunStatus,
 } from "../../lib/run-status.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import { Button } from "./button.js";
 import { ScrollBox } from "./scroll-box.js";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs.js";
@@ -478,7 +479,8 @@ export type ResponseComparisonProps = ResponseComparisonOwnProps &
 function answersIn(children: ReactNode): Answer[] {
   return Children.toArray(children).flatMap((child) => {
     if (!isValidElement(child)) return [];
-    const { props, type } = child as ReactElement<ResponseComparisonItemProps>;
+    const { props } = child as ReactElement<ResponseComparisonItemProps>;
+    const type = typeOf(child);
     if (type === Fragment) return answersIn(props.children);
     if (type !== ResponseComparisonItem) return [];
     return [

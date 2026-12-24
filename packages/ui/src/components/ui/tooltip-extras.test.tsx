@@ -5,6 +5,7 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { defaultClasses } from "../../../test/default-classes.js";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import { Button } from "./button.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.js";
@@ -227,6 +228,13 @@ describe("DisabledReason", () => {
       expect(publish()).not.toHaveAttribute("aria-describedby");
     },
   );
+
+  it.runIf(hasServerComponents)("does so with a button from a server component", async () => {
+    const button = await fromServer(<Button disabled>Publish</Button>);
+    render(<DisabledReason reason={missing}>{button}</DisabledReason>);
+    expect(publish()).not.toHaveAttribute("disabled");
+    expect(publish()).toHaveAccessibleDescription(missing);
+  });
 
   it("stops a link", async () => {
     const onClick = vi.fn();

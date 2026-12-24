@@ -51,6 +51,7 @@ import {
 import { choiceClasses } from "../../lib/choice-styles.js";
 import type { MoneyAmount } from "../../lib/money.js";
 import { toneSurfaces } from "../../lib/tone-styles.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import { Checkbox } from "./checkbox.js";
 import { FieldError, Fieldset, FieldsetLegend } from "./field.js";
 import { FormValue } from "./form-value.js";
@@ -233,7 +234,8 @@ function readRules(
 ): Map<string, Entry> {
   Children.forEach(children, (child) => {
     if (!isValidElement(child)) return;
-    const { props, type } = child as ReactElement<{ children?: ReactNode }>;
+    const { props } = child as ReactElement<{ children?: ReactNode }>;
+    const type = typeOf(child);
     if (type === AddOnGroup) {
       const own = props as AddOnGroupProps;
       rules.set(own.name, { rule: groupRule(own, parent), options: new Map() });
