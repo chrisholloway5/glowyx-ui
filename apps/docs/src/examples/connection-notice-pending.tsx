@@ -9,7 +9,8 @@ export default function ConnectionNoticePending() {
   const [waiting, setWaiting] = useState(0);
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    // Stands for a page: contain-layout keeps the notice in here instead of in the window.
+    <div className="flex h-64 w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-lg border border-border contain-layout">
       <Label>
         <Switch
           checked={offline}

@@ -16,7 +16,7 @@ export default function ConnectionNoticeVariants() {
   const [status, setStatus] = useState<Status>("online");
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="flex w-full flex-col items-center gap-4">
       <SegmentedControl
         aria-label="Look"
         value={variant}
@@ -36,12 +36,15 @@ export default function ConnectionNoticeVariants() {
         <SegmentedControlItem value="unreachable">No answer</SegmentedControlItem>
         <SegmentedControlItem value="degraded">Weak</SegmentedControlItem>
       </SegmentedControl>
-      <ConnectionNotice
-        variant={variant}
-        status={status}
-        onRetry={() => setStatus("online")}
-        graceMs={0}
-      />
+      {/* Stands for a page: contain-layout keeps the notice in here instead of in the window. */}
+      <div className="h-40 w-full overflow-hidden rounded-lg border border-border contain-layout">
+        <ConnectionNotice
+          variant={variant}
+          status={status}
+          onRetry={() => setStatus("online")}
+          graceMs={0}
+        />
+      </div>
     </div>
   );
 }
