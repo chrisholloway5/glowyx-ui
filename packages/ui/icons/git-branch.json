@@ -1,0 +1,28 @@
+{
+  "id": "git-branch",
+  "title": "Branch",
+  "category": "development",
+  "tags": ["version control", "fork", "feature branch", "development"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [5.25, 5.25, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [5.25, 18.75, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 5.25, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 7.5, 5.25, 16.5]
+    },
+    {
+      "role": "line",
+      "path": "M18.75 7.5v1.5a3.75 3.75 0 0 1-3.75 3.75H5.25"
+    }
+  ]
+}

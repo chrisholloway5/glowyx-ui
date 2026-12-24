@@ -1,0 +1,20 @@
+{
+  "id": "git-commit",
+  "title": "Commit",
+  "category": "development",
+  "tags": ["version control", "save point", "change", "revision"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 4.5]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12, 7.5, 12]
+    },
+    {
+      "role": "line",
+      "line": [16.5, 12, 21.75, 12]
+    }
+  ]
+}

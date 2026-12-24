@@ -1,0 +1,36 @@
+{
+  "id": "git-pull-request-draft",
+  "title": "Draft pull request",
+  "category": "development",
+  "tags": ["work in progress", "unfinished", "draft merge request", "not ready"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [5.25, 5.25, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [5.25, 18.75, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 7.5, 5.25, 16.5]
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 18.75, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 13.5, 18.75, 12]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 9, 18.75, 7.5]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 4.5, 18.75, 3]
+    }
+  ]
+}

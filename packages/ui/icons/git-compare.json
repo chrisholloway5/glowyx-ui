@@ -1,0 +1,26 @@
+{
+  "id": "git-compare",
+  "title": "Compare branches",
+  "category": "development",
+  "tags": ["diff", "versions", "difference", "changes"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [5.25, 5.25, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 18.75, 2.25]
+    },
+    {
+      "role": "line",
+      "path": "M5.25 7.5V15A3.75 3.75 0 0 0 9 18.75h4.5",
+      "repeat": [2, 12, 12]
+    },
+    {
+      "role": "line",
+      "points": [[10.5, 15.75], [13.5, 18.75], [10.5, 21.75]],
+      "repeat": [2, 12, 12]
+    }
+  ]
+}

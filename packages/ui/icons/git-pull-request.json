@@ -1,0 +1,32 @@
+{
+  "id": "git-pull-request",
+  "title": "Pull request",
+  "category": "development",
+  "tags": ["merge request", "code review", "contribution", "changes"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [5.25, 5.25, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [5.25, 18.75, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 7.5, 5.25, 16.5]
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 18.75, 2.25]
+    },
+    {
+      "role": "line",
+      "path": "M18.75 16.5V9A3.75 3.75 0 0 0 15 5.25H10.5"
+    },
+    {
+      "role": "line",
+      "points": [[13.5, 2.25], [10.5, 5.25], [13.5, 8.25]]
+    }
+  ]
+}
