@@ -446,7 +446,9 @@ const food = { maker: "Brindlecote", category: "kitchen", taxRate: 10 } as const
 const washCold = ["Wash at 30 degrees", "Don't tumble dry", "Iron warm"] as const;
 const handwash = ["Wash by hand", "Not for the microwave"] as const;
 
-const rows: readonly Row[] = [
+// A function, and marked as pure like the calls below, so that a page that takes SHOP_NOW alone brings no
+// goods along: a bundler keeps a list with a spread or a call in it, whether it is used or not.
+const rows = (): readonly Row[] => [
   {
     ...clothes,
     id: "rain-coat",
@@ -1221,7 +1223,7 @@ const rows: readonly Row[] = [
 ];
 
 /** Forty-eight goods of seven departments. */
-export const sampleProducts: readonly Product[] = /* @__PURE__ */ rows.map(product);
+export const sampleProducts: readonly Product[] = /* @__PURE__ */ rows().map(product);
 
 const home: Address = {
   name: "Ida",
@@ -1264,7 +1266,7 @@ export const sampleSettings: ShopSettings = {
   currency: "EUR",
   locale: "en-GB",
   timeZone: "Europe/Vienna",
-  departments: (
+  departments: /* @__PURE__ */ (
     [
       ["bowls", "Bowls and mugs", "bowl", "pine"],
       ["lamps", "Lamps", "lamp", "clay"],
@@ -1626,7 +1628,7 @@ const photo = (
 ): Picture => ({ good, view, color: colors[color][1], alt });
 
 /** Some of the reviews that the goods count, the newest first for each of them. */
-export const sampleReviews: readonly Review[] = [
+export const sampleReviews: readonly Review[] = /* @__PURE__ */ (() => [
   {
     id: "review-1",
     productId: "rain-coat",
@@ -1643,7 +1645,7 @@ export const sampleReviews: readonly Review[] = [
     ],
     photos: [
       photo("coat", "in-use", "moss", "The coat on Marta's hook in the hall"),
-      photo("coat", "detail", "moss", "Drops of rain on the collar"),
+      photo("coat", "detail", "moss", "The coat's collar and its first buttons, close up"),
     ],
     helpful: 31,
     verified: true,
@@ -1658,7 +1660,7 @@ export const sampleReviews: readonly Review[] = [
     author: "Jonas",
     date: "2025-12-29",
     facts: [{ label: "Size bought", value: "L" }],
-    photos: [photo("coat", "front", "pine", "The coat without its top button")],
+    photos: [photo("coat", "front", "pine", "The coat with its row of buttons, from the front")],
     helpful: 18,
     verified: true,
     reply: {
@@ -1680,7 +1682,7 @@ export const sampleReviews: readonly Review[] = [
       { label: "Size bought", value: "S" },
       { label: "Height", value: "168 cm" },
     ],
-    photos: [photo("coat", "back", "harbour", "The coat from behind, on the way to work")],
+    photos: [photo("coat", "back", "harbour", "The coat from the back")],
     helpful: 12,
     verified: true,
   },
@@ -1710,7 +1712,7 @@ export const sampleReviews: readonly Review[] = [
     author: "Pieter",
     date: "2025-11-11",
     facts: [{ label: "Size bought", value: "XL" }],
-    photos: [photo("coat", "front", "moss", "The coat in Pieter's kitchen, in evening light")],
+    photos: [photo("coat", "front", "moss", "The whole coat on a hanger, from the front")],
     helpful: 6,
     verified: true,
   },
@@ -1813,4 +1815,4 @@ export const sampleReviews: readonly Review[] = [
     helpful: 16,
     verified: true,
   },
-];
+])();

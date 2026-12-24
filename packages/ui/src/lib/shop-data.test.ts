@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { sampleGoodNames } from "../components/ui/sample-goods.js";
 import { addressFormat, addressLines } from "./address-formats.js";
@@ -316,6 +317,39 @@ describe("sampleAddresses", () => {
 
 describe("the data as a whole", () => {
   afterEach(() => vi.unstubAllEnvs());
+
+  it("leaves the goods out of a page that takes only SHOP_NOW or the settings", () => {
+    // Every template takes SHOP_NOW as its default. In a process of its own: bundlers don't run in jsdom.
+    const script = `
+      import { build } from "vite";
+      const id = "one-export";
+      const sizes = [];
+      for (const name of ["SHOP_NOW", "sampleSettings", "sampleReviews"]) {
+        const [{ output }] = await build({
+          configFile: false,
+          logLevel: "silent",
+          plugins: [{
+            name: "page",
+            enforce: "pre",
+            resolveId: (asked) => (asked.endsWith(id) ? id : undefined),
+            load: (asked) => asked === id ? \`export { \${name} } from \${process.argv[1]}\` : undefined,
+          }],
+          build: { write: false, lib: { entry: id, formats: ["es"], fileName: "page" } },
+        });
+        sizes.push(output[0].code.length);
+      }
+      console.log(JSON.stringify(sizes));
+    `;
+    const file = JSON.stringify(`${import.meta.dirname}/shop-data.ts`.replaceAll("\\", "/"));
+    const [now, settings, reviews] = JSON.parse(
+      execFileSync(process.execPath, ["--input-type=module", "-e", script, file], {
+        encoding: "utf8",
+      }),
+    );
+    expect(now).toBeLessThan(200);
+    expect(settings).toBeLessThan(4_000);
+    expect(reviews).toBeLessThan(9_000);
+  }, 60_000);
 
   it("holds no card number, no address of a real person, and only telephones for fiction", () => {
     for (const [path, text] of texts(everything)) {
