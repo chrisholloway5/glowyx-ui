@@ -207,6 +207,7 @@ export interface LibItem extends Common {
   exports?: Filled<string>;
   /** Set when it only passes on what a copied project has already: it then has no registry item. */
   packageOnly?: true;
+  size?: { limit: number; why: string };
 }
 
 export type VariantValue = string | number | boolean;
