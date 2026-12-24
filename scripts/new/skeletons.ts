@@ -8,6 +8,7 @@ import type {
   EffectItem,
   Kind,
 } from "../../apps/docs/src/content/item.ts";
+import { familyLines, readKnown } from "../items/families.ts";
 import { SOURCES } from "../items/library.ts";
 import { ENTRIES } from "../items/load.ts";
 import { camel, pascal } from "../sync/docs-lists.ts";
@@ -546,6 +547,7 @@ function block(piece: NewPiece): Files {
   const { id, title, category } = piece;
   const name = pascal(id);
   const folder = `apps/docs/src/blocks/${id}`;
+  const placed = familyLines(id, readKnown());
   return {
     [`${folder}/${id}.tsx`]: `import { Card, CardContent, CardHeader, CardTitle } from "glowyx-ui";
 
@@ -592,6 +594,7 @@ export default {
   title: "${title}",
   ${words.description}
   category: "${category}",
+  ${placed.length > 0 ? placed.join("\n  ") : "// TODO: name its family, one of content/families.ts, for its place in the gallery."}
   ${words.keywords}
   makeItYours: [{ text: "TODO: say what to change first, and where it stands." }],
   ${words.accessibility}
