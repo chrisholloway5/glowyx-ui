@@ -99,9 +99,19 @@ interface Grip {
   onLink: boolean;
   /** Upright, a finger on the picture scrolls the page. Only one on the handle drags. */
   tapOnly: boolean;
-  /** How far from the line the handle was taken, so that it doesn't jump. */
-  off: number;
+  /** Where the handle was taken and where the line was then. `null` for a press on a picture. */
+  handle: { taken: number; line: number } | null;
 }
+
+/**
+ * The value for a pointer that holds the handle. It is mostly taken beside its middle, and at an end
+ * always beside the line. That distance is made up on the way: so nothing jumps, and either end can be
+ * reached, also on a phone where no finger gets out of the picture.
+ */
+const carry = (to: number, { taken, line }: { taken: number; line: number }) => {
+  if (to === taken) return line;
+  return to > taken ? line + ((to - taken) * (100 - line)) / (100 - taken) : (line * to) / taken;
+};
 
 /**
  * Two pictures of the same thing, one over the other, with a line to drag between them. Put an
@@ -190,7 +200,7 @@ export const ImageCompare = forwardRef<HTMLElement, ImageCompareProps>(function 
         waits: onLink || isTouch || isOnHandle,
         onLink,
         tapOnly: isUpright && isTouch && !isOnHandle,
-        off: isOnHandle ? valueAt(point) - at : 0,
+        handle: isOnHandle ? { taken: valueAt(point), line: at } : null,
       };
       // A captured press belongs to the whole and would never reach the link.
       if (onLink) root.current?.releasePointerCapture?.(event.pointerId);
@@ -210,7 +220,8 @@ export const ImageCompare = forwardRef<HTMLElement, ImageCompareProps>(function 
         }
         focus();
       }
-      set(valueAt(point) - now.off);
+      const to = valueAt(point);
+      set(now.handle ? carry(to, now.handle) : to);
     },
     onEnd(end: PointerDragEnd) {
       const now = grip.current;
@@ -220,7 +231,7 @@ export const ImageCompare = forwardRef<HTMLElement, ImageCompareProps>(function 
         if (!now.waits) set(now.from);
         return;
       }
-      if (now.waits && !now.onLink && now.off === 0) {
+      if (now.waits && !now.onLink && !now.handle) {
         focus();
         set(valueAt(end));
       }

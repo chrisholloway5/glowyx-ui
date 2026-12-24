@@ -151,8 +151,20 @@ it("doesn't jump when the handle is taken beside its middle", () => {
   press(handle, pointer("pointerdown", 110));
   expect(slider()).toHaveValue("50");
   press(handle, pointer("pointermove", 130));
-  expect(slider()).toHaveValue("60");
+  expect(slider()).toHaveValue("61");
   press(handle, pointer("pointerup", 130));
+});
+
+it("goes from one end to the other in one drag, wherever the handle was taken", () => {
+  render(<Room defaultValue={0} />);
+  const handle = document.querySelector("[data-slot=image-compare-handle]") as Element;
+  // At an end the whole handle is within the picture, and its middle beside the line.
+  press(handle, pointer("pointerdown", 24), pointer("pointermove", 200));
+  press(handle, pointer("pointerup", 200));
+  expect(slider()).toHaveValue("100");
+  press(handle, pointer("pointerdown", 176), pointer("pointermove", 0));
+  press(handle, pointer("pointerup", 0));
+  expect(slider()).toHaveValue("0");
 });
 
 it("waits with a finger until it is no scroll, and takes a tap", () => {
