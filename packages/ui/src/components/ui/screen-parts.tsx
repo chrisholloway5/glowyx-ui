@@ -74,7 +74,7 @@ export interface ScreenOwnProps {
   /**
    * The time of the request, for the server's HTML; the visitor's clock goes on from there. `sampleNow`
    * of Sample Series is a clock that stands still, as the samples count from it: templates have it as
-   * their default. Screen itself has none.
+   * their default. Without it the clock of a Screen or a DateSettingsProvider around it holds.
    */
   now?: InstantLike | undefined;
   /** For every date inside. Default the visitor's own. */
@@ -100,7 +100,7 @@ export interface ScreenFrameOwnProps {
 /** The props of Screen: those that a template passes on, and those it works out from its data. */
 export type ScreenFrameProps = ScreenProps & ScreenFrameOwnProps;
 
-interface Context extends Pick<ScreenOwnProps, "error" | "onRetry" | "now"> {
+interface Context extends Pick<ScreenOwnProps, "error" | "onRetry"> {
   headingLevel: 1 | 2;
   status: ScreenStatus;
   isEmpty: boolean;
@@ -134,10 +134,10 @@ export function useScreen(): UseScreenReturn {
 
 /**
  * The time in milliseconds by the Screen's clock, which stands still for samples. `null` on a server and
- * until the page is hydrated when the Screen has no `now`.
+ * until the page is hydrated when neither the Screen nor anything around it has a `now`.
  */
 export function useScreenNow(every?: NowRhythm): number | null {
-  const { now } = useContext(ScreenContext);
+  const { now } = useDateSettings();
   return useNow({ every, now, paused: now !== undefined && epochOf(now) === epochOf(sampleNow) });
 }
 
@@ -174,7 +174,7 @@ export const Screen = forwardRef<HTMLElement, ScreenFrameProps>(function Screen(
       ...props,
       children: (
         <ScreenContext.Provider
-          value={{ headingLevel, status, error, onRetry, isEmpty, isFiltered, now }}
+          value={{ headingLevel, status, error, onRetry, isEmpty, isFiltered }}
         >
           <DateSettingsProvider locale={locale} timeZone={timeZone} now={now}>
             <div
@@ -588,7 +588,7 @@ const textual =
 
 /**
  * Offers a draft that `useDraft` has found. Put it first in the form. It takes no focus when it appears;
- * after an answer by keyboard, the focus goes on to the first field that is still empty.
+ * an answer takes the focus on from its button to the first field that is still empty.
  */
 export const DraftNotice = forwardRef(function DraftNotice<Values extends object>(
   { draft, onContinue, onDiscard, labels, ...props }: DraftNoticeProps<Values>,

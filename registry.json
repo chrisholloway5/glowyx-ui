@@ -8586,6 +8586,18 @@
       ]
     },
     {
+      "name": "screen-parts",
+      "type": "registry:component",
+      "title": "Screen Parts",
+      "description": "The frame every work screen stands in: width, heading, loading, empty and error.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/screen-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "scroll-box",
       "type": "registry:component",
       "title": "Scroll Box",

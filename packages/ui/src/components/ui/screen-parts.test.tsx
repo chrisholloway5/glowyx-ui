@@ -223,6 +223,17 @@ describe("Screen", () => {
     expect(screen.getByText(`1 2 de UTC ${Date.parse(sampleNow)}`)).toBeInTheDocument();
   });
 
+  it("goes by the clock of the Screen around it, as it does by its language", () => {
+    render(
+      <Screen now={sampleNow} locale="de" timeZone="UTC">
+        <Screen headingLevel={2}>
+          <Clock />
+        </Screen>
+      </Screen>,
+    );
+    expect(screen.getByText(`2 3 de UTC ${Date.parse(sampleNow)}`)).toBeInTheDocument();
+  });
+
   it.each([
     ["with", "2026-12-24T12:00:00Z"],
     ["without", undefined],

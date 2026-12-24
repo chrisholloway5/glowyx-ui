@@ -509,6 +509,7 @@ import sankeyLayoutItem from "../content/items/sankey-layout.ts";
 import saveBarItem from "../content/items/save-bar.ts";
 import saveStatusItem from "../content/items/save-status.ts";
 import scrambleTextItem from "../content/items/scramble-text.ts";
+import screenPartsItem from "../content/items/screen-parts.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
@@ -1395,6 +1396,7 @@ export const items: readonly Item[] = [
   sampleSeriesItem,
   sampleTasksItem,
   sankeyLayoutItem,
+  screenPartsItem,
   scrollBoxItem,
   scrollRangeItem,
   scrollToStartItem,
