@@ -115,27 +115,29 @@ function hostOf(entry: string): string | undefined {
 
 /** Ends of file names, of which some are also ends of host names: "README.md", "deploy.sh". */
 const fileEnd =
-  /\.(?:md|py|rs|sh|pl|cc|[cm]?[jt]sx?|json|ya?ml|toml|xml|html?|css|csv|sql|txt|pdf|docx?|xlsx?|pptx?|zip|mov|mp[34]|png|jpe?g|gif|svg|webp)$/i;
+  /\.(?:md|py|rs|sh|pl|cc|[cm]?[jt]sx?|vue|svelte|go|rb|php|java|kts?|swift|cs|[ch]pp|lua|dart|ipynb|gradle|json|ya?ml|toml|ini|cfg|conf|env|lock|log|bat|exe|xml|html?|s?css|less|csv|sql|txt|tex|pdf|docx?|xlsx?|pptx?|zip|tar|gz|mov|mp[34]|png|jpe?g|gif|svg|webp)$/i;
 /** What can stand in the words without being seen. */
 const unseen = /[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
+/** The end of a sentence that an address stands in. */
+const sentenceEnd = /[.,;:!?…。，、！？]+$/u;
 
 /**
  * The host that a link's words name: the whole text is an address, or a full one with "https://" or
  * "www." stands in it.
  */
 function namedHost(words: string): string | null {
-  const text = words.replace(unseen, "").trim();
-  const [full] = /(?:https?:\/\/|\bwww\.)[^\s<>"')\]]+/iu.exec(text) ?? [];
-  const bare =
-    /^(?:[\p{L}\p{N}-]+\.)+\p{L}{2,}(?::\d+)?(?:[/?#]\S*)?$/u.test(text) && !fileEnd.test(text);
-  const address = full ?? (bare ? text : null);
+  const text = words.replace(unseen, "").trim().replace(sentenceEnd, "");
+  const [full] = /(?:https?:\/\/|\bwww\.)[^\s<>"'”’»)\]]+/iu.exec(text) ?? [];
+  const [, bare] = /^((?:[\p{L}\p{N}-]+\.)+\p{L}{2,})(?::\d+)?(?:[/?#]\S*)?$/u.exec(text) ?? [];
+  // Only the name counts: "bank.example/bill.pdf" is an address, and "README.md" is none.
+  const address = full?.replace(sentenceEnd, "") ?? (bare && !fileEnd.test(bare) ? text : null);
   if (!address) return null;
   return parse(/^https?:/i.test(address) ? address : `https://${address}`)?.hostname || null;
 }
 
 /** Whether one is the other or a part of it: "docs.example.com" is no surprise behind "example.com". */
 function isSameSite(one: string, two: string): boolean {
-  const [a, b] = [one, two].map((host) => host.replace(/^www\./, "")) as [string, string];
+  const [a, b] = [one, two].map((host) => host.replace(/^www\.|\.$/g, "")) as [string, string];
   return a === b || a.endsWith(`.${b}`) || b.endsWith(`.${a}`);
 }
 
@@ -167,6 +169,8 @@ export const LinkGuard = forwardRef<HTMLElement, LinkGuardProps>(function LinkGu
 
   /** What to ask about an address, or null when there is nothing to ask. */
   const question = (raw: string, { baseURI, location }: Document, words: string): Asked | null => {
+    // This page: what Markdown makes of "[here]()".
+    if (!raw.trim()) return null;
     const url = parse(raw, baseURI);
     const own = location.origin;
     const safe = safeUrl(raw, { schemes });
@@ -313,7 +317,8 @@ export type LinkGuardDialogProps = LinkGuardDialogOwnProps &
 
 /** The address with its host set off, since the rest of it can say anything. */
 function Address({ href, host }: { href: string; host: string }) {
-  const at = host ? href.indexOf(host) : -1;
+  // After the "//", as a short host such as "ps" is in "https" too.
+  const at = host ? href.indexOf(host, href.indexOf("//")) : -1;
   if (at < 0) return href;
   return (
     <>
@@ -430,7 +435,11 @@ function Answers({ guard, words, host, cancel }: AnswersProps) {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(buttonVariants())}
-          onClick={() => confirm(always && canTrust)}
+          onClick={(event) => {
+            // In React this press goes on to whatever the guard stands in: another guard would ask again.
+            event.stopPropagation();
+            confirm(always && canTrust);
+          }}
         >
           {words.open}
         </a>

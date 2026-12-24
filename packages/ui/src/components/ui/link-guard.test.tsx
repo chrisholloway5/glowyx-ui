@@ -14,6 +14,11 @@ const answer = `
   <a href="https://xn--pple-43d.com/">your account</a>
   <a href="javascript:alert(1)">the script</a>
   <a href="https://bank.example@evil.example/">the login</a>
+  <a href="https://evil.example/a">bank.example/bill.pdf</a>
+  <a href="https://docs.example.com/a">Read https://docs.example.com.</a>
+  <a href="https://docs.example.com/b">See www.docs.example.com, page 2</a>
+  <a href="https://news.example/main">main.go</a>
+  <a href="">nowhere</a>
   <a href="#prices">prices</a>
   <a href="/help">help</a>
   <a href="mailto:ada@example.com">mail</a>
@@ -54,7 +59,7 @@ function press(name: string, init: MouseEventInit = {}, type = "click") {
   };
   let followed = false;
   window.addEventListener(type, stay, { once: true });
-  fireEvent(link(name), event);
+  fireEvent(screen.getByText(name), event);
   return followed;
 }
 
@@ -78,7 +83,8 @@ describe("LinkGuard", () => {
 
   it("leaves trusted sites, its own, jumps and mail to the browser", () => {
     setup({ trusted: ["DOCS.example.com"] });
-    for (const name of ["the docs", "prices", "help", "mail"]) expect(press(name), name).toBe(true);
+    for (const name of ["the docs", "nowhere", "prices", "help", "mail"])
+      expect(press(name), name).toBe(true);
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
@@ -111,25 +117,32 @@ describe("LinkGuard", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
   });
 
-  it("says first when the words name another site, and offers no trust then", async () => {
-    setup({ onTrust: () => {} });
-    press("bank.example");
-    const box = await dialog();
-    expect(box).toHaveAccessibleDescription(
-      /The link says bank\.example, but it leads to evil\.example\./,
-    );
-    expect(within(box).queryByRole("checkbox")).toBeNull();
-  });
-
-  it.each(["README.md", "https://bank.example/help", "the report"])(
-    "finds nothing wrong with the words %s",
+  it.each(["bank.example", "bank.example/bill.pdf"])(
+    "says first that the words %s name another site, and offers no trust then",
     async (name) => {
       setup({ onTrust: () => {} });
       press(name);
-      expect(await dialog()).not.toHaveAccessibleDescription(/The link says/);
-      expect(screen.getByRole("checkbox")).toBeInTheDocument();
+      const box = await dialog();
+      expect(box).toHaveAccessibleDescription(
+        /The link says bank\.example, but it leads to evil\.example\./,
+      );
+      expect(within(box).queryByRole("checkbox")).toBeNull();
     },
   );
+
+  it.each([
+    "README.md",
+    "main.go",
+    "https://bank.example/help",
+    "Read https://docs.example.com.",
+    "See www.docs.example.com, page 2",
+    "the report",
+  ])("finds nothing wrong with the words %s", async (name) => {
+    setup({ onTrust: () => {} });
+    press(name);
+    expect(await dialog()).not.toHaveAccessibleDescription(/The link says/);
+    expect(screen.getByRole("checkbox")).toBeInTheDocument();
+  });
 
   it("points out letters that pass for others", async () => {
     setup();
@@ -197,6 +210,27 @@ describe("LinkGuard", () => {
     await user.click(screen.getByRole("button", { name: "Source" }));
     expect(await dialog()).toHaveAccessibleDescription(/It leads to news\.example\./);
     expect(openWindow).toHaveBeenCalledOnce();
+  });
+
+  it("asks once when one guard stands in another", async () => {
+    const outer = vi.fn();
+    render(
+      <LinkGuard onOpen={outer}>
+        <LinkGuard>
+          <a href="https://ps/">intranet</a>
+        </LinkGuard>
+      </LinkGuard>,
+    );
+    press("intranet");
+    const box = await dialog();
+    // Not the "ps" of "https".
+    expect(box.querySelector("[data-slot=link-guard-host]")?.previousSibling).toHaveTextContent(
+      "https://",
+    );
+    window.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    fireEvent.click(within(box).getByRole("link", { name: "Open" }));
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
+    expect(outer).not.toHaveBeenCalled();
   });
 
   it("takes other words, by its dialog", async () => {
