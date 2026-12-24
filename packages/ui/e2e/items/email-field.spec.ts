@@ -77,3 +77,19 @@ test("nothing moves with reserveLine", async ({ page }) => {
   await expect(line(page)).toBeVisible();
   expect(await send(page).boundingBox()).toEqual(before);
 });
+
+test("where there is no room, the part before the @ is cut and the domain isn't", async ({
+  page,
+}) => {
+  await open(page, "Plain");
+  await page.locator("form").evaluate((form) => {
+    form.style.width = "110px";
+  });
+  await input(page).fill("somebody.with.a.long.name@gmial.com");
+  await input(page).evaluate((node) => node.blur());
+  const domain = page.locator("[data-slot=email-field-domain]");
+  await expect(domain).toHaveText("@gmail.com");
+  expect(await domain.evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0);
+  const ellipsis = await domain.evaluate((node) => getComputedStyle(node).textOverflow);
+  expect(ellipsis).toBe("clip");
+});

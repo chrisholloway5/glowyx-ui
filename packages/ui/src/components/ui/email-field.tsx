@@ -124,7 +124,7 @@ const defaultText = (email: ReactNode) => <>Did you mean {email}?</>;
 /** The most domains in the list. With more, typing one more letter is faster than reading. */
 const MOST = 6;
 
-/** An address on one line. Where it is too long the part before the @ is cut, and the domain last. */
+/** An address. Where it is too long the part before the @ is cut. The domain is what matters: it wraps. */
 const Parts = ({
   email,
   className,
@@ -136,10 +136,13 @@ const Parts = ({
 }) => (
   <>
     <span data-slot="email-field-local" className={cn("shrink-[999] truncate", localClassName)}>
-      {email.slice(0, email.lastIndexOf("@") + 1)}
+      {email.slice(0, email.lastIndexOf("@"))}
     </span>
-    <span data-slot="email-field-domain" className={cn("max-w-full shrink-0 truncate", className)}>
-      {domainOf(email)}
+    <span
+      data-slot="email-field-domain"
+      className={cn("wrap-anywhere max-w-full shrink-0", className)}
+    >
+      {email.slice(email.lastIndexOf("@"))}
     </span>
   </>
 );
