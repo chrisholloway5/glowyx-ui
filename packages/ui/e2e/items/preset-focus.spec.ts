@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { inPart, shapePage, styles } from "./shape-page.js";
+import { inPart, seen, shapePage, styles } from "./shape-page.js";
 
 const { open, wear } = shapePage("preset-focus");
 const everywhere = { tag: "@engines" };
@@ -132,9 +132,9 @@ test("a part has its own in any order, and goes back to the ring", everywhere, a
   const lookOf = async (part: "outer" | "inner") => {
     const button = inPart(page, part, "button");
     await button.focus();
-    const seen = await styles(button, ...own, "background-color");
+    const look = await seen(button, ...own, "background-color");
     await button.blur();
-    return seen.join(" | ");
+    return look.join(" | ");
   };
   const plain = await lookOf("outer");
   const alone: Record<string, string> = {};

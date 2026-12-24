@@ -33,7 +33,7 @@ export default {
     {
       id: "own",
       title: "Shadows of your own",
-      text: "Each kind reads a variable: `--glowyx-shadow-control` for buttons and fields, `--glowyx-shadow-card`, `--glowyx-shadow-popup`, `--glowyx-shadow-dialog` and `--glowyx-shadow-drag`. Set them on the element that has the class, or in your theme.",
+      text: 'Each kind reads a variable: `--glowyx-shadow-control` for buttons and fields, `--glowyx-shadow-card`, `--glowyx-shadow-popup`, `--glowyx-shadow-dialog` and `--glowyx-shadow-drag`. They count in every depth but the quiet one, which looks as if there were no class at all. Set them on the element that has the class, as in `<main className="depth-soft my-page">`: a rule of your own wins over it.',
       code: ".my-page {\n  --glowyx-shadow-card: 0 2px 8px oklch(0.3 0.05 155 / 0.12);\n}",
     },
   ],
