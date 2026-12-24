@@ -352,7 +352,7 @@ const buttonSizes: Record<FieldSize, { text: string; icon: string }> = {
 
 export interface InputGroupButtonOwnProps {
   /** How much the button stands out. Default `"ghost"`. */
-  variant?: ButtonProps["variant"];
+  variant?: ButtonProps["variant"] | undefined;
   /** Makes it a square for one icon. Give it an `aria-label` then. Default `false`. */
   iconOnly?: boolean | undefined;
   /** Leaves it usable while the group is read-only, for a button that copies. Default `false`. */

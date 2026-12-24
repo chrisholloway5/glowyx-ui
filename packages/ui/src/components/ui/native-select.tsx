@@ -60,7 +60,7 @@ export interface NativeSelectSingleProps {
   multiple?: false | undefined;
   /** Shown while nothing is chosen. It can't be chosen itself and is no answer for `required`. */
   placeholder?: string | undefined;
-  rows?: undefined;
+  rows?: never | undefined;
   /** The chosen value, when you keep it yourself. `null` or `""` shows the placeholder. */
   value?: string | null | undefined;
   /** What it starts with, and goes back to when its form resets. */
@@ -74,7 +74,7 @@ export interface NativeSelectMultipleProps {
   multiple: true;
   /** How many lines the list shows before it scrolls. Default `4`. */
   rows?: number | undefined;
-  placeholder?: undefined;
+  placeholder?: never | undefined;
   value?: readonly string[] | undefined;
   defaultValue?: readonly string[] | undefined;
   onValueChange?: ((value: string[], details: ChangeDetails) => void) | undefined;

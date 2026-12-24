@@ -73,7 +73,7 @@ export interface SplitButtonOwnProps {
   /** Whether the menu is open at the start. Default `false`. */
   defaultOpen?: boolean | undefined;
   /** Runs when the menu opens or closes. */
-  onOpenChange?: MenuProps["onOpenChange"];
+  onOpenChange?: MenuProps["onOpenChange"] | undefined;
   /**
    * The ways to do it, each value with its label. With them the button remembers: the menu chooses
    * what the main part says and does, and doesn't do it yet.
