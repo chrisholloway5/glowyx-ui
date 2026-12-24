@@ -14,7 +14,7 @@ import {
   type AppShellMainProps,
   type AppShellProps,
 } from "./app-shell.js";
-import { Sidebar, SidebarContent, SidebarTrigger } from "./sidebar.js";
+import { Sidebar, SidebarContent, SidebarRail, SidebarTrigger } from "./sidebar.js";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -254,6 +254,24 @@ describe("the region key", () => {
     expect(where()).toBe("footer");
     await userEvent.keyboard("{Shift>}{F6}{/Shift}");
     expect(where()).toBe("Details");
+  });
+
+  it("passes by a folded sidebar, also when its edge is still there to drag", async () => {
+    render(
+      <AppShell regionKey="f6">
+        <AppShellBody>
+          <Sidebar resizable>
+            <SidebarRail style={{ visibility: "visible" }} />
+          </Sidebar>
+          <AppShellMain>Page</AppShellMain>
+        </AppShellBody>
+      </AppShell>,
+    );
+    // As the class says it, which jsdom has no styles for.
+    const panel = document.querySelector("[data-slot=sidebar-panel]") as HTMLElement;
+    panel.style.visibility = "hidden";
+    await userEvent.keyboard("{F6}");
+    expect(screen.getByRole("main")).toHaveFocus();
   });
 
   it("does nothing unless it is set", async () => {

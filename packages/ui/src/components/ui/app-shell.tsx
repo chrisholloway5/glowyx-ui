@@ -110,6 +110,8 @@ function regionsOf(root: HTMLElement): HTMLElement[] {
 
 /** Gives the focus to a region, or says that it is folded away. */
 function enter(region: HTMLElement): boolean {
+  // The edge of a folded sidebar can still be dragged, and isn't what somebody looks for here.
+  if (getComputedStyle(region).visibility === "hidden") return false;
   const first = region.dataset.slot === "app-shell-main" ? undefined : tabbableIn(region)[0];
   if (!first) return focusTarget(region);
   first.focus();
@@ -257,8 +259,8 @@ export const AppShellHeader = forwardRef<HTMLElement, AppShellHeaderProps>(funct
     cn(
       "z-40 box-border flex min-h-(--glowyx-app-shell-height) min-w-0 shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-border border-b bg-background/85 px-4 py-1.5 backdrop-blur-md md:px-6 print:hidden",
       "[@media(prefers-reduced-transparency:reduce)]:bg-background forced-colors:bg-[Canvas]",
-      // Its icon, and not the edge of the button that nobody sees, stands where the page's text begins.
-      "[&>[data-slot=sidebar-trigger]:first-child]:-ms-2.5",
+      // Its icon, and not the edge of the button that nobody sees, stands where the page's text begins, or ends.
+      "[&>[data-slot=sidebar-trigger]:first-child]:-ms-2.5 [&>[data-slot=sidebar-trigger]:last-child:not(:first-child)]:-me-2.5",
       groundClasses,
       layout === "sidebar-first" && "col-start-3 row-start-1",
       scroll === "page"
