@@ -20,7 +20,7 @@ function Scene({ header = false, ...props }: ConnectionNoticeProps & { header?: 
         status={status}
         onRetry={() => setStatus("online")}
         graceMs={0}
-        backForMs={300}
+        backForMs={3000}
       />
     </>
   );

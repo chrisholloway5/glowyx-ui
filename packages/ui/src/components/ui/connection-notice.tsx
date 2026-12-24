@@ -328,16 +328,7 @@ export const ConnectionNotice = forwardRef<HTMLElement, ConnectionNoticeProps>(
     const onClose = () => {
       closed.current = true;
     };
-    const tryFromToast = () => {
-      retry();
-      // A button closes its toast unless the toast is shown again, which is to say here that it tries.
-      toast.warning(labels.reconnecting, {
-        id: TOAST,
-        timeout: 0,
-        icon: <RefreshCwIcon />,
-        onClose,
-      });
-    };
+    const showAgain = useRef(() => {});
     const showToast = useStableCallback(() => {
       if (status === null) closed.current = false;
       if (!isToast || status === null || (closed.current && !isBack)) return;
@@ -359,14 +350,31 @@ export const ConnectionNotice = forwardRef<HTMLElement, ConnectionNoticeProps>(
         icon: <Icon />,
         description,
         onClose,
-        ...(canRetry && { action: { label: labels.retry, onClick: tryFromToast } }),
+        ...(canRetry && {
+          action: {
+            label: labels.retry,
+            onClick: () => {
+              retry();
+              // A button closes its toast unless that is shown again. What comes of the try follows.
+              showAgain.current();
+            },
+          },
+        }),
       });
     });
+    useEffect(() => {
+      showAgain.current = showToast;
+    }, [showToast]);
     const due = retryAt === null ? null : Number(retryAt);
     // biome-ignore lint/correctness/useExhaustiveDependencies: what the toast says depends on these
     useEffect(() => showToast(), [isToast, status, due, pendingChanges, canRetry, showToast]);
     useEffect(() => {
-      if (isToast && isShown) return () => toast.dismiss(TOAST);
+      if (!isToast || !isShown) return;
+      return () => {
+        toast.dismiss(TOAST);
+        // That was us, and nobody who wants to be left alone.
+        closed.current = false;
+      };
     }, [isToast, isShown]);
 
     return (

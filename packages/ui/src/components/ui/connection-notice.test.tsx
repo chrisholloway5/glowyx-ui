@@ -223,7 +223,9 @@ describe("ConnectionNotice", () => {
     expect(notice()).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Try now" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("dialog", { name: "Reconnecting…" })).toBeInTheDocument();
+    // Nothing came of it, so it can be pressed again.
+    fireEvent.click(screen.getByRole("button", { name: "Try now" }));
+    expect(onRetry).toHaveBeenCalledTimes(2);
     fireEvent.click(screen.getByLabelText("Close"));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     rerender(page("offline", 2));
@@ -234,6 +236,25 @@ describe("ConnectionNotice", () => {
     expect(screen.getByRole("dialog", { name: "Back online" })).toBeInTheDocument();
     await pass(4000);
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("shows the toast again when it was a pill for a while", async () => {
+    const page = (variant: "toast" | "pill") => (
+      <>
+        <ConnectionNotice variant={variant} status="offline" />
+        <Toaster />
+      </>
+    );
+    const { rerender } = render(page("toast"));
+    await pass(200);
+    expect(screen.getByRole("dialog", { name: "You are offline" })).toBeInTheDocument();
+    rerender(page("pill"));
+    await pass(400);
+    expect(notice()).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    rerender(page("toast"));
+    await pass(200);
+    expect(screen.getByRole("dialog", { name: "You are offline" })).toBeInTheDocument();
   });
 
   it("hands what it knows to a notice of your own", async () => {
