@@ -1,0 +1,16 @@
+{
+  "id": "columns",
+  "title": "Columns",
+  "category": "layout",
+  "tags": ["two columns", "side by side", "vertical split", "compare"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 5.25, 7.5, 13.5, 2.25]
+    },
+    {
+      "role": "body",
+      "rect": [14.25, 5.25, 7.5, 13.5, 2.25]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "wireframe",
+  "title": "Wireframe",
+  "category": "layout",
+  "tags": ["mockup", "prototype", "sketch", "blueprint", "layout"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 10.5, 10.5, 1.5]
+    },
+    {
+      "role": "cut",
+      "line": [2.75, 4.25, 12.25, 13.75]
+    },
+    {
+      "role": "cut",
+      "line": [12.25, 4.25, 2.75, 13.75]
+    },
+    {
+      "role": "line",
+      "line": [15.75, 5.25, 21.75, 5.25]
+    },
+    {
+      "role": "line",
+      "line": [15.75, 8.25, 21.75, 8.25]
+    },
+    {
+      "role": "line",
+      "line": [15.75, 11.25, 18.75, 11.25]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 17.25, 21.75, 17.25]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 20.25, 14.25, 20.25]
+    }
+  ]
+}

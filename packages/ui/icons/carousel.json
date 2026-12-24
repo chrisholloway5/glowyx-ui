@@ -1,0 +1,32 @@
+{
+  "id": "carousel",
+  "title": "Carousel",
+  "category": "layout",
+  "tags": ["slider", "slideshow", "gallery", "swipe"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [5.25, 5.25, 13.5, 10.5, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 6.75, 2.25, 14.25]
+    },
+    {
+      "role": "line",
+      "line": [21.75, 6.75, 21.75, 14.25]
+    },
+    {
+      "role": "dot",
+      "circle": [8.75, 19.5, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 19.5, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [15.25, 19.5, 1]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "sidebar-open",
+  "title": "Open sidebar",
+  "category": "layout",
+  "tags": ["expand sidebar", "show panel", "unfold", "open navigation"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "dot",
+      "rect": [4.5, 6, 3, 12, 1]
+    },
+    {
+      "role": "cut",
+      "points": [[12.75, 9], [15.75, 12], [12.75, 15]]
+    }
+  ]
+}

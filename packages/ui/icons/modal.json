@@ -1,0 +1,15 @@
+{
+  "id": "modal",
+  "title": "Dialog",
+  "category": "layout",
+  "tags": ["dialog", "popup", "overlay", "lightbox"],
+  "shapes": [
+    {
+      "part": "window"
+    },
+    {
+      "role": "dot",
+      "rect": [7.5, 12, 9, 4.5, 1.5]
+    }
+  ]
+}
