@@ -775,7 +775,7 @@ const sliderProps = {
   largeStep: {
     type: "number",
     default: "10",
-    description: "How far Page Up and Page Down move a thumb.",
+    description: "How far Page Up, Page Down and Shift with an arrow key move a thumb.",
   },
   format: {
     type: "Intl.NumberFormatOptions",
@@ -2310,7 +2310,10 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [
       { keys: "Arrow keys", action: "Change the value by one step." },
-      { keys: "Page Up or Page Down", action: "Changes it by largeStep, 10 by default." },
+      {
+        keys: "Page Up, Page Down or Shift + Arrow keys",
+        action: "Changes it by largeStep, 10 by default.",
+      },
       { keys: "Home or End", action: "Jumps to the minimum or maximum." },
     ],
     accessibility:
@@ -2354,7 +2357,11 @@ export const componentDocs: ComponentDoc[] = [
     keyboard: [
       { keys: "Enter, Space or Arrow Down", action: "Opens the list when the trigger has focus." },
       { keys: "Arrow keys", action: "Move between options." },
-      { keys: "Typing", action: "Jumps to the option that starts with the letters typed." },
+      {
+        keys: "Typing",
+        action:
+          "Jumps to the option that starts with the letters typed. While the list is closed, chooses it, unless multiple is set.",
+      },
       { keys: "Enter or Space", action: "Chooses the option." },
       { keys: "Escape", action: "Closes the list." },
     ],
@@ -2504,7 +2511,8 @@ export const componentDocs: ComponentDoc[] = [
       },
     ],
     keyboard: [
-      { keys: "Arrow keys", action: "Move between toggles." },
+      { keys: "Arrow keys", action: "Move between toggles, and from the last to the first." },
+      { keys: "Home or End", action: "Moves to the first or last toggle." },
       { keys: "Enter or Space", action: "Presses or releases the focused toggle." },
     ],
     accessibility:
@@ -2537,6 +2545,10 @@ export const componentDocs: ComponentDoc[] = [
       {
         keys: "Shift + Arrow Up or Arrow Down",
         action: "Adds or subtracts largeStep, 10 by default.",
+      },
+      {
+        keys: "Alt + Arrow Up or Arrow Down",
+        action: "Adds or subtracts smallStep, 0.1 by default.",
       },
       { keys: "Home or End", action: "The minimum or maximum, when set." },
     ],
