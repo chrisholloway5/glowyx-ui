@@ -1,0 +1,141 @@
+"use client";
+
+import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
+import { cn } from "cn";
+import { type CSSProperties, forwardRef, useMemo, useRef } from "react";
+import { seconds } from "../../lib/effect-numbers.js";
+import { cobalt, coral, deepen, pickColors } from "../../lib/glow.js";
+import { type TextChildren, textOf, textPieces } from "../../lib/text-pieces.js";
+
+const defaultColors = [coral, deepen(cobalt, 90)];
+
+/** Seconds from the first piece's start to the last one's, however long the text is. */
+const maxSpread = 0.5;
+const defaultStagger = { letter: 0.03, word: 0.08 } as const;
+
+export interface SplitTextOwnProps {
+  /** The text to reveal: a string, a number, or a mix such as `Hello {name}`. No elements. */
+  children?: TextChildren | undefined;
+  /** What lights up one after another. Default `"letter"`. */
+  by?: "letter" | "word" | undefined;
+  /** The light at the leading edge, then the light it cools through on its way to the text colour. Default: the theme's coral glow, then its cobalt one, slightly deepened. */
+  colors?: readonly string[] | undefined;
+  /** Seconds each letter or word takes to cool to the text colour. Default `0.8`. */
+  duration?: number | undefined;
+  /** Seconds between one letter or word and the next. Default: `0.03` for letters and `0.08` for words, less in long text so the last one starts within half a second. */
+  stagger?: number | undefined;
+  /** Seconds to wait before the first one. Default `0`. */
+  delay?: number | undefined;
+  /** Play again each time the text comes back into view. Default `false`: once. */
+  replay?: boolean | undefined;
+}
+
+export type SplitTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+  SplitTextOwnProps;
+
+/** A piece's place in the order, for the delay its animation works out. */
+const place = (index: number) => ({ "--glowyx-split-text-index": index }) as CSSProperties;
+
+/**
+ * Text that arrives as light, letter by letter, and cools into its own colour. It plays once, when it
+ * is first seen. Give it a new `key` to play it again.
+ */
+export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitText(
+  {
+    children,
+    by = "letter",
+    colors,
+    duration = 0.8,
+    stagger,
+    delay = 0,
+    replay,
+    render,
+    className,
+    style,
+    ...props
+  },
+  forwardedRef,
+) {
+  const ref = useRef<HTMLElement>(null);
+  const text = textOf(children);
+  const { inline, parts } = useMemo(() => textPieces(text), [text]);
+  const [edge, body] = pickColors(colors, defaultColors);
+
+  let count = 0;
+  const words = parts.map((part) => {
+    // A space comes with the word after it. It shows only where it is underlined, as in a link.
+    if (typeof part === "string") return { first: count, gap: part };
+    const letters = by === "letter" ? part.letters : [part.text];
+    const first = count;
+    count += letters.length;
+    return { first, letters };
+  });
+  const last = count - 1;
+  const step = stagger ?? Math.min(defaultStagger[by], maxSpread / Math.max(last, 1));
+
+  const own: Record<string, unknown> = {
+    "data-glowyx-split-text": "",
+    className: cn("glowyx relative [text-decoration:inherit]", className),
+    style: {
+      "--glowyx-split-text-edge": edge,
+      "--glowyx-split-text-body": body,
+      "--glowyx-split-text-duration": seconds(duration),
+      "--glowyx-split-text-stagger": seconds(step),
+      "--glowyx-split-text-delay": seconds(delay),
+      ...style,
+    } as CSSProperties,
+    children: (
+      <>
+        {/* Read by assistive tech. Selecting takes the copy below, so nobody copies the text twice. */}
+        <span className="glowyx sr-only select-none">{text}</span>
+        <span
+          data-split-text-copy=""
+          aria-hidden="true"
+          // Without it, a right-to-left page would lay the words of an English headline out backwards.
+          dir={inline ? undefined : "ltr"}
+          className="glowyx [text-decoration:inherit]"
+        >
+          {words.map(({ first, gap, letters }, w) =>
+            letters ? (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: a letter on its way stays the same element when the text around it changes
+                key={w}
+                data-split-text-word=""
+                style={place(first)}
+                className={cn(
+                  "glowyx [text-decoration:inherit]",
+                  !inline && "inline-block max-w-full indent-0",
+                )}
+              >
+                {letters.map((letter, l) => (
+                  <span
+                    // biome-ignore lint/suspicious/noArrayIndexKey: as above
+                    key={l}
+                    data-split-text-letter=""
+                    style={place(first + l)}
+                  >
+                    {letter}
+                  </span>
+                ))}
+              </span>
+            ) : (
+              // biome-ignore lint/suspicious/noArrayIndexKey: as above
+              <span key={w} data-split-text-gap="" style={place(first)}>
+                {gap}
+              </span>
+            ),
+          )}
+        </span>
+      </>
+    ),
+  };
+
+  return useRender({
+    defaultTagName: "span",
+    render,
+    ref: [forwardedRef, ref],
+    // Ours last: nobody can replace the copies or a state by accident.
+    props: mergeProps<"span">(props, own),
+  });
+});
