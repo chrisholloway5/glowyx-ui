@@ -87,6 +87,22 @@ ${sourceLine(files.button ?? [])}`;
 
 const wireframe = `<html class="wireframe">`;
 
+const partsOfAPage = `<html class="dark">
+  <body>
+    <main>…</main>
+    <aside class="light">…</aside>
+  </body>
+</html>`;
+
+const colorsForParts = `:root,
+.dark .light {
+  --primary: oklch(0.5 0.13 155);
+}
+
+.dark {
+  --primary: oklch(0.78 0.14 155);
+}`;
+
 const prefixStyles = `@layer theme, base, glowyx,
   components, utilities;
 @import "tailwindcss" prefix(tw);
@@ -167,6 +183,7 @@ const contents: [id: string, title: string][] = [
   ["copy-with-the-shadcn-cli", "Copy with the shadcn CLI"],
   ["dark-mode", "Dark mode"],
   ["change-the-theme", "Change the theme"],
+  ["light-and-dark-parts", "Light and dark parts of a page"],
   ["wireframe-mode", "Wireframe mode"],
   ["coming-from-shadcn-ui", "Coming from shadcn/ui"],
   ["two-rules", "Two rules worth knowing"],
@@ -453,7 +470,7 @@ export default function GettingStarted() {
             <P>
               Or take one of the package&apos;s other themes, such as{" "}
               <TextLink href={itemHref(theme)}>{theme.title}</TextLink>. Import it after ours, and
-              it takes its place:
+              put its class on the <InlineCode>html</InlineCode> element or on a part of a page:
             </P>
             <CodeBlock lang="css" code={`@import "glowyx-ui/themes/${theme.id}.css";`} />
             <P>
@@ -461,6 +478,27 @@ export default function GettingStarted() {
             </P>
           </>
         ) : null}
+      </Section>
+
+      <Section id="light-and-dark-parts" title="Light and dark parts of a page">
+        <P>
+          The class <InlineCode>dark</InlineCode> on any element makes that part dark, and{" "}
+          <InlineCode>light</InlineCode> on one inside it makes it light again. They nest in any
+          order, and the nearest one counts:
+        </P>
+        <CodeBlock lang="html" code={partsOfAPage} />
+        <P>
+          Dialogs, menus and other popups open at the end of the page, so they have the page&apos;s
+          colours. If you set colours of your own, name the light parts beside{" "}
+          <InlineCode>:root</InlineCode>:
+        </P>
+        <CodeBlock lang="css" code={colorsForParts} />
+        <P>
+          Your own <InlineCode>dark:</InlineCode> classes still apply everywhere inside{" "}
+          <InlineCode>.dark</InlineCode>, so use the variables in a light part:{" "}
+          <InlineCode>bg-card</InlineCode> rather than <InlineCode>bg-white</InlineCode> with{" "}
+          <InlineCode>dark:bg-black</InlineCode>.
+        </P>
       </Section>
 
       <Section id="wireframe-mode" title="Wireframe mode">

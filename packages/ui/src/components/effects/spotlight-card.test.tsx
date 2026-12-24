@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { act, render, screen } from "@testing-library/react";
 import { clampRgb, interpolate, wcagContrast } from "culori";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
 import { setReducedMotion } from "../../../test/observers.js";
+import { defaultThemeCss } from "../../../test/themes.js";
 import { cardClasses } from "../../lib/card-classes.js";
 import { SpotlightCard } from "./spotlight-card.js";
 
@@ -171,8 +170,7 @@ describe("Spotlight Card", () => {
 });
 
 describe("text on Spotlight Card's light", () => {
-  const tokens = readFileSync(join(import.meta.dirname, "../../styles/tokens.css"), "utf8");
-  const [light = "", dark = ""] = tokens.split(":host(.dark)");
+  const [light = "", dark = ""] = defaultThemeCss.split(":host(.dark)");
   const token = (mode: string, name: string) =>
     new RegExp(`--${name}: ([^;]+);`).exec(mode)?.[1] ?? "";
 

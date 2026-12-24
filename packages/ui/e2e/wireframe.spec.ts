@@ -29,7 +29,8 @@ const values = (page: Page) =>
     const el = inside(document);
     if (!el) throw new Error("nothing to look at");
     const style = getComputedStyle(el);
-    return [style.getPropertyValue("--primary"), style.getPropertyValue("--radius")];
+    // Of its two values the mode leaves one, and the blank between them.
+    return ["--primary", "--radius"].map((name) => style.getPropertyValue(name).trim());
   });
 
 const light = ["oklch(42% 0 0)", "0rem"];

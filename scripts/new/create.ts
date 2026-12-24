@@ -7,6 +7,7 @@ import { type Library, sourcesOf } from "../items/library.ts";
 import { camel, pascal } from "../sync/docs-lists.ts";
 import { formatted } from "../sync/files.ts";
 import { idProblem, Problems } from "../sync/problems.ts";
+import { loadGroups, startOfTheme } from "../theme/tokens.ts";
 import { choices, skeletons } from "./skeletons.ts";
 
 /** "Date Picker" for `date-picker`. A hook is called as it is in code, shared code and a template as a sentence. */
@@ -78,9 +79,7 @@ export function newPiece(
   if (/["\\`\n]/.test(title)) throw new Problems("a title has no quotes and no backslash");
   const piece = { id, title, category: given.category };
   const files = skeletons[kind](
-    kind === "theme"
-      ? { ...piece, tokens: library.read("packages/ui/src/styles/tokens.css") }
-      : piece,
+    kind === "theme" ? { ...piece, values: startOfTheme(loadGroups(library.root)) } : piece,
   );
   const there = Object.keys(files).filter((path) => existsSync(join(library.root, path)));
   if (there.length > 0)

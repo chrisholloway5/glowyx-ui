@@ -1,0 +1,294 @@
+{
+  "title": "Core",
+  "description": "The colours, the corner and the shadow of a theme. An app that has shadcn's names has most of them already.",
+  "tokens": {
+    "background": {
+      "type": "color",
+      "description": "The page itself.",
+      "light": "oklch(0.99 0.003 260)",
+      "dark": "oklch(0.15 0.01 265)",
+      "wireframe": ["oklch(0.98 0 0)", "oklch(0.16 0 0)"]
+    },
+    "foreground": {
+      "type": "color",
+      "description": "Text and icons on the page.",
+      "light": "oklch(0.18 0.02 265)",
+      "dark": "oklch(0.97 0.004 265)",
+      "wireframe": ["oklch(0.2 0 0)", "oklch(0.96 0 0)"],
+      "text": ["background", "muted"]
+    },
+    "card": {
+      "type": "color",
+      "description": "Cards and other boxes that lie on the page.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0.19 0.012 265)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0.2 0 0)"]
+    },
+    "card-foreground": {
+      "type": "color",
+      "description": "Text on a card.",
+      "light": "oklch(0.18 0.02 265)",
+      "dark": "oklch(0.97 0.004 265)",
+      "wireframe": ["oklch(0.2 0 0)", "oklch(0.96 0 0)"],
+      "text": ["card"]
+    },
+    "popover": {
+      "type": "color",
+      "description": "Menus, lists and whatever else opens over the page.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0.21 0.012 265)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0.22 0 0)"]
+    },
+    "popover-foreground": {
+      "type": "color",
+      "description": "Text in what opens over the page.",
+      "light": "oklch(0.18 0.02 265)",
+      "dark": "oklch(0.97 0.004 265)",
+      "wireframe": ["oklch(0.2 0 0)", "oklch(0.96 0 0)"],
+      "text": ["popover", "muted"]
+    },
+    "primary": {
+      "type": "color",
+      "description": "The main colour: the button that matters, links, and what is chosen.",
+      "light": "oklch(0.5 0.22 265)",
+      "dark": "oklch(0.7 0.16 265)",
+      "wireframe": ["oklch(0.42 0 0)", "oklch(0.74 0 0)"],
+      "text": ["background", "card", "popover"],
+      "edge": ["background", "card", "popover", "muted"]
+    },
+    "primary-foreground": {
+      "type": "color",
+      "description": "Text on the main colour.",
+      "light": "oklch(0.99 0.004 265)",
+      "dark": "oklch(0.15 0.03 265)",
+      "wireframe": ["oklch(0.98 0 0)", "oklch(0.18 0 0)"],
+      "text": ["primary"]
+    },
+    "secondary": {
+      "type": "color",
+      "description": "The second button, and other fills that are quiet but meant to be seen.",
+      "light": "oklch(0.95 0.01 265)",
+      "dark": "oklch(0.28 0.012 265)",
+      "wireframe": ["oklch(0.92 0 0)", "oklch(0.31 0 0)"]
+    },
+    "secondary-foreground": {
+      "type": "color",
+      "description": "Text on the second button.",
+      "light": "oklch(0.18 0.02 265)",
+      "dark": "oklch(0.97 0.004 265)",
+      "wireframe": ["oklch(0.2 0 0)", "oklch(0.96 0 0)"],
+      "text": ["secondary"]
+    },
+    "muted": {
+      "type": "color",
+      "description": "The quietest fill: tracks, table heads, a row under the pointer.",
+      "light": "oklch(0.955 0.006 265)",
+      "dark": "oklch(0.27 0.01 265)",
+      "wireframe": ["oklch(0.955 0 0)", "oklch(0.28 0 0)"]
+    },
+    "muted-foreground": {
+      "type": "color",
+      "description": "Text that may stand back: hints, captions, placeholders.",
+      "light": "oklch(0.47 0.02 265)",
+      "dark": "oklch(0.73 0.015 265)",
+      "wireframe": ["oklch(0.47 0 0)", "oklch(0.74 0 0)"],
+      "text": ["background", "card", "popover", "muted"]
+    },
+    "accent": {
+      "type": "color",
+      "description": "A tint of a second colour, for what may catch the eye.",
+      "light": "oklch(0.94 0.04 30)",
+      "dark": "oklch(0.3 0.06 30)",
+      "wireframe": ["oklch(0.93 0 0)", "oklch(0.33 0 0)"]
+    },
+    "accent-foreground": {
+      "type": "color",
+      "description": "Text on the tint.",
+      "light": "oklch(0.42 0.14 30)",
+      "dark": "oklch(0.91 0.05 30)",
+      "wireframe": ["oklch(0.3 0 0)", "oklch(0.93 0 0)"],
+      "text": ["accent"]
+    },
+    "destructive": {
+      "type": "color",
+      "description": "What deletes or went wrong, as a fill, a line and a word.",
+      "light": "oklch(0.53 0.21 27)",
+      "dark": "oklch(0.67 0.2 27)",
+      "wireframe": ["oklch(0.48 0 0)", "oklch(0.68 0 0)"],
+      "text": ["background", "card", "popover", "muted"],
+      "edge": ["background", "card", "popover"]
+    },
+    "destructive-foreground": {
+      "type": "color",
+      "description": "Text on a button that deletes.",
+      "light": "oklch(0.99 0.004 27)",
+      "dark": "oklch(0.15 0.03 27)",
+      "wireframe": ["oklch(0.98 0 0)", "oklch(0.16 0 0)"],
+      "text": ["destructive"]
+    },
+    "border": {
+      "type": "color",
+      "description": "Lines that divide and frame, and carry no meaning by themselves.",
+      "light": "oklch(0.9 0.008 265)",
+      "dark": "oklch(0.32 0.012 265)",
+      "wireframe": ["oklch(0.86 0 0)", "oklch(0.38 0 0)"]
+    },
+    "input": {
+      "type": "color",
+      "description": "The edge of a field, a checkbox or a switch: it has to be seen to be found.",
+      "light": "oklch(0.65 0.015 265)",
+      "dark": "oklch(0.52 0.015 265)",
+      "wireframe": ["oklch(0.62 0 0)", "oklch(0.56 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "ring": {
+      "type": "color",
+      "description": "The ring round what has the keyboard's focus.",
+      "light": "oklch(0.55 0.22 265)",
+      "dark": "oklch(0.7 0.16 265)",
+      "wireframe": ["oklch(0.45 0 0)", "oklch(0.75 0 0)"],
+      "edge": ["background", "card", "popover", "muted"]
+    },
+    "success": {
+      "type": "color",
+      "description": "Something went well.",
+      "light": "oklch(0.5 0.13 150)",
+      "dark": "oklch(0.75 0.15 150)",
+      "wireframe": ["oklch(0.45 0 0)", "oklch(0.76 0 0)"]
+    },
+    "success-foreground": {
+      "type": "color",
+      "description": "Text on the colour of success.",
+      "light": "oklch(0.99 0.004 150)",
+      "dark": "oklch(0.18 0.04 150)",
+      "wireframe": ["oklch(0.98 0 0)", "oklch(0.18 0 0)"],
+      "text": ["success"]
+    },
+    "warning": {
+      "type": "color",
+      "description": "Something needs a look before it goes wrong.",
+      "light": "oklch(0.84 0.16 85)",
+      "dark": "oklch(0.85 0.15 85)",
+      "wireframe": ["oklch(0.82 0 0)", "oklch(0.87 0 0)"]
+    },
+    "warning-foreground": {
+      "type": "color",
+      "description": "Text on the colour of a warning.",
+      "light": "oklch(0.26 0.05 70)",
+      "dark": "oklch(0.24 0.05 70)",
+      "wireframe": ["oklch(0.25 0 0)", "oklch(0.22 0 0)"],
+      "text": ["warning"]
+    },
+    "info": {
+      "type": "color",
+      "description": "Something is worth knowing.",
+      "light": "oklch(0.5 0.14 230)",
+      "dark": "oklch(0.73 0.12 230)",
+      "wireframe": ["oklch(0.5 0 0)", "oklch(0.7 0 0)"]
+    },
+    "info-foreground": {
+      "type": "color",
+      "description": "Text on the colour of information.",
+      "light": "oklch(0.99 0.004 230)",
+      "dark": "oklch(0.17 0.03 230)",
+      "wireframe": ["oklch(0.98 0 0)", "oklch(0.16 0 0)"],
+      "text": ["info"]
+    },
+    "glow-1": {
+      "type": "color",
+      "description": "The first light of the effects, close to the main colour.",
+      "light": "oklch(0.58 0.22 265)",
+      "dark": "oklch(0.7 0.18 265)",
+      "wireframe": ["oklch(0.5 0 0)", "oklch(0.7 0 0)"]
+    },
+    "glow-2": {
+      "type": "color",
+      "description": "The second light of the effects, warm beside the first.",
+      "light": "oklch(0.7 0.19 30)",
+      "dark": "oklch(0.76 0.16 30)",
+      "wireframe": ["oklch(0.63 0 0)", "oklch(0.78 0 0)"]
+    },
+    "glow-3": {
+      "type": "color",
+      "description": "The third light of the effects, the brightest.",
+      "light": "oklch(0.87 0.16 95)",
+      "dark": "oklch(0.88 0.15 95)",
+      "wireframe": ["oklch(0.85 0 0)", "oklch(0.88 0 0)"]
+    },
+    "glow-dark": {
+      "type": "number",
+      "description": "Which mode it is, for strengths that differ: 0 by day, 1 by night.",
+      "light": "0",
+      "dark": "1",
+      "wireframe": ["0", "1"],
+      "switch": true
+    },
+    "chart-1": {
+      "type": "color",
+      "description": "The first series of a chart.",
+      "light": "oklch(0.5 0.22 265)",
+      "dark": "oklch(0.7 0.16 265)",
+      "wireframe": ["oklch(0.36 0 0)", "oklch(0.82 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-2": {
+      "type": "color",
+      "description": "The second series of a chart.",
+      "light": "oklch(0.59 0.17 38)",
+      "dark": "oklch(0.72 0.15 38)",
+      "wireframe": ["oklch(0.64 0 0)", "oklch(0.62 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-3": {
+      "type": "color",
+      "description": "The third series of a chart.",
+      "light": "oklch(0.65 0.13 82)",
+      "dark": "oklch(0.87 0.14 90)",
+      "wireframe": ["oklch(0.45 0 0)", "oklch(0.92 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-4": {
+      "type": "color",
+      "description": "The fourth series of a chart.",
+      "light": "oklch(0.6 0.09 195)",
+      "dark": "oklch(0.8 0.1 190)",
+      "wireframe": ["oklch(0.25 0 0)", "oklch(0.53 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-5": {
+      "type": "color",
+      "description": "The fifth series of a chart.",
+      "light": "oklch(0.42 0.14 330)",
+      "dark": "oklch(0.6 0.15 330)",
+      "wireframe": ["oklch(0.55 0 0)", "oklch(0.72 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "overlay": {
+      "type": "color",
+      "description": "What covers the page behind a dialog.",
+      "light": "oklch(0.18 0.02 265 / 0.22)",
+      "dark": "oklch(0 0 0 / 0.6)",
+      "wireframe": ["oklch(0.2 0 0 / 0.3)", "oklch(0 0 0 / 0.6)"],
+      "utility": false
+    },
+    "popup-shadow": {
+      "type": "shadow",
+      "description": "The shadow of dialogs, menus and other popups.",
+      "light": "0 12px 32px oklch(0.18 0.02 265 / 0.2)",
+      "dark": "0 12px 32px oklch(0 0 0 / 0.5)",
+      "wireframe": "0 0 #0000"
+    },
+    "radius": {
+      "type": "radius",
+      "description": "The corners of a card. Every other corner is worked out from it; 0 makes them all square.",
+      "value": "1rem",
+      "wireframe": "0rem"
+    }
+  },
+  "utilities": {
+    "radius-sm": "calc(var(--radius) * 0.75)",
+    "radius-md": "calc(var(--radius) * 0.875)",
+    "radius-lg": "var(--radius)",
+    "radius-xl": "calc(var(--radius) * 1.25)"
+  }
+}

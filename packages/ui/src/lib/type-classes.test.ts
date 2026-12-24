@@ -5,6 +5,7 @@ import { Scanner } from "@tailwindcss/oxide";
 import { cn } from "cn";
 import { clampRgb, formatCss, interpolate, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { defaultThemeCss } from "../../test/themes.js";
 import { type TextLook, textClasses, textLines } from "./type-classes.js";
 import { textStyles, typeScales } from "./type-scale.js";
 
@@ -117,7 +118,7 @@ describe("textClasses", () => {
 });
 
 describe("the tones", () => {
-  const css = readFileSync(join(styles, "tokens.css"), "utf8");
+  const css = defaultThemeCss;
   const tokens = (selector: string) => {
     const from = css.indexOf(`${selector} {`);
     const block = css.slice(from, css.indexOf("}", from));

@@ -1,7 +1,6 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { clampRgb, interpolate, wcagContrast, wcagLuminance } from "culori";
 import { describe, expect, it } from "vitest";
+import { type Tokens, themes } from "../../test/themes.js";
 import { type Hue, hueClasses, hueFor } from "./text-hue.js";
 
 const hues = Object.keys(hueClasses) as Hue[];
@@ -42,30 +41,13 @@ describe("hueFor", () => {
   });
 });
 
-const styles = join(import.meta.dirname, "..", "styles");
-const themes = join(import.meta.dirname, "..", "themes");
-const read = (file: string) => readFileSync(file, "utf8");
-
-/** The variables in the block of `:root` or `.dark`. */
-function tokens(css: string, selector: string): Record<string, string> {
-  const block = new RegExp(`\\n  ${selector} \\{([^}]*)\\}`).exec(css)?.[1] ?? "";
-  return Object.fromEntries(
-    Array.from(block.matchAll(/--([\w-]+): ([^;]+);/g), ([, name, value]) => [name, value]),
-  );
-}
-
-const base = read(join(styles, "tokens.css"));
-const files = existsSync(themes) ? readdirSync(themes).filter((name) => name.endsWith(".css")) : [];
-const modes = [
-  { name: "the default theme", css: base },
-  ...files.map((name) => ({ name, css: read(join(themes, name)) })),
-].flatMap(({ name, css }) => [
-  { name: `${name}, light`, colors: { ...tokens(base, ":root"), ...tokens(css, ":root") } },
-  { name: `${name}, dark`, colors: { ...tokens(base, "\\.dark"), ...tokens(css, "\\.dark") } },
+const modes = themes.flatMap(({ name, light, dark }) => [
+  { name: `${name}, light`, colors: light },
+  { name: `${name}, dark`, colors: dark },
 ]);
 
 /** The colour a hue has with these variables, or the one it falls back to. */
-function colorOf(hue: Hue, colors: Record<string, string>): string {
+function colorOf(hue: Hue, colors: Tokens): string {
   const match = /var\(--(chart-\d),(oklch\([^)]*\))\)/.exec(hueClasses[hue].dot);
   if (!match?.[1] || !match[2]) throw new Error(`${hue} sets no --glowyx-hue`);
   return colors[match[1]] ?? match[2].replaceAll("_", " ");

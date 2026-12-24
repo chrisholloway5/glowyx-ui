@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { transform } from "lightningcss";
 import { describe, expect, it } from "vitest";
 import { scopeStyles, unscopedSelectors } from "./scope-css.ts";
 
@@ -114,6 +117,21 @@ describe("unscopedSelectors", () => {
   it("names what could match an element that isn't ours", () => {
     const css = `*,::before{margin:0}@media print{.flex{display:flex}}h1 ${ours}{color:red}.dark a{color:red}`;
     expect(unscopedSelectors(css)).toEqual(["*", ":before", ".flex", ".dark a"]);
+  });
+
+  it("lets every rule of the theme through as it is, for all of them stand on a mode's class", () => {
+    const theme = readFileSync(
+      join(import.meta.dirname, "../../packages/ui/src/styles/tokens.css"),
+      "utf8",
+    );
+    const plain = transform({ filename: "a.css", code: Buffer.from(theme), minify: true });
+    expect(plain.code.toString()).toContain(".dark .light");
+    expect(scoped(theme)).toBe(plain.code.toString());
+    expect(unscopedSelectors(theme)).toEqual([]);
+    // Outside a dark part these are the page's own.
+    expect(
+      unscopedSelectors(".light{--a:b}.dark :where(.light){--a:b}.dark .light a{--a:b}"),
+    ).toEqual([".light", ".dark :where(.light)", ".dark .light a"]);
   });
 
   it("lets the wireframe mode's tokens through, on the page and in a shadow root", () => {

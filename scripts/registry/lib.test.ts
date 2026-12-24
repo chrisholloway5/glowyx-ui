@@ -12,7 +12,6 @@ import {
   parseBarrel,
   parseCorners,
   parseTokens,
-  parseWireframe,
   registryPathFor,
   rewriteImports,
   splitBarrelImports,
@@ -840,14 +839,7 @@ export const title = cn("text-lg");
   });
 
   it("brings the wireframe mode with every theme, shadcn's Sidebar included", () => {
-    const wireframe = parseWireframe(
-      ".dark { --card: black; } :host(.wireframe), .wireframe.wireframe { --card: white; --radius: 0rem; } " +
-        ".wireframe.dark, :host(.dark) .wireframe { --card: gray; }",
-    );
-    expect(wireframe).toEqual({
-      light: { card: "white", radius: "0rem" },
-      dark: { card: "gray" },
-    });
+    const wireframe = { light: { card: "white", radius: "0rem" }, dark: { card: "gray" } };
     const { css } = buildItem(theme, { ...context, wireframe });
     expect(css).toMatchObject({
       ".wireframe.wireframe": { "--card": "white", "--radius": "0rem", "--sidebar": "white" },
@@ -858,9 +850,6 @@ export const title = cn("text-lg");
     });
     const button = packageItem("button", "components/ui/button.tsx");
     expect(buildItem(button, { ...context, wireframe }).css).toBeUndefined();
-    expect(() => parseWireframe(".wireframe.wireframe { --card: white; }")).toThrow(
-      new Error("tokens.css has no `:host(.dark) .wireframe {` block with tokens"),
-    );
   });
 
   it("passes a font on as the CLI takes it", () => {

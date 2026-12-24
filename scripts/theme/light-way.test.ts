@@ -142,7 +142,7 @@ describe("an app that uses three pieces", { timeout: 180_000 }, () => {
     const css = compiled(copied, themeOnly);
     expect([...utilities(css)].sort()).toEqual(["bg-primary", "p-8"]);
     expect(css).toMatch(/\.bg-primary \{\s*background-color: var\(--primary\);/);
-    expect(css).toContain("--primary: oklch(");
+    expect(css).toContain("--primary: var(--glowyx-light-primary, oklch(");
   });
 
   it("gets no more where the package is linked, with the line that leaves the rest out", () => {

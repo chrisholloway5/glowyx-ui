@@ -24,7 +24,7 @@ const pieces: [Kind, string, string?][] = [
   ["icon", "sample-icon"],
   ["hook", "use-sample"],
   ["block", "sample-page", "app-templates"],
-  ["theme", "sample-theme"],
+  ["theme", "theme-sample"],
   ["font", "sample-font"],
   ["lib", "sample-words"],
   ["lib", "use-sample-words"],
@@ -51,10 +51,10 @@ describe("newPiece", () => {
       "apps/docs/src/blocks/sample-page/sample-page.tsx",
       "apps/docs/src/content/items/sample-page.ts",
     ]);
-    expect(paths["sample-theme"]).toEqual([
-      ".changeset/sample-theme.md",
-      "apps/docs/src/content/items/sample-theme.ts",
-      "packages/ui/src/themes/sample-theme.css",
+    expect(paths["theme-sample"]).toEqual([
+      ".changeset/theme-sample.md",
+      "apps/docs/src/content/items/theme-sample.ts",
+      "packages/ui/src/themes/theme-sample.css",
     ]);
     // Shared code is nobody's news.
     expect(paths["sample-words"]).toEqual([
@@ -90,7 +90,12 @@ describe("newPiece", () => {
 
   it("starts a theme with every token of the default one", () => {
     const [, css = ""] = written.flat().find(([path]) => path.endsWith(".css")) ?? [];
-    expect(parseTokens(css)).toEqual(parseTokens(read("packages/ui/src/styles/tokens.css")));
+    const { "glow-dark": _, ...light } = parseTokens(
+      read("packages/ui/src/styles/tokens.css"),
+    ).light;
+    expect(parseTokens(css).light).toEqual(light);
+    expect(Object.keys(parseTokens(css).dark)).toHaveLength(35);
+    expect(css).toContain("\n  .theme-sample {");
     expect(css).not.toContain("color-scheme");
   });
 
@@ -163,6 +168,7 @@ describe("a new piece of every kind", () => {
     "scripts/registry/font.ts",
     "scripts/registry/lib.ts",
     "scripts/sync",
+    "scripts/theme",
     "apps/docs/src",
     "apps/docs/package.json",
     "apps/docs/tsconfig.json",

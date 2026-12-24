@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, expectTypeOf, it } from "vitest";
+import { defaultThemeCss } from "../../test/themes.js";
 import {
   areaPath,
   barFills,
@@ -452,8 +451,7 @@ describe("number formats", () => {
 
 describe("colours and styles", () => {
   it("falls back to the theme's light values", () => {
-    const css = readFileSync(join(import.meta.dirname, "..", "styles", "tokens.css"), "utf8");
-    const root = /:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+    const root = /:root\s*\{([^}]*)\}/.exec(defaultThemeCss)?.[1] ?? "";
     chartColors.forEach((color, i) => {
       const n = i + 1;
       const value = new RegExp(`--chart-${n}:\\s*([^;]+);`).exec(root)?.[1];

@@ -1,11 +1,10 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { act, render, screen } from "@testing-library/react";
 import { interpolate, wcagContrast } from "culori";
 import { version } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { triggerIntersection } from "../../../test/observers.js";
+import { defaultThemeCss } from "../../../test/themes.js";
 import { GradientText } from "./gradient-text.js";
 
 function setVisibility(state: DocumentVisibilityState): void {
@@ -15,9 +14,9 @@ function setVisibility(state: DocumentVisibilityState): void {
 
 /** `--name: value;` pairs inside `selector { … }` of the default theme. */
 function themeTokens(selector: string): Record<string, string> {
-  const css = readFileSync(join(import.meta.dirname, "..", "..", "styles", "tokens.css"), "utf8");
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const block = new RegExp(`(?:^|[\\s}])${escaped}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+  const block =
+    new RegExp(`(?:^|[\\s}])${escaped}\\s*\\{([^}]*)\\}`).exec(defaultThemeCss)?.[1] ?? "";
   return Object.fromEntries(
     [...block.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2]]),
   );

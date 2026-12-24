@@ -12,6 +12,7 @@ import {
 } from "glowyx-ui";
 import type { CSSProperties } from "react";
 import type { ThemeItem } from "../../content/item.ts";
+import { plainThemeCss, readThemeCss } from "../../content/theme-css";
 import { CodeBlock } from "../code-block";
 import { REGISTRY_URL } from "../install-tabs";
 import { InlineCode, P, PageHeader, Section, TextLink } from "../prose";
@@ -126,6 +127,7 @@ function TokensTable({ tokens }: { tokens: ThemeTokens }) {
 export function ThemePage({ item }: { item: ThemeItem }) {
   const css = readTheme(item.id);
   const tokens = tokensOf(css);
+  const [, themeClass] = /\.(theme-[\w-]+)\s*\{/.exec(css) ?? [];
   // The default theme comes with the stylesheets themselves.
   const own = item.id !== "theme";
   return (
@@ -171,6 +173,15 @@ export function ThemePage({ item }: { item: ThemeItem }) {
                         lang="tsx"
                         code={`import "glowyx-ui/styles.css";\nimport "glowyx-ui/themes/${item.id}.css";`}
                       />
+                      {themeClass ? (
+                        <>
+                          <P>
+                            Then name it on the <InlineCode>html</InlineCode> element, or on any
+                            part of a page that should have its colours:
+                          </P>
+                          <CodeBlock lang="html" code={`<html class="${themeClass}">`} />
+                        </>
+                      ) : null}
                     </>
                   ) : null}
                 </div>
@@ -193,7 +204,7 @@ export function ThemePage({ item }: { item: ThemeItem }) {
               content: (
                 <div className="flex flex-col gap-3 [&_pre]:max-h-96">
                   <P>Copy the variables into your stylesheet.</P>
-                  <CodeBlock lang="css" code={css} />
+                  <CodeBlock lang="css" code={plainThemeCss(readThemeCss(css))} />
                 </div>
               ),
             },

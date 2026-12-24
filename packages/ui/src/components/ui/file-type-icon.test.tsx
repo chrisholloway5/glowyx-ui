@@ -1,10 +1,9 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { clampRgb, interpolate, wcagContrast } from "culori";
 import { createRef } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { defaultThemeCss } from "../../../test/themes.js";
 import { FileTypeIcon } from "./file-type-icon.js";
 
 const kinds = [
@@ -91,12 +90,11 @@ describe("FileTypeIcon", () => {
   });
 
   it("keeps its letters at 4.5:1 and its sign at 3:1, light and dark", () => {
-    const css = readFileSync(join(import.meta.dirname, "../../styles/tokens.css"), "utf8");
     for (const [selector, dark] of [
       [":root", 0],
       ["\\.dark", 1],
     ] as const) {
-      const block = new RegExp(`\\n  ${selector} \\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+      const block = new RegExp(`\\n  ${selector} \\{([^}]*)\\}`).exec(defaultThemeCss)?.[1] ?? "";
       const token = (name = "") => {
         const value = new RegExp(`--${name}: ([^;]+);`).exec(block)?.[1];
         if (!value) throw new Error(`tokens.css has no --${name}`);

@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { type Color, interpolate, parse, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { defaultThemeCss } from "../../test/themes.js";
 import {
   type CodeLanguage,
   type CodeTokenKind,
@@ -617,11 +616,9 @@ describe("the other languages", () => {
 });
 
 describe("codeTokenClasses", () => {
-  // jsdom replaces the global URL, which node:fs rejects, so read by directory path.
-  const css = readFileSync(join(import.meta.dirname, "..", "styles", "tokens.css"), "utf8");
   const tokens = (selector: RegExp) =>
     Object.fromEntries(
-      [...(selector.exec(css)?.[1] ?? "").matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map(
+      [...(selector.exec(defaultThemeCss)?.[1] ?? "").matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map(
         ([, name, value]) => [name, value],
       ),
     ) as Record<string, string>;

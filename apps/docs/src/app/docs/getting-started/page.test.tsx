@@ -13,6 +13,7 @@ import { compile } from "tailwindcss";
 import { transformWithOxc } from "vite";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { sourceLine } from "../../../content/source-line";
+import { readThemeCss } from "../../../content/theme-css";
 import { files } from "../../../lists/files";
 import GettingStarted from "./page";
 import { prebuiltSize } from "./prebuilt-size";
@@ -132,8 +133,16 @@ describe("Getting started", () => {
 
   it("names the class that the wireframe mode has in the theme", () => {
     const tokens = readFileSync(join(styles, "tokens.css"), "utf8");
-    const [, name] = /class="(\w+)"/.exec(snippetWith("<html class=")) ?? [];
-    expect(tokens).toContain(`.${name}.${name} {`);
+    const [, name = ""] = /<html class="(\w+)"/.exec(snippetWith("wireframe")) ?? [];
+    expect(tokens).toMatch(new RegExp(`^(?:\\.${name})+,$`, "m"));
+  });
+
+  it("shows a light part of a dark page with classes that the theme has", () => {
+    const tokens = readFileSync(join(styles, "tokens.css"), "utf8");
+    expect(snippetWith('<aside class="light">')).toContain('<html class="dark">');
+    expect(tokens).toMatch(/^ {2}\.dark \.light,$/m);
+    // The same selectors as the theme's, or a colour of the app's would stay dark in such a part.
+    expect(snippetWith("\n.dark .light {")).toMatch(/^:root,\n\.dark \.light \{/);
   });
 
   // wireframe.spec.ts holds both in a browser.
@@ -270,10 +279,10 @@ describe("Getting started", () => {
 
   // With only --primary changed, the focus ring and the first series of a chart stay cobalt.
   it("carries the example's brand colour to the focus rings and the charts, at 3:1 or more", () => {
-    const tokens = readFileSync(join(styles, "tokens.css"), "utf8");
+    const { light, dark } = readThemeCss(readFileSync(join(styles, "tokens.css"), "utf8"));
     const values = (css = "") =>
       Object.fromEntries([...css.matchAll(/--([\w-]+): ([^;]+);/g)].map(([, k, v]) => [k, v]));
-    const theirs = tokens.split(".dark {").map(values);
+    const theirs = [light, { ...light, ...dark }];
     snippetWith("--radius: 0.5rem")
       .split(".dark")
       .map(values)

@@ -1,11 +1,22 @@
 /*
  * Glowyx UI default theme: Signal's colours with Bloom's corners.
- * Values come from docs/superpowers/specs/2026-12-22-glowyx-ui-visual-direction.md.
+ * Written by `npm run sync` from packages/ui/src/tokens. Don't edit it.
+ *
  * Token names match shadcn's, plus success, warning, info, glow-1..3, glow-dark, chart-1..5, overlay
  * (the colour behind a dialog) and popup-shadow. Those last two are the foreground written out, not
  * read from --foreground: an app whose dark mode doesn't reach them must not get a white veil and glow.
  * --glow-dark is a number, not a colour: 0 in light mode and 1 in dark, for strengths that differ.
  * A popup's shadow changes colour through --popup-shadow, not through a class like shadow-red-500.
+ *
+ * The modes and themes nest in any order, by class alone: `dark` on any element, `light` on one inside a
+ * dark part, `theme-<name>` on any, and the nearest wins. A theme states each colour twice, as
+ * --glowyx-light-primary and --glowyx-dark-primary. The rules below read the one of their mode, or
+ * else take the value behind the comma. On the theme's own class, the two switches --glowyx-if-light and
+ * --glowyx-if-dark choose, which every element inherits: one is `initial`, so its fallback counts, and
+ * the other is empty. An app can set the same two sources on :root, and every mode follows.
+ * --glowyx-base-primary is the main colour as the page or the theme has it, for a section that gives
+ * --primary another value. No variable is registered with @property: a registered one is worked out
+ * where it is declared, and would stop following.
  *
  * In Tailwind's lowest layer, so that an app's own values win wherever they stand: in no layer, or in
  * `@layer base`, where an app that came from Tailwind v3 has them.
@@ -20,86 +31,101 @@
  */
 
 @layer theme {
+  .dark .light,
+  :host(.dark) .light,
   :host,
   :root {
     color-scheme: light;
-    --background: oklch(0.99 0.003 260);
-    --foreground: oklch(0.18 0.02 265);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.18 0.02 265);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.18 0.02 265);
-    --primary: oklch(0.5 0.22 265);
-    --primary-foreground: oklch(0.99 0.004 265);
-    --secondary: oklch(0.95 0.01 265);
-    --secondary-foreground: oklch(0.18 0.02 265);
-    --muted: oklch(0.955 0.006 265);
-    --muted-foreground: oklch(0.47 0.02 265);
-    --accent: oklch(0.94 0.04 30);
-    --accent-foreground: oklch(0.42 0.14 30);
-    --destructive: oklch(0.53 0.21 27);
-    --destructive-foreground: oklch(0.99 0.004 27);
-    --border: oklch(0.9 0.008 265);
-    --input: oklch(0.65 0.015 265);
-    --ring: oklch(0.55 0.22 265);
-    --success: oklch(0.5 0.13 150);
-    --success-foreground: oklch(0.99 0.004 150);
-    --warning: oklch(0.84 0.16 85);
-    --warning-foreground: oklch(0.26 0.05 70);
-    --info: oklch(0.5 0.14 230);
-    --info-foreground: oklch(0.99 0.004 230);
-    --glow-1: oklch(0.58 0.22 265);
-    --glow-2: oklch(0.7 0.19 30);
-    --glow-3: oklch(0.87 0.16 95);
+    --glowyx-if-light: initial;
+    --glowyx-if-dark: ;
+    --background: var(--glowyx-light-background, oklch(0.99 0.003 260));
+    --foreground: var(--glowyx-light-foreground, oklch(0.18 0.02 265));
+    --card: var(--glowyx-light-card, oklch(1 0 0));
+    --card-foreground: var(--glowyx-light-card-foreground, oklch(0.18 0.02 265));
+    --popover: var(--glowyx-light-popover, oklch(1 0 0));
+    --popover-foreground: var(--glowyx-light-popover-foreground, oklch(0.18 0.02 265));
+    --primary: var(--glowyx-light-primary, oklch(0.5 0.22 265));
+    --primary-foreground: var(--glowyx-light-primary-foreground, oklch(0.99 0.004 265));
+    --secondary: var(--glowyx-light-secondary, oklch(0.95 0.01 265));
+    --secondary-foreground: var(--glowyx-light-secondary-foreground, oklch(0.18 0.02 265));
+    --muted: var(--glowyx-light-muted, oklch(0.955 0.006 265));
+    --muted-foreground: var(--glowyx-light-muted-foreground, oklch(0.47 0.02 265));
+    --accent: var(--glowyx-light-accent, oklch(0.94 0.04 30));
+    --accent-foreground: var(--glowyx-light-accent-foreground, oklch(0.42 0.14 30));
+    --destructive: var(--glowyx-light-destructive, oklch(0.53 0.21 27));
+    --destructive-foreground: var(--glowyx-light-destructive-foreground, oklch(0.99 0.004 27));
+    --border: var(--glowyx-light-border, oklch(0.9 0.008 265));
+    --input: var(--glowyx-light-input, oklch(0.65 0.015 265));
+    --ring: var(--glowyx-light-ring, oklch(0.55 0.22 265));
+    --success: var(--glowyx-light-success, oklch(0.5 0.13 150));
+    --success-foreground: var(--glowyx-light-success-foreground, oklch(0.99 0.004 150));
+    --warning: var(--glowyx-light-warning, oklch(0.84 0.16 85));
+    --warning-foreground: var(--glowyx-light-warning-foreground, oklch(0.26 0.05 70));
+    --info: var(--glowyx-light-info, oklch(0.5 0.14 230));
+    --info-foreground: var(--glowyx-light-info-foreground, oklch(0.99 0.004 230));
+    --glow-1: var(--glowyx-light-glow-1, oklch(0.58 0.22 265));
+    --glow-2: var(--glowyx-light-glow-2, oklch(0.7 0.19 30));
+    --glow-3: var(--glowyx-light-glow-3, oklch(0.87 0.16 95));
     --glow-dark: 0;
-    --chart-1: oklch(0.5 0.22 265);
-    --chart-2: oklch(0.59 0.17 38);
-    --chart-3: oklch(0.65 0.13 82);
-    --chart-4: oklch(0.6 0.09 195);
-    --chart-5: oklch(0.42 0.14 330);
-    --overlay: oklch(0.18 0.02 265 / 0.22);
-    --popup-shadow: 0 12px 32px oklch(0.18 0.02 265 / 0.2);
-    --radius: 1rem;
+    --chart-1: var(--glowyx-light-chart-1, oklch(0.5 0.22 265));
+    --chart-2: var(--glowyx-light-chart-2, oklch(0.59 0.17 38));
+    --chart-3: var(--glowyx-light-chart-3, oklch(0.65 0.13 82));
+    --chart-4: var(--glowyx-light-chart-4, oklch(0.6 0.09 195));
+    --chart-5: var(--glowyx-light-chart-5, oklch(0.42 0.14 330));
+    --overlay: var(--glowyx-light-overlay, oklch(0.18 0.02 265 / 0.22));
+    --popup-shadow: var(--glowyx-light-popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2));
+    --glowyx-base-primary: var(--primary);
+    --glowyx-base-primary-foreground: var(--primary-foreground);
   }
 
   :host(.dark),
   .dark {
-    --background: oklch(0.15 0.01 265);
-    --foreground: oklch(0.97 0.004 265);
-    --card: oklch(0.19 0.012 265);
-    --card-foreground: oklch(0.97 0.004 265);
-    --popover: oklch(0.21 0.012 265);
-    --popover-foreground: oklch(0.97 0.004 265);
-    --primary: oklch(0.7 0.16 265);
-    --primary-foreground: oklch(0.15 0.03 265);
-    --secondary: oklch(0.28 0.012 265);
-    --secondary-foreground: oklch(0.97 0.004 265);
-    --muted: oklch(0.27 0.01 265);
-    --muted-foreground: oklch(0.73 0.015 265);
-    --accent: oklch(0.3 0.06 30);
-    --accent-foreground: oklch(0.91 0.05 30);
-    --destructive: oklch(0.67 0.2 27);
-    --destructive-foreground: oklch(0.15 0.03 27);
-    --border: oklch(0.32 0.012 265);
-    --input: oklch(0.52 0.015 265);
-    --ring: oklch(0.7 0.16 265);
-    --success: oklch(0.75 0.15 150);
-    --success-foreground: oklch(0.18 0.04 150);
-    --warning: oklch(0.85 0.15 85);
-    --warning-foreground: oklch(0.24 0.05 70);
-    --info: oklch(0.73 0.12 230);
-    --info-foreground: oklch(0.17 0.03 230);
-    --glow-1: oklch(0.7 0.18 265);
-    --glow-2: oklch(0.76 0.16 30);
-    --glow-3: oklch(0.88 0.15 95);
+    --glowyx-if-light: ;
+    --glowyx-if-dark: initial;
+    --background: var(--glowyx-dark-background, oklch(0.15 0.01 265));
+    --foreground: var(--glowyx-dark-foreground, oklch(0.97 0.004 265));
+    --card: var(--glowyx-dark-card, oklch(0.19 0.012 265));
+    --card-foreground: var(--glowyx-dark-card-foreground, oklch(0.97 0.004 265));
+    --popover: var(--glowyx-dark-popover, oklch(0.21 0.012 265));
+    --popover-foreground: var(--glowyx-dark-popover-foreground, oklch(0.97 0.004 265));
+    --primary: var(--glowyx-dark-primary, oklch(0.7 0.16 265));
+    --primary-foreground: var(--glowyx-dark-primary-foreground, oklch(0.15 0.03 265));
+    --secondary: var(--glowyx-dark-secondary, oklch(0.28 0.012 265));
+    --secondary-foreground: var(--glowyx-dark-secondary-foreground, oklch(0.97 0.004 265));
+    --muted: var(--glowyx-dark-muted, oklch(0.27 0.01 265));
+    --muted-foreground: var(--glowyx-dark-muted-foreground, oklch(0.73 0.015 265));
+    --accent: var(--glowyx-dark-accent, oklch(0.3 0.06 30));
+    --accent-foreground: var(--glowyx-dark-accent-foreground, oklch(0.91 0.05 30));
+    --destructive: var(--glowyx-dark-destructive, oklch(0.67 0.2 27));
+    --destructive-foreground: var(--glowyx-dark-destructive-foreground, oklch(0.15 0.03 27));
+    --border: var(--glowyx-dark-border, oklch(0.32 0.012 265));
+    --input: var(--glowyx-dark-input, oklch(0.52 0.015 265));
+    --ring: var(--glowyx-dark-ring, oklch(0.7 0.16 265));
+    --success: var(--glowyx-dark-success, oklch(0.75 0.15 150));
+    --success-foreground: var(--glowyx-dark-success-foreground, oklch(0.18 0.04 150));
+    --warning: var(--glowyx-dark-warning, oklch(0.85 0.15 85));
+    --warning-foreground: var(--glowyx-dark-warning-foreground, oklch(0.24 0.05 70));
+    --info: var(--glowyx-dark-info, oklch(0.73 0.12 230));
+    --info-foreground: var(--glowyx-dark-info-foreground, oklch(0.17 0.03 230));
+    --glow-1: var(--glowyx-dark-glow-1, oklch(0.7 0.18 265));
+    --glow-2: var(--glowyx-dark-glow-2, oklch(0.76 0.16 30));
+    --glow-3: var(--glowyx-dark-glow-3, oklch(0.88 0.15 95));
     --glow-dark: 1;
-    --chart-1: oklch(0.7 0.16 265);
-    --chart-2: oklch(0.72 0.15 38);
-    --chart-3: oklch(0.87 0.14 90);
-    --chart-4: oklch(0.8 0.1 190);
-    --chart-5: oklch(0.6 0.15 330);
-    --overlay: oklch(0 0 0 / 0.6);
-    --popup-shadow: 0 12px 32px oklch(0 0 0 / 0.5);
+    --chart-1: var(--glowyx-dark-chart-1, oklch(0.7 0.16 265));
+    --chart-2: var(--glowyx-dark-chart-2, oklch(0.72 0.15 38));
+    --chart-3: var(--glowyx-dark-chart-3, oklch(0.87 0.14 90));
+    --chart-4: var(--glowyx-dark-chart-4, oklch(0.8 0.1 190));
+    --chart-5: var(--glowyx-dark-chart-5, oklch(0.6 0.15 330));
+    --overlay: var(--glowyx-dark-overlay, oklch(0 0 0 / 0.6));
+    --popup-shadow: var(--glowyx-dark-popup-shadow, 0 12px 32px oklch(0 0 0 / 0.5));
+    --glowyx-base-primary: var(--primary);
+    --glowyx-base-primary-foreground: var(--primary-foreground);
+  }
+
+  /* The same by day and by night, so a light part inside a dark one keeps what its theme says. */
+  :host,
+  :root {
+    --radius: 1rem;
   }
 }
 
@@ -109,93 +135,86 @@
   color-scheme: dark;
 }
 
-/*
- * Wireframe mode: the class `wireframe` on any element turns everything inside it grey, with square
- * corners and no shadows, light or dark as the class `dark` says, which may stand on the same element,
- * outside it or inside it. It is for looking at a layout, whatever theme the page has. So it is in no
- * layer and its selectors count double: it wins over our themes and over an app's own values too.
- */
-:host(.wireframe),
-.wireframe.wireframe {
-  --background: oklch(0.98 0 0);
-  --foreground: oklch(0.2 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0 0);
-  --primary: oklch(0.42 0 0);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.92 0 0);
-  --secondary-foreground: oklch(0.2 0 0);
-  --muted: oklch(0.955 0 0);
-  --muted-foreground: oklch(0.47 0 0);
-  --accent: oklch(0.93 0 0);
-  --accent-foreground: oklch(0.3 0 0);
-  --destructive: oklch(0.48 0 0);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.86 0 0);
-  --input: oklch(0.62 0 0);
-  --ring: oklch(0.45 0 0);
-  --success: oklch(0.45 0 0);
-  --success-foreground: oklch(0.98 0 0);
-  --warning: oklch(0.82 0 0);
-  --warning-foreground: oklch(0.25 0 0);
-  --info: oklch(0.5 0 0);
-  --info-foreground: oklch(0.98 0 0);
-  --glow-1: oklch(0.5 0 0);
-  --glow-2: oklch(0.63 0 0);
-  --glow-3: oklch(0.85 0 0);
-  --glow-dark: 0;
-  --chart-1: oklch(0.36 0 0);
-  --chart-2: oklch(0.64 0 0);
-  --chart-3: oklch(0.45 0 0);
-  --chart-4: oklch(0.25 0 0);
-  --chart-5: oklch(0.55 0 0);
-  --overlay: oklch(0.2 0 0 / 0.3);
-  --popup-shadow: 0 0 #0000;
-  --radius: 0rem;
+.dark .light,
+:host(.dark) .light {
+  color-scheme: light;
 }
 
-.wireframe.dark,
-.wireframe .dark,
-.dark .wireframe,
-:host(.wireframe.dark),
-:host(.wireframe) .dark,
-:host(.dark) .wireframe {
-  --background: oklch(0.16 0 0);
-  --foreground: oklch(0.96 0 0);
-  --card: oklch(0.2 0 0);
-  --card-foreground: oklch(0.96 0 0);
-  --popover: oklch(0.22 0 0);
-  --popover-foreground: oklch(0.96 0 0);
-  --primary: oklch(0.74 0 0);
-  --primary-foreground: oklch(0.18 0 0);
-  --secondary: oklch(0.31 0 0);
-  --secondary-foreground: oklch(0.96 0 0);
-  --muted: oklch(0.28 0 0);
-  --muted-foreground: oklch(0.74 0 0);
-  --accent: oklch(0.33 0 0);
-  --accent-foreground: oklch(0.93 0 0);
-  --destructive: oklch(0.68 0 0);
-  --destructive-foreground: oklch(0.16 0 0);
-  --border: oklch(0.38 0 0);
-  --input: oklch(0.56 0 0);
-  --ring: oklch(0.75 0 0);
-  --success: oklch(0.76 0 0);
-  --success-foreground: oklch(0.18 0 0);
-  --warning: oklch(0.87 0 0);
-  --warning-foreground: oklch(0.22 0 0);
-  --info: oklch(0.7 0 0);
-  --info-foreground: oklch(0.16 0 0);
-  --glow-1: oklch(0.7 0 0);
-  --glow-2: oklch(0.78 0 0);
-  --glow-3: oklch(0.88 0 0);
-  --glow-dark: 1;
-  --chart-1: oklch(0.82 0 0);
-  --chart-2: oklch(0.62 0 0);
-  --chart-3: oklch(0.92 0 0);
-  --chart-4: oklch(0.53 0 0);
-  --chart-5: oklch(0.72 0 0);
-  --overlay: oklch(0 0 0 / 0.6);
+/*
+ * Wireframe mode: the class `wireframe` on any element turns everything inside it grey, with square
+ * corners and no shadows, light or dark as the classes for that say, which may stand on the same element,
+ * outside it or inside it. It is for looking at a layout, whatever theme the page has. So it is in no
+ * layer, its class counts five times, and it holds for what is inside with a class of its own too:
+ * nothing in it can leave it.
+ */
+:host(.wireframe.wireframe.wireframe.wireframe.wireframe),
+.wireframe.wireframe.wireframe.wireframe.wireframe,
+:host(.wireframe.wireframe.wireframe.wireframe.wireframe)
+  :where(
+    .dark,
+    .light,
+    [class*="theme-"],
+    [class*="brand-"],
+    [class*="grays-"],
+    [class*="night-"],
+    [class*="signals-"],
+    [class*="contrast-"],
+    [class*="tone-"],
+    [class*="corners-"]
+  ),
+.wireframe.wireframe.wireframe.wireframe.wireframe
+  :where(
+    .dark,
+    .light,
+    [class*="theme-"],
+    [class*="brand-"],
+    [class*="grays-"],
+    [class*="night-"],
+    [class*="signals-"],
+    [class*="contrast-"],
+    [class*="tone-"],
+    [class*="corners-"]
+  ) {
+  --background: var(--glowyx-if-light, oklch(0.98 0 0)) var(--glowyx-if-dark, oklch(0.16 0 0));
+  --foreground: var(--glowyx-if-light, oklch(0.2 0 0)) var(--glowyx-if-dark, oklch(0.96 0 0));
+  --card: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0.2 0 0));
+  --card-foreground: var(--glowyx-if-light, oklch(0.2 0 0)) var(--glowyx-if-dark, oklch(0.96 0 0));
+  --popover: var(--glowyx-if-light, oklch(1 0 0)) var(--glowyx-if-dark, oklch(0.22 0 0));
+  --popover-foreground: var(--glowyx-if-light, oklch(0.2 0 0))
+    var(--glowyx-if-dark, oklch(0.96 0 0));
+  --primary: var(--glowyx-if-light, oklch(0.42 0 0)) var(--glowyx-if-dark, oklch(0.74 0 0));
+  --primary-foreground: var(--glowyx-if-light, oklch(0.98 0 0))
+    var(--glowyx-if-dark, oklch(0.18 0 0));
+  --secondary: var(--glowyx-if-light, oklch(0.92 0 0)) var(--glowyx-if-dark, oklch(0.31 0 0));
+  --secondary-foreground: var(--glowyx-if-light, oklch(0.2 0 0))
+    var(--glowyx-if-dark, oklch(0.96 0 0));
+  --muted: var(--glowyx-if-light, oklch(0.955 0 0)) var(--glowyx-if-dark, oklch(0.28 0 0));
+  --muted-foreground: var(--glowyx-if-light, oklch(0.47 0 0)) var(--glowyx-if-dark, oklch(0.74 0 0));
+  --accent: var(--glowyx-if-light, oklch(0.93 0 0)) var(--glowyx-if-dark, oklch(0.33 0 0));
+  --accent-foreground: var(--glowyx-if-light, oklch(0.3 0 0)) var(--glowyx-if-dark, oklch(0.93 0 0));
+  --destructive: var(--glowyx-if-light, oklch(0.48 0 0)) var(--glowyx-if-dark, oklch(0.68 0 0));
+  --destructive-foreground: var(--glowyx-if-light, oklch(0.98 0 0))
+    var(--glowyx-if-dark, oklch(0.16 0 0));
+  --border: var(--glowyx-if-light, oklch(0.86 0 0)) var(--glowyx-if-dark, oklch(0.38 0 0));
+  --input: var(--glowyx-if-light, oklch(0.62 0 0)) var(--glowyx-if-dark, oklch(0.56 0 0));
+  --ring: var(--glowyx-if-light, oklch(0.45 0 0)) var(--glowyx-if-dark, oklch(0.75 0 0));
+  --success: var(--glowyx-if-light, oklch(0.45 0 0)) var(--glowyx-if-dark, oklch(0.76 0 0));
+  --success-foreground: var(--glowyx-if-light, oklch(0.98 0 0))
+    var(--glowyx-if-dark, oklch(0.18 0 0));
+  --warning: var(--glowyx-if-light, oklch(0.82 0 0)) var(--glowyx-if-dark, oklch(0.87 0 0));
+  --warning-foreground: var(--glowyx-if-light, oklch(0.25 0 0))
+    var(--glowyx-if-dark, oklch(0.22 0 0));
+  --info: var(--glowyx-if-light, oklch(0.5 0 0)) var(--glowyx-if-dark, oklch(0.7 0 0));
+  --info-foreground: var(--glowyx-if-light, oklch(0.98 0 0)) var(--glowyx-if-dark, oklch(0.16 0 0));
+  --glow-1: var(--glowyx-if-light, oklch(0.5 0 0)) var(--glowyx-if-dark, oklch(0.7 0 0));
+  --glow-2: var(--glowyx-if-light, oklch(0.63 0 0)) var(--glowyx-if-dark, oklch(0.78 0 0));
+  --glow-3: var(--glowyx-if-light, oklch(0.85 0 0)) var(--glowyx-if-dark, oklch(0.88 0 0));
+  --chart-1: var(--glowyx-if-light, oklch(0.36 0 0)) var(--glowyx-if-dark, oklch(0.82 0 0));
+  --chart-2: var(--glowyx-if-light, oklch(0.64 0 0)) var(--glowyx-if-dark, oklch(0.62 0 0));
+  --chart-3: var(--glowyx-if-light, oklch(0.45 0 0)) var(--glowyx-if-dark, oklch(0.92 0 0));
+  --chart-4: var(--glowyx-if-light, oklch(0.25 0 0)) var(--glowyx-if-dark, oklch(0.53 0 0));
+  --chart-5: var(--glowyx-if-light, oklch(0.55 0 0)) var(--glowyx-if-dark, oklch(0.72 0 0));
+  --overlay: var(--glowyx-if-light, oklch(0.2 0 0 / 0.3)) var(--glowyx-if-dark, oklch(0 0 0 / 0.6));
   --popup-shadow: 0 0 #0000;
+  --radius: 0rem;
 }

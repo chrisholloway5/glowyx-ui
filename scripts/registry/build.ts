@@ -5,15 +5,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import {
-  buildItem,
-  type ManifestItem,
-  outputPathFor,
-  parseBarrel,
-  parseTokens,
-  parseWireframe,
-  SRC_ROOT,
-} from "./lib.ts";
+import { defaultValues, loadGroups, wireframeValues } from "../theme/tokens.ts";
+import { buildItem, type ManifestItem, outputPathFor, parseBarrel, SRC_ROOT } from "./lib.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const { values } = parseArgs({
@@ -33,9 +26,9 @@ const manifest = JSON.parse(read("registry.json")) as { items: ManifestItem[] } 
 const pkg = JSON.parse(read("packages/ui/package.json")) as {
   dependencies: Record<string, string>;
 };
-const tokensCss = read(`${SRC_ROOT}/styles/tokens.css`);
-const tokens = parseTokens(tokensCss);
-const wireframe = parseWireframe(tokensCss);
+const groups = loadGroups();
+const tokens = defaultValues(groups);
+const wireframe = wireframeValues(groups);
 const barrel = parseBarrel(read(`${SRC_ROOT}/index.ts`), manifest.items);
 
 mkdirSync(outDir, { recursive: true });

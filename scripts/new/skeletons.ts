@@ -2,6 +2,7 @@
  * The files a new piece starts with. They pass every check as they are, and each `TODO:` in them says
  * what a person has to write. A skeleton shows the pattern; it isn't a design.
  */
+
 import type {
   BlockItem,
   ComponentItem,
@@ -11,6 +12,8 @@ import type {
 import { SOURCES } from "../items/library.ts";
 import { ENTRIES } from "../items/load.ts";
 import { camel, pascal } from "../sync/docs-lists.ts";
+import type { ThemeValues } from "../theme/tokens.ts";
+import { themeRule } from "../theme/write-css.ts";
 
 const every = <Category extends string>(categories: Record<Category, true>) =>
   Object.keys(categories) as Category[];
@@ -47,8 +50,8 @@ export interface NewPiece {
   title: string;
   /** One of `choices`, for a kind that has some. */
   category?: string | undefined;
-  /** The text of tokens.css, for a theme. */
-  tokens?: string;
+  /** For a theme: the values it begins with. */
+  values?: ThemeValues;
 }
 
 type Files = Record<string, string>;
@@ -601,18 +604,15 @@ export default {
   };
 }
 
-/** The blocks of tokens.css, but for what the browser draws itself: that follows the mode, not the theme. */
+/** The default theme's values on a class of its own: `theme-forest` for themes/theme-forest.css. */
 function theme(piece: NewPiece): Files {
-  const { id, title, tokens = "" } = piece;
-  const layer = tokens.slice(tokens.indexOf("@layer theme {"));
-  const blocks = layer
-    .slice(0, layer.indexOf("\n}\n") + 3)
-    .split("\n")
-    .filter((line) => !/^\s*color-scheme:/.test(line))
-    .join("\n");
+  const { id, title, values = { light: {}, dark: {}, plain: {} } } = piece;
   return {
     [`${SOURCES}/themes/${id}.css`]: `/* ${title}: TODO: say in one line what it is, and choose its colours. These are the default theme's. */
-${blocks}`,
+@layer theme {
+${themeRule(id.replace(/^theme-/, ""), values)}
+}
+`,
     [`${ENTRIES}/${id}.ts`]: `import type { Item } from "../item.ts";
 
 export default {

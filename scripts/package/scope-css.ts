@@ -13,8 +13,8 @@ const inShadowRoot: Selector = [
   { type: "combinator", value: "descendant" },
 ];
 
-/** Classes that a variant looks for on another element. They are no utilities. */
-const marker = /^(dark|wireframe|group|peer)(\/|$)/;
+/** Classes that a variant, or a mode of the theme, looks for on another element. They are no utilities. */
+const marker = /^(dark|light|wireframe|group|peer)(\/|$)/;
 
 function print(selector: Selector): string {
   const css = transform({
@@ -121,9 +121,12 @@ export function scopeStyles(css: string): string {
   return result.code.toString();
 }
 
-/** The page's root, a shadow root's host, and what carries the class of a mode, one in another too. */
+/**
+ * The page's root, a shadow root's host, and what carries the class of a mode: also one inside another, and
+ * whatever has colours of its own inside the wireframe mode. A `light` outside a dark part is the page's.
+ */
 const modes =
-  /^(:root|(:host(\((\.dark|\.wireframe)+\))?|(\.dark|\.wireframe)+)( (\.dark|\.wireframe)+)?)$/;
+  /^(:root|(:host(\((\.dark|\.wireframe)+\))?|(\.dark|\.wireframe)+)( (\.dark|\.light|\.wireframe)+|(?<=\.wireframe\)?) :where\([^()]*\))?)$/;
 
 /** The selectors that could match an element that isn't ours. The tokens belong on those with a mode. */
 export function unscopedSelectors(css: string): string[] {

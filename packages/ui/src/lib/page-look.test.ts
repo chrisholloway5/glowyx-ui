@@ -5,6 +5,7 @@ import { wcagContrast } from "culori";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { defaultTheme } from "../../test/themes.js";
 import {
   checkPageLook,
   cssLength,
@@ -185,17 +186,11 @@ describe("definePageLook", () => {
 });
 
 describe("checkPageLook", () => {
-  const css = readFileSync(join(import.meta.dirname, "..", "styles", "tokens.css"), "utf8");
-  const theme = (selector: string) => {
-    const block = css.split(`${selector} {`)[1]?.split("}")[0] ?? "";
-    return Object.fromEntries(
-      [...block.matchAll(/--([\w-]+):\s*(oklch\([^;]+\));/g)].map(([, name, value]) => [
-        name,
-        value,
-      ]),
+  const colours = (values: Readonly<Record<string, string>>) =>
+    Object.fromEntries(
+      Object.entries(values).filter(([, value]) => value.startsWith("oklch(")),
     ) as LookColors;
-  };
-  const [light, dark] = [theme(":root"), theme("  .dark")];
+  const [light, dark] = [colours(defaultTheme.light), colours(defaultTheme.dark)];
 
   it("finds nothing in the default theme, and knows its colours", () => {
     expect(Object.keys(light)).toHaveLength(34);

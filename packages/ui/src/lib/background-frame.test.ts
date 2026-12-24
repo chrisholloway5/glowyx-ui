@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { defaultThemeCss } from "../../test/themes.js";
 import {
   type BackgroundQuiet,
   backgroundClasses,
@@ -9,8 +8,6 @@ import {
   toneColors,
 } from "./background-frame.js";
 import { cobalt, coral, sun } from "./glow.js";
-
-const tokens = readFileSync(join(import.meta.dirname, "../styles/tokens.css"), "utf8");
 
 describe("backgroundClasses", () => {
   it("mark it as ours, keep it out of the way and out of forced colours and print", () => {
@@ -71,7 +68,7 @@ describe("toneColors", () => {
     ["primary", "primary"],
     ["neutral", "foreground"],
   ] as const)("gives %s as --%s for each, with light mode's value", (tone, token) => {
-    const value = new RegExp(`--${token}:\\s*(oklch[^;]+);`).exec(tokens)?.[1];
+    const value = new RegExp(`--${token}:\\s*(oklch[^;]+);`).exec(defaultThemeCss)?.[1];
     expect(toneColors(tone, undefined, 2)).toEqual(Array(2).fill(`var(--${token}, ${value})`));
   });
 

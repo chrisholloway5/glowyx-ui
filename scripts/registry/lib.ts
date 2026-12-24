@@ -5,6 +5,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join, posix } from "node:path";
+import { readThemeCss } from "../../apps/docs/src/content/theme-css.ts";
 import { repo, sourceOf } from "../items/load.ts";
 import type { CliFont } from "./font.ts";
 
@@ -350,43 +351,15 @@ export function collectDependencies(
   return { dependencies: [...dependencies].sort(), registryNames: [...registryNames].sort() };
 }
 
-function declarations(block: string): TokenMap {
-  const out: TokenMap = {};
-  for (const [, name, value] of block.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) {
-    if (name && value) out[name] = value.trim();
-  }
-  return out;
-}
-
-/** The tokens in the block whose last selector is `selector`. A theme without them is a mistake. */
-function tokensIn(css: string, selector: string, file: string): TokenMap {
-  const escaped = selector.replace(/[.()]/g, "\\$&");
-  const block = new RegExp(`${escaped}\\s*\\{([^}]*)\\}`).exec(css)?.[1];
-  const tokens = declarations(block ?? "");
-  if (Object.keys(tokens).length === 0)
-    throw new Error(`${file} has no \`${selector} {\` block with tokens`);
-  return tokens;
-}
-
-/**
- * Splits tokens.css, or a theme of the same shape, into light (`:root`) and dark (`.dark`). Light-only
- * tokens such as radius stay in light: the shadcn CLI writes light into :root, where they take effect.
- */
-export function parseTokens(css: string, file = "tokens.css"): Tokens {
-  return { light: tokensIn(css, ":root", file), dark: tokensIn(css, ".dark", file) };
-}
-
-/** The values of the wireframe mode in tokens.css, light and dark. */
-export function parseWireframe(css: string, file = "tokens.css"): Tokens {
-  return {
-    light: tokensIn(css, ".wireframe.wireframe", file),
-    dark: tokensIn(css, ":host(.dark) .wireframe", file),
-  };
-}
+/** A theme's values, light and dark, from its CSS: see readThemeCss. */
+export const parseTokens: (css: string, file?: string) => Tokens = readThemeCss;
 
 /** The corner steps in theme-only.css, `radius-sm` to `radius-xl`, each written from `--radius`. */
 export function parseCorners(css: string): TokenMap {
-  const steps = Object.entries(declarations(css)).filter(([name]) => name.startsWith("radius-"));
+  const steps = Array.from(
+    css.matchAll(/--(radius-[\w-]+)\s*:\s*([^;]+);/g),
+    ([, name = "", value = ""]) => [name, value.trim()] as const,
+  );
   if (steps.length === 0) throw new Error("theme-only.css has no --radius-<step> variables");
   return Object.fromEntries(steps);
 }

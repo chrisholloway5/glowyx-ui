@@ -1,15 +1,13 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { clampRgb, interpolate, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { defaultThemeCss } from "../../test/themes.js";
 import { cobalt, coral, deepen, pickColors, sun } from "./glow.js";
-
-// jsdom replaces the global URL, which node:fs rejects, so read by directory path.
-const css = readFileSync(join(import.meta.dirname, "../styles/tokens.css"), "utf8");
 
 /** The `--name: value;` declarations inside the first `selector { … }` block of tokens.css. */
 function declarations(selector: ":root" | ".dark"): Record<string, string> {
-  const block = new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`).exec(css)?.[1];
+  const block = new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`).exec(
+    defaultThemeCss,
+  )?.[1];
   if (!block) throw new Error(`No ${selector} block in tokens.css`);
   return Object.fromEntries(
     Array.from(block.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g), ([, name, value]) => [name, value]),

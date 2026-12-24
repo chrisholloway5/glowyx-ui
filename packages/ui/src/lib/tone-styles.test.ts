@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { clampRgb, interpolate, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { defaultThemeCss } from "../../test/themes.js";
 import { statusChip, statusClasses, statusIcons } from "./status-styles.js";
 import {
   quietButtonsOnSolid,
@@ -18,10 +19,9 @@ const variants = ["soft", "outline", "solid", "plain"] as const;
 const pairs = variants.flatMap((variant) => tones.map((tone) => [variant, tone] as const));
 
 const read = (...path: string[]) => readFileSync(join(import.meta.dirname, ...path), "utf8");
-const css = read("..", "styles", "tokens.css");
 
 function tokens(selector: string): Record<string, string> {
-  const block = new RegExp(`\\n  ${selector} \\{([^}]*)\\}`).exec(css)?.[1] ?? "";
+  const block = new RegExp(`\\n  ${selector} \\{([^}]*)\\}`).exec(defaultThemeCss)?.[1] ?? "";
   return Object.fromEntries(
     Array.from(block.matchAll(/--([\w-]+): ([^;]+);/g), ([, name, value]) => [name, value]),
   );

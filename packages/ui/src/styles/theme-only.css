@@ -2,6 +2,8 @@
  * The theme without the classes of any component, for a Tailwind v4 app that wants no more CSS than
  * it needs: `@import "tailwindcss"; @import "glowyx-ui/theme-only.css";`, and below them one `@source`
  * line for each component it uses, which stands on that component's page in the docs.
+ *
+ * Written by `npm run sync` from packages/ui/src/tokens. Don't edit it.
  */
 @import "./tokens.css";
 

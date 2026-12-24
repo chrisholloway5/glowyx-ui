@@ -7,6 +7,7 @@ import { hasPage, isDrawn } from "./kinds";
 import { chartColoursCode, chartColoursNote } from "./shared/charts";
 import { partsNote, renderNote } from "./shared/parts";
 import { usageSnippet } from "./snippets";
+import { plainThemeCss, readThemeCss } from "./theme-css";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
 const drawn = items.filter(isDrawn);
@@ -183,14 +184,19 @@ describe("chart pages", () => {
   });
 
   it("gives the theme's own chart colours to paste, light and dark", () => {
-    const tokens = readFileSync(
-      join(docsRoot, "..", "..", "packages", "ui", "src", "styles", "tokens.css"),
-      "utf8",
+    const { light, dark } = readThemeCss(
+      readFileSync(
+        join(docsRoot, "..", "..", "packages", "ui", "src", "styles", "tokens.css"),
+        "utf8",
+      ),
     );
-    // The wireframe mode has greys of its own for them, further down.
-    const theme = tokens.split(":host(.wireframe)")[0]?.match(/--chart-\d: [^;]+;/g);
-    expect(theme).toHaveLength(10);
-    expect(chartColoursCode.match(/--chart-\d: [^;]+;/g)).toEqual(theme);
+    const charts = [light, dark].map((values) =>
+      Object.fromEntries(Object.entries(values).filter(([name]) => name.startsWith("chart-"))),
+    );
+    expect(Object.keys({ ...charts[1] })).toHaveLength(5);
+    expect(`${chartColoursCode}\n`).toBe(
+      plainThemeCss({ light: charts[0] ?? {}, dark: charts[1] ?? {} }),
+    );
     expect(chartColoursCode).toMatch(
       /^:root \{(\n {2}--chart-.*){5}\n\}\n\n\.dark \{(\n {2}--chart-.*){5}\n\}$/,
     );

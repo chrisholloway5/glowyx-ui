@@ -2,40 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type Color, interpolate, parse, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { readThemeCss } from "../content/theme-css";
 import { codeColors } from "./code-colors";
 
-const css = readFileSync(
-  join(
-    import.meta.dirname,
-    "..",
-    "..",
-    "..",
-    "..",
-    "packages",
-    "ui",
-    "src",
-    "styles",
-    "tokens.css",
-  ),
-  "utf8",
-);
-
-/** The `--name: value;` declarations inside the first `selector { … }` block of tokens.css. */
-function declarations(selector: RegExp): Record<string, string> {
-  const block = selector.exec(css)?.[1];
-  if (!block) throw new Error(`No ${selector} block in tokens.css`);
-  return Object.fromEntries(
-    [...block.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [
-      name,
-      value?.trim(),
-    ]),
-  );
-}
-
-const modes = {
-  light: declarations(/:root\s*\{([^}]*)\}/),
-  dark: declarations(/\.dark\s*\{([^}]*)\}/),
-};
+const file = join(import.meta.dirname, "../../../../packages/ui/src/styles/tokens.css");
+const modes = readThemeCss(readFileSync(file, "utf8"));
 
 function token(name: string, tokens: Record<string, string>): Color {
   const colour = parse(tokens[name] ?? "");

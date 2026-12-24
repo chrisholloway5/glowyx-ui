@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { readThemeCss } from "../content/theme-css.ts";
 
 export interface ThemeTokens {
   /** Each variable with its value in light mode, in the file's order. */
@@ -8,22 +9,12 @@ export interface ThemeTokens {
   dark: Readonly<Record<string, string>>;
 }
 
-/** The variables in the first block of `css` whose selector list ends in `selector`. */
-function blockOf(css: string, selector: string): Record<string, string> {
-  const start = css.search(new RegExp(`(?:^|\\s)${selector.replace(".", "\\.")} \\{`));
-  if (start < 0) throw new Error(`The theme has no block for ${selector}`);
-  const body = css.slice(css.indexOf("{", start) + 1, css.indexOf("}", start));
-  return Object.fromEntries(
-    [...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name = "", value = ""]) => [
-      name,
-      value.replace(/\s+/g, " ").trim(),
-    ]),
-  );
-}
-
+/** The variables of a theme's file, whichever form it has. */
 export function tokensOf(css: string): ThemeTokens {
-  const rules = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  return { light: blockOf(rules, ":root"), dark: blockOf(rules, ".dark") };
+  const { light, dark } = readThemeCss(css, "the theme");
+  const named = (values: Readonly<Record<string, string>>) =>
+    Object.fromEntries(Object.entries(values).map(([name, value]) => [`--${name}`, value]));
+  return { light: named(light), dark: named(dark) };
 }
 
 /** A theme's file, as it is. The default theme is what the package starts from. */
