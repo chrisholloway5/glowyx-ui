@@ -9,10 +9,6 @@ function Preview({ stream, onStop }: { stream: MediaStream; onStop: () => void }
 
   useEffect(() => {
     if (video.current) video.current.srcObject = stream;
-    // The camera's light goes out when the preview goes.
-    return () => {
-      for (const track of stream.getTracks()) track.stop();
-    };
   }, [stream]);
 
   return (
@@ -36,6 +32,14 @@ function Preview({ stream, onStop }: { stream: MediaStream; onStop: () => void }
 export default function PermissionPromptCamera() {
   const [asking, setAsking] = useState(false);
   const [stream, setStream] = useState<MediaStream | null>(null);
+
+  // The camera's light goes out with the preview, and when somebody leaves the page.
+  useEffect(
+    () => () => {
+      for (const track of stream?.getTracks() ?? []) track.stop();
+    },
+    [stream],
+  );
 
   if (stream) return <Preview stream={stream} onStop={() => setStream(null)} />;
   return (
