@@ -12,9 +12,23 @@ export interface CliFont {
   variable: string;
   weight?: readonly string[];
   subsets?: readonly string[];
+  /** The text that gets it. Without one, the CLI gives --font-sans, --font-serif and --font-mono to `html`. */
+  selector?: string;
   /** The npm package that a project without next/font gets it from. */
   dependency: string;
 }
+
+/**
+ * The text that a font of each variable is for. Without a selector the CLI gives a font to `html`: right
+ * for the app's own font, and wrong for one that it uses here and there. A serif is for what has
+ * Tailwind's class, as nothing says which of the app's text it should be.
+ */
+const selectors: Record<FontItem["font"]["variable"], string | undefined> = {
+  "--font-sans": undefined,
+  "--font-serif": ".font-serif",
+  "--font-mono": "code, kbd, pre, samp",
+  "--font-heading": "h1, h2, h3, h4, h5, h6",
+};
 
 /** An entry's font as the CLI takes it. */
 export function fontForCli(font: FontItem["font"]): CliFont {
@@ -22,6 +36,7 @@ export function fontForCli(font: FontItem["font"]): CliFont {
   const name = font.dependency.startsWith("@fontsource-variable/")
     ? `${font.family} Variable`
     : font.family;
+  const selector = selectors[font.variable];
   return {
     family: `'${name}', ${font.fallback}`,
     provider: "google",
@@ -29,6 +44,7 @@ export function fontForCli(font: FontItem["font"]): CliFont {
     variable: font.variable,
     ...(font.weights && { weight: font.weights }),
     subsets: font.subsets,
+    ...(selector && { selector }),
     dependency: font.dependency,
   };
 }

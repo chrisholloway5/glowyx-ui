@@ -217,17 +217,30 @@ describe("fontInstallProblems", () => {
       variable: "--font-serif",
       weight: ["400", "700"],
       dependency: "@fontsource/lora",
+      selector: "h1, h2",
     },
     css: { '@import "@fontsource/lora/700.css"': {} },
   };
 
-  it("passes a stylesheet that imports every weight and names the family", () => {
-    const css = `@import "@fontsource/lora";\n@import "@fontsource/lora/700.css";\n@theme inline { --font-serif: 'Lora', serif; }`;
-    expect(fontInstallProblems(css, lora)).toEqual([]);
+  const base =
+    "@layer base {\n  html {\n    @apply font-sans;\n  }\n  h1, h2 {\n    @apply font-serif;\n  }\n}";
+  const good = `@import "@fontsource/lora";\n@import "@fontsource/lora/700.css";\n@theme inline { --font-serif: 'Lora', serif; }\n${base}`;
+
+  it("passes a stylesheet that imports every weight, names the family and gives it to its text", () => {
+    expect(fontInstallProblems(good, lora)).toEqual([]);
+  });
+
+  // Without a selector the CLI gives a serif or a mono font to html: all of the app's text.
+  it("fails one where the font takes the place of the app's own", () => {
+    const css = good.replace("font-sans", "font-serif").replace(/h1, h2 \{[^}]*\}/, "");
+    expect(fontInstallProblems(css, lora)).toEqual([
+      "src/index.css: html has font-serif after lora, not font-sans",
+      "src/index.css: h1, h2 doesn't get --font-serif, which lora brings",
+    ]);
   });
 
   it("names what is missing", () => {
-    const css = `@import "@fontsource/lora";\n@theme inline { --font-serif: Lora; }`;
+    const css = `@import "@fontsource/lora";\n@theme inline { --font-serif: Lora; }\n${base}`;
     expect(fontInstallProblems(css, lora)).toEqual([
       'src/index.css: lacks @import "@fontsource/lora/700.css", which lora brings',
       "src/index.css: --font-serif is Lora, and lora sets 'Lora', serif",

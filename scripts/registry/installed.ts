@@ -173,7 +173,21 @@ export function themeProblems(css: string, { name, cssVars, css: rules = {} }: R
   return problems;
 }
 
-/** One line for each part of a font that the CLI didn't write into the app's stylesheet. */
+/** The classes that the last rule with this selector applies. */
+function applied(css: string, selector: string): string[] {
+  const rules = Array.from(css.matchAll(/([^{}]+)\{([^{}]*)\}/g), ([, before = "", block = ""]) => {
+    const [, classes = ""] = /@apply\s+([^;]+);/.exec(block) ?? [];
+    return { selector: before.replace(/\s+/g, " ").trim(), classes };
+  });
+  const last = rules.filter((rule) => rule.selector === selector).at(-1);
+  return last?.classes.split(/\s+/) ?? [];
+}
+
+/**
+ * One line for each part of a font that the CLI didn't write into the app's stylesheet, and one when
+ * it gave the font to the wrong text. `shadcn init` gives `html` the class font-sans: only a font
+ * for `--font-sans` is for all of the app.
+ */
 export function fontInstallProblems(css: string, { name, font, css: rules }: RegistryItem) {
   if (!font) return [`${name}: has no font`];
   const imports = [`@import "${font.dependency}"`, ...Object.keys(rules ?? {})];
@@ -185,5 +199,11 @@ export function fontInstallProblems(css: string, { name, font, css: rules }: Reg
     problems.push(
       `${STYLES}: ${font.variable} is ${family ?? "missing"}, and ${name} sets ${font.family}`,
     );
+  const page = applied(css, "html").join(" ");
+  if (page !== "font-sans")
+    problems.push(`${STYLES}: html has ${page || "no font"} after ${name}, not font-sans`);
+  const { selector = "html" } = font;
+  if (!applied(css, selector).includes(font.variable.slice(2)))
+    problems.push(`${STYLES}: ${selector} doesn't get ${font.variable}, which ${name} brings`);
   return problems;
 }

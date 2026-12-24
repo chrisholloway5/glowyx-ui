@@ -41,6 +41,20 @@ it("gives a font with separate weights its plain name, and the weights", () => {
   });
 });
 
+// Without a selector the CLI gives a serif or a mono font to html, so to all of the app's text, and a
+// heading font to nothing.
+it("says which text gets a font that isn't the app's own", () => {
+  const selectors = (["--font-sans", "--font-serif", "--font-mono", "--font-heading"] as const).map(
+    (variable) => fontForCli({ ...inter, variable }).selector,
+  );
+  expect(selectors).toEqual([
+    undefined,
+    ".font-serif",
+    "code, kbd, pre, samp",
+    "h1, h2, h3, h4, h5, h6",
+  ]);
+});
+
 it("finds a font that Google Fonts doesn't have so", () => {
   const google = googleFonts();
   const font = fontForCli(inter);

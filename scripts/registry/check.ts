@@ -36,7 +36,7 @@ import {
   sharedPackages,
   typecheck,
 } from "./apps.ts";
-import { type CliFont, fontProblems, googleFonts } from "./font.ts";
+import { fontForCli, fontProblems, googleFonts } from "./font.ts";
 import {
   type Folders,
   fontInstallProblems,
@@ -269,19 +269,34 @@ async function tryFonts(names: readonly string[], packages: string): Promise<voi
   own.dependencies.next = "^16.0.0";
   writeFileSync(packageJson, JSON.stringify(own));
 
-  for (const name of names) {
-    const item = served(name);
-    const flags = ["--yes"];
-    await add(vite.app, [addressOf(name)], { flags, env: vite.npm.env });
-    expectNone(fontInstallProblems(stylesOf(vite.app), item));
-    await add(next.app, [addressOf(name)], { flags, env: next.npm.env });
-    const written = readFileSync(layout, "utf8");
-    const { import: google = "", variable = "" } = item.font ?? {};
-    const lacks = [`${google}({`, `variable:'${variable}'`].filter(
-      (text) => !written.includes(text),
+  const addresses = names.map(addressOf);
+  const flags = ["--yes"];
+  const inVite = async () => {
+    await add(vite.app, addresses, { flags, env: vite.npm.env });
+    const styles = stylesOf(vite.app);
+    expectNone(names.flatMap((name) => fontInstallProblems(styles, served(name))));
+    // Tailwind has to take the rules which the CLI wrote. The packages it only noted aren't there.
+    writeFileSync(
+      join(vite.app, "src/index.css"),
+      styles.replace(/^@import "@fontsource.*$/gm, ""),
     );
-    expectNone(lacks.map((text) => `src/app/layout.tsx: lacks ${text}, which ${name} brings`));
-  }
+    writeFileSync(join(vite.app, "src/main.tsx"), 'import "./index.css";\n');
+    await buildApp(vite.app);
+  };
+  const inNext = async () => {
+    await add(next.app, addresses, { flags, env: next.npm.env });
+    const written = readFileSync(layout, "utf8");
+    const problems = names.flatMap((name) => {
+      const { import: google = "", variable = "" } = served(name).font ?? {};
+      return [`${google}({`, `variable:'${variable}'`]
+        .filter((text) => !written.includes(text))
+        .map((text) => `src/app/layout.tsx: lacks ${text}, which ${name} brings`);
+    });
+    const [taken] = /(?<!-)\bfont-(?:serif|mono|heading)\b/.exec(written) ?? [];
+    if (taken) problems.push(`src/app/layout.tsx: html has ${taken}, which isn't for all its text`);
+    expectNone(problems);
+  };
+  await together([inVite, inNext]);
 }
 
 /** Fetches a font's package, and looks whether it has the family and the weights that the item names. */
@@ -400,7 +415,7 @@ function oneOfEach(items: readonly ManifestItem[]): string[] {
   return [...first.values()];
 }
 
-/** Items of ours that nobody publishes: another theme, a variable font and one with weights. */
+/** Items of ours that nobody publishes: another theme, and a font for each variable, two with weights. */
 function madeUp(): { theme: string; fonts: string[] } {
   const theme = served("theme");
   serveToo({
@@ -412,30 +427,49 @@ function madeUp(): { theme: string; fonts: string[] } {
       dark: { ...theme.cssVars?.dark, background: "oklch(0.2 0.02 150)" },
     },
   });
-  const font = (name: string, font: CliFont) => {
+  const common = { subsets: ["latin"], licence: "OFL-1.1", source: "https://example.com" } as const;
+  const font = (
+    name: string,
+    entry: Omit<Parameters<typeof fontForCli>[0], keyof typeof common>,
+  ) => {
+    const font = fontForCli({ ...common, ...entry });
     const item = { name, type: "registry:font", title: name, description: name, files: [], font };
     const context = { baseUrl: BASE_URL, tokens, pkgDeps: {}, barrel: new Map(), read };
     serveToo(buildItem(item, context));
     return name;
   };
-  const common = { provider: "google", subsets: ["latin"] } as const;
   return {
     theme: "check-theme",
     fonts: [
       font("check-font", {
-        ...common,
-        family: "'Inter Variable', sans-serif",
+        family: "Inter",
+        fallback: "sans-serif",
         import: "Inter",
         variable: "--font-sans",
         dependency: "@fontsource-variable/inter",
       }),
       font("check-font-weights", {
-        ...common,
-        family: "'IBM Plex Mono', monospace",
+        family: "IBM Plex Mono",
+        fallback: "monospace",
         import: "IBM_Plex_Mono",
         variable: "--font-mono",
-        weight: ["400", "700"],
+        weights: ["400", "700"],
         dependency: "@fontsource/ibm-plex-mono",
+      }),
+      font("check-font-serif", {
+        family: "Lora",
+        fallback: "serif",
+        import: "Lora",
+        variable: "--font-serif",
+        dependency: "@fontsource-variable/lora",
+      }),
+      font("check-font-heading", {
+        family: "Bebas Neue",
+        fallback: "sans-serif",
+        import: "Bebas_Neue",
+        variable: "--font-heading",
+        weights: ["400"],
+        dependency: "@fontsource/bebas-neue",
       }),
     ],
   };
