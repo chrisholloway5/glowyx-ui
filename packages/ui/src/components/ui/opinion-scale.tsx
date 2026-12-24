@@ -417,7 +417,9 @@ export const OpinionScale = forwardRef<HTMLDivElement, OpinionScaleProps>(functi
       onKeyDownCapture={(event) => {
         onKeyDownCapture?.(event);
         const { key: pressed, ctrlKey, metaKey, altKey, nativeEvent } = event;
-        if (event.defaultPrevented || fixed || ctrlKey || metaKey || altKey) return;
+        if (event.defaultPrevented || ctrlKey || metaKey || altKey) return;
+        // A Field takes it out of use as well, and a press still puts the focus on a step then.
+        if (event.currentTarget.matches("[data-disabled],[data-readonly]")) return;
         if (nativeEvent.isComposing) return;
         if (/^\d$/.test(pressed)) {
           event.preventDefault();

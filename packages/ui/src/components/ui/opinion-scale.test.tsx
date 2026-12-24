@@ -208,6 +208,21 @@ describe("OpinionScale", () => {
     expect(chosen()).toEqual([]);
   });
 
+  it("keeps its answer in a disabled Field, for the keys too", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Field disabled>
+        <OpinionScale aria-label="Score" clearable defaultValue={3} onValueChange={onValueChange} />
+      </Field>,
+    );
+    await userEvent.click(radio("3"));
+    act(() => radio("3").focus());
+    fireEvent.keyDown(radio("3"), { key: "Backspace" });
+    fireEvent.keyDown(radio("3"), { key: "7" });
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(chosen()).toEqual(["3"]);
+  });
+
   it("changes nothing while disabled, and draws on a server", async () => {
     const onValueChange = vi.fn();
     render(<OpinionScale aria-label="Score" disabled clearable onValueChange={onValueChange} />);
