@@ -13,8 +13,8 @@ export interface UseHotkeyOptions {
   /**
    * Whether it answers while the focus is where people type. `"auto"` lets through what types
    * nothing: Escape, the F keys, and shortcuts with Ctrl or Command that don't edit text. It also
-   * leaves letters to a menu that finds its items by them, and Enter and Space to the button that has
-   * the focus. Default `"auto"`.
+   * leaves letters, Enter and Space to a menu or list that has the focus, and Enter and Space to a
+   * button. Default `"auto"`.
    */
   inFields?: "auto" | boolean | undefined;
   /** Answers also while a modal dialog is open that `target` isn't in. Default `false`. */
@@ -85,7 +85,7 @@ const editsText = (event: KeyboardEvent) =>
   editing.some((key) => matchesHotkey(event, `mod+shift+${key}`)) ||
   editingPlain.some((key) => matchesHotkey(event, `mod+${key}`));
 
-/** Here typing a letter finds the item that begins with it. */
+/** Here a letter finds the item that begins with it, and Enter and Space choose one. */
 const FINDS_BY_LETTER =
   '[role="menu"],[role="menubar"],[role="listbox"],[role="tree"],[role="combobox"]';
 /** Here Enter or Space is a press. */
@@ -107,10 +107,14 @@ function isTaken(
     return withCommand ? editsText(event) : !/^(Escape|F\d+)$/.test(event.key);
   }
   if (withCommand || !focused?.closest) return false;
-  if (event.key === "Enter" || event.key === " ") return focused.matches(PRESSED_BY_KEY);
-  if ([...event.key].length > 1) return false;
-  const finder = focused.closest(FINDS_BY_LETTER);
-  // Whoever names the list itself as the target wants letters in it.
+  if (/^(Enter| )$/.test(event.key)) {
+    if (focused.matches(PRESSED_BY_KEY)) return true;
+  } else if ([...event.key].length > 1) return false;
+  // A Select without a value has the focus on what stands around its list.
+  const finder =
+    focused.closest(FINDS_BY_LETTER) ??
+    (focused.matches('[role="presentation"]') ? focused.querySelector(FINDS_BY_LETTER) : null);
+  // Whoever names the list itself as the target wants keys in it.
   return finder !== null && !(target && finder.contains(target));
 }
 

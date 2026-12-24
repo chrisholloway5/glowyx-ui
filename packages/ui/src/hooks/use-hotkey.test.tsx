@@ -4,6 +4,13 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Dialog, DialogContent, DialogTitle } from "../components/ui/dialog.js";
 import { Popover, PopoverContent, PopoverTitle } from "../components/ui/popover.js";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../components/ui/select.js";
 import { type UseHotkeyOptions, useHotkey } from "./use-hotkey.js";
 
 type Handler = (event: KeyboardEvent) => void;
@@ -29,7 +36,7 @@ function Scoped({
   role,
 }: Pick<HotkeyProps, "run"> & { children?: ReactNode; role?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  useHotkey("e", run, { target: ref });
+  useHotkey(["e", "enter"], run, { target: ref });
   return (
     <div ref={ref} role={role} tabIndex={-1} data-testid="scope">
       {children}
@@ -324,7 +331,7 @@ describe("useHotkey where people type", () => {
     expect(run).not.toHaveBeenCalled();
   });
 
-  it("leaves Space to a button, and letters to a menu", () => {
+  it("leaves Space to a button, and to a menu its letters as well", () => {
     render(
       <>
         <Hotkey keys={["space", "k"]} run={run} />
@@ -343,9 +350,31 @@ describe("useHotkey where people type", () => {
     expect(run).toHaveBeenCalledTimes(1);
     act(() => screen.getByRole("menuitem").focus());
     press("k");
+    expect(press(" ")).toBe(true);
     expect(run).toHaveBeenCalledTimes(1);
-    press(" ");
-    expect(run).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves an open Select its keys, also before anything in it is chosen", async () => {
+    render(
+      <>
+        <Hotkey keys={["space", "enter", "x"]} run={run} />
+        <Select items={{ one: "One" }} defaultOpen>
+          <SelectTrigger aria-label="Number">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="one">One</SelectItem>
+          </SelectContent>
+        </Select>
+      </>,
+    );
+    const list = await screen.findByRole("listbox");
+    // Without a value the focus is on what stands around the list.
+    const popup = list.closest<HTMLElement>('[role="presentation"][tabindex]');
+    act(() => popup?.focus());
+    expect(popup).toHaveFocus();
+    for (const key of [" ", "Enter", "x"]) press(key);
+    expect(run).not.toHaveBeenCalled();
   });
 });
 
@@ -372,7 +401,8 @@ describe("useHotkey with a target", () => {
     render(<Scoped run={run} role="listbox" />);
     act(() => screen.getByTestId("scope").focus());
     press("e");
-    expect(run).toHaveBeenCalledTimes(1);
+    press("Enter");
+    expect(run).toHaveBeenCalledTimes(2);
   });
 });
 

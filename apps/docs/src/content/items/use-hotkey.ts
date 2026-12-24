@@ -74,7 +74,7 @@ useHotkey(shortcut, run); // null switches it off`,
     {
       id: "where-people-type",
       title: "Where people type",
-      text: "In a text field, `auto` lets Escape, the F keys and shortcuts with Ctrl or Command through, but not those with which people edit, such as `mod+b`, `mod+z` or `mod+left`. A menu or list that finds its items by letters keeps the letters, and a button that has the focus keeps Enter and Space. While a word is composed, as in Japanese, nothing fires.",
+      text: "In a text field, `auto` lets Escape, the F keys and shortcuts with Ctrl or Command through, but not those with which people edit, such as `mod+b`, `mod+z` or `mod+left`. A menu or list that has the focus keeps letters, Enter and Space, unless it is the `target` itself. A button keeps Enter and Space. While a word is composed, as in Japanese, nothing fires.",
     },
     {
       id: "twice",
