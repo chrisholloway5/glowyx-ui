@@ -39,7 +39,7 @@ const styles = [
   // Where there is a hover and room, the labels float beyond the icons.
   "@media screen and (hover:hover) and (min-width:640px){",
   "[data-glowyx-dock] [data-dock-item]{padding:0}",
-  "[data-glowyx-dock] [data-dock-label]{position:absolute;bottom:calc(100% + 6px);left:50%;",
+  "[data-glowyx-dock] [data-dock-label]{position:absolute;bottom:calc(100% + 6px);left:50%;white-space:nowrap;",
   "border-radius:calc(var(--radius,1rem)*.875);background:var(--foreground,oklch(0.18 0.02 265));color:var(--background,oklch(0.99 0.003 260));",
   "padding:.25rem .625rem;font-size:.75rem;line-height:1rem;opacity:0;pointer-events:none;scale:.01;transform-origin:0 50%;",
   "transform:translate3d(calc(-50% + var(--glowyx-dock-nudge,0px)),calc((1 - var(--glowyx-dock-scale,1))*2.75rem),0)}",
@@ -381,7 +381,7 @@ export const DockItem = forwardRef<HTMLElement, DockItemProps>(function DockItem
             and not with the item: a label that floats over the page must not let it through. */}
         <span
           data-dock-label=""
-          className="glowyx box-border whitespace-nowrap pt-[3px] pb-0.5 text-[0.6875rem] leading-3.5 group-disabled/dock-item:opacity-50 [@media(hover:hover)_and_(min-width:640px)]:after:absolute [@media(hover:hover)_and_(min-width:640px)]:after:inset-x-0 [@media(hover:hover)_and_(min-width:640px)]:after:-inset-y-3"
+          className="glowyx box-border whitespace-normal text-center [overflow-wrap:anywhere] pt-[3px] pb-0.5 text-[0.6875rem] leading-3.5 group-disabled/dock-item:opacity-50 [@media(hover:hover)_and_(min-width:640px)]:after:absolute [@media(hover:hover)_and_(min-width:640px)]:after:inset-x-0 [@media(hover:hover)_and_(min-width:640px)]:after:-inset-y-3"
         >
           {label}
         </span>

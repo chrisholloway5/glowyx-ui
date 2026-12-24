@@ -277,8 +277,34 @@ test("at the top of a page its labels hang below it", async ({ page }) => {
   expect(Math.abs(label.y - icon.y - icon.height - 6)).toBeLessThan(1);
 });
 
+test("a floating label is one line, however long", async ({ page }) => {
+  const root = await open(page, "Long");
+  await items(root).nth(1).hover();
+  await expect.poll(() => showing(root)).toHaveLength(1);
+  expect((await boxOf(labels(root).nth(1))).height).toBeCloseTo(24, 1);
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 320, height: 640 } });
+
+  test("a label wider than the screen takes more lines, and the others keep to one", async ({
+    page,
+  }) => {
+    const root = await open(page, "Long");
+    expect(await sideways(page)).toBe(0);
+    const [short, long, word] = [
+      await boxOf(labels(root).nth(0)),
+      await boxOf(labels(root).nth(1)),
+      await boxOf(labels(root).nth(2)),
+    ];
+    for (const { x, width } of [long, word]) {
+      expect(x).toBeGreaterThanOrEqual(8);
+      expect(x + width).toBeLessThanOrEqual(312);
+    }
+    expect(short.height).toBeCloseTo(19, 1);
+    expect(long.height).toBeCloseTo(33, 1);
+    expect(word.height).toBeGreaterThan(30);
+  });
 
   test("every label shows, in one row of five or two of seven", async ({ page }) => {
     let root = await open(page, "Fixed");

@@ -78,6 +78,18 @@ export function End() {
   );
 }
 
+const sentence = "Notifications, alerts and everything else that happened while you were away";
+
+const word = "Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft";
+
+export function Long() {
+  return (
+    <Page>
+      <Dock label="Main">{["Home", sentence, word].map(item)}</Dock>
+    </Page>
+  );
+}
+
 export function Below() {
   return (
     <Page>
