@@ -1,0 +1,260 @@
+import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { StrictMode } from "react";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/a11y.js";
+import {
+  MobileNav,
+  MobileNavContent,
+  type MobileNavContentProps,
+  MobileNavFooter,
+  MobileNavGroup,
+  MobileNavLink,
+  MobileNavList,
+  type MobileNavProps,
+  MobileNavTrigger,
+} from "./mobile-nav.js";
+
+interface SiteProps extends MobileNavProps {
+  from?: MobileNavContentProps["from"];
+}
+const Site = ({ from, ...props }: SiteProps) => (
+  <>
+    <header style={{ position: "relative" }}>
+      <MobileNav {...props}>
+        <MobileNavTrigger />
+        <MobileNavContent from={from}>
+          <MobileNavList>
+            <MobileNavGroup label="Shop" href="/shop">
+              <MobileNavGroup label="Lamps">
+                <MobileNavLink href="/shop/lamps/table">Table lamps</MobileNavLink>
+              </MobileNavGroup>
+              <MobileNavLink href="/shop/sale">Sale</MobileNavLink>
+            </MobileNavGroup>
+            <MobileNavLink href="#prices">Prices</MobileNavLink>
+            <MobileNavLink href="https://example.com" target="_blank">
+              Forum
+            </MobileNavLink>
+            <MobileNavLink href="/plain" onClick={(event) => event.preventDefault()}>
+              Handled
+            </MobileNavLink>
+          </MobileNavList>
+          <MobileNavFooter>
+            <button type="button">Sign in</button>
+          </MobileNavFooter>
+        </MobileNavContent>
+      </MobileNav>
+    </header>
+    <button type="button">Elsewhere</button>
+    <h2 id="prices">Prices</h2>
+  </>
+);
+
+const trigger = () => screen.getByRole("button", { name: "Menu", hidden: true });
+const content = () => document.querySelector("[data-slot=mobile-nav-content]");
+const user = userEvent.setup();
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  history.replaceState(null, "", "/");
+});
+
+describe("MobileNav", () => {
+  it.each(["side", "full"] as const)("opens a dialog with a title from %s", async (from) => {
+    render(<Site from={from} />);
+    expect(trigger()).toHaveAttribute("aria-expanded", "false");
+    expect(trigger()).toHaveAttribute("aria-haspopup", "dialog");
+    await user.click(trigger());
+    const dialog = await screen.findByRole("dialog", { name: "Menu" });
+    expect(trigger()).toHaveAttribute("aria-expanded", "true");
+    expect(trigger()).toHaveAttribute("aria-controls", dialog.id);
+    expect(within(dialog).getByRole("navigation", { name: "Main" })).toBeInTheDocument();
+    await expectNoA11yViolations(dialog);
+    await user.click(within(dialog).getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(content()).toBeNull());
+    expect(trigger()).toHaveFocus();
+  });
+
+  it("is a disclosure from the top, that Escape, a press outside and Tab close", async () => {
+    const onOpenChange = vi.fn();
+    const { container } = render(<Site from="top" onOpenChange={onOpenChange} />);
+    expect(trigger()).not.toHaveAttribute("aria-haspopup");
+    await user.click(trigger());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(trigger()).toHaveAttribute("aria-controls", content()?.id);
+    await expectNoA11yViolations(container);
+
+    act(() => screen.getByRole("link", { name: "Prices" }).focus());
+    await user.keyboard("{Escape}");
+    expect(trigger()).toHaveFocus();
+    expect(onOpenChange).toHaveBeenLastCalledWith(
+      false,
+      expect.objectContaining({ reason: "escape-key" }),
+    );
+
+    await user.click(trigger());
+    await user.click(screen.getByRole("heading", { name: "Prices" }));
+    expect(onOpenChange).toHaveBeenLastCalledWith(
+      false,
+      expect.objectContaining({ reason: "outside-press" }),
+    );
+
+    await user.click(trigger());
+    act(() => screen.getByRole("button", { name: "Sign in" }).focus());
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Elsewhere" })).toHaveFocus();
+    expect(trigger()).toHaveAttribute("aria-expanded", "false");
+    expect(onOpenChange).toHaveBeenLastCalledWith(
+      false,
+      expect.objectContaining({ reason: "focus-out" }),
+    );
+    // One change for each, not two.
+    expect(onOpenChange).toHaveBeenCalledTimes(6);
+  });
+
+  it("has the branch of the current page open, and lets it be folded", async () => {
+    render(<Site path="/shop/lamps/table" defaultOpen />);
+    const link = await screen.findByRole("link", { name: "Table lamps" });
+    expect(link).toHaveAttribute("aria-current", "page");
+    const shop = screen.getByRole("button", { name: "Shop" });
+    expect(shop).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "Lamps" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute("href", "/shop");
+    await user.click(shop);
+    expect(shop).toHaveAttribute("aria-expanded", "false");
+    expect(shop).toHaveAttribute("aria-current", "true");
+  });
+
+  it("shows the level of the current page, and gives the focus back on the way up", async () => {
+    render(<Site levels="drill" path="/shop/lamps/table" defaultOpen />);
+    const back = await screen.findByRole("button", { name: "Back to Shop" });
+    const panel = () => document.querySelector("[data-slot=nav-levels-panel]:not([inert])");
+    expect(panel()).toContainElement(back);
+    expect(panel()).toHaveTextContent("Table lamps");
+    await user.click(back);
+    expect(panel()).toHaveTextContent("Overview");
+    expect(document.activeElement).toHaveTextContent("Lamps");
+    expect(document.activeElement).toHaveAttribute("aria-current", "true");
+    await user.click(screen.getByRole("button", { name: "Back to Main" }));
+    expect(document.activeElement).toHaveTextContent("Shop");
+  });
+
+  it("closes for a link, before it jumps to a place on the page", async () => {
+    const onOpenChange = vi.fn();
+    render(<Site onOpenChange={onOpenChange} />);
+    await user.click(trigger());
+    await user.click(await screen.findByRole("link", { name: "Forum" }));
+    await user.keyboard("{Control>}");
+    await user.click(screen.getByRole("link", { name: "Prices" }));
+    await user.keyboard("{/Control}");
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
+    // jsdom knows no other tab and goes there itself.
+    history.replaceState(null, "", "/");
+
+    let hashWhenClosing: string | undefined;
+    onOpenChange.mockImplementation(() => {
+      hashWhenClosing = location.hash;
+    });
+    await user.click(screen.getByRole("link", { name: "Prices" }));
+    expect(onOpenChange).toHaveBeenLastCalledWith(
+      false,
+      expect.objectContaining({ reason: "link-press" }),
+    );
+    expect(hashWhenClosing).toBe("");
+    await waitFor(() => expect(location.hash).toBe("#prices"));
+    expect(content()).toBeNull();
+
+    await user.click(trigger());
+    await user.click(await screen.findByRole("link", { name: "Handled" }));
+    await waitFor(() => expect(content()).toBeNull());
+  });
+
+  it("closes when its button is no longer shown", async () => {
+    const onOpenChange = vi.fn();
+    render(<Site defaultOpen onOpenChange={onOpenChange} />);
+    // jsdom lays nothing out, so no element has a box there.
+    const rects = vi.spyOn(trigger(), "getClientRects");
+    rects.mockReturnValue([new DOMRect(0, 0, 40, 40)] as unknown as DOMRectList);
+    act(() => void window.dispatchEvent(new Event("resize")));
+    expect(onOpenChange).not.toHaveBeenCalled();
+    rects.mockReturnValue([] as unknown as DOMRectList);
+    act(() => void window.dispatchEvent(new Event("resize")));
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(
+      false,
+      expect.objectContaining({ reason: "resize" }),
+    );
+  });
+
+  it("closes for the browser's Back, and leaves no entry behind", async () => {
+    const onOpenChange = vi.fn();
+    render(
+      <StrictMode>
+        <Site backCloses onOpenChange={onOpenChange} />
+      </StrictMode>,
+    );
+    const before = history.length;
+    await user.click(trigger());
+    await screen.findByRole("dialog");
+    expect(history.length).toBe(before + 1);
+    act(() => history.back());
+    await waitFor(() => expect(content()).toBeNull());
+    expect(onOpenChange).toHaveBeenLastCalledWith(
+      false,
+      expect.objectContaining({ reason: "history" }),
+    );
+
+    await user.click(trigger());
+    await screen.findByRole("dialog");
+    expect(history.state).toMatchObject({ glowyxMobileNav: true });
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(history.state).toBeNull());
+    expect(location.pathname).toBe("/");
+  });
+
+  it("takes its entry out before a link sets off, and tells the link's owner once", async () => {
+    const onClick = vi.fn();
+    const pages: unknown[] = [];
+    // Where a router's link would go to its page.
+    const go = (event: MouseEvent) => {
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      pages.push(history.state);
+    };
+    document.addEventListener("click", go);
+    render(
+      <MobileNav backCloses defaultOpen>
+        <MobileNavTrigger />
+        <MobileNavContent>
+          <MobileNavList>
+            <MobileNavLink href="/plans" onClick={onClick}>
+              Plans
+            </MobileNavLink>
+          </MobileNavList>
+        </MobileNavContent>
+      </MobileNav>,
+    );
+    await user.click(await screen.findByRole("link", { name: "Plans" }));
+    await waitFor(() => expect(content()).toBeNull());
+    document.removeEventListener("click", go);
+    expect(pages).toEqual([null]);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("stays as its owner says", async () => {
+    const onOpenChange = vi.fn();
+    render(<Site open={false} onOpenChange={onOpenChange} />);
+    await user.click(trigger());
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(
+      true,
+      expect.objectContaining({ reason: "trigger-press" }),
+    );
+    expect(content()).toBeNull();
+  });
+
+  it("renders its button on a server, and says where a part belongs", () => {
+    expect(renderToString(<Site />)).toContain('aria-label="Menu"');
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => render(<MobileNavTrigger />)).toThrow(/inside a <MobileNav>/);
+  });
+});
