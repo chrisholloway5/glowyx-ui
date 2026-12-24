@@ -47,8 +47,8 @@ export default function UseImageColorsSong() {
         <div className="min-w-0 flex-1">
           <h3 className="truncate font-semibold">{song.title}</h3>
           <p className="truncate text-sm">{song.artist}</p>
-          <div className="mt-3 h-1 rounded-full bg-(--glowyx-image-ink)/20">
-            <div className="h-full w-2/5 rounded-full bg-(--glowyx-image-color)" />
+          <div className="mt-3 h-1 rounded-full bg-(--glowyx-image-ink)/20 forced-colors:outline">
+            <div className="h-full w-2/5 rounded-full bg-(--glowyx-image-color) forced-colors:bg-[Highlight]" />
           </div>
         </div>
       </article>

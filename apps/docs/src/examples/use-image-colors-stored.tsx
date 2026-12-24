@@ -46,7 +46,7 @@ export default function UseImageColorsStored() {
           {colors.map(({ color }) => (
             <span
               key={color}
-              className="size-4 rounded-full border border-(--glowyx-image-ink)/30"
+              className="size-4 rounded-full border border-(--glowyx-image-ink)/30 forced-color-adjust-none"
               style={{ backgroundColor: color }}
             />
           ))}
