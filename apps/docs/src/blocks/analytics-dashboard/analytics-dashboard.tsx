@@ -463,7 +463,7 @@ export function AnalyticsDashboard({ className, ...props }: AnalyticsDashboardPr
 
   return (
     <div className={cn("@container", className)} {...props}>
-      <div className="grid grid-cols-1 gap-4 p-4 @2xl:grid-cols-2 @2xl:gap-6 @2xl:p-6 @4xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 p-4 *:break-inside-avoid @2xl:grid-cols-2 @2xl:gap-6 @2xl:p-6 @4xl:grid-cols-3">
         <div className="col-span-full flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-3">
             {/* Shrinks with the dashboard, so that large text can't push it off a phone. */}
