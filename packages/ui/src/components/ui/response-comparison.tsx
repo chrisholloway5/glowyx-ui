@@ -163,6 +163,12 @@ function Tick() {
   );
 }
 
+/**
+ * In columns each answer can be used, while Base UI shuts all panels but the open one. A hidden one is
+ * out of reach by itself. An object, as the types of React 18 don't know the attribute.
+ */
+const neverInert = { inert: undefined } as object;
+
 export interface ResponseComparisonItemOwnProps {
   /** What `onValueChange` says when this one is chosen. It isn't in the page while names are hidden. */
   value: string;
@@ -220,7 +226,7 @@ export const ResponseComparisonItem = forwardRef<HTMLElement, ResponseComparison
         data-chosen={isChosen ? "" : undefined}
         data-status={status}
         hidden={!isShown}
-        inert={undefined}
+        {...neverInert}
         role={isPanel ? "tabpanel" : "region"}
         // The answer itself is the stop, when there is more of it than fits.
         tabIndex={undefined}
