@@ -404,6 +404,19 @@ test("the title is level with its icon and the close button", async ({ page }) =
   expect(await middle("toast-close")).toBeCloseTo(icon, 1);
 });
 
+test("a loading toast's icon stands still for someone who asked for less motion", async ({
+  page,
+}) => {
+  await open(page);
+  await page.evaluate(() => {
+    window.show.promise(new Promise(() => {}), { loading: "Uploading", success: "", error: "" });
+  });
+  const icon = page.locator("[data-slot=toast-spinner]");
+  await expect(icon).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(icon).not.toHaveCSS("animation-name", "none");
+});
+
 test("a toast that takes focus shows the library's ring", async ({ page }) => {
   await open(page);
   await showErrors(page, 1);
@@ -543,6 +556,25 @@ test.describe("by touch", () => {
     const at = await box(locator);
     return { x: at.x + at.width / 2, y: at.y + at.height / 2 };
   }
+
+  test("a toast is swiped away to its own side of the screen and no other", async ({ page }) => {
+    await open(page);
+    for (const [position, away] of [
+      ["top-left", -120],
+      ["top-right", 120],
+      ["bottom-left", -120],
+      ["bottom-right", 120],
+    ] as const) {
+      await place(page, position);
+      await showErrors(page, 1);
+      const middle = await centre(toasts(page).locator("[data-slot=toast-title]"));
+      await drag(page, middle, { x: -away, y: 0 });
+      // Let go, it comes back to its place.
+      await expect(toasts(page), position).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+      await drag(page, middle, { x: away, y: 0 });
+      await expect(toasts(page), position).toHaveCount(0);
+    }
+  });
 
   test("a drag up or down scrolls a stack that is taller than the screen", async ({ page }) => {
     await open(page);

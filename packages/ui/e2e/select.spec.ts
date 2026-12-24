@@ -1,9 +1,13 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "./support.js";
+import { computedColor, fixture } from "./support.js";
 
 const open = fixture("select");
 
 const trigger = (page: Page, name: string) => page.getByRole("combobox", { name, exact: true });
+
+/** The chosen option's label in a trigger, or the placeholder. */
+const valueIn = (page: Page, name: string) =>
+  trigger(page, name).locator("[data-slot=select-value]");
 
 /** What a trigger measures and computes to, its arrow included. */
 const look = (page: Page, name: string) =>
@@ -60,6 +64,17 @@ test.describe("Select", () => {
       await expect(option).toHaveCount(0);
     }
     expect(new Set(heights).size, heights.join()).toBe(1);
+  });
+
+  test("a placeholder is lighter than a value", async ({ page }) => {
+    await open(page);
+    const [quiet, text] = [
+      await computedColor(page, "var(--muted-foreground)"),
+      await computedColor(page, "var(--foreground)"),
+    ];
+    expect(quiet).not.toBe(text);
+    await expect(valueIn(page, "Default")).toHaveCSS("color", quiet);
+    await expect(valueIn(page, "Chosen")).toHaveCSS("color", text);
   });
 
   test("a read-only trigger is filled, opens, and keeps its value", async ({ page }) => {
@@ -187,16 +202,6 @@ test.describe("Select", () => {
 test.describe("Select in forced colours", () => {
   test.use({ forcedColors: "active" });
 
-  /** A system colour as this page computes it. */
-  const system = (page: Page, name: string) =>
-    page.evaluate((color) => {
-      const probe = document.body.appendChild(document.createElement("i"));
-      probe.style.color = color;
-      const computed = getComputedStyle(probe).color;
-      probe.remove();
-      return computed;
-    }, name);
-
   const edge = (page: Page, name: string) =>
     trigger(page, name).evaluate((el) => {
       const { borderTopWidth, borderTopStyle, borderTopColor, color, opacity } =
@@ -218,7 +223,7 @@ test.describe("Select in forced colours", () => {
 
   test("a disabled trigger is GrayText at full strength", async ({ page }) => {
     await open(page);
-    const gray = await system(page, "GrayText");
+    const gray = await computedColor(page, "GrayText");
     expect(await edge(page, "Disabled")).toMatchObject({
       color: gray,
       borderTopColor: gray,
@@ -229,13 +234,9 @@ test.describe("Select in forced colours", () => {
 
   test("a placeholder is GrayText, as an Input's is, and a value is not", async ({ page }) => {
     await open(page);
-    const gray = await system(page, "GrayText");
-    const color = (name: string) =>
-      trigger(page, name)
-        .locator("[data-slot=select-value]")
-        .evaluate((el) => getComputedStyle(el).color);
-    expect(await color("Default")).toBe(gray);
-    expect(await color("Chosen")).not.toBe(gray);
+    const gray = await computedColor(page, "GrayText");
+    await expect(valueIn(page, "Default")).toHaveCSS("color", gray);
+    await expect(valueIn(page, "Chosen")).not.toHaveCSS("color", gray);
   });
 
   test("the chosen option, and no other, has a check mark in the colour of its text", async ({

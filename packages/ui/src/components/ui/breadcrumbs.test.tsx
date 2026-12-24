@@ -59,6 +59,8 @@ describe("Breadcrumbs", () => {
       expect(separator).toHaveAttribute("aria-hidden", "true");
       expect(separator).toHaveAttribute("role", "presentation");
       expect(separator.querySelector("svg")).toHaveClass("lucide-chevron-right");
+      // In right-to-left text it points on to the next item too.
+      expect(separator).toHaveClass("rtl:[&>svg]:rotate-180");
     }
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
     rerender(

@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { fixture } from "./support.js";
+import { computedColor, fixture } from "./support.js";
 
 const open = fixture("form");
 
@@ -233,6 +233,14 @@ test.describe("on a phone", () => {
       expect(off).toBeLessThan(2);
     }
   });
+});
+
+test("an error is red, and the description above it is not", async ({ page }) => {
+  await open(page);
+  const item = page.getByTestId("checkbox");
+  const red = await computedColor(page, "var(--destructive)");
+  await expect(item.locator("[data-slot=field-error]")).toHaveCSS("color", red);
+  await expect(item.locator("[data-slot=field-description]")).not.toHaveCSS("color", red);
 });
 
 test.describe("in forced colours", () => {
