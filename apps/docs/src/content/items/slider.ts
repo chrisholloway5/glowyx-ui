@@ -136,4 +136,23 @@ export default {
     limit: 3_500,
     why: "It also holds what Slider Scale's parts take from it: uneven steps, snapping and the value of each thumb.",
   },
+  variables: [
+    {
+      name: "--glowyx-slider-track",
+      default: "0.375rem",
+      description: "How thick the track is, at every size.",
+    },
+    { name: "--glowyx-slider-thumb", default: "1.25rem", description: "The thumb, at every size." },
+    {
+      name: "--glowyx-slider-thumb-line",
+      default: "var(--glowyx-line-strong, 2px)",
+      description: "The line around the thumb.",
+    },
+    {
+      name: "--glowyx-slider-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 4)",
+      description: "The corner of track and thumb.",
+    },
+  ],
 } as const satisfies Item;

@@ -54,4 +54,20 @@ export default {
   accessibility:
     "A switch changes a setting at once. For a choice saved with a form's submit button, use a Checkbox.",
   motion: "The thumb slides over 150 ms; with reduced motion it jumps.",
+  variables: [
+    { name: "--glowyx-switch-width", default: "2.5rem", description: "The width of the track." },
+    { name: "--glowyx-switch-height", default: "1.5rem", description: "The height of the track." },
+    { name: "--glowyx-switch-thumb", default: "1.25rem", description: "The part that moves." },
+    {
+      name: "--glowyx-switch-pad",
+      default: "0.125rem",
+      description: "Between the track's edge and the thumb.",
+    },
+    {
+      name: "--glowyx-switch-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 4)",
+      description: "The corner of track and thumb.",
+    },
+  ],
 } as const satisfies Item;

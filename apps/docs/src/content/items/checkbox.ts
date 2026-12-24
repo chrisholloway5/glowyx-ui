@@ -106,4 +106,23 @@ export default {
   accessibility:
     "Name it with an enclosing Label or FieldLabel. When its text holds links, put the whole sentence in one span, or it breaks into columns. Indeterminate is read as mixed. Put a group in a Fieldset with a FieldsetLegend so the group has a name.",
   motion: "Colours change over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-checkbox-size",
+      default: "1rem",
+      description: "The box; what can be pressed around it stays 24px.",
+    },
+    {
+      name: "--glowyx-checkbox-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-mark, min(calc(var(--radius) / 3), 0.375rem))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-checkbox-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line around the box.",
+    },
+    { name: "--glowyx-checkbox-mark", default: "0.875rem", description: "The tick." },
+  ],
 } as const satisfies Item;

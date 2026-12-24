@@ -87,4 +87,21 @@ export default {
   accessibility:
     "Name the group with a Fieldset's FieldsetLegend, and each option with an enclosing FieldLabel or Label.",
   motion: "Colours change over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-radio-group-size",
+      default: "1rem",
+      description: "The circle of a choice; what can be pressed around it stays 24px.",
+    },
+    {
+      name: "--glowyx-radio-group-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line around the circle.",
+    },
+    {
+      name: "--glowyx-radio-group-mark",
+      default: "0.5rem",
+      description: "The dot of the chosen one.",
+    },
+  ],
 } as const satisfies Item;

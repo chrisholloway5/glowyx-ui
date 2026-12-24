@@ -1,5 +1,5 @@
 const mark = [
-  "inline-flex size-4 shrink-0 items-center justify-center border border-input bg-background text-primary-foreground",
+  "inline-flex size-4 shrink-0 items-center justify-center border-(length:--glowyx-line,1px) border-input bg-background text-primary-foreground",
   "transition-[color,background-color,border-color] duration-150 motion-reduce:transition-none",
   "data-checked:border-primary data-checked:bg-primary in-data-selected:border-primary in-data-selected:bg-primary",
   // Forced colours paint over the fill, and leave a tick in the colour of the page.
@@ -21,7 +21,7 @@ const mark = [
 export const choiceClasses = {
   /** At rest. The colours are variables, so that a `bg-*` or `border-*` in className wins in every state. */
   surface: [
-    "relative flex min-w-0 cursor-pointer rounded-lg border border-(color:--choice-edge) bg-(--choice-bg) text-start text-foreground shadow-xs",
+    "relative flex min-w-0 cursor-(--glowyx-cursor-action,pointer) rounded-lg border-(length:--glowyx-line,1px) border-(color:--choice-edge) bg-(--choice-bg) text-start text-foreground shadow-xs",
     "[--choice-bg:var(--background)] [--choice-edge:var(--input)]",
     "transition-[border-color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   ].join(" "),
@@ -52,16 +52,16 @@ export const choiceClasses = {
     "[@media(hover:hover)]:[&:where(:hover:not([data-disabled],[data-readonly],:has([data-disabled],[data-readonly])))]:[--choice-edge:color-mix(in_oklab,var(--input)_60%,var(--foreground))]",
     // One ring, around the frame, and none on the control. A link or a text field in the frame
     // chooses nothing, so it keeps its own.
-    "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-[3px]",
+    "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-(length:--glowyx-ring-width,3px)",
     "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-ring",
-    "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-offset-2",
+    "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)]",
     "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-offset-background",
     "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:outline-hidden",
     // Forced colours would draw the control's outline too.
     "forced-colors:[&_:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:outline-none",
     "[&_:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-0",
     "[&_:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-offset-0",
-    "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden",
+    "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background focus-visible:outline-hidden",
     // Classes that begin with `[&` stand last in the stylesheet, so these win over a chosen frame's.
     "[&:is([data-invalid],[aria-invalid=true])]:[--choice-edge:var(--destructive)]",
     "forced-colors:data-invalid:border-dashed forced-colors:aria-invalid:border-dashed",
@@ -69,7 +69,7 @@ export const choiceClasses = {
     "[&:is([data-readonly],:has([data-readonly]))]:cursor-default",
     "[&:is([data-readonly],:has([data-readonly]))]:[--choice-bg:var(--muted)]",
     // The text stays selectable: it may be what says why. The control inside doesn't dim again.
-    "has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+    "has-data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) has-data-disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
     "[&_[data-slot][data-disabled]]:opacity-100",
     // Forced colours have a colour of their own for what is disabled, which a fade would weaken.
     "forced-colors:[&:is([data-disabled],:has([data-disabled]))]:border-[GrayText]",
@@ -83,6 +83,6 @@ export const choiceClasses = {
    */
   mark: {
     round: `rounded-full ${mark}`,
-    square: `rounded-[min(calc(var(--radius)/3),0.375rem)] ${mark}`,
+    square: `rounded-(--glowyx-radius-mark,min(calc(var(--radius)/3),0.375rem)) ${mark}`,
   },
 };

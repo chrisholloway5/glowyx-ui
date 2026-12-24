@@ -73,7 +73,7 @@ const headerClasses = [
 ].join(" ");
 
 const trackClasses = [
-  "w-full rounded-[calc(var(--radius)*4)] bg-input select-none data-[orientation=vertical]:h-full",
+  "w-full rounded-(--glowyx-slider-radius,calc(var(--radius)*4)) bg-input select-none data-[orientation=vertical]:h-full",
   // The range and the thumbs are inside the track, and inherit this: their colours are the value.
   "[print-color-adjust:exact]",
   // The edge is drawn on top of the track, so that a thumb at either end stays flush with it.
@@ -81,17 +81,17 @@ const trackClasses = [
 ].join(" ");
 
 const rangeClasses = [
-  "rounded-[calc(var(--radius)*4)] select-none",
+  "rounded-(--glowyx-slider-radius,calc(var(--radius)*4)) select-none",
   // It covers the track's edge, so it has the same one.
   "forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Highlight]",
   "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:bg-[GrayText]",
 ].join(" ");
 
 const thumbClasses = [
-  "rounded-[calc(var(--radius)*4)] border-2 bg-background shadow-xs select-none",
+  "rounded-(--glowyx-slider-radius,calc(var(--radius)*4)) border-(length:--glowyx-slider-thumb-line,var(--glowyx-line-strong,2px)) bg-background shadow-xs select-none",
   "transition-[box-shadow] duration-150 motion-reduce:transition-none",
-  "has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
-  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+  "has-[:focus-visible]:outline-hidden has-[:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-[length:var(--glowyx-ring-offset,2px)] has-[:focus-visible]:ring-offset-background",
+  "data-invalid:border-destructive data-invalid:ring-(length:--glowyx-ring-width,3px) data-invalid:ring-destructive/25",
   // Focused while invalid: the ring turns full-strength red, so focus still shows.
   "data-invalid:has-[:focus-visible]:ring-destructive",
   // The rim keeps it apart from the range and from a second thumb.
@@ -104,19 +104,22 @@ const thumbClasses = [
 // The inset is half a thumb: at both ends the thumb stays inside the track.
 const sizeClasses = {
   sm: {
-    root: "[--glowyx-slider-inset:--spacing(2)]",
-    track: "h-1 data-[orientation=vertical]:w-1",
-    thumb: "size-4",
+    root: "[--glowyx-slider-inset:calc(var(--glowyx-slider-thumb,--spacing(4))/2)]",
+    track:
+      "h-(--glowyx-slider-track,--spacing(1)) data-[orientation=vertical]:w-(--glowyx-slider-track,--spacing(1))",
+    thumb: "size-(--glowyx-slider-thumb,--spacing(4))",
   },
   md: {
-    root: "[--glowyx-slider-inset:--spacing(2.5)]",
-    track: "h-1.5 data-[orientation=vertical]:w-1.5",
-    thumb: "size-5",
+    root: "[--glowyx-slider-inset:calc(var(--glowyx-slider-thumb,--spacing(5))/2)]",
+    track:
+      "h-(--glowyx-slider-track,--spacing(1.5)) data-[orientation=vertical]:w-(--glowyx-slider-track,--spacing(1.5))",
+    thumb: "size-(--glowyx-slider-thumb,--spacing(5))",
   },
   lg: {
-    root: "[--glowyx-slider-inset:--spacing(3)]",
-    track: "h-2 data-[orientation=vertical]:w-2",
-    thumb: "size-6",
+    root: "[--glowyx-slider-inset:calc(var(--glowyx-slider-thumb,--spacing(6))/2)]",
+    track:
+      "h-(--glowyx-slider-track,--spacing(2)) data-[orientation=vertical]:w-(--glowyx-slider-track,--spacing(2))",
+    thumb: "size-(--glowyx-slider-thumb,--spacing(6))",
   },
 };
 
@@ -339,7 +342,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
         aria-describedby={single ? undefined : describedBy}
         className={mergeClassName(
           [
-            "flex w-full flex-col gap-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "flex w-full flex-col gap-2 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
             // Its parts turn grey instead.
             "forced-colors:data-disabled:opacity-100",
             "group/slider relative",
