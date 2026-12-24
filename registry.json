@@ -2999,6 +2999,30 @@
       ]
     },
     {
+      "name": "control-chart",
+      "type": "registry:ui",
+      "title": "Control Chart",
+      "description": "Watches a process against its usual limits and marks what is out of the ordinary.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/control-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "density-chart",
+      "type": "registry:ui",
+      "title": "Density Chart",
+      "description": "Smooth curves of how values are spread, or of the share at or below each value.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/density-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "difference-chart",
       "type": "registry:ui",
       "title": "Difference Chart",
@@ -3227,6 +3251,18 @@
       ]
     },
     {
+      "name": "ridgeline-chart",
+      "type": "registry:ui",
+      "title": "Ridgeline Chart",
+      "description": "Many overlapping curves on one axis, one row for each group or month.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/ridgeline-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sequence-diagram",
       "type": "registry:ui",
       "title": "Sequence Diagram",
@@ -3306,6 +3342,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/trace-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "violin-chart",
+      "type": "registry:ui",
+      "title": "Violin Chart",
+      "description": "Shows the full shape of each group's spread, with its median and middle half.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/violin-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9056,6 +9104,18 @@
       ]
     },
     {
+      "name": "control-chart-signals",
+      "type": "registry:lib",
+      "title": "Control Chart Signals",
+      "description": "The usual limits of a process, and which of its values are out of the ordinary.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/control-chart-signals.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "conversation-list-groups",
       "type": "registry:lib",
       "title": "Conversation List groups",
@@ -9315,6 +9375,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/decimal-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "density-chart-groups",
+      "type": "registry:lib",
+      "title": "Density Chart Groups",
+      "description": "Gathers measured values into groups, and smooths all of them by one width.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/density-chart-groups.ts",
           "type": "registry:lib"
         }
       ]

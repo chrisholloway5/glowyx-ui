@@ -150,6 +150,8 @@ import consentRecordItem from "../content/items/consent-record.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
 import contrastCheckItem from "../content/items/contrast-check.ts";
+import controlChartItem from "../content/items/control-chart.ts";
+import controlChartSignalsItem from "../content/items/control-chart-signals.ts";
 import conversationListItem from "../content/items/conversation-list.ts";
 import conversationListGroupsItem from "../content/items/conversation-list-groups.ts";
 import conversationMarkerItem from "../content/items/conversation-marker.ts";
@@ -192,6 +194,8 @@ import dateStripItem from "../content/items/date-strip.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import deliveryTrackerItem from "../content/items/delivery-tracker.ts";
+import densityChartItem from "../content/items/density-chart.ts";
+import densityChartGroupsItem from "../content/items/density-chart-groups.ts";
 import descriptionListItem from "../content/items/description-list.ts";
 import deviceFrameItem from "../content/items/device-frame.ts";
 import diagramLinksItem from "../content/items/diagram-links.ts";
@@ -631,6 +635,7 @@ import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
 import returnsPickerItem from "../content/items/returns-picker.ts";
+import ridgelineChartItem from "../content/items/ridgeline-chart.ts";
 import rotatingTextItem from "../content/items/rotating-text.ts";
 import runStatusItem from "../content/items/run-status.ts";
 import safeReturnPathItem from "../content/items/safe-return-path.ts";
@@ -916,6 +921,7 @@ import variantOptionsItem from "../content/items/variant-options.ts";
 import videoEmbedItem from "../content/items/video-embed.ts";
 import videoPlayerItem from "../content/items/video-player.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
+import violinChartItem from "../content/items/violin-chart.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
 import voiceInputItem from "../content/items/voice-input.ts";
 import voiceOrbItem from "../content/items/voice-orb.ts";
@@ -1190,6 +1196,8 @@ export const items: readonly Item[] = [
   chartTooltipItem,
   chartZoomItem,
   commitGraphItem,
+  controlChartItem,
+  densityChartItem,
   differenceChartItem,
   donutChartItem,
   dumbbellChartItem,
@@ -1209,6 +1217,7 @@ export const items: readonly Item[] = [
   progressRingItem,
   rangeAreaChartItem,
   rangeBarChartItem,
+  ridgelineChartItem,
   sequenceDiagramItem,
   smallMultiplesItem,
   sparklineItem,
@@ -1216,6 +1225,7 @@ export const items: readonly Item[] = [
   timelineChartItem,
   tornadoChartItem,
   traceChartItem,
+  violinChartItem,
   waffleChartItem,
   waterfallChartItem,
   blurTextItem,
@@ -1643,6 +1653,7 @@ export const items: readonly Item[] = [
   completeMarkdownItem,
   consentRecordItem,
   contrastCheckItem,
+  controlChartSignalsItem,
   conversationListGroupsItem,
   copyTextItem,
   countTextItem,
@@ -1665,6 +1676,7 @@ export const items: readonly Item[] = [
   dateUtilsItem,
   rateLimitItem,
   decimalTextItem,
+  densityChartGroupsItem,
   diagramLinksItem,
   useDialogBodyItem,
   dialogFrameItem,

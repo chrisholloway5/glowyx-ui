@@ -299,6 +299,8 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Chart Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-tooltip/) | The values under the pointer or the keyboard cursor, in a card that never gets cut off. |
 | [Chart Zoom](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-zoom/) | Zoom and pan inside a chart by wheel, pinch, drag, buttons or keys. |
 | [Commit Graph](https://chrisholloway5.github.io/glowyx-ui/docs/components/commit-graph/) | The history of a project as a list of changes, with its branches as lines beside it. |
+| [Control Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/control-chart/) | Watches a process against its usual limits and marks what is out of the ordinary. |
+| [Density Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/density-chart/) | Smooth curves of how values are spread, or of the share at or below each value. |
 | [Difference Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/difference-chart/) | Two lines with the space between them coloured by which one is ahead. |
 | [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/) | Parts of a whole as a ring, with a legend that lists each value and its share. |
 | [Dumbbell Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/dumbbell-chart/) | Two or more dots joined in each row, to show a gap or a change between them. |
@@ -318,6 +320,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Progress Ring](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress-ring/) | One to four goals as rings that close, and go on past 100%. |
 | [Range Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-area-chart/) | Shows a low and a high for each moment, such as temperatures or a forecast fan. |
 | [Range Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-bar-chart/) | Bars that float between a start and an end, such as pay bands, shifts or the coldest and warmest of a month. |
+| [Ridgeline Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/ridgeline-chart/) | Many overlapping curves on one axis, one row for each group or month. |
 | [Sequence Diagram](https://chrisholloway5.github.io/glowyx-ui/docs/components/sequence-diagram/) | Who sends what to whom, in order: a sign-in, a payment, an API call. |
 | [Small Multiples](https://chrisholloway5.github.io/glowyx-ui/docs/components/small-multiples/) | The same small chart once for each group, on shared axes, for honest comparison. |
 | [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
@@ -325,6 +328,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Timeline Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/timeline-chart/) | Shows what each machine, person or place was doing when, as spans in lanes. |
 | [Tornado Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/tornado-chart/) | Which assumption matters most: bars for low and high around one base result. |
 | [Trace Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/trace-chart/) | Nested steps of a request or a run on one time axis, to find where the time went. |
+| [Violin Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/violin-chart/) | Shows the full shape of each group's spread, with its median and middle half. |
 | [Waffle Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/waffle-chart/) | A share as filled squares out of a hundred, easier to read than an angle. |
 | [Waterfall Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/waterfall-chart/) | Explains how a starting value becomes an end value, step by step. |
 

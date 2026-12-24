@@ -441,6 +441,14 @@
       "types": "./dist/lib/contrast-check.d.ts",
       "default": "./dist/lib/contrast-check.js"
     },
+    "./control-chart": {
+      "types": "./dist/components/charts/control-chart.d.ts",
+      "default": "./dist/components/charts/control-chart.js"
+    },
+    "./control-chart-signals": {
+      "types": "./dist/lib/control-chart-signals.d.ts",
+      "default": "./dist/lib/control-chart-signals.js"
+    },
     "./conversation-list": {
       "types": "./dist/components/ui/conversation-list.d.ts",
       "default": "./dist/components/ui/conversation-list.js"
@@ -560,6 +568,10 @@
     "./delivery-tracker": {
       "types": "./dist/components/ui/delivery-tracker.d.ts",
       "default": "./dist/components/ui/delivery-tracker.js"
+    },
+    "./density-chart": {
+      "types": "./dist/components/charts/density-chart.d.ts",
+      "default": "./dist/components/charts/density-chart.js"
     },
     "./description-list": {
       "types": "./dist/components/ui/description-list.d.ts",
@@ -1457,6 +1469,10 @@
       "types": "./dist/components/ui/returns-picker.d.ts",
       "default": "./dist/components/ui/returns-picker.js"
     },
+    "./ridgeline-chart": {
+      "types": "./dist/components/charts/ridgeline-chart.d.ts",
+      "default": "./dist/components/charts/ridgeline-chart.js"
+    },
     "./rotating-text": {
       "types": "./dist/components/effects/rotating-text.d.ts",
       "default": "./dist/components/effects/rotating-text.js"
@@ -2344,6 +2360,10 @@
     "./video-thumbnail": {
       "types": "./dist/components/ui/video-thumbnail.d.ts",
       "default": "./dist/components/ui/video-thumbnail.js"
+    },
+    "./violin-chart": {
+      "types": "./dist/components/charts/violin-chart.d.ts",
+      "default": "./dist/components/charts/violin-chart.js"
     },
     "./virtual-list": {
       "types": "./dist/components/ui/virtual-list.d.ts",

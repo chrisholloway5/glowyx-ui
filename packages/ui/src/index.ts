@@ -182,6 +182,20 @@ export {
   type CommitGraphText,
 } from "./components/charts/commit-graph.js";
 export {
+  ControlChart,
+  type ControlChartFacts,
+  type ControlChartFinding,
+  type ControlChartOwnProps,
+  type ControlChartPhase,
+  type ControlChartProps,
+} from "./components/charts/control-chart.js";
+export {
+  DensityChart,
+  type DensityChartMarker,
+  type DensityChartOwnProps,
+  type DensityChartProps,
+} from "./components/charts/density-chart.js";
+export {
   DifferenceChart,
   type DifferenceChartLevel,
   type DifferenceChartOwnProps,
@@ -306,6 +320,11 @@ export {
   type RangeBarChartRange,
 } from "./components/charts/range-bar-chart.js";
 export {
+  RidgelineChart,
+  type RidgelineChartOwnProps,
+  type RidgelineChartProps,
+} from "./components/charts/ridgeline-chart.js";
+export {
   SequenceDiagram,
   type SequenceDiagramOwnProps,
   type SequenceDiagramProps,
@@ -356,6 +375,12 @@ export {
   type TraceChartToolbarOwnProps,
   type TraceChartToolbarProps,
 } from "./components/charts/trace-chart.js";
+export {
+  ViolinChart,
+  type ViolinChartOwnProps,
+  type ViolinChartProps,
+  type ViolinChartSplit,
+} from "./components/charts/violin-chart.js";
 export {
   WaffleChart,
   type WaffleChartOwnProps,
@@ -4735,6 +4760,14 @@ export {
   type PairResult,
   type ThemePairResult,
 } from "./lib/contrast-check.js";
+export {
+  type ControlKind,
+  type ControlLimits,
+  type ControlLimitsOptions,
+  type ControlSignal,
+  controlLimits,
+  controlSignals,
+} from "./lib/control-chart-signals.js";
 export {
   type DateGroup,
   type DateGroupLabels,

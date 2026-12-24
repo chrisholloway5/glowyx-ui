@@ -179,10 +179,11 @@ function Limits({ phases, zones }: { phases: readonly Phase[]; zones: boolean })
       };
       const [first, last] = [rows[0] as number, rows.at(-1) as number];
       return [
-        // A chart of one row has it in the middle, and its limits run from edge to edge.
-        ...(i > 0 ? [null, at(first, borders[i - 1])] : x(first) > 0 ? [at(first, 0)] : []),
+        null,
+        // From edge to edge, also with a single row, which stands in the middle.
+        at(first, i > 0 ? borders[i - 1] : Math.min(0, x(first))),
         ...rows.map((row) => at(row)),
-        ...(i < placed.length - 1 ? [at(last, borders[i])] : x(last) < 100 ? [at(last, 100)] : []),
+        at(last, borders[i] ?? Math.max(100, x(last))),
       ];
     });
   const series = (s: number) => line((row) => values[s]?.[row] ?? null);
