@@ -33,8 +33,9 @@ export function focusTarget(target: HTMLElement): boolean {
   // A field or a link is a stop of its own, and shows its focus as always.
   if (target.tabIndex >= 0) return true;
 
-  const { outline } = target.style;
-  target.style.outline = "none";
+  // Only the style: setting all of the outline would lose a colour of the element's own.
+  const { outlineStyle } = target.style;
+  target.style.outlineStyle = "none";
   held.add(target);
   const release = () => {
     // The whole window lost the focus. The element has it again when the window does.
@@ -42,7 +43,7 @@ export function focusTarget(target: HTMLElement): boolean {
     target.removeEventListener("blur", release);
     held.delete(target);
     if (lacksTabIndex) target.removeAttribute("tabindex");
-    target.style.outline = outline;
+    target.style.outlineStyle = outlineStyle;
     if (!target.getAttribute("style")) target.removeAttribute("style");
   };
   target.addEventListener("blur", release);

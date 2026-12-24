@@ -34,6 +34,15 @@ describe("focusTarget", () => {
     expect(main.style.color).toBe("red");
   });
 
+  it("gives back an outline that is only partly the element's own", () => {
+    const main = draw('<main id="target" style="outline-color: red; outline-offset: 4px"></main>');
+    focusTarget(main);
+    main.blur();
+    expect(main.style.outlineColor).toBe("red");
+    expect(main.style.outlineOffset).toBe("4px");
+    expect(main.style.outlineStyle).toBe("");
+  });
+
   it("leaves a field as it is", () => {
     const input = draw('<input id="target">');
     expect(focusTarget(input)).toBe(true);
