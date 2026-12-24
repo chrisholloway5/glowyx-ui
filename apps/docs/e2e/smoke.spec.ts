@@ -696,6 +696,7 @@ test("the block page has its sections in order, with names from the code set as 
   const sections = page.locator("main section[aria-labelledby]");
   await expect(sections.locator("> h2")).toHaveText([
     "Installation",
+    "Usage",
     "Built with",
     "Make it yours",
     "Keyboard and accessibility",
@@ -704,6 +705,12 @@ test("the block page has its sections in order, with names from the code set as 
   const makeItYours = page.getByRole("region", { name: "Make it yours" });
   await expect(makeItYours.locator("p code")).toHaveText([
     "analytics-dashboard-data.ts",
+    "periods",
+    "recentOrders",
+    "periods",
+    "recentOrders",
+    "recentOrders",
+    "OrdersCard",
     "emptyLabel",
   ]);
   await expect(makeItYours).not.toContainText("`");

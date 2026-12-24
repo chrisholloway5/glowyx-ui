@@ -10,6 +10,15 @@ export const blockDocs: BlockDoc[] = [
     category: "charts",
     registryName: "analytics-dashboard",
     files: ["analytics-dashboard.tsx", "analytics-dashboard-data.ts"],
+    usage: `import { AnalyticsDashboard } from "@/components/analytics-dashboard/analytics-dashboard";
+
+export default function Page() {
+  return (
+    <main>
+      <AnalyticsDashboard />
+    </main>
+  );
+}`,
     builtWith: [
       { region: "Head", components: ["toggle-group", "toggle"] },
       { region: "Key numbers", components: ["card", "sparkline", "badge"] },
@@ -25,14 +34,22 @@ export const blockDocs: BlockDoc[] = [
     ],
     makeItYours: [
       {
-        text: "The numbers live in `analytics-dashboard-data.ts`, one set of rows per period. Replace them with your own, from an API or a database, in the same shape.",
+        text: "The numbers live in `analytics-dashboard-data.ts`: `periods` holds one set of rows per period, and `recentOrders` the orders. Replace them with your own, in the same shape.",
       },
       {
         text: "Every total, change, sparkline and chart description is computed from those rows. Keep each period's channel sales adding up to its revenue, so that the two totals agree.",
       },
       { text: "The locale and currency are set once, at the top of the data file." },
       {
-        text: "While data loads, show Skeletons in the shape of the cards:",
+        text: "The dashboard imports `periods` and `recentOrders` from that file, so it has no prop for data yet. To show numbers from an API or a database, make them props of the same types, in place of the two imports, and pass `recentOrders` on to `OrdersCard`:",
+        code: `export interface AnalyticsDashboardProps
+  extends Omit<ComponentPropsWithoutRef<"div">, "children"> {
+  periods: Record<PeriodKey, PeriodData>;
+  recentOrders: readonly OrderRow[];
+}`,
+      },
+      {
+        text: "While your data loads, show Skeletons in the shape of the cards in the dashboard's place:",
         code: '<Skeleton className="h-56 w-full rounded-xl" />',
       },
       { text: 'A period with no data shows each chart\'s `emptyLabel`, "No data" by default.' },

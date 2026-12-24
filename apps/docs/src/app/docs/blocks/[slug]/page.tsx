@@ -7,7 +7,7 @@ import { CodeBlock } from "../../../../site/code-block";
 import { ComponentLinks } from "../../../../site/component-links";
 import { BlockInstallTabs } from "../../../../site/install-tabs";
 import { KeyboardTable } from "../../../../site/props-table";
-import { P, PageHeader, Section, TextWithCode } from "../../../../site/prose";
+import { InlineCode, P, PageHeader, Section, TextWithCode } from "../../../../site/prose";
 
 type Params = Promise<{ slug: string }>;
 
@@ -41,6 +41,15 @@ export default async function BlockPage({ params }: { params: Params }) {
 
       <Section id="installation" title="Installation">
         <BlockInstallTabs block={doc} />
+      </Section>
+
+      <Section id="usage" title="Usage">
+        <CodeBlock lang="tsx" code={doc.usage} />
+        <P>
+          The CLI puts the block at that path. If you copied its files yourself, import it from the
+          folder you put them in, such as{" "}
+          <InlineCode>{`./${doc.slug}/${doc.files[0]?.replace(/\.tsx$/, "")}`}</InlineCode>.
+        </P>
       </Section>
 
       <Section id="built-with" title="Built with">

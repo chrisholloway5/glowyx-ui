@@ -75,6 +75,8 @@ export interface BlockDoc {
   registryName: string;
   /** Its files in src/blocks/<slug>/, the component first. */
   files: string[];
+  /** How to render it, imported from where the CLI puts it. */
+  usage: string;
   /** Each region of the block, with the slugs of the components it uses. */
   builtWith: { region: string; components: string[] }[];
   /** What to change, and where. A name between backticks is shown as code. */

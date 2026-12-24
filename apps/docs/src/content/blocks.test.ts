@@ -29,6 +29,22 @@ describe("blockDocs", () => {
     expect(Object.keys(blocks).sort()).toEqual(blockDocs.map((doc) => doc.slug).sort());
   });
 
+  it("shows how to render every block, imported from where the CLI puts it", () => {
+    for (const doc of blockDocs) {
+      const file = doc.files[0]?.replace(/\.tsx$/, "");
+      const path = `@/components/${doc.slug}/${file}`;
+      const name = doc.usage.match(/^import \{ (\w+) \} from "([^"]+)";/);
+      expect(name?.[2]).toBe(path);
+      expect(blocks[doc.slug]?.name).toBe(name?.[1]);
+      expect(doc.usage).toContain(`<${name?.[1]} />`);
+    }
+  });
+
+  it("closes every backtick that marks code in what to change", () => {
+    for (const doc of blockDocs)
+      for (const { text } of doc.makeItYours) expect(text.split("`").length % 2, text).toBe(1);
+  });
+
   it("shows the files and the description the registry gives", () => {
     for (const doc of blockDocs) {
       const item = registryBlocks.find(({ name }) => name === doc.registryName);
