@@ -1,3 +1,5 @@
+"use client";
+
 import { VirtualList } from "glowyx-ui";
 
 const trees = ["Rowan", "Silver birch", "Field maple", "Hornbeam", "Wild cherry", "Aspen", "Yew"];

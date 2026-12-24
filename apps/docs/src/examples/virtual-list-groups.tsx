@@ -1,3 +1,5 @@
+"use client";
+
 import { VirtualList } from "glowyx-ui";
 
 const surnames =

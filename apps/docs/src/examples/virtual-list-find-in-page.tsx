@@ -1,3 +1,5 @@
+"use client";
+
 import { VirtualList } from "glowyx-ui";
 
 const subjects = ["Rent", "Ferry tickets", "Paint", "Rope", "Coffee beans", "Lamp oil", "Stamps"];
