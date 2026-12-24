@@ -241,6 +241,10 @@ export default function GettingStarted() {
         </P>
         <CodeBlock lang="bash" code="npx shadcn@latest add @glowyx/theme" />
         <P>
+          It changes your own corners with <InlineCode>rounded-sm</InlineCode> to{" "}
+          <InlineCode>rounded-xl</InlineCode> as well.
+        </P>
+        <P>
           Charts draw their series in five colour tokens, <InlineCode>--chart-1</InlineCode> to{" "}
           <InlineCode>--chart-5</InlineCode>. The Glowyx theme sets each one in light and dark mode
           at 3:1 or more against the card, background and popover colours, and adding a chart brings
