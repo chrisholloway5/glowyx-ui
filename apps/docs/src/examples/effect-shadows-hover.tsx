@@ -4,7 +4,7 @@ export default function EffectShadowsHover() {
     <a
       href="#effect-shadows-hover"
       id="effect-shadows-hover"
-      className="group relative block w-full max-w-xs rounded-xl border border-border bg-card p-6 text-card-foreground shadow-soft-2 outline-hidden transition-transform duration-300 focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-1"
+      className="group relative block w-full max-w-xs rounded-xl border border-border bg-card p-6 text-card-foreground shadow-soft-2 focus-visible:outline-hidden transition-transform duration-300 focus-visible:ring-2 focus-visible:ring-ring motion-safe:hover:-translate-y-1"
     >
       <span
         aria-hidden="true"
