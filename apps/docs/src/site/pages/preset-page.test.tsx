@@ -48,8 +48,9 @@ describe.each(styles.map((item) => [item.id, item] as const))("the page of %s", 
   });
 
   it("says how it reads, and what screen readers get", () => {
-    expect(page.querySelector("#usage")?.textContent).toContain(item.usage);
-    expect(page.querySelector("#accessibility")).not.toBeNull();
+    const section = (id: string) => page.querySelector(`section[aria-labelledby=${id}]`);
+    expect(section("usage")?.textContent).toContain(item.usage);
+    expect(section("accessibility")?.querySelector("li, p")).not.toBeNull();
   });
 });
 
