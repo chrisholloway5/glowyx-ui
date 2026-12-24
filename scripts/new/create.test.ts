@@ -231,12 +231,17 @@ describe("a new piece of every kind", () => {
     // One worker for all: this runs beside the other tests, which have theirs. On a machine that is
     // full, Vitest can give up on a worker before it has started, which says nothing about a piece.
     const options = ["--pool=threads", "--maxWorkers=1", "--no-isolate"];
-    // These hold for every entry and every drawing.
-    const rules = ["apps/docs/src/content/items.test.ts", "apps/docs/src/variants"];
-    const vitest = () =>
-      run("node_modules/vitest/vitest.mjs", "run", ...options, ...tests, ...rules);
-    let said = vitest();
-    for (let again = 0; again < 2 && isUnstarted(said); again++) said = vitest();
-    expect(said).toBe("");
+    const passes = (...args: string[]) => {
+      const vitest = () => run("node_modules/vitest/vitest.mjs", "run", ...options, ...args);
+      let said = vitest();
+      for (let again = 0; again < 2 && isUnstarted(said); again++) said = vitest();
+      expect(said).toBe("");
+    };
+    // The second holds for every entry.
+    passes(...tests, "apps/docs/src/content/items.test.ts");
+    // Of the drawings only the new ones: those of the whole library take minutes, and have a test of their own.
+    const drawn = files.flatMap((path) => /variants\/([\w-]+)\.tsx$/.exec(path)?.[1] ?? []);
+    expect(drawn).not.toEqual([]);
+    passes("apps/docs/src/variants", "-t", `^(${drawn.join("|")}) draws|^every piece`);
   });
 });
