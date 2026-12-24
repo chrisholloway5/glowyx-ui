@@ -145,10 +145,12 @@ export function useChartPlayer<Step extends ChartPlayerStep>({
   });
 
   // By its value the current step stays the same when others come before it. If it is gone, the one before it follows.
-  const known = useRef(steps);
+  const known = useRef({ steps, asked });
   useBrowserLayoutEffect(() => {
-    const before = known.current;
-    known.current = steps;
+    const { steps: before, asked: was } = known.current;
+    known.current = { steps, asked };
+    // An owner who changes both at once has said where to be.
+    if (givenStep !== undefined && asked !== was) return;
     // Steps that were still on their way had no value to keep.
     if (before.length === 0 || steps.length === 0) return;
     if (before.length === steps.length && before.every((each, i) => each === steps[i])) return;

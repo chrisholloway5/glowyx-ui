@@ -182,6 +182,14 @@ describe("ChartPlayer", () => {
     expect(date()).toBe("2010");
   });
 
+  it("leaves the place to an owner who changes it together with the steps", () => {
+    const onStepChange = vi.fn();
+    const { rerender } = render(<Harness step={2} onStepChange={onStepChange} />);
+    rerender(<Harness steps={[1998, 1999, ...years]} step={4} onStepChange={onStepChange} />);
+    expect(onStepChange).not.toHaveBeenCalled();
+    expect(date()).toBe("2002");
+  });
+
   it("begins at its step when the steps come late", () => {
     const { rerender } = render(<Harness steps={[]} defaultStep={3} />);
     expect(screen.queryByRole("slider")).toBeNull();
