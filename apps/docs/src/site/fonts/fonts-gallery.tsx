@@ -213,7 +213,7 @@ export function FontsGallery({ classes, scripts, children }: FontsGalleryProps) 
             variant="outline"
             value={[kind ?? "all"]}
             onValueChange={([next]) => set("class", !next || next === "all" ? "" : next)}
-            className="max-sm:-mx-4 max-sm:max-w-none max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1"
+            className="max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-sm:max-w-none max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1"
           >
             {[{ id: "all", title: "All" }, ...classes].map((each) => (
               <Toggle key={each.id} value={each.id} className={chipClass}>
