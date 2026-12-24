@@ -27,8 +27,11 @@ import {
 } from "glowyx-ui";
 import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { drawnGuide } from "../site/drawn-guide.test-util";
+import { SettingsForm } from "../snippets/late-values";
+import { PublishButton } from "../snippets/stop-action";
 
-/** "Two rules worth knowing" on Getting started. Both come from Base UI: these fail if it changes them. */
+/** What Common tasks says. Most of it comes from Base UI: these fail if it changes. */
 
 afterEach(cleanup);
 
@@ -186,5 +189,42 @@ describe("a value that is still loading", () => {
     expect(screen.getByRole("switch").getAttribute("aria-checked")).toBe("false");
     expect(screen.getByRole("combobox").textContent).toContain("Pick a plan");
     warn.mockRestore();
+  });
+});
+
+describe("the code of the guide", () => {
+  it("opens the dialog only once the page is saved", async () => {
+    const press = () => act(async () => void fireEvent.click(screen.getByText("Publish")));
+    const { rerender } = render(<PublishButton saved={false} />);
+    await press();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    rerender(<PublishButton saved />);
+    await press();
+    expect(screen.queryByRole("dialog")).not.toBeNull();
+  });
+
+  it("shows settings that load later, and warns of nothing", () => {
+    const error = vi.spyOn(console, "error");
+    const { rerender } = render(<SettingsForm settings={undefined} onChange={() => {}} />);
+    rerender(
+      <SettingsForm settings={{ name: "Ada", weekly: true, days: ["mon"] }} onChange={() => {}} />,
+    );
+    expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("Ada");
+    expect(screen.getByRole("switch").getAttribute("aria-checked")).toBe("true");
+    expect(screen.getByText("Monday").getAttribute("aria-pressed")).toBe("true");
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
+  it("has Jest transform our package and no other, as npm and as pnpm install it", async () => {
+    const { snippetWith } = await drawnGuide("common-tasks");
+    const [, pattern = ""] = snippetWith("transformIgnorePatterns").match(/"(.+)"/) ?? [];
+    const left = (path: string) => new RegExp(pattern).test(path);
+    const pnpm = (name: string) =>
+      `/app/node_modules/.pnpm/${name}@1.0.0/node_modules/${name}/a.js`;
+    expect(left("/app/node_modules/glowyx-ui/dist/index.js")).toBe(false);
+    expect(left(pnpm("glowyx-ui"))).toBe(false);
+    expect(left("/app/node_modules/react/index.js")).toBe(true);
+    expect(left(pnpm("react"))).toBe(true);
   });
 });
