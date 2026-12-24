@@ -108,6 +108,18 @@ describe("VideoPlayer", () => {
     expect(poster()).not.toHaveClass("hidden");
   });
 
+  it("has the poster from the first moment, also when it begins later", () => {
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(<Film startAt={42} />);
+    expect(page.querySelector("[data-slot=image]")).not.toHaveClass("hidden");
+    // The film was loaded before React came.
+    vi.spyOn(HTMLMediaElement.prototype, "readyState", "get").mockReturnValue(4);
+    render(<Film startAt={42} />);
+    tell({}, "seeking");
+    expect(poster()).not.toHaveClass("hidden");
+    expect(sign()).toBeInTheDocument();
+  });
+
   it("a press plays and pauses, and two go to full screen without a pause between", () => {
     render(<Film />);
     ready();
@@ -163,6 +175,17 @@ describe("VideoPlayer", () => {
     expect(media().currentTime).toBe(60);
   });
 
+  it("a finger on the large sign at the end plays it again, and at a side still goes back", () => {
+    render(<Film />);
+    ready({ ended: true, paused: true, currentTime: 200 });
+    finger(10);
+    finger(10);
+    expect(media().currentTime).toBe(190);
+    expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
+    finger(150);
+    expect(root()).toHaveAttribute("data-playing");
+  });
+
   it("goes back at the right side in a page from right to left, as the seek bar does", () => {
     render(
       <DirectionProvider direction="rtl">
@@ -189,6 +212,23 @@ describe("VideoPlayer", () => {
     render(<Film autoPlay />);
     expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
     expect(button("Play")).toBeInTheDocument();
+  });
+
+  it("is silent only where it starts by itself, and keeps the sound that somebody turned on", () => {
+    const { rerender, unmount } = render(<Film autoPlay />);
+    ready();
+    fireEvent.click(button("Unmute"));
+    rerender(<Film src="/pier.mp4" autoPlay />);
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
+    expect(media().muted).toBe(false);
+    unmount();
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: query.includes("reduce"),
+      addEventListener() {},
+      removeEventListener() {},
+    }));
+    render(<Film autoPlay />);
+    expect(media().muted).toBe(false);
   });
 
   it("shows play when the browser refuses to start", async () => {
@@ -269,6 +309,18 @@ describe("VideoPlayer", () => {
     wait(1000);
     finger(150);
     expect(root()).not.toHaveAttribute("data-playing");
+  });
+
+  it("without a bar your buttons stand on the picture, until the end has its own", () => {
+    render(
+      <Film controls="none" endContent={<p>The pier</p>}>
+        <button type="button">Share</button>
+      </Film>,
+    );
+    ready();
+    expect(button("Share").parentElement).toHaveClass("absolute");
+    tell({ ended: true, paused: true, currentTime: 200 }, "ended");
+    expect(button("Share").parentElement).toHaveClass("invisible");
   });
 
   it("a short bar has play, the seek bar, the sound and full screen", () => {

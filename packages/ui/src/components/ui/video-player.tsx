@@ -87,7 +87,7 @@ export interface VideoPlayerOwnProps
    */
   controls?: "full" | "minimal" | "none" | undefined;
   /**
-   * Starts by itself, without sound, as browsers allow it. Not for somebody who asks the system for
+   * Starts by itself, at first without sound, as browsers allow it. Not for somebody who asks the system for
    * reduced motion. Default `false`.
    */
   autoPlay?: boolean | undefined;
@@ -109,7 +109,7 @@ export interface VideoPlayerOwnProps
   endContent?: ReactNode | undefined;
   /** Your words in place of the English ones. */
   labels?: Partial<VideoPlayerLabels> | undefined;
-  /** More buttons for the bar. Without a bar they stand on the picture. */
+  /** More buttons for the bar. Without a bar they stand in the upper corner of the picture. */
   children?: ReactNode | undefined;
 }
 
@@ -151,8 +151,9 @@ function useProgressPoints(
 
 /** Whether it has begun: from then on the picture is the film's, and no longer the poster. */
 function useStarted(store: MediaStore, startAt: number): boolean {
+  // At 0 it hasn't been sent to its beginning yet, as in the server's HTML.
   const hasMoved = ({ paused, ended, time }: MediaState) =>
-    !paused || ended || Math.abs(time - startAt) > 0.5;
+    !paused || ended || (time > 0 && Math.abs(time - startAt) > 0.5);
   const moved = useMediaState(store, hasMoved);
   // It stays so when somebody goes back to the start, until there is another film.
   const [once, setOnce] = useState(false);
@@ -190,7 +191,8 @@ function Film({ mediaRef, started, className, ...props }: FilmProps) {
     const { tapped, side: last } = press.current;
     press.current.tapped = event.timeStamp;
     press.current.side = side;
-    if (!started) store.actions.play();
+    // The large sign stands in the middle before the start and at the end.
+    if (!started || (!side && store.getState().ended)) store.actions.play();
     else if (side && side === last && event.timeStamp - tapped < 2 * DOUBLE)
       store.actions.seekBy(side * JUMP);
     // A finger calls the bar, which MediaControls does. Without one it plays and pauses.
@@ -495,13 +497,16 @@ export const VideoPlayer = forwardRef<HTMLDivElement, VideoPlayerProps>(function
     if (startAt > 0 && media.current) media.current.currentTime = startAt;
   }, [source, startAt]);
 
+  const silenced = useRef(false);
   // Not by the attribute: a browser would follow that before anybody has asked for reduced motion.
   // biome-ignore lint/correctness/useExhaustiveDependencies: another film starts too.
   useEffect(() => {
     const element = media.current;
     if (!autoPlay || !element) return;
-    element.muted = true;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    // Once: whoever has turned the sound on wants to hear the next film too.
+    if (!silenced.current) element.muted = true;
+    silenced.current = true;
     // When the browser refuses, the poster and its large button are still there.
     Promise.resolve(element.play()).catch(() => {});
   }, [source, autoPlay]);
@@ -546,9 +551,7 @@ export const VideoPlayer = forwardRef<HTMLDivElement, VideoPlayerProps>(function
           )}
         />
       )}
-      {alone ? (
-        children
-      ) : (
+      {!alone && (
         <Bar
           minimal={controls === "minimal"}
           covered={finished}
@@ -564,6 +567,17 @@ export const VideoPlayer = forwardRef<HTMLDivElement, VideoPlayerProps>(function
       )}
       {/* Over the shade of the bar, which takes its presses all the same. */}
       <LargePlay started={started} controls={controls} quiet={finished} />
+      {alone && children && (
+        <div
+          data-slot="video-player-more"
+          className={cn(
+            "dark absolute end-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-end gap-1 rounded-xl bg-background/65 p-1 text-foreground empty:hidden group-has-[>[data-slot=media-error]]/media:invisible group-data-native/media:invisible print:hidden forced-colors:bg-[Canvas]",
+            finished && "invisible",
+          )}
+        >
+          {children}
+        </div>
+      )}
       <MediaSpinner />
       <MediaCaptions storageKey={storageKey} className="print:hidden" />
       <MediaFeedback />

@@ -34,7 +34,7 @@ const player: PropDocs<VideoPlayerOwnProps> = {
     type: "boolean",
     default: "false",
     description:
-      "Starts by itself, without sound, as browsers allow it. Not for somebody who asks the system for reduced motion.",
+      "Starts by itself, at first without sound, as browsers allow it. Not for somebody who asks the system for reduced motion.",
   },
   loop: { type: "boolean", default: "false", description: "Begins again at the end." },
   preload: {
@@ -87,7 +87,7 @@ const player: PropDocs<VideoPlayerOwnProps> = {
   children: {
     type: "ReactNode",
     description:
-      "More buttons for the bar. The parts of Media Player work in it, such as MediaRemote. Without a bar they stand on the picture.",
+      "More buttons for the bar. The parts of Media Player work in it, such as MediaRemote. Without a bar they stand in the upper corner of the picture.",
   },
 };
 
@@ -133,7 +133,7 @@ export default {
     {
       id: "autoplay",
       title: "Starting by itself",
-      text: "With `autoPlay` the sound is always off, or browsers would refuse, and people can turn it on. If a browser refuses all the same, the poster and the large play sign are still there. With reduced motion it waits for a press.",
+      text: "With `autoPlay` the sound is off at first, or browsers would refuse. When somebody turns it on, it stays on for the next film in the same player. If a browser refuses all the same, the poster and the large play sign are still there. With reduced motion it waits for a press, and then has its sound.",
     },
     {
       id: "streaming",
@@ -144,7 +144,7 @@ export default {
     {
       id: "without-controls",
       title: "Without controls",
-      text: "`none` leaves one large button. While the film plays it can't be seen, but the keyboard finds it and it shows then. Give people a way to turn on captions and sound if the film has any.",
+      text: "`none` leaves one large button. While the film plays it can't be seen, but the keyboard finds it and it shows then. Give people a way to turn on captions and sound if the film has any: `MediaCaptionsToggle` and `MediaVolume` as children stand in the upper corner of the picture.",
     },
     {
       id: "no-script",
