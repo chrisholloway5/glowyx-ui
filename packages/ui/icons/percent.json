@@ -1,0 +1,20 @@
+{
+  "id": "percent",
+  "title": "Percent",
+  "category": "math",
+  "tags": ["percentage", "rate", "discount", "tax", "ratio"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [6.75, 6.75, 3]
+    },
+    {
+      "role": "body",
+      "circle": [17.25, 17.25, 3]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 18.75, 18.75, 5.25]
+    }
+  ]
+}

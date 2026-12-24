@@ -1,0 +1,16 @@
+{
+  "id": "approximately",
+  "title": "Approximately equal",
+  "category": "math",
+  "tags": ["about", "roughly", "almost equal", "estimate"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M3.75 9.75C6 6.5 9 6.5 12 8.25S18 10 20.25 6.75"
+    },
+    {
+      "role": "line",
+      "path": "M3.75 17.25C6 14 9 14 12 15.75S18 17.5 20.25 14.25"
+    }
+  ]
+}

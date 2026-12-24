@@ -1,0 +1,20 @@
+{
+  "id": "euro",
+  "title": "Euro",
+  "category": "math",
+  "tags": ["eur", "money", "currency", "price"],
+  "shapes": [
+    {
+      "role": "line",
+      "arc": [15, 12, 8.25, 47, 313]
+    },
+    {
+      "role": "line",
+      "line": [3.75, 9.75, 14.25, 9.75]
+    },
+    {
+      "role": "line",
+      "line": [3.75, 14.25, 14.25, 14.25]
+    }
+  ]
+}

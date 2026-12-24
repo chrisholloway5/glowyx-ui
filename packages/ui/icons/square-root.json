@@ -1,0 +1,21 @@
+{
+  "id": "square-root",
+  "title": "Square root",
+  "category": "math",
+  "tags": ["radical", "math", "maths", "formula"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 12.75], [5.25, 12.75], [8.25, 21], [12, 3.75], [21.75, 3.75]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "line": [15, 10.5, 20.25, 15.75]
+    },
+    {
+      "role": "line",
+      "line": [20.25, 10.5, 15, 15.75]
+    }
+  ]
+}

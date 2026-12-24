@@ -1,0 +1,30 @@
+{
+  "id": "decimals",
+  "title": "Decimal places",
+  "category": "math",
+  "tags": ["precision", "rounding", "number format", "digits"],
+  "shapes": [
+    {
+      "role": "dot",
+      "circle": [3, 17.75, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 5.25, 6, 13.5, 3]
+    },
+    {
+      "role": "hole",
+      "rect": [8.5, 7.75, 2.5, 8.5, 1.25],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [15.75, 5.25, 6, 13.5, 3]
+    },
+    {
+      "role": "hole",
+      "rect": [17.5, 7.75, 2.5, 8.5, 1.25],
+      "only": "solid"
+    }
+  ]
+}

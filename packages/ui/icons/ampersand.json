@@ -1,0 +1,12 @@
+{
+  "id": "ampersand",
+  "title": "Ampersand",
+  "category": "math",
+  "tags": ["and", "plus", "together", "typography"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M20 21L6.75 7.75A3.25 3.25 0 1 1 11.25 7.75L5.5 13.5A4.5 4.5 0 0 0 12 20L18.25 13.75"
+    }
+  ]
+}

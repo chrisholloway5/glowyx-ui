@@ -1,0 +1,18 @@
+{
+  "id": "copyright",
+  "title": "Copyright",
+  "category": "math",
+  "tags": ["rights reserved", "licence", "license", "legal", "ownership"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "arc": [12, 12, 4.75, 48, 312]
+    }
+  ],
+  "allow": {
+    "lucide": "the sign itself: a ring with a letter C, both plain arcs"
+  }
+}

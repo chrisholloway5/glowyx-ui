@@ -1,0 +1,13 @@
+{
+  "id": "sigma",
+  "title": "Sum",
+  "category": "math",
+  "tags": ["total", "summation", "add up", "formula"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[18.75, 3.75], [5.25, 3.75], [13.5, 12], [5.25, 20.25], [18.75, 20.25]],
+      "r": 0.75
+    }
+  ]
+}
