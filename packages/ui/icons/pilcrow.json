@@ -1,0 +1,33 @@
+{
+  "id": "pilcrow",
+  "title": "Paragraph",
+  "category": "text",
+  "tags": ["paragraph", "text block", "formatting marks", "show marks"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M12.75 3.75H8.25a4.5 4.5 0 0 0 0 9h4.5z",
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "points": [[12.75, 20.25], [12.75, 3.75]],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [17.25, 3.75, 17.25, 20.25],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [12.75, 3.75, 20.25, 3.75],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "path": "M8.25 3.75H20.25V5.25H18V20.25H16.5V5.25H13.5V20.25H12V12.75H8.25a4.5 4.5 0 0 1 0-9z",
+      "only": "solid"
+    }
+  ]
+}

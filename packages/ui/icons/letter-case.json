@@ -1,0 +1,25 @@
+{
+  "id": "letter-case",
+  "title": "Letter case",
+  "category": "text",
+  "tags": ["uppercase", "lowercase", "capitalize", "capitalise", "match case"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 18.75], [7.5, 5.25], [12.75, 18.75]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "line": [4, 14.25, 11, 14.25]
+    },
+    {
+      "role": "line",
+      "circle": [18.75, 15.75, 3]
+    },
+    {
+      "role": "line",
+      "line": [21.75, 12.75, 21.75, 18.75]
+    }
+  ]
+}

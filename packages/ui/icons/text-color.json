@@ -1,0 +1,21 @@
+{
+  "id": "text-color",
+  "title": "Text color",
+  "category": "text",
+  "tags": ["font color", "font colour", "text colour", "tint"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[6.75, 14.25], [12, 2.25], [17.25, 14.25]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "line": [8.75, 9.75, 15.25, 9.75]
+    },
+    {
+      "role": "body",
+      "rect": [3.75, 17.25, 16.5, 4.5, 1.5]
+    }
+  ]
+}

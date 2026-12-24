@@ -1,0 +1,24 @@
+{
+  "id": "heading-2",
+  "title": "Heading 2",
+  "category": "text",
+  "tags": ["h2", "subtitle", "section", "level two"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 2.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [11.25, 3.75, 11.25, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12, 11.25, 12]
+    },
+    {
+      "role": "line",
+      "path": "M15.75 13.5a3 3 0 0 1 6 0c0 1.25-.5 2-1.25 2.75L16.25 20.25H21.75"
+    }
+  ]
+}

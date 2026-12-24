@@ -1,0 +1,22 @@
+{
+  "id": "divider",
+  "title": "Divider",
+  "category": "text",
+  "tags": ["separator", "horizontal rule", "section break", "line"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [8.25, 5.25, 15.75, 5.25],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12, 21.75, 12]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 18.75, 15.75, 18.75],
+      "soft": true
+    }
+  ]
+}

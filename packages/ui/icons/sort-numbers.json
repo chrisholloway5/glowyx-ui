@@ -1,0 +1,30 @@
+{
+  "id": "sort-numbers",
+  "title": "Sort by number",
+  "category": "text",
+  "tags": ["numeric order", "by value", "ascending", "rank"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [6.75, 3.75, 6.75, 20.25],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "points": [[3, 16.5], [6.75, 20.25], [10.5, 16.5]],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "points": [[15, 4.25], [17.25, 2.25], [17.25, 9.75]]
+    },
+    {
+      "role": "line",
+      "rect": [14.25, 13.5, 6, 5.5, 2.75]
+    },
+    {
+      "role": "line",
+      "path": "M20.25 16.25C20.25 19.5 19 21.25 16.5 21.75"
+    }
+  ]
+}

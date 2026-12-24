@@ -1,0 +1,35 @@
+{
+  "id": "indent",
+  "title": "Indent",
+  "category": "text",
+  "tags": ["increase indent", "tab", "nest", "move in"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [3.75, 3.75, 20.25, 3.75],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [3.75, 12, 9.75, 12]
+    },
+    {
+      "role": "line",
+      "points": [[6.75, 9], [9.75, 12], [6.75, 15]]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 9.75, 20.25, 9.75]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 14.25, 20.25, 14.25]
+    },
+    {
+      "role": "line",
+      "line": [3.75, 20.25, 20.25, 20.25],
+      "soft": true
+    }
+  ]
+}
