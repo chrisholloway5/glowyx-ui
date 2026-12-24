@@ -110,6 +110,12 @@ export default {
       code: '<NumberText value={1284.5} locale="de-DE" />',
     },
     {
+      id: "cells",
+      title: "In a table cell",
+      text: "Put it inside the cell and don't `render` it as the cell. It has a reading direction of its own, which would decide the side the cell's text stands on.",
+      code: '<TableCell className="text-end">\n  <NumberText value={18420} />\n</TableCell>',
+    },
+    {
       id: "minus",
       title: "Copying a negative number",
       text: "A negative number has a real minus sign (−), which stands as wide as a plus and is read aloud. Some spreadsheets don't take it for a number when somebody pastes it. Offer a file to download where people do that.",
