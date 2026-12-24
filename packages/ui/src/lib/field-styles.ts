@@ -14,7 +14,7 @@ export const fieldClasses = {
     // class, so that the edge of a state (focus, invalid, disabled) wins.
     "border-(color:--field-line) border-b-(color:--glowyx-fields-line-below,var(--input))",
     "[--field-line:var(--glowyx-fields-line,var(--input))] hover:[--field-line:var(--glowyx-fields-line-hover,var(--input))]",
-    "shadow-[shadow:var(--glowyx-fields-shadow,0_1px_2px_0_rgb(0_0_0_/_0.05))]",
+    "shadow-[shadow:var(--glowyx-fields-shadow,var(--glowyx-shadow-control,0_1px_2px_0_rgb(0_0_0_/_0.05)))]",
     // A state changes the variable, not the class, so that any `bg-*` in className still wins.
     "bg-(--field-bg) [--field-bg:var(--glowyx-fields-fill,var(--background))]",
     "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",

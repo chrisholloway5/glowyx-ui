@@ -5,10 +5,19 @@ import { field } from "./shape-field.ts";
 import { focus } from "./shape-focus.ts";
 import { motion } from "./shape-motion.ts";
 import { radius } from "./shape-radius.ts";
+import { shadow } from "./shape-shadow.ts";
 import { cssOf, type ShapeSheet } from "./shape-sheet.ts";
 import { text } from "./shape-text.ts";
 
-export const shapeSheets: readonly ShapeSheet[] = [density, radius, field, focus, text, motion];
+export const shapeSheets: readonly ShapeSheet[] = [
+  density,
+  radius,
+  field,
+  focus,
+  text,
+  motion,
+  shadow,
+];
 
 /** Each file as it has to be, by its path from the root of the repository. */
 export const shapeFiles = (): [string, string][] =>

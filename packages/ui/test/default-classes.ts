@@ -49,5 +49,6 @@ function shortName(name: string): string {
     return /border(?:-\w)?-$/.test(utility) ? utility.slice(0, -1) : `${utility}px`;
   if (value === "2px" && /(?:stroke|border|ring|offset)-$/.test(utility)) return `${utility}2`;
   if (/cursor-$/.test(utility)) return utility + value;
+  if (/scale-$/.test(utility)) return `${utility}${Math.round(Number(value) * 100)}`;
   return `${utility}[${value}]${end}`;
 }

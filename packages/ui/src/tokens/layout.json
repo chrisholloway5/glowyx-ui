@@ -65,7 +65,7 @@
     "glowyx-fields-shadow": {
       "type": "shadow",
       "description": "The shadow of a field.",
-      "derives": "0 1px 2px 0 rgb(0 0 0 / 0.05)"
+      "derives": "var(--glowyx-shadow-control, 0 1px 2px 0 rgb(0 0 0 / 0.05))"
     },
     "glowyx-fields-corner": {
       "type": "radius",

@@ -20,7 +20,8 @@ for (const { name, fallback } of code.flatMap(readsIn)) {
 const shapes = loadGroups().filter(({ id }) => id === "layout" || id === "chart-shapes");
 const listed = [...shapes, ...componentGroups(library.items)].flatMap(({ tokens }) => tokens);
 
-const shadow = "var(--popup-shadow,0 12px 32px oklch(0.18 0.02 265 / 0.2))";
+const shadow = (role: string) =>
+  `var(--glowyx-shadow-${role}, var(--popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2)))`;
 /**
  * Where a variable has another default in some places than the one in the list: at a small and a large
  * size, on a phone, or because the app's --popup-shadow comes first.
@@ -41,7 +42,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-chart-line-width": ["revert-layer"],
   "glowyx-combobox-list-height": ["22.25rem"],
   "glowyx-control-md": ["2.25rem"],
-  "glowyx-dialog-shadow": [shadow],
+  "glowyx-dialog-shadow": [shadow("dialog")],
   "glowyx-fields-line-area": ["var(--glowyx-fields-line-hover, var(--input))"],
   "glowyx-fields-pad": ["var(--glowyx-pad-field-sm, 0.625rem)", "var(--glowyx-pad-field-lg, 1rem)"],
   "glowyx-input-text": [
@@ -52,7 +53,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-menu-item-radius": ["var(--glowyx-radius-item, @item)"],
   "glowyx-pad-page": ["1rem", "2rem"],
   "glowyx-pagination-size": ["var(--glowyx-control-md, 2.25rem)"],
-  "glowyx-popover-shadow": [shadow],
+  "glowyx-popover-shadow": [shadow("popup")],
   "glowyx-radius-item": ["@item"],
   "glowyx-radius-popup": ["calc(var(--radius) * 0.75) + var(--glowyx-pad-popup, 0.25rem)"],
   "glowyx-scroll-area-bar-size": ["0.5rem"],
@@ -76,7 +77,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-tabs-radius": ["calc(var(--radius) * 1.25)", "calc(var(--radius) * 0.875)"],
   "glowyx-textarea-pad": ["0.5rem"],
   "glowyx-toast-edge": ["1rem"],
-  "glowyx-toast-shadow": [shadow],
+  "glowyx-toast-shadow": [shadow("popup")],
   "glowyx-tooltip-pad": ["0.75rem"],
   "glowyx-tooltip-text": ["0.875rem"],
 };

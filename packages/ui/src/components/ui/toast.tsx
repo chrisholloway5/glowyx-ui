@@ -97,7 +97,7 @@ const toastClasses = {
   ].join(" "),
   root: [
     "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-(--glowyx-toast-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) border-(length:--glowyx-line,1px) border-border bg-popover p-(--glowyx-toast-pad,--spacing(4)) pe-12 text-popover-foreground",
-    "shadow-[shadow:var(--glowyx-toast-shadow,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]",
+    "shadow-[shadow:var(--glowyx-toast-shadow,var(--glowyx-shadow-popup,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))))]",
     "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     "data-limited:hidden",
     // The slide uses the `translate` property and the swipe uses `transform`, so the

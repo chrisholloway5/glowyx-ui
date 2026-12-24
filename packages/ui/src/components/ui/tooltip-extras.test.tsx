@@ -24,7 +24,7 @@ describe("TooltipContent", () => {
     const classes = defaultClasses(shown()?.className ?? "");
     // As in 0.1.0. What came since only does something with a TooltipArrow.
     const before =
-      "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none data-ending-style:scale-(--glowyx-pop-scale,0.95) data-ending-style:opacity-0 data-starting-style:scale-(--glowyx-pop-scale,0.95) data-starting-style:opacity-0 wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-md bg-foreground px-2.5 py-1.5 text-background text-xs forced-colors:border max-h-(--available-height) overflow-y-auto [scrollbar-color:currentColor_transparent]";
+      "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-md bg-foreground px-2.5 py-1.5 text-background text-xs forced-colors:border max-h-(--available-height) overflow-y-auto [scrollbar-color:currentColor_transparent]";
     const added = classes.filter((name) => !before.split(" ").includes(name));
     expect(classes).toEqual(expect.arrayContaining(before.split(" ")));
     expect(added.filter((name) => !name.includes("tooltip-arrow"))).toEqual(["group/tooltip"]);

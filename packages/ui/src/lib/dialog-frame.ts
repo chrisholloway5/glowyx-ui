@@ -19,7 +19,7 @@ export const dialogClasses = {
   popup: [
     // min-w-0: as the viewport's grid item, content wider than the screen would otherwise widen it.
     "relative flex w-full min-w-0 max-w-(--glowyx-dialog-width,var(--glowyx-width-dialog,--theme(--container-lg))) flex-col gap-(--glowyx-dialog-gap,--spacing(5)) rounded-(--glowyx-dialog-radius,var(--glowyx-radius-card,--theme(--radius-xl))) bg-popover p-(--glowyx-dialog-pad,var(--glowyx-pad-dialog,--spacing(6))) text-popover-foreground outline-none",
-    "shadow-[shadow:var(--glowyx-dialog-shadow,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]",
+    "shadow-[shadow:var(--glowyx-dialog-shadow,var(--glowyx-shadow-dialog,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))))]",
     // Forced colours draw no shadow, so the edge needs a line.
     "forced-colors:border",
     "transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",

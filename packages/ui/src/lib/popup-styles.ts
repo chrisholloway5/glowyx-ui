@@ -10,7 +10,8 @@ import { cn } from "cn";
  * shadow, so a user's own `shadow-none` replaces it. Tailwind can't see the colour inside a
  * variable, so `shadow-red-500` does nothing here: another colour goes in `--popup-shadow`.
  */
-const shadow = "shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]";
+const shadow =
+  "shadow-[shadow:var(--glowyx-shadow-popup,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]";
 
 const motion = [
   "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none",
