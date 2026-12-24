@@ -1,4 +1,4 @@
-import { ShimmerText } from "glowyx-ui";
+import { Badge, Kbd, ShimmerText } from "glowyx-ui";
 import { type CSSProperties, useState } from "react";
 
 export function Status() {
@@ -67,6 +67,86 @@ export function Tails() {
         jumpy gig <em>f</em>
       </div>
     </div>
+  );
+}
+
+/** Components of ours with a background of their own, inside the light. */
+export function Labels() {
+  return (
+    <p>
+      <ShimmerText>
+        Press <Kbd>Esc</Kbd> to stop <Badge>Beta</Badge>
+      </ShimmerText>
+    </p>
+  );
+}
+
+/** The two ways the docs give for an inline-block element, which WebKit leaves out of an inline root. */
+export function Boxes() {
+  return (
+    <>
+      <ShimmerText render={<p />}>
+        Fast{" "}
+        <span data-box="in a block" style={{ display: "inline-block" }}>
+          words
+        </span>
+      </ShimmerText>
+      <p>
+        <ShimmerText>
+          Fast{" "}
+          <span
+            data-box="with a fill"
+            style={{
+              display: "inline-block",
+              background: "var(--muted)",
+              WebkitTextFillColor: "currentColor",
+            }}
+          >
+            words
+          </span>
+        </ShimmerText>
+      </p>
+    </>
+  );
+}
+
+const lines = Array.from({ length: 20 }, (_, i) => `Line ${i + 1} of a long text`).join("\n");
+const tall: CSSProperties = { margin: 20, whiteSpace: "pre", fontSize: 16, lineHeight: 1.5 };
+
+/** Text so tall that the slant of the light reaches its first lines from the place where it waits. */
+export function Tall() {
+  const [paused, setPaused] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setPaused(!paused)}>
+        Pause motion
+      </button>
+      {/* On a layer of its own Chromium smooths letters in grey. Elsewhere their edges are red and blue. */}
+      <div style={{ display: "flex", willChange: "transform" }}>
+        <ShimmerText render={<p />} paused={paused} style={tall}>
+          {lines}
+        </ShimmerText>
+        <ShimmerText render={<p />} duration={0} style={tall}>
+          {lines}
+        </ShimmerText>
+      </div>
+    </>
+  );
+}
+
+export function Live() {
+  const [done, setDone] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setDone(true)}>
+        Go on
+      </button>
+      <p>
+        <ShimmerText colors={done ? ["green"] : ["blue", "red"]}>
+          {done ? "Nearly done with it" : "Working on it"}
+        </ShimmerText>
+      </p>
+    </>
   );
 }
 

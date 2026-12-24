@@ -36,6 +36,16 @@ async function drawn(page: Page, clip: { x: number; y: number; width: number; he
   return { width: right - left, height: bottom - top, contrast };
 }
 
+/** Holds the light in the middle of its way. */
+const holdMidway = (root: Locator) =>
+  root.evaluate(async (el) => {
+    for (const animation of el.getAnimations()) {
+      animation.pause();
+      animation.currentTime = 960;
+      await animation.ready;
+    }
+  });
+
 for (const dark of [false, true]) {
   test(`every colour it passes through keeps 4.5:1, ${dark ? "dark" : "light"}`, async ({
     page,
@@ -76,8 +86,7 @@ test("the light crosses in reading order, then rests", async ({ page }) => {
 });
 
 test("keeps the tails and slanted ends of a tight line", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await open(page, "Tails");
+  await holdMidway(await open(page, "Tails"));
   const ink = async (i: number) => {
     const box = await page.locator("[data-line]").nth(i).boundingBox();
     if (!box) throw new Error("No box");
@@ -138,9 +147,94 @@ test("the light is out under reduced motion, without script and at duration 0", 
   expect(await place(unlit)).toBe(100);
 });
 
-test("selected text can be read as well as plain text", async ({ page }) => {
+test("elements inside it that hide the light keep their words", async ({ page }) => {
+  // In from the edges, where a border or a round corner would count as words.
+  const words = async (element: Locator) => {
+    const box = await element.boundingBox();
+    if (!box) throw new Error("No box");
+    const { x, y, width, height } = box;
+    return (await drawn(page, { x: x + 6, y: y + 4, width: width - 12, height: height - 8 }))
+      .contrast;
+  };
+  await holdMidway(await open(page, "Labels"));
+  for (const slot of ["kbd", "badge"]) {
+    expect(await words(page.locator(`[data-slot=${slot}]`)), slot).toBeGreaterThan(3);
+  }
+  // What the docs tell people to do with an element of their own.
+  await open(page, "Boxes");
+  for (const way of ["in a block", "with a fill"]) {
+    expect(await words(page.locator(`[data-box="${way}"]`)), way).toBeGreaterThan(3);
+  }
+});
+
+/** How many pixels of a block are clearly red: the front of the light. */
+async function coral(page: Page, block: Locator) {
+  const box = await block.boundingBox();
+  if (!box) throw new Error("No box");
+  const { at, width, height } = await picture(page, box);
+  let found = 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const [r = 0, , b = 0] = at(x, y);
+      if (r - b > 25) found++;
+    }
+  }
+  return found;
+}
+
+test("a tall block is evenly coloured while the light is out", async ({ page }) => {
+  const root = await open(page, "Tall");
+  const unlit = page.locator("[data-glowyx-shimmer-text]").nth(1);
+  expect(await coral(page, unlit), "at duration 0").toBe(0);
+  await holdMidway(root);
+  expect(await coral(page, root), "lit").toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Pause motion" }).click();
+  await expect(root).toHaveAttribute("data-paused", "asked");
+  expect(await coral(page, root), "paused").toBe(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await coral(page, await open(page, "Tall")), "under reduced motion").toBe(0);
+});
+
+test.describe("without script", () => {
+  test.use({ javaScriptEnabled: false });
+
+  // Read, not looked at: with script off, Firefox can't open a picture in the page.
+  test("the words are plain text", async ({ page }) => {
+    const root = await open(page, "Tall", { hydrate: "never" });
+    const { ground, fill, colour } = await root.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        ground: style.backgroundImage,
+        fill: style.webkitTextFillColor,
+        colour: style.color,
+      };
+    });
+    expect([ground, fill]).toEqual(["none", colour]);
+  });
+});
+
+test("new colours and words don't start the light again", async ({ page }) => {
+  const root = await open(page, "Live");
+  await expect(root).not.toHaveAttribute("data-paused");
+  const { before, after, elapsed } = await root.evaluate(async (el) => {
+    const now = () => Number(el.getAnimations()[0]?.currentTime);
+    while (!(now() > 500)) await new Promise(requestAnimationFrame);
+    const [before, start] = [now(), performance.now()];
+    document.querySelector("button")?.click();
+    while (!el.textContent?.startsWith("Nearly")) await new Promise(requestAnimationFrame);
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return { before, after: now(), elapsed: performance.now() - start };
+  });
+  expect(await root.evaluate((el) => el.style.getPropertyValue("--glowyx-shimmer-text-body"))).toBe(
+    "green",
+  );
+  expect(after).toBeGreaterThanOrEqual(before);
+  expect(after - before).toBeLessThan(elapsed + 100);
+});
+
+test("selected text can be read as well as plain text", async ({ page }) => {
   const root = await open(page, "Status");
+  await holdMidway(root);
   await page.evaluate(() => getSelection()?.selectAllChildren(document.body));
   const [ours, plain] = [
     await root.boundingBox(),
