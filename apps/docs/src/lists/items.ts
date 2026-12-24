@@ -40,6 +40,8 @@ import bannerItem from "../content/items/banner.ts";
 import barChartItem from "../content/items/bar-chart.ts";
 import barChartAdditionsItem from "../content/items/bar-chart-additions.ts";
 import barListItem from "../content/items/bar-list.ts";
+import barRaceChartItem from "../content/items/bar-race-chart.ts";
+import barRaceChartRanksItem from "../content/items/bar-race-chart-ranks.ts";
 import beamConnectorItem from "../content/items/beam-connector.ts";
 import beamConnectorPathItem from "../content/items/beam-connector-path.ts";
 import beamsItem from "../content/items/beams.ts";
@@ -1187,6 +1189,7 @@ export const items: readonly Item[] = [
   areaChartItem,
   barChartItem,
   barListItem,
+  barRaceChartItem,
   boxPlotItem,
   bumpChartItem,
   calendarHeatmapItem,
@@ -1614,6 +1617,7 @@ export const items: readonly Item[] = [
   avatarInitialsItem,
   backgroundFrameItem,
   barChartAdditionsItem,
+  barRaceChartRanksItem,
   beamConnectorPathItem,
   boxGeometryItem,
   bumpChartPathsItem,

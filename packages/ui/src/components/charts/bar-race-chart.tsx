@@ -29,6 +29,7 @@ import {
   raceRanks,
   raceReach,
   raceResults,
+  steadyFormat,
 } from "../../lib/bar-race-chart-ranks.js";
 import { longestText } from "../../lib/chart-axis-math.js";
 import { seriesStyle, shadeOf } from "../../lib/chart-marks.js";
@@ -409,21 +410,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
   const { number, steady, ordinal, longest, times, results } = useMemo(() => {
     const all = race.values.flat();
     const number = exactFormat(all, locale, format);
-    const {
-      notation,
-      minimumFractionDigits: least = 0,
-      maximumFractionDigits: most = 0,
-    } = number.resolvedOptions();
-    // On the way from 7.9 to 8.1 there is an "8", which would make the number jump. So all have the same digits.
-    const own = race.digits - (format?.style === "percent" ? 2 : 0);
-    const steady =
-      notation === "standard"
-        ? valueFormat(locale, {
-            ...format,
-            minimumFractionDigits: Math.max(least, Math.min(own, most)),
-            maximumFractionDigits: most,
-          })
-        : number;
+    const steady = steadyFormat(number, race.digits, locale, format);
     const unit = indexScale === "time" ? timeUnit(race.steps as readonly number[], timeZone) : null;
     return {
       number,

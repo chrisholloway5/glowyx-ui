@@ -26,6 +26,7 @@ export const drawings = {
   banner: () => import("../variants/banner.tsx"),
   "bar-chart": () => import("../variants/bar-chart.tsx"),
   "bar-list": () => import("../variants/bar-list.tsx"),
+  "bar-race-chart": () => import("../variants/bar-race-chart.tsx"),
   "beam-connector": () => import("../variants/beam-connector.tsx"),
   "border-beam": () => import("../variants/border-beam.tsx"),
   "bottom-nav": () => import("../variants/bottom-nav.tsx"),

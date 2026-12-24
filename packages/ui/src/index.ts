@@ -19,6 +19,11 @@ export {
   type BarListProps,
 } from "./components/charts/bar-list.js";
 export {
+  BarRaceChart,
+  type BarRaceChartOwnProps,
+  type BarRaceChartProps,
+} from "./components/charts/bar-race-chart.js";
+export {
   BoxPlot,
   type BoxPlotOwnProps,
   type BoxPlotProps,

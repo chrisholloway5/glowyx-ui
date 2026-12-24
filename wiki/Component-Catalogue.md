@@ -283,6 +283,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/area-chart/) | Shows how a total and its parts change over time, stacked, in shares or overlaid. |
 | [Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-chart/) | Bars that compare categories or periods, as columns or as ranked rows. |
 | [Bar List](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-list/) | A ranked list with a bar behind each name, for top pages, sources or countries. |
+| [Bar Race Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-race-chart/) | A ranking that plays through time, with bars growing and changing places. |
 | [Box Plot](https://chrisholloway5.github.io/glowyx-ui/docs/components/box-plot/) | Compares how groups are spread: middle, middle half, whiskers and outliers. |
 | [Bump Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bump-chart/) | Follows how places in a ranking change over time, with lines or with ribbons. |
 | [Calendar Heatmap](https://chrisholloway5.github.io/glowyx-ui/docs/components/calendar-heatmap/) | One shade for each day over weeks and months, for habits and activity. |

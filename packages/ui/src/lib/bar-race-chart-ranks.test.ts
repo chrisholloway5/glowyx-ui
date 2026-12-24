@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { raceBars, raceRanks, raceReach, raceResults } from "./bar-race-chart-ranks.js";
+import {
+  raceBars,
+  raceRanks,
+  raceReach,
+  raceResults,
+  steadyFormat,
+} from "./bar-race-chart-ranks.js";
 
 const fields = { index: "year", nameKey: "city", valueKey: "people" } as const;
 /** One list of values for each city, one for each year from 2000 on. */
@@ -149,5 +155,20 @@ describe("raceResults", () => {
       ["Down", 2, 1, 1, 0],
       ["Gone", null, null, 0, 0],
     ]);
+  });
+});
+
+describe("steadyFormat", () => {
+  it("writes the digits of the data, and leaves money, shares and compact numbers their own", () => {
+    const write = (value: number, digits: number, format?: Intl.NumberFormatOptions) =>
+      steadyFormat(new Intl.NumberFormat("en-US", format), digits, "en-US", format).format(value);
+    expect(write(8, 1)).toBe("8.0");
+    expect(write(8, 0)).toBe("8");
+    expect(write(0.4, 2, { style: "percent" })).toBe("40%");
+    expect(write(8, 1, { style: "currency", currency: "USD" })).toBe("$8.00");
+    expect(write(8, 0, { style: "currency", currency: "USD", maximumFractionDigits: 0 })).toBe(
+      "$8",
+    );
+    expect(write(1250, 1, { notation: "compact" })).toBe("1.3K");
   });
 });

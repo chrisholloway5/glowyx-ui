@@ -145,6 +145,10 @@
       "types": "./dist/components/charts/bar-list.d.ts",
       "default": "./dist/components/charts/bar-list.js"
     },
+    "./bar-race-chart": {
+      "types": "./dist/components/charts/bar-race-chart.d.ts",
+      "default": "./dist/components/charts/bar-race-chart.js"
+    },
     "./beam-connector": {
       "types": "./dist/components/effects/beam-connector.d.ts",
       "default": "./dist/components/effects/beam-connector.js"

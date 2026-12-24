@@ -1,6 +1,6 @@
 // The sums of Bar Race Chart: who is in which place at each time, and where a bar is on the way to the next.
 import { readTime } from "./chart-time.js";
-import { labelOf, readValue } from "./chart-utils.js";
+import { labelOf, readValue, valueFormat } from "./chart-utils.js";
 
 /** The rows of a race, put in order. */
 export interface RaceRanks {
@@ -214,4 +214,25 @@ export function raceResults(race: RaceRanks): RaceResult[] {
   });
   const rank = (place: number | null) => place ?? race.names.length;
   return results.sort((a, b) => rank(a.place) - rank(b.place) || a.best - b.best);
+}
+
+/**
+ * `number` for values on their way, all with the digits of the data: from 7.9 to 8.1 there is an "8", which would make the
+ * text jump. A compact format has its own way with digits, and keeps it.
+ */
+export function steadyFormat(
+  number: Intl.NumberFormat,
+  digits: number,
+  locale: Intl.LocalesArgument,
+  format?: Intl.NumberFormatOptions,
+): Intl.NumberFormat {
+  const own = number.resolvedOptions();
+  if (own.notation !== "standard") return number;
+  const most = own.maximumFractionDigits ?? 0;
+  const wanted = Math.min(most, digits - (own.style === "percent" ? 2 : 0));
+  return valueFormat(locale, {
+    ...format,
+    minimumFractionDigits: Math.max(own.minimumFractionDigits ?? 0, wanted),
+    maximumFractionDigits: most,
+  });
 }

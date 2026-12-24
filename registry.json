@@ -2807,6 +2807,18 @@
       ]
     },
     {
+      "name": "bar-race-chart",
+      "type": "registry:ui",
+      "title": "Bar Race Chart",
+      "description": "A ranking that plays through time, with bars growing and changing places.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/bar-race-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "box-plot",
       "type": "registry:ui",
       "title": "Box Plot",
@@ -8548,6 +8560,18 @@
         {
           "path": "packages/ui/src/components/charts/bar-chart-additions.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-race-chart-ranks",
+      "type": "registry:lib",
+      "title": "Bar Race Chart Ranks",
+      "description": "Who is in which place at each time, and where a bar is on the way to the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bar-race-chart-ranks.ts",
+          "type": "registry:lib"
         }
       ]
     },
