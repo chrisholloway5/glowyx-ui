@@ -281,9 +281,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 0.5rem 1rem;
   margin-bottom: 1.5rem;
+}
+.home-wall-head > p {
+  margin-inline-start: auto;
 }
 .home h2 {
   font-size: clamp(min(1.875rem, 9.4vw), 3.1vw, 2.5rem);
@@ -367,10 +369,10 @@
   flex: 1.6 1 0;
   min-width: 0;
 }
-.home-screens li[data-width="768"] {
+.home-screens li[data-screen="tablet"] {
   flex-grow: 0.7494;
 }
-.home-screens li[data-width="360"] {
+.home-screens li[data-screen="phone"] {
   flex-grow: 0.4865;
 }
 
@@ -707,7 +709,7 @@
   .home-screens ul {
     flex-wrap: wrap;
   }
-  .home-screens li[data-width="1280"] {
+  .home-screens li[data-screen="desktop"] {
     flex-basis: 100%;
   }
 }

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { counts } from "../../lists/counts.ts";
+import { type Screen, screens } from "../block-screens";
+import { BlockThumbnail, LiveFrames } from "../block-thumbnail";
 import { Picture } from "../picture";
-import type { Width } from "../picture-src";
 import { SiteLink } from "../site-link";
 import { fontCount, inDigits, isThere, pick, templates } from "./facts";
 import { firstIcons, firstSample } from "./icon-picks";
@@ -39,9 +40,9 @@ export function Door({
 }
 
 /** Two rows of the same height, a desktop beside a tablet and a phone, and the same turned round. */
-const screens: readonly (readonly Width[])[] = [
-  [1280, 768, 360],
-  [360, 768, 1280],
+const rowsOfScreens: readonly (readonly Screen[])[] = [
+  ["desktop", "tablet", "phone"],
+  ["phone", "tablet", "desktop"],
 ];
 
 export function TemplatesDoor() {
@@ -59,10 +60,11 @@ export function TemplatesDoor() {
     6,
   ).map((id) => templates.find((item) => item.id === id) ?? templates[0]);
   // With fewer than six, one shows itself at all three widths.
-  const rows = screens
-    .slice(0, shown.length < 6 ? 1 : 2)
-    .map((widths, row) =>
-      widths.map((width, at) => ({ width, item: shown[row * 3 + at] ?? shown[0] })),
+  const alone = shown.length < 6;
+  const rows = rowsOfScreens
+    .slice(0, alone ? 1 : 2)
+    .map((row, down) =>
+      row.map((screen, at) => ({ screen, item: shown[down * 3 + at] ?? shown[0] })),
     );
   return (
     <Door
@@ -79,25 +81,27 @@ export function TemplatesDoor() {
         </AllOf>
       }
     >
-      <div className="home-screens">
-        {rows.map((row) => (
-          // biome-ignore lint/a11y/noRedundantRoles: Safari drops a list's role with its bullets
-          <ul key={row.map(({ width }) => width).join()} role="list">
-            {row.map(({ width, item }) =>
-              item ? (
-                <li key={width} data-width={width}>
-                  <SiteLink href={`/docs/blocks/${item.id}/`}>
-                    <div className="home-screen">
-                      <Picture id={item.id} width={width} />
-                    </div>
-                    <span>{item.title}</span>
-                  </SiteLink>
-                </li>
-              ) : null,
-            )}
-          </ul>
-        ))}
-      </div>
+      <LiveFrames most={2}>
+        <div className="home-screens">
+          {rows.map((row) => (
+            // biome-ignore lint/a11y/noRedundantRoles: Safari drops a list's role with its bullets
+            <ul key={row.map(({ screen }) => screen).join()} role="list">
+              {row.map(({ screen, item }) =>
+                item ? (
+                  <li key={screen} data-screen={screen}>
+                    <SiteLink href={`/docs/blocks/${item.id}/`}>
+                      <BlockThumbnail id={item.id} screen={screen} className="home-screen">
+                        <Picture id={item.id} width={screens[screen].width} />
+                      </BlockThumbnail>
+                      <span>{item.title}</span>
+                    </SiteLink>
+                  </li>
+                ) : null,
+              )}
+            </ul>
+          ))}
+        </div>
+      </LiveFrames>
     </Door>
   );
 }
