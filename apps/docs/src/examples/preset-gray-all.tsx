@@ -18,8 +18,12 @@ export default function PresetGrayAll() {
             <div className="rounded-md border border-border bg-card p-4 text-card-foreground">
               <p className="text-sm">Ferry to the island</p>
               <p className="text-muted-foreground text-sm">Every hour until ten.</p>
-              <div className="mt-3 flex gap-2">
-                <Input aria-label={`Name, ${gray} ${mode}`} placeholder="Name" />
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Input
+                  className="min-w-0 grow basis-24"
+                  aria-label={`Name, ${gray} ${mode}`}
+                  placeholder="Name"
+                />
                 <Button variant="secondary">Book</Button>
               </div>
             </div>

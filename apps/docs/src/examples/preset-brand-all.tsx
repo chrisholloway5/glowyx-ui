@@ -2,7 +2,7 @@ import { Button, Link, Switch, ThemeScope, themeSettings } from "glowyx-ui";
 
 export default function PresetBrandAll() {
   return (
-    <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">
+    <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-3">
       {themeSettings.brand.map((brand) => (
         <ThemeScope
           key={brand}
