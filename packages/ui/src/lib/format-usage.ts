@@ -117,5 +117,7 @@ export function formatCost(
   const place = size === 0 ? 0 : 1 - Number(size.toExponential().split("e")[1]);
   const needed = size.toFixed(Math.max(usual, place)).split(".")[1]?.replace(/0+$/, "").length ?? 0;
   const digits = Math.max(usual, needed);
-  return formatMoney(amount as MoneyAmount, { currency, locale, currencyDisplay, digits });
+  // A decimal text stays exact. One such as "4.2e-5", as databases write small amounts, is no such text.
+  const exact = typeof amount === "string" && /^[\s\d.-]+$/.test(amount) ? amount : value;
+  return formatMoney(exact, { currency, locale, currencyDisplay, digits });
 }
