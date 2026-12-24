@@ -68,6 +68,36 @@ export const styles = (element: Locator, ...names: string[]): Promise<string[]> 
     return names.map((name) => all.getPropertyValue(name));
   }, names);
 
+/**
+ * The same as somebody sees it: each colour by the pixel that it gives, however it is written, and without
+ * the shadows and the outline that aren't there. So two ways to write one look are the same.
+ */
+export const seen = (element: Locator, ...names: string[]): Promise<string[]> =>
+  element.evaluate((el, names) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) throw new Error("No 2D context");
+    const pixel = (colour: string) => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = colour;
+      context.fillRect(0, 0, 1, 1);
+      return `rgba(${[...context.getImageData(0, 0, 1, 1).data].join(" ")})`;
+    };
+    const all = getComputedStyle(el);
+    return names.map((name) => {
+      if (name.startsWith("outline") && all.outlineStyle === "none") return "none";
+      const value = all
+        .getPropertyValue(name)
+        .replace(/\b(?:rgba?|okl(?:ch|ab)|color)\([^)]*\)/g, pixel);
+      if (name !== "box-shadow") return value;
+      return value
+        .split(", ")
+        .filter((shadow) => !/ 0\)/.test(shadow))
+        .join(", ");
+    });
+  }, names);
+
 export const height = async (element: Locator): Promise<number> =>
   Math.round(((await element.boundingBox())?.height ?? 0) * 100) / 100;
 

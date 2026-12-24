@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { inPart, shapePage, styles } from "./shape-page.js";
+import { inPart, seen, shapePage, styles } from "./shape-page.js";
 
 const { open, wear } = shapePage("preset-shadow");
 const everywhere = { tag: "@engines" };
@@ -10,7 +10,7 @@ const own = ["box-shadow", "border-top-width", "border-top-color", "background-c
 const lookOf = async (page: Page, part: "outer" | "inner") => {
   const looks: string[] = [];
   for (const id of ["card", "button", "input"])
-    looks.push(...(await styles(inPart(page, part, id), ...own)));
+    looks.push(...(await seen(inPart(page, part, id), ...own)));
   return looks.join(" | ");
 };
 
@@ -133,6 +133,13 @@ test("a dark part of a light page has its hard shadows in the light", async ({ p
   expect(outer).toBeTruthy();
   expect(inner).toBeTruthy();
   expect(inner).not.toBe(outer);
+});
+
+test("a shadow of one's own beside the class wins over it", async ({ page }) => {
+  await open(page, "Nested", { root: "depth-soft my-page" });
+  await page.addStyleTag({ content: ".my-page { --glowyx-shadow-card: 0 3px 9px red }" });
+  const card = inPart(page, "outer", "card");
+  expect(await seen(card, "box-shadow")).toEqual(["rgba(255 0 0 255) 0px 3px 9px 0px"]);
 });
 
 test("a wireframe stays flat", async ({ page }) => {

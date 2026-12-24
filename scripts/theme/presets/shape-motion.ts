@@ -19,7 +19,10 @@ const EASE =
   "var(--tw-ease, var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1)))";
 const time = (factor: string) => `calc(${DURATION} * ${factor})`;
 const FACTOR = "var(--glowyx-motion, 1)";
-const timed = inside("motion-none", "motion-calm", "motion-quick");
+/** All five: beside the default an app may give a factor of its own. */
+const timed = inside(
+  ...["none", "calm", "normal", "quick", "springy"].map((name) => `motion-${name}`),
+);
 const springy = inside("motion-springy");
 
 /** What swings in the springy style. A menu, a list and a tooltip come too often for it. */
