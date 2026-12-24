@@ -384,8 +384,8 @@ ${sourceLine(files.button ?? [])}`}
           <P>
             Replace a Dialog, Sheet or Alert Dialog together with everything that opens inside it,
             and a menu together with the dialog it opens. In a shadcn/ui dialog that is built on
-            Radix, our Select, Combobox, Menu and Popover don't work: a press on an option does
-            nothing.
+            Radix, our Select, Combobox, Menu and Popover don't work: Select's list doesn't open,
+            and a press inside the others does nothing.
           </P>
           <P>
             If that dialog has to stay for now, give its <InlineCode>DialogContent</InlineCode> a
