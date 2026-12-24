@@ -92,13 +92,45 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;`;
 
+const linkClasses =
+  "rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
+
+/** Every section below, in its order on the page. */
+const contents = [
+  ["install-the-package", "Install the package"],
+  ["copy-with-the-shadcn-cli", "Copy with the shadcn CLI"],
+  ["dark-mode", "Dark mode"],
+  ["coming-from-shadcn-ui", "Coming from shadcn/ui"],
+  ["two-rules", "Two rules worth knowing"],
+  ["style-a-part", "Style a part of a component"],
+  ["right-to-left", "Right-to-left"],
+  ["nextjs-with-webpack", "Next.js with webpack"],
+  ["reduced-motion", "Reduced motion"],
+  ["scrolling-layouts", "Scrolling layouts"],
+  ["content-security-policy", "Strict Content Security Policy"],
+  ["versions", "Versions"],
+];
+
 export default function GettingStarted() {
   return (
-    <div className="flex flex-col gap-14">
+    // A link lands on the h2, which has to stop below the site's sticky header.
+    <div className="flex flex-col gap-14 [&_h2]:scroll-mt-24">
       <PageHeader title="Getting started">
         Glowyx UI works two ways. Install the package and import components, or copy their source
         into your project with the shadcn CLI. Both give you the same components.
       </PageHeader>
+
+      <nav aria-label="On this page">
+        <ul className="flex max-w-3xl flex-wrap gap-x-5 gap-y-2 text-sm">
+          {contents.map(([id, title]) => (
+            <li key={id}>
+              <a href={`#${id}`} className={linkClasses}>
+                {title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <Section id="install-the-package" title="Install the package">
         <P>Glowyx UI needs React 18.2 or later.</P>
@@ -195,11 +227,6 @@ export default function GettingStarted() {
         </P>
       </Section>
 
-      <Section id="coming-from-shadcn-ui" title="Coming from shadcn/ui">
-        <P>Most parts have the names you know. These differ:</P>
-        <ShadcnNames />
-      </Section>
-
       <Section id="dark-mode" title="Dark mode">
         <P>
           Add the <InlineCode>dark</InlineCode> class to the <InlineCode>html</InlineCode> element
@@ -214,6 +241,11 @@ export default function GettingStarted() {
           components and kept your own theme, add <InlineCode>color-scheme: dark</InlineCode> to
           your <InlineCode>.dark</InlineCode> rule yourself.
         </P>
+      </Section>
+
+      <Section id="coming-from-shadcn-ui" title="Coming from shadcn/ui">
+        <P>Most parts have the names you know. These differ:</P>
+        <ShadcnNames />
       </Section>
 
       <Section id="two-rules" title="Two rules worth knowing">

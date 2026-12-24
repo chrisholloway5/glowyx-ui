@@ -82,6 +82,20 @@ describe("Getting started", () => {
     expect(lines.filter((line) => line.length > 39 && !line.includes("https://"))).toEqual([]);
   });
 
+  it("links to every section in order, and to nothing that isn't there", () => {
+    const text = (inner = "") => inner.replace(/<[^>]*>/g, "");
+    const nav = html.match(/<nav aria-label="On this page">(.*?)<\/nav>/s)?.[1] ?? "";
+    const links = [...nav.matchAll(/<a href="#([^"]+)"[^>]*>(.*?)<\/a>/gs)];
+    const headings = [...html.matchAll(/<h2 id="([^"]+)"[^>]*>(.*?)<\/h2>/gs)];
+    expect(headings.length).toBeGreaterThan(0);
+    expect(links.map(([, id, title]) => [id, text(title)])).toEqual(
+      headings.map(([, id, title]) => [id, text(title)]),
+    );
+    const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id));
+    const targets = [...html.matchAll(/href="#([^"]+)"/g)].map(([, id]) => id);
+    expect(targets.filter((id) => !ids.has(id))).toEqual([]);
+  });
+
   it("shows the three aliases that components.json needs", () => {
     expect(Object.keys(JSON.parse(snippetWith('"aliases"')).aliases)).toEqual([
       "ui",
