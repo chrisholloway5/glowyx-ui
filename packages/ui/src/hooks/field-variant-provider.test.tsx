@@ -60,8 +60,8 @@ describe.each(controls)("the look of %s", (_name, slot, control) => {
     const classes = classesOf(slot, control({}));
     expect(classes).toContain(fill.outline);
     expect(classes).toContain("border-(color:--field-line)");
-    expect(classes).toContain("[--field-line:var(--input)]");
-    expect(classes).toContain("shadow-[shadow:0_1px_2px_0_rgb(0_0_0_/_0.05)]");
+    expect(classes).toContain("[--field-line:--theme(--color-input)]");
+    expect(classes).toContain("shadow-[shadow:--theme(--shadow-xs,0_1px_2px_0_rgb(0_0_0_/_0.05))]");
     // Asked for, it is the same, and it takes back what a `fields-…` class of the page says.
     const asked = classesOf(slot, control({ variant: "outline" }));
     expect(asked).toEqual(expect.arrayContaining(classes));

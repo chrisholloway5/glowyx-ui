@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { compile } from "@tailwindcss/node";
 import { cn } from "cn";
 import { describe, expect, it } from "vitest";
 import { defaultClasses } from "../../test/default-classes.js";
@@ -37,5 +40,26 @@ describe("fieldClasses", () => {
     expect(classes).toContain(`[--field-text:${base}]`);
     // It undoes the smaller step from a breakpoint up.
     expect(classes).toContain(`pointer-coarse:[--field-text:${base}]`);
+  });
+
+  // An app upgraded from Tailwind v3 holds bare numbers in --input and wraps them in --color-input: read
+  // raw they are no colour, and the edge would be as dark as the text.
+  it("takes its edge and its shadow from the app's own @theme", async () => {
+    const styles = join(import.meta.dirname, "..", "styles");
+    const theme = readFileSync(join(styles, "theme.css"), "utf8").replace(
+      /@(import|source)[^;]+;/g,
+      "",
+    );
+    const app = "@theme { --color-input: hsl(var(--input)); --shadow-xs: 3px 3px 0 0 #000; }";
+    const { build } = await compile(`@import "tailwindcss"; ${theme} ${app}`, {
+      base: process.cwd(),
+      onDependency: () => {},
+    });
+    const css = build(`${fieldClasses.box} ${fieldClasses.area}`.split(" "));
+    const rules = css.slice(css.indexOf("@layer utilities"));
+    expect(rules).toContain("--field-line: var(--glowyx-fields-line,var(--color-input));");
+    expect(rules).toContain("var(--glowyx-fields-line-below,var(--color-input));");
+    expect(rules).not.toContain("var(--input)");
+    expect(rules).toContain("var(--glowyx-shadow-control,var(--shadow-xs,");
   });
 });

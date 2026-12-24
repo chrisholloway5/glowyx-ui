@@ -11,10 +11,11 @@ export const fieldClasses = {
   box: [
     "w-full min-w-0 rounded-(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))) border-(length:--glowyx-line,1px) text-foreground",
     // What a `fields-…` class of the page says, or an outline. The pointer changes the variable, not the
-    // class, so that the edge of a state (focus, invalid, disabled) wins.
-    "border-(color:--field-line) border-b-(color:--glowyx-fields-line-below,var(--input))",
-    "[--field-line:var(--glowyx-fields-line,var(--input))] hover:[--field-line:var(--glowyx-fields-line-hover,var(--input))]",
-    "shadow-[shadow:var(--glowyx-fields-shadow,var(--glowyx-shadow-control,0_1px_2px_0_rgb(0_0_0_/_0.05)))]",
+    // class, so that the edge of a state (focus, invalid, disabled) wins. The outline's colour and shadow are
+    // the app's, from its own @theme: --input itself may hold bare numbers there, which are no colour.
+    "border-(color:--field-line) border-b-(color:--glowyx-fields-line-below,--theme(--color-input))",
+    "[--field-line:var(--glowyx-fields-line,--theme(--color-input))] hover:[--field-line:var(--glowyx-fields-line-hover,--theme(--color-input))]",
+    "shadow-[shadow:var(--glowyx-fields-shadow,var(--glowyx-shadow-control,--theme(--shadow-xs,0_1px_2px_0_rgb(0_0_0_/_0.05))))]",
     // A state changes the variable, not the class, so that any `bg-*` in className still wins.
     "bg-(--field-bg) [--field-bg:var(--glowyx-fields-fill,var(--background))]",
     "transition-[color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
@@ -25,8 +26,8 @@ export const fieldClasses = {
    */
   area: [
     "rounded-(--glowyx-radius-field,--theme(--radius-md))",
-    "[--field-line:var(--glowyx-fields-line-area,var(--glowyx-fields-line,var(--input)))]",
-    "hover:[--field-line:var(--glowyx-fields-line-area,var(--glowyx-fields-line-hover,var(--input)))]",
+    "[--field-line:var(--glowyx-fields-line-area,var(--glowyx-fields-line,--theme(--color-input)))]",
+    "hover:[--field-line:var(--glowyx-fields-line-area,var(--glowyx-fields-line-hover,--theme(--color-input)))]",
   ].join(" "),
   height: {
     sm: "h-(--glowyx-control-sm,--spacing(8))",
