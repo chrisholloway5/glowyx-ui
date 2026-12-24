@@ -131,6 +131,8 @@ export interface PyramidLayer {
   roomy: boolean;
   /** Where the number stands: its middle from the top, moved apart from others beside the pyramid. */
   numberY: number;
+  /** How far the number is from the pyramid's middle: 0 on the layer, or past the edge of all that it stands beside. */
+  numberX: number;
   /** The width of the text on the layer, or null where it stands beside it. */
   inside: number | null;
   /** The middle of the text, from the top. */
@@ -157,7 +159,8 @@ export function pyramidLayout(texts: readonly LayerText[], options: PyramidOptio
   // More text than the pyramid is high. It grows, which gives the layers more room for it too.
   const taller = Math.min(Math.ceil(first.needed), height * STRETCH);
   const second = place(texts, taller, options);
-  return { ...second.pyramid, width, height: taller, fits: second.needed <= taller };
+  if (second.needed <= taller) return { ...second.pyramid, width, height: taller, fits: true };
+  return { ...first.pyramid, width, height, fits: false };
 }
 
 function place(
@@ -215,7 +218,7 @@ function place(
     return {
       path: roundedPath(corners, Math.min(4, (bottom - top) / 2)),
       y: round(y(middle)),
-      width: round(middle * slope),
+      width: round((a + b) / 2),
       roomy: bottom - top >= line && middle * slope >= 2 * line,
       inside: room,
     };
@@ -248,9 +251,13 @@ function place(
         const k = beside.indexOf(i);
         const textY = k < 0 ? layer.y : round((at[k] as number) + head);
         const s = small.indexOf(i);
+        const numberY = s < 0 ? layer.y : round((numbers[s] as number) + line / 2);
+        // The pyramid's edge where the number is nearest to its base.
+        const edge = Math.min(height, (down ? height - numberY : numberY) + line / 2) * slope;
         return {
           ...layer,
-          numberY: s < 0 ? layer.y : round((numbers[s] as number) + line / 2),
+          numberY,
+          numberX: s < 0 ? 0 : round(edge / 2),
           textY,
           leader:
             k < 0

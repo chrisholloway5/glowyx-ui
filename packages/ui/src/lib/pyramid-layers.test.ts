@@ -91,6 +91,14 @@ describe("pyramidLayout", () => {
     expect(at.at(-1)).toBeLessThanOrEqual(height - 12);
   });
 
+  it("keeps the numbers of thin layers off the thick one that they stand beside", () => {
+    const { layers, width, height } = layout(texts("A", "B", "C"), { sizes: [0, 1, 900] });
+    expect(layers.map(({ roomy }) => roomy)).toEqual([false, false, true]);
+    const second = layers[1];
+    expect(second?.numberX).toBeGreaterThan(((second?.numberY ?? 0) * width) / height / 2);
+    expect(layers[2]?.numberX).toBe(0);
+  });
+
   it("grows for long texts, and says when they still don't fit", () => {
     const long = (count: number) =>
       Array.from({ length: count }, (_, i) => ({
@@ -100,6 +108,6 @@ describe("pyramidLayout", () => {
     const some = layout(long(4), { inside: false });
     expect(some.height).toBeGreaterThan(216);
     expect(some.fits).toBe(true);
-    expect(layout(long(12), { inside: false }).fits).toBe(false);
+    expect(layout(long(12), { inside: false })).toMatchObject({ fits: false, height: 216 });
   });
 });

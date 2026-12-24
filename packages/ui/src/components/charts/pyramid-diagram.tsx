@@ -255,7 +255,7 @@ export const PyramidDiagram = forwardRef<HTMLElement, PyramidDiagramProps>(funct
                   top: `${round((layer.numberY / height) * 100)}%`,
                   ...(layer.roomy
                     ? { "--pyramid-text": textOn(i) }
-                    : { insetInlineStart: `${round(50 + (layer.width / width) * 50)}%` }),
+                    : { insetInlineStart: `${round(50 + (layer.numberX / width) * 100)}%` }),
                 } as CSSProperties
               }
             >
