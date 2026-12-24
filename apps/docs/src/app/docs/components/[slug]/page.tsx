@@ -7,7 +7,7 @@ import { CodeBlock } from "../../../../site/code-block";
 import { InstallTabs } from "../../../../site/install-tabs";
 import { Preview } from "../../../../site/preview";
 import { KeyboardTable, PropsTable } from "../../../../site/props-table";
-import { P, PageHeader, Section, SubHeading } from "../../../../site/prose";
+import { P, PageHeader, Section, SubHeading, TextWithCode } from "../../../../site/prose";
 
 type Params = Promise<{ slug: string }>;
 
@@ -60,7 +60,10 @@ export default async function ComponentPage({ params }: { params: Params }) {
 
       {doc.notes?.map((note) => (
         <Section key={note.id} id={note.id} title={note.title}>
-          <P>{note.text}</P>
+          <P>
+            <TextWithCode>{note.text}</TextWithCode>
+          </P>
+          {note.code ? <CodeBlock lang="tsx" code={note.code} /> : null}
         </Section>
       ))}
 

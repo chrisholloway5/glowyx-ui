@@ -1,10 +1,21 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { PropsTable } from "./props-table";
-import { TextLink } from "./prose";
+import { TextLink, TextWithCode } from "./prose";
 
 const classesOf = (html: string) =>
   (html.match(/<a [^>]*class="([^"]*)"/)?.[1] ?? "").split(" ").sort();
+
+describe("TextWithCode", () => {
+  it("shows what is between backticks as code, and the rest as it is", () => {
+    const html = renderToStaticMarkup(
+      <TextWithCode>{"Pass `size`, or `render={<a />}`, not `size`."}</TextWithCode>,
+    );
+    expect(html.replace(/<code [^>]*>/g, "<code>")).toBe(
+      "Pass <code>size</code>, or <code>render={&lt;a /&gt;}</code>, not <code>size</code>.",
+    );
+  });
+});
 
 describe("TextLink", () => {
   it("is an underlined link with a focus ring, and merges a class name last", () => {

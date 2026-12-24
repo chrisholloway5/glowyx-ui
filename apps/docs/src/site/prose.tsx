@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import Link from "next/link";
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { type ComponentPropsWithoutRef, Fragment, type ReactNode } from "react";
 
 /** Page title and the sentence that says what the page is for. */
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
@@ -42,7 +42,17 @@ export function P({ children }: { children: ReactNode }) {
 
 export function InlineCode({ children }: { children: ReactNode }) {
   return (
-    <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]">{children}</code>
+    <code className="wrap-break-word rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em]">
+      {children}
+    </code>
+  );
+}
+
+/** Running text from the content files. What it has between backticks is shown as code. */
+export function TextWithCode({ children }: { children: string }) {
+  return children.split("`").map((part, i) =>
+    // biome-ignore lint/suspicious/noArrayIndexKey: the parts of a fixed text, never reordered
+    i % 2 === 1 ? <InlineCode key={i}>{part}</InlineCode> : <Fragment key={i}>{part}</Fragment>,
   );
 }
 

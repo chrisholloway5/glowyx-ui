@@ -7,7 +7,7 @@ import { CodeBlock } from "../../../../site/code-block";
 import { ComponentLinks } from "../../../../site/component-links";
 import { BlockInstallTabs } from "../../../../site/install-tabs";
 import { KeyboardTable } from "../../../../site/props-table";
-import { InlineCode, P, PageHeader, Section } from "../../../../site/prose";
+import { P, PageHeader, Section, TextWithCode } from "../../../../site/prose";
 
 type Params = Promise<{ slug: string }>;
 
@@ -57,11 +57,7 @@ export default async function BlockPage({ params }: { params: Params }) {
         {doc.makeItYours.map(({ text, code }) => (
           <div key={text} className="flex flex-col gap-3">
             <P>
-              {text
-                .split("`")
-                .map((part, i) =>
-                  i % 2 === 1 ? <InlineCode key={part}>{part}</InlineCode> : part,
-                )}
+              <TextWithCode>{text}</TextWithCode>
             </P>
             {code ? <CodeBlock lang="tsx" code={code} /> : null}
           </div>

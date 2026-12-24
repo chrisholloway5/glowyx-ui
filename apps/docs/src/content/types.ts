@@ -60,8 +60,8 @@ export interface ComponentDoc {
   accessibility?: string;
   /** Effects and animated parts: reduced-motion behaviour and performance. */
   motion?: string;
-  /** Sections shown after Usage, in order. */
-  notes?: { id: string; title: string; text: string }[];
+  /** Sections shown after Usage, in order. What `text` has between backticks is shown as code; `code` goes below it. */
+  notes?: { id: string; title: string; text: string; code?: string }[];
 }
 
 /** A block: a whole page to copy, made of the components. */

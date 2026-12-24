@@ -1728,14 +1728,14 @@ const auroraProps: PropDocs<AuroraOwnProps> = {
 const descriptionNote = (part: string) => ({
   id: "description",
   title: "Lists in the description",
-  text: `${part} is a paragraph, so a list or a second paragraph inside it is invalid HTML. For those, give it render={<div />}.`,
+  text: `${part} is a paragraph, so a list or a second paragraph inside it is invalid HTML. For those, give it \`render={<div />}\`.`,
 });
 
 /** The note every chart page ends its notes with. */
 export const chartColoursNote = {
   id: "chart-colours",
   title: "Chart colours",
-  text: "Charts draw their series in five colour tokens, --chart-1 to --chart-5. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
+  text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
 };
 
 /** The motion note Bar Chart and Donut Chart share. */
@@ -1746,14 +1746,14 @@ const chartMotionNote =
 const pressedColourNote = {
   id: "pressed-colour",
   title: "The colour of a pressed toggle",
-  text: "A pressed toggle takes its border and its fill from --primary. A light brand colour, such as yellow, hardly shows on a light page: use a darker --primary there, or add data-pressed:border-foreground to the toggles. A pressed fill of your own needs the same colour under the pointer and while it is held down: data-pressed:bg-green-700 data-pressed:hover:bg-green-700 data-pressed:active:bg-green-700.",
+  text: "A pressed toggle takes its border and its fill from `--primary`. A light brand colour, such as yellow, hardly shows on a light page: use a darker `--primary` there, or add `data-pressed:border-foreground` to the toggles. A pressed fill of your own needs the same colour under the pointer and while it is held down: `data-pressed:bg-green-700 data-pressed:hover:bg-green-700 data-pressed:active:bg-green-700`.",
 };
 
 /** A chart page's "Size and layout" note: what is its own, then what charts share. */
 const layoutNote = (size: string) => ({
   id: "layout",
   title: "Size and layout",
-  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content, and shrinks to nothing where only the content would give it one: in a flex row, in a flex column with items-center, and in a grid with place-items-center. There, give it w-full or a width, or flex-1 in a row. Plots don't mirror in right-to-left pages, so lines, axes and arrow keys follow the screen, while the legend, tooltip, tables and horizontal bars follow the page.`,
+  text: `${size} A chart lays itself out by its own width, not the screen's, so a chart in a narrow card behaves as it does on a phone. Because of that it takes no width from its content, and shrinks to nothing where only the content would give it one: in a flex row, in a flex column with \`items-center\`, and in a grid with \`place-items-center\`. There, give it \`w-full\` or a width, or \`flex-1\` in a row. Plots don't mirror in right-to-left pages, so lines, axes and arrow keys follow the screen, while the legend, tooltip, tables and horizontal bars follow the page.`,
 });
 
 /** The rows charts share. A table that lists its rows in its props' own order names each one, rather than spreading them. */
@@ -2000,22 +2000,25 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "links",
         title: "A link that looks like a button",
-        text: 'Put className={buttonVariants({ variant: "outline" })} on the link instead of rendering a Button as one. It takes variant and size, and its class glowyx is what lets styles.css style the link, so keep it.',
+        text: "Put a Button's classes on the link instead of rendering a Button as one. `buttonVariants` takes `variant` and `size`, and its class `glowyx` is what lets `styles.css` style the link, so keep it.",
+        code: '<a href="/pricing" className={buttonVariants({ variant: "outline" })}>\n  See the prices\n</a>',
       },
       {
         id: "server",
         title: "In a server component",
-        text: 'From the package, import buttonVariants from "glowyx-ui" anywhere. If you copied the source, a server component has to import it from "@/lib/button-variants": your button file is a client module, and calling a function from one on the server fails.',
+        text: "From the package, import `buttonVariants` from `glowyx-ui` anywhere. If you copied the source, a server component has to import it from `@/lib/button-variants`: your button file is a client module, and calling a function from one on the server fails.",
       },
       {
         id: "long-labels",
         title: "Long labels",
-        text: 'A button stays on one line, so a long label can run past a narrow screen. Shorten it and put the rest in the text beside it. Where it has to be long, pass className="h-auto min-h-10 shrink whitespace-normal py-2" to let it wrap.',
+        text: "A button stays on one line, so a long label can run past a narrow screen. Shorten it and put the rest in the text beside it. Where it has to be long, let it wrap:",
+        code: '<Button className="h-auto min-h-10 shrink whitespace-normal py-2">\n  Send the report to everyone in the team\n</Button>',
       },
       {
         id: "colours",
         title: "Your own colours",
-        text: "To recolour one button, set its hover fill as well, such as bg-emerald-700 text-white not-data-disabled:hover:bg-emerald-800. Change only bg-, and it turns to the theme's colour under a pointer. not-data-disabled: keeps it still while it is disabled or loading. A press lays --foreground thinly over any fill, so it hardly shows on a fill of nearly that colour, such as the near-black primary of shadcn/ui's neutral theme: give that one a pressed fill too, such as not-data-disabled:active:bg-primary/70.",
+        text: "To recolour one button, set its hover fill as well, as below. Change only `bg-`, and it turns to the theme's colour under a pointer. `not-data-disabled:` keeps it still while it is disabled or loading. A press lays `--foreground` thinly over any fill, so it hardly shows on a fill of nearly that colour, such as the near-black primary of shadcn/ui's neutral theme: give that one a pressed fill too, such as `not-data-disabled:active:bg-primary/70`.",
+        code: '<Button className="bg-emerald-700 text-white not-data-disabled:hover:bg-emerald-800">\n  Approve\n</Button>',
       },
     ],
     props: [
@@ -2091,7 +2094,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "clickable-cards",
         title: "Clickable cards",
-        text: "To make a whole card toggle its control, put relative on the card and after:absolute after:inset-0 on the Label or FieldLabel. If the control has a name, also put static on the Label or Field that holds it. Otherwise only that part of the card takes the click.",
+        text: "To make a whole card toggle its control, put `relative` on the card and `after:absolute after:inset-0` on the Label or FieldLabel. If the control has a `name`, also put `static` on the Label or Field that holds it. Otherwise only that part of the card takes the click.",
       },
     ],
     accessibility:
@@ -2113,22 +2116,22 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "when-errors-show",
         title: "When an error shows",
-        text: 'Put your Fields in a Form. On submit it checks every constraint, such as required or type="email", shows the FieldError of each wrong Field and focuses the first. Its button needs type="submit", because a Button is type="button" unless you say so.',
+        text: 'Put your Fields in a Form. On submit it checks every constraint, such as `required` or `type="email"`, shows the FieldError of each wrong Field and focuses the first. Its button needs `type="submit"`, because a Button is `type="button"` unless you say so.',
       },
       {
         id: "plain-form",
         title: "In a plain form",
-        text: 'Without Form, a submit never shows a FieldError: people get only the browser\'s own message, and with noValidate they get none. validationMode="onBlur" shows a wrong value when the person leaves the field, and "onChange" shows it while they type. In both, a required field nobody has typed in still shows nothing.',
+        text: 'Without Form, a submit never shows a FieldError: people get only the browser\'s own message, and with `noValidate` they get none. `validationMode="onBlur"` shows a wrong value when the person leaves the field, and `"onChange"` shows it while they type. In both, a required field nobody has typed in still shows nothing.',
       },
       {
         id: "own-checks",
         title: "Your own checks",
-        text: "Set invalid to show the FieldError yourself. A screen reader doesn't announce an error that appears this way: it is read only when the person comes back to the control. For what a server says after a submit, use the errors of Form, which a screen reader does read. Its page says how.",
+        text: "Set `invalid` to show the FieldError yourself. A screen reader doesn't announce an error that appears this way: it is read only when the person comes back to the control. For what a server says after a submit, use the `errors` of Form, which a screen reader does read. Its page says how.",
       },
       {
         id: "long-descriptions",
         title: "Lists in a description",
-        text: "FieldDescription is a paragraph, and HTML allows no list or second paragraph inside one. Pass render={<div />} for those.",
+        text: "FieldDescription is a paragraph, and HTML allows no list or second paragraph inside one. Pass `render={<div />}` for those.",
       },
     ],
     props: [
@@ -2158,22 +2161,22 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "validation",
         title: "Checking on submit",
-        text: 'On submit, each Field checks its constraints, such as required or type="email", and its validate function. While one fails, nothing is sent: every wrong Field shows its FieldError, and the first wrong control gets the focus. After that a Field checks again at each change. A FieldError with no text of its own shows the browser\'s message, or what validate returns. The submit button needs type="submit", because a Button is type="button" unless you say so. All this runs in the browser once the page has loaded, so check the values on your server too.',
+        text: 'On submit, each Field checks its constraints, such as `required` or `type="email"`, and its `validate` function. While one fails, nothing is sent: every wrong Field shows its FieldError, and the first wrong control gets the focus. After that a Field checks again at each change. A FieldError with no text of its own shows the browser\'s message, or what `validate` returns. The submit button needs `type="submit"`, because a Button is `type="button"` unless you say so. All this runs in the browser once the page has loaded, so check the values on your server too.',
       },
       {
         id: "values",
         title: "Reading the values",
-        text: "onFormSubmit gets the values by the name of each Field, in the type its control holds: a number from Number Field, true or false from Checkbox. To let the browser or a React action send the form instead, leave onFormSubmit out. onSubmit runs only once every Field is right, too.",
+        text: "`onFormSubmit` gets the values by the `name` of each Field, in the type its control holds: a number from Number Field, true or false from Checkbox. To let the browser or a React action send the form instead, leave `onFormSubmit` out. `onSubmit` runs only once every Field is right, too.",
       },
       {
         id: "server-errors",
         title: "Errors from a server",
-        text: "When the reply comes, set errors to a new object with a message under the name of each wrong Field. The first of them gets the focus, so a screen reader reads its message. Don't clear errors when you submit: the focus moves only at the first change after a submit. A message goes away by itself once its Field changes, and until then the form isn't sent again. Don't set invalid on the Field for this: the error would show, but nothing would announce it, and the form can't be sent until you take invalid off. A message that belongs to no Field isn't shown: put that one in an Alert.",
+        text: "When the reply comes, set `errors` to a new object with a message under the `name` of each wrong Field. The first of them gets the focus, so a screen reader reads its message. Don't clear `errors` when you submit: the focus moves only at the first change after a submit. A message goes away by itself once its Field changes, and until then the form isn't sent again. Don't set `invalid` on the Field for this: the error would show, but nothing would announce it, and the form can't be sent until you take `invalid` off. A message that belongs to no Field isn't shown: put that one in an Alert.",
       },
       {
         id: "own-messages",
         title: "Your own wording and a server's",
-        text: "A server's message shows only in a FieldError with no text and no match. Text inside a FieldError takes the place of the server's, and one with match never shows for a server's error. To have your own wording as well, return it from the Field's validate and leave out required, whose message is the browser's: one empty FieldError then shows both. Pass aria-required to the control in its place.",
+        text: "A server's message shows only in a FieldError with no text and no `match`. Text inside a FieldError takes the place of the server's, and one with `match` never shows for a server's error. To have your own wording as well, return it from the Field's `validate` and leave out `required`, whose message is the browser's: one empty FieldError then shows both. Pass `aria-required` to the control in its place.",
       },
       {
         id: "reset",
@@ -2183,12 +2186,12 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "react-actions",
         title: "React 19 form actions",
-        text: "Give Form your action in its action prop, and what the action found wrong in its errors prop. After an action React puts the form back to its defaults, whether it saved or not. Return the values with the errors and pass them as the new defaultValue of each control (defaultChecked for a Checkbox or Switch), or what the person typed is gone. For some controls, such as Checkbox and Select, Base UI then warns in development that a default changed. You can ignore that here: the control starts again from the new one.",
+        text: "Give Form your action in its `action` prop, and what the action found wrong in its `errors` prop. After an action React puts the form back to its defaults, whether it saved or not. Return the values with the errors and pass them as the new `defaultValue` of each control (`defaultChecked` for a Checkbox or Switch), or what the person typed is gone. For some controls, such as Checkbox and Select, Base UI then warns in development that a default changed. You can ignore that here: the control starts again from the new one.",
       },
       {
         id: "shadcn-form",
         title: "If you have shadcn/ui's Form",
-        text: "Its form.tsx wraps react-hook-form and shares this one's file name, so the CLI asks before it replaces yours. To keep yours, say no and import Form from @base-ui/react/form where you need this one: Field works in it the same way. What is missing is the spacing between the Fields, and the live region that says an error when the focus is in the wrong control already. With a React action, a server's error on a Radio Group or Checkbox Group that had an answer is lost too.",
+        text: "Its `form.tsx` wraps react-hook-form and shares this one's file name, so the CLI asks before it replaces yours. To keep yours, say no and import Form from `@base-ui/react/form` where you need this one: Field works in it the same way. What is missing is the spacing between the Fields, and the live region that says an error when the focus is in the wrong control already. With a React action, a server's error on a Radio Group or Checkbox Group that had an answer is lost too.",
       },
     ],
     props: [{ component: "Form", rows: formProps, inherits: everyPropOf("form", "Base UI Form") }],
@@ -2331,7 +2334,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "marks",
         title: "A mark beside a label",
-        text: "An icon can stand in the option before its label. For another mark, such as a circle with initials, wrap the mark and the label in a span with the classes flex items-center gap-2, and give the mark shrink-0 to keep its width when the label wraps; Avatar and Badge have it already.",
+        text: "An icon can stand in the option before its label. For another mark, such as a circle with initials, wrap the mark and the label in a span with the classes `flex items-center gap-2`, and give the mark `shrink-0` to keep its width when the label wraps; Avatar and Badge have it already.",
       },
     ],
     props: [
@@ -2380,22 +2383,22 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "several-values",
         title: "Several values",
-        text: "With multiple, the user ticks as many options as they like, and a form submits them all under the one name. The field itself shows none of them once it is closed, so show the choices beside it. showClear adds a button that clears them all. The Multiple example lists them in the field's description and counts them in the placeholder.",
+        text: "With `multiple`, the user ticks as many options as they like, and a form submits them all under the one name. The field itself shows none of them once it is closed, so show the choices beside it. `showClear` adds a button that clears them all. The Multiple example lists them in the field's description and counts them in the placeholder.",
       },
       {
         id: "objects",
         title: "Objects as options",
-        text: "Objects of the form { value, label } work as they are: the label is shown and the value is submitted. For any other object, pass itemToStringLabel, itemToStringValue and isItemEqualToValue, or the field shows it as JSON. TypeScript doesn't take the type of the value from items, so name it: <Combobox<Person> items={people}>. The Objects example has all of it.",
+        text: "Objects of the form `{ value, label }` work as they are: the label is shown and the value is submitted. For any other object, pass `itemToStringLabel`, `itemToStringValue` and `isItemEqualToValue`, or the field shows it as JSON. TypeScript doesn't take the type of the value from `items`, so name it: `<Combobox<Person> items={people}>`. The Objects example has all of it.",
       },
       {
         id: "marks",
         title: "A mark beside a label",
-        text: "A mark of a set size that holds text or an icon, such as a circle with initials, needs the class shrink-0 to keep its width beside a label that wraps; Avatar, Badge, Kbd and icons have it already.",
+        text: "A mark of a set size that holds text or an icon, such as a circle with initials, needs the class `shrink-0` to keep its width beside a label that wraps; Avatar, Badge, Kbd and icons have it already.",
       },
       {
         id: "client-component",
         title: "Client component",
-        text: 'ComboboxList takes a function, so the file that renders a Combobox must be a client component: in Next.js, start it with "use client".',
+        text: 'ComboboxList takes a function, so the file that renders a Combobox must be a client component: in Next.js, start it with `"use client"`.',
       },
     ],
     props: [
@@ -2480,13 +2483,13 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "layout",
         title: "Size and layout",
-        text: "Toggles that don't fit side by side go on to the next line. In a flex row the group doesn't shrink to make room for what is beside it: give a row that has to fit a phone flex-wrap. A vertical group is one column, as wide as its widest toggle.",
+        text: "Toggles that don't fit side by side go on to the next line. In a flex row the group doesn't shrink to make room for what is beside it: give a row that has to fit a phone `flex-wrap`. A vertical group is one column, as wide as its widest toggle.",
       },
       pressedColourNote,
       {
         id: "toggle",
         title: "The Toggle that goes with it",
-        text: "The group is made for our Toggle, which takes its variant and size from it. The shadcn command copies the group alone, so add Toggle from its own page too. If you keep a toggle.tsx of your own, one built on Base UI's Toggle still works in the group, but set its variant and size on each toggle. One built on another library, such as Radix, doesn't take part in the group.",
+        text: "The group is made for our Toggle, which takes its `variant` and `size` from it. The shadcn command copies the group alone, so add Toggle from its own page too. If you keep a `toggle.tsx` of your own, one built on Base UI's Toggle still works in the group, but set its `variant` and `size` on each toggle. One built on another library, such as Radix, doesn't take part in the group.",
       },
     ],
     keyboard: [
@@ -2803,12 +2806,12 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "payload",
         title: "One dialog, several triggers",
-        text: "Give each DialogTrigger a payload, and pass Dialog a function as its children: it receives the payload of the trigger that opened it. The Several triggers example below shows it. Dialog<Member> gives that payload its type. In Next.js, do this in a client component: a server component cannot pass a function. Alert Dialog and Drawer work the same way.",
+        text: "Give each DialogTrigger a `payload`, and pass Dialog a function as its children: it receives the payload of the trigger that opened it. The Several triggers example below shows it. `Dialog<Member>` gives that payload its type. In Next.js, do this in a client component: a server component cannot pass a function. Alert Dialog and Drawer work the same way.",
       },
       {
         id: "payload-values",
         title: "What to pass as a payload",
-        text: "A payload has to be the same on every render, so pass an item of your data, a string or an id. An object written inside the function is new each time, and React stops with an error. If you set open yourself, the dialog still has the payload of the last trigger pressed. For a dialog that starts empty, such as New member, use a DialogTrigger without a payload.",
+        text: "A payload has to be the same on every render, so pass an item of your data, a string or an id. An object written inside the function is new each time, and React stops with an error. If you set `open` yourself, the dialog still has the payload of the last trigger pressed. For a dialog that starts empty, such as New member, use a DialogTrigger without a payload.",
       },
       descriptionNote("DialogDescription"),
     ],
@@ -3054,12 +3057,12 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "marks",
         title: "A mark beside a label",
-        text: "A mark of a set size that holds text or an icon, such as a circle with initials, needs the class shrink-0 to keep its width beside a label that wraps; Avatar, Badge, Kbd and icons have it already.",
+        text: "A mark of a set size that holds text or an icon, such as a circle with initials, needs the class `shrink-0` to keep its width beside a label that wraps; Avatar, Badge, Kbd and icons have it already.",
       },
       {
         id: "dialogs",
         title: "Asking before an item acts",
-        text: "To confirm an action such as Delete, let the item's onClick open an Alert Dialog whose open state you hold, as the last example does. The item stays a menu item for screen readers, and closing the dialog puts the focus back on the menu's button. An AlertDialogTrigger that renders a MenuItem looks the same, but is read as a button inside the menu.",
+        text: "To confirm an action such as Delete, let the item's `onClick` open an Alert Dialog whose open state you hold, as the last example does. The item stays a menu item for screen readers, and closing the dialog puts the focus back on the menu's button. An AlertDialogTrigger that renders a MenuItem looks the same, but is read as a button inside the menu.",
       },
     ],
     props: [
@@ -3296,7 +3299,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "pinned-and-hidden",
         title: "Pinned buttons and hidden text",
-        text: "To keep a button or a fade in place while the content scrolls, put it beside the Scroll Area, in a box with position: relative. Inside the Scroll Area, it scrolls away once the content has a form control with a name. If the content has visually hidden text of your own, wrap the content in a box with position: relative. Otherwise that text can add blank space at the end of the page.",
+        text: "To keep a button or a fade in place while the content scrolls, put it beside the Scroll Area, in a box with `position: relative`. Inside the Scroll Area, it scrolls away once the content has a form control with a `name`. If the content has visually hidden text of your own, wrap the content in a box with `position: relative`. Otherwise that text can add blank space at the end of the page.",
       },
     ],
     keyboard: [
@@ -3326,7 +3329,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "whole-headings",
         title: "Whole headings",
-        text: "Put Gradient Text inside the heading, as above. If you make it the heading with render, give it some padding at the bottom: with a tight line height the tails of g and y are cut off.",
+        text: "Put Gradient Text inside the heading, as above. If you make it the heading with `render`, give it some padding at the bottom: with a tight line height the tails of g and y are cut off.",
       },
     ],
     examples: ["gradient-text-basic", "gradient-text-custom"],
@@ -3348,7 +3351,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "parent",
         title: "The parent it fills",
-        text: 'Aurora fills its parent and sits behind the rest of its content. For that the parent needs position: relative, isolation: isolate and overflow: hidden. The code above sets them in style, which works in any project. With Tailwind, className="relative isolate overflow-hidden" does the same.',
+        text: 'Aurora fills its parent and sits behind the rest of its content. For that the parent needs `position: relative`, `isolation: isolate` and `overflow: hidden`. The code above sets them in `style`, which works in any project. With Tailwind, `className="relative isolate overflow-hidden"` does the same.',
       },
     ],
     examples: ["aurora-hero"],
@@ -3374,7 +3377,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     notes: [
       layoutNote(
-        'A Line Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by the width of an @container around it. Without Tailwind, those classes do nothing or leave the plot no height: write style={{ height: "20rem" }} instead.',
+        'A Line Chart is 16rem tall. Pass `className` to change that, such as `h-80`, or `@4xl:h-72` to size it by the width of an `@container` around it. Without Tailwind, those classes do nothing or leave the plot no height: write `style={{ height: "20rem" }}` instead.',
       ),
       chartColoursNote,
     ],
@@ -3411,7 +3414,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     notes: [
       layoutNote(
-        'A vertical Bar Chart is 16rem tall. Pass className to change that, such as h-80, or @4xl:h-72 to size it by the width of an @container around it. Without Tailwind, those classes do nothing or leave the plot no height: write style={{ height: "20rem" }} instead. A horizontal one grows with its rows.',
+        'A vertical Bar Chart is 16rem tall. Pass `className` to change that, such as `h-80`, or `@4xl:h-72` to size it by the width of an `@container` around it. Without Tailwind, those classes do nothing or leave the plot no height: write `style={{ height: "20rem" }}` instead. A horizontal one grows with its rows.',
       ),
       chartColoursNote,
     ],
@@ -3443,7 +3446,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     notes: [
       layoutNote(
-        `A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower. Pass className to limit it, such as max-w-md. Without Tailwind, write style={{ maxWidth: "28rem" }} instead. To centre a donut, give it a width under 24rem, such as w-72: its ring then stands in the middle, above the legend.`,
+        `A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower. Pass \`className\` to limit it, such as \`max-w-md\`. Without Tailwind, write \`style={{ maxWidth: "28rem" }}\` instead. To centre a donut, give it a width under 24rem, such as \`w-72\`: its ring then stands in the middle, above the legend.`,
       ),
       chartColoursNote,
     ],
@@ -3466,7 +3469,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "layout",
         title: "Size and layout",
-        text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. Pass className to change that, such as h-6 w-16. Without Tailwind, set width and height in style instead. To fill what text leaves of a flex row, use flex-1: w-full would push the text or the line out of it. The line runs from the lowest value to the highest, not from zero, so a small change can fill the whole height. It doesn't mirror in right-to-left pages, so time runs left to right.",
+        text: "A Sparkline is 6rem wide and 2rem tall, in line with the text around it. Pass `className` to change that, such as `h-6 w-16`. Without Tailwind, set `width` and `height` in `style` instead. To fill what text leaves of a flex row, use `flex-1`: `w-full` would push the text or the line out of it. The line runs from the lowest value to the highest, not from zero, so a small change can fill the whole height. It doesn't mirror in right-to-left pages, so time runs left to right.",
       },
       chartColoursNote,
     ],

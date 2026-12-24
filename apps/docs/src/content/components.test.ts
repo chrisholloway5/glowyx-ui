@@ -66,6 +66,13 @@ describe("componentDocs", () => {
     }
   });
 
+  it("closes every backtick that marks code in a note", () => {
+    for (const doc of componentDocs) {
+      for (const { id, text } of doc.notes ?? [])
+        expect(text.split("`").length % 2, `${doc.slug}: ${id}`).toBe(1);
+    }
+  });
+
   it("gives every page at least one props table", () => {
     for (const doc of componentDocs) {
       expect(doc.props.length, doc.slug).toBeGreaterThan(0);
@@ -85,7 +92,7 @@ describe("effect pages", () => {
       '<section style={{ position: "relative", isolation: "isolate", overflow: "hidden" }}>',
     );
     expect(aurora?.notes?.[0]?.text).toContain(
-      "position: relative, isolation: isolate and overflow: hidden",
+      "`position: relative`, `isolation: isolate` and `overflow: hidden`",
     );
   });
 
@@ -115,7 +122,7 @@ describe("chart pages", () => {
     expect(chartColoursNote).toEqual({
       id: "chart-colours",
       title: "Chart colours",
-      text: "Charts draw their series in five colour tokens, --chart-1 to --chart-5. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
+      text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
     });
   });
 
@@ -123,7 +130,7 @@ describe("chart pages", () => {
     const sparkline = charts.find((doc) => doc.slug === "sparkline");
     // styles.css has no w-16, so without Tailwind that class would leave a sparkline no width.
     expect(sparkline?.notes?.[0]?.text).toContain(
-      "Pass className to change that, such as h-6 w-16. Without Tailwind, set width and height in style instead.",
+      "Pass `className` to change that, such as `h-6 w-16`. Without Tailwind, set `width` and `height` in `style` instead.",
     );
   });
 
