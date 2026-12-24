@@ -218,9 +218,10 @@ describe.each(looks)("$name", ({ light, dark }) => {
       /:hover:bg-\[color-mix\(in_oklab,--theme\(--color-([\w-]+)\)_(\d+)%,--theme\(--color-foreground\)\)\]/.exec(
         classes,
       );
-    // A name, or a variable that begins as one: bg-(--…-fill,--theme(--color-destructive)).
+    // A name, or the one that a variable falls back to, for none of these themes sets the variable:
+    // bg-(--primary-hover,color-mix(…--theme(--color-primary)_90%,transparent)), bg-(--…-fill,…)/90.
     const plain =
-      /:hover:bg-(?:\(--[\w-]+,--theme\(--color-)?([a-z]+)(?:\)\))?(?:\/(\d+))?(?: |$)/.exec(
+      /:hover:bg-(?:\([^ ]*?--theme\(--color-)?([a-z]+)(?:\)(?:_(\d+)%,transparent\))?\)+)?(?:\/(\d+))?(?: |$)/.exec(
         classes,
       );
     // A link with a label is underlined instead.
@@ -235,7 +236,11 @@ describe.each(looks)("$name", ({ light, dark }) => {
               "oklab",
             )(1 - Number(mix[2]) / 100)
           : plain
-            ? blend(token(plain[1] ?? ""), Number(plain[2] ?? 100) / 100, token(surface))
+            ? blend(
+                token(plain[1] ?? ""),
+                Number(plain[2] ?? plain[3] ?? 100) / 100,
+                token(surface),
+              )
             : rest;
         for (const [state, under] of Object.entries({ rest, hover })) {
           const pressed = blend(token("foreground"), Number(press[1]) / 100, formatCss(under));

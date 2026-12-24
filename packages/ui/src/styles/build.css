@@ -108,6 +108,12 @@
   border-style: solid;
 }
 
+/* Room for the shadow of a card in `depth-hard`, which preset-shadow.css can only ask for in a layer. */
+:where([data-slot][class~="bg-card"][class~="shadow-xs"]) {
+  margin-inline-end: var(--glowyx-depth-room, 0);
+  margin-block-end: var(--glowyx-depth-room, 0);
+}
+
 /* The browser has a border colour of its own for these. */
 :where(button[data-slot], fieldset[data-slot], input[data-slot], textarea[data-slot]) {
   border-color: currentcolor;

@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
+import { variables } from "../src/generated/variables";
 import { counts } from "../src/lists/counts";
 import { variableGroups } from "../src/lists/groups";
+import { countOf, findVariables } from "../src/site/variables/rows";
 import { axeProblems } from "./axe-problems";
 
 test("every group of variables has its page, with a row for each", async ({ page }) => {
@@ -22,15 +24,19 @@ test("a colour on the page of all leads to its row", async ({ page }) => {
 });
 
 test("a word finds variables of every group, and stays in the address", async ({ page }) => {
-  await page.goto("/docs/variables/charts/");
+  // What is typed before the script is there would reach nothing.
+  await page.goto("/docs/variables/charts/", { waitUntil: "networkidle" });
   const field = page.getByRole("searchbox", { name: "Find a variable" });
   await field.fill("--radius");
+  const found = findVariables(variables, "--radius");
+  expect(found.length).toBeGreaterThan(1);
+  const count = found.reduce((sum, group) => sum + countOf(group), 0);
   const rows = page.getByRole("main").getByRole("rowheader");
-  await expect(rows).toHaveCount(1);
-  await expect(rows).toContainText("--radius");
+  await expect(rows).toHaveCount(count);
+  await expect(rows.getByText("--radius", { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\?q=--radius$/);
   await page.reload();
-  await expect(rows).toHaveCount(1);
+  await expect(rows).toHaveCount(count);
   await field.fill("");
   await expect(rows).toHaveCount(variableGroups.charts?.count ?? 0);
 });

@@ -2,11 +2,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { expect, type Page, test } from "@playwright/test";
+import { limits } from "../../../scripts/docs/limits";
 import { isDrawn, itemHref } from "../src/content/kinds";
 import { items } from "../src/lists/items";
-
-/** What each page may weigh in script, gzipped: Next.js, React and the site's frame are most of it. */
-const MOST = 300_000;
 
 const src = join(import.meta.dirname, "..", "src");
 
@@ -33,7 +31,7 @@ const wordsOfOne = words.filter(
     !words.some((other) => other.word === word && other.item !== item),
 );
 
-/** Every script the page brings at first. */
+/** Every script the page brings, with what it fetches once it stands. */
 async function scriptsOf(page: Page, path: string): Promise<string[]> {
   const bodies: Promise<string>[] = [];
   page.on("response", (response) => {
@@ -56,6 +54,6 @@ for (const id of ["combobox", "line-chart", "separator"]) {
     // Words that never reach a script would prove nothing.
     if (wordsOfOne.some((mark) => mark.item === item)) expect(found).not.toEqual([]);
     const weight = scripts.reduce((sum, text) => sum + gzipSync(text).length, 0);
-    expect(weight).toBeLessThan(MOST);
+    expect(weight).toBeLessThan(limits.drawn.script);
   });
 }

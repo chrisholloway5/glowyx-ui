@@ -90,9 +90,21 @@
     [class*="transition-shadow"],
     [class*="transition-all"],
     [class~="transition"]
-  )[class][class],
-  [class*="before:transition"][class][class]::before,
-  [class*="after:transition"][class][class]::after {
+  )[class][class]:where(
+    :is(.motion-none, .motion-calm, .motion-quick),
+    :is(.motion-none, .motion-calm, .motion-quick) *,
+    :host(:is(.motion-none, .motion-calm, .motion-quick)) *
+  ),
+  [class*="before:transition"][class][class]:where(
+    :is(.motion-none, .motion-calm, .motion-quick),
+    :is(.motion-none, .motion-calm, .motion-quick) *,
+    :host(:is(.motion-none, .motion-calm, .motion-quick)) *
+  )::before,
+  [class*="after:transition"][class][class]:where(
+    :is(.motion-none, .motion-calm, .motion-quick),
+    :is(.motion-none, .motion-calm, .motion-quick) *,
+    :host(:is(.motion-none, .motion-calm, .motion-quick)) *
+  )::after {
     transition-duration: calc(
       var(--tw-duration, var(--default-transition-duration, 150ms)) *
       var(--glowyx-motion, 1)
@@ -113,7 +125,7 @@
     [class*="transition-shadow"],
     [class*="transition-all"],
     [class~="transition"]
-  )[class][class] {
+  )[class][class]:where(.motion-springy, .motion-springy *, :host(.motion-springy) *) {
     transition-duration: calc(
       var(--tw-duration, var(--default-transition-duration, 150ms)) *
       var(--glowyx-motion-swing, var(--glowyx-motion, 1))
@@ -124,7 +136,11 @@
     );
   }
 
-  [data-slot="button"]:active:not(:disabled, [data-disabled]) {
+  [data-slot="button"]:active:not(:disabled, [data-disabled], [class*="active:scale-"]):where(
+    .motion-springy,
+    .motion-springy *,
+    :host(.motion-springy) *
+  ) {
     scale: var(--glowyx-press-scale, 1);
   }
 

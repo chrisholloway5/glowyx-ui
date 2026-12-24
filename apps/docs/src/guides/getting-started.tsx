@@ -2,12 +2,13 @@ import type { ReactNode } from "react";
 import { movedSections } from "../content/moved.ts";
 import { npmVersion } from "../content/on-npm.ts";
 import { nameRegistry } from "../content/recipes.ts";
+import { shadcnFiles } from "../content/shadcn-files.ts";
 import { REGISTRY_URL } from "../content/site.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
 import { CodeBlock } from "../site/code-block";
-import { A, GuideLink, List, Snippet } from "../site/guide-parts";
+import { A, GuideLink, List, Names, Snippet } from "../site/guide-parts";
 import { InstallCommand } from "../site/install-command";
 import { MovedSection } from "../site/moved-section";
 import { InlineCode, P, PartLink, SubHeading } from "../site/prose";
@@ -30,8 +31,11 @@ function versionsAfter(version: string) {
 }
 const next = versionsAfter(npmVersion());
 
-/** A theme that an app adds to the one that it starts with. */
-const theme = items.find(({ id, kind }) => kind === "theme" && id.startsWith("theme-"));
+/** What an app adds to the theme that it starts with: another one of ours, or a preset. */
+const theme = items.find(({ id, kind }) => kind === "theme" && /^(?:theme|preset)-/.test(id));
+
+/** Ours whose file has the name of one of shadcn/ui's. A piece's file is named after its id. */
+const sameFile = items.filter(({ id }) => shadcnFiles.includes(id)).map(({ id }) => id);
 
 /** A section that has a page now. Its old address stays here, on the line that leads there. */
 function Moved({
@@ -145,8 +149,9 @@ export const guide: Guide = {
           <SubHeading id="only-what-you-use">With Tailwind, only what you use</SubHeading>
           <P>
             <InlineCode>theme.css</InlineCode> brings the classes of every component, those you
-            never use too. To keep them out, take <InlineCode>theme-only.css</InlineCode>, which has
-            the same theme and needs Tailwind 4.1, and add one line for each component:
+            never use too: more than 150 kB of CSS, gzipped. <InlineCode>theme-only.css</InlineCode>{" "}
+            has the same theme and leaves the classes to you. It needs Tailwind 4.1. With Button
+            alone, the whole stylesheet is then under 10 kB. Add one line for each component:
           </P>
           <CodeBlock
             lang="css"
@@ -159,7 +164,8 @@ ${sourceLine(files.button ?? [])}`}
           />
           <P>
             The last line names the files that Button needs, itself first. Leave the others as they
-            are. The paths suit a stylesheet in a folder beside{" "}
+            are. Each component's page has its line, under Installation, in “For a smaller
+            stylesheet”. The paths suit a stylesheet in a folder beside{" "}
             <InlineCode>node_modules</InlineCode>, such as <InlineCode>src</InlineCode> or{" "}
             <InlineCode>app</InlineCode>.
           </P>
@@ -244,7 +250,7 @@ ${sourceLine(files.button ?? [])}`}
           </P>
           {theme ? (
             <>
-              <P>One of the package's other themes goes in the same layer, below the import:</P>
+              <P>A preset or another of our themes goes in the same layer, below the import:</P>
               <CodeBlock
                 lang="css"
                 code={`@import "glowyx-ui/themes/${theme.id}.css"\n  layer(glowyx);`}
@@ -345,7 +351,12 @@ ${sourceLine(files.button ?? [])}`}
             you the line to paste.
           </P>
           <P>
-            TypeScript finds paths such as <InlineCode>glowyx-ui/button</InlineCode> with{" "}
+            In the package, each component has a path of its own as well, such as{" "}
+            <InlineCode>glowyx-ui/dialog</InlineCode>. Both give you the same component.{" "}
+            <GuideLink to="vite" hash="in-development">
+              With Vite
+            </GuideLink>{" "}
+            its own path starts sooner. TypeScript finds these paths with{" "}
             <InlineCode>moduleResolution</InlineCode> set to <InlineCode>bundler</InlineCode>,{" "}
             <InlineCode>node16</InlineCode> or <InlineCode>nodenext</InlineCode>, not with the old{" "}
             <InlineCode>node</InlineCode>.
@@ -362,11 +373,14 @@ ${sourceLine(files.button ?? [])}`}
           <P>Most parts have the names you know. These names, props and values differ:</P>
           <ShadcnNames />
           <SubHeading id="beside-shadcn-ui">Keep both</SubHeading>
+          {/* Not a P, which can't hold a list that opens. */}
+          <div className="max-w-[36rem] text-pretty leading-7">
+            Some of our components have the same file name as one of shadcn/ui's:{" "}
+            <Names ids={sameFile} />. Copied into the same folder, ours would replace yours.
+          </div>
           <P>
-            Most of our components, apart from the effects and charts, share a file name with one of
-            shadcn/ui's. Copied into the same folder, ours would replace yours. To keep both, give
-            ours a folder. Change one alias in <InlineCode>components.json</InlineCode> before you
-            add them:
+            To keep both, give ours a folder. Change one alias in{" "}
+            <InlineCode>components.json</InlineCode> before you add them:
           </P>
           <CodeBlock lang="json" title="components.json" code={`"ui": "@/components/glowyx-ui"`} />
           <P>
@@ -378,8 +392,8 @@ ${sourceLine(files.button ?? [])}`}
           <P>
             Replace a Dialog, Sheet or Alert Dialog together with everything that opens inside it,
             and a menu together with the dialog it opens. In a shadcn/ui dialog that is built on
-            Radix, our Select, Combobox, Menu and Popover don't work: a press on an option does
-            nothing.
+            Radix, our Select, Combobox, Menu and Popover don't work: Select's list doesn't open,
+            and a press inside the others does nothing.
           </P>
           <P>
             If that dialog has to stay for now, give its <InlineCode>DialogContent</InlineCode> a

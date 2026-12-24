@@ -122,7 +122,7 @@ The style is in the name: `CalendarIcon` is the outline, and the others are `Cal
 | `glowyx-ui/button` | The same, each from a path of its own |
 | `glowyx-ui/icons/calendar` | One drawing in five styles. `glowyx-ui/icons` has all of them |
 | `glowyx-ui/theme.css` | For Tailwind CSS v4: the theme, and the classes of every component |
-| `glowyx-ui/theme-only.css` | For Tailwind CSS v4: the theme alone, to [add the classes you use](https://glowyx-ui.com/docs/getting-started/#only-what-you-use) |
+| `glowyx-ui/theme-only.css` | For Tailwind CSS 4.1 or later: the theme alone, to [add the classes you use](https://glowyx-ui.com/docs/getting-started/#only-what-you-use) |
 | `glowyx-ui/styles.css` | Without Tailwind CSS: the theme and the classes, ready-made |
 | `glowyx-ui/themes/preset-brand.css` | One trait over any theme, by a class such as `brand-teal`. There are [files](https://glowyx-ui.com/docs/themes/#presets) for greys, corners, density, depth, motion, text size, more contrast and others too |
 | `glowyx-ui/themes/effect-gradients.css` | Gradients for your own elements. [Shadows, frosted surfaces and edges](https://glowyx-ui.com/docs/themes/) have files too. Without Tailwind CSS, take them from `themes/plain` |

@@ -68,34 +68,79 @@
 }
 
 /* theme.css and styles.css let Tailwind's own steps follow, and these are the sizes between them. */
-:is([class^="text-[0.625rem]"], [class*=" text-[0.625rem]"]) {
+:is([class^="text-[0.625rem]"], [class*=" text-[0.625rem]"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
   font-size: max(
     0.625rem,
     calc(0.625rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
   );
 }
 
-:is([class^="text-[0.6875rem]"], [class*=" text-[0.6875rem]"]) {
+:is([class^="text-[0.6875rem]"], [class*=" text-[0.6875rem]"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
   font-size: max(
     0.6875rem,
     calc(0.6875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
   );
 }
 
-:is([class^="text-[0.8125rem]"], [class*=" text-[0.8125rem]"]) {
+:is([class^="text-[0.8125rem]"], [class*=" text-[0.8125rem]"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
   font-size: max(
     0.75rem,
     calc(0.8125rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
   );
 }
 
-:is([class^="text-[0.9375rem]"], [class*=" text-[0.9375rem]"]) {
+:is([class^="text-[0.9375rem]"], [class*=" text-[0.9375rem]"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
   font-size: max(
     0.75rem,
     calc(0.9375rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
   );
 }
 
-:is([class^="text-[0.8125rem]/5"], [class*=" text-[0.8125rem]/5"]) {
+:is([class^="text-[0.8125rem]/5"], [class*=" text-[0.8125rem]/5"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
   line-height: calc(1.25rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
 }

@@ -1,5 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { type Selector, transform } from "lightningcss";
 import { describe, expect, it } from "vitest";
 import { classesOf } from "../../../apps/docs/src/site/themes/class-file.ts";
 import { loadLibrary } from "../../items/library.ts";
@@ -71,6 +72,63 @@ describe("the files of the settings of shape and feel", () => {
       }
     },
   );
+});
+
+/** Whether the selector matches nothing without one of the classes, in whichever way it matches. */
+const needs = (selector: Selector, names: ReadonlySet<string>): boolean =>
+  selector.some((part) => {
+    if (part.type === "class") return names.has(part.name);
+    if (part.type !== "pseudo-class" || part.kind === "not") return false;
+    if (part.kind === "host") return needs(part.selectors ?? [], names);
+    const ways = "selectors" in part && part.selectors ? part.selectors : [];
+    return ways.length > 0 && ways.every((way) => needs(way, names));
+  });
+
+/** How many rules a file has, and the lines of those that reach a page without the classes. */
+function rulesOf(css: string, names: ReadonlySet<string>) {
+  const loose: number[] = [];
+  let count = 0;
+  transform({
+    filename: "preset.css",
+    code: Buffer.from(css),
+    visitor: {
+      Rule: {
+        // Who asks the system for more contrast gets it without a class, as mode-contrast says.
+        media: (rule) =>
+          JSON.stringify(rule.value.query).includes("prefers-contrast") ? [] : undefined,
+        style(rule) {
+          count++;
+          if (!rule.value.selectors.every((selector) => needs(selector, names)))
+            loose.push(rule.value.loc.line + 1);
+        },
+      },
+    },
+  });
+  return { count, loose };
+}
+
+describe("a page that has none of a file's classes", () => {
+  const themes = join(repo, "packages/ui/src/themes");
+  const files = readdirSync(themes).filter((name) => /^(preset|mode)-.+\.css$/.test(name));
+
+  it.each(files)("stays as it was when it imports %s", (file) => {
+    const css = readFileSync(join(themes, file), "utf8");
+    const { count, loose } = rulesOf(css, new Set(classesOf(css).map(({ name }) => name)));
+    expect(count).toBeGreaterThan(0);
+    expect(loose, "the lines of the rules that change it").toEqual([]);
+  });
+
+  it.each([
+    [".c", 1],
+    [":host", 1],
+    ["p:not(.a)", 1],
+    ["p:where(.a, .c)", 1],
+    [".a, p", 1],
+    [".a.a, :host(.a)", 0],
+    ["p:where(:is(.a, .b), :is(.a, .b) *, :host(.a) *)", 0],
+  ])("would be changed by %s: %d", (selector, count) => {
+    expect(rulesOf(`${selector} { top: 0 }`, new Set(["a", "b"])).loose).toHaveLength(count);
+  });
 });
 
 /** A length in pixels at the usual size of the root. */

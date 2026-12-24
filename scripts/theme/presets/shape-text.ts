@@ -1,5 +1,5 @@
 /** preset-text.css: four text sizes for a page or a part of it, on top of what the browser is set to. */
-import { lines, type ShapeSheet, usage, type Values } from "./shape-sheet.ts";
+import { inside, lines, type ShapeSheet, usage, type Values } from "./shape-sheet.ts";
 
 export const scales = { small: 0.9375, normal: 1, large: 1.125, largest: 1.25 } as const;
 
@@ -19,8 +19,11 @@ const controls: Values = {
 };
 const of = (scale: number): Values => ({ "glowyx-type-scale": String(scale), ...controls });
 
-/** The class itself, not the same behind a `sm:` or a `hover:`. */
-const has = (word: string) => `:is([class^="${word}"], [class*=" ${word}"])`;
+/** A text that has another size from some width on keeps both. */
+const steady = `:not(${["sm", "md", "lg", "xl"].map((width) => `[class*="${width}:text-"]`).join(", ")})`;
+const anywhere = inside(...Object.keys(scales).map((name) => `letters-${name}`));
+/** The class itself, not the same behind a `sm:` or a `hover:`, in a part that has a text size. */
+const has = (word: string) => `:is([class^="${word}"], [class*=" ${word}"])${steady}${anywhere}`;
 
 export const text: ShapeSheet = {
   id: "preset-text",
