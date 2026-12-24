@@ -66,6 +66,19 @@ export function sampleLine(points: readonly SamplePoint[], max: number): number[
   return kept;
 }
 
+/**
+ * One list of indices for lines that share their rows, such as the layers of a stack: thinned each by itself, a layer
+ * and the one on it would keep different rows, and part between them. Every line's peaks and gaps are kept, and as many
+ * rows as fit into `max`.
+ */
+export function sampleLines(lines: readonly (readonly SamplePoint[])[], max: number): number[] {
+  // Lines often keep the same rows, so a fair share for each would leave most of `max` unused.
+  for (let each = max; ; each = Math.floor(each * 0.75)) {
+    const kept = new Set(lines.flatMap((line) => sampleLine(line, each)));
+    if (!(kept.size > max && each >= 4)) return [...kept].sort((a, b) => a - b);
+  }
+}
+
 /** The keys of `T` that may hold a time. */
 export type TimeKey<T> = {
   [K in keyof T]-?: T[K] extends string | number | Date | null | undefined ? K : never;

@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { groupByTime, sampleLine } from "./chart-sampling.js";
+import { groupByTime, sampleLine, sampleLines } from "./chart-sampling.js";
 import type { LabelKey, NumericKey } from "./chart-utils.js";
 
 /** A small seeded generator, so the random rows are the same on every run. */
@@ -124,6 +124,33 @@ describe("sampleLine", () => {
     const line = points(all(100_000).map(() => random()));
     expect(best(() => sampleLine(line.slice(0, 10_000), 500))).toBeLessThan(10);
     expect(best(() => sampleLine(line, 500))).toBeLessThan(50);
+  });
+});
+
+describe("sampleLines", () => {
+  it("keeps the peaks and gaps of every line in one list, and uses most of max", () => {
+    const random = seeded(4);
+    const lines = all(6).map(() => points(all(3_000).map(() => random())));
+    lines.forEach((line, i) => {
+      line[500 * i + 7] = { x: 500 * i + 7, y: 2 };
+    });
+    lines[2]?.splice(2_000, 1, { x: 2_000, y: null });
+    const kept = sampleLines(lines, 300);
+    expect(kept).toEqual([...new Set(kept)].sort((a, b) => a - b));
+    expect(kept.length).toBeLessThanOrEqual(300);
+    expect(kept.length).toBeGreaterThan(200);
+    expect(kept).toEqual(
+      expect.arrayContaining([0, 7, 507, 1_007, 1_507, 1_999, 2_000, 2_001, 2_007, 2_507, 2_999]),
+    );
+  });
+
+  it("does as sampleLine for one line, and takes none and a max that is none", () => {
+    const line = points(all(1_000).map((i) => i % 17));
+    expect(sampleLines([line], 60)).toEqual(sampleLine(line, 60));
+    expect(sampleLines([], 60)).toEqual([]);
+    for (const max of [0, -5, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(sampleLines([line], max)).toEqual(sampleLine(line, max));
+    }
   });
 });
 
