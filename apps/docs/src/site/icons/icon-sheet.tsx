@@ -119,7 +119,9 @@ function Take({
         {line ? (
           <span className="block text-muted-foreground text-xs">{line}</span>
         ) : (
-          <code className="wrap-anywhere block font-mono text-code leading-5">{code}</code>
+          <code dir="ltr" className="wrap-anywhere block text-start font-mono text-code leading-5">
+            {code}
+          </code>
         )}
       </span>
       <Button
@@ -235,7 +237,9 @@ function Body({
                 // biome-ignore lint/security/noDangerouslySetInnerHtml: paths of our own drawings
                 dangerouslySetInnerHTML={{ __html: art ? inside(art) : "" }}
               />
-              <span className="text-muted-foreground text-xs tabular-nums">{size} px</span>
+              <span dir="ltr" className="text-muted-foreground text-xs tabular-nums">
+                {size} px
+              </span>
             </li>
           ))}
         </ul>
@@ -256,6 +260,7 @@ function Body({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Button
             variant="outline"
+            className="h-auto min-h-10 max-w-full shrink whitespace-normal"
             disabled={!art}
             onClick={() => {
               if (art)

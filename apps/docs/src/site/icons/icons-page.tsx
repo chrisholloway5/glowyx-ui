@@ -9,6 +9,7 @@ import { withBasePath } from "../base-path";
 import { DocsPage } from "../docs-page";
 import { pageAt } from "../page-metadata";
 import { TextLink } from "../prose";
+import { StructuredData } from "../structured-data";
 import { iconStyles } from "./art";
 import { archive, firstShapes, sampleOf } from "./files";
 import { IconFinder } from "./finder";
@@ -23,7 +24,7 @@ const SAMPLE = { id: "camera", category: "media" };
 
 function Archive({ file, children }: { file: ReturnType<typeof archive>; children: ReactNode }) {
   return (
-    <span className="whitespace-nowrap">
+    <span>
       <a
         href={withBasePath(file.href)}
         download
@@ -99,27 +100,30 @@ const Others = ({ category }: { category: string }) => (
 
 /** The page of all drawn icons, or of one category, whose icons all stand in the HTML. */
 export function IconsPage({ category }: { category?: string }) {
-  const { title } = pageAt(category ? `/docs/icons/${category}/` : "/docs/icons/");
+  const path = category ? `/docs/icons/${category}/` : "/docs/icons/";
   const names = icons.flatMap(([id, rows]) =>
     !category || id === category ? rows.map(([icon]) => icon) : [],
   );
   const count = category ? names.length : counts.drawings;
   return (
-    <DocsPage
-      title={title}
-      path={category ? <TextLink href="/docs/icons/">Icons</TextLink> : undefined}
-      lead={`${number(count)} drawings, each in five styles, to copy as a component, JSX or SVG.`}
-      facts={category ? undefined : <Downloads />}
-      wide={
-        <IconFinder
-          {...(category && { category })}
-          first={firstShapes(category ? names : names.slice(0, FIRST))}
-          sample={sampleOf(SAMPLE.id, SAMPLE.category)}
-          onNpm={onNpm("icons")}
-        />
-      }
-      sections={[]}
-      foot={category ? <Others category={category} /> : <More />}
-    />
+    <>
+      <StructuredData path={path} />
+      <DocsPage
+        title={pageAt(path).title}
+        path={category ? <TextLink href="/docs/icons/">Icons</TextLink> : undefined}
+        lead={`${number(count)} drawings, each in five styles, to copy as a component, JSX or SVG.`}
+        facts={category ? undefined : <Downloads />}
+        wide={
+          <IconFinder
+            {...(category && { category })}
+            first={firstShapes(category ? names : names.slice(0, FIRST))}
+            sample={sampleOf(SAMPLE.id, SAMPLE.category)}
+            onNpm={onNpm("icons")}
+          />
+        }
+        sections={[]}
+        foot={category ? <Others category={category} /> : <More />}
+      />
+    </>
   );
 }

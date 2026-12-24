@@ -52,7 +52,7 @@ export function StyleSwitch({
         // Pressed again, a style stays: there is always one.
         if (style) onValueChange(style as IconStyle);
       }}
-      className={`grid w-full grid-cols-5 gap-1 ${className ?? ""}`}
+      className={`grid w-full grid-cols-[repeat(auto-fit,minmax(3.15rem,1fr))] gap-1 ${className ?? ""}`}
     >
       {iconStyles.map((style) => (
         <Toggle
@@ -126,7 +126,7 @@ export function ColorSettings({
           </Button>
         }
       />
-      <PopoverContent align="end" className="flex w-72 flex-col gap-5">
+      <PopoverContent align="end" className="flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-5">
         <PopoverTitle className="sr-only">Colour of the icons</PopoverTitle>
         <ToggleGroup
           aria-label="Colours of the theme"
@@ -134,7 +134,7 @@ export function ColorSettings({
           onValueChange={([next]) => {
             if (next) onChange({ color: next === "text" ? "" : next });
           }}
-          className="grid grid-cols-4 gap-2"
+          className="grid grid-cols-[repeat(auto-fit,minmax(3.25rem,1fr))] gap-2"
         >
           {Object.entries(themeColors).map(([name, title]) => (
             <Toggle

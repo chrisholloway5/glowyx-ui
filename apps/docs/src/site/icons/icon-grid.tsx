@@ -130,7 +130,7 @@ export function IconGrid({
             className={
               quiet
                 ? "sr-only"
-                : "flex text-foreground @2xl:scroll-mt-40 scroll-mt-20 items-baseline gap-2 font-semibold text-lg"
+                : "flex text-foreground @2xl:scroll-mt-40 scroll-mt-20 flex-wrap items-baseline gap-x-2 font-semibold text-lg"
             }
           >
             {href ? (

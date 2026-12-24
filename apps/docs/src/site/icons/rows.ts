@@ -64,10 +64,10 @@ function nearest(word: string, known: Iterable<string>): string | undefined {
 export function suggestions(rows: readonly NameRow[], query: string): readonly string[] {
   const asked = wordsOf(query);
   const finds = (text: string) => findPieces(rows, text).length > 0;
-  let known: Set<string> | undefined;
+  const known = new Set(rows.flatMap(([, title, words]) => wordsOf(`${title} ${words}`)));
   const good = asked.flatMap((word) => {
-    if (finds(word)) return [word];
-    known ??= new Set(rows.flatMap(([, title, words]) => wordsOf(`${title} ${words}`)));
+    // The search itself forgives a slip, but not one among several words.
+    if ([...known].some((other) => other.startsWith(word))) return [word];
     return nearest(word, known) ?? [];
   });
   const together = good.join(" ");
