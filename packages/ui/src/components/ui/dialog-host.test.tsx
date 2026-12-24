@@ -61,12 +61,12 @@ function Members() {
   );
 }
 
-function Panel() {
+function Panel({ host }: { host?: string | undefined }) {
   const dialogs = useDialogHost();
   return (
     <button
       type="button"
-      onClick={() => void dialogs.open<Role>((dialog) => <RoleDialog {...dialog} />)}
+      onClick={() => void dialogs.open<Role>((dialog) => <RoleDialog {...dialog} />, { host })}
     >
       Open here
     </button>
@@ -342,6 +342,31 @@ describe("DialogHost", () => {
 });
 
 describe("focus", () => {
+  it("goes back to a text area in a box that can have focus itself", async () => {
+    render(
+      <>
+        <section tabIndex={-1} aria-label="Notes">
+          <textarea aria-label="Note" />
+        </section>
+        <DialogHost />
+      </>,
+    );
+    screen.getByLabelText("Note").focus();
+    let answer: Promise<string | undefined> = Promise.resolve(undefined);
+    act(() => {
+      // Not a Dialog of ours, which gives focus back by itself.
+      answer = openDialog<string>(({ close }) => (
+        <button type="button" onClick={() => close("done")}>
+          Own popup
+        </button>
+      ));
+    });
+    await press("Own popup");
+    expect(await answer).toBe("done");
+    await waitFor(() => expect(screen.queryByText("Own popup")).toBeNull());
+    await waitFor(() => expect(screen.getByLabelText("Note")).toHaveFocus());
+  });
+
   it("goes back to the button that opened it", async () => {
     render(<Members />);
     await press("Change");
@@ -365,6 +390,7 @@ describe("focus", () => {
 });
 
 describe("useDialogHost", () => {
+  // Panel hands on a `host` that is undefined: that names no other host.
   it("opens in the host around it, and closes all of that host's", async () => {
     render(
       <>

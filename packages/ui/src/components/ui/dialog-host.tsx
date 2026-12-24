@@ -90,11 +90,12 @@ function focused(): Element | null {
  * pressed button no focus), then the trigger of each menu around it, since a menu's items go with it.
  */
 function returnTargets(): Element[] {
-  const active = focused();
-  const pressed = window.event?.target;
-  const from = active && active !== document.body ? active : pressed;
   const targets: Element[] = [];
-  let element = from instanceof Element ? from.closest("a,button,input,[tabindex]") : null;
+  let element = focused();
+  if (!element || element === document.body) {
+    const pressed = window.event?.target;
+    element = pressed instanceof Element ? pressed.closest("a,button,input,[tabindex]") : null;
+  }
   while (element && !targets.includes(element)) {
     targets.push(element);
     const trigger = element.closest("[role=menu]")?.getAttribute("aria-labelledby");
@@ -304,7 +305,7 @@ export function useDialogHost(): DialogHostActions {
   const host = useContext(HostName);
   return useMemo(
     () => ({
-      open: (render, options) => openDialog(render, { host, ...options }),
+      open: (render, options) => openDialog(render, { ...options, host: options?.host ?? host }),
       closeAll() {
         for (const entry of shelfOf(host).entries) entry.end();
       },
