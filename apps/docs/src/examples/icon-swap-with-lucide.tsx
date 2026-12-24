@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, IconSwap } from "glowyx-ui";
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "lucide-react";
 import { useState } from "react";

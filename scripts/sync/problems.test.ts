@@ -18,6 +18,10 @@ const good = {
   ...entry("lib", "look", { exports: ["look"] }),
   [`${lib}/look.ts`]: "export const look = 1;\nexport const inner = 1;",
 };
+/** An example with this in its function. */
+const inExample = (name: string, code: string) => ({
+  [`apps/docs/src/examples/${name}.tsx`]: `import { Menu } from "glowyx-ui";\nexport default function Example() {\n  ${code}\n}\n`,
+});
 const problems = async (files: Record<string, string> = {}, without: string[] = []) => {
   const all = Object.entries({ ...good, ...files }).filter(([path]) => !without.includes(path));
   return problemsOf(await loadLibrary(folderOf(Object.fromEntries(all))));
@@ -180,6 +184,23 @@ const wrong: [string, Record<string, string>, string[], string[]?][] = [
       "apps/docs/src/examples/menu-basic.tsx: belongs to menu and use-open: to one only",
       "apps/docs/src/examples/menu-old.tsx: is an example that no entry names",
     ],
+  ],
+  [
+    "an example that a server can't render",
+    {
+      ...entry("component", "menu", {
+        examples: ["menu-basic", "menu-open", "menu-press", "menu-each", "menu-id"],
+      }),
+      "packages/ui/src/components/ui/menu.tsx": '"use client";\nexport function Menu() {}\n',
+      ...inExample("menu-open", "const [open] = useState<boolean>(false);"),
+      ...inExample("menu-press", "return <a onClick={go} />;"),
+      ...inExample("menu-each", "return <Menu>{(item) => item}</Menu>;"),
+      ...inExample("menu-id", "const id = useId();"),
+    },
+    ["each", "open", "press"].map(
+      (name) =>
+        `apps/docs/src/examples/menu-${name}.tsx: has a hook, a handler or a function for a component: start it with "use client"`,
+    ),
   ],
   [
     "a block without its component",

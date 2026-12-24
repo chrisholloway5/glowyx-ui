@@ -1,3 +1,5 @@
+"use client";
+
 import { MicToggleIcon, Slider, SliderLabel, Toggle } from "glowyx-ui";
 import { useState } from "react";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { EyeToggleIcon, Field, FieldLabel, Input, Toggle } from "glowyx-ui";
 import { useState } from "react";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, Field, FieldLabel, Input, Separator, SeparatorLabel } from "glowyx-ui";
 
 export default function LabelledSeparatorOr() {

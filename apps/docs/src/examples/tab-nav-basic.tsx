@@ -1,3 +1,5 @@
+"use client";
+
 import { TabNav, TabNavLink } from "glowyx-ui";
 
 export default function TabNavBasic() {

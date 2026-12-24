@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, ChevronToggleIcon } from "glowyx-ui";
 import { useState } from "react";
 

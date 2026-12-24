@@ -16,6 +16,7 @@ import {
   stemOf,
 } from "../items/library.ts";
 import { ENTRIES, sourceOf } from "../items/load.ts";
+import { startsWithUseClient } from "../registry/lib.ts";
 import { camel, pascal } from "./docs-lists.ts";
 
 const EXAMPLES = "apps/docs/src/examples";
@@ -140,7 +141,14 @@ function checkFiles(library: Library, item: Item, say: (what: string) => void, s
     for (const name of item.examples) {
       if (!name.startsWith(`${id}-`))
         say(`the name of its example "${name}" doesn't start with "${id}-"`);
-      if (!there(`${EXAMPLES}/${name}.tsx`)) say(`it has no ${EXAMPLES}/${name}.tsx`);
+      const example = `${EXAMPLES}/${name}.tsx`;
+      if (!there(example)) say(`it has no ${example}`);
+      else if (needsDirective(library, example)) {
+        sayOf(
+          example,
+          'has a hook, a handler or a function for a component: start it with "use client"',
+        );
+      }
     }
   }
   if ("variants" in item) {
@@ -148,6 +156,24 @@ function checkFiles(library: Library, item: Item, say: (what: string) => void, s
     if (item.variants && !there(drawing)) say(`it has variants, and no ${drawing} that draws them`);
     if (!item.variants && there(drawing)) say(`it has no variants for ${drawing} to draw`);
   }
+}
+
+/** A hook that a server doesn't have, or a handler. */
+const INTERACTIVE =
+  /\b(?!useId\b|useMemo\b|useCallback\b)use[A-Z]\w*(?:<[^()]*>)?\(|\son[A-Z]\w*=\{/;
+/** A function as a prop or as the children. */
+const FUNCTION = /[=>]\s*\{\s*(?:async\s+)?(?:\w+|\([^)]*\))\s*=>/;
+
+/** Whether Next.js, which takes a page's files for server components, refuses this example. */
+function needsDirective(library: Library, path: string): boolean {
+  const source = library.read(path);
+  if (startsWithUseClient(source)) return false;
+  if (INTERACTIVE.test(source)) return true;
+  if (!FUNCTION.test(source)) return false;
+  const used = new Set(library.facts(path).imports.flatMap(({ names }) => names));
+  return publicNames(library).some(
+    ({ name, path: home }) => used.has(name) && startsWithUseClient(library.read(home)),
+  );
 }
 
 /** The other way round: a file that no entry names is one that nobody will ever see. */

@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, TaskStatusIcon } from "glowyx-ui";
 import { useEffect, useState } from "react";
 

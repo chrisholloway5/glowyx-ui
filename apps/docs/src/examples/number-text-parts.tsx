@@ -1,3 +1,5 @@
+"use client";
+
 import { NumberText } from "glowyx-ui";
 
 export default function NumberTextParts() {

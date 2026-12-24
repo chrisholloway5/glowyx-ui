@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, Illustration } from "glowyx-ui";
 import { useState } from "react";
 

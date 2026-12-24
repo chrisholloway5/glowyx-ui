@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, IconSwap } from "glowyx-ui";
 import { MoonIcon, SunIcon } from "lucide-react";
 import { useState } from "react";
