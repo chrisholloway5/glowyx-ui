@@ -260,7 +260,7 @@ export type { Side } from "./lib/types.js";
       /import switchItem from "\.\.\/content\/items\/switch\.ts";/,
     );
     expect(read("apps/docs/src/lists/items.ts").replace(/\s+/g, " ")).toContain(
-      "items: readonly Item[] = [ switchItem, barChartItem, priceListItem, themeItem, oceanItem, interItem, useOpenItem, chartPartsItem,",
+      "items = listOf( switchItem, barChartItem, priceListItem, themeItem, oceanItem, interItem, useOpenItem, chartPartsItem,",
     );
     expect(read("apps/docs/src/lists/files.ts")).toContain(`= {
   "bar-chart": ["components/charts/bar-chart", "components/ui/switch", "lib/look"],

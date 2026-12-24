@@ -1001,7 +1001,7 @@ import worldOutlineItem from "../content/items/world-outline.ts";
 import yearCalendarItem from "../content/items/year-calendar.ts";
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
-export const items: readonly Item[] = [
+export const items = listOf(
   autocompleteItem,
   buttonItem,
   buttonGroupItem,
@@ -2000,4 +2000,8 @@ export const items: readonly Item[] = [
   workflowGraphItem,
   workflowNodeContextItem,
   worldOutlineItem,
-];
+);
+
+function listOf(...items: Item[]): readonly Item[] {
+  return items;
+}

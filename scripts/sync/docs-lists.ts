@@ -16,7 +16,10 @@ export const camel = (id: string) =>
 const object = (rows: readonly (readonly [string, string])[]) =>
   `{\n${rows.map(([key, value]) => `${JSON.stringify(key)}: ${value},\n`).join("")}}`;
 
-/** All entries, in order. */
+/**
+ * All entries, in order. They are the arguments of a call and not an array: every entry has a type of
+ * its own, and from about a thousand on TypeScript won't join them into the type of one array.
+ */
 export function itemsList({ items }: Library): string {
   // The word at the end is for `switch`, which the language has already.
   const name = ({ id }: Item) => `${camel(id)}Item`;
@@ -24,7 +27,11 @@ export function itemsList({ items }: Library): string {
 ${items.map((item) => `import ${name(item)} from "../content/items/${item.id}.ts";`).join("\n")}
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
-export const items: readonly Item[] = [${items.map(name).join(", ")}];`;
+export const items = listOf(${items.map(name).join(", ")});
+
+function listOf(...items: Item[]): readonly Item[] {
+  return items;
+}`;
 }
 
 /** Every example that a piece names, by name. */
