@@ -51,19 +51,27 @@ The 416 by group:
 
 The [Component Catalogue](Component-Catalogue#coming-in-020) names every new component and hook.
 
-## After that: the docs
+## New docs, together with 0.2.0
 
-- A playground on every component's page, to try its props
-- A theme customiser
-- Search
-- Guides
+The [docs](https://glowyx-ui.com/) are built anew. The new ones are in final testing too, and come out with 0.2.0:
+
+- **Playgrounds:** the page of every component that has something to set opens on a live panel. Change its props and copy the code.
+- **A theme maker:** one colour makes a whole theme, for light and dark mode, with its contrast checked. Copy it as CSS.
+- **Search:** over components, hooks, icons, fonts, themes, templates and guides.
+- **Guides:** to Next.js, Vite, theming, dark mode, motion, accessibility, right to left and more.
+- **Galleries:** all icons and all fonts, to search, try and copy.
+
+## After 0.2.0
+
+What is planned so far:
+
+- **Page templates to copy:** sections for websites, such as heroes and pricing; screens for apps, such as sign-in, settings and dashboards; and pages for shops, such as product, cart and checkout. So far there is one template, the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/).
+- **More themes** to choose from, beside the default one.
+- **More components and charts,** among them an event calendar, a rich text editor, a carousel, a tree view, a data grid with cells to edit, a radar chart and a scatter chart.
+- **A listing in the shadcn registry directory,** so that the shadcn CLI finds the components without their full address.
 
 ## Not planned yet
 
-Want one of these? [Open a component request](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml), or 👍 it if somebody already has.
+- A Figma kit
 
-- Date picker and calendar
-- Data grid with sorting, filtering and virtualisation
-- More page blocks and templates (hero sections, pricing tables)
-- Listing in the shadcn registry directory
-- Figma kit
+Want it, or something else that isn't on this page? [Open a component request](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml), or 👍 it if somebody already has.
