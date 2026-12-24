@@ -98,3 +98,44 @@ test("in the center the preferences take the question's place, and it comes back
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByRole("main")).toBeFocused();
 });
+
+test("with large text on a phone there is room for the switches, not only for the buttons", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 720 });
+  await open(page, "Bar");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await page.getByRole("button", { name: "Choose cookies" }).click();
+  const settings = page.getByRole("dialog", { name: "Cookie settings" });
+  const body = settings.locator("[data-slot=bottom-sheet-body]");
+  await expect(settings).toBeVisible();
+  const { shown, whole } = await body.evaluate((el) => ({
+    shown: el.clientHeight,
+    whole: el.scrollHeight,
+  }));
+  expect(shown).toBeGreaterThanOrEqual(Math.min(whole, 240));
+  await settings.getByRole("switch", { name: "Analytics" }).click();
+  await settings.getByRole("button", { name: "Save choices" }).click();
+  await expect(settings).toHaveCount(0);
+});
+
+test("long words break instead of being cut off", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await open(page, "LongWords");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  await page.getByRole("button", { name: "Choose cookies" }).click();
+  const card = question(page);
+  await expect(card.getByRole("switch")).toBeVisible();
+  const { width, room, cut } = await card.evaluate((el) => ({
+    width: el.scrollWidth,
+    room: el.clientWidth,
+    cut: [...el.querySelectorAll("button, label, [data-slot=cookie-consent-name]")]
+      .filter(
+        (each) =>
+          each.scrollWidth > each.clientWidth && getComputedStyle(each).display !== "inline",
+      )
+      .map((each) => each.textContent),
+  }));
+  expect(cut).toEqual([]);
+  expect(width).toBe(room);
+});

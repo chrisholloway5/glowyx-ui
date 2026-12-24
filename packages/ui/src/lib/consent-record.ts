@@ -84,9 +84,10 @@ export function consentSignals(
 }
 
 /** Sends a command to Google's tag, by way of `window.dataLayer`. */
+// eslint-disable-next-line -- the types of what `arguments` holds
 export function tellTag(..._command: unknown[]): void {
   const page = window as unknown as { dataLayer?: unknown[] };
   page.dataLayer ??= [];
   // biome-ignore lint/complexity/noArguments: Google's tag takes no array for a command, only an `arguments`.
-  page.dataLayer.push(arguments);
+  page.dataLayer.push(arguments); // eslint-disable-line -- the same
 }

@@ -51,7 +51,7 @@ const providerProps: PropDocs<Omit<CookieConsentProviderProps, "children">> = {
     type: "boolean",
     default: "true",
     description:
-      "false where the law lets you begin without asking: everything is allowed until somebody refuses.",
+      "false where the law lets you begin without asking: everything is allowed until somebody refuses. It waits for the browser, which may object, unless privacySignal says so on the server.",
   },
   privacySignal: {
     type: "boolean",
@@ -275,7 +275,7 @@ export default {
     },
   ],
   accessibility:
-    'The bar and the card are a region named "Cookies". They take no focus by themselves and don\'t cover what has it. The center is a modal dialog. After an answer a short sentence is announced, and the focus goes to the start of the page only if it was in the question. The preferences give it back to what opened them. When a ConsentGate shows what it held back, the focus goes there.',
+    'The bar and the card are a region named "Cookies". They take no focus by themselves and don\'t cover what has it. The center is a modal dialog. The switches that unfold in place get the focus. After an answer a short sentence is announced, and the focus goes to the start of the page only if it was in the question. The preferences give it back to what opened them. When a ConsentGate shows what it held back, the focus goes there.',
   motion:
     "The bar and the card fade in and rise by 16px over 200 ms. With reduced motion they are there at once.",
   size: {

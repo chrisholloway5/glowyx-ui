@@ -141,7 +141,7 @@ export interface UseConsentReturn {
   consent: Consent;
   /** Whether nothing is left to ask. */
   decided: boolean;
-  /** `false` on a server that hasn't read the answer, and until the browser has. */
+  /** `false` while nobody knows: on a server that hasn't read the answer, and until the browser has. */
   known: boolean;
   /** Whether the browser sends the Global Privacy Control signal. It counts as a refusal. */
   privacySignal: boolean;
@@ -162,10 +162,11 @@ interface ProviderValue extends UseConsentReturn {
   answers: number;
   open: boolean;
   setOpen: (open: boolean) => void;
-  /** What had the focus when the preferences were asked for. */
+  /** Opens the preferences, and gives the focus back to `from` when they close. */
+  openFrom: (from: Element | null) => void;
   opener: { current: Element | null };
-  /** Counts the CookiePreferences on the page. */
-  dialogs: { current: number };
+  /** Says that a CookiePreferences is on the page, until what it returns is called. */
+  addDialog: () => () => void;
   /** Counts the bars and cards that cover the end of the page. */
   setPanels: (change: (count: number) => number) => void;
 }
@@ -212,7 +213,10 @@ export interface CookieConsentProviderProps {
   days?: number | undefined;
   /** What `readConsent` has found on the server, `null` included. The first HTML is then right already. */
   serverValue?: Consent | null | undefined;
-  /** `false` where the law lets you begin without asking: all is allowed until somebody refuses. Default `true`. */
+  /**
+   * `false` where the law lets you begin without asking: all is allowed until somebody refuses, once
+   * it is known that the browser doesn't. Default `true`.
+   */
   regionNeedsConsent?: boolean | undefined;
   /**
    * Whether the browser asks not to be followed. It is read in the browser. On a server pass whether
@@ -265,7 +269,7 @@ export function CookieConsentProvider({
   const {
     value: stored,
     setValue,
-    known,
+    known: read,
   } = useRemembered<Consent | null>(name, {
     defaultValue: null,
     parse: parseConsent,
@@ -274,11 +278,15 @@ export function CookieConsentProvider({
     store,
     serverValue,
   });
-  const readBrowser = useSyncExternalStore(never, readSignal, () => false);
-  const privacySignal = givenSignal ?? readBrowser;
+  const heard = useSyncExternalStore<boolean | undefined>(never, readSignal, () => undefined);
+  const signal = givenSignal ?? heard;
+  const privacySignal = signal === true;
 
   const optional = categories.filter(({ required }) => !required);
-  const byDefault = !regionNeedsConsent && !privacySignal;
+  const answeredAll = optional.every(({ id }) => stored !== null && Object.hasOwn(stored, id));
+  // What is allowed without a question waits for the browser, which may object.
+  const known = read && (regionNeedsConsent || answeredAll || signal !== undefined);
+  const byDefault = known && !regionNeedsConsent && !privacySignal;
   // By what is in them: the list may be another one at every render.
   const answered = JSON.stringify(stored);
   const allowed = JSON.stringify(
@@ -288,10 +296,7 @@ export function CookieConsentProvider({
     () => Object.fromEntries(JSON.parse(allowed) as [string, boolean][]) as Consent,
     [allowed],
   );
-  const decided =
-    !regionNeedsConsent ||
-    privacySignal ||
-    optional.every(({ id }) => stored !== null && Object.hasOwn(stored, id));
+  const decided = !regionNeedsConsent || privacySignal || answeredAll;
 
   const [answers, setAnswers] = useState(0);
   const answer = (next: (last: Consent) => Consent) => {
@@ -311,11 +316,23 @@ export function CookieConsentProvider({
   const opener = useRef<Element | null>(null);
   const dialogs = useRef(0);
   const [panels, setPanels] = useState(0);
-  const openPreferences = useCallback(() => {
-    if (dialogs.current === 0) warnWithoutDialog();
-    opener.current = document.activeElement;
+  const openFrom = useCallback((from: Element | null) => {
+    // Open with nothing to see, a question in the center would be gone without an answer.
+    if (dialogs.current === 0) {
+      warnWithoutDialog();
+      return;
+    }
+    opener.current = from;
     setOpen(true);
   }, []);
+  const addDialog = useCallback(() => {
+    dialogs.current += 1;
+    return () => {
+      dialogs.current -= 1;
+      if (dialogs.current === 0) setOpen(false);
+    };
+  }, []);
+  const openPreferences = useCallback(() => openFrom(document.activeElement), [openFrom]);
 
   const before = useRef<{ answered: string; consent: Consent } | null>(null);
   const tell = useStableCallback((last: Consent) => {
@@ -351,7 +368,7 @@ export function CookieConsentProvider({
     <ConsentContext.Provider
       value={{
         ...{ consent, decided, known, privacySignal, allow, deny, save, openPreferences },
-        ...{ categories, labels, answers, open, setOpen, opener, dialogs, setPanels },
+        ...{ categories, labels, answers, open, setOpen, openFrom, opener, addDialog, setPanels },
       }}
     >
       {children}
@@ -373,10 +390,10 @@ function focusStart() {
   if (start) focusTarget(start);
 }
 
-/** As wide as each other, and a long word goes on in a second line. */
+/** As wide as each other, and what is too long goes on in a second line. */
 const choiceSizes = {
-  sm: "h-auto min-h-8 whitespace-normal py-1",
-  md: "h-auto min-h-10 whitespace-normal py-1.5",
+  sm: "h-auto min-h-8 min-w-0 whitespace-normal wrap-anywhere py-1",
+  md: "h-auto min-h-10 min-w-0 whitespace-normal wrap-anywhere py-1.5",
 };
 
 /** Accepting and refusing are one component, so that neither can look like more than the other. */
@@ -430,9 +447,23 @@ export const CookieConsentActions = forwardRef<HTMLElement, CookieConsentActions
   },
 );
 
+/**
+ * What the switches say before it is saved. Only what was touched is kept: what is allowed elsewhere
+ * in the meantime, in a ConsentGate or another tab, mustn't be taken back by an old switch.
+ */
+function useDraft() {
+  const { consent } = useProvider();
+  const [touched, setTouched] = useState<Consent>({});
+  return {
+    draft: { ...consent, ...touched },
+    onDraftChange: (id: string, allowed: boolean) =>
+      setTouched((last) => ({ ...last, [id]: allowed })),
+  };
+}
+
 interface CategoriesProps {
   draft: Consent;
-  onDraftChange: (draft: Consent) => void;
+  onDraftChange: (id: string, allowed: boolean) => void;
 }
 
 function Services({ services }: { services: readonly ConsentService[] }) {
@@ -497,7 +528,10 @@ function Categories({ draft, onDraftChange }: CategoriesProps) {
                   data-slot="cookie-consent-row"
                   className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm"
                 >
-                  <span data-slot="cookie-consent-name" className="min-w-0 font-medium">
+                  <span
+                    data-slot="cookie-consent-name"
+                    className="min-w-0 wrap-anywhere font-medium"
+                  >
                     {title}
                   </span>
                   <span data-slot="cookie-consent-always" className="text-muted-foreground">
@@ -517,10 +551,10 @@ function Categories({ draft, onDraftChange }: CategoriesProps) {
                   data-slot="cookie-consent-row"
                   className="flex items-center justify-between gap-4"
                 >
-                  <FieldLabel className="min-w-0 flex-1">{title}</FieldLabel>
+                  <FieldLabel className="min-w-0 flex-1 wrap-anywhere">{title}</FieldLabel>
                   <Switch
                     checked={draft[id] === true}
-                    onCheckedChange={(checked) => onDraftChange({ ...draft, [id]: checked })}
+                    onCheckedChange={(checked) => onDraftChange(id, checked)}
                   />
                 </div>
                 <FieldDescription>{description}</FieldDescription>
@@ -583,9 +617,14 @@ function Answers({
   inline: boolean;
   className?: string | undefined;
 }) {
-  const { consent, labels, openPreferences, save } = useProvider();
+  const { labels, openFrom, save } = useProvider();
   const [unfolded, setUnfolded] = useState(false);
-  const [draft, setDraft] = useState(consent);
+  const { draft, onDraftChange } = useDraft();
+  const box = useRef<HTMLDivElement>(null);
+  // They stand before the button that unfolds them, where nobody would look for them with Tab.
+  useEffect(() => {
+    if (unfolded && box.current) focusTarget(box.current);
+  }, [unfolded]);
   const choose = (
     <Button
       variant="link"
@@ -593,7 +632,7 @@ function Answers({
       className={cn(choiceSizes[size], "px-2")}
       aria-expanded={inline ? unfolded : undefined}
       aria-haspopup={inline ? undefined : "dialog"}
-      onClick={() => (inline ? setUnfolded(!unfolded) : openPreferences())}
+      onClick={({ currentTarget }) => (inline ? setUnfolded(!unfolded) : openFrom(currentTarget))}
     >
       {labels.choose}
     </Button>
@@ -604,8 +643,15 @@ function Answers({
       className={cn("flex min-w-0 flex-col gap-2", className)}
     >
       {inline && unfolded && (
-        <div data-slot="cookie-consent-inline" className="flex flex-col gap-4 pb-2">
-          <Categories draft={draft} onDraftChange={setDraft} />
+        // biome-ignore lint/a11y/useSemanticElements: a fieldset takes its name from a legend, and brings a border and a least width.
+        <div
+          ref={box}
+          role="group"
+          aria-label={labels.preferences}
+          data-slot="cookie-consent-inline"
+          className="flex flex-col gap-4 pb-2"
+        >
+          <Categories {...{ draft, onDraftChange }} />
           <Button
             variant="secondary"
             size={size}
@@ -779,9 +825,18 @@ export const CookieConsent = forwardRef<HTMLElement, CookieConsentProps>(functio
   );
 });
 
+/**
+ * Three buttons below each other are higher than most footers. With large text on a phone they would
+ * leave a slit for the switches, so all of the window scrolls sooner than in other dialogs.
+ */
+const lowRoom = {
+  window: "[@container_overlay-room_(max-height:24rem)]:overflow-y-auto",
+  body: "[@container_overlay-room_(max-height:24rem)]:flex-none [@container_overlay-room_(max-height:24rem)]:overflow-visible",
+};
+
 function PreferencesForm() {
-  const { consent, labels, save, setOpen } = useProvider();
-  const [draft, setDraft] = useState(consent);
+  const { labels, save, setOpen } = useProvider();
+  const { draft, onDraftChange } = useDraft();
   return (
     <form
       data-slot="cookie-preferences-form"
@@ -792,8 +847,8 @@ function PreferencesForm() {
         setOpen(false);
       }}
     >
-      <ResponsiveDialogBody>
-        <Categories draft={draft} onDraftChange={setDraft} />
+      <ResponsiveDialogBody className={lowRoom.body}>
+        <Categories {...{ draft, onDraftChange }} />
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
         <CookieConsentActions className="sm:grid-cols-2 [&>button]:min-h-11 sm:[&>button]:min-h-10" />
@@ -817,17 +872,13 @@ export interface CookiePreferencesProps extends Pick<BaseDialog.Portal.Props, "c
  * opens by CookiePreferencesTrigger, by the question and by `openPreferences`.
  */
 export function CookiePreferences({ title, description, container }: CookiePreferencesProps) {
-  const { open, setOpen, opener, dialogs, labels } = useProvider();
-  useIsomorphicLayoutEffect(() => {
-    dialogs.current += 1;
-    return () => {
-      dialogs.current -= 1;
-    };
-  }, [dialogs]);
+  const { open, setOpen, opener, addDialog, labels } = useProvider();
+  useIsomorphicLayoutEffect(() => addDialog(), [addDialog]);
   return (
     <ResponsiveDialog open={open} onOpenChange={setOpen}>
       <ResponsiveDialogContent
         scroll="body"
+        className={lowRoom.window}
         closeLabel={labels.close}
         container={container}
         finalFocus={() => {
@@ -859,7 +910,7 @@ export type CookiePreferencesTriggerProps = PartProps<"button">;
  */
 export const CookiePreferencesTrigger = forwardRef<HTMLElement, CookiePreferencesTriggerProps>(
   function CookiePreferencesTrigger({ children, onClick, ...props }, ref) {
-    const { labels, openPreferences } = useProvider();
+    const { labels, openFrom } = useProvider();
     return usePart(
       "button",
       "cookie-preferences-trigger",
@@ -870,7 +921,8 @@ export const CookiePreferencesTrigger = forwardRef<HTMLElement, CookiePreference
         ...props,
         onClick: (event: MouseEvent<HTMLButtonElement>) => {
           onClick?.(event);
-          if (!event.defaultPrevented) openPreferences();
+          // Not what has the focus: Safari gives a button none when it is pressed.
+          if (!event.defaultPrevented) openFrom(event.currentTarget);
         },
         children: children ?? labels.preferences,
       },

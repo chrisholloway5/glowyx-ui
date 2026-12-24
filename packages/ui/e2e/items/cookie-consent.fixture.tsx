@@ -33,3 +33,19 @@ function Page(props: CookieConsentProps) {
 export const Bar = () => <Page />;
 export const Corner = () => <Page variant="corner" />;
 export const Center = () => <Page variant="center" />;
+
+const long = [
+  { id: "own", title: "Personalisierungseinstellungen", description: "Merkt sich, was Sie mögen." },
+  { ...categories[0], id: "must", title: "Funktionsnotwendigkeiten", description: "Hält Sie an." },
+];
+
+/** Words that are wider than a small phone is with large text. */
+export const LongWords = () => (
+  <CookieConsentProvider
+    categories={long}
+    labels={{ accept: "Einverständniserklärung", reject: "Ablehnungsbestätigung" }}
+  >
+    <CookieConsent variant="corner" details="inline" />
+    <main />
+  </CookieConsentProvider>
+);

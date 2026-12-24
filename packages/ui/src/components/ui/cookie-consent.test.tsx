@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -274,6 +274,82 @@ describe("CookieConsent", () => {
     await userEvent.keyboard("{Enter}");
     await userEvent.click(await screen.findByRole("button", { name: "Save choices" }));
     await waitFor(() => expect(footer).toHaveFocus());
+  });
+
+  it("allows nothing by default before the browser has said whether it objects", () => {
+    // The one who refused last time, or whose browser objects, mustn't be followed until that is read.
+    const early = renderToString(<Page regionNeedsConsent={false} />);
+    expect(early).toContain("&quot;analytics&quot;:false");
+    const film = (props: Partial<CookieConsentProviderProps>) =>
+      renderToString(
+        <Page regionNeedsConsent={false} serverValue={null} {...props}>
+          <ConsentGate category="marketing">
+            <Film />
+          </ConsentGate>
+        </Page>,
+      );
+    expect(film({})).not.toContain("The film");
+    expect(film({ privacySignal: false })).toContain("The film");
+    expect(film({ serverValue: { analytics: true, marketing: true } })).toContain("The film");
+  });
+
+  it("keeps what was allowed elsewhere when the switches in place are saved", async () => {
+    render(
+      <Page question={{ variant: "corner", details: "inline" }}>
+        <ConsentGate category="marketing">
+          <Film />
+        </ConsentGate>
+      </Page>,
+    );
+    await press("Allow and show");
+    await press("Choose cookies");
+    expect(screen.getByRole("switch", { name: "Marketing" })).toBeChecked();
+    await userEvent.click(screen.getByRole("switch", { name: "Analytics" }));
+    await press("Save choices");
+    expect(state().consent).toEqual(accepted);
+  });
+
+  it("moves the focus to the switches that unfold in place", async () => {
+    render(<Page question={{ variant: "corner", details: "inline" }} />);
+    const choose = screen.getByRole("button", { name: "Choose cookies" });
+    choose.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(screen.getByRole("group", { name: "Cookie settings" })).toHaveFocus();
+    await userEvent.tab();
+    expect(screen.getByRole("switch", { name: "Analytics" })).toHaveFocus();
+    choose.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(screen.queryByRole("switch")).toBeNull();
+    expect(choose).toHaveFocus();
+  });
+
+  it("gives the focus back to its trigger where a press gives a button none, as in Safari", async () => {
+    render(<Page />);
+    const footer = screen.getByRole("button", { name: "Cookie settings" });
+    fireEvent.click(footer);
+    await screen.findByRole("dialog");
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(footer).toHaveFocus());
+  });
+
+  it("goes on asking when there are no preferences to open, or they go away", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const site = (preferences: boolean) => (
+      <CookieConsentProvider categories={categories} name={name}>
+        <CookieConsent variant="center" />
+        {preferences && <CookiePreferences />}
+      </CookieConsentProvider>
+    );
+    const { rerender } = render(site(false));
+    await press("Choose cookies");
+    expect(warn).toHaveBeenCalled();
+    expect(screen.getByRole("dialog", { name: "Cookies on this site" })).toBeInTheDocument();
+    rerender(site(true));
+    await press("Choose cookies");
+    await screen.findByRole("dialog", { name: "Cookie settings" });
+    rerender(site(false));
+    expect(await screen.findByRole("dialog", { name: "Cookies on this site" })).toBeInTheDocument();
+    warn.mockRestore();
   });
 
   it("says that the choice is saved", async () => {
