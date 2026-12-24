@@ -197,6 +197,29 @@ describe("SmallMultiples", () => {
     expect(panels()).toHaveLength(24);
   });
 
+  it("doesn't draw the panels anew at every step of the cursor", () => {
+    let read = 0;
+    const text = {
+      // Each panel's sentence asks for it.
+      get change() {
+        read += 1;
+        return "{series}";
+      },
+    };
+    render(chart({ text }));
+    const before = read;
+    expect(before).toBeGreaterThan(0);
+    fireEvent.change(slider(), { target: { value: "0" } });
+    expect(values()).toEqual(["10", "300", "155"]);
+    expect(read).toBe(before);
+  });
+
+  it("is empty when the reference is the only group", () => {
+    render(chart({ data: orders.filter(({ city }) => city === "York"), reference: "York" }));
+    expect(screen.getByText("No data")).toBeInTheDocument();
+    expect(screen.queryByRole("slider")).toBeNull();
+  });
+
   it("has all groups in one table, those that don't show too", () => {
     render(chart({ data: many(30) }));
     expect(screen.getAllByRole("columnheader")).toHaveLength(31);
@@ -221,6 +244,35 @@ describe("SmallMultiples", () => {
     expect(lines(0)).toHaveLength(1);
     expect(values()[0]).toBe("3");
     expect(said()).toBe("Leeds, Mar: Returns 3");
+  });
+
+  it("lets the reference and the grey lines go with their series, and has no button for them", () => {
+    render(
+      chart({
+        series: [
+          { key: "orders", label: "Orders" },
+          { key: "returns", label: "Returns" },
+        ],
+        legend: "toggle",
+        reference: "Average",
+        ghost: true,
+      }),
+    );
+    expect(screen.getAllByRole("button").map(({ textContent }) => textContent)).toEqual([
+      "Orders",
+      "Returns",
+    ]);
+    expect(screen.getByText("All others")).toBeInTheDocument();
+    expect(inPanel(0, "path")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Orders" }));
+    // The scale is now one of returns, on which 115 orders would stand far above the panel.
+    expect(inPanel(0, "path")).toHaveLength(0);
+    expect(inPanel(0, "ghost")).toHaveLength(0);
+    expect(screen.queryByText("All others")).toBeNull();
+    expect(said()).toBe("Leeds, Mar: Returns 3");
+    // The last one brings the other back, and nobody faces an empty chart.
+    fireEvent.click(screen.getByRole("button", { name: "Returns" }));
+    expect(lines(0)).toHaveLength(2);
   });
 
   it.each(["area", "bar", "step", "points"] as const)("draws %s", (kind) => {

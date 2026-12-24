@@ -5,6 +5,7 @@ import {
   type ForwardedRef,
   forwardRef,
   type ReactElement,
+  type ReactNode,
   type RefAttributes,
   type RefObject,
   useEffect,
@@ -56,7 +57,7 @@ import {
 } from "./chart-axis.js";
 import { ChartBars } from "./chart-bars.js";
 import { type ChartBaseProps, ChartFrame } from "./chart-frame.js";
-import { ChartLegend, ChartSwatch } from "./chart-legend.js";
+import { ChartLegend, ChartLegendItem, ChartSwatch } from "./chart-legend.js";
 import { ChartAreas, ChartLines, ChartPath } from "./chart-lines.js";
 import { ChartPoints } from "./chart-points.js";
 
@@ -163,7 +164,12 @@ function PanelValue({
   series,
   swatch,
   write,
-}: Pick<PanelsProps, "series" | "swatch" | "write"> & { group: PanelGroup }) {
+  widths,
+}: Pick<PanelsProps, "series" | "swatch" | "write"> & {
+  group: PanelGroup;
+  /** The characters of the longest value of each series. */
+  widths: readonly number[];
+}) {
   const { visible, series: all } = useChartFrame("SmallMultiples");
   const { row } = useChartActive("SmallMultiples");
   const at = row ?? visible[visible.length - 1] ?? -1;
@@ -188,7 +194,7 @@ function PanelValue({
             <bdi
               data-slot={`${slot}-value-text`}
               className="text-end text-muted-foreground tabular-nums"
-              style={{ minWidth: `${longestText((group.values[s] ?? []).map(write))}ch` }}
+              style={{ minWidth: `${widths[s] ?? 0}ch` }}
             >
               {write(group.values[s]?.[at] ?? null)}
             </bdi>
@@ -276,6 +282,49 @@ function Marks({ chart }: Pick<PanelsProps, "chart">) {
   );
 }
 
+/**
+ * What hears the pointer and the keys. It renders at every step of theirs, and the panels in it don't: with two dozen of
+ * them for a year of days that would be a tenth of a second each time.
+ */
+function Stage({
+  current,
+  className,
+  children,
+}: {
+  current: number;
+  className: string;
+  children: ReactNode;
+}) {
+  const { label, descriptionId, plotRef } = useChartFrame("SmallMultiples");
+  const { cursor, own } = useChartActive("SmallMultiples");
+  // The keyboard's panel comes into view. A pointer is on one that is.
+  const walked = own && !cursor.byPointer;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: with every other panel
+  useEffect(() => {
+    if (!walked) return;
+    plotRef.current?.querySelector("[data-current]")?.scrollIntoView?.({ block: "nearest" });
+  }, [walked, current]);
+  return (
+    <div
+      ref={plotRef as RefObject<HTMLDivElement>}
+      data-slot={`${slot}-view`}
+      data-base-ui-swipe-ignore="x"
+      className={cn("relative min-w-0 touch-pan-y touch-pinch-zoom [grid-area:plot]", className)}
+      {...cursor.plot}
+    >
+      {/* The one stop for all panels. Unseen: the ring of the panel one is in stands for it. */}
+      <input
+        data-slot={`${slot}-cursor`}
+        className="peer pointer-events-none absolute inset-x-0 top-0 m-0 h-6 w-full opacity-0 outline-none"
+        aria-label={label}
+        aria-describedby={descriptionId}
+        {...cursor.input}
+      />
+      {children}
+    </div>
+  );
+}
+
 function Panels({
   given,
   shown,
@@ -297,20 +346,11 @@ function Panels({
 }: PanelsProps) {
   const id = useId();
   const frame = useChartFrame("SmallMultiples");
-  const { cursor, own: inUse } = useChartActive("SmallMultiples");
-  const { visible, rows, plotRef } = frame;
+  const { visible, rows } = frame;
   const { valueAxis = {}, indexAxis, annotations = [], grid, guide } = options;
   useIsomorphicLayoutEffect(() => {
     onView(frame);
   });
-
-  // The keyboard's panel comes into view. A pointer is on one that is.
-  const currentRef = useRef<HTMLLIElement>(null);
-  const walked = inUse && !cursor.byPointer;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: with every other panel
-  useEffect(() => {
-    if (walked) currentRef.current?.scrollIntoView?.({ block: "nearest" });
-  }, [walked, current]);
 
   const all = shown.map((group) => (given[group] as PanelGroup).values);
   const others = ghost ? given.map(({ values }) => lineOf(frame, values[0], chart)).join("") : "";
@@ -365,27 +405,9 @@ function Panels({
       : undefined;
 
   return (
-    <div
-      ref={plotRef as RefObject<HTMLDivElement>}
-      data-slot={`${slot}-view`}
-      data-base-ui-swipe-ignore="x"
-      className={cn(
-        "relative min-w-0 touch-pan-y touch-pinch-zoom [grid-area:plot]",
-        styles.name,
-        pick && "cursor-pointer",
-      )}
-      {...cursor.plot}
-    >
+    <Stage current={current} className={cn(styles.name, pick && "cursor-pointer")}>
       {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
       <style {...{ href: styles.name, precedence: "default" }}>{styles.css}</style>
-      {/* The one stop for all panels. Unseen: the ring of the panel one is in stands for it. */}
-      <input
-        data-slot={`${slot}-cursor`}
-        className="peer pointer-events-none absolute inset-x-0 top-0 m-0 h-6 w-full opacity-0 outline-none"
-        aria-label={frame.label}
-        aria-describedby={frame.descriptionId}
-        {...cursor.input}
-      />
       <ul
         // biome-ignore lint/a11y/noRedundantRoles: Safari drops the role of a list without markers
         role="list"
@@ -408,7 +430,6 @@ function Panels({
           return (
             <li
               key={name}
-              ref={i === current ? currentRef : undefined}
               data-slot={`${slot}-panel`}
               data-panel={i}
               data-current={i === current ? "" : undefined}
@@ -462,7 +483,13 @@ function Panels({
                     </span>
                   )}
                   <ChartContext.Provider value={views[i] as ChartFrameView}>
-                    <PanelValue group={panel} series={series} swatch={swatch} write={write} />
+                    <PanelValue
+                      group={panel}
+                      series={series}
+                      swatch={swatch}
+                      write={write}
+                      widths={panel.values.map((list) => longestText(list.map(write)))}
+                    />
                   </ChartContext.Provider>
                 </div>
                 <div
@@ -531,7 +558,7 @@ function Panels({
           );
         })}
       </ul>
-    </div>
+    </Stage>
   );
 }
 
@@ -646,21 +673,27 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SmallMultiples(
     valueAxis: { ticks: tickCounts[size], ...valueAxis },
   };
   const styles = panelStyles(shown.length, columns, minWidth, own);
+  // Both are lines of the first series. While that is hidden the scale doesn't reach them, and they go too.
+  const first = series[0];
+  const withFirst = first !== undefined && !hidden.includes(first.key);
+  const withReference = withFirst && referenceAt >= 0;
+  const withGhost = withFirst && ghost && !own;
   const extras = [
-    ...(referenceAt < 0
-      ? []
-      : [
+    ...(withReference
+      ? [
           {
             key: "reference",
             label: reference ?? "",
             color: "var(--foreground, currentColor)",
             swatch: "line" as const,
           },
-        ]),
-    ...(ghost && !own
+        ]
+      : []),
+    ...(withGhost
       ? [{ key: "ghost", label: ghostLabel, color: grey, swatch: "cell" as const }]
       : []),
   ];
+  const named = legend ?? (series.length > 1 || extras.length > 0);
   const swatch = bars ? "bar" : chart === "points" ? "point" : chart === "area" ? "area" : "line";
 
   return (
@@ -668,7 +701,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SmallMultiples(
       {...props}
       ref={ref}
       slot={slot}
-      data={rows}
+      // With the reference alone there is nothing to hold against it.
+      data={panels.length > 0 ? rows : []}
       index={index as never}
       indexScale={indexScale}
       rowText={(row) => names[row] ?? ""}
@@ -724,7 +758,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SmallMultiples(
                   `${series.length > 1 ? `${label} ` : ""}${write(group?.values[s]?.[row] ?? null)}`,
                 ],
           );
-          if (referenceAt >= 0) {
+          if (withReference) {
             said.push(`${reference} ${write(given[referenceAt]?.values[0]?.[row] ?? null)}`);
           }
           if (picks && picked === group?.name) said.push(text?.selected ?? "selected");
@@ -745,31 +779,40 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SmallMultiples(
         data-slot={`${slot}-bar`}
         className="mb-3 flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground [grid-area:above]"
       >
-        {(legend ?? (series.length > 1 || extras.length > 0)) ? (
+        {named ? (
           <ChartLegend
-            series={[...series, ...extras]}
+            series={series}
             swatch={swatch}
             mode={legend === "toggle" ? "toggle" : "static"}
             hidden={hidden}
-            onHiddenChange={(keys) =>
-              setHidden(keys.filter((key) => series.some((item) => item.key === key)))
-            }
+            onHiddenChange={setHidden}
             label={text?.legend}
           />
         ) : null}
+        {/* Never buttons: they go with the first series. As in a legend, the slider and the table name them. */}
+        {(named ? extras : []).map((item, i) => (
+          <span
+            key={item.key}
+            data-slot={`${slot}-extra`}
+            aria-hidden="true"
+            className="flex min-w-0"
+          >
+            <ChartLegendItem item={item} index={series.length + i} swatch={swatch} />
+          </span>
+        ))}
         {own ? <span data-slot={`${slot}-own-scale`}>{ownScaleLabel}</span> : null}
         <RowName />
       </div>
       <Panels
         given={given}
         shown={shown}
-        reference={referenceAt}
+        reference={withReference ? referenceAt : -1}
         series={series}
         chart={chart}
         swatch={swatch}
         zero={zero}
         own={own}
-        ghost={ghost && !own}
+        ghost={withGhost}
         styles={styles}
         current={current}
         picked={picked}

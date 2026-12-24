@@ -117,7 +117,7 @@ const smallMultiplesProps = {
     type: 'boolean | "toggle"',
     default: "more than one line in a panel",
     description:
-      'Names the series, the reference and the grey lines. With "toggle" each series is a button that hides or shows it in every panel.',
+      'Names the series, the reference and the grey lines. With "toggle" each series is a button that hides or shows it in every panel. The reference and the grey lines go with the first one.',
   },
   indexAxis: {
     type: "ChartIndexAxisProps",
