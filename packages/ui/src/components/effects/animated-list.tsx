@@ -20,6 +20,7 @@ import {
   useRef,
 } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
+import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { seconds } from "../../lib/effect-numbers.js";
 import { cobalt } from "../../lib/glow.js";
@@ -77,6 +78,53 @@ function finish(items: HTMLElement[]): void {
 
 const isEntering = (animation: Animation) => (animation as CSSAnimation).animationName === ENTER;
 
+/** Where the visible part begins: under the top of everything scrolled that is the list or holds it. */
+function visibleTop(list: HTMLElement): number {
+  let top = 0;
+  for (let el: Element | null = list; el; el = el.parentElement) {
+    if (el.scrollTop) top = Math.max(top, el.getBoundingClientRect().top + el.clientTop);
+  }
+  return top;
+}
+
+/** Slides the items that are not where they were, unless the browser holds the rows in place itself. */
+function makeRoom(
+  list: HTMLElement,
+  items: HTMLElement[],
+  old: Map<HTMLElement, Place>,
+  now: Map<HTMLElement, Place>,
+): void {
+  // Read after the items' offsets: by then the browser has adjusted the scroll.
+  const origin = list.getBoundingClientRect().top + list.clientTop - list.scrollTop;
+  const edge = visibleTop(list);
+  // When the first difference is above what people are reading, scroll anchoring keeps the rows on
+  // screen where they are. A slide would shake them.
+  const before = [...old.keys()];
+  const first = items.findIndex((el, i) => el !== before[i]);
+  const above = items[(first < 0 ? items.length : first) - 1];
+  if (above ? origin + above.offsetTop + above.offsetHeight <= edge : origin < edge) return;
+
+  // All sizes are read before the first animation starts, or each start would have the next one measure anew.
+  const moves: { el: HTMLElement; x: number; y: number }[] = [];
+  for (const [el, to] of now) {
+    const from = old.get(el);
+    if (!from || (from.top === to.top && from.left === to.left)) continue;
+    const height = el.offsetHeight;
+    const seen = (top: number) => origin + top < window.innerHeight && origin + top + height > edge;
+    if (seen(from.top) || seen(to.top)) {
+      moves.push({ el, x: from.left - to.left, y: from.top - to.top });
+    }
+  }
+  for (const { el, x, y } of moves) {
+    // "add", so that a second insertion carries on from wherever the first one has got to.
+    el.animate?.([{ translate: `${x}px ${y}px` }, { translate: "0px 0px" }], {
+      duration: 450,
+      easing: "cubic-bezier(.2,.7,.2,1)",
+      composite: "add",
+    });
+  }
+}
+
 /** Safari drops the role from a list without markers. Any other element says itself what it is. */
 function isList(render: AnimatedListProps["render"]): boolean {
   const type = isValidElement(render) ? render.type : render ? undefined : "ul";
@@ -129,6 +177,7 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
   /** Where each item was after the last commit, in their order. */
   const places = useRef<Map<HTMLElement, Place> | null>(null);
   const observer = useRef<ResizeObserver | null>(null);
+  const reducedMotion = useReducedMotion();
   const [state] = useReveal(ref, { replay });
   const held = state === "armed";
 
@@ -146,7 +195,7 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
     }
   }, [state]);
 
-  // After every commit, before paint: which items are new, and which keep the order they came in.
+  // After every commit, before paint: what was added, and what moved to make room for it.
   useBrowserLayoutEffect(() => {
     const list = ref.current;
     if (!list) return;
@@ -188,6 +237,7 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
     });
     for (const el of before ?? []) if (!now.has(el)) observer.current?.unobserve(el);
     places.current = now;
+    if (old && !held && !reducedMotion) makeRoom(list, items, old, now);
   });
 
   const attach = useCallback((list: HTMLElement) => {

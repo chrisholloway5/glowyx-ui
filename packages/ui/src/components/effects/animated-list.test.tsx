@@ -2,7 +2,14 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { Fragment, StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { testEffectContract } from "../../../test/effect-contract.js";
-import { setAnimations, triggerIntersection } from "../../../test/observers.js";
+import {
+  MockResizeObserver,
+  recordAnimate,
+  setAnimations,
+  setReducedMotion,
+  triggerIntersection,
+  triggerResize,
+} from "../../../test/observers.js";
 import { AnimatedList, type AnimatedListProps } from "./animated-list.js";
 
 testEffectContract({
@@ -39,6 +46,22 @@ const list = (names: string, props: AnimatedListProps = {}) => (
     ))}
   </AnimatedList>
 );
+
+/** Lays every list out as rows of 50 px, from `top` px below the top of the window. jsdom has no layout. */
+function layOut(top: number) {
+  vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return items().indexOf(this) * 50;
+  });
+  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(50);
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+    new DOMRect(0, top, 300, 500),
+  );
+}
+/** Which items were moved, and from where. */
+const moves = (made: ReturnType<typeof recordAnimate>) =>
+  made.map((m) => [m.target.textContent, (m.keyframes as Keyframe[])[0]?.translate]);
 
 /** Draws an item and drops the props it was given. */
 function Dropping({ name }: { name: string }) {
@@ -261,5 +284,135 @@ describe("AnimatedList", () => {
     act(() => button.focus());
     expect(root()).toHaveAttribute("data-reveal", "done");
     expect(root().querySelectorAll("[data-animated-list-entered]")).toHaveLength(2);
+  });
+
+  it("slides the others from where they were", () => {
+    layOut(100);
+    const made = recordAnimate();
+    const { rerender } = render(list("abc"));
+    rerender(list("abc"));
+    expect(made).toHaveLength(0);
+    rerender(list("zabc"));
+    expect(moves(made)).toEqual([
+      ["a", "0px -50px"],
+      ["b", "0px -50px"],
+      ["c", "0px -50px"],
+    ]);
+    expect(made[0]?.keyframes).toEqual([{ translate: "0px -50px" }, { translate: "0px 0px" }]);
+    expect(made[0]?.options).toEqual({
+      duration: 450,
+      easing: "cubic-bezier(.2,.7,.2,1)",
+      composite: "add",
+    });
+  });
+
+  it("moves nothing for an item added above what is on screen", () => {
+    layOut(-20);
+    const made = recordAnimate();
+    const { rerender } = render(list("abc"));
+    rerender(list("zabc"));
+    expect(made).toHaveLength(0);
+    // Now the first difference comes after "a", which ends at 80: that is on screen.
+    rerender(list("zaybc"));
+    expect(made.map((m) => m.target.textContent)).toEqual(["b", "c"]);
+  });
+
+  it("moves nothing for one added in the middle, above what is on screen", () => {
+    layOut(-200);
+    const made = recordAnimate();
+    const { rerender } = render(list("abcdef"));
+    rerender(list("azbcdef"));
+    expect(made).toHaveLength(0);
+  });
+
+  it("slides items that change places", () => {
+    layOut(100);
+    const made = recordAnimate();
+    const { rerender } = render(list("ab"));
+    rerender(list("ba"));
+    expect(moves(made)).toEqual([
+      ["b", "0px 50px"],
+      ["a", "0px -50px"],
+    ]);
+    expect(named("late")).toEqual([]);
+  });
+
+  it("closes the gap when an item goes", () => {
+    layOut(100);
+    const made = recordAnimate();
+    const { rerender } = render(list("abc"));
+    rerender(list("bc"));
+    expect(moves(made)).toEqual([
+      ["b", "0px 50px"],
+      ["c", "0px 50px"],
+    ]);
+  });
+
+  it("slides only the items on screen", () => {
+    layOut(0);
+    const made = recordAnimate();
+    const rows = Array.from({ length: 300 }, (_, i) => `Row ${i}`);
+    const draw = (names: string[]) => (
+      <AnimatedList>
+        {names.map((name) => (
+          <li key={name}>{name}</li>
+        ))}
+      </AnimatedList>
+    );
+    const { rerender } = render(draw(rows));
+    rerender(draw(["New", ...rows]));
+    expect(made.length).toBe(Math.ceil(window.innerHeight / 50));
+  });
+
+  it("slides nothing under reduced motion", () => {
+    setReducedMotion(true);
+    layOut(100);
+    const made = recordAnimate();
+    const { rerender } = render(list("abc"));
+    rerender(list("zabc"));
+    expect(made).toHaveLength(0);
+    expect(items()).toHaveLength(4);
+  });
+
+  it("slides nothing while it is held", () => {
+    layOut(100);
+    const made = recordAnimate();
+    const { rerender } = render(list("abc"));
+    see(false);
+    rerender(list("zabc"));
+    expect(made).toHaveLength(0);
+  });
+
+  it("works without Element.animate", () => {
+    layOut(100);
+    const { rerender } = render(list("abc"));
+    rerender(list("zabc"));
+    expect(items()).toHaveLength(4);
+  });
+
+  it("starts from where a grown item has put the others", () => {
+    layOut(100);
+    const made = recordAnimate();
+    const { rerender } = render(list("ab"));
+    vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return items().indexOf(this) * 50 + (this.textContent === "b" ? 80 : 0);
+    });
+    act(() => triggerResize(items()[0] as Element, 300, 130));
+    rerender(list("zab"));
+    expect(moves(made)).toEqual([
+      ["a", "0px -50px"],
+      ["b", "0px -50px"],
+    ]);
+  });
+
+  it("watches the size of each item while it is there", () => {
+    const watched = () => [...MockResizeObserver.instances].flatMap((o) => [...o.elements]);
+    const { rerender } = render(list("ab"));
+    const [a, b] = items();
+    expect(watched()).toEqual([root(), a, b]);
+    rerender(list("zb"));
+    expect(watched()).toEqual([root(), b, items()[0]]);
   });
 });
