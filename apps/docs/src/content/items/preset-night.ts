@@ -29,7 +29,7 @@ export default {
     {
       id: "own-dark",
       title: "A dark of your own",
-      text: "The mix starts from the sources `--glowyx-dark-background`, `--glowyx-dark-card` and so on. Where your own CSS sets `--background` in `.dark` and in no layer, that wins, and the classes don't change it. Name your dark colours by their sources instead.",
+      text: "The mix starts from the sources `--glowyx-dark-background`, `--glowyx-dark-card` and so on. With the package, a `--background` that your own CSS sets in `.dark` and in no layer wins over these classes, and a copied file doesn't know it. Name your dark colours by their sources instead.",
       lang: "css",
       code: "@layer theme {\n  :root {\n    --glowyx-dark-background: oklch(0.17 0.02 250);\n    --glowyx-dark-card: oklch(0.21 0.02 250);\n  }\n}",
     },

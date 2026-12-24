@@ -583,6 +583,19 @@ const switches = `
 `;
 const withSwitches = (css: string) => (css.includes("var(--glowyx-if-") ? css + switches : css);
 
+/**
+ * Classes that give the page other colours or corners are served in no layer. shadcn's `init` writes a project's
+ * own to `:root` and `.dark` in none, and on `html` those would win over every class in a layer.
+ */
+function outOfLayer(css: string): string {
+  if (!/^ +--(?:background|primary|success|radius):/m.test(css)) return css;
+  return css.replace(
+    /^@layer theme \{\n([\s\S]*?)^\}\n/m,
+    (_, rules: string) =>
+      `/* In no layer, or a project's own :root and .dark would win. */\n${rules.replace(/^ {2}/gm, "")}`,
+  );
+}
+
 export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   const dependencies = new Set<string>();
   const registryNames = new Set<string>(item.registryDependencies);
@@ -603,7 +616,7 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
       };
     }
     const place = { path, type: file.type, target: targetFor(file.path) };
-    if (path.endsWith(".css")) return { ...place, content: withSwitches(source) };
+    if (path.endsWith(".css")) return { ...place, content: withSwitches(outOfLayer(source)) };
     // A lone one pairs with the next in the file, and an import between them would be missed. Write it as {"`"}.
     if (source.replace(STRING_OR_COMMENT, "").includes("`")) {
       throw new Error(`${file.path} has a backtick without a pair, so its imports can't be read`);
