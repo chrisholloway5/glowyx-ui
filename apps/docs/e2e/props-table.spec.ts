@@ -104,13 +104,11 @@ test("a keyboard table too wide for a phone with large text scrolls, as a Tab st
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/docs/components/combobox/");
-  const table = page.getByRole("table", { name: "Keys" });
   const box = page.getByRole("group", { name: "Keys" });
-  await expect(table).toBeVisible();
+  await expect(page.getByRole("table", { name: "Keys" })).toBeVisible();
   await expect(box).toHaveCount(0);
   await page.addStyleTag({ content: "html { font-size: 200% }" });
   await expect(box).toHaveAttribute("tabindex", "0");
-  await box.evaluate((el) => el.scrollTo(el.scrollWidth, 0));
-  const action = table.getByRole("columnheader", { name: "Action" });
-  await expect(action).toBeInViewport({ ratio: 1 });
+  await box.press("ArrowRight");
+  await expect.poll(() => box.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
 });
