@@ -77,6 +77,18 @@ describe("inspect", () => {
     expect(await names(small, { allow: { size: "a dot is a small thing" } })).toEqual([]);
     expect(await names([square], { allow: { size: "a dot is a small thing" } })).toEqual(["allow"]);
   });
+
+  it("takes a reason for a double, and asks to drop it once the double is gone", async () => {
+    const complaints = async (one: Drawing, twins?: string[]) =>
+      (await inspect(one, twins)).map(({ name }) => name);
+    expect(await complaints(make([square]), ["y"])).toContain("double");
+    const reason = make([square], { allow: { double: "the badges set them apart" } });
+    const others = async (twins?: string[]) =>
+      (await complaints(reason, twins)).filter((name) => name === "double" || name === "allow");
+    expect(await others(["y"])).toEqual([]);
+    expect(await others([])).toEqual(["allow"]);
+    expect(await others()).toEqual([]);
+  });
 });
 
 describe("nearest", () => {

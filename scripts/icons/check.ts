@@ -274,8 +274,11 @@ async function checkOriginal(one: Drawing, shapes: readonly Shape[], report: Rep
   }
 }
 
-/** Everything there is to say about one drawing. */
-export async function inspect(one: Drawing): Promise<Complaint[]> {
+/**
+ * Everything there is to say about one drawing. `twins` are the drawings it can hardly be told apart
+ * from; without them, nothing is said about doubles.
+ */
+export async function inspect(one: Drawing, twins?: readonly string[]): Promise<Complaint[]> {
   if (one.problems.length > 0) {
     return one.problems.map((text) => ({ name: "file", level: "mend", text }));
   }
@@ -295,9 +298,17 @@ export async function inspect(one: Drawing): Promise<Complaint[]> {
   if (!isLinesOnly(one.shapes)) checkRoles(one.shapes, report);
   await checkPictures(one, report);
   await checkOriginal(one, shapes, report);
+  if (twins && twins.length > 0) {
+    report(
+      "double",
+      "mend",
+      `looks like ${twins.join(", ")}: make the difference larger, or drop one`,
+    );
+  }
 
   const allowed = one.allow ?? {};
   for (const name of Object.keys(allowed)) {
+    if (name === "double" && !twins) continue;
     if (!complaints.some((complaint) => complaint.name === name)) {
       complaints.push({
         name: "allow",
@@ -341,14 +352,11 @@ async function run(args: string[]): Promise<void> {
   const drawings = (ids.length > 0 ? ids : drawingIds()).map((id) => readDrawing(id));
   const others = args.includes("--set") ? drawingIds().map((id) => readDrawing(id)) : drawings;
   const same = await doubles(drawings, others);
+  // Only beside the whole set is it known that a drawing has no double.
+  const isWhole = others.length === drawingIds().length;
   let bad = 0;
   for (const one of drawings) {
-    const complaints = await inspect(one);
-    const twin = same.get(one.id);
-    if (twin && !one.allow?.double) {
-      const text = `looks like ${twin.join(", ")}: make the difference larger, or drop one`;
-      complaints.push({ name: "double", level: "mend", text });
-    }
+    const complaints = await inspect(one, same.get(one.id) ?? (isWhole ? [] : undefined));
     for (const { name, level, text } of complaints) {
       console.log(`${one.id}: ${level} [${name}] ${text}`);
     }
