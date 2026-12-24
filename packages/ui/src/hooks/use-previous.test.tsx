@@ -60,6 +60,12 @@ describe("usePrevious", () => {
     expect(user({ id: 2 }, { id: 2 })).toEqual({ id: 1 });
   });
 
+  it("gives the first of several equal objects", () => {
+    const isEqual = (a: { id: number }, b: { id: number }) => a.id === b.id;
+    const [ada, adaAgain, grace] = [{ id: 1 }, { id: 1 }, { id: 2 }];
+    expect(follow(ada, { isEqual })(adaAgain, grace)).toBe(ada);
+  });
+
   it("stops at a new object in each render, as the page says", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
     const { rerender } = renderHook(() => usePrevious({ id: 1 }));

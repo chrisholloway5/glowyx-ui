@@ -12,7 +12,7 @@ const options: PropDocs<UsePreviousOptions<unknown>> = {
     type: "(a: T, b: T) => boolean",
     default: "Object.is",
     description:
-      "Whether two values count as the same. Needed for objects and lists made anew in each render.",
+      "Whether two values count as the same. Needed for objects and lists made anew in each render. Of several equal ones the first is kept.",
   },
 };
 
@@ -57,7 +57,7 @@ export default {
     {
       id: "new-objects",
       title: "Objects and lists: too many re-renders",
-      text: 'An object written in the render is a new one each time. It then counts as a change in every render, and React stops with "Too many re-renders". Follow a text or a number in it instead, or say with `isEqual` when two are the same. Objects from state or props that stay the same between renders need neither.',
+      text: 'An object written in the render is a new one each time. It then counts as a change in every render, and React stops with "Too many re-renders". Follow a text or a number in it instead, or say with `isEqual` when two are the same. Of several equal ones the hook keeps the first, so compare every part you want to read later. Objects from state or props that stay the same between renders need neither.',
       code: "// The simplest: follow the part that matters\nconst beforeId = usePrevious(user.id);\n\nconst before = usePrevious(\n  { from, to },\n  { isEqual: (a, b) => a.from === b.from && a.to === b.to },\n);",
     },
     {

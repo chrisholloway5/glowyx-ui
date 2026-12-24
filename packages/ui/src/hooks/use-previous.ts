@@ -5,7 +5,10 @@ import { useState } from "react";
 export interface UsePreviousOptions<T> {
   /** What is returned until the value changes for the first time. Default `undefined`. */
   initial?: T | undefined;
-  /** Whether two values count as the same. Needed for objects made anew in each render. Default `Object.is`. */
+  /**
+   * Whether two values count as the same. Needed for objects made anew in each render. Of several
+   * equal ones the first is kept, so compare every part you want to read. Default `Object.is`.
+   */
   isEqual?: ((a: T, b: T) => boolean) | undefined;
 }
 
