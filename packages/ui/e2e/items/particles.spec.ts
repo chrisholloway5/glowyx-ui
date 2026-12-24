@@ -196,7 +196,18 @@ test("the light comes to the mouse, over a button and in a scrolled page", async
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   expect(await blueNear(page, x, y)).toBeLessThan(20);
   await page.mouse.move(x, y, { steps: 5 });
+  // On its own way the light would come past here too, sooner or later, but not stop.
+  const away = () =>
+    page.locator("[data-particles-light]").evaluate(
+      (el, at) => {
+        const box = el.getBoundingClientRect();
+        return Math.hypot(box.x + box.width / 2 - at.x, box.y + box.height / 2 - at.y);
+      },
+      { x, y },
+    );
+  await expect.poll(away).toBeLessThan(2);
   await expect.poll(() => blueNear(page, x, y)).toBeGreaterThan(100);
+  expect(await away()).toBeLessThan(2);
 });
 
 /** What `measure` finds 0, 8 and 20 seconds after the dust began to move. */
