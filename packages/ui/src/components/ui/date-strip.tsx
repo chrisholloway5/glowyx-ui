@@ -669,7 +669,7 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
             rest();
           }}
           className={cn(
-            "snap-x snap-mandatory scroll-px-2.5 overflow-y-hidden overscroll-x-contain px-2.5 py-2 outline-hidden",
+            "snap-x snap-mandatory scroll-px-2.5 overflow-y-hidden overscroll-x-contain px-2.5 py-2 outline-none",
             // A box that scrolls would need something in it that takes the focus.
             disabled ? "overflow-x-hidden" : "overflow-x-auto",
             "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
