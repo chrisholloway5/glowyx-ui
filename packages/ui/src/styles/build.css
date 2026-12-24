@@ -54,6 +54,13 @@
 @source not inline("container divide-y filter table-caption table-cell table-row");
 
 /*
+ * Classes that our components had before they read variables. Some pages without Tailwind pass one with
+ * className, and it keeps working there.
+ */
+@source inline("cursor-grab cursor-not-allowed cursor-pointer max-w-lg max-w-sm py-6 stroke-2 -m-px inset-y-4 left-4 right-4");
+@source inline("sm:h-8 sm:h-10 sm:h-11 sm:size-10 sm:w-90 rounded-[calc(var(--radius)*4)]");
+
+/*
  * The part of Tailwind's preflight the components are drawn for, on their own
  * elements only: every part carries data-slot. Zero specificity, so every
  * utility, and any rule the host page writes, still wins.
