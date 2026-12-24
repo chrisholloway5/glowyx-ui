@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import axe from "axe-core";
 import { counts } from "../src/lists/counts";
+import { HOME_THEME_KEY } from "../src/site/home/home-script";
 
 /** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
 async function tabTo(page: Page, target: Locator) {
@@ -19,6 +20,32 @@ const shown = (target: Locator) =>
   });
 
 const live = (page: Page) => page.locator(".home-show [data-live]");
+/** A part further down, once somebody has come near it and it answers. */
+async function reach(page: Page, part: "icons" | "words" | "themes") {
+  const heading = { icons: "#icons", words: "#fonts", themes: "#themes" }[part];
+  await page.locator(heading).scrollIntoViewIfNeeded();
+  const box = page.locator(`[data-live=${part}]`);
+  await expect(box).toBeAttached();
+  await box.scrollIntoViewIfNeeded();
+  return box;
+}
+/** One of the theme's variables, as the page has it now. */
+const token = (page: Page, name: string) =>
+  page.evaluate((of) => getComputedStyle(document.documentElement).getPropertyValue(of), name);
+const lamp = (page: Page) => page.getByRole("slider", { name: "Brand hue" });
+/** Puts the lamp at a hue the way the keyboard does, and waits until the page wears it. */
+async function light(page: Page, hue: number) {
+  const before = await token(page, "--primary");
+  await lamp(page).focus();
+  await page.keyboard.press(hue < 180 ? "Home" : "End");
+  const from = hue < 180 ? 0 : 359;
+  const steps = Math.abs(hue - from);
+  const [big, small] = hue < 180 ? ["PageUp", "ArrowRight"] : ["PageDown", "ArrowLeft"];
+  for (let at = 0; at < Math.floor(steps / 15); at += 1) await page.keyboard.press(big as string);
+  for (let at = 0; at < steps % 15; at += 1) await page.keyboard.press(small as string);
+  await expect(lamp(page)).toHaveAttribute("aria-valuetext", new RegExp(`^${hue} degrees`));
+  await expect.poll(() => token(page, "--primary")).not.toBe(before);
+}
 const sideways = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
@@ -116,12 +143,249 @@ test.describe("the form", () => {
     });
     await page.goto("/", { waitUntil: "commit" });
     const box = page.locator(".home-show");
-    await expect(page.locator("[data-not-alive]")).toBeVisible();
+    await expect(page.locator(".home-show [data-not-alive]")).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => {}));
     const before = await box.boundingBox();
     await expect(live(page)).toBeVisible();
     expect(await box.boundingBox()).toEqual(before);
   });
+});
+
+test.describe("the lamp", () => {
+  test("turns the whole page to another colour from the keyboard", async ({ page }) => {
+    await page.goto("/");
+    await expect(live(page)).toBeVisible();
+    const before = await token(page, "--primary");
+    await tabTo(page, lamp(page));
+    await expect(lamp(page)).toHaveAttribute("aria-valuetext", "265 degrees, cobalt");
+    await page.keyboard.press("ArrowRight");
+    await expect(lamp(page)).toHaveAttribute("aria-valuetext", /^266 degrees/);
+    await page.keyboard.press("PageDown");
+    await expect(lamp(page)).toHaveAttribute("aria-valuetext", /^251 degrees/);
+    await expect.poll(() => token(page, "--primary")).not.toBe(before);
+    // What is on the page wears it, and not only the variable.
+    const [button, primary] = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement("i"));
+      probe.style.background = "var(--primary)";
+      const order = [...document.querySelectorAll("[data-live=form] button")].find(
+        ({ textContent }) => textContent === "Place order",
+      );
+      return [order, probe].map((el) => el && getComputedStyle(el).backgroundColor);
+    });
+    expect(button).toBe(primary);
+  });
+
+  test("moves the light at once, and dresses the page when the hand rests", async ({ page }) => {
+    await page.goto("/");
+    await expect(live(page)).toBeVisible();
+    const thumb = page.locator(".home-lamp [data-slot=slider-thumb]");
+    const box = await thumb.boundingBox();
+    if (!box) throw new Error("no thumb");
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    const before = { place: await token(page, "--t"), primary: await token(page, "--primary") };
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - 90, y, { steps: 6 });
+    expect(await token(page, "--t")).not.toBe(before.place);
+    await expect.poll(() => token(page, "--primary")).not.toBe(before.primary);
+    // By ear it says what became of the colour once it is chosen.
+    const status = page.locator(".home-lamp [role=status]");
+    await expect(status).toBeEmpty();
+    await page.mouse.up();
+    await expect(page.locator(".home-say")).toHaveText(/, hue \d+\./);
+  });
+
+  test("says why a button has another shade than the colour chosen", async ({ page }) => {
+    await page.goto("/");
+    await light(page, 100);
+    await expect(page.locator(".home-lamp [role=status]")).toHaveText(
+      "Darker on buttons, for contrast.",
+    );
+    await expect(page.locator(".home-say")).toHaveText(
+      "Yellow, hue 100. Darker on buttons, for contrast.",
+    );
+  });
+
+  test("keeps the colour for the visit before anything is painted, on this page alone", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const own = await token(page, "--primary");
+    await light(page, 100);
+    const [place, yellow] = [await token(page, "--t"), await token(page, "--primary")];
+    await page.addInitScript(() => {
+      addEventListener("DOMContentLoaded", () => {
+        const style = getComputedStyle(document.documentElement);
+        Object.assign(window, {
+          atFirst: [style.getPropertyValue("--t"), style.getPropertyValue("--primary")],
+        });
+      });
+    });
+    await page.reload();
+    const atFirst = () => page.evaluate(() => (window as unknown as { atFirst: string[] }).atFirst);
+    const [firstPlace, firstPrimary] = await atFirst();
+    expect(Number(firstPlace)).toBeCloseTo(Number(place), 3);
+    expect(firstPrimary).toBe(yellow);
+    await expect(lamp(page)).toHaveAttribute("aria-valuetext", "100 degrees, yellow");
+    // By a link inside the site, and by its address.
+    await page.getByRole("link", { name: "Browse components" }).click();
+    await expect(page).toHaveURL(/\/docs\/components\/$/);
+    expect(await token(page, "--primary")).toBe(own);
+    await page.reload();
+    expect(await token(page, "--primary")).toBe(own);
+  });
+
+  test("starts from the theme that the visitor has kept, and goes back to it", async ({ page }) => {
+    await page.addInitScript(() => {
+      const theme = { id: "custom:c=0f766e", title: "Your theme", css: "html:root{--ring:teal}" };
+      localStorage.setItem("glowyx-custom-theme", JSON.stringify(theme));
+    });
+    await page.goto("/");
+    await expect(lamp(page)).toHaveAttribute("aria-valuetext", /teal$/);
+    expect(await token(page, "--ring")).toBe("teal");
+    await light(page, 20);
+    expect(await token(page, "--ring")).not.toBe("teal");
+    const themes = await reach(page, "themes");
+    await themes.getByRole("button", { name: "Back to your theme" }).click();
+    await expect.poll(() => token(page, "--ring")).toBe("teal");
+  });
+
+  test("goes when the page is scrolled past its first view", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#install").scrollIntoViewIfNeeded();
+    expect(await shown(page.locator(".home-strip"))).toBe(0);
+  });
+
+  test("works without a storage, and logs nothing", async ({ page }) => {
+    const said: string[] = [];
+    page.on("console", (message) => message.type() === "error" && said.push(message.text()));
+    page.on("pageerror", (error) => said.push(String(error)));
+    await page.addInitScript(() => {
+      for (const name of ["localStorage", "sessionStorage"])
+        Object.defineProperty(window, name, {
+          get() {
+            throw new DOMException("blocked", "SecurityError");
+          },
+        });
+    });
+    await page.goto("/");
+    await light(page, 100);
+    const themes = await reach(page, "themes");
+    await themes.getByRole("button", { name: "Square" }).click();
+    await expect.poll(() => token(page, "--radius")).toBe("0rem");
+    await page.getByRole("button", { name: "Pause motion" }).click();
+    await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible();
+    expect(said).toEqual([]);
+  });
+});
+
+test.describe("the doors", () => {
+  test("answers what icon somebody needs, by a job and by a word that is wrong", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const icons = await reach(page, "icons");
+    const drawings = icons.getByRole("list", { name: "Icons" }).getByRole("link");
+    await expect(drawings).toHaveCount(12);
+    await icons.getByRole("searchbox", { name: "Icon" }).fill("delete");
+    await expect(icons.getByRole("status")).toHaveText(/^\d+ icons? answers? “delete”\.$/);
+    await expect(drawings.first()).toHaveAccessibleName("Trash");
+    await expect(icons.getByRole("figure", { name: "Trash in five styles" })).toBeVisible();
+    // Each of the five is a drawing of its own.
+    const art = await icons.locator("figure svg").evaluateAll((all) => all.map((s) => s.innerHTML));
+    expect(new Set(art).size).toBe(5);
+    await icons.getByRole("searchbox", { name: "Icon" }).fill("qqqq");
+    await expect(icons.getByRole("status")).toHaveText("No icon answers “qqqq”.");
+    await drawings.first().click();
+    await expect(page).toHaveURL(/\/docs\/icons\/\?icon=[a-z0-9-]+$/);
+  });
+
+  test("sets somebody's own words in four typefaces, and takes them along", async ({ page }) => {
+    await page.goto("/");
+    const words = await reach(page, "words");
+    const lines = words.locator(".home-said");
+    await expect(lines).toHaveCount(4);
+    await expect(words.locator("[data-face=here]")).toHaveCount(4);
+    const faces = await lines.evaluateAll((all) =>
+      all.map((el) => getComputedStyle(el).fontFamily),
+    );
+    expect(new Set(faces).size).toBe(4);
+    await words.getByRole("textbox", { name: "Your words" }).fill("Tea & toast");
+    for (const line of await lines.all()) await expect(line).toHaveText("Tea & toast");
+    await words.getByRole("link").first().click();
+    await expect(page).toHaveURL(/\/docs\/fonts\/[a-z0-9-]+\/\?text=Tea%20%26%20toast$/);
+  });
+
+  test("puts a theme on this page with one click, and takes it off again", async ({ page }) => {
+    await page.goto("/");
+    const own = await token(page, "--primary");
+    const themes = await reach(page, "themes");
+    const tile = themes.getByRole("list", { name: "Themes" }).getByRole("button").first();
+    const name = (await tile.textContent())?.replace(/^(Aa)+/, "") ?? "";
+    await tile.click();
+    await expect(themes.getByRole("status")).toHaveText(`This page now wears ${name}.`);
+    await expect.poll(() => token(page, "--primary")).not.toBe(own);
+    await themes.getByRole("button", { name: "Square" }).click();
+    await expect.poll(() => token(page, "--radius")).toBe("0rem");
+    await themes.getByRole("button", { name: "Back to cobalt" }).click();
+    await expect.poll(() => token(page, "--primary")).toBe(own);
+    // The button is gone, and the focus has a place.
+    await expect(themes.getByRole("button", { name: "Round" })).toBeFocused();
+    expect(await page.evaluate((key) => sessionStorage.getItem(key), HOME_THEME_KEY)).toBeNull();
+  });
+
+  test("fetches nothing for them before somebody comes near", async ({ page }) => {
+    const asked: string[] = [];
+    page.on("request", (request) => asked.push(new URL(request.url()).pathname));
+    await page.goto("/");
+    await expect(live(page)).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    const early = asked.filter((path) =>
+      /\/(icons|fonts|themes|search)\/.*\.(json|css)$/.test(path),
+    );
+    expect(early).toEqual([]);
+  });
+});
+
+test("each number is that of the page it leads to", async ({ page }) => {
+  await page.goto("/");
+  const links = await page
+    .locator(".home-numbers a")
+    .evaluateAll((all) =>
+      all.map((a) => [a.getAttribute("href") ?? "", a.querySelector("b")?.textContent ?? ""]),
+    );
+  expect(links.length).toBeGreaterThan(3);
+  for (const [href = "", count = ""] of links) {
+    await page.goto(href);
+    await expect(
+      page
+        .locator("main")
+        .getByText(new RegExp(`(^|\\D)${count}(\\D|$)`))
+        .first(),
+      `${href} says ${count}`,
+    ).toBeAttached();
+  }
+});
+
+test("Tab goes through the first view in the order it is read", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await expect(live(page)).toBeVisible();
+  const order = [
+    lamp(page),
+    page.getByRole("link", { name: "built to WCAG 2.2 AA" }),
+    page.getByRole("link", { name: "Browse components" }),
+    page.getByRole("button", { name: "Copy the npm command" }).first(),
+    live(page).getByRole("textbox", { name: "Quantity" }),
+    page.locator(".home-made-of a").first(),
+    page.locator(".home-row a").first(),
+  ];
+  for (const [at, stop] of order.entries()) {
+    // The guide it leads to may not be written yet.
+    if ((await stop.count()) === 0) continue;
+    await tabTo(page, stop);
+    if (at > 0) await expect(stop).toBeInViewport({ ratio: 1 });
+  }
 });
 
 test.describe("motion", () => {
@@ -209,20 +473,65 @@ test.describe("without script", () => {
     await expect(page.getByRole("button", { name: /^Copy / })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Pause motion" })).toHaveCount(0);
     await expect(page.locator(".home-piece a").first()).toBeVisible();
+    // The light still hangs from its strip, and what would move it is gone with the fields.
+    await expect(page.locator(".home-strip")).toBeVisible();
+    for (const part of await page.locator("main [data-needs-script]").all())
+      await expect(part).toBeHidden();
+    // What the doors show is drawn, and leads on.
+    await expect(page.locator(".home-icons a")).toHaveCount(12);
+    await expect(page.locator(".home-said")).toHaveCount(4);
   });
 });
 
+test.describe("forced colours", () => {
+  test.use({ forcedColors: "active" });
+
+  test("shows what is chosen, and leaves the light out", async ({ page }) => {
+    await page.goto("/");
+    await expect(live(page)).toBeVisible();
+    await expect(page.locator(".home-pool")).toBeHidden();
+    const themes = await reach(page, "themes");
+    const look = (name: string) =>
+      themes.getByRole("button", { name }).evaluate((el) => {
+        const { borderColor, backgroundColor, color, outlineColor, outlineStyle } =
+          getComputedStyle(el);
+        return [borderColor, backgroundColor, color, outlineColor, outlineStyle].join(" ");
+      });
+    expect(await look("Round")).not.toBe(await look("Square"));
+    expect(await sideways(page)).toBe(0);
+  });
+});
+
+test("prints the words and the links, without the lamp and the controls", async ({ page }) => {
+  await page.setViewportSize({ width: 718, height: 1000 });
+  await page.goto("/");
+  await expect(live(page)).toBeAttached();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".home-lamp")).toBeHidden();
+  await expect(page.locator(".home-pool")).toBeHidden();
+  for (const part of await page.locator("main [data-needs-script]").all())
+    await expect(part).toBeHidden();
+  await expect(page.getByRole("heading", { name: "Find it by eye" })).toBeVisible();
+  await expect(page.getByText("npm install glowyx-ui").first()).toBeVisible();
+  expect(await sideways(page)).toBe(0);
+});
+
 test.describe("axe", () => {
-  for (const [name, width, scheme] of [
+  for (const [name, width, scheme, hue] of [
     ["light", 1280, "light"],
     ["dark", 1280, "dark"],
     ["a phone", 320, "light"],
+    ["a tablet, dark", 768, "dark"],
+    ["yellow light", 1280, "light", 90],
+    ["green light, dark", 1280, "dark", 110],
   ] as const) {
     test(`finds nothing, ${name}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
       await page.setViewportSize({ width, height: 800 });
       await page.goto("/");
       await expect(live(page)).toBeAttached();
+      if (hue) await light(page, hue);
+      for (const part of ["icons", "words", "themes"] as const) await reach(page, part);
       expect(await axeProblems(page)).toEqual([]);
     });
   }
