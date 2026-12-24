@@ -68,8 +68,8 @@ describe("ImagePlaceholder", () => {
     expect(screen.queryByRole("img")).toBeNull();
   });
 
-  it("draws no caption for nothing", () => {
-    const { container } = render(<ImagePlaceholder>{false}</ImagePlaceholder>);
+  it.each([[false], [""], [true], [[]], [[null, ""]]])("draws no caption for %j", (nothing) => {
+    const { container } = render(<ImagePlaceholder>{nothing}</ImagePlaceholder>);
     expect(container.querySelector("[data-slot=image-placeholder-caption]")).toBeNull();
   });
 

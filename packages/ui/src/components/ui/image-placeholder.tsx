@@ -9,7 +9,7 @@ import {
   PlayIcon,
   UserIcon,
 } from "lucide-react";
-import { type ForwardedRef, forwardRef, type ReactNode } from "react";
+import { Children, type ForwardedRef, forwardRef, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 
 export interface ImagePlaceholderOwnProps {
@@ -89,6 +89,8 @@ export const ImagePlaceholder = forwardRef<HTMLDivElement, ImagePlaceholderProps
     const Drawing = drawings[kind];
     const classes = sizeClasses[size];
     const isNumber = typeof ratio === "number";
+    // Also none for the "" that `{name && …}` leaves: its gap would push the drawing off the middle.
+    const hasCaption = Children.toArray(children).some((child) => child !== "");
     return usePart(
       "div",
       "image-placeholder",
@@ -114,11 +116,11 @@ export const ImagePlaceholder = forwardRef<HTMLDivElement, ImagePlaceholderProps
                 classes.drawing,
               )}
             />
-            {children != null && children !== false && (
+            {hasCaption && (
               <div
                 data-slot="image-placeholder-caption"
                 className={cn(
-                  "wrap-break-word line-clamp-2 max-w-full shrink-0 px-4 text-center @max-[48px]:hidden",
+                  "wrap-break-word line-clamp-2 max-w-full shrink-0 px-4 text-center @max-[96px]:px-1.5 @max-[48px]:hidden",
                   // Something to press is never cut off, however small the box.
                   "has-[a,button,input,select,textarea]:flex has-[a,button,input,select,textarea]:flex-col has-[a,button,input,select,textarea]:items-center has-[a,button,input,select,textarea]:gap-3 has-[a,button,input,select,textarea]:overflow-visible @max-[48px]:has-[a,button,input,select,textarea]:px-0",
                   classes.caption,
