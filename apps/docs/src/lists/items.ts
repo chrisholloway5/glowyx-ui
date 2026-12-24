@@ -4,6 +4,7 @@ import type { Item } from "../content/item.ts";
 import aboveKeyboardItem from "../content/items/above-keyboard.ts";
 import accordionItem from "../content/items/accordion.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
+import addressDisplayItem from "../content/items/address-display.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
 import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
@@ -113,6 +114,7 @@ import datePresetsLinkItem from "../content/items/date-presets-link.ts";
 import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
+import deliveryTrackerItem from "../content/items/delivery-tracker.ts";
 import deviceFrameItem from "../content/items/device-frame.ts";
 import diagramLinksItem from "../content/items/diagram-links.ts";
 import dialogItem from "../content/items/dialog.ts";
@@ -624,6 +626,7 @@ import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
 import windowLayoutItem from "../content/items/window-layout.ts";
+import wishlistButtonItem from "../content/items/wishlist-button.ts";
 import workHoursItem from "../content/items/work-hours.ts";
 import worldOutlineItem from "../content/items/world-outline.ts";
 
@@ -813,13 +816,16 @@ export const items: readonly Item[] = [
   modelMarkItem,
   promptInputItem,
   addToCartButtonItem,
+  addressDisplayItem,
   cartButtonItem,
   cartLineItem,
   couponFieldItem,
+  deliveryTrackerItem,
   orderSummaryItem,
   payButtonItem,
   priceItem,
   quantityStepperItem,
+  wishlistButtonItem,
   analyticsDashboardItem,
   themeItem,
   fontAbrilFatfaceItem,

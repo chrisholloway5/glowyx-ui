@@ -2217,6 +2217,18 @@
       ]
     },
     {
+      "name": "address-display",
+      "type": "registry:ui",
+      "title": "Address Display",
+      "description": "Writes a postal address the way its country does, as text or a card to choose.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/address-display.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "cart-button",
       "type": "registry:ui",
       "title": "Cart Button",
@@ -2248,6 +2260,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/coupon-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "delivery-tracker",
+      "type": "registry:ui",
+      "title": "Delivery Tracker",
+      "description": "Shows how far an order or parcel has come, when it arrives and what went wrong.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/delivery-tracker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2296,6 +2320,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/quantity-stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wishlist-button",
+      "type": "registry:ui",
+      "title": "Wishlist Button",
+      "description": "Saves a product for later with one press, to one list or to a list of your choice.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/wishlist-button.tsx",
           "type": "registry:ui"
         }
       ]

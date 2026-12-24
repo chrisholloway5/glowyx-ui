@@ -257,7 +257,7 @@ export default {
   motion:
     "The heart dips, fills and bursts as in Like Button. The note and the lists fade in within 150 ms. With reduced motion everything changes at once.",
   size: {
-    limit: 4_200,
+    limit: 4_300,
     why: "It is two components: the heart, and the lists with their search, the row to make a new one and the note.",
   },
 } as const satisfies Item;

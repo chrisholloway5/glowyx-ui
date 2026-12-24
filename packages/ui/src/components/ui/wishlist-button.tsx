@@ -211,8 +211,10 @@ export const WishlistButton = forwardRef<HTMLButtonElement, WishlistButtonProps>
       },
     });
 
-    const failed = choice.error !== null;
-    const text = choice.value ? words.removeError : words.saveError;
+    const [wanted, setWanted] = useState(false);
+    // It may have become what was wanted in another way, and then there is nothing to say.
+    const failed = choice.error !== null && choice.value !== wanted;
+    const text = wanted ? words.saveError : words.removeError;
     const message = failed ? (typeof text === "function" ? text(choice.error) : text) : "";
     const [closed, setClosed] = useState<unknown>(null);
     useEffect(() => {
@@ -226,7 +228,10 @@ export const WishlistButton = forwardRef<HTMLButtonElement, WishlistButtonProps>
           {...props}
           words={words}
           pressed={choice.value}
-          onPressedChange={(next) => choice.set(next)}
+          onPressedChange={(next) => {
+            setWanted(next);
+            choice.set(next);
+          }}
         />
         {/* Only then: a shop's page has a hundred hearts. */}
         {failed && (
@@ -396,18 +401,25 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
   const { announce, region } = useAnnounce({ delay: 100 });
 
   const saved = lists.filter(({ has }) => has).map(({ id }) => id);
-  const latest = useLatest<Ids>(saved);
+  // What is saved as far as we know: the props, or a change that was taken before they follow.
+  const known = useRef<Ids>(saved);
+  // Only when the lists have changed, not at every render.
+  useIsomorphicLayoutEffect(() => {
+    known.current = saved;
+  }, [saved.join("\n")]);
   const choice = useOptimisticValue<Ids>({
     value: saved,
     isEqual: sameIds,
     onCommit: (next) => {
-      const before = latest.current;
+      const before = known.current;
       const answers = [
         ...before.filter((id) => !next.includes(id)).map((id) => onListChange?.(id, false)),
         ...next.filter((id) => !before.includes(id)).map((id) => onListChange?.(id, true)),
       ];
-      if (!answers.some(isPromise)) return ownersAnswer(() => latest.current);
-      return Promise.all(answers).then(() => undefined);
+      if (!answers.some(isPromise)) return ownersAnswer(() => known.current);
+      return Promise.all(answers).then(() => {
+        if (known.current === before) known.current = next;
+      });
     },
   });
   const inside = choice.value;
@@ -419,6 +431,8 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
   const [busyWith, setBusyWith] = useState(false);
   const failed = choice.error !== null;
 
+  const latestOpen = useLatest(open);
+
   function show(next: typeof view) {
     setView(next);
     setOpen(true);
@@ -426,6 +440,8 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
 
   function showNote(next: typeof note) {
     setNote(next);
+    // What went from under the pointer never told that the pointer has left.
+    setBusyWith(false);
     show("note");
     announce(next.text);
   }
@@ -447,9 +463,19 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
   // An answer may come long after the note has gone.
   useEffect(() => {
     if (!failed) return;
+    // Lists that somebody has closed stay closed: they would take the focus.
+    if (!latestOpen.current) setView("note");
     setOpen(true);
     announce(words.changeError);
-  }, [failed, words.changeError, announce]);
+  }, [failed, words.changeError, announce, latestOpen]);
+
+  // The owner has refused, or changed it since.
+  const untrue = !failed && inside.length > 0 === Boolean(note.undo);
+  useEffect(() => {
+    if (!untrue || view !== "note") return;
+    setOpen(false);
+    announce("");
+  }, [untrue, view, announce]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: another note begins anew
   useEffect(() => {
@@ -502,7 +528,7 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
           // The heart itself says what happens to the note.
           const target = details.event.target as Node | null;
           if (details.reason === "outside-press" && root.current?.contains(target)) return;
-          if (details.reason === "trigger-press" && view === "note") return setView("lists");
+          if (details.reason === "trigger-press" && view === "note") return openLists();
           setOpen(false);
         }}
       >
@@ -526,7 +552,9 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
           data-view={view}
           className={showsLists ? "gap-0 p-0" : noteClasses}
           onPointerEnter={() => setBusyWith(true)}
-          onPointerLeave={() => setBusyWith(false)}
+          onPointerLeave={({ currentTarget: popup }) =>
+            setBusyWith(popup.contains(popup.ownerDocument.activeElement))
+          }
           onFocus={() => setBusyWith(true)}
           onBlur={() => setBusyWith(false)}
         >
@@ -536,9 +564,7 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
               title={words.listsTitle(itemName)}
               failed={failed}
               onChange={(id, has) =>
-                choice.set((now) =>
-                  has ? [...new Set([...now, id])] : now.filter((x) => x !== id),
-                )
+                choice.set((now) => [...now.filter((x) => x !== id), ...(has ? [id] : [])])
               }
             />
           ) : (

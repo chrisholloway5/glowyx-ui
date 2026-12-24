@@ -33,6 +33,10 @@
       "types": "./dist/components/ui/add-to-cart-button.d.ts",
       "default": "./dist/components/ui/add-to-cart-button.js"
     },
+    "./address-display": {
+      "types": "./dist/components/ui/address-display.d.ts",
+      "default": "./dist/components/ui/address-display.js"
+    },
     "./alert": {
       "types": "./dist/components/ui/alert.d.ts",
       "default": "./dist/components/ui/alert.js"
@@ -344,6 +348,10 @@
     "./decimal-text": {
       "types": "./dist/lib/decimal-text.d.ts",
       "default": "./dist/lib/decimal-text.js"
+    },
+    "./delivery-tracker": {
+      "types": "./dist/components/ui/delivery-tracker.d.ts",
+      "default": "./dist/components/ui/delivery-tracker.js"
     },
     "./device-frame": {
       "types": "./dist/components/ui/device-frame.d.ts",
@@ -1464,6 +1472,10 @@
     "./webvtt": {
       "types": "./dist/lib/webvtt.d.ts",
       "default": "./dist/lib/webvtt.js"
+    },
+    "./wishlist-button": {
+      "types": "./dist/components/ui/wishlist-button.d.ts",
+      "default": "./dist/components/ui/wishlist-button.js"
     },
     "./icons": {
       "types": "./dist/icons/index.d.ts",

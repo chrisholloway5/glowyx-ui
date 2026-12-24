@@ -73,7 +73,8 @@ describe("WishlistButton", () => {
     expect(isSaved()).toBe(true);
     await act(async () => calls[0]?.no(new Error("offline")));
     expect(isSaved()).toBe(false);
-    expect(await screen.findByText("Not saved. Try again.")).toBeVisible();
+    // The same words are in the region that says them aloud.
+    expect(await screen.findByText("Not saved. Try again.", { selector: "p *" })).toBeVisible();
     await waitFor(() => expect(spoken()).toBe("Not saved. Try again."));
     // The next press takes the message away.
     fireEvent.click(heart());
@@ -113,6 +114,18 @@ describe("WishlistButton", () => {
     fireEvent.click(heart());
     await act(() => new Promise((resolve) => setTimeout(resolve, 5)));
     expect(isSaved()).toBe(true);
+  });
+
+  it("says nothing of a failure once it is as it was wanted", async () => {
+    const save = () => Promise.reject(new Error("offline"));
+    const { rerender } = render(
+      <WishlistButton itemName="Linen shirt" saved={false} onSavedChange={save} />,
+    );
+    fireEvent.click(heart());
+    expect(await screen.findByText("Not saved. Try again.", { selector: "p *" })).toBeVisible();
+    // Another heart on the page has saved it.
+    rerender(<WishlistButton itemName="Linen shirt" saved onSavedChange={save} />);
+    expect(screen.queryByText(/Try again/, { selector: "p *" })).toBeNull();
   });
 
   it("stays as it is while it is disabled", () => {
@@ -275,6 +288,78 @@ describe("WishlistMenu", () => {
     fireEvent.pointerLeave(screen.getByRole("dialog"));
     act(() => vi.advanceTimersByTime(6100));
     expect(document.querySelector("[data-slot=popover-content][data-open]")).toBeNull();
+  });
+
+  const openPopup = () => document.querySelector("[data-slot=popover-content][data-open]");
+
+  it("closes the next note by itself, too, when Undo went from under the pointer", () => {
+    vi.useFakeTimers();
+    render(<Shop start={two.map((list) => ({ ...list, has: true }))} />);
+    fireEvent.click(heart());
+    act(() => vi.advanceTimersByTime(100));
+    fireEvent.pointerEnter(screen.getByRole("dialog"));
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    act(() => vi.advanceTimersByTime(1000));
+    expect(openPopup()).toBeNull();
+    fireEvent.click(heart());
+    act(() => vi.advanceTimersByTime(100));
+    expect(openPopup()).not.toBeNull();
+    act(() => vi.advanceTimersByTime(6100));
+    expect(openPopup()).toBeNull();
+  });
+
+  it("keeps the note while the focus is in it, though the pointer leaves", () => {
+    vi.useFakeTimers();
+    render(<Shop />);
+    fireEvent.click(heart());
+    act(() => vi.advanceTimersByTime(100));
+    act(() => screen.getByRole("button", { name: "Change" }).focus());
+    fireEvent.pointerEnter(screen.getByRole("dialog"));
+    fireEvent.pointerLeave(screen.getByRole("dialog"));
+    act(() => vi.advanceTimersByTime(20_000));
+    expect(openPopup()).not.toBeNull();
+  });
+
+  it("takes the note back when the owner refuses", async () => {
+    render(<WishlistMenu itemName="Linen shirt" lists={two} onListChange={() => {}} />);
+    fireEvent.click(heart());
+    await waitFor(() => expect(isSaved()).toBe(false));
+    await waitFor(() => expect(openPopup()).toBeNull());
+  });
+
+  it("tells of a late failure in a note, not by opening the lists again", async () => {
+    let refuse = () => {};
+    const onChange = () => new Promise<void>((_, no) => (refuse = () => no(new Error("offline"))));
+    render(<Shop onChange={onChange} />);
+    await userEvent.click(chooser());
+    fireEvent.click(box(/Kitchen/));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(openPopup()).toBeNull());
+    await act(async () => refuse());
+    expect(screen.getByRole("dialog", { name: "Not changed. Try again." })).toBeVisible();
+    expect(screen.queryByRole("checkbox")).toBeNull();
+  });
+
+  it("takes it off again before the lists have followed", async () => {
+    const onListChange = vi.fn(() => Promise.resolve());
+    render(<WishlistMenu itemName="Linen shirt" lists={two} onListChange={onListChange} />);
+    fireEvent.click(heart());
+    await settle();
+    fireEvent.click(heart());
+    await settle();
+    expect(onListChange.mock.calls).toEqual([
+      ["kitchen", true],
+      ["kitchen", false],
+    ]);
+    expect(isSaved()).toBe(false);
+  });
+
+  it("goes from the note to the lists by the other button, too, with the focus", async () => {
+    render(<Shop />);
+    fireEvent.click(heart());
+    await settle();
+    await userEvent.click(chooser());
+    expect(screen.getByRole("dialog", { name: "Save Linen shirt to" })).toHaveFocus();
   });
 
   it("makes a list in place and puts the thing in it", async () => {
