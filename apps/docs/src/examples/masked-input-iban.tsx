@@ -1,3 +1,5 @@
+"use client";
+
 import { Field, FieldDescription, FieldError, FieldLabel, MaskedInput, masks } from "glowyx-ui";
 
 export default function MaskedInputIban() {
