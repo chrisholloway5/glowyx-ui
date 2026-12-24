@@ -136,6 +136,8 @@ import drawerLayoutItem from "../content/items/drawer-layout.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
 import effectNumbersItem from "../content/items/effect-numbers.ts";
+import emailFieldItem from "../content/items/email-field.ts";
+import emailFieldSuggestItem from "../content/items/email-field-suggest.ts";
 import emptyStateItem from "../content/items/empty-state.ts";
 import emptyStateAnnouncerItem from "../content/items/empty-state-announcer.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
@@ -453,6 +455,7 @@ import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
 import sampleTasksItem from "../content/items/sample-tasks.ts";
 import sankeyLayoutItem from "../content/items/sankey-layout.ts";
+import saveStatusItem from "../content/items/save-status.ts";
 import scrambleTextItem from "../content/items/scramble-text.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
@@ -510,6 +513,7 @@ import tableModelItem from "../content/items/table-model.ts";
 import tableOfContentsItem from "../content/items/table-of-contents.ts";
 import tabsItem from "../content/items/tabs.ts";
 import tagItem from "../content/items/tag.ts";
+import tagsInputItem from "../content/items/tags-input.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import textCopiesItem from "../content/items/text-copies.ts";
@@ -664,6 +668,7 @@ export const items: readonly Item[] = [
   comboboxItem,
   copyButtonItem,
   countrySelectItem,
+  emailFieldItem,
   errorSummaryItem,
   fieldItem,
   fieldTriggerItem,
@@ -682,6 +687,7 @@ export const items: readonly Item[] = [
   preferenceMatrixItem,
   radioGroupItem,
   ratingItem,
+  saveStatusItem,
   searchFieldItem,
   searchableSelectItem,
   segmentedControlItem,
@@ -691,6 +697,7 @@ export const items: readonly Item[] = [
   spamTrapItem,
   splitButtonItem,
   switchItem,
+  tagsInputItem,
   textareaItem,
   toggleItem,
   toggleGroupItem,
@@ -1164,6 +1171,7 @@ export const items: readonly Item[] = [
   durationFormatItem,
   edgeInsetItem,
   effectNumbersItem,
+  emailFieldSuggestItem,
   emptyStateAnnouncerItem,
   eventLayoutItem,
   feedXmlItem,

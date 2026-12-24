@@ -124,6 +124,18 @@
       ]
     },
     {
+      "name": "email-field",
+      "type": "registry:ui",
+      "title": "Email Field",
+      "description": "An e-mail input that notices a mistyped provider and offers the right one.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/email-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "error-summary",
       "type": "registry:ui",
       "title": "Error Summary",
@@ -340,6 +352,18 @@
       ]
     },
     {
+      "name": "save-status",
+      "type": "registry:ui",
+      "title": "Save Status",
+      "description": "Says that a field or page saves itself: saving, saved, or not saved with a retry.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/save-status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "search-field",
       "type": "registry:ui",
       "title": "Search Field",
@@ -444,6 +468,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags Input",
+      "description": "Turns typed or pasted words into tags: labels, keywords, e-mail addresses.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tags-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6733,6 +6769,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/effect-numbers.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "email-field-suggest",
+      "type": "registry:lib",
+      "title": "Email Field Suggest",
+      "description": "Cleans an e-mail address, and finds the provider that a mistyped one was meant for.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/email-field-suggest.ts",
           "type": "registry:lib"
         }
       ]

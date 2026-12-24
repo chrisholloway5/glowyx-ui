@@ -20,6 +20,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/) | A select you can type in to filter the options. |
 | [Copy Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
 | [Country Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/country-select/) | Picks a country by name in any language, by code or by an older name. |
+| [Email Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/email-field/) | An e-mail input that notices a mistyped provider and offers the right one. |
 | [Error Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
 | [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
 | [Field Trigger](https://chrisholloway5.github.io/glowyx-ui/docs/components/field-trigger/) | The closed look of a select for any popup: a table, a tree, a map or your own list. |
@@ -38,6 +39,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Preference Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
 | [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/) | A set of options where only one can be chosen. |
 | [Rating](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
+| [Save Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
 | [Search Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/search-field/) | A search input with a clear button, a loading state and a shortcut to reach it. |
 | [Searchable Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/searchable-select/) | A select whose popup has a search field: looks like a button, finds like a combobox. |
 | [Segmented Control](https://chrisholloway5.github.io/glowyx-ui/docs/components/segmented-control/) | One choice out of a few, all visible, that takes effect at once. |
@@ -47,6 +49,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Spam Trap](https://chrisholloway5.github.io/glowyx-ui/docs/components/spam-trap/) | Keeps simple robots out of a form without a puzzle for people. |
 | [Split Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/split-button/) | A main action with a second button that opens the other ways to do it. |
 | [Switch](https://chrisholloway5.github.io/glowyx-ui/docs/components/switch/) | An on/off control for settings that take effect at once. |
+| [Tags Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/tags-input/) | Turns typed or pasted words into tags: labels, keywords, e-mail addresses. |
 | [Textarea](https://chrisholloway5.github.io/glowyx-ui/docs/components/textarea/) | A multi-line text field that can grow with its content. |
 | [Toggle](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle/) | A button that stays pressed until it is pressed again. |
 | [Toggle Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/toggle-group/) | A row of toggles where one or several can be pressed. |

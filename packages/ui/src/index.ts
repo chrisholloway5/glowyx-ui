@@ -976,6 +976,13 @@ export {
   type DrawerBodyProps,
 } from "./components/ui/drawer-layout.js";
 export {
+  EmailField,
+  type EmailFieldChangeDetails,
+  type EmailFieldLabels,
+  type EmailFieldOwnProps,
+  type EmailFieldProps,
+} from "./components/ui/email-field.js";
+export {
   EmptyState,
   EmptyStateActions,
   type EmptyStateActionsProps,
@@ -1842,6 +1849,16 @@ export {
   type ResultMarkOwnProps,
   type ResultMarkProps,
 } from "./components/ui/result-mark.js";
+export {
+  type AutosaveStatus,
+  SaveStatus,
+  type SaveStatusLabels,
+  type SaveStatusOwnProps,
+  type SaveStatusProps,
+  type UseAutosaveOptions,
+  type UseAutosaveReturn,
+  useAutosave,
+} from "./components/ui/save-status.js";
 export { ScrollArea, type ScrollAreaProps } from "./components/ui/scroll-area.js";
 export { ScrollBox, type ScrollBoxProps } from "./components/ui/scroll-box.js";
 export {
@@ -2190,6 +2207,17 @@ export {
   type TagRemoveOwnProps,
   type TagRemoveProps,
 } from "./components/ui/tag.js";
+export {
+  TagsInput,
+  type TagsInputChangeDetails,
+  type TagsInputLabels,
+  type TagsInputOwnProps,
+  type TagsInputProps,
+  TagsInputTag,
+  type TagsInputTagOwnProps,
+  type TagsInputTagProps,
+  type TagsInputTagState,
+} from "./components/ui/tags-input.js";
 export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {
   TimeField,
@@ -2887,6 +2915,7 @@ export {
   parseDuration,
 } from "./lib/duration-format.js";
 export { type Edge, edgeInsetStyle } from "./lib/edge-inset.js";
+export { suggestEmail } from "./lib/email-field-suggest.js";
 export {
   type CalendarEvent,
   type DayEventBox,

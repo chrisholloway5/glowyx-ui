@@ -6,7 +6,6 @@ import {
   type ForwardedRef,
   forwardRef,
   type ReactNode,
-  useCallback,
   useEffect,
   useRef,
   useState,
@@ -20,6 +19,7 @@ import { useLeaveGuard } from "../../hooks/use-leave-guard.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useToday } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useSteadyPending } from "../../hooks/use-steady-pending.js";
 import { formatDate, formatTimeOfDay } from "../../lib/date-format.js";
 import { backoffDelay } from "../../lib/retry.js";
@@ -524,21 +524,18 @@ export const SaveStatus = forwardRef<HTMLSpanElement, SaveStatusProps>(function 
 
   /** What a screen reader has heard. Nobody wants to hear "Saved" at every pause. */
   const said = useRef({ saved: status === "saved", trouble: "", asked: false });
-  const speak = useCallback(
-    (words: SaveStatusLabels) => {
-      const heard = said.current;
-      if (status === "error" || status === "offline") {
-        if (heard.trouble !== status || heard.asked) announce(words[status]);
-        said.current = { ...heard, trouble: status, asked: false };
-      } else if (status === "saved") {
-        if (!heard.saved || heard.trouble || heard.asked) announce(words.saved);
-        said.current = { saved: true, trouble: "", asked: false };
-      }
-    },
-    [status, announce],
-  );
-  // biome-ignore lint/correctness/useExhaustiveDependencies: new words alone are nothing to say
-  useEffect(() => speak(labels), [speak]);
+  // New words alone are nothing to say.
+  const wordsFor = useStableCallback((which: "error" | "offline" | "saved") => labels[which]);
+  useEffect(() => {
+    const heard = said.current;
+    if (status === "error" || status === "offline") {
+      if (heard.trouble !== status || heard.asked) announce(wordsFor(status));
+      said.current = { ...heard, trouble: status, asked: false };
+    } else if (status === "saved") {
+      if (!heard.saved || heard.trouble || heard.asked) announce(wordsFor(status));
+      said.current = { saved: true, trouble: "", asked: false };
+    }
+  }, [status, announce, wordsFor]);
 
   let time: string | undefined;
   // The server knows neither the reader's clock nor their day.

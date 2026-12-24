@@ -417,6 +417,14 @@
       "types": "./dist/lib/edge-inset.d.ts",
       "default": "./dist/lib/edge-inset.js"
     },
+    "./email-field": {
+      "types": "./dist/components/ui/email-field.d.ts",
+      "default": "./dist/components/ui/email-field.js"
+    },
+    "./email-field-suggest": {
+      "types": "./dist/lib/email-field-suggest.d.ts",
+      "default": "./dist/lib/email-field-suggest.js"
+    },
     "./empty-state": {
       "types": "./dist/components/ui/empty-state.d.ts",
       "default": "./dist/components/ui/empty-state.js"
@@ -921,6 +929,10 @@
       "types": "./dist/lib/safe-url.d.ts",
       "default": "./dist/lib/safe-url.js"
     },
+    "./save-status": {
+      "types": "./dist/components/ui/save-status.d.ts",
+      "default": "./dist/components/ui/save-status.js"
+    },
     "./scramble-text": {
       "types": "./dist/components/effects/scramble-text.d.ts",
       "default": "./dist/components/effects/scramble-text.js"
@@ -1112,6 +1124,10 @@
     "./tag": {
       "types": "./dist/components/ui/tag.d.ts",
       "default": "./dist/components/ui/tag.js"
+    },
+    "./tags-input": {
+      "types": "./dist/components/ui/tags-input.d.ts",
+      "default": "./dist/components/ui/tags-input.js"
     },
     "./task-status-icon": {
       "types": "./dist/components/icons/task-status-icon.d.ts",
