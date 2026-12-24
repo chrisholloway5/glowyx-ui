@@ -63,6 +63,8 @@ export type PeriodCompareOption = Exclude<PeriodComparison, "none"> | "custom";
 export interface PeriodPickerLabels extends RangeCalendarLabels {
   /** The name of the button, where no Field gives it one, and of the popup. Default "Period". */
   period: string;
+  /** Stands in the button for a preset that isn't known any more. Default "Choose a period". */
+  choosePeriod: string;
   /** Marks dates that are no preset. Default "Custom". */
   custom: string;
   /** Default "Compare". */
@@ -89,6 +91,7 @@ export interface PeriodPickerLabels extends RangeCalendarLabels {
 
 const english = {
   period: "Period",
+  choosePeriod: "Choose a period",
   custom: "Custom",
   compare: "Compare",
   comparisons: {
@@ -241,13 +244,18 @@ export function PeriodPicker({
         onOpenChange={onOpenChange}
         resetRef={resetRef}
         resets={resets}
+        disabled={disabled}
       >
         <PickerContext.Provider
           value={{
             ...{ value, commit, presets, compareOptions, showBuckets, today, min, disabled },
             ...{ fiscalYearStart, completeDays },
             max: (ownMax === undefined ? lastDay : ownMax) ?? undefined,
-            resolve: (value) => (today ? resolvePeriod(value, today, resolving) : null),
+            // Dates are the same on any day. Whether they are over, only the popup asks.
+            resolve: (value) =>
+              today || !("preset" in value)
+                ? resolvePeriod(value, today ?? "9999-12-31", resolving)
+                : null,
           }}
         >
           {children}
@@ -276,17 +284,24 @@ function DashedLine() {
 
 export interface PeriodPickerTriggerOwnProps
   extends Pick<FieldTriggerOwnProps, "size" | "variant" | "icon"> {
-  /** Everything in one line, or the comparison below. Default `"one-line"`. */
+  /** Everything in one line where there is room, or the comparison always below. Default `"one-line"`. */
   layout?: "one-line" | "two-lines" | undefined;
 }
 
 export type PeriodPickerTriggerProps = PeriodPickerTriggerOwnProps &
   Omit<FieldTriggerProps, keyof FieldTriggerOwnProps | "children" | "disabled">;
 
+/** With a comparison it is higher where that has no room beside the period. One line is as high as Input. */
+const growingClasses = {
+  sm: "[&_[data-slot=field-trigger-frame]]:min-h-8 [&_[role=combobox]]:py-1",
+  md: "[&_[data-slot=field-trigger-frame]]:min-h-10 [&_[role=combobox]]:py-1.5",
+  lg: "[&_[data-slot=field-trigger-frame]]:min-h-11 [&_[role=combobox]]:py-1.5",
+};
+
 /** The button: the preset's name, its dates, and what they are compared with. */
 export const PeriodPickerTrigger = forwardRef<HTMLButtonElement, PeriodPickerTriggerProps>(
-  function PeriodPickerTrigger({ layout = "one-line", className, ...props }, ref) {
-    const { value, presets, resolve, disabled } = usePicker("PeriodPickerTrigger");
+  function PeriodPickerTrigger({ layout = "one-line", size = "md", className, ...props }, ref) {
+    const { value, presets, resolve, today, disabled } = usePicker("PeriodPickerTrigger");
     const { locale, words } = usePickerWords();
     // It has no value for a form, but the name, the sentence and the state of a Field around it.
     const group = useFieldGroup({ value: [], disabled });
@@ -310,61 +325,72 @@ export const PeriodPickerTrigger = forwardRef<HTMLButtonElement, PeriodPickerTri
         data-slot="period-picker-trigger"
         data-layout={layout}
         {...props}
+        size={size}
         className={cn(
           "w-auto max-w-full",
-          isTwoLines && "[&_[data-slot=field-trigger-frame]]:h-auto [&_[role=combobox]]:py-2",
+          compared && "[&_[data-slot=field-trigger-frame]]:h-auto",
+          compared && (isTwoLines ? "[&_[role=combobox]]:py-2" : growingClasses[size]),
           className,
         )}
         ref={ref}
         group={group}
         label={words.period}
+        placeholder={words.choosePeriod}
         clearLabel=""
       >
-        <span
-          data-slot="period-picker-text"
-          className={cn("flex min-w-0 flex-1", isTwoLines ? "flex-col" : "items-center gap-2")}
-        >
-          <span data-slot="period-picker-current" className="flex min-w-0 items-baseline gap-2">
-            {name && (
-              <span
-                data-slot="period-picker-name"
-                className="max-w-full shrink-0 truncate font-medium"
-              >
-                {name}
-              </span>
+        {today && !name && !dates ? undefined : (
+          <span
+            data-slot="period-picker-text"
+            className={cn(
+              "flex min-w-0 flex-1",
+              isTwoLines ? "flex-col" : "flex-wrap items-center gap-x-2",
             )}
-            {(dates || !name) && (
-              <bdi
-                data-slot="period-picker-dates"
-                className={cn("truncate tabular-nums", name && "text-muted-foreground")}
+          >
+            <span
+              data-slot="period-picker-current"
+              className="flex min-w-0 max-w-full items-baseline gap-2"
+            >
+              {name && (
+                <span
+                  data-slot="period-picker-name"
+                  className="max-w-full shrink-0 truncate font-medium"
+                >
+                  {name}
+                </span>
+              )}
+              {(dates || !name) && (
+                <bdi
+                  data-slot="period-picker-dates"
+                  className={cn("truncate tabular-nums", name && "text-muted-foreground")}
+                >
+                  {name && (
+                    <span data-slot="period-picker-comma" className="sr-only">
+                      ,{" "}
+                    </span>
+                  )}
+                  {dates}
+                </bdi>
+              )}
+            </span>
+            {compared && (
+              <span
+                data-slot="period-picker-compared"
+                className="flex min-w-0 max-w-full items-center gap-1.5 text-muted-foreground"
               >
-                {name && (
-                  <span data-slot="period-picker-comma" className="sr-only">
-                    ,{" "}
-                  </span>
-                )}
-                {dates}
-              </bdi>
+                <DashedLine />
+                <span aria-hidden="true" data-slot="period-picker-versus">
+                  {words.versus}
+                </span>
+                <span data-slot="period-picker-compared-with" className="sr-only">
+                  , {words.comparedWith}{" "}
+                </span>
+                <bdi data-slot="period-picker-previous" className="truncate tabular-nums">
+                  {compared}
+                </bdi>
+              </span>
             )}
           </span>
-          {compared && (
-            <span
-              data-slot="period-picker-compared"
-              className="flex min-w-0 items-center gap-1.5 text-muted-foreground"
-            >
-              <DashedLine />
-              <span aria-hidden="true" data-slot="period-picker-versus">
-                {words.versus}
-              </span>
-              <span data-slot="period-picker-compared-with" className="sr-only">
-                , {words.comparedWith}{" "}
-              </span>
-              <bdi data-slot="period-picker-previous" className="truncate tabular-nums">
-                {compared}
-              </bdi>
-            </span>
-          )}
-        </span>
+        )}
       </DatePopupTrigger>
     );
   },
@@ -395,6 +421,14 @@ function Panel() {
   const [draft, setDraft] = useState(value);
   // The first day, while the last one is still to come.
   const [half, setHalf] = useState<PlainDate | null>(null);
+  // Another value that comes in the meantime makes the draft out of date.
+  const known = keyOf(value);
+  const [seen, setSeen] = useState(known);
+  if (seen !== known) {
+    setSeen(known);
+    setDraft(value);
+    setHalf(null);
+  }
   const period = resolve(draft);
   const current: DateRange = period?.current ?? { start: null, end: null };
   const hasAside = compareOptions.length > 0 || showBuckets;
@@ -427,7 +461,10 @@ function Panel() {
   const buckets = bucketsFor(current);
   const bucket =
     chosenBucket && buckets.includes(chosenBucket) ? chosenBucket : usualBucket(current);
-  const previous = period?.previous;
+  // Another period can take a comparison to before there are numbers. It is marked as off then.
+  const isCompareOff =
+    typeof compare !== "object" && (!period?.previous || isTooEarly(period.previous, min));
+  const previous = isCompareOff ? null : period?.previous;
   const isInComparison = (date: PlainDate) =>
     Boolean(previous?.start && previous.end && date >= previous.start && date <= previous.end);
   const isWhole = !half && Boolean(period) && !(typeof compare === "object" && !previous?.start);
@@ -492,6 +529,8 @@ function Panel() {
       >
         <RangeCalendar
           key={view.turn}
+          // On a phone the popup is a little wider than a month.
+          className="mx-auto"
           aria-label={words.period}
           months={view.months}
           defaultMonth={view.defaultMonth}
@@ -537,7 +576,8 @@ function Panel() {
             disabled={!isWhole}
             focusableWhenDisabled
             onClick={() => {
-              commit(showBuckets ? { ...draft, bucket } : draft);
+              const next = compare && isCompareOff ? { ...draft, compare: "none" as const } : draft;
+              commit(showBuckets ? { ...next, bucket } : next);
               close();
             }}
           >
@@ -548,6 +588,10 @@ function Panel() {
     </DatePresetsLinkContext.Provider>
   );
 }
+
+/** A comparison that begins before there are numbers would show growth that isn't there. */
+const isTooEarly = (range: DateRange | null | undefined, min: PlainDate | undefined) =>
+  Boolean(min && range?.start && range.start < min);
 
 function Compare({
   value,
@@ -565,9 +609,8 @@ function Compare({
   const [last, setLast] = useState(value.compare);
   const options = compareOptions.map((option) => {
     const range = option === "custom" ? null : resolve({ ...value, compare: option })?.previous;
-    // A comparison that begins before there are numbers would show growth that isn't there.
-    const isTooEarly = Boolean(min && range?.start && range.start < min);
-    return { option, range, isOff: option !== "custom" && (!range || isTooEarly), isTooEarly };
+    const isEarly = isTooEarly(range, min);
+    return { option, range, isOff: option !== "custom" && (!range || isEarly), isEarly };
   });
   const choose = (option: PeriodCompareOption) => {
     const own = typeof last === "object" ? last : { start: null, end: null };
@@ -611,15 +654,15 @@ function Compare({
             onValueChange={(option) => choose(option as PeriodCompareOption)}
             className="gap-3"
           >
-            {options.map(({ option, range, isOff, isTooEarly }) => (
+            {options.map(({ option, range, isOff, isEarly }) => (
               <FieldItem key={option} disabled={isOff}>
                 <FieldLabel>
                   <RadioGroupItem value={option} />
                   {words.comparisons[option]}
                 </FieldLabel>
-                {(range || isTooEarly) && (
+                {(range || isEarly) && (
                   <FieldDescription>
-                    {isTooEarly && min
+                    {isEarly && min
                       ? words.nothingBefore(formatDate(min, { locale, dateStyle: "long" }))
                       : range && (
                           <bdi data-slot="period-picker-option-range">
@@ -647,15 +690,10 @@ function Compare({
               onChange({ ...value, compare });
             }}
           />
-          {isOverlapping && (
-            <p
-              role="status"
-              data-slot="period-picker-overlap"
-              className="m-0 text-muted-foreground"
-            >
-              {words.overlap}
-            </p>
-          )}
+          {/* It is there before it says something, or a screen reader may miss it. */}
+          <p role="status" data-slot="period-picker-overlap" className="m-0 text-muted-foreground">
+            {isOverlapping && words.overlap}
+          </p>
         </div>
       )}
     </div>

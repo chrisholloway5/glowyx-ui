@@ -73,9 +73,25 @@ describe("the button", () => {
     expect(html).not.toContain("2026");
   });
 
-  it("is out of use when it is disabled", () => {
-    render(<Picker disabled />);
+  it("has dates that somebody picked in a server's HTML", () => {
+    const html = renderToString(
+      <Picker value={{ start: "2026-11-02", end: "2026-11-08", compare: "previous-period" }} />,
+    );
+    expect(html).toContain("2–8 Nov 2026");
+    expect(html).toContain("26 Oct – 1 Nov");
+  });
+
+  it("asks for a period where it doesn't know the preset", () => {
+    render(<Picker value={{ preset: "from-an-old-address" }} />);
+    expect(opener()).toHaveTextContent("Choose a period");
+  });
+
+  it("is out of use when it is disabled, and closes then", async () => {
+    const { rerender } = render(<Picker />);
+    await open();
+    rerender(<Picker disabled />);
     expect(opener()).toBeDisabled();
+    await closed();
   });
 });
 
@@ -158,6 +174,31 @@ describe("the popup", () => {
     expect(radio("Period before")).toBeChecked();
     expect(radio("Year before")).toHaveAttribute("aria-disabled", "true");
     expect(radio("Year before")).toHaveAccessibleDescription("Nothing before 1 June 2026.");
+  });
+
+  it("doesn't apply a comparison that went off with another period", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Picker
+        min="2026-06-01"
+        defaultValue={{ preset: "last-7-days", compare: "previous-period" }}
+        onValueChange={onValueChange}
+      />,
+    );
+    await open();
+    await press(radio("This year"));
+    expect(radio("Period before")).toHaveAccessibleDescription("Nothing before 1 June 2026.");
+    await press(button("Apply"));
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith({ preset: "this-year", compare: "none" });
+    expect(opener()).not.toHaveTextContent("compared with");
+  });
+
+  it("shows another value that comes while it is open", async () => {
+    const { rerender } = render(<Picker value={{ preset: "last-30-days" }} />);
+    await open();
+    await press(radio("This month"));
+    rerender(<Picker value={{ preset: "last-month" }} />);
+    expect(radio("Last month")).toBeChecked();
   });
 
   it("takes other dates to compare with, and says when they overlap", async () => {

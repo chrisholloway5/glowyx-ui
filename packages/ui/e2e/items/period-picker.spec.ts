@@ -64,3 +64,18 @@ test("the presets, the calendar and the comparison stand in a row, and below eac
   expect(apply.bottom).toBeLessThanOrEqual(Math.min(panel.bottom, 568));
   expect(await popup(page).evaluate((it) => it.scrollWidth - it.clientWidth)).toBe(0);
 });
+
+test("one line is as high as an input, and the comparison goes below where it has no room", async ({
+  page,
+}) => {
+  await open(page);
+  const button = page.getByRole("combobox", { name: "Dashboard" });
+  const period = button.locator("[data-slot=period-picker-current]");
+  const compared = button.locator("[data-slot=period-picker-compared]");
+  await expect(compared).toBeVisible();
+  expect((await box(compared)).x).toBeGreaterThan((await box(period)).right);
+  expect((await box(button)).height).toBeCloseTo(32, 0);
+  await page.setViewportSize({ width: 320, height: 568 });
+  expect((await box(compared)).y).toBeGreaterThanOrEqual((await box(period)).bottom);
+  expect((await box(compared)).bottom).toBeLessThan((await box(button)).bottom);
+});

@@ -1,4 +1,4 @@
-// A report's period, and below it what a query would get.
+// A report's period below what a query would get, and one that has all in one line.
 import {
   PeriodPicker,
   PeriodPickerContent,
@@ -18,6 +18,15 @@ function Page() {
       <output>{JSON.stringify(value)}</output>
       <PeriodPicker locale="en-GB" timeZone="UTC" value={value} onValueChange={setValue}>
         <PeriodPickerTrigger layout="two-lines" />
+        <PeriodPickerContent />
+      </PeriodPicker>
+      <PeriodPicker
+        locale="en-GB"
+        timeZone="UTC"
+        now="2026-12-24T12:00Z"
+        value={{ preset: "last-30-days", compare: "previous-period" }}
+      >
+        <PeriodPickerTrigger aria-label="Dashboard" size="sm" />
         <PeriodPickerContent />
       </PeriodPicker>
     </main>

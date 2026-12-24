@@ -49,7 +49,8 @@ const pickerRows: PropDocs<PeriodPickerProps> = {
   },
   min: {
     type: "PlainDate",
-    description: "The first day there are numbers of. A comparison that begins before is off.",
+    description:
+      "The first day there are numbers of. A comparison that begins before is off, and isn't applied.",
   },
   max: {
     type: "PlainDate | null",
@@ -72,7 +73,7 @@ const pickerRows: PropDocs<PeriodPickerProps> = {
   labels: {
     type: "Partial<PeriodPickerLabels>",
     description:
-      "Your own words: period, custom, compare, comparisons, versus, comparedWith, comparison, nothingBefore, overlap, partial, bucket and buckets, and those of Range Calendar and DateSettingsProvider.",
+      "Your own words: period, choosePeriod, custom, compare, comparisons, versus, comparedWith, comparison, nothingBefore, overlap, partial, bucket and buckets, and those of Range Calendar and DateSettingsProvider.",
   },
   children: { type: "ReactNode", description: "A PeriodPickerTrigger and a PeriodPickerContent." },
 };
@@ -81,7 +82,8 @@ const triggerRows: PropDocs<PeriodPickerTriggerOwnProps> = {
   layout: {
     type: '"one-line" | "two-lines"',
     default: '"one-line"',
-    description: "Everything in one line, or the comparison below the period.",
+    description:
+      "Everything in one line, or the comparison below the period. Where one line has no room, the comparison goes below by itself.",
   },
   size: {
     type: '"sm" | "md" | "lg"',
@@ -144,7 +146,7 @@ export default {
     {
       id: "server",
       title: "On a server",
-      text: "A server doesn't know the reader's day, so its HTML has the preset's name without dates, and they come with the page's script. Give `now` and `timeZone` to have them there too.",
+      text: "A server doesn't know the reader's day, so its HTML has a preset's name without dates, and they come with the page's script. Dates that somebody picked are there at once. Give `now` and `timeZone` to have them there too.",
     },
   ],
   props: [
