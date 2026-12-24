@@ -8,7 +8,7 @@ import { SiteLink } from "../site-link";
 import { fontCount, inDigits, isThere, pick, templates } from "./facts";
 import { firstIcons, firstSample } from "./icon-picks";
 import { Later } from "./later";
-import { AllOf } from "./links";
+import { AllOf, allOf } from "./links";
 import { MakerLink } from "./maker-link";
 import { hasFinished, themeTiles } from "./theme-tiles";
 import { typefaces } from "./typefaces";
@@ -163,7 +163,7 @@ export function ThemesDoor() {
       all={
         <>
           {hasFinished ? <AllOf href="/docs/themes/">All {inDigits(count)} themes</AllOf> : null}{" "}
-          {isThere("/theme/") ? <MakerLink>Make your own</MakerLink> : null}
+          <MakerLink className={allOf}>Make your own</MakerLink>
         </>
       }
     >

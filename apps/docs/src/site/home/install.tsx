@@ -6,6 +6,7 @@ import { Command } from "../command";
 import { TextLink } from "../prose";
 import { inDigits, npm } from "./facts";
 import { To } from "./links";
+import { MakerLink } from "./maker-link";
 
 const all = inDigits(counts.components);
 
@@ -96,7 +97,7 @@ export function Footer() {
       <nav aria-label="Footer">
         <To href="/docs/getting-started/">Guides</To>
         <To href="/docs/components/">All components</To>
-        <To href="/theme/">Theme maker</To>
+        <MakerLink>Theme maker</MakerLink>
         <To href="/docs/accessibility/">Accessibility</To>
         <a href={GITHUB_URL} className={outside}>
           GitHub

@@ -6,13 +6,10 @@ import { TextLink } from "../prose";
 import { useHomeSettings } from "./home-theme";
 
 /** A link to the theme maker that takes the colour, the corners and the start along. */
-export function MakerLink({ children }: { children: ReactNode }) {
+export function MakerLink({ className, children }: { className?: string; children: ReactNode }) {
   const settings = useHomeSettings();
   return (
-    <TextLink
-      href={`/theme/${toQuery(settings)}`}
-      className="font-medium decoration-1 hover:decoration-2"
-    >
+    <TextLink href={`/theme/${toQuery(settings)}`} className={className}>
       {children}
     </TextLink>
   );

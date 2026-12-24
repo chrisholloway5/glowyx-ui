@@ -265,6 +265,22 @@ test.describe("the lamp", () => {
     await expect.poll(() => token(page, "--ring")).toBe("teal");
   });
 
+  test("takes the colour and the corners along to the theme maker", async ({ page }) => {
+    await page.goto("/");
+    await light(page, 100);
+    const yellow = await token(page, "--primary");
+    const themes = await reach(page, "themes");
+    await themes.getByRole("button", { name: "Square" }).click();
+    for (const name of ["Make your own", "Theme maker"])
+      await expect(page.getByRole("link", { name })).toHaveAttribute(
+        "href",
+        /\/theme\/\?c=[\da-f]{6}&r=0$/,
+      );
+    await page.getByRole("link", { name: "Make your own" }).click();
+    await expect(page).toHaveURL(/\/theme\/\?c=/);
+    await expect.poll(() => token(page, "--primary")).toBe(yellow);
+  });
+
   test("lights the templates too, which are pages of their own", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");

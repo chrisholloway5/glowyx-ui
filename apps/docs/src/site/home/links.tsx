@@ -20,10 +20,12 @@ export function To({
   );
 }
 
+export const allOf = "font-medium decoration-1 hover:decoration-2";
+
 /** What stands under a thing on show: all others like it. */
 export function AllOf({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <To href={href} className="font-medium decoration-1 hover:decoration-2">
+    <To href={href} className={allOf}>
       {children}
     </To>
   );
