@@ -115,6 +115,9 @@ describe("Presence", () => {
     // A clock that is off.
     rerender(<Presence {...seen} lastSeen="2026-12-24T14:00:00Z" />);
     expect(root()).toHaveTextContent("Last seen just now");
+    // Where they are it is tomorrow already.
+    rerender(<Presence {...seen} lastSeen="2026-12-25" />);
+    expect(root()).toHaveTextContent("Last seen today");
     rerender(<Presence {...seen} status="online" delay={0} lastSeen="2026-12-24T11:55:00Z" />);
     expect(root()).toHaveTextContent(/^Online$/);
   });

@@ -15,7 +15,7 @@ import { useNow } from "../../hooks/use-now.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { isPlainDate, type PlainDate } from "../../lib/date-utils.js";
 import { nextRelativeChange } from "../../lib/relative-format.js";
-import { epochOf, type InstantLike } from "../../lib/time-zone.js";
+import { epochOf, type InstantLike, localTimeZone, toWallTime } from "../../lib/time-zone.js";
 import { type Tone, toneRing } from "../../lib/tone-styles.js";
 import { AvatarMark } from "./avatar-extras.js";
 import { RelativeTime, type RelativeTimeProps } from "./relative-time.js";
@@ -190,10 +190,18 @@ function LastSeen({ value, labels, ...given }: LastSeenProps) {
     [value, timeZone],
   );
   const now = useNow({ every, now: settings.now });
-  // Ahead of now is a clock that is off: nobody was seen tomorrow.
-  if (typeof value === "number" && now !== null && value > now - 60_000) return labels.justNow;
+  let seen = value;
+  // Nobody was seen tomorrow. A moment ahead is a clock that is off, a day ahead another time zone.
+  if (now !== null) {
+    if (typeof value === "number") {
+      if (value > now - 60_000) return labels.justNow;
+    } else {
+      const today = toWallTime(now, timeZone ?? localTimeZone()).slice(0, 10);
+      if (value > today) seen = today;
+    }
+  }
   return labels.lastSeen(
-    <RelativeTime value={value} unitStyle="short" threshold={WEEK} {...given} />,
+    <RelativeTime value={seen} unitStyle="short" threshold={WEEK} {...given} />,
   );
 }
 
