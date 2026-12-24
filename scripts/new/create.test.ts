@@ -166,7 +166,10 @@ describe("a new piece of every kind", () => {
     return status === 0 ? "" : `${stdout}${stderr}`;
   };
 
-  it("passes sync, the linter, the types and its tests as it is", { timeout: 600_000 }, () => {
+  const isUnstarted = (said: string) =>
+    said.includes("Failed to start threads worker") && !said.includes(" FAIL ");
+
+  it("passes sync, the linter, the types and its tests as it is", { timeout: 1_200_000 }, () => {
     expect(run("scripts/sync/run.ts")).toBe("");
     const files = written.flat().map(([path]) => path);
     const code = files.filter((path) => !path.endsWith(".md"));
@@ -175,10 +178,13 @@ describe("a new piece of every kind", () => {
     expect(run(tsc, "--noEmit", "-p", "packages/ui")).toBe("");
     expect(run(tsc, "--noEmit", "-p", "apps/docs/tsconfig.typecheck.json")).toBe("");
     const tests = files.filter((path) => path.includes(".test."));
-    // One worker for all: this runs beside the other tests, which have theirs.
+    // One worker for all: this runs beside the other tests, which have theirs. On a machine that is
+    // full, Vitest can give up on a worker before it has started, which says nothing about a piece.
     const options = ["--pool=threads", "--maxWorkers=1", "--no-isolate"];
-    expect(
-      run("node_modules/vitest/vitest.mjs", "run", ...options, ...tests, "apps/docs/src/variants"),
-    ).toBe("");
+    const vitest = () =>
+      run("node_modules/vitest/vitest.mjs", "run", ...options, ...tests, "apps/docs/src/variants");
+    let said = vitest();
+    for (let again = 0; again < 2 && isUnstarted(said); again++) said = vitest();
+    expect(said).toBe("");
   });
 });
