@@ -44,7 +44,7 @@ A piece is a component, a chart, an effect, an animated icon, a hook, a template
 
 ## Themes and tokens
 
-Every CSS variable is listed once: the shared ones in `packages/ui/src/tokens/`, a component's own in its entry. `sync` writes `tokens.css`, `theme-only.css`, the exported `tokenNames` and the docs' table from them. A variable is either set by the theme, for light and dark, or has a default that stands where it is read, so that it follows the colours around it. Tests measure the contrast of each colour against the surfaces it names.
+Every CSS variable is listed once: the shared ones in `packages/ui/src/tokens/`, a component's own in its entry. `sync` writes `tokens.css`, `theme.css`, `theme-only.css`, the exported `tokenNames` and the docs' table from them. A variable is either set by the theme, for light and dark, or has a default that stands where it is read, so that it follows the colours around it. Tests measure the contrast of each colour against the surfaces it names.
 
 ## Icons
 

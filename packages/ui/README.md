@@ -28,7 +28,7 @@ body {
 }
 ```
 
-**If the app uses Tailwind CSS v4**, 4.1 or later, its stylesheet has to start with these lines, above any rules:
+**If the app uses Tailwind CSS v4**, its stylesheet has to start with these lines, above any rules:
 
 ```css
 @import "tailwindcss";
@@ -122,7 +122,7 @@ The style is in the name: `CalendarIcon` is the outline, and the others are `Cal
 | `glowyx-ui/button` | The same, each from a path of its own |
 | `glowyx-ui/icons/calendar` | One drawing in five styles. `glowyx-ui/icons` has all of them |
 | `glowyx-ui/theme.css` | For Tailwind CSS v4: the theme, and the classes of every component |
-| `glowyx-ui/theme-only.css` | For Tailwind CSS v4: the theme alone, to [add the classes you use](https://glowyx-ui.com/docs/getting-started/#only-what-you-use) |
+| `glowyx-ui/theme-only.css` | For Tailwind CSS 4.1 or later: the theme alone, to [add the classes you use](https://glowyx-ui.com/docs/getting-started/#only-what-you-use) |
 | `glowyx-ui/styles.css` | Without Tailwind CSS: the theme and the classes, ready-made |
 | `glowyx-ui/themes/effect-gradients.css` | Gradients for your own elements. [Shadows, frosted surfaces and edges](https://glowyx-ui.com/docs/themes/) have files too. Without Tailwind CSS, take them from `themes/plain` |
 | `glowyx-ui/colors.css` | For Tailwind CSS v4: colour scales for light and dark, such as `bg-teal-3` |

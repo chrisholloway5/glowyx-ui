@@ -111,9 +111,10 @@ export const guide: Guide = {
           </P>
           <SubHeading id="with-tailwind">With Tailwind CSS v4</SubHeading>
           <P>
-            It has to be Tailwind CSS 4.1 or later. Add the theme to your main stylesheet, below
-            Tailwind's own import. Tailwind then makes the classes the components use, and your own
-            classes can use the theme too, such as <InlineCode>bg-primary</InlineCode>.
+            Add the theme to your main stylesheet, below Tailwind's own import. Tailwind then makes
+            the classes the components use, and your own classes can use the theme too, such as{" "}
+            <InlineCode>bg-primary</InlineCode>. Take 4.1 or later if you can: 4.0 doesn't know some
+            of the classes, such as those that make a control larger for a finger.
           </P>
           <CodeBlock
             lang="css"
@@ -145,7 +146,8 @@ export const guide: Guide = {
           <P>
             <InlineCode>theme.css</InlineCode> brings the classes of every component, those you
             never use too. To keep them out, take <InlineCode>theme-only.css</InlineCode>, which has
-            the same theme, and add one line for each component:
+            the same theme, and add one line for each component. This needs Tailwind CSS 4.1 or
+            later.
           </P>
           <CodeBlock
             lang="css"
