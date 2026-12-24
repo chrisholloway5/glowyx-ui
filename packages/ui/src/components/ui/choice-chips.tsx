@@ -241,8 +241,8 @@ export const ChoiceChips = forwardRef<HTMLDivElement, ChoiceChipsProps>(function
     if (overflow !== "scroll" || !row || !chip) return;
     const view = row.getBoundingClientRect();
     const { left, right } = chip.getBoundingClientRect();
-    // Clear of the edge that fades.
-    const clear = 32;
+    // Clear of the edge that fades, which grows with the text.
+    const clear = 2 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 32;
     if (left < view.left + clear) row.scrollLeft -= view.left + clear - left;
     else if (right > view.right - clear) row.scrollLeft += right - view.right + clear;
   }, [follow, overflow]);

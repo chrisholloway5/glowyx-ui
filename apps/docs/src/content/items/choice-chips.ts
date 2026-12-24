@@ -1,13 +1,9 @@
-import type {
-  ChoiceChipOwnProps,
-  ChoiceChipsMultipleProps,
-  ChoiceChipsOwnProps,
-  ChoiceChipsSingleProps,
-} from "glowyx-ui";
+import type { ChoiceChipOwnProps, ChoiceChipsMultipleProps, ChoiceChipsOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
 import type { PropDocs } from "../types.ts";
 
-const choiceProps: PropDocs<ChoiceChipsSingleProps & ChoiceChipsMultipleProps> = {
+// ChoiceChipsSingleProps has the same names.
+const choiceProps: PropDocs<ChoiceChipsMultipleProps> = {
   multiple: {
     type: "boolean",
     default: "false",
@@ -152,6 +148,10 @@ export default {
     },
     { component: "ChoiceChip", rows: chipProps },
   ],
+  size: {
+    limit: 3_800,
+    why: "One choice and several, three ways to deal with too many chips, and the classes of three looks in three sizes and two shapes.",
+  },
   variants: {
     axes: {
       variant: ["outline", "soft", "solid"],
