@@ -122,8 +122,8 @@ const headerProps: PropDocs<SetupChecklistHeaderOwnProps> = {
 };
 
 const itemProps: PropDocs<SetupChecklistItemOwnProps> = {
-  id: { type: "string", required: true, description: "Its name in value." },
-  title: { type: "string", required: true, description: "What there is to do." },
+  id: { type: "string", description: "Its name in value. Required." },
+  title: { type: "string", description: "What there is to do. Required." },
   done: {
     type: "boolean",
     description: "Whether it is done. Default: whether its id is in value.",
