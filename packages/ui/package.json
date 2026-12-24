@@ -293,6 +293,10 @@
       "types": "./dist/components/charts/chart-lines.d.ts",
       "default": "./dist/components/charts/chart-lines.js"
     },
+    "./chart-panel": {
+      "types": "./dist/components/charts/chart-panel.d.ts",
+      "default": "./dist/components/charts/chart-panel.js"
+    },
     "./chart-player": {
       "types": "./dist/components/charts/chart-player.d.ts",
       "default": "./dist/components/charts/chart-player.js"
@@ -308,6 +312,10 @@
     "./chart-selection-box": {
       "types": "./dist/components/charts/chart-selection-box.d.ts",
       "default": "./dist/components/charts/chart-selection-box.js"
+    },
+    "./chart-skeleton": {
+      "types": "./dist/components/charts/chart-skeleton.d.ts",
+      "default": "./dist/components/charts/chart-skeleton.js"
     },
     "./chart-stats": {
       "types": "./dist/lib/chart-stats.d.ts",
@@ -2040,6 +2048,10 @@
     "./use-browser-dictation": {
       "types": "./dist/hooks/use-browser-dictation.d.ts",
       "default": "./dist/hooks/use-browser-dictation.js"
+    },
+    "./use-chart-size": {
+      "types": "./dist/hooks/use-chart-size.d.ts",
+      "default": "./dist/hooks/use-chart-size.js"
     },
     "./use-click-outside": {
       "types": "./dist/hooks/use-click-outside.d.ts",

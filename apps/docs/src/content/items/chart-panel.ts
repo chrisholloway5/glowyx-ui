@@ -206,13 +206,13 @@ export default {
     {
       id: "chart-and-table",
       title: "Chart and table",
-      text: "Hand a Chart Table to `table`. It scrolls in the place of the chart, however long it is. The chart is taken out meanwhile, but the panel remembers which series the reader has switched off and how far they have zoomed in. Charts with nothing but a hidden table for screen readers leave that out then, as this one is for everybody.",
+      text: "Hand a Chart Table to `table`. It scrolls in the place of the chart, however long it is. The chart is taken out meanwhile, but the panel remembers which series the reader has switched off and how far they have zoomed in. Inside a Chart Group the group remembers it, for all its charts. Charts with nothing but a hidden table for screen readers leave that out then, as this one is for everybody.",
     },
     {
       id: "own-actions",
       title: "Buttons of your own",
       text: "`useChartPanel()` in a component inside the panel answers its status, its view and the chart as it is drawn, with all its rows and values. That is enough for a button that copies or saves them.",
-      code: 'function CopyRows() {\n  const chart = useChartPanel()?.chart;\n  return (\n    <Button\n      variant="ghost"\n      size="sm"\n      disabled={!chart}\n      onClick={() => navigator.clipboard.writeText(chart?.rows.join("\\n") ?? "")}\n    >\n      Copy the months\n    </Button>\n  );\n}',
+      code: 'function CopyNumbers() {\n  const chart = useChartPanel()?.chart;\n  const lines = () =>\n    chart?.rows.map((row, i) => [row, ...chart.values.map((line) => line[i] ?? "")].join("\\t"));\n  return (\n    <CopyButton\n      size="sm"\n      label="Copy the numbers"\n      disabled={!chart}\n      value={() => lines()?.join("\\n") ?? ""}\n    />\n  );\n}',
     },
     {
       id: "skeleton-alone",

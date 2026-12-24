@@ -96,6 +96,7 @@ import chartLayoutItem from "../content/items/chart-layout.ts";
 import chartLegendItem from "../content/items/chart-legend.ts";
 import chartLinesItem from "../content/items/chart-lines.ts";
 import chartMarksItem from "../content/items/chart-marks.ts";
+import chartPanelItem from "../content/items/chart-panel.ts";
 import chartPartsItem from "../content/items/chart-parts.ts";
 import chartPatternsItem from "../content/items/chart-patterns.ts";
 import chartPlayerItem from "../content/items/chart-player.ts";
@@ -110,6 +111,7 @@ import chartSelectionLayerItem from "../content/items/chart-selection-layer.ts";
 import chartShapesItem from "../content/items/chart-shapes.ts";
 import chartShareTableItem from "../content/items/chart-share-table.ts";
 import chartSharesItem from "../content/items/chart-shares.ts";
+import chartSkeletonItem from "../content/items/chart-skeleton.ts";
 import chartStatsItem from "../content/items/chart-stats.ts";
 import chartSummaryItem from "../content/items/chart-summary.ts";
 import chartTableItem from "../content/items/chart-table.ts";
@@ -830,6 +832,7 @@ import useBrowserDictationItem from "../content/items/use-browser-dictation.ts";
 import useChartCursorItem from "../content/items/use-chart-cursor.ts";
 import useChartMotionItem from "../content/items/use-chart-motion.ts";
 import useChartRangeItem from "../content/items/use-chart-range.ts";
+import useChartSizeItem from "../content/items/use-chart-size.ts";
 import useClickOutsideItem from "../content/items/use-click-outside.ts";
 import useConfirmPressItem from "../content/items/use-confirm-press.ts";
 import useConnectionItem from "../content/items/use-connection.ts";
@@ -1226,6 +1229,7 @@ export const items: readonly Item[] = [
   chartFrameItem,
   chartGroupItem,
   chartLegendItem,
+  chartPanelItem,
   chartPlayerItem,
   chartSelectionBoxItem,
   chartTableItem,
@@ -1693,6 +1697,7 @@ export const items: readonly Item[] = [
   chartShapesItem,
   chartShareTableItem,
   chartSharesItem,
+  chartSkeletonItem,
   chartStatsItem,
   chartSummaryItem,
   chartTimeItem,
@@ -1929,6 +1934,7 @@ export const items: readonly Item[] = [
   useChartCursorItem,
   useChartMotionItem,
   useChartRangeItem,
+  useChartSizeItem,
   useCurrentLinkItem,
   useFocusHandoverItem,
   useFocusInSightItem,

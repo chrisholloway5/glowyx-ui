@@ -53,6 +53,7 @@ export const drawings = {
   "chart-axis": () => import("../variants/chart-axis.tsx"),
   "chart-frame": () => import("../variants/chart-frame.tsx"),
   "chart-legend": () => import("../variants/chart-legend.tsx"),
+  "chart-panel": () => import("../variants/chart-panel.tsx"),
   "chart-player": () => import("../variants/chart-player.tsx"),
   "chart-selection-box": () => import("../variants/chart-selection-box.tsx"),
   "chart-table": () => import("../variants/chart-table.tsx"),

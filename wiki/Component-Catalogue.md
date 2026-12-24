@@ -294,6 +294,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Chart Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-frame/) | The base every x and y chart stands on, and the way to build one of your own. |
 | [Chart Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-group/) | Ties several charts together: one cursor, one range, one legend, one scale. |
 | [Chart Legend](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-legend/) | Names the series of a chart, and lets people hide them or single one out. |
+| [Chart Panel](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-panel/) | Title, figure, actions and loading, empty and error states around any chart. |
 | [Chart Player](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-player/) | Plays a chart through time: a play button, a slider and the date, large. |
 | [Chart Selection Box](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-selection-box/) | Draw a box over a chart to pick many points or bars at once, to filter the rest. |
 | [Chart Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-table/) | The numbers behind a chart as a table that people can open, sort and copy. |

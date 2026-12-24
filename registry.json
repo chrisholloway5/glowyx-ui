@@ -2939,6 +2939,18 @@
       ]
     },
     {
+      "name": "chart-panel",
+      "type": "registry:ui",
+      "title": "Chart Panel",
+      "description": "Title, figure, actions and loading, empty and error states around any chart.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-player",
       "type": "registry:ui",
       "title": "Chart Player",
@@ -9164,6 +9176,18 @@
       ]
     },
     {
+      "name": "chart-skeleton",
+      "type": "registry:component",
+      "title": "Chart Skeleton",
+      "description": "A chart to come, in grey: a line, bars, an area, points or rows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-stats",
       "type": "registry:lib",
       "title": "Chart Statistics",
@@ -11979,6 +12003,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-chart-range.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-chart-size",
+      "type": "registry:hook",
+      "title": "useChartSize",
+      "description": "The plot's size in pixels, for the few charts that can't be drawn in percent.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-chart-size.ts",
           "type": "registry:hook"
         }
       ]

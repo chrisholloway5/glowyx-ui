@@ -130,6 +130,32 @@ export {
   type ChartPathProps,
 } from "./components/charts/chart-lines.js";
 export {
+  ChartPanel,
+  ChartPanelActions,
+  type ChartPanelActionsProps,
+  ChartPanelContent,
+  type ChartPanelContentOwnProps,
+  type ChartPanelContentProps,
+  ChartPanelDescription,
+  type ChartPanelDescriptionProps,
+  ChartPanelFooter,
+  type ChartPanelFooterProps,
+  ChartPanelHeader,
+  type ChartPanelHeaderProps,
+  type ChartPanelLabels,
+  type ChartPanelOwnProps,
+  type ChartPanelProps,
+  ChartPanelStat,
+  type ChartPanelStatProps,
+  type ChartPanelStatus,
+  ChartPanelTitle,
+  type ChartPanelTitleOwnProps,
+  type ChartPanelTitleProps,
+  type ChartPanelView,
+  type UseChartPanelReturn,
+  useChartPanel,
+} from "./components/charts/chart-panel.js";
+export {
   ChartPlayer,
   type ChartPlayerOwnProps,
   type ChartPlayerProps,
@@ -151,6 +177,12 @@ export {
   type ChartSelectionBoxProps,
   type ChartSelectionBoxValue,
 } from "./components/charts/chart-selection-box.js";
+export {
+  ChartSkeleton,
+  type ChartSkeletonOwnProps,
+  type ChartSkeletonProps,
+  type ChartSkeletonShape,
+} from "./components/charts/chart-skeleton.js";
 export {
   ChartTable,
   type ChartTableOwnProps,
@@ -4488,6 +4520,7 @@ export {
 } from "./hooks/use-browser-dictation.js";
 export type { ChartAnimate } from "./hooks/use-chart-motion.js";
 export type { ChartRange } from "./hooks/use-chart-range.js";
+export { type ChartSize, useChartSize } from "./hooks/use-chart-size.js";
 export { type UseClickOutsideOptions, useClickOutside } from "./hooks/use-click-outside.js";
 export {
   type UseConfirmPressOptions,

@@ -8,6 +8,7 @@
 export const serverSafe: readonly string[] = [
   "dist/components/charts/chart-patterns.js",
   "dist/components/charts/chart-scale-legend.js",
+  "dist/components/charts/chart-skeleton.js",
   "dist/components/charts/diagram-links.js",
   "dist/components/charts/polar-grid.js",
   "dist/components/charts/sequence-diagram-lines.js",
