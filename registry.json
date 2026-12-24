@@ -5483,6 +5483,18 @@
       ]
     },
     {
+      "name": "use-wake-lock",
+      "type": "registry:hook",
+      "title": "useWakeLock",
+      "description": "Keeps the screen from going dark while somebody cooks, presents or scans.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-wake-lock.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-window-size",
       "type": "registry:hook",
       "title": "useWindowSize",
@@ -6150,6 +6162,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/dock-lens.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "download-file",
+      "type": "registry:lib",
+      "title": "Download File",
+      "description": "Saves text, data or a picture as a file with the name you give it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/download-file.ts",
           "type": "registry:lib"
         }
       ]

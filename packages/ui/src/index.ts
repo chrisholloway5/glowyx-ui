@@ -2291,6 +2291,7 @@ export {
   type VoiceRecorderState,
   type VoiceRecording,
 } from "./hooks/use-voice-recorder.js";
+export { type UseWakeLockReturn, useWakeLock } from "./hooks/use-wake-lock.js";
 export { useWindowSize } from "./hooks/use-window-size.js";
 export { audioPeaks, resamplePeaks } from "./lib/audio-peaks.js";
 export {
@@ -2474,6 +2475,7 @@ export {
   roundDecimal,
 } from "./lib/decimal-text.js";
 export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";
+export { type DownloadFileOptions, downloadFile } from "./lib/download-file.js";
 export {
   type DurationUnit,
   type FormatDurationOptions,

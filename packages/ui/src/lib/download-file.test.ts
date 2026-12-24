@@ -49,7 +49,7 @@ describe("downloadFile", () => {
     expect(saved("<svg/>", "Plan.SVG").type).toBe("image/svg+xml");
     expect(saved("BEGIN", "visit.ics").type).toBe("text/calendar;charset=utf-8");
     expect(saved("x", "server.log").type).toBe("text/plain;charset=utf-8");
-    expect(saved("x", "constructor").type).toBe("text/plain;charset=utf-8");
+    expect(saved("x", "notes.constructor").type).toBe("text/plain;charset=utf-8");
     expect(saved({}, "backup").type).toBe("application/json");
     expect(saved("x", "orders.csv", { type: "text/x-own" }).type).toBe("text/x-own");
   });

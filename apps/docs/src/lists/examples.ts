@@ -912,6 +912,8 @@ export const examples = {
     import("../examples/use-virtual-rows-the-page-scrolls.tsx"),
   "use-voice-recorder-pause": () => import("../examples/use-voice-recorder-pause.tsx"),
   "use-voice-recorder-voice-note": () => import("../examples/use-voice-recorder-voice-note.tsx"),
+  "use-wake-lock-basic": () => import("../examples/use-wake-lock-basic.tsx"),
+  "use-wake-lock-timer": () => import("../examples/use-wake-lock-timer.tsx"),
   "use-window-size-basic": () => import("../examples/use-window-size-basic.tsx"),
   "use-window-size-canvas": () => import("../examples/use-window-size-canvas.tsx"),
   "virtual-list-any-height": () => import("../examples/virtual-list-any-height.tsx"),

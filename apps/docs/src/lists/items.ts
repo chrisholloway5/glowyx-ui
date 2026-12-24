@@ -119,6 +119,7 @@ import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
 import dockLensItem from "../content/items/dock-lens.ts";
 import donutChartItem from "../content/items/donut-chart.ts";
+import downloadFileItem from "../content/items/download-file.ts";
 import drawerItem from "../content/items/drawer.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
@@ -602,6 +603,7 @@ import useTimeoutItem from "../content/items/use-timeout.ts";
 import useToggleItem from "../content/items/use-toggle.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
+import useWakeLockItem from "../content/items/use-wake-lock.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
@@ -1026,6 +1028,7 @@ export const items: readonly Item[] = [
   useToggleItem,
   useVirtualRowsItem,
   useVoiceRecorderItem,
+  useWakeLockItem,
   useWindowSizeItem,
   addressFormatsItem,
   arcPathItem,
@@ -1083,6 +1086,7 @@ export const items: readonly Item[] = [
   dialogFrameItem,
   directionProviderItem,
   dockLensItem,
+  downloadFileItem,
   durationFormatItem,
   edgeInsetItem,
   effectNumbersItem,

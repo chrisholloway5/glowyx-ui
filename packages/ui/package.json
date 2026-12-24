@@ -361,6 +361,10 @@
       "types": "./dist/components/charts/donut-chart.d.ts",
       "default": "./dist/components/charts/donut-chart.js"
     },
+    "./download-file": {
+      "types": "./dist/lib/download-file.d.ts",
+      "default": "./dist/lib/download-file.js"
+    },
     "./drawer": {
       "types": "./dist/components/ui/drawer.d.ts",
       "default": "./dist/components/ui/drawer.js"
@@ -1396,6 +1400,10 @@
     "./use-voice-recorder": {
       "types": "./dist/hooks/use-voice-recorder.d.ts",
       "default": "./dist/hooks/use-voice-recorder.js"
+    },
+    "./use-wake-lock": {
+      "types": "./dist/hooks/use-wake-lock.d.ts",
+      "default": "./dist/hooks/use-wake-lock.js"
     },
     "./use-window-size": {
       "types": "./dist/hooks/use-window-size.d.ts",

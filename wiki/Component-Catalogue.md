@@ -514,6 +514,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useToggle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-toggle/) | On and off, or the next of a few values, with functions safe to hand to onClick. |
 | [useVirtualRows](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-virtual-rows/) | Works out which rows of a long list are on screen, with rows of any height. |
 | [useVoiceRecorder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-voice-recorder/) | Records the microphone and hands you the sound, with its permission and its errors. |
+| [useWakeLock](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-wake-lock/) | Keeps the screen from going dark while somebody cooks, presents or scans. |
 | [useWindowSize](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-window-size/) | The width and height of the window, at most once a frame. |
 
 <!-- /sync:catalogue -->

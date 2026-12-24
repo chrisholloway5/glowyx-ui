@@ -2070,6 +2070,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-toggle": ["hooks/use-toggle"],
   "use-virtual-rows": ["hooks/use-virtual-rows"],
   "use-voice-recorder": ["hooks/use-voice-recorder", "hooks/use-stable-callback"],
+  "use-wake-lock": ["hooks/use-wake-lock", "hooks/use-hydrated", "hooks/use-page-visible"],
   "use-window-size": ["hooks/use-window-size"],
   "virtual-list": [
     "components/ui/virtual-list",

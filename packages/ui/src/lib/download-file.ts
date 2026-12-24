@@ -1,21 +1,22 @@
 export interface DownloadFileOptions {
-  /** The file's type, such as `"text/csv;charset=utf-8"`. Without it the ending of the name says it. */
+  /** The file's type, such as `"text/csv;charset=utf-8"`. Without it a `Blob` keeps its own, and for the rest the ending of the name says it. */
   type?: string | undefined;
 }
 
-const types: Readonly<Record<string, string>> = {
-  csv: "text/csv;charset=utf-8",
-  html: "text/html;charset=utf-8",
-  ics: "text/calendar;charset=utf-8",
-  json: "application/json",
-  md: "text/markdown;charset=utf-8",
-  svg: "image/svg+xml",
-  tsv: "text/tab-separated-values;charset=utf-8",
-  txt: "text/plain;charset=utf-8",
-  xml: "application/xml",
-};
+// A Map, for an object also answers to "constructor".
+const types = new Map([
+  ["csv", "text/csv;charset=utf-8"],
+  ["html", "text/html;charset=utf-8"],
+  ["ics", "text/calendar;charset=utf-8"],
+  ["json", "application/json"],
+  ["md", "text/markdown;charset=utf-8"],
+  ["svg", "image/svg+xml"],
+  ["tsv", "text/tab-separated-values;charset=utf-8"],
+  ["txt", "text/plain;charset=utf-8"],
+  ["xml", "application/xml"],
+]);
 
-const typeOf = (name: string) => types[/\.([a-z]+)$/i.exec(name)?.[1]?.toLowerCase() ?? ""];
+const typeOf = (name: string) => types.get(/\.([a-z]+)$/i.exec(name)?.[1]?.toLowerCase() ?? "");
 
 /** What Windows refuses in a name, such as the colon of a time, and what would be a folder. */
 // biome-ignore lint/suspicious/noControlCharactersInRegex: Windows refuses these too
