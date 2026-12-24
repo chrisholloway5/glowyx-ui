@@ -215,7 +215,7 @@ export default {
     "Each month is a table named by its month. When days can be pressed it is a grid: Tab reaches one day of the year, and the arrow keys the others. Such a day is read in full, as in “Thursday 24 December, Today, Public holiday: Christmas Eve”. When nothing can be pressed, the days are plain table cells to read, and only today and marked ones have more than their number. Kinds differ by a small sign as well as by colour, the same one as in the legend, which is a list. Days are at least 24 or 28 pixels high, so give people who press them the larger ones. With the half of a range chosen, a screen reader hears what comes next.",
   motion: "The months pulse while `loading`. With reduced motion they only have a grey ground.",
   size: {
-    limit: 9000,
-    why: "It brings the state of all calendars along: limits, keys, names of days and the legend.",
+    limit: 5800,
+    why: "Marks, bands, a day or a range to choose and the legend, all in one light drawing of twelve months.",
   },
 } as const satisfies Item;

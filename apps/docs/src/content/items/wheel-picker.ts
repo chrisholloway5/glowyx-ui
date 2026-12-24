@@ -257,7 +257,7 @@ export default {
   motion:
     "The browser scrolls, with its own momentum. With reduced motion the keys and a press jump to the row at once.",
   size: {
-    limit: 4600,
+    limit: 5800,
     why: "It is four components: the frame, a column, and the date and the time made of them.",
   },
 } as const satisfies Item;

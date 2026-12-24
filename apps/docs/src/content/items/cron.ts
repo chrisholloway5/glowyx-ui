@@ -18,4 +18,8 @@ export default {
     "describeCron",
     "nextCronRuns",
   ],
+  size: {
+    limit: 3500,
+    why: "It reads a schedule, writes it, says it in words and finds its next runs, also where the clocks change.",
+  },
 } as const satisfies Item;
