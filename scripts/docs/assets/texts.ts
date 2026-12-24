@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Item, PageItem } from "../../../apps/docs/src/content/item.ts";
-import { hasPage, itemHref, kinds } from "../../../apps/docs/src/content/kinds.ts";
+import { hasPage, isDrawn, itemHref, kinds } from "../../../apps/docs/src/content/kinds.ts";
 import {
   iconsMarkdown,
   listMarkdown,
@@ -23,10 +23,11 @@ import type { AssetWriter } from "../pages/types.ts";
 /** The image of a link to any page without one of its own. `node scripts/docs/share.ts --site` draws it. */
 export const SITE_SHARE_FILE = "scripts/docs/share/site.jpg";
 
-/** The pieces that a page lists: those of its folder, or of its category. */
+/** The pieces that a page lists: those of its folder, or what is drawn of its category. */
 function listedOn({ path }: Pick<SitePage, "path">, pieces: readonly PageItem[]): PageItem[] {
   const [, folder, category] = /^\/docs\/([\w-]+)\/(?:([\w-]+)\/)?$/.exec(path) ?? [];
-  if (folder === "categories") return pieces.filter((item) => item.category === category);
+  if (folder === "categories")
+    return pieces.filter((item) => item.category === category && isDrawn(item));
   return category ? [] : pieces.filter(({ kind }) => kinds[kind].page === folder);
 }
 

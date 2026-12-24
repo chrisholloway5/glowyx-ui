@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Item } from "../../../apps/docs/src/content/item.ts";
-import { hasPage, itemHref } from "../../../apps/docs/src/content/kinds.ts";
+import { hasPage, isDrawn, itemHref } from "../../../apps/docs/src/content/kinds.ts";
 import { allPages } from "../../../apps/docs/src/content/pages.ts";
 import { SITE_URL } from "../../../apps/docs/src/content/site.ts";
 import { loadItems } from "../../items/load.ts";
@@ -46,6 +46,13 @@ describe("the texts of the site", () => {
       (path) => !files.has(path.slice(1)) && !guides.has(path.replace("index.md", "") as "/"),
     );
     expect(lost).toEqual([]);
+  });
+
+  it("count in a category what its page shows, without the fonts of Typography", () => {
+    const drawn = items.filter((item) => item.category === "typography" && isDrawn(item));
+    const path = "docs/categories/typography/index.md";
+    expect(text("llms.txt")).toContain(`/${path}) (${drawn.length})`);
+    expect(text(path).match(/^- \[/gm)).toHaveLength(drawn.length);
   });
 
   it("are those of the asked pieces alone in development", async () => {
