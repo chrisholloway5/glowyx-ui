@@ -142,6 +142,17 @@ describe("DisabledReason", () => {
     expect(submissions()).toBe("0");
   });
 
+  it("shows again on a click without a pointer, as assistive technology sends, after two taps", async () => {
+    render(<Post />);
+    const user = userEvent.setup();
+    await user.pointer({ keys: "[TouchA]", target: publish() });
+    await waitFor(() => expect(shown()).toHaveTextContent(missing));
+    await user.pointer({ keys: "[TouchA]", target: publish() });
+    await waitFor(() => expect(shown()).toBeNull());
+    fireEvent.click(publish());
+    await waitFor(() => expect(shown()).toHaveTextContent(missing));
+  });
+
   it("gives the same button back when the reason goes, with its focus", async () => {
     const { rerender } = render(<Post />);
     const button = publish();
@@ -229,6 +240,9 @@ describe("DisabledReason", () => {
     expect(fireEvent.click(link)).toBe(false);
     expect(onClick).not.toHaveBeenCalled();
     await waitFor(() => expect(shown()).toHaveTextContent("Your plan has no reports."));
+    // The middle button would open it in a new tab, and is no click.
+    const middle = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
+    expect(fireEvent(link, middle)).toBe(false);
   });
 
   it("keeps a menu shut, for a press and for its keys", async () => {

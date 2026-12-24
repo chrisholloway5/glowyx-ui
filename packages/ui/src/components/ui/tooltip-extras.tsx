@@ -209,6 +209,13 @@ export function DisabledReason({
             event.preventDefault();
             event.stopPropagation();
             setOpen(!tapCloses.current);
+            // Assistive technology may send the next click without a pointer before it.
+            tapCloses.current = false;
+          },
+          // The middle button opens a link in a new tab, and is no click.
+          onAuxClickCapture(event: MouseEvent) {
+            event.preventDefault();
+            event.stopPropagation();
           },
         })}
       />
