@@ -49,7 +49,7 @@ describe("the texts of the site", () => {
   });
 
   it("count in a category what its page shows, without the fonts of Typography", () => {
-    const drawn = items.filter((item) => item.category === "typography" && isDrawn(item));
+    const drawn = items.filter(isDrawn).filter(({ category }) => category === "typography");
     const path = "docs/categories/typography/index.md";
     expect(text("llms.txt")).toContain(`/${path}) (${drawn.length})`);
     expect(text(path).match(/^- \[/gm)).toHaveLength(drawn.length);
