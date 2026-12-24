@@ -230,6 +230,15 @@ describe("choosing", () => {
     expect(onItemClick).toHaveBeenLastCalledWith(commands[3]);
   });
 
+  it("opens again for the next one after a command that only acts", async () => {
+    render(<Prompt insert={() => null} />);
+    await type("/ti{Enter}");
+    expect(box().value).toBe("");
+    await waitFor(() => expect(list()).toBeNull());
+    await type("/ti");
+    expect(options()).toEqual(["title"]);
+  });
+
   it("leaves a disabled one alone", async () => {
     const onItemClick = vi.fn();
     render(<Prompt onItemClick={onItemClick} />);

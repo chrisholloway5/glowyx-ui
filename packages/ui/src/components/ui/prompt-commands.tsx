@@ -320,7 +320,8 @@ function PromptCommandsRoot(
   const goTo = (row: Row) => setChoice({ id: row.id, turn: word.turn });
 
   const close = (text = trigger) => {
-    closed.current = { start: word.start, text };
+    // Where nothing was put in, the next sign there is a new one.
+    closed.current = text ? { start: word.start, text } : null;
     setWord((last) => ({ ...last, open: false }));
   };
 
