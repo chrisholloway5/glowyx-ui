@@ -94,13 +94,13 @@ export interface VirtualListOwnProps<Item> {
   /** With `columns="auto"`, the least width of a column, in px at the normal text size. Default 240. */
   minColumnWidth?: number | undefined;
   /** Scrolls along above the items. */
-  header?: ReactNode;
+  header?: ReactNode | undefined;
   /** Scrolls along below the items. */
-  footer?: ReactNode;
+  footer?: ReactNode | undefined;
   /** Headings between the items, in order. That of the group in view stays at the top. */
   groups?: readonly VirtualListGroup[] | undefined;
   /** What stands in place of the items when there are none. Default "Nothing here yet". */
-  empty?: ReactNode;
+  empty?: ReactNode | undefined;
   /** More items are on their way: a spinner shows where they will come. Default `false`. */
   loading?: boolean | undefined;
   /** What a screen reader reads for the spinner. Default "Loading". */

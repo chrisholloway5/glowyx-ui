@@ -105,8 +105,8 @@ export interface UseDragOrderReturn {
     ref: RefCallback<HTMLElement>;
     /** There while the item is being dragged. */
     "data-dragging": "" | undefined;
-    onPointerDown?: (event: ReactPointerEvent<HTMLElement>) => void;
-    style?: CSSProperties;
+    onPointerDown?: ((event: ReactPointerEvent<HTMLElement>) => void) | undefined;
+    style?: CSSProperties | undefined;
   };
   /** For a button in the item: it drags, takes the keys, and opens a Move menu when it is a menu's trigger. */
   handleProps: (item: string) => Pick<
@@ -114,9 +114,9 @@ export interface UseDragOrderReturn {
     "aria-label" | "disabled" | "style"
   > & {
     ref: RefCallback<HTMLElement>;
-    onPointerDown?: (event: ReactPointerEvent<HTMLElement>) => void;
-    onMouseDown?: (event: ReactMouseEvent<HTMLElement>) => void;
-    onKeyDown?: (event: ReactKeyboardEvent<HTMLElement>) => void;
+    onPointerDown?: ((event: ReactPointerEvent<HTMLElement>) => void) | undefined;
+    onMouseDown?: ((event: ReactMouseEvent<HTMLElement>) => void) | undefined;
+    onKeyDown?: ((event: ReactKeyboardEvent<HTMLElement>) => void) | undefined;
   };
   /** What is being dragged, and where it would land now. */
   dragging: { item: string; over: DragOrderPlace } | null;

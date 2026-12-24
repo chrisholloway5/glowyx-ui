@@ -1288,6 +1288,12 @@ export {
   type SettingsRowProps,
 } from "./components/ui/settings-list.js";
 export {
+  ShowMore,
+  type ShowMoreChangeDetails,
+  type ShowMoreOwnProps,
+  type ShowMoreProps,
+} from "./components/ui/show-more.js";
+export {
   Sidebar,
   SidebarContent,
   type SidebarContentProps,
@@ -1489,6 +1495,15 @@ export {
 } from "./components/ui/tooltip-extras.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
 export {
+  VirtualList,
+  type VirtualListGroup,
+  type VirtualListHandle,
+  type VirtualListOwnProps,
+  type VirtualListProps,
+  type VirtualListRange,
+  type VirtualListScrollOptions,
+} from "./components/ui/virtual-list.js";
+export {
   LiveWaveform,
   type LiveWaveformOwnProps,
   type LiveWaveformProps,
@@ -1608,6 +1623,18 @@ export {
   type UseDraftReturn,
   useDraft,
 } from "./hooks/use-draft.js";
+export {
+  type DragOrderChoice,
+  type DragOrderGroup,
+  type DragOrderLabels,
+  type DragOrderMove,
+  type DragOrderOptions,
+  type DragOrderPlace,
+  moveItem,
+  moveMessages,
+  type UseDragOrderReturn,
+  useDragOrder,
+} from "./hooks/use-drag-order.js";
 export { type UseEdgeInsetOptions, useEdgeInset } from "./hooks/use-edge-inset.js";
 export { type UseElapsedOptions, useElapsed } from "./hooks/use-elapsed.js";
 export { type UseEventListenerOptions, useEventListener } from "./hooks/use-event-listener.js";

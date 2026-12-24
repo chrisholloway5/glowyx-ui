@@ -569,6 +569,18 @@
       ]
     },
     {
+      "name": "show-more",
+      "type": "registry:ui",
+      "title": "Show More",
+      "description": "Folds a long text or block after some lines and opens it with a button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/show-more.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "stat",
       "type": "registry:ui",
       "title": "Stat",
@@ -612,6 +624,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:ui",
+      "title": "Virtual List",
+      "description": "Shows thousands of rows smoothly by drawing only those near the view.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/virtual-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4446,6 +4470,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-draft.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-drag-order",
+      "type": "registry:hook",
+      "title": "useDragOrder",
+      "description": "Lets people put things in another order by pointer, by touch and from the keyboard.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-drag-order.ts",
           "type": "registry:hook"
         }
       ]

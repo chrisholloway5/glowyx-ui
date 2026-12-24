@@ -37,7 +37,7 @@ export interface ShowMoreChangeDetails {
 
 export interface ShowMoreOwnProps {
   /** The text or the block. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
   /** How many lines of text stay in sight. Default 4. */
   lines?: number | undefined;
   /** For anything but text: how much stays in sight, in px or as a CSS length. Takes the place of `lines`. */

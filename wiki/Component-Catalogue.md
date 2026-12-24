@@ -67,10 +67,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Icon Tile](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-tile/) | An icon on a tinted shape, for features, lists, cards and empty states. |
 | [Illustration](https://chrisholloway5.github.io/glowyx-ui/docs/components/illustration/) | The frame for a picture beside a message: its size, colours and movement. |
 | [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
+| [Show More](https://chrisholloway5.github.io/glowyx-ui/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Stat](https://chrisholloway5.github.io/glowyx-ui/docs/components/stat/) | One figure with its name, its change and room for a small chart. |
 | [Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/status/) | A dot or icon with a word: online, delayed, failed, or any state of your own. |
 | [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) | A semantic table with a caption, header, body, footer and sortable columns. |
 | [Tag](https://chrisholloway5.github.io/glowyx-ui/docs/components/tag/) | A small label for a topic or a person that can be a link or be removed. |
+| [Virtual List](https://chrisholloway5.github.io/glowyx-ui/docs/components/virtual-list/) | Shows thousands of rows smoothly by drawing only those near the view. |
 
 ## Media
 
@@ -428,6 +430,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useDebouncedValue](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-debounced-value/) | A value that follows another once it has been quiet for a while. |
 | [useDismissed](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-dismissed/) | Remembers that somebody closed a thing, and when it may come back. |
 | [useDraft](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-draft/) | Keeps a half-filled form on the device and offers it back after a reload. |
+| [useDragOrder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-drag-order/) | Lets people put things in another order by pointer, by touch and from the keyboard. |
 | [useEdgeInset](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-edge-inset/) | Lets bars fixed to an edge make room for each other and for what has focus. |
 | [useElapsed](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-elapsed/) | Counts the time since a moment, once a second, and stops when the work does. |
 | [useEventListener](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-event-listener/) | Adds an event listener to the window, the document or an element, and removes it. |

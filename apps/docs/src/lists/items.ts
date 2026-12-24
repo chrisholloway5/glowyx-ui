@@ -381,6 +381,7 @@ import separatorItem from "../content/items/separator.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shopDataItem from "../content/items/shop-data.ts";
+import showMoreItem from "../content/items/show-more.ts";
 import sidebarItem from "../content/items/sidebar.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
@@ -455,6 +456,7 @@ import useDebouncedCallbackItem from "../content/items/use-debounced-callback.ts
 import useDebouncedValueItem from "../content/items/use-debounced-value.ts";
 import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDraftItem from "../content/items/use-draft.ts";
+import useDragOrderItem from "../content/items/use-drag-order.ts";
 import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
 import useElapsedItem from "../content/items/use-elapsed.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
@@ -520,6 +522,7 @@ import useToggleItem from "../content/items/use-toggle.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
+import virtualListItem from "../content/items/virtual-list.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
@@ -573,10 +576,12 @@ export const items: readonly Item[] = [
   iconTileItem,
   illustrationItem,
   kbdItem,
+  showMoreItem,
   statItem,
   statusItem,
   tableItem,
   tagItem,
+  virtualListItem,
   avatarExtrasItem,
   deviceFrameItem,
   imageItem,
@@ -854,6 +859,7 @@ export const items: readonly Item[] = [
   useDebouncedValueItem,
   useDismissedItem,
   useDraftItem,
+  useDragOrderItem,
   useEdgeInsetItem,
   useElapsedItem,
   useEventListenerItem,
