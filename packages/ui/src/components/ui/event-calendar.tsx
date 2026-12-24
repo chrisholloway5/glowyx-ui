@@ -421,7 +421,8 @@ const Frame = forwardRef<HTMLElement, EventCalendarProps>(function EventCalendar
 
   const options = offered.map((entry): EventCalendarViewOption & EventCalendarSpan => {
     const option = typeof entry === "string" ? { value: entry } : entry;
-    return { unit: "month", ...known[option.value], ...option };
+    const usual: Partial<EventCalendarSpan> | undefined = known[option.value];
+    return { ...usual, ...option, unit: option.unit ?? usual?.unit ?? "month" };
   });
   const views = options.map(({ value, label, shortcut }) => ({
     value,
