@@ -59,7 +59,7 @@ export default {
     {
       id: "items",
       title: "What an item is",
-      text: "Each item is an `<li>`, or a component that passes `style` and its other props to one, such as `<Card render={<li />}>`. Give items keys. An item's own animation or opacity belongs on an element inside it.",
+      text: "Each item is an `<li>`, or a component that passes `style` and its other props to one, such as `<Card render={<li />}>`. Give items keys. An item's own animation or opacity belongs on an element inside it. In React 18 the list's own `<style>` is its first child, so `first:`, `odd:` and `even:` on the items are one off there. `last:` is right.",
     },
     {
       id: "color",
