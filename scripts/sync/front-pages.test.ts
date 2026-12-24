@@ -117,4 +117,12 @@ describe("pageParts", () => {
       lines: `- **Forms and inputs** (13): ${twelve} [and 1 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#forms)`,
     });
   });
+
+  it("lead to the rest on the page that lists their kind", async () => {
+    const more = Array.from({ length: 13 }, (_, at) => `page-${at + 10}`);
+    const library = await loadLibrary(
+      folderOf(Object.assign({}, ...more.map((id) => entry("block", id)))),
+    );
+    expect(JSON.stringify(pageParts(library))).toContain("/docs/blocks/#app-templates)");
+  });
 });

@@ -1,6 +1,11 @@
 /** What the front pages say about the whole library. The rest of them is written by people. */
 import type { Item, PageItem } from "../../apps/docs/src/content/item.ts";
-import { categories, type ItemCategory, itemHref } from "../../apps/docs/src/content/kinds.ts";
+import {
+  categories,
+  type ItemCategory,
+  itemHref,
+  kinds,
+} from "../../apps/docs/src/content/kinds.ts";
 import type { Library } from "../items/library.ts";
 import { countsOf } from "./docs-lists.ts";
 
@@ -30,8 +35,11 @@ function named(
   say: (item: PageItem) => string,
 ): string {
   const line = own.slice(0, NAMED).map(say).join(", ");
-  if (own.length <= NAMED) return line;
-  return `${line} [and ${own.length - NAMED} more](${site}/docs/components/#${category})`;
+  const [next] = own.slice(NAMED);
+  if (!next) return line;
+  // Each folder of the docs has a page that lists its pieces, by category.
+  const { page } = kinds[next.kind];
+  return `${line} [and ${own.length - NAMED} more](${site}/docs/${page}/#${category})`;
 }
 
 /** Keeps a sentence inside its cell of a table, and what looks like a tag in sight. */
