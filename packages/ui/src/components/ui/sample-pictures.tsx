@@ -635,7 +635,8 @@ export const SamplePicture = forwardRef<SVGSVGElement, SamplePictureProps>(funct
             fontSize="0.875rem"
           >
             {lines.map((line, i) => (
-              <tspan key={line} x="50%" dy={i ? "1.4em" : `${0.35 - (lines.length - 1) * 0.7}em`}>
+              // biome-ignore lint/suspicious/noArrayIndexKey: two lines can be the same, and none has a state
+              <tspan key={i} x="50%" dy={i ? "1.4em" : `${0.35 - (lines.length - 1) * 0.7}em`}>
                 {line}
               </tspan>
             ))}

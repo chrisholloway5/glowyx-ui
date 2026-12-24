@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { type Picture, SamplePicture, type SampleScene } from "./sample-pictures.js";
 
@@ -37,6 +37,15 @@ describe("SamplePicture", () => {
     expect(screen.queryByRole("img")).toBeNull();
     expect(root(container).getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector("text")).toBeNull();
+  });
+
+  it("takes a label whose lines are the same in a wireframe", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const word = "a".repeat(24);
+    const { container } = render(<SamplePicture scene="hills" label={`${word} ${word}`} />);
+    expect(container.querySelectorAll("tspan")).toHaveLength(2);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
   });
 
   it("gives each picture gradients of its own, and uses no other", () => {
