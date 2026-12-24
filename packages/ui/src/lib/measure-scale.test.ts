@@ -56,7 +56,7 @@ describe("measureScale", () => {
   it.each([null, undefined, Number.NaN, Number.POSITIVE_INFINITY])(
     "has no place for a value of %s, and still draws the scale",
     (value) => {
-      const scale = measureScale({ value, bands, ticks: 2 });
+      const scale = measureScale({ value, bands, ticks: 3 });
       expect(scale).toMatchObject({ fraction: null, clamped: null, overflow: null, band: null });
       expect(scale.bands).toHaveLength(3);
       expect(scale.ticks).toHaveLength(3);
@@ -122,16 +122,30 @@ describe("measureScale", () => {
   });
 
   it.each([
-    [0, 100, 5, [0, 20, 40, 60, 80, 100]],
-    [0, 100, 4, [0, 25, 50, 75, 100]],
+    [0, 100, 5, [0, 25, 50, 75, 100]],
+    [0, 100, 6, [0, 20, 40, 60, 80, 100]],
+    [0, 100, 3, [0, 50, 100]],
+    [1, 14, 5, [2.5, 5, 7.5, 10, 12.5]],
     [35, 42, 5, [36, 38, 40, 42]],
     [-20, 50, 5, [-20, 0, 20, 40]],
-    [0, 1, 5, [0, 0.2, 0.4, 0.6, 0.8, 1]],
+    [0, 1, 5, [0, 0.25, 0.5, 0.75, 1]],
     [0, 0.0003, 3, [0, 0.0001, 0.0002, 0.0003]],
+    [0.1 + 0.2, 0.5, 3, [0.3, 0.4, 0.5]],
     [6.5, 7.5, 5, [6.6, 6.8, 7, 7.2, 7.4]],
-    [0, 9e12, 3, [0, 5e12]],
+    [0, 9e12, 3, [0, 2.5e12, 5e12, 7.5e12]],
   ])("picks round ticks from %d to %d", (min, max, ticks, expected) => {
     expect(tickValues({ min, max, ticks })).toEqual(expected);
+  });
+
+  it("comes near the count that was asked for, on any scale", () => {
+    for (let i = 0; i < 400; i++) {
+      const min = (i * 37.7) % 91;
+      const max = min + 1.13 ** (i % 97);
+      const count = 3 + (i % 8);
+      const { length } = tickValues({ min, max, ticks: count });
+      expect(length, `${count} from ${min} to ${max}`).toBeGreaterThan(count / 1.6);
+      expect(length, `${count} from ${min} to ${max}`).toBeLessThan(count * 1.6);
+    }
   });
 
   it("puts given ticks in order, once each, and leaves out those outside", () => {

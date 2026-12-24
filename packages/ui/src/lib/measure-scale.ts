@@ -61,22 +61,31 @@ export function bandOf(
   return sorted.find(({ to }) => value < to) ?? sorted.find(({ to }) => value === to) ?? null;
 }
 
-/** About `count` round numbers from `min` to `max`, both counted in where they are round themselves. */
+/** What a round step begins with. 2.5 comes last: it needs a decimal more, so it has to come nearer to the count. */
+const ROUND = [1, 2, 5, 2.5];
+
+/** Round numbers from `min` to `max`, both counted in where they are round themselves: as near to `count` as steps allow. */
 function roundNumbers(min: number, max: number, count: number): number[] {
   const wanted = Math.min(MOST_TICKS, Math.floor(count));
   if (!(wanted > 0)) return [];
   // Each part on its own, so that the widest scale isn't Infinity.
-  const raw = max / wanted - min / wanted;
-  const [figures = "", exponent = ""] = raw.toExponential().split("e");
-  const factor = [1, 2, 2.5, 5].find((step) => step >= Number(figures) * (1 - 1e-9));
-  // Written and read as text: a power of ten worked out differs in its last digit between browsers.
-  const step = Number(factor ? `${factor}e${exponent}` : `1e${Number(exponent) + 1}`);
-  const numbers: number[] = [];
-  const last = Math.floor(max / step + 1e-9);
-  for (let i = Math.ceil(min / step - 1e-9); i <= last && numbers.length <= 2 * wanted; i++) {
-    numbers.push(Number((i * step).toPrecision(15)));
+  const power = Math.floor(Math.log10(max / wanted - min / wanted));
+  let best = { off: Number.POSITIVE_INFINITY, step: 1, first: 0, last: -1 };
+  for (const exponent of [power - 1, power, power + 1]) {
+    for (const figure of ROUND) {
+      // Read as text: a power of ten worked out differs in its last digit between browsers.
+      const step = Number(`${figure}e${exponent}`);
+      if (!(step > 0 && Number.isFinite(step))) continue;
+      const first = Math.ceil(min / step - 1e-9);
+      const last = Math.floor(max / step + 1e-9);
+      // Twice as many is as far off as half as many.
+      const off = Math.abs(Math.log((last - first + 1) / wanted));
+      if (off < best.off - 1e-9) best = { off, step, first, last };
+    }
   }
-  return numbers;
+  return Array.from({ length: best.last - best.first + 1 }, (_, i) =>
+    Number(((best.first + i) * best.step).toPrecision(15)),
+  );
 }
 
 /** Places a value, its target, its bands and its ticks on a line or an arc from `min` to `max`. */
@@ -115,8 +124,10 @@ export function measureScale({
   }
   if (stretches.length > 0 && start < 1) stretches.push({ start, end: 1, band: null });
 
-  const marks = typeof ticks === "number" ? roundNumbers(min, max, ticks) : ticks;
-  const inside = marks.filter((tick) => isNumber(tick) && tick >= min && tick <= max);
+  const marks =
+    typeof ticks === "number"
+      ? roundNumbers(min, max, ticks)
+      : ticks.filter((tick) => isNumber(tick) && tick >= min && tick <= max);
 
   const known = isNumber(value);
   const clamped = known ? hold(value) : null;
@@ -128,7 +139,7 @@ export function measureScale({
     target: isNumber(target) ? place(target) : null,
     band: bandOf(clamped, sorted),
     bands: stretches,
-    ticks: [...new Set(inside)]
+    ticks: [...new Set(marks)]
       .sort((a, b) => a - b)
       .map((tick) => ({ value: tick, at: place(tick) })),
   };
