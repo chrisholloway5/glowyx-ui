@@ -1,4 +1,9 @@
-import type { SplitButtonMenuOwnProps, SplitButtonOwnProps } from "glowyx-ui";
+import type {
+  SplitButtonActionProps,
+  SplitButtonMenuOwnProps,
+  SplitButtonOwnProps,
+  SplitButtonTriggerProps,
+} from "glowyx-ui";
 import type { Item } from "../item.ts";
 import { baseUi, partsNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
@@ -50,6 +55,27 @@ const splitButtonProps: PropDocs<SplitButtonOwnProps> = {
     type: "(open: boolean, details) => void",
     description: "Runs when the menu opens or closes.",
   },
+};
+
+const actionProps: PropDocs<Pick<SplitButtonActionProps, "children" | "disabled">> = {
+  children: {
+    type: "ReactNode",
+    default: "the label of the chosen one of items",
+    description: "What the main part says.",
+  },
+  disabled: {
+    type: "boolean",
+    default: "false",
+    description: "Takes only the main part out of use. The menu still opens.",
+  },
+};
+
+const triggerProps: PropDocs<Pick<SplitButtonTriggerProps, "aria-label" | "children">> = {
+  "aria-label": {
+    type: "string",
+    description: "Its name, and that of the menu. Needed when it holds only an icon.",
+  },
+  children: { type: "ReactNode", default: "an arrow", description: "The icon." },
 };
 
 const menuProps: PropDocs<SplitButtonMenuOwnProps> = {
@@ -107,9 +133,9 @@ export default {
     { component: "SplitButton", rows: splitButtonProps, inherits: partsNote },
     {
       component: "SplitButtonAction",
-      rows: {},
+      rows: actionProps,
       inherits: {
-        text: "Takes every prop of Button but variant, size and loading, which are SplitButton's. See",
+        text: "Also takes every prop of Button but variant, size and loading, which are SplitButton's. See",
         label: "Button",
         href: "/docs/components/button/",
       },
@@ -125,9 +151,9 @@ export default {
     },
     {
       component: "SplitButtonTrigger",
-      rows: {},
+      rows: triggerProps,
       inherits: {
-        text: "Takes every prop of the trigger of",
+        text: "Also takes every prop of the trigger of",
         label: "Base UI Menu",
         href: baseUi("menu"),
       },

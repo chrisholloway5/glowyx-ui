@@ -2,6 +2,7 @@ import type {
   InputGroupAddonOwnProps,
   InputGroupButtonOwnProps,
   InputGroupOwnProps,
+  InputGroupTextareaProps,
   InputGroupTextOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
@@ -67,6 +68,18 @@ const buttonProps: PropDocs<InputGroupButtonOwnProps> = {
     type: "boolean",
     default: "false",
     description: "Leaves it usable while the group is read-only, for a button that copies.",
+  },
+};
+
+const controlProps: PropDocs<Pick<InputGroupTextareaProps, "onValueChange" | "autoGrow">> = {
+  onValueChange: {
+    type: "(value: string, details) => void",
+    description: "Runs at each change, with the text.",
+  },
+  autoGrow: {
+    type: "boolean",
+    default: "false",
+    description: "Only InputGroupTextarea: it grows with its text.",
   },
 };
 
@@ -138,9 +151,9 @@ export default {
     },
     {
       component: "InputGroupInput and InputGroupTextarea",
-      rows: {},
+      rows: controlProps,
       inherits: {
-        text: "Take every prop of Input and Textarea but size and variant, which are the group's. See",
+        text: "Also take every prop of Input and Textarea but size and variant, which are the group's. See",
         label: "Input",
         href: "/docs/components/input/",
       },
