@@ -89,7 +89,7 @@ export const DateField = forwardRef<HTMLDivElement, DateFieldProps>(function Dat
     (labels?.[name] ?? english[name]) as DateFieldLabels[Name];
   const write = (limit: string | null | undefined) =>
     limit
-      ? formatDate(limit, {
+      ? formatDate(granularity === "month" ? limit.slice(0, 7) : limit, {
           locale,
           hourCycle,
           dateStyle: "long",

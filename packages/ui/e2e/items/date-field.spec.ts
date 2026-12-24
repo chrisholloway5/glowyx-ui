@@ -89,3 +89,17 @@ test("a date and a time take a second line where one is too short", async ({ pag
   expect(time?.y).toBeGreaterThan((date?.y ?? 0) + 10);
   expect(await field.evaluate((at) => at.scrollWidth <= at.clientWidth)).toBe(true);
 });
+
+test("the parts of a date take a second line before they leave a very narrow field", async ({
+  page,
+}) => {
+  await open(page);
+  const field = page.getByTestId("narrow");
+  await field.evaluate((at) => {
+    (at.parentElement as HTMLElement).style.width = "90px";
+  });
+  const frame = await field.boundingBox();
+  const year = await part(field, "year").boundingBox();
+  const right = (box: typeof frame) => (box?.x ?? Number.NaN) + (box?.width ?? 0);
+  expect(right(year)).toBeLessThan(right(frame));
+});

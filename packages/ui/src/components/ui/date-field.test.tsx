@@ -203,6 +203,41 @@ it("is emptied by its button, which gives the focus to the first part", async ()
   expect(screen.queryByRole("button")).toBeNull();
 });
 
+it("doesn't complain of half a date that is being cleared", async () => {
+  const user = userEvent.setup();
+  const onInvalid = vi.fn();
+  const onValueChange = vi.fn();
+  render(
+    <DateField
+      locale="en-GB"
+      aria-label="Date"
+      clearable
+      onInvalid={onInvalid}
+      onValueChange={onValueChange}
+    />,
+  );
+  await user.click(part("day"));
+  await user.keyboard("241226");
+  await user.click(screen.getByRole("button", { name: "Clear" }));
+  await user.click(part("day"));
+  await user.keyboard("24");
+  await user.click(screen.getByRole("button", { name: "Clear" }));
+  expect(texts()).toEqual(["-", "-", "-"]);
+  expect(part("day")).toHaveFocus();
+  expect(onInvalid).not.toHaveBeenCalled();
+  // What was cleared is not first given out as a value.
+  expect(onValueChange.mock.calls.every(([value]) => value === null)).toBe(true);
+});
+
+it("names a limit by its month where only months are asked for", async () => {
+  const user = userEvent.setup();
+  render(<Birthday granularity="month" min="2026-05-01" />);
+  await user.click(part("month"));
+  await user.keyboard("042026");
+  await user.click(document.body);
+  expect(await screen.findByText("Enter May 2026 or later.")).toBeVisible();
+});
+
 it("takes the language, the clock and the words of a DateSettingsProvider", () => {
   render(
     <DateSettingsProvider locale="de-DE" hourCycle={12} labels={{ empty: "Leer" }}>

@@ -125,7 +125,7 @@ const heights: Record<FieldSize, string> = {
 };
 
 const partClasses = [
-  "h-6 min-w-6 items-center rounded-sm px-[3px]",
+  "h-6 min-w-6 items-center rounded-sm px-1",
   "data-empty:not-focus-within:text-muted-foreground",
   "data-[type=dayPeriod]:text-[0.9em] data-[type=dayPeriod]:not-focus-within:text-muted-foreground",
   "focus-within:bg-primary focus-within:text-primary-foreground",
@@ -283,7 +283,8 @@ export const DatePartsFrame = forwardRef(function DatePartsFrame<Reason extends 
               key={run}
               data-slot={`${slot}-run`}
               dir={dir}
-              className="inline-flex items-center"
+              // Large text on a small phone: better a second line than parts outside the frame.
+              className="inline-flex max-w-full flex-wrap items-center"
             >
               {segments.map((segment, i) =>
                 segment.type === "literal" ? (
@@ -327,10 +328,11 @@ export const DatePartsFrame = forwardRef(function DatePartsFrame<Reason extends 
           data-slot={`${slot}-clear`}
           aria-label={labels.clear}
           className={cn(clearClasses)}
+          // The focus stays where it is until then: half a date that goes away needs no complaint.
+          onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
-            // First, since the button goes away with what it clears.
-            root.current?.querySelector<HTMLElement>("[data-date-segment]")?.focus();
             field.setValue(null);
+            root.current?.querySelector<HTMLElement>("[data-date-segment]")?.focus();
           }}
         >
           <XIcon aria-hidden="true" />
