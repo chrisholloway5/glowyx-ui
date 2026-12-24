@@ -785,6 +785,10 @@
       "types": "./dist/components/ui/listbox.d.ts",
       "default": "./dist/components/ui/listbox.js"
     },
+    "./live-chart": {
+      "types": "./dist/components/charts/live-chart.d.ts",
+      "default": "./dist/components/charts/live-chart.js"
+    },
     "./load-more": {
       "types": "./dist/components/ui/load-more.d.ts",
       "default": "./dist/components/ui/load-more.js"
@@ -1505,6 +1509,10 @@
       "types": "./dist/components/ui/tooltip-extras.d.ts",
       "default": "./dist/components/ui/tooltip-extras.js"
     },
+    "./tornado-chart": {
+      "types": "./dist/components/charts/tornado-chart.d.ts",
+      "default": "./dist/components/charts/tornado-chart.js"
+    },
     "./trace-tree": {
       "types": "./dist/lib/trace-tree.d.ts",
       "default": "./dist/lib/trace-tree.js"
@@ -1912,6 +1920,10 @@
     "./waffle-chart": {
       "types": "./dist/components/charts/waffle-chart.d.ts",
       "default": "./dist/components/charts/waffle-chart.js"
+    },
+    "./waterfall-chart": {
+      "types": "./dist/components/charts/waterfall-chart.d.ts",
+      "default": "./dist/components/charts/waterfall-chart.js"
     },
     "./waveform": {
       "types": "./dist/components/ui/waveform.d.ts",

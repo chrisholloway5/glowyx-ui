@@ -414,6 +414,8 @@ import linkOverlayItem from "../content/items/link-overlay.ts";
 import listItem from "../content/items/list.ts";
 import listDetailItem from "../content/items/list-detail.ts";
 import listboxItem from "../content/items/listbox.ts";
+import liveChartItem from "../content/items/live-chart.ts";
+import liveChartMathItem from "../content/items/live-chart-math.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
 import loadingOverlayItem from "../content/items/loading-overlay.ts";
@@ -646,6 +648,7 @@ import tokenSourceItem from "../content/items/token-source.ts";
 import toneStylesItem from "../content/items/tone-styles.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
+import tornadoChartItem from "../content/items/tornado-chart.ts";
 import traceTreeItem from "../content/items/trace-tree.ts";
 import transcriptItem from "../content/items/transcript.ts";
 import transferProgressIconItem from "../content/items/transfer-progress-icon.ts";
@@ -771,6 +774,8 @@ import virtualListItem from "../content/items/virtual-list.ts";
 import volumeIconItem from "../content/items/volume-icon.ts";
 import waffleCellsItem from "../content/items/waffle-cells.ts";
 import waffleChartItem from "../content/items/waffle-chart.ts";
+import waterfallChartItem from "../content/items/waterfall-chart.ts";
+import waterfallStepsItem from "../content/items/waterfall-steps.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
@@ -988,6 +993,7 @@ export const items: readonly Item[] = [
   funnelChartItem,
   lineChartItem,
   linearGaugeItem,
+  liveChartItem,
   mirrorBarChartItem,
   paretoChartItem,
   pieChartItem,
@@ -997,7 +1003,9 @@ export const items: readonly Item[] = [
   sparklineItem,
   stackedBarChartItem,
   timelineChartItem,
+  tornadoChartItem,
   waffleChartItem,
+  waterfallChartItem,
   blurTextItem,
   countUpItem,
   gradientTextItem,
@@ -1435,6 +1443,7 @@ export const items: readonly Item[] = [
   lineChartAdditionsItem,
   linearGaugeLayoutItem,
   linearGaugeTextsItem,
+  liveChartMathItem,
   markActionItem,
   markStepsItem,
   matchScoreItem,
@@ -1554,6 +1563,7 @@ export const items: readonly Item[] = [
   useTightRowItem,
   variantOptionsItem,
   waffleCellsItem,
+  waterfallStepsItem,
   webvttItem,
   windowLayoutItem,
   workHoursItem,

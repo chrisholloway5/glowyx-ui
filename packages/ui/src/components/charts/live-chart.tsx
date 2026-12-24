@@ -5,6 +5,7 @@ import { Pause, Play } from "lucide-react";
 import {
   type ForwardedRef,
   forwardRef,
+  memo,
   type ReactElement,
   type RefAttributes,
   useCallback,
@@ -641,6 +642,14 @@ function Ago({ since, locale }: { since: number; locale: Intl.LocalesArgument })
   return <>{relative.format(-Math.floor(seconds / size), unit)}</>;
 }
 
+/** While nobody sees it the last picture stays, but for paper it still says that it is held or has gone silent. */
+const Picture = memo(
+  function Picture({ children }: { asleep: boolean; state: State; children: ReactElement }) {
+    return children;
+  },
+  (before, now) => now.asleep && before.state === now.state,
+);
+
 const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
   {
     data,
@@ -713,8 +722,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
   const lag = givenLag ?? restingLag(step, smooth, span);
   const staleAfter = givenStale ?? Math.max(10_000, step * 3);
 
-  const [silentAt, setSilentAt] = useState<number | null>(null);
-  const stale = newest !== null && (silentAt === newest || !(staleAfter > 0));
+  /** The row after which nothing came, and when that was. */
+  const [silence, setSilence] = useState<{ after: number; since: number } | null>(null);
+  const stale = newest !== null && (silence?.after === newest || !(staleAfter > 0));
   const state: State = holds ? "paused" : stale ? "stale" : "live";
   const running = newest !== null && awake && state === "live" && !still;
 
@@ -724,6 +734,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
   else if (base !== null && last === null) setBase(null);
   const end = still ? (last ?? 0) : (base ?? (last ?? 0) - lag);
 
+  // eslint-disable-next-line -- it is made to be changed by every frame, and nothing that React draws depends on it
   const scene = useRef<Scene>({
     clock: null,
     base: 0,
@@ -767,9 +778,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
 
   useEffect(() => {
     if (newest === null || !(staleAfter < 2 ** 31)) return;
-    const timer = setTimeout(() => setSilentAt(newest), staleAfter);
+    const timer = setTimeout(
+      () => setSilence({ after: newest, since: scene.clock?.arrived ?? Date.now() }),
+      staleAfter,
+    );
     return () => clearTimeout(timer);
-  }, [newest, staleAfter]);
+  }, [newest, staleAfter, scene]);
 
   const { announce, region } = useAnnounce();
   const said = useRef(false);
@@ -780,6 +794,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
     if (heard === null || (heard === "stale") === said.current) return;
     said.current = heard === "stale";
     announce(said.current ? staleLabel : text.resumed);
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, [heard]);
 
   // The rows in the window, one before it for the line to come from, and what the value axis still remembers.
@@ -824,141 +839,140 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LiveChart(
   const [room, setRoom] = useState(needed);
   if (needed > room) setRoom(needed);
 
-  // While nobody sees it the last picture stays, but for paper it still says that it is held or has gone silent.
-  const picture = useRef<{ state: State; element: ReactElement } | null>(null);
-  if (!awake && picture.current?.state === state) return picture.current.element;
-  const element = (
-    <ChartFrame
-      {...props}
-      ref={merged}
-      slot="live-chart"
-      data-state={state}
-      className={cn(
-        // The name of a limit stands over the oldest values, and not over the newest, which one watches.
-        "[&_[data-slot=live-chart-annotation-label]]:right-auto [&_[data-slot=live-chart-annotation-label]]:left-1",
-        className,
-      )}
-      data={
-        last === null
-          ? []
-          : [
-              ...drawn,
-              // The frame shows a part of its rows and no more. These lie outside of the window on either side, so that it
-              // is whole while there are few. Three, because a part has to hold as many.
-              ...[from - 1000, from - 1001, from - 1002, end + 1000].map((at) => ({ [index]: at })),
-            ]
-      }
-      index={index as never}
-      indexScale="time"
-      range={[from, end]}
-      series={series.map((item) => ({
-        ...item,
-        key: item.key as never,
-        ...(stale && !holds ? { color: toneStyle("neutral").color } : {}),
-      }))}
-      reach={reach}
-      swatch={area ? "area" : "line"}
-      guide="none"
-      activeDots={false}
-      indexAxis={{ labels: "none" }}
-      legendPlacement={legendPlacement}
-      gutters={{ end: room }}
-      hiddenSeries={hiddenSeries}
-      defaultHiddenSeries={defaultHiddenSeries}
-      onHiddenSeriesChange={(keys) => {
-        setOff(keys);
-        onHiddenSeriesChange?.(keys);
-      }}
-      cursor={{
-        locate: ({ x, width }) => {
-          const shift = scene.pace && scene.clock ? scene.clock.time - scene.base : 0;
-          const at = from + shift + (x / width) * span;
-          let found: number | null = null;
-          drawnTimes.forEach((time, row) => {
-            if (time < from || time > end) return;
-            if (found === null || Math.abs(time - at) < Math.abs((drawnTimes[found] ?? 0) - at)) {
-              found = row;
-            }
-          });
-          return found;
-        },
-      }}
-      format={format}
-      locale={givenLocale}
-      timeZone={timeZone}
-      noValueLabel={noValueLabel}
-      emptyLabel={emptyLabel}
-      animate={animate}
-      text={ownText}
-      rowText={(row) => (row < drawn.length ? timeText(drawnTimes[row] as number) : "")}
-      summaryText={series.map(({ label }, s) => `${label} ${reads[s]?.latest}`).join(", ")}
-      table={
-        holds
-          ? {
-              head: [props.indexLabel ?? index, ...series.map(({ label }) => label)],
-              rows: inside.map(({ row, time }) => ({
-                header: timeText(time),
-                cells: series.map(
-                  ({ key }, s) => reads[s]?.write(readValue(row, key) ?? undefined) ?? "",
-                ),
-              })),
-            }
-          : {
-              head: [text.series, text.latest, text.lowest, text.highest],
-              rows: series.map(({ label }, s) => ({
-                header: label,
-                cells: [reads[s]?.latest ?? "", reads[s]?.lowest ?? "", reads[s]?.highest ?? ""],
-              })),
-            }
-      }
-    >
-      <div
-        data-slot="live-chart-bar"
-        className="flex min-h-5 min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-muted-foreground [grid-area:above]"
+  return (
+    <Picture asleep={!awake} state={state}>
+      <ChartFrame
+        {...props}
+        ref={merged}
+        slot="live-chart"
+        data-state={state}
+        className={cn(
+          // The name of a limit stands over the oldest values, and not over the newest, which one watches.
+          "[&_[data-slot=live-chart-annotation-label]]:right-auto [&_[data-slot=live-chart-annotation-label]]:left-1",
+          className,
+        )}
+        data={
+          last === null
+            ? []
+            : [
+                ...drawn,
+                // The frame shows a part of its rows and no more. These lie outside of the window on either side, so that it
+                // is whole while there are few. Three, because a part has to hold as many.
+                ...[from - 1000, from - 1001, from - 1002, end + 1000].map((at) => ({
+                  [index]: at,
+                })),
+              ]
+        }
+        index={index as never}
+        indexScale="time"
+        range={[from, end]}
+        series={series.map((item) => ({
+          ...item,
+          key: item.key as never,
+          ...(stale && !holds ? { color: toneStyle("neutral").color } : {}),
+        }))}
+        reach={reach}
+        swatch={area ? "area" : "line"}
+        guide="none"
+        activeDots={false}
+        indexAxis={{ labels: "none" }}
+        legendPlacement={legendPlacement}
+        gutters={{ end: room }}
+        hiddenSeries={hiddenSeries}
+        defaultHiddenSeries={defaultHiddenSeries}
+        onHiddenSeriesChange={(keys) => {
+          setOff(keys);
+          onHiddenSeriesChange?.(keys);
+        }}
+        cursor={{
+          locate: ({ x, width }) => {
+            const shift = scene.pace && scene.clock ? scene.clock.time - scene.base : 0;
+            const at = from + shift + (x / width) * span;
+            let found: number | null = null;
+            drawnTimes.forEach((time, row) => {
+              if (time < from || time > end) return;
+              if (found === null || Math.abs(time - at) < Math.abs((drawnTimes[found] ?? 0) - at)) {
+                found = row;
+              }
+            });
+            return found;
+          },
+        }}
+        format={format}
+        locale={givenLocale}
+        timeZone={timeZone}
+        noValueLabel={noValueLabel}
+        emptyLabel={emptyLabel}
+        animate={animate}
+        text={ownText}
+        rowText={(row) => (row < drawn.length ? timeText(drawnTimes[row] as number) : "")}
+        summaryText={series.map(({ label }, s) => `${label} ${reads[s]?.latest}`).join(", ")}
+        table={
+          holds
+            ? {
+                head: [props.indexLabel ?? index, ...series.map(({ label }) => label)],
+                rows: inside.map(({ row, time }) => ({
+                  header: timeText(time),
+                  cells: series.map(
+                    ({ key }, s) => reads[s]?.write(readValue(row, key) ?? undefined) ?? "",
+                  ),
+                })),
+              }
+            : {
+                head: [text.series, text.latest, text.lowest, text.highest],
+                rows: series.map(({ label }, s) => ({
+                  header: label,
+                  cells: [reads[s]?.latest ?? "", reads[s]?.lowest ?? "", reads[s]?.highest ?? ""],
+                })),
+              }
+        }
       >
-        <span data-slot="live-chart-status" className="wrap-anywhere min-w-0 font-medium">
-          {state === "paused" ? text.paused : state === "live" ? text.live : staleLabel}
-          {state === "stale" && staleAfter > 0 && scene.clock ? (
-            <span data-slot="live-chart-ago" className="font-normal tabular-nums">
-              {" · "}
-              <Ago since={scene.clock.arrived} locale={locale} />
-            </span>
-          ) : null}
-        </span>
-        <span data-slot="live-chart-controls" className="ms-auto flex items-center gap-2">
-          {missed > 0 ? (
-            <span data-slot="live-chart-missed" className="tabular-nums">
-              {fillTemplate(text.newRows, { count: missed })}
-            </span>
-          ) : null}
-          {showToggle ? (
-            <LiveChartToggle
-              paused={paused}
-              onPausedChange={setPaused}
-              pauseLabel={text.pause}
-              playLabel={text.play}
-            />
-          ) : null}
-        </span>
-        {region}
-      </div>
-      <Drawing
-        scene={scene}
-        end={end}
-        span={span}
-        gaps={steps.map((own) => maxGap ?? (own > 0 ? own * 3 : Number.POSITIVE_INFINITY))}
-        smooth={smooth}
-        area={area}
-        state={state}
-        glides={!still}
-      />
-      {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
-      <style {...{ href: "glowyx-live-chart", precedence: "default" }}>{keyframes}</style>
-      {children}
-    </ChartFrame>
+        <div
+          data-slot="live-chart-bar"
+          className="flex min-h-5 min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-muted-foreground [grid-area:above]"
+        >
+          <span data-slot="live-chart-status" className="wrap-anywhere min-w-0 font-medium">
+            {state === "paused" ? text.paused : state === "live" ? text.live : staleLabel}
+            {state === "stale" && staleAfter > 0 && silence ? (
+              <span data-slot="live-chart-ago" className="font-normal tabular-nums">
+                {" · "}
+                <Ago since={silence.since} locale={locale} />
+              </span>
+            ) : null}
+          </span>
+          <span data-slot="live-chart-controls" className="ms-auto flex items-center gap-2">
+            {missed > 0 ? (
+              <span data-slot="live-chart-missed" className="tabular-nums">
+                {fillTemplate(text.newRows, { count: missed })}
+              </span>
+            ) : null}
+            {showToggle ? (
+              <LiveChartToggle
+                paused={paused}
+                onPausedChange={setPaused}
+                pauseLabel={text.pause}
+                playLabel={text.play}
+              />
+            ) : null}
+          </span>
+          {region}
+        </div>
+        <Drawing
+          scene={scene}
+          end={end}
+          span={span}
+          gaps={steps.map((own) => maxGap ?? (own > 0 ? own * 3 : Number.POSITIVE_INFINITY))}
+          smooth={smooth}
+          area={area}
+          state={state}
+          glides={!still}
+        />
+        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+        <style {...{ href: "glowyx-live-chart", precedence: "default" }}>{keyframes}</style>
+        {children}
+      </ChartFrame>
+    </Picture>
   );
-  picture.current = { state, element };
-  return element;
 });
 
 /** A line that moves on by itself as new measurements arrive, at one steady pace, and that can be held. */

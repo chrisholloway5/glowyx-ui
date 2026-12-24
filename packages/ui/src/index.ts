@@ -184,6 +184,19 @@ export {
   type LinearGaugeValue,
 } from "./components/charts/linear-gauge.js";
 export {
+  LiveChart,
+  type LiveChartAnnotation,
+  type LiveChartOwnProps,
+  type LiveChartProps,
+  type LiveChartSeries,
+  type LiveChartText,
+  LiveChartToggle,
+  type LiveChartToggleProps,
+  type LiveRows,
+  type LiveRowsOptions,
+  useLiveRows,
+} from "./components/charts/live-chart.js";
+export {
   MirrorBarChart,
   type MirrorBarChartOwnProps,
   type MirrorBarChartProps,
@@ -239,10 +252,22 @@ export {
   type TimelineChartText,
 } from "./components/charts/timeline-chart.js";
 export {
+  TornadoChart,
+  type TornadoChartOwnProps,
+  type TornadoChartProps,
+  type TornadoChartText,
+} from "./components/charts/tornado-chart.js";
+export {
   WaffleChart,
   type WaffleChartOwnProps,
   type WaffleChartProps,
 } from "./components/charts/waffle-chart.js";
+export {
+  WaterfallChart,
+  type WaterfallChartOwnProps,
+  type WaterfallChartProps,
+  type WaterfallChartText,
+} from "./components/charts/waterfall-chart.js";
 export {
   AnimatedList,
   type AnimatedListOwnProps,

@@ -2493,6 +2493,18 @@
       ]
     },
     {
+      "name": "live-chart",
+      "type": "registry:ui",
+      "title": "Live Chart",
+      "description": "A line that moves on by itself as new measurements arrive, and can be held.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/live-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mirror-bar-chart",
       "type": "registry:ui",
       "title": "Mirror Bar Chart",
@@ -2601,6 +2613,18 @@
       ]
     },
     {
+      "name": "tornado-chart",
+      "type": "registry:ui",
+      "title": "Tornado Chart",
+      "description": "Which assumption matters most: bars for low and high around one base result.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/tornado-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "waffle-chart",
       "type": "registry:ui",
       "title": "Waffle Chart",
@@ -2608,6 +2632,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/waffle-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:ui",
+      "title": "Waterfall Chart",
+      "description": "Explains how a starting value becomes an end value, step by step.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/waterfall-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8466,6 +8502,18 @@
       ]
     },
     {
+      "name": "live-chart-math",
+      "type": "registry:lib",
+      "title": "Live Chart Math",
+      "description": "The clock a live window goes by, where its lines end, and how far apart rows are.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/live-chart-math.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "mark-action",
       "type": "registry:component",
       "title": "Mark Action",
@@ -9889,6 +9937,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/waffle-cells.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-steps",
+      "type": "registry:lib",
+      "title": "Waterfall Steps",
+      "description": "Where each step of a waterfall begins and ends, and which totals don't add up.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/waterfall-steps.ts",
           "type": "registry:lib"
         }
       ]

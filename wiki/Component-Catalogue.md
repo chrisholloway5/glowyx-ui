@@ -257,6 +257,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Funnel Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
 | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis or over time, with up to five series, areas, steps, forecasts and names at the ends. |
 | [Linear Gauge](https://chrisholloway5.github.io/glowyx-ui/docs/components/linear-gauge/) | One reading on a straight scale with ticks, zones and a pointer. |
+| [Live Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/live-chart/) | A line that moves on by itself as new measurements arrive, and can be held. |
 | [Mirror Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/mirror-bar-chart/) | Two sides growing out from a shared middle, such as age groups or money in and out. |
 | [Pareto Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/pareto-chart/) | Sorted bars with a rising line of their share, to find the few causes that matter. |
 | [Pie Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/pie-chart/) | Two to six parts of a whole as slices, each with its name beside it. |
@@ -266,7 +267,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
 | [Stacked Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/stacked-bar-chart/) | Bars built from parts: totals, shares, answers on a scale, stacks side by side. |
 | [Timeline Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/timeline-chart/) | Shows what each machine, person or place was doing when, as spans in lanes. |
+| [Tornado Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/tornado-chart/) | Which assumption matters most: bars for low and high around one base result. |
 | [Waffle Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/waffle-chart/) | A share as filled squares out of a hundred, easier to read than an angle. |
+| [Waterfall Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/waterfall-chart/) | Explains how a starting value becomes an end value, step by step. |
 
 ## Text effects
 
