@@ -32,6 +32,8 @@ describe("periodRange, periodOf and shiftPeriod", () => {
     ["2028-02", "2028-02-01", "2028-02-29"],
     ["2026-Q4", "2026-10-01", "2026-12-31"],
     ["2026", "2026-01-01", "2026-12-31"],
+    ["9999-12", "9999-12-01", "9999-12-31"],
+    ["9999", "9999-01-01", "9999-12-31"],
   ])("%s lasts from %s to %s", (value, start, end) => {
     expect(periodRange(value)).toEqual(range(start, end));
   });
@@ -188,6 +190,21 @@ describe("previousPeriod", () => {
     for (const kind of ["previous-period", "previous-year", "same-weekdays"] as const) {
       expect((previousPeriod(long, kind)?.end ?? "") < long.start, kind).toBe(true);
     }
+  });
+
+  it("takes a single day for a day, also on the first of a month", () => {
+    expect(previousPeriod(range("2026-12-01", "2026-12-01"))).toEqual(
+      range("2026-11-30", "2026-11-30"),
+    );
+    // A month on its first day is still a month.
+    expect(
+      resolvePeriod({ preset: "this-month", compare: "previous-period" }, "2026-12-01")?.previous,
+    ).toEqual(range("2026-11-01", "2026-11-01"));
+  });
+
+  it("comes to an end with 9999-12-31, which many databases write for no end", () => {
+    const before = previousPeriod(range("2026-12-01", "9999-12-31"), "previous-year");
+    expect(before?.end).toBe("2025-12-31");
   });
 
   it("has nothing before a range without a beginning", () => {

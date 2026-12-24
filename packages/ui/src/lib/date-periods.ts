@@ -4,6 +4,7 @@ import {
   clampDate,
   type DateRange,
   daysBetween,
+  daysOfMonth,
   isPlainDate,
   orderDateRange,
   type PlainDate,
@@ -94,6 +95,8 @@ function firstMonthOf(settings: DatePeriodSettings): number {
 }
 
 const pad = (value: number, length = 2) => String(value).padStart(length, "0");
+/** The months since the year 0. */
+const monthNumber = (date: PlainDate) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7));
 
 /** The day, week, month, quarter or year that a day is in, as a text such as "2026-Q4". */
 export function periodOf(
@@ -110,8 +113,8 @@ export function periodOf(
     const { year, week } = weekOf(date, settings);
     return `${pad(year, 4)}-W${pad(week)}`;
   }
-  // The months since the first one of the year 0, in years that begin when the caller's do.
-  const months = Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - firstMonthOf(settings);
+  // In years that begin when the caller's do.
+  const months = monthNumber(date) - firstMonthOf(settings);
   const year = pad(Math.floor(months / 12), 4);
   return unit === "year" ? year : `${year}-Q${Math.floor((months % 12) / 3) + 1}`;
 }
@@ -153,7 +156,9 @@ export function periodRange(value: PeriodValue, settings: DatePeriodSettings = {
   const { unit, start } = readPeriod(value, settings);
   if (unit === "day") return { start, end: start };
   if (unit === "week") return { start, end: addDays(start, 6) };
-  return { start, end: addDays(addMonths(start, MONTHS[unit]), -1) };
+  // Not the day before the next period: after 9999 there is none.
+  const lastMonth = addMonths(start.slice(0, 7), MONTHS[unit] - 1);
+  return { start, end: daysOfMonth(lastMonth).at(-1) ?? start };
 }
 
 /** The period `count` further, or back with a number below 0: "2027-Q1" is one after "2026-Q4". */
@@ -248,8 +253,12 @@ export function resolveDatePreset(
   return preset ? datesOf(preset, today, settings) : null;
 }
 
-/** The unit that a range is one of, whole or so far: it begins with one and ends inside it. */
+/**
+ * The unit that a range is one of, whole or so far: it begins with one and ends inside it. A single
+ * day is a day, also the first of a month.
+ */
 function unitOf({ start, end }: PeriodDates, settings: DatePeriodSettings): PeriodUnit {
+  if (start === end) return "day";
   const units = ["month", "quarter", "year"] as const;
   const found = units.find((unit) => {
     const period = periodRange(periodOf(start, unit, settings), settings);
@@ -266,8 +275,8 @@ export interface PreviousPeriodSettings extends DatePeriodSettings {
 /**
  * What to compare a range with; it never overlaps with it. `null` when the range is open.
  * - "previous-period": the month, quarter or year before when the range is one, whole or so far.
- *   1 to 24 December gives 1 to 24 November, and March the whole of February. Other ranges give the
- *   same number of days before.
+ *   1 to 24 December gives 1 to 24 November, and March the whole of February. Other ranges, and a
+ *   single day, give the same number of days before.
  * - "previous-year": the same dates a year before. 29 February becomes the 28th.
  * - "same-weekdays": 364 days before, so that Mondays meet Mondays.
  */
@@ -290,8 +299,11 @@ export function previousPeriod(
     return { start: addDays(start, back), end: addDays(end, back) };
   }
   // As many months as the range needs: one for a month, and three for the last three of them.
-  let months: number = MONTHS[unit];
-  while (addMonths(start, months) <= end) months += MONTHS[unit];
+  // Worked out, not tried one by one: no month is after 9999-12-31, which many write for "no end".
+  const step = MONTHS[unit];
+  const apart = monthNumber(end) - monthNumber(start);
+  let months = Math.max(Math.ceil(apart / step), 1) * step;
+  if (addMonths(start, months) <= end) months += step;
   const before = { start: addMonths(start, -months), end: addMonths(end, -months) };
   if (kind === "previous-year") return before;
   const dayBefore = addDays(start, -1);
