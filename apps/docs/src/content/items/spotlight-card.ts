@@ -18,9 +18,9 @@ const spotlightCardProps: PropDocs<SpotlightCardOwnProps> = {
   },
   intensity: {
     type: "number",
-    default: "0.14",
+    default: "0.14, and 0.1 in dark mode",
     description:
-      "How much light the surface lets through, from 0 to 1. The edge always gets all of it.",
+      "How much light the surface lets through, from 0 to 1. The edge always gets all of it. A number you give counts in both modes.",
   },
 };
 
@@ -38,17 +38,22 @@ export default {
     {
       id: "how-strong",
       title: "How strong",
-      text: "Keep `intensity` at 0.2 or less under text. A card of pictures can take 0.4.",
+      text: "Keep `intensity` at 0.2 or less under muted text, and leave it at its default under coloured text such as an error. A card of pictures can take 0.4.",
     },
     {
       id: "background-and-pictures",
       title: "Background and pictures",
-      text: "Any solid background works: the light shows through it. Without Tailwind, set it in `style`. A picture that fills the card hides the light except at the edge, and `overflow-hidden` on the card cuts that edge off, so round the picture itself.",
+      text: "Any solid background works: the light shows through it. Without Tailwind, set it in `style`. On `--muted`, `--secondary` or `--accent`, leave `intensity` at its default, and put no error text there: it falls below 4.5:1 when it is lit. A picture that fills the card hides the light except at the edge, and `overflow-hidden` on the card cuts that edge off, so round the picture itself.",
     },
     {
       id: "whole-card-link",
       title: "The whole card as a link",
       text: 'Pass `render={<a href="…" />}`. The light then sits in the middle of the card while the link has the focus. For the focus ring that Button has, add `className="focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"`.',
+    },
+    {
+      id: "scaled-parent",
+      title: "In a scaled parent",
+      text: "Inside a parent with `transform: scale()` the light isn't under the pointer, because it is placed in the page's own pixels. Use Card there.",
     },
     {
       id: "many-cards",
@@ -61,7 +66,7 @@ export default {
   // Its props take any colour, radius and strength, so there are no looks to list.
   variants: null,
   accessibility:
-    "Spotlight Card is a Card, and the light is hidden from screen readers. Tabbing to a control inside lights it as hovering does, and the control keeps its own focus ring. On a touch screen it stays a plain card, but for a text field in it that has the focus. Default text keeps 4.5:1 in the brightest spot; keep intensity at 0.2 or less under text.",
+    "Spotlight Card is a Card, and the light is hidden from screen readers. Tabbing to a control inside lights it as hovering does, and the control keeps its own focus ring. On a touch screen it stays a plain card, but for a text field in it that has the focus. On the card's own background, muted and error text keep 4.5:1 in the brightest spot. With a higher intensity error text may not, and above 0.2 muted text doesn't either.",
   motion:
     "The light is repainted only while the pointer moves nearby. With reduced motion it stays at the top of the card and fades in.",
 } as const satisfies Item;
