@@ -29,6 +29,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useScrollSpy } from "../../hooks/use-scroll-spy.js";
 import { useScrollState } from "../../hooks/use-scroll-state.js";
+import { useTightRow } from "../../hooks/use-tight-row.js";
 import { Badge } from "./badge.js";
 import { Menu, MenuContent, MenuItem, MenuLinkItem, MenuTrigger } from "./menu.js";
 
@@ -244,21 +245,31 @@ function MenuRow({ labels, children }: { labels: TabNavOwnProps["labels"]; child
   const nav = useNav();
   const all = flatten(children);
   const [current, setCurrent] = useState<number | null>(null);
+  const list = useRef<HTMLElement | null>(null);
+  useTightRow(list, "tab-nav-more-item");
   const { ref, itemRef, moreRef, hidden } = useOverflowItems({
     count: all.length,
     // The page people are on keeps its place in the row.
     priority: (index) => (index === current ? Infinity : 0),
   });
   const tight = hidden.size > 0 && hidden.size >= all.length - (current === null ? 0 : 1);
+  const setList = useCallback(
+    (element: HTMLElement | null) => {
+      list.current = element;
+      ref(element);
+    },
+    [ref],
+  );
   const more = labels?.more ?? "More";
   const count = hidden.size;
   return (
     <ul
-      ref={ref}
+      ref={setList}
       data-slot="tab-nav-list"
       className={cn(
         row(nav),
         nav.variant === "pill" && "w-full",
+        nav.fullWidth && "justify-between",
         // Until the first measure, and for a frame while the window is dragged.
         "overflow-clip noscript:flex-wrap print:flex-wrap",
       )}
@@ -268,7 +279,12 @@ function MenuRow({ labels, children }: { labels: TabNavOwnProps["labels"]; child
           key={isValidElement(child) ? child.key : index}
           index={index}
           itemRef={itemRef(index)}
-          narrow={tight && index === current}
+          itemClass={cn(
+            // Those that have grown fill the row at any width, and no other would ever come back.
+            count > 0 && "flex-none",
+            tight &&
+              (index === current ? "min-w-0 flex-initial" : "min-w-(--glowyx-tight-row-hold)"),
+          )}
           setCurrent={setCurrent}
         >
           {child}
@@ -312,13 +328,13 @@ const inMenu: Place = { as: "menu" };
 function MenuRowItem({
   index,
   itemRef,
-  narrow,
+  itemClass,
   setCurrent,
   children,
 }: {
   index: number;
   itemRef: (element: HTMLElement | null) => void;
-  narrow: boolean;
+  itemClass: string;
   setCurrent: (update: (now: number | null) => number | null) => void;
   children: ReactNode;
 }) {
@@ -331,10 +347,10 @@ function MenuRowItem({
       as: "row",
       itemRef,
       // On paper there is no menu to open, so every link is there.
-      itemClass: cn("print:static! print:visible!", narrow && "min-w-0 flex-initial"),
+      itemClass: cn("print:static! print:visible!", itemClass),
       onCurrent,
     }),
-    [itemRef, narrow, onCurrent],
+    [itemRef, itemClass, onCurrent],
   );
   return <PlaceContext.Provider value={place}>{children}</PlaceContext.Provider>;
 }

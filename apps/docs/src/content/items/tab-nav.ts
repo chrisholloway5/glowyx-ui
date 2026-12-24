@@ -44,7 +44,8 @@ const navProps: PropDocs<TabNavOwnProps> = {
   fullWidth: {
     type: "boolean",
     default: "false",
-    description: "Shares the whole width out among the links.",
+    description:
+      "Shares the whole width out among the links. Once some are in the menu, the others keep their own width and stand spread over the row.",
   },
   labels: {
     type: "Partial<TabNavLabels>",
