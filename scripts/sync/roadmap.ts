@@ -82,6 +82,7 @@ export function roadmapSection(
   );
   const of = (kind: Kind) => pieces.filter((item) => item.kind === kind);
   const themes = (sort: ThemeSort) => of("theme").filter(({ id }) => themeSort(id) === sort);
+  const newHooks = newOf(of("hook"));
   const { kinds, pairings } = countsOf(library);
 
   const components: Row = {
@@ -106,7 +107,10 @@ export function roadmapSection(
       title: "Hooks",
       to: `${docs}/hooks/`,
       ...counted(of("hook")),
-      words: `Such as ${some("hooks", of("hook"), 4)}`,
+      words:
+        newHooks.length > 0
+          ? `Among the new ones: ${some("hooks", newHooks, 4)}`
+          : `Such as ${some("hooks", of("hook"), 4)}`,
     },
     {
       title: "Templates",
@@ -130,7 +134,7 @@ export function roadmapSection(
       title: "Theme modes",
       to: `${docs}/themes/#modes`,
       ...counted(themes("mode")),
-      words: `For a whole page, over any theme: ${themes("mode").map(link).join(", ")}`,
+      words: `Each a class that goes over any theme: ${themes("mode").map(link).join(", ")}`,
     },
     {
       title: "Fonts",

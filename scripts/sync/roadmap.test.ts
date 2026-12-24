@@ -47,7 +47,7 @@ describe("the roadmap's section on the version that is being built", () => {
 | [Components, charts, effects and animated icons](${docs}/components/) | 3 | 2 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 4 |  | Every combination that you can ask for with props |
 | [Icons](${docs}/icons/) | 10 | 5 | 2 drawings, each in 5 styles: outline, thin, bold, solid and duotone |
-| [Hooks](${docs}/hooks/) | 2 | 1 | Such as [useUndo](${docs}/hooks/use-undo/), [useOpen](${docs}/hooks/use-open/) |
+| [Hooks](${docs}/hooks/) | 2 | 1 | Among the new ones: [useUndo](${docs}/hooks/use-undo/) |
 | [Fonts](${docs}/fonts/) | 2 | 2 | 1 typefaces, and 1 pairings of them |
 | [Ready-made styles](${docs}/themes/) | 3 | 3 | 2 [edges](${docs}/themes/effect-lines/) and 1 [dividers](${docs}/themes/effect-lines/) |
 | [CSS variables to set](${docs}/variables/) | 2 |  | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
@@ -101,7 +101,7 @@ The [Component Catalogue](Component-Catalogue) names them all.`;
     expect(text).toContain(`| [Templates](${docs}/blocks/) | 2 | 1 | `);
     expect(text).toContain(
       `| [Theme presets](${docs}/themes/#presets) | 2 | 2 | One trait at a time, over any theme: [Night presets](${docs}/themes/preset-night/), [Text size presets](${docs}/themes/preset-text/) |
-| [Theme modes](${docs}/themes/#modes) | 1 | 1 | For a whole page, over any theme: [Print mode](${docs}/themes/mode-print/) |`,
+| [Theme modes](${docs}/themes/#modes) | 1 | 1 | Each a class that goes over any theme: [Print mode](${docs}/themes/mode-print/) |`,
     );
     // The default theme alone, which was there before, is no "Themes".
     expect(text).not.toContain("| [Themes](");
@@ -112,14 +112,21 @@ The [Component Catalogue](Component-Catalogue) names them all.`;
     const field = (id: string, examples = 1) =>
       entry("component", id, { title: id, examples: Array.from({ length: examples }, () => id) });
     const library = await made(
-      released("0.4.2", { component: ["button", "menu"] }),
+      released("0.4.2", { component: ["button", "menu"], hook: ["use-open", "use-undo"] }),
       ...[field("button"), field("slider"), field("input"), field("long-name"), field("short")],
       ...[field("three", 3), field("two", 2), field("longest-name"), field("tiny")],
       entry("component", "menu", { category: "overlays" }),
+      entry("hook", "use-open", { title: "useOpen" }),
+      entry("hook", "use-undo", { title: "useUndo" }),
     );
+    const text = textOf(roadmapParts(library).release);
     const names = ["input", "slider", "three", "two", "tiny", "short"];
     const links = names.map((id) => `[${id}](${docs}/components/${id}/)`).join(", ");
-    expect(textOf(roadmapParts(library).release)).toContain(
+    // No hook is new, so any of them will do.
+    expect(text).toContain(
+      `| 2 | 0 | Such as [useUndo](${docs}/hooks/use-undo/), [useOpen](${docs}/hooks/use-open/) |`,
+    );
+    expect(text).toContain(
       `The groups with something new:
 
 | Group | In all | New | Among the new ones |
