@@ -38,6 +38,16 @@ const fontClasses = {
   handwriting: "Handwriting",
 };
 
+/** What people type for a class. "Serif" doesn't mean the sans-serif ones, so they have no words. */
+const fontWords = {
+  sans: [],
+  serif: ["serif"],
+  slab: ["slab serif"],
+  mono: ["monospace"],
+  display: ["display"],
+  handwriting: ["handwriting", "handwritten"],
+};
+
 /** What stands beside a piece's name. It says more than the group it is listed in. */
 function tagOf(item: PageItem): string {
   if (item.kind === "hook") return "Hook";
@@ -53,8 +63,11 @@ const listed = (id: string, names: readonly string[]) =>
   [...new Set([...names, ...(otherNames[id] ?? [])])].join(", ");
 
 /** What else people call it. */
-const wordsOf = (item: PageItem): string =>
-  listed(item.id, item.kind === "block" ? templateWords(item) : item.keywords);
+function wordsOf(item: PageItem): string {
+  if (item.kind === "block") return listed(item.id, templateWords(item));
+  const sort = item.kind === "font" && item.about ? fontWords[item.about.class] : [];
+  return listed(item.id, [...item.keywords, ...sort]);
+}
 
 function rowOf(item: PageItem, pictures: string): NameRow {
   const shot = item.kind === "block" ? `${item.id}-1280-light.webp` : `${item.id}-light.webp`;

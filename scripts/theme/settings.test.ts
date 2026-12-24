@@ -24,6 +24,9 @@ const files = {
   wireframe: ["../styles/tokens.css", "wireframe"],
 } as const satisfies Record<keyof typeof themeSettings, readonly [string, string]>;
 
+/** Classes that go beside a value and aren't one: they change what a value does. */
+const beside = ["density-force"];
+
 const settings = Object.entries(themeSettings) as [
   keyof typeof themeSettings,
   readonly (string | boolean)[],
@@ -38,9 +41,8 @@ describe("the theme settings", () => {
       const css = readFileSync(join(folder, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
       const inFile = Array.from(css.matchAll(/\.([a-z][\w-]*)/g), ([, name = ""]) => name);
       const given = values.map((value) => themeClasses({ [key]: value })).filter(Boolean);
-      expect([...new Set(inFile.filter((name) => name.startsWith(beginning)))].sort()).toEqual(
-        [...given].sort(),
-      );
+      const named = inFile.filter((name) => name.startsWith(beginning) && !beside.includes(name));
+      expect([...new Set(named)].sort()).toEqual([...given].sort());
     },
   );
 

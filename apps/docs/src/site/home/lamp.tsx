@@ -42,6 +42,7 @@ export function Lamp({ strip }: { strip: readonly string[] }) {
   // By ear the choice counts, and not every rest on the way to it.
   const [released, setReleased] = useState(false);
   const [tucked, setTucked] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [arrived, setArrived] = useState(false);
   const rest = useRef<ReturnType<typeof setTimeout>>(undefined);
   const linger = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -81,6 +82,11 @@ export function Lamp({ strip }: { strip: readonly string[] }) {
     const onScroll = () => {
       setTucked(scrollY > TUCK);
       if (scrollY > TUCK) setLabel((now) => (now === "hint" ? "none" : now));
+      // The end of the first view pushes it from its place under the header.
+      const lamp = root.current;
+      if (!lamp) return;
+      const place = Number.parseFloat(getComputedStyle(lamp).top);
+      setLeaving(lamp.getBoundingClientRect().top < place - 1);
     };
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
@@ -123,6 +129,7 @@ export function Lamp({ strip }: { strip: readonly string[] }) {
       dir="ltr"
       className="home-lamp"
       data-tucked={tucked ? "" : undefined}
+      data-leaving={leaving ? "" : undefined}
       style={{ "--strip": strip.join() } as CSSProperties}
     >
       <div className="home-strip" />

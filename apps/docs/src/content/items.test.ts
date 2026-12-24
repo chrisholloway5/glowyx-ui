@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { items } from "../lists/items";
 import { propsTableId } from "../site/props-table";
-import type { Item } from "./item";
 import { hasPage, isDrawn, itemHref } from "./kinds";
 import { allPages } from "./pages";
 import { chartColoursCode, chartColoursNote } from "./shared/charts";

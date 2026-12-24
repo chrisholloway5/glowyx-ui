@@ -24,7 +24,6 @@ import { inManager, type Manager, managers } from "../../apps/docs/src/site/pack
 import { serveDir } from "../registry/serve.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
-const PORT = 4327;
 
 interface Asked {
   names: RecipeName[];
@@ -136,10 +135,11 @@ async function main() {
     throw new Error("Build the package first: npm run build");
   // Outside the repository, where npm would find our workspace.
   const work = mkdtempSync(join(tmpdir(), "glowyx-guides-"));
-  const server = await serveDir(work, PORT);
+  // Any free port, so that several of these can run side by side.
+  const server = await serveDir(work, 0);
   const failed: string[] = [];
   try {
-    const base = `http://localhost:${PORT}`;
+    const base = `http://localhost:${server.port}`;
     await type(
       `npm pack --silent --ignore-scripts --pack-destination "${work}"`,
       join(repo, "packages", "ui"),

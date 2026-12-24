@@ -76,6 +76,26 @@ describe("variablesIn", () => {
     ]);
   });
 
+  it("gives a mix of what is there in each mode, and not how much a night mixes", () => {
+    const css = `.contrast-more, .contrast-more :where(.dark, .light) { --primary: color-mix(
+  in oklab,
+  var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.2 265)))
+    var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.1 265))) 50%,
+  var(--foreground)
+); --muted-foreground: var(--foreground); }
+.contrast-normal { --muted-foreground: var(
+  --glowyx-if-light, grey) var(--glowyx-if-dark, silver); }
+.night-dim { --glowyx-dark-night-page: 95%; }`;
+    expect(variablesIn(css)).toEqual([
+      {
+        name: "--primary",
+        light: "color-mix(in oklab, oklch(0.5 0.2 265) 50%, var(--foreground))",
+        dark: "color-mix(in oklab, oklch(0.7 0.1 265) 50%, var(--foreground))",
+      },
+      { name: "--muted-foreground", light: "var(--foreground)" },
+    ]);
+  });
+
   it("is what a class says it sets", () => {
     expect(classesOf(presets)[0]?.sets).toEqual([["--radius", "0rem"]]);
   });

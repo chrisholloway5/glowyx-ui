@@ -145,7 +145,8 @@ export default {
     {
       name: "--glowyx-number-field-radius",
       type: "radius",
-      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      default:
+        "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
       description: "The corner.",
     },
     {

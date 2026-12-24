@@ -60,12 +60,15 @@ const positionClasses: Record<ToastPosition, string> = {
  * bottom of the screen that is the lowest, so it is raised, or the next one's shadow falls on its face.
  */
 const enterClasses: Record<ToastPosition, string> = {
-  "top-left": "data-starting-style:-translate-y-2",
-  "top-center": "data-starting-style:-translate-y-2",
-  "top-right": "data-starting-style:-translate-y-2",
-  "bottom-left": "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-2",
-  "bottom-center": "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-2",
-  "bottom-right": "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-2",
+  "top-left": "data-starting-style:-translate-y-(--glowyx-travel-md,8px)",
+  "top-center": "data-starting-style:-translate-y-(--glowyx-travel-md,8px)",
+  "top-right": "data-starting-style:-translate-y-(--glowyx-travel-md,8px)",
+  "bottom-left":
+    "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-(--glowyx-travel-md,8px)",
+  "bottom-center":
+    "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-(--glowyx-travel-md,8px)",
+  "bottom-right":
+    "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-(--glowyx-travel-md,8px)",
 };
 
 const swipeDirections: Record<ToastPosition, SwipeDirections> = {
@@ -95,7 +98,7 @@ const toastClasses = {
   ].join(" "),
   root: [
     "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-(--glowyx-toast-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) border-(length:--glowyx-line,1px) border-border bg-popover p-(--glowyx-toast-pad,--spacing(4)) pe-12 text-popover-foreground",
-    "shadow-[shadow:var(--glowyx-toast-shadow,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]",
+    "shadow-[shadow:var(--glowyx-toast-shadow,var(--glowyx-shadow-popup,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))))]",
     "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     "data-limited:hidden",
     // The slide uses the `translate` property and the swipe uses `transform`, so the
@@ -152,7 +155,7 @@ const pile = {
     "h-[var(--toast-frontmost-height,var(--toast-height))] overflow-hidden data-expanded:h-(--toast-height) data-expanded:overflow-visible",
     "[translate:0_calc(var(--glowyx-toast-way)*var(--toast-index)*8px)] data-expanded:[translate:0_calc(var(--glowyx-toast-way)*(var(--toast-offset-y)+var(--toast-index)*8px))]",
     "[scale:calc(1-var(--toast-index)*0.05)] data-expanded:[scale:1]",
-    "data-starting-style:[translate:0_calc(var(--glowyx-toast-way)*-8px)]!",
+    "data-starting-style:[translate:0_calc(var(--glowyx-toast-way)*-1*var(--glowyx-travel-md,8px))]!",
     "transition-[opacity,translate,scale,height] [&>*]:transition-opacity motion-reduce:[&>*]:transition-none",
     // The gap to the newer one belongs to the toast. Or the pointer would fall through it, and close the
     // pile that it has just opened.

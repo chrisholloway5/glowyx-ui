@@ -10,13 +10,13 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 /** Every other control one types in reads the roles alone, so these are Input's own. */
 const inputSizes: Record<FieldSize, string> = {
-  sm: "h-(--glowyx-input-height-sm,var(--glowyx-control-sm,--spacing(8))) px-(--glowyx-input-pad-sm,var(--glowyx-pad-field-sm,--spacing(2.5))) sm:[--field-text:var(--glowyx-input-text,var(--glowyx-control-text-sm,0.8125rem))]",
-  md: "h-(--glowyx-input-height-md,var(--glowyx-control-md,--spacing(10))) px-(--glowyx-input-pad-md,var(--glowyx-pad-field-md,--spacing(3))) sm:[--field-text:var(--glowyx-input-text,var(--glowyx-control-text-md,0.875rem))]",
-  lg: "h-(--glowyx-input-height-lg,var(--glowyx-control-lg,--spacing(11))) px-(--glowyx-input-pad-lg,var(--glowyx-pad-field-lg,--spacing(4))) sm:[--field-text:var(--glowyx-input-text,var(--glowyx-control-text-lg,--theme(--text-base)))]",
+  sm: "h-(--glowyx-input-height-sm,var(--glowyx-control-sm,--spacing(8))) px-(--glowyx-input-pad-sm,var(--glowyx-fields-pad,var(--glowyx-pad-field-sm,--spacing(2.5)))) sm:[--field-text:var(--glowyx-input-text,var(--glowyx-control-text-sm,0.8125rem))]",
+  md: "h-(--glowyx-input-height-md,var(--glowyx-control-md,--spacing(10))) px-(--glowyx-input-pad-md,var(--glowyx-fields-pad,var(--glowyx-pad-field-md,--spacing(3)))) sm:[--field-text:var(--glowyx-input-text,var(--glowyx-control-text-md,0.875rem))]",
+  lg: "h-(--glowyx-input-height-lg,var(--glowyx-control-lg,--spacing(11))) px-(--glowyx-input-pad-lg,var(--glowyx-fields-pad,var(--glowyx-pad-field-lg,--spacing(4)))) sm:[--field-text:var(--glowyx-input-text,var(--glowyx-control-text-lg,--theme(--text-base)))]",
 };
 
 const inputClasses = [
-  "rounded-(--glowyx-input-radius,var(--glowyx-radius-field,--theme(--radius-md))) border-(length:--glowyx-input-line,var(--glowyx-line,1px)) [--field-bg:var(--glowyx-input-bg,var(--background))]",
+  "rounded-(--glowyx-input-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md)))) border-(length:--glowyx-input-line,var(--glowyx-line,1px)) [--field-bg:var(--glowyx-input-bg,var(--glowyx-fields-fill,var(--background)))]",
   "flex py-1",
   // A file input's button: a pill as high as the padding leaves room for, in the field's own font.
   "file:me-3 file:h-full file:min-h-5 file:rounded-(--glowyx-radius-control,calc(var(--radius)*4)) file:border-0 file:bg-secondary file:px-3",

@@ -242,19 +242,43 @@ function utilityLines(groups: readonly TokenGroup[]): string[] {
   ];
 }
 
-/** What both ways into Tailwind have: the tokens, and the names that its classes are made from. */
+/** Tailwind's steps of text. The first three stop at 12px, however small the factor. */
+const TEXT_STEPS = "xs sm base lg xl 2xl 3xl 4xl 5xl 6xl 7xl 8xl 9xl".split(" ");
+
+const textLines = TEXT_STEPS.map((step, at) => {
+  const size = `calc(--theme(--text-${step} inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))`;
+  return `--text-${step}: ${at < 3 ? `max(0.75rem, ${size})` : size};`;
+});
+
+/** The linter's word for the two sheets below, in their first line. */
+const LINT =
+  "/* biome-ignore-all lint/correctness/noMissingVarFunction: --theme() takes the name alone. */";
+
+/**
+ * What both ways into Tailwind have: the tokens, the names that its classes are made from, and its text
+ * sizes for a part with a factor of its own. scope-css.ts leaves those out of styles.css.
+ */
 function themeLines(groups: readonly TokenGroup[]): string {
   return `@import "./tokens.css";
 
 /* Default: a colour or corner that the app gives in a @theme of its own wins, before or after this. */
 @theme default inline {
 ${utilityLines(groups).join("\n")}
+}
+
+/*
+ * Tailwind works its text sizes out once, on the root. A part with a factor of its own, such as
+ * \`letters-large\` or a theme, gets them anew: your sizes, times the reader's factor and the theme's.
+ */
+${LAYER} {
+${rule([':host([class*="letters-"])', '[class*="letters-"]', '[class*="theme-"]'], textLines)}
 }`;
 }
 
 /** packages/ui/src/styles/theme.css. */
 export function themeCss(groups: readonly TokenGroup[]): string {
-  return `/*
+  return `${LINT}
+/*
  * Tailwind v4 route: \`@import "tailwindcss"; @import "glowyx-ui/theme.css";\`
  * Adds the tokens and the token utilities (bg-primary, rounded-lg …), and tells
  * Tailwind to scan this package for class names. The app's own \`dark:\` classes
@@ -281,7 +305,8 @@ ${themeLines(groups)}
 
 /** packages/ui/src/styles/theme-only.css. */
 export function themeOnlyCss(groups: readonly TokenGroup[]): string {
-  return `/*
+  return `${LINT}
+/*
  * The theme without the classes of any component, for a Tailwind v4 app that wants no more CSS than
  * it needs: \`@import "tailwindcss"; @import "glowyx-ui/theme-only.css";\`, and below them one \`@source\`
  * line for each component it uses, which stands on that component's page in the docs.

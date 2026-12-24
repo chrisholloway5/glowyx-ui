@@ -213,7 +213,8 @@ export default {
     {
       name: "--glowyx-combobox-radius",
       type: "radius",
-      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      default:
+        "var(--glowyx-fields-corner, var(--glowyx-radius-field, calc(var(--radius) * 0.875)))",
       description: "The corner of the field.",
     },
     {

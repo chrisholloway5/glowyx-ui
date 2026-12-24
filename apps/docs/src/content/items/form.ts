@@ -31,7 +31,14 @@ export default {
   title: "Form",
   description: "A form that shows the error of every wrong field on submit and focuses the first.",
   category: "forms",
-  keywords: ["validation", "submit", "server errors", "error summary", "server action"],
+  keywords: [
+    "validation",
+    "contact form",
+    "submit",
+    "server errors",
+    "error summary",
+    "server action",
+  ],
   imports: ["Button", "Field", "FieldError", "FieldLabel", "Form", "Input"],
   clientUsage: true,
   usage:

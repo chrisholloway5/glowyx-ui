@@ -45,9 +45,23 @@ describe("buttonVariants", () => {
   it.each(variants)(
     "%s reads its colours from the theme, not from the tokens behind it",
     (variant) => {
-      expect(buttonVariants({ variant })).not.toMatch(/var\(--(?!radius\)|glowyx-|tw-leading)/);
+      // The -hover ones are our own names, which no theme from elsewhere has, with that colour behind them.
+      const own = /var\(--(?!radius\)|glowyx-|tw-leading|destructive-hover,--theme\()/;
+      expect(buttonVariants({ variant })).not.toMatch(own);
     },
   );
+
+  // Fading a fill costs its label contrast, and most brand presets have none to spare.
+  it.each([
+    ["default", "--primary-hover"],
+    ["destructive", "--destructive-hover"],
+  ] as const)("%s takes the theme's colour under the pointer, if it has one", (variant, name) => {
+    const hover = buttonVariants({ variant })
+      .split(" ")
+      .filter((one) => /]:hover:bg-/.test(one));
+    expect(hover).toHaveLength(1);
+    expect(hover[0]).toContain(`${name},`);
+  });
 
   // The ring is about the colour of a filled button (1.2:1 on Default, the same colour on
   // Destructive), so a gap in the page colour keeps it 3:1 against what sits next to it.

@@ -4888,6 +4888,90 @@
       ]
     },
     {
+      "name": "preset-brand",
+      "type": "registry:item",
+      "title": "Brand colour presets",
+      "description": "Eighteen colours for buttons, links and focus, over any theme and any grey.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-brand.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "mode-signals",
+      "type": "registry:item",
+      "title": "Clear signals mode",
+      "description": "Status colours over any theme that people who confuse red and green can tell apart.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/mode-signals.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "preset-radius",
+      "type": "registry:item",
+      "title": "Corner presets",
+      "description": "Seven corner styles, from square to full, for a page or a part of it.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-radius.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "preset-density",
+      "type": "registry:item",
+      "title": "Density presets",
+      "description": "Four densities that change heights and gaps, never the reading size.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-density.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "preset-shadow",
+      "type": "registry:item",
+      "title": "Depth presets",
+      "description": "Six kinds of depth: flat, line, quiet, soft, deep and hard.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-shadow.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "preset-field",
+      "type": "registry:item",
+      "title": "Field presets",
+      "description": "Four looks for everything people type and pick in: outline, filled, underline, plain.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-field.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "preset-focus",
+      "type": "registry:item",
+      "title": "Focus presets",
+      "description": "Five focus styles that are all strong enough to find at a glance.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-focus.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
       "name": "effect-glass",
       "type": "registry:item",
       "title": "Frosted surfaces",
@@ -4919,6 +5003,18 @@
       ]
     },
     {
+      "name": "preset-gray",
+      "type": "registry:item",
+      "title": "Grey presets",
+      "description": "Six casts for the greys of a page: neutral, cool, violet, green, sand or clay.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-gray.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
       "name": "effect-lines",
       "type": "registry:item",
       "title": "Lines and edges",
@@ -4931,6 +5027,42 @@
       ]
     },
     {
+      "name": "mode-contrast",
+      "type": "registry:item",
+      "title": "More contrast mode",
+      "description": "Lifts any theme to 7:1 text and clear edges when somebody asks for it.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/mode-contrast.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "preset-motion",
+      "type": "registry:item",
+      "title": "Motion presets",
+      "description": "Five temperaments, from no movement at all to springy.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-motion.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "preset-night",
+      "type": "registry:item",
+      "title": "Night presets",
+      "description": "Two other darks for any theme: dimmed for long hours, true black for OLED screens.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-night.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
       "name": "effect-shadows",
       "type": "registry:item",
       "title": "Shadows",
@@ -4938,6 +5070,18 @@
       "files": [
         {
           "path": "packages/ui/src/themes/effect-shadows.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "preset-text",
+      "type": "registry:item",
+      "title": "Text size presets",
+      "description": "Four text sizes for a page or a part of it, on top of what the browser is set to.",
+      "files": [
+        {
+          "path": "packages/ui/src/themes/preset-text.css",
           "type": "registry:file"
         }
       ]

@@ -9,6 +9,7 @@ import { allPages } from "../../content/pages.ts";
 import { doors, examples } from "../../generated/search";
 import { items } from "../../lists/items.ts";
 import { entriesOf, sayCount } from "./entries";
+import { normalise } from "./fit";
 import { missing, noteOn } from "./notes";
 import { type HitGroup, type Library, rank } from "./rank";
 import { folders } from "./rows";
@@ -82,20 +83,33 @@ it("every drawing is in the file of its row's tag", () => {
 });
 
 describe("the notes", () => {
-  it("lead to a component by its title", () => {
-    const titles = new Map(items.map(({ id, title }) => [id, title]));
-    for (const { to, title } of notHere) expect(titles.get(to), to).toBe(title);
+  it("lead to a page by its title, or to another site", () => {
+    const titles = new Map(allPages(items).map(({ path, title }) => [path as string, title]));
+    for (const { href, title } of notHere) {
+      if (href.startsWith("/")) expect(titles.get(href), href).toBe(title);
+      else expect(href).toMatch(/^https:\/\//);
+    }
   });
 
   it("speak of what we lack until a piece goes by that name", () => {
-    const none = rank({ rows: {} }, "calendar");
-    expect(missing(none, "Calendar")?.title).toBe("Input");
-    expect(missing(none, "button")).toBeUndefined();
-    const some = rank(
-      { rows: { components: [["calendar", "Calendar", "date picker", "", ""]] } },
-      "date picker",
-    );
-    expect(missing(some, "date picker")).toBeUndefined();
+    const words = "text editor";
+    expect(missing(rank({ rows: {} }, words), "Text editor")?.title).toBe("Textarea");
+    expect(missing(rank({ rows: {} }, "button"), "button")).toBeUndefined();
+    const row = ["editor", "Editor", words, "", ""] as const;
+    expect(missing(rank({ rows: { components: [row] } }, words), words)).toBeUndefined();
+    // A heading on another piece's page is no such piece.
+    const heading = ["message-editor", "Message Editor", "", "", ""] as const;
+    const parts = { "message-editor": ["", "", "", [["text", "Text editor"]]] } as const;
+    const hits = rank({ rows: { components: [heading] }, parts }, words);
+    expect(hits[0]?.hits[0]?.section).toBe("Text editor");
+    expect(missing(hits, words)?.title).toBe("Textarea");
+  });
+
+  it("never say that we lack what is there", () => {
+    const names = notHere.flatMap((note) => note.names);
+    expect(names.filter((name) => normalise(name) !== name)).toEqual([]);
+    // One of these has a piece of its own now: take the name out of the list, or the whole note.
+    expect(names.filter((name) => !missing(rank(library, name), name))).toEqual([]);
   });
 
   it("say which words a page doesn't have", () => {
