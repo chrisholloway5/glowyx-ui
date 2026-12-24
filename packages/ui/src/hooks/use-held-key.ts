@@ -41,8 +41,11 @@ const modifiers: Readonly<Record<string, Modifier | "mod">> = {
   mod: "mod",
 };
 
-/** Everything that says which modifiers are down. During a drag of the browser's own only the last. */
-const signs = ["keydown", "keyup", "pointermove", "pointerdown", "pointerup", "wheel", "dragover"];
+/**
+ * What says which modifiers are down. During a drag of the browser's own only the last. Not the wheel:
+ * a pinch on a trackpad is one with Ctrl, though nobody holds it.
+ */
+const signs = ["keydown", "keyup", "pointermove", "pointerdown", "pointerup", "dragover"];
 
 /** Which modifier it is on this keyboard, or `undefined` for any other key. */
 function modifierOf(key: string): Modifier | undefined {

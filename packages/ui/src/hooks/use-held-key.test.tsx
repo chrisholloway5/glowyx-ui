@@ -101,6 +101,13 @@ describe("useHeldKey", () => {
     expect(hook.held).toBe(true);
   });
 
+  it("doesn't take a pinch on a trackpad for Ctrl", () => {
+    const hook = start("ctrl");
+    // Browsers send it as a turn of the wheel with Ctrl.
+    fireEvent.wheel(document.body, { ctrlKey: true });
+    expect(hook.held).toBe(false);
+  });
+
   it("lets go of a key on a Mac when Command comes up, whichever was first", () => {
     onMac();
     const hook = start("d");
