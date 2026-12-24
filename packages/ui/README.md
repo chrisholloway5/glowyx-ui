@@ -1,10 +1,12 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->416 components<!-- /sync:components -->: buttons, form controls, date pickers, dialogs, menus, tables, charts, animated effects, and pieces for chats and shops. The package also has <!-- sync:icons -->1,245 icons<!-- /sync:icons --> and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->.
 
-Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
+Everything has light and dark mode. We build to WCAG 2.2, level AA: the docs say [what we test and what we don't](https://glowyx-ui.com/docs/accessibility/). The parts with hard keyboard and focus rules, such as Dialog, Menu and Select, are built on [Base UI](https://base-ui.com). Glowyx UI is free under the MIT licence.
 
-[Docs](https://glowyx-ui.com/) · [All components](https://github.com/chrisholloway5/glowyx-ui#whats-in-it) · [Changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
+Use it in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
+
+[Docs](https://glowyx-ui.com/) · [All components](https://glowyx-ui.com/docs/components/) · [Icons](https://glowyx-ui.com/docs/icons/) · [Theme maker](https://glowyx-ui.com/theme/) · [Changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
 
 <img src="https://raw.githubusercontent.com/chrisholloway5/glowyx-ui/main/.github/assets/components-light.png" width="960" alt="A pottery studio's page for a kiln, built with Glowyx UI: the temperature over a soft glow, a line chart of the firing against its plan, and a table of the next firings with progress bars and status badges. A popover is open in front, with toggles, a slider, a number field, a switch and two buttons.">
 
@@ -83,11 +85,47 @@ export default function App() {
 
 `glowyx-ui/styles.css` reaches the components only. The other classes in the docs' examples, such as `flex`, `gap-4` and `sr-only`, are yours to write if you don't use Tailwind.
 
+Both stylesheets hold the classes of every component, those you never use too. With Tailwind CSS you can [leave them out](https://glowyx-ui.com/docs/getting-started/#only-what-you-use).
+
 With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Getting started](https://glowyx-ui.com/docs/getting-started/#install-the-package).
 
-**For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://glowyx-ui.com/docs/theming/).
+**For dark mode**, add the class `dark` to `<html>`.
+
+**For your own colours**, set the theme's CSS variables. The [Theme maker](https://glowyx-ui.com/theme/) works out a whole theme from one colour and gives you the CSS, or you can [do it by hand](https://glowyx-ui.com/docs/theming/).
 
 **If you test with Jest**, it needs [one setting](https://glowyx-ui.com/docs/common-tasks/#tests-with-jest). Vitest needs none.
+
+## Icons
+
+Each drawing has a path of its own, with a component for each of its five styles:
+
+```tsx
+import { CalendarIcon, CalendarSolidIcon } from "glowyx-ui/icons/calendar";
+
+export function Booking() {
+  return (
+    <p>
+      <CalendarIcon /> 24 December <CalendarSolidIcon size={24} title="Booked" />
+    </p>
+  );
+}
+```
+
+The style is in the name: `CalendarIcon` is the outline, and the others are `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon` and `CalendarDuotoneIcon`. An icon has the size and the colour of the text around it, until you say otherwise. [Find one](https://glowyx-ui.com/docs/icons/) by its name or by what it is for, or read more in [Using icons](https://glowyx-ui.com/docs/using-icons/).
+
+## What each path has
+
+| Import | What it has |
+|:---|:---|
+| `glowyx-ui` | Every component, chart, effect, animated icon and hook |
+| `glowyx-ui/button` | The same, each from a path of its own |
+| `glowyx-ui/icons/calendar` | One drawing in five styles. `glowyx-ui/icons` has all of them |
+| `glowyx-ui/theme.css` | For Tailwind CSS v4: the theme, and the classes of every component |
+| `glowyx-ui/theme-only.css` | For Tailwind CSS v4: the theme alone, to [add the classes you use](https://glowyx-ui.com/docs/getting-started/#only-what-you-use) |
+| `glowyx-ui/styles.css` | Without Tailwind CSS: the theme and the classes, ready-made |
+| `glowyx-ui/themes/effect-gradients.css` | Gradients for your own elements. [Shadows, frosted surfaces and edges](https://glowyx-ui.com/docs/themes/) have files too. Without Tailwind CSS, take them from `themes/plain` |
+| `glowyx-ui/colors.css` | For Tailwind CSS v4: colour scales for light and dark, such as `bg-teal-3` |
+| `glowyx-ui/tokens.json` | The theme's variables, for design tools |
 
 ## Next.js with webpack
 
@@ -123,7 +161,7 @@ npx shadcn@latest add https://glowyx-ui.com/r/dialog.json
 
 The files are then yours to edit, and they take the colours of the shadcn/ui theme your project already has. Every component's page in the docs has its command.
 
-## Components
+## What's in it
 
 <!-- sync:groups -->
 
@@ -150,13 +188,13 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->20,184 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->20,184 components and variants<!-- /sync:looks -->. The templates and the fonts aren't in this package: each has a page with the lines that add it.
 
-Everything has a page in the [docs](https://glowyx-ui.com/). A component's page has a live preview, its props and accessibility notes.
+To find a piece, press Ctrl+K in the [docs](https://glowyx-ui.com/), or ⌘K on a Mac. The search also knows what others call a thing: "modal" finds Dialog. Most components' pages open on a live preview with controls for the props, and all have the code and notes on accessibility.
 
 ## Versions
 
-Until 1.0, names and props may change in a minor version, such as 0.2.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.1.1, never break anything.
+Until 1.0, names and props may change in a minor version, such as 0.3.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.2.1, never break anything, and `npm update` takes only those. To move to a new minor version, run `npm install glowyx-ui@latest`.
 
 ## Help
 
