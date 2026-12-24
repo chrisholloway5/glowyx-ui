@@ -53,7 +53,6 @@ export default {
     "lazy load",
     "infinite scroll",
     "viewport",
-    "impression",
     "threshold",
   ],
   imports: ["useInView"],

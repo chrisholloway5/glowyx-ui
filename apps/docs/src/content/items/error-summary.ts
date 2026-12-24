@@ -114,6 +114,10 @@ export default {
     { component: "ErrorSummary", rows: summaryProps, inherits: partsNote },
     { component: "ErrorSummaryList", rows: listProps },
   ],
+  size: {
+    limit: 4300,
+    why: "It finds the fields in error, their labels and their messages in any form, opens what hides one, and moves the focus there: all of that is one job.",
+  },
   variants: {
     axes: {
       variant: ["soft", "outline", "plain"],

@@ -28,7 +28,7 @@ export default {
   title: "Favourite Icons",
   description: "Heart, star, bookmark, thumb and pin that fill when they are chosen.",
   category: "icons",
-  keywords: ["favorite", "like", "heart", "star", "bookmark", "save", "thumbs up", "vote", "pin"],
+  keywords: ["favorite", "like", "heart", "star", "bookmark", "save", "thumbs up", "vote"],
   imports: ["HeartToggleIcon", "Toggle"],
   usage:
     'export function Like() {\n  return (\n    <Toggle size="icon" aria-label="Like">\n      <HeartToggleIcon />\n    </Toggle>\n  );\n}',

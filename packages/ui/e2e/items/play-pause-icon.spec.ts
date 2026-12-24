@@ -67,7 +67,7 @@ test("turns with the button's aria-pressed, from a triangle into two bars or a s
 
 test("passes through shapes in between", { tag: "@engines" }, async ({ page }) => {
   await open(page);
-  const clips = await page.getByRole("button").evaluate(async (button) => {
+  const clips = await page.getByRole("button").evaluate(async (button: HTMLElement) => {
     const shape = button.querySelector("[data-slot=play-pause-icon-shape]");
     if (!shape) throw new Error("no shape");
     const clip = () => getComputedStyle(shape).clipPath;

@@ -11,6 +11,16 @@ import { usageSnippet } from "./snippets";
 const docsRoot = join(import.meta.dirname, "..", "..");
 const drawn = items.filter(isDrawn);
 const withUsage = items.flatMap((item) => (isDrawn(item) || item.kind === "hook" ? [item] : []));
+/** Every name that people import, with the piece whose file it comes from. */
+const homes = new Map(
+  Array.from(
+    readFileSync(join(docsRoot, "../../packages/ui/src/index.ts"), "utf8").matchAll(
+      /export (?:type )?\{([^}]*)\} from "[^"]*\/([^"/]+)\.js"/g,
+    ),
+    ([, names = "", id = ""]) =>
+      names.split(",").map((name) => [name.replace(/^\s*type /, "").trim(), id] as const),
+  ).flat(),
+);
 const blocks = items.flatMap((item) => (item.kind === "block" ? [item] : []));
 
 /** Every text of an entry in which backticks mark code. */
@@ -88,9 +98,10 @@ describe("blocks", () => {
       .map((file) => readFileSync(join(folder, file), "utf8"))
       .flatMap((code) => [...code.matchAll(/import \{([^}]*)\} from "glowyx-ui"/g)])
       .flatMap(([, list = ""]) => list.split(",").map((name) => name.trim()));
-    const used = withUsage.filter(({ imports }) => imports.some((name) => names.includes(name)));
+    const known = new Set(withUsage.map((item) => item.id));
+    const used = new Set(names.map((name) => homes.get(name) ?? "").filter((id) => known.has(id)));
     expect([...new Set(builtWith.flatMap(({ components }) => components))].sort()).toEqual(
-      used.map((item) => item.id).sort(),
+      [...used].sort(),
     );
     expect(existsSync(join(folder, `${id}.tsx`))).toBe(true);
   });

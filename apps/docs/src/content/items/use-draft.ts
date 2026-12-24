@@ -72,6 +72,7 @@ export default {
   category: "hooks",
   keywords: ["autosave", "restore form", "unsaved changes", "localStorage", "form recovery"],
   imports: ["Button", "Textarea", "useDraft"],
+  usageImports: [{ names: ["useState"], from: "react" }],
   usage:
     'export function Feedback() {\n  const [values, setValues] = useState({ text: "" });\n  const { found, restore, discard } = useDraft({ key: "feedback", values });\n\n  return (\n    <>\n      {found && (\n        <div role="status">\n          <Button onClick={() => setValues(restore())}>Continue your draft</Button>\n          <Button variant="outline" onClick={discard}>\n            Start again\n          </Button>\n        </div>\n      )}\n      <Textarea\n        aria-label="Feedback"\n        value={values.text}\n        onChange={(event) => setValues({ text: event.target.value })}\n      />\n    </>\n  );\n}',
   clientUsage: true,

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { items } from "../lists/items";
+import type { HookItem } from "./item";
 import button from "./items/button";
 import tooltip from "./items/tooltip";
 import { isDrawn } from "./kinds";
@@ -33,7 +34,10 @@ function needsClient(code: string): boolean {
   const named = [...code.matchAll(/=\{(\w+)\}/g)].some(([, name]) =>
     new RegExp(`function ${name}\\(|const ${name} = (?:async )?(?:\\w+|\\([^)]*\\)) =>`).test(code),
   );
-  return inline || named || /\buse[A-Z]\w*\(/.test(code);
+  const given = [...code.matchAll(/=\{(\w+)\}/g)].some(([, name]) =>
+    new RegExp(`\\b${name}\\??: \\([^)]*\\) =>`).test(code),
+  );
+  return inline || named || given || /\buse[A-Z]\w*\(/.test(code);
 }
 
 const pieces = items.flatMap((item) => (isDrawn(item) || item.kind === "hook" ? [item] : []));
@@ -72,6 +76,17 @@ describe("usageSnippet", () => {
     const dir = mkdtempSync(join(tmpdir(), "glowyx-usages-"));
     try {
       for (const doc of pieces) writeFileSync(join(dir, `${doc.id}.tsx`), usageSnippet(doc));
+      // What a usage takes from a file of the app's own, such as "./api", may be anything.
+      const own = new Map<string, Set<string>>();
+      for (const { usageImports = [] } of pieces as readonly Pick<HookItem, "usageImports">[]) {
+        for (const { from, names } of usageImports) {
+          if (from.startsWith("./")) own.set(from, new Set([...(own.get(from) ?? []), ...names]));
+        }
+      }
+      for (const [from, names] of own) {
+        const lines = [...names].map((name) => `export declare const ${name}: any;\n`);
+        writeFileSync(join(dir, `${from.slice(2)}.ts`), lines.join(""));
+      }
       const compilerOptions = {
         strict: true,
         noUnusedLocals: true,

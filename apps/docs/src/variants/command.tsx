@@ -25,7 +25,7 @@ export default function CommandVariant({ variant, size, state }: CombinationOf<t
       variant={variant}
       size={size}
       className="w-64 max-w-full"
-      items={state === "empty" ? [] : items}
+      items={state === "empty" || state === "loading" ? [] : items}
       loading={state === "loading"}
       error={state === "error" ? "The search didn't answer." : null}
       defaultQuery={state === "empty" ? "invoice" : "doc"}

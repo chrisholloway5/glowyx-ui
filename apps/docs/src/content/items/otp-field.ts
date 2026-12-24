@@ -1,6 +1,6 @@
 import type { OTPFieldOwnProps, OTPFieldProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
-import { baseUi, everyPropOf, partsNote } from "../shared/parts.ts";
+import { baseUi, everyPropOf, partsNote, renderRow } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const ownProps: PropDocs<OTPFieldOwnProps> = {
@@ -139,7 +139,11 @@ export default {
         href: baseUi("otp-field"),
       },
     },
-    { component: "OTPFieldGroup and OTPFieldSeparator", rows: {}, inherits: partsNote },
+    {
+      component: "OTPFieldGroup and OTPFieldSeparator",
+      rows: { render: renderRow },
+      inherits: partsNote,
+    },
   ],
   variants: {
     axes: {

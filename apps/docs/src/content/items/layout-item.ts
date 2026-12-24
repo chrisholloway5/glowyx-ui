@@ -8,7 +8,7 @@ export default {
   title: "Layout Item",
   description: "A child of Stack or Grid that hugs its content, fills the space or keeps a size.",
   category: "layout",
-  keywords: ["flex item", "fill", "hug", "grow", "spacer", "span", "absolute", "overlay", "pin"],
+  keywords: ["flex item", "fill", "hug", "grow", "spacer", "span", "absolute", "pin"],
   imports: ["Button", "Input", "LayoutItem", "Stack"],
   usage:
     'export function Search() {\n  return (\n    <Stack direction="row" gap={2}>\n      <LayoutItem width="fill" render={<Input type="search" aria-label="Search" />} />\n      <Button>Go</Button>\n    </Stack>\n  );\n}',

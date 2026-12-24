@@ -150,6 +150,10 @@ export default {
     { component: "SettingsRowControl", rows: controlProps },
     { component: "SettingsRowDetails", rows: detailsProps },
   ],
+  size: {
+    limit: 3300,
+    why: "One file holds nine small parts, and a row has to tie its label, its text and its control together for screen readers.",
+  },
   variants: {
     axes: {
       variant: ["card", "separated", "plain"],

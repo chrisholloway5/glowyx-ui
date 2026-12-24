@@ -38,7 +38,7 @@ export default {
     "The current time and the current day, ticking only as often as needed, safe on a server.",
   category: "hooks",
   keywords: ["clock", "today", "current time", "useToday", "midnight", "live", "tick", "hydration"],
-  imports: ["useNow", "useToday"],
+  imports: ["useNow"],
   usage:
     'export function Clock() {\n  const now = useNow();\n\n  if (now === null) return <span>--:--</span>;\n  return (\n    <time dateTime={new Date(now).toISOString()}>\n      {new Date(now).toLocaleTimeString("en-GB", { timeStyle: "short" })}\n    </time>\n  );\n}',
   clientUsage: true,

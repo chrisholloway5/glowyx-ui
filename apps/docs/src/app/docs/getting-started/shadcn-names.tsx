@@ -102,7 +102,6 @@ export const shadcnNames: NameRow[] = [
       </>
     ),
   },
-  { shadcn: ["HoverCard"], glowyx: ["PreviewCard"] },
   {
     shadcn: ["Sheet"],
     glowyx: ["Drawer"],

@@ -35,6 +35,7 @@ export default {
   category: "hooks",
   keywords: ["scroll position", "scroll restoration", "back button", "remember scroll", "history"],
   imports: ["useScrollRestore"],
+  usageImports: [{ names: ["type ReactNode", "useRef"], from: "react" }],
   usage:
     'export function Main({ children }: { children: ReactNode }) {\n  const main = useRef<HTMLElement>(null);\n  useScrollRestore(main);\n\n  return (\n    <main ref={main} className="h-dvh overflow-y-auto">\n      {children}\n    </main>\n  );\n}',
   clientUsage: true,
