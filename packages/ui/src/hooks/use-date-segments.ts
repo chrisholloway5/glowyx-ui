@@ -184,6 +184,8 @@ interface Held {
   changed: boolean;
   marked: boolean;
   resets: number;
+  /** Which parts there were when the value was read. */
+  shown: string;
 }
 
 /** What a bundler puts in: a copied file must compile without Node's types. */
@@ -239,12 +241,19 @@ export function useDateSegments<Reason extends string = never>(
     changed: false,
     marked: false,
     resets,
+    shown: String(shown),
   });
   const [state, setState] = useState(() => hold(ownValue === undefined ? defaultValue : ownValue));
   let held = state;
   // A value that comes back as it was leaves what is half typed alone.
   if (state.resets !== resets || (ownValue !== undefined && ownValue !== state.known)) {
     held = hold(ownValue !== undefined ? ownValue : defaultValue);
+    setState(held);
+  } else if (state.shown !== String(shown)) {
+    // The value may hold what the new parts show. What is half typed stays as it is.
+    held = state.changed
+      ? { ...state, shown: String(shown) }
+      : { ...hold(state.known), marked: state.marked };
     setState(held);
   }
 
@@ -323,16 +332,18 @@ export function useDateSegments<Reason extends string = never>(
     if (target) inputs.current.get(target)?.focus();
   };
 
+  /** The year of "26" and of "00". A zero alone and three digits are none yet. */
+  const shortYear = (text = "") =>
+    /^(\d\d|[1-9])$/.test(text) ? wholeYear(Number(text), wallTime(), max) : undefined;
+
   /** What was typed becomes a number when the focus leaves the part: "26" is 2026. */
   const settleText = (part: DateFieldPart) => {
     const text = live.current.texts[part];
     if (!text) return;
-    const number = Number(text);
-    if (part === "year" && number > 0) {
-      // Three digits are no year yet, and stay for the reader to go on with.
-      if (text.length < 3) setPart(part, wholeYear(number, wallTime(), max));
-    } else if (part === "hour") setHour(0);
-    else setPart(part, undefined);
+    if (part === "hour") setHour(0);
+    // Three digits stay for the reader to go on with.
+    else if (part !== "year" || text.length < 3 || Number(text) === 0)
+      setPart(part, part === "year" ? shortYear(text) : undefined);
   };
 
   const leave = () => {
@@ -385,7 +396,8 @@ export function useDateSegments<Reason extends string = never>(
       if (found.length === 1 && input) move(input, 1);
       return true;
     }
-    if (!to12) return false;
+    // In the day or the year a letter is what is left of a month's name: the "p" of "sep".
+    if (!to12 || part === "day" || part === "year") return false;
     const isHalf = part === "dayPeriod";
     const half = halfBy(whole ?? (isHalf ? typed.current : "") + letter, locale);
     if (half === undefined) {
@@ -433,7 +445,7 @@ export function useDateSegments<Reason extends string = never>(
   const press = (part: DateFieldPart, by: 1 | -1, leap = false) => {
     typed.current = "";
     const { parts, texts } = live.current;
-    const last = parts[part] ?? (part === "year" && texts.year ? Number(texts.year) : undefined);
+    const last = parts[part] ?? (part === "year" ? shortYear(texts.year) : undefined);
     if (last !== undefined) {
       setPart(part, nextNumber(part, last, rules.limits(part, parts), by, { step, leap }));
       return;
@@ -616,18 +628,20 @@ export function useDateSegments<Reason extends string = never>(
     problem: problemOf(held),
     isMarked: held.marked,
     setValue: (value) => {
+      const { known, changed } = live.current;
       const next = hold(value);
       live.current = next;
       setState(next);
-      if (value !== held.known || held.changed) onValueChange?.(value);
+      if (value !== known || changed) onValueChange?.(value);
     },
     focus,
     groupProps: {
       "data-date-segments": "",
       onMouseDown: (event) => {
         const target = event.target as Element;
-        if (event.button !== 0 || target.closest("a, button, input, select, textarea, label"))
-          return;
+        // React brings the presses in a popup here too, wherever it stands in the page.
+        if (event.button !== 0 || !event.currentTarget.contains(target)) return;
+        if (target.closest("a, button, input, select, textarea, label")) return;
         // Else the press would take the focus away again.
         event.preventDefault();
         const { activeElement } = event.currentTarget.getRootNode() as Document | ShadowRoot;

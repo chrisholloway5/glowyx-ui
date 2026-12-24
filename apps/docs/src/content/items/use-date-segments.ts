@@ -139,7 +139,7 @@ export default {
     {
       id: "draw",
       title: "Drawing a part",
-      text: "`DateSegment` is an input that never changes its width. It has no look but that: mark the focus with `focus-within:` on it, and an empty part with `data-empty:`. `className` goes to its box and every other prop to its input.",
+      text: "`DateSegment` is an input that keeps its width from one digit to the next. It has no look but that: mark the focus with `focus-within:` on it, and an empty part with `data-empty:`. `className` goes to its box and every other prop to its input.",
       code: '<DateSegment\n  segment={segment}\n  className="rounded-sm px-1 data-empty:text-muted-foreground focus-within:bg-primary focus-within:text-primary-foreground"\n/>',
     },
     {

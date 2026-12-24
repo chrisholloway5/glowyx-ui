@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { StrictMode, useState } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../test/a11y.js";
@@ -59,6 +60,19 @@ function Owner() {
       </button>
       <output>{value}</output>
     </>
+  );
+}
+
+function WithPopup() {
+  const { groupProps, segments } = useDateSegments({ parts: dateFieldOrder("en-GB") });
+  return (
+    <div {...groupProps}>
+      {segments.map(
+        (segment) =>
+          segment.type !== "literal" && <DateSegment key={segment.type} segment={segment} />,
+      )}
+      {createPortal(<p>Popup</p>, document.body)}
+    </div>
   );
 }
 
@@ -144,6 +158,35 @@ describe("typing", () => {
     expect(part("year").value).toBe("202");
     expect(problem()).toBe("incomplete");
     expect(onValueChange).toHaveBeenLastCalledWith(null);
+  });
+
+  it("makes 2000 of 00 when the year is left", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Parts onValueChange={onValueChange} />);
+    await user.click(part("day"));
+    await user.keyboard("010100");
+    await user.tab();
+    expect(onValueChange.mock.calls).toEqual([["2000-01-01"]]);
+  });
+
+  it.each([
+    ["26", "2027"],
+    ["202", "2026"],
+  ])("goes with an arrow from the half-typed year %s to %s", async (keys, year) => {
+    const user = userEvent.setup();
+    render(<Parts />);
+    await user.click(part("year"));
+    await user.keyboard(`${keys}{ArrowUp}`);
+    expect(part("year").value).toBe(year);
+  });
+
+  it("doesn't take the p of sep for PM", async () => {
+    const user = userEvent.setup();
+    render(<Parts granularity="minute" locale="en-US" />);
+    await user.click(part("month"));
+    await user.keyboard("sep");
+    expect(texts()).toEqual(["09", "-", "-", "-", "-", "-"]);
   });
 
   it("picks a month by its letters", async () => {
@@ -375,6 +418,13 @@ describe("the owner", () => {
     expect(texts()).toEqual(["24", "12", "2026"]);
   });
 
+  it("shows the seconds of its value when it is asked for them later", () => {
+    const { rerender } = render(<Parts granularity="minute" defaultValue="2026-12-24T14:30" />);
+    rerender(<Parts granularity="second" defaultValue="2026-12-24T14:30" />);
+    expect(texts()).toEqual(["24", "12", "2026", "14", "30", "00"]);
+    expect(problem()).toBeUndefined();
+  });
+
   it("goes back to its default when resets changes", async () => {
     const user = userEvent.setup();
     const { rerender } = render(<Parts defaultValue="2026-12-24" />);
@@ -478,6 +528,12 @@ it("focuses the first empty part from a press beside them", () => {
   render(<Parts defaultValue="2026-12" />);
   fireEvent.mouseDown(screen.getByRole("group"));
   expect(part("day")).toHaveFocus();
+});
+
+it("leaves a press in a popup alone, which React brings here too", () => {
+  render(<WithPopup />);
+  expect(fireEvent.mouseDown(screen.getByText("Popup"))).toBe(true);
+  expect(document.body).toHaveFocus();
 });
 
 it("is whole in a server's HTML", () => {
