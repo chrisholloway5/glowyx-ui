@@ -52,5 +52,5 @@ export default {
   variants: null,
   accessibility:
     "Decorative: hidden from assistive tech, and clicks pass through it. With the default colours, text keeps 4.5:1 contrast on the page background in light and dark mode, muted text included. Check your own colours, and don't put a second background effect in the same section: their light adds up. Give people a button that sets `paused`.",
-  motion: `Three beams swing using transform only. Their layers grow with the section, so in one taller than about 1500px put Beams in a wrapper of fixed height at the top. ${pausesNote}`,
+  motion: `Three beams swing using transform only. Their layers grow with the section, so in one taller than about 1500px give Beams a height of its own: \`style={{ bottom: "auto", height: 900 }}\`. ${pausesNote}`,
 } as const satisfies Item;

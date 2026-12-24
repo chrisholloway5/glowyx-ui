@@ -51,3 +51,13 @@ export function Bare() {
 export function FromTheRight() {
   return <Alone style={{ scale: "-1 1" }} />;
 }
+
+/** A section so tall that the light has a height of its own, with a link in its light. */
+export function Tall() {
+  return (
+    <section style={{ ...parent, height: 2000 }}>
+      <Beams style={{ bottom: "auto", height: 900 }} />
+      <a href="#there">Read on</a>
+    </section>
+  );
+}

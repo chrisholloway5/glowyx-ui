@@ -30,6 +30,19 @@ test("fills its section, lets clicks through, and is gone on paper and in forced
   await expect(root).toBeHidden();
 });
 
+test("with a height of its own it stays at the top, and a link in its light still works", async ({
+  page,
+}) => {
+  const root = await open(page, "Tall");
+  const { x, y, height } = (await root.boundingBox()) ?? {};
+  expect({ x, y, height }).toEqual({ x: 0, y: 0, height: 900 });
+  // A plain click at that place: the locator's own would wait for ever for what covers the link.
+  const link = await page.getByRole("link", { name: "Read on" }).boundingBox();
+  if (!link) throw new Error("The link has no box");
+  await page.mouse.click(link.x + link.width / 2, link.y + link.height / 2);
+  await expect(page).toHaveURL(/#there$/);
+});
+
 /** The largest difference in any colour channel of two pictures of one size, from 0 to 255. */
 function difference(page: Page, one: Buffer, other: Buffer): Promise<number> {
   return page.evaluate(
