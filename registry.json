@@ -9861,6 +9861,18 @@
       ]
     },
     {
+      "name": "date-field-context",
+      "type": "registry:lib",
+      "title": "Date Field Context",
+      "description": "What a date field tells the button in it that opens a calendar: whether it is out of use.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/date-field-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "date-field-parts",
       "type": "registry:component",
       "title": "Date Field Parts",

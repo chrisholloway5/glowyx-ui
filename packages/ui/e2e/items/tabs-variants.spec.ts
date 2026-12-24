@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { askFromMenu, menuWays } from "../menu-ways.js";
 import { fixture } from "../support.js";
 
 const open = fixture("../items/tabs-variants.fixture");
@@ -105,6 +106,18 @@ test("the menu hands the chosen tab the place and the focus, by keyboard alone",
   await page.keyboard.press("ArrowRight");
   await expect(section.getByRole("tab", { name: "Overview" })).toBeFocused();
 });
+
+for (const way of menuWays) {
+  test(`a dialog in which the owner asks first keeps the focus and gives it back, by ${way.by}, ${way.pace}`, async ({
+    page,
+  }) => {
+    await open(page);
+    const button = page.getByTestId("asking").getByRole("button", { name: /more tabs$/ });
+    const dialog = page.getByRole("dialog", { name: "Leave without saving?" });
+    await askFromMenu(way, { button, entry: "Staff", dialog });
+    await expect(button).toBeFocused();
+  });
+}
 
 test("the row with a menu settles at every width, down to one tab", async ({ page }) => {
   await open(page);

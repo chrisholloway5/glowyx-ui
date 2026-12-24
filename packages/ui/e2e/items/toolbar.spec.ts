@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { askFromMenu, menuWays } from "../menu-ways.js";
 import { fixture } from "../support.js";
 
 const open = fixture("../items/toolbar.fixture");
@@ -84,6 +85,20 @@ test("a toggle keeps its state on its way through the menu", { tag: "@engines" }
     1,
   );
 });
+
+for (const scene of ["settings", "settings of a text"]) {
+  for (const way of menuWays) {
+    test(`a dialog opened from the menu keeps the focus and gives it back, ${scene}, by ${way.by}, ${way.pace}`, async ({
+      page,
+    }) => {
+      await open(page);
+      const button = page.getByTestId(scene).getByRole("button", { name: "More tools" });
+      const dialog = page.getByRole("dialog", { name: "Settings of the page" });
+      await askFromMenu(way, { button, entry: "Settings", dialog });
+      await expect(button).toBeFocused();
+    });
+  }
+}
 
 test("a tool that has the focus isn't hidden", async ({ page }) => {
   await open(page);
