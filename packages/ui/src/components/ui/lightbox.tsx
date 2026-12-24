@@ -51,6 +51,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { useSteadyPending } from "../../hooks/use-steady-pending.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { isEditable } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -495,7 +496,7 @@ const Content = forwardRef<HTMLDivElement, LightboxContentProps>(function Conten
   const keys = useRef<((event: KeyboardEvent<HTMLDivElement>) => void) | null>(null);
 
   return (
-    <BaseDialog.Portal container={container}>
+    <BaseDialog.Portal container={container} className={useThemeScope()}>
       <BaseDialog.Popup
         ref={useMergedRefs(popup, ref)}
         data-slot="lightbox-content"

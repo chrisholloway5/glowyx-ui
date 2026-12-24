@@ -19,6 +19,7 @@ import {
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useScrollState } from "../../hooks/use-scroll-state.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { edgeInsetStyle } from "../../lib/edge-inset.js";
 import { type Space, spaceSteps } from "../../lib/layout-props.js";
@@ -357,7 +358,7 @@ export const SpeedDialContent = forwardRef<HTMLDivElement, SpeedDialContentProps
 
     const isRow = direction === "start" || direction === "end";
     return (
-      <BaseMenu.Portal container={container}>
+      <BaseMenu.Portal container={container} className={useThemeScope()}>
         <BaseMenu.Positioner
           data-slot="speed-dial-positioner"
           // It has no surface, so a press between the actions is a press outside.

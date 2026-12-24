@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { type ComponentProps, createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -122,5 +124,17 @@ describe("popups", () => {
       </Dialog>,
     );
     expect(portalOf(screen.getByText("Track"))).not.toHaveAttribute("class");
+  });
+
+  it.each(
+    readdirSync(import.meta.dirname)
+      .filter((file) => file.endsWith(".tsx") && !file.endsWith(".test.tsx"))
+      .map((file) => [file, readFileSync(join(import.meta.dirname, file), "utf8")] as const)
+      .filter(([, code]) => /<Base\w+\.Portal\s/.test(code)),
+  )("%s hands the classes to its portal", (_, code) => {
+    // className={useThemeScope()} on each: without it, what opens in a dark part is light.
+    for (const [portal] of code.matchAll(/<Base\w+\.Portal\s[^>]*/g)) {
+      expect(portal).toContain("useThemeScope()");
+    }
   });
 });
