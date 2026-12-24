@@ -149,8 +149,10 @@ export const AppStoreButton = forwardRef<HTMLElement, AppStoreButtonProps>(funct
   // the keyboard by then stays there.
   const hadFocus = useRef(false);
   useIsomorphicLayoutEffect(() => {
-    const active = element.current?.ownerDocument.activeElement;
-    if (hasCode && hadFocus.current) element.current?.focus({ preventScroll: true });
+    const { activeElement: active, body } = element.current?.ownerDocument ?? {};
+    // Nobody has it now: the link had it, or it would be elsewhere.
+    const isLost = !active || active === body;
+    if (hasCode && hadFocus.current && isLost) element.current?.focus({ preventScroll: true });
     hadFocus.current = !hasCode && active === element.current;
   }, [hasCode]);
 

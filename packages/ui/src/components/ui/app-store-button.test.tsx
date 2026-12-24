@@ -130,6 +130,55 @@ describe("with a QR code", () => {
   });
 });
 
+describe("a window that gets wide later", () => {
+  /** Says whether it is a computer, and tells those who listen when that changes. */
+  function resizable() {
+    const listeners = new Set<() => void>();
+    let isComputer = false;
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (query) =>
+        ({
+          get matches() {
+            return isComputer && query.includes("pointer: fine");
+          },
+          media: query,
+          addEventListener: (_: string, listener: () => void) => listeners.add(listener),
+          removeEventListener: (_: string, listener: () => void) => listeners.delete(listener),
+        }) as unknown as MediaQueryList,
+    );
+    return () =>
+      act(() => {
+        isComputer = true;
+        for (const listener of [...listeners]) listener();
+      });
+  }
+
+  it.each(["stays", "has gone on"])("moves no focus but its own: it %s", async (where) => {
+    const widen = resizable();
+    const page = (
+      <>
+        <AppStoreButton href="/app" title="Android" qr={<svg aria-hidden="true" />} />
+        <input aria-label="Search" />
+      </>
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(page);
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    // Before the page wakes up.
+    container.querySelector("a")?.focus();
+    let root: Root | undefined;
+    await act(async () => {
+      root = hydrateRoot(container, page);
+    });
+    if (where === "has gone on") screen.getByLabelText("Search").focus();
+    widen();
+    const button = screen.getByRole("button", { name: "Get it for Android" });
+    expect(where === "stays" ? button : screen.getByLabelText("Search")).toHaveFocus();
+    act(() => root?.unmount());
+  });
+});
+
 describe("AppStoreButtons", () => {
   it.each([
     ["android", 5, "/android"],
