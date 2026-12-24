@@ -5,10 +5,14 @@ import { plainCss, readsIn } from "./reads.ts";
 import { componentGroups, loadGroups } from "./tokens.ts";
 
 const library = await loadLibrary();
-/** Code without comments, where an example may stand. */
+/**
+ * Code without comments, where an example may stand. A field has a shadow for the colour of a
+ * caller's `shadow-red-500`, unseen without one, which the list doesn't say.
+ */
 const code = library.sources
   .filter((path) => /\.tsx?$/.test(path))
-  .map((path) => library.read(path).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ""));
+  .map((path) => library.read(path).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ""))
+  .map((text) => text.replaceAll("0_1px_2px_0_var(--tw-shadow-color,#0000),", ""));
 
 /** What each variable has behind its comma, wherever it is read. */
 const fallbacks = new Map<string, Set<string>>();

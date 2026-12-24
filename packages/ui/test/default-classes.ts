@@ -11,10 +11,13 @@ export function defaultClasses(of: Element | string | null | undefined): string[
     .filter((name) => name !== "" && !name.includes("revert-layer"));
 }
 
+/** The shadow in a caller's colour, such as `shadow-red-500`, which can't be seen without one. */
+const UNSEEN = "0_1px_2px_0_var(--tw-shadow-color,#0000),";
+
 /** Without our variables: `var(--glowyx-line,1px)` is `1px`. */
 function settled(name: string): string {
   const [read] = /var\(--glowyx-[\w-]+,/.exec(name) ?? [];
-  if (!read) return name;
+  if (!read) return name.replace(UNSEEN, "");
   const start = name.indexOf(read);
   const from = start + read.length;
   let depth = 1;

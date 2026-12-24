@@ -164,7 +164,7 @@ describe("a piece's page as Markdown", () => {
   it("says when npm hasn't got it yet, and then only", () => {
     vi.stubEnv("NPM_EXPORTS", ". ./dialog ./button-variants");
     const item = (id: string) => pieces.find((each) => each.id === id) as PageItem;
-    expect(pieceMarkdown(item("button"))).toContain("Button isn't in the version on npm yet.");
+    expect(pieceMarkdown(item("button"))).toContain("The version on npm doesn't have Button yet.");
     expect(pieceMarkdown(item("dialog"))).not.toContain("on npm yet");
     expect(pieceMarkdown(item("analytics-dashboard"))).not.toContain("on npm yet");
     const list = listMarkdown(

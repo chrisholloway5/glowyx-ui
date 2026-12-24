@@ -19,7 +19,7 @@ describe("what npm has", () => {
 
   it("is said in one sentence", () => {
     expect(notOnNpm("Dock")).toBe(
-      "Dock isn't in the version on npm yet. It comes with the next one. Until then, copy the source.",
+      "The version on npm doesn't have Dock yet. The next one will. Until then, copy the source.",
     );
   });
 

@@ -61,6 +61,7 @@ function Presets({ presets }: { presets: readonly ClassCard[] }) {
                   still
                   name={first.name}
                   darkOnly={first.darkOnly}
+                  focused={preset.id === "preset-focus"}
                   className="bg-transparent"
                 />
               ) : null}
@@ -176,6 +177,8 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
     hues: new Set(themes.flatMap((theme) => theme.hues)),
     corners: new Set(themes.map((theme) => theme.corner)),
   };
+  /** Enough themes to choose from by colour, and to be surprised by. */
+  const choice = themes.length > 2;
   const parts = [
     ["themes", "Themes", ofColour.length],
     ["presets", "Presets", shownPresets.length],
@@ -226,7 +229,7 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
           <SiteLink href="/theme/" className={buttonVariants({ variant: "outline", size: "sm" })}>
             <Palette aria-hidden="true" /> Make your own
           </SiteLink>
-          {themes.length > 2 ? (
+          {choice ? (
             <Button variant="ghost" size="sm" onClick={surprise} data-needs-script="">
               <Shuffle aria-hidden="true" /> Surprise me
             </Button>
@@ -244,70 +247,74 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
                 id={inputId}
                 type="search"
                 autoComplete="off"
-                placeholder="Forest, print, shadow"
+                placeholder={choice ? "Forest, print, shadow" : "Corners, dark, shadow"}
                 value={q}
                 onValueChange={(next) => change({ q: next })}
               />
             </div>
-            <fieldset className="min-w-0">
-              <legend className="sr-only">Colour</legend>
-              <div className="-mx-1 flex min-h-10 flex-wrap items-center">
-                {(Object.keys(hues) as Hue[])
-                  .filter((id) => there.hues.has(id))
-                  .map((id) => (
-                    <Toggle
-                      key={id}
-                      size="icon-sm"
-                      aria-label={hues[id].title}
-                      title={hues[id].title}
-                      pressed={hue === id}
-                      onPressedChange={(on) => change({ values: { hue: on ? id : "" } })}
-                      className={cn(swatchToggleClass, "max-sm:size-8")}
-                    >
-                      <span
-                        className={cn("size-6 rounded-full", swatchClass, swatchRingClass)}
-                        style={{ background: hues[id].colour }}
-                      />
-                    </Toggle>
-                  ))}
-              </div>
-            </fieldset>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:gap-x-1">
-              <fieldset className="min-w-0">
-                <legend className="sr-only">Corners</legend>
-                <div className="flex flex-wrap items-center gap-1">
-                  {(Object.keys(corners) as Corner[])
-                    .filter((id) => there.corners.has(id))
-                    .map((id) => (
-                      <Toggle
-                        key={id}
-                        size="sm"
-                        pressed={corner === id}
-                        onPressedChange={(on) => change({ values: { corner: on ? id : "" } })}
-                        className={cn(chipClass, "gap-2")}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            "size-3 border-current border-s-2 border-t-2 max-sm:hidden",
-                            cornerDrawn[id],
-                          )}
-                        />
-                        {corners[id]}
-                      </Toggle>
-                    ))}
+            {choice ? (
+              <>
+                <fieldset className="min-w-0">
+                  <legend className="sr-only">Colour</legend>
+                  <div className="-mx-1 flex min-h-10 flex-wrap items-center">
+                    {(Object.keys(hues) as Hue[])
+                      .filter((id) => there.hues.has(id))
+                      .map((id) => (
+                        <Toggle
+                          key={id}
+                          size="icon-sm"
+                          aria-label={hues[id].title}
+                          title={hues[id].title}
+                          pressed={hue === id}
+                          onPressedChange={(on) => change({ values: { hue: on ? id : "" } })}
+                          className={cn(swatchToggleClass, "max-sm:size-8")}
+                        >
+                          <span
+                            className={cn("size-6 rounded-full", swatchClass, swatchRingClass)}
+                            style={{ background: hues[id].colour }}
+                          />
+                        </Toggle>
+                      ))}
+                  </div>
+                </fieldset>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:gap-x-1">
+                  <fieldset className="min-w-0">
+                    <legend className="sr-only">Corners</legend>
+                    <div className="flex flex-wrap items-center gap-1">
+                      {(Object.keys(corners) as Corner[])
+                        .filter((id) => there.corners.has(id))
+                        .map((id) => (
+                          <Toggle
+                            key={id}
+                            size="sm"
+                            pressed={corner === id}
+                            onPressedChange={(on) => change({ values: { corner: on ? id : "" } })}
+                            className={cn(chipClass, "gap-2")}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "size-3 border-current border-s-2 border-t-2 max-sm:hidden",
+                                cornerDrawn[id],
+                              )}
+                            />
+                            {corners[id]}
+                          </Toggle>
+                        ))}
+                    </div>
+                  </fieldset>
+                  <Toggle
+                    size="sm"
+                    pressed={strict}
+                    onPressedChange={(on) => change({ values: { contrast: on ? "high" : "" } })}
+                    className={chipClass}
+                    title="Every word at 7:1 or more, by day and by night"
+                  >
+                    7:1 <span className="max-sm:sr-only">contrast</span>
+                  </Toggle>
                 </div>
-              </fieldset>
-              <Toggle
-                size="sm"
-                pressed={strict}
-                onPressedChange={(on) => change({ values: { contrast: on ? "high" : "" } })}
-                className={chipClass}
-                title="Every word at 7:1 or more, by day and by night"
-              >
-                7:1 <span className="max-sm:sr-only">contrast</span>
-              </Toggle>
-            </div>
+              </>
+            ) : null}
           </div>
           <p role="status" className="text-muted-foreground text-sm empty:hidden">
             {words.trim() || narrowed ? `${shown} of ${total}` : ""}

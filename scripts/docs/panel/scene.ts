@@ -107,8 +107,9 @@ const hasOwnPause = ({ tags }: Scene) =>
 function movesOf(item: DrawnItem, scene: Scene, parts: ReadonlySet<string>): Moves | undefined {
   for (const { component: part, rows } of item.props) {
     const tag = parts.has(part) ? scene.tags.get(part) : undefined;
-    if (!tag || rows.paused?.type !== "boolean") continue;
-    const own = hasOwnPause(scene);
+    if (!tag || rows.paused?.type !== "boolean" || item.panel?.pausesMotion === false) continue;
+    // A part with `showToggle`, such as Live Chart, shows a Pause itself. The stage's would be a second one.
+    const own = hasOwnPause(scene) || rows.showToggle?.default === "true";
     return { ...(!own && { part }), how: "always", ...(rows.loop && !own && { loop: part }) };
   }
   if (item.kind !== "effect") return undefined;

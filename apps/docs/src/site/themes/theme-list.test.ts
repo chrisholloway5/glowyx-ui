@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { ThemeItem } from "../../content/item.ts";
+import { items } from "../../lists/items.ts";
 import { near, shownOn, themeCards, wheelOf } from "./theme-list.ts";
 
 const item = (id: string, title = id): ThemeItem => ({
@@ -77,13 +79,23 @@ describe("near", () => {
 
 describe("shownOn", () => {
   it("shows of a preset the first class that changes something", () => {
-    const { count, shown } = shownOn("preset", files["preset-density"] ?? "");
+    const { count, shown } = shownOn("preset-density", files["preset-density"] ?? "");
     expect(count).toBe(3);
     expect(shown.map(({ name }) => name)).toEqual(["density-compact"]);
   });
 
+  it("shows of no preset of ours the class that every page has already", () => {
+    const names = items
+      .filter(({ id }) => id.startsWith("preset-"))
+      .map(({ id }) => shownOn(id, readFileSync(`packages/ui/src/themes/${id}.css`, "utf8")))
+      .flatMap(({ shown }) => shown.map(({ name }) => name));
+    expect(names.length).toBeGreaterThan(9);
+    expect(names).toEqual(expect.arrayContaining(["fields-filled", "focus-style-double"]));
+    expect(names.filter((name) => /-(?:normal|default|outline|ring)$/.test(name))).toEqual([]);
+  });
+
   it("shows six classes of a style that has more", () => {
-    const { count, shown } = shownOn("style", files["effect-shadows"] ?? "");
+    const { count, shown } = shownOn("effect-shadows", files["effect-shadows"] ?? "");
     expect(count).toBe(9);
     expect(new Set(shown.map(({ name }) => name)).size).toBe(6);
   });
