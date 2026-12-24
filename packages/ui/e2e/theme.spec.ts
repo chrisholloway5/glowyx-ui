@@ -39,7 +39,7 @@ async function overlayLooks(page: Page) {
   await page.keyboard.press("Escape");
   await expect(popup).toHaveCount(0);
   await page.getByRole("button", { name: "Delete" }).click();
-  const veil = page.locator("[data-slot=dialog-overlay], [data-slot=dialog-backdrop]");
+  const veil = page.locator("[data-slot=dialog-backdrop]");
   const backdrop = await veil.evaluate((el) => getComputedStyle(el).backgroundColor);
   return { backdrop, shadow: shadow.split(/, (?=\w+\()/).find((part) => part.includes("32px")) };
 }
