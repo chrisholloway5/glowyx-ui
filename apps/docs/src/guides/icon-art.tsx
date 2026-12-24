@@ -40,12 +40,13 @@ function IconArt({ id, look, className }: { id: string; look: IconStyle; classNa
 export function Delivery() {
   return (
     <div className="grid min-h-48 place-items-center rounded-lg border border-border bg-card p-6">
-      <div className="flex flex-col items-start gap-4">
+      <div className="flex min-w-0 max-w-full flex-col items-start gap-4">
         <p className="flex items-center gap-2 text-lg">
           <IconArt id="truck" look="duotone" className="size-[1em] text-primary" />
           Arrives on Friday
         </p>
-        <Button variant="outline">
+        {/* Its words may break where very large text leaves no room for them. */}
+        <Button variant="outline" className="h-auto min-h-10 max-w-full whitespace-normal">
           <IconArt id="calendar" look="outline" className="size-4" />
           Choose another day
         </Button>
@@ -66,7 +67,7 @@ const looks: [IconStyle, string][] = [
 /** One drawing in every style, each over the name to import. */
 export function IconStyles() {
   return (
-    <dl className="grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] rounded-lg border border-border bg-card p-2">
+    <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(8.5rem,100%),1fr))] rounded-lg border border-border bg-card p-2">
       {looks.map(([look, name]) => (
         <div key={look} className="flex flex-col items-center gap-3 px-1 py-5 text-center">
           <dt className="order-last">

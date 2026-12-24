@@ -189,7 +189,7 @@ function Codes({ codes }: { codes: string[] }) {
 
 export function ShadcnNames() {
   return (
-    <Table aria-label="Names that differ from shadcn/ui">
+    <Table aria-label="Names that differ from shadcn/ui" className="max-sm:table-fixed">
       <TableHeader>
         <TableRow>
           <TableHead scope="col">shadcn/ui</TableHead>
