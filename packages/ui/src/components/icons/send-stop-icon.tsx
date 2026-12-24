@@ -10,8 +10,8 @@ export interface SendStopIconOwnProps extends Omit<StateIconOwnProps, "on"> {
   state?: "send" | "voice" | "waiting" | "stop" | undefined;
   /** Where the arrow points: up, or to the end of the line. Default `"up"`. */
   arrow?: "up" | "forward" | undefined;
-  /** Goes on turning a faint arc round the square while an answer is written. Default `true`. */
-  ring?: boolean | undefined;
+  /** Shows a faint arc that turns round the square while an answer is written. Default `true`. */
+  showRing?: boolean | undefined;
 }
 
 export type SendStopIconProps = SendStopIconOwnProps &
@@ -35,13 +35,22 @@ const poses = {
 
 /** An arrow to send, a microphone to speak, a turning arc to wait and a square to stop, in one place. */
 export const SendStopIcon = forwardRef<SVGSVGElement, SendStopIconProps>(function SendStopIcon(
-  { state: asked = "send", arrow = "up", ring = true, size, weight, label, className, ...props },
+  {
+    state: asked = "send",
+    arrow = "up",
+    showRing = true,
+    size,
+    weight,
+    label,
+    className,
+    ...props
+  },
   ref,
 ) {
   // From plain JavaScript a state can be any word.
   const state = Object.hasOwn(poses, asked) ? asked : "send";
   const pose = poses[state];
-  const turns = state === "waiting" || (state === "stop" && ring);
+  const turns = state === "waiting" || (state === "stop" && showRing);
   return (
     // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
     <svg

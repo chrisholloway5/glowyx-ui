@@ -16,10 +16,10 @@ const sendStopIconProps: PropDocs<SendStopIconOwnProps> = {
     description:
       "Where the arrow points. forward is the end of the line, which is on the left in right-to-left text.",
   },
-  ring: {
+  showRing: {
     type: "boolean",
     default: "true",
-    description: "Goes on turning a faint arc round the square while an answer is written.",
+    description: "Shows a faint arc that turns round the square while an answer is written.",
   },
   ...stateIconRows,
 };

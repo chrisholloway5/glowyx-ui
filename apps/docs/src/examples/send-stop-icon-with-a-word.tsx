@@ -11,7 +11,7 @@ export default function SendStopIconWithAWord() {
         <span className={writing ? "invisible" : ""}>Send</span>
         <span className={writing ? "" : "invisible"}>Stop</span>
       </span>
-      <SendStopIcon arrow="forward" ring={false} state={writing ? "stop" : "send"} />
+      <SendStopIcon arrow="forward" showRing={false} state={writing ? "stop" : "send"} />
     </Button>
   );
 }

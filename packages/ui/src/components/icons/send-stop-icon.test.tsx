@@ -57,7 +57,7 @@ describe("SendStopIcon", () => {
   });
 
   it("has a square without its ring", () => {
-    render(<SendStopIcon state="stop" ring={false} />);
+    render(<SendStopIcon state="stop" showRing={false} />);
     expect(shown()).toEqual(["square"]);
     expect(part("arc")).toHaveClass(paused);
   });
