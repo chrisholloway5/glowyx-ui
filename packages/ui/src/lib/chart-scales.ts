@@ -11,11 +11,10 @@ export type ValueScaleKind = "linear" | "log" | "symlog";
 export type IndexScaleKind = "label" | "time" | "number";
 
 /**
- * An axis. Places are percentages from its start: the first end of `domain` is at 0, the last at 100. A value axis that
- * goes up takes `100 - at(value)` from the top.
+ * An axis. Places are percentages from its start. A value axis that goes up takes `100 - at(value)` from the top.
  */
 export interface ChartScale {
-  /** The two ends, the smaller first. */
+  /** The two ends, the smaller first. On a value axis they are at 0 and 100. */
   domain: readonly [from: number, to: number];
   /** Few and round, from small to large, never outside the domain. */
   ticks: readonly number[];
@@ -29,6 +28,8 @@ export interface ChartScale {
 
 /** An axis with one place for each row. `at` takes one of `values`, not the number of the row. */
 export interface IndexScale extends ChartScale {
+  /** The first and the last value in sight. With bands, or with one row, there is room beside them: ask `at`. */
+  domain: readonly [from: number, to: number];
   /** Each row as the axis reads it: its number from 0, its time in milliseconds or its number. Null when it has none. */
   values: readonly (number | null)[];
   /** The width of the narrowest row's band in percent. 0 for points. */
@@ -42,7 +43,10 @@ export interface ValueScaleOptions {
   kind?: ValueScaleKind | undefined;
   /** "zero" always shows zero; "data" fits the values, with some air around them. A log scale has no zero to show. Default "zero". */
   baseline?: "zero" | "data" | undefined;
-  /** The exact end of the axis. Zero and below don't count on a log scale. */
+  /**
+   * The exact ends of the axis, whichever comes first. Two equal ones get room around them. Zero and below don't count on
+   * a log scale.
+   */
   min?: number | undefined;
   max?: number | undefined;
   /** About how many stretches the ticks make. Default 4. */
@@ -155,7 +159,7 @@ function places(
 
 /**
  * Round ticks, 1, 2, 2.5 or 5 × 10ⁿ apart, from `low` to `high`. An open end moves out to a tick, as in `niceTicks`; at a
- * closed one the ticks stay inside.
+ * closed one the ticks stay inside. There are always two at least, since the texts of an axis go by its step.
  */
 function roundTicks(
   low: number,
@@ -164,6 +168,7 @@ function roundTicks(
   openLow: boolean,
   openHigh: boolean,
 ): number[] {
+  const ticks: number[] = [];
   const raw = (high - low) / count;
   // Powers of ten are read, not calculated: engines differ in the last digit of 10 ** -7.
   const power = Math.floor(Math.log10(raw));
@@ -173,14 +178,16 @@ function roundTicks(
       .find((size) => size >= raw * (1 - 1e-9)) ?? raw;
   const first = openLow ? Math.floor(low / step + 1e-9) : Math.ceil(low / step - 1e-9);
   const last = openHigh ? Math.ceil(high / step - 1e-9) : Math.floor(high / step + 1e-9);
-  const ticks: number[] = [];
   for (let i = 0; i <= last - first; i++) {
     const tick = Number(((first + i) * step).toPrecision(15));
     const inside = (openLow || tick >= low) && (openHigh || tick <= high);
     // Ends that differ in their last digits only have no two ticks between them.
     if (inside && tick !== ticks[ticks.length - 1]) ticks.push(tick);
   }
-  return ticks;
+  // Up to nine, or ends a last digit apart would never come to an end.
+  return ticks.length < 2 && count < 9
+    ? roundTicks(low, high, count + 1, openLow, openHigh)
+    : ticks;
 }
 
 /** The powers of ten from one end to the other, with 0 and the negative ones for "symlog", and `sizes` of each. */
@@ -227,10 +234,12 @@ function powerTicks(
   };
   if (ticks.length > most) {
     // Every second, third… power, counted from 1.
-    const every = Math.ceil(ticks.length / most);
-    ticks = ticks.filter(
-      (tick) => tick === 0 || Math.round(Math.log10(Math.abs(tick))) % every === 0,
-    );
+    const all = ticks;
+    for (let every = 2; ticks.length > most; every++) {
+      ticks = all.filter(
+        (tick) => tick === 0 || Math.round(Math.log10(Math.abs(tick))) % every === 0,
+      );
+    }
   }
   return { ticks, ...ends };
 }

@@ -87,6 +87,32 @@ describe("valueScale", () => {
     expect(valueScale([5, 50], { min: Number.NaN }).domain).toEqual(valueScale([5, 50]).domain);
   });
 
+  it("has two ticks at least, so that an axis can tell its step, also between given ends", () => {
+    expect(valueScale([], { min: 12, max: 28, ticks: 3 }).ticks).toEqual([15, 20, 25]);
+    expect(valueScale([], { min: 3, max: 97, ticks: 1 }).ticks).toEqual([25, 50, 75]);
+    const random = seeded(11);
+    for (let i = 0; i < 2_000; i++) {
+      const size = 10 ** Math.floor(random() * 20 - 10);
+      const min = (random() - (i % 2)) * size;
+      const max = min + random() * size;
+      const ticks = 1 + (i % 7);
+      for (const kind of ["linear", "log", "symlog"] as const) {
+        for (const ends of [{ min, max }, { min }, { max }]) {
+          const scale = valueScale([min, max], { kind, ticks, ...ends });
+          const context = `${JSON.stringify(ends)} ${kind} ${ticks}: ${scale.ticks}`;
+          expect(scale.ticks.length, context).toBeGreaterThanOrEqual(2);
+          expect(scale.ticks.length, context).toBeLessThanOrEqual(Math.max(4, 2 * ticks + 1));
+        }
+      }
+    }
+  });
+
+  it("skips powers until few enough are left on a symlog scale", () => {
+    const { ticks } = valueScale([344_530_702_716], { kind: "symlog", ticks: 3 });
+    expect(ticks.length).toBeLessThanOrEqual(7);
+    expect(ticks.slice(0, 2)).toEqual([0, 1]);
+  });
+
   it("has a range where an end leaves none", () => {
     expect(valueScale([5, 50], { min: 100 }).domain[0]).toBe(100);
     expect(valueScale([-5], { max: -100 }).domain[1]).toBe(-100);
