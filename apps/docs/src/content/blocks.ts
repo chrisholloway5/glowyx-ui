@@ -11,11 +11,11 @@ export const blockDocs: BlockDoc[] = [
     registryName: "analytics-dashboard",
     files: ["analytics-dashboard.tsx", "analytics-dashboard-data.ts"],
     builtWith: [
-      { region: "Head", components: ["toggle-group"] },
+      { region: "Head", components: ["toggle-group", "toggle"] },
       { region: "Key numbers", components: ["card", "sparkline", "badge"] },
       {
         region: "Revenue",
-        components: ["card", "toggle-group", "line-chart", "table", "scroll-area"],
+        components: ["card", "toggle-group", "toggle", "line-chart", "table", "scroll-area"],
       },
       { region: "Sales by channel", components: ["card", "donut-chart"] },
       { region: "New and returning customers", components: ["card", "bar-chart"] },

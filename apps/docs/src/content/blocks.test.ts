@@ -39,14 +39,23 @@ describe("blockDocs", () => {
     }
   });
 
-  it("links every component it is built with", () => {
+  it("links every component it is built with, and no other", () => {
     const slugs = componentDocs.map((doc) => doc.slug);
     for (const doc of blockDocs) {
-      expect(doc.builtWith.length, doc.slug).toBeGreaterThan(0);
       for (const { region, components } of doc.builtWith) {
         expect(components.length, region).toBeGreaterThan(0);
         for (const component of components) expect(slugs, region).toContain(component);
       }
+      const source = doc.files
+        .map((file) => readFileSync(join(docsRoot, "src", "blocks", doc.slug, file), "utf8"))
+        .join("\n");
+      const names = source.match(/import \{([^}]*)\} from "glowyx-ui"/)?.[1]?.split(/,\s*/) ?? [];
+      const used = componentDocs.filter(({ imports }) =>
+        imports.some((name) => names.some((imported) => imported.trim() === name)),
+      );
+      expect([...new Set(doc.builtWith.flatMap(({ components }) => components))].sort()).toEqual(
+        used.map(({ slug }) => slug).sort(),
+      );
     }
   });
 });
