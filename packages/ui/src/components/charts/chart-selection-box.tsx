@@ -3,6 +3,7 @@
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
+  useCallback,
   useEffect,
   useId,
   useMemo,
@@ -96,15 +97,13 @@ interface Gesture {
 /** How far a pointer goes before it draws. Up to there it is a click. */
 const SLIP = 4;
 
-/** What was selected in a chart whose plot is away, because it has no rows for a while, by the ref of that plot. */
+/** What was selected in a chart whose plot is away, because it has no rows for a while, by its `contribute`, which stays the same. */
 const waiting = new WeakMap<object, ChartSelectionBoxValue | null>();
 
 /** Hands on where the reader is, so that a moving pointer renders this and not the box. */
-function Reader({ into }: { into: { current: ChartActiveView | null } }): ReactNode {
+function Reader({ onMove }: { onMove: (active: ChartActiveView) => void }): ReactNode {
   const active = useChartActive("ChartSelectionBox");
-  useEffect(() => {
-    into.current = active;
-  });
+  useEffect(() => onMove(active));
   return null;
 }
 
@@ -126,9 +125,12 @@ export function ChartSelectionBox({
   const { slot, plotRef, addPlotHandlers, contribute, locale } = frame;
   const id = useId();
   const active = useRef<ChartActiveView | null>(null);
+  const follow = useCallback((view: ChartActiveView) => {
+    active.current = view;
+  }, []);
   const selectRef = useRef<HTMLButtonElement>(null);
   const [own, setOwn] = useState(() => {
-    const before = waiting.get(plotRef);
+    const before = waiting.get(contribute);
     return before === undefined ? defaultBoxed : before;
   });
   const [selecting, setSelecting] = useState(false);
@@ -184,7 +186,7 @@ export function ChartSelectionBox({
     onBoxedChange?.(value, rows);
   });
   // biome-ignore lint/correctness/useExhaustiveDependencies: the key stands for the box and its rows
-  useEffect(settle, [key]);
+  useEffect(() => settle(), [key, settle]);
 
   const say = useStableCallback(() => {
     const inside = new Set(rows);
@@ -199,17 +201,17 @@ export function ChartSelectionBox({
   // biome-ignore lint/correctness/useExhaustiveDependencies: the texts and the key stand for what is said
   useEffect(() => {
     if (key !== null) say();
-  }, [key, sentence, rowText]);
+  }, [key, sentence, rowText, say]);
   useEffect(() => () => contribute(id, null), [contribute, id]);
 
   // Without rows the chart takes its plot out of the page, and this with it.
   const rest = useStableCallback(() => {
-    if (!plotRef.current) waiting.set(plotRef, own);
+    if (!plotRef.current) waiting.set(contribute, own);
   });
   useEffect(() => {
-    waiting.delete(plotRef);
+    waiting.delete(contribute);
     return rest;
-  }, [plotRef, rest]);
+  }, [contribute, rest]);
 
   useEffect(() => {
     const plot = plotRef.current;
@@ -501,7 +503,7 @@ export function ChartSelectionBox({
   ) : null;
   return (
     <>
-      <Reader into={active} />
+      <Reader onMove={follow} />
       {region}
       {above && bar ? createPortal(bar, above) : bar}
       {host ? (

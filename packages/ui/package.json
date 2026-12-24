@@ -149,6 +149,10 @@
       "types": "./dist/components/ui/bottom-sheet.d.ts",
       "default": "./dist/components/ui/bottom-sheet.js"
     },
+    "./box-plot": {
+      "types": "./dist/components/charts/box-plot.d.ts",
+      "default": "./dist/components/charts/box-plot.js"
+    },
     "./breadcrumbs": {
       "types": "./dist/components/ui/breadcrumbs.d.ts",
       "default": "./dist/components/ui/breadcrumbs.js"
@@ -256,6 +260,10 @@
     "./chart-sampling": {
       "types": "./dist/lib/chart-sampling.d.ts",
       "default": "./dist/lib/chart-sampling.js"
+    },
+    "./chart-selection-box": {
+      "types": "./dist/components/charts/chart-selection-box.d.ts",
+      "default": "./dist/components/charts/chart-selection-box.js"
     },
     "./chart-stats": {
       "types": "./dist/lib/chart-stats.d.ts",
@@ -916,6 +924,10 @@
     "./pagination-range": {
       "types": "./dist/lib/pagination-range.d.ts",
       "default": "./dist/lib/pagination-range.js"
+    },
+    "./pareto-chart": {
+      "types": "./dist/components/charts/pareto-chart.d.ts",
+      "default": "./dist/components/charts/pareto-chart.js"
     },
     "./particles": {
       "types": "./dist/components/effects/particles.d.ts",

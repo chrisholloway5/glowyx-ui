@@ -42,6 +42,7 @@ import borderBeamItem from "../content/items/border-beam.ts";
 import bottomNavItem from "../content/items/bottom-nav.ts";
 import bottomSheetItem from "../content/items/bottom-sheet.ts";
 import boxGeometryItem from "../content/items/box-geometry.ts";
+import boxPlotItem from "../content/items/box-plot.ts";
 import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import breadcrumbsMenuItem from "../content/items/breadcrumbs-menu.ts";
 import browserFrameItem from "../content/items/browser-frame.ts";
@@ -69,6 +70,7 @@ import chartAnnotationsItem from "../content/items/chart-annotations.ts";
 import chartAxisItem from "../content/items/chart-axis.ts";
 import chartAxisMathItem from "../content/items/chart-axis-math.ts";
 import chartBarsItem from "../content/items/chart-bars.ts";
+import chartBoxesItem from "../content/items/chart-boxes.ts";
 import chartColorScaleItem from "../content/items/chart-color-scale.ts";
 import chartContextItem from "../content/items/chart-context.ts";
 import chartFigureItem from "../content/items/chart-figure.ts";
@@ -86,6 +88,9 @@ import chartRowNamesItem from "../content/items/chart-row-names.ts";
 import chartSamplingItem from "../content/items/chart-sampling.ts";
 import chartScaleLegendItem from "../content/items/chart-scale-legend.ts";
 import chartScalesItem from "../content/items/chart-scales.ts";
+import chartSelectionItem from "../content/items/chart-selection.ts";
+import chartSelectionBoxItem from "../content/items/chart-selection-box.ts";
+import chartSelectionLayerItem from "../content/items/chart-selection-layer.ts";
 import chartShapesItem from "../content/items/chart-shapes.ts";
 import chartShareTableItem from "../content/items/chart-share-table.ts";
 import chartSharesItem from "../content/items/chart-shares.ts";
@@ -455,6 +460,7 @@ import pagerItem from "../content/items/pager.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
+import paretoChartItem from "../content/items/pareto-chart.ts";
 import particleFieldItem from "../content/items/particle-field.ts";
 import particlesItem from "../content/items/particles.ts";
 import partitionLayoutItem from "../content/items/partition-layout.ts";
@@ -952,6 +958,7 @@ export const items: readonly Item[] = [
   areaChartItem,
   barChartItem,
   barListItem,
+  boxPlotItem,
   bumpChartItem,
   candlestickChartItem,
   chartAnnotationsItem,
@@ -959,6 +966,7 @@ export const items: readonly Item[] = [
   chartFrameItem,
   chartGroupItem,
   chartLegendItem,
+  chartSelectionBoxItem,
   chartTableItem,
   chartTooltipItem,
   chartZoomItem,
@@ -969,6 +977,7 @@ export const items: readonly Item[] = [
   lineChartItem,
   linearGaugeItem,
   mirrorBarChartItem,
+  paretoChartItem,
   pieChartItem,
   progressRingItem,
   rangeAreaChartItem,
@@ -1309,6 +1318,7 @@ export const items: readonly Item[] = [
   cardClassesItem,
   chartAxisMathItem,
   chartBarsItem,
+  chartBoxesItem,
   chartColorScaleItem,
   chartContextItem,
   chartFigureItem,
@@ -1323,6 +1333,8 @@ export const items: readonly Item[] = [
   chartSamplingItem,
   chartScaleLegendItem,
   chartScalesItem,
+  chartSelectionItem,
+  chartSelectionLayerItem,
   chartShapesItem,
   chartShareTableItem,
   chartSharesItem,

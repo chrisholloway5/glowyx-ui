@@ -2241,6 +2241,18 @@
       ]
     },
     {
+      "name": "box-plot",
+      "type": "registry:ui",
+      "title": "Box Plot",
+      "description": "Compares how groups are spread: middle, middle half, whiskers and outliers.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/box-plot.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bump-chart",
       "type": "registry:ui",
       "title": "Bump Chart",
@@ -2320,6 +2332,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/chart-legend.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-selection-box",
+      "type": "registry:ui",
+      "title": "Chart Selection Box",
+      "description": "Draw a box over a chart to pick many points or bars at once, to filter the rest.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-selection-box.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2440,6 +2464,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/mirror-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pareto-chart",
+      "type": "registry:ui",
+      "title": "Pareto Chart",
+      "description": "Sorted bars with a rising line of their share, to find the few causes that matter.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/pareto-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7146,6 +7182,18 @@
       ]
     },
     {
+      "name": "chart-boxes",
+      "type": "registry:component",
+      "title": "Chart Boxes",
+      "description": "The boxes of a box plot, with their whiskers, outliers, notches and dots.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-boxes.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-color-scale",
       "type": "registry:lib",
       "title": "Chart Colour Scale",
@@ -7310,6 +7358,30 @@
         {
           "path": "packages/ui/src/lib/chart-scales.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-selection",
+      "type": "registry:lib",
+      "title": "Chart Selection",
+      "description": "Works out which rows lie in a box over a chart, and where its sides are in the units of the axes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-selection.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-selection-layer",
+      "type": "registry:component",
+      "title": "Chart Selection Layer",
+      "description": "Draws the boxes of a selection over a plot, pales what is outside, and counts what is in.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-selection-layer.tsx",
+          "type": "registry:ui"
         }
       ]
     },

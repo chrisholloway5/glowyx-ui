@@ -19,6 +19,14 @@ export {
   type BarListProps,
 } from "./components/charts/bar-list.js";
 export {
+  BoxPlot,
+  type BoxPlotOwnProps,
+  type BoxPlotProps,
+  type BoxPlotSplit,
+  type BoxPlotStats,
+  type BoxPlotText,
+} from "./components/charts/box-plot.js";
+export {
   BumpChart,
   type BumpChartOwnProps,
   type BumpChartProps,
@@ -109,6 +117,12 @@ export {
   type ChartPointsProps,
 } from "./components/charts/chart-points.js";
 export {
+  type ChartSelectionArea,
+  ChartSelectionBox,
+  type ChartSelectionBoxProps,
+  type ChartSelectionBoxValue,
+} from "./components/charts/chart-selection-box.js";
+export {
   ChartTable,
   type ChartTableOwnProps,
   type ChartTableProps,
@@ -174,6 +188,11 @@ export {
   type MirrorBarChartProps,
   type MirrorBarChartSide,
 } from "./components/charts/mirror-bar-chart.js";
+export {
+  ParetoChart,
+  type ParetoChartOwnProps,
+  type ParetoChartProps,
+} from "./components/charts/pareto-chart.js";
 export {
   PieChart,
   type PieChartOwnProps,

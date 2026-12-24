@@ -236,6 +236,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/area-chart/) | Shows how a total and its parts change over time, stacked, in shares or overlaid. |
 | [Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-chart/) | Bars that compare categories or periods, as columns or as ranked rows. |
 | [Bar List](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-list/) | A ranked list with a bar behind each name, for top pages, sources or countries. |
+| [Box Plot](https://chrisholloway5.github.io/glowyx-ui/docs/components/box-plot/) | Compares how groups are spread: middle, middle half, whiskers and outliers. |
 | [Bump Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bump-chart/) | Follows how places in a ranking change over time, with lines or with ribbons. |
 | [Candlestick Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/candlestick-chart/) | Shows the open, high, low and close of each period, with volume and averages. |
 | [Chart Annotations](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-annotations/) | Targets, limits, shaded periods, events and notes drawn over a chart. |
@@ -243,6 +244,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Chart Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-frame/) | The base every x and y chart stands on, and the way to build one of your own. |
 | [Chart Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-group/) | Ties several charts together: one cursor, one range, one legend, one scale. |
 | [Chart Legend](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-legend/) | Names the series of a chart, and lets people hide them or single one out. |
+| [Chart Selection Box](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-selection-box/) | Draw a box over a chart to pick many points or bars at once, to filter the rest. |
 | [Chart Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-table/) | The numbers behind a chart as a table that people can open, sort and copy. |
 | [Chart Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-tooltip/) | The values under the pointer or the keyboard cursor, in a card that never gets cut off. |
 | [Chart Zoom](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-zoom/) | Zoom and pan inside a chart by wheel, pinch, drag, buttons or keys. |
@@ -253,6 +255,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis, with up to five series, any of which can fill the area beneath it. |
 | [Linear Gauge](https://chrisholloway5.github.io/glowyx-ui/docs/components/linear-gauge/) | One reading on a straight scale with ticks, zones and a pointer. |
 | [Mirror Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/mirror-bar-chart/) | Two sides growing out from a shared middle, such as age groups or money in and out. |
+| [Pareto Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/pareto-chart/) | Sorted bars with a rising line of their share, to find the few causes that matter. |
 | [Pie Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/pie-chart/) | Two to six parts of a whole as slices, each with its name beside it. |
 | [Progress Ring](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress-ring/) | One to four goals as rings that close, and go on past 100%. |
 | [Range Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-area-chart/) | Shows a low and a high for each moment, such as temperatures or a forecast fan. |
