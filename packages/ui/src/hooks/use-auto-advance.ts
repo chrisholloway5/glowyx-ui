@@ -191,6 +191,7 @@ export function useAutoAdvance({
   useAttach(ref, attach);
 
   // No dependencies: what has the focus may leave the page, and some browsers don't say so.
+  // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
     if (focusInside && ref.current && !ref.current.contains(activeElement(ref.current))) {
       setFocusInside(false);

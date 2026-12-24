@@ -16,6 +16,7 @@ export function useDialogBody(given: ForwardedRef<HTMLElement>): {
   const { ref, bodyProps } = useOverlayBody<HTMLElement>({ labelledBy });
   // After every render: the title may come, go or change its id. The body needs the name only once it
   // overflows, and it renders again then.
+  // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
     const window = ref.current?.closest('[role="dialog"], [role="alertdialog"]');
     setLabelledBy(window?.getAttribute("aria-labelledby") ?? undefined);

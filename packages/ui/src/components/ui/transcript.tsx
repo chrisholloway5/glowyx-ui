@@ -307,6 +307,7 @@ const CueText = memo(function CueText({ cue }: { cue: MediaCue }) {
       <span key={parts.map(({ start, end }) => `${start}-${end}`).join()}>
         {parts.map(({ start, end, current }) => {
           const before = words.slice(at, start);
+          // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
           at = end;
           return (
             <Fragment key={start}>
@@ -664,6 +665,7 @@ export const Transcript = forwardRef<HTMLElement, TranscriptProps>(function Tran
   const firstValue = useRef(value);
   const lines = useMemo(() => {
     const made = createLines(cues);
+    // eslint-disable-next-line -- it wants what an earlier render or an event left there
     made.setTime(firstValue.current ?? null);
     return made;
   }, [cues]);

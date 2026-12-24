@@ -182,6 +182,7 @@ export function BottomSheet<Payload = unknown>({
         modal={modal}
         swipeDirection="down"
         disablePointerDismissal={modal === false}
+        // eslint-disable-next-line -- it wants what an earlier render or an event left there
         onOpenChange={keepOpenOnToastPress((open, details) => {
           if (!open && !dismissible && dismissals.has(details.reason)) {
             details.cancel();

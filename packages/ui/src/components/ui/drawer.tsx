@@ -86,6 +86,7 @@ export function Drawer<Payload = unknown>({
     <DrawerContext.Provider value={value}>
       <BaseDrawer.Root
         swipeDirection={swipeDirections[side]}
+        // eslint-disable-next-line -- it wants what an earlier render or an event left there
         onOpenChange={keepOpenOnToastPress((open, details) => {
           // While the focus is in the page beside the drawer, Escape is the page's.
           if (

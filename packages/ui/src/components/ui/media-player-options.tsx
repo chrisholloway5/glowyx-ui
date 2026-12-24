@@ -1259,6 +1259,7 @@ export const MediaLoop = forwardRef<HTMLElement, MediaLoopProps>(function MediaL
       className={mergeClassName(onClasses, className)}
       {...props}
       onClick={pressFirst(props.onClick, () => {
+        // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
         if (element) element.loop = !element.loop;
       })}
     >
