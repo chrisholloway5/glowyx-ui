@@ -154,6 +154,12 @@ test("the first child lies on top, and what has the focus above it", { tag: "@en
   expect(await topAt("pile 2")).toBe("2");
 });
 
+test("a divider in a numbered list takes no number", { tag: "@engines" }, async ({ page }) => {
+  await open(page);
+  const divider = page.getByTestId("numbers").locator('[data-slot="stack-divider"]');
+  expect(await divider.evaluate((el) => getComputedStyle(el).counterIncrement)).toBe("list-item 0");
+});
+
 test("a child out of the flow is no neighbour in a pile", async ({ page }) => {
   await open(page);
   expect((await box(page, "heap 2")).y - (await box(page, "heap 1")).y).toBe(10);

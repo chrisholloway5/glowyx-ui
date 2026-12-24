@@ -91,6 +91,13 @@ describe("Stack", () => {
     expect(stack()).toHaveClass("justify-between");
   });
 
+  it("leaves out an alignment from data that isn't one", () => {
+    const wrong = { align: "top", justify: { md: "middle" } } as unknown as StackProps;
+    render(<Stack data-testid="stack" {...wrong} />);
+    expect(stack().className).not.toMatch(/items-|justify-|undefined/);
+    render(<Stack {...({ align: { md: "top" }, justify: "middle" } as unknown as StackProps)} />);
+  });
+
   it("merges className last, and keeps the caller's style", () => {
     render(
       <Stack
@@ -228,6 +235,27 @@ describe("a divider", () => {
     const b = screen.getByLabelText("b");
     rerender(list(["new", "a", "b"]));
     expect(screen.getByLabelText("b")).toBe(b);
+  });
+
+  it("keeps the state of the children when the divider itself comes and goes", () => {
+    const fields = (props: StackProps) => (
+      <Stack {...props}>
+        <input aria-label="a" />
+        <input aria-label="b" />
+      </Stack>
+    );
+    const { rerender } = render(fields({ divider: false }));
+    const b = screen.getByLabelText("b");
+    for (const props of [
+      { divider: true },
+      { divider: true, direction: "row", wrap: true },
+      { divider: true, overlap: 2 },
+      { divider: true, overlap: 2, onTop: "first" },
+      { divider: null },
+    ] as const) {
+      rerender(fields(props));
+      expect(screen.getByLabelText("b"), JSON.stringify(props)).toBe(b);
+    }
   });
 
   it("gives every child a key of its own, whatever fragments they come from", () => {

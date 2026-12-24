@@ -121,6 +121,12 @@ function Scenes() {
           ))}
         </Stack>
       </Scene>
+      <Scene name="numbers">
+        <Stack divider render={<ol style={{ listStyle: "decimal inside" }} />}>
+          <li>One</li>
+          <li>Two</li>
+        </Stack>
+      </Scene>
       <Scene name="heap">
         <Stack overlap="10px">
           <Box name="heap 1" />

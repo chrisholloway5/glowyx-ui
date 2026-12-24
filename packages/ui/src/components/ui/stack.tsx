@@ -180,8 +180,10 @@ const wrappedLines = cn(
   "[:where(&>:not([data-placed])~:not([data-placed]))]:before:h-[calc(1px+(100%-1px)*var(--glowyx-x,0))] [:where(&>:not([data-placed])~:not([data-placed]))]:before:w-[calc(100%-(100%-1px)*var(--glowyx-x,0))]",
 );
 
+type Child = Exclude<ReactNode, boolean | null | undefined>;
+
 /** The children that are there, out of their fragments, each with a key. */
-function flatten(children: ReactNode): Exclude<ReactNode, boolean | null | undefined>[] {
+function flatten(children: ReactNode): Child[] {
   return Children.toArray(children).flatMap((child) => {
     if (child === "") return [];
     if (!isValidElement<{ children?: ReactNode }>(child) || child.type !== Fragment) return [child];
@@ -203,9 +205,9 @@ function dividerTag(render: StackProps["render"]): "li" | "div" | "span" {
 }
 
 /** Puts a divider between each two children. One out of the flow gets none. */
-function divide(children: ReactNode, divider: ReactNode, Tag: "li" | "div" | "span"): ReactNode[] {
+function divide(children: Child[], divider: ReactNode, Tag: "li" | "div" | "span"): ReactNode[] {
   let first = true;
-  return flatten(children).flatMap((child, i) => {
+  return children.flatMap((child, i) => {
     if (isPlaced(child)) return [child];
     if (first) {
       first = false;
@@ -219,7 +221,8 @@ function divide(children: ReactNode, divider: ReactNode, Tag: "li" | "div" | "sp
         aria-hidden
         data-slot="stack-divider"
         className={cn(
-          "flex-none list-none",
+          // An li that takes no number, or a numbered list would count 1, 3, 5.
+          "flex-none list-none [counter-increment:list-item_0]",
           line &&
             "basis-px self-stretch bg-border [print-color-adjust:exact] forced-colors:bg-[CanvasText]",
         )}
@@ -232,8 +235,7 @@ function divide(children: ReactNode, divider: ReactNode, Tag: "li" | "div" | "sp
 }
 
 /** Gives each child a place in the pile, the first on top. */
-function pile(children: ReactNode): ReactNode[] {
-  const all = flatten(children);
+function pile(all: Child[]): ReactNode[] {
   return all.map((child, i) =>
     isValidElement<{ style?: object }>(child)
       ? cloneElement(child as ReactElement<{ style?: object }>, {
@@ -287,9 +289,10 @@ export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(props, r
     write("wrap", "[flex-wrap:var(--glowyx-wrap)]", css, "nowrap");
   }
 
-  if (typeof align !== "object") classes.push(align ? aligns[align].className : "");
+  // The names may come from data, so one that isn't in the table counts as not given.
+  if (typeof align !== "object") classes.push((align && aligns[align]?.className) ?? "");
   else {
-    const css = stepsOf(align, (each) => aligns[each].css);
+    const css = stepsOf(align, (each) => aligns[each]?.css);
     write("align", "[align-items:var(--glowyx-align)]", css, "stretch");
   }
 
@@ -299,14 +302,17 @@ export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(props, r
     return each === "start" ? "end" : "start";
   };
   if (typeof justify !== "object") {
-    if (justify || reverse) classes.push(justifies[side(justify ?? "start")].className);
+    if (justify || reverse) classes.push(justifies[side(justify ?? "start")]?.className ?? "");
   } else {
-    const css = stepsOf(justify, (each) => justifies[side(each)].css);
+    const css = stepsOf(justify, (each) => justifies[side(each)]?.css);
     write("justify", "[justify-content:var(--glowyx-justify)]", css, justifies[side("start")].css);
   }
 
   let space: Pick<LayoutOwnProps, "gap" | "rowGap"> = { gap, rowGap };
-  let content = children;
+  // With keys as soon as one of the two props is there, also while it is off: a divider that comes and
+  // goes, or a row that begins to wrap, would else take the children away and draw them anew.
+  const keyed = divider === undefined && props.onTop === undefined ? undefined : flatten(children);
+  let content: ReactNode = keyed ?? children;
   const over = spaceSteps(overlap);
   const usual = "calc(var(--spacing, 0.25rem) * 4)";
   if (isGiven(over)) {
@@ -337,7 +343,7 @@ export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(props, r
     }
     if (onTop === "first") {
       classes.push("[:where(&>*):not(br)]:z-(--glowyx-z)");
-      content = pile(children);
+      content = pile(keyed ?? []);
     }
   } else if (divider === true && mayWrap && !reverse) {
     const [lines, gaps] = [spaceSteps(rowGap), spaceSteps(gap)];
@@ -351,7 +357,7 @@ export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(props, r
       }),
     );
   } else if (divider !== undefined && divider !== null && divider !== false && divider !== "") {
-    content = divide(children, divider, dividerTag(others.render));
+    content = divide(keyed ?? [], divider, dividerTag(others.render));
   }
 
   const box = layoutStyle({ ...others, ...space, respondTo }, { gap: 4 });
