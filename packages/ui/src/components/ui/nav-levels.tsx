@@ -629,7 +629,7 @@ export const NavLevelsTrigger = forwardRef<HTMLElement, NavLevelsTriggerProps>(
             <ChevronRightIcon
               aria-hidden="true"
               data-slot="nav-levels-arrow"
-              className="-me-1 h-lh w-4 text-muted-foreground rtl:rotate-180"
+              className="-me-1 h-lh! w-4! text-muted-foreground rtl:rotate-180"
             />
           </>
         ),
