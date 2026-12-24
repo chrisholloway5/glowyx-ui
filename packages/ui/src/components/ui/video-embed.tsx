@@ -3,7 +3,6 @@
 import { cn } from "cn";
 import { AppWindowIcon, LoaderCircleIcon, MapIcon, PlayIcon } from "lucide-react";
 import {
-  type CSSProperties,
   forwardRef,
   type MouseEvent,
   type ReactNode,
@@ -84,7 +83,7 @@ export interface VideoEmbedOwnProps {
   /** Replaces the words it writes. */
   labels?: Partial<VideoEmbedLabels> | undefined;
   /** For the length in words. Default the visitor's own language. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
 }
 
 export type VideoEmbedProps = VideoEmbedOwnProps &
@@ -141,7 +140,6 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
       : "fullscreen",
     labels,
     locale,
-    style,
     ...props
   },
   ref,
@@ -196,15 +194,13 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
     "div",
     "video-embed",
     cn(
-      // clip and not hidden: a box with overflow hidden doesn't grow with a long notice in large text.
-      "@container/video-embed relative isolate grid w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto_1fr] overflow-clip rounded-xl bg-muted [print-color-adjust:exact]",
+      "@container/video-embed relative isolate grid w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto_1fr] overflow-hidden rounded-xl bg-muted [print-color-adjust:exact]",
       "has-[>[data-slot=video-embed-button]:focus-visible]:ring-[3px] has-[>[data-slot=video-embed-button]:focus-visible]:ring-ring has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-2 has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-background",
       "forced-colors:border",
       onPicture ? "text-white" : "text-foreground",
     ),
     {
       ...props,
-      style: { aspectRatio: ratio, ...style } as CSSProperties,
       children: (
         <>
           {address !== undefined && !isOpen && (
@@ -227,6 +223,13 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
               </span>
             </a>
           )}
+          {/* Holds the shape and lets the box grow with a long notice, which a ratio on the box doesn't in Safari. */}
+          <span
+            aria-hidden="true"
+            data-slot="video-embed-shape"
+            className="pointer-events-none col-start-1 row-span-3 row-start-1 block w-full"
+            style={{ aspectRatio: ratio }}
+          />
           <span
             aria-hidden="true"
             data-slot="video-embed-poster"
@@ -249,7 +252,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
             aria-hidden="true"
             data-slot="video-embed-title"
             className={cn(
-              "self-start px-4 pt-3 pb-8 font-medium text-sm",
+              "col-start-1 row-start-1 self-start px-4 pt-3 pb-8 font-medium text-sm",
               onPicture &&
                 "bg-[linear-gradient(to_bottom,rgb(0_0_0/0.75),rgb(0_0_0/0.6)_calc(100%-2rem),transparent)]",
               isLoaded && "invisible print:visible",
@@ -263,7 +266,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
             aria-hidden="true"
             data-slot="video-embed-mark"
             className={cn(
-              "pointer-events-none row-start-2 flex min-h-14 items-center justify-center gap-2 self-center justify-self-center bg-primary font-medium text-primary-foreground text-sm print:hidden",
+              "pointer-events-none col-start-1 row-start-2 flex min-h-14 items-center justify-center gap-2 self-center justify-self-center bg-primary font-medium text-primary-foreground text-sm print:hidden",
               "shadow-[0_0_2rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_55%,transparent)] transition-[scale,box-shadow] duration-150 motion-reduce:transition-none",
               "peer-hover/press:scale-105 peer-hover/press:shadow-[0_0_3rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_80%,transparent)] motion-reduce:peer-hover/press:scale-100",
               "rounded-full forced-colors:border [&_svg]:size-5",
@@ -292,7 +295,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
           <div
             data-slot="video-embed-foot"
             className={cn(
-              "pointer-events-none z-2 row-start-3 flex min-w-0 flex-col justify-end",
+              "pointer-events-none z-2 col-start-1 row-start-3 flex min-w-0 flex-col justify-end",
               isLoaded && "invisible print:visible",
             )}
           >
