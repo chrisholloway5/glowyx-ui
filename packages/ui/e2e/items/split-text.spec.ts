@@ -208,6 +208,29 @@ test("draws the caller's line, on the text itself or on the link around it", asy
   ).toEqual(["rgb(255, 0, 0)", "wavy", "3px"]);
 });
 
+test("a link's line comes with its words, under the spaces too", async ({ page }) => {
+  await open(page, "Lines");
+  const gaps = page.getByTestId("parent").locator("[data-split-text-gap]");
+  await expect(gaps).toHaveCount(2);
+  for (const gap of await gaps.all()) {
+    expect((await at(gap, 0)).opacity).toBe(0.003);
+    // It waits as long as the letter after it, and shows with it.
+    const [own, next] = await gap.evaluate((el) =>
+      [el, el.nextElementSibling?.querySelector("[data-split-text-letter]")].map((piece) => {
+        const timing = piece?.getAnimations()[0]?.effect?.getComputedTiming();
+        return { delay: Number(timing?.delay), duration: Number(timing?.duration) };
+      }),
+    );
+    expect(own?.delay).toBeGreaterThan(10_000);
+    expect(own?.delay).toBe(next?.delay);
+    expect(own?.duration).toBeCloseTo(Number(next?.duration) * 0.22, 3);
+    expect((await at(gap, Number(own?.delay) + Number(own?.duration) - 1)).opacity).toBeGreaterThan(
+      0.98,
+    );
+    expect((await at(gap, Number(own?.delay) + Number(own?.duration))).opacity).toBe(1);
+  }
+});
+
 test("the copy for screen readers doesn't make the page taller from inside a panel", async ({
   page,
 }) => {

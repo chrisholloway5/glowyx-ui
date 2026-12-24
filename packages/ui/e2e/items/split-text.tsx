@@ -49,7 +49,7 @@ const texts = {
 /** Each text as it is, by letter and by word. */
 export function Beside() {
   return (
-    <main style={{ fontSize: 30 }}>
+    <main style={{ fontSize: 30, textIndent: 40 }}>
       {Object.entries(texts).map(([name, text]) => (
         <section key={name}>
           <p data-text={name} data-as="plain">
