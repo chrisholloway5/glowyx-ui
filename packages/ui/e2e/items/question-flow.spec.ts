@@ -31,11 +31,14 @@ test("arrow keys only move, Enter and letters go on, and the focus goes along", 
 test("a press goes on, and the browser's Back comes back to the answer", {
   tag: "@engines",
 }, async ({ page }) => {
+  // An empty page has no history in WebKit, so this one has an address.
+  const address = "http://glowyx.test/";
+  await page.route(address, (route) => route.fulfill({ contentType: "text/html", body: "" }));
+  await page.goto(address);
   await open(page);
   await page.getByText("Home").click();
   await expect(question(page, "What is your name?")).toBeFocused();
-  // Not goBack(): WebKit passes over a page that came without a press, and this one comes a moment after it.
-  await page.evaluate(() => history.back());
+  await page.goBack();
   await expect(question(page, "Where do you work?")).toBeFocused();
   await expect(page.getByRole("radio", { name: "Home" })).toBeChecked();
   await page.keyboard.press("a");
