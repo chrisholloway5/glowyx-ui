@@ -352,7 +352,7 @@ export interface AutocompleteInputProps
   /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
   variant?: FieldVariant | undefined;
   /** An icon before the text, such as a magnifying glass. */
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
   /** Shows that suggestions are on their way. Default `false`. */
   loading?: boolean | undefined;
   /** Shows a button that empties the field, while there is text in it. Default `false`. */

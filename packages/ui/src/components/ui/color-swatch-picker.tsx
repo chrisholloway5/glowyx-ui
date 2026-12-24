@@ -256,7 +256,7 @@ interface Cell extends SwatchFill {
 }
 
 interface Section {
-  label?: string;
+  label?: string | undefined;
   cells: Cell[];
 }
 
