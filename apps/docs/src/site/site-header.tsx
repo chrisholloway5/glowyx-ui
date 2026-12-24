@@ -4,6 +4,7 @@ import { HeadHeight } from "./head-height";
 import { mainLinks } from "./main-links";
 import { MainNav } from "./main-nav";
 import { Menu } from "./menu";
+import { SearchButton } from "./search/search-button";
 import { SiteLink } from "./site-link";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -30,6 +31,7 @@ export function SiteHeader({
         </SiteLink>
         <MainNav links={mainLinks} />
         <div className="ms-auto flex flex-wrap items-center gap-1 print:hidden">
+          <SearchButton />
           {tools}
           {/* Below 640 px the menu has them. */}
           <div data-needs-script="" className="max-sm:hidden">

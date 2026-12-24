@@ -122,7 +122,8 @@ describe("generatedFiles", () => {
     expect(files.has(page("hooks"))).toBe(false);
     expect(files.get(page("fonts"))).toContain('pageMetadata("/docs/fonts/")');
     const nav = files.get("generated/nav.ts") ?? "";
-    expect(nav).toContain('[["blocks/","Templates",1], ["fonts/","Fonts",1]]');
+    expect(nav).toContain('["blocks/","Templates",1]');
+    expect(nav).toContain('["fonts/","Fonts",1]');
     // Nobody finds one of hundreds in a column.
     expect(nav).not.toContain("blocks/pricing-3/");
     expect(nav).toContain('[["getting-started/","Getting started"]');

@@ -21,11 +21,6 @@ const facts: Readonly<Record<string, Facts>> = {
     noun: "themes",
     lead: "Colours and corners for light and dark mode, to import or to copy.",
   },
-  fonts: {
-    title: "Fonts",
-    noun: "fonts",
-    lead: "Openly licensed typefaces that go with the components.",
-  },
 };
 
 const piecesOf = (page: string) =>
