@@ -43,7 +43,7 @@ const shared = {
 } as const;
 
 const filterRows: PropDocs<DateFilterOwnProps> = {
-  label: { type: "string", required: true, description: "The name of the column: “Created”." },
+  label: { type: "string", description: "Required. The name of the column: “Created”." },
   ...shared,
   onValueChange: {
     type: "(value: DateFilterValue | null) => void",
@@ -107,7 +107,6 @@ export default {
     "before and after",
     "older than",
     "last 7 days",
-    "is empty",
     "column filter",
     "saved view",
     "filter chip",

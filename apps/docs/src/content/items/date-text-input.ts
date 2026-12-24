@@ -104,7 +104,6 @@ export default {
     "tomorrow",
     "next friday",
     "due date",
-    "fuzzy date",
     "date parser",
     "quick add",
     "reminder",
