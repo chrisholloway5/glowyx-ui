@@ -126,14 +126,15 @@ describe("popups", () => {
     expect(portalOf(screen.getByText("Track"))).not.toHaveAttribute("class");
   });
 
+  const components = join(import.meta.dirname, "..");
   it.each(
-    readdirSync(import.meta.dirname)
+    readdirSync(components, { recursive: true, encoding: "utf8" })
       .filter((file) => file.endsWith(".tsx") && !file.endsWith(".test.tsx"))
-      .map((file) => [file, readFileSync(join(import.meta.dirname, file), "utf8")] as const)
-      .filter(([, code]) => /<Base\w+\.Portal\s/.test(code)),
+      .map((file) => [file, readFileSync(join(components, file), "utf8")] as const)
+      .filter(([, code]) => /<\w+\.Portal[\s>]/.test(code)),
   )("%s hands the classes to its portal", (_, code) => {
     // className={useThemeScope()} on each: without it, what opens in a dark part is light.
-    for (const [portal] of code.matchAll(/<Base\w+\.Portal\s[^>]*/g)) {
+    for (const [portal] of code.matchAll(/<\w+\.Portal(?=[\s>])[^>]*/g)) {
       expect(portal).toContain("useThemeScope()");
     }
   });
