@@ -55,7 +55,7 @@
 
 /* Under a low stage, which stays in sight over the controls, a control stops below it. */
 @container (max-width: 47.99rem) {
-  [data-panel]:has([data-low])
+  [data-panel][data-low]
     [data-panel-controls]
     :is([data-control], [role="group"], [role="switch"], button, input) {
     scroll-margin-block-start: 45vh;

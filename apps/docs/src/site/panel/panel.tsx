@@ -265,6 +265,7 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
       <section
         aria-labelledby="playground"
         data-panel=""
+        data-low={low ? "" : undefined}
         className="@container overflow-clip rounded-xl border border-border bg-background"
       >
         <h2 id="playground" className="sr-only">
@@ -280,7 +281,6 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
             <div
               ref={box}
               data-panel-stage={stage}
-              data-low={low ? "" : undefined}
               data-moves={moves?.how ?? "always"}
               data-told={stopped === undefined ? undefined : ""}
               data-stopped={held && !ends ? "" : undefined}
