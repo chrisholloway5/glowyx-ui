@@ -5,6 +5,7 @@
  */
 import { iconGroups, variableGroups } from "../lists/groups.ts";
 import { type GuideData, guideHref, guideList } from "./guides.ts";
+import { iconsTitle, iconWord } from "./icon-word.ts";
 import type { DrawnItem, FontItem, Item, PageItem } from "./item.ts";
 import {
   categories,
@@ -81,7 +82,6 @@ export const ownPages: readonly SitePage[] = [
       "Icons drawn on one grid, each in five styles. Find one by its name or its use, and copy it as a component, JSX or SVG.",
     names: ["icons", "svg", "icon set", "symbols", "glyphs"],
     group: "browse",
-    soon: true,
   },
   {
     path: "/docs/themes/",
@@ -257,15 +257,17 @@ function categoryPages(items: readonly PageItem[]): SitePage[] {
 }
 
 const iconPages = (): SitePage[] =>
-  Object.entries(iconGroups).map(([id, { title }]) => ({
-    path: `/docs/icons/${id}/`,
-    title: `Icons: ${title.toLowerCase()}`,
-    searchTitle: `${title}: free SVG icons for React`,
-    description: `All icons of the group “${title}”, each in five styles, to copy as a React component, as JSX or as SVG.`,
-    names: [`${id} icons`],
-    group: null,
-    soon: true,
-  }));
+  Object.entries(iconGroups).map(([id, { title, count }]) => {
+    const name = iconWord(title);
+    return {
+      path: `/docs/icons/${id}/`,
+      title: iconsTitle(title),
+      searchTitle: `Free ${name} SVG icons for React`,
+      description: `${count} ${name} icons, each in outline, thin, bold, solid and duotone, to copy as a React component, as JSX or as SVG.`,
+      names: [`${name} icons`],
+      group: null,
+    };
+  });
 
 const variablePages = (): SitePage[] =>
   Object.entries(variableGroups).map(([id, { title }]) => ({
