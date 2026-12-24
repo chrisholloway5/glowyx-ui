@@ -349,7 +349,8 @@ it("takes other words, a ref and the props of its element", () => {
   const ref = createRef<HTMLElement>();
   render(
     <StrictMode>
-      <Upload
+      <AvatarUpload
+        personName="Ada Lovelace"
         ref={ref}
         id="picture"
         className="mt-4"

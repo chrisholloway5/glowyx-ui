@@ -6,14 +6,17 @@ const load = fixture("../items/image-compare.fixture", "body { margin: 0 }");
 
 declare global {
   interface Window {
-    show: (props?: ImageCompareProps, width?: number) => void;
+    showCompare: (props?: ImageCompareProps, width?: number) => void;
   }
 }
 
 /** The whole is 600 by 300, from the first side, at the upper left corner of the page. */
 async function open(page: Page, props: ImageCompareProps = {}, width = 600) {
   await load(page);
-  await page.evaluate(([props, width]) => window.show(props, width), [props, width] as const);
+  await page.evaluate(([props, width]) => window.showCompare(props, width), [
+    props,
+    width,
+  ] as const);
   await expect(page.getByRole("img", { name: "Red" })).toBeVisible();
 }
 const slider = (page: Page) => page.getByRole("slider", { name: "Compare" });

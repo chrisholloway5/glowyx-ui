@@ -8,7 +8,6 @@ import {
   type ReactElement,
   type ReactNode,
   type Ref,
-  type RefObject,
   useEffect,
   useId,
   useRef,
@@ -781,7 +780,7 @@ function Progress({
 }
 
 interface SaveProps {
-  button: RefObject<HTMLButtonElement>;
+  button: Ref<HTMLButtonElement>;
   labels: AvatarUploadLabels;
   output: AvatarUploadOwnProps["output"];
   isBusy: boolean;

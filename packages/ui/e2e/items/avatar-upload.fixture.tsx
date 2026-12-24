@@ -12,7 +12,7 @@ const portrait = `data:image/svg+xml,${encodeURIComponent(
 )}`;
 
 Object.assign(window, {
-  show: (props: Partial<AvatarUploadProps> = {}, isSent = false) =>
+  showUpload: (props: Partial<AvatarUploadProps> = {}, isSent = false) =>
     root.render(
       <form style={{ padding: 40 }}>
         <AvatarUpload
@@ -23,7 +23,7 @@ Object.assign(window, {
             isSent
               ? () =>
                   new Promise((_done, fail) => {
-                    window.refuse = () => fail(new Error("offline"));
+                    window.refuseUpload = () => fail(new Error("offline"));
                   })
               : undefined
           }
@@ -32,7 +32,7 @@ Object.assign(window, {
       </form>,
     ),
   /** What the form sends: of a picture its name, type, width and the colour of its middle. */
-  sent: async () => {
+  sentPicture: async () => {
     const all = new FormData(document.forms[0]).getAll("picture");
     const [file] = all;
     if (!(file instanceof File)) return all;
@@ -48,6 +48,6 @@ Object.assign(window, {
 
 declare global {
   interface Window {
-    refuse: () => void;
+    refuseUpload: () => void;
   }
 }

@@ -6,8 +6,8 @@ const load = fixture("../items/avatar-upload.fixture", "body { margin: 0 }");
 
 declare global {
   interface Window {
-    show: (props?: Partial<AvatarUploadProps>, isSent?: boolean) => void;
-    sent: () => Promise<unknown[]>;
+    showUpload: (props?: Partial<AvatarUploadProps>, isSent?: boolean) => void;
+    sentPicture: () => Promise<unknown[]>;
   }
 }
 
@@ -28,13 +28,16 @@ async function photo(page: Page) {
 }
 async function open(page: Page, props: Partial<AvatarUploadProps> = {}, isSent = false) {
   await load(page);
-  await page.evaluate(([props, isSent]) => window.show(props, isSent), [props, isSent] as const);
+  await page.evaluate(([props, isSent]) => window.showUpload(props, isSent), [
+    props,
+    isSent,
+  ] as const);
   await expect(page.getByRole("group", { name: "Picture of Ada Lovelace" })).toBeVisible();
 }
 const chooser = (page: Page) => page.locator("[data-slot=avatar-upload-input]");
 const change = (page: Page) => page.getByRole("button", { name: "Change picture of Ada Lovelace" });
 const use = (page: Page) => page.getByRole("button", { name: "Use picture" });
-const sent = (page: Page) => page.evaluate(() => window.sent());
+const sent = (page: Page) => page.evaluate(() => window.sentPicture());
 
 test("a chosen picture is cropped by keyboard and goes into the form, twice over", async ({
   page,
@@ -84,7 +87,7 @@ test("an upload that fails gives the picture back, and the focus stays with the 
   const picture = page.getByRole("img", { name: "Ada Lovelace" });
   await expect(picture).toHaveAttribute("src", /^blob:/);
   await expect(page.getByRole("button", { name: "Cancel upload" })).toBeFocused();
-  await page.evaluate(() => window.refuse());
+  await page.evaluate(() => window.refuseUpload());
   await expect(page.getByText("The picture wasn’t uploaded.")).toBeVisible();
   await expect(picture).toHaveAttribute("src", /^data:/);
   await expect(page.getByRole("button", { name: "Choose a picture" })).toBeFocused();

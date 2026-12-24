@@ -20,7 +20,7 @@ const root = createRoot(document.getElementById("root")!);
 flushSync(() => root.render(<p>Nothing to compare yet</p>));
 
 Object.assign(window, {
-  show: (props: ImageCompareProps = {}, width = 600) =>
+  showCompare: (props: ImageCompareProps = {}, width = 600) =>
     root.render(
       <div style={{ width, height: 3000 }}>
         <ImageCompare {...props}>

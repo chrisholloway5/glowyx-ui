@@ -6,9 +6,8 @@ import type { PropDocs } from "../types.ts";
 const props: PropDocs<AvatarUploadOwnProps> = {
   personName: {
     type: "string",
-    required: true,
     description:
-      "Whose picture it is, or which company's: for the button's name, and for the initials while there is no picture.",
+      "Required. Whose picture it is, or which company's: for the button's name, and for the initials while there is no picture.",
   },
   src: { type: "string | null", description: "The address of the picture there is now." },
   value: {

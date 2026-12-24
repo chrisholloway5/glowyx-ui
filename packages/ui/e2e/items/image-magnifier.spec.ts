@@ -6,14 +6,14 @@ const load = fixture("../items/image-magnifier.fixture", "body { margin: 0 }");
 
 declare global {
   interface Window {
-    show: (props?: Partial<ImageMagnifierProps>, end?: boolean) => void;
+    showMagnifier: (props?: Partial<ImageMagnifierProps>, end?: boolean) => void;
   }
 }
 
 /** The picture is 300 by 200, 100 below the top of the page, at its start or its end. */
 async function open(page: Page, props: Partial<ImageMagnifierProps> = {}, end = false) {
   await load(page);
-  await page.evaluate(([props, end]) => window.show(props, end), [props, end] as const);
+  await page.evaluate(([props, end]) => window.showMagnifier(props, end), [props, end] as const);
   await expect(page.getByRole("button", { name: "Magnify" })).toBeVisible();
 }
 const slot = (page: Page, name: string) => page.locator(`[data-slot=image-magnifier-${name}]`);
@@ -110,8 +110,18 @@ test.describe("with a finger", () => {
     await expect.poll(() => scrolled(page)).toBeGreaterThan(20);
     await expect(slot(page, "lens")).toHaveCount(0);
 
+    // The page still rolls on after the finger has gone, and would take the next drag for its own.
+    let last = -1;
+    await expect
+      .poll(async () => {
+        const before = last;
+        last = await scrolled(page);
+        return last - before;
+      })
+      .toBe(0);
     await page.evaluate(() => scrollTo(0, 0));
     await page.getByRole("button", { name: "Magnify" }).tap();
+    expect(await scrolled(page)).toBe(0);
     await touch("touchStart", 100, 280);
     await touch("touchMove", 120, 270);
     await touch("touchMove", 150, 250);

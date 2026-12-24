@@ -12,7 +12,7 @@ const root = createRoot(document.getElementById("root")!);
 flushSync(() => root.render(<p>No picture yet</p>));
 
 Object.assign(window, {
-  show: (props: Partial<ImageMagnifierProps> = {}, end = false) =>
+  showMagnifier: (props: Partial<ImageMagnifierProps> = {}, end = false) =>
     root.render(
       <div
         style={{

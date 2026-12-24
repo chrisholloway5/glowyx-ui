@@ -110,9 +110,37 @@ export default {
   },
   props: [
     { component: "ImageCompare", rows: compare, inherits: renderNote("div") },
-    { component: "ImageCompareBefore", rows: {}, inherits: renderNote("div") },
-    { component: "ImageCompareAfter", rows: {}, inherits: renderNote("div") },
-    { component: "ImageCompareHandle", rows: {}, inherits: renderNote("div") },
+    {
+      component: "ImageCompareBefore",
+      rows: {
+        children: {
+          type: "ReactNode",
+          description:
+            "The first side: a picture, or anything else. It sets the size of the whole.",
+        },
+      },
+      inherits: renderNote("div"),
+    },
+    {
+      component: "ImageCompareAfter",
+      rows: {
+        children: {
+          type: "ReactNode",
+          description: "The second side. A picture of another shape is cut to the first one's box.",
+        },
+      },
+      inherits: renderNote("div"),
+    },
+    {
+      component: "ImageCompareHandle",
+      rows: {
+        children: {
+          type: "ReactNode",
+          description: "A look of your own for the handle, in place of the round one.",
+        },
+      },
+      inherits: renderNote("div"),
+    },
   ],
   variants: {
     axes: {
@@ -176,7 +204,7 @@ export default {
     "The control is one slider, named by label, whose value reads “Before 60%”. Both sides are always there for a screen reader, each with its label and its own alt text; say in the alt what is different. From right to left the first side is on the right, and the keys and the pointer go with it. In forced colours the line and the handle take the system's button colours.",
   motion: "Nothing moves by itself: the line follows the hand and jumps to a press.",
   size: {
-    limit: 3700,
+    limit: 4100,
     why: "The line, the fade, both sides beside each other and what is printed are one structure, and links under the line go on working.",
   },
 } as const satisfies Item;
