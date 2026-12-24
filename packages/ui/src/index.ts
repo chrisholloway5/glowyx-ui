@@ -264,6 +264,11 @@ export {
   type AppShellProps,
 } from "./components/ui/app-shell.js";
 export {
+  AspectRatio,
+  type AspectRatioOwnProps,
+  type AspectRatioProps,
+} from "./components/ui/aspect-ratio.js";
+export {
   Autocomplete,
   AutocompleteContent,
   type AutocompleteContentProps,
@@ -693,6 +698,7 @@ export {
   type FormSectionTitleProps,
 } from "./components/ui/form-layout.js";
 export { FormValue, type FormValueField, type FormValueProps } from "./components/ui/form-value.js";
+export { Grid, type GridOwnProps, type GridProps } from "./components/ui/grid.js";
 export {
   HoverCard,
   HoverCardActions,
@@ -802,6 +808,12 @@ export {
   type ListOwnProps,
   type ListProps,
 } from "./components/ui/list.js";
+export {
+  LoadMore,
+  type LoadMoreLabels,
+  type LoadMoreOwnProps,
+  type LoadMoreProps,
+} from "./components/ui/load-more.js";
 export {
   LoadState,
   LoadStateEmpty,
@@ -1426,6 +1438,23 @@ export {
   TableSortButton,
   type TableSortButtonProps,
 } from "./components/ui/table.js";
+export {
+  TableOfContents,
+  type TableOfContentsItem,
+  TableOfContentsLink,
+  type TableOfContentsLinkOwnProps,
+  type TableOfContentsLinkProps,
+  TableOfContentsList,
+  type TableOfContentsListOwnProps,
+  type TableOfContentsListProps,
+  type TableOfContentsOwnProps,
+  TableOfContentsProgress,
+  type TableOfContentsProgressOwnProps,
+  type TableOfContentsProgressProps,
+  type TableOfContentsProps,
+  type UseHeadingsOptions,
+  useHeadings,
+} from "./components/ui/table-of-contents.js";
 export {
   Tabs,
   TabsContent,

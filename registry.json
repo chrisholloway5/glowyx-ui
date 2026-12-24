@@ -821,6 +821,18 @@
       ]
     },
     {
+      "name": "load-more",
+      "type": "registry:ui",
+      "title": "Load More",
+      "description": "Brings the next entries of a long list, by a button or as people reach the end.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/load-more.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
@@ -907,6 +919,18 @@
       ]
     },
     {
+      "name": "table-of-contents",
+      "type": "registry:ui",
+      "title": "Table of Contents",
+      "description": "Lists a page's headings beside the text and marks the one being read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/table-of-contents.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -919,6 +943,18 @@
       ]
     },
     {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Holds a fixed shape for a picture, video or map, so that the page doesn't jump.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "container",
       "type": "registry:ui",
       "title": "Container",
@@ -926,6 +962,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/container.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "grid",
+      "type": "registry:ui",
+      "title": "Grid",
+      "description": "Puts things in equal columns, or in as many as fit, with one gap for all.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/grid.tsx",
           "type": "registry:ui"
         }
       ]

@@ -11,6 +11,7 @@ import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
 import appShellItem from "../content/items/app-shell.ts";
 import articleDataItem from "../content/items/article-data.ts";
+import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import auroraItem from "../content/items/aurora.ts";
 import autocompleteItem from "../content/items/autocomplete.ts";
@@ -260,6 +261,7 @@ import formValueItem from "../content/items/form-value.ts";
 import formatUsageItem from "../content/items/format-usage.ts";
 import glowItem from "../content/items/glow.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
+import gridItem from "../content/items/grid.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
@@ -292,6 +294,7 @@ import lineChartItem from "../content/items/line-chart.ts";
 import linkItem from "../content/items/link.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
 import listItem from "../content/items/list.ts";
+import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import marqueeItem from "../content/items/marquee.ts";
@@ -410,6 +413,7 @@ import tabbableItem from "../content/items/tabbable.ts";
 import tableItem from "../content/items/table.ts";
 import tableFileItem from "../content/items/table-file.ts";
 import tableModelItem from "../content/items/table-model.ts";
+import tableOfContentsItem from "../content/items/table-of-contents.ts";
 import tabsItem from "../content/items/tabs.ts";
 import tagItem from "../content/items/tag.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
@@ -597,6 +601,7 @@ export const items: readonly Item[] = [
   breadcrumbsMenuItem,
   collapsibleItem,
   commandItem,
+  loadMoreItem,
   menubarItem,
   navListItem,
   pagerItem,
@@ -604,8 +609,11 @@ export const items: readonly Item[] = [
   sidebarItem,
   skipLinkItem,
   tabNavItem,
+  tableOfContentsItem,
   tabsItem,
+  aspectRatioItem,
   containerItem,
+  gridItem,
   labelledSeparatorItem,
   layoutItemItem,
   overflowListItem,

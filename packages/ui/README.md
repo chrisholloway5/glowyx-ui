@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->161 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->165 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -135,8 +135,8 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Dates and times** (4): Date Field, Date Presets, Relative Time, Time Field
 - **Data display** (13): Avatar, Badge, Card, File Type Icon, Icon Tile, Illustration, Kbd, Show More, Stat, Status, Table, Tag [and 1 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#data-display)
 - **Media** (7): Avatar Extras, Device Frame, Image, Image Cropper, Image Placeholder, Media Player, Waveform
-- **Navigation** (16): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Menubar, Nav List, Pager, Pagination [and 4 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#navigation)
-- **Layout** (9): Container, Labelled Separator, Layout Item, Overflow List, Resizable Panels, Scroll Area, Scroll Fade, Separator, Stack
+- **Navigation** (18): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Load More, Menubar, Nav List, Pager [and 6 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#navigation)
+- **Layout** (11): Aspect Ratio, Container, Grid, Labelled Separator, Layout Item, Overflow List, Resizable Panels, Scroll Area, Scroll Fade, Separator, Stack
 - **Overlays** (12): Alert Dialog, Confirm, Context Menu, Dialog, Dialog Host, Drawer, Hover Card, Menu, Popover, Preview Card, Tooltip, Tooltip: arrow, shortcut and reasons
 - **Feedback** (15): Alert, Alert Actions, Callout, Circular Progress, Empty State, Inline Message, Load State, Progress, Result, Result Mark, Selection Bar, Skeleton [and 3 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#feedback)
 - **Charts** (4): Bar Chart, Donut Chart, Line Chart, Sparkline
@@ -153,7 +153,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->7,425 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->7,499 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

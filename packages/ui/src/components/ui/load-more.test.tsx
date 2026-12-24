@@ -222,7 +222,9 @@ describe("LoadMore", () => {
     const signals: AbortSignal[] = [];
     const fetch = (signal: AbortSignal) => {
       signals.push(signal);
-      return signals.length === 1 ? old.promise : Promise.resolve();
+      // Only the second is answered: the first comes too late, and the third is still under way at the end.
+      if (signals.length === 2) return Promise.resolve();
+      return signals.length === 1 ? old.promise : later().promise;
     };
     const { rerender, unmount } = render(<List fetch={fetch} resetKey="all" />);
     await user.click(button());

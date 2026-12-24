@@ -98,6 +98,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Breadcrumbs Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs-menu/) | A trail that folds its middle into a menu when there is no room, and fits a phone. |
 | [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/) | One section that opens and closes from a trigger. |
 | [Command](https://chrisholloway5.github.io/glowyx-ui/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
+| [Load More](https://chrisholloway5.github.io/glowyx-ui/docs/components/load-more/) | Brings the next entries of a long list, by a button or as people reach the end. |
 | [Menubar](https://chrisholloway5.github.io/glowyx-ui/docs/components/menubar/) | File, Edit, View: a row of menus for apps that work like a desktop program. |
 | [Nav List](https://chrisholloway5.github.io/glowyx-ui/docs/components/nav-list/) | A vertical list of links with groups, icons, counts and nested levels. |
 | [Pager](https://chrisholloway5.github.io/glowyx-ui/docs/components/pager/) | Pages through a list from numbers alone: buttons, range, page size, phone form. |
@@ -105,13 +106,16 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Sidebar](https://chrisholloway5.github.io/glowyx-ui/docs/components/sidebar/) | The side of an app: opens, folds to icons, can be resized, and is a drawer on phones. |
 | [Skip Link](https://chrisholloway5.github.io/glowyx-ui/docs/components/skip-link/) | Lets keyboard users jump past the navigation, straight to the page's content. |
 | [Tab Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/tab-nav/) | Links that look like tabs, for the pages of one thing: overview, activity, settings. |
+| [Table of Contents](https://chrisholloway5.github.io/glowyx-ui/docs/components/table-of-contents/) | Lists a page's headings beside the text and marks the one being read. |
 | [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/) | Panels of content shown one at a time, chosen from a row of tabs. |
 
 ## Layout
 
 | Name | What it is |
 |---|---|
+| [Aspect Ratio](https://chrisholloway5.github.io/glowyx-ui/docs/components/aspect-ratio/) | Holds a fixed shape for a picture, video or map, so that the page doesn't jump. |
 | [Container](https://chrisholloway5.github.io/glowyx-ui/docs/components/container/) | Keeps a page's content at a readable width, with a margin at the sides. |
+| [Grid](https://chrisholloway5.github.io/glowyx-ui/docs/components/grid/) | Puts things in equal columns, or in as many as fit, with one gap for all. |
 | [Labelled Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/labelled-separator/) | A line with a word in it: "or" between two ways to sign in, or a date in a chat. |
 | [Layout Item](https://chrisholloway5.github.io/glowyx-ui/docs/components/layout-item/) | A child of Stack or Grid that hugs its content, fills the space or keeps a size. |
 | [Overflow List](https://chrisholloway5.github.io/glowyx-ui/docs/components/overflow-list/) | A row that shows what fits and gathers the rest under a "more" button. |
