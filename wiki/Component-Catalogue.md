@@ -212,7 +212,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Chart Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-tooltip/) | The values under the pointer or the keyboard cursor, in a card that never gets cut off. |
 | [Chart Zoom](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-zoom/) | Zoom and pan inside a chart by wheel, pinch, drag, buttons or keys. |
 | [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/) | Parts of a whole as a ring, with a legend that lists each value and its share. |
+| [Funnel Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
 | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis, with up to five series, any of which can fill the area beneath it. |
+| [Pie Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/pie-chart/) | Two to six parts of a whole as slices, each with its name beside it. |
 | [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
 
 ## Text effects

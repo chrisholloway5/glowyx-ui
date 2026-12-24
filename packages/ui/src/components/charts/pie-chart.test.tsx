@@ -175,6 +175,14 @@ describe("PieChart", () => {
     expect(slots("label").map((text) => text.textContent)).toEqual(["Part 3 3%"]);
   });
 
+  it("writes on a faded slice in the colour of the page's text", () => {
+    render(chart({ labels: "inside", labelText: "share", value: "Direct" }));
+    const colors = slots("inside").map((text) => text.style.getPropertyValue("--chart-text"));
+    expect(colors).toHaveLength(3);
+    expect(colors[0]).toBe("var(--card-foreground)");
+    expect(colors[1]).not.toBe("var(--card-foreground)");
+  });
+
   it("names the slices in a legend when only numbers stand at them", () => {
     render(chart({ labelText: "value" }));
     expect(

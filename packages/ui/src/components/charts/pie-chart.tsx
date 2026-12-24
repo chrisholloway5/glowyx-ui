@@ -167,6 +167,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
   /** The slice that a Chart Panel around the chart points at. */
   const [shown, setShown] = useState<number | null>(null);
   const front = shown ?? pickedAt;
+  const dimmed = (i: number) => front >= 0 && front !== i;
 
   const classes = sizes[size];
   const half = shape === "half";
@@ -277,7 +278,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
             data-slot={`${slot}-svg`}
             aria-hidden="true"
             viewBox={`${-width / 2} ${top} ${width} ${height}`}
-            className="block h-auto w-full"
+            // A slice that is pulled out far may stand a little over the edge.
+            className="block h-auto w-full overflow-visible"
           >
             <PatternDefs id={patternsId} colors={palette} />
             {marks.map(({ i, row, id, push }) => {
@@ -293,7 +295,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
                 <path
                   key={row}
                   data-slot={`${slot}-slice`}
-                  data-dimmed={front >= 0 && front !== i ? "" : undefined}
+                  data-dimmed={dimmed(i) ? "" : undefined}
                   d={arcPath({ ...arc, inner: 0, outer: radius, gap: slices.length > 1 ? 2 : 0 })}
                   className={cn(
                     mark.className,
@@ -324,16 +326,18 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function PieChart(
                 key={row}
                 data-slot={`${slot}-inside`}
                 className={cn(
-                  "pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 flex-col whitespace-nowrap text-center font-medium text-(--chart-text) tabular-nums forced-colors:rounded-sm forced-colors:bg-[Canvas] forced-colors:px-1 forced-colors:text-[CanvasText]",
+                  "pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 flex-col whitespace-nowrap text-center font-medium text-(--chart-text) tabular-nums [print-color-adjust:exact] forced-colors:rounded-sm forced-colors:bg-[Canvas] forced-colors:px-1 forced-colors:text-[CanvasText]",
                   patterns && "rounded-sm bg-card px-1",
                 )}
                 style={
                   {
                     left: `${round(50 + (x / width) * 100)}%`,
                     top: `${round(((y - top) / height) * 100)}%`,
-                    "--chart-text": patterns
-                      ? "var(--card-foreground)"
-                      : shadeOf(palette[i] as string, 0).text,
+                    // A slice that fades is hardly darker or lighter than the card.
+                    "--chart-text":
+                      patterns || dimmed(i)
+                        ? "var(--card-foreground)"
+                        : shadeOf(palette[i] as string, 0).text,
                   } as CSSProperties
                 }
               >

@@ -1953,6 +1953,18 @@
       ]
     },
     {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "Funnel Chart",
+      "description": "How many get through each step, and where the most are lost.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/funnel-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "line-chart",
       "type": "registry:ui",
       "title": "Line Chart",
@@ -1960,6 +1972,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/line-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart",
+      "type": "registry:ui",
+      "title": "Pie Chart",
+      "description": "Two to six parts of a whole as slices, each with its name beside it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/pie-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7098,6 +7122,18 @@
       ]
     },
     {
+      "name": "funnel-chart-steps",
+      "type": "registry:lib",
+      "title": "Funnel Chart Steps",
+      "description": "How wide each step of a funnel is, and which shares and losses it writes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/funnel-chart-steps.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "geo-projection",
       "type": "registry:lib",
       "title": "Geo Projection",
@@ -7585,6 +7621,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/phone-number.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart-layout",
+      "type": "registry:lib",
+      "title": "Pie Chart Layout",
+      "description": "Which slices a pie has, and where their names stand beside it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/pie-chart-layout.ts",
           "type": "registry:lib"
         }
       ]

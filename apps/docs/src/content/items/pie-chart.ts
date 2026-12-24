@@ -165,10 +165,6 @@ export default {
     },
     except: [
       {
-        when: { labels: ["inside"], state: ["selected"] },
-        why: "Names on the slices are no buttons, so the legend stands there as well.",
-      },
-      {
         when: { labels: ["inside"], size: ["sm"] },
         why: "These names don't fit on slices so small, and stand beside them.",
       },

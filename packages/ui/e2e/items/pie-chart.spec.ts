@@ -54,3 +54,19 @@ test("a narrow chart has its names in the legend, and one set of buttons", async
   await expect(buttons).toHaveCount(5);
   await expect(buttons.filter({ hasText: "Partners" })).toHaveAttribute("aria-pressed", "true");
 });
+
+test("a slice that is pulled far out is drawn whole", async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 2400 });
+  await open(page);
+  const slice = chart(page, "Pulled out").locator('[data-slot="pie-chart-slice"]').nth(1);
+  // The outermost pixels of the slice are its own and not cut off at the edge of the drawing.
+  await slice.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      slice.evaluate((el) => {
+        const { left, width, top } = el.getBoundingClientRect();
+        return document.elementFromPoint(left + width / 2, top + 1) === el;
+      }),
+    )
+    .toBe(true);
+});

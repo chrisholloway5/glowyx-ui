@@ -316,6 +316,8 @@ import formDataItem from "../content/items/form-data.ts";
 import formLayoutItem from "../content/items/form-layout.ts";
 import formValueItem from "../content/items/form-value.ts";
 import formatUsageItem from "../content/items/format-usage.ts";
+import funnelChartItem from "../content/items/funnel-chart.ts";
+import funnelChartStepsItem from "../content/items/funnel-chart-steps.ts";
 import geoProjectionItem from "../content/items/geo-projection.ts";
 import glowItem from "../content/items/glow.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
@@ -414,6 +416,8 @@ import paymentMarkItem from "../content/items/payment-mark.ts";
 import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
+import pieChartItem from "../content/items/pie-chart.ts";
+import pieChartLayoutItem from "../content/items/pie-chart-layout.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
@@ -831,7 +835,9 @@ export const items: readonly Item[] = [
   chartTooltipItem,
   chartZoomItem,
   donutChartItem,
+  funnelChartItem,
   lineChartItem,
+  pieChartItem,
   sparklineItem,
   blurTextItem,
   countUpItem,
@@ -1209,6 +1215,7 @@ export const items: readonly Item[] = [
   formDataItem,
   formValueItem,
   formatUsageItem,
+  funnelChartStepsItem,
   geoProjectionItem,
   glowItem,
   graphDataItem,
@@ -1250,6 +1257,7 @@ export const items: readonly Item[] = [
   pathPulseItem,
   phoneEntryItem,
   phoneNumberItem,
+  pieChartLayoutItem,
   placeFactsItem,
   polarGridItem,
   popupStylesItem,

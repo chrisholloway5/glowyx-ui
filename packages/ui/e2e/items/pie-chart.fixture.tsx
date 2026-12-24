@@ -73,6 +73,27 @@ export function Inside() {
   );
 }
 
+/** The slice at the top is pulled out and picked: it comes out as far as one can. */
+export function Out() {
+  return (
+    <PieChart
+      data={[
+        { from: "Search", orders: 30 },
+        { from: "Direct", orders: 40 },
+        { from: "Email", orders: 30 },
+      ]}
+      index="from"
+      series={orders}
+      shape="half"
+      size="lg"
+      explode={["Direct"]}
+      defaultValue="Direct"
+      label="Pulled out"
+      locale="en-US"
+    />
+  );
+}
+
 export function One() {
   return (
     <PieChart
@@ -94,6 +115,7 @@ if (root)
       <Half />
       <Ten />
       <Inside />
+      <Out />
       <One />
     </main>,
   );

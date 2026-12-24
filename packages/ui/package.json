@@ -513,6 +513,10 @@
       "types": "./dist/lib/format-usage.d.ts",
       "default": "./dist/lib/format-usage.js"
     },
+    "./funnel-chart": {
+      "types": "./dist/components/charts/funnel-chart.d.ts",
+      "default": "./dist/components/charts/funnel-chart.js"
+    },
     "./geo-projection": {
       "types": "./dist/lib/geo-projection.d.ts",
       "default": "./dist/lib/geo-projection.js"
@@ -816,6 +820,10 @@
     "./phone-number": {
       "types": "./dist/lib/phone-number.d.ts",
       "default": "./dist/lib/phone-number.js"
+    },
+    "./pie-chart": {
+      "types": "./dist/components/charts/pie-chart.d.ts",
+      "default": "./dist/components/charts/pie-chart.js"
     },
     "./play-pause-icon": {
       "types": "./dist/components/icons/play-pause-icon.d.ts",

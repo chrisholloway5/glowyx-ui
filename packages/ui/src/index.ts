@@ -122,11 +122,21 @@ export {
   type DonutChartProps,
 } from "./components/charts/donut-chart.js";
 export {
+  FunnelChart,
+  type FunnelChartOwnProps,
+  type FunnelChartProps,
+} from "./components/charts/funnel-chart.js";
+export {
   LineChart,
   type LineChartOwnProps,
   type LineChartProps,
   type LineChartSeries,
 } from "./components/charts/line-chart.js";
+export {
+  PieChart,
+  type PieChartOwnProps,
+  type PieChartProps,
+} from "./components/charts/pie-chart.js";
 export {
   Sparkline,
   type SparklineOwnProps,
