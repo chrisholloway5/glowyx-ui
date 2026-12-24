@@ -160,6 +160,21 @@ describe("useSeekSlider", () => {
     expect(state()).toEqual({ shown: 0, fraction: 0, dragging: false });
   });
 
+  it("asks the next recording for no place of the last one", () => {
+    const onSeek = vi.fn();
+    const { rerender } = render(<Seek time={60} end={200} onSeek={onSeek} settle={250} />);
+    drag("Down", 10);
+    drag("Move", 20);
+    rerender(<Seek time={0} end={null} onSeek={onSeek} settle={250} />);
+    act(() => vi.advanceTimersByTime(300));
+    rerender(<Seek time={0} end={100} onSeek={onSeek} settle={250} />);
+    drag("Move", 30);
+    act(() => vi.advanceTimersByTime(300));
+    drag("Up", 30);
+    expect(onSeek).not.toHaveBeenCalled();
+    expect(state()).toMatchObject({ shown: 0, dragging: false });
+  });
+
   it("doesn't change its words by itself while it has the focus", () => {
     const { rerender } = render(<Seek time={60} end={200} onSeek={() => {}} />);
     act(() => slider().focus());

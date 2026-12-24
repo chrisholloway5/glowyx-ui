@@ -102,6 +102,13 @@ export function useSeekSlider({
 
   const preview = dragging ? shown : null;
   const told = useRef<number | null>(null);
+  // Before the next effect, which forgets that there was a drag.
+  useEffect(() => {
+    if (usable) return;
+    clearTimeout(timer.current);
+    // The pointer may still be down when the next recording is ready: that drag was for the last one.
+    if (told.current !== null) givenUp.current = true;
+  }, [usable]);
   useEffect(() => {
     if (told.current === preview) return;
     told.current = preview;
