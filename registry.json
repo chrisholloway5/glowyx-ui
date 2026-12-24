@@ -400,6 +400,18 @@
       ]
     },
     {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi Select",
+      "description": "Chooses several options from a list and shows them as chips in the field.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/multi-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "native-select",
       "type": "registry:ui",
       "title": "Native Select",
@@ -532,6 +544,18 @@
       ]
     },
     {
+      "name": "range-filter",
+      "type": "registry:ui",
+      "title": "Range Filter",
+      "description": "From and to: two fields, a slider and bars that show how many results lie where.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/range-filter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "ranking-list",
       "type": "registry:ui",
       "title": "Ranking List",
@@ -648,6 +672,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider-scale",
+      "type": "registry:ui",
+      "title": "Slider Scale",
+      "description": "Adds marks, labels, a value bubble and a number field to a slider.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/slider-scale.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8202,6 +8238,18 @@
       ]
     },
     {
+      "name": "change-details",
+      "type": "registry:lib",
+      "title": "Change Details",
+      "description": "The reason, the event and cancel, for a change that no part of Base UI made.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/change-details.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "chart-axis-math",
       "type": "registry:lib",
       "title": "Chart Axis Math",
@@ -9738,6 +9786,18 @@
       ]
     },
     {
+      "name": "multi-select-items",
+      "type": "registry:lib",
+      "title": "Multi Select Items",
+      "description": "What stands in the list of a Multi Select, and in which order.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/multi-select-items.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "nav-collapsed",
       "type": "registry:lib",
       "title": "Nav Collapsed",
@@ -10501,6 +10561,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/skip-link-target.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "slider-math",
+      "type": "registry:lib",
+      "title": "Slider Math",
+      "description": "Where a value stands on a slider, and which value a pointer or a key means.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/slider-math.ts",
           "type": "registry:lib"
         }
       ]

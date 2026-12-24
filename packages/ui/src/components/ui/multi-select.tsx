@@ -15,8 +15,8 @@ import {
   type ReactNode,
   type Ref,
   type RefObject,
+  useCallback,
   useContext,
-  useEffect,
   useId,
   useMemo,
   useRef,
@@ -109,8 +109,12 @@ const english: MultiSelectLabels = {
 };
 
 type Items = readonly unknown[];
+// biome-ignore lint/suspicious/noExplicitAny: a part of MultiSelect can't know the type of its items
+type AnyItem = any; // eslint-disable-line -- as above
 type RootProps = BaseCombobox.Root.Props<unknown, true>;
 type OpenDetails = Parameters<NonNullable<RootProps["onOpenChange"]>>[1];
+
+type HighlightListener = (index: number, byPointer: boolean) => void;
 
 interface MultiSelectContextValue {
   values: Items;
@@ -136,8 +140,8 @@ interface MultiSelectContextValue {
   /** What `onCreate` is at work on. */
   creating: string | undefined;
   createFailed: string | undefined;
-  /** Hears of the row that is highlighted, for a list that draws only those in view. */
-  onHighlight: MutableRefObject<((index: number, byPointer: boolean) => void) | null>;
+  /** Says who hears of the row that is highlighted: a list that draws only those in view. */
+  hearHighlight: (listener: HighlightListener | null) => void;
   isTyping: boolean;
   /** Whether a reset of the form has started it again. */
   restarted: boolean;
@@ -242,7 +246,10 @@ function MultiSelectRoot({
   const labels = { ...english, ...ownLabels };
   const { announce, region } = useAnnounce();
   const input = useRef<HTMLInputElement | null>(null);
-  const onHighlight = useRef<((index: number, byPointer: boolean) => void) | null>(null);
+  const onHighlight = useRef<HighlightListener | null>(null);
+  const hearHighlight = useCallback((listener: HighlightListener | null) => {
+    onHighlight.current = listener;
+  }, []);
   const [allRow, setAllRow] = useState<MultiSelectSelectAllProps | null>(null);
 
   const labelOf = (item: unknown) =>
@@ -270,8 +277,12 @@ function MultiSelectRoot({
 
   const [text, setText] = useState("");
   const [created, setCreated] = useState(none);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a reset of the form empties the field
-  useEffect(() => setText(""), [key]);
+  // A reset of the form empties the field.
+  const [seenKey, setSeenKey] = useState(key);
+  if (seenKey !== key) {
+    setSeenKey(key);
+    setText("");
+  }
   const { contains } = BaseCombobox.useFilter({ multiple: true, locale: props.locale });
   const { compare } = useMemo(
     () => new Intl.Collator(props.locale, { usage: "search", sensitivity: "base" }),
@@ -402,7 +413,7 @@ function MultiSelectRoot({
         setAllRow,
         creating: create.pending ? attempt : undefined,
         createFailed: create.error && attempt === text ? attempt : undefined,
-        onHighlight,
+        hearHighlight,
         isTyping: text !== "",
         restarted: key > 0,
       }}
@@ -542,8 +553,7 @@ export interface MultiSelectFieldOwnProps {
   /** Shows a button that removes all. Default `false`. */
   showClear?: boolean | undefined;
   /** Draws a chip of your own for an item: return a MultiSelectChip. */
-  // biome-ignore lint/suspicious/noExplicitAny: the items' type is known on MultiSelect only
-  children?: ((item: any) => ReactNode) | undefined;
+  children?: ((item: AnyItem) => ReactNode) | undefined;
 }
 
 export type MultiSelectFieldProps = MultiSelectFieldOwnProps &
@@ -935,8 +945,7 @@ const RowContext = createContext<{
 
 export interface MultiSelectListOwnProps {
   /** Draws an option, or a group when `items` are groups. Default: a MultiSelectItem with its label. */
-  // biome-ignore lint/suspicious/noExplicitAny: the items' type is known on MultiSelect only
-  children?: ((item: any, index: number) => ReactNode) | undefined;
+  children?: ((item: AnyItem, index: number) => ReactNode) | undefined;
 }
 
 export type MultiSelectListProps = Omit<BaseCombobox.List.Props, "children"> &
@@ -993,7 +1002,7 @@ function VirtualRows({
   draw: (entry: unknown, index: number) => ReactNode;
   scroller: RefObject<HTMLDivElement | null>;
 }): ReactElement {
-  const { onHighlight } = useMultiSelect("MultiSelectList");
+  const { hearHighlight } = useMultiSelect("MultiSelectList");
   const [active, setActive] = useState(-1);
   /** The row that the keys have just led to. */
   const byKey = useRef(-1);
@@ -1007,15 +1016,13 @@ function VirtualRows({
     keep: kept.filter((index) => index >= 0 && index < entries.length),
   });
   useIsomorphicLayoutEffect(() => {
-    onHighlight.current = (index, byPointer) => {
+    hearHighlight((index, byPointer) => {
       byKey.current = byPointer ? -1 : index;
       setActive(index);
       if (index >= 0 && !byPointer) scrollToIndex(index, { align: "nearest" });
-    };
-    return () => {
-      onHighlight.current = null;
-    };
-  }, [onHighlight, scrollToIndex]);
+    });
+    return () => hearHighlight(null);
+  }, [hearHighlight, scrollToIndex]);
   useIsomorphicLayoutEffect(() => {
     if (byKey.current !== active) return;
     byKey.current = -1;

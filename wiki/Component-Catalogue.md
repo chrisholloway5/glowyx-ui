@@ -43,6 +43,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Listbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/listbox/) | A list that is always open, to choose one or many with mouse or keys. |
 | [Masked Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/masked-input/) | Shapes a number with a fixed pattern while it is typed: IBAN, tax or licence number. |
 | [Mention Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/mention-text/) | Shows a stored text with its mentions as names or links, on a server too. |
+| [Multi Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/multi-select/) | Chooses several options from a list and shows them as chips in the field. |
 | [Native Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/native-select/) | The browser's own select in our look: light, and at its best on phones. |
 | [Number Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-field/) | A number input with minus and plus buttons, limits and formatting. |
 | [Number Pad](https://chrisholloway5.github.io/glowyx-ui/docs/components/number-pad/) | Large number keys for an amount or a code, at a till, on a tablet or a phone. |
@@ -54,6 +55,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Preference Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
 | [Question Flow](https://chrisholloway5.github.io/glowyx-ui/docs/components/question-flow/) | Asks one question at a time and chooses the next by the answer. |
 | [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/) | A set of options where only one can be chosen. |
+| [Range Filter](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-filter/) | From and to: two fields, a slider and bars that show how many results lie where. |
 | [Ranking List](https://chrisholloway5.github.io/glowyx-ui/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
 | [Rating](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
 | [Resizable Textarea](https://chrisholloway5.github.io/glowyx-ui/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
@@ -64,6 +66,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/select/) | Pick one option, or several, from a list that opens from a button. |
 | [Settings List](https://chrisholloway5.github.io/glowyx-ui/docs/components/settings-list/) | Rows of settings, each with its label at one side and its control at the other, for preferences and account pages. |
 | [Slider](https://chrisholloway5.github.io/glowyx-ui/docs/components/slider/) | Pick a value or a range by dragging or with the arrow keys. |
+| [Slider Scale](https://chrisholloway5.github.io/glowyx-ui/docs/components/slider-scale/) | Adds marks, labels, a value bubble and a number field to a slider. |
 | [Spam Trap](https://chrisholloway5.github.io/glowyx-ui/docs/components/spam-trap/) | Keeps simple robots out of a form without a puzzle for people. |
 | [Split Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/split-button/) | A main action with a second button that opens the other ways to do it. |
 | [Switch](https://chrisholloway5.github.io/glowyx-ui/docs/components/switch/) | An on/off control for settings that take effect at once. |

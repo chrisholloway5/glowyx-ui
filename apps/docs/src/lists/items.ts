@@ -70,6 +70,7 @@ import cardClassesItem from "../content/items/card-classes.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
 import cartLineItem from "../content/items/cart-line.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
+import changeDetailsItem from "../content/items/change-details.ts";
 import characterCountItem from "../content/items/character-count.ts";
 import chartAnnotationsItem from "../content/items/chart-annotations.ts";
 import chartAxisItem from "../content/items/chart-axis.ts";
@@ -493,6 +494,8 @@ import mobileNavItem from "../content/items/mobile-nav.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
 import moneyItem from "../content/items/money.ts";
 import monthPickerItem from "../content/items/month-picker.ts";
+import multiSelectItem from "../content/items/multi-select.ts";
+import multiSelectItemsItem from "../content/items/multi-select-items.ts";
 import nativeSelectItem from "../content/items/native-select.ts";
 import navCollapsedItem from "../content/items/nav-collapsed.ts";
 import navItemClassesItem from "../content/items/nav-item-classes.ts";
@@ -579,6 +582,7 @@ import rangeAreaChartItem from "../content/items/range-area-chart.ts";
 import rangeBarChartItem from "../content/items/range-bar-chart.ts";
 import rangeBarMathItem from "../content/items/range-bar-math.ts";
 import rangeCalendarItem from "../content/items/range-calendar.ts";
+import rangeFilterItem from "../content/items/range-filter.ts";
 import rankingListItem from "../content/items/ranking-list.ts";
 import rateLimitItem from "../content/items/rate-limit.ts";
 import ratingItem from "../content/items/rating.ts";
@@ -655,6 +659,8 @@ import skipLinkItem from "../content/items/skip-link.ts";
 import skipLinkTargetItem from "../content/items/skip-link-target.ts";
 import slashToggleIconsItem from "../content/items/slash-toggle-icons.ts";
 import sliderItem from "../content/items/slider.ts";
+import sliderMathItem from "../content/items/slider-math.ts";
+import sliderScaleItem from "../content/items/slider-scale.ts";
 import smallMultiplesItem from "../content/items/small-multiples.ts";
 import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
@@ -930,6 +936,7 @@ export const items: readonly Item[] = [
   listboxItem,
   maskedInputItem,
   mentionTextItem,
+  multiSelectItem,
   nativeSelectItem,
   numberFieldItem,
   numberPadItem,
@@ -941,6 +948,7 @@ export const items: readonly Item[] = [
   preferenceMatrixItem,
   questionFlowItem,
   radioGroupItem,
+  rangeFilterItem,
   rankingListItem,
   ratingItem,
   resizableTextareaItem,
@@ -951,6 +959,7 @@ export const items: readonly Item[] = [
   selectItem,
   settingsListItem,
   sliderItem,
+  sliderScaleItem,
   spamTrapItem,
   splitButtonItem,
   switchItem,
@@ -1528,6 +1537,7 @@ export const items: readonly Item[] = [
   callGridSeatsItem,
   candlestickRowsItem,
   cardClassesItem,
+  changeDetailsItem,
   chartAxisMathItem,
   chartBarsItem,
   chartBoxesItem,
@@ -1657,6 +1667,7 @@ export const items: readonly Item[] = [
   mediaTimeItem,
   mergeClassNameItem,
   moneyItem,
+  multiSelectItemsItem,
   navCollapsedItem,
   navItemClassesItem,
   nearControlItem,
@@ -1721,6 +1732,7 @@ export const items: readonly Item[] = [
   shopDataItem,
   sitePageItem,
   skipLinkTargetItem,
+  sliderMathItem,
   smallMultiplesDataItem,
   sphereItem,
   springItem,

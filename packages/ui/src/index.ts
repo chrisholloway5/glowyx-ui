@@ -2303,6 +2303,37 @@ export {
   type MonthSingleChoice,
 } from "./components/ui/month-picker.js";
 export {
+  MultiSelect,
+  MultiSelectChip,
+  type MultiSelectChipOwnProps,
+  type MultiSelectChipProps,
+  MultiSelectContent,
+  type MultiSelectContentProps,
+  type MultiSelectDetails,
+  MultiSelectEmpty,
+  type MultiSelectEmptyProps,
+  MultiSelectField,
+  type MultiSelectFieldOwnProps,
+  type MultiSelectFieldProps,
+  MultiSelectGroup,
+  MultiSelectGroupLabel,
+  type MultiSelectGroupLabelProps,
+  type MultiSelectGroupProps,
+  MultiSelectItem,
+  type MultiSelectItemProps,
+  type MultiSelectLabels,
+  MultiSelectList,
+  type MultiSelectListOwnProps,
+  type MultiSelectListProps,
+  type MultiSelectOwnProps,
+  type MultiSelectProps,
+  MultiSelectSelectAll,
+  type MultiSelectSelectAllOwnProps,
+  type MultiSelectSelectAllProps,
+  MultiSelectStatus,
+  type MultiSelectStatusProps,
+} from "./components/ui/multi-select.js";
+export {
   NativeSelect,
   NativeSelectGroup,
   type NativeSelectGroupProps,
@@ -2888,6 +2919,24 @@ export {
   type WholeDateRange,
 } from "./components/ui/range-calendar.js";
 export {
+  RangeFilter,
+  type RangeFilterCommitDetails,
+  type RangeFilterDetails,
+  RangeFilterFields,
+  type RangeFilterFieldsProps,
+  RangeFilterHistogram,
+  type RangeFilterHistogramOwnProps,
+  type RangeFilterHistogramProps,
+  type RangeFilterLabels,
+  type RangeFilterOwnProps,
+  type RangeFilterProps,
+  RangeFilterSlider,
+  type RangeFilterSliderOwnProps,
+  type RangeFilterSliderProps,
+  type RangeFilterSummary,
+  type RangeFilterValue,
+} from "./components/ui/range-filter.js";
+export {
   RankingList,
   type RankingListItem,
   type RankingListLabels,
@@ -3284,6 +3333,20 @@ export {
   SliderValue,
   type SliderValueProps,
 } from "./components/ui/slider.js";
+export {
+  SliderBubble,
+  type SliderBubbleOwnProps,
+  type SliderBubbleProps,
+  SliderInput,
+  type SliderInputOwnProps,
+  type SliderInputProps,
+  SliderMark,
+  type SliderMarkOwnProps,
+  type SliderMarkProps,
+  SliderMarks,
+  type SliderMarksOwnProps,
+  type SliderMarksProps,
+} from "./components/ui/slider-scale.js";
 export {
   SortableGroup,
   type SortableGroupOwnProps,
@@ -4878,6 +4941,7 @@ export type {
   SequenceNote,
   SequenceStep,
 } from "./lib/sequence-diagram-rows.js";
+export type { SliderScale } from "./lib/slider-math.js";
 export {
   iconSizes,
   iconWeights,

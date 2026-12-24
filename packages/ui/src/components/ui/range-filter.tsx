@@ -296,6 +296,8 @@ const fieldHeight = { sm: "h-8", md: "h-10", lg: "h-11" };
 
 type Drafts = [from: number | null | undefined, to: number | null | undefined];
 
+const untouched: Drafts = [undefined, undefined];
+
 const isCrossed = ([from, to]: RangeFilterValue) => from !== null && to !== null && from > to;
 
 /** Leaves the field and comes back, since a number field takes over what was typed when it is left. */
@@ -319,18 +321,24 @@ export const RangeFilterFields = forwardRef<HTMLDivElement, RangeFilterFieldsPro
     const messageId = useId();
     const inputs = [useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null)] as const;
     /** What was typed and isn't the filter's yet. A ref too: leaving a field changes and settles it at once. */
-    const drafts = useRef<Drafts>([undefined, undefined]);
-    const [drawn, setDrawn] = useState<Drafts>(drafts.current);
+    const drafts = useRef<Drafts>(untouched);
+    const [drawn, setDrawn] = useState(untouched);
     const [refused, setRefused] = useState(false);
     const draft = (next: Drafts) => {
       drafts.current = next;
       setDrawn(next);
     };
     const [from, to] = value;
-    // biome-ignore lint/correctness/useExhaustiveDependencies: a new value, from the slider or the page, is newer than what was typed, and a reset of the form forgets it
-    useEffect(() => {
-      draft([undefined, undefined]);
+    // A new value, from the slider or the page, is newer than what was typed. And a reset of the form
+    // forgets that.
+    const [seen, setSeen] = useState({ from, to, resets });
+    if (seen.from !== from || seen.to !== to || seen.resets !== resets) {
+      setSeen({ from, to, resets });
+      setDrawn(untouched);
       setRefused(false);
+    }
+    useIsomorphicLayoutEffect(() => {
+      drafts.current = untouched;
     }, [from, to, resets]);
 
     const typed = (): Ends => {
@@ -352,7 +360,7 @@ export const RangeFilterFields = forwardRef<HTMLDivElement, RangeFilterFieldsPro
         setRefused(hasLeft);
         return;
       }
-      draft([undefined, undefined]);
+      draft(untouched);
       const details = changeDetails<RangeFilterDetails>(reason, event);
       if (filter.change(crossed ? [next[1], next[0]] : next, details)) {
         filter.commit({ reason, event });

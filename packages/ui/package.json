@@ -1045,6 +1045,10 @@
       "types": "./dist/components/ui/month-picker.d.ts",
       "default": "./dist/components/ui/month-picker.js"
     },
+    "./multi-select": {
+      "types": "./dist/components/ui/multi-select.d.ts",
+      "default": "./dist/components/ui/multi-select.js"
+    },
     "./native-select": {
       "types": "./dist/components/ui/native-select.d.ts",
       "default": "./dist/components/ui/native-select.js"
@@ -1317,6 +1321,10 @@
       "types": "./dist/components/ui/range-calendar.d.ts",
       "default": "./dist/components/ui/range-calendar.js"
     },
+    "./range-filter": {
+      "types": "./dist/components/ui/range-filter.d.ts",
+      "default": "./dist/components/ui/range-filter.js"
+    },
     "./ranking-list": {
       "types": "./dist/components/ui/ranking-list.d.ts",
       "default": "./dist/components/ui/ranking-list.js"
@@ -1536,6 +1544,10 @@
     "./slider": {
       "types": "./dist/components/ui/slider.d.ts",
       "default": "./dist/components/ui/slider.js"
+    },
+    "./slider-scale": {
+      "types": "./dist/components/ui/slider-scale.d.ts",
+      "default": "./dist/components/ui/slider-scale.js"
     },
     "./small-multiples": {
       "types": "./dist/components/charts/small-multiples.d.ts",
