@@ -40,14 +40,19 @@ describe("the brand presets", () => {
     },
   );
 
-  // Components set words in the main colour on a quiet fill, and on a tint of that colour.
+  // Components set words in the main colour on a quiet fill, and on a tint of that colour. A screen
+  // rounds each colour to one of 256 steps, which costs up to 0.02 of the 4.5.
   it.each(cases)("$name: words in it read on a quiet fill with every grey", ({ own, values }) => {
     const mode = own["primary-foreground"].includes("0.99 ") ? "light" : "dark";
     const problems = [{}, ...Object.values(grays).map((gray) => grayValues(gray, mode))].flatMap(
       (quiet) =>
-        ["var(--muted)", "color-mix(in oklab, var(--primary) 10%, var(--card))"]
+        [
+          "var(--muted)",
+          "color-mix(in oklab, var(--primary) 10%, var(--card))",
+          "color-mix(in oklab, var(--primary) 10%, var(--background))",
+        ]
           .map((fill) => ratioOf("var(--primary)", fill, { ...values, ...quiet }))
-          .filter((ratio) => ratio < 4.5),
+          .filter((ratio) => ratio < 4.52),
     );
     expect(problems).toEqual([]);
   });
