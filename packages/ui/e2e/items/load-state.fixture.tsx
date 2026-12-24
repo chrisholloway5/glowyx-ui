@@ -21,7 +21,8 @@ function App() {
         label="Orders"
         status={status}
         refetching={refetching}
-        keepContent={false}
+        // Without it a refetch would show the skeleton too.
+        keepContent={refetching}
         onRetry={() => setStatus("success")}
       >
         <div style={{ height: 420 }}>Forty orders</div>

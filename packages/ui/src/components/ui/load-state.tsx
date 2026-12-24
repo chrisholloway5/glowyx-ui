@@ -295,13 +295,15 @@ export const LoadState = forwardRef<HTMLElement, LoadStateProps>(function LoadSt
   /** The last outcome. A new try doesn't change it. */
   const [outcome, setOutcome] = useState<View>("loading");
 
-  const hasContent = outcome === "ready" || outcome === "stale" || Boolean(updatedAt);
+  // What came at `updatedAt` may have been an empty list, and there is nothing to keep of that.
+  const hasContent = outcome === "ready" || outcome === "stale" || (Boolean(updatedAt) && !isEmpty);
   let view: View;
-  if (status === "success") view = isEmpty ? "empty" : "ready";
+  if (status === "success" && refetching && !keepContent) view = "loading";
+  else if (status === "success") view = isEmpty ? "empty" : "ready";
   else if (status === "error") view = keepContent && hasContent ? "stale" : "error";
   // The error stays until there is an answer: without it the page would jump for each try.
   else view = keepContent || outcome === "error" ? outcome : "loading";
-  if (status !== "pending" && view !== outcome) setOutcome(view);
+  if (status !== "pending" && view !== "loading" && view !== outcome) setOutcome(view);
 
   const busy = status === "pending" || refetching || trying;
   const failed = view === "error" || view === "stale";

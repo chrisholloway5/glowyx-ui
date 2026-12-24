@@ -139,6 +139,24 @@ describe("LoadState", () => {
     expect(slot("error")).toBeInTheDocument();
   });
 
+  it("goes back to the skeleton for a refetch too with keepContent={false}", async () => {
+    const { show } = setup({ status: "success", keepContent: false });
+    show({ status: "success", refetching: true, keepContent: false });
+    await wait(250);
+    expect(slot("loading")).toBeInTheDocument();
+    expect(slot("bar")).toBeNull();
+    show({ status: "success", keepContent: false });
+    await wait(400);
+    expect(screen.getByText("Order 1042")).toBeInTheDocument();
+  });
+
+  it("shows the error when there was nothing before, and no old content over a gap", async () => {
+    const { show } = setup({ status: "success", isEmpty: true, updatedAt: NOW });
+    show({ status: "error", isEmpty: true, updatedAt: NOW });
+    expect(slot("stale")).toBeNull();
+    expect(screen.getByRole("heading")).toHaveTextContent("Orders could not be loaded");
+  });
+
   it("says that there is nothing", async () => {
     const { show, said } = setup();
     await wait(250);
