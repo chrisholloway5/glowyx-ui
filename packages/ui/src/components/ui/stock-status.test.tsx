@@ -123,6 +123,37 @@ describe("StockStatus", () => {
     expect(slot("detail")).toBeNull();
   });
 
+  it("keeps the state and the detail apart in the name of a link around them", () => {
+    for (const variant of ["text", "badge"] as const) {
+      const { unmount } = render(
+        <a href="/mug">
+          <StockStatus variant={variant} status="pre-order" detail="Ships on 12 January" />
+        </a>,
+      );
+      expect(screen.getByRole("link")).toHaveAccessibleName("Pre-order Ships on 12 January");
+      unmount();
+    }
+  });
+
+  it("changes its words after a page translator has wrapped them", () => {
+    for (const variant of ["text", "badge", "dot"] as const) {
+      const { rerender, unmount } = render(
+        <StockStatus variant={variant} status="pre-order" detail="Ships on 12 January" />,
+      );
+      const walker = document.createTreeWalker(root() as Node, NodeFilter.SHOW_TEXT);
+      const texts: Text[] = [];
+      while (walker.nextNode()) texts.push(walker.currentNode as Text);
+      for (const text of texts) {
+        const font = document.createElement("font");
+        text.replaceWith(font);
+        font.append(text);
+      }
+      rerender(<StockStatus variant={variant} status="in-stock" />);
+      expect(root()).toHaveTextContent(/^In stock ?$/);
+      unmount();
+    }
+  });
+
   it("merges className last, forwards its ref, renders another element and on a server", () => {
     const ref = createRef<HTMLSpanElement>();
     render(<StockStatus count={9} ref={ref} render={<p />} className="text-foreground" />);

@@ -142,12 +142,12 @@ export const StockStatus = forwardRef<HTMLSpanElement, StockStatusProps>(functio
     <>
       <span data-slot="stock-status-label" className="font-medium text-foreground">
         {words}
-      </span>
+      </span>{" "}
       {hasDetail && (
-        <>
-          <span aria-hidden="true">{" · "}</span>
-          <span data-slot="stock-status-detail">{detail}</span>
-        </>
+        // The spaces stand outside the dot, or a name made of both would run the words together.
+        <span>
+          <span aria-hidden="true">·</span> <span data-slot="stock-status-detail">{detail}</span>
+        </span>
       )}
     </>
   );
@@ -184,8 +184,12 @@ export const StockStatus = forwardRef<HTMLSpanElement, StockStatusProps>(functio
             )}
           />
           <span data-slot="stock-status-words" className="sr-only">
-            {words}
-            {hasDetail && <>, {detail}</>}
+            <span>{words}</span>
+            {hasDetail && (
+              <span>
+                , <span>{detail}</span>
+              </span>
+            )}
           </span>
         </>
       ) : variant === "badge" ? (
@@ -199,8 +203,11 @@ export const StockStatus = forwardRef<HTMLSpanElement, StockStatusProps>(functio
             )}
           >
             <Icon aria-hidden="true" />
-            {words}
-          </Badge>
+            {/* In an element of its own, or a page translator breaks it when the icon changes. */}
+            <span data-slot="stock-status-label" className="min-w-0">
+              {words}
+            </span>
+          </Badge>{" "}
           {hasDetail && (
             <span data-slot="stock-status-detail" className="wrap-break-word min-w-0">
               {detail}
