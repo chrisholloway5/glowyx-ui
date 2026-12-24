@@ -199,38 +199,73 @@ test("the frames people get show whole rows, in order", async ({ page, browserNa
   });
 });
 
-test.describe("for a visitor from Germany", () => {
-  test.use({ locale: "de-DE" });
+/** What the page notes of a count in every frame. */
+interface Frame {
+  text: string;
+  /** Where each reel is in its time, in ms. */
+  clocks: number[];
+}
 
-  test("switches the language in mid-count, and doesn't start again", async ({ page }) => {
-    // Noted in the page, frame by frame: a slow machine could miss the first language altogether.
-    await page.addInitScript(() => {
-      const clock: number[] = [];
-      const texts = new Set<string>();
-      Object.assign(window, { clock, texts });
-      const look = () => {
-        const reel = document
-          .getAnimations()
-          .find((a) => (a as CSSAnimation).animationName === "glowyx-count-up-reel");
-        if (reel) {
-          clock.push(Number(reel.currentTime));
-          texts.add(document.querySelector("[aria-hidden]")?.textContent ?? "");
+/**
+ * Opens a scene that React takes over when the first language has been seen: this far into the count,
+ * or after its end. Not after a time, which a slow machine could spend before the first frame.
+ */
+async function switchLanguage(page: Page, scene: string, when: number | "ended") {
+  await page.addInitScript((when) => {
+    const frames: Frame[] = [];
+    Object.assign(window, { frames });
+    let loaded = false;
+    const look = () => {
+      const all = document.getAnimations() as CSSAnimation[];
+      const reels = all.filter((a) => a.animationName === "glowyx-count-up-reel");
+      const copy = document.querySelector("[data-glowyx-count-up] [aria-hidden]");
+      if (copy) {
+        const clocks = reels.map((reel) => Number(reel.currentTime));
+        frames.push({ text: (copy.textContent ?? "").replace(/\s/g, " "), clocks });
+        const cooling = all.some((a) => a.animationName === "glowyx-count-up-ink");
+        const now = when === "ended" ? clocks.length > 0 && !cooling : (clocks[0] ?? 0) > when;
+        if (now && !loaded) {
+          loaded = true;
+          const script = document.createElement("script");
+          script.src = `${location.href}.js`;
+          document.body.append(script);
         }
-        requestAnimationFrame(look);
-      };
+      }
       requestAnimationFrame(look);
-    });
-    const root = await open(page, "Visitor", { hydrate: 300 });
-    await expect(root).toHaveAttribute("data-reveal", "done");
-    const { clock, texts } = await page.evaluate(() => {
-      const { clock, texts } = window as unknown as { clock: number[]; texts: Set<string> };
-      return { clock, texts: [...texts].map((text) => text.replace(/\s/g, " ")) };
-    });
-    expect(texts).toEqual(["$12,480.50", "12.480,50 $"]);
-    expect(clock.length).toBeGreaterThan(20);
-    expect(clock).toEqual([...clock].sort((a, b) => a - b));
+    };
+    requestAnimationFrame(look);
+  }, when);
+  const root = await open(page, scene, { hydrate: "never" });
+  await expect(root).toHaveAttribute("data-reveal", "done");
+  const frames = await page.evaluate(() => (window as unknown as { frames: Frame[] }).frames);
+  const texts = [...new Set(frames.map(({ text }) => text))];
+  const clocks = frames.map((frame) => frame.clocks).filter(({ length }) => length > 0);
+  return { texts, clocks };
+}
+
+for (const { locale, scene, first, second } of [
+  { locale: "de-DE", scene: "Visitor", first: "$12,480.50", second: "12.480,50 $" },
+  { locale: "en-IN", scene: "Lakh", first: "148,000", second: "1,48,000" },
+  { locale: "ja-JP", scene: "Compact", first: "1.2M", second: "124万" },
+]) {
+  test.describe(`for a visitor with ${locale}`, () => {
+    test.use({ locale });
+
+    for (const when of [300, "ended"] as const) {
+      const moment = when === "ended" ? "after the count" : "in mid-count";
+      test(`switches the language ${moment}, and doesn't start again`, async ({ page }) => {
+        const { texts, clocks } = await switchLanguage(page, scene, when);
+        expect(texts).toEqual([first, second]);
+        expect(clocks.length).toBeGreaterThan(5);
+        // In step, but for the last digits of a start time, which Firefox rounds.
+        const apart = clocks.filter((reels) => Math.max(...reels) - Math.min(...reels) > 1);
+        expect(apart).toEqual([]);
+        const run = clocks.map((reels) => reels[0] ?? Number.NaN);
+        expect(run).toEqual([...run].sort((a, b) => a - b));
+      });
+    }
   });
-});
+}
 
 test("a new value goes on from the number on screen, up and down", async ({ page }) => {
   const root = await open(page, "Changing");

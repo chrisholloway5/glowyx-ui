@@ -237,6 +237,42 @@ describe("CountUp", () => {
     });
   });
 
+  // 148,000 is 1,48,000 in India. A digit that is taken out and put back begins its count again.
+  it.each(["de-DE", "en-IN", "hi-IN"])(
+    "moves no digit when the language changes to %s",
+    (locale) => {
+      const { rerender } = render(<CountUp value={148000} locale="en-US" />);
+      const observer = new MutationObserver(() => {});
+      observer.observe(visible().querySelector("[dir=ltr]") as HTMLElement, { childList: true });
+      rerender(<CountUp value={148000} locale={locale} />);
+      expect(visible().textContent).toBe(new Intl.NumberFormat(locale).format(148000));
+      const moved = observer.takeRecords().flatMap(({ removedNodes }) => [...removedNodes]);
+      expect(moved.map((node) => node.firstChild?.textContent)).toEqual([]);
+    },
+  );
+
+  it("puts a place that only the new language has on the clock of the others", () => {
+    const { rerender } = render(<CountUp value={148000} locale="en-US" />);
+    const animations = [
+      { animationName: "pulse", startTime: 5 },
+      { animationName: "glowyx-count-up-reel", startTime: 100 },
+      { animationName: "glowyx-count-up-ink", startTime: 100 },
+      { animationName: "glowyx-count-up-reel", startTime: null },
+      { animationName: "glowyx-count-up-ink", startTime: null },
+    ];
+    setAnimations(animations);
+    rerender(<CountUp value={148000} locale="en-IN" />);
+    expect(animations.map(({ startTime }) => startTime)).toEqual([5, 100, 100, 100, 100]);
+    expect(root()).not.toHaveAttribute("data-reveal");
+  });
+
+  it("is done when the count had ended before the page hydrated", () => {
+    // Its reels hold their last row, so they are still there.
+    setAnimations([{ animationName: "glowyx-count-up-reel", startTime: 100 }]);
+    render(<CountUp value={148000} locale="en-US" />);
+    expect(root()).toHaveAttribute("data-reveal", "done");
+  });
+
   it("writes en-US on the server", () => {
     expect(renderToString(<CountUp value={1234.5} />)).toMatch(/sr-only[^>]*>1,234\.5</);
   });

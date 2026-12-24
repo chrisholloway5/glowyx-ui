@@ -19,6 +19,24 @@ export function Visitor() {
   );
 }
 
+/** India writes 1,48,000, with a sign that English doesn't have. */
+export function Lakh() {
+  return (
+    <p>
+      <CountUp value={148000} />
+    </p>
+  );
+}
+
+/** 1.2M has two digits, and Japan's 124万 has three. */
+export function Compact() {
+  return (
+    <p>
+      <CountUp value={1240000} format={{ notation: "compact" }} />
+    </p>
+  );
+}
+
 const values = [9000, 9500, 4200, 8000, 1234, 7000];
 
 export function Changing() {

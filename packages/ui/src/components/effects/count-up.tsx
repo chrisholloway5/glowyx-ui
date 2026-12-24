@@ -114,8 +114,9 @@ function plan({ value, from, moving }: Span, count: number, formatter: Intl.Numb
   let place = 0;
   const cells = glyphs.map(({ type, text }): Cell => {
     const digit = isDigit(type);
-    // Digits are counted from the right, so a change of language keeps each one's element.
-    const name = digit ? `digit-${places - place}` : type;
+    // Places are counted from the right, and a sign goes with the digit after it, so a change of
+    // language keeps each element where it is. React would start a moved one again.
+    const name = `${digit ? "digit" : type}-${places - place}`;
     seen[name] = (seen[name] ?? 0) + 1;
     const plain: Cell = {
       key: `${name}:${seen[name]}`,
@@ -159,6 +160,12 @@ function plan({ value, from, moving }: Span, count: number, formatter: Intl.Numb
     numbers: amounts.map((amount) => (still ? value : (value * amount) / target)),
   };
 }
+
+/** The count's own animations: an app may have put others on the same element. */
+const playing = (root: Element | null, name = "") =>
+  ((root?.getAnimations?.({ subtree: true }) ?? []) as CSSAnimation[]).filter((each) =>
+    each.animationName?.startsWith(`glowyx-count-up-${name}`),
+  );
 
 export interface CountUpOwnProps {
   /** The number to count to. It ends on exactly this, as the formatter writes it. */
@@ -222,12 +229,23 @@ export const CountUp = forwardRef<HTMLElement, CountUpProps>(function CountUp(
   const { cells, numbers } = useMemo(() => plan(span, count, formatter), [span, count, formatter]);
   const wait = span.moving ? 0 : safeSeconds(delay);
 
+  // A place that only the new language has joins the count where the others are. When they have all
+  // ended, as before a late hydration, the reveal is done: their reels hold on, so no event says so.
+  useEffect(() => {
+    if (!cells.some((cell) => cell.column)) return;
+    const all = playing(ref.current);
+    const starts = all.map((each) => Number(each.startTime ?? Number.POSITIVE_INFINITY));
+    const began = Math.min(...starts);
+    for (const each of all) {
+      if (began < Number.POSITIVE_INFINITY && each.startTime !== began) each.startTime = began;
+    }
+    if (all.length > 0 && playing(ref.current, "ink").length === 0) settle();
+  }, [cells, settle]);
+
   // A new value counts on from the number on screen, which the running reel knows.
   useEffect(() => {
     if (Object.is(span.value, value)) return;
-    const reel = ref.current
-      ?.getAnimations?.({ subtree: true })
-      .find((each) => (each as CSSAnimation).animationName === "glowyx-count-up-reel");
+    const [reel] = playing(ref.current, "reel");
     // NaN without a reel, which makes the comparison below false.
     const row = Math.floor((Number(reel?.currentTime) - wait * 1000) / rowTime);
     setSpan(

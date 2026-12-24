@@ -67,7 +67,7 @@ export default {
   // Its props take any number, format and colour, so there are no looks to list.
   variants: null,
   size: {
-    limit: 2_800,
+    limit: 2_900,
     why: "It works out every row of the count for each digit, in any language's digits, before the first paint. That is what lets CSS play it without a render for each frame.",
   },
   accessibility:
