@@ -8,7 +8,7 @@ export default {
   category: "themes",
   keywords: ["font size", "text size", "large text", "zoom", "type scale", "accessibility"],
   usage:
-    'export function Help() {\n  return (\n    <article className="letters-large">\n      <h2>Opening times</h2>\n      <p>We are open from 9 to 17, and until 20 on Thursday.</p>\n    </article>\n  );\n}',
+    'export function Help() {\n  return (\n    <article className="letters-large">\n      <h2 className="text-lg">Opening times</h2>\n      <p className="text-sm">We are open from 9 to 17, and until 20 on Thursday.</p>\n    </article>\n  );\n}',
   notes: [
     {
       id: "values",
@@ -18,7 +18,7 @@ export default {
     {
       id: "what-follows",
       title: "What follows",
-      text: "The text of every component, and line heights with it. With Tailwind your own `text-sm`, `text-lg` and so on follow as well, also where your theme has given them other sizes. The height of a button and of a field stays: it has room for the largest text. Take `density-touch` with it where they should grow too.",
+      text: "The text of every component, and line heights with it. With Tailwind your own `text-sm`, `text-lg` and so on follow as well, also where your theme has given them other sizes. The height of a button and of a field stays: it has room for the largest text. Take `density-touch` with it where they should grow too. Text without a size, such as a bare `p`, stays as the browser has it.",
     },
     {
       id: "copied",

@@ -166,8 +166,8 @@ export default {
     {
       id: "cookie",
       title: "Written by the server",
-      text: 'With `storage="cookie"` a server can write the classes itself. The mode can be `"system"`, which only the device knows, so keep the script. Reading a cookie makes a page in Next.js dynamic: for a static one stay with the local storage and the script.',
-      code: 'const theme = { storage: "cookie" } satisfies ThemeScriptOptions;\n\nexport default async function RootLayout({ children }: { children: ReactNode }) {\n  const { mode, settings } = settingsFromCookie((await headers()).get("cookie"), theme);\n  const classes = themeClasses({ mode: mode === "system" ? undefined : mode, ...settings });\n  return (\n    <html lang="en" className={classes} suppressHydrationWarning>\n      <head>\n        <ThemeScript {...theme} />\n      </head>\n      <body>\n        <ThemeProvider {...theme}>{children}</ThemeProvider>\n      </body>\n    </html>\n  );\n}',
+      text: 'With `storage="cookie"` a server can write the classes itself. The mode can be `"system"`, which only the device knows, so keep the script. Reading a cookie makes a page in Next.js dynamic: for a static one stay with the local storage and the script. A new app has `cacheComponents` in its `next.config.ts` and needs the line with `instant`; without that setting, leave it out.',
+      code: 'const theme = { storage: "cookie" } satisfies ThemeScriptOptions;\n\n// For cacheComponents in next.config.ts.\nexport const instant = false;\n\nexport default async function RootLayout({ children }: { children: ReactNode }) {\n  const { mode, settings } = settingsFromCookie((await headers()).get("cookie"), theme);\n  const classes = themeClasses({ mode: mode === "system" ? undefined : mode, ...settings });\n  return (\n    <html lang="en" className={classes} suppressHydrationWarning>\n      <head>\n        <ThemeScript {...theme} />\n      </head>\n      <body>\n        <ThemeProvider {...theme}>{children}</ThemeProvider>\n      </body>\n    </html>\n  );\n}',
     },
     {
       id: "forced",
