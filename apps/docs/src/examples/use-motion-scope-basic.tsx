@@ -31,7 +31,7 @@ function OnAir({ station, programme }: { station: string; programme: string }) {
     <li className="flex items-center gap-3 rounded-lg border border-border bg-card p-4">
       <span
         aria-hidden="true"
-        className="size-2.5 shrink-0 animate-pulse rounded-full bg-primary motion-reduce:animate-none"
+        className="size-2.5 shrink-0 animate-pulse rounded-full bg-primary motion-reduce:animate-none forced-colors:bg-[Highlight]"
         style={{ animationPlayState: paused ? "paused" : "running" }}
       />
       <span className="min-w-0">
