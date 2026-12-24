@@ -123,6 +123,12 @@ describe("WaffleChart", () => {
     ]);
   });
 
+  it("leaves no empty column when columns fill unevenly", () => {
+    render(<Energy cells={12} columns={5} direction="columns" />);
+    expect(all("svg")[0]).toHaveAttribute("viewBox", "0 0 40 30");
+    expect(document.querySelectorAll("use")).toHaveLength(12);
+  });
+
   it("draws circles, or an icon", () => {
     const { rerender } = render(<Energy mark="circle" />);
     expect(all("shape")[0]?.style.getPropertyValue("rx")).toBe("5px");

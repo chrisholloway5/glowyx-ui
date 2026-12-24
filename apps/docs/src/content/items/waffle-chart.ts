@@ -46,7 +46,7 @@ const waffleChartProps = {
     type: '"square" | "circle" | ReactElement',
     default: '"square"',
     description:
-      "What stands for a unit. An icon of your own is an svg with a viewBox that draws in currentColor; it is in the page once, however many there are.",
+      "What stands for a unit. An icon of your own is an svg with a viewBox that draws in currentColor, such as one of lucide-react; it is in the page once, however many there are.",
   },
   legend: {
     type: '"end" | "bottom" | "none"',
@@ -72,7 +72,7 @@ const waffleChartProps = {
   onValueChange: {
     type: "(value) => void",
     description:
-      'Called with the part that was picked, and with null when it is pressed again. With it the names in the legend are buttons, so legend="none" and onValueChange together don\'t compile.',
+      'Called with the part that was picked, and with null when it is pressed again. With it the names in the legend are buttons, so with legend="none" nothing can be picked.',
   },
   idKey: {
     type: "LabelKey<T>",
@@ -201,7 +201,7 @@ export default {
     {
       id: "counting",
       title: "How squares are given out",
-      text: "The squares always add up to `cells`. Each part gets its whole ones, and those left over go to the parts that are nearest to their next one. A part above zero has at least one square, taken from the largest, and its share is written as `<1%`. In the same way a `total` that isn't quite reached keeps one muted square.",
+      text: "The squares always add up to `cells`. Each part gets its whole ones, and those left over go to the parts that are nearest to their next one. A part above zero has at least one square, taken from the largest, and its share is written as `<1%`. In the same way a `total` that isn't quite reached keeps one muted square, and its shares never read 100% together.",
     },
     {
       id: "waffle-or-donut",

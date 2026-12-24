@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import {
+  cloneElement,
   type ForwardedRef,
   forwardRef,
   type MouseEvent,
@@ -14,7 +15,13 @@ import { useOwnState } from "../../hooks/chart-context.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
 import { seriesStyle } from "../../lib/chart-marks.js";
-import { isPart, mergeShares, type ShareRow, shareColors } from "../../lib/chart-shares.js";
+import {
+  isPart,
+  mergeShares,
+  OTHER_SHARE,
+  type ShareRow,
+  shareColors,
+} from "../../lib/chart-shares.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import {
   type ChartSeries,
@@ -62,7 +69,7 @@ export interface WaffleChartOwnProps<T extends object>
   value?: string | null | undefined;
   /** The part that is picked to begin with. */
   defaultValue?: string | null | undefined;
-  /** The part that was picked, and null when it is pressed again. With it the legend's names are buttons. */
+  /** The part that was picked, and null when it is pressed again. With it the legend's names are buttons, so with `legend="none"` nothing can be picked. */
   onValueChange?: ((value: string | null) => void) | undefined;
   /** The field that holds a row's id, where two rows may have the same name. Default the index field. */
   idKey?: LabelKey<T> | undefined;
@@ -78,13 +85,7 @@ export interface WaffleChartOwnProps<T extends object>
   largestText?: string | undefined;
 }
 
-/** Picking needs names that one can see and press. */
-type LegendAndPick =
-  | { legend?: "end" | "bottom" | undefined }
-  | { legend: "none"; defaultValue?: undefined; onValueChange?: undefined };
-
 export type WaffleChartProps<T extends object> = WaffleChartOwnProps<T> &
-  LegendAndPick &
   Omit<PartProps<"figure">, "children" | "defaultValue">;
 
 /** The props with the row type erased, which `forwardRef` needs: the exported chart is cast back to its generic form. */
@@ -169,8 +170,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function WaffleChart(
   const tints = shareColors(drawn, data.length, colors?.length ? colors : palette, MOST);
 
   const count = Math.max(1, Math.round(cells) || 1);
-  const across = Math.min(count, Math.max(1, Math.round(columns) || 1));
-  const down = Math.ceil(count / across);
+  const asked = Math.min(count, Math.max(1, Math.round(columns) || 1));
+  const down = Math.ceil(count / asked);
+  // Filled column by column, fewer columns than asked for may take them all: 12 in 5 columns are 4 of 3.
+  const across = direction === "columns" ? Math.ceil(count / down) : asked;
   const shared = shareCells(values, count, whole);
   let next = 0;
   const parts = drawn.map((row, i) => {
@@ -230,7 +233,14 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function WaffleChart(
       : undefined,
   };
 
-  const icon = typeof mark === "string" ? null : mark;
+  // By attributes too: in a copy made by <use>, Chromium goes by an icon's own width of 24 and not by the class.
+  const icon =
+    typeof mark === "string"
+      ? null
+      : cloneElement(mark as ReactElement<{ width?: string; height?: string }>, {
+          width: "100%",
+          height: "100%",
+        });
   const marks = (from: number, to: number) =>
     Array.from({ length: to - from }, (_, i) => from + i).map((cell) => {
       const { column, row } = cellPlace(cell, across, down, direction);
@@ -369,6 +379,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function WaffleChart(
                     data-dimmed={active && active.id !== part ? "" : undefined}
                     className={cn(
                       "transition-opacity duration-150 data-dimmed:opacity-35 motion-reduce:transition-none",
+                      canPick && part !== OTHER_SHARE && "cursor-pointer",
                       look.className,
                     )}
                     style={look.style}

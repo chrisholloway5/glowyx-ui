@@ -2,6 +2,12 @@ import { shares } from "./chart-utils.js";
 
 // How the parts of a whole share out the cells of a Waffle Chart, and where a cell stands.
 
+/** What is left of `total`: below zero when the values are more. A sum like 0.1 + 0.2 may miss its total by a hair. */
+function leftOf(values: readonly number[], total: number): number {
+  const left = total - values.reduce((all, value) => all + value, 0);
+  return Math.abs(left) <= total * 1e-9 ? 0 : left;
+}
+
 /**
  * How many of `count` cells each value gets, by the largest remainder, and what is left for the rest of `total`. They
  * always add up to `count`. What is more than nothing gets at least one cell, the rest too, so that a goal which isn't
@@ -13,7 +19,7 @@ export function shareCells(
   total?: number | undefined,
 ): { cells: number[]; rest: number } {
   const sum = values.reduce((all, value) => all + value, 0);
-  const left = Math.max(0, (total ?? sum) - sum);
+  const left = total === undefined ? 0 : Math.max(0, leftOf(values, total));
   const whole = sum + left;
   if (!(whole > 0)) return { cells: values.map(() => 0), rest: count };
 
@@ -42,14 +48,18 @@ export function shareCells(
 
 /**
  * Each value's percentage: of the sum, or of `total` where there is one, and then more than 100 together when they are
- * more than it.
+ * more than it. Short of `total` they are never 100 together: the largest gives one away, as it does with its cells.
  */
 export function sharePercents(values: readonly number[], total?: number | undefined): number[] {
   if (total === undefined || !(total > 0)) return shares(values);
-  const left = total - values.reduce((all, value) => all + value, 0);
-  return left < 0
-    ? values.map((value) => Math.round((value / total) * 100))
-    : shares([...values, left]).slice(0, -1);
+  const left = leftOf(values, total);
+  if (left < 0) return values.map((value) => Math.round((value / total) * 100));
+  const percents = shares([...values, left]);
+  if (left > 0 && percents.at(-1) === 0) {
+    const most = percents.indexOf(Math.max(...percents));
+    percents[most] = (percents[most] as number) - 1;
+  }
+  return percents.slice(0, -1);
 }
 
 export type WaffleDirection = "rows" | "columns";

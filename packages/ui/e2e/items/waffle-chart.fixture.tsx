@@ -41,9 +41,32 @@ function Alone() {
   );
 }
 
+/** An icon with a size of its own, as icon libraries draw them. */
+function Icons() {
+  return (
+    <WaffleChart
+      data={parts}
+      index="part"
+      series={{ key: "share", label: "Share" }}
+      label="Energy by source"
+      locale="en-US"
+      data-testid="icons"
+      cells={4}
+      columns={2}
+      legend="none"
+      mark={
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect width="24" height="24" />
+        </svg>
+      }
+    />
+  );
+}
+
 createRoot(document.getElementById("root") as HTMLElement).render(
   <>
     <Energy />
     <Alone />
+    <Icons />
   </>,
 );

@@ -32,6 +32,12 @@ describe("shareCells", () => {
     expect(shareCells([999], 100, 1000)).toEqual({ cells: [99], rest: 1 });
   });
 
+  it("is full at the total, also when the sum misses it by a hair", () => {
+    const tenths = Array.from({ length: 10 }, () => 0.1);
+    expect(shareCells(tenths, 100, 1).rest).toBe(0);
+    expect(sharePercents(tenths, 1)).toEqual(tenths.map(() => 10));
+  });
+
   it("is full past the total", () => {
     expect(shareCells([90, 30], 100, 100)).toEqual({ cells: [75, 25], rest: 0 });
   });
@@ -54,6 +60,12 @@ describe("sharePercents", () => {
   it("is of the total where there is one", () => {
     expect(sharePercents([31], 100)).toEqual([31]);
     expect(sharePercents([90, 60], 100)).toEqual([90, 60]);
+  });
+
+  it("is never 100 together before the total is reached", () => {
+    expect(sharePercents([999], 1000)).toEqual([99]);
+    expect(sharePercents([600, 399], 1000)).toEqual([59, 40]);
+    expect(sharePercents([1000], 1000)).toEqual([100]);
   });
 });
 
