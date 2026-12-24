@@ -26,6 +26,7 @@ const Site = ({ from, ...props }: MobileNavProps & Pick<MobileNavContentProps, "
             <MobileNavGroup label="Shop" href="/shop">
               <MobileNavGroup label="Lamps">
                 <MobileNavLink href="/shop/lamps/table">Table lamps</MobileNavLink>
+                <MobileNavLink href="/shop/lamps/floor">Floor lamps</MobileNavLink>
               </MobileNavGroup>
             </MobileNavGroup>
             <MobileNavLink href="#prices">Prices</MobileNavLink>
@@ -54,6 +55,7 @@ export const Top = () => <Site from="top" />;
 export const Drill = () => <Site levels="drill" />;
 export const TopDrill = () => <Site from="top" levels="drill" />;
 export const Current = () => <Site path="/shop/lamps/table" />;
+export const CurrentDrill = () => <Site levels="drill" path="/shop/lamps/table" />;
 export const Back = () => <Site backCloses />;
 export const RightToLeft = () => (
   <DirectionProvider direction="rtl">

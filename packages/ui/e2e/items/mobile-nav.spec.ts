@@ -106,3 +106,21 @@ test("right to left it comes from the left", async ({ page }) => {
     .poll(() => content(page).evaluate((el) => Math.round(el.getBoundingClientRect().left)))
     .toBe(0);
 });
+
+for (const name of ["Current", "CurrentDrill"]) {
+  test(`in forced colours the current row starts where the others do: ${name}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await open(page, name);
+    await menu(page).click();
+    await expect(page.getByRole("link", { name: "Table lamps" })).toBeInViewport();
+    // Both at once, for they may still slide.
+    const starts = await page
+      .getByRole("link", { name: /^(Table|Floor) lamps$/ })
+      .locator("[data-slot$=-text]")
+      .evaluateAll((texts) => texts.map((text) => text.getBoundingClientRect().left));
+    expect(starts).toHaveLength(2);
+    expect(starts[0]).toBe(starts[1]);
+  });
+}

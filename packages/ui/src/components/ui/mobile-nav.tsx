@@ -123,9 +123,14 @@ function jumpTo(place: string) {
     location.hash = place;
     return;
   }
-  const target = document.getElementById(decodeURIComponent(place.slice(1)));
-  if (target) target.scrollIntoView();
-  else scrollTo(0, 0);
+  if (place === "#" || place === "#top") return scrollTo(0, 0);
+  let id = place.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // Not everything in an address is written in its code, "#50%" for instance.
+  }
+  document.getElementById(id)?.scrollIntoView();
 }
 
 /** Whether a press on a link leaves this page where it is: in a new tab, or as a download. */
@@ -342,7 +347,12 @@ export interface MobileNavContentOwnProps {
   /** The name of the close button. Default `"Close"`. */
   closeLabel?: string | undefined;
   /** Where the drawer goes in the page. Default: the end of the body. */
-  container?: HTMLElement | ShadowRoot | null | RefObject<HTMLElement | ShadowRoot | null>;
+  container?:
+    | HTMLElement
+    | ShadowRoot
+    | null
+    | RefObject<HTMLElement | ShadowRoot | null>
+    | undefined;
 }
 export type MobileNavContentProps = MobileNavContentOwnProps &
   Omit<ComponentPropsWithoutRef<"div">, "title">;
@@ -365,6 +375,8 @@ type PanelProps = Omit<MobileNavContentProps, "from">;
 /** The visible part of the window, whatever bars a phone shows. */
 const drawerClasses = [
   "data-[swipe-direction=left]:h-dvh data-[swipe-direction=right]:h-dvh",
+  // The strip beside it doesn't grow with large text, which needs the room.
+  "data-[swipe-direction=left]:w-[min(24rem,calc(100vw-min(3rem,15vw)))] data-[swipe-direction=right]:w-[min(24rem,calc(100vw-min(3rem,15vw)))]",
   // A phone on its side has its camera at one of the ends.
   "pt-[env(safe-area-inset-top)] pe-[max(env(safe-area-inset-left),env(safe-area-inset-right))]",
   "*:data-[slot=drawer-inner]:gap-0 *:data-[slot=drawer-inner]:p-0",
@@ -617,6 +629,8 @@ export const MobileNavList = forwardRef<HTMLElement, MobileNavListProps>(functio
 const rowClasses = cn(
   navItemClasses({ variant: "plain", size: "lg" }),
   "min-h-12 items-start rounded-none px-5 py-3 text-foreground pointer-coarse:min-h-12 pointer-coarse:py-3",
+  // In forced colours the current row has a ::before, and in the row it would push the text in.
+  "forced-colors:before:absolute",
   "[:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted/60 [&[aria-current]:not([aria-current=false])]:text-primary",
 );
 /** Inside a group: a little smaller, and further in. */

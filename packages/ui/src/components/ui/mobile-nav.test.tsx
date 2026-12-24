@@ -170,6 +170,37 @@ describe("MobileNav", () => {
     await waitFor(() => expect(content()).toBeNull());
   });
 
+  it("jumps a second time to a place whose name is no code, and stays when there is none", async () => {
+    const scrolled = vi.fn();
+    vi.spyOn(window, "scrollTo").mockImplementation(scrolled);
+    const jumped = vi.fn();
+    render(
+      <MobileNav>
+        <MobileNavTrigger />
+        <MobileNavContent>
+          <MobileNavList>
+            <MobileNavLink href="#50%">Half price</MobileNavLink>
+            <MobileNavLink href="#gone">Gone</MobileNavLink>
+          </MobileNavList>
+        </MobileNavContent>
+      </MobileNav>,
+    );
+    const place = document.createElement("div");
+    place.id = "50%";
+    place.scrollIntoView = jumped;
+    document.body.append(place);
+    for (const name of ["Half price", "Gone"]) {
+      history.replaceState(null, "", name === "Gone" ? "#gone" : "#50%");
+      await user.click(trigger());
+      await user.click(await screen.findByRole("link", { name }));
+      await waitFor(() => expect(content()).toBeNull());
+      await act(() => new Promise((done) => setTimeout(done, 20)));
+    }
+    place.remove();
+    expect(jumped).toHaveBeenCalledOnce();
+    expect(scrolled).not.toHaveBeenCalled();
+  });
+
   it("closes when its button is no longer shown", async () => {
     const onOpenChange = vi.fn();
     render(<Site defaultOpen onOpenChange={onOpenChange} />);
