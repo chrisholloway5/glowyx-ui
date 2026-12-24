@@ -19,8 +19,8 @@ interface KeyPress {
   metaKey: boolean;
   altKey: boolean;
   shiftKey: boolean;
-  isComposing?: boolean;
-  nativeEvent?: { isComposing?: boolean };
+  isComposing?: boolean | undefined;
+  nativeEvent?: { isComposing?: boolean | undefined } | undefined;
   getModifierState(key: string): boolean;
 }
 
