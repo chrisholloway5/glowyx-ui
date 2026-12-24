@@ -24,7 +24,6 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { fieldTriggerClasses } from "../../lib/field-trigger-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
-import { mergeClassName } from "../../lib/merge-class-name.js";
 import { tabbableIn } from "../../lib/tabbable.js";
 
 /** What a ComboboxValue takes from the trigger around it. */
@@ -73,9 +72,9 @@ export interface ComboboxTriggerOwnProps {
   /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
   variant?: FieldVariant | undefined;
   /** What shows while nothing is chosen. Screen readers read it as a hint, not as the value. */
-  placeholder?: ReactNode;
+  placeholder?: ReactNode | undefined;
   /** An icon before the value. Decoration, so it isn't read. */
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
   /** Shows a button that clears the choice, or all of them with `multiple`. Default `false`. */
   showClear?: boolean | undefined;
   /** Accessible name of the clear button. Default `"Clear selection"`. */
@@ -84,7 +83,10 @@ export interface ComboboxTriggerOwnProps {
 
 export interface ComboboxTriggerProps
   extends ComboboxTriggerOwnProps,
-    Omit<BaseCombobox.Trigger.Props, keyof ComboboxTriggerOwnProps> {}
+    Omit<BaseCombobox.Trigger.Props, keyof ComboboxTriggerOwnProps | "className"> {
+  /** Classes for the frame, or for the button with `render`. */
+  className?: string | undefined;
+}
 
 /**
  * Looks like SelectTrigger, and opens a list that has a ComboboxSearch on top. Put it where
@@ -144,14 +146,12 @@ export const ComboboxTrigger = forwardRef<HTMLButtonElement, ComboboxTriggerProp
           data-slot="combobox-frame"
           // From a prop: a Field says it by itself.
           {...(wrong && { "data-invalid": "" })}
-          className={mergeClassName(
-            [
-              fieldTriggerClasses.frame,
-              fieldClasses.height[size],
-              fieldClasses.text[size],
-              fieldVariants[variant ?? inherited],
-            ],
-            className as string | undefined,
+          className={cn(
+            fieldTriggerClasses.frame,
+            fieldClasses.height[size],
+            fieldClasses.text[size],
+            fieldVariants[variant ?? inherited],
+            className,
           )}
         >
           <BaseCombobox.Trigger
@@ -202,7 +202,7 @@ export const ComboboxTrigger = forwardRef<HTMLButtonElement, ComboboxTriggerProp
 
 export interface ComboboxValueOwnProps {
   /** Draws the value, or the list of them with `multiple`. It isn't called while nothing is chosen. Default: the label of the item. */
-  children?: BaseCombobox.Value.Props["children"];
+  children?: BaseCombobox.Value.Props["children"] | undefined;
 }
 
 export interface ComboboxValueProps
@@ -275,7 +275,10 @@ export interface ComboboxSearchOwnProps {
 
 export interface ComboboxSearchProps
   extends ComboboxSearchOwnProps,
-    Omit<BaseCombobox.Input.Props, "disabled" | "readOnly" | "required"> {}
+    Omit<BaseCombobox.Input.Props, "disabled" | "readOnly" | "required" | "className"> {
+  /** Classes for the row. */
+  className?: string | undefined;
+}
 
 /**
  * The search field in the popup of a ComboboxTrigger: the first thing in ComboboxContent. It takes
@@ -342,7 +345,7 @@ export const ComboboxSearch = forwardRef<HTMLInputElement, ComboboxSearchProps>(
           "relative -mx-1 -mt-1 mb-1 flex h-10 shrink-0 items-center gap-2 border-border border-b px-3 pointer-coarse:h-11",
           // The line below it says that the letters go in here, and not to the footer.
           "transition-[border-color] duration-150 focus-within:border-ring motion-reduce:transition-none forced-colors:focus-within:border-[Highlight]",
-          className as string | undefined,
+          className,
         )}
       >
         <SearchIcon

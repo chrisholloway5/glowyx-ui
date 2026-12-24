@@ -117,7 +117,7 @@ export default {
     {
       id: "value",
       title: "How the value looks",
-      text: "The trigger shows the label of what is chosen, also when it is no longer among the items. To draw it in another way, put a `ComboboxValue` with a function in it. Several values are best shown as a number: names beside each other are soon cut off.",
+      text: "The trigger shows the label of what is chosen, also when it is no longer among the items. To draw it in another way, put a `ComboboxValue` with a function in it. Words beside a picture go in a `<span>`, so that a long name ends in dots. Several values are best shown as a number: names beside each other are soon cut off.",
       code: '<ComboboxTrigger placeholder="Any label">\n  <ComboboxValue>{(chosen: string[]) => chosen.length + " labels"}</ComboboxValue>\n</ComboboxTrigger>',
     },
     {
