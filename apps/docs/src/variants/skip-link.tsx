@@ -2,8 +2,8 @@ import { SkipLink } from "glowyx-ui";
 import type { CombinationOf } from "../content/item.ts";
 import type skipLink from "../content/items/skip-link.ts";
 
-/** Out of the corner of the window, and in sight without the focus. */
-const shown = "static w-max not-focus-within:not-active:[clip-path:none]";
+/** Out of the corner of the window, as wide as its words, and in sight without the focus. */
+const shown = "static w-max max-w-none not-focus-within:not-active:[clip-path:none]";
 
 const several = [
   { href: "#skip-link-one", label: "Skip to content" },
