@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { fontForCli, fontProblems, googleFonts } from "./font.ts";
+import { fontForCli, fontProblems, fontRounds, googleFonts } from "./font.ts";
 
 const inter = {
   family: "Inter",
@@ -53,6 +53,13 @@ it("says which text gets a font that isn't the app's own", () => {
     "code, kbd, pre, samp",
     "h1, h2, h3, h4, h5, h6",
   ]);
+});
+
+// An app has one font for each variable, and the next one takes its place.
+it("puts fonts for the same variable into different rounds", () => {
+  const variables = { a: "--font-sans", b: "--font-mono", c: "--font-sans", d: "--font-serif" };
+  const variableOf = (name: string) => variables[name as keyof typeof variables];
+  expect(fontRounds(["a", "b", "c", "d"], variableOf)).toEqual([["a", "b", "d"], ["c"]]);
 });
 
 it("finds a font that Google Fonts doesn't have so", () => {

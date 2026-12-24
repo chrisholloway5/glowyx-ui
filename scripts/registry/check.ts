@@ -37,7 +37,7 @@ import {
   sharedPackages,
   typecheck,
 } from "./apps.ts";
-import { fontForCli, fontProblems, googleFonts } from "./font.ts";
+import { fontForCli, fontProblems, fontRounds, googleFonts } from "./font.ts";
 import {
   type Folders,
   fontInstallProblems,
@@ -264,32 +264,37 @@ async function tryFonts(names: readonly string[], packages: string): Promise<voi
   own.dependencies.next = "^16.0.0";
   writeFileSync(packageJson, JSON.stringify(own));
 
-  const addresses = names.map(addressOf);
+  const rounds = fontRounds(names, (name) => served(name).font?.variable);
   const flags = ["--yes"];
   const inVite = async () => {
-    await add(vite.app, addresses, { flags, env: vite.npm.env });
-    const styles = stylesOf(vite.app);
-    expectNone(names.flatMap((name) => fontInstallProblems(styles, served(name))));
+    for (const round of rounds) {
+      await add(vite.app, round.map(addressOf), { flags, env: vite.npm.env });
+      const styles = stylesOf(vite.app);
+      expectNone(round.flatMap((name) => fontInstallProblems(styles, served(name))));
+    }
     // Tailwind has to take the rules which the CLI wrote. The packages it only noted aren't there.
     writeFileSync(
       join(vite.app, "src/index.css"),
-      styles.replace(/^@import "@fontsource.*$/gm, ""),
+      stylesOf(vite.app).replace(/^@import "@fontsource.*$/gm, ""),
     );
     writeFileSync(join(vite.app, "src/main.tsx"), 'import "./index.css";\n');
     await buildApp(vite.app);
   };
   const inNext = async () => {
-    await add(next.app, addresses, { flags, env: next.npm.env });
-    const written = readFileSync(layout, "utf8");
-    const problems = names.flatMap((name) => {
-      const { import: google = "", variable = "" } = served(name).font ?? {};
-      return [`${google}({`, `variable:'${variable}'`]
-        .filter((text) => !written.includes(text))
-        .map((text) => `src/app/layout.tsx: lacks ${text}, which ${name} brings`);
-    });
-    const [taken] = /(?<!-)\bfont-(?:serif|mono|heading)\b/.exec(written) ?? [];
-    if (taken) problems.push(`src/app/layout.tsx: html has ${taken}, which isn't for all its text`);
-    expectNone(problems);
+    for (const round of rounds) {
+      await add(next.app, round.map(addressOf), { flags, env: next.npm.env });
+      const written = readFileSync(layout, "utf8");
+      const problems = round.flatMap((name) => {
+        const { import: google = "", variable = "" } = served(name).font ?? {};
+        return [`${google}({`, `variable:'${variable}'`]
+          .filter((text) => !written.includes(text))
+          .map((text) => `src/app/layout.tsx: lacks ${text}, which ${name} brings`);
+      });
+      const [taken] = /(?<!-)\bfont-(?:serif|mono|heading)\b/.exec(written) ?? [];
+      if (taken)
+        problems.push(`src/app/layout.tsx: html has ${taken}, which isn't for all its text`);
+      expectNone(problems);
+    }
   };
   await together([inVite, inNext]);
 }

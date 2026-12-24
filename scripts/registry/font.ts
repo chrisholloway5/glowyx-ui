@@ -49,6 +49,22 @@ export function fontForCli(font: FontItem["font"]): CliFont {
   };
 }
 
+/** These fonts in as few rounds as will do, with no two for the same variable in one round. */
+export function fontRounds(
+  names: readonly string[],
+  variableOf: (name: string) => string | undefined,
+): string[][] {
+  const rounds: string[][] = [];
+  for (const name of names) {
+    const free = rounds.find((round) =>
+      round.every((other) => variableOf(other) !== variableOf(name)),
+    );
+    if (free) free.push(name);
+    else rounds.push([name]);
+  }
+  return rounds;
+}
+
 /** What next/font/google knows of a family. */
 interface GoogleFont {
   weights: string[];
