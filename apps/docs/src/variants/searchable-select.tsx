@@ -29,7 +29,11 @@ export default function SearchableSelectVariant({
   const [box, setBox] = useState<HTMLDivElement | null>(null);
   return (
     // An open one is only looked at here: each would take the focus from the next.
-    <div ref={setBox} inert={drawn} className={drawn ? "h-64 w-56" : "w-56 max-w-full"}>
+    <div
+      ref={setBox}
+      inert={drawn || undefined}
+      className={drawn ? "h-64 w-56" : "w-56 max-w-full"}
+    >
       <Combobox
         items={names}
         defaultValue={state === "placeholder" ? null : "Hillside"}

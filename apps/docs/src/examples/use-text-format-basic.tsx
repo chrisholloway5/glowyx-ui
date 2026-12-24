@@ -23,7 +23,7 @@ export default function UseTextFormatBasic() {
         dir="ltr"
         inputMode="numeric"
         autoComplete="off"
-        className="tabular-nums rtl:text-right"
+        className="tabular-nums rtl:text-end"
       />
       <FieldDescription>
         {number.length < 12 ? `${12 - number.length} of 12 digits to go.` : `Kept as ${number}.`}
