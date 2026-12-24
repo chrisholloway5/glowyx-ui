@@ -6,8 +6,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { wcagContrast } from "culori";
 import * as glowyx from "glowyx-ui";
+import { createElement, type ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { prerender } from "react-dom/static";
 import { compile } from "tailwindcss";
+import { transformWithOxc } from "vite";
 import { beforeAll, describe, expect, it } from "vitest";
 import { sourceLine } from "../../../content/source-line";
 import { files } from "../../../lists/files";
@@ -29,6 +32,12 @@ beforeAll(async () => {
   page = new DOMParser().parseFromString(html, "text/html");
   snippets = [...page.querySelectorAll("pre")].map((pre) => pre.textContent);
 });
+
+/** What a config file of the page exports. */
+async function configWith(text: string) {
+  const { code } = await transformWithOxc(snippetWith(text), "config.ts");
+  return new Function(code.replace("export default", "return"))();
+}
 
 /** The one snippet of the page that holds `text`. */
 function snippetWith(text: string): string {
@@ -82,12 +91,14 @@ describe("Getting started", () => {
     expect(sheets).toHaveLength(3);
     for (const sheet of sheets) {
       // Only their own lines: the package's stylesheets aren't built when this runs.
-      const css = sheet.replace(/@(import|source|source not) "[^"]*glowyx-ui[^;]*;/g, "");
+      const own = sheet.replace(/@(import|source|source not) "[^"]*glowyx-ui[^;]*;/g, "");
+      const css = `${own}\n@source inline("dark:underline tw:dark:underline");`;
       const { default: tailwind } = await import("@tailwindcss/postcss");
       const result = await postcss([tailwind({ base: styles, optimize: false })]).process(css, {
         from: join(import.meta.dirname, "app.css"),
       });
       expect(result.css).toContain("@layer theme");
+      expect(result.css).toContain("dark\\:underline:where(.dark, .dark *)");
     }
   });
 
@@ -132,12 +143,78 @@ describe("Getting started", () => {
             : readFileSync(createRequire(import.meta.url).resolve("tailwindcss/index.css"), "utf8"),
       }),
     });
-    const css = build(["tw:p-2"]);
+    const css = build(["tw:p-2", "tw:dark:underline", "tw:bg-primary"]);
     // Unlayered, ours would take padding and borders off shadcn/ui's parts. The layer is one of our
     // own, so that what an app puts in `components` wins over ours too.
     expect(css).toMatch(/@layer theme, base, glowyx,\s+components, utilities;/);
     expect(css).toMatch(/@layer glowyx \{\s*\.ours \{/);
     expect(css).toMatch(/@layer utilities \{\s*\.tw\\:p-2 \{/);
+    // Its own dark: classes follow .dark, as ours do.
+    expect(css).toMatch(/\.tw\\:dark\\:underline:where\(\.dark, \.dark \*\) \{/);
+    expect(css).not.toContain("prefers-color-scheme");
+    // "tw:bg-primary makes no CSS"
+    expect(css).not.toContain("bg-primary");
+  });
+
+  // Vite's index.html takes the script as HTML, a Next.js layout as JSX. In JSX, the lint of new
+  // Next.js apps refuses > " ' and } (react/no-unescaped-entities), and Biome's refuses
+  // dangerouslySetInnerHTML. So its strings are in backticks.
+  it("gives a dark-mode script that runs as HTML and as JSX, and passes the lint there", async () => {
+    /** The code between the two tags, which hold nothing else. */
+    const inScript = (html: string) => {
+      expect(html.startsWith("<script>") && html.endsWith("</script>")).toBe(true);
+      return html.slice("<script>".length, -"</script>".length);
+    };
+    const snippet = snippetWith("prefers-color-scheme");
+    const script = inScript(snippet);
+    expect(script).toContain("matchMedia");
+    expect(script).not.toMatch(/[<>"'{}]/);
+
+    const { code } = await transformWithOxc(`const element = ${snippet}`, "layout.jsx", {
+      jsx: { runtime: "classic" },
+    });
+    const element: ReactElement = new Function("React", `${code}\nreturn element;`)({
+      createElement,
+    });
+    const rendered = inScript(renderToStaticMarkup(element));
+
+    for (const source of [script, rendered]) {
+      const turnsDark = (saved: string | null, systemIsDark: boolean) => {
+        const root = document.createElement("html");
+        root.className = "font";
+        new Function("localStorage", "matchMedia", "document", source)(
+          { getItem: (key: string) => (key === "theme" ? saved : null) },
+          (query: string) => ({
+            matches: query === "(prefers-color-scheme: dark)" && systemIsDark,
+          }),
+          { documentElement: root },
+        );
+        expect(root.classList.contains("font")).toBe(true);
+        return root.classList.contains("dark");
+      };
+      expect([turnsDark(null, true), turnsDark(null, false)]).toEqual([true, false]);
+      expect([turnsDark("dark", false), turnsDark("light", true)]).toEqual([true, false]);
+    }
+  });
+
+  it("gives webpack a PostCSS config that builds Tailwind", async () => {
+    const { plugins } = await configWith("@tailwindcss/postcss");
+    expect(Object.keys(plugins)).toEqual(["@tailwindcss/postcss"]);
+    const require = createRequire(import.meta.url);
+    const { default: tailwind } = await import("@tailwindcss/postcss");
+    const postcss = createRequire(require.resolve("@tailwindcss/postcss"))("postcss");
+    const { css } = await postcss([
+      tailwind({ base: styles, ...plugins["@tailwindcss/postcss"] }),
+    ]).process('@import "tailwindcss"; @source inline("flex");', {
+      from: join(import.meta.dirname, "app.css"),
+    });
+    expect(css).toContain(".flex");
+  });
+
+  it("names our package, and only that, in the Next.js config for webpack", async () => {
+    expect(await configWith("optimizePackageImports")).toEqual({
+      experimental: { optimizePackageImports: ["glowyx-ui"] },
+    });
   });
 
   it("names only variables that the theme sets", () => {

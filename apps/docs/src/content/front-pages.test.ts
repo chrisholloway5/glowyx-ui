@@ -176,6 +176,13 @@ describe("the front pages", () => {
     expect(given.filter((css) => !guide.includes(css))).toEqual([]);
   });
 
+  it("the package README and Getting started give the same Next.js config", () => {
+    const [config = ""] = read("packages/ui/README.md").split("```ts\n").slice(1);
+    const lines = config.split("\n```")[0] ?? "";
+    expect(lines).toContain('"glowyx-ui"');
+    expect(read("apps/docs/src/app/docs/getting-started/page.tsx")).toContain(lines);
+  });
+
   it("README.md gives the install command before its first heading", () => {
     expect(read("README.md").split(/^## /m)[0]).toContain("```bash\nnpm install glowyx-ui\n```");
   });
@@ -209,6 +216,17 @@ describe("the front pages", () => {
     expect(read(page).replace(/\s+/g, " ")).toContain(
       "a server component that imports an interactive component, such as Button, sends every component to the browser",
     );
+  });
+
+  // A new Next.js app has Tailwind CSS set up for Turbopack only.
+  it.each([
+    "packages/ui/README.md",
+    "apps/docs/src/app/docs/getting-started/page.tsx",
+    "wiki/FAQ.md",
+  ])("%s says what Tailwind CSS needs with webpack", (page) => {
+    const text = read(page);
+    expect(text).toContain("@tailwindcss/postcss");
+    expect(text).toContain("postcss.config.mjs");
   });
 
   it.each(pages)("%s names npm scripts that exist", (page) => {

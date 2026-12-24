@@ -12,8 +12,8 @@ import {
 } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 
-// biome-ignore lint/suspicious/noExplicitAny: Base UI's own default, so values read like theirs
-export type FormProps<FormValues extends Record<string, any> = Record<string, any>> =
+// Base UI's own default for the values: an object that holds anything.
+export type FormProps<FormValues extends BaseForm.Values = BaseForm.Values> =
   BaseForm.Props<FormValues>;
 
 /** The focused element of the document or shadow root that `node` is in. */
@@ -106,7 +106,6 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
       {children}
     </BaseForm>
   );
-  // biome-ignore lint/suspicious/noExplicitAny: the same as FormProps
-}) as <FormValues extends Record<string, any> = Record<string, any>>(
+}) as <FormValues extends BaseForm.Values = BaseForm.Values>(
   props: FormProps<FormValues> & RefAttributes<HTMLFormElement>,
 ) => ReactElement;

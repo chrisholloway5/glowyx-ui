@@ -161,11 +161,10 @@ function writeMain(app: string, names: readonly string[]): { drawn: number; left
   return { drawn: drawn.length, left };
 }
 
-/** The React rules of shadcn's own templates, over every installed file. A warning fails too. */
+/** The ESLint rules of the apps shadcn makes, over every installed file. A warning fails too. */
 async function lintInstalled(app: string): Promise<void> {
-  const eslint = join(repo, "node_modules/eslint/bin/eslint.js");
-  const options = ["-c", join(here, "eslint.config.mjs"), "--format", "json"];
-  options.push("--concurrency", "auto");
+  const eslint = join(app, "node_modules/eslint/bin/eslint.js");
+  const options = ["--format", "json", "--concurrency", "auto", "--max-warnings", "0"];
   for (const own of ["src/main.tsx", "src/examples/**"]) options.push("--ignore-pattern", own);
   const { code, output, stdout } = await run(process.execPath, [eslint, ...options, "src"], app, {
     silent: true,

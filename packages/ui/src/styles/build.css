@@ -42,7 +42,7 @@
  * own components: the docs give a ScrollArea a height with the last two, and a Card needs isolate to
  * keep an Aurora inside it in front of its background.
  */
-@source not inline("blur container filter hidden inline outline ring shadow shrink sticky table table-caption table-cell table-row transform transition");
+@source not inline("blur container divide-y filter hidden inline outline ring shadow shrink sticky table table-caption table-cell table-row transform transition");
 
 /*
  * The part of Tailwind's preflight the components are drawn for, on their own

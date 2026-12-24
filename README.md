@@ -179,7 +179,7 @@ import {
 } from "@/components/ui/dialog";
 ```
 
-Copied components take the colours your project already has. For the Glowyx colours, add `https://chrisholloway5.github.io/glowyx-ui/r/theme.json` the same way.
+Copied components take the colours your project already has. For the Glowyx colours, add `https://chrisholloway5.github.io/glowyx-ui/r/theme.json` the same way. The CLI warns that it overwrites variables and components. Answer `y`: only your stylesheet changes.
 
 ### Dark mode
 

@@ -220,6 +220,35 @@ function LongOptions() {
   );
 }
 
+/** Labels with tall lines. The last control has a margin of its own: a class of the page's, and Tailwind's. */
+function TallOptions() {
+  const tall = { fontSize: 16, lineHeight: 1.75 };
+  return (
+    <div data-testid="tall-options">
+      <Field>
+        <FieldLabel style={tall}>
+          <Checkbox />
+          <span>I agree</span>
+        </FieldLabel>
+      </Field>
+      <Field>
+        <RadioGroup aria-label="Plan">
+          <FieldLabel style={tall}>
+            <RadioGroupItem value="team" />
+            <span>Team</span>
+          </FieldLabel>
+        </RadioGroup>
+      </Field>
+      <Field>
+        <FieldLabel style={tall}>
+          <Checkbox className="lower mt-[3px]" />
+          <span>Send me news</span>
+        </FieldLabel>
+      </Field>
+    </div>
+  );
+}
+
 /** A word wider than a phone in every text part, and fields laid out in a row. */
 function LongText() {
   return (
@@ -284,6 +313,7 @@ if (root) {
       </Form>
       <Options />
       <LongOptions />
+      <TallOptions />
       <LongText />
     </>,
   );
