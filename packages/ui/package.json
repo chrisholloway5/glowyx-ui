@@ -133,6 +133,10 @@
       "types": "./dist/lib/chip-styles.d.ts",
       "default": "./dist/lib/chip-styles.js"
     },
+    "./choice-card": {
+      "types": "./dist/components/ui/choice-card.d.ts",
+      "default": "./dist/components/ui/choice-card.js"
+    },
     "./choice-styles": {
       "types": "./dist/lib/choice-styles.d.ts",
       "default": "./dist/lib/choice-styles.js"
@@ -264,6 +268,10 @@
     "./field": {
       "types": "./dist/components/ui/field.d.ts",
       "default": "./dist/components/ui/field.js"
+    },
+    "./field-trigger": {
+      "types": "./dist/components/ui/field-trigger.d.ts",
+      "default": "./dist/components/ui/field-trigger.js"
     },
     "./field-variant-provider": {
       "types": "./dist/hooks/field-variant-provider.d.ts",
@@ -580,6 +588,10 @@
     "./search-highlight": {
       "types": "./dist/components/ui/search-highlight.d.ts",
       "default": "./dist/components/ui/search-highlight.js"
+    },
+    "./searchable-select": {
+      "types": "./dist/components/ui/searchable-select.d.ts",
+      "default": "./dist/components/ui/searchable-select.js"
     },
     "./segmented-control": {
       "types": "./dist/components/ui/segmented-control.d.ts",
@@ -988,6 +1000,10 @@
     "./use-target-rect": {
       "types": "./dist/hooks/use-target-rect.d.ts",
       "default": "./dist/hooks/use-target-rect.js"
+    },
+    "./use-text-format": {
+      "types": "./dist/hooks/use-text-format.d.ts",
+      "default": "./dist/hooks/use-text-format.js"
     },
     "./use-throttled-callback": {
       "types": "./dist/hooks/use-throttled-callback.d.ts",

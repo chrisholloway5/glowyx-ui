@@ -40,6 +40,18 @@
       ]
     },
     {
+      "name": "choice-card",
+      "type": "registry:ui",
+      "title": "Choice Card",
+      "description": "Radio buttons, checkboxes and switches as whole cards, with a title and a picture.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/choice-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",
@@ -83,6 +95,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field-trigger",
+      "type": "registry:ui",
+      "title": "Field Trigger",
+      "description": "The closed look of a select for any popup: a table, a tree, a map or your own list.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/field-trigger.tsx",
           "type": "registry:ui"
         }
       ]
@@ -206,6 +230,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "searchable-select",
+      "type": "registry:ui",
+      "title": "Searchable Select",
+      "description": "A select whose popup has a search field: looks like a button, finds like a combobox.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/searchable-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["combobox"]
     },
     {
       "name": "segmented-control",
@@ -4437,6 +4474,18 @@
       ]
     },
     {
+      "name": "use-text-format",
+      "type": "registry:hook",
+      "title": "useTextFormat",
+      "description": "Formats a text while people type it, keeps the caret in its place, and gives you the plain value.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-text-format.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-throttled-callback",
       "type": "registry:hook",
       "title": "useThrottledCallback",
@@ -4900,6 +4949,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/field-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "field-trigger-styles",
+      "type": "registry:lib",
+      "title": "Field Trigger Styles",
+      "description": "The closed look of a select, shared by Field Trigger and Searchable Select.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/field-trigger-styles.ts",
           "type": "registry:lib"
         }
       ]

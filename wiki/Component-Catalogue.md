@@ -13,10 +13,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/) | A button in six variants, three heights and four icon sizes, with a loading state that keeps focus and its name. |
 | [Button Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/button-group/) | Joins buttons, inputs and selects that act together into one shape. |
 | [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/) | A checkbox with an indeterminate state, and a group a parent checkbox can check all at once. |
+| [Choice Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/choice-card/) | Radio buttons, checkboxes and switches as whole cards, with a title and a picture. |
 | [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/) | A select you can type in to filter the options. |
 | [Copy Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
 | [Error Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
 | [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
+| [Field Trigger](https://chrisholloway5.github.io/glowyx-ui/docs/components/field-trigger/) | The closed look of a select for any popup: a table, a tree, a map or your own list. |
 | [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/) | A form that shows the error of every wrong field on submit and focuses the first. |
 | [Form Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/form-layout/) | Sections, columns and action rows that keep long forms easy to read. |
 | [Icon Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-button/) | A button with only an icon, that always has a name and shows it in a tooltip. |
@@ -27,6 +29,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Preference Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
 | [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/) | A set of options where only one can be chosen. |
 | [Rating](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
+| [Searchable Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/searchable-select/) | A select whose popup has a search field: looks like a button, finds like a combobox. |
 | [Segmented Control](https://chrisholloway5.github.io/glowyx-ui/docs/components/segmented-control/) | One choice out of a few, all visible, that takes effect at once. |
 | [Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/select/) | Pick one option, or several, from a list that opens from a button. |
 | [Settings List](https://chrisholloway5.github.io/glowyx-ui/docs/components/settings-list/) | Rows of settings, each with its label at one side and its control at the other, for preferences and account pages. |
@@ -417,6 +420,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useSteps](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-steps/) | Keeps the place in a list of steps: where you are, what is done, where you may go. |
 | [useStepUp](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-step-up/) | Runs a sensitive action, asks who you are if the server wants it, then runs it again. |
 | [useTargetRect](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-target-rect/) | Follows where an element is on screen, also when it mounts late or moves. |
+| [useTextFormat](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-text-format/) | Formats a text while people type it, keeps the caret in its place, and gives you the plain value. |
 | [useThrottledCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-throttled-callback/) | Calls your function at most once in a while, or once a frame, however often it fires. |
 | [useTimeout](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-timeout/) | Runs something once after a while, unless the component goes away first. |
 | [useToggle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-toggle/) | On and off, or the next of a few values, with functions safe to hand to onClick. |

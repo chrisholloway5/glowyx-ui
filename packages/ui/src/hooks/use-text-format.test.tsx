@@ -168,6 +168,33 @@ describe("useTextFormat", () => {
     expect(field()).toHaveValue("1234 5");
   });
 
+  it("lets a separator go by itself while the format waits", async () => {
+    const onValueChange = vi.fn();
+    const user = userEvent.setup();
+    render(<Card when="blur" defaultValue="12345678" onValueChange={onValueChange} />);
+    await put(user, "1234 |5678");
+    await user.keyboard("{Backspace}");
+    expect(seen()).toBe("1234|5678");
+    expect(onValueChange).not.toHaveBeenCalled();
+    await user.tab();
+    expect(field()).toHaveValue("1234 5678");
+  });
+
+  it("does not leave the caret behind a unit when the format drops a zero", async () => {
+    const user = userEvent.setup();
+    render(
+      <Card
+        format={(raw) => raw && `${Number(raw)} km`}
+        isRaw={(c) => /\d/.test(c)}
+        parse={(text) => text.replace(/\D/g, "")}
+      />,
+    );
+    await user.type(field(), "0");
+    expect(seen()).toBe("0| km");
+    await user.keyboard("5");
+    expect(seen()).toBe("5| km");
+  });
+
   it("shows a value that comes from elsewhere at once, also while people type", async () => {
     const user = userEvent.setup();
     const { rerender } = render(<Card when="blur" value="1234" />);

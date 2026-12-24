@@ -328,6 +328,28 @@ export {
   type CheckboxProps,
 } from "./components/ui/checkbox.js";
 export {
+  CheckboxCard,
+  type CheckboxCardProps,
+  ChoiceCardDescription,
+  type ChoiceCardDescriptionProps,
+  ChoiceCardGroup,
+  type ChoiceCardGroupOwnProps,
+  type ChoiceCardGroupProps,
+  ChoiceCardMedia,
+  type ChoiceCardMediaOwnProps,
+  type ChoiceCardMediaProps,
+  ChoiceCardMeta,
+  type ChoiceCardMetaOwnProps,
+  type ChoiceCardMetaProps,
+  type ChoiceCardOwnProps,
+  ChoiceCardTitle,
+  type ChoiceCardTitleProps,
+  RadioCard,
+  type RadioCardProps,
+  SwitchCard,
+  type SwitchCardProps,
+} from "./components/ui/choice-card.js";
+export {
   CircularProgress,
   CircularProgressLabel,
   type CircularProgressLabelProps,
@@ -511,6 +533,14 @@ export {
   type FieldsetLegendProps,
   type FieldsetProps,
 } from "./components/ui/field.js";
+export {
+  FieldTrigger,
+  type FieldTriggerOwnProps,
+  type FieldTriggerProps,
+  FieldTriggerValue,
+  type FieldTriggerValueOwnProps,
+  type FieldTriggerValueProps,
+} from "./components/ui/field-trigger.js";
 export {
   FileTypeIcon,
   type FileTypeIconOwnProps,
@@ -829,6 +859,19 @@ export {
   type SearchHighlightProps,
   type SearchHighlightRange,
 } from "./components/ui/search-highlight.js";
+export {
+  ComboboxFooter,
+  type ComboboxFooterProps,
+  ComboboxSearch,
+  type ComboboxSearchOwnProps,
+  type ComboboxSearchProps,
+  ComboboxTrigger,
+  type ComboboxTriggerOwnProps,
+  type ComboboxTriggerProps,
+  ComboboxValue,
+  type ComboboxValueOwnProps,
+  type ComboboxValueProps,
+} from "./components/ui/searchable-select.js";
 export {
   SegmentedControl,
   SegmentedControlItem,
@@ -1247,6 +1290,11 @@ export {
   type UseTargetRectOptions,
   useTargetRect,
 } from "./hooks/use-target-rect.js";
+export {
+  type UseTextFormatOptions,
+  type UseTextFormatReturn,
+  useTextFormat,
+} from "./hooks/use-text-format.js";
 export {
   type UseThrottledCallbackOptions,
   useThrottledCallback,

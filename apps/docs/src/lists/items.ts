@@ -36,6 +36,7 @@ import chartUtilsItem from "../content/items/chart-utils.ts";
 import checkboxItem from "../content/items/checkbox.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
+import choiceCardItem from "../content/items/choice-card.ts";
 import choiceStylesItem from "../content/items/choice-styles.ts";
 import circularProgressItem from "../content/items/circular-progress.ts";
 import clickBurstItem from "../content/items/click-burst.ts";
@@ -78,6 +79,8 @@ import eventLayoutItem from "../content/items/event-layout.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
 import fieldItem from "../content/items/field.ts";
 import fieldStylesItem from "../content/items/field-styles.ts";
+import fieldTriggerItem from "../content/items/field-trigger.ts";
+import fieldTriggerStylesItem from "../content/items/field-trigger-styles.ts";
 import fieldVariantProviderItem from "../content/items/field-variant-provider.ts";
 import fieldVariantsItem from "../content/items/field-variants.ts";
 import fileKindItem from "../content/items/file-kind.ts";
@@ -328,6 +331,7 @@ import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
+import searchableSelectItem from "../content/items/searchable-select.ts";
 import seededRandomItem from "../content/items/seeded-random.ts";
 import segmentedControlItem from "../content/items/segmented-control.ts";
 import selectItem from "../content/items/select.ts";
@@ -448,6 +452,7 @@ import useSteadyPendingItem from "../content/items/use-steady-pending.ts";
 import useStepUpItem from "../content/items/use-step-up.ts";
 import useStepsItem from "../content/items/use-steps.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
+import useTextFormatItem from "../content/items/use-text-format.ts";
 import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
 import useTightRowItem from "../content/items/use-tight-row.ts";
 import useTimeoutItem from "../content/items/use-timeout.ts";
@@ -463,10 +468,12 @@ export const items: readonly Item[] = [
   buttonItem,
   buttonGroupItem,
   checkboxItem,
+  choiceCardItem,
   comboboxItem,
   copyButtonItem,
   errorSummaryItem,
   fieldItem,
+  fieldTriggerItem,
   formItem,
   formLayoutItem,
   iconButtonItem,
@@ -477,6 +484,7 @@ export const items: readonly Item[] = [
   preferenceMatrixItem,
   radioGroupItem,
   ratingItem,
+  searchableSelectItem,
   segmentedControlItem,
   selectItem,
   settingsListItem,
@@ -787,6 +795,7 @@ export const items: readonly Item[] = [
   useStepsItem,
   useStepUpItem,
   useTargetRectItem,
+  useTextFormatItem,
   useThrottledCallbackItem,
   useTimeoutItem,
   useToggleItem,
@@ -827,6 +836,7 @@ export const items: readonly Item[] = [
   effectNumbersItem,
   eventLayoutItem,
   fieldStylesItem,
+  fieldTriggerStylesItem,
   fieldVariantProviderItem,
   fieldVariantsItem,
   fileKindItem,

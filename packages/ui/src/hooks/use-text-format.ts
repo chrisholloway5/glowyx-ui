@@ -56,15 +56,18 @@ const isLetterOrDigit = (char: string) => /[\p{L}\p{Nd}]/u.test(char);
 function placeOf(text: string, count: number, isRaw: (char: string) => boolean): number {
   let place = 0;
   let passed = 0;
+  let last: number | undefined;
   for (const char of text) {
     if (isRaw(char)) {
       if (count === 0) return place;
       passed++;
+      last = place + char.length;
     }
     place += char.length;
     if (count > 0 && passed === count) return place;
   }
-  return place;
+  // The format left some out, such as a zero in front: not behind the unit it puts at the end.
+  return last ?? place;
 }
 
 /** Takes out the character of the value that is next to `caret`, before or after it. */
@@ -131,7 +134,12 @@ export function useTextFormat({
     if (at !== null) {
       const back = isForward ? at : shown.length - (text.length - at);
       // Only a separator went, and it would come straight back.
-      if ((isForward || isBackward) && next === raw && text.length < shown.length) {
+      if (
+        when === "input" &&
+        (isForward || isBackward) &&
+        next === raw &&
+        text.length < shown.length
+      ) {
         const rest = without(text, at, isForward, isRaw);
         if (rest) {
           text = rest.text;
