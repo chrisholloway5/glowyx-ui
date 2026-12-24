@@ -1,0 +1,35 @@
+{
+  "id": "restroom",
+  "title": "Restroom",
+  "category": "buildings",
+  "tags": ["toilet", "bathroom", "wc", "washroom", "facilities"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 21.75]
+    },
+    {
+      "role": "body",
+      "circle": [5.25, 4.5, 2.25]
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 9.75, 1.5], [8.25, 9.75, 1.5], [7.25, 21.75, 1.5], [3.25, 21.75, 1.5]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 4.5, 2.25]
+    },
+    {
+      "role": "body",
+      "points": [
+        [17.25, 9.75, 1.25],
+        [20.25, 9.75, 1.25],
+        [21.75, 21.75, 1.5],
+        [15.75, 21.75, 1.5]
+      ],
+      "close": true
+    }
+  ]
+}

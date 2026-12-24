@@ -1,0 +1,33 @@
+{
+  "id": "for-sale",
+  "title": "For sale sign",
+  "category": "buildings",
+  "tags": ["real estate", "estate agent", "listing", "to let", "property"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [5.25, 2.25, 5.25, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 5.25, 21.75, 5.25]
+    },
+    {
+      "role": "line",
+      "line": [11.25, 5.25, 11.25, 9.75]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 5.25, 18.75, 9.75]
+    },
+    {
+      "role": "body",
+      "rect": [8.25, 9.75, 13.5, 10.5, 2.25]
+    },
+    {
+      "role": "dot",
+      "points": [[12, 18, 0.5], [12, 14.75, 0.5], [15, 12, 0.5], [18, 14.75, 0.5], [18, 18, 0.5]],
+      "close": true
+    }
+  ]
+}

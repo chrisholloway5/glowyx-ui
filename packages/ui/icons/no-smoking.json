@@ -1,0 +1,29 @@
+{
+  "id": "no-smoking",
+  "title": "No smoking",
+  "category": "buildings",
+  "tags": ["smoke-free", "forbidden", "hotel rules", "non-smoking"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 5.25, 18.75, 18.75]
+    },
+    {
+      "role": "dot",
+      "points": [[5.25, 14.25, 0.5], [5.25, 11.25, 0.5], [8, 11.25, 0], [11, 14.25, 0]],
+      "close": true
+    },
+    {
+      "role": "dot",
+      "points": [[14.5, 11.25, 0], [18.75, 11.25, 0.5], [18.75, 14.25, 0.5], [17.5, 14.25, 0]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "path": "M14.25 8.75c0-1.5 1.25-1 1.25-2.5"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "bridge",
+  "title": "Bridge",
+  "category": "buildings",
+  "tags": ["connect", "crossing", "river", "infrastructure"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 15.25, 19.5, 1, 0.5],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [2.25, 15.75, 21.75, 15.75],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [6.75, 3.75, 6.75, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [17.25, 3.75, 17.25, 20.25]
+    },
+    {
+      "role": "line",
+      "path": "M6.75 3.75c.75 5 2.5 7.5 5.25 7.5s4.5-2.5 5.25-7.5"
+    },
+    {
+      "role": "line",
+      "path": "M6.75 3.75c-.5 3.25-2 5.75-4.5 7.5"
+    },
+    {
+      "role": "line",
+      "path": "M17.25 3.75c.5 3.25 2 5.75 4.5 7.5"
+    },
+    {
+      "role": "line",
+      "line": [12, 11.25, 12, 15.75],
+      "soft": true
+    }
+  ]
+}
