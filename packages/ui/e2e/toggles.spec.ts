@@ -222,7 +222,8 @@ test.describe("in normal colours", () => {
   });
 
   test("a key's text is centred, also in a taller key and in one made flex", async ({ page }) => {
-    await open(page);
+    // styles.css has no such class: no component uses it.
+    await open(page, { host: ".hidden { display: none }" });
     for (const id of ["key", "tall-key", "flex-key"]) {
       const off = await page.getByTestId(id).evaluate((el) => {
         const range = document.createRange();

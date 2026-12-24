@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "./support.js";
+import { fixture, srOnly } from "./support.js";
 
-const open = fixture("floating");
+const open = fixture("floating", srOnly);
 
 const popoverOf = (page: Page) => page.locator("[data-slot=popover-content]");
 const previewOf = (page: Page) => page.locator("[data-slot=preview-card-content]");

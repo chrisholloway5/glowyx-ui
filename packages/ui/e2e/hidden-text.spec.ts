@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { fixture } from "./support.js";
+import { fixture, srOnly } from "./support.js";
 
-const open = fixture("hidden-text");
+const open = fixture("hidden-text", srOnly);
 
 // Narrow enough for Previous to hide its label by itself.
 test.use({ viewport: { width: 400, height: 700 } });

@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "./support.js";
+import { fixture, srOnly } from "./support.js";
 
-const open = fixture("button");
+const open = fixture("button", srOnly);
 
 /** The box of the only element that `selector` finds in the part with this test id. */
 async function box(page: Page, id: string, selector: string) {

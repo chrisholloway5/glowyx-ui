@@ -23,6 +23,13 @@ async function bundle(name: string): Promise<string> {
   return output?.output[0].code ?? "";
 }
 
+/**
+ * Text for screen readers only, as an app without Tailwind writes it: styles.css keeps its `sr-only`
+ * to our own elements, so a span of the app's inside a Button needs the app's own.
+ */
+export const srOnly =
+  ".sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}";
+
 export interface PageOptions {
   /** Puts the `dark` class on the html element. */
   dark?: boolean;
@@ -34,11 +41,12 @@ export interface PageOptions {
 
 /**
  * fixture/<name>.tsx as an app without Tailwind that loads glowyx-ui/styles.css and nothing else of
- * ours. Call this once at the top of a spec file, and the function it returns in each test. The
- * fixture renders into `#root` itself. Set forced colours, reduced motion and the viewport with
- * `test.use`: changing them on an open page drops Playwright's forced colours.
+ * ours. `app` is CSS of the app's own that every test needs, loaded after ours. Call this once at the
+ * top of a spec file, and the function it returns in each test. The fixture renders into `#root`
+ * itself. Set forced colours, reduced motion and the viewport with `test.use`: changing them on an
+ * open page drops Playwright's forced colours.
  */
-export function fixture(name: string) {
+export function fixture(name: string, app = "") {
   let script = "";
   let styles = "";
   test.beforeAll(async () => {
@@ -48,7 +56,7 @@ export function fixture(name: string) {
   return async (page: Page, { dark = false, dir = "ltr", host = "" }: PageOptions = {}) => {
     await page.setContent(
       `<!doctype html><html dir="${dir}" class="${dark ? "dark" : ""}"><head>` +
-        `<style>${styles}</style><style>${host}</style></head>` +
+        `<style>${styles}</style><style>${app}${host}</style></head>` +
         `<body style="font-family: Georgia, serif"><div id="root"></div></body></html>`,
     );
     await page.addScriptTag({ content: script });
