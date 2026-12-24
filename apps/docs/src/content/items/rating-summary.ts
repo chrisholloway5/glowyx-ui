@@ -174,6 +174,10 @@ export default {
       inherits: { ...renderNote("div"), text: "Also takes any ul attribute. More on render in" },
     },
   ],
+  size: {
+    limit: 4_500,
+    why: "Five parts: the score with its stars, the bars, the filter by stars and what was said of single things, each with its words.",
+  },
   variants: {
     axes: {
       layout: ["inline", "stacked", "split"],

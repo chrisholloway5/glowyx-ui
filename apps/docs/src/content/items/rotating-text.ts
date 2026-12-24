@@ -71,4 +71,16 @@ export default {
     "Screen readers get all the words at once, joined with commas, or your label. Give people a button that sets paused. Don't put it inside a link or a button: its name would not match the word on screen.",
   motion:
     "It stops off screen and when paused is set. A pause always ends on a whole word. With reduced motion, only the first word is shown, so choose one that finishes the sentence; with loop set to false it is the last.",
+  exceptions: [
+    {
+      check: "large-text",
+      example: "rotating-text-headline-ending",
+      why: "In the middle of a change each of the two words is cut off where the other one begins.",
+    },
+    ...(["narrow", "rtl", "large-text"] as const).map((check) => ({
+      check,
+      example: "rotating-text-last-word-stays",
+      why: "In the middle of a change each of the two words is cut off where the other one begins.",
+    })),
+  ],
 } as const satisfies Item;

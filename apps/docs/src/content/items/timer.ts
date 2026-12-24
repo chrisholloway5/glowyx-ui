@@ -226,6 +226,13 @@ export default {
     "The time has the role timer: screen readers read it in words when they come to it, and aren't told each second. That it started, paused or ended is said politely with the time, and when a minute is left. The button to start changes its name to what a press does: Start, Pause, Continue. Reset and Lap keep the focus when they switch off. The fastest and the slowest lap are marked in words. Say what it measures with an aria-label.",
   motion:
     "The ring moves evenly from second to second; with reduced motion it goes in steps, and tenths show only while the time stands still. Tenths are written into the text in animation frames, without rendering React.",
+  exceptions: [
+    {
+      check: "reduced-motion",
+      example: "variants",
+      why: "The rings of the running timers go on once a second, as the time in them does: in steps, without sliding.",
+    },
+  ],
   size: {
     limit: 6000,
     why: "A clock that stays right through sleep, reloads and a clock set back, and six parts with the ring and the table of laps.",
