@@ -2,6 +2,10 @@ export interface PropRow {
   type: string;
   default?: string;
   description: string;
+  /** For a number: the least and the most that make sense, and the step between. A slider on the page goes by it. */
+  range?: readonly [min: number, max: number, step: number];
+  /** Set when the component doesn't work without it. Such a prop has no default. */
+  required?: true;
 }
 
 /** One row per prop of `T`: a prop missing from the docs, or one `T` does not have, fails to compile. */

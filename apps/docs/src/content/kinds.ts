@@ -82,3 +82,12 @@ export function inOrder(a: Item, b: Item): number {
 export function itemHref({ kind, id }: Pick<PageItem, "kind" | "id">): string {
   return `/docs/${kinds[kind].page}/${id}/`;
 }
+
+/** The sorts of a theme's page: colours for everything, one trait, a class for a whole page, and classes for single things. */
+export type ThemeSort = "theme" | "preset" | "mode" | "style";
+
+/** Which sort a theme is, from the first word of its id: theme-volcano, preset-density, mode-print, effect-shadows. */
+export function themeSort(id: string): ThemeSort {
+  const [first = ""] = id.split("-");
+  return first === "theme" || first === "preset" || first === "mode" ? first : "style";
+}
