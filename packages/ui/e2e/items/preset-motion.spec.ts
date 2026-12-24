@@ -47,41 +47,44 @@ test("a factor of one's own does beside any of them", async ({ page }) => {
   expect(await timeOf(page, "outer", "button")).toBeCloseTo(120, 1);
 });
 
-/** How long a popup takes from the first moment to the last, and from which size it grows. */
+/** How long a popup takes from the first moment to the last, whether it travels, and from which size it grows. */
 async function openingOf(page: Page, name: string, slot: string) {
   const popup = page.locator(`[data-slot="${slot}"]`);
+  // By the browser's events: on a busy computer one frame may last longer than the whole change.
   await page.evaluate((slot) => {
-    const seen: { time: number; scale: number[]; travel: boolean } = {
-      time: 0,
-      scale: [],
-      travel: false,
-    };
+    const seen = { time: 0, travel: false };
     Object.assign(window, { seen });
-    const watch = () => {
-      const el = document.querySelector(`[data-slot="${slot}"]`);
-      for (const move of el?.getAnimations() ?? []) {
-        const { transitionProperty: property } = move as CSSTransition;
-        seen.time = Math.max(seen.time, Number(move.effect?.getTiming().duration ?? 0));
-        if (property === "transform" || property === "translate") seen.travel = true;
-        if (property === "scale") {
-          const [from] = (move.effect as KeyframeEffect).getKeyframes();
-          seen.scale.push(Number.parseFloat(String(from?.scale)));
-        }
-      }
-      requestAnimationFrame(watch);
+    const hear = ({ target, propertyName, elapsedTime }: TransitionEvent) => {
+      if (!(target as Element).matches(`[data-slot="${slot}"]`)) return;
+      if (propertyName === "transform" || propertyName === "translate") seen.travel = true;
+      seen.time = Math.max(seen.time, elapsedTime * 1000);
     };
-    watch();
+    document.addEventListener("transitionrun", hear, true);
+    document.addEventListener("transitionend", hear, true);
   }, slot);
   await page.getByRole("button", { name, exact: true }).click();
   await expect(popup).toBeVisible();
   await expect(popup).toHaveCSS("opacity", "1");
   await expect.poll(() => popup.evaluate((el) => el.getAnimations().length)).toBe(0);
-  const seen = await page.evaluate(
-    () => (window as unknown as { seen: { time: number; scale: number[]; travel: boolean } }).seen,
+  const { time, travel } = await page.evaluate(
+    () =>
+      new Promise<{ time: number; travel: boolean }>((resolve) =>
+        requestAnimationFrame(() =>
+          resolve((window as unknown as { seen: { time: number; travel: boolean } }).seen),
+        ),
+      ),
   );
+  const scale = await popup.evaluate((el: HTMLElement) => {
+    el.style.transition = "none";
+    el.setAttribute("data-starting-style", "");
+    const from = Number.parseFloat(getComputedStyle(el).scale);
+    el.removeAttribute("data-starting-style");
+    el.style.transition = "";
+    return Number.isNaN(from) ? 1 : from;
+  });
   await page.keyboard.press("Escape");
   await expect(popup).toHaveCount(0);
-  return { time: Math.round(seen.time), scale: Math.min(1, ...seen.scale), travel: seen.travel };
+  return { time: Math.round(time), scale, travel };
 }
 
 const popups = { Menu: "menu-content", Popover: "popover-content", Dialog: "dialog-content" };
@@ -93,7 +96,7 @@ for (const name of names)
       const { time, scale } = await openingOf(page, button, slot);
       const swings = name === "springy" && button !== "Menu";
       expect(time, button).toBe(Math.round(150 * (swings ? 2 : factors[name])));
-      // Without a time nothing has a start, and in the calm one it only fades.
+      // In the calm one it only fades.
       expect(scale, button).toBe(name === "none" || name === "calm" ? 1 : 0.95);
     }
     const drawer = await openingOf(page, "Drawer", "drawer-content");
