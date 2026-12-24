@@ -343,7 +343,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function TileMap(
                 ) : null}
               </span>
               <span data-slot={`${slot}-kind-label`} className="wrap-anywhere min-w-0">
-                {kind?.label ?? noValueLabel}
+                <bdi>{kind?.label ?? noValueLabel}</bdi>
               </span>
             </li>
           ))}
