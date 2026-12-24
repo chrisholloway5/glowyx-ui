@@ -83,7 +83,8 @@ export function TemplatesDoor() {
         </AllOf>
       }
     >
-      <LiveFrames most={2}>
+      {/* A row at a time. With two, a picture in cobalt would stand between two in the visitor's colour. */}
+      <LiveFrames most={3}>
         <div className="home-screens">
           {rows.map((row) => (
             // biome-ignore lint/a11y/noRedundantRoles: Safari drops a list's role with its bullets

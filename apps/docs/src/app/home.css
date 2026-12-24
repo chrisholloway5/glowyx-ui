@@ -11,14 +11,14 @@
 :root {
   --t: 0.7382; /* where the lamp stands: 265 of 359 */
   /* How strongly each colour of the light is laid down. */
-  --home-w1: 46%;
-  --home-w2: 34%;
-  --home-w3: 42%;
+  --home-w1: 58%;
+  --home-w2: 44%;
+  --home-w3: 50%;
 }
 .dark {
-  --home-w1: 52%;
-  --home-w2: 30%;
-  --home-w3: 22%;
+  --home-w1: 78%;
+  --home-w2: 52%;
+  --home-w3: 40%;
 }
 
 /*
@@ -122,6 +122,10 @@
 .home-made-of a {
   color: var(--foreground);
 }
+/* What leads somewhere has a line under it, and the one number that doesn't has none. */
+.home-numbers a {
+  text-decoration: underline 1px color-mix(in oklab, currentColor 35%, transparent);
+}
 
 /* The lamp. It hangs under the header, clear of the buttons in it, and leaves with the first view. */
 .home-lamp {
@@ -132,6 +136,8 @@
   --x: calc(22px + var(--t) * (100% - 44px));
 }
 .home-strip {
+  /* All of its colours at the top of the page, where it is to be found, and a light round the thumb after. */
+  --home-reach: 400vw;
   --mask: radial-gradient(ellipse var(--home-reach) 90px at var(--x) 50%, #000 25%, transparent);
   position: absolute;
   inset: -1px 0 auto;
@@ -140,8 +146,8 @@
   mask-image: var(--mask);
   transition: --home-reach 150ms ease-out;
 }
-.home-lamp:is(:hover, :focus-within, :has([data-dragging])) .home-strip {
-  --home-reach: 400vw;
+.home-lamp[data-tucked]:not(:hover, :focus-within, :has([data-dragging])) .home-strip {
+  --home-reach: 160px;
 }
 .home-lamp > [data-slot="slider"] {
   position: absolute;
@@ -308,7 +314,7 @@
 }
 .home-row ul {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
   gap: 1rem;
 }
 .home-piece a,
@@ -423,6 +429,11 @@ html:not(.dark) .home-plate img:last-of-type {
 .home-styles svg {
   width: min(4.5rem, 70%);
   color: var(--foreground);
+}
+/* The pale part of duotone wears the visitor's colour. */
+.home-styles path[style*="opacity"] {
+  --glowyx-icon-tone: 0.6;
+  color: var(--primary);
 }
 .home-icons {
   display: grid;
@@ -661,6 +672,16 @@ html:not(.dark) .home-plate img:last-of-type {
   color: var(--foreground);
 }
 
+/* On a small laptop the form needs the room more than the words do. */
+@container home (60rem <= width < 72rem) {
+  .home-first {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: 2rem;
+  }
+  .home h1 {
+    font-size: 2.375rem;
+  }
+}
 @container home (width < 60rem) {
   .home-first {
     grid-template: "words" auto "show" auto "made" auto "numbers" auto / minmax(0, 1fr);
@@ -712,14 +733,32 @@ html:not(.dark) .home-plate img:last-of-type {
       0.122
     ); /* the longest word fits, whatever the size of the text */
   }
-  .home-acts > div {
+  .home-acts > :is(a, div) {
     width: 100%;
+  }
+  .home-acts > div {
     & > code {
       flex-basis: 10rem;
     }
   }
+  /* A row to push along with a finger: six pictures in the height of one, and the next one looks in. */
   .home-row ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gut));
+    padding: 4px var(--gut); /* room for the line round what has the focus */
+    margin-block: -4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gut);
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  .home-row .home-piece {
+    display: block;
+    flex: 0 0 min(9.5rem, 80%);
+    scroll-snap-align: start;
   }
   .home-noun {
     position: absolute;
@@ -781,6 +820,9 @@ html:not(.dark) .home-plate img:last-of-type {
   .home [data-needs-script] {
     display: none;
   }
+  .home-row ul {
+    flex-wrap: wrap;
+  }
   .home-row,
   .home-route,
   .home-lines li,
@@ -800,13 +842,6 @@ html:not(.dark) .home-plate img:last-of-type {
   .home-lamp [data-slot="slider-thumb"] {
     border-color: Highlight;
     background: Canvas;
-  }
-}
-
-/* A phone at twice the text size. */
-@container home (width < 14rem) {
-  .home-row ul {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

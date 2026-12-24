@@ -60,7 +60,8 @@ const cutOff = (page: Page) =>
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const parent = node.parentElement;
       if (!node.nodeValue?.trim() || !parent?.closest("header, main")) continue;
-      if (parent.closest(".sr-only, code, noscript, [data-slot=line-chart], .home-plate")) continue;
+      if (parent.closest(".sr-only, code, noscript, [data-slot=line-chart], .home-row ul"))
+        continue;
       // Hidden from the eye in this window alone: "max-md:sr-only".
       if (parent.clientWidth <= 1) continue;
       const range = document.createRange();
@@ -199,6 +200,29 @@ test.describe("the lamp", () => {
     await expect.poll(wears).toBe(true);
   });
 
+  test("colours the first row of the wall, which is live", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    const bars = page.locator("[data-live-piece=bars]");
+    await expect(bars).toBeAttached();
+    await light(page, 100);
+    const worn = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement("i"));
+      probe.style.color = "var(--primary)";
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    });
+    const colours = () =>
+      bars.locator("*").evaluateAll((all) =>
+        all.flatMap((el) => {
+          const { backgroundColor, color, fill, stroke } = getComputedStyle(el);
+          return [backgroundColor, color, fill, stroke];
+        }),
+      );
+    await expect.poll(colours).toContain(worn);
+  });
+
   test("moves the light at once, and dresses the page when the hand rests", async ({ page }) => {
     await page.goto("/");
     await expect(live(page)).toBeVisible();
@@ -307,8 +331,10 @@ test.describe("the lamp", () => {
         }),
       )
       .toBe(yellow);
-    // Two at a time, however many there are.
-    expect(await page.locator(".home-screens iframe").count()).toBeLessThanOrEqual(2);
+    // A row at a time, however many there are.
+    const frames = page.locator(".home-screens iframe");
+    await expect(frames).toHaveCount(3);
+    await expect(page.locator(".home-screens li").nth(1).locator("iframe")).toBeAttached();
   });
 
   test("goes when the page is scrolled past its first view", async ({ page }) => {
@@ -507,6 +533,22 @@ test.describe("every window", () => {
       });
     }
   }
+});
+
+test("a phone pushes a row of the wall along, and the page stays where it is", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  const row = page.locator(".home-row").nth(1);
+  const [first, last] = [row.locator(".home-piece a").first(), row.locator(".home-piece a").last()];
+  await row.scrollIntoViewIfNeeded();
+  await expect(first).toBeInViewport({ ratio: 1 });
+  await expect(last).not.toBeInViewport();
+  // The third looks in, so that one sees there is more.
+  const third = await row.locator(".home-piece").nth(2).boundingBox();
+  expect(third?.x).toBeLessThan(375 - 16);
+  await last.focus();
+  await expect(last).toBeInViewport({ ratio: 1 });
+  expect(await sideways(page)).toBe(0);
 });
 
 test("a command stops short of its Copy button at every width", async ({ page }) => {

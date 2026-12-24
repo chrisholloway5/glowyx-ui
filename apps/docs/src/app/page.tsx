@@ -57,18 +57,22 @@ function Words() {
 function Numbers() {
   return (
     <p className="home-numbers">
-      {facts.map(({ count, one, several, href }) => {
-        const words = (
-          <>
-            <b>{inDigits(count)}</b> {count === 1 ? one : several}
-          </>
-        );
-        return (
-          <Fragment key={several}>
-            {isThere(href) ? <SiteLink href={href}>{words}</SiteLink> : <span>{words}</span>}{" "}
-          </Fragment>
-        );
-      })}
+      {/* The largest first. One of a kind is nothing to count yet. */}
+      {facts
+        .filter(({ count }) => count > 1)
+        .sort((one, other) => other.count - one.count)
+        .map(({ count, one, several, href }) => {
+          const words = (
+            <>
+              <b>{inDigits(count)}</b> {count === 1 ? one : several}
+            </>
+          );
+          return (
+            <Fragment key={several}>
+              {isThere(href) ? <SiteLink href={href}>{words}</SiteLink> : <span>{words}</span>}{" "}
+            </Fragment>
+          );
+        })}
       <span>
         <b>{inDigits(counts.looks)}</b> looks, all set with props
       </span>
