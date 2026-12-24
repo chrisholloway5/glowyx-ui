@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, IconSwap } from "glowyx-ui";
 import { LayoutGridIcon, ListIcon } from "lucide-react";
 import { useState } from "react";

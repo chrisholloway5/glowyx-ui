@@ -1,3 +1,5 @@
+"use client";
+
 import { Avatar, AvatarFallback, AvatarImage, AvatarMark } from "glowyx-ui";
 
 const portrait = `data:image/svg+xml,${encodeURIComponent(

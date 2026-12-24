@@ -1,3 +1,5 @@
+"use client";
+
 import { Button, CopyCheckIcon } from "glowyx-ui";
 import { useEffect, useState } from "react";
 
