@@ -3,6 +3,7 @@ import { items } from "../lists/items.ts";
 import { CodeBlock } from "../site/code-block";
 import { A, GuideLink, List, Snippet, WhenThere } from "../site/guide-parts";
 import { InlineCode, P } from "../site/prose";
+import { BrandSample } from "./brand-sample";
 import { TokenList } from "./token-list";
 import type { Guide } from "./types";
 
@@ -38,6 +39,7 @@ export const guide: Guide = {
             To do it by hand, set the variables again in your own stylesheet, or edit them in place
             if you copied the theme. This makes the primary colour green and the corners tighter:
           </P>
+          <BrandSample />
           <Snippet file="brand.css" title="Your stylesheet" />
           <P>
             Set each colour in both blocks: one you set in <InlineCode>:root</InlineCode> alone also
