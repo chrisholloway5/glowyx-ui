@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 import { codeColorVars } from "../site/code-colors";
+import { NoScriptStyle } from "../site/no-script-style";
 import { SiteHeader } from "../site/site-header";
 import { ThemeScript } from "../site/theme-script";
 import "./globals.css";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
         <ThemeScript />
+        <NoScriptStyle />
       </head>
       <body className="min-h-dvh font-sans antialiased" style={codeColorVars}>
         <a

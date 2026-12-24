@@ -6,7 +6,8 @@ import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { categoryAt, docsHref, type NavCategory, type NavPage } from "./nav";
+import { withBasePath } from "./base-path";
+import { categoryAt, docsHref, type NavCategory, type NavPage, placesOf } from "./nav";
 
 const row =
   "block rounded-md px-3 py-1.5 text-muted-foreground focus-visible:outline-hidden hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground";
@@ -95,6 +96,7 @@ export function Sidebar({
         variant="ghost"
         aria-expanded={open}
         aria-controls={listId}
+        data-needs-script=""
         onClick={() => setOpen((value) => !value)}
         className="w-full justify-between px-3 md:hidden"
       >
@@ -109,6 +111,7 @@ export function Sidebar({
       </Button>
       <div
         id={listId}
+        data-docs-list=""
         className={cn("flex-col gap-1 pt-4 md:flex md:pt-0", open ? "flex" : "hidden")}
       >
         <Pages pages={guides} pathname={pathname} onChoose={close} />
@@ -122,7 +125,10 @@ export function Sidebar({
               }
             >
               <h2>
-                <CollapsibleTrigger className="group/trigger flex w-full items-center gap-2 rounded-md px-3 py-1.5 text-start font-semibold hover:bg-muted">
+                <CollapsibleTrigger
+                  data-needs-script=""
+                  className="group/trigger flex w-full items-center gap-2 rounded-md px-3 py-1.5 text-start font-semibold hover:bg-muted"
+                >
                   {title}
                   <span className="ms-auto font-normal text-muted-foreground tabular-nums">
                     {pages.length}
@@ -132,6 +138,16 @@ export function Sidebar({
                     className="size-4 shrink-0 text-muted-foreground group-data-panel-open/trigger:rotate-180"
                   />
                 </CollapsibleTrigger>
+                {/* A closed group's pages aren't in the page, so without a script its name leads to them. */}
+                <noscript>
+                  {placesOf({ id, title, pages }).map((place, _, { length }) => (
+                    <a key={place} href={withBasePath(docsHref(place))} className={row}>
+                      {length > 1
+                        ? `${title}: ${guides.find(([path]) => place.startsWith(path))?.[1]}`
+                        : title}
+                    </a>
+                  ))}
+                </noscript>
               </h2>
               {/* At once: the effect above needs to know where the current link ends up. */}
               <CollapsibleContent className="transition-none">

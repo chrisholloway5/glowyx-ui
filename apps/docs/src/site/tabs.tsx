@@ -10,12 +10,13 @@ export interface TabItem {
 
 /**
  * The docs' tabs, built on the library's Tabs: arrow keys, Home and End move between tabs and
- * show each panel, and every panel stays in the static HTML.
+ * show each panel, and every panel stays in the static HTML. Without a script all of them show
+ * (site/no-script-style.tsx), so none may be `inert`: `hidden` alone keeps a closed one out of the way.
  */
 export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
   return (
     <TabsRoot defaultValue={0}>
-      <TabsList aria-label={label}>
+      <TabsList aria-label={label} data-needs-script="">
         {items.map((item, index) => (
           <TabsTrigger key={item.title} value={index}>
             {item.title}
@@ -23,7 +24,14 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
         ))}
       </TabsList>
       {items.map((item, index) => (
-        <TabsContent key={item.title} value={index} keepMounted className="rounded-lg">
+        <TabsContent
+          key={item.title}
+          value={index}
+          keepMounted
+          inert={false}
+          data-panel={item.title}
+          className="rounded-lg"
+        >
           {item.content}
         </TabsContent>
       ))}
