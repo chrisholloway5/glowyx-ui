@@ -10,7 +10,7 @@ export default function PulseRingLiveDot() {
     <div className="flex w-full max-w-sm flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground">
       <div className="text-sm">
         <p className="flex items-center gap-2.5 font-medium">
-          <PulseRing active={live} rings={1} distance={7} color="var(--destructive)">
+          <PulseRing active={live} repeat={3} rings={1} distance={7} color="var(--destructive)">
             <span
               className={`size-2.5 rounded-full forced-colors:bg-[CanvasText] ${live ? "bg-destructive" : "bg-muted-foreground"}`}
             />
