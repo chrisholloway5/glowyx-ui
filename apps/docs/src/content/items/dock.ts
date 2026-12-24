@@ -92,6 +92,7 @@ export default {
       },
     },
   ],
+  picture: { hover: "Search" },
   variants: {
     axes: { side: ["top", "bottom"], state: ["default", "current", "disabled"] },
   },

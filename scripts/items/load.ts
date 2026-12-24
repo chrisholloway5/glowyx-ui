@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { categories, inOrder, kinds } from "../../apps/docs/src/content/kinds.ts";
 
+export { sourceOf } from "../../apps/docs/src/content/source-file.ts";
+
 export const repo = join(import.meta.dirname, "..", "..");
 
 /** The entries' folder, from the root of the repository. */
@@ -40,16 +42,4 @@ export async function loadItems(folder = join(repo, ENTRIES)): Promise<Item[]> {
   );
   if (problems.length > 0) throw new Error(problems.sort().join("\n"));
   return items.flat().sort(inOrder);
-}
-
-/**
- * The file a piece is written in, from the root of the repository. A block's is its component. A font
- * has none, and of shared code only the file system knows the folder: `undefined` for both.
- */
-export function sourceOf({ kind, id }: Pick<Item, "kind" | "id">): string | undefined {
-  if (kind === "block") return `apps/docs/src/blocks/${id}/${id}.tsx`;
-  // The default theme is what the package starts from.
-  if (kind === "theme" && id === "theme") return "packages/ui/src/styles/tokens.css";
-  const { source } = kinds[kind];
-  return source && `packages/ui/src/${source.folder}/${id}${source.extension}`;
 }

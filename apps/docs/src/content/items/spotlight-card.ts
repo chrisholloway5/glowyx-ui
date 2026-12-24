@@ -64,6 +64,7 @@ export default {
   examples: ["spotlight-card-feature-row", "spotlight-card-one-colour"],
   props: [{ component: "SpotlightCard", rows: spotlightCardProps, inherits: renderNote("div") }],
   // Its props take any colour, radius and strength, so there are no looks to list.
+  picture: { hover: "Accessible" },
   variants: null,
   accessibility:
     "Spotlight Card is a Card, and the light is hidden from screen readers. Tabbing to a control inside lights it as hovering does, and the control keeps its own focus ring. On a touch screen it stays a plain card, but for a text field in it that has the focus. On the card's own background, muted and error text keep 4.5:1 in the brightest spot. With a higher intensity error text may not, and above 0.2 muted text doesn't either.",

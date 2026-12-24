@@ -4,6 +4,15 @@
 @import "glowyx-ui/themes/effect-gradients.css";
 @import "glowyx-ui/themes/effect-lines.css";
 @import "glowyx-ui/themes/effect-shadows.css";
+@import "./styles/page.css";
+@import "./styles/panel.css";
+@import "./styles/found.css";
+@import "./styles/nav.css";
+@import "./styles/themes.css";
+@import "./styles/templates.css";
+@import "./styles/icons.css";
+@import "./styles/fonts.css";
+@import "./styles/guides.css";
 
 /* The site's `dark:` classes follow the class that the theme switch sets. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -17,32 +26,25 @@
   --text-code: 0.8125rem;
 }
 
-/* Keeps what takes focus, and the heading a link leads to, clear of the sticky site header. */
+/*
+ * The header's height, for what stands under it: 0 where it lets go of the top (site/site-header.tsx).
+ * site/head-height.tsx corrects it when large text needs a second row. The padding keeps what takes the
+ * focus, and the heading that a link leads to, clear of the header.
+ */
 html {
-  scroll-padding-top: 5rem;
+  --head: calc(4rem + 1px);
+  scroll-padding-top: calc(var(--head) + 1.5rem);
+}
+
+@media (max-height: 26rem), (max-width: 17rem) {
+  html {
+    --head: 0px;
+  }
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-}
-
-/* Highlighted code: keywords, values, and what recedes (site/code-colors.ts). */
-.code-box {
-  background-color: var(--code-background);
-  color: var(--code-foreground);
-
-  .k {
-    color: var(--code-keyword);
-  }
-
-  .v {
-    color: var(--code-value);
-  }
-
-  .q {
-    color: var(--code-quiet);
-  }
 }
 
 /* In a frame a template stands alone (site/theme-script.tsx sets the class). */

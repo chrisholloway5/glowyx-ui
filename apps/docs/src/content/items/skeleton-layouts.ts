@@ -143,6 +143,7 @@ export default {
     { component: "SkeletonCards", rows: cardsProps, inherits: renderNote("div") },
     { component: "SkeletonFit", rows: fitProps, inherits: renderNote("div") },
   ],
+  picture: { example: "skeleton-layouts-cards" },
   variants: {
     axes: {
       shape: ["text", "rows", "cards", "fit"],

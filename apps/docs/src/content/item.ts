@@ -1,4 +1,5 @@
 import type * as Library from "glowyx-ui";
+import type { BlockFamily, Trade } from "./families.ts";
 import type { PropRow, PropsTable } from "./types.ts";
 
 /**
@@ -120,9 +121,44 @@ interface Drawn extends WithPage, WithUsage {
   motion?: string;
   /** Its own variables. `npm run sync` puts them into the list of all. */
   variables?: readonly ItemVariable[];
+  /** For its live panel, where the script that makes it from the props and the examples could do better. */
+  panel?: PanelNotes;
+  /** For its picture, where the first example as it opens says too little. */
+  picture?: PictureNotes;
   exceptions?: readonly CheckException[];
   /** For a piece over the limit of its kind: the most its own code may weigh, in gzipped bytes. */
   size?: { limit: number; why: string };
+}
+
+/** What a panel may be told. scripts/docs/panels.ts <id> prints what it makes by itself. */
+export interface PanelNotes {
+  /** The example it draws. Without it, the first one that gives two controls. */
+  example?: string;
+  /** How the example stands on the stage. Without it: charts, tables and forms wide, backgrounds fill it, the rest in the middle. */
+  stage?: "center" | "wide" | "fill";
+  /** By part, then by prop: `false` for no control, or what the control offers. */
+  controls?: Readonly<Record<string, Readonly<Record<string, false | PanelControl>>>>;
+  /** No panel, and why. For us, the page doesn't show it. */
+  none?: string;
+}
+
+export type PanelControl =
+  | { options: readonly (string | number)[] }
+  | { range: readonly [min: number, max: number, step: number] }
+  /** Values by a name, each as code: { megabytes: '{ style: "unit", unit: "megabyte" }' }. */
+  | { presets: Readonly<Record<string, string>> };
+
+/** What is done before a picture is taken. `press` and `hover` are accessible names, `after` is in milliseconds. */
+export interface PictureNotes {
+  example?: string;
+  /** The button to press first, or `false` for none. */
+  press?: string | false;
+  hover?: string;
+  after?: number;
+  /** For what plays once as it appears, such as a text that arrives: the moment to show, in milliseconds. */
+  during?: number;
+  /** Shows the end of what is too long for a picture, and scrolls to the end of what scrolls. */
+  end?: true;
 }
 
 /** Its file: components/ui/<id>.tsx. */
@@ -185,6 +221,10 @@ export interface HookItem extends WithPage, WithUsage {
 export interface BlockItem extends WithPage {
   kind: "block";
   category: "website-templates" | "app-templates" | "shop-templates";
+  /** Its family in the gallery. Without one it stands under its category. */
+  family?: BlockFamily;
+  /** The trades it is made for, where they aren't its family's. */
+  trades?: readonly Trade[];
   /** Each region, with the ids of the pieces in it. Without it the page lists what the files import. */
   builtWith?: Filled<{ region: string; components: Filled<string> }>;
   /** What to change, and where. What stands between backticks is shown as code. */
@@ -213,7 +253,7 @@ export interface StylesItem extends WithPage {
   category: "themes";
   /** The usage code: TSX with the classes on it. */
   usage: string;
-  /** Files in src/examples, without .tsx, each named "<id>-<name>". The first opens the page. */
+  /** Files in src/examples, without .tsx, each named "<id>-<name>". The page opens on all classes, and shows these below. */
   examples: Filled<string>;
   /** A heading for an example whose file name doesn't give a good one. */
   exampleTitles?: Readonly<Record<string, string>>;

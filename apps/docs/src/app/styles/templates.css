@@ -1,0 +1,35 @@
+/*
+ * The gallery's own bar stands under the header from 1024 px, so what takes the focus below it keeps
+ * clear of both. Not as the page's scroll-padding: that would move the page for the bar's own fields.
+ */
+@media (min-width: 64rem) {
+  [data-gallery-bar] ~ * :is(a, button) {
+    scroll-margin-top: 5rem;
+  }
+
+  [data-gallery-bar] :is(button, input) {
+    scroll-margin-top: -1rem;
+  }
+}
+
+/* A picture has the colours of our theme for good. A template that runs has no colour of its own here. */
+.wireframe [data-template-screen] img {
+  filter: grayscale(1);
+}
+
+/*
+ * From one screen to another each card takes its new shape (site/block-morph.ts). The rest of the page
+ * only changes, without a fade that would make the text beside it flicker.
+ */
+html[data-cards]::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+html[data-cards]::view-transition-old(root) {
+  display: none;
+}
+
+html[data-cards]::view-transition-new(root) {
+  animation: none;
+}

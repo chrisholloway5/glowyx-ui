@@ -1,8 +1,9 @@
 "use client";
 
+import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { Check, Copy } from "lucide-react";
-import { type MouseEvent, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const messages = {
   idle: "",
@@ -11,19 +12,42 @@ const messages = {
 };
 
 /**
- * Copies the code it stands beside to the clipboard and says whether it worked, for screen readers
- * too. It takes the code from the page, which would hold it twice otherwise.
+ * Safari lets a page write only while a press is being handled, and waiting for a file would end that:
+ * so it gets the promise itself.
  */
-export function CopyButton() {
+async function write(text: string | Promise<string>): Promise<void> {
+  if (typeof text === "string" || typeof ClipboardItem === "undefined") {
+    await navigator.clipboard.writeText(await text);
+    return;
+  }
+  const blob = text.then((code) => new Blob([code], { type: "text/plain" }));
+  await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+}
+
+/** Copies code to the clipboard and says whether it worked, for screen readers too. */
+export function CopyButton({
+  code,
+  label = "Copy",
+  className,
+}: {
+  /** Without it, the code of the `code` box that the button stands in. */
+  code?: string | (() => string | Promise<string>);
+  /** Names the button where several stand in one list. */
+  label?: string;
+  className?: string;
+}) {
   const [status, setStatus] = useState<keyof typeof messages>("idle");
+  const button = useRef<HTMLButtonElement>(null);
   const reset = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(reset.current), []);
 
-  async function copy({ currentTarget }: MouseEvent<HTMLElement>) {
-    const code = currentTarget.parentElement?.querySelector("pre")?.textContent ?? "";
+  const shown = () => button.current?.closest(".code")?.querySelector("pre")?.textContent ?? "";
+
+  async function copy() {
+    clearTimeout(reset.current);
     try {
-      await navigator.clipboard.writeText(code);
+      await write(typeof code === "string" ? code : (code ?? shown)());
       setStatus("copied");
     } catch {
       setStatus("failed");
@@ -35,12 +59,16 @@ export function CopyButton() {
   return (
     <>
       <Button
+        ref={button}
         variant="ghost"
         size="icon"
-        aria-label="Copy"
         data-needs-script=""
+        aria-label={label}
         onClick={copy}
-        className="absolute end-1.5 top-1.5 size-8 bg-muted text-muted-foreground hover:bg-background hover:text-foreground"
+        className={cn(
+          "absolute end-1.5 top-1.5 size-8 bg-muted text-muted-foreground hover:bg-background hover:text-foreground",
+          className,
+        )}
       >
         {status === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
       </Button>

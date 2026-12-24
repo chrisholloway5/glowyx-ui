@@ -8,6 +8,8 @@ export default {
   description:
     "A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components.",
   category: "app-templates",
+  family: "dashboards-growth",
+  trades: ["retail", "software"],
   keywords: ["dashboard", "admin", "sales", "kpi", "metrics", "charts"],
   builtWith: [
     { region: "Head", components: ["toggle-group", "toggle"] },

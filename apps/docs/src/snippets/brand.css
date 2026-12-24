@@ -1,0 +1,14 @@
+:root {
+  --primary: oklch(0.47 0.12 165);
+  --primary-foreground: oklch(0.99 0.004 165);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --primary: oklch(0.76 0.14 165);
+  --primary-foreground: oklch(0.17 0.03 165);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+}

@@ -1,5 +1,5 @@
 /** A tiny static file server for the registry check and the docs smoke tests. No dependencies. */
-import { open } from "node:fs/promises";
+import { open, readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 
@@ -11,7 +11,12 @@ const TYPES: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".woff2": "font/woff2",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
   ".txt": "text/plain; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
+  ".xml": "application/xml",
+  ".zip": "application/zip",
 };
 
 /** Loopback only: the server is for local checks, never for other machines on the network. */
@@ -27,13 +32,25 @@ function urlPathOf(url: string): string | undefined {
   }
 }
 
+/**
+ * Serves the files of a folder. `missing` is a page in it that answers for every address where nothing
+ * is, still with status 404, as GitHub Pages does with 404.html. Without one, "Not found" does.
+ */
 export function serveDir(
   dir: string,
   port: number,
+  missing?: string,
 ): Promise<{ address: string; port: number; close(): Promise<void> }> {
   const root = resolve(dir);
   const server = createServer(async (req, res) => {
-    const notFound = () => {
+    const notFound = async () => {
+      // Read each time, so that a new build is seen.
+      const page = missing && (await readFile(join(root, missing)).catch(() => undefined));
+      if (page) {
+        res.writeHead(404, { "content-type": TYPES[".html"] });
+        res.end(page);
+        return;
+      }
       res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
       res.end("Not found");
     };
@@ -46,12 +63,12 @@ export function serveDir(
     const handle = await open(file, "r").catch(() => undefined);
     if (!handle) return notFound();
     try {
-      if (!(await handle.stat()).isFile()) return notFound();
+      if (!(await handle.stat()).isFile()) return await notFound();
       const body = await handle.readFile();
       res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
       res.end(body);
     } catch {
-      notFound();
+      await notFound();
     } finally {
       await handle.close();
     }

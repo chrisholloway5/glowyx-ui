@@ -8,15 +8,15 @@
  * - social.tsx: .github/assets/social-preview.png, 1280 by 640, the size GitHub asks for. The owner
  *   uploads that one by hand under Settings, General, Social preview.
  *
- * The package and the font, which is the one in the docs site's
- * export, come from the last build, so `npm run media` starts with `npm run docs:build`. A second
- * run gives the same files. Look at every picture before you commit them.
+ * The package comes from the last build, so `npm run media` starts with `npm run build`. A second run
+ * gives the same files. Look at every picture before you commit them.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { type Browser, chromium, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { build, type Rolldown } from "vite";
+import { fontFace } from "./font.ts";
 
 const here = import.meta.dirname;
 const repo = join(here, "..", "..");
@@ -50,24 +50,6 @@ async function bundle(scene: Shot["scene"]): Promise<string> {
   });
   const [output] = (Array.isArray(result) ? result : [result]) as Rolldown.RolldownOutput[];
   return output?.output[0].code ?? "";
-}
-
-/** The docs site's Archivo faces, from its export, with the files inside. */
-function fontFaces(): string {
-  const next = join(repo, "apps", "docs", "out", "_next");
-  const faces = readdirSync(next, { recursive: true, encoding: "utf8" })
-    .filter((path) => path.endsWith(".css"))
-    .flatMap((path) => {
-      const css = readFileSync(join(next, path), "utf8");
-      return (css.match(/@font-face\{font-family:Archivo;[^}]*\}/g) ?? []).map((face) =>
-        face.replace(/url\(([^)]+)\)/g, (_, url: string) => {
-          const file = readFileSync(join(next, dirname(path), url));
-          return `url(data:font/woff2;base64,${file.toString("base64")})`;
-        }),
-      );
-    });
-  if (faces.length === 0) throw new Error("No Archivo in apps/docs/out: run npm run docs:build");
-  return faces.join("");
 }
 
 /** The page as it looks once nothing on it changes any more: fonts, chart sizes, the open popover. */
@@ -155,7 +137,7 @@ const shots: Shot[] = [
 ];
 
 const styles = readFileSync(join(repo, "packages", "ui", "dist", "styles.css"), "utf8");
-const fonts = fontFaces();
+const fonts = fontFace();
 
 async function take(browser: Browser, shot: Shot): Promise<void> {
   const { scene, mode, name, size, scale, pose, faults } = shot;

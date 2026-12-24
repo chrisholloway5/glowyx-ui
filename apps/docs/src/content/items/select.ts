@@ -138,6 +138,10 @@ export default {
     { component: "SelectContent", rows: selectContentProps },
     { component: "SelectValue", rows: selectValueProps },
   ],
+  // A list that lines up with its trigger has no side, so these three would do nothing with a mouse.
+  panel: {
+    controls: { SelectContent: { side: false, sideOffset: false, align: false } },
+  },
   variants: {
     axes: {
       size: ["sm", "md", "lg"],

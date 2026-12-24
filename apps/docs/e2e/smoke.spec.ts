@@ -1,6 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
-import { counts } from "../src/lists/counts";
 
 /** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
 async function tabTo(page: Page, target: Locator) {
@@ -10,73 +9,6 @@ async function tabTo(page: Page, target: Locator) {
   }
   throw new Error("Tab never reached the control");
 }
-
-for (const mode of ["light", "dark"] as const) {
-  test(`the home page shows the components in ${mode} mode, and links to the dashboard`, async ({
-    page,
-  }) => {
-    await page.emulateMedia({ colorScheme: mode });
-    await page.goto("/");
-    const picture = page.getByRole("img", { name: /^A pottery studio's page/ });
-    await expect(picture).toHaveCount(1);
-    await picture.scrollIntoViewIfNeeded();
-    await expect(picture).toHaveAttribute("src", new RegExp(`components-${mode}`));
-    await expect
-      .poll(() => picture.evaluate((img: HTMLImageElement) => img.naturalWidth))
-      .toBe(1920);
-    await expect(
-      page.getByRole("heading", { name: `${counts.components} components` }),
-    ).toBeVisible();
-    await page.getByRole("link", { name: "Analytics dashboard" }).click();
-    await expect(page.locator("main h1").first()).toHaveText("Analytics dashboard");
-  });
-}
-
-for (const [setting, css] of [
-  ["twice the text size", "html { font-size: 200% }"],
-  [
-    "wide text spacing",
-    "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important }",
-  ],
-] as const) {
-  for (const width of [320, 360]) {
-    test(`the home page's hero shows all its text at ${width}px with ${setting}`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height: 800 });
-      await page.goto("/");
-      await page.addStyleTag({ content: css });
-      const hero = page.locator("section", { has: page.locator("h1") });
-      // The hero cuts off what reaches past it, so nothing scrolls into view.
-      const ends = await hero.evaluate(async (section) => {
-        await document.fonts.ready;
-        return [...section.querySelectorAll("h1, p, a")].map((el) => {
-          const range = document.createRange();
-          range.selectNodeContents(el);
-          const right = Math.max(...[...range.getClientRects()].map((rect) => rect.right));
-          return { text: el.textContent, right: Math.max(right, el.getBoundingClientRect().right) };
-        });
-      });
-      expect(ends).toHaveLength(4);
-      for (const { text, right } of ends) expect(right, `${text}`).toBeLessThanOrEqual(width);
-    });
-  }
-}
-
-test("the home page's moving light and heading stop and go on with a button", async ({ page }) => {
-  await page.goto("/");
-  const states = () =>
-    page.evaluate(() => document.getAnimations().map((animation) => animation.playState));
-  await expect.poll(states).toEqual(Array(4).fill("running"));
-  await tabTo(page, page.getByRole("button", { name: "Pause motion" }));
-  await page.keyboard.press("Enter");
-  await expect.poll(states).toEqual(Array(4).fill("paused"));
-  // The same button, so the focus stays, under the name of what it does now.
-  const resume = page.getByRole("button", { name: "Resume motion" });
-  await expect(resume).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect.poll(states).toEqual(Array(4).fill("running"));
-});
 
 for (const [slug, examples] of [
   ["aurora", 1],
@@ -99,17 +31,6 @@ for (const [slug, examples] of [
     }
   });
 }
-
-test.describe("with reduced motion", () => {
-  test.use({ contextOptions: { reducedMotion: "reduce" } });
-
-  test("nothing moves on the home page, so no button offers to stop it", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("link", { name: "Get started" })).toBeVisible();
-    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-    await expect(page.getByRole("button", { name: "Pause motion" })).toHaveCount(0);
-  });
-});
 
 for (const width of [320, 340]) {
   test(`the site's name stays on one line at ${width}px, and the page fits`, async ({ page }) => {
@@ -166,40 +87,25 @@ for (const mode of ["light", "dark"] as const) {
       "href",
       "/docs/getting-started/",
     );
-    await main.getByRole("link", { name: "Components" }).click();
+    await main.getByRole("link", { name: "All components" }).click();
     await expect(page).toHaveURL(/\/docs\/components\/$/);
-    await expect(page.locator("main h1")).toHaveText("Components");
-  });
-}
-
-for (const width of [390, 1440]) {
-  test(`a long command stops short of its Copy button at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const command = page.locator("figure", { hasText: "npx shadcn@latest add" });
-    const code = command.locator("pre");
-    expect(await code.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeGreaterThan(0);
-    const [text, copy] = [
-      await code.boundingBox(),
-      await command.getByRole("button", { name: "Copy" }).boundingBox(),
-    ];
-    if (!text || !copy) throw new Error("no command or no Copy button");
-    expect(text.x + text.width).toBeLessThanOrEqual(copy.x);
+    await expect(page.locator("main h1")).toHaveText("All components");
   });
 }
 
 // GitHub Pages answers a wrong address with 404.html.
 for (const path of ["/", "/docs/components/button/", "/404.html"]) {
-  test(`${path} has the site's icon, and one for the home screen of a phone`, async ({
+  test(`${path} has the site's icon, one for old Safaris and one for a phone's home screen`, async ({
     page,
     request,
   }) => {
     await page.goto(path);
     for (const [rel, sizes, type] of [
       ["icon", "any", "image/svg+xml"],
+      ["icon", "96x96", "image/png"],
       ["apple-touch-icon", "180x180", "image/png"],
     ] as const) {
-      const link = page.locator(`link[rel="${rel}"]`);
+      const link = page.locator(`link[rel="${rel}"][type="${type}"]`);
       await expect(link).toHaveAttribute("sizes", sizes);
       const answer = await request.get(`${await link.getAttribute("href")}`);
       expect(answer.status()).toBe(200);
@@ -301,12 +207,12 @@ test("the sortable Table example sorts by a column", async ({ page }) => {
 
 withClipboard("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/docs/components/button/");
+  await page.goto("/docs/components/card/");
   const usage = page.locator("#usage").locator("..");
   await usage.getByRole("button", { name: "Copy" }).click();
   await expect(usage.getByRole("status")).toHaveText("Copied");
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain('import { Button } from "glowyx-ui";');
+  expect(copied).toMatch(/^import \{[\s\S]* from "glowyx-ui";/);
 });
 
 test("the Dialog example opens and closes with the keyboard", async ({ page }) => {

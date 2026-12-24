@@ -3,6 +3,7 @@ import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { pagesOf } from "../../packages/ui/e2e/pieces/list.ts";
+import { familyNote } from "../items/families.ts";
 import type { Library } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { type CommandOptions, freePort, node, npmRun, tools } from "./command.ts";
@@ -148,7 +149,10 @@ export const steps: readonly Step[] = [
     name: "files",
     after: [],
     async run({ library, items, isNew }) {
-      return { problems: items.flatMap((item) => fileProblems(library, item, isNew(item))) };
+      return {
+        problems: items.flatMap((item) => fileProblems(library, item, isNew(item))),
+        notes: items.flatMap((item) => (item.kind === "block" && familyNote(item)) || []),
+      };
     },
   },
   {

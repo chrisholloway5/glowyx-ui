@@ -2,14 +2,17 @@
 import type { Page } from "@playwright/test";
 import type { PageItem } from "../../apps/docs/src/content/item.ts";
 import { isDrawn, itemHref } from "../../apps/docs/src/content/kinds.ts";
+import { panelOf } from "./panel/scene.ts";
 
 /** The narrowest phone that everything has to fit. */
 export const NARROW = 320;
 
 export interface Expected {
   path: string;
-  /** Shows a preview, ways to install it and its props. */
+  /** Shows the piece, ways to install it and its props. */
   drawn?: boolean;
+  /** Opens on its live panel. Without one it opens on an example. */
+  panel?: boolean;
   /** Has a table of variants to open. */
   variants?: boolean;
 }
@@ -17,13 +20,18 @@ export interface Expected {
 /** The pages of a piece. A template also has one where it stands alone. */
 export function pagesOf(item: PageItem): Expected[] {
   const drawn = isDrawn(item);
-  const own = { path: itemHref(item), drawn, variants: drawn && item.variants !== null };
+  const own = {
+    path: itemHref(item),
+    drawn,
+    panel: drawn && panelOf(item) !== undefined,
+    variants: drawn && item.variants !== null,
+  };
   return item.kind === "block" ? [own, { path: `/blocks/${item.id}/` }] : [own];
 }
 
 /** Opens a page as wide as a narrow phone and says what is wrong with it. */
 export async function pageProblems(page: Page, expected: Expected): Promise<string[]> {
-  const { path, drawn, variants } = expected;
+  const { path, drawn, panel, variants } = expected;
   const problems: string[] = [];
   const missing = async (what: string, there: Promise<unknown>) => {
     await there.catch(() => problems.push(`has no ${what}`));
@@ -39,8 +47,12 @@ export async function pageProblems(page: Page, expected: Expected): Promise<stri
   // A template's page may have two: its own, and the template's.
   await missing("heading", page.locator("main h1").first().waitFor());
   if (drawn) {
-    const preview = page.getByRole("tab", { name: "Preview", selected: true });
-    await missing("preview", preview.first().waitFor());
+    if (panel) {
+      await missing("live panel", page.getByRole("region", { name: "Playground" }).waitFor());
+    } else {
+      const preview = page.getByRole("tab", { name: "Preview", selected: true });
+      await missing("preview", preview.first().waitFor());
+    }
     await missing("way to install it", page.getByRole("tab", { name: "CLI" }).waitFor());
     await missing("table of props", page.getByRole("table", { name: /props/i }).first().waitFor());
   }

@@ -144,6 +144,7 @@ export default {
     { component: "TooltipShortcut", rows: partProps, inherits: renderNote("kbd") },
   ],
   // The arrow, the title and the shortcut are parts that are put in, not props.
+  picture: { hover: "Publish" },
   variants: {
     axes: {
       content: ["text", "title-and-text", "shortcut"],

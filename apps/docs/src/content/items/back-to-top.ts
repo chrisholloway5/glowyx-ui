@@ -93,6 +93,7 @@ export default {
       inherits: renderNote("button"),
     },
   ],
+  picture: { example: "back-to-top-progress", end: true },
   variants: {
     axes: {
       variant: ["icon", "label", "progress"],
