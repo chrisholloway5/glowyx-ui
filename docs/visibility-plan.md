@@ -6,8 +6,8 @@ Where Glowyx UI can be published and listed, on GitHub and elsewhere, so React d
 
 ## Already in place
 
-- **Docs site:** https://chrisholloway5.github.io/glowyx-ui/, deployed from `main` by GitHub Actions.
-- **Copy registry:** https://chrisholloway5.github.io/glowyx-ui/r/registry.json, for `npx shadcn add`.
+- **Docs site:** https://glowyx-ui.com/, deployed from `main` by GitHub Actions.
+- **Copy registry:** https://glowyx-ui.com/r/registry.json, for `npx shadcn add`.
 - **Repository:**
   - 20 topics, which is GitHub's maximum, matching how people search: react, react-components, shadcn-ui, tailwindcss, base-ui and so on
   - Discussions, a wiki and issue forms
@@ -44,7 +44,7 @@ Milestone 7 (docs completeness) should include:
   - canonical URLs
 - **For you to do:**
   - Submit the sitemap to [Google Search Console](https://search.google.com/search-console) and Bing Webmaster Tools. They need your account, and you give me the verification tag to add.
-  - Optionally, buy a short domain. GitHub Pages serves a custom domain free, and I can wire it up. GitHub Pages then redirects the github.io address to it.
+  - Done: the docs have their own address, https://glowyx-ui.com. GitHub Pages sends visitors of the old github.io address there.
 
 ## Package registries, after `0.1.0` is on npm
 

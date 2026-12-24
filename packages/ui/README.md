@@ -4,7 +4,7 @@
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
-[Docs](https://chrisholloway5.github.io/glowyx-ui/) · [All components](https://github.com/chrisholloway5/glowyx-ui#whats-in-it) · [Changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
+[Docs](https://glowyx-ui.com/) · [All components](https://github.com/chrisholloway5/glowyx-ui#whats-in-it) · [Changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) · [GitHub](https://github.com/chrisholloway5/glowyx-ui)
 
 <img src="https://raw.githubusercontent.com/chrisholloway5/glowyx-ui/main/.github/assets/components-light.png" width="960" alt="A pottery studio's page for a kiln, built with Glowyx UI: the temperature over a soft glow, a line chart of the firing against its plan, and a table of the next firings with progress bars and status badges. A popover is open in front, with toggles, a slider, a number field, a switch and two buttons.">
 
@@ -83,11 +83,11 @@ export default function App() {
 
 `glowyx-ui/styles.css` reaches the components only. The other classes in the docs' examples, such as `flex`, `gap-4` and `sr-only`, are yours to write if you don't use Tailwind.
 
-With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#install-the-package).
+With shadcn/ui, a Tailwind prefix or Tailwind CSS v3, some steps differ: see [Getting started](https://glowyx-ui.com/docs/getting-started/#install-the-package).
 
-**For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#change-the-theme).
+**For dark mode**, add the class `dark` to `<html>`. The colours and corners are CSS variables: the docs show [how to change them](https://glowyx-ui.com/docs/getting-started/#change-the-theme).
 
-**If you test with Jest**, it needs [one setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#tests-with-jest). Vitest needs none.
+**If you test with Jest**, it needs [one setting](https://glowyx-ui.com/docs/getting-started/#tests-with-jest). Vitest needs none.
 
 ## Next.js with webpack
 
@@ -109,7 +109,7 @@ export default nextConfig;
 
 Without the setting, import everything from its own path instead, such as `glowyx-ui/button` and `glowyx-ui/button-variants`: a single import from `glowyx-ui` in a server component can bring the rest back. Turbopack needs neither.
 
-Tailwind CSS needs `@tailwindcss/postcss` and a `postcss.config.mjs` with webpack, because a new app is set up for Turbopack only: see [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#nextjs-with-webpack).
+Tailwind CSS needs `@tailwindcss/postcss` and a `postcss.config.mjs` with webpack, because a new app is set up for Turbopack only: see [Getting started](https://glowyx-ui.com/docs/getting-started/#nextjs-with-webpack).
 
 ## Or copy the source
 
@@ -122,7 +122,7 @@ npx shadcn@latest init
 Then copy a component:
 
 ```bash
-npx shadcn@latest add https://chrisholloway5.github.io/glowyx-ui/r/dialog.json
+npx shadcn@latest add https://glowyx-ui.com/r/dialog.json
 ```
 
 The files are then yours to edit, and they take the colours of the shadcn/ui theme your project already has. Every component's page in the docs has its command.
@@ -136,7 +136,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Charts:** Line Chart, Bar Chart, Donut Chart, Sparkline
 - **Effects:** Gradient Text, Aurora
 
-Each has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/) with a live preview, its props and accessibility notes.
+Each has a page in the [docs](https://glowyx-ui.com/) with a live preview, its props and accessibility notes.
 
 ## Versions
 

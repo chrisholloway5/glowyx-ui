@@ -18,6 +18,13 @@ export function SiteHeader() {
           >
             Docs
           </Link>
+          {/* There is no room for it beside the others on the narrowest phones. */}
+          <a
+            href="https://github.com/chrisholloway5/glowyx-ui/wiki"
+            className="rounded-md p-2 text-muted-foreground focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring max-[22.5rem]:hidden sm:px-3"
+          >
+            Wiki
+          </a>
           <a
             href="https://github.com/chrisholloway5/glowyx-ui"
             className="rounded-md p-2 text-muted-foreground focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring sm:px-3"

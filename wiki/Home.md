@@ -20,7 +20,7 @@ The [README](https://github.com/chrisholloway5/glowyx-ui#get-started) has the st
 
 ## Start here
 
-- [Docs](https://chrisholloway5.github.io/glowyx-ui/): a live preview, the props and accessibility notes for every component
+- [Docs](https://glowyx-ui.com/): a live preview, the props and accessibility notes for every component
 - [Component Catalogue](Component-Catalogue): every component, and the effects that are planned
 - [Roadmap](Roadmap): what each release holds, and what comes next
 - [FAQ](FAQ): how Glowyx UI compares with shadcn/ui and MUI, and other questions

@@ -1,6 +1,6 @@
 # Getting help
 
-The [docs](https://chrisholloway5.github.io/glowyx-ui/) show how to install Glowyx UI, and have a live preview, the props and accessibility notes for every component. The [wiki](https://github.com/chrisholloway5/glowyx-ui/wiki) has the FAQ and the roadmap.
+The [docs](https://glowyx-ui.com/) show how to install Glowyx UI, and have a live preview, the props and accessibility notes for every component. The [wiki](https://github.com/chrisholloway5/glowyx-ui/wiki) has the FAQ and the roadmap.
 
 - **Questions, ideas or "how do I…?":** ask in [Discussions › Q&A](https://github.com/chrisholloway5/glowyx-ui/discussions/categories/q-a).
 - **Something's broken:** [open a bug report](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=bug_report.yml) with a minimal reproduction.
