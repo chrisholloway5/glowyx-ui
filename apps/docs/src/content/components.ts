@@ -1825,7 +1825,7 @@ const lineChartProps = {
   series: {
     type: "LineChartSeries[]",
     description:
-      "The number fields to draw, one line each, up to five. Their order sets the legend, the colours and the line styles. Past five they repeat, and the chart gets hard to read.",
+      "The number fields to draw, one line each, up to five. Their order sets the legend, the colours and the line styles. Past five they repeat, and the chart gets hard to read. In TypeScript, write as const after a list you keep in a constant.",
   },
   label: chartRows.label,
   description: chartRows.description,
@@ -1887,7 +1887,7 @@ const barChartProps = {
   series: {
     type: "ChartSeries[]",
     description:
-      "The number fields to draw, one bar in each group, up to three. Their order sets the legend, the colours and the fills. Past three they repeat, and the chart gets hard to read.",
+      "The number fields to draw, one bar in each group, up to three. Their order sets the legend, the colours and the fills. Past three they repeat, and the chart gets hard to read. In TypeScript, write as const after a list you keep in a constant.",
   },
   label: chartRows.label,
   description: chartRows.description,
@@ -1930,7 +1930,8 @@ const donutChartProps = {
   },
   series: {
     type: "{ key, label }",
-    description: "The number field, and its column header in the legend.",
+    description:
+      "The number field, and its column header in the legend. In TypeScript, write as const after an object you keep in a constant.",
   },
   label: chartRows.label,
   description: chartRows.description,
