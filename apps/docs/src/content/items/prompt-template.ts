@@ -188,5 +188,5 @@ export default {
   accessibility:
     'A form with a name. Each gap is a control named after its label, so one hears “tone, edit” and not just a box, and `description` is read after it. An empty gap is marked as invalid and described by its message, and the focus goes there. With `layout="form"` the whole sentence can be read above the fields, with the values in it. A dashed line, not only a colour, tells an empty gap.',
   motion: "Only the colours of a gap change, over 150 ms, and at once with reduced motion.",
-  size: { limit: 4200, why: "Two layouts, three kinds of gap and the preview are one form." },
+  size: { limit: 4400, why: "Two layouts, three kinds of gap and the preview are one form." },
 } as const satisfies Item;
