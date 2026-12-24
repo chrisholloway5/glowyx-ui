@@ -81,7 +81,7 @@ export default {
     {
       id: "ask",
       title: "It asks, and fills in nothing",
-      text: "A form that quietly holds yesterday's values gets sent by mistake. So the hook only says what it `found`. Show it at the top of the form, with a button for each answer. Until people answer, the offer stays, also while they type.",
+      text: "A form that quietly holds yesterday's values gets sent by mistake. So the hook only says what it `found`. Show it at the top of the form, with a button for each answer. Until people answer, the offer stays, also while they type. What they type is stored in place of the old draft, so a reload then offers that.",
     },
     {
       id: "sent",

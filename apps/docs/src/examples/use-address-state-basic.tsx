@@ -54,6 +54,7 @@ export default function UseAddressStateBasic() {
       </div>
       <ToggleGroup
         multiple
+        variant="outline"
         aria-label="Status"
         className="flex-wrap"
         value={status}
