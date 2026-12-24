@@ -215,6 +215,37 @@ describe("CodeField's checks", () => {
     expect(selection()).toEqual([11, 11]);
   });
 
+  it("lets the form through once its owner has mended a text that was read-only", () => {
+    vi.useFakeTimers();
+    const form = (value: string, readOnly = false) => (
+      <form aria-label="Service">
+        <CodeField aria-label="Settings" {...jsonRules} value={value} readOnly={readOnly} />
+      </form>
+    );
+    const { rerender } = render(form("{"));
+    const wait = () => act(() => vi.advanceTimersByTime(1000));
+    const isValid = () => screen.getByRole<HTMLFormElement>("form").checkValidity();
+    wait();
+    expect(isValid()).toBe(false);
+    rerender(form("{}", true));
+    wait();
+    rerender(form("{}"));
+    wait();
+    expect(isValid()).toBe(true);
+  });
+
+  it("goes to the beginning for a problem that counts from 0", async () => {
+    render(
+      <Settings
+        defaultValue={"a\nb"}
+        validate={() => [{ line: 0, column: 0, message: "nothing works" }]}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Line 0: nothing works" }));
+    expect(area()).toHaveFocus();
+    expect(selection()).toEqual([0, 0]);
+  });
+
   it("lists five problems and counts the others", () => {
     const validate = (text: string) =>
       text.split("\n").map((_, i) => ({ line: i + 1, message: "is wrong" }));
@@ -361,6 +392,11 @@ describe("jsonRules", () => {
     expect(jsonRules.format("[12345678901234567890, 1.0, 1e999]")).toBe(
       "[\n  12345678901234567890,\n  1.0,\n  1e999\n]",
     );
+  });
+
+  it("takes the control characters that JSON allows, and no others", () => {
+    expect(jsonRules.validate('"\u007f\u0085"')).toEqual([]);
+    expect(jsonRules.validate('"\u001f"')).toMatchObject([{ code: "string-escape" }]);
   });
 
   it("reads what is nested very deeply", () => {

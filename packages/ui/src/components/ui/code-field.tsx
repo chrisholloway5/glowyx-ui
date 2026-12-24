@@ -308,8 +308,10 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
   const given = useRef("");
   // The browser and the Field hold back a form with a text that is wrong.
   const report = (message: string) => {
-    // A Field puts the messages of its own `validate` there as well.
-    if (message || area.current?.validationMessage === given.current) {
+    // A Field puts the messages of its own `validate` there as well. A field that is disabled or
+    // read-only has a message and doesn't say so.
+    const said = area.current?.validationMessage;
+    if (message || !said || said === given.current) {
       area.current?.setCustomValidity(message);
     }
     given.current = message;
@@ -415,9 +417,9 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
   useIsomorphicLayoutEffect(follow, [text, follow]);
 
   const goTo = ({ line, column = 1 }: CodeFieldProblem) => {
-    const row = Math.min(line, lines.length) - 1;
+    const row = Math.min(Math.max(line, 1), lines.length) - 1;
     const before = lines.slice(0, row).reduce((sum, each) => sum + each.length + 1, 0);
-    const at = before + Math.min(column - 1, (lines[row] as string).length);
+    const at = before + Math.min(Math.max(column, 1) - 1, (lines[row] as string).length);
     pressed.current = true;
     area.current?.focus({ preventScroll: true });
     pressed.current = false;
@@ -668,7 +670,8 @@ type JsonFault = keyof typeof jsonMessages;
 const jsonSpace = /[ \t\r\n]*/y;
 /** Text, number, word, sign: whichever stands at this place, with the space before it left out. */
 const jsonToken =
-  /("[^"\\\p{Cc}]*(?:\\(?:["\\/bfnrt]|u[\da-fA-F]{4})[^"\\\p{Cc}]*)*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?(?![\w.+-])|(?:true|false|null)(?!\w))|[{}[\],:]/uy;
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: these are the ones that JSON wants escaped
+  /("[^"\\\x00-\x1f]*(?:\\(?:["\\/bfnrt]|u[\da-fA-F]{4})[^"\\\x00-\x1f]*)*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?(?![\w.+-])|(?:true|false|null)(?!\w))|[{}[\],:]/uy;
 
 const opens = (piece: string) => piece === "{" || piece === "[";
 
