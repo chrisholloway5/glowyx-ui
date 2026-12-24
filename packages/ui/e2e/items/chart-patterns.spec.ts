@@ -68,6 +68,13 @@ test.describe("patterns", { tag: "@engines" }, () => {
     expect(slant(falling, 1)).toBeLessThan(slant(falling, -1) / 2);
   });
 
+  test("hatch a mark without a value as in HTML", async ({ page }) => {
+    await open(page);
+    const drawn = cover(await pixels(page, "none-svg"));
+    expect(drawn).toBeGreaterThan(0.03);
+    expect(Math.abs(drawn - cover(await pixels(page, "none-html")))).toBeLessThan(0.07);
+  });
+
   test("stay away from plain marks", async ({ page }) => {
     await open(page);
     for (let index = 0; index < 8; index++) {

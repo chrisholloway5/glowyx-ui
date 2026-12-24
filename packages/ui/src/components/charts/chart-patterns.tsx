@@ -29,7 +29,8 @@ const tiles: readonly {
 const kindOf = (index: number) => (index + Math.floor(index / tiles.length)) % tiles.length;
 
 /** The caller's `useId`, without what breaks inside `url(#…)`: React 18 writes colons, which Safari doesn't take there. */
-const patternId = (id: string, index: number) => `${id.replace(/[^\w-]/g, "_")}-pattern-${index}`;
+const patternId = (id: string, index: number | "none") =>
+  `${id.replace(/[^\w-]/g, "_")}-pattern-${index}`;
 
 /** The fill of the part at `index`, as a value for `fill`. A `PatternDefs` with the same id draws it. */
 export function patternFill(id: string, index: number): string {
@@ -82,18 +83,34 @@ export function patternMark({ id, index, color, patterns }: PatternMark): {
 }
 
 /**
+ * The class and the style of an SVG mark without a value: hatched like `noValueFill` in chart-color-scale, which is for
+ * HTML and for the legend. It needs a `PatternDefs` with the same id and `noValue`.
+ */
+export function noValueMark(id: string): { className: string; style: CSSProperties } {
+  return {
+    className: "fill-(--chart-pattern)",
+    style: {
+      "--chart-pattern": `url(#${patternId(id, "none")}) var(--card, Canvas)`,
+    } as CSSProperties,
+  };
+}
+
+/**
  * The patterns of a drawing, one for each colour, for `patternMark` and `patternFill`. It stands inside the svg, and is
  * needed without patterns too: forced colours take them.
  */
 export function PatternDefs({
   id,
-  colors,
+  colors = [],
+  noValue = false,
   pixel = 1,
 }: {
   /** From the chart's `useId`. */
   id: string;
-  /** The parts' colours, in order. */
-  colors: readonly string[];
+  /** The parts' colours, in order. Default none, for a chart that has a colour scale. */
+  colors?: readonly string[] | undefined;
+  /** Whether to draw the hatch for `noValueMark` too. Default false. */
+  noValue?: boolean | undefined;
   /**
    * How long a CSS pixel is in the units of the drawing, such as 0.5 for a viewBox of 100 shown at 200px; two numbers,
    * across and down, where it is stretched. It keeps the stripes the size of the legend's. Default 1.
@@ -101,6 +118,7 @@ export function PatternDefs({
   pixel?: number | readonly [number, number] | undefined;
 }) {
   const [across, down] = typeof pixel === "number" ? [pixel, pixel] : pixel;
+  const transform = (turn: number) => `scale(${across} ${down}) rotate(${turn})`;
   return (
     <defs>
       {colors.map((color, index) => {
@@ -116,7 +134,7 @@ export function PatternDefs({
             patternUnits="userSpaceOnUse"
             width={size}
             height={size}
-            patternTransform={`scale(${across} ${down}) rotate(${turn})`}
+            patternTransform={transform(turn)}
             style={colorOf(color)}
           >
             <rect
@@ -158,6 +176,28 @@ export function PatternDefs({
           </pattern>
         );
       })}
+      {noValue ? (
+        <pattern
+          id={patternId(id, "none")}
+          patternUnits="userSpaceOnUse"
+          width={5}
+          height={5}
+          patternTransform={transform(45)}
+        >
+          <rect
+            data-slot="chart-pattern-ground"
+            width={5}
+            height={5}
+            className="fill-card forced-colors:fill-[Canvas]"
+          />
+          <path
+            data-slot="chart-pattern-lines"
+            d="M0.5 0V5"
+            strokeWidth={1}
+            className="stroke-muted-foreground/45 forced-colors:stroke-[CanvasText]"
+          />
+        </pattern>
+      ) : null}
     </defs>
   );
 }

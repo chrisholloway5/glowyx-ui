@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 import { useId } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { PatternDefs, patternFill, patternMark } from "./chart-patterns.js";
+import { noValueMark, PatternDefs, patternFill, patternMark } from "./chart-patterns.js";
 
 const colors = ["red", "green", "blue", "gold", "teal", "pink", "gray", "navy", "red", "green"];
 
@@ -125,5 +125,28 @@ describe("patternMark", () => {
       expect(className).toContain("forced-colors:fill-[CanvasText]");
       expect(style).toEqual({ "--chart-color": "red" });
     }
+  });
+});
+
+describe("noValueMark", () => {
+  it("takes the hatch that PatternDefs draws when it is told to, at the size of the others", () => {
+    const { rerender } = render(
+      <svg aria-hidden="true">
+        <PatternDefs id=":r1:" noValue pixel={0.5} />
+      </svg>,
+    );
+    const [hatch] = allPatterns();
+    expect(allPatterns()).toHaveLength(1);
+    expect(hatch).toHaveAttribute("patternTransform", "scale(0.5 0.5) rotate(45)");
+    expect(noValueMark(":r1:")).toEqual({
+      className: "fill-(--chart-pattern)",
+      style: { "--chart-pattern": `url(#${hatch?.id}) var(--card, Canvas)` },
+    });
+    rerender(
+      <svg aria-hidden="true">
+        <PatternDefs id=":r1:" />
+      </svg>,
+    );
+    expect(allPatterns()).toHaveLength(0);
   });
 });

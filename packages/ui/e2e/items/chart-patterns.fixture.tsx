@@ -2,7 +2,12 @@
 // width: chart-patterns.spec.ts looks at their pixels.
 import { useId } from "react";
 import { createRoot } from "react-dom/client";
-import { PatternDefs, patternMark } from "../../src/components/charts/chart-patterns.js";
+import {
+  noValueMark,
+  PatternDefs,
+  patternMark,
+} from "../../src/components/charts/chart-patterns.js";
+import { noValueFill } from "../../src/lib/chart-color-scale.js";
 
 const parts = Array.from({ length: 8 }, () => "rgb(0, 0, 255)");
 
@@ -33,12 +38,32 @@ function Drawing({ width, patterns }: { width: number; patterns: boolean }) {
   );
 }
 
+/** A place without a value, drawn in SVG and in HTML. */
+function NoValue() {
+  const id = useId();
+  return (
+    <>
+      <svg aria-hidden="true" width={40} height={40} style={{ display: "block" }}>
+        <PatternDefs id={id} noValue />
+        <rect data-slot="part" data-testid="none-svg" width={40} height={40} {...noValueMark(id)} />
+      </svg>
+      <div
+        data-slot="part"
+        data-testid="none-html"
+        className={noValueFill}
+        style={{ width: 40, height: 40 }}
+      />
+    </>
+  );
+}
+
 function App() {
   return (
     <main>
       <Drawing width={320} patterns />
       <Drawing width={960} patterns />
       <Drawing width={320} patterns={false} />
+      <NoValue />
     </main>
   );
 }
