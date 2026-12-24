@@ -68,7 +68,8 @@ function Loading({
     <HoverCard openDelay={0} closeDelay={0} {...props}>
       <HoverCardTrigger>@mara</HoverCardTrigger>
       <HoverCardContent {...content}>
-        {(person: Person) => <HoverCardHeader name={person.name} description={person.role} />}
+        {content?.children ??
+          ((person: Person) => <HoverCardHeader name={person.name} description={person.role} />)}
       </HoverCardContent>
     </HoverCard>
   );
@@ -252,6 +253,7 @@ describe("HoverCard", () => {
         items={[
           { label: "Team", value: "Growth" },
           { label: "Phone", value: null },
+          { label: "Office", value: false },
           { label: "Open issues", value: 0 },
         ]}
       />,
@@ -300,6 +302,24 @@ describe("HoverCard with load", () => {
     await act(async () => answer.resolve(mara));
     expect(card).toHaveAccessibleName("Mara Lindqvist");
     expect(within(card).getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("doesn't say a second time what a press on a loaded card reads out by itself", async () => {
+    const answer = later<Person>();
+    render(<Loading load={() => answer.promise} />);
+    await userEvent.hover(trigger());
+    const card = await screen.findByRole("dialog");
+    await act(async () => answer.resolve(mara));
+    await userEvent.click(trigger());
+    await waitFor(() => expect(card).toHaveFocus());
+    expect(within(card).getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("loads when `load` comes while the card is open", async () => {
+    const { rerender } = render(<Loading defaultOpen content={{ children: "No one yet" }} />);
+    await screen.findByText("No one yet");
+    rerender(<Loading defaultOpen load={async () => mara} />);
+    await waitFor(() => expect(screen.getByRole("dialog")).toHaveAccessibleName("Mara Lindqvist"));
   });
 
   it("loads before the card opens, and once for two hovers", async () => {
@@ -445,8 +465,8 @@ describe("HoverCard with load", () => {
   });
 });
 
-function Row() {
-  const [open, setOpen] = useState(false);
+function Row({ start = false }) {
+  const [open, setOpen] = useState(start);
   return (
     <HoverCardGroup>
       <HoverCard openDelay={150} closeDelay={5000} open={open} onOpenChange={setOpen}>
@@ -493,5 +513,30 @@ describe("HoverCardGroup", () => {
     await closed();
     await userEvent.hover(trigger("Ben"));
     expect(await screen.findByRole("dialog")).toHaveAccessibleName("About Ben");
+  });
+
+  it("knows a card the app has opened", async () => {
+    render(<Row start />);
+    await screen.findByRole("dialog", { name: "About Ada" });
+    await userEvent.hover(trigger("Ben"));
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(screen.getByRole("dialog")).toHaveAccessibleName("About Ada");
+  });
+
+  it("closes the open card when the app opens another", async () => {
+    const pair = (second: boolean) => (
+      <HoverCardGroup>
+        <Demo defaultOpen />
+        <HoverCard open={second}>
+          <HoverCardTrigger>Ben</HoverCardTrigger>
+          <HoverCardContent aria-label="About Ben">Ben</HoverCardContent>
+        </HoverCard>
+      </HoverCardGroup>
+    );
+    const { rerender } = render(pair(false));
+    await screen.findByRole("dialog", { name: "Mara Lindqvist" });
+    rerender(pair(true));
+    await waitFor(() => expect(screen.getAllByRole("dialog")).toHaveLength(1));
+    expect(screen.getByRole("dialog")).toHaveAccessibleName("About Ben");
   });
 });

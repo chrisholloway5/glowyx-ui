@@ -120,8 +120,8 @@ function useHoverCard(part: string): CardContext {
 }
 
 interface Group {
-  /** The card that is open, or was last. */
-  current: Card | null;
+  /** The cards whose popup is in the page: the open one, and any that is still fading out. */
+  shown: Set<Card>;
   opened: (card: Card) => void;
   closed: (card: Card) => void;
   stop: () => void;
@@ -141,20 +141,21 @@ export function HoverCardGroup({ children }: HoverCardGroupProps) {
   const [warm, setWarm] = useState(false);
   const [group] = useState<Group>(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
+    const shown = new Set<Card>();
     return {
-      current: null,
+      shown,
       opened(card) {
         clearTimeout(timer);
-        const before = this.current;
-        this.current = card;
-        if (before !== card && before?.handle.isOpen) before.handle.close();
+        shown.add(card);
+        for (const other of shown) {
+          if (other !== card && other.handle.isOpen) other.handle.close();
+        }
         setWarm(true);
       },
       closed(card) {
-        if (this.current !== card) return;
-        this.current = null;
+        shown.delete(card);
         clearTimeout(timer);
-        timer = setTimeout(() => setWarm(false), WARM);
+        if (shown.size === 0) timer = setTimeout(() => setWarm(false), WARM);
       },
       stop: () => clearTimeout(timer),
     };
@@ -176,7 +177,10 @@ export interface HoverCardOwnProps {
    * kept for 5 minutes, and an error is tried again the next time.
    */
   load?: (() => Promise<unknown>) | undefined;
-  /** Cards with the same key load once between them, such as `person:42`. */
+  /**
+   * Cards with the same key load once between them, such as `person:42`. A new key loads anew, so
+   * give one also to a card that can come to be about somebody else.
+   */
   cacheKey?: string | undefined;
 }
 
@@ -216,12 +220,13 @@ export function HoverCard({
     const byPointer = details.reason === "trigger-hover";
     // The trigger pinned a card that was open already: nothing has opened or closed.
     const pinned = open && card.hovered && !byPointer && card.handle.isOpen;
-    const other = group?.current;
     if (
       byPointer &&
       (open
         ? // A card somebody works in isn't replaced because the pointer passes over the next trigger.
-          other && other !== card && !other.hovered && other.handle.isOpen
+          [...(group?.shown ?? [])].some(
+            (other) => other !== card && !other.hovered && other.handle.isOpen,
+          )
         : // The pointer closes only what it has opened.
           !card.hovered)
     ) {
@@ -234,7 +239,8 @@ export function HoverCard({
       card.trigger = details.trigger;
       card.hovered = byPointer;
       setHovered(byPointer);
-      group?.opened(card);
+      // One that opens again while it fades out. Of any other the popup tells the group.
+      if (group?.shown.has(card)) group.opened(card);
       return;
     }
     // A pinned card gives the focus back by itself. One that was only hovered can hold it after a
@@ -243,8 +249,6 @@ export function HoverCard({
       (card.trigger as HTMLElement | undefined)?.focus({ preventScroll: true });
     }
   };
-
-  useEffect(() => () => group?.closed(card), [group, card]);
 
   return (
     <HoverCardContext.Provider
@@ -265,7 +269,6 @@ export function HoverCard({
             // The app may open it next, without a word to onOpenChange.
             card.hovered = false;
             setHovered(false);
-            group?.closed(card);
           }
           onOpenChangeComplete?.(open);
         }}
@@ -402,6 +405,7 @@ const HoverCardPopup = forwardRef<
   ref,
 ) {
   const { card, hovered, source, load } = useHoverCard("HoverCardContent");
+  const group = useContext(HoverCardGroupContext)?.group;
   const loaded = useSyncExternalStore(
     subscribe,
     () => read(source),
@@ -419,7 +423,13 @@ const HoverCardPopup = forwardRef<
 
   // Before the first paint, so that an error of last time isn't seen for a moment.
   // biome-ignore lint/correctness/useExhaustiveDependencies: once for each card that opens, not for each new function.
-  useLayoutEffect(() => load && begin(source, load, VISIT), [source]);
+  useLayoutEffect(() => load && begin(source, load, VISIT), [source, !load]);
+
+  // From here, so that the group also hears of a card the app opens, and not of one it keeps closed.
+  useEffect(() => {
+    group?.opened(card);
+    return () => group?.closed(card);
+  }, [group, card]);
 
   // The trigger has moved away from under the pointer, and the card with it.
   useEffect(() => {
@@ -439,8 +449,10 @@ const HoverCardPopup = forwardRef<
     if (state === "loading") {
       waited.current = true;
       setSaid("");
-    } else if (waited.current && !hovered) {
+    } else if (waited.current) {
       waited.current = false;
+      // A press that comes later moves into the card, and its name is read out with that.
+      if (hovered) return;
       const popup = card.positioner.current;
       setSaid((popup?.querySelector("[data-slot=hover-card-name]") ?? popup)?.textContent ?? "");
     }
@@ -491,7 +503,7 @@ const HoverCardPopup = forwardRef<
           popupClasses.surface,
           // `relative` holds what is absolute inside it, such as `sr-only` text, which would escape
           // the scrolling and make the page longer.
-          "relative flex max-h-(--available-height) w-80 flex-col gap-3 overflow-y-auto overscroll-contain p-4 text-sm",
+          "relative flex max-h-(--available-height) w-80 scroll-py-4 flex-col gap-3 overflow-y-auto overscroll-contain p-4 text-sm",
           // In a column, the cover would otherwise be squashed before the card scrolls.
           "[:where(&>*)]:shrink-0",
           // Browsers draw a scrollbar's track square, over the round corners.
@@ -609,7 +621,7 @@ export const HoverCardHeader = forwardRef<HTMLElement, HoverCardHeaderProps>(
 );
 
 export interface HoverCardFactsOwnProps {
-  /** The facts in order. One whose value is `null` or `undefined` is left out. */
+  /** The facts in order. One whose value is `null`, `undefined` or `false` is left out. */
   items: readonly { label: ReactNode; value: ReactNode }[];
 }
 
@@ -622,7 +634,7 @@ export const HoverCardFacts = forwardRef<HTMLElement, HoverCardFactsProps>(funct
   { items, ...props },
   ref: ForwardedRef<HTMLElement>,
 ) {
-  const known = items.filter(({ value }) => value !== null && value !== undefined);
+  const known = items.filter(({ value }) => value != null && value !== false);
   return usePart(
     "dl",
     "hover-card-facts",
