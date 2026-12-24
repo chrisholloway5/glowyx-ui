@@ -464,4 +464,11 @@ describe.skipIf(themes.length === 0).each(themes)("themes/$name.css", ({ sheet, 
       expect(Object.keys(own).filter((name) => !(name in base))).toEqual([]);
     }
   });
+
+  // From a colour in any other form the shadcn CLI makes no utility classes in the app.
+  it("writes every colour as oklch(…)", () => {
+    for (const [mode, own] of Object.entries({ light, dark }))
+      for (const token of colourTokens)
+        expect(own[token], `--${token} in ${mode} mode`).toMatch(/^oklch\(/);
+  });
 });
