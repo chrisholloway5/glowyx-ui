@@ -4,11 +4,11 @@ For the owner. This is how a version of `glowyx-ui` gets from `main` to npm.
 
 You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish by itself, and no npm token is stored anywhere.
 
-The examples use 0.1.0. For a later release, use its number.
+The examples use 0.2.0, the release after 0.1.0. For another one, use its number.
 
 ## Set up once
 
-Steps 2 and 3 are done for this repository, since 23 December 2026. They are written down in case it ever has to be set up again.
+Steps 1 to 4 are done for this repository: 0.1.0 went through them on 24 December 2026. They are written down in case it ever has to be set up again. Step 5 is worth a look before the next release.
 
 1. **Second factor.** On npmjs.com, turn on two-factor authentication for the account that owns `glowyx-ui`.
 2. **The GitHub environment.** In the repository, open **Settings → Environments → New environment** and name it `npm`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a rule of the type **Tag**: `v*`. You don't need reviewers, because you approve on npm. Do this first: if the environment is missing when a release runs, GitHub makes one with no rules.
@@ -27,9 +27,9 @@ Steps 2 and 3 are done for this repository, since 23 December 2026. They are wri
 
    npm doesn't check what you type. Capitals count.
 
-   **A new entry stops working after two days** unless a release has gone through it. So add it on the day of the first release, or delete it and add it again that day. After the first release it lasts.
+   **A new entry stops working after two days** unless a release has gone through it. So add it on the day of a release. Once one has gone through, it lasts, as ours does since 0.1.0.
 
-5. **After the first release has worked,** open **Settings → Publishing access** on npmjs.com and choose **Require two-factor authentication and disallow tokens**. The workflow doesn't use one.
+5. **No tokens.** After the first release has worked, open **Settings → Publishing access** on npmjs.com and choose **Require two-factor authentication and disallow tokens**. The workflow doesn't use one.
 
 ## Release a version
 
@@ -40,12 +40,12 @@ Start with nothing uncommitted: `git status` should say "nothing to commit, work
 ```bash
 git switch main && git pull
 git status
-git switch -C release-0.1.0
+git switch -C release-0.2.0
 npm ci
 npm run release:version
 ```
 
-The last command works out the next version from the notes in `.changeset/`. You should see:
+The last command works out the next version from the notes in `.changeset/`. With hundreds of notes it takes about half a minute. You should see:
 
 - the new version in `packages/ui/package.json` and `package-lock.json`
 - a new section at the top of `packages/ui/CHANGELOG.md`
@@ -53,55 +53,59 @@ The last command works out the next version from the notes in `.changeset/`. You
 
 If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
 
-Read the new section as someone who uses the library, and edit it until it reads well. For 0.1.0, delete the heading "Minor Changes": it means nothing on a first release. Leave the heading `## 0.1.0` as it is, without a date, because the release looks for the bare version.
+Read the new section as someone who uses the library, and edit it until it reads well.
+
+- Up to twelve notes are a plain list. More of them get headings: **Before you update** for the notes that start with "Breaking:", **New** by group, and **Changes and fixes**.
+- Replace the line `### Minor Changes` with a few sentences of your own: what this version is, and what somebody who updates has to know that no note says, such as a stylesheet that has grown a lot.
+- Leave the heading `## 0.2.0` as it is, without a date, because the release looks for the bare version.
 
 Commit, push and open the pull request, here or on GitHub:
 
 ```bash
-git commit -am "Release 0.1.0"
-git push -u origin release-0.1.0
-gh pr create --base main --title "Release 0.1.0" --body "Sets the version and puts the release notes in the changelog."
+git commit -am "Release 0.2.0"
+git push -u origin release-0.2.0
+gh pr create --base main --title "Release 0.2.0" --body "Sets the version and puts the release notes in the changelog."
 ```
 
-Merge it when CI is green. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.1.0-2`.
+Merge it when CI is green, which takes about half an hour. If something else with a changeset is merged before it, close it and start this step again from the new `main`, with another branch name such as `release-0.2.0-2`.
 
 **Now merge nothing else until the GitHub Release is out,** except a fix that this release needs. Whatever is on `main` by then goes into the package, and the changelog wouldn't mention it.
 
 ### 2. Rehearse, if you like
 
-On GitHub, open **Actions → Release → Run workflow** and run it on `main`. It does everything but the staging. A green run ends with "glowyx-ui 0.1.0 is packed and checked".
+On GitHub, open **Actions → Release → Run workflow** and run it on `main`. It does everything but the staging, and takes as long as a release. A green run ends with "glowyx-ui 0.2.0 is packed and checked".
 
 ### 3. Publish the GitHub Release
 
-Open **Releases → Draft a new release**.
+Wait until **CI** and **Docs site** are green for the merge, under **Actions**. The release needs the same machines, so beside them it takes longer.
 
-- **Tag:** type `v0.1.0`, the version with a `v` in front, and choose to create it on publish.
-- **Target:** `main`. If something that 0.1.0 can do without was merged after the release pull request, choose that pull request's merge commit instead, under **Recent commits**. Not after a fix for 0.1.0: that commit doesn't have it.
-- **Title:** `v0.1.0`.
-- **Description:** the new section of the changelog, without its heading `## 0.1.0`: the title says that already. Leave **Generate release notes** alone.
+Then open **Releases → Draft a new release**.
+
+- **Tag:** type `v0.2.0`, the version with a `v` in front, and choose to create it on publish.
+- **Target:** `main`. If something that 0.2.0 can do without was merged after the release pull request, choose that pull request's merge commit instead, under **Recent commits**. Not after a fix for 0.2.0: that commit doesn't have it.
+- **Title:** `v0.2.0`.
+- **Description:** what is new and what to know before updating, on one page at most, and a link to the changelog's section: `https://github.com/chrisholloway5/glowyx-ui/blob/v0.2.0/packages/ui/CHANGELOG.md#020`. The end of that link is the version without its dots. If the section itself is that short, paste it instead, without its heading. Nothing checks this text, and you can edit it afterwards. Leave **Generate release notes** alone.
 - Leave **pre-release** off.
 
-Click **Publish release**. Under **Actions → Release** you should see four parts go green: Check the version, Gate (all of CI), Build and pack, Stage on npm. The run's page ends with "glowyx-ui 0.1.0 is waiting for your approval", its file count, sizes and checksum.
+Click **Publish release**. Under **Actions → Release** you should see four parts go green: Check the version, Gate (all of CI), Build and pack, Stage on npm. It takes about half an hour. The run's page ends with "glowyx-ui 0.2.0 is waiting for your approval", its file count, sizes and checksum.
 
 ### 4. Approve it on npm
 
 Approve only a version whose GitHub Release you have just published yourself. Reject anything else you find there, then look for how it got there.
 
-1. Check that the docs site is up to date, because the npm page links to it: under **Actions → Docs site** the latest run is green, [the Form page](https://glowyx-ui.com/docs/components/form/), new in 0.1.0, opens, and the stylesheet under **With Tailwind CSS v4** in [Getting started](https://glowyx-ui.com/docs/getting-started/#install-the-package) has the line `@custom-variant dark {`. If the run failed, choose **Re-run failed jobs**.
+1. Check that the docs site is up to date, because the npm page links to it: under **Actions → Docs site** the latest run is green, and [the Calendar page](https://glowyx-ui.com/docs/components/calendar/), new in 0.2.0, opens. If the run failed, choose **Re-run failed jobs**.
 2. Sign in to npmjs.com, open your account settings, then **Staged Packages**.
-3. Find `glowyx-ui` 0.1.0. Compare its SHASUM with the one on the run's page.
+3. Find `glowyx-ui` 0.2.0. Compare its SHASUM with the one on the run's page.
 4. Click **Approve** and confirm with your second factor. If anything looks wrong, click **Reject**: nothing was public, and you can stage the same version again. If the code needs a fix first, follow **A test fails** in the table below.
 
 If **Approve** is greyed out, npm is still checking the file. Wait, then refresh the page.
-
-For the first release, approve on the same day, while the trusted publisher is new.
 
 ### 5. Check the result
 
 npm scans a new version first. It can take 15 minutes or more before people can install it. Then:
 
 ```bash
-npm view glowyx-ui version   # 0.1.0
+npm view glowyx-ui version   # 0.2.0
 ```
 
 - Look at [the npm page](https://www.npmjs.com/package/glowyx-ui): the version, the README and a **Provenance** section that names this repository.
@@ -130,15 +134,18 @@ The run's page says what happened in plain words. Until you approve a version on
 | What you see | What to do |
 |---|---|
 | **This can't be released** | The tag, the version, the changelog and `main` don't agree, and the page says which. Delete the GitHub Release and its tag, put it right, and publish the Release again. |
-| **This can't be released**, because notes in `.changeset/` aren't in the changelog | Delete the GitHub Release and its tag. If 0.1.0 can do without those notes, publish the Release again with the release pull request's merge commit as its target. If it needs them, such as for a fix, move their text into the 0.1.0 section of the changelog by hand, delete their files, merge that, and publish the Release again from `main`. |
+| **This can't be released**, because notes in `.changeset/` aren't in the changelog | Delete the GitHub Release and its tag. If 0.2.0 can do without those notes, publish the Release again with the release pull request's merge commit as its target. If it needs them, such as for a fix, move their text into the 0.2.0 section of the changelog by hand, delete their files, merge that, and publish the Release again from `main`. |
 | **npm didn't answer** or **git couldn't tell** | Nothing was staged. Choose **Re-run failed jobs** in a few minutes. |
-| **npm already has glowyx-ui 0.1.0** and the run is green | It is public already. There is nothing to do. |
-| **npm already has a glowyx-ui 0.1.0** and the run is red | It is probably waiting for you under **Staged Packages**. Approve it, or reject it and choose **Re-run failed jobs**. |
+| **npm already has glowyx-ui 0.2.0** and the run is green | It is public already. There is nothing to do. |
+| **npm already has a glowyx-ui 0.2.0** and the run is red | It is probably waiting for you under **Staged Packages**. Approve it, or reject it and choose **Re-run failed jobs**. |
 | **npm accepted this workflow but refused the file** | Most likely the same: look under **Staged Packages**. Leave the trusted publisher as it is. |
-| **npm did not accept this workflow** | The trusted publisher is missing, older than two days without a release, or mistyped. Delete it, add it again as above, and choose **Re-run failed jobs**. |
+| **npm did not accept this workflow** | The trusted publisher is missing or mistyped, or it is a new one that no release went through in its first two days. Delete it, add it again as above, and choose **Re-run failed jobs**. |
+| **out of date: …** and **Run npm run sync**, in the log of Build and pack | The lists in the tagged commit don't fit its components, so nothing was packed or staged. Delete the GitHub Release and its tag. Run `npm run sync` on a new branch, merge what it writes, and publish the Release again. |
 | **… isn't the file that was checked** | Nothing was staged. Choose **Re-run all jobs**. If it comes back, stop, and find out what changed the file. |
 | **Unable to download artifact(s)**, in the log of Stage on npm | Nothing was staged. Choose **Re-run all jobs**. If it comes back, stop, and find out what replaced the file. Don't publish the one on the run's page by hand. |
-| A test fails | If it passes on a second try, carry on. If not, fix it on `main` with a pull request. If the fix needs a note, write it in the 0.1.0 section of the changelog and not in `.changeset/`, because 0.1.0 isn't public yet. Then delete the GitHub Release and its tag, and publish the Release again. |
+| **Unable to download artifact(s)**, in the log of a test | The tests share one built copy of the docs, which GitHub keeps for a day. Choose **Re-run all jobs**. |
+| **… has exceeded the maximum execution time** | Something hung, most often npm or GitHub. If it was Stage on npm, look under **Staged Packages** first: the version may be there. If it isn't, choose **Re-run failed jobs**. |
+| A test fails | If it passes on a second try, carry on. If not, fix it on `main` with a pull request. If the fix needs a note, write it in the 0.2.0 section of the changelog and not in `.changeset/`, because 0.2.0 isn't public yet. Then delete the GitHub Release and its tag, and publish the Release again. |
 | **Staging failed** | Choose **Re-run failed jobs** once. If it fails again, publish by hand. |
 
 A re-run always uses the commit that was tagged. If the code has to change, you need a new tag.
@@ -151,9 +158,9 @@ Only for when staging doesn't work. The version gets no provenance this way.
 2. On the run's page, under **Artifacts**, download `package`. Take only the `.tgz` out of it, and put it in a new, empty folder outside the repository. Work out its SHASUM there:
 
    ```bash
-   sha1sum glowyx-ui-0.1.0.tgz                      # Git Bash or Linux
-   shasum glowyx-ui-0.1.0.tgz                       # macOS
-   Get-FileHash -Algorithm SHA1 glowyx-ui-0.1.0.tgz # PowerShell
+   sha1sum glowyx-ui-0.2.0.tgz                      # Git Bash or Linux
+   shasum glowyx-ui-0.2.0.tgz                       # macOS
+   Get-FileHash -Algorithm SHA1 glowyx-ui-0.2.0.tgz # PowerShell
    ```
 
    It must be the SHASUM under **Build and pack** on the run's page; capitals don't matter here. **If it differs, stop and don't publish it.** Another file has taken its place: find out how.
@@ -161,19 +168,19 @@ Only for when staging doesn't work. The version gets no provenance this way.
    If there is no `package` to download, make the file from the tagged commit, then move the `.tgz` to a new, empty folder too:
 
    ```bash
-   git fetch --tags --force && git switch --detach v0.1.0
+   git fetch --tags --force && git switch --detach v0.2.0
    npm ci --ignore-scripts
    npm run build
    npm run package:check -- --out ../package
    ```
 
-   After the first line, `git status` should say "HEAD detached at v0.1.0". `--force` matters if you have made this tag before: without it you keep the old one, and build the old code.
+   After the first line, `git status` should say "HEAD detached at v0.2.0". `--force` matters if you have made this tag before: without it you keep the old one, and build the old code.
 
 3. In that folder, with nothing in it but the `.tgz`:
 
    ```bash
    npm login
-   npm publish ./glowyx-ui-0.1.0.tgz
+   npm publish ./glowyx-ui-0.2.0.tgz
    npm logout
    ```
 
@@ -187,11 +194,11 @@ The best repair is a new version. A version number can never be used twice, not 
 2. Warn people off the bad one. They see this when they install it:
 
    ```bash
-   npm deprecate glowyx-ui@0.1.0 "Broken. Use 0.1.1 instead."
+   npm deprecate glowyx-ui@0.2.0 "Broken. Use 0.2.1 instead."
    ```
 
-3. If there is an older good version, make it the default again: `npm dist-tag add glowyx-ui@<version> latest`.
+3. Until the repaired version is out, make the last good one the default again: `npm dist-tag add glowyx-ui@0.1.0 latest`.
 4. Sign out with `npm logout`.
-5. Fix the problem, add a changeset, and release 0.1.1 as above.
+5. Fix the problem, add a changeset, and release 0.2.1 as above. It becomes the default by itself.
 
-Remove a version only if it does harm, such as a leaked secret. While you are signed in, run `npm unpublish glowyx-ui@0.1.0`. npm allows it for 72 hours, if no other package depends on it. Treat the secret as stolen anyway, and replace it.
+Remove a version only if it does harm, such as a leaked secret. While you are signed in, run `npm unpublish glowyx-ui@0.2.0`. npm allows it for 72 hours, if no other package depends on it. Treat the secret as stolen anyway, and replace it.
