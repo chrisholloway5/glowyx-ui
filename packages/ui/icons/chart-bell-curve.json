@@ -1,0 +1,10 @@
+{
+  "id": "chart-bell-curve",
+  "title": "Bell curve",
+  "category": "charts",
+  "tags": ["normal distribution", "average", "probability", "statistics"],
+  "shapes": [
+    { "role": "body", "path": "M2.25 18.75C8.25 18.75 7.5 5.25 12 5.25s3.75 13.5 9.75 13.5z" },
+    { "role": "cut", "line": [12, 5.25, 12, 18.75] }
+  ]
+}

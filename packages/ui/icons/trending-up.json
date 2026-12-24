@@ -1,0 +1,18 @@
+{
+  "id": "trending-up",
+  "title": "Trending up",
+  "category": "charts",
+  "tags": ["growth", "increase", "rise", "profit", "popular"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 18.75], [8.25, 12.75], [11.25, 15.75], [21.75, 5.25]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "points": [[15, 5.25], [21.75, 5.25], [21.75, 12]]
+    }
+  ]
+}
