@@ -1,0 +1,221 @@
+/** What is wrong with the pieces, so that a list made from them would be wrong as well. */
+import { existsSync } from "node:fs";
+import { join, posix } from "node:path";
+import type { Item } from "../../apps/docs/src/content/item.ts";
+import { variantProblems } from "../../apps/docs/src/content/variants.ts";
+import {
+  BLOCKS,
+  blockFiles,
+  byPath,
+  FOLDERS,
+  type Library,
+  publicNames,
+  resolveImport,
+  SOURCES,
+  sourcesOf,
+  stemOf,
+} from "../items/library.ts";
+import { ENTRIES, sourceOf } from "../items/load.ts";
+import { pascal } from "./docs-lists.ts";
+
+const EXAMPLES = "apps/docs/src/examples";
+const DRAWINGS = "apps/docs/src/variants";
+
+/** Ids that would take the place of a file or an address with a meaning of its own. */
+const TAKEN = ["index", "registry", "icons", "themes", "readme", "config", "styles"];
+
+/** The most a description may have, so that it fits on a line of the CLI and in a table. */
+const LONGEST = 160;
+
+/** What is wrong with an id, for whoever makes one up. */
+export function idProblem(id: string): string | undefined {
+  if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) {
+    return `"${id}" can't be an id: small letters and numbers, with a dash between words`;
+  }
+  if (TAKEN.includes(id)) return `"${id}" can't be an id: it has a meaning of its own`;
+  return undefined;
+}
+
+type Say = (path: string, what: string) => void;
+
+/** One line for each problem, "<path>: <what is wrong>", by path. */
+export function problemsOf(library: Library): string[] {
+  const problems = new Set<string>();
+  const say: Say = (path, what) => problems.add(`${path}: ${what}`);
+  for (const item of library.items) {
+    const itsEntry = `${ENTRIES}/${item.id}.ts`;
+    checkWords(item, (what) => say(itsEntry, what));
+    checkNames(library, item, (what) => say(itsEntry, what));
+    checkFiles(library, item, (what) => say(itsEntry, what), say);
+  }
+  checkEveryFileHasItsPiece(library, say);
+  checkExports(library, say);
+  return [...problems].sort(byPath);
+}
+
+/** What an entry says by itself. */
+function checkWords(item: Item, say: (what: string) => void) {
+  const wrong = idProblem(item.id);
+  if (wrong) say(wrong);
+  const { description } = item;
+  if (description.length > LONGEST) {
+    say(`its description has ${description.length} characters: ${LONGEST} is the most`);
+  }
+  if (!description.endsWith(".")) say("its description doesn't end in a full stop");
+  if ("variants" in item && item.variants) {
+    for (const problem of variantProblems(item.variants)) say(problem);
+  }
+}
+
+/** What an entry says of others. */
+function checkNames({ byId }: Library, item: Item, say: (what: string) => void) {
+  for (const id of item.needs ?? []) {
+    const other = byId.get(id);
+    if (!other) say(`it needs "${id}", and no piece is called that`);
+    else if (other.kind === "lib" && other.packageOnly) {
+      say(`it needs "${id}", which has no registry item`);
+    }
+  }
+  if (item.kind === "block") {
+    for (const { region, components } of item.builtWith ?? []) {
+      for (const id of components) {
+        if (!byId.has(id)) say(`${region} is built with "${id}", and no piece is called that`);
+      }
+    }
+  }
+  const examples: readonly string[] = "examples" in item ? item.examples : [];
+  for (const exception of ("exceptions" in item ? item.exceptions : undefined) ?? []) {
+    if (exception.example !== undefined && !examples.includes(exception.example)) {
+      say(`an exception is about "${exception.example}", which isn't one of its examples`);
+    }
+  }
+}
+
+function checkFiles(library: Library, item: Item, say: (what: string) => void, sayOf: Say) {
+  const { id, kind } = item;
+  const there = (path: string) => existsSync(join(library.root, path));
+  const found = sourcesOf(library, id);
+  const [source] = found;
+  const inSources = kind !== "block" && kind !== "theme" && kind !== "font";
+  const wanted = sourceOf(item);
+  if (!inSources) {
+    if (source) say(`${source} has the same name, and a ${kind} has no file there`);
+  } else if (found.length > 1) {
+    say(`it has ${found.length} source files: ${found.join(" and ")}`);
+  } else if (!source) {
+    say(`it has no source file${wanted ? `: ${wanted}` : ` in ${SOURCES}`}`);
+  } else if (wanted && source !== wanted) {
+    say(`it is ${source}, and the file of a ${kind} is ${wanted}`);
+  }
+  if (kind === "theme" && wanted && !there(wanted)) say(`it has no source file: ${wanted}`);
+  if (kind === "block" && wanted) {
+    if (!there(wanted)) say(`it has no component: ${wanted}`);
+    else if (!library.facts(wanted).exports.some(({ name }) => name === pascal(id))) {
+      sayOf(wanted, `exports no ${pascal(id)}`);
+    }
+    for (const path of blockFiles(library, id)) checkImports(library, path, sayOf);
+  }
+
+  if ("examples" in item) {
+    for (const name of item.examples) {
+      if (!name.startsWith(`${id}-`))
+        say(`the name of its example "${name}" doesn't start with "${id}-"`);
+      if (!there(`${EXAMPLES}/${name}.tsx`)) say(`it has no ${EXAMPLES}/${name}.tsx`);
+    }
+  }
+  if ("variants" in item) {
+    const drawing = `${DRAWINGS}/${id}.tsx`;
+    if (item.variants && !there(drawing)) say(`it has variants, and no ${drawing} that draws them`);
+    if (!item.variants && there(drawing)) say(`it has no variants for ${drawing} to draw`);
+  }
+}
+
+/** The other way round: a file that no entry names is one that nobody will ever see. */
+function checkEveryFileHasItsPiece(library: Library, say: Say) {
+  const { byId, items } = library;
+  const noEntry = (id: string) => `has no entry: ${ENTRIES}/${id}.ts`;
+  for (const path of library.sources) {
+    const folder = posix.dirname(path).slice(SOURCES.length + 1);
+    if (!FOLDERS.some((known) => known === folder)) say(path, "is in a folder that no kind has");
+    if (!byId.has(stemOf(path))) say(path, noEntry(stemOf(path)));
+    checkImports(library, path, say);
+  }
+  for (const path of library.files(`${SOURCES}/themes`)) {
+    const id = posix.basename(path).replace(/\.css$/, "");
+    if (/\.test\.tsx?$/.test(path)) continue;
+    if (byId.get(id)?.kind !== "theme") say(path, noEntry(id));
+  }
+  const folders = new Set(
+    library
+      .files(BLOCKS)
+      .map((path) => path.slice(BLOCKS.length + 1).split("/"))
+      .flatMap(([folder = "", file]) => (file ? [folder] : [])),
+  );
+  for (const id of folders) {
+    if (byId.get(id)?.kind !== "block") say(`${BLOCKS}/${id}`, noEntry(id));
+  }
+
+  const homes = new Map<string, string[]>();
+  for (const item of items) {
+    for (const name of "examples" in item ? item.examples : []) {
+      homes.set(name, [...(homes.get(name) ?? []), item.id]);
+    }
+  }
+  for (const [name, ids] of homes) {
+    if (ids.length > 1)
+      say(`${EXAMPLES}/${name}.tsx`, `belongs to ${ids.join(" and ")}: to one only`);
+  }
+  for (const path of library.files(EXAMPLES).filter((path) => path.endsWith(".tsx"))) {
+    if (!path.endsWith(".test.tsx") && !homes.has(stemOf(path))) {
+      say(path, "is an example that no entry names");
+    }
+  }
+  for (const path of library.files(DRAWINGS).filter((path) => path.endsWith(".tsx"))) {
+    const id = stemOf(path);
+    if (path.endsWith(".test.tsx") || byId.has(id)) continue;
+    say(path, noEntry(id));
+  }
+}
+
+/** An import that leads nowhere would leave a file out of what a piece needs. */
+function checkImports(library: Library, path: string, say: Say) {
+  for (const { from } of library.facts(path).imports) {
+    if (from.startsWith(".") && !resolveImport(library, from, path)) {
+      say(path, `imports "${from}", which isn't there`);
+    }
+  }
+}
+
+function checkExports(library: Library, say: Say) {
+  for (const path of library.sources) {
+    for (const problem of library.facts(path).problems) say(path, problem);
+  }
+  const homes = new Map<string, string[]>();
+  for (const { name, path } of publicNames(library)) {
+    homes.set(name, [...(homes.get(name) ?? []), path]);
+  }
+  for (const [name, paths] of homes) {
+    if (paths.length > 1) {
+      say(paths[0] ?? "", `exports ${name}, and so does ${paths.slice(1).join(" and ")}`);
+    }
+  }
+  for (const item of library.items) {
+    if (item.kind !== "lib") continue;
+    const [home] = sourcesOf(library, item.id);
+    for (const name of item.exports ?? []) {
+      if (home && !homes.get(name)?.includes(home)) {
+        say(`${ENTRIES}/${item.id}.ts`, `lists ${name}, which ${home} doesn't export`);
+      }
+      // A piece may pass a listed name on. One of its own by that name would reach nobody.
+      for (const path of library.sources) {
+        if (path === home || library.byId.get(stemOf(path))?.kind === "lib") continue;
+        const { exports, imports } = library.facts(path);
+        if (!exports.some((each) => each.name === name)) continue;
+        const passedOn = imports.some(
+          ({ from, names }) => names.includes(name) && resolveImport(library, from, path) === home,
+        );
+        if (!passedOn) say(path, `exports ${name}, which is ${home}'s: give it another name`);
+      }
+    }
+  }
+}

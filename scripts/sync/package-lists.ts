@@ -1,0 +1,75 @@
+/** The lists of the npm package: its barrel, its paths and the files that a server renders. */
+import { existsSync } from "node:fs";
+import { join, posix } from "node:path";
+import { byPath, type Library, moduleOf, publicNames, SOURCES } from "../items/library.ts";
+import type { Exports } from "../package/entry-points.ts";
+import { startsWithUseClient } from "../registry/lib.ts";
+
+/** Each file that gives the barrel something, with its names. */
+function publicFiles(library: Library) {
+  const files = new Map<string, { name: string; type: boolean }[]>();
+  for (const { path, name, type } of publicNames(library)) {
+    files.set(path, [...(files.get(path) ?? []), { name, type }]);
+  }
+  return files;
+}
+
+/** packages/ui/src/index.ts: it names every export, so one that comes or goes shows in its diff. */
+export function barrel(library: Library): string {
+  return Array.from(publicFiles(library), ([path, names]) => {
+    const from = `from "./${moduleOf(path)}.js";`;
+    if (names.every(({ type }) => type)) {
+      return `export type { ${names.map(({ name }) => name).join(", ")} } ${from}`;
+    }
+    return `export { ${names.map(({ name, type }) => (type ? `type ${name}` : name)).join(", ")} } ${from}`;
+  }).join("\n");
+}
+
+const styles = (name: string) => ({ types: `./dist/${name}.d.ts`, default: `./dist/${name}` });
+
+/**
+ * The key "exports" of packages/ui/package.json. Every module that gives the barrel a value has a path
+ * named like its file. One that gives types only has none: types add nothing to a page.
+ */
+export function packageExports(library: Library): Exports {
+  const modules = Array.from(publicFiles(library), ([path, names]) =>
+    names.some(({ type }) => !type) ? moduleOf(path) : [],
+  )
+    .flat()
+    .map((module) => ({ module, name: posix.basename(module) }))
+    .sort((a, b) => byPath(a.name, b.name));
+  const themes = library.files(`${SOURCES}/themes`).filter((path) => path.endsWith(".css"));
+  const light = existsSync(join(library.root, SOURCES, "styles/theme-only.css"));
+  return {
+    ".": { types: "./dist/index.d.ts", default: "./dist/index.js" },
+    "./styles.css": styles("styles.css"),
+    "./theme.css": styles("theme.css"),
+    ...(light && { "./theme-only.css": styles("theme-only.css") }),
+    ...Object.fromEntries(
+      modules.map(({ module, name }) => [
+        `./${name}`,
+        { types: `./dist/${module}.d.ts`, default: `./dist/${module}.js` },
+      ]),
+    ),
+    ...Object.fromEntries(
+      themes.map((path) => {
+        const name = `themes/${posix.basename(path)}`;
+        return [`./${name}`, styles(name)];
+      }),
+    ),
+    "./package.json": "./package.json",
+  };
+}
+
+/** scripts/package/server-safe-list.ts: the components and hooks without "use client". */
+export function serverSafeList(library: Library): string {
+  const safe = library.sources
+    .filter((path) => !path.startsWith(`${SOURCES}/lib/`))
+    .filter((path) => !startsWithUseClient(library.read(path)))
+    .map((path) => `dist/${moduleOf(path)}.js`);
+  return `/**
+ * The components and hooks with no state, no effects and no handlers: they have no "use client", so
+ * a server component renders them and the page ships none of their code.
+ */
+export const serverSafe: readonly string[] = ${JSON.stringify(safe)};`;
+}

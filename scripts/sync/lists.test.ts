@@ -1,0 +1,247 @@
+import { spawnSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { repo } from "../items/load.ts";
+import { entry, example, folderOf, shell } from "../items/made-up.ts";
+import { lists, write, written } from "./lists.ts";
+
+const src = "packages/ui/src";
+const madeUp = {
+  ...shell,
+  ...entry("theme", "theme", { title: "Default theme" }),
+  [`${src}/styles/tokens.css`]: "",
+  ...entry("theme", "ocean", { title: "Ocean" }),
+  [`${src}/themes/ocean.css`]: "",
+  ...entry("component", "switch", {
+    title: "Switch",
+    variants: { axes: { size: ["sm", "md"], on: [false, true] } },
+  }),
+  ...example("switch-basic"),
+  "apps/docs/src/variants/switch.tsx": "",
+  [`${src}/components/ui/switch.tsx`]:
+    '"use client";\nimport { look } from "../../lib/look.js";\nexport { look };\nexport interface SwitchProps {}\nexport const Switch = look;',
+  ...entry("chart", "bar-chart", { title: "Bar Chart", needs: ["switch"] }),
+  ...example("bar-chart-basic"),
+  [`${src}/components/charts/bar-chart.tsx`]: "// No state.\nexport const BarChart = 1;",
+  ...entry("hook", "use-open"),
+  ...example("use-open-basic"),
+  [`${src}/hooks/use-open.ts`]: '"use client";\nexport function useOpen() {}',
+  ...entry("lib", "look", { exports: ["look"] }),
+  [`${src}/lib/look.ts`]: "export const look = 1;\nexport const inner = 1;",
+  ...entry("lib", "types", { exports: ["Side"] }),
+  [`${src}/lib/types.ts`]: 'export type Side = "left";',
+  ...entry("lib", "use-part"),
+  [`${src}/hooks/use-part.ts`]: "export function usePart() {}",
+  ...entry("lib", "chart-parts"),
+  [`${src}/components/charts/chart-parts.tsx`]: '"use client";\nexport const Axis = 1;',
+  ...entry("lib", "direction", { packageOnly: true, exports: ["Direction"] }),
+  [`${src}/lib/direction.ts`]: "export const Direction = 1;",
+  ...entry("block", "price-list", { title: "Price list" }),
+  "apps/docs/src/blocks/price-list/price-list.tsx":
+    'import { Switch } from "glowyx-ui";\nimport { rows } from "./a-rows";\nexport const PriceList = [Switch, rows];',
+  "apps/docs/src/blocks/price-list/a-rows.ts": "export const rows = [];",
+  "apps/docs/src/blocks/price-list/price-list.test.tsx": "",
+  ...entry("font", "inter", {
+    title: "Inter",
+    font: {
+      family: "Inter",
+      import: "Inter",
+      variable: "--font-sans",
+      fallback: "system-ui, sans-serif",
+      dependency: "@fontsource-variable/inter",
+      subsets: ["latin"],
+      licence: "OFL-1.1",
+      source: "https://example.com",
+    },
+  }),
+};
+const root = folderOf(madeUp);
+const read = (path: string) => readFileSync(join(root, path), "utf8");
+const first = await lists(root);
+write(first.outOfDate, root);
+const module = (path: string) => ({ types: `./dist/${path}.d.ts`, default: `./dist/${path}.js` });
+const style = (path: string) => ({ types: `./dist/${path}.d.ts`, default: `./dist/${path}` });
+
+describe("the lists", () => {
+  it("are up to date once they're written, until a piece changes", async () => {
+    expect(first.pieces).toBe(7);
+    // Four of Switch and one of Bar Chart.
+    expect(first.looks).toBe(5);
+    expect([...first.outOfDate.keys()].sort()).toEqual([...written].sort());
+    expect([...(await lists(root)).outOfDate.keys()]).toEqual([]);
+
+    writeFileSync(join(root, "wiki/Home.md"), read("wiki/Home.md").replace("5 comp", "6 comp"));
+    const source = `${src}/hooks/use-open.ts`;
+    writeFileSync(join(root, source), `${madeUp[source]}\nexport const more = 1;`);
+    const { outOfDate } = await lists(root);
+    expect([...outOfDate.keys()]).toEqual([`${src}/index.ts`, "wiki/Home.md"]);
+    writeFileSync(join(root, source), madeUp[source] ?? "");
+    write((await lists(root)).outOfDate, root);
+  });
+
+  it("start with a line that says who writes them", () => {
+    for (const path of written.filter((path) => path.endsWith(".ts"))) {
+      expect(read(path), path).toMatch(
+        /^\/\/ Written by `npm run sync` from the pieces' own files\. Don't edit it\.\n\n\S/,
+      );
+      expect(read(path), path).toMatch(/[^\n]\n$/);
+    }
+  });
+
+  it("have a barrel that names every public export once", () => {
+    expect(
+      read(`${src}/index.ts`).split("\n").slice(2).join("\n"),
+    ).toBe(`export { BarChart } from "./components/charts/bar-chart.js";
+export { Switch, type SwitchProps } from "./components/ui/switch.js";
+export { useOpen } from "./hooks/use-open.js";
+export { Direction } from "./lib/direction.js";
+export { look } from "./lib/look.js";
+export type { Side } from "./lib/types.js";
+`);
+  });
+
+  it("have a path for each module with a value, and for each stylesheet", () => {
+    const manifest = JSON.parse(read("packages/ui/package.json"));
+    expect(Object.keys(manifest)).toEqual(["name", "exports", "files"]);
+    expect(Object.entries(manifest.exports)).toEqual([
+      [".", { types: "./dist/index.d.ts", default: "./dist/index.js" }],
+      ["./styles.css", style("styles.css")],
+      ["./theme.css", style("theme.css")],
+      ["./bar-chart", module("components/charts/bar-chart")],
+      ["./direction", module("lib/direction")],
+      ["./look", module("lib/look")],
+      ["./switch", module("components/ui/switch")],
+      ["./use-open", module("hooks/use-open")],
+      ["./themes/ocean.css", style("themes/ocean.css")],
+      ["./package.json", "./package.json"],
+    ]);
+  });
+
+  it("have a path for the theme without the scan once it is there", async () => {
+    const tree = folderOf({ ...madeUp, [`${src}/styles/theme-only.css`]: "" });
+    const { outOfDate } = await lists(tree);
+    const { exports } = JSON.parse(outOfDate.get("packages/ui/package.json") ?? "");
+    expect(Object.keys(exports)[3]).toBe("./theme-only.css");
+    expect(exports["./theme-only.css"]).toEqual(style("theme-only.css"));
+  });
+
+  it("have a registry item for each piece, but for what only the package passes on", () => {
+    const { name, items } = JSON.parse(read("registry.json"));
+    expect(name).toBe("glowyx");
+    const description = "What it is for.";
+    const file = (path: string, type: string) => ({ path, type });
+    const item = (name: string, title: string, type: string, files: object[], more = {}) => ({
+      name,
+      type,
+      title,
+      description,
+      files,
+      ...more,
+    });
+    const blocks = "apps/docs/src/blocks/price-list";
+    const shared = (path: string, type: string, fileType = type) => {
+      const id = path.replace(/^.*\/|\.tsx?$/g, "");
+      return item(id, id, type, [file(`${src}/${path}`, fileType)]);
+    };
+    // As text, because the order of the keys is what a reader of the diff sees.
+    expect(JSON.stringify(items)).toEqual(
+      JSON.stringify([
+        item("switch", "Switch", "registry:ui", [
+          file(`${src}/components/ui/switch.tsx`, "registry:ui"),
+        ]),
+        item(
+          "bar-chart",
+          "Bar Chart",
+          "registry:ui",
+          [file(`${src}/components/charts/bar-chart.tsx`, "registry:ui")],
+          { registryDependencies: ["switch"] },
+        ),
+        item("price-list", "Price list", "registry:block", [
+          file(`${blocks}/price-list.tsx`, "registry:component"),
+          file(`${blocks}/a-rows.ts`, "registry:component"),
+        ]),
+        item("theme", "Default theme", "registry:theme", []),
+        item("ocean", "Ocean", "registry:theme", []),
+        item("inter", "Inter", "registry:font", [], {
+          font: {
+            family: "'Inter Variable', system-ui, sans-serif",
+            provider: "google",
+            import: "Inter",
+            variable: "--font-sans",
+            subsets: ["latin"],
+            dependency: "@fontsource-variable/inter",
+          },
+        }),
+        shared("hooks/use-open.ts", "registry:hook"),
+        shared("components/charts/chart-parts.tsx", "registry:component", "registry:ui"),
+        shared("lib/look.ts", "registry:lib"),
+        shared("lib/types.ts", "registry:lib"),
+        shared("hooks/use-part.ts", "registry:hook"),
+      ]),
+    );
+  });
+
+  it("say which files a server renders", () => {
+    expect(read("scripts/package/server-safe-list.ts")).toContain(
+      '= [\n  "dist/components/charts/bar-chart.js",\n  "dist/hooks/use-part.js",\n];',
+    );
+  });
+
+  it("give the docs a loader for each example, drawing and block", () => {
+    expect(read("apps/docs/src/lists/examples.ts")).toContain(`export const examples = {
+  "bar-chart-basic": () => import("../examples/bar-chart-basic.tsx"),
+  "switch-basic": () => import("../examples/switch-basic.tsx"),
+  "use-open-basic": () => import("../examples/use-open-basic.tsx"),
+} as const satisfies Readonly<Record<string, () => Promise<{ default: ComponentType }>>>;`);
+    expect(read("apps/docs/src/lists/variants.ts")).toContain(`export const drawings = {
+  switch: () => import("../variants/switch.tsx"),
+} as const satisfies Readonly<Record<string, () => Promise<{ default: ComponentType<never> }>>>;`);
+    expect(read("apps/docs/src/lists/blocks.ts")).toContain(`export const blocks = {
+  "price-list": () =>
+    import("../blocks/price-list/price-list.tsx").then((file) => ({ default: file.PriceList })),
+}`);
+  });
+
+  it("give the docs every entry in order, the files each needs, and the counts", () => {
+    expect(read("apps/docs/src/lists/items.ts")).toMatch(
+      /import switchItem from "\.\.\/content\/items\/switch\.ts";/,
+    );
+    expect(read("apps/docs/src/lists/items.ts").replace(/\s+/g, " ")).toContain(
+      "items: readonly Item[] = [ switchItem, barChartItem, priceListItem, themeItem, oceanItem, interItem, useOpenItem, chartPartsItem,",
+    );
+    expect(read("apps/docs/src/lists/files.ts")).toContain(`= {
+  "bar-chart": ["components/charts/bar-chart", "components/ui/switch", "lib/look"],
+  "price-list": ["components/ui/switch", "lib/look"],
+  switch: ["components/ui/switch", "lib/look"],
+  "use-open": ["hooks/use-open"],
+};`);
+    const counts = read("apps/docs/src/lists/counts.ts");
+    expect(counts).toContain("components: 2,");
+    expect(counts).toContain("looks: 5,");
+    expect(counts).toContain("lib: 5,");
+    expect(counts).toContain("forms: 1,");
+    expect(counts).toContain("dates: 0,");
+  });
+
+  it("aren't made at all while a piece is wrong", async () => {
+    const tree = folderOf({
+      ...madeUp,
+      "README.md": "<!-- sync:wat -->",
+      [`${src}/lib/new.ts`]: "",
+    });
+    await expect(lists(tree)).rejects.toThrow(
+      "packages/ui/src/lib/new.ts: has no entry: apps/docs/src/content/items/new.ts\nREADME.md: no part is called sync:wat",
+    );
+    const broken = folderOf({ ...madeUp, "apps/docs/src/content/items/new.ts": "export {};" });
+    await expect(lists(broken)).rejects.toThrow("items/new.ts: has no entry as its default export");
+  });
+
+  it("have names, for git add", () => {
+    const { stdout } = spawnSync(process.execPath, ["scripts/sync/run.ts", "--list"], {
+      cwd: repo,
+      encoding: "utf8",
+    });
+    expect(stdout.trim().split("\n")).toEqual(written);
+  });
+});
