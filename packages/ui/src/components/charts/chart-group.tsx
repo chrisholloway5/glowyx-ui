@@ -47,8 +47,8 @@ export type ChartGroupProps = ChartGroupOwnProps & PartProps<"div">;
 /** What `useChartGroup` answers. */
 export interface UseChartGroupReturn {
   /**
-   * The row that a chart of the group is on: its text in the index field, or milliseconds on an axis of times. Null while
-   * none is.
+   * The row that a chart of the group is on: its text in the index field, also where that is a number ("25"), or
+   * milliseconds on an axis of times. Null while none is.
    */
   index: string | number | null;
   /** Puts the charts on a row, as a list does whose line is pointed at, and with null takes it back. It never changes. */
@@ -140,7 +140,6 @@ export const ChartGroup = forwardRef<HTMLElement, ChartGroupProps>(function Char
   },
   ref: ForwardedRef<HTMLElement>,
 ) {
-  const [store] = useState(createStore);
   const [range, askRange] = useOwnState(givenRange, defaultRange, onRangeChange);
   const [hiddenSeries, askHidden] = useOwnState(
     givenHidden,
@@ -151,7 +150,9 @@ export const ChartGroup = forwardRef<HTMLElement, ChartGroupProps>(function Char
   const setHiddenSeries = useStableCallback(askHidden);
   const { report, ...least } = useLeast();
 
-  const cursor = sync.includes("cursor") ? store : silent;
+  const cursors = sync.includes("cursor");
+  // A new store each time, or one would keep the row of a chart that was left while the cursor wasn't shared.
+  const cursor = useMemo(() => (cursors ? createStore() : silent), [cursors]);
   const ranges = sync.includes("range");
   const series = sync.includes("series");
   // Undefined where it isn't shared: a change of it then draws nothing.

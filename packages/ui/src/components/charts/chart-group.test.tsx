@@ -129,6 +129,16 @@ describe("ChartGroup", () => {
     expect(guide("C")).toBeNull();
   });
 
+  it("remembers no row from before the cursor was shared again", () => {
+    const { rerender } = render(group());
+    go("A", 1);
+    rerender(group({ sync: [] }));
+    expect(guide("B")).toBeNull();
+    fireEvent.keyDown(slider("A"), { key: "Escape" });
+    rerender(group());
+    expect(guide("B")).toBeNull();
+  });
+
   it("gives all charts the widest gutter, and gives it back", () => {
     const wide = [{ at: "Jan", load: 9_000_000 }];
     const both = (align: boolean, wideOne = true) => (

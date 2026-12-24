@@ -59,7 +59,7 @@ const answerRows = {
   index: {
     type: "string | number | null",
     description:
-      "The row that a chart is on: its text in the index field, or milliseconds on a time axis. null while none is.",
+      'The row that a chart is on: its text in the index field, also where that is a number ("25"), or milliseconds on a time axis. null while none is.',
   },
   setIndex: {
     type: "(index) => void",
@@ -106,12 +106,12 @@ export default {
     {
       id: "rows-that-meet",
       title: "Rows that meet",
-      text: 'Charts are matched by the value on their index axis and never by row number. With `indexScale="time"` a chart by the hour and one by the day meet at midnight, and in between the days show no line rather than a wrong one. Without it the texts have to be the same, letter for letter.',
+      text: 'Charts are matched by the value on their index axis and never by row number. With `indexScale="time"` a chart by the hour and one by the day meet at midnight, and in between the days show no line rather than a wrong one. A day that `extents` draw from midnight to midnight counts by its middle, so there they meet at noon. Without a time axis the texts have to be the same, letter for letter.',
     },
     {
       id: "one-range",
       title: "One range",
-      text: "A range is in the units of the axis. On an axis of names these are row numbers, so charts that share one need the same rows; charts with different rows meet by time or by number. Charts line up only when their data also begins and ends at the same place.",
+      text: "A range is in the units of the axis. On an axis of names these are row numbers, so charts that share one need the same rows; charts with different rows meet by time or by number. Charts line up only when their data also begins and ends at the same place. A chart zooms in no further than three of its own rows, so far into the hours a chart by the day stays behind.",
     },
     {
       id: "beside-the-charts",
