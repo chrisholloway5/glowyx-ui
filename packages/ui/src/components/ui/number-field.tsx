@@ -20,7 +20,7 @@ import {
 const frameClasses = [
   fieldClasses.box,
   fieldClasses.frameStates,
-  "rounded-(--glowyx-number-field-radius,var(--glowyx-radius-field,--theme(--radius-md))) px-1 text-center",
+  "rounded-(--glowyx-number-field-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md)))) px-1 text-center",
 ];
 
 const inputClasses = [

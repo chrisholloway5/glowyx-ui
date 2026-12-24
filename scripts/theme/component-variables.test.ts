@@ -42,6 +42,8 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-combobox-list-height": ["22.25rem"],
   "glowyx-control-md": ["2.25rem"],
   "glowyx-dialog-shadow": [shadow],
+  "glowyx-fields-line-area": ["var(--glowyx-fields-line-hover, var(--input))"],
+  "glowyx-fields-pad": ["var(--glowyx-pad-field-sm, 0.625rem)", "var(--glowyx-pad-field-lg, 1rem)"],
   "glowyx-input-text": [
     "var(--glowyx-control-text-sm, 0.8125rem)",
     "var(--glowyx-control-text-lg, 1rem)",

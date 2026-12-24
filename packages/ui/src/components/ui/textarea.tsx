@@ -10,6 +10,7 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 const textareaClasses = [
   fieldClasses.box,
+  fieldClasses.area,
   fieldClasses.text.md,
   fieldClasses.typing,
   fieldClasses.states,

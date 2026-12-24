@@ -244,7 +244,7 @@ function reveal(list: HTMLElement, element: HTMLElement, center = false) {
 }
 
 const frames = {
-  outline: [fieldClasses.box, fieldClasses.frameStates],
+  outline: [fieldClasses.box, fieldClasses.area, fieldClasses.frameStates],
   plain: [
     "w-full min-w-0 rounded-md text-foreground",
     fieldClasses.frameStates,

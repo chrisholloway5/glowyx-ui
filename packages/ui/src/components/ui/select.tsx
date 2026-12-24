@@ -17,7 +17,7 @@ const triggerClasses = [
   "flex items-center justify-between gap-2 py-1",
   "cursor-(--glowyx-cursor-choice,default) select-none whitespace-nowrap",
   fieldClasses.box,
-  "rounded-(--glowyx-select-radius,var(--glowyx-radius-field,--theme(--radius-md)))",
+  "rounded-(--glowyx-select-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
   fieldClasses.states,
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];

@@ -2,27 +2,34 @@ import { cn } from "cn";
 import { describe, expect, it } from "vitest";
 import { defaultClasses } from "../../test/default-classes.js";
 import { fieldClasses } from "./field-styles.js";
-import { type FieldVariant, fieldVariants } from "./field-variants.js";
+import { type FieldLook, fieldVariants } from "./field-variants.js";
 
 const states = { box: fieldClasses.states, frame: fieldClasses.frameStates };
 const looks = ["soft", "plain"] as const;
 
 describe("fieldVariants", () => {
-  it("adds nothing to the outline, which is how a field has always looked", () => {
-    expect(cn(fieldClasses.box, fieldVariants.outline)).toBe(fieldClasses.box);
+  it("adds nothing where nobody asked for a look", () => {
+    expect(cn(fieldClasses.box, fieldVariants.page)).toBe(fieldClasses.box);
+  });
+
+  it("makes an outline of its own out of whatever the page says, variable by variable", () => {
+    const names = [...fieldClasses.box.matchAll(/--glowyx-fields-[\w-]+/g)].map(([name]) => name);
+    expect(names.length).toBeGreaterThan(5);
+    for (const name of names) expect(fieldVariants.outline).toContain(`[${name}:initial]`);
+    expect(cn(fieldClasses.box, fieldVariants.outline)).toContain(fieldClasses.box);
   });
 
   it.each(looks)("replaces the border colour, the fill and the shadow of the box: %s", (look) => {
     const classes = defaultClasses(cn(fieldClasses.box, fieldVariants[look]));
-    expect(classes).not.toContain("border-input");
-    expect(classes).not.toContain("shadow-xs");
+    expect(classes).not.toContain("border-(color:--field-line)");
+    expect(classes.filter((name) => /^shadow-/.test(name))).toEqual(["shadow-none"]);
     expect(classes).not.toContain("[--field-bg:var(--background)]");
     expect(classes).toContain("border");
     expect(classes).toContain("bg-(--field-bg)");
   });
 
   it.each(
-    (Object.keys(fieldVariants) as FieldVariant[]).flatMap((look) => [
+    (Object.keys(fieldVariants) as FieldLook[]).flatMap((look) => [
       [look, "box"] as const,
       [look, "frame"] as const,
     ]),
