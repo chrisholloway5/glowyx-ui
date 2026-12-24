@@ -100,6 +100,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run sync
       # Every drawing against the rules, and against all the others.
       - run: npm run icons:check
 

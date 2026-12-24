@@ -77,6 +77,18 @@ export function holds(files: Iterable<string>, path: string): boolean {
   return false;
 }
 
+/** Where the names of the barrel, src/index.ts, and those of the types built from it differ. */
+export function barrelProblems(barrel: string, types: string): string[] {
+  const named = new Set(exportedNames(barrel));
+  const built = new Set(exportedNames(types));
+  return [
+    ...[...named].filter((name) => !built.has(name)).map((name) => `lacks ${name}`),
+    ...[...built]
+      .filter((name) => !named.has(name))
+      .map((name) => `has ${name}, and src/index.ts doesn't`),
+  ].map((problem) => `dist/index.d.ts ${problem}`);
+}
+
 /** The names a .d.ts file exports, as tsc writes it, or the barrel, which has the same form. */
 export function exportedNames(types: string): string[] {
   const statement =
