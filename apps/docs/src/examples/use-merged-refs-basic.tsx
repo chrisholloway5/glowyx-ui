@@ -28,10 +28,17 @@ const SearchField = forwardRef<HTMLInputElement, ComponentPropsWithoutRef<typeof
 
 export default function UseMergedRefsBasic() {
   const field = useRef<HTMLInputElement>(null);
+
+  function searchAgain() {
+    // Marking the text doesn't bring the focus along in every browser.
+    field.current?.focus();
+    field.current?.select();
+  }
+
   return (
     <div className="flex w-full max-w-sm flex-col items-start gap-3">
       <SearchField ref={field} aria-label="Search recipes" defaultValue="Plum cake" />
-      <Button variant="secondary" onClick={() => field.current?.select()}>
+      <Button variant="secondary" onClick={searchAgain}>
         Search for something else
       </Button>
     </div>

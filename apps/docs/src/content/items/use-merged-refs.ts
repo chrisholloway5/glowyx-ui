@@ -22,7 +22,7 @@ export default {
   const own = useRef<HTMLInputElement>(null);
   const ref = useMergedRefs(forwardedRef, own);
 
-  useEffect(() => own.current?.select(), []);
+  useEffect(() => own.current?.focus(), []);
 
   return <Input ref={ref} aria-label="Name" defaultValue="Untitled" />;
 });`,
