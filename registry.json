@@ -8612,6 +8612,18 @@
       ]
     },
     {
+      "name": "account-data",
+      "type": "registry:lib",
+      "title": "Account Data",
+      "description": "The types and the invented people, workspace, devices and bills of account templates.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/account-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "add-on-rules",
       "type": "registry:lib",
       "title": "Add-on Rules",
@@ -8692,6 +8704,30 @@
         {
           "path": "packages/ui/src/lib/audio-peaks.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "auth-parts",
+      "type": "registry:component",
+      "title": "Auth Parts",
+      "description": "The frame, head, provider buttons and notices every sign-in and sign-up screen uses.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/auth-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "auth-providers",
+      "type": "registry:component",
+      "title": "Auth Providers",
+      "description": "The buttons of Auth Parts to sign in with an account from elsewhere, which need a script.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/auth-providers.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -11380,6 +11416,30 @@
         {
           "path": "packages/ui/src/lib/sequence-diagram-rows.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "settings-forms",
+      "type": "registry:lib",
+      "title": "Settings Forms",
+      "description": "What the forms of a settings page tell each other, and their values as a form sends them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/settings-forms.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "settings-parts",
+      "type": "registry:component",
+      "title": "Settings Parts",
+      "description": "Titled panels that save themselves, with a footer, a status and a reason when locked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/settings-parts.tsx",
+          "type": "registry:ui"
         }
       ]
     },

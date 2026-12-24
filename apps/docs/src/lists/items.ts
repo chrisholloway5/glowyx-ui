@@ -3,6 +3,7 @@
 import type { Item } from "../content/item.ts";
 import aboveKeyboardItem from "../content/items/above-keyboard.ts";
 import accordionItem from "../content/items/accordion.ts";
+import accountDataItem from "../content/items/account-data.ts";
 import addOnPickerItem from "../content/items/add-on-picker.ts";
 import addOnRulesItem from "../content/items/add-on-rules.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
@@ -28,6 +29,8 @@ import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import audioPlayerItem from "../content/items/audio-player.ts";
 import auroraItem from "../content/items/aurora.ts";
+import authPartsItem from "../content/items/auth-parts.ts";
+import authProvidersItem from "../content/items/auth-providers.ts";
 import autoHeightItem from "../content/items/auto-height.ts";
 import autocompleteItem from "../content/items/autocomplete.ts";
 import availabilityUtilsItem from "../content/items/availability-utils.ts";
@@ -704,7 +707,9 @@ import separatorItem from "../content/items/separator.ts";
 import sequenceDiagramItem from "../content/items/sequence-diagram.ts";
 import sequenceDiagramLinesItem from "../content/items/sequence-diagram-lines.ts";
 import sequenceDiagramRowsItem from "../content/items/sequence-diagram-rows.ts";
+import settingsFormsItem from "../content/items/settings-forms.ts";
 import settingsListItem from "../content/items/settings-list.ts";
+import settingsPartsItem from "../content/items/settings-parts.ts";
 import setupChecklistItem from "../content/items/setup-checklist.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
@@ -1650,6 +1655,7 @@ export const items: readonly Item[] = [
   useWhyRenderItem,
   useWindowSizeItem,
   aboveKeyboardItem,
+  accountDataItem,
   addOnRulesItem,
   addressFormatsItem,
   agentPlanTasksItem,
@@ -1657,6 +1663,8 @@ export const items: readonly Item[] = [
   arcPathItem,
   articleDataItem,
   audioPeaksItem,
+  authPartsItem,
+  authProvidersItem,
   availabilityUtilsItem,
   avatarInitialsItem,
   backgroundFrameItem,
@@ -1882,6 +1890,8 @@ export const items: readonly Item[] = [
   useSeekSliderItem,
   sequenceDiagramLinesItem,
   sequenceDiagramRowsItem,
+  settingsFormsItem,
+  settingsPartsItem,
   sheetHeightsItem,
   shopDataItem,
   shopQueryItem,

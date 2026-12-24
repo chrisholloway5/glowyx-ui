@@ -29,6 +29,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import {
   changedIn,
+  changedNames,
   type FormSnapshot,
   restoreFormSnapshot,
   takeFormSnapshot,
@@ -41,7 +42,7 @@ import {
   type SentTexts,
   settingsForms,
   tellSettingsForm,
-  textsFor,
+  textsIn,
   withTexts,
 } from "../../lib/settings-forms.js";
 import {
@@ -60,7 +61,10 @@ import type { SaveBarProps } from "./save-bar.js";
 
 /** What a panel's parts tell it, and hear from it. */
 interface Panel {
+  /** For a title without an id of its own. */
   titleId: string;
+  /** The id of the title that is there. */
+  namedBy: string | undefined;
   setTitle: (id: string | undefined) => void;
   lockId: string;
   isLocked: boolean;
@@ -141,9 +145,9 @@ function hasLock(children: ReactNode): boolean {
 const isSaid = (words: ReactNode) => words != null && words !== false && words !== "";
 
 /** Everything a panel is, whether it is a form or not. */
-function usePanel(children: ReactNode) {
+function usePanel(children: ReactNode): Panel {
   const id = useId();
-  const [titleId, setTitle] = useState<string>();
+  const [namedBy, setTitle] = useState<string>();
   const [locks, setLocks] = useState(0);
   const isLocked = locks > 0 || hasLock(children);
   const lock = useCallback(() => {
@@ -151,15 +155,15 @@ function usePanel(children: ReactNode) {
     return () => setLocks((count) => count - 1);
   }, []);
   const panel = useMemo<Panel>(
-    () => ({ titleId: `${id}-title`, setTitle, lockId: `${id}-lock`, isLocked, lock }),
-    [id, isLocked, lock],
+    () => ({ titleId: `${id}-title`, namedBy, setTitle, lockId: `${id}-lock`, isLocked, lock }),
+    [id, namedBy, isLocked, lock],
   );
-  return { panel, titleId };
+  return panel;
 }
 
 function useSection(
   { tone = "default", layout = "card", ...props }: SettingsPanelProps,
-  { panel, titleId }: ReturnType<typeof usePanel>,
+  panel: Panel,
   ref: ForwardedRef<HTMLElement>,
   state?: string,
 ) {
@@ -184,7 +188,7 @@ function useSection(
       "data-tone": tone,
       "data-layout": layout,
       "data-state": panel.isLocked ? "locked" : state,
-      "aria-labelledby": props["aria-label"] ? undefined : titleId,
+      "aria-labelledby": props["aria-label"] ? undefined : panel.namedBy,
     },
   );
 }
@@ -389,7 +393,7 @@ export const SettingsPanelFooter = forwardRef<HTMLElement, SettingsPanelFooterPr
                     }
                     loading={form.pending}
                     // There may be six on a page.
-                    aria-describedby={panel?.titleId}
+                    aria-describedby={panel?.namedBy}
                   >
                     {form.say.save}
                   </Button>
@@ -493,6 +497,8 @@ export interface SettingsFormLabels {
   nothing: string;
   /** When no answer came. Default `"That wasn’t saved. Check your connection and try again."` */
   failed: string;
+  /** When the server said to try later, and not why. Default `"That wasn’t saved. Wait a moment and try again."` */
+  wait: string;
   /** What a Save Bar says when the server found fields that are wrong. Default `"Some fields need a look"`. */
   invalid: string;
   /** When other values were saved while somebody typed. Default `"This was changed elsewhere while you were typing."` */
@@ -514,6 +520,7 @@ const words: SettingsFormLabels = {
   saved: "Saved",
   nothing: "Nothing to save",
   failed: "That wasn’t saved. Check your connection and try again.",
+  wait: "That wasn’t saved. Wait a moment and try again.",
   invalid: "Some fields need a look",
   changedElsewhere: "This was changed elsewhere while you were typing.",
   takeOver: "Show the new values",
@@ -585,17 +592,21 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
   const [initial] = useState(values);
   const content = typeof children === "function" ? children(initial ?? {}) : children;
   const panel = usePanel(content);
-  const { isLocked } = panel.panel;
+  const { isLocked } = panel;
   const { announce, region } = useAnnounce({ delay: 200 });
 
   const element = useRef<HTMLFormElement>(null);
   /** What is saved, as the form would send it. */
   const saved = useRef<FormSnapshot | null>(null);
-  /** What was sent last, for each name until the server's answer to it is known. */
-  const sent = useRef(new Map<string, SentTexts>());
+  /** What was sent last. */
+  const sent = useRef<FormSnapshot>(new Map());
+  /** The names that the last save changed, each until the server's own value for it comes. */
+  const awaited = useRef(new Set<string>());
   const changed = useRef<readonly string[]>([]);
   /** Whether anybody has used it since. A field that comes before that belongs to what is saved. */
   const isTouched = useRef(false);
+  /** The same since it was sent. The key that sent it comes up after that, so `keyup` isn't meant. */
+  const isUsed = useRef(false);
   const [changes, setChanges] = useState(0);
   const [told, setTold] = useState<"saved" | "nothing" | null>(null);
   /** The names whose newer values are offered. */
@@ -630,15 +641,18 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
     const offers: string[] = [];
     for (const [name, texts] of news) {
       const before = saved.current.get(name);
-      const own = sent.current.get(name);
-      sent.current.delete(name);
+      // The answer to what they sent themselves, while they typed on, is nobody else's change.
+      const isAnswer = awaited.current.delete(name);
       if (hasSameTexts(texts, before)) continue;
       if (hasSameTexts(now.get(name), before)) write.set(name, texts);
-      // The answer to what they sent themselves, while they typed on, is nobody else's change.
-      else if (!own || !hasSameTexts(own, before)) offers.push(name);
+      else if (!isAnswer) offers.push(name);
     }
     saved.current = withTexts(saved.current, news);
-    if (write.size > 0) restoreFormSnapshot(form, withTexts(now, write));
+    if (write.size > 0) {
+      const wasTouched = isTouched.current;
+      restoreFormSnapshot(form, withTexts(now, write));
+      isTouched.current = wasTouched;
+    }
     if (offers.length > 0) {
       setOffered((last) => [...new Set([...last, ...offers])]);
       announce(say.changedElsewhere);
@@ -646,16 +660,14 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
     look();
   });
 
-  const textsOf = (form: HTMLFormElement, given: object) =>
-    new Map(Object.entries(given).map(([name, value]) => [name, textsFor(form, name, value)]));
-
   const { submit, pending, errors, message, retryAt, reset } = useFormSubmit<
     Values,
     Partial<Values>
   >(
     (given, options) => {
       // Here and not in the press: a second one while it is under way sends nothing.
-      if (element.current) sent.current = new Map(takeFormSnapshot(element.current));
+      if (element.current) sent.current = takeFormSnapshot(element.current);
+      isUsed.current = false;
       return action(given, options);
     },
     {
@@ -663,12 +675,14 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
       onDone: (data) => {
         const form = element.current;
         if (!form) return;
-        saved.current = new Map(sent.current);
-        isTouched.current = false;
+        awaited.current = new Set(changedNames(saved.current ?? new Map(), sent.current));
+        saved.current = sent.current;
+        // What was switched on meanwhile is a change, and no field that has come with the answer.
+        isTouched.current = isUsed.current;
         setOffered([]);
         setTold("saved");
         if (!inBar) announce(say.saved);
-        if (data && typeof data === "object") take(textsOf(form, data));
+        if (data && typeof data === "object") take(textsIn(form, data));
         else look();
       },
     },
@@ -679,9 +693,9 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
   useEffect(() => {
     const form = element.current;
     if (pending || !form || !values || known.current === values) return;
-    const before = textsOf(form, known.current ?? {});
+    const before = textsIn(form, known.current ?? {});
     known.current = values;
-    const news = [...textsOf(form, values)].filter(
+    const news = [...textsIn(form, values)].filter(
       ([name, texts]) => !hasSameTexts(texts, before.get(name)),
     );
     if (news.length > 0) take(new Map(news));
@@ -697,9 +711,11 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => look());
     };
-    const onEvent = ({ target }: Event) => {
-      const isOwn = form.contains(target as Node) || (target as HTMLInputElement).form === form;
-      if (isOwn) isTouched.current = true;
+    const onEvent = ({ target, type }: Event) => {
+      if (form.contains(target as Node) || (target as HTMLInputElement).form === form) {
+        isTouched.current = true;
+        if (type !== "keyup") isUsed.current = true;
+      }
       lookSoon();
     };
     // On the page: the popup of a Select isn't in the form.
@@ -724,11 +740,14 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
     if (!form) return;
     reset();
     form.reset();
-    // Controls that aren't the browser's own start again after the event.
-    setTimeout(() => {
-      if (saved.current) restoreFormSnapshot(form, saved.current);
-      look();
-    }, 0);
+    // Controls that aren't the browser's own start again after the event. Twice, since one field may
+    // bring another.
+    const restore = (again: boolean) =>
+      setTimeout(() => {
+        if (saved.current) restoreFormSnapshot(form, saved.current);
+        if (look() > 0 && again) restore(false);
+      }, 0);
+    restore(true);
   });
 
   const takeOffer = () => {
@@ -744,12 +763,14 @@ export const SettingsForm = forwardRef(function SettingsForm<Values extends obje
   };
 
   const isWrong = Object.keys(errors).length > 0;
-  const problem = message ?? (retryAt === null ? null : say.failed);
+  const problem = message ?? (retryAt === null ? null : say.wait);
   const error = pending ? null : (problem ?? (isWrong ? say.invalid : null));
   const guards = guard && !inBar;
+  // What a lock keeps from being saved is no reason to stay.
+  const unsaved = isLocked ? 0 : changes;
   useEffect(() => {
-    tellSettingsForm({ id, inBar, guards, changes, saving: pending, error, discard });
-  }, [id, inBar, guards, changes, pending, error, discard]);
+    tellSettingsForm({ id, inBar, guards, changes: unsaved, saving: pending, error, discard });
+  }, [id, inBar, guards, unsaved, pending, error, discard]);
   useEffect(() => () => forgetSettingsForm(id), [id]);
 
   const isAsking = useSyncExternalStore(

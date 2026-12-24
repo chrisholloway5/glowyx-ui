@@ -24,10 +24,16 @@ export interface SettingsFormState {
 
 const none: readonly SettingsFormState[] = [];
 let states = none;
+/** The id of the form that asks for all before somebody leaves. */
+let asking: string | undefined;
 const listeners = new Set<() => void>();
 
 function publish(next: readonly SettingsFormState[]) {
   states = next;
+  const first = next.find(({ guards, changes }) => guards && changes > 0);
+  // It goes on asking when it is saved and another isn't, or its question would go, and the page with it.
+  const isStill = first && next.some(({ id, guards }) => guards && id === asking);
+  if (!isStill) asking = first?.id;
   for (const listener of listeners) listener();
 }
 
@@ -55,9 +61,8 @@ export const settingsForms = {
   getOnServer: (): readonly SettingsFormState[] => none,
 };
 
-/** The one that asks for all: the first with changes. */
-export const askingForm = (): string | undefined =>
-  states.find(({ guards, changes }) => guards && changes > 0)?.id;
+/** The one that asks for all: the first with changes, for as long as any has some. */
+export const askingForm = (): string | undefined => asking;
 
 /** What a form sends for one name: nothing, one text, or several. */
 export type SentTexts = readonly string[];
@@ -65,14 +70,13 @@ export type SentTexts = readonly string[];
 export const hasSameTexts = (a: SentTexts = [], b: SentTexts = []): boolean =>
   a.length === b.length && a.every((text, index) => text === b[index]);
 
+const fieldsOf = (form: HTMLFormElement, name: string) =>
+  ([...form.elements] as HTMLInputElement[]).filter((field) => field.name === name);
+
 /** What `form` would send if the fields called `name` held `value`. */
 export function textsFor(form: HTMLFormElement, name: string, value: unknown): SentTexts {
   if (Array.isArray(value)) return value.map(String);
-  const isBox = [...form.elements].some(
-    (field) =>
-      (field as HTMLInputElement).name === name &&
-      /^(checkbox|radio)$/.test((field as HTMLInputElement).type),
-  );
+  const isBox = fieldsOf(form, name).some(({ type }) => /^(checkbox|radio)$/.test(type));
   if (value === false) return [];
   if (value === true) {
     const box = form.elements.namedItem(name);
@@ -81,6 +85,17 @@ export function textsFor(form: HTMLFormElement, name: string, value: unknown): S
   if (value === null || value === undefined) return isBox ? [] : [""];
   return [String(value)];
 }
+
+/**
+ * What `form` would send if it held `values`. Those that it has no field for are left out: a page hands
+ * the same object to all of its panels, and a server answers with more than it was sent.
+ */
+export const textsIn = (form: HTMLFormElement, values: object): Map<string, SentTexts> =>
+  new Map(
+    Object.entries(values)
+      .filter(([name]) => fieldsOf(form, name).length > 0)
+      .map(([name, value]) => [name, textsFor(form, name, value)]),
+  );
 
 /** `snapshot` with other texts for some names. A name that sends nothing isn't in a snapshot. */
 export function withTexts(

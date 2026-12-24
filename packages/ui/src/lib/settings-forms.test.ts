@@ -7,6 +7,7 @@ import {
   settingsForms,
   tellSettingsForm,
   textsFor,
+  textsIn,
   withTexts,
 } from "./settings-forms.js";
 
@@ -57,6 +58,15 @@ describe("the forms of a page", () => {
     tellSettingsForm(state("first", { changes: 1 }));
     tellSettingsForm(state("second", { changes: 3 }));
     expect(askingForm()).toBe("first");
+    // One before it doesn't take over, nor does it stop when it is saved itself.
+    tellSettingsForm(state("clean", { changes: 1 }));
+    tellSettingsForm(state("first"));
+    expect(askingForm()).toBe("first");
+    forgetSettingsForm("first");
+    expect(askingForm()).toBe("clean");
+    tellSettingsForm(state("clean"));
+    tellSettingsForm(state("second"));
+    expect(askingForm()).toBeUndefined();
   });
 });
 
@@ -78,6 +88,14 @@ describe("what a form sends", () => {
     ["several", "days", ["mon", "tue"], ["mon", "tue"]],
   ])("writes %s", (_, name, value, texts) => {
     expect(textsFor(form, name, value)).toEqual(texts);
+  });
+
+  it("leaves out what it has no field for", () => {
+    const texts = textsIn(form, { id: "w1", title: "North", news: false, seats: 9 });
+    expect([...texts]).toEqual([
+      ["title", ["North"]],
+      ["news", []],
+    ]);
   });
 
   it("compares by the texts and their order", () => {

@@ -45,6 +45,20 @@ function News({ defaultChecked }: { defaultChecked: boolean }) {
   );
 }
 
+/** One field brings another. */
+function NewsWithTopic({ first }: { first: Values }) {
+  const [isOn, setIsOn] = useState(first.news === true);
+  return (
+    <>
+      <Field name="news">
+        <FieldLabel>news</FieldLabel>
+        <Switch checked={isOn} onCheckedChange={setIsOn} />
+      </Field>
+      {isOn && <Text name="topic" defaultValue="All" />}
+    </>
+  );
+}
+
 function Panel({
   title,
   lock,
@@ -115,6 +129,8 @@ const type = async (name: string, text: string) => {
 const beside = (name: string) =>
   screen.getByRole("region", { name }).querySelector("[data-slot=settings-panel-actions] > span")
     ?.textContent;
+/** It compares in the next frame, so that a test can wait for what must not come. */
+const nextLook = () => act(() => new Promise((done) => setTimeout(done, 60)));
 const reaches = (name: string, wanted: string) => waitFor(() => expect(state(name)).toBe(wanted));
 
 describe("SettingsPanel", () => {
@@ -284,6 +300,93 @@ describe("SettingsForm", () => {
     await reaches("Profile", "clean");
   });
 
+  it("offers what others saved also after a save of one's own", async () => {
+    render(<Page reply={(values) => values} />);
+    await type("name", "Cy");
+    await save("Profile");
+    await reaches("Profile", "saved");
+    await type("city", "Hull");
+    await userEvent.click(screen.getByRole("button", { name: "Somebody else" }));
+    expect(field("name")).toHaveValue("Bo");
+    expect(field("city")).toHaveValue("Hull");
+    await userEvent.click(await screen.findByRole("button", { name: "Show the new values" }));
+    expect(field("city")).toHaveValue("York");
+  });
+
+  it("passes over values that it has no field for", async () => {
+    const whole = { id: "w1", name: "Ada", seats: 4 };
+    const drawn = (values: Values) => (
+      <SettingsForm<Values>
+        values={values}
+        action={async (given) => ({ ok: true, data: { ...whole, ...given, seats: 5 } })}
+      >
+        <SettingsPanelHeader>
+          <SettingsPanelTitle>Profile</SettingsPanelTitle>
+        </SettingsPanelHeader>
+        <SettingsPanelBody>
+          <Text name="name" defaultValue="Ada" />
+        </SettingsPanelBody>
+        <SettingsPanelFooter />
+      </SettingsForm>
+    );
+    const { rerender } = render(drawn(whole));
+    rerender(drawn({ ...whole, seats: 9 }));
+    await nextLook();
+    expect(state("Profile")).toBe("clean");
+    await type("name", "Bo");
+    await save("Profile");
+    await reaches("Profile", "saved");
+    await nextLook();
+    expect(state("Profile")).toBe("saved");
+  });
+
+  it("takes what is switched on while it saves for a change", async () => {
+    let answer = () => {};
+    const action = vi.fn(() => new Promise<void>((done) => (answer = done)));
+    render(<Panel title="Profile" values={{ name: "Ada", news: false }} action={action} />);
+    await type("name", "Bo");
+    await save("Profile");
+    expect(state("Profile")).toBe("saving");
+    await userEvent.click(screen.getByRole("switch"));
+    await act(async () => answer());
+    await nextLook();
+    expect(state("Profile")).toBe("changed");
+    await save("Profile");
+    expect(action).toHaveBeenLastCalledWith({ name: "Bo", news: true }, expect.anything());
+  });
+
+  it("names its Save by a title that has an id of its own", () => {
+    render(
+      <SettingsForm action={ok}>
+        <SettingsPanelTitle id="mine">Profile</SettingsPanelTitle>
+        <SettingsPanelFooter />
+      </SettingsForm>,
+    );
+    expect(screen.getByRole("region", { name: "Profile" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save" })).toHaveAccessibleDescription("Profile");
+  });
+
+  it("puts back a field that comes with another one", async () => {
+    render(
+      <>
+        <SettingsForm<Values> save="bar" values={{ news: true }} action={ok} aria-label="News">
+          {(first) => <NewsWithTopic first={first} />}
+        </SettingsForm>
+        <Bar />
+      </>,
+    );
+    const press = async (name: string) =>
+      userEvent.click(await screen.findByRole("button", { name }));
+    await type("topic", "Plans");
+    await press("Save");
+    await reaches("News", "saved");
+    await userEvent.click(screen.getByRole("switch"));
+    await reaches("News", "changed");
+    await press("Discard");
+    await reaches("News", "clean");
+    expect(field("topic")).toHaveValue("Plans");
+  });
+
   it("says why it failed, keeps what was typed and goes to the field that is wrong", async () => {
     const replies: FormResult<Values>[] = [
       { ok: false, message: "The name is locked for a day." },
@@ -295,7 +398,7 @@ describe("SettingsForm", () => {
         title="Profile"
         values={{ name: "Ada" }}
         action={async () => replies.shift()}
-        labels={{ failed: "Try later." }}
+        labels={{ wait: "Try later." }}
       />,
     );
     await type("name", "Bo");
@@ -336,6 +439,49 @@ describe("SettingsForm", () => {
     await waitFor(() => expect(onLeave).toHaveBeenCalledTimes(1));
     await act(() => new Promise((done) => setTimeout(done, 50)));
     expect(screen.queryByRole("alertdialog")).toBeNull();
+  });
+
+  it("goes on asking when the panel that asks is saved and another isn't", async () => {
+    const onLeave = vi.fn((event: Event) => event.preventDefault());
+    let answer = () => {};
+    const slow = () => new Promise<void>((done) => (answer = done));
+    render(
+      <>
+        <Panel title="Profile" values={{ name: "Ada" }} action={slow} />
+        <Panel title="Address" values={{ city: "Leeds" }} action={ok} />
+        <a href="/plans">Plans</a>
+      </>,
+    );
+    screen.getByRole("link").addEventListener("click", onLeave);
+    await type("name", "Bo");
+    await type("city", "York");
+    await reaches("Address", "changed");
+    await save("Profile");
+    await userEvent.click(screen.getByRole("link"));
+    await screen.findByRole("alertdialog");
+    await act(async () => answer());
+    await nextLook();
+    expect(onLeave).not.toHaveBeenCalled();
+    expect(screen.getAllByRole("alertdialog")).toHaveLength(1);
+    await userEvent.click(screen.getByRole("button", { name: "Leave" }));
+    expect(onLeave).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks nobody about what a lock keeps from being saved", async () => {
+    const drawn = (lock?: ReactNode) => (
+      <>
+        <Panel title="Profile" values={{ name: "Ada" }} action={ok} lock={lock} />
+        <a href="/plans">Plans</a>
+      </>
+    );
+    const onLeave = vi.fn((event: Event) => event.preventDefault());
+    const { rerender } = render(drawn());
+    screen.getByRole("link").addEventListener("click", onLeave);
+    await type("name", "Bo");
+    await reaches("Profile", "changed");
+    rerender(drawn(<Plan />));
+    await userEvent.click(screen.getByRole("link"));
+    expect(onLeave).toHaveBeenCalledTimes(1);
   });
 
   it("asks nobody when it is saved, or with guard off", async () => {
