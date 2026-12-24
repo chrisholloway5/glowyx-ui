@@ -101,7 +101,7 @@ const textSizes: Record<FieldSize, string> = {
 
 /** What decides where a letter stands. The same for every layer, or they would drift apart. */
 const letters =
-  "m-0 px-3 py-2 text-left font-mono font-normal text-(length:--code-text)/(--code-leading) tracking-normal [font-variant-ligatures:none] [tab-size:var(--code-tab)] [word-spacing:0]";
+  "m-0 px-3 py-2 text-start font-mono font-normal text-(length:--code-text)/(--code-leading) tracking-normal [font-variant-ligatures:none] [tab-size:var(--code-tab)] [word-spacing:0]";
 
 /** Where a line of text begins and ends that has the place `at` in it. */
 const lineStart = (text: string, at: number) => text.lastIndexOf("\n", at - 1) + 1;
@@ -226,7 +226,7 @@ const Line = memo(function Line({ number, text, numbers, current, wrong, column 
         <span
           data-slot="code-field-number"
           // Over the text, which goes under it on its way to the left.
-          className="sticky left-0 z-20 flex w-(--code-gutter) shrink-0 select-none items-start justify-end gap-1.5 pe-2.5 text-muted-foreground text-xs/(--code-leading) tabular-nums group-focus-within/code-field:group-data-current/line:text-foreground"
+          className="sticky start-0 z-20 flex w-(--code-gutter) shrink-0 select-none items-start justify-end gap-1.5 pe-2.5 text-muted-foreground text-xs/(--code-leading) tabular-nums group-focus-within/code-field:group-data-current/line:text-foreground"
         >
           {wrong && (
             <span className="glowyx mt-[calc((var(--code-leading)-0.375rem)/2)] me-auto ms-2 size-1.5 rounded-full bg-destructive forced-colors:bg-[Mark]" />
@@ -461,7 +461,7 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
           // After the sizes of a wide screen, which a tablet has as well.
           "pointer-coarse:[--code-leading:1.5rem] pointer-coarse:[--code-text:1rem]",
           "min-h-[calc(var(--code-min)*var(--code-leading)+1rem+2px)] max-h-[calc(var(--code-max)*var(--code-leading)+1rem+2px)]",
-          "grid scroll-pl-(--code-gutter)",
+          "grid scroll-ps-(--code-gutter)",
           "has-[textarea:disabled]:cursor-not-allowed has-[textarea:disabled]:opacity-50",
           "forced-colors:has-[textarea:disabled]:border-[GrayText] forced-colors:has-[textarea:disabled]:opacity-100",
           "[--code-bg:var(--field-bg)]",
@@ -504,7 +504,7 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
             <div
               aria-hidden="true"
               data-slot="code-field-gutter"
-              className="sticky left-0 z-10 col-start-1 row-start-1 border-border border-r bg-[color-mix(in_oklab,var(--code-bg)_96%,var(--foreground))]"
+              className="sticky start-0 z-10 col-start-1 row-start-1 border-border border-e bg-[color-mix(in_oklab,var(--code-bg)_96%,var(--foreground))]"
             />
           )}
           <div
