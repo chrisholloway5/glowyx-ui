@@ -144,7 +144,7 @@ interface Branch {
 interface Around extends CommentHeaderOwnProps {
   nameId?: string | undefined;
   timeId?: string | undefined;
-  setBranch?: (branch: Branch | null) => void;
+  setBranch?: ((branch: Branch | null) => void) | undefined;
 }
 const AroundContext = createContext<Around>({});
 
