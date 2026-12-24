@@ -103,13 +103,15 @@ export const CopyButton = forwardRef<HTMLElement, CopyButtonProps>(function Copy
     const text = found;
     const done = await copy(typeof text === "string" ? text : () => text, { near });
     announce(done ? copiedLabel : errorLabel);
+    let copiedText: string;
     try {
-      const copiedText = await text;
-      if (done) onCopied?.(copiedText);
-      else onCopyError?.(new Error("Glowyx UI: the browser refused to copy the text."));
+      copiedText = await text;
     } catch (error) {
       onCopyError?.(error);
+      return;
     }
+    if (done) onCopied?.(copiedText);
+    else onCopyError?.(new Error("Glowyx UI: the browser refused to copy the text."));
   }
 
   const handleClick: ButtonProps["onClick"] = (event) => {
@@ -166,7 +168,7 @@ export const CopyButton = forwardRef<HTMLElement, CopyButtonProps>(function Copy
               )}
               <span>{word}</span>
             </span>
-            {[label, copiedLabel, errorLabel].map(
+            {[...new Set([label, copiedLabel, errorLabel])].map(
               (text) =>
                 text !== word && (
                   <span

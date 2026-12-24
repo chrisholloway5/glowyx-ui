@@ -137,6 +137,34 @@ describe("CopyButton", () => {
     expect(onCopyError).toHaveBeenCalledExactlyOnceWith("offline");
   });
 
+  it("doesn't take a mistake in onCopied for a copy that failed", async () => {
+    const onCopyError = vi.fn();
+    const onCopied = () => {
+      throw new Error("a mistake of the caller's");
+    };
+    // Vitest listens too, and would fail the test for the error that has to come out.
+    const listeners = process.listeners("unhandledRejection");
+    process.removeAllListeners("unhandledRejection");
+    const thrown = new Promise((resolve) => process.once("unhandledRejection", resolve));
+    try {
+      render(<CopyButton value="x" {...{ onCopied, onCopyError }} />);
+      await press();
+      expect(onCopyError).not.toHaveBeenCalled();
+      expect(await thrown).toEqual(new Error("a mistake of the caller's"));
+    } finally {
+      for (const listener of listeners) process.on("unhandledRejection", listener);
+    }
+  });
+
+  it("takes the same word twice", async () => {
+    const error = vi.spyOn(console, "error");
+    render(<CopyButton value="x" copiedLabel="Done" errorLabel="Copy" showLabel />);
+    await press();
+    expect(button("Done")).toBeInTheDocument();
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
   it("shows its word on the button, which is its name, and holds the width of all three", async () => {
     render(<CopyButton value="x" label="Copy link" showLabel />);
     expect(button("Copy link")).not.toHaveAttribute("aria-label");
