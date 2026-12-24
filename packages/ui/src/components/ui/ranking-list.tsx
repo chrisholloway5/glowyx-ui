@@ -345,8 +345,9 @@ function Lists({
     : [];
 
   // The button stays for whoever saw it, or the page would jump with the first move.
-  const [asked, setAsked] = useState(false);
   const asks = !choosing && !fixed && all.length > 0;
+  // From the start: a server of React 18 gives other ids to a list that changes its state while it renders first.
+  const [asked, setAsked] = useState(asks && !answered);
   if (asks && !answered && !asked) setAsked(true);
 
   // ---- Moving, by anything but a drag and the handle's menu.
