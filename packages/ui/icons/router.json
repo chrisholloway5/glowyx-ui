@@ -1,0 +1,32 @@
+{
+  "id": "router",
+  "title": "Router",
+  "category": "connectivity",
+  "tags": ["modem", "gateway", "network device", "access point"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 12.75, 19.5, 7.5, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 3.75, 5.25, 12.75]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 3.75, 18.75, 12.75]
+    },
+    {
+      "role": "dot",
+      "circle": [6.75, 16.5, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [10.25, 16.5, 1]
+    },
+    {
+      "role": "line",
+      "arc": [12, 10.5, 4.5, 225, 315]
+    }
+  ]
+}

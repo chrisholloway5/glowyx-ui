@@ -1,0 +1,17 @@
+{
+  "id": "cloud-down",
+  "title": "Cloud download",
+  "category": "connectivity",
+  "tags": ["download", "get", "restore", "fetch"],
+  "shapes": [
+    {
+      "part": "cloud",
+      "move": [0, -3]
+    },
+    {
+      "role": "line",
+      "path": "M12 11.25v10.5M8.25 18 12 21.75 15.75 18",
+      "clear": 1.5
+    }
+  ]
+}

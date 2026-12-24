@@ -1,0 +1,17 @@
+{
+  "id": "cloud-up",
+  "title": "Cloud upload",
+  "category": "connectivity",
+  "tags": ["upload", "backup", "save online", "publish"],
+  "shapes": [
+    {
+      "part": "cloud",
+      "move": [0, -3]
+    },
+    {
+      "role": "line",
+      "path": "M12 21.75v-10.5M8.25 15 12 11.25 15.75 15",
+      "clear": 1.5
+    }
+  ]
+}
