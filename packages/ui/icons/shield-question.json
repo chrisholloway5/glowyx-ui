@@ -1,0 +1,14 @@
+{
+  "id": "shield-question",
+  "title": "Shield with question mark",
+  "category": "security",
+  "tags": ["security question", "unknown risk", "privacy help", "is it safe"],
+  "shapes": [
+    {
+      "part": "shield"
+    },
+    {
+      "part": "mark-question"
+    }
+  ]
+}

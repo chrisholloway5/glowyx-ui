@@ -1,0 +1,26 @@
+{
+  "id": "face-scan",
+  "title": "Face scan",
+  "category": "security",
+  "tags": ["face unlock", "biometric", "recognition", "verify identity"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 8.25], [3.75, 3.75, 3], [8.25, 3.75]],
+      "repeat": [4, 12, 12],
+      "soft": true
+    },
+    {
+      "role": "dot",
+      "circle": [9, 10, 1.25]
+    },
+    {
+      "role": "dot",
+      "circle": [15, 10, 1.25]
+    },
+    {
+      "role": "line",
+      "path": "M8.75 14.25a4 4 0 0 0 6.5 0"
+    }
+  ]
+}

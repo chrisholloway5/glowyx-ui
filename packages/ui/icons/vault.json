@@ -1,0 +1,37 @@
+{
+  "id": "vault",
+  "title": "Vault",
+  "category": "security",
+  "tags": ["safe", "secure storage", "bank", "secrets"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 15, 3.75]
+    },
+    {
+      "role": "cut",
+      "circle": [14.25, 11.25, 3]
+    },
+    {
+      "role": "cut",
+      "line": [16.5, 9, 18, 7.5],
+      "repeat": [4, 14.25, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 7.5, 6.75, 9]
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 13.5, 6.75, 15]
+    },
+    {
+      "role": "line",
+      "line": [6.75, 18.75, 6.75, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [17.25, 18.75, 17.25, 20.25]
+    }
+  ]
+}

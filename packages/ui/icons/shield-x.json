@@ -1,0 +1,15 @@
+{
+  "id": "shield-x",
+  "title": "Shield with cross",
+  "category": "security",
+  "tags": ["insecure", "breach", "blocked", "unprotected"],
+  "shapes": [
+    {
+      "part": "shield"
+    },
+    {
+      "part": "mark-cross",
+      "move": [0, -0.75]
+    }
+  ]
+}

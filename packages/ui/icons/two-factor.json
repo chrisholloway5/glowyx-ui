@@ -1,0 +1,14 @@
+{
+  "id": "two-factor",
+  "title": "Two-factor sign-in",
+  "category": "security",
+  "tags": ["2fa", "mfa", "authenticator", "verification", "second step"],
+  "shapes": [
+    {
+      "part": "smartphone"
+    },
+    {
+      "part": "badge-lock"
+    }
+  ]
+}

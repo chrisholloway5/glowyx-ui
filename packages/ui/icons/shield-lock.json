@@ -1,0 +1,19 @@
+{
+  "id": "shield-lock",
+  "title": "Shield with lock",
+  "category": "security",
+  "tags": ["encryption", "data protection", "privacy", "gdpr"],
+  "shapes": [
+    {
+      "part": "shield"
+    },
+    {
+      "role": "dot",
+      "rect": [8.25, 11.25, 7.5, 5.25, 1.5]
+    },
+    {
+      "role": "cut",
+      "path": "M9.75 11.25V9.75a2.25 2.25 0 0 1 4.5 0v1.5"
+    }
+  ]
+}
