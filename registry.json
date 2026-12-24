@@ -2781,6 +2781,18 @@
       ]
     },
     {
+      "name": "commit-graph",
+      "type": "registry:ui",
+      "title": "Commit Graph",
+      "description": "The history of a project as a list of changes, with its branches as lines beside it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/commit-graph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "difference-chart",
       "type": "registry:ui",
       "title": "Difference Chart",
@@ -2848,6 +2860,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/horizon-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "journey-map",
+      "type": "registry:ui",
+      "title": "Journey Map",
+      "description": "What someone does, thinks and feels on the way through your service, stage by stage.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/journey-map.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8514,6 +8538,18 @@
       ]
     },
     {
+      "name": "commit-graph-lanes",
+      "type": "registry:lib",
+      "title": "Commit Graph Lanes",
+      "description": "Which lane each change of a history stands in, and which lines run through its row.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/commit-graph-lanes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "complete-markdown",
       "type": "registry:lib",
       "title": "Complete Markdown",
@@ -9325,6 +9361,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/input-group-context.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "journey-map-mood",
+      "type": "registry:lib",
+      "title": "Journey Map Mood",
+      "description": "Where the points of a journey's mood stand, and the piece of their line in each stage.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/journey-map-mood.ts",
           "type": "registry:lib"
         }
       ]
@@ -10885,6 +10933,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-icon-motion.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-journey-map-paper",
+      "type": "registry:hook",
+      "title": "useJourneyMapPaper",
+      "description": "Says while the browser prints, so that a wide map can be drawn in parts.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-journey-map-paper.ts",
           "type": "registry:hook"
         }
       ]

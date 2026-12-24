@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->349 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->351 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -139,7 +139,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Layout** (17): Aspect Ratio, Container, Grid, Labelled Separator, Layout Item, List and Detail, Overflow List, Resizable Panels, Scroll Area, Scroll Fade, Scroll Row, Separator [and 5 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#layout)
 - **Overlays** (19): Alert Dialog, Bottom Sheet, Confirm, Confirm Popover, Context Menu, Dialog, Dialog Host, Dialog Layout, Drawer, Drawer Layout, Hover Card, Menu [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#overlays)
 - **Feedback** (24): Alert, Alert Actions, Banner, Callout, Circular Progress, Cookie Consent, Empty State, Floating Card, Inline Message, Load State, Loading Overlay, Permission Prompt [and 12 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#feedback)
-- **Charts** (41): Area Chart, Bar Chart, Bar List, Box Plot, Bump Chart, Candlestick Chart, Cause Diagram, Chart Annotations, Chart Axis, Chart Frame, Chart Group, Chart Legend [and 29 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#charts)
+- **Charts** (43): Area Chart, Bar Chart, Bar List, Box Plot, Bump Chart, Candlestick Chart, Cause Diagram, Chart Annotations, Chart Axis, Chart Frame, Chart Group, Chart Legend [and 31 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#charts)
 - **Text effects** (8): Blur Text, Count Up, Gradient Text, Rotating Text, Scramble Text, Shimmer Text, Split Text, Typewriter
 - **Background effects** (6): Aurora, Beams, Grid Pattern, Particles, Seeded Art, Waves
 - **Interactive effects** (19): Animated List, Auto Height, Beam Connector, Border Beam, Click Burst, Dock, Expanding Panels, Flip Card, Hover Fill, Hover Highlight, Hover Swap, Image Trail [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#interactive-effects)
@@ -153,7 +153,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->16,697 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->16,751 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

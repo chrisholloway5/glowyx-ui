@@ -135,6 +135,8 @@ import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
 import commandSnippetItem from "../content/items/command-snippet.ts";
 import commentItem from "../content/items/comment.ts";
+import commitGraphItem from "../content/items/commit-graph.ts";
+import commitGraphLanesItem from "../content/items/commit-graph-lanes.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import conditionalFieldsItem from "../content/items/conditional-fields.ts";
 import confirmItem from "../content/items/confirm.ts";
@@ -430,6 +432,8 @@ import inputItem from "../content/items/input.ts";
 import inputGroupItem from "../content/items/input-group.ts";
 import inputGroupContextItem from "../content/items/input-group-context.ts";
 import itemListItem from "../content/items/item-list.ts";
+import journeyMapItem from "../content/items/journey-map.ts";
+import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
 import kbdItem from "../content/items/kbd.ts";
 import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.ts";
 import labelItem from "../content/items/label.ts";
@@ -792,6 +796,7 @@ import useInputKindItem from "../content/items/use-input-kind.ts";
 import useIntervalItem from "../content/items/use-interval.ts";
 import useIsCutItem from "../content/items/use-is-cut.ts";
 import useIsomorphicLayoutEffectItem from "../content/items/use-isomorphic-layout-effect.ts";
+import useJourneyMapPaperItem from "../content/items/use-journey-map-paper.ts";
 import useKeyboardInsetItem from "../content/items/use-keyboard-inset.ts";
 import useLayoutMotionItem from "../content/items/use-layout-motion.ts";
 import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
@@ -1108,12 +1113,14 @@ export const items: readonly Item[] = [
   chartTableItem,
   chartTooltipItem,
   chartZoomItem,
+  commitGraphItem,
   differenceChartItem,
   donutChartItem,
   dumbbellChartItem,
   editableChartItem,
   funnelChartItem,
   horizonChartItem,
+  journeyMapItem,
   lineChartItem,
   linearGaugeItem,
   liquidGaugeItem,
@@ -1534,6 +1541,7 @@ export const items: readonly Item[] = [
   colorMathItem,
   colorScalesItem,
   columnMatchItem,
+  commitGraphLanesItem,
   completeMarkdownItem,
   consentRecordItem,
   contrastCheckItem,
@@ -1603,6 +1611,7 @@ export const items: readonly Item[] = [
   imageExportItem,
   imageMarksItem,
   inputGroupContextItem,
+  journeyMapMoodItem,
   keepOpenOnToastPressItem,
   labelClassesItem,
   landDotsItem,
@@ -1733,6 +1742,7 @@ export const items: readonly Item[] = [
   useFrameItem,
   useHierarchyViewItem,
   useIconMotionItem,
+  useJourneyMapPaperItem,
   useLoaderItem,
   usePartItem,
   usePointerFollowItem,

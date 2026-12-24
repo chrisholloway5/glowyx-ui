@@ -281,12 +281,14 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Chart Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-table/) | The numbers behind a chart as a table that people can open, sort and copy. |
 | [Chart Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-tooltip/) | The values under the pointer or the keyboard cursor, in a card that never gets cut off. |
 | [Chart Zoom](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-zoom/) | Zoom and pan inside a chart by wheel, pinch, drag, buttons or keys. |
+| [Commit Graph](https://chrisholloway5.github.io/glowyx-ui/docs/components/commit-graph/) | The history of a project as a list of changes, with its branches as lines beside it. |
 | [Difference Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/difference-chart/) | Two lines with the space between them coloured by which one is ahead. |
 | [Donut Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/donut-chart/) | Parts of a whole as a ring, with a legend that lists each value and its share. |
 | [Dumbbell Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/dumbbell-chart/) | Two or more dots joined in each row, to show a gap or a change between them. |
 | [Editable Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/editable-chart/) | A line or bars whose values people set by dragging, with the keys or by typing. |
 | [Funnel Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/funnel-chart/) | How many get through each step, and where the most are lost. |
 | [Horizon Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/horizon-chart/) | Dozens of time series in thin rows, by folding high values into stronger layers. |
+| [Journey Map](https://chrisholloway5.github.io/glowyx-ui/docs/components/journey-map/) | What someone does, thinks and feels on the way through your service, stage by stage. |
 | [Line Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/line-chart/) | A trend over an ordered axis or over time, with up to five series, areas, steps, forecasts and names at the ends. |
 | [Linear Gauge](https://chrisholloway5.github.io/glowyx-ui/docs/components/linear-gauge/) | One reading on a straight scale with ticks, zones and a pointer. |
 | [Liquid Gauge](https://chrisholloway5.github.io/glowyx-ui/docs/components/liquid-gauge/) | A vessel filled to its level: a tank, a battery, a glass of water. |

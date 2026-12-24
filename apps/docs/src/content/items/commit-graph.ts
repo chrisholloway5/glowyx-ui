@@ -193,7 +193,7 @@ export default {
     "It is a real table in a figure named by label. The lines are hidden from screen readers, and what they mean is said in words after the message: Merge of 5d0a77e and e2b86c4, or First commit. Branches and tags have their kind before their name. Messages are native links or buttons. The picked button says that it is pressed, and the picked link that it is the current one. A long list says how many rows it has. Lanes differ by their place, and colour is an extra. A column that is left out for lack of room is left out for everybody.",
   motion: "Nothing moves by itself.",
   size: {
-    limit: 3_300,
-    why: "Lines, columns that give way, branches and tags, picking, and long lists that are drawn in part and grow are its own: the lanes are in a file apart, and it takes only the figure from the shared parts.",
+    limit: 3_400,
+    why: "Lines, columns that give way, branches and tags, picking, and long lists that are drawn in part, grow, and hold their place at any text size are its own: the lanes are in a file apart, and it takes only the figure from the shared parts.",
   },
 } as const satisfies Item;

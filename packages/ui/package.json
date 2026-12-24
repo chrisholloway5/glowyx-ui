@@ -393,6 +393,14 @@
       "types": "./dist/components/ui/comment.d.ts",
       "default": "./dist/components/ui/comment.js"
     },
+    "./commit-graph": {
+      "types": "./dist/components/charts/commit-graph.d.ts",
+      "default": "./dist/components/charts/commit-graph.js"
+    },
+    "./commit-graph-lanes": {
+      "types": "./dist/lib/commit-graph-lanes.d.ts",
+      "default": "./dist/lib/commit-graph-lanes.js"
+    },
     "./complete-markdown": {
       "types": "./dist/lib/complete-markdown.d.ts",
       "default": "./dist/lib/complete-markdown.js"
@@ -856,6 +864,10 @@
     "./item-list": {
       "types": "./dist/components/ui/item-list.d.ts",
       "default": "./dist/components/ui/item-list.js"
+    },
+    "./journey-map": {
+      "types": "./dist/components/charts/journey-map.d.ts",
+      "default": "./dist/components/charts/journey-map.js"
     },
     "./kbd": {
       "types": "./dist/components/ui/kbd.d.ts",

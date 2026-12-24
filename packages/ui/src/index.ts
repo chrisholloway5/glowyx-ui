@@ -166,6 +166,15 @@ export {
   type ChartZoomToolbarProps,
 } from "./components/charts/chart-zoom.js";
 export {
+  CommitGraph,
+  type CommitGraphColumn,
+  type CommitGraphCommit,
+  type CommitGraphOwnProps,
+  type CommitGraphProps,
+  type CommitGraphRef,
+  type CommitGraphText,
+} from "./components/charts/commit-graph.js";
+export {
   DifferenceChart,
   type DifferenceChartLevel,
   type DifferenceChartOwnProps,
@@ -199,6 +208,15 @@ export {
   type HorizonChartProps,
   type HorizonChartSeries,
 } from "./components/charts/horizon-chart.js";
+export {
+  JourneyMap,
+  type JourneyMapLane,
+  type JourneyMapMood,
+  type JourneyMapMoodLabels,
+  type JourneyMapOwnProps,
+  type JourneyMapProps,
+  type JourneyMapStage,
+} from "./components/charts/journey-map.js";
 export {
   LineChart,
   type LineChartOwnProps,
@@ -4271,6 +4289,13 @@ export {
   type RgbColor,
 } from "./lib/color-math.js";
 export { type ColorFamily, colorFamilies } from "./lib/color-scales.js";
+export {
+  type CommitLane,
+  type CommitLanesOptions,
+  type CommitLink,
+  type CommitNode,
+  commitLanes,
+} from "./lib/commit-graph-lanes.js";
 export { completeMarkdown, splitMarkdownBlocks } from "./lib/complete-markdown.js";
 export {
   type Consent,
@@ -4544,6 +4569,7 @@ export {
   markColors,
   paintMarks,
 } from "./lib/image-marks.js";
+export type { JourneyMapMoodPoint } from "./lib/journey-map-mood.js";
 export { joinsLetters, needsLineRoom } from "./lib/language-styles.js";
 export {
   type LayeredBox,
