@@ -1,5 +1,4 @@
 // Accordions and Collapsibles that hold what matters while it is out of sight: disclosure.spec.ts.
-import { Form } from "@base-ui/react/form";
 import {
   Accordion,
   AccordionContent,
@@ -11,6 +10,7 @@ import {
   CollapsibleTrigger,
   Field,
   FieldError,
+  Form,
   Input,
   RadioGroup,
   RadioGroupItem,
