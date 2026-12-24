@@ -1,7 +1,8 @@
 /**
- * Finishes the CSS in packages/ui/dist after the Tailwind CLI: copies the hand-written entry points
- * and the themes, keeps the prebuilt stylesheet off everything on the page that isn't ours, and writes
- * the types that let TypeScript 7 accept `import "glowyx-ui/styles.css"`, and the tokens for design tools.
+ * Finishes the CSS in packages/ui/dist after the Tailwind CLI: copies the hand-written entry points, the
+ * themes and the colour scales, keeps the prebuilt stylesheet off everything on the page that isn't ours,
+ * and writes the types that let TypeScript 7 accept `import "glowyx-ui/styles.css"`, and the tokens for
+ * design tools.
  */
 import {
   copyFileSync,
@@ -23,15 +24,17 @@ const themes = existsSync(themesFolder)
   ? readdirSync(themesFolder).filter((name) => name.endsWith(".css"))
   : [];
 
-mkdirSync(join(dist, "themes"), { recursive: true });
-for (const name of ["tokens.css", "theme-only.css", "theme.css"]) {
+const scales = readdirSync(join(ui, "src", "styles", "colors")).map((name) => `colors/${name}`);
+
+for (const folder of ["themes", "colors"]) mkdirSync(join(dist, folder), { recursive: true });
+for (const name of ["tokens.css", "theme-only.css", "theme.css", "colors.css", ...scales]) {
   copyFileSync(join(ui, "src", "styles", name), join(dist, name));
 }
 for (const name of themes) copyFileSync(join(themesFolder, name), join(dist, "themes", name));
 
 const styles = join(dist, "styles.css");
 writeFileSync(styles, scopeStyles(readFileSync(styles, "utf8")));
-const imported = ["styles.css", "theme.css", "theme-only.css"];
+const imported = ["styles.css", "theme.css", "theme-only.css", "colors.css", ...scales];
 for (const name of [...imported, ...themes.map((theme) => `themes/${theme}`)]) {
   writeFileSync(join(dist, `${name}.d.ts`), "export {};\n");
 }

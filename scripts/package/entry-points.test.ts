@@ -86,17 +86,21 @@ describe("entryPointProblems", () => {
     }
   });
 
-  it("asks for a path to each theme that was built", () => {
+  it("asks for a path to each theme and each colour scale that was built", () => {
     const css = (name: string) => ({ types: `./dist/${name}.d.ts`, default: `./dist/${name}` });
     const more = {
       "./theme-only.css": css("theme-only.css"),
       "./themes/ocean.css": css("themes/ocean.css"),
+      "./colors.css": css("colors.css"),
+      "./colors/teal.css": css("colors/teal.css"),
     };
     const all = new Set([...files, ...Object.values(more).flatMap((each) => Object.values(each))]);
     expect(entryPointProblems({ ...good, ...more }, index, all)).toEqual([]);
     expect(entryPointProblems(good, index, all)).toEqual([
       expect.stringContaining('package.json lacks the export "./theme-only.css": '),
       expect.stringContaining('package.json lacks the export "./themes/ocean.css": '),
+      expect.stringContaining('package.json lacks the export "./colors.css": '),
+      expect.stringContaining('package.json lacks the export "./colors/teal.css": '),
     ]);
     // tokens.css is a part of theme.css, not a stylesheet to import.
     expect(entryPointProblems(good, index, new Set([...files, "./dist/tokens.css"]))).toEqual([]);

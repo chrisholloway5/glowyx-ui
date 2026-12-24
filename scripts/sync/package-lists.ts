@@ -38,7 +38,17 @@ export function packageExports(library: Library): Exports {
     .flat()
     .map((module) => ({ module, name: posix.basename(module) }))
     .sort((a, b) => byPath(a.name, b.name));
-  const themes = library.files(`${SOURCES}/themes`).filter((path) => path.endsWith(".css"));
+  const named = (folder: string, name: string) =>
+    library
+      .files(folder)
+      .filter((path) => path.endsWith(".css"))
+      .map((path) => `${name}/${posix.basename(path)}`);
+  const scales = named(`${SOURCES}/styles/colors`, "colors");
+  const sheets = [
+    ...named(`${SOURCES}/themes`, "themes"),
+    ...(scales.length > 0 ? ["colors.css"] : []),
+    ...scales,
+  ];
   // Thousands of names: they have an index of their own, and the barrel has none of them.
   const icons = existsSync(join(library.root, "packages/ui/icons"));
   return {
@@ -56,12 +66,7 @@ export function packageExports(library: Library): Exports {
       "./icons": { types: "./dist/icons/index.d.ts", default: "./dist/icons/index.js" },
       "./icons/*": { types: "./dist/icons/*.d.ts", default: "./dist/icons/*.js" },
     }),
-    ...Object.fromEntries(
-      themes.map((path) => {
-        const name = `themes/${posix.basename(path)}`;
-        return [`./${name}`, styles(name)];
-      }),
-    ),
+    ...Object.fromEntries(sheets.map((name) => [`./${name}`, styles(name)])),
     "./tokens.json": "./dist/tokens.json",
     "./tokens.resolver.json": "./dist/tokens.resolver.json",
     "./package.json": "./package.json",

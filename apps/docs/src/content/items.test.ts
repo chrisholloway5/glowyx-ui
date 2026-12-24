@@ -191,7 +191,7 @@ describe("chart pages", () => {
       ),
     );
     const charts = [light, dark].map((values) =>
-      Object.fromEntries(Object.entries(values).filter(([name]) => name.startsWith("chart-"))),
+      Object.fromEntries(Object.entries(values).filter(([name]) => /^chart-[1-5]$/.test(name))),
     );
     expect(Object.keys({ ...charts[1] })).toHaveLength(5);
     expect(`${chartColoursCode}\n`).toBe(

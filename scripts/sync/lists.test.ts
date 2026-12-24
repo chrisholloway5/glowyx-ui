@@ -14,6 +14,8 @@ const madeUp = {
   [`${src}/styles/tokens.css`]: "",
   ...entry("theme", "ocean", { title: "Ocean" }),
   [`${src}/themes/ocean.css`]: "",
+  [`${src}/styles/colors.css`]: "",
+  [`${src}/styles/colors/teal.css`]: "",
   ...entry("component", "switch", {
     title: "Switch",
     variants: { axes: { size: ["sm", "md"], on: [false, true] } },
@@ -117,6 +119,8 @@ export type { Side } from "./lib/types.js";
       ["./switch", module("components/ui/switch")],
       ["./use-open", module("hooks/use-open")],
       ["./themes/ocean.css", style("themes/ocean.css")],
+      ["./colors.css", style("colors.css")],
+      ["./colors/teal.css", style("colors/teal.css")],
       ["./tokens.json", "./dist/tokens.json"],
       ["./tokens.resolver.json", "./dist/tokens.resolver.json"],
       ["./package.json", "./package.json"],
