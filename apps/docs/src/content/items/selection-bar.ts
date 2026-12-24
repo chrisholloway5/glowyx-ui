@@ -75,7 +75,8 @@ const selectionBarProps: PropDocs<SelectionBarOwnProps> = {
 const countProps: PropDocs<Pick<SelectionBarCountProps, "children">> = {
   children: {
     type: "(count: number) => ReactNode",
-    description: "Writes the text from the number.",
+    description:
+      "Writes the text from the number. What is said aloud, and the text without this, is labels.count.",
   },
 };
 
@@ -204,7 +205,7 @@ export default {
     {
       keys: "Escape",
       action:
-        "Clears the selection, from the list or the bar. An open menu or dialog closes first, and in a text field it does nothing here.",
+        "Clears the selection, from the list or the bar. An open menu, dialog or tooltip closes first, and in a text field it does nothing here.",
     },
   ],
   accessibility:

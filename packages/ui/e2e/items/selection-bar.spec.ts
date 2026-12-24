@@ -87,6 +87,18 @@ test("the rows hold still when it comes at the top or in place of the head", asy
   }
 });
 
+test("the head that it stood in for can get the focus back", async ({ page }) => {
+  await open(page);
+  const { list, boxes, bar } = parts(page, "head");
+  const sort = list.getByRole("button", { name: "Sort by name" });
+  await sort.focus();
+  await boxes.first().evaluate((box: HTMLInputElement) => box.click());
+  // The head goes out of sight with the focus in it.
+  await expect(bar.getByRole("button").first()).toBeFocused();
+  await list.getByRole("button", { name: "Clear selection" }).click();
+  await expect(sort).toBeFocused();
+});
+
 test("it sticks in view, and a focused row scrolls out from under it", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 600 });
   await open(page);

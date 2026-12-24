@@ -91,7 +91,16 @@ function App() {
         <List id="panel" rows={3} />
       </div>
       <List id="top" rows={3} side="top" />
-      <List id="head" rows={3} variant="replace" head={<div style={{ height: 40 }}>Name</div>} />
+      <List
+        id="head"
+        rows={3}
+        variant="replace"
+        head={
+          <div style={{ height: 40 }}>
+            <button type="button">Sort by name</button>
+          </div>
+        }
+      />
       <List id="long" rows={60} />
     </main>
   );

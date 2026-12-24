@@ -96,7 +96,17 @@ function Mail() {
     </button>
   );
   return (
-    <SelectionBar variant="replace" count={count} head={all}>
+    <SelectionBar variant="replace" count={count} head={all} onClear={() => setCount(0)}>
+      <SelectionBarClear />
+    </SelectionBar>
+  );
+}
+
+function SelectAll({ onClear }: { onClear: () => void }) {
+  const [count, setCount] = useState(2);
+  return (
+    <SelectionBar count={count} total={9} onSelectAll={() => setCount(9)} onClear={onClear}>
+      <SelectionBarCount />
       <SelectionBarClear />
     </SelectionBar>
   );
@@ -195,6 +205,40 @@ describe("SelectionBar", () => {
     expect(count()).toHaveTextContent("All 1240");
   });
 
+  it("leaves the focus on the button that selects the rest until it is left", () => {
+    const onClear = vi.fn();
+    render(<SelectAll onClear={onClear} />);
+    act(() => button("Select all 9").focus());
+    fireEvent.click(button("Select all 9"));
+    expect(count()).toHaveTextContent("9 selected");
+    expect(button("Select all 9")).toHaveFocus();
+    expect(button("Select all 9")).toHaveAttribute("aria-disabled", "true");
+    // Base UI swallows the keys of a button that is out of use.
+    fireEvent.keyDown(button("Select all 9"), { key: "Escape" });
+    expect(onClear).toHaveBeenCalledTimes(1);
+    act(() => button("Clear selection").focus());
+    expect(screen.queryByRole("button", { name: "Select all 9" })).toBeNull();
+  });
+
+  it("knows a running action also when others come and go beside it", async () => {
+    let finish = () => {};
+    const actions = (first: boolean) => [
+      first && <SelectionBarAction key="1">Restore</SelectionBarAction>,
+      <SelectionBarAction key="2" onClick={() => new Promise<void>((done) => (finish = done))}>
+        Copy
+      </SelectionBarAction>,
+      <SelectionBarAction key="3">Delete</SelectionBarAction>,
+    ];
+    const { rerender } = render(<Files first={["Logo.svg"]} actions={actions(true)} />);
+    fireEvent.click(button("Copy"));
+    rerender(<Files first={["Logo.svg"]} actions={actions(false)} />);
+    expect(button("Copy")).toHaveAttribute("aria-busy", "true");
+    expect(button("Delete")).not.toHaveAttribute("aria-busy");
+    finish();
+    await wait(0);
+    expect(button("Delete")).toHaveAttribute("aria-disabled", "false");
+  });
+
   it("shows that an action runs, and lets the others wait", async () => {
     let finish = () => {};
     render(
@@ -281,6 +325,29 @@ describe("SelectionBar", () => {
       expect(onClear).not.toHaveBeenCalled();
     });
 
+    it("clears from a listbox and from an open branch of a tree, which are the list itself", () => {
+      const onClear = vi.fn();
+      render(
+        <div>
+          <div role="listbox" aria-label="Files">
+            <div role="option" aria-selected="true" tabIndex={0}>
+              Logo.svg
+            </div>
+          </div>
+          <div role="tree" aria-label="Folders">
+            <div role="treeitem" aria-selected="false" aria-expanded="true" tabIndex={0}>
+              Pictures
+            </div>
+          </div>
+          <SelectionBar count={1} onClear={onClear} />
+        </div>,
+      );
+      pressEscape(screen.getByRole("option"));
+      expect(onClear).toHaveBeenCalledTimes(1);
+      pressEscape(screen.getByRole("treeitem"));
+      expect(onClear).toHaveBeenCalledTimes(2);
+    });
+
     it("doesn't close the dialog around the list", () => {
       const onEscape = vi.fn();
       render(
@@ -313,6 +380,9 @@ describe("SelectionBar", () => {
     fireEvent.click(button("Clear selection"));
     await wait(100);
     expect(screen.getByTestId("list")).toHaveFocus();
+    // A press on a text in it would focus it otherwise.
+    act(() => screen.getByTestId("list").blur());
+    expect(screen.getByTestId("list")).not.toHaveAttribute("tabindex");
   });
 
   it("stands in place of a head, which keeps its room", async () => {
@@ -335,6 +405,9 @@ describe("SelectionBar", () => {
     fireEvent.click(button("All"));
     await wait(100);
     expect(button("Clear selection")).toHaveFocus();
+    // And back, when the head is there again.
+    fireEvent.click(button("Clear selection"));
+    expect(button("All")).toHaveFocus();
   });
 
   it("speaks another language", () => {

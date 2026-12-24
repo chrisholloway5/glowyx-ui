@@ -9,6 +9,7 @@ import {
   createContext,
   type FocusEvent,
   forwardRef,
+  isValidElement,
   type MouseEvent,
   type ReactNode,
   type RefObject,
@@ -182,8 +183,13 @@ function popupAround(element: Element | null, list: Element): Element | null {
   const popup = element?.closest(
     "[role=dialog],[role=alertdialog],[role=menu],[role=listbox],[popover]",
   );
-  return popup && !popup.contains(list) ? popup : null;
+  if (!popup || popup.contains(list)) return null;
+  // A listbox inside is no popup: its options are what is selected.
+  return popup.matches("[role=listbox]") && list.contains(popup) ? null : popup;
 }
+
+/** Has something open. In a tree or a table the word says that its branch is unfolded. */
+const OPENER = "[aria-expanded=true]:not([role=treeitem],[role=row],[role=gridcell])";
 
 const activeIn = (element: Element) =>
   (element.getRootNode() as Document | ShadowRoot).activeElement;
@@ -251,7 +257,8 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
   /** Whether the focus is in the bar, or in a popup that an action has opened. */
   const isInside = useRef(false);
 
-  const isOpen = phase !== "closed";
+  // In place of the head it doesn't fade out: the head is back at once, and may get the focus back.
+  const isOpen = phase !== "closed" && (selected || !replaces);
   const inset = useEdgeInset(side, { active: phase === "open" && strategy === "fixed" });
 
   const getList = useCallback(
@@ -310,7 +317,11 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
           : tabbableIn(list).find((element) => !bar.current?.contains(element));
       if (next) next.focus();
       else {
-        if (!list.hasAttribute("tabindex")) list.tabIndex = -1;
+        if (!list.hasAttribute("tabindex")) {
+          // Only for now, or a press on any text in it would focus the whole list.
+          list.tabIndex = -1;
+          list.addEventListener("blur", () => list.removeAttribute("tabindex"), { once: true });
+        }
         list.focus();
       }
     };
@@ -355,13 +366,15 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
     if (!list || !selected) return;
     const onKeyDown = (event: KeyboardEvent) => {
       const [from] = event.composedPath();
-      if (event.key !== "Escape" || event.isComposing || event.defaultPrevented) return;
+      if (event.key !== "Escape" || event.isComposing) return;
       if (!latestClear.current || !(from instanceof Element)) return;
-      if (!list.contains(from) && !bar.current?.contains(from)) return;
+      const isInBar = bar.current?.contains(from);
+      if (!list.contains(from) && !isInBar) return;
+      // Base UI swallows every key but Tab on a button that is out of use, and means nothing by it.
+      const isSwallowed = isInBar && from.matches("[aria-disabled=true]");
+      if (event.defaultPrevented && !isSwallowed) return;
       // Escape belongs to the topmost thing: a popup, an open field, a text being written.
-      if (popupAround(from, list) || isEditable(from) || from.matches("[aria-expanded=true]")) {
-        return;
-      }
+      if (popupAround(from, list) || isEditable(from) || from.matches(OPENER)) return;
       event.preventDefault();
       if (dialog) event.stopPropagation();
       latestClear.current();
@@ -464,7 +477,7 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
 });
 
 export interface SelectionBarCountProps extends Omit<ComponentPropsWithoutRef<"span">, "children"> {
-  /** Writes the text from the number. Default: the bar's `labels.count`. */
+  /** Writes the text from the number. Default: the bar's `labels.count`, which is also what is said aloud. */
   children?: ((count: number) => ReactNode) | undefined;
 }
 
@@ -472,6 +485,9 @@ export interface SelectionBarCountProps extends Omit<ComponentPropsWithoutRef<"s
 export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountProps>(
   function SelectionBarCount({ children, className, ...props }, ref) {
     const { count, total, onSelectAll, format, words, size } = useBar("SelectionBarCount");
+    const isRest = total !== undefined && count < total;
+    /** While it has the focus the button stays, out of use, or its own press would lose the focus. */
+    const [isFocused, setIsFocused] = useState(false);
     return (
       <>
         {/* On the narrowest phones one over the other, or a long number would push out the cross. */}
@@ -491,7 +507,7 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
           >
             {children ? children(count) : words.count(count, format)}
           </span>
-          {onSelectAll && total !== undefined && count < total && (
+          {onSelectAll && total !== undefined && (isRest || isFocused) && (
             <Toolbar.Button
               data-slot="selection-bar-select-all"
               className={cn(
@@ -499,6 +515,9 @@ export const SelectionBarCount = forwardRef<HTMLSpanElement, SelectionBarCountPr
                 "h-7 px-2 @max-xs/selection-bar:h-6 @max-xs/selection-bar:px-0",
                 size === "sm" && "text-xs",
               )}
+              disabled={!isRest}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
               onClick={onSelectAll}
             >
               {words.selectAll(total, format)}
@@ -530,11 +549,11 @@ interface Item {
 
 const ItemContext = createContext<Item | null>(null);
 
-function withAt(numbers: ReadonlySet<number>, at: number, isIn: boolean): ReadonlySet<number> {
-  if (numbers.has(at) === isIn) return numbers;
-  const next = new Set(numbers);
-  if (isIn) next.add(at);
-  else next.delete(at);
+function withKey(keys: ReadonlySet<string>, key: string, isIn: boolean): ReadonlySet<string> {
+  if (keys.has(key) === isIn) return keys;
+  const next = new Set(keys);
+  if (isIn) next.add(key);
+  else next.delete(key);
   return next;
 }
 
@@ -563,13 +582,18 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
   function SelectionBarActions({ children, className, ...props }, ref) {
     const { words, size, side } = useBar("SelectionBarActions");
     const items = Children.toArray(children);
+    /** By key and not by place, since others may come and go while one runs. */
+    const keys = items.map((item, at) => String((isValidElement(item) && item.key) || at));
     const { ref: measure, itemRef, moreRef, hidden } = useOverflowItems({ count: items.length });
     const row = useRef<HTMLDivElement>(null);
     const setRow = useMergedRefs(ref, row, measure);
     /** What runs because of a press here, and what the app says is running. */
-    const [pressed, setPressed] = useState<ReadonlySet<number>>(() => new Set());
-    const [reported, setReported] = useState<ReadonlySet<number>>(() => new Set());
-    const works = (at: number) => pressed.has(at) || reported.has(at);
+    const [pressed, setPressed] = useState<ReadonlySet<string>>(() => new Set());
+    const [reported, setReported] = useState<ReadonlySet<string>>(() => new Set());
+    const works = (at: number) => {
+      const key = keys[at] ?? "";
+      return pressed.has(key) || reported.has(key);
+    };
     const somethingWorks = pressed.size + reported.size > 0;
 
     // The bar is as wide as what is in it. Items in the menu are out of the row, so by itself it would
@@ -591,9 +615,9 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
       const observer = new ResizeObserver(add);
       for (const item of all) observer.observe(item);
       return () => observer.disconnect();
-    }, [items.length]);
+    }, [keys.join()]);
 
-    const draw = (at: number, place: Item["place"]) => (
+    const draw = (at: number, key: string, place: Item["place"]) => (
       <ItemContext.Provider
         value={{
           place,
@@ -603,11 +627,13 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
           run(action) {
             const answer = action();
             if (typeof (answer as PromiseLike<unknown> | undefined)?.then !== "function") return;
-            setPressed((now) => withAt(now, at, true));
+            setPressed((now) => withKey(now, key, true));
             // Not caught: what went wrong is the caller's to hear.
-            void Promise.resolve(answer).finally(() => setPressed((now) => withAt(now, at, false)));
+            void Promise.resolve(answer).finally(() =>
+              setPressed((now) => withKey(now, key, false)),
+            );
           },
-          report: (loading) => setReported((now) => withAt(now, at, loading)),
+          report: (loading) => setReported((now) => withKey(now, key, loading)),
         }}
       >
         {items[at]}
@@ -621,10 +647,14 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
         className={cn("flex min-w-8 items-center gap-0.5", className)}
         {...props}
       >
-        {items.map((_, at) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: useOverflowItems knows them by their place
-          <span key={at} ref={itemRef(at)} data-slot="selection-bar-item" className="flex shrink-0">
-            {draw(at, "bar")}
+        {keys.map((key, at) => (
+          <span
+            key={key}
+            ref={itemRef(at)}
+            data-slot="selection-bar-item"
+            className="flex shrink-0"
+          >
+            {draw(at, key, "bar")}
           </span>
         ))}
         {hidden.size > 0 && (
@@ -640,9 +670,10 @@ export const SelectionBarActions = forwardRef<HTMLDivElement, SelectionBarAction
               {[...hidden].some(works) ? spinner : <EllipsisIcon aria-hidden="true" />}
             </Toolbar.Button>
             <MenuContent align="end" side={side === "bottom" ? "top" : "bottom"} sideOffset={10}>
-              {[...hidden].map((at) => (
-                <MenuPart key={at}>{draw(at, "menu")}</MenuPart>
-              ))}
+              {keys.map(
+                (key, at) =>
+                  hidden.has(at) && <MenuPart key={key}>{draw(at, key, "menu")}</MenuPart>,
+              )}
             </MenuContent>
           </Menu>
         )}
@@ -672,7 +703,10 @@ export interface SelectionBarActionProps
   children?: ReactNode | undefined;
 }
 
-/** One thing to do with what is selected. In the menu it is drawn as an item of it. */
+/**
+ * One thing to do with what is selected. In the menu it is drawn as an item of it. The ref is always
+ * the button in the row.
+ */
 export const SelectionBarAction = forwardRef<HTMLElement, SelectionBarActionProps>(
   function SelectionBarAction(
     {
@@ -715,12 +749,7 @@ export const SelectionBarAction = forwardRef<HTMLElement, SelectionBarActionProp
 
     if (!isInBar) {
       return (
-        <MenuItem
-          ref={ref as RefObject<HTMLDivElement>}
-          variant={variant}
-          disabled={disabled || works || waits}
-          onClick={press}
-        >
+        <MenuItem variant={variant} disabled={disabled || works || waits} onClick={press}>
           {icon}
           <span data-slot="selection-bar-name">{children}</span>
           {shortcut && <MenuShortcut>{shortcut}</MenuShortcut>}
