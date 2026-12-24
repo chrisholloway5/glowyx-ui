@@ -168,6 +168,18 @@ describe("CircularProgress", () => {
     expect(screen.getByText("1/4").tagName).toBe("SPAN");
   });
 
+  it("keeps a text with figures in it together, or its pieces would cover each other", () => {
+    const [done, total] = [3, 12];
+    render(
+      <CircularProgress aria-label="Steps" value={25}>
+        {done}/{total}
+        <i>files</i>
+      </CircularProgress>,
+    );
+    expect(screen.getByText("3/12").tagName).toBe("SPAN");
+    expect(screen.getByText("files").parentElement).toBe(screen.getByRole("progressbar"));
+  });
+
   it("renders on a server", () => {
     expect(renderToString(tree({ locale: undefined }))).toContain("40%");
   });

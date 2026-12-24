@@ -2,7 +2,15 @@
 
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { CheckIcon, XIcon } from "lucide-react";
-import { Children, createContext, forwardRef, useContext, useEffect, useRef } from "react";
+import {
+  Children,
+  createContext,
+  forwardRef,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+} from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
@@ -147,6 +155,28 @@ function warn(message: string) {
   console.warn(`Glowyx UI: ${message}`);
 }
 
+/**
+ * Puts loose text into an element, which a class can place. A text such as {done}/{total} comes in
+ * pieces: one element for each, and they would cover each other.
+ */
+function withText(children: ReactNode): ReactNode[] {
+  const parts: ReactNode[] = [];
+  let text = "";
+  const flush = () => {
+    if (text.trim()) parts.push(<span key={`text-${parts.length}`}>{text}</span>);
+    text = "";
+  };
+  for (const child of Children.toArray(children)) {
+    if (typeof child === "string" || typeof child === "number") text += child;
+    else {
+      flush();
+      parts.push(child);
+    }
+  }
+  flush();
+  return parts;
+}
+
 /** All that isn't the ring, the label or the hidden text that Base UI adds. */
 const middle =
   ":scope>:not([data-slot=circular-progress-ring],[data-slot=circular-progress-label],[role=presentation])";
@@ -155,7 +185,7 @@ const middle =
  * How far a task has got, as a ring. `value` is a number, or `null` for a task whose length isn't
  * known. What stands in it comes into the middle: a CircularProgressValue, an icon, a picture.
  */
-export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps>(
+export const CircularProgress = forwardRef<HTMLElement, CircularProgressProps>(
   function CircularProgress(
     {
       value: valueProp,
@@ -178,7 +208,7 @@ export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps
     },
     forwardedRef,
   ) {
-    const root = useRef<HTMLDivElement>(null);
+    const root = useRef<HTMLElement>(null);
     const ref = useMergedRefs(root, forwardedRef);
     const formatLocale = useFormatLocale(locale);
     const { announce, region } = useAnnounce();
@@ -328,10 +358,7 @@ export const CircularProgress = forwardRef<HTMLDivElement, CircularProgressProps
           {ended && !small && Children.toArray(children).every(isLabel) && (
             <Mark size={size} shape={shape} status={status} />
           )}
-          {/* Loose text can't be placed by a class. */}
-          {Children.map(children, (child) =>
-            typeof child === "string" || typeof child === "number" ? <span>{child}</span> : child,
-          )}
+          {withText(children)}
           {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
           {moving && shape !== "ring" ? (
             <style {...{ href: "glowyx-circular-progress", precedence: "default" }}>
