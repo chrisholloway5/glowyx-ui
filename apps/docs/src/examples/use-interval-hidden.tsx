@@ -1,14 +1,15 @@
 "use client";
 
-import { useInterval } from "glowyx-ui";
+import { Label, Switch, useInterval } from "glowyx-ui";
 import { useState } from "react";
 
 export default function UseIntervalHidden() {
+  const [asking, setAsking] = useState(true);
   const [always, setAlways] = useState(0);
   const [resting, setResting] = useState(0);
 
-  useInterval(() => setAlways(always + 1), 3000);
-  useInterval(() => setResting(resting + 1), 3000, { whenHidden: "pause" });
+  useInterval(() => setAlways(always + 1), asking ? 3000 : null);
+  useInterval(() => setResting(resting + 1), asking ? 3000 : null, { whenHidden: "pause" });
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
@@ -25,6 +26,9 @@ export default function UseIntervalHidden() {
       <p className="text-sm">
         Go to another tab for a while and come back: the second one has rested, and asks at once.
       </p>
+      <Label>
+        <Switch checked={asking} onCheckedChange={setAsking} /> Ask every three seconds
+      </Label>
     </div>
   );
 }
