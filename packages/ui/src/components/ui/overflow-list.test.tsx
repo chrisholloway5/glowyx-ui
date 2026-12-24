@@ -149,6 +149,8 @@ describe("OverflowList", () => {
     expect(ref.current).toBe(row());
     expect(row()).toHaveClass("gap-4", "mt-2");
     expect(row()).not.toHaveClass("gap-2");
+    expect(row()).toHaveAttribute("data-from", "end");
+    expect(row()).toHaveAttribute("data-max-rows", "1");
   });
 
   it("sends all items from a server, cut off after one line until it wakes up", () => {

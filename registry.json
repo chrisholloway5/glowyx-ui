@@ -460,6 +460,30 @@
       ]
     },
     {
+      "name": "back-to-top",
+      "type": "registry:ui",
+      "title": "Back to Top",
+      "description": "A button that shows up on long pages and brings people back to the start.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/back-to-top.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom Nav",
+      "description": "The three to five main places of an app, at the bottom of a phone's screen.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bottom-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "breadcrumbs",
       "type": "registry:ui",
       "title": "Breadcrumbs",
@@ -533,6 +557,18 @@
       ]
     },
     {
+      "name": "tab-nav",
+      "type": "registry:ui",
+      "title": "Tab Nav",
+      "description": "Links that look like tabs, for the pages of one thing: overview, activity, settings.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tab-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -540,6 +576,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "container",
+      "type": "registry:ui",
+      "title": "Container",
+      "description": "Keeps a page's content at a readable width, with a margin at the sides.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/container.tsx",
           "type": "registry:ui"
         }
       ]
@@ -565,6 +613,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/layout-item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "overflow-list",
+      "type": "registry:ui",
+      "title": "Overflow List",
+      "description": "A row that shows what fits and gathers the rest under a \"more\" button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/overflow-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5361,6 +5421,18 @@
       ]
     },
     {
+      "name": "scroll-to-start",
+      "type": "registry:lib",
+      "title": "Scroll to Start",
+      "description": "Scrolls a page or an area to its start, from far away without a long blur.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/scroll-to-start.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "seeded-random",
       "type": "registry:lib",
       "title": "Seeded Random",
@@ -5589,6 +5661,18 @@
       ]
     },
     {
+      "name": "use-current-link",
+      "type": "registry:hook",
+      "title": "useCurrentLink",
+      "description": "Finds out which link of a group is the current page, and lets its mark slide there.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-current-link.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-format-locale",
       "type": "registry:hook",
       "title": "useFormatLocale",
@@ -5716,6 +5800,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-section-pointer.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-tight-row",
+      "type": "registry:hook",
+      "title": "useTightRow",
+      "description": "Keeps a row still in which items get narrower beside a \"more\" button.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-tight-row.ts",
           "type": "registry:hook"
         }
       ]

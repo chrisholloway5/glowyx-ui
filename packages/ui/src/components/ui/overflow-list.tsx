@@ -308,7 +308,7 @@ const List = forwardRef<HTMLElement, OverflowListProps>(function OverflowList(
     ),
     { ...props, children: cells },
     setRoot,
-    { style: { ...box.style, ...style } },
+    { "data-from": from, "data-max-rows": maxRows, style: { ...box.style, ...style } },
   );
   return count === 0 ? null : list;
 });

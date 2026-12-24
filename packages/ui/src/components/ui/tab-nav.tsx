@@ -401,7 +401,7 @@ export interface TabNavLinkOwnProps {
    */
   match?: "exact" | "prefix" | undefined;
   /** Stands before the text, hidden from screen readers. */
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
   /** Dims it and takes it out of use. It then ignores `render` and `onClick`. */
   disabled?: boolean | undefined;
 }

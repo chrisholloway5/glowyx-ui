@@ -295,7 +295,7 @@ export interface BottomNavItemOwnProps {
   /** Its icon, hidden from screen readers. */
   icon: ReactNode;
   /** The icon while it is the current one, such as the filled one. Default: `icon`. */
-  currentIcon?: ReactNode;
+  currentIcon?: ReactNode | undefined;
   /** Its address. Without one it is a button, and needs a `value`. */
   href?: string | undefined;
   /** What it is known by in the bar's `value`, in an app without addresses. */
@@ -425,7 +425,7 @@ export interface BottomNavActionOwnProps {
   /** Its name, such as "New entry". It isn't shown. */
   label: string;
   /** Default: a plus. */
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
 }
 export type BottomNavActionProps = BottomNavActionOwnProps & Omit<PartProps<"button">, "children">;
 

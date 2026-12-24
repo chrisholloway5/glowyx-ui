@@ -61,7 +61,7 @@ export default {
   keywords: ["scroll to top", "go to top", "scroll up", "reading progress", "long page"],
   imports: ["BackToTop"],
   usage:
-    "export function Page() {\n  return (\n    <main>\n      <Article />\n      <BackToTop />\n    </main>\n  );\n}",
+    "export function Page() {\n  return (\n    <main>\n      <article>Something long to read</article>\n      <BackToTop />\n    </main>\n  );\n}",
   examples: ["back-to-top-basic", "back-to-top-progress", "back-to-top-label"],
   exampleTitles: {
     "back-to-top-basic": "After a turn back",
