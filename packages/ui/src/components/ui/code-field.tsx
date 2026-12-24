@@ -416,7 +416,12 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
     const number = lineNumbers ? drawn.firstElementChild?.getBoundingClientRect().width : 0;
     reveal(frame, placeIn(drawn, at - lineStart(now, at)), number ?? 0);
   });
-  useIsomorphicLayoutEffect(follow, [text, follow]);
+  useIsomorphicLayoutEffect(() => {
+    follow();
+    // Firefox may scroll after that, to where the caret was before.
+    const frame = requestAnimationFrame(follow);
+    return () => cancelAnimationFrame(frame);
+  }, [text, follow]);
 
   const goTo = ({ line, column = 1 }: CodeFieldProblem) => {
     const row = Math.min(Math.max(line, 1), lines.length) - 1;
