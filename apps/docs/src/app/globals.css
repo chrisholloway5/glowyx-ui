@@ -1,5 +1,13 @@
 @import "tailwindcss";
 @import "glowyx-ui/theme.css";
+@import "./styles/page.css";
+@import "./styles/found.css";
+@import "./styles/nav.css";
+@import "./styles/themes.css";
+@import "./styles/templates.css";
+@import "./styles/icons.css";
+@import "./styles/fonts.css";
+@import "./styles/guides.css";
 
 /* The site's `dark:` classes follow the class that the theme switch sets. */
 @custom-variant dark (&:where(.dark, .dark *));

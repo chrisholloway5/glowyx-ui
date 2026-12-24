@@ -1,11 +1,15 @@
 import Image from "next/image";
 import dark from "../../../../.github/assets/components-dark.png";
 import light from "../../../../.github/assets/components-light.png";
+import { REGISTRY_URL } from "../content/site.ts";
 import { counts } from "../lists/counts.ts";
 import { CodeBlock } from "../site/code-block";
 import { Hero } from "../site/hero";
-import { REGISTRY_URL } from "../site/install-tabs";
+import { pageMetadata } from "../site/page-metadata";
 import { SubHeading, TextLink } from "../site/prose";
+import "./home.css";
+
+export const metadata = pageMetadata("/");
 
 const picture =
   "A pottery studio's page for a kiln, built with Glowyx UI: the temperature over a soft glow, a line chart of the firing against its plan, and a table of the next firings with progress bars and status badges. A popover is open in front, with toggles, a slider, a number field, a switch and two buttons.";
