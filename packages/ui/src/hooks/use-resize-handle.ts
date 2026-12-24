@@ -299,6 +299,8 @@ export function useResizeHandle({
             onPointerUp,
             onPointerCancel,
             onLostPointerCapture: onPointerCancel,
+            // A drag of the browser's own, of what is selected around the line, would end this one.
+            onDragStart: (event) => event.preventDefault(),
             onKeyDown,
           }),
     },

@@ -506,6 +506,8 @@ function Lists({
   /** A number that waits for the end of the press. */
   const waiting = useRef<(() => void) | null>(null);
   const later = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** The number has the focus since this press. */
+  const isFresh = useRef(false);
   useEffect(
     () => () => {
       waiting.current = null;
@@ -661,7 +663,15 @@ function Lists({
               data-slot="ranking-list-number"
               aria-label={labels.place(item.label, ranked.length)}
               value={draft?.value === value ? draft.text : write(place)}
-              onFocus={(event) => event.currentTarget.select()}
+              onFocus={(event) => {
+                isFresh.current = true;
+                event.currentTarget.select();
+              }}
+              // In Safari the end of the press puts the caret there, and a number would be added to the old one.
+              onClick={({ currentTarget: input }) => {
+                if (isFresh.current && input.selectionStart === input.selectionEnd) input.select();
+                isFresh.current = false;
+              }}
               onChange={(event) => setDraft({ value, text: event.currentTarget.value.trim() })}
               onKeyDown={(event) => onNumberKey(event, value, index)}
               onBlur={(event) =>
