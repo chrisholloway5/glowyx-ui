@@ -149,6 +149,17 @@ describe("usePointerFollow", () => {
     expect(last(apply).box).toEqual({ left: 100, top: 100, width: 200, height: 100 });
   });
 
+  // All the browser sends when a card is scrolled in under a mouse that doesn't move.
+  it("starts from a pointerenter alone", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    probe().dispatchEvent(
+      new PointerEvent("pointerenter", { clientX: 150, clientY: 125, pointerType: "mouse" }),
+    );
+    settle();
+    expect(last(apply)).toMatchObject({ x: 50, y: 25, presence: 1 });
+  });
+
   it("settles on the pointer and stops", () => {
     const apply: Apply = vi.fn();
     render(<Probe apply={apply} />);
@@ -186,6 +197,56 @@ describe("usePointerFollow", () => {
     }
   });
 
+  it("never takes a step of more than .05 s, and takes 1/60 s for the first after a rest", () => {
+    const frameAt = handFrames();
+    /** Where the light is after a frame at each of these times, 100 px to the right of its rest. */
+    const after = (...times: number[]) => {
+      const apply: Apply = vi.fn();
+      const { unmount } = render(<Probe apply={apply} />);
+      move(probe(), 150, 150);
+      for (let now = 1000; now < 3000; now += 16) frameAt(now);
+      move(probe(), 250, 150);
+      for (const now of times) frameAt(now);
+      const { x } = last(apply);
+      unmount();
+      return x;
+    };
+    expect(after(9000, 11_000)).toBe(after(9000, 9050));
+    expect(after(9000, 9050)).toBeGreaterThan(after(9000, 9040));
+    expect(after(9000)).toBeCloseTo(after(3000), 5);
+    // One step of 1/60 s: 4 of 1/240 s with a rate of 26.
+    expect(after(9000)).toBeGreaterThan(55);
+    expect(after(9000)).toBeLessThan(60);
+  });
+
+  it("glides to a pointer that comes back while the light is still fading", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    move(probe(), 150, 125);
+    settle();
+    move(window, 500, 500);
+    for (let i = 0; i < 4; i++) frame();
+    expect(last(apply).presence).toBeGreaterThan(0.1);
+    move(probe(), 250, 125);
+    frame();
+    expect(last(apply).x).toBeGreaterThan(50);
+    expect(last(apply).x).toBeLessThan(100);
+  });
+
+  it("goes out more slowly than it comes", () => {
+    const apply: Apply = vi.fn();
+    render(<Probe apply={apply} />);
+    const afterFive = () => {
+      for (let i = 0; i < 5; i++) frame();
+      return last(apply).presence;
+    };
+    move(probe(), 150, 125);
+    const come = afterFive();
+    settle();
+    move(window, 500, 500);
+    expect(1 - afterFive()).toBeLessThan(come - 0.05);
+  });
+
   it("lets go when the pointer leaves the box", () => {
     const moves = watchListeners(window, "pointermove");
     const apply: Apply = vi.fn();
@@ -205,9 +266,14 @@ describe("usePointerFollow", () => {
     render(<Probe apply={apply} />);
     move(probe(), 150, 125);
     settle();
-    const out = (relatedTarget: EventTarget | null) =>
-      document.dispatchEvent(new PointerEvent("pointerout", { bubbles: true, relatedTarget }));
+    const out = (relatedTarget: EventTarget | null, pointerType = "mouse") =>
+      document.dispatchEvent(
+        new PointerEvent("pointerout", { bubbles: true, relatedTarget, pointerType }),
+      );
     out(document.body);
+    expect(vi.getTimerCount()).toBe(0);
+    // A finger that is lifted says nothing about the mouse.
+    out(null, "touch");
     expect(vi.getTimerCount()).toBe(0);
     out(null);
     settle();
@@ -289,6 +355,26 @@ describe("usePointerFollow", () => {
     window.dispatchEvent(new Event("scroll"));
     settle();
     expect(last(apply).presence).toBe(0);
+  });
+
+  it("stays on over something inside that sticks out when the page scrolls", () => {
+    const apply: Apply = vi.fn();
+    render(
+      <Probe apply={apply}>
+        <button type="button">Send</button>
+      </Probe>,
+    );
+    const under = vi.fn(() => button());
+    Object.defineProperty(document, "elementFromPoint", { value: under, configurable: true });
+    move(probe(), 150, 125);
+    move(button(), 320, 125);
+    settle();
+    rect.mockReturnValue(new DOMRect(100, 80, 200, 100));
+    window.dispatchEvent(new Event("scroll"));
+    settle();
+    Reflect.deleteProperty(document, "elementFromPoint");
+    expect(under).toHaveBeenCalledWith(320, 125);
+    expect(last(apply)).toMatchObject({ x: 220, y: 45, presence: 1 });
   });
 
   it("goes on under a still pointer when the page scrolls a little", () => {
@@ -391,6 +477,17 @@ describe("usePointerFollow", () => {
     // The first element hears the move before the second has been measured.
     it("knows the nearest from the first move on", () => {
       expect(renderTwo().at(330)).toEqual([0, 1]);
+    });
+
+    it("knows the nearest after a scroll", () => {
+      const { at } = renderTwo();
+      expect(at(310)).toEqual([1, 0]);
+      // They change places.
+      rect.mockImplementation(function (this: HTMLElement) {
+        return new DOMRect(this.dataset.testid === "second" ? 100 : 340, 100, 200, 100);
+      } as () => DOMRect);
+      window.dispatchEvent(new Event("scroll"));
+      expect(at(310)).toEqual([0, 1]);
     });
   });
 
@@ -590,6 +687,17 @@ describe("usePointerFollow", () => {
       expect(MockResizeObserver.instances.size).toBe(0);
     });
 
+    it("lights the middle of an element that has the focus itself", () => {
+      const apply: Apply = vi.fn();
+      render(<Probe apply={apply} focus />);
+      const el = probe();
+      el.tabIndex = 0;
+      stubFocusable(el, { offsetLeft: 7, offsetTop: 9, offsetWidth: 200, offsetHeight: 100 });
+      el.focus();
+      settle();
+      expect(last(apply)).toMatchObject({ x: 100, y: 50, presence: 1 });
+    });
+
     it("takes no notice of focus unless it is asked to", () => {
       const apply = renderButton({});
       button().focus();
@@ -710,6 +818,25 @@ describe("usePointerFollow", () => {
     move(el, 150, 125);
     window.dispatchEvent(new Event("scroll"));
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("leaves no listener on an element that stays when reduced motion is turned on", () => {
+    const apply: Apply = vi.fn();
+    render(
+      <Probe apply={apply} focus>
+        <button type="button">Send</button>
+      </Probe>,
+    );
+    const remove = vi.spyOn(probe(), "removeEventListener");
+    const add = vi.spyOn(probe(), "addEventListener");
+    act(() => setReducedMotion(true));
+    act(() => setReducedMotion(false));
+    act(() => setReducedMotion(true));
+    const types = add.mock.calls.map(([type]) => type).sort();
+    expect(types).toEqual(["focusin", "focusout", "pointerenter", "pointermove"]);
+    for (const [type, listener] of add.mock.calls) {
+      expect(remove.mock.calls.some(([t, l]) => t === type && l === listener)).toBe(true);
+    }
   });
 
   it("asks for no more frames when apply takes the component away", () => {
