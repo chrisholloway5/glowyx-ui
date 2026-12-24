@@ -267,19 +267,6 @@ export async function expectPausedStill(
   await page.setViewportSize(size);
 }
 
-/** Puts every animation in the page at `seconds` of its own clock, and stops it there. */
-async function freeze(page: Page, seconds: number): Promise<void> {
-  await page.evaluate(async (at) => {
-    const all = document.getAnimations();
-    for (const animation of all) {
-      animation.pause();
-      animation.currentTime = at * 1000;
-    }
-    await Promise.all(all.map((animation) => animation.ready));
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-  }, seconds);
-}
-
 /** A colour, and where in the viewport to compare it with what is painted, in CSS pixels. */
 interface Reading {
   colour: string;
@@ -339,28 +326,76 @@ async function lowest(page: Page, readings: Reading[]): Promise<number[]> {
 }
 
 /**
- * Runs `act` while no word in the page can be seen. Without transitions: a colour's own would start,
- * and `freeze` would hold it with the words still there.
+ * Runs `act` at each of the given seconds of every animation's clock, while nothing moves and no word in
+ * the page can be seen, not even one that a background paints. Then everything goes on from where it was.
  */
-async function withWordsHidden<T>(page: Page, act: () => Promise<T>): Promise<T> {
-  const still = "*{transition:none!important}";
-  const style = await page.addStyleTag({
-    content: `${still}*{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;text-decoration-color:transparent!important}`,
+async function atMoments(
+  page: Page,
+  moments: readonly number[],
+  act: () => Promise<void>,
+): Promise<void> {
+  // Without transitions: a colour's own would start, and be held with the words still there.
+  const still = "*,*::before,*::after{transition:none!important}";
+  // Paused by CSS, because an animation that script has paused no longer listens to its own CSS.
+  const hidden =
+    "*,*::before,*::after{animation-play-state:paused!important;color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;text-decoration-color:transparent!important}" +
+    "[data-test-clipped]{background:none!important}";
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll("*")) {
+      const clip = getComputedStyle(el).getPropertyValue("-webkit-background-clip");
+      if (/^text(, text)*$/.test(clip)) el.setAttribute("data-test-clipped", "");
+    }
   });
-  const found = await act();
-  await style.evaluate((el, still) => {
-    // The colours come back at once too, or the next call would read them on their way.
-    el.textContent = still;
-    document.body.getBoundingClientRect();
-    (el as unknown as Element).remove();
-  }, still);
-  return found;
+  const style = await page.addStyleTag({ content: still + hidden });
+  const held = await page.evaluateHandle(
+    () => new Map<Animation, { at: CSSNumberish | null; byScript: boolean }>(),
+  );
+  try {
+    for (const moment of moments) {
+      await held.evaluate(async (held, at) => {
+        const all = document.getAnimations();
+        for (const animation of all) {
+          const byScript = animation.playState === "running";
+          if (!held.has(animation)) held.set(animation, { at: animation.currentTime, byScript });
+          if (byScript) animation.pause();
+          animation.currentTime = at * 1000;
+        }
+        await Promise.all(all.map((animation) => animation.ready));
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }, moment);
+      await act();
+    }
+  } finally {
+    await held.evaluate((held) => {
+      for (const [animation, { at }] of held) {
+        if (animation.playState !== "idle") animation.currentTime = at;
+      }
+    });
+    await style.evaluate((el, still) => {
+      // The colours come back at once too, or the next call would read them on their way.
+      el.textContent = still;
+      for (const clipped of document.querySelectorAll("[data-test-clipped]")) {
+        clipped.removeAttribute("data-test-clipped");
+      }
+      document.body.getBoundingClientRect();
+      (el as unknown as Element).remove();
+    }, still);
+    await held.evaluate((held) => {
+      for (const [animation, { byScript }] of held) {
+        if (byScript && animation.playState === "paused") animation.play();
+      }
+    });
+  }
 }
 
 /**
  * The worst contrast of each text over the pixels next to its letters, its own words hidden, at each of
  * the given seconds of every animation's clock. What script draws keeps its own time: move that with
  * `page.clock.runFor`, and leave the clock running, because this waits for two frames.
+ *
+ * It counts the faintest word of a text, and throws where it can't say: for words with an opacity, and for
+ * a text without words that can be seen. Words that a background paints, such as a Gradient Text in a
+ * heading, are left out: they need a check of their own.
  */
 export async function contrastNextToText(
   page: Page,
@@ -370,38 +405,55 @@ export async function contrastNextToText(
   await texts.first().scrollIntoViewIfNeeded();
   const read = await texts.evaluateAll((all) =>
     all.map((el) => {
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      return {
-        colour: getComputedStyle(el).color,
-        areas: [...range.getClientRects()]
+      const found: { colour: string; areas: Reading["areas"] }[] = [];
+      const words = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = words.nextNode(); node; node = words.nextNode()) {
+        const parent = node.parentElement;
+        if (!parent || !node.textContent?.trim() || parent.closest("style,.sr-only")) continue;
+        const range = document.createRange();
+        range.selectNode(node);
+        const areas = [...range.getClientRects()]
           .filter((box) => box.width > 0 && box.height > 0)
           .map((box) => ({
             x: box.x - 2,
             y: box.y - 2,
             width: box.width + 4,
             height: box.height + 4,
-          })),
-      };
+          }));
+        const style = getComputedStyle(parent);
+        if (!areas.length || style.visibility !== "visible") continue;
+        const colour = style.getPropertyValue("-webkit-text-fill-color");
+        let clipped = false;
+        for (let at: Element | null = parent; at; at = at.parentElement) {
+          const { opacity, backgroundClip } = getComputedStyle(at);
+          if (Number(opacity) < 1) {
+            throw new Error(`Words with an opacity of ${opacity}: ${node.textContent}`);
+          }
+          clipped ||= backgroundClip.includes("text");
+        }
+        if (clipped && /^rgba\(.*, 0\)$|\/ 0\)$/.test(colour)) continue;
+        found.push({ colour, areas });
+      }
+      if (!found.length) throw new Error(`No words to measure: ${el.outerHTML.slice(0, 200)}`);
+      return found;
     }),
   );
-  return withWordsHidden(page, async () => {
-    const worst = read.map(() => Number.POSITIVE_INFINITY);
-    for (const moment of moments) {
-      await freeze(page, moment);
-      for (const [i, found] of (await lowest(page, read)).entries()) {
-        worst[i] = Math.min(worst[i] ?? 0, found);
-      }
+  const worst = read.map(() => Number.POSITIVE_INFINITY);
+  const readings = read.flatMap((found, text) => found.map((reading) => ({ ...reading, text })));
+  await atMoments(page, moments, async () => {
+    const found = await lowest(page, readings);
+    for (const [i, { text }] of readings.entries()) {
+      worst[text] = Math.min(worst[text] ?? 0, found[i] ?? 0);
     }
-    return worst;
   });
+  return worst;
 }
 
 /**
  * The worst contrast of a text colour, such as `"var(--muted-foreground)"`, against any pixel of an
- * element, the words in it hidden, at each of the given seconds. Hiding them makes their `color`
- * transparent, which empties a gradient made of `currentColor` as well: give such a gradient's scene
- * a colour of its own to paint with.
+ * element, the words in it hidden, at each of the given seconds. `var()` and `currentColor` mean what
+ * they mean on the element itself. Hiding the words makes their `color` transparent, which empties a
+ * gradient made of `currentColor` as well: give such a gradient's scene a colour of its own to paint with.
  */
 export async function worstContrast(
   page: Page,
@@ -417,24 +469,20 @@ export async function worstContrast(
   if (view && (area.height > view.height + 1 || area.width > view.width + 1)) {
     throw new Error("The element doesn't fit in the viewport: make the viewport larger");
   }
-  // var() and currentColor mean something only on an element.
   const resolved = await element.evaluate((el, value) => {
     const probe = document.createElement("span");
     probe.style.color = value;
-    (el.parentElement ?? document.body).append(probe);
+    el.append(probe);
     const { color } = getComputedStyle(probe);
     probe.remove();
     return color;
   }, colour);
-  return withWordsHidden(page, async () => {
-    let worst = Number.POSITIVE_INFINITY;
-    for (const moment of moments) {
-      await freeze(page, moment);
-      const [found = 0] = await lowest(page, [{ colour: resolved, areas: [area] }]);
-      worst = Math.min(worst, found);
-    }
-    return worst;
+  let worst = Number.POSITIVE_INFINITY;
+  await atMoments(page, moments, async () => {
+    const [found = 0] = await lowest(page, [{ colour: resolved, areas: [area] }]);
+    worst = Math.min(worst, found);
   });
+  return worst;
 }
 
 /** What a computed style says about an element's size or place, which its content may change. */
