@@ -327,13 +327,25 @@ function useIsDrawn(ref: RefObject<HTMLElement | null>): boolean {
 }
 
 /** Writes the section into the address once the reader has scrolled on to it. */
-function useTrackedHash(track: boolean, active: string | null) {
-  const before = useRef<string | null | undefined>(undefined);
+function useTrackedHash(
+  track: boolean,
+  active: string | null,
+  target: TableOfContentsProps["target"],
+) {
+  // Until then the address people came with is theirs, whatever the page finds at its top.
+  const scrolled = useRef(false);
   useEffect(() => {
-    const last = before.current;
-    before.current = active;
-    // Not for the first one: the address people came with is theirs.
-    if (!track || last === undefined || last === active || active === idIn(location.hash)) return;
+    if (!track) return;
+    const scroller = target?.current ?? document;
+    const note = () => {
+      scrolled.current = true;
+    };
+    scroller.addEventListener("scroll", note, { passive: true, once: true });
+    return () => scroller.removeEventListener("scroll", note);
+  }, [track, target]);
+
+  useEffect(() => {
+    if (!track || !scrolled.current || (active ?? "") === idIn(location.hash)) return;
     // Safari allows only so many in half a minute.
     const timer = setTimeout(() => {
       const hash = active === null ? "" : `#${encodeURIComponent(active)}`;
@@ -376,7 +388,7 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
     const items = given ?? collected;
     const ids = useMemo(() => items.map((item) => item.id), [items]);
     const { active, goTo } = useScrollSpy({ ids, target });
-    useTrackedHash(trackHash, active);
+    useTrackedHash(trackHash, active, target);
 
     const nav = useRef<HTMLElement>(null);
     const trigger = useRef<HTMLButtonElement>(null);
@@ -497,7 +509,7 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
           </ContentsContext.Provider>
         ),
       },
-      merged as never,
+      merged,
       { "aria-labelledby": `${id}-label`, "data-variant": variant, "data-size": size },
     );
     return items.length < min ? null : element;
@@ -675,7 +687,7 @@ export const TableOfContentsList = forwardRef<HTMLElement, TableOfContentsListPr
           </TooltipProvider>
         ),
       },
-      merged as never,
+      merged,
       { id: listId },
     );
   },

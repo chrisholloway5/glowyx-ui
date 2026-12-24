@@ -194,7 +194,8 @@ describe("trackHash", () => {
   it("replaces the address as one reads on, and leaves the first one alone", async () => {
     history.replaceState({ router: 1 }, "", "/guide?a=1");
     const before = history.length;
-    let current = 0;
+    // The first section stands at the top from the start.
+    let current = 1;
     vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
       this: Element,
     ) {
