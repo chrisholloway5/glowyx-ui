@@ -43,10 +43,15 @@ async function quickPixels(browser: CDPSession, clip: Box): Promise<Picture> {
 
 /** Makes the window as tall as the page, so that a picture holds all of it, at the places the page says. */
 async function wholePage(page: Page): Promise<void> {
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  const { width } = page.viewportSize() ?? { width: 1280 };
-  await page.setViewportSize({ width, height: Math.min(Math.max(height, 720), 12_000) });
-  await page.evaluate(() => window.probes.settle());
+  const { width, height: now } = page.viewportSize() ?? { width: 1280, height: 720 };
+  // Again when the page has grown by that: what is below the window would be in no picture.
+  for (let i = 0, tall = now; i < 3; i++) {
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    if (i > 0 && height <= tall) return;
+    tall = Math.min(Math.max(height, 720), 12_000);
+    await page.setViewportSize({ width, height: tall });
+    await page.evaluate(() => window.probes.settle());
+  }
 }
 
 const holds = (box: Box, x: number, y: number) =>

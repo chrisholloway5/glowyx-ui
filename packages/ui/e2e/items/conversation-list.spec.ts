@@ -71,7 +71,7 @@ test("a title that doesn't fit fades at its end and has a tooltip", async ({ pag
   await open(page);
   const long = page.locator("[data-slot=conversation-list-title]", { hasText: "lease" });
   await expect(long).toHaveAttribute("title", /before we sign it$/);
-  await expect(long).toHaveCSS("mask-image", /to right/);
+  await expect(long).toHaveCSS("mask-image", /to right|90deg/);
   const short = page.locator("[data-slot=conversation-list-title]", { hasText: "Garden" });
   await expect(short).not.toHaveAttribute("title");
   await expect(short).toHaveCSS("mask-image", "none");

@@ -68,11 +68,13 @@ test("marks text in a field, and leaves a slider inside to itself", { tag: "@eng
   if (!field) throw new Error("No box");
   await page.mouse.move(field.x + 90, field.y + 10);
   await page.mouse.down();
-  await page.mouse.move(field.x + 5, field.y + 60, { steps: 5 });
-  await page.mouse.up();
+  await page.mouse.move(field.x + 5, field.y + 12, { steps: 5 });
+  // Before it leaves the field: what is marked below it differs from system to system.
   const picked = await page
     .getByRole("textbox")
     .evaluate((el: HTMLInputElement) => (el.selectionEnd ?? 0) - (el.selectionStart ?? 0));
+  await page.mouse.move(field.x + 5, field.y + 60, { steps: 5 });
+  await page.mouse.up();
   expect(picked).toBeGreaterThan(3);
   await expect(calls(page, "y")).toHaveText("");
 
