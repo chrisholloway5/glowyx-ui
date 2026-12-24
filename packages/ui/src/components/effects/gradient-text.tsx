@@ -56,9 +56,9 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
       // Room for a slanted letter that leans out: the gradient is only painted inside the box. Any
       // more, and a 72px heading would make a page with 16px at its sides scroll sideways.
       "-mx-[0.22em] px-[0.22em]",
-      // Browsers leave backgrounds out of a printed page, and here the background is the words.
-      // Paper is white in dark mode too, so there the glows are deepened with black.
-      "[print-color-adjust:exact] print:[--foreground:black]",
+      // On paper the words take the colour of the text around them: browsers leave backgrounds out,
+      // and here the background is the words.
+      "print:bg-none print:text-inherit",
       "motion-reduce:animate-none",
       className,
     ),
