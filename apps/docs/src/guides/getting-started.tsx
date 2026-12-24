@@ -9,7 +9,7 @@ import { files } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
 import { CodeBlock } from "../site/code-block";
 import { A, GuideLink, List, Names, Snippet } from "../site/guide-parts";
-import { InstallCommand } from "../site/install-command";
+import { CommandWords, InstallCommand } from "../site/install-command";
 import { MovedSection } from "../site/moved-section";
 import { InlineCode, P, PartLink, SubHeading } from "../site/prose";
 import { EditProfile } from "../snippets/first-dialog";
@@ -81,7 +81,8 @@ export const guide: Guide = {
           <P>
             <strong className="font-semibold">Copy the source</strong> to change how a component
             works. It needs Tailwind CSS v4 and a <InlineCode>components.json</InlineCode>. The
-            files are yours, and so are the updates: to get one, add the component again.{" "}
+            files are yours, and so are the updates: to get them,{" "}
+            <PartLink to="versions">add your components again</PartLink>.{" "}
             <PartLink to="copy-with-the-shadcn-cli">Set it up</PartLink>, or start with one:
           </P>
           <InstallCommand
@@ -423,6 +424,11 @@ ${sourceLine(files.button ?? [])}`}
               changelog
             </A>{" "}
             lists every change and what to do about it.
+          </P>
+          <P>
+            To update the package, run <CommandWords command="npm install glowyx-ui@latest" />.
+            Components that you copied stay as they are until you add them again. Add all of yours
+            in one command, because they share files.
           </P>
           <SubHeading>Look something up</SubHeading>
           <List>
