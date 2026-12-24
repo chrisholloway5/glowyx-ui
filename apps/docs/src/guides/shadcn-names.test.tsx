@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import * as glowyx from "glowyx-ui";
 import {
   Accordion,
   AccordionContent,
@@ -60,6 +61,7 @@ import {
 } from "glowyx-ui";
 import { Component, type ReactElement, type ReactNode, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { shadcnNames } from "./shadcn-names";
 
 /** What "Coming from shadcn/ui" and "Style a part" say of props, values and slots. tsc checks the values. */
 
@@ -348,5 +350,31 @@ describe("the hooks for your own CSS", () => {
     expect(count('[data-slot="dialog-backdrop"]')).toBe(1);
     expect(count("[data-glowyx-aurora]")).toBe(1);
     expect(count("[data-glowyx-gradient-text]")).toBe(1);
+  });
+});
+
+describe("the table", () => {
+  it("gives names that exist here, for names that don't", () => {
+    const parts = (codes: string[]) => codes.filter((code) => /^[A-Z][A-Za-z]+$/.test(code));
+    const ours = parts(shadcnNames.flatMap((row) => row.glowyx));
+    expect(ours.filter((name) => !(name in glowyx))).toEqual([]);
+    const theirs = parts(shadcnNames.flatMap((row) => row.shadcn));
+    expect(theirs.length).toBeGreaterThan(0);
+    expect(theirs.filter((name) => name in glowyx)).toEqual([]);
+  });
+
+  it("is right that a layout on AccordionContent doesn't reach what is in it", async () => {
+    await show(
+      <Accordion defaultValue={["a"]}>
+        <AccordionItem value="a">
+          <AccordionTrigger>Question</AccordionTrigger>
+          <AccordionContent className="flex gap-4">
+            <b>Answer</b>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>,
+    );
+    const around = screen.getByText("Answer").parentElement;
+    expect(around?.className.split(" ")).not.toContain("flex");
   });
 });

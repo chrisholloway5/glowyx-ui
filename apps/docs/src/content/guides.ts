@@ -41,7 +41,6 @@ export const guideList = [
     description:
       "Set up Glowyx UI in a new or existing Next.js app, with server components and dark mode.",
     keywords: ["next", "app router", "server components", "rsc", "use client", "webpack"],
-    soon: true,
   },
   {
     slug: "vite",
@@ -49,7 +48,6 @@ export const guideList = [
     searchTitle: "Set up in Vite",
     description: "Set up Glowyx UI in a new or existing Vite app, with or without Tailwind CSS.",
     keywords: ["spa", "without tailwind", "alias"],
-    soon: true,
   },
   {
     slug: "common-tasks",
@@ -67,7 +65,6 @@ export const guideList = [
       "jest",
       "shadow dom",
     ],
-    soon: true,
   },
   {
     slug: "theming",
@@ -84,7 +81,6 @@ export const guideList = [
       "customize",
       "change the theme",
     ],
-    soon: true,
   },
   {
     slug: "dark-mode",
@@ -92,7 +88,6 @@ export const guideList = [
     searchTitle: "Dark mode without a flash",
     description: "Follow the system setting, remember a choice, and avoid a flash of light.",
     keywords: ["theme toggle", "light mode", "night mode", "next-themes", "color scheme", "flash"],
-    soon: true,
   },
   {
     slug: "motion",
@@ -101,7 +96,6 @@ export const guideList = [
     description:
       "What moves, what reduced motion changes, and one button that stops everything on a page.",
     keywords: ["reduced motion", "pause", "animation", "stop", "prefers-reduced-motion"],
-    soon: true,
   },
   {
     slug: "accessibility",
@@ -109,7 +103,6 @@ export const guideList = [
     searchTitle: "Accessibility: what we test",
     description: "What we test, what we don't, the gaps we know of, and how to report a problem.",
     keywords: ["a11y", "wcag", "screen reader", "keyboard", "contrast", "axe", "aria-label"],
-    soon: true,
   },
   {
     slug: "right-to-left",
@@ -117,7 +110,6 @@ export const guideList = [
     searchTitle: "Right-to-left pages",
     description: "Use the components in Arabic, Hebrew and other right-to-left languages.",
     keywords: ["rtl", "arabic", "hebrew", "direction", "dir"],
-    soon: true,
   },
   {
     slug: "content-security-policy",
@@ -125,7 +117,6 @@ export const guideList = [
     searchTitle: "Content Security Policy: what to allow",
     description: "What a strict policy blocks, component by component, and the policy to send.",
     keywords: ["csp", "nonce", "unsafe-inline", "security headers"],
-    soon: true,
   },
   {
     // /docs/icons/ is the page of all drawn icons.
@@ -135,7 +126,6 @@ export const guideList = [
     description:
       "Import one icon, set its size and its second tone, and mirror it in pages that read from right to left.",
     keywords: ["icon import", "icon size", "duotone", "mirror icons", "icon label"],
-    soon: true,
   },
   {
     slug: "using-templates",
@@ -144,7 +134,6 @@ export const guideList = [
     description:
       "Copy a template, put your own words and data in it, and keep it accessible while you do.",
     keywords: ["copy a template", "starter page", "change the text", "blocks"],
-    soon: true,
   },
 ] as const satisfies readonly GuideData[];
 

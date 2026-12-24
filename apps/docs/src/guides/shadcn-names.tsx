@@ -1,6 +1,6 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "glowyx-ui";
 import { Fragment, type ReactNode } from "react";
-import { InlineCode } from "../../../site/prose";
+import { InlineCode } from "../site/prose";
 
 interface NameRow {
   /** Names in shadcn/ui: parts, props or values. */
@@ -170,6 +170,11 @@ export const shadcnNames: NameRow[] = [
         The <InlineCode>data-slot</InlineCode> in Dialog.
       </>
     ),
+  },
+  {
+    shadcn: ['<AccordionContent className="flex gap-4">'],
+    glowyx: ['<AccordionContent><div className="flex gap-4">'],
+    note: "Other classes work on AccordionContent itself. A layout needs a box of its own.",
   },
 ];
 

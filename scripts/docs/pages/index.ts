@@ -2,6 +2,7 @@
 import { blockPages } from "./block.ts";
 import { drawnPages } from "./drawn.ts";
 import { fontPages } from "./font.ts";
+import { guidePages } from "./guides.ts";
 import { hookPages } from "./hook.ts";
 import { iconPages } from "./icons.ts";
 import { navList } from "./nav.ts";
@@ -25,5 +26,6 @@ export const pageWriters = {
   variables: variablePages,
   font: fontPages,
   icons: iconPages,
+  guides: guidePages,
   pictures: pictureList,
 } as const satisfies Readonly<Record<string, PageWriter>>;
