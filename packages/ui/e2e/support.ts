@@ -30,6 +30,17 @@ async function bundle(name: string): Promise<string> {
 export const srOnly =
   ".sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}";
 
+/** A CSS colour, such as `var(--ring)` or `GrayText`, as this page computes it. */
+export function computedColor(page: Page, color: string): Promise<string> {
+  return page.evaluate((color) => {
+    const probe = document.body.appendChild(document.createElement("i"));
+    probe.style.color = color;
+    const computed = getComputedStyle(probe).color;
+    probe.remove();
+    return computed;
+  }, color);
+}
+
 export interface PageOptions {
   /** Puts the `dark` class on the html element. */
   dark?: boolean;
