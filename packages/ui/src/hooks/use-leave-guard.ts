@@ -70,7 +70,8 @@ function leavesFor(event: MouseEvent): { link: HTMLElement; to: string } | undef
     return;
   }
   if (!/^https?:$/.test(url.protocol)) return;
-  if (url.hash && url.href.split("#")[0] === location.href.split("#")[0]) return;
+  // Not url.hash, which is empty for "#", the top of the page.
+  if (url.href.includes("#") && url.href.split("#")[0] === location.href.split("#")[0]) return;
   return { link, to: pathOf(url) };
 }
 

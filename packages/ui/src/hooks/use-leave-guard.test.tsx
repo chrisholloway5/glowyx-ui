@@ -154,6 +154,7 @@ describe("a click on a link", () => {
     ["to another tab", { href: "/orders", target: "_blank" }],
     ["to a download", { href: "/orders.csv", download: "" }],
     ["to a place on this page", { href: "#total" }],
+    ["to the top of this page", { href: "#" }],
     ["to a mail program", { href: "mailto:help@example.com" }],
     ["without an address", {}],
     ["in a text that is being written", { href: "/orders", contenteditable: "true" }],
