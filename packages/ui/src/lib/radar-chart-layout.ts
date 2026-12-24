@@ -12,8 +12,8 @@ import {
 // Where the values of a radar chart lie. A radius is in percent of the rim's, and everything turns around 0,0.
 
 export interface RadarScaleOptions {
-  /** The value in the middle. */
-  min: number;
+  /** The value in the middle. Without it zero, or the next round one below values under zero. */
+  min: number | undefined;
   /** The value at the rim. Without it the next round one. */
   max: number | undefined;
   /** About how many rings. */

@@ -163,6 +163,25 @@ describe("RadarChart", () => {
     expect(document.body.innerHTML).not.toContain("NaN");
   });
 
+  it("draws a dot in the middle for the one series that is all zero", () => {
+    const data = rows.map((row) => ({ ...row, before: 0 }));
+    render(chart({ data, points: false }));
+    expect(slots("point")).toHaveLength(4);
+    for (const point of slots("point")) expect(point).toHaveAttribute("cy", "0");
+  });
+
+  it("begins below zero for values that lie there, and doesn't draw them as zero", () => {
+    render(chart({ data: of(-60, 0, 100), series: [now], max: 100 }));
+    expect(slots("grid-ring-text").map((text) => text.textContent)).toEqual([
+      "100",
+      "50",
+      "0",
+      "-50",
+    ]);
+    expect(slots("point")[0]).toHaveAttribute("cy", "-20");
+    expect(slots("point")[2]).toHaveAttribute("cy", "50");
+  });
+
   it("shows the text for no data", () => {
     const { rerender } = render(chart({ data: [], emptyLabel: "Nothing measured" }));
     expect(screen.getByText("Nothing measured")).toBeVisible();

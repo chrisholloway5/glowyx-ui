@@ -44,7 +44,7 @@ export interface RadarChartOwnProps<T extends object = object> extends ChartFigu
   index: LabelKey<T>;
   /** The number fields to draw, an outline each: one to three. */
   series: readonly RadarChartSeries<NumericKey<T>>[];
-  /** The value in the middle. Default 0. */
+  /** The value in the middle. Default 0, or with values below it the next round number under them. */
   min?: number | undefined;
   /** The value at the rim. Values over it stop there. Default the next round number. */
   max?: number | undefined;
@@ -99,7 +99,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadarChart(
     data,
     index,
     series,
-    min = 0,
+    min,
     max,
     maxKey,
     grid = "polygon",
@@ -181,8 +181,6 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadarChart(
   const active = cursor.active;
   // With one or two spokes there is nothing to enclose.
   const bars = data.length < 3;
-  // Where all is zero no outline can be seen, and a dot in the middle says that there is one.
-  const flat = radii.every((line) => line.every((radius) => !radius));
 
   return (
     <ChartFigure
@@ -272,6 +270,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadarChart(
             {item.map(({ key, color, dash, cap, area = true }, s) => {
               const line = radii[s] ?? [];
               const paths = bars ? null : radarPaths(line, curve);
+              // Where all is zero no outline can be seen, and a dot in the middle says that there is one.
+              const flat = !shares[s]?.some((share) => (share ?? 0) > 0);
               return (
                 <g
                   key={key}

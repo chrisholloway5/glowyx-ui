@@ -20,7 +20,8 @@ const radarChartProps = {
   min: {
     type: "number",
     default: "0",
-    description: "The value in the middle. Lower ones stay there.",
+    description:
+      "The value in the middle. Lower ones stay there. By default it is a round number below zero where a value is negative.",
   },
   max: {
     type: "number",
