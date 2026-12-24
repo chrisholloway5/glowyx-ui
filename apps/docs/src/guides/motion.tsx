@@ -84,6 +84,27 @@ export const guide: Guide = {
               </li>
             ) : null}
           </List>
+          <P>
+            Other pieces move when something happens, or while they load. A few go on if you ask
+            them to:
+          </P>
+          <List>
+            <li>
+              <Names ids={["voice-orb"]} /> takes <InlineCode>paused</InlineCode> too.
+            </li>
+            <li>
+              <Names ids={["status", "indicator"]} /> have a ring while{" "}
+              <InlineCode>pulse</InlineCode> is set: write{" "}
+              <InlineCode>{"pulse={!paused}"}</InlineCode>.
+            </li>
+            <li>
+              <Names ids={["liquid-gauge"]} /> rests after five seconds of waves. To let it go on,
+              write <InlineCode>{"playing={!paused}"}</InlineCode>.
+            </li>
+            <li>
+              <Names ids={["live-chart", "bar-race-chart"]} /> have a Pause button of their own.
+            </li>
+          </List>
         </>
       ),
     },
