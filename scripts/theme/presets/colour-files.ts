@@ -1,9 +1,11 @@
 /** Writes the colour presets and modes in packages/ui/src/themes from the tables beside this file. */
 import { formatted, writeFiles } from "../../sync/files.ts";
 import { brandCss } from "./brand.ts";
+import { grayCss } from "./grays.ts";
 
 const sheets: Readonly<Record<string, () => string>> = {
   "preset-brand": brandCss,
+  "preset-gray": grayCss,
 };
 
 /** Each file as it has to be, by its path from the root of the repository. */

@@ -1,0 +1,180 @@
+/*
+ * Greys: `grays-<name>` on html, or on any part of a page, gives the page, its cards, lines and words another
+ * cast, by day and by night. It goes over any theme, which keeps its main colour, its corners and its
+ * shadows, and together with a brand: `grays-sand brand-emerald`.
+ *
+ * Written by `node scripts/theme/presets/colour-files.ts` from the table in grays.ts. Don't edit it.
+ */
+@layer theme {
+  :host(.grays-gray.grays-gray),
+  .grays-gray.grays-gray {
+    --glowyx-light-background: oklch(0.99 0 0);
+    --glowyx-dark-background: oklch(0.15 0 0);
+    --glowyx-light-foreground: oklch(0.18 0 0);
+    --glowyx-dark-foreground: oklch(0.97 0 0);
+    --glowyx-dark-card: oklch(0.19 0 0);
+    --glowyx-dark-popover: oklch(0.21 0 0);
+    --glowyx-light-secondary: oklch(0.95 0 0);
+    --glowyx-dark-secondary: oklch(0.28 0 0);
+    --glowyx-light-muted: oklch(0.955 0 0);
+    --glowyx-dark-muted: oklch(0.27 0 0);
+    --glowyx-light-muted-foreground: oklch(0.47 0 0);
+    --glowyx-dark-muted-foreground: oklch(0.76 0 0);
+    --glowyx-light-border: oklch(0.9 0 0);
+    --glowyx-dark-border: oklch(0.32 0 0);
+    --glowyx-light-input: oklch(0.65 0 0);
+    --glowyx-dark-input: oklch(0.52 0 0);
+  }
+
+  :host(.grays-slate.grays-slate),
+  .grays-slate.grays-slate {
+    --glowyx-light-background: oklch(0.99 0.0045 250);
+    --glowyx-dark-background: oklch(0.15 0.015 250);
+    --glowyx-light-foreground: oklch(0.18 0.03 250);
+    --glowyx-dark-foreground: oklch(0.97 0.006 250);
+    --glowyx-dark-card: oklch(0.19 0.018 250);
+    --glowyx-dark-popover: oklch(0.21 0.018 250);
+    --glowyx-light-secondary: oklch(0.95 0.015 250);
+    --glowyx-dark-secondary: oklch(0.28 0.018 250);
+    --glowyx-light-muted: oklch(0.955 0.009 250);
+    --glowyx-dark-muted: oklch(0.27 0.015 250);
+    --glowyx-light-muted-foreground: oklch(0.47 0.03 250);
+    --glowyx-dark-muted-foreground: oklch(0.76 0.0225 250);
+    --glowyx-light-border: oklch(0.9 0.012 250);
+    --glowyx-dark-border: oklch(0.32 0.018 250);
+    --glowyx-light-input: oklch(0.65 0.0225 250);
+    --glowyx-dark-input: oklch(0.52 0.0225 250);
+  }
+
+  :host(.grays-heather.grays-heather),
+  .grays-heather.grays-heather {
+    --glowyx-light-background: oklch(0.99 0.0036 305);
+    --glowyx-dark-background: oklch(0.15 0.012 305);
+    --glowyx-light-foreground: oklch(0.18 0.024 305);
+    --glowyx-dark-foreground: oklch(0.97 0.0048 305);
+    --glowyx-dark-card: oklch(0.19 0.0144 305);
+    --glowyx-dark-popover: oklch(0.21 0.0144 305);
+    --glowyx-light-secondary: oklch(0.95 0.012 305);
+    --glowyx-dark-secondary: oklch(0.28 0.0144 305);
+    --glowyx-light-muted: oklch(0.955 0.0072 305);
+    --glowyx-dark-muted: oklch(0.27 0.012 305);
+    --glowyx-light-muted-foreground: oklch(0.47 0.024 305);
+    --glowyx-dark-muted-foreground: oklch(0.76 0.018 305);
+    --glowyx-light-border: oklch(0.9 0.0096 305);
+    --glowyx-dark-border: oklch(0.32 0.0144 305);
+    --glowyx-light-input: oklch(0.65 0.018 305);
+    --glowyx-dark-input: oklch(0.52 0.018 305);
+  }
+
+  :host(.grays-sage.grays-sage),
+  .grays-sage.grays-sage {
+    --glowyx-light-background: oklch(0.99 0.0036 155);
+    --glowyx-dark-background: oklch(0.15 0.012 155);
+    --glowyx-light-foreground: oklch(0.18 0.024 155);
+    --glowyx-dark-foreground: oklch(0.97 0.0048 155);
+    --glowyx-dark-card: oklch(0.19 0.0144 155);
+    --glowyx-dark-popover: oklch(0.21 0.0144 155);
+    --glowyx-light-secondary: oklch(0.95 0.012 155);
+    --glowyx-dark-secondary: oklch(0.28 0.0144 155);
+    --glowyx-light-muted: oklch(0.955 0.0072 155);
+    --glowyx-dark-muted: oklch(0.27 0.012 155);
+    --glowyx-light-muted-foreground: oklch(0.47 0.024 155);
+    --glowyx-dark-muted-foreground: oklch(0.76 0.018 155);
+    --glowyx-light-border: oklch(0.9 0.0096 155);
+    --glowyx-dark-border: oklch(0.32 0.0144 155);
+    --glowyx-light-input: oklch(0.65 0.018 155);
+    --glowyx-dark-input: oklch(0.52 0.018 155);
+  }
+
+  :host(.grays-sand.grays-sand),
+  .grays-sand.grays-sand {
+    --glowyx-light-background: oklch(0.99 0.0036 85);
+    --glowyx-dark-background: oklch(0.15 0.012 85);
+    --glowyx-light-foreground: oklch(0.18 0.024 85);
+    --glowyx-dark-foreground: oklch(0.97 0.0048 85);
+    --glowyx-dark-card: oklch(0.19 0.0144 85);
+    --glowyx-dark-popover: oklch(0.21 0.0144 85);
+    --glowyx-light-secondary: oklch(0.95 0.012 85);
+    --glowyx-dark-secondary: oklch(0.28 0.0144 85);
+    --glowyx-light-muted: oklch(0.955 0.0072 85);
+    --glowyx-dark-muted: oklch(0.27 0.012 85);
+    --glowyx-light-muted-foreground: oklch(0.47 0.024 85);
+    --glowyx-dark-muted-foreground: oklch(0.76 0.018 85);
+    --glowyx-light-border: oklch(0.9 0.0096 85);
+    --glowyx-dark-border: oklch(0.32 0.0144 85);
+    --glowyx-light-input: oklch(0.65 0.018 85);
+    --glowyx-dark-input: oklch(0.52 0.018 85);
+  }
+
+  :host(.grays-clay.grays-clay),
+  .grays-clay.grays-clay {
+    --glowyx-light-background: oklch(0.99 0.0036 45);
+    --glowyx-dark-background: oklch(0.15 0.012 45);
+    --glowyx-light-foreground: oklch(0.18 0.024 45);
+    --glowyx-dark-foreground: oklch(0.97 0.0048 45);
+    --glowyx-dark-card: oklch(0.19 0.0144 45);
+    --glowyx-dark-popover: oklch(0.21 0.0144 45);
+    --glowyx-light-secondary: oklch(0.95 0.012 45);
+    --glowyx-dark-secondary: oklch(0.28 0.0144 45);
+    --glowyx-light-muted: oklch(0.955 0.0072 45);
+    --glowyx-dark-muted: oklch(0.27 0.012 45);
+    --glowyx-light-muted-foreground: oklch(0.47 0.024 45);
+    --glowyx-dark-muted-foreground: oklch(0.76 0.018 45);
+    --glowyx-light-border: oklch(0.9 0.0096 45);
+    --glowyx-dark-border: oklch(0.32 0.0144 45);
+    --glowyx-light-input: oklch(0.65 0.018 45);
+    --glowyx-dark-input: oklch(0.52 0.018 45);
+  }
+
+  :host(
+    [class*="grays-"]:is(
+      .grays-gray,
+      .grays-slate,
+      .grays-heather,
+      .grays-sage,
+      .grays-sand,
+      .grays-clay
+    )
+  ),
+  [class*="grays-"]:is(
+    .grays-gray,
+    .grays-slate,
+    .grays-heather,
+    .grays-sage,
+    .grays-sand,
+    .grays-clay
+  ) {
+    --glowyx-light-card: oklch(1 0 0);
+    --glowyx-light-card-foreground: var(--glowyx-light-foreground);
+    --glowyx-dark-card-foreground: var(--glowyx-dark-foreground);
+    --glowyx-light-popover: oklch(1 0 0);
+    --glowyx-light-popover-foreground: var(--glowyx-light-foreground);
+    --glowyx-dark-popover-foreground: var(--glowyx-dark-foreground);
+    --glowyx-light-secondary-foreground: var(--glowyx-light-foreground);
+    --glowyx-dark-secondary-foreground: var(--glowyx-dark-foreground);
+    --background: var(--glowyx-if-light, var(--glowyx-light-background))
+      var(--glowyx-if-dark, var(--glowyx-dark-background));
+    --foreground: var(--glowyx-if-light, var(--glowyx-light-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-foreground));
+    --card: var(--glowyx-if-light, var(--glowyx-light-card))
+      var(--glowyx-if-dark, var(--glowyx-dark-card));
+    --card-foreground: var(--glowyx-if-light, var(--glowyx-light-card-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-card-foreground));
+    --popover: var(--glowyx-if-light, var(--glowyx-light-popover))
+      var(--glowyx-if-dark, var(--glowyx-dark-popover));
+    --popover-foreground: var(--glowyx-if-light, var(--glowyx-light-popover-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-popover-foreground));
+    --secondary: var(--glowyx-if-light, var(--glowyx-light-secondary))
+      var(--glowyx-if-dark, var(--glowyx-dark-secondary));
+    --secondary-foreground: var(--glowyx-if-light, var(--glowyx-light-secondary-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-secondary-foreground));
+    --muted: var(--glowyx-if-light, var(--glowyx-light-muted))
+      var(--glowyx-if-dark, var(--glowyx-dark-muted));
+    --muted-foreground: var(--glowyx-if-light, var(--glowyx-light-muted-foreground))
+      var(--glowyx-if-dark, var(--glowyx-dark-muted-foreground));
+    --border: var(--glowyx-if-light, var(--glowyx-light-border))
+      var(--glowyx-if-dark, var(--glowyx-dark-border));
+    --input: var(--glowyx-if-light, var(--glowyx-light-input))
+      var(--glowyx-if-dark, var(--glowyx-dark-input));
+  }
+}
