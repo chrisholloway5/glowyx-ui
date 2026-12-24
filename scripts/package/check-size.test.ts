@@ -204,6 +204,7 @@ describe("check-size", { timeout: 120_000 }, () => {
         "the line-chart build contains bar-chart, aurora, gradient-text",
         "the aurora build contains bar-chart, line-chart, gradient-text",
         "the gradient-text build contains bar-chart, line-chart, aurora",
+        "the CalendarIcon build contains bell.js",
       ),
     );
   });

@@ -80,6 +80,8 @@ export default {
   usage:
     // biome-ignore lint/suspicious/noTemplateCurlyInString: the usage is source code to show
     'export function ResultsPages({ page }: { page: number }) {\n  const range = paginationRange({ page, pageCount: 12 });\n\n  return (\n    <Pagination>\n      <PaginationList>\n        <PaginationItem>\n          <PaginationPrevious href={`?page=${page - 1}`} disabled={page === 1} />\n        </PaginationItem>\n        {range.map((item, index) =>\n          item === "ellipsis" ? (\n            <PaginationItem key={`gap-after-${range[index - 1]}`}>\n              <PaginationEllipsis />\n            </PaginationItem>\n          ) : (\n            <PaginationItem key={item}>\n              <PaginationLink href={`?page=${item}`} current={item === page}>\n                {item}\n              </PaginationLink>\n            </PaginationItem>\n          ),\n        )}\n        <PaginationItem>\n          <PaginationNext href={`?page=${page + 1}`} disabled={page === 12} />\n        </PaginationItem>\n      </PaginationList>\n    </Pagination>\n  );\n}',
+  // Its file doesn't import the helper, and people work out the pages with it.
+  needs: ["pagination-range"],
   examples: ["pagination-basic"],
   props: [
     { component: "Pagination", rows: paginationOwnProps, inherits: partsNote },

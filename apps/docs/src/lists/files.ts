@@ -142,7 +142,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/field-styles",
     "lib/merge-class-name",
   ],
-  pagination: ["components/ui/pagination", "hooks/use-part", "lib/button-variants"],
+  pagination: [
+    "components/ui/pagination",
+    "hooks/use-part",
+    "lib/button-variants",
+    "lib/pagination-range",
+  ],
   popover: [
     "components/ui/popover",
     "lib/keep-open-on-toast-press",

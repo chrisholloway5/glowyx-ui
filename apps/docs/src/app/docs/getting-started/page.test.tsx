@@ -89,6 +89,8 @@ describe("Getting started", () => {
     const postcss = createRequire(plugin)("postcss");
     const sheets = snippets.filter((snippet) => snippet.includes('@import "tailwindcss"'));
     expect(sheets).toHaveLength(3);
+    // The one for only what an app uses goes into an app that has its dark mode already.
+    expect(sheets.filter((sheet) => sheet.includes("@custom-variant dark"))).toHaveLength(2);
     for (const sheet of sheets) {
       // Only their own lines: the package's stylesheets aren't built when this runs.
       const own = sheet.replace(/@(import|source|source not) "[^"]*glowyx-ui[^;]*;/g, "");
@@ -98,7 +100,9 @@ describe("Getting started", () => {
         from: join(import.meta.dirname, "app.css"),
       });
       expect(result.css).toContain("@layer theme");
-      expect(result.css).toContain("dark\\:underline:where(.dark, .dark *)");
+      if (sheet.includes("@custom-variant dark")) {
+        expect(result.css).toContain("dark\\:underline:where(.dark, .dark *)");
+      }
     }
   });
 
