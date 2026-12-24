@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, testEffectPage } from "./page.js";
+import { itemPage, testEffectPage } from "./page.js";
 
-const { open } = effectPage("rotating-text");
+const { open } = itemPage("rotating-text");
 // A change that has begun is finished, and its colour cools, before it is still.
 testEffectPage("rotating-text", open, { scene: "Headline", continuous: true, settle: 1200 });
 
@@ -42,7 +42,7 @@ const places = (page: Page) =>
 /** The word that comes, or that stands. */
 const word = (root: Locator) => root.locator("[data-rotating-text-ink]").last();
 
-test("nothing beside it moves for a whole round", async ({ page }) => {
+test("nothing beside it moves for a whole round", { tag: "@engines" }, async ({ page }) => {
   await watch(page, "[data-beside], [data-glowyx-rotating-text]");
   const root = await open(page, "Headline", { hydrate: 300 });
   // In the page, because each word stands for less than a second.
@@ -56,7 +56,9 @@ test("nothing beside it moves for a whole round", async ({ page }) => {
   expect(await places(page)).toBe(1);
 });
 
-test("the letters stand still while the light crosses them", async ({ page }) => {
+test("the letters stand still while the light crosses them", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Headline");
   const furthest = await root.evaluate(async (el) => {
     const seen = new Map<Element, DOMRect>();
@@ -77,7 +79,9 @@ test("the letters stand still while the light crosses them", async ({ page }) =>
   expect(furthest).toBeLessThan(0.5);
 });
 
-test("paused at any moment, it ends on a whole word and stands still", async ({ page }) => {
+test("paused at any moment, it ends on a whole word and stands still", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Headline");
   for (let i = 0; i < 7; i++) {
     await page.waitForTimeout(100 + i * 70);
@@ -101,7 +105,9 @@ test("paused at any moment, it ends on a whole word and stands still", async ({ 
   }
 });
 
-test("scrolled away in mid-change, it holds there and goes on from there", async ({ page }) => {
+test("scrolled away in mid-change, it holds there and goes on from there", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Headline");
   await page.evaluate(() => {
     document.body.style.paddingBottom = "300vh";
@@ -141,9 +147,9 @@ test("scrolled away in mid-change, it holds there and goes on from there", async
   await expect(word(root)).not.toHaveText(old ?? "");
 });
 
-test("where nothing moves, a cycle shows its first word and an ending one its last", async ({
-  page,
-}) => {
+test("where nothing moves, a cycle shows its first word and an ending one its last", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Headline");
   expect(await copied(page.locator("[data-line]"))).toBe("Build something brilliant today");
@@ -151,13 +157,13 @@ test("where nothing moves, a cycle shows its first word and an ending one its la
   expect(await copied(page.locator("[data-line]"))).toBe("Build something yours");
 });
 
-test("the first word stands without script", async ({ page }) => {
+test("the first word stands without script", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Headline", { hydrate: "never" });
   await page.waitForTimeout(1000);
   expect(await copied(page.locator("[data-line]"))).toBe("Build something brilliant today");
 });
 
-test("prints the word it is on", async ({ page }) => {
+test("prints the word it is on", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Headline");
   await expect(root.locator("[data-state=in]")).toHaveText("fast");
   await page.emulateMedia({ media: "print" });
@@ -169,7 +175,9 @@ test("prints the word it is on", async ({ page }) => {
   expect(printed).toEqual([await word(root).textContent()]);
 });
 
-test("the last word stays, also after its panel was hidden", async ({ page }) => {
+test("the last word stays, also after its panel was hidden", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Ends");
   await expect(root.locator("[data-ended]")).toHaveText("yours");
   expect(await copied(page.locator("[data-line]"))).toBe("Build something yours");
@@ -181,7 +189,7 @@ test("the last word stays, also after its panel was hidden", async ({ page }) =>
   expect(await running(root)).toBe(0);
 });
 
-test("without a rest, no change is cut short", async ({ page }) => {
+test("without a rest, no change is cut short", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "NoRest");
   const five = await root.evaluate(async (el) => {
     const next = async () => {
@@ -199,7 +207,9 @@ test("without a rest, no change is cut short", async ({ page }) => {
   expect(five).toBeGreaterThan(2300);
 });
 
-test("the light crosses in reading order, on the edge between the two words", async ({ page }) => {
+test("the light crosses in reading order, on the edge between the two words", {
+  tag: "@engines",
+}, async ({ page }) => {
   for (const [dir, way] of [
     ["ltr", 1],
     ["rtl", -1],
@@ -235,14 +245,16 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test.skip(({ browserName }) => browserName === "webkit", "WebKit has no forced colours");
 
-  test("the words still change, without the light", async ({ page }) => {
+  test("the words still change, without the light", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Headline");
     await expect(root.locator("[data-state=in]")).toHaveText("fast");
     await expect(root.locator("[data-rotating-text-beam]")).toBeHidden();
   });
 });
 
-test("the word follows the sentence, in centred and indented text too", async ({ page }) => {
+test("the word follows the sentence, in centred and indented text too", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Centred");
   const gap = (line: string, word: string) =>
     page.locator(line).evaluate((el, word) => {
@@ -256,7 +268,7 @@ test("the word follows the sentence, in centred and indented text too", async ({
   expect(Math.abs(ours - plain)).toBeLessThanOrEqual(1);
 });
 
-test("the widest phrase stays on one line at any size", async ({ page }) => {
+test("the widest phrase stays on one line at any size", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Phrases");
   const { lines, broken } = await page.evaluate(() => {
     const inks = [...document.querySelectorAll<HTMLElement>("[data-rotating-text-ink]")];
@@ -287,13 +299,13 @@ const heldAt = (root: Locator, at: number) =>
     );
   }, at);
 
-test("in a hidden slide, no word shows while it changes", async ({ page }) => {
+test("in a hidden slide, no word shows while it changes", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Slides");
   await expect(root.locator("[data-state=out]")).toBeAttached();
   expect(await heldAt(root, 200)).toEqual(["hidden", "hidden"]);
 });
 
-test("the old word is gone when the light has crossed", async ({ page }) => {
+test("the old word is gone when the light has crossed", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Headline");
   await expect(root.locator("[data-state=in]")).toHaveText("fast");
   expect(await heldAt(root, 300)).toEqual(["visible", "visible"]);
@@ -301,7 +313,9 @@ test("the old word is gone when the light has crossed", async ({ page }) => {
   expect(await heldAt(root, 600)).toEqual(["hidden", "visible"]);
 });
 
-test("without a rest, a word has cooled when its turn ends", async ({ page }) => {
+test("without a rest, a word has cooled when its turn ends", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "NoRest");
   await expect(root.locator("[data-state=in]")).toBeAttached();
   const { lit, turn, colours } = await root.evaluate(async (el) => {
