@@ -16,7 +16,6 @@ const list = (values: readonly string[]) => values.map((value) => `"${value}"`).
 /** The page of a font. `className` sets the family, which the page's route loads. */
 export function FontPage({ item, className }: { item: FontItem; className: string }) {
   const { font } = item;
-  const subsets = font.subsets.length > 0 ? `\n  subsets: [${list(font.subsets)}],` : "";
   const weight = font.weights ? `\n  weight: [${list(font.weights)}],` : "";
   const package_ = font.dependency;
   const files = font.weights?.map((each) => `${package_}/${each}.css`) ?? [package_];
@@ -56,7 +55,7 @@ export function FontPage({ item, className }: { item: FontItem; className: strin
                   title="app/layout.tsx"
                   code={`import { ${font.import} } from "next/font/google";
 
-const font = ${font.import}({${subsets}${weight}
+const font = ${font.import}({${font.subsets.length > 0 ? `\n  subsets: [${list(font.subsets)}],` : ""}${weight}
   variable: "${font.variable}",
 });
 
