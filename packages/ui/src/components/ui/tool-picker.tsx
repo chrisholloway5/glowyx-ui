@@ -145,7 +145,8 @@ interface PickerState {
   /** Switches the rest on, and all off when nothing is left or there is no room. */
   toggleAll: (ids: readonly string[]) => void;
   offers: ReadonlyMap<string, Offer>;
-  register: (key: string, offer: Offer) => () => void;
+  register: (key: string, offer: Offer) => void;
+  unregister: (key: string) => void;
   count: number;
   max: number;
   full: boolean;
@@ -192,12 +193,13 @@ export function ToolPicker({
 
   const register = useCallback((key: string, offer: Offer) => {
     setOffers((last) => new Map(last).set(key, offer));
-    return () =>
-      setOffers((last) => {
-        const next = new Map(last);
-        next.delete(key);
-        return next;
-      });
+  }, []);
+  const unregister = useCallback((key: string) => {
+    setOffers((last) => {
+      const next = new Map(last);
+      next.delete(key);
+      return next;
+    });
   }, []);
 
   const offered = new Set([...offers.values()].flatMap(({ ids }) => ids));
@@ -228,6 +230,7 @@ export function ToolPicker({
     toggleAll: (ids) => set(ids, !full && ids.some((id) => !held.includes(id)), "all"),
     offers,
     register,
+    unregister,
     count,
     max,
     full,
@@ -583,7 +586,7 @@ export const ToolPickerItem = forwardRef<HTMLDivElement, ToolPickerItemProps>(
     forwardedRef,
   ) {
     const picker = usePicker("ToolPickerItem");
-    const { isOn, set, toggleAll, register, full, fullId, size, labels } = picker;
+    const { isOn, set, toggleAll, register, unregister, full, fullId, size, labels } = picker;
     const group = useContext(GroupContext);
     const id = useId();
     const [expanded, setExpanded] = useState(false);
@@ -611,6 +614,8 @@ export const ToolPickerItem = forwardRef<HTMLDivElement, ToolPickerItemProps>(
           : "";
 
     const able = !broken && !ownDisabled;
+    // Apart from what tells of a change, or a tool that changes would go to the end of the chips.
+    useIsomorphicLayoutEffect(() => () => unregister(id), [unregister, id]);
     useIsomorphicLayoutEffect(
       () => register(id, { title, icon, ids, group, able, broken }),
       [register, id, title, icon, ids, group, able, broken],

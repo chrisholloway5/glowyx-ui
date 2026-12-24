@@ -197,6 +197,14 @@ describe("ToolPicker", () => {
     expect(screen.getByRole("button", { name: "Switch off The web" })).toHaveFocus();
   });
 
+  it("keeps a chip in its place when its tool changes", () => {
+    const names = () => screen.getAllByRole("listitem").map((chip) => chip.textContent);
+    const { rerender } = render(<Changing title="Notes" />);
+    expect(names()).toEqual(["Notes", "Mail"]);
+    rerender(<Changing title="My notes" />);
+    expect(names()).toEqual(["My notes", "Mail"]);
+  });
+
   it("follows an owner who refuses, and says that an answer runs", async () => {
     render(<Picker value={["web"]} running open />);
     await press("switch", "Your files");
@@ -220,6 +228,18 @@ describe("ToolPicker", () => {
     expect(renderToString(<Picker defaultValue={["web"]} />)).toContain("Tools, 1 on");
   });
 });
+
+function Changing({ title }: { title: string }) {
+  return (
+    <ToolPicker defaultValue={["notes", "mail"]}>
+      <ToolPickerTrigger variant="chips" />
+      <ToolPickerContent>
+        <ToolPickerItem value="notes" title={title} />
+        <ToolPickerItem value="mail" title="Mail" />
+      </ToolPickerContent>
+    </ToolPicker>
+  );
+}
 
 function Growing() {
   const [more, setMore] = useState(false);
