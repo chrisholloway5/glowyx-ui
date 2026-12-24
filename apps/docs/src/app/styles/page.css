@@ -41,7 +41,9 @@
 }
 
 /* An example that moves stands still from the first paint, until site/held.tsx puts its button there. */
-html[data-motion] [data-held] :is(*, *::before, *::after) {
+html[data-motion] [data-held] *,
+html[data-motion] [data-held] *::before,
+html[data-motion] [data-held] *::after {
   /* biome-ignore lint/complexity/noImportantStyles: it holds back the styles of any example */
   animation: none !important;
 }
