@@ -96,16 +96,29 @@ function changed(
   return { x: x0 + a.x, y: y0 + a.y, width: x1 - x0, height: y1 - y0 };
 }
 
-/** Everything drawn on the page, by its number, and whether hiding it changes the picture. */
-async function drawn(page: Page): Promise<Map<number, { name: string; seen: boolean }>> {
+/**
+ * Everything drawn on the page, by its number, and whether hiding it changes the picture. With `only`
+ * just these, each compared with a picture from a moment before: the buttons of a film that runs may go
+ * in the meantime, and what changed then was not what was hidden.
+ */
+async function drawn(
+  page: Page,
+  only?: ReadonlySet<number>,
+): Promise<Map<number, { name: string; seen: boolean }>> {
   await wholePage(page);
   const groups = await page.evaluate(async () => {
     await window.probes.hide([]);
     return window.probes.graphics();
   });
-  const all = await pixels(page);
+  let all = await pixels(page);
   const found = new Map<number, { name: string; seen: boolean }>();
-  for (const group of groups) {
+  for (const whole of groups) {
+    const group = only ? whole.filter(({ at }) => only.has(at)) : whole;
+    if (group.length === 0) continue;
+    if (only) {
+      await page.evaluate(() => window.probes.hide([]));
+      all = await pixels(page);
+    }
     const ats = group.map(({ at }) => at);
     await page.evaluate((ats) => window.probes.hide(ats), ats);
     const without = await pixels(page);
@@ -289,7 +302,7 @@ export const checks: Readonly<
     // What nobody sees with ordinary colours either hasn't vanished.
     await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "none" });
     await openCalm(page, shown);
-    const ordinary = await drawn(page);
+    const ordinary = await drawn(page, new Set(gone.map(([at]) => at)));
     return gone
       .filter(([at]) => ordinary.get(at)?.seen)
       .map(([, { name }]) => `${name} can't be seen in forced colours`);

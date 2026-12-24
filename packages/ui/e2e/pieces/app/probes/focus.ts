@@ -139,8 +139,13 @@ export async function leave(at: number): Promise<Box | undefined> {
   const el = stops[at];
   if (!el?.isConnected) return undefined;
   el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
-  // What an effect of React's puts out again needs a moment more.
+  // What an effect of React's puts out again needs a moment more. On a slow computer such an effect may
+  // answer the stop before this one, and give the focus back to it: then it has to go again.
   await frames(2);
+  for (let i = 0; i < 5 && document.activeElement !== document.body; i++) {
+    blur();
+    await frames(2);
+  }
   const { x, y, width, height } = el.getBoundingClientRect();
   return { x, y, width, height };
 }
