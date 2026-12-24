@@ -55,3 +55,13 @@ test("the button for the rest moves the focus to the first chip it brings", asyn
   await expect(group.getByRole("radio", { name: "Lund" })).toBeFocused();
   await expect(group.getByRole("radio")).toHaveCount(9);
 });
+
+test("a row that is out of use can still be scrolled by the keys, and has a name", async ({
+  page,
+}) => {
+  await open(page);
+  const row = page.getByRole("region", { name: "Closed" });
+  await expect(row).toHaveAttribute("tabindex", "0");
+  // One that has chips to focus is no stop of its own.
+  await expect(page.getByRole("region", { name: "Scroll" })).toHaveCount(0);
+});

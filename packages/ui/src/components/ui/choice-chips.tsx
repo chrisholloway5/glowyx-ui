@@ -12,6 +12,7 @@ import {
   type ComponentPropsWithoutRef,
   createContext,
   forwardRef,
+  type HTMLAttributes,
   isValidElement,
   type ReactNode,
   useContext,
@@ -313,10 +314,20 @@ export const ChoiceChips = forwardRef<HTMLDivElement, ChoiceChipsProps>(function
     ),
     "aria-describedby": [describedBy, hasMax && hintId].filter(Boolean).join(" ") || undefined,
     disabled,
-    children: (
-      <>
+    // Base UI knows the Field's label and whether the Field is disabled.
+    render: (own: HTMLAttributes<HTMLDivElement>, state: { disabled: boolean }) => (
+      <div {...own}>
         {overflow === "scroll" ? (
-          <ScrollFade axis="x" size={6} {...rowProps} />
+          <ScrollFade
+            axis="x"
+            size={6}
+            {...rowProps}
+            // With no chip to focus, the row itself is a Tab stop, to be scrolled by the keys.
+            {...(state.disabled && {
+              "aria-label": own["aria-label"],
+              "aria-labelledby": own["aria-labelledby"],
+            })}
+          />
         ) : (
           <div {...rowProps} />
         )}
@@ -326,7 +337,7 @@ export const ChoiceChips = forwardRef<HTMLDivElement, ChoiceChipsProps>(function
           </p>
         )}
         {region}
-      </>
+      </div>
     ),
   };
 

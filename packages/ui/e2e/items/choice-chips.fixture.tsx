@@ -1,4 +1,4 @@
-import { ChoiceChip, ChoiceChips } from "glowyx-ui";
+import { ChoiceChip, ChoiceChips, Field, FieldLabel } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const cities = ["Oslo", "Bergen", "Malmö", "Lund", "Turku", "Espoo", "Aarhus", "Odense", "Umeå"];
@@ -19,6 +19,10 @@ createRoot(document.getElementById("root") as HTMLElement).render(
     <ChoiceChips aria-label="More" overflow="more" limit={3}>
       {chips}
     </ChoiceChips>
+    <Field disabled>
+      <FieldLabel>Closed</FieldLabel>
+      <ChoiceChips overflow="scroll">{chips}</ChoiceChips>
+    </Field>
     <div style={{ height: 2000 }} />
   </main>,
 );
