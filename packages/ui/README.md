@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->165 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->168 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -132,7 +132,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 <!-- sync:groups -->
 
 - **Forms and inputs** (36): Autocomplete, Button, Button Group, Character Count, Checkbox, Choice Card, Color Swatch Picker, Combobox, Copy Button, Error Summary, Field, Field Trigger [and 24 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#forms)
-- **Dates and times** (4): Date Field, Date Presets, Relative Time, Time Field
+- **Dates and times** (7): Calendar Parts, Date Field, Date Presets, Relative Time, Time Field, Time Zone Select, Timer
 - **Data display** (13): Avatar, Badge, Card, File Type Icon, Icon Tile, Illustration, Kbd, Show More, Stat, Status, Table, Tag [and 1 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#data-display)
 - **Media** (7): Avatar Extras, Device Frame, Image, Image Cropper, Image Placeholder, Media Player, Waveform
 - **Navigation** (18): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Load More, Menubar, Nav List, Pager [and 6 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#navigation)
@@ -153,7 +153,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->7,499 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->7,625 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

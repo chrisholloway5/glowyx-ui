@@ -615,7 +615,7 @@ export const CalendarFrame = forwardRef<HTMLDivElement, CalendarFrameProps>(func
     >
       {/* biome-ignore lint/a11y/useSemanticElements: a fieldset can't be laid out like this, and Calendar may stand in one */}
       <div
-        ref={calendar.ref}
+        ref={calendar.ref as RefObject<HTMLDivElement>}
         role="group"
         data-slot="calendar-frame"
         data-size={size}

@@ -437,6 +437,18 @@
       ]
     },
     {
+      "name": "calendar-parts",
+      "type": "registry:ui",
+      "title": "Calendar Parts",
+      "description": "The month, its header, its keys and its days: what all calendars here are made of.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/calendar-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-field",
       "type": "registry:ui",
       "title": "Date Field",
@@ -480,6 +492,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/time-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-zone-select",
+      "type": "registry:ui",
+      "title": "Time Zone Select",
+      "description": "Find a time zone by city, country, short name or offset, with its time right now.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/time-zone-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timer",
+      "type": "registry:ui",
+      "title": "Timer",
+      "description": "A stopwatch or a set time that runs down, with start, pause and laps.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/timer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6582,6 +6618,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/time-zone.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "time-zone-select-data",
+      "type": "registry:lib",
+      "title": "Time zone places",
+      "description": "The country and the short names of each time zone, for Time Zone Select.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/time-zone-select-data.ts",
           "type": "registry:lib"
         }
       ]

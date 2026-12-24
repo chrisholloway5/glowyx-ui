@@ -133,6 +133,10 @@
       "types": "./dist/lib/button-variants.d.ts",
       "default": "./dist/lib/button-variants.js"
     },
+    "./calendar-parts": {
+      "types": "./dist/components/ui/calendar-parts.d.ts",
+      "default": "./dist/components/ui/calendar-parts.js"
+    },
     "./callout": {
       "types": "./dist/components/ui/callout.d.ts",
       "default": "./dist/components/ui/callout.js"
@@ -904,6 +908,14 @@
     "./time-zone": {
       "types": "./dist/lib/time-zone.d.ts",
       "default": "./dist/lib/time-zone.js"
+    },
+    "./time-zone-select": {
+      "types": "./dist/components/ui/time-zone-select.d.ts",
+      "default": "./dist/components/ui/time-zone-select.js"
+    },
+    "./timer": {
+      "types": "./dist/components/ui/timer.d.ts",
+      "default": "./dist/components/ui/timer.js"
     },
     "./toast": {
       "types": "./dist/components/ui/toast.d.ts",

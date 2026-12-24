@@ -33,6 +33,7 @@ import breadcrumbsMenuItem from "../content/items/breadcrumbs-menu.ts";
 import buttonItem from "../content/items/button.ts";
 import buttonGroupItem from "../content/items/button-group.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
+import calendarPartsItem from "../content/items/calendar-parts.ts";
 import calloutItem from "../content/items/callout.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
@@ -429,6 +430,9 @@ import themeIconItem from "../content/items/theme-icon.ts";
 import tiltCardItem from "../content/items/tilt-card.ts";
 import timeFieldItem from "../content/items/time-field.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
+import timeZoneSelectItem from "../content/items/time-zone-select.ts";
+import timeZoneSelectDataItem from "../content/items/time-zone-select-data.ts";
+import timerItem from "../content/items/timer.ts";
 import toastItem from "../content/items/toast.ts";
 import toggleItem from "../content/items/toggle.ts";
 import toggleGroupItem from "../content/items/toggle-group.ts";
@@ -569,10 +573,13 @@ export const items: readonly Item[] = [
   textareaItem,
   toggleItem,
   toggleGroupItem,
+  calendarPartsItem,
   dateFieldItem,
   datePresetsItem,
   relativeTimeItem,
   timeFieldItem,
+  timeZoneSelectItem,
+  timerItem,
   avatarItem,
   badgeItem,
   cardItem,
@@ -1040,6 +1047,7 @@ export const items: readonly Item[] = [
   textPiecesItem,
   textRectsItem,
   timeZoneItem,
+  timeZoneSelectDataItem,
   toggleStyleItem,
   toneStylesItem,
   treeDataItem,
