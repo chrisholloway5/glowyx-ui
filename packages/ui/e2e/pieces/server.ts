@@ -20,7 +20,11 @@ import type { Job, Page } from "./server-run.ts";
 
 const here = import.meta.dirname;
 const versions = [18, 19] as const;
-const react18: object = createRequire(import.meta.url)("react-18");
+const react18: { version: string } = createRequire(import.meta.url)("react-18");
+// An update of the packages behind these names would leave React 18 untested, and nothing else would say so.
+if (!react18.version.startsWith("18.")) {
+  throw new Error(`react-18 is React ${react18.version}: package.json has to keep it at 18`);
+}
 
 async function buildFor(react: (typeof versions)[number], outDir: string): Promise<void> {
   const base = shared();
