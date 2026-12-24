@@ -10196,6 +10196,18 @@
       ]
     },
     {
+      "name": "hold-notice",
+      "type": "registry:component",
+      "title": "Hold Notice",
+      "description": "Says until when seats, a table or a time are kept for you, and lets you have longer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/hold-notice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "horizon-chart-bands",
       "type": "registry:lib",
       "title": "Horizon Chart Bands",
@@ -10659,6 +10671,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/option-tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "order-states",
+      "type": "registry:lib",
+      "title": "Order States",
+      "description": "What each state of an order, parcel, return or refund is called and what it allows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/order-states.ts",
           "type": "registry:lib"
         }
       ]
@@ -11360,6 +11384,18 @@
       ]
     },
     {
+      "name": "shop-query",
+      "type": "registry:lib",
+      "title": "Shop Query",
+      "description": "Keeps filters, sorting and page of a product list in the address, for any router.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/shop-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "site-page",
       "type": "registry:component",
       "title": "Site Page",
@@ -12051,6 +12087,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-journey-map-paper.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-list-place",
+      "type": "registry:hook",
+      "title": "useListPlace",
+      "description": "Brings people back to the same product in a list when they return from its page.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-list-place.ts",
           "type": "registry:hook"
         }
       ]

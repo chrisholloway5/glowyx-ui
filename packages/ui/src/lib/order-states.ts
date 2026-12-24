@@ -352,7 +352,7 @@ export interface ActionableOrder {
   shipments?: readonly StatedShipment[] | undefined;
   lines?: readonly { notReturnable?: string | undefined }[] | undefined;
   /** Set when somebody collects it: there is no address to change. */
-  pickup?: unknown;
+  pickup?: unknown | undefined;
   payBy?: OrderLimit | null | undefined;
   cancelBy?: OrderLimit | null | undefined;
   changeAddressBy?: OrderLimit | null | undefined;

@@ -18,7 +18,7 @@
  * // Next.js. A page on the server passes its `await searchParams` to readShopQuery in the same way.
  * const address = useSearchParams();
  * const query = readShopQuery(coats, address);
- * const change = (part: Partial<ShopQuery<typeof coats>>) =>
+ * const change = (part: ShopQueryChange<typeof coats>) =>
  *   router.push(shopQueryHref(coats, query, part, address));
  *
  * @example
@@ -65,6 +65,11 @@ type ValueOf<Group> = Group extends "many"
 /** What the address says, with a value for every group. */
 export type ShopQuery<Schema extends ShopQuerySchema> = {
   [Name in keyof Schema]: ValueOf<Schema[Name]>;
+};
+
+/** Some groups of a query. One that is `undefined` has its default. */
+export type ShopQueryChange<Schema extends ShopQuerySchema> = {
+  [Name in keyof Schema]?: ValueOf<Schema[Name]> | undefined;
 };
 
 /**
@@ -166,7 +171,7 @@ export function readShopQuery<const Schema extends ShopQuerySchema>(
  */
 export function writeShopQuery<const Schema extends ShopQuerySchema>(
   schema: Schema,
-  query: Partial<ShopQuery<Schema>>,
+  query: ShopQueryChange<Schema>,
   current: ShopAddress = "",
 ): URLSearchParams {
   const params = new URLSearchParams();
@@ -187,10 +192,10 @@ export function writeShopQuery<const Schema extends ShopQuerySchema>(
 export function changeShopQuery<const Schema extends ShopQuerySchema>(
   schema: Schema,
   query: ShopQuery<Schema>,
-  change: Partial<ShopQuery<Schema>>,
+  change: ShopQueryChange<Schema>,
 ): ShopQuery<Schema> {
   const names = Object.keys(schema);
-  const next = { ...query, ...change };
+  const next = { ...query, ...change } as ShopQuery<Schema>;
   for (const name of names) {
     if (next[name] === undefined) {
       Object.assign(next, { [name]: read(schema[name] as ShopQueryGroup, []) });
@@ -213,7 +218,7 @@ export function changeShopQuery<const Schema extends ShopQuerySchema>(
 export function shopQueryHref<const Schema extends ShopQuerySchema>(
   schema: Schema,
   query: ShopQuery<Schema>,
-  change: Partial<ShopQuery<Schema>>,
+  change: ShopQueryChange<Schema>,
   current: ShopAddress = "",
 ): string {
   const [path] = takeApart(current);

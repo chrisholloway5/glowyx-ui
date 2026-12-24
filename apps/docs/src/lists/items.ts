@@ -444,6 +444,7 @@ import heroPartsItem from "../content/items/hero-parts.ts";
 import hierarchyDataItem from "../content/items/hierarchy-data.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
+import holdNoticeItem from "../content/items/hold-notice.ts";
 import horizonChartItem from "../content/items/horizon-chart.ts";
 import horizonChartBandsItem from "../content/items/horizon-chart-bands.ts";
 import hotkeyItem from "../content/items/hotkey.ts";
@@ -561,6 +562,7 @@ import opinionScaleItem from "../content/items/opinion-scale.ts";
 import optionTreeItem from "../content/items/option-tree.ts";
 import orbitItem from "../content/items/orbit.ts";
 import orderCardItem from "../content/items/order-card.ts";
+import orderStatesItem from "../content/items/order-states.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
@@ -705,6 +707,7 @@ import setupChecklistItem from "../content/items/setup-checklist.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shopDataItem from "../content/items/shop-data.ts";
+import shopQueryItem from "../content/items/shop-query.ts";
 import showMoreItem from "../content/items/show-more.ts";
 import sidebarItem from "../content/items/sidebar.ts";
 import sidenoteItem from "../content/items/sidenote.ts";
@@ -884,6 +887,7 @@ import useJourneyMapPaperItem from "../content/items/use-journey-map-paper.ts";
 import useKeyboardInsetItem from "../content/items/use-keyboard-inset.ts";
 import useLayoutMotionItem from "../content/items/use-layout-motion.ts";
 import useLeaveGuardItem from "../content/items/use-leave-guard.ts";
+import useListPlaceItem from "../content/items/use-list-place.ts";
 import useLoaderItem from "../content/items/use-loader.ts";
 import useLongPressItem from "../content/items/use-long-press.ts";
 import useMediaQueryItem from "../content/items/use-media-query.ts";
@@ -1776,6 +1780,7 @@ export const items: readonly Item[] = [
   hierarchyDataItem,
   highlightCodeItem,
   holdHiddenInputsItem,
+  holdNoticeItem,
   horizonChartBandsItem,
   hotkeyItem,
   iconPartsItem,
@@ -1815,6 +1820,7 @@ export const items: readonly Item[] = [
   observeSizeItem,
   offsetBoxItem,
   optionTreeItem,
+  orderStatesItem,
   useOverlayBodyItem,
   overlayFrameItem,
   packingLayoutItem,
@@ -1873,6 +1879,7 @@ export const items: readonly Item[] = [
   sequenceDiagramRowsItem,
   sheetHeightsItem,
   shopDataItem,
+  shopQueryItem,
   sitePageItem,
   skipLinkTargetItem,
   sliderMathItem,
@@ -1931,6 +1938,7 @@ export const items: readonly Item[] = [
   useHierarchyViewItem,
   useIconMotionItem,
   useJourneyMapPaperItem,
+  useListPlaceItem,
   useLoaderItem,
   usePartItem,
   usePointerFollowItem,

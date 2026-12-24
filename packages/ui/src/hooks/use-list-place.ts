@@ -241,7 +241,7 @@ interface Visit {
   /** Null when there is nothing to go back to, or no more. */
   place: Place | null;
   /** What `onNeed` gave, once it was called. */
-  asked?: { answer: unknown };
+  asked?: { answer: unknown } | undefined;
 }
 
 /**
