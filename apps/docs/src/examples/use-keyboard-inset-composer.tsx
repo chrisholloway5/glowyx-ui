@@ -45,7 +45,8 @@ export default function UseKeyboardInsetComposer() {
             close();
           }}
           onKeyDown={(event) => {
-            if (event.key === "Escape") close();
+            // Escape in the middle of a word written with an input method belongs to that word.
+            if (event.key === "Escape" && !event.nativeEvent.isComposing) close();
           }}
         >
           <Input
