@@ -4,7 +4,7 @@ import { VirtualList } from "glowyx-ui";
 
 const subjects = ["Rent", "Ferry tickets", "Paint", "Rope", "Coffee beans", "Lamp oil", "Stamps"];
 
-const receipts = Array.from({ length: 2000 }, (_, index) => ({
+const receipts = Array.from({ length: 600 }, (_, index) => ({
   id: 7000 + index,
   subject: subjects[(index * 5) % subjects.length],
   amount: (((index * 37) % 900) / 10 + 4).toFixed(2),
@@ -15,7 +15,7 @@ export default function VirtualListFindInPage() {
     <VirtualList
       items={receipts}
       getKey={({ id }) => id}
-      // All of them are in the page: press Ctrl+F and look for 8999.
+      // All of them are in the page: press Ctrl+F and look for 7599.
       strategy="css"
       estimate={45}
       label="Receipts"
