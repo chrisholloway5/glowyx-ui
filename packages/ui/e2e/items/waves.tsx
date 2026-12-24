@@ -1,4 +1,4 @@
-import { Waves } from "glowyx-ui";
+import { Waves, type WavesOwnProps } from "glowyx-ui";
 import { type CSSProperties, useState } from "react";
 
 /** The parent, with the three declarations the docs name. */
@@ -37,10 +37,10 @@ export function Hero() {
   );
 }
 
-function Alone({ style }: { style?: CSSProperties }) {
+function Alone(props: WavesOwnProps & { style?: CSSProperties }) {
   return (
     <section style={{ ...parent, height: "100vh" }}>
-      <Waves style={style} />
+      <Waves {...props} />
     </section>
   );
 }
@@ -56,4 +56,12 @@ export function Sunk() {
 
 export function FromTheTop() {
   return <Alone style={{ rotate: "180deg" }} />;
+}
+
+export function Coloured() {
+  return <Alone colors={["red", "blue", "lime"]} />;
+}
+
+export function Quick() {
+  return <Alone speed={2} />;
 }

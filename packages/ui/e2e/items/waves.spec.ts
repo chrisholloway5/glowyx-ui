@@ -1,5 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
-import { effectPage, expectGoesOnFromPause, testEffectPage, worstContrast } from "./page.js";
+import {
+  animations,
+  effectPage,
+  expectGoesOnFromPause,
+  states,
+  testEffectPage,
+  worstContrast,
+} from "./page.js";
 
 const { open } = effectPage("waves");
 testEffectPage("waves", open, { scene: "Hero", continuous: true });
@@ -22,6 +29,49 @@ test("fills its section, lets clicks through, and is gone on paper and in forced
   if (browserName === "webkit") return; // It has no forced colours.
   await page.emulateMedia({ media: "screen", forcedColors: "active" });
   await expect(root).toBeHidden();
+});
+
+test("paints three colours from the crest down, and one more on each nearer swell", async ({
+  page,
+}) => {
+  for (const [scene, colours] of [
+    ["Bare", ["var(--glow-1)", "var(--glow-2)", "var(--glow-3)"]],
+    ["Coloured", ["red", "blue", "lime"]],
+  ] as const) {
+    const root = await open(page, scene);
+    const { painted, wanted } = await root.evaluate((el, colours) => {
+      const wanted = colours.map((colour) => {
+        const probe = document.createElement("span");
+        probe.style.color = colour;
+        document.body.append(probe);
+        const { color } = getComputedStyle(probe);
+        probe.remove();
+        return color;
+      });
+      const painted = [...el.querySelectorAll("[data-waves-swell]")].map((swell) =>
+        [...swell.querySelectorAll("path")].map((path) => getComputedStyle(path).stroke),
+      );
+      return { painted, wanted };
+    }, colours);
+    expect(new Set(wanted).size, scene).toBe(3);
+    expect(painted, scene).toEqual([wanted.slice(0, 1), wanted.slice(0, 2), wanted]);
+  }
+});
+
+test("each swell moves at its own pace, and speed 2 halves the time of all three", async ({
+  page,
+}) => {
+  for (const [scene, seconds] of [
+    ["Bare", [34, 27, 20]],
+    ["Quick", [17, 13.5, 10]],
+  ] as const) {
+    const root = await open(page, scene);
+    await expect.poll(() => states(root), scene).toEqual(["running", "running", "running"]);
+    expect(
+      (await animations(root)).map((animation) => animation.seconds),
+      scene,
+    ).toEqual(seconds);
+  }
 });
 
 /** The largest difference in any colour channel of two pictures of one size, from 0 to 255. */
