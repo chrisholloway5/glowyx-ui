@@ -1,8 +1,10 @@
+import { askOf, NameList, namesOf } from "./search/fit.ts";
+
 /** A piece as every gallery and the search know it. */
 export type NameRow = readonly [
   id: string,
   title: string,
-  /** What else people call it, each name after ", ". */
+  /** What else people call it, each name after ", ", the most wanted first. */
   words: string,
   /** What stands beside its name in a list: "Forms and inputs". */
   tag: string,
@@ -10,44 +12,35 @@ export type NameRow = readonly [
   flags: string,
 ];
 
-/** Lower case, without accents, and "colour" as "color", in words. */
-const wordsOf = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replaceAll("colour", "color")
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean);
+/** Made ready once for each list. */
+const ready = new WeakMap<readonly NameRow[], NameList>();
 
-/** How well a piece fits, from 0 for its very name to 4. `undefined` when it doesn't. */
-function rankOf([, title, names]: NameRow, wanted: readonly string[]): number | undefined {
-  const asked = wanted.join("");
-  const own = wordsOf(title);
-  // Names people write as one word or as two: "checkbox", "check box".
-  const others = names.split(", ").map(wordsOf);
-  const joined = others.map((words) => words.join(""));
-  const starts = (words: readonly string[]) =>
-    wanted.every((part) => words.some((word) => word.startsWith(part)));
-  if (own.join("") === asked) return 0;
-  if (own.join("").startsWith(asked) || joined.includes(asked)) return 1;
-  if (starts(own)) return 2;
-  if (joined.some((name) => name.startsWith(asked))) return 3;
-  if (starts([...own, own.join(""), ...others.flat(), ...joined])) return 4;
+/** The names of a list, ready to be searched. Its first call takes some milliseconds. */
+export function readyList(rows: readonly NameRow[]): NameList {
+  let list = ready.get(rows);
+  if (!list) {
+    list = new NameList(
+      rows.map(([, title, words]) => namesOf(title, words ? words.split(", ") : [])),
+    );
+    ready.set(rows, list);
+  }
+  return list;
 }
 
 /**
- * The pieces that every word of `query` fits, the best first: each starts a word of the title or of
- * another name for the piece. "date pick" finds Date Picker. Without a word it gives them all as they are.
+ * The pieces that every word of `query` fits, the best first: each word begins one in the title or in
+ * another name for the piece. "date pick" finds Date Picker, and "dailog" Dialog, because nothing is
+ * called that. Without a word it gives them all as they are. Search counts with it too, so a gallery
+ * that filters with it shows as many as search promised.
  */
 export function findPieces(rows: readonly NameRow[], query: string): readonly NameRow[] {
-  const wanted = wordsOf(query);
-  if (wanted.length === 0) return rows;
-  return rows
-    .flatMap((row) => {
-      const rank = rankOf(row, wanted);
-      return rank === undefined ? [] : [{ row, rank }];
-    })
-    .sort((a, b) => a.rank - b.rank)
-    .map(({ row }) => row);
+  const ask = askOf(query);
+  if (!ask) return rows;
+  const list = readyList(rows);
+  const fitting = list.score(ask);
+  const found = fitting.size > 0 ? fitting : list.scoreWithSlip(ask);
+  // Equal ones keep the order of the list.
+  return [...found]
+    .sort(([a, { score: one }], [b, { score: other }]) => other - one || a - b)
+    .map(([at]) => rows[at] as NameRow);
 }

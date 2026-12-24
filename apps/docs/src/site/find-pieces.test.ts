@@ -31,7 +31,13 @@ describe("findPieces", () => {
   it("asks that every word fits, each at the start of a word", () => {
     expect(found("drop list")).toEqual(["Select"]);
     expect(found("drop window")).toEqual([]);
-    expect(found("ialog")).toEqual([]);
+    expect(found("log")).toEqual([]);
+  });
+
+  it("forgives one slip when nothing is called that", () => {
+    expect(found("dailog")).toEqual(["Dialog", "Alert Dialog"]);
+    expect(found("chekbox")).toEqual(["Checkbox"]);
+    expect(found("dail")).toEqual([]);
   });
 
   it("finds a name written as one word or as two", () => {
