@@ -190,6 +190,28 @@ describe("Poll", () => {
     expect(answer("Friday")).toBeChecked();
   });
 
+  it("keeps an answer of one's own that didn't get through, and says so", async () => {
+    const onAddOption = vi.fn().mockRejectedValueOnce(new Error("offline"));
+    render(<Days onAddOption={onAddOption} />);
+    const field = screen.getByRole("textbox", { name: "Another answer" });
+    await userEvent.type(field, "Saturday{Enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your answer didn't get through.");
+    expect(field).toHaveValue("Saturday");
+    await userEvent.type(field, "s");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("forgets a marked answer that is taken away", async () => {
+    const onVote = vi.fn();
+    const { rerender } = render(<Days multiple={1} onVote={onVote} />);
+    await userEvent.click(answer("Friday", "checkbox"));
+    rerender(<Days multiple={1} onVote={onVote} options={days.slice(0, 2)} />);
+    expect(vote()).toBeDisabled();
+    await userEvent.click(answer("Thursday", "checkbox"));
+    await userEvent.click(vote());
+    expect(onVote).toHaveBeenCalledExactlyOnceWith(["thu"]);
+  });
+
   it("can't be voted in while disabled", () => {
     render(<Days disabled defaultValue={[]} />);
     expect(vote()).toBeDisabled();

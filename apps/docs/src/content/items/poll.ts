@@ -67,7 +67,7 @@ const props: PropDocs<PollOwnProps> = {
   onAddOption: {
     type: "(text: string) => void | Promise<void>",
     description:
-      "Adds a field for an answer of one's own. Put the answer in options; a promise keeps the button busy until then.",
+      "Adds a field for an answer of one's own. Put the answer in options; a promise keeps the button busy until then. When it is rejected the text stays, with a message.",
   },
   disabled: {
     type: "boolean",
@@ -184,6 +184,11 @@ const labels: PropDocs<PollLabels> = {
     description: "The field for an answer of one's own.",
   },
   addOption: { type: "string", default: '"Add"', description: "The button beside it." },
+  addFailed: {
+    type: "string",
+    default: '"Your answer didn\'t get through."',
+    description: "Stands below them when the promise of onAddOption is rejected.",
+  },
 };
 
 const result: PropDocs<PollResult> = {

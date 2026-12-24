@@ -83,6 +83,8 @@ export interface PollLabels {
   /** The field for an answer of one's own, and its button. */
   newOption: string;
   addOption: string;
+  /** The message below them when the answer didn't get through. */
+  addFailed: string;
 }
 
 const englishLabels: PollLabels = {
@@ -105,6 +107,7 @@ const englishLabels: PollLabels = {
   several: "Several answers were possible",
   newOption: "Another answer",
   addOption: "Add",
+  addFailed: "Your answer didn't get through.",
 };
 
 export interface PollOwnProps {
@@ -278,7 +281,8 @@ export const Poll = forwardRef<HTMLDivElement, PollProps>(function Poll(
   const multiple = multipleProp !== false;
   const max =
     typeof multipleProp === "number" ? Math.max(1, multipleProp) : Number.POSITIVE_INFINITY;
-  const marked = draft ?? value;
+  // One that is gone from the options can't be seen, and so not be taken back.
+  const marked = (draft ?? value).filter((id) => options.some((option) => option.id === id));
   const hasVoted = value.length > 0;
   const choosing = !closed && (!hasVoted || changing);
   const shows =
@@ -525,7 +529,7 @@ function NewOption() {
   const { labels, onAddOption, options, multiple, max, marked, mark, size, disabled } =
     usePoll("PollOptions");
   const [text, setText] = useState("");
-  const { run, pending } = useAsyncAction<void, [string]>(
+  const { run, pending, error, reset } = useAsyncAction<void, [string]>(
     async (_, added) => onAddOption?.(added),
     {
       onSuccess: () => setText(""),
@@ -544,14 +548,18 @@ function NewOption() {
     }
   };
   return (
-    <div data-slot="poll-new-option" className="flex min-w-0 gap-2">
+    <div data-slot="poll-new-option" className="flex min-w-0 flex-wrap gap-2">
       <Input
+        className="min-w-0 flex-1"
         size={size}
         value={text}
         aria-label={labels.newOption}
         placeholder={labels.newOption}
         disabled={disabled}
-        onChange={(event) => setText(event.target.value)}
+        onChange={(event) => {
+          setText(event.target.value);
+          if (error !== null) reset();
+        }}
         onKeyDown={(event) => {
           if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
           // It would send a form around the poll.
@@ -568,6 +576,15 @@ function NewOption() {
       >
         {labels.addOption}
       </Button>
+      {error !== null && (
+        <span
+          role="alert"
+          data-slot="poll-add-error"
+          className="basis-full text-[0.8125rem]/5 text-destructive"
+        >
+          {labels.addFailed}
+        </span>
+      )}
     </div>
   );
 }
