@@ -156,6 +156,56 @@ describe("useAutosave", () => {
     expect(sent()).toEqual(["b", "c", "d", "e"]);
   });
 
+  it("flush waits for what was typed while it ran", async () => {
+    const { set, sent, state, answer } = setup("a");
+    set({ value: "b" });
+    await wait(800);
+    set({ value: "c" });
+    const said = vi.fn();
+    act(() => {
+      state().flush().then(said);
+    });
+    set({ value: "d" });
+    await answer(0);
+    expect(said).not.toHaveBeenCalled();
+    expect(sent()).toEqual(["b", "d"]);
+    await answer(1);
+    expect(said).toHaveBeenCalledExactlyOnceWith(true);
+  });
+
+  it("saves a new change at once on blur and when hidden, also after a failure", async () => {
+    const { set, sent, refuse } = setup("a");
+    set({ value: "b" });
+    await wait(800);
+    await refuse(0);
+    // Nothing new: the failed save keeps its own time.
+    hide("hidden");
+    expect(sent()).toEqual(["b"]);
+    set({ value: "c" });
+    hide("hidden");
+    expect(sent()).toEqual(["b", "c"]);
+    await refuse(1);
+    set({ value: "d" });
+    act(() => {
+      document.body.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    });
+    await wait(0);
+    expect(sent()).toEqual(["b", "c", "d"]);
+  });
+
+  it("waits for a pause also after changes were held back for long", async () => {
+    const { set, sent } = setup("a");
+    set({ value: "ada@", enabled: false });
+    await wait(20_000);
+    set({ value: "ada@b.co", enabled: true });
+    await wait(300);
+    set({ value: "ada@b.com" });
+    await wait(799);
+    expect(sent()).toEqual([]);
+    await wait(1);
+    expect(sent()).toEqual(["ada@b.com"]);
+  });
+
   it("tries again after 2, 8 and 30 seconds, and then waits for somebody", async () => {
     vi.spyOn(Math, "random").mockReturnValue(0);
     const { set, sent, state, refuse, answer } = setup("a");

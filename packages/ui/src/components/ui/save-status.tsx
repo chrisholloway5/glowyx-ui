@@ -131,7 +131,7 @@ function createSaver<T>(opened: InstantLike | null | undefined) {
   let mayPass = true;
 
   let timer: ReturnType<typeof setTimeout> | undefined;
-  /** When the oldest change that waits was made. */
+  /** When the oldest change that waits for its pause was made. `null` when none does. */
   let since: number | null = null;
   /** Its wait is over, and the request before it isn't. */
   let due = false;
@@ -190,21 +190,21 @@ function createSaver<T>(opened: InstantLike | null | undefined) {
       known = { value: request.value };
       tries = 0;
       savedAt = Date.now();
-      if (due) send();
-      if (!sending) answer(true);
+      // Somebody who waits for a flush wants also what was typed since.
+      if (due || waiters.length > 0) send();
+      if (!sending) answer(!isUnsaved());
     }
     publish();
   }
 
   function send() {
     rest();
+    since = null;
     if (!isUnsaved() || !current) {
-      since = null;
       due = false;
     } else if (sending) {
       due = true;
     } else if (online && options.enabled !== false) {
-      since = null;
       due = false;
       const controller = new AbortController();
       const request = {
@@ -295,14 +295,14 @@ function createSaver<T>(opened: InstantLike | null | undefined) {
     /** Somebody has gone on to something else. A failed save keeps its own time. */
     onBlur() {
       // Later: some fields put their value right as they lose the focus.
-      if (timer !== undefined && !failure)
+      if (since !== null)
         setTimeout(() => {
-          if (timer !== undefined && !failure) send();
+          if (since !== null) send();
         }, 0);
     },
     onVisibility() {
       if (document.visibilityState === "hidden") {
-        if (!failure) send();
+        if (since !== null) send();
       } else if (failure && mayPass) {
         // Back at the page, which may have slept: its tries were used up long ago.
         tries = 0;
