@@ -8,6 +8,8 @@ import addOnRulesItem from "../content/items/add-on-rules.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
 import addressDisplayItem from "../content/items/address-display.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
+import agentPlanItem from "../content/items/agent-plan.ts";
+import agentPlanTasksItem from "../content/items/agent-plan-tasks.ts";
 import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
@@ -697,6 +699,8 @@ import toggleGroupItem from "../content/items/toggle-group.ts";
 import toggleStyleItem from "../content/items/toggle-style.ts";
 import tokenSourceItem from "../content/items/token-source.ts";
 import toneStylesItem from "../content/items/tone-styles.ts";
+import toolApprovalItem from "../content/items/tool-approval.ts";
+import toolApprovalTextItem from "../content/items/tool-approval-text.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import tornadoChartItem from "../content/items/tornado-chart.ts";
@@ -1150,6 +1154,7 @@ export const items: readonly Item[] = [
   themeIconItem,
   transferProgressIconItem,
   volumeIconItem,
+  agentPlanItem,
   conversationListItem,
   conversationMarkerItem,
   generatedImageItem,
@@ -1158,6 +1163,7 @@ export const items: readonly Item[] = [
   modelMarkItem,
   promptCommandsItem,
   promptInputItem,
+  toolApprovalItem,
   voiceOrbItem,
   voicePickerItem,
   addToCartButtonItem,
@@ -1440,6 +1446,7 @@ export const items: readonly Item[] = [
   aboveKeyboardItem,
   addOnRulesItem,
   addressFormatsItem,
+  agentPlanTasksItem,
   answerCallsItem,
   arcPathItem,
   articleDataItem,
@@ -1671,6 +1678,7 @@ export const items: readonly Item[] = [
   toggleStyleItem,
   tokenSourceItem,
   toneStylesItem,
+  toolApprovalTextItem,
   traceTreeItem,
   treeDataItem,
   treeLayoutItem,

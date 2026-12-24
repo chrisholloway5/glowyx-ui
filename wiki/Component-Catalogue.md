@@ -371,6 +371,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Agent Plan](https://chrisholloway5.github.io/glowyx-ui/docs/components/agent-plan/) | The tasks an agent means to do, ticked off as it goes, for people to check or change. |
 | [Conversation List](https://chrisholloway5.github.io/glowyx-ui/docs/components/conversation-list/) | The list of past chats: by day, with search, rename, pin and delete. |
 | [Conversation Marker](https://chrisholloway5.github.io/glowyx-ui/docs/components/conversation-marker/) | A line between messages: a new day, unread, a change of model, or a point to return to. |
 | [Generated Image](https://chrisholloway5.github.io/glowyx-ui/docs/components/generated-image/) | Keeps the place of a picture that a model is making, then shows it sharp. |
@@ -379,6 +380,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Model Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/model-mark/) | A neutral mark for a model or its maker, drawn from its name: no logos needed. |
 | [Prompt Commands](https://chrisholloway5.github.io/glowyx-ui/docs/components/prompt-commands/) | A list that opens as you type / or @ in a prompt, for commands, people and files. |
 | [Prompt Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/prompt-input/) | The box people write to an assistant in, with room for files, tools and Send. |
+| [Tool Approval](https://chrisholloway5.github.io/glowyx-ui/docs/components/tool-approval/) | Asks a person before the assistant does something, and shows exactly what it will do. |
 | [Voice Orb](https://chrisholloway5.github.io/glowyx-ui/docs/components/voice-orb/) | Shows whether a voice assistant listens, thinks or speaks, and moves with the sound. |
 | [Voice Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/voice-picker/) | Lets people hear voices and choose one, in a popup or as cards on the page. |
 

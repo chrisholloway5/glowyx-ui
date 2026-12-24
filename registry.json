@@ -3561,6 +3561,18 @@
       ]
     },
     {
+      "name": "agent-plan",
+      "type": "registry:ui",
+      "title": "Agent Plan",
+      "description": "The tasks an agent means to do, ticked off as it goes, for people to check or change.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/agent-plan.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conversation-list",
       "type": "registry:ui",
       "title": "Conversation List",
@@ -3652,6 +3664,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-approval",
+      "type": "registry:ui",
+      "title": "Tool Approval",
+      "description": "Asks a person before the assistant does something, and shows exactly what it will do.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tool-approval.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7662,6 +7686,18 @@
       ]
     },
     {
+      "name": "agent-plan-tasks",
+      "type": "registry:lib",
+      "title": "Agent Plan Tasks",
+      "description": "What becomes of an Agent Plan that is rewritten, and which part of it shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/agent-plan-tasks.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "answer-calls",
       "type": "registry:lib",
       "title": "Answer Calls",
@@ -10417,6 +10453,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/tone-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tool-approval-text",
+      "type": "registry:lib",
+      "title": "Tool Approval Text",
+      "description": "Finds the characters that nobody can see in what a Tool Approval shows.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tool-approval-text.ts",
           "type": "registry:lib"
         }
       ]

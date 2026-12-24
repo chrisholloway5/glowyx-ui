@@ -671,6 +671,7 @@ function Tasks() {
     wanted.current = { id: near?.id, part };
   };
 
+  const { ref: listRef } = order.groupProps("plan");
   return (
     <div ref={body} data-slot="agent-plan-tasks" className="@container/plan flex min-w-0 flex-col">
       {start > 0 && (
@@ -678,7 +679,7 @@ function Tasks() {
           {earlier ? labels.hideEarlier : labels.showEarlier(start)}
         </More>
       )}
-      <List ref={order.groupProps("plan").ref as Ref<HTMLOListElement>}>
+      <List ref={listRef as Ref<HTMLOListElement>}>
         {tasks.map(({ id, items: parts, ...task }) => {
           const place = movable.findIndex((it) => it.id === id);
           if (place < 0) {

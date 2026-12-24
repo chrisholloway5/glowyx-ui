@@ -620,6 +620,22 @@ export {
   type AddressDisplayProps,
 } from "./components/ui/address-display.js";
 export {
+  AgentPlan,
+  AgentPlanActions,
+  type AgentPlanActionsProps,
+  AgentPlanHeader,
+  type AgentPlanHeaderProps,
+  AgentPlanItem,
+  type AgentPlanItemOwnProps,
+  type AgentPlanItemProps,
+  type AgentPlanLabels,
+  AgentPlanList,
+  type AgentPlanListProps,
+  type AgentPlanOwnProps,
+  type AgentPlanProps,
+  type AgentPlanStatus,
+} from "./components/ui/agent-plan.js";
+export {
   Alert,
   AlertDescription,
   type AlertDescriptionProps,
@@ -3400,6 +3416,28 @@ export {
 } from "./components/ui/toggle.js";
 export { ToggleGroup, type ToggleGroupProps } from "./components/ui/toggle-group.js";
 export {
+  ToolApproval,
+  ToolApprovalActions,
+  type ToolApprovalActionsProps,
+  type ToolApprovalAnswer,
+  ToolApprovalDetail,
+  type ToolApprovalDetailOwnProps,
+  type ToolApprovalDetailProps,
+  ToolApprovalDetails,
+  type ToolApprovalDetailsProps,
+  type ToolApprovalLabels,
+  type ToolApprovalOwnProps,
+  type ToolApprovalProps,
+  ToolApprovalReceipt,
+  type ToolApprovalReceiptOwnProps,
+  type ToolApprovalReceiptProps,
+  type ToolApprovalRisk,
+  type ToolApprovalScope,
+  type ToolApprovalStatus,
+  ToolApprovalTitle,
+  type ToolApprovalTitleProps,
+} from "./components/ui/tool-approval.js";
+export {
   Tooltip,
   TooltipContent,
   type TooltipContentProps,
@@ -3994,6 +4032,7 @@ export {
   type WhyRenderChange,
 } from "./hooks/use-why-render.js";
 export { useWindowSize } from "./hooks/use-window-size.js";
+export type { AgentPlanTask, AgentPlanTaskStatus } from "./lib/agent-plan-tasks.js";
 export { answerCalls } from "./lib/answer-calls.js";
 export { audioPeaks, resamplePeaks } from "./lib/audio-peaks.js";
 export {

@@ -298,14 +298,8 @@ function useApproval({
   const locked = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [isLocked, setLocked] = useState(false);
-  /** Set when that happened while an answer was on its way. */
+  /** Set when the details changed while an answer was on its way. */
   const missed = useRef(false);
-  /** Something else will be done now than people have read. */
-  const touch = useStableCallback(() => {
-    if (!waiting) return;
-    if (decision) missed.current = true;
-    else lock();
-  });
   const lock = () => {
     locked.current = true;
     setLocked(true);
@@ -318,6 +312,12 @@ function useApproval({
       setLocked(false);
     }, LOCK);
   };
+  /** Something else will be done now than people have read. */
+  const touch = useStableCallback(() => {
+    if (!waiting) return;
+    if (decision) missed.current = true;
+    else lock();
+  });
   useEffect(
     () => () => {
       clearTimeout(timer.current);
@@ -539,14 +539,15 @@ const riskIcons: Record<ToolApprovalRisk, [LucideIcon, string]> = {
 };
 const settledIcons = { allowed: CheckIcon, denied: XIcon, expired: TimerOffIcon };
 
-export type ToolApprovalTitleProps = PartProps<"div">;
+/** Its `id` is ours: the whole is named by it. */
+export type ToolApprovalTitleProps = Omit<PartProps<"div">, "id">;
 
 /**
  * What the assistant wants to do, in a few words. It names the whole. The risk stands below it. Make it
  * a heading with `render={<h3 />}` where that fits.
  */
 export const ToolApprovalTitle = forwardRef<HTMLElement, ToolApprovalTitleProps>(
-  function ToolApprovalTitle({ id: _, ...props }, ref) {
+  function ToolApprovalTitle(props, ref) {
     const { id, labels, risk, reversible, status, waiting } = useContextOf("ToolApprovalTitle");
     const [Icon, tone] = waiting
       ? riskIcons[risk]
@@ -607,14 +608,15 @@ function PlainText({ children }: { children: string }) {
 /** Whether the rows stand in a list of terms. */
 const ListContext = createContext(false);
 
-export type ToolApprovalDetailsProps = PartProps<"div">;
+/** Its `id` is ours: the button of the receipt points to it. */
+export type ToolApprovalDetailsProps = Omit<PartProps<"div">, "id">;
 
 /**
  * What exactly will happen, open and in full: ToolApprovalDetail rows, a command as plain text, or
  * anything of your own, such as a diff. More than fits scrolls, and nothing is shortened.
  */
 export const ToolApprovalDetails = forwardRef<HTMLElement, ToolApprovalDetailsProps>(
-  function ToolApprovalDetails({ children, className, id: _, ...props }, ref) {
+  function ToolApprovalDetails({ children, className, ...props }, ref) {
     const { id, labels, waiting, open } = useContextOf("ToolApprovalDetails");
     const parts = Children.toArray(children);
     const isText = parts.length > 0 && parts.every((part) => typeof part !== "object");
@@ -1098,6 +1100,7 @@ const Receipt = forwardRef<HTMLElement, ToolApprovalReceiptProps & { approval: A
     const [hasDetails, setHasDetails] = useState(true);
     // Not a layout effect: those of a part run before the root is there.
     useEffect(() => {
+      // eslint-disable-next-line -- only the page knows which parts stand in the root
       setHasDetails(!!root.current?.querySelector("[data-slot=tool-approval-details]"));
     }, [root]);
 
