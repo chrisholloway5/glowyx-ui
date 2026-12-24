@@ -26,7 +26,7 @@ export default function TableBasic() {
           <TableHead>Order</TableHead>
           <TableHead>Customer</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead className="text-end">Amount</TableHead>
+          <TableHead numeric>Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -39,14 +39,14 @@ export default function TableBasic() {
             <TableCell>
               <Badge variant={order.variant}>{order.status}</Badge>
             </TableCell>
-            <TableCell className="text-end">{order.amount}</TableCell>
+            <TableCell numeric>{order.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total</TableCell>
-          <TableCell className="text-end">$429.50</TableCell>
+          <TableCell numeric>$429.50</TableCell>
         </TableRow>
       </TableFooter>
     </Table>

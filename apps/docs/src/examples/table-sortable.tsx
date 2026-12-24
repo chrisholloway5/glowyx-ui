@@ -57,7 +57,7 @@ export default function TableSortable() {
             <TableSortButton onClick={() => press("customer")}>Customer</TableSortButton>
           </TableHead>
           <TableHead>Status</TableHead>
-          <TableHead className="text-end" sort={sortOf("amount")}>
+          <TableHead numeric sort={sortOf("amount")}>
             <TableSortButton onClick={() => press("amount")}>Amount</TableSortButton>
           </TableHead>
         </TableRow>
@@ -72,14 +72,14 @@ export default function TableSortable() {
             <TableCell>
               <Badge variant={order.variant}>{order.status}</Badge>
             </TableCell>
-            <TableCell className="text-end">{money(order.amount)}</TableCell>
+            <TableCell numeric>{money(order.amount)}</TableCell>
           </TableRow>
         ))}
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total</TableCell>
-          <TableCell className="text-end">$429.50</TableCell>
+          <TableCell numeric>$429.50</TableCell>
         </TableRow>
       </TableFooter>
     </Table>

@@ -41,7 +41,7 @@ export default function TableSelectable() {
           </TableHead>
           <TableHead>Order</TableHead>
           <TableHead>Customer</TableHead>
-          <TableHead className="text-end">Amount</TableHead>
+          <TableHead numeric>Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -58,7 +58,7 @@ export default function TableSelectable() {
               {order.id}
             </TableHead>
             <TableCell>{order.customer}</TableCell>
-            <TableCell className="text-end">{order.amount}</TableCell>
+            <TableCell numeric>{order.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
