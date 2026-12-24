@@ -26,16 +26,17 @@ export interface MediaThumbnail {
 const TIME = String.raw`(?:(\d+):)?([0-5]?\d):([0-5]?\d)[.,](\d{3})`;
 const timing = new RegExp(String.raw`^\s*${TIME}\s*-->\s*${TIME}(?!\S)`);
 
-const entities: Readonly<Record<string, string>> = {
-  amp: "&",
-  lt: "<",
-  gt: ">",
-  quot: '"',
-  apos: "'",
-  nbsp: "\u00a0",
-  lrm: "\u200e",
-  rlm: "\u200f",
-};
+/** A map, as an object would also have an answer for `&constructor;`. */
+const entities = new Map([
+  ["amp", "&"],
+  ["lt", "<"],
+  ["gt", ">"],
+  ["quot", '"'],
+  ["apos", "'"],
+  ["nbsp", "\u00a0"],
+  ["lrm", "\u200e"],
+  ["rlm", "\u200f"],
+]);
 
 const seconds = (time: readonly (string | undefined)[]) => {
   const [hours, minutes, whole, thousandths] = time.map((part) => Number(part ?? 0));
@@ -55,7 +56,7 @@ const decode = (text: string) =>
   text.replace(/&(?:#x([\da-f]+)|#(\d+)|([a-z]+));/gi, (all, hex, decimal, name) => {
     if (hex) return character(Number.parseInt(hex, 16));
     if (decimal) return character(Number(decimal));
-    return entities[name] ?? all;
+    return entities.get(name) ?? all;
   });
 
 /** Letters, a slash or a time begin a tag. A bare `<`, as in "3 < 4", stays. */

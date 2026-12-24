@@ -101,6 +101,12 @@ Whole`;
     );
   });
 
+  it("leaves a name that is no character as it is", () => {
+    expect(cue("&constructor; &toString; &nobody;")?.text).toBe(
+      "&constructor; &toString; &nobody;",
+    );
+  });
+
   it("takes an SRT file too", () => {
     expect(parseVtt("1\r\n00:00:01,000 --> 00:00:02,500\r\nHello\r\n")).toEqual([
       { id: "1", start: 1, end: 2.5, text: "Hello" },
