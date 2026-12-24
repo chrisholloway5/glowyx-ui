@@ -79,6 +79,7 @@ describe("treemapLayout", () => {
       merged: null,
       value: 1803,
       level: 0,
+      parent: null,
       x: 0,
       y: 0,
       width: 300,
@@ -151,7 +152,9 @@ describe("treemapLayout", () => {
     const boxes = boxesOf(many, { least: 4 });
     expect(boxes).toHaveLength(3);
     const rest = boxes[2] as TreemapBox;
-    expect(rest).toMatchObject({ id: "///rest", node: null });
+    expect(rest).toMatchObject({ id: "///rest", node: null, open: false });
+    expect(rest.parent).toBe(boxes[0]?.parent);
+    expect(rest.parent?.name).toBe("All");
     expect(rest.merged).toHaveLength(500);
     expect(rest.value).toBeCloseTo(5, 9);
     expect(area(rest)).toBeCloseTo((5 / 8_005) * 240_000, 6);

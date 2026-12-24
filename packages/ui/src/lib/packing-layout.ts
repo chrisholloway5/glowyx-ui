@@ -28,11 +28,7 @@ export interface PackHierarchyOptions {
 }
 
 /** A circle, with its middle measured from the start and the top of the whole. */
-export type PackedCircle<T = HierarchyNode> = HierarchyMark<T> &
-  Circle & {
-    /** Whether its children are drawn inside. */
-    open: boolean;
-  };
+export type PackedCircle<T = HierarchyNode> = HierarchyMark<T> & Circle;
 
 const square = (n: number) => n * n;
 const distance = (a: Circle, b: Circle) => Math.sqrt(square(a.x - b.x) + square(a.y - b.y));
@@ -294,7 +290,7 @@ interface Bubble<T> {
  * Packs a branch into a circle as wide as `size`: a circle for every node, with its children's circles inside. The area
  * of those without children follows their value; the ones around them are only as large as they must be. Parents come
  * before their children, the first is the node itself at level 0, and siblings go from large to small, equal ones in the
- * order of the records. Nodes without a value have no circle, and what a branch has beyond its children shows only in
+ * order of the records and merged ones last. Nodes without a value have no circle, and what a branch has beyond its children shows only in
  * its value.
  */
 export function packHierarchy<T>(
@@ -314,6 +310,8 @@ export function packHierarchy<T>(
     id: record.id,
     value: record.value,
     level,
+    parent: record.parent,
+    open: false,
     node: record,
     merged: null,
   });
@@ -396,7 +394,15 @@ export function packHierarchy<T>(
         merged.reduce((sum, { value }) => sum + value, 0),
       );
       const rest = bubbleOf(
-        { id: `${record.id}//rest`, value, level: bubble.mark.level + 1, node: null, merged },
+        {
+          id: `${record.id}//rest`,
+          value,
+          level: bubble.mark.level + 1,
+          parent: record,
+          open: false,
+          node: null,
+          merged,
+        },
         bubble,
       );
       bubble.inside = [...bubble.inside.filter((inside) => !small.includes(inside)), rest];

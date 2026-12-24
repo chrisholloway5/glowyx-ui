@@ -39,7 +39,17 @@ export function partitionLayout<T>(
   }
   const waiting: Part[] = [
     {
-      span: { id: node.id, value: node.value, level: 0, node, merged: null, start: from, end: to },
+      span: {
+        id: node.id,
+        value: node.value,
+        level: 0,
+        parent: node.parent,
+        open: false,
+        node,
+        merged: null,
+        start: from,
+        end: to,
+      },
       start: 0,
       end: 1,
     },
@@ -51,7 +61,7 @@ export function partitionLayout<T>(
     if (span.level > 0 && tooShort(start, end)) continue;
 
     const record = span.node;
-    const level = span.level + 1;
+    const shared = { level: span.level + 1, parent: record, open: false };
     const inside: Part[] = [];
     let small: { child: HierarchyRecord<T>; start: number; end: number }[] = [];
     let runs = 0;
@@ -59,7 +69,7 @@ export function partitionLayout<T>(
       inside.push({ span: { ...mark, start: place(a), end: place(b) }, start: a, end: b });
     };
     const addOne = (child: HierarchyRecord<T>, a: number, b: number) =>
-      add({ id: child.id, value: child.value, level, node: child, merged: null }, a, b);
+      add({ ...shared, id: child.id, value: child.value, node: child, merged: null }, a, b);
     const addSmall = () => {
       const [first] = small;
       if (first && small.length === 1) {
@@ -73,7 +83,7 @@ export function partitionLayout<T>(
         const merged = small.map(({ child }) => child);
         const id = `${record.id}//rest${runs > 1 ? runs : ""}`;
         add(
-          { id, value, level, node: null, merged },
+          { ...shared, id, value, node: null, merged },
           first.start,
           (small[small.length - 1] ?? first).end,
         );
@@ -97,6 +107,7 @@ export function partitionLayout<T>(
       at = next;
     }
     addSmall();
+    span.open = inside.length > 0;
     for (let i = inside.length - 1; i >= 0; i--) waiting.push(inside[i] as Part);
   }
   return spans;

@@ -20,8 +20,6 @@ export type TreemapBox<T = HierarchyNode> = HierarchyMark<T> & {
   y: number;
   width: number;
   height: number;
-  /** Whether its children are drawn inside. A branch that is too small or too deep for them stays shut. */
-  open: boolean;
   /** What it keeps free at its top: `header`, or 0 where it is shut or too low for one. */
   header: number;
 };
@@ -90,7 +88,7 @@ function squarify(values: readonly number[], whole: number, area: Area): Area[] 
  * value. Parents come before their children, the first is the node itself at level 0, and siblings go from large to
  * small, equal ones in the order of the records. Nodes without a value have no box, and what a branch has beyond its
  * children stays free at the end of it. Where a box would be too small to see, it and all the smaller ones beside it
- * share one, which may still be smaller than `least`: its area is true too.
+ * share one. That comes last, however large it is, and may still be smaller than `least`: its area is true too.
  *
  * With a gap, the area counts half of the space around a box.
  */
@@ -145,6 +143,7 @@ export function treemapLayout<T>(
     return places.map((place, i): TreemapBox<T> => {
       const box = {
         level,
+        parent: record,
         x: place.x,
         y: place.y,
         width: Math.max(0, place.width - space),
@@ -166,6 +165,7 @@ export function treemapLayout<T>(
       id: node.id,
       value: node.value,
       level: 0,
+      parent: node.parent,
       node,
       merged: null,
       x: 0,

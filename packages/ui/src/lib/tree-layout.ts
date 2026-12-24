@@ -26,6 +26,8 @@ export interface TreeLayoutOptions<T = HierarchyNode> {
 export interface TreePlace<T = HierarchyNode> {
   id: string;
   node: HierarchyRecord<T>;
+  /** Where its line comes from: null for the node that the drawing starts with. */
+  parent: TreePlace<T> | null;
   x: number;
   y: number;
   width: number;
@@ -247,7 +249,7 @@ export function treeLayout<T>(
         const { node, width, height, at } = spot;
         const from = starts.get(spot) as number;
         const [x, y] = direction === "down" ? [at - width / 2, from] : [from, at - height / 2];
-        return { id: node.id, node, x, y, width, height };
+        return { id: node.id, node, parent: null, x, y, width, height };
       }),
     );
   }
@@ -317,12 +319,12 @@ function inRings<T>(
       const radius = radii[row] as number;
       const x = radius * Math.sin(angle) - width / 2;
       const y = -radius * Math.cos(angle) - height / 2;
-      return { id: node.id, node, x, y, width, height };
+      return { id: node.id, node, parent: null, x, y, width, height };
     }),
   );
 }
 
-/** Moves the places to where the whole starts at 0, and measures it. */
+/** Links the places, moves them to where the whole starts at 0, and measures it. */
 function measured<T>(places: TreePlace<T>[]): TreeLayout<T> {
   let left = Number.POSITIVE_INFINITY;
   let top = Number.POSITIVE_INFINITY;
@@ -334,7 +336,9 @@ function measured<T>(places: TreePlace<T>[]): TreeLayout<T> {
     right = Math.max(right, x + width);
     bottom = Math.max(bottom, y + height);
   }
+  const placeOf = new Map(places.map((place) => [place.node, place]));
   for (const place of places) {
+    place.parent = (place.node.parent && placeOf.get(place.node.parent)) ?? null;
     // Rounded, since engines differ in the last digits of a sine.
     place.x = round(place.x - left);
     place.y = round(place.y - top);

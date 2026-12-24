@@ -253,6 +253,16 @@ describe("treeLayout", () => {
     expect(new Set(distances).size).toBe(1);
   });
 
+  it.each(directions)("says where each line comes from: %s", (direction) => {
+    const { places } = layoutOf(product, { direction });
+    const lines = places.map((one) => [one.parent?.node, one.node.parent ?? undefined]);
+    for (const [from, parent] of lines) expect(from).toBe(parent);
+    for (const { parent } of places.slice(1)) expect(places).toContain(parent);
+    // A branch drawn by itself has no line that leads out of the drawing.
+    const wheels = hierarchy(product).find(({ name }) => name === "Wheels") as HierarchyRecord;
+    expect(treeLayout(wheels, { ...plain, direction }).places[0]?.parent).toBeNull();
+  });
+
   it("leaves out what is below a closed node", () => {
     const layout = layoutOf(product, { isOpen: ({ name }) => name !== "Wheels" });
     expect(layout.places.map((one) => one.node.name)).toEqual([

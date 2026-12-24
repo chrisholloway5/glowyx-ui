@@ -52,6 +52,10 @@ export type HierarchyMark<T = HierarchyNode> = {
   value: number;
   /** Steps below the node that was laid out, which is at level 0. */
   level: number;
+  /** The record it is a part of, of merged ones too: null at the root of the data. */
+  parent: HierarchyRecord<T> | null;
+  /** Whether its children have marks too. One that is shut although its node has children holds more than is shown. */
+  open: boolean;
 } & (
   | { node: HierarchyRecord<T>; merged: null }
   | { node: null; merged: readonly HierarchyRecord<T>[] }

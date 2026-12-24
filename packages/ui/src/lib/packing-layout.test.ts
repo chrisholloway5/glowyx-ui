@@ -280,6 +280,7 @@ describe("packHierarchy", () => {
     const rest = circles.find(({ node }) => !node);
     expect(rest?.id).toBe("/mixed//rest");
     expect(rest?.merged).toHaveLength(30);
+    expect(rest?.parent?.name).toBe("mixed");
     expect(rest?.value).toBeCloseTo(3, 9);
     expect(circles).toHaveLength(8);
   });

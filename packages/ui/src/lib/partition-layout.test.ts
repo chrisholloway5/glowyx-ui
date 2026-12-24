@@ -71,6 +71,20 @@ describe("partitionLayout", () => {
     expect(spansOf(home, { levels: 0 })).toHaveLength(1);
   });
 
+  it("says where there is more than it shows, and what every mark is a part of", () => {
+    const spans = spansOf(home, { levels: 1, to: 100 });
+    const more = spans.filter(({ node, open }) => !open && node && node.children.length > 0);
+    expect(more.map(({ id }) => id)).toEqual(["/Kitchen", "/Garden"]);
+    expect(spans[0]).toMatchObject({ parent: null, open: true });
+    const crumbs = spansOf(branch("All", leaf("big", 98), flat(1, 1)), { to: 100, least: 1.5 });
+    const rest = crumbs[crumbs.length - 1];
+    expect(rest).toMatchObject({ id: "/All//rest", level: 2, open: false });
+    expect(rest?.parent).toBe(crumbs[2]?.node);
+    // A branch that was opened still knows what it is a part of.
+    const kitchen = crumbs[2]?.node as HierarchyRecord;
+    expect(partitionLayout(kitchen)[0]?.parent?.id).toBe("/");
+  });
+
   it("starts at the branch that is open", () => {
     const kitchen = hierarchy(home).find(({ name }) => name === "Kitchen") as HierarchyRecord;
     expect(short(partitionLayout(kitchen, { to: 40 }))).toEqual([
