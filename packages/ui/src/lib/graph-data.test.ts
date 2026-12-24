@@ -186,18 +186,25 @@ it("keeps totals finite for the largest numbers and above zero for the smallest"
   expect(tiny.nodes[1]?.totalIn).toBe(Number.MIN_VALUE);
 });
 
+/** The quickest of five runs in milliseconds, since a busy machine makes any one of them slow. */
+function quickest(run: () => void): number {
+  const times = Array.from({ length: 5 }, () => {
+    const start = performance.now();
+    run();
+    return performance.now() - start;
+  });
+  return Math.min(...times);
+}
+
 it("takes 20,000 links between 2,000 nodes in a few milliseconds", () => {
   const links = Array.from({ length: 20_000 }, (_, i) => ({
     source: `n${i % 2000}`,
     target: `n${(i * 7 + 1) % 2000}`,
     value: (i % 9) + 1,
   }));
-  graph(null, links, { merge: true });
-  const start = performance.now();
-  const { nodes } = graph(null, links, { merge: true });
-  // About 7 ms on a quiet machine. The limit only catches work that grows with the square.
-  expect(performance.now() - start).toBeLessThan(250);
-  expect(nodes).toHaveLength(2000);
+  // About 4 ms on a quiet machine. The limit only catches work that grows with the square.
+  expect(quickest(() => graph(null, links, { merge: true }))).toBeLessThan(250);
+  expect(graph(null, links, { merge: true }).nodes).toHaveLength(2000);
 });
 
 it("refuses what can't be right before it runs", () => {

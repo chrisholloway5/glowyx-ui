@@ -321,6 +321,16 @@ it("gives the same picture twice, and leaves the graph as it was", () => {
   expect(JSON.stringify(data)).toBe(before);
 });
 
+/** The quickest of five runs in milliseconds, since a busy machine makes any one of them slow. */
+function quickest(run: () => void): number {
+  const times = Array.from({ length: 5 }, () => {
+    const start = performance.now();
+    run();
+    return performance.now() - start;
+  });
+  return Math.min(...times);
+}
+
 it("lays out 10,000 links between 100 groups in a few milliseconds", () => {
   const random = seeded(3);
   const data = graph(
@@ -331,9 +341,6 @@ it("lays out 10,000 links between 100 groups in a few milliseconds", () => {
       value: 1 + random(50),
     })),
   );
-  chordLayout(data);
-  const start = performance.now();
-  chordLayout(data);
-  // The limit only catches work that grows with the square.
-  expect(performance.now() - start).toBeLessThan(300);
+  // About 15 ms on a quiet machine. The limit only catches work that grows with the square.
+  expect(quickest(() => chordLayout(data))).toBeLessThan(300);
 });
