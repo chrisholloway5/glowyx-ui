@@ -1,4 +1,4 @@
-import { Spinner } from "glowyx-ui";
+import { Button, Spinner } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const looks = ["arc", "track", "double", "spokes", "comet"] as const;
@@ -12,6 +12,11 @@ if (root) {
       ))}
       <Spinner size="xl" className="size-5" data-testid="own-size" />
       <Spinner delay={60_000} data-testid="late" />
+      <Button>
+        <Spinner size="xs" decorative data-testid="in-button-arc" />
+        <Spinner variant="double" size="md" decorative data-testid="in-button-double" />
+        Saving
+      </Button>
     </div>,
   );
 }

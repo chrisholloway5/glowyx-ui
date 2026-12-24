@@ -57,6 +57,10 @@
       "types": "./dist/components/ui/alert-dialog.d.ts",
       "default": "./dist/components/ui/alert-dialog.js"
     },
+    "./animated-health": {
+      "types": "./dist/components/icons/animated-health.d.ts",
+      "default": "./dist/components/icons/animated-health.js"
+    },
     "./animated-icon": {
       "types": "./dist/components/icons/animated-icon.d.ts",
       "default": "./dist/components/icons/animated-icon.js"
@@ -64,6 +68,10 @@
     "./animated-list": {
       "types": "./dist/components/effects/animated-list.d.ts",
       "default": "./dist/components/effects/animated-list.js"
+    },
+    "./animated-weather": {
+      "types": "./dist/components/icons/animated-weather.d.ts",
+      "default": "./dist/components/icons/animated-weather.js"
     },
     "./answer-calls": {
       "types": "./dist/lib/answer-calls.d.ts",
@@ -952,6 +960,10 @@
     "./layout-props": {
       "types": "./dist/lib/layout-props.d.ts",
       "default": "./dist/lib/layout-props.js"
+    },
+    "./layout-toggle-icons": {
+      "types": "./dist/components/icons/layout-toggle-icons.d.ts",
+      "default": "./dist/components/icons/layout-toggle-icons.js"
     },
     "./lightbox": {
       "types": "./dist/components/ui/lightbox.d.ts",
@@ -2304,6 +2316,10 @@
     "./use-text-format": {
       "types": "./dist/hooks/use-text-format.d.ts",
       "default": "./dist/hooks/use-text-format.js"
+    },
+    "./use-theme-reveal": {
+      "types": "./dist/hooks/use-theme-reveal.d.ts",
+      "default": "./dist/hooks/use-theme-reveal.js"
     },
     "./use-theme-scope": {
       "types": "./dist/hooks/use-theme-scope.d.ts",

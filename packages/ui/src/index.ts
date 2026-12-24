@@ -579,6 +579,21 @@ export {
 } from "./components/effects/typewriter.js";
 export { Waves, type WavesOwnProps, type WavesProps } from "./components/effects/waves.js";
 export {
+  AnimatedAppleIcon,
+  AnimatedBandageIcon,
+  AnimatedDropletIcon,
+  AnimatedDumbbellIcon,
+  type AnimatedHealthIconProps,
+  AnimatedHeartPulseIcon,
+  AnimatedLeafIcon,
+  AnimatedPawIcon,
+  AnimatedPillIcon,
+  AnimatedRunningIcon,
+  AnimatedStethoscopeIcon,
+  AnimatedSyringeIcon,
+  AnimatedToothIcon,
+} from "./components/icons/animated-health.js";
+export {
   AnimatedIcon,
   AnimatedIconDefaults,
   type AnimatedIconDefaultsProps,
@@ -587,6 +602,21 @@ export {
   type IconMotion,
   type IconPart,
 } from "./components/icons/animated-icon.js";
+export {
+  AnimatedCloudIcon,
+  AnimatedCloudMoonIcon,
+  AnimatedCloudSunIcon,
+  AnimatedFogIcon,
+  AnimatedLightningIcon,
+  AnimatedMoonIcon,
+  AnimatedRainIcon,
+  AnimatedSnowIcon,
+  AnimatedSunIcon,
+  AnimatedSunriseIcon,
+  AnimatedThermometerIcon,
+  type AnimatedWeatherIconProps,
+  AnimatedWindIcon,
+} from "./components/icons/animated-weather.js";
 export {
   ChevronToggleIcon,
   type ChevronToggleIconOwnProps,
@@ -616,6 +646,20 @@ export {
   type IconSwapOwnProps,
   type IconSwapProps,
 } from "./components/icons/icon-swap.js";
+export {
+  DensityToggleIcon,
+  type DensityToggleIconProps,
+  FullscreenToggleIcon,
+  type FullscreenToggleIconOwnProps,
+  type FullscreenToggleIconProps,
+  SidebarToggleIcon,
+  type SidebarToggleIconOwnProps,
+  type SidebarToggleIconProps,
+  ViewToggleIcon,
+  type ViewToggleIconProps,
+  WrapToggleIcon,
+  type WrapToggleIconProps,
+} from "./components/icons/layout-toggle-icons.js";
 export {
   MenuCloseIcon,
   type MenuCloseIconOwnProps,
@@ -4606,6 +4650,7 @@ export {
   type UseTextFormatReturn,
   useTextFormat,
 } from "./hooks/use-text-format.js";
+export { type ThemeRevealOptions, useThemeReveal } from "./hooks/use-theme-reveal.js";
 export { useThemeScope } from "./hooks/use-theme-scope.js";
 export {
   type UseThrottledCallbackOptions,

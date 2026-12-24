@@ -17,6 +17,7 @@ export const serverSafe: readonly string[] = [
   "dist/components/icons/copy-check-icon.js",
   "dist/components/icons/favorite-icons.js",
   "dist/components/icons/icon-swap.js",
+  "dist/components/icons/layout-toggle-icons.js",
   "dist/components/icons/menu-close-icon.js",
   "dist/components/icons/open-close-icons.js",
   "dist/components/icons/play-pause-icon.js",

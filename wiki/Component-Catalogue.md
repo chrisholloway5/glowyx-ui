@@ -386,11 +386,14 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Animated Health Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/animated-health/) | Heartbeat, medicine, sport and food for clinics and fitness. |
 | [Animated Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/animated-icon/) | The base of every animated icon, and a way to bring your own drawing to life. |
+| [Animated Weather Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/animated-weather/) | Sun, moon, rain, snow, storm and wind, for forecasts and travel pages. |
 | [Chevron Toggle Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/chevron-toggle-icon/) | A chevron that shows whether something is open or closed. |
 | [Copy Check Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-check-icon/) | A copy symbol that turns into a tick once something is copied. |
 | [Favourite Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/favorite-icons/) | Heart, star, bookmark, thumb and pin that fill when they are chosen. |
 | [Icon Swap](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-swap/) | Changes one icon for another with a short movement, whatever the icons are. |
+| [Layout Toggle Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/layout-toggle-icons/) | Sidebar, full screen, view and density symbols that show both states. |
 | [Menu Close Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu-close-icon/) | Menu lines that turn into a cross when the menu opens. |
 | [Open Close Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/open-close-icons/) | Lock, folder, letter, box, book, link, plug and phone in both states. |
 | [Play Pause Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/play-pause-icon/) | A play triangle that turns into two pause bars. |
@@ -732,6 +735,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useTargetRect](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-target-rect/) | Follows where an element is on screen, also when it mounts late or moves. |
 | [useTextFit](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-text-fit/) | Finds the largest font size at which a text still fits its box. |
 | [useTextFormat](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-text-format/) | Formats a text while people type it, keeps the caret in its place, and gives you the plain value. |
+| [useThemeReveal](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-theme-reveal/) | Lets a new theme spread over the page from the button that chose it. |
 | [useThrottledCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-throttled-callback/) | Calls your function at most once in a while, or once a frame, however often it fires. |
 | [useTimeout](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-timeout/) | Runs something once after a while, unless the component goes away first. |
 | [useToggle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-toggle/) | On and off, or the next of a few values, with functions safe to hand to onClick. |

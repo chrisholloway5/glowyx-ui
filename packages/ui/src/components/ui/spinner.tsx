@@ -40,6 +40,9 @@ const lines = { xs: 2, sm: 2, md: 2, lg: 1.5, xl: 1.25 };
  */
 const turns = "animate-spin motion-reduce:animate-none";
 
+/** With a size in its own classes, or a Button around the spinner gives the drawing the size of its icons. */
+const fills = `${turns} size-full`;
+
 const Drawing = (props: ComponentPropsWithoutRef<"svg">) => (
   <svg
     aria-hidden="true"
@@ -60,10 +63,11 @@ const spokes = Array.from({ length: 12 }, (_, index) => ({
 
 function draw(
   variant: SpinnerOwnProps["variant"],
-  line: number,
+  size: SpinnerOwnProps["size"],
   style: { animationDuration: string } | undefined,
 ) {
-  const motion = { className: turns, style };
+  const line = lines[size ?? "sm"];
+  const motion = { className: fills, style };
   if (variant === "track") {
     return (
       <Drawing strokeWidth={line} {...motion}>
@@ -77,7 +81,7 @@ function draw(
       <span
         aria-hidden="true"
         data-slot="spinner-icon"
-        className="grid size-full *:size-full *:[grid-area:1/1]"
+        className="grid size-full *:[grid-area:1/1]"
       >
         <Drawing data-slot="spinner-arc" strokeWidth={line} {...motion}>
           <path d="M12 3a9 9 0 0 1 0 18" />
@@ -85,7 +89,7 @@ function draw(
         <Drawing
           data-slot="spinner-arc"
           strokeWidth={line}
-          className={cn(turns, "[animation-direction:reverse]")}
+          className={cn(fills, "[animation-direction:reverse]")}
           style={style}
         >
           <path d="M12 17a5 5 0 0 1 0-10" />
@@ -98,7 +102,7 @@ function draw(
       // In steps from line to line, it looks as if they stood still and faded one after another.
       <Drawing
         strokeWidth={line}
-        className={cn(turns, "[animation-timing-function:steps(12)]")}
+        className={cn(fills, "[animation-timing-function:steps(12)]")}
         style={style}
       >
         {spokes.map(({ turn, opacity }) => (
@@ -125,7 +129,14 @@ function draw(
     );
   }
   return (
-    <LoaderCircleIcon aria-hidden="true" data-slot="spinner-icon" strokeWidth={line} {...motion} />
+    <LoaderCircleIcon
+      aria-hidden="true"
+      data-slot="spinner-icon"
+      strokeWidth={line}
+      // Without a size it is drawn as in 0.1.0, class by class.
+      className={size === undefined ? turns : fills}
+      style={style}
+    />
   );
 }
 
@@ -135,11 +146,7 @@ export const Spinner = forwardRef<HTMLElement, SpinnerProps>(function Spinner(
   ref,
 ) {
   const rate = multiplier(speed);
-  const icon = draw(
-    variant,
-    lines[size ?? "sm"],
-    rate === 1 ? undefined : { animationDuration: `${1 / rate}s` },
-  );
+  const icon = draw(variant, size, rate === 1 ? undefined : { animationDuration: `${1 / rate}s` });
   return usePart(
     "span",
     "spinner",

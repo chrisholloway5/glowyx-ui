@@ -3803,6 +3803,18 @@
       ]
     },
     {
+      "name": "animated-health",
+      "type": "registry:ui",
+      "title": "Animated Health Icons",
+      "description": "Heartbeat, medicine, sport and food for clinics and fitness.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-health.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "animated-icon",
       "type": "registry:ui",
       "title": "Animated Icon",
@@ -3810,6 +3822,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/animated-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-weather",
+      "type": "registry:ui",
+      "title": "Animated Weather Icons",
+      "description": "Sun, moon, rain, snow, storm and wind, for forecasts and travel pages.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-weather.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3858,6 +3882,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/icon-swap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "layout-toggle-icons",
+      "type": "registry:ui",
+      "title": "Layout Toggle Icons",
+      "description": "Sidebar, full screen, view and density symbols that show both states.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/layout-toggle-icons.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8211,6 +8247,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-text-format.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-theme-reveal",
+      "type": "registry:hook",
+      "title": "useThemeReveal",
+      "description": "Lets a new theme spread over the page from the button that chose it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-theme-reveal.ts",
           "type": "registry:hook"
         }
       ]

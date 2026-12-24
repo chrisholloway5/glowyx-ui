@@ -31,6 +31,16 @@ test("every look fills its size and turns as a whole box", async ({ page }) => {
   expect(own).toMatchObject({ width: 20, height: 20 });
 });
 
+test("in a Button, which sizes its icons, the drawing keeps the size asked for", async ({
+  page,
+}) => {
+  await open(page);
+  expect(await drawing(page, "in-button-arc")).toEqual([1, 12]);
+  const arcs = page.getByTestId("in-button-double").locator("svg");
+  await expect(arcs).toHaveCount(2);
+  for (const arc of await arcs.all()) await expect(arc).toHaveCSS("width", "24px");
+});
+
 test("a delay hides the drawing and keeps its room and its text", async ({ page }) => {
   await open(page);
   const late = page.getByTestId("late");

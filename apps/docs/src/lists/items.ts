@@ -14,8 +14,10 @@ import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
+import animatedHealthItem from "../content/items/animated-health.ts";
 import animatedIconItem from "../content/items/animated-icon.ts";
 import animatedListItem from "../content/items/animated-list.ts";
+import animatedWeatherItem from "../content/items/animated-weather.ts";
 import answerCallsItem from "../content/items/answer-calls.ts";
 import appShellItem from "../content/items/app-shell.ts";
 import arcPathItem from "../content/items/arc-path.ts";
@@ -471,6 +473,7 @@ import languageStylesItem from "../content/items/language-styles.ts";
 import layeredLayoutItem from "../content/items/layered-layout.ts";
 import layoutItemItem from "../content/items/layout-item.ts";
 import layoutPropsItem from "../content/items/layout-props.ts";
+import layoutToggleIconsItem from "../content/items/layout-toggle-icons.ts";
 import lightboxItem from "../content/items/lightbox.ts";
 import likeButtonItem from "../content/items/like-button.ts";
 import lineChartItem from "../content/items/line-chart.ts";
@@ -906,6 +909,7 @@ import useTargetRectItem from "../content/items/use-target-rect.ts";
 import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
 import useTextOverlayItem from "../content/items/use-text-overlay.ts";
+import useThemeRevealItem from "../content/items/use-theme-reveal.ts";
 import useThemeScopeItem from "../content/items/use-theme-scope.ts";
 import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
 import useTightRowItem from "../content/items/use-tight-row.ts";
@@ -1264,11 +1268,14 @@ export const items: readonly Item[] = [
   scrollSceneItem,
   spotlightCardItem,
   tiltCardItem,
+  animatedHealthItem,
   animatedIconItem,
+  animatedWeatherItem,
   chevronToggleIconItem,
   copyCheckIconItem,
   favoriteIconsItem,
   iconSwapItem,
+  layoutToggleIconsItem,
   menuCloseIconItem,
   openCloseIconsItem,
   playPauseIconItem,
@@ -1580,6 +1587,7 @@ export const items: readonly Item[] = [
   useTargetRectItem,
   useTextFitItem,
   useTextFormatItem,
+  useThemeRevealItem,
   useThrottledCallbackItem,
   useTimeoutItem,
   useToggleItem,
