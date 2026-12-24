@@ -33,7 +33,9 @@ for (const dir of ["ltr", "rtl"] as const) {
     await setWidth(page, 440);
     expect(await seen(page, "compact")).toEqual(["Payment"]);
     expect(await seen(page, "bar")).toEqual(["Payment"]);
-    // The others are still there to press, by name.
+    // The others are still there to press, by name, and a bar without one is no thinner than a finger needs.
+    const bars = page.getByRole("navigation", { name: "bar" }).getByRole("button");
+    expect((await bars.first().boundingBox())?.height).toBeGreaterThanOrEqual(24);
     await expect(nav.getByRole("button")).toHaveCount(5);
     for (const [i, name] of all.entries()) {
       await expect(nav.getByRole("button").nth(i)).toHaveAccessibleName(name);

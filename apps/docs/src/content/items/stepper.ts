@@ -175,7 +175,7 @@ export default {
     {
       id: "parts",
       title: "Titles or parts",
-      text: "`titles` is the short way. Write the parts out when a step has a description, a status, an icon or a link.",
+      text: "`titles` is the short way. Write the parts out when a step has a description, a status, an icon or a link. Steps that only show progress keep their `StepperTrigger` too: with `readOnly` it is a plain box.",
       code: '<StepperList>\n  <StepperItem value="address" status="error">\n    <StepperTrigger>\n      <StepperIndicator />\n      <StepperTitle>Address</StepperTitle>\n      <StepperDescription>Where we deliver</StepperDescription>\n    </StepperTrigger>\n  </StepperItem>\n</StepperList>',
     },
     {

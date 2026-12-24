@@ -381,7 +381,8 @@ const triggerLayout: Record<Layout, { circle: string; bar: string }> = {
   row: {
     circle:
       "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 text-start @min-[3.5em]/stepper:flex @min-[3.5em]/stepper:gap-2 @min-[5em]/stepper:flex-col @min-[5em]/stepper:px-1.5 @min-[5em]/stepper:text-center",
-    bar: "flex w-full flex-col gap-2 text-start",
+    // Where its name is hidden, the bar alone would be 4px to press.
+    bar: "flex min-h-6 w-full flex-col gap-2 text-start",
   },
   "row-or-vertical": {
     circle:
@@ -476,8 +477,10 @@ const halo: Record<Look, string> = {
 };
 const circleLayout: Record<Layout, string> = {
   vertical: "size-(--glowyx-stepper-circle) border-(--glowyx-stepper-edge)",
-  compact: "size-[calc(var(--glowyx-stepper-circle)*1.25)] border-transparent shadow-none",
-  row: "size-[calc(var(--glowyx-stepper-circle)*1.25)] border-transparent not-[@container_stepper_(width_>=_3.5em)]:shadow-none @min-[3.5em]/stepper:size-(--glowyx-stepper-circle) @min-[3.5em]/stepper:border-(--glowyx-stepper-edge)",
+  // The fill keeps clear of the ring round it, or an error would swallow how far one is.
+  compact:
+    "size-[calc(var(--glowyx-stepper-circle)*1.25)] border-transparent bg-clip-content p-[3px] shadow-none",
+  row: "size-[calc(var(--glowyx-stepper-circle)*1.25)] border-transparent bg-clip-content p-[3px] @min-[3.5em]/stepper:bg-clip-border @min-[3.5em]/stepper:p-0 not-[@container_stepper_(width_>=_3.5em)]:shadow-none @min-[3.5em]/stepper:size-(--glowyx-stepper-circle) @min-[3.5em]/stepper:border-(--glowyx-stepper-edge)",
   "row-or-vertical": "size-(--glowyx-stepper-circle) border-(--glowyx-stepper-edge)",
 };
 
