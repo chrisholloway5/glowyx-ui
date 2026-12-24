@@ -126,8 +126,8 @@ export const shadcnNames: NameRow[] = [
     glowyx: ['size="md"'],
     note: (
       <>
-        Button takes both, and <InlineCode>icon-xs</InlineCode>, <InlineCode>icon-sm</InlineCode>{" "}
-        and <InlineCode>icon-lg</InlineCode> as well.
+        Button, Toggle and SelectTrigger take both. Button also has <InlineCode>icon-xs</InlineCode>
+        , <InlineCode>icon-sm</InlineCode> and <InlineCode>icon-lg</InlineCode>.
       </>
     ),
   },

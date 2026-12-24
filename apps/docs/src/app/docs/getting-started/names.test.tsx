@@ -34,6 +34,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Toggle,
 } from "glowyx-ui";
 import { Component, type ReactElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -194,6 +195,14 @@ describe("the names table", () => {
           Delete
         </Button>
         <Button size="default">Save</Button>
+        <Toggle size="default">Bold</Toggle>
+        <Toggle size="md">Italic</Toggle>
+        <Select>
+          <SelectTrigger size="default" aria-label="Plan" />
+        </Select>
+        <Select>
+          <SelectTrigger size="md" aria-label="Seats" />
+        </Select>
         <Button size="icon-xs" aria-label="xs" />
         <Button size="icon-sm" aria-label="sm" />
         <Button size="icon-lg" aria-label="lg" />
@@ -206,6 +215,8 @@ describe("the names table", () => {
     );
     expect(errors).toEqual([]);
     expect(screen.getByText("1").getAttribute("aria-current")).toBe("page");
+    expect(screen.getByText("Bold").className).toBe(screen.getByText("Italic").className);
+    expect(screen.getByLabelText("Plan").className).toBe(screen.getByLabelText("Seats").className);
     expect(screen.getByText("Failed").className).not.toBe(screen.getByText("Draft").className);
   });
 });
