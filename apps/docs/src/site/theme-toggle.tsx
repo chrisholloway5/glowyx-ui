@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "glowyx-ui";
-import { Moon, Sun } from "lucide-react";
+import { Button, Toggle } from "glowyx-ui";
+import { Moon, SquareDashed, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
 function subscribe(onChange: () => void): () => void {
@@ -10,31 +10,51 @@ function subscribe(onChange: () => void): () => void {
   return () => observer.disconnect();
 }
 
-const isDark = () => document.documentElement.classList.contains("dark");
+const has = (name: string) => () => document.documentElement.classList.contains(name);
+const useRootClass = (name: string) => useSyncExternalStore(subscribe, has(name), () => false);
 
+/** Whether the site is in dark mode, wherever that was chosen. */
+export const useDark = (): boolean => useRootClass("dark");
+
+/** Puts the whole site, its frames and its other tabs into dark or light mode, and keeps it. */
+export function setMode(dark: boolean): void {
+  const root = document.documentElement;
+  root.classList.toggle("dark", dark);
+  root.style.colorScheme = dark ? "dark" : "light";
+  save("glowyx-theme", dark ? "dark" : "light");
+}
+
+function save(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Private mode or storage blocked: the switch still works for this visit.
+  }
+}
+
+/** Switches the whole site, and with it every example: light or dark, and either as a wireframe. */
 export function ThemeToggle() {
-  const dark = useSyncExternalStore(subscribe, isDark, () => false);
+  const dark = useDark();
+  const wireframe = useRootClass("wireframe");
 
-  function toggle() {
-    const next = !dark;
-    const root = document.documentElement;
-    root.classList.toggle("dark", next);
-    root.style.colorScheme = next ? "dark" : "light";
-    try {
-      localStorage.setItem("glowyx-theme", next ? "dark" : "light");
-    } catch {
-      // Private mode or storage blocked: the switch still works for this visit.
-    }
+  function setWireframe(on: boolean) {
+    document.documentElement.classList.toggle("wireframe", on);
+    save("glowyx-wireframe", on ? "on" : "off");
   }
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      onClick={toggle}
-    >
-      {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-    </Button>
+    <div className="flex items-center">
+      <Toggle size="icon" aria-label="Wireframe" pressed={wireframe} onPressedChange={setWireframe}>
+        <SquareDashed aria-hidden="true" />
+      </Toggle>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+        onClick={() => setMode(!dark)}
+      >
+        {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+      </Button>
+    </div>
   );
 }

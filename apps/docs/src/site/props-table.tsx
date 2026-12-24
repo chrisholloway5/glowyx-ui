@@ -1,93 +1,91 @@
-import { Kbd, Table, TableCaption } from "glowyx-ui";
+import { Kbd } from "glowyx-ui";
 import { Fragment } from "react";
-import type { ComponentDoc, PropsTable as PropsTableDoc } from "../content/types";
-import { TextLink } from "./prose";
+import type { Key } from "../content/item.ts";
+import type { PropRow, PropsTable as PropsTableDoc } from "../content/types.ts";
+import { TextLink, TextWithCode } from "./prose";
+import { WithBreaks } from "./with-breaks";
 
-// text-start on the cells themselves: browsers centre a th whatever its table says.
-const headCell = "border-border border-b px-4 py-2.5 text-start font-medium text-muted-foreground";
-const cell = "border-border border-t px-4 py-3 text-start align-top";
-const code = "font-mono text-code";
+/** What the component can't do without stands first. */
+const inOrder = (rows: PropsTableDoc["rows"]): [string, PropRow][] =>
+  Object.entries(rows).sort(([, a], [, b]) => Number(b.required ?? 0) - Number(a.required ?? 0));
 
-// Below sm, the cells of a row go under each other, so that a phone shows all of them.
-const stackedCell = `${cell} max-sm:border-0 max-sm:p-0`;
-// The column headers are out of sight there, so the type and the default say what they are. A screen
-// reader still has the headers: the empty text after the slash, which Safari knows since 17.4, keeps
-// it from reading these labels as well.
-const labelledCell = `${stackedCell} max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-3 max-sm:before:min-w-14 max-sm:before:text-muted-foreground max-sm:before:content-[attr(data-label)] max-sm:supports-[content:'x'/'x']:before:content-[attr(data-label)/'']`;
-// Beside that label, or under it when large text leaves too little room.
-const labelledCode = `${code} max-sm:max-w-max max-sm:grow max-sm:basis-36`;
+/** Where a component's table is on its page, for links to it: "reactionbutton-props". */
+export const propsTableId = (component: string) =>
+  `${component} props`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
+// The looks are in app/styles/page.css: classes on each cell made up a third of a page's HTML.
 // biome-ignore-start lint/a11y/noRedundantRoles: Safari before 17 drops the roles of a table that CSS doesn't lay out as one
-/** A component's props, with the type and default of each, captioned "<component> props". */
-export function PropsTable({ table }: { table: PropsTableDoc }) {
+/**
+ * A component's props, or what a hook takes or returns, with the type and default of each. In a
+ * narrow box each prop is a block of its own, so nothing ever scrolls sideways.
+ */
+export function PropsTable({
+  id,
+  table,
+  caption = `${table.component} props`,
+  nameHeading = "Prop",
+  tryIt = {},
+}: {
+  /** Its address on the page. */
+  id?: string;
+  table: PropsTableDoc;
+  caption?: string;
+  /** The heading over the names. */
+  nameHeading?: string;
+  /** By prop: the id of its control in the live panel. */
+  tryIt?: Readonly<Record<string, string>>;
+}) {
   return (
-    <div className="flex flex-col gap-2 *:data-[slot=table-container]:rounded-lg *:data-[slot=table-container]:border *:data-[slot=table-container]:border-border">
-      <Table
-        role="table"
-        className="min-w-[36rem] max-sm:flex max-sm:min-w-0 max-sm:flex-col max-sm:wrap-anywhere"
-      >
-        <TableCaption className="px-4 pt-3 pb-2 font-semibold">
-          {table.component} props
-        </TableCaption>
-        <thead role="rowgroup">
-          <tr role="row">
-            {["Prop", "Type", "Default", "Description"].map((column) => (
-              <th
-                key={column}
-                role="columnheader"
-                scope="col"
-                className={`${headCell} max-sm:sr-only`}
-              >
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody role="rowgroup">
-          {Object.entries(table.rows).map(([name, row]) => (
-            <tr
-              key={name}
-              role="row"
-              className="max-sm:flex max-sm:break-inside-avoid max-sm:flex-col max-sm:gap-1 max-sm:border-border max-sm:border-t max-sm:px-4 max-sm:py-3"
-            >
-              <th role="rowheader" scope="row" className={`${stackedCell} font-normal`}>
-                <code
-                  dir="ltr"
-                  className={`${code} font-medium max-sm:font-semibold max-sm:text-sm`}
-                >
-                  {name}
-                </code>
-              </th>
-              <td role="cell" data-label="Type" className={labelledCell}>
-                <code
-                  dir="ltr"
-                  className={`${labelledCode} text-muted-foreground max-sm:text-foreground`}
-                >
-                  {row.type}
-                </code>
-              </td>
-              <td role="cell" data-label="Default" className={labelledCell}>
-                {row.default ? (
-                  <code dir="ltr" className={labelledCode}>
-                    {row.default}
-                  </code>
-                ) : (
-                  <>
-                    <span aria-hidden="true">–</span>
-                    <span className="sr-only">None</span>
-                  </>
-                )}
-              </td>
-              <td role="cell" className={`${stackedCell} leading-6 max-sm:pt-1`}>
-                {row.description}
-              </td>
+    <div className="flex flex-col gap-2">
+      <div id={id} className="props-table">
+        <table role="table">
+          <caption>{caption}</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              {[nameHeading, "Type", "Default", "Description"].map((column) => (
+                <th key={column} role="columnheader" scope="col">
+                  {column}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </Table>
+          </thead>
+          <tbody role="rowgroup">
+            {inOrder(table.rows).map(([name, row]) => (
+              <tr key={name} role="row">
+                <th role="rowheader" scope="row">
+                  <code dir="ltr">
+                    <WithBreaks>{name}</WithBreaks>
+                  </code>
+                </th>
+                <td role="cell" data-label="Type">
+                  <code dir="ltr">{row.type}</code>
+                </td>
+                {/* Without text the cell takes no room in a narrow box, and its label with it. */}
+                <td role="cell" data-label={row.required ? undefined : "Default"}>
+                  {row.required ? (
+                    <span className="required">Required</span>
+                  ) : row.default ? (
+                    <code dir="ltr">
+                      <WithBreaks>{row.default}</WithBreaks>
+                    </code>
+                  ) : null}
+                </td>
+                <td role="cell">
+                  <TextWithCode>{row.description}</TextWithCode>
+                  {tryIt[name] ? (
+                    <a href={`#${tryIt[name]}`} data-needs-script="">
+                      Try it<span className="sr-only">: {name}</span>
+                    </a>
+                  ) : null}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {table.inherits ? (
         <p className="text-muted-foreground text-sm">
-          {table.inherits.text}{" "}
+          <TextWithCode>{table.inherits.text}</TextWithCode>{" "}
           <TextLink href={table.inherits.href} className="text-foreground">
             {table.inherits.label}
           </TextLink>
@@ -99,6 +97,9 @@ export function PropsTable({ table }: { table: PropsTableDoc }) {
 }
 // biome-ignore-end lint/a11y/noRedundantRoles: Safari before 17 drops the roles of a table that CSS doesn't lay out as one
 
+/** What isn't one key on a keyboard, but a word for some. */
+const WORDS = /^(?:Typing|Arrow keys?|Letters?|Digits|Any .+)$/;
+
 /** "Shift + Tab" → Shift + Tab as keys; "Page Up, Page Down" → Page Up, Page Down. Each key gets its own box. */
 function Keys({ keys }: { keys: string }) {
   // The capture group keeps the joining words, so keys sit at even positions and joiners at odd ones.
@@ -107,37 +108,39 @@ function Keys({ keys }: { keys: string }) {
   return parts.map((part, position) => {
     const at = offset;
     offset += part.length;
-    return position % 2 === 0 ? <Kbd key={at}>{part}</Kbd> : <Fragment key={at}>{part}</Fragment>;
+    return position % 2 === 0 && !WORDS.test(part) ? (
+      <Kbd key={at}>{part}</Kbd>
+    ) : (
+      <Fragment key={at}>{part}</Fragment>
+    );
   });
 }
 
 /** What each key does, for components that take keyboard input. */
-export function KeyboardTable({ keys }: { keys: NonNullable<ComponentDoc["keyboard"]> }) {
+export function KeyboardTable({ keys }: { keys: readonly Key[] }) {
   return (
-    <div className="*:data-[slot=table-container]:rounded-lg *:data-[slot=table-container]:border *:data-[slot=table-container]:border-border">
-      <Table>
-        <TableCaption className="sr-only">Keys</TableCaption>
+    <div className="props-table keys">
+      <table>
+        <caption className="sr-only">Keys</caption>
         <thead>
           <tr>
-            <th scope="col" className={`${headCell} w-2/5`}>
-              Key
-            </th>
-            <th scope="col" className={headCell}>
-              Action
-            </th>
+            <th scope="col">Key</th>
+            <th scope="col">Action</th>
           </tr>
         </thead>
         <tbody>
           {keys.map((row) => (
             <tr key={row.keys}>
-              <th scope="row" className={`${cell} font-normal`}>
+              <th scope="row">
                 <Keys keys={row.keys} />
               </th>
-              <td className={cell}>{row.action}</td>
+              <td>
+                <TextWithCode>{row.action}</TextWithCode>
+              </td>
             </tr>
           ))}
         </tbody>
-      </Table>
+      </table>
     </div>
   );
 }

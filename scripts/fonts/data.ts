@@ -1,0 +1,177 @@
+/** The data at the end of packages/ui/src/lib/font-list.ts and font-fallbacks.ts, made from the fonts' entries. */
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import type { FontItem, Item } from "../../apps/docs/src/content/item.ts";
+import type { FontMetrics } from "../../packages/ui/src/lib/font-fallbacks.ts";
+import type { FontEntry, FontPairing } from "../../packages/ui/src/lib/font-list.ts";
+
+type Family = FontItem & { about: NonNullable<FontItem["about"]> };
+
+const order = ["sans", "serif", "slab", "mono", "display", "handwriting"] as const;
+
+/** All hundreds between the ends of the axis `wght`, or the weights that have files. */
+function weightsOf({ font, about }: Family): number[] {
+  if (font.weights) return font.weights.map(Number);
+  const axis = about.axes?.find(({ tag }) => tag === "wght");
+  if (!axis) throw new Error(`${font.family} has neither weights nor an axis wght`);
+  const first = Math.ceil(axis.min / 100);
+  return Array.from(
+    { length: Math.floor(axis.max / 100) - first + 1 },
+    (_, i) => (first + i) * 100,
+  );
+}
+
+/** The fonts that aren't pairings, by class and then by name. */
+function families(items: readonly Item[]): Family[] {
+  return items
+    .flatMap((item) => (item.kind === "font" && item.about ? [{ ...item, about: item.about }] : []))
+    .sort(
+      (a, b) =>
+        order.indexOf(a.about.class) - order.indexOf(b.about.class) ||
+        (a.font.family < b.font.family ? -1 : 1),
+    );
+}
+
+export function fontEntries(items: readonly Item[]): FontEntry[] {
+  return families(items).map((item) => {
+    const { font, about } = item;
+    if (font.licence === "UFL-1.0") throw new Error(`${item.id}: Font List has no ${font.licence}`);
+    return {
+      id: item.id,
+      family: font.family,
+      class: about.class,
+      scripts: about.scripts,
+      variable: !font.weights,
+      weights: weightsOf(item),
+      italic: about.italic ?? false,
+      ...(about.axes && { axes: about.axes }),
+      licence: font.licence,
+      package: font.dependency,
+      suits: about.suits,
+      pairing: about.goesWith,
+    };
+  });
+}
+
+export function pairingEntries(items: readonly Item[]): FontPairing[] {
+  return items.flatMap((item): FontPairing[] => {
+    if (item.kind !== "font" || !item.pairing) return [];
+    const { heading, body, mono, arabic } = item.pairing;
+    const suits = item.notes?.map(({ text }) => / It suits (.+)\.$/.exec(text)?.[1]).find(Boolean);
+    if (!suits) throw new Error(`${item.id}: none of its notes ends in "It suits …."`);
+    const title = item.title.replace(/ Pairing$/, "");
+    return [{ id: item.id, title, heading, body, mono, ...(arabic && { arabic }), suits }];
+  });
+}
+
+interface Measured {
+  familyName: string;
+  ascent: number;
+  descent: number;
+  lineGap: number;
+  unitsPerEm: number;
+  xWidthAvg: number;
+  variants: Record<string, { xWidthAvg: number } | undefined>;
+}
+
+/** The numbers of Google's font files, from the list that Next.js brings for the same purpose. */
+export function googleMetrics(): ReadonlyMap<string, Measured> {
+  const docs = createRequire(join(import.meta.dirname, "..", "..", "apps", "docs", "package.json"));
+  const all: Record<string, Measured> = docs("next/dist/server/capsize-font-metrics.json");
+  return new Map(Object.values(all).map((each) => [each.familyName, each]));
+}
+
+/**
+ * The fonts that the list doesn't have yet, read in the same way with @capsizecss/unpack from the files of
+ * their @fontsource packages, weights 400 and 700.
+ */
+const measured: readonly [
+  family: string,
+  ...numbers: [ascent: number, descent: number, lineGap: number, unitsPerEm: number, width: number],
+  bold?: number,
+][] = [
+  ["Atkinson Hyperlegible Next", 984, -316, 0, 1000, 444, 478],
+  ["Atkinson Hyperlegible Mono", 984, -316, 0, 1000, 632, 632],
+  ["Big Shoulders", 1971, -429, 0, 2000, 673, 785],
+  ["Cascadia Code", 1900, -480, 0, 2048, 1200, 1200],
+  ["Google Sans Flex", 1932, -572, 0, 2000, 903, 983],
+  ["STIX Two Math", 762, -238, 250, 1000, 426],
+];
+
+/** Scripts whose fonts have no stand-in: their local fonts are other ones on every system. */
+const none = ["Simplified Chinese", "Traditional Chinese", "Japanese", "Korean", "Maths"];
+
+export function fallbackEntries(items: readonly Item[]): Record<string, FontMetrics> {
+  const google = googleMetrics();
+  const entries = families(items).map(({ id, font, about }): [string, FontMetrics] => {
+    const { family, fallback, dependency } = font;
+    const own = measured.find(([name]) => name === family);
+    const known = google.get(family);
+    if (!own && !known) {
+      throw new Error(
+        `Nobody has measured ${family}: add it to scripts/fonts/data.ts, which says how it is done.`,
+      );
+    }
+    const [, ascent, descent, lineGap, unitsPerEm, width, bold] = own ?? [
+      family,
+      known?.ascent ?? 0,
+      known?.descent ?? 0,
+      known?.lineGap ?? 0,
+      known?.unitsPerEm ?? 0,
+      known?.xWidthAvg ?? 0,
+      known?.variants[700]?.xWidthAvg,
+    ];
+    const script = about.scripts[0];
+    const has = !font.weights || font.weights.includes("700");
+    return [
+      id,
+      {
+        family: dependency.startsWith("@fontsource-variable/") ? `${family} Variable` : family,
+        class: /monospace$/.test(fallback)
+          ? "mono"
+          : /\b(?<!-)(serif|math)$/.test(fallback)
+            ? "serif"
+            : "sans",
+        ascent,
+        descent,
+        lineGap,
+        unitsPerEm,
+        ...(script === "Latin" && { averageWidth: width, ...(has && bold && { boldWidth: bold }) }),
+        ...(none.includes(script) && { standIn: false }),
+      },
+    ];
+  });
+  return Object.fromEntries(entries);
+}
+
+/** The text after the line "Written by …" of each file, one font to a line. */
+export function dataOf(items: readonly Item[]): Record<"font-list" | "font-fallbacks", string> {
+  const key = (name: string) => (/^[a-z]\w*$/i.test(name) ? name : JSON.stringify(name));
+  const code = (value: unknown): string => {
+    if (Array.isArray(value)) return `[${value.map(code).join(", ")}]`;
+    if (typeof value !== "object" || value === null) return JSON.stringify(value);
+    return `{ ${Object.entries(value)
+      .map(([name, each]) => `${key(name)}: ${code(each)}`)
+      .join(", ")} }`;
+  };
+  const list = (name: string, type: string, rows: readonly unknown[]) =>
+    `// biome-ignore format: one to a line, so that a change shows as one.\nexport const ${name}: readonly ${type}[] = [\n${rows
+      .map((row) => `  ${code(row)},\n`)
+      .join("")}];\n`;
+  const metrics = Object.entries(fallbackEntries(items)).map(
+    ([id, each]) => `  ${JSON.stringify(id)}: ${code(each)},\n`,
+  );
+  return {
+    "font-list": `
+/** Every font of the library, by class and then by name. */
+${list("fontList", "FontEntry", fontEntries(items))}
+/** The fonts that go together, by name. */
+${list("fontPairings", "FontPairing", pairingEntries(items))}`,
+    "font-fallbacks": `
+/** The metrics of every font in Font List, by its id. */
+// biome-ignore format: one to a line, so that a change shows as one.
+export const fontFallbacks: Readonly<Record<string, FontMetrics>> = {
+${metrics.join("")}};
+`,
+  };
+}

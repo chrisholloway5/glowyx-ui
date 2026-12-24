@@ -1,0 +1,37 @@
+{
+  "id": "traffic-cone",
+  "title": "Traffic cone",
+  "category": "transport",
+  "tags": ["roadwork", "under construction", "maintenance", "caution"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[10, 2.25, 0.75], [14, 2.25, 0.75], [18.75, 20.25], [5.25, 20.25]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [8.5, 8.25, 15.5, 8.25],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [7, 14.25, 17, 14.25],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 8.25, 16.5, 8.25],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [6, 14.25, 18, 14.25],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [2.25, 20.25, 21.75, 20.25]
+    }
+  ]
+}

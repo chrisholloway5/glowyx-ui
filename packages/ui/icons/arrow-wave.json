@@ -1,0 +1,17 @@
+{
+  "id": "arrow-wave",
+  "title": "Winding arrow",
+  "category": "arrows",
+  "tags": ["squiggle", "indirect", "flexible", "flow"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M2.25 12c.5-3 1.5-5.25 3.25-5.25C9 6.75 7.75 17.25 11.25 17.25c2.5 0 2-5.25 5.25-5.25h5.25"
+    },
+    {
+      "role": "line",
+      "points": [[17.25, 7.5], [21.75, 12], [17.25, 16.5]]
+    }
+  ]
+}

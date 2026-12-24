@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entryPointProblems, exportedNames, extraNames } from "./entry-points.ts";
+import { barrelProblems, entryPointProblems, exportedNames, extraNames } from "./entry-points.ts";
 
 const index =
   'export { Button } from "./components/ui/button.js";\nexport { Card, CardTitle, } from "./components/ui/card.js";\n';
@@ -11,12 +11,18 @@ const good = {
   ".": entry("index"),
   "./button": entry("components/ui/button"),
   "./card": entry("components/ui/card"),
+  "./icons": entry("icons/index"),
+  "./icons/*": entry("icons/*"),
   "./styles.css": { types: "./dist/styles.css.d.ts", default: "./dist/styles.css" },
   "./theme.css": { types: "./dist/theme.css.d.ts", default: "./dist/theme.css" },
+  "./tokens.json": "./dist/tokens.json",
+  "./tokens.resolver.json": "./dist/tokens.resolver.json",
   "./package.json": "./package.json",
 };
 const files = new Set(
-  Object.values(good).flatMap((each) => (typeof each === "string" ? [each] : Object.values(each))),
+  Object.values({ ...good, "./icons/*": entry("icons/bell") }).flatMap((each) =>
+    typeof each === "string" ? [each] : Object.values(each),
+  ),
 );
 
 describe("entryPointProblems", () => {
@@ -57,6 +63,20 @@ describe("entryPointProblems", () => {
     ]);
   });
 
+  it("names the icons when their paths are missing, or lead to nothing", () => {
+    const { "./icons/*": _, ...exports } = good;
+    expect(entryPointProblems(exports, index, files)).toEqual([
+      'package.json lacks the export "./icons/*": {"types":"./dist/icons/*.d.ts","default":"./dist/icons/*.js"}',
+    ]);
+    const without = new Set([...files].filter((file) => !file.includes("icons/")));
+    expect(entryPointProblems(good, index, without)).toEqual([
+      "package.json exports ./dist/icons/index.d.ts, which the build didn't write",
+      "package.json exports ./dist/icons/index.js, which the build didn't write",
+      "package.json exports ./dist/icons/*.d.ts, which the build didn't write",
+      "package.json exports ./dist/icons/*.js, which the build didn't write",
+    ]);
+  });
+
   // TypeScript 7 rejects `import "glowyx-ui/styles.css"` when nothing says what it is.
   it("names a stylesheet without types", () => {
     for (const wrong of ["./dist/styles.css", { default: "./dist/styles.css" }]) {
@@ -64,6 +84,26 @@ describe("entryPointProblems", () => {
         'package.json lacks the export "./styles.css": {"types":"./dist/styles.css.d.ts","default":"./dist/styles.css"}',
       ]);
     }
+  });
+
+  it("asks for a path to each theme and each colour scale that was built", () => {
+    const css = (name: string) => ({ types: `./dist/${name}.d.ts`, default: `./dist/${name}` });
+    const more = {
+      "./theme-only.css": css("theme-only.css"),
+      "./themes/ocean.css": css("themes/ocean.css"),
+      "./colors.css": css("colors.css"),
+      "./colors/teal.css": css("colors/teal.css"),
+    };
+    const all = new Set([...files, ...Object.values(more).flatMap((each) => Object.values(each))]);
+    expect(entryPointProblems({ ...good, ...more }, index, all)).toEqual([]);
+    expect(entryPointProblems(good, index, all)).toEqual([
+      expect.stringContaining('package.json lacks the export "./theme-only.css": '),
+      expect.stringContaining('package.json lacks the export "./themes/ocean.css": '),
+      expect.stringContaining('package.json lacks the export "./colors.css": '),
+      expect.stringContaining('package.json lacks the export "./colors/teal.css": '),
+    ]);
+    // tokens.css is a part of theme.css, not a stylesheet to import.
+    expect(entryPointProblems(good, index, new Set([...files, "./dist/tokens.css"]))).toEqual([]);
   });
 
   // Each is a documented import that nothing else in the build looks up by its name.
@@ -88,6 +128,23 @@ describe("entryPointProblems", () => {
     expect(entryPointProblems(good, twice, files)).toContain(
       'dist/index.js takes from two modules called "button"',
     );
+  });
+});
+
+describe("barrelProblems", () => {
+  const barrel =
+    '// Written.\n\nexport { Button, type ButtonProps } from "./button.js";\nexport type { Side } from "./side.js";\n';
+
+  it("passes types that name what the barrel names", () => {
+    expect(barrelProblems(barrel, barrel)).toEqual([]);
+  });
+
+  it("names what only one of them has", () => {
+    const types = 'export { Button, Card, type ButtonProps } from "./button.js";\n';
+    expect(barrelProblems(barrel, types)).toEqual([
+      "dist/index.d.ts lacks Side",
+      "dist/index.d.ts has Card, and src/index.ts doesn't",
+    ]);
   });
 });
 

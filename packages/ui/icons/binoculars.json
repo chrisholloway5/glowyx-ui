@@ -1,0 +1,40 @@
+{
+  "id": "binoculars",
+  "title": "Binoculars",
+  "category": "travel",
+  "tags": ["look", "explore", "sightseeing", "watch", "discover"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 16.25 4 5.5a2.25 2.25 0 0 1 2.25-1.75h2a1.5 1.5 0 0 1 1.5 1.5l.5 11a4 4 0 0 1-8 0z"
+    },
+    {
+      "role": "body",
+      "path": "M21.75 16.25 20 5.5a2.25 2.25 0 0 0-2.25-1.75h-2a1.5 1.5 0 0 0-1.5 1.5l-.5 11a4 4 0 0 0 8 0z"
+    },
+    {
+      "role": "cut",
+      "arc": [6.25, 16.25, 4, 180, 360],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "arc": [17.75, 16.25, 4, 180, 360],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [10, 9.75, 14, 9.75]
+    },
+    {
+      "role": "hole",
+      "circle": [6.25, 16.25, 1.75],
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "circle": [17.75, 16.25, 1.75],
+      "only": "solid"
+    }
+  ]
+}

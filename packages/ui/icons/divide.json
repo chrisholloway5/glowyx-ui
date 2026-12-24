@@ -1,0 +1,20 @@
+{
+  "id": "divide",
+  "title": "Divide",
+  "category": "math",
+  "tags": ["division", "split", "fraction", "ratio"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [3, 12, 21, 12]
+    },
+    {
+      "part": "bead",
+      "move": [0, -6.75]
+    },
+    {
+      "part": "bead",
+      "move": [0, 6.75]
+    }
+  ]
+}

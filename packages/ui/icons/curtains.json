@@ -1,0 +1,21 @@
+{
+  "id": "curtains",
+  "title": "Curtains",
+  "category": "home",
+  "tags": ["blinds", "window", "drapes", "shade"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 21.75, 3.75]
+    },
+    {
+      "role": "body",
+      "path": "M3.75 3.75h5.25c0 5-1 8-3.25 9.75 1.75 1.75 2.75 4 2.75 6.75h-4.75z"
+    },
+    {
+      "role": "body",
+      "path": "M3.75 3.75h5.25c0 5-1 8-3.25 9.75 1.75 1.75 2.75 4 2.75 6.75h-4.75z",
+      "flip": "x"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "phone-call",
+  "title": "Active call",
+  "category": "communication",
+  "tags": ["calling", "ringing", "in call", "talk"],
+  "shapes": [
+    {
+      "part": "phone"
+    },
+    {
+      "role": "line",
+      "arc": [13.5, 9.75, 4.25, 286, 344]
+    },
+    {
+      "role": "line",
+      "arc": [13.5, 9.75, 7.75, 286, 344]
+    }
+  ]
+}

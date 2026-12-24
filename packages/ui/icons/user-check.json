@@ -1,0 +1,14 @@
+{
+  "id": "user-check",
+  "title": "User with check",
+  "category": "people",
+  "tags": ["verified user", "following", "accepted", "attending"],
+  "shapes": [
+    {
+      "part": "user"
+    },
+    {
+      "part": "badge-check"
+    }
+  ]
+}

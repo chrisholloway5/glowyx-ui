@@ -1,0 +1,14 @@
+{
+  "id": "shield-alert",
+  "title": "Shield with alert",
+  "category": "security",
+  "tags": ["security warning", "risk", "threat", "vulnerable"],
+  "shapes": [
+    {
+      "part": "shield"
+    },
+    {
+      "part": "mark-alert"
+    }
+  ]
+}

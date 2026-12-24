@@ -1,0 +1,12 @@
+{
+  "id": "file-diff",
+  "title": "File changes",
+  "category": "files",
+  "tags": ["compare", "changes", "revision", "patch", "difference"],
+  "shapes": [
+    { "part": "file" },
+    { "role": "cut", "line": [10, 14.25, 14, 14.25] },
+    { "role": "cut", "line": [12, 12.5, 12, 16] },
+    { "role": "cut", "line": [10, 18.75, 14, 18.75] }
+  ]
+}

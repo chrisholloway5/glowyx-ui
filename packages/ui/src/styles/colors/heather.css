@@ -1,0 +1,86 @@
+/* Written by `node scripts/theme/color-scales.ts`. Don't edit it. */
+@layer theme {
+  .dark .light,
+  :host(.dark) .light,
+  :host,
+  :root {
+    --glowyx-heather-1: oklch(0.99 0.001 305);
+    --glowyx-heather-2: oklch(0.975 0.002 305);
+    --glowyx-heather-3: oklch(0.95 0.004 305);
+    --glowyx-heather-4: oklch(0.925 0.006 305);
+    --glowyx-heather-5: oklch(0.895 0.008 305);
+    --glowyx-heather-6: oklch(0.85 0.01 305);
+    --glowyx-heather-7: oklch(0.78 0.013 305);
+    --glowyx-heather-8: oklch(0.65 0.019 305);
+    --glowyx-heather-9: oklch(0.55 0.022 305);
+    --glowyx-heather-10: oklch(0.5 0.022 305);
+    --glowyx-heather-11: oklch(0.494 0.02 305);
+    --glowyx-heather-12: oklch(0.3 0.01 305);
+    --glowyx-heather-a1: transparent;
+    --glowyx-heather-a2: oklch(0.08 0.037 264 / 0.019);
+    --glowyx-heather-a3: oklch(0.13 0.072 290 / 0.053);
+    --glowyx-heather-a4: oklch(0.14 0.076 293 / 0.087);
+    --glowyx-heather-a5: oklch(0.14 0.068 296 / 0.128);
+    --glowyx-heather-a6: oklch(0.133 0.071 297.9 / 0.187);
+    --glowyx-heather-a7: oklch(0.125 0.066 299.4 / 0.277);
+    --glowyx-heather-a8: oklch(0.122 0.064 301.3 / 0.44);
+    --glowyx-heather-a9: oklch(0.116 0.06 303 / 0.559);
+    --glowyx-heather-a10: oklch(0.111 0.057 304.3 / 0.616);
+    --glowyx-heather-a11: oklch(0.1049 0.0545 304.84 / 0.621);
+    --glowyx-heather-a12: oklch(0.07 0.036 306 / 0.821);
+    --glowyx-heather-on: oklch(1 0 0);
+  }
+
+  :host(.dark),
+  .dark {
+    --glowyx-heather-1: oklch(0.17 0.003 305);
+    --glowyx-heather-2: oklch(0.2 0.004 305);
+    --glowyx-heather-3: oklch(0.245 0.007 305);
+    --glowyx-heather-4: oklch(0.285 0.009 305);
+    --glowyx-heather-5: oklch(0.33 0.01 305);
+    --glowyx-heather-6: oklch(0.385 0.011 305);
+    --glowyx-heather-7: oklch(0.46 0.013 305);
+    --glowyx-heather-8: oklch(0.56 0.017 305);
+    --glowyx-heather-11: oklch(0.8 0.017 305);
+    --glowyx-heather-12: oklch(0.95 0.005 305);
+    --glowyx-heather-a2: oklch(0.99 0.003 326 / 0.028);
+    --glowyx-heather-a3: oklch(0.94 0.036 308 / 0.077);
+    --glowyx-heather-a4: oklch(0.941 0.036 307.5 / 0.121);
+    --glowyx-heather-a5: oklch(0.946 0.032 306.6 / 0.171);
+    --glowyx-heather-a6: oklch(0.9529 0.0285 306.87 / 0.233);
+    --glowyx-heather-a7: oklch(0.953 0.028 305.8 / 0.324);
+    --glowyx-heather-a8: oklch(0.9509 0.0293 305.84 / 0.452);
+    --glowyx-heather-a9: oklch(0.935 0.039 305.6 / 0.45);
+    --glowyx-heather-a10: oklch(0.9266 0.0442 305.52 / 0.389);
+    --glowyx-heather-a11: oklch(0.966 0.02 305.5 / 0.763);
+    --glowyx-heather-a12: oklch(0.9925 0.0045 307.63 / 0.94);
+  }
+}
+
+@theme default inline {
+  --color-heather-1: var(--glowyx-heather-1);
+  --color-heather-2: var(--glowyx-heather-2);
+  --color-heather-3: var(--glowyx-heather-3);
+  --color-heather-4: var(--glowyx-heather-4);
+  --color-heather-5: var(--glowyx-heather-5);
+  --color-heather-6: var(--glowyx-heather-6);
+  --color-heather-7: var(--glowyx-heather-7);
+  --color-heather-8: var(--glowyx-heather-8);
+  --color-heather-9: var(--glowyx-heather-9);
+  --color-heather-10: var(--glowyx-heather-10);
+  --color-heather-11: var(--glowyx-heather-11);
+  --color-heather-12: var(--glowyx-heather-12);
+  --color-heather-a1: var(--glowyx-heather-a1);
+  --color-heather-a2: var(--glowyx-heather-a2);
+  --color-heather-a3: var(--glowyx-heather-a3);
+  --color-heather-a4: var(--glowyx-heather-a4);
+  --color-heather-a5: var(--glowyx-heather-a5);
+  --color-heather-a6: var(--glowyx-heather-a6);
+  --color-heather-a7: var(--glowyx-heather-a7);
+  --color-heather-a8: var(--glowyx-heather-a8);
+  --color-heather-a9: var(--glowyx-heather-a9);
+  --color-heather-a10: var(--glowyx-heather-a10);
+  --color-heather-a11: var(--glowyx-heather-a11);
+  --color-heather-a12: var(--glowyx-heather-a12);
+  --color-heather-on: var(--glowyx-heather-on);
+}

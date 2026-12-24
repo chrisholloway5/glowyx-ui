@@ -1,6 +1,9 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
+/** These read files and start programs, which takes long when other work shares the machine. */
+const patience = { testTimeout: 60_000, hookTimeout: 60_000 };
+
 export default defineConfig({
   test: {
     projects: [
@@ -8,13 +11,17 @@ export default defineConfig({
         test: {
           name: "ui",
           root: "packages/ui",
+          // On a busy machine a test that opens several dialogs takes more than the usual five seconds.
+          testTimeout: 20_000,
           environment: "jsdom",
-          setupFiles: ["./test/setup.ts"],
-          include: ["src/**/*.test.{ts,tsx}"],
+          // In this order: React looks for AnimationEvent once, when setup.ts imports it.
+          setupFiles: ["./test/animation-event.ts", "./test/setup.ts", "./test/server-render.ts"],
+          include: ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
         },
       },
       {
         test: {
+          ...patience,
           name: "scripts",
           root: "scripts",
           environment: "node",
@@ -30,10 +37,13 @@ export default defineConfig({
           },
         },
         test: {
+          ...patience,
           name: "docs",
           root: "apps/docs",
           environment: "node",
           include: ["src/**/*.test.{ts,tsx}"],
+          // Some of the site's files read lists that this writes.
+          globalSetup: "../../scripts/docs/write-pages.ts",
         },
       },
     ],

@@ -1,0 +1,14 @@
+{
+  "id": "window-plus",
+  "title": "Window with plus",
+  "category": "layout",
+  "tags": ["new window", "open app", "add tab", "launch window"],
+  "shapes": [
+    {
+      "part": "window"
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
+}

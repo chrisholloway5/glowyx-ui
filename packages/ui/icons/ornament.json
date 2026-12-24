@@ -1,0 +1,40 @@
+{
+  "id": "ornament",
+  "title": "Bauble",
+  "category": "games",
+  "tags": ["christmas", "holiday", "decoration", "winter"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 14.25, 7.5]
+    },
+    {
+      "role": "line",
+      "circle": [12, 4.5, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [9.75, 6.75, 14.25, 6.75]
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 11.25, 18.75, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 17.25, 18.75, 17.25]
+    },
+    {
+      "role": "dot",
+      "circle": [8.25, 14.25, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 14.25, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [15.75, 14.25, 1]
+    }
+  ]
+}

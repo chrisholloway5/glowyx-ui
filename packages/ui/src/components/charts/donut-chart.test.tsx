@@ -4,6 +4,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { chartColors } from "../../lib/chart-utils.js";
 import { DonutChart, type DonutChartProps } from "./donut-chart.js";
 
@@ -604,6 +605,213 @@ describe("DonutChart", () => {
     rerender(<Sources data={rowsOf([7])} />);
     await expectNoA11yViolations(document.body);
     rerender(<Sources data={[]} />);
+    await expectNoA11yViolations(document.body);
+  });
+});
+
+describe("DonutChart's shapes and picking", () => {
+  const svg = () => document.querySelector("[data-slot=donut-chart-svg]") as SVGElement;
+  const pressed = () =>
+    screen
+      .getAllByRole("button")
+      .flatMap((name) => (name.getAttribute("aria-pressed") === "true" ? [name.textContent] : []));
+
+  it("draws a half ring in half the height, from end to end", () => {
+    const { rerender } = render(<Sources data={rowsOf([1, 1])} shape="half" />);
+    expect(svg()).toHaveAttribute("viewBox", "0 0 100 50");
+    expect(centre()).toHaveClass("justify-end");
+    const ends = all("donut-chart-segment").map((segment) => {
+      expect(segment).toHaveAttribute("transform", "rotate(180 50 50)");
+      return (
+        Number.parseFloat(segment.style.strokeDasharray) - Number(segment.style.strokeDashoffset)
+      );
+    });
+    // Half of 2π × 41, with a gap in the middle and none after the last.
+    expect(ends[1]).toBeCloseTo(Math.PI * 41, 2);
+    rerender(<Sources data={rowsOf([7])} shape="half" />);
+    expect(
+      Number.parseFloat(all("donut-chart-segment")[0]?.style.strokeDasharray ?? ""),
+    ).toBeCloseTo(Math.PI * 41, 2);
+  });
+
+  it("keeps the ring's outer edge at any thickness", () => {
+    const { rerender } = render(<Sources thickness="thin" />);
+    for (const [thickness, width] of [
+      ["thin", 8],
+      ["thick", 28],
+    ] as const) {
+      rerender(<Sources thickness={thickness} />);
+      const segment = all("donut-chart-segment")[0] as HTMLElement;
+      expect(segment).toHaveAttribute("stroke-width", String(width));
+      expect(Number(segment.getAttribute("r")) + width / 2).toBe(50);
+    }
+  });
+
+  it("keeps the texts inside the small hole of a thick ring", () => {
+    const sizeOf = () => {
+      const value = document.querySelector("[data-slot=donut-chart-center-value]") as HTMLElement;
+      return Number(/([\d.]+)cqi/.exec(value.style.fontSize)?.[1]);
+    };
+    const label = () => document.querySelector("[data-slot=donut-chart-center-label]");
+    const { rerender } = render(<Sources value="Social" />);
+    expect(sizeOf()).toBeGreaterThan(25);
+    expect(label()).toHaveClass("line-clamp-2");
+    rerender(<Sources value="Social" thickness="thick" />);
+    // The hole is 44% of the ring, and two lines have to stand in it.
+    expect(sizeOf()).toBeLessThanOrEqual(14);
+    expect(label()).toHaveClass("line-clamp-1");
+  });
+
+  it("draws round ends and patterns as paths, one for each part", () => {
+    const { rerender } = render(<Sources corner="round" />);
+    const paths = () => all("donut-chart-segment").map((mark) => mark.getAttribute("d"));
+    expect(paths()).toHaveLength(4);
+    for (const path of paths()) expect(path).toMatch(/^M/);
+    // No defs without patterns.
+    expect(document.querySelector("pattern")).toBeNull();
+    rerender(<Sources patterns />);
+    expect(document.querySelectorAll("pattern")).toHaveLength(4);
+    expect(all("donut-chart-swatch")[1]?.innerHTML).toContain("--chart-pattern");
+  });
+
+  it("keeps the table for screen readers without a legend, and is as wide as its ring", () => {
+    const { rerender } = render(<Sources legend="none" size="sm" />);
+    expect(
+      screen.getByRole("table", { name: "Traffic sources" }).closest(".sr-only"),
+    ).not.toBeNull();
+    expect(screen.getByRole("figure")).toHaveClass("w-32");
+    rerender(<Sources legend="bottom" />);
+    expect(screen.getByRole("table").closest(".sr-only")).toBeNull();
+    expect(screen.getByRole("figure")).not.toHaveClass("w-48");
+  });
+
+  it("shows the largest, nothing, or your own content in the middle", () => {
+    const { rerender } = render(<Sources center="largest" />);
+    expect(centre()).toHaveTextContent("47%Search");
+    expect(dimmed()).toEqual([false, false, false, false]);
+    rerender(<Sources center="none" />);
+    expect(centre()).toBeNull();
+    fireEvent.pointerEnter(legendRow("Social"));
+    expect(dimmed()).toEqual([true, true, false, true]);
+    rerender(<Sources>Mostly search</Sources>);
+    expect(centre()).toHaveTextContent(/^Mostly search$/);
+    expect(centre()).not.toHaveAttribute("aria-hidden");
+  });
+
+  it("picks a segment by its name and by itself, and lets go of it", () => {
+    const onValueChange = vi.fn();
+    render(<Sources onValueChange={onValueChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Social" }));
+    expect(onValueChange).toHaveBeenLastCalledWith("Social");
+    expect(pressed()).toEqual(["Social"]);
+    expect(centre()).toHaveTextContent("16%Social");
+    expect(dimmed()).toEqual([true, true, false, true]);
+
+    // Pointing at another shows that one until the pointer leaves.
+    fireEvent.pointerEnter(legendRow("Email"));
+    expect(centre()).toHaveTextContent("Email");
+    fireEvent.pointerLeave(legendRow("Email"));
+    expect(centre()).toHaveTextContent("Social");
+
+    fireEvent.click(all("donut-chart-segment")[0] as HTMLElement);
+    expect(onValueChange).toHaveBeenLastCalledWith("Search");
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(onValueChange).toHaveBeenLastCalledWith(null);
+    expect(centre()).toHaveTextContent("Total");
+  });
+
+  it("has no button for Other, and none without picking", () => {
+    const onValueChange = vi.fn();
+    const { rerender } = render(<Sources data={eight} onValueChange={onValueChange} />);
+    expect(screen.getAllByRole("button").map((name) => name.textContent)).toEqual([
+      "A",
+      "C",
+      "D",
+      "E",
+      "F",
+    ]);
+    fireEvent.click(all("donut-chart-segment").at(-1) as HTMLElement);
+    expect(onValueChange).not.toHaveBeenCalled();
+    // A value alone only shows which one is picked.
+    rerender(<Sources data={eight} value="D" onValueChange={undefined} />);
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
+    expect(centre()).toHaveTextContent("10%D");
+  });
+
+  it("draws nothing picked while the value isn't in the data, and leaves the value alone", () => {
+    const onValueChange = vi.fn();
+    const { rerender } = render(<Sources value="Radio" onValueChange={onValueChange} />);
+    expect(pressed()).toEqual([]);
+    expect(dimmed()).toEqual([false, false, false, false]);
+    expect(centre()).toHaveTextContent("Total");
+    rerender(
+      <Sources
+        value="Radio"
+        onValueChange={onValueChange}
+        data={[...sources, { source: "Radio", visits: 900 }]}
+      />,
+    );
+    expect(pressed()).toEqual(["Radio"]);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("tells rows of one name apart by idKey", () => {
+    const data = [
+      { id: "a", name: "Smith", sales: 3 },
+      { id: "b", name: "Smith", sales: 5 },
+    ];
+    render(
+      <DonutChart
+        data={data}
+        index="name"
+        idKey="id"
+        series={{ key: "sales", label: "Sales" }}
+        label="Sales"
+        defaultValue="b"
+      />,
+    );
+    expect(dimmed()).toEqual([true, false]);
+    fireEvent.click(screen.getAllByRole("button")[0] as HTMLElement);
+    expect(dimmed()).toEqual([false, true]);
+  });
+
+  it("doesn't let people pick from a legend that isn't there", () => {
+    const onValueChange = vi.fn();
+    render(<Sources legend="none" onValueChange={onValueChange} />);
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
+    fireEvent.click(all("donut-chart-segment")[0] as HTMLElement);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("shows a hand over the segments that can be picked", () => {
+    const hands = () =>
+      all("donut-chart-segment").map((mark) => defaultClasses(mark).includes("cursor-pointer"));
+    const { rerender } = render(<Sources data={eight} />);
+    expect(hands()).toEqual([false, false, false, false, false, false]);
+    rerender(<Sources data={eight} onValueChange={() => {}} />);
+    expect(hands()).toEqual([true, true, true, true, true, false]);
+  });
+
+  it("has props that people can wrap and extend", () => {
+    interface Mine extends DonutChartProps<Source> {
+      heading: string;
+    }
+    const wrap = ({ heading, ...props }: Omit<Mine, "label">) => (
+      <DonutChart {...props} label={heading} />
+    );
+    render(
+      wrap({
+        heading: "Mine",
+        data: sources,
+        index: "source",
+        series: { key: "visits", label: "Visits" },
+      }),
+    );
+    expect(screen.getByRole("figure", { name: "Mine" })).toBeInTheDocument();
+  });
+
+  it("has no axe violations with names to press", async () => {
+    render(<Sources data={eight} defaultValue="C" patterns shape="half" corner="round" />);
     await expectNoA11yViolations(document.body);
   });
 });

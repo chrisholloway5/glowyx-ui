@@ -1,0 +1,44 @@
+{
+  "id": "car-key",
+  "title": "Car key",
+  "category": "transport",
+  "tags": ["rental", "unlock car", "remote key", "vehicle access"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [12, 0.75, 12, 9.75],
+      "turn": [45, 12, 12],
+      "move": [0, -0.75]
+    },
+    {
+      "role": "line",
+      "line": [12, 1.5, 15, 1.5],
+      "turn": [45, 12, 12],
+      "move": [0, -0.75]
+    },
+    {
+      "role": "line",
+      "line": [12, 5.25, 15, 5.25],
+      "turn": [45, 12, 12],
+      "move": [0, -0.75]
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 9.75, 10.5, 12.75, 3.75],
+      "turn": [45, 12, 12],
+      "move": [0, -0.75]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 14, 1.25],
+      "turn": [45, 12, 12],
+      "move": [0, -0.75]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 18.25, 1.25],
+      "turn": [45, 12, 12],
+      "move": [0, -0.75]
+    }
+  ]
+}

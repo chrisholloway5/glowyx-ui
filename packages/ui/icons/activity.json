@@ -1,0 +1,20 @@
+{
+  "id": "activity",
+  "title": "Activity",
+  "category": "charts",
+  "tags": ["pulse", "monitoring", "health", "live data", "vitals"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [
+        [2.25, 12.75],
+        [6, 12.75],
+        [9, 3.75],
+        [14.25, 20.25],
+        [16.5, 12.75],
+        [21.75, 12.75]
+      ],
+      "r": 0.75
+    }
+  ]
+}

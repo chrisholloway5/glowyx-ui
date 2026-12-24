@@ -1,0 +1,12 @@
+{
+  "id": "align-left",
+  "title": "Align left",
+  "category": "text",
+  "tags": ["text", "paragraph", "lines", "left aligned", "format"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 5.25, 20.25, 5.25] },
+    { "role": "line", "line": [3.75, 9.75, 14.25, 9.75], "soft": true },
+    { "role": "line", "line": [3.75, 14.25, 20.25, 14.25] },
+    { "role": "line", "line": [3.75, 18.75, 11.25, 18.75], "soft": true }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "refund",
+  "title": "Refund",
+  "category": "commerce",
+  "tags": ["money back", "return", "reimbursement", "chargeback"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[18.75, 8.25], [18.75, 5.25, 2.25], [5.25, 5.25]]
+    },
+    {
+      "role": "line",
+      "points": [[8.25, 2.25], [5.25, 5.25], [8.25, 8.25]]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 11.25, 19.5, 10.5, 3]
+    },
+    {
+      "role": "hole",
+      "circle": [12, 16.5, 2.25]
+    },
+    {
+      "role": "dot",
+      "circle": [6, 16.5, 0.75]
+    },
+    {
+      "role": "dot",
+      "circle": [18, 16.5, 0.75]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+/*
+ * What each script needs that a design made with Latin letters doesn't give it: room between lines, whole
+ * words where letters join, emphasis without a slant, and lines that break where a reader expects it.
+ * `@import "glowyx-ui/language-styles.css";` after theme.css or styles.css.
+ *
+ * It goes by `lang` alone, on html or on a part in another language, and guesses nothing from the letters.
+ * A page without lang is treated as Latin. The script in a tag comes before its language: `hi-Latn`, Hindi
+ * in Latin letters, is treated as Latin. What a browser doesn't know, it leaves out.
+ *
+ * The text parts read these, and so can your own CSS:
+ *   --glowyx-text-leading-extra    is added to a line height without a unit
+ *   --glowyx-text-tracking         multiplies letter spacing: 0 where spacing tears words apart
+ *   --glowyx-text-slant            the font-style of emphasis: italic, or normal
+ *   --glowyx-text-emphasis         its text-emphasis: none, or dots beside the signs
+ *   --glowyx-text-emphasis-weight  its font-weight: inherit, or bolder
+ *   --glowyx-text-hyphens          the hyphens of long texts: manual, or auto where words are long
+ *   --glowyx-text-digits           the counter style of numbered lists, as Intl writes the language's numbers
+ *
+ * needsLineRoom and joinsLetters in lib/language-styles.ts say the first two to scripts: change both together.
+ *
+ * In Tailwind's lowest layer and without specificity, so that any class or rule of the app wins. Among
+ * these rules the later one wins.
+ */
+
+@layer theme {
+  /* Latin, Greek, Cyrillic and all that isn't named below; also a part in English inside an Arabic text. */
+  :where([lang]) {
+    --glowyx-text-leading-extra: 0;
+    --glowyx-text-tracking: 1;
+    --glowyx-text-slant: italic;
+    --glowyx-text-emphasis: none;
+    --glowyx-text-emphasis-weight: inherit;
+    --glowyx-text-hyphens: manual;
+    --glowyx-text-digits: decimal;
+  }
+
+  /*
+   * Long words, for which browsers have hyphenation patterns: German, Dutch, Afrikaans, Swedish, Danish,
+   * Norwegian, Icelandic, Finnish, Estonian, Hungarian.
+   */
+  :where(
+    [lang|="de"],
+    [lang|="nl"],
+    [lang|="af"],
+    [lang|="sv"],
+    [lang|="da"],
+    [lang|="nb"],
+    [lang|="nn"],
+    [lang|="no"],
+    [lang|="is"],
+    [lang|="fi"],
+    [lang|="et"],
+    [lang|="hu"]
+  ) {
+    --glowyx-text-hyphens: auto;
+  }
+
+  /*
+   * Letters that hang from one line, or stand in stacks: Hindi, Marathi, Nepali, Sanskrit, Maithili,
+   * Bhojpuri, Konkani, Bengali, Assamese, Punjabi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam,
+   * Sinhala, Thai, Lao, Khmer, Burmese, Tibetan, Dzongkha.
+   */
+  :where(
+    [lang|="hi"],
+    [lang|="mr"],
+    [lang|="ne"],
+    [lang|="sa"],
+    [lang|="mai"],
+    [lang|="bho"],
+    [lang|="kok"],
+    [lang|="bn"],
+    [lang|="as"],
+    [lang|="pa"],
+    [lang|="gu"],
+    [lang|="or"],
+    [lang|="ta"],
+    [lang|="te"],
+    [lang|="kn"],
+    [lang|="ml"],
+    [lang|="si"],
+    [lang|="th"],
+    [lang|="lo"],
+    [lang|="km"],
+    [lang|="my"],
+    [lang|="bo"],
+    [lang|="dz"],
+    [lang*="-Deva" i]
+  ) {
+    --glowyx-text-leading-extra: 0.2;
+    --glowyx-text-tracking: 0;
+    --glowyx-text-slant: italic;
+    --glowyx-text-emphasis: none;
+    --glowyx-text-emphasis-weight: inherit;
+  }
+
+  /* Hebrew and Yiddish. */
+  :where([lang|="he"], [lang|="yi"], [lang*="-Hebr" i]) {
+    --glowyx-text-leading-extra: 0.05;
+    --glowyx-text-tracking: 1;
+    --glowyx-text-slant: normal;
+    --glowyx-text-emphasis: none;
+    --glowyx-text-emphasis-weight: bolder;
+  }
+
+  /* The Arabic script: Arabic, Egyptian and Moroccan Arabic, Persian, Dari, Pashto, Central Kurdish, Sindhi, Uyghur. */
+  :where(
+    [lang|="ar"],
+    [lang|="arz"],
+    [lang|="ary"],
+    [lang|="fa"],
+    [lang|="prs"],
+    [lang|="ps"],
+    [lang|="ckb"],
+    [lang|="sd"]:not([lang*="-Deva" i]),
+    [lang|="ug"],
+    [lang*="-Arab" i]
+  ) {
+    --glowyx-text-leading-extra: 0.15;
+    --glowyx-text-tracking: 0;
+    --glowyx-text-slant: normal;
+    --glowyx-text-emphasis: none;
+    --glowyx-text-emphasis-weight: bolder;
+  }
+
+  /* Urdu, Kashmiri and Western Punjabi, for the sloping lines of Nastaliq, in which phones and Macs set them. */
+  :where(
+    [lang|="ur"],
+    [lang|="ks"]:not([lang*="-Deva" i]),
+    [lang|="pnb"],
+    [lang|="pa-Arab"],
+    [lang*="-Aran" i]
+  ) {
+    --glowyx-text-leading-extra: 0.7;
+    --glowyx-text-tracking: 0;
+    --glowyx-text-slant: normal;
+    --glowyx-text-emphasis: none;
+    --glowyx-text-emphasis-weight: bolder;
+  }
+
+  /* Chinese, Japanese and Korean fill their square, so tight lines touch. A slanted sign is a bent upright. */
+  :where([lang|="zh"], [lang|="yue"], [lang|="ja"], [lang|="ko"]) {
+    --glowyx-text-leading-extra: 0.1;
+    --glowyx-text-slant: normal;
+    --glowyx-text-emphasis-weight: bolder;
+    overflow-wrap: break-word;
+  }
+
+  /* Dots beside each sign: above in Japanese, below in Chinese. A little room between signs and Latin words. */
+  :where([lang|="zh"], [lang|="yue"], [lang|="ja"]) {
+    --glowyx-text-emphasis: filled dot;
+    --glowyx-text-emphasis-weight: inherit;
+    text-autospace: normal;
+    word-break: normal;
+  }
+
+  :where([lang|="zh"], [lang|="yue"]) {
+    line-break: auto;
+    text-emphasis-position: under right;
+  }
+
+  :where([lang|="ja"]) {
+    line-break: strict;
+    text-emphasis-position: over right;
+  }
+
+  /* Korean has spaces, and breaks at them. */
+  :where([lang|="ko"]) {
+    line-break: auto;
+    word-break: keep-all;
+  }
+
+  /*
+   * Digits as Intl writes them for the language: ١٢٣ for Egypt and Saudi Arabia, and 123 for Arabic without
+   * a country, in the Emirates and in the Maghreb, as for Urdu and Hindi.
+   */
+  :where(
+    [lang|="ar"]:not(
+      [lang="ar" i],
+      [lang|="ar-AE"],
+      [lang|="ar-DZ"],
+      [lang|="ar-EH"],
+      [lang|="ar-LY"],
+      [lang|="ar-MA"],
+      [lang|="ar-TN"]
+    ),
+    [lang|="ckb"],
+    [lang|="sd"]:not([lang*="-Deva" i])
+  ) {
+    --glowyx-text-digits: arabic-indic;
+  }
+
+  :where(
+    [lang|="fa"],
+    [lang|="prs"],
+    [lang|="ps"],
+    [lang|="ks"]:not([lang*="-Deva" i]),
+    [lang|="pa-Arab"],
+    [lang|="uz-Arab"]
+  ) {
+    --glowyx-text-digits: persian;
+  }
+
+  :where([lang|="mr"], [lang|="ne"], [lang|="sa"], [lang|="bho"]) {
+    --glowyx-text-digits: devanagari;
+  }
+
+  :where([lang|="bn"], [lang|="as"]) {
+    --glowyx-text-digits: bengali;
+  }
+
+  :where([lang|="my"]) {
+    --glowyx-text-digits: myanmar;
+  }
+
+  :where([lang|="dz"]) {
+    --glowyx-text-digits: tibetan;
+  }
+
+  /* Any language in Latin or Cyrillic letters: Hindi as it is typed, Japanese spelled out for learners. */
+  :where([lang*="-Latn" i], [lang*="-Cyrl" i]) {
+    --glowyx-text-leading-extra: 0;
+    --glowyx-text-tracking: 1;
+    --glowyx-text-slant: italic;
+    --glowyx-text-emphasis: none;
+    --glowyx-text-emphasis-weight: inherit;
+    --glowyx-text-digits: decimal;
+  }
+
+  /* Another language inside one of the three breaks its lines in its own way. */
+  :where(
+    :is([lang|="zh"], [lang|="yue"], [lang|="ja"], [lang|="ko"])
+      [lang]:not([lang|="zh"], [lang|="yue"], [lang|="ja"], [lang|="ko"])
+  ) {
+    line-break: auto;
+    word-break: normal;
+  }
+
+  /* Titles are short: Japanese ones turn over between phrases, and weight stresses more than dots do. */
+  :where(h1, h2, h3, h4, h5, h6):where(:lang(ja)) {
+    word-break: auto-phrase;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6):where(:lang(zh), :lang(yue), :lang(ja)) {
+    --glowyx-text-emphasis: none;
+    --glowyx-text-emphasis-weight: bolder;
+  }
+
+  /* What the browser slants. Only the first of them is stressed: the others are names, terms and asides. */
+  :where(em, i, cite, dfn, var, address) {
+    font-style: var(--glowyx-text-slant, italic);
+  }
+
+  :where(em) {
+    font-weight: var(--glowyx-text-emphasis-weight, inherit);
+    text-emphasis: var(--glowyx-text-emphasis, none);
+  }
+
+  /* Code is letter for letter as it was typed. */
+  :where(pre, code, kbd, samp, textarea, input) {
+    text-autospace: no-autospace;
+  }
+}

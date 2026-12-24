@@ -12,17 +12,46 @@
  */
 @import "tailwindcss/theme.css" theme(inline reference);
 @import "tailwindcss/utilities.css" source(none);
-@import "./theme.css";
+@import "./theme-only.css";
 
-/* A keyframe name belongs to the whole page, so Tailwind's spin and pulse get names of our own. */
+/* Tailwind's text sizes, times the reader's factor and the theme's. Nothing goes under 12px. */
+@theme inline reference {
+  --text-xs: max(0.75rem, calc(0.75rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1)));
+  --text-sm: max(
+    0.75rem,
+    calc(0.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+  );
+  --text-base: max(0.75rem, calc(1rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1)));
+  --text-lg: calc(1.125rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-xl: calc(1.25rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-2xl: calc(1.5rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-3xl: calc(1.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-4xl: calc(2.25rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-5xl: calc(3rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-6xl: calc(3.75rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-7xl: calc(4.5rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-8xl: calc(6rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+  --text-9xl: calc(8rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+}
+
+/* A keyframe name belongs to the whole page, so Tailwind's own get names of ours. */
 @theme inline reference {
   --animate-spin: glowyx-spin 1s linear infinite;
   --animate-pulse: glowyx-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-ping: glowyx-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 @keyframes glowyx-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes glowyx-ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
   }
 }
 
@@ -37,12 +66,31 @@
 @source not "../**/*.test.{ts,tsx}";
 
 /*
+ * Read in `--theme()`, which writes the value into the class: on the root they would be the page's own.
+ * --color-foreground and --color-secondary have been there since 0.1.0, and stay for a page that reads them.
+ */
+@source not inline("--radius-sm --radius-md --radius-lg --radius-xl");
+@source not inline("--color-background --color-card --color-card-foreground --color-popover");
+@source not inline("--color-primary --color-primary-foreground --color-muted --color-muted-foreground");
+@source not inline("--color-border --color-input --color-destructive --color-destructive-foreground");
+@source not inline("--color-success --color-success-foreground --color-warning --color-warning-foreground");
+@source not inline("--color-info --color-chart-1 --color-chart-2 --color-chart-3 --color-chart-4");
+@source not inline("--color-chart-5 --color-chart-6 --color-chart-7 --color-chart-8");
+
+/*
  * Words from comments, props and slot names that no component has as a class. Take a word off when
- * one does. isolate, h-72 and max-h-72 are words from comments too, and stay, for a className on our
+ * one does, or when a component has it as an ordinary word in a string: a rule more costs a few bytes. isolate, h-72 and max-h-72 are words from comments too, and stay, for a className on our
  * own components: the docs give a ScrollArea a height with the last two, and a Card needs isolate to
  * keep an Aurora inside it in front of its background.
  */
-@source not inline("blur container divide-y filter hidden inline outline ring shadow shrink sticky table table-caption table-cell table-row transform transition");
+@source not inline("container divide-y filter table-caption table-cell table-row");
+
+/*
+ * Classes that our components had before they read variables. Some pages without Tailwind pass one with
+ * className, and it keeps working there.
+ */
+@source inline("cursor-grab cursor-not-allowed cursor-pointer max-w-lg max-w-sm py-6 stroke-2 -m-px inset-y-4 left-4 right-4");
+@source inline("sm:h-8 sm:h-10 sm:h-11 sm:size-10 sm:w-90 rounded-[calc(var(--radius)*4)]");
 
 /*
  * The part of Tailwind's preflight the components are drawn for, on their own
@@ -58,6 +106,12 @@
   /* Without the colour: an app with shadcn/ui sets one for every element, and marks its own as we do. */
   border-width: 0;
   border-style: solid;
+}
+
+/* Room for the shadow of a card in `depth-hard`, which preset-shadow.css can only ask for in a layer. */
+:where([data-slot][class~="bg-card"][class~="shadow-xs"]) {
+  margin-inline-end: var(--glowyx-depth-room, 0);
+  margin-block-end: var(--glowyx-depth-room, 0);
 }
 
 /* The browser has a border colour of its own for these. */

@@ -1,19 +1,33 @@
 /**
- * Builds the docs site end to end: the package, the registry into apps/docs/public/r,
- * then the static Next.js export in apps/docs/out. Environment:
- *   DOCS_BASE_PATH     URL prefix of the site, e.g. "/glowyx-ui" (default "": the site has an address of its own)
+ * Builds the docs site end to end: the package, the registry into apps/docs/public/r, the other
+ * files beside it, then the static Next.js export in apps/docs/out. Environment:
+ *   DOCS_BASE_PATH     URL prefix of the site (default "": the site has an address of its own)
  *   REGISTRY_BASE_URL  absolute URL the registry items point at (default http://localhost:4320)
- * With a base path, the address must end in it, and the result is checked for links outside the
- * path and for localhost.
+ *   NPM_VERSION, NPM_EXPORTS  what npm has today (scripts/docs/ask-npm.ts); without them, everything
+ * The address must end in the base path, and be the site's own unless it is on this machine. The
+ * result is checked for dead links, missing code, double titles, files from other hosts and localhost,
+ * and each page for what search engines and chats look for, and for what our own search leads to.
+ * What the site weighs is another question: scripts/docs/limits.ts. Pictures aren't taken here, and
+ * where one is missing the site shows an empty plate: npm run docs:pictures takes them.
  */
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
+import type { Item } from "../../apps/docs/src/content/item.ts";
+import { SITE_URL } from "../../apps/docs/src/content/site.ts";
+import { blockFiles, loadLibrary } from "../items/library.ts";
 import { siteProblems, siteSettings } from "./deployed.ts";
-import { flattenSegmentDirs } from "./flatten-segments.ts";
+import { foundProblems } from "./found.ts";
+import { guideTwins } from "./guide-twins.ts";
+import { madeUpLinks } from "./made-up-links.ts";
+import { removeSegments } from "./remove-segments.ts";
+import { searchProblems } from "./search-links.ts";
+import { writeShares } from "./share.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const out = join(repo, "apps", "docs", "out");
-const { basePath, registryBaseUrl } = siteSettings(process.env);
+const settings = siteSettings(process.env, SITE_URL);
 
 function run(command: string, args: string[]): void {
   console.log(`\n$ ${command} ${args.join(" ")}`);
@@ -30,16 +44,44 @@ run("npm", ["run", "build"]);
 run(process.execPath, [
   join(repo, "scripts", "registry", "build.ts"),
   "--base-url",
-  registryBaseUrl,
+  settings.registryBaseUrl,
   "--out",
   "apps/docs/public",
 ]);
+run(process.execPath, [join(repo, "scripts", "docs", "write-assets.ts")]);
+const library = await loadLibrary();
+// From the pictures that are there, so after them; without one a page has the site's own image.
+const shares = await writeShares(library.items);
+console.log(`share images: ${shares.written} drawn, ${shares.removed} removed`);
 run("npm", ["run", "build", "-w", "docs"]);
+// Out of the finished pages, so after them.
+console.log(`\nguides as Markdown: ${await guideTwins(out)}`);
 
-const flattened = await flattenSegmentDirs(out);
-if (flattened > 0) console.log(`\nflattened ${flattened} prefetch segment files`);
+const { files, bytes } = await removeSegments(out);
+console.log(`\nremoved ${files} files that no link fetches, ${(bytes / 1e6).toFixed(1)} MB`);
 
-const problems = await siteProblems(out, { basePath, registryBaseUrl });
+// What the pictures were made of, for the next run of their scripts.
+for (const folder of ["pictures", "share"]) {
+  await rm(join(out, folder, "made.json"), { force: true });
+}
+
+const examplesOf = (item: Item) => [
+  ...("examples" in item ? item.examples : []).map((id) => `apps/docs/src/examples/${id}.tsx`),
+  // The panel is made of the entry's usage as well (scripts/docs/panels.ts).
+  ...[`apps/docs/src/generated/panels/${item.id}.tsx`].filter((path) =>
+    existsSync(join(repo, path)),
+  ),
+];
+const madeUp = madeUpLinks(library.items, (item) =>
+  (item.kind === "block" ? blockFiles(library, item.id) : examplesOf(item)).map(library.read),
+);
+// The table of props leads to a control, and the panel unfolds the part that it stands in.
+const allowed = (page: string) => [...madeUp(page), /^#control-/];
+const problems = [
+  ...(await siteProblems(out, settings, allowed)),
+  ...(await foundProblems(out)),
+  ...(await searchProblems(out)),
+];
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);
   process.exit(1);

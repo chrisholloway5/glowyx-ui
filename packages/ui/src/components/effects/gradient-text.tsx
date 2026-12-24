@@ -17,7 +17,7 @@ const defaultColors = [
 
 const keyframes = [
   "@keyframes glowyx-gradient-text-pan{from{background-position:0% 50%}to{background-position:200% 50%}}",
-  "@media (prefers-reduced-motion: no-preference){[data-glowyx-gradient-text]{animation:glowyx-gradient-text-pan var(--glowyx-gradient-text-duration) linear infinite}}",
+  "@media (prefers-reduced-motion: no-preference){[data-glowyx-gradient-text]{animation:glowyx-gradient-text-pan var(--glowyx-gradient-text-duration,6s) linear infinite}}",
   "[data-glowyx-gradient-text][data-paused]{animation-play-state:paused}",
 ].join("");
 
@@ -38,7 +38,7 @@ export type GradientTextProps = Omit<useRender.ComponentProps<"span">, "ref"> &
 
 /** Paints its text with a slowly moving gradient. The words stay ordinary, selectable text. */
 export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function GradientText(
-  { colors, duration = 6, paused = false, render, className, style, children, ...props },
+  { colors, duration, paused = false, render, className, style, children, ...props },
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
@@ -64,7 +64,7 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
     ),
     style: {
       "--glowyx-gradient-text-colors": [...stops, stops[0]].join(", "),
-      "--glowyx-gradient-text-duration": `${duration}s`,
+      ...(duration !== undefined && { "--glowyx-gradient-text-duration": `${duration}s` }),
       ...style,
     } as CSSProperties,
     children: (

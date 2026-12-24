@@ -1,0 +1,27 @@
+{
+  "id": "bottom-bar",
+  "title": "Bottom bar",
+  "category": "layout",
+  "tags": ["tab bar", "mobile navigation", "app menu", "footer nav"],
+  "shapes": [
+    {
+      "part": "smartphone"
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 14.25, 18.75, 14.25]
+    },
+    {
+      "role": "dot",
+      "circle": [8.75, 18, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 18, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [15.25, 18, 1]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "bookmarks",
+  "title": "Bookmarks",
+  "category": "interface",
+  "tags": ["saved items", "collection", "reading list", "library"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [9.75, 2.25, 3],
+        [20.25, 2.25, 3],
+        [20.25, 17.25, 1],
+        [15, 13, 1.5],
+        [9.75, 17.25, 1]
+      ],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [
+        [3.75, 6.75, 3],
+        [14.25, 6.75, 3],
+        [14.25, 21.75, 1],
+        [9, 17.5, 1.5],
+        [3.75, 21.75, 1]
+      ],
+      "close": true,
+      "clear": 1.5
+    }
+  ]
+}

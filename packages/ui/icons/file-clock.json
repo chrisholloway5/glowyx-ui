@@ -1,0 +1,14 @@
+{
+  "id": "file-clock",
+  "title": "File with clock",
+  "category": "files",
+  "tags": ["version", "recent file", "pending document", "expires"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "part": "badge-clock"
+    }
+  ]
+}

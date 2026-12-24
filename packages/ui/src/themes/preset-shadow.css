@@ -1,0 +1,412 @@
+/*
+ * Six kinds of depth for the page or for a part of it: `depth-flat`, `depth-line`, `depth-quiet`, which is
+ * the default and takes a part back to it, `depth-soft`, `depth-deep` and `depth-hard`. Each says how
+ * buttons, fields, cards, popups, dialogs and what is dragged stand out from the page.
+ *
+ * In the package it is glowyx-ui/themes/preset-shadow.css, for after theme.css or styles.css.
+ * Written by scripts/theme/presets/shape-write.ts from shape-shadow.ts. Don't edit it.
+ */
+
+@layer theme {
+  :where(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)
+    :where([class*="theme-"]) {
+    --glowyx-shadow-control: initial;
+    --glowyx-shadow-card: initial;
+    --glowyx-shadow-popup: initial;
+    --glowyx-shadow-dialog: initial;
+    --glowyx-shadow-drag: initial;
+    --glowyx-card-line: initial;
+    --glowyx-depth-step: initial;
+    --glowyx-depth-ink: initial;
+    --glowyx-depth-lift: initial;
+    --glowyx-line: initial;
+    --glowyx-depth-press: initial;
+    --glowyx-depth-pressed: initial;
+    --glowyx-depth-room: initial;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    :host(.depth-flat.depth-flat),
+    .depth-flat.depth-flat {
+      --glowyx-shadow-control: 0 0 #0000;
+      --glowyx-shadow-card: 0 0 #0000;
+      --glowyx-shadow-popup: 0 0 0 1px color-mix(in oklab, currentColor 30%, transparent);
+      --glowyx-shadow-dialog: 0 0 0 1px color-mix(in oklab, currentColor 30%, transparent);
+      --glowyx-shadow-drag: 0 0 0 2px color-mix(in oklab, currentColor 50%, transparent);
+      --glowyx-card-line: 0px;
+      --glowyx-depth-step: 5%;
+      --glowyx-depth-ink: initial;
+      --glowyx-depth-lift: initial;
+      --glowyx-line: initial;
+      --glowyx-depth-press: initial;
+      --glowyx-depth-pressed: initial;
+      --glowyx-depth-room: initial;
+    }
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    :host(.depth-line.depth-line),
+    .depth-line.depth-line {
+      --glowyx-shadow-control: 0 0 #0000;
+      --glowyx-shadow-card: 0 0 #0000;
+      --glowyx-shadow-popup: 0 0 0 1px color-mix(in oklab, currentColor 60%, transparent);
+      --glowyx-shadow-dialog: 0 0 0 1px color-mix(in oklab, currentColor 60%, transparent);
+      --glowyx-shadow-drag: 0 0 0 2px color-mix(in oklab, currentColor 80%, transparent);
+      --glowyx-card-line: initial;
+      --glowyx-depth-step: initial;
+      --glowyx-depth-ink: 45%;
+      --glowyx-depth-lift: initial;
+      --glowyx-line: initial;
+      --glowyx-depth-press: initial;
+      --glowyx-depth-pressed: initial;
+      --glowyx-depth-room: initial;
+    }
+  }
+
+  :host(.depth-quiet.depth-quiet),
+  .depth-quiet.depth-quiet {
+    --glowyx-shadow-control: initial;
+    --glowyx-shadow-card: initial;
+    --glowyx-shadow-popup: initial;
+    --glowyx-shadow-dialog: initial;
+    --glowyx-shadow-drag: initial;
+    --glowyx-card-line: initial;
+    --glowyx-depth-step: initial;
+    --glowyx-depth-ink: initial;
+    --glowyx-depth-lift: initial;
+    --glowyx-line: initial;
+    --glowyx-depth-press: initial;
+    --glowyx-depth-pressed: initial;
+    --glowyx-depth-room: initial;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    :host(.depth-soft.depth-soft),
+    .depth-soft.depth-soft {
+      --glowyx-shadow-control:
+        0 1px 3px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(5% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 4px 12px -2px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(6% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-shadow-card:
+        0 2px 6px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(3% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 12px 32px -8px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(10% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-shadow-popup:
+        0 4px 12px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(6% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 24px 56px -12px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(18% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-shadow-dialog:
+        0 8px 24px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(8% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 40px 80px -16px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(24% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-shadow-drag:
+        0 12px 32px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(10% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 56px 112px -20px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(32% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-card-line: initial;
+      --glowyx-depth-step: initial;
+      --glowyx-depth-ink: initial;
+      --glowyx-depth-lift: 2%;
+      --glowyx-line: initial;
+      --glowyx-depth-press: initial;
+      --glowyx-depth-pressed: initial;
+      --glowyx-depth-room: initial;
+    }
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    :host(.depth-deep.depth-deep),
+    .depth-deep.depth-deep {
+      --glowyx-shadow-control:
+        0 1px 1px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(12% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 2px 4px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(18% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-shadow-card:
+        0 4px 8px -2px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(16% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 16px 32px -8px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(22% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-shadow-popup:
+        0 8px 16px -4px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(24% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 32px 64px -12px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(40% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-shadow-dialog:
+        0 12px 24px -6px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(28% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 48px 96px -16px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(50% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-shadow-drag:
+        0 16px 32px -8px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(32% * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+        0 64px 128px -20px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000) calc(60% * (1 + var(--glow-dark, 0))),
+          transparent
+        );
+      --glowyx-card-line: initial;
+      --glowyx-depth-step: initial;
+      --glowyx-depth-ink: initial;
+      --glowyx-depth-lift: initial;
+      --glowyx-line: initial;
+      --glowyx-depth-press: initial;
+      --glowyx-depth-pressed: initial;
+      --glowyx-depth-room: initial;
+    }
+  }
+
+  :host(.depth-hard.depth-hard),
+  .depth-hard.depth-hard {
+    --glowyx-shadow-control: 2px 2px 0 0px var(--foreground);
+    --glowyx-shadow-card: 4px 4px 0 0px var(--foreground);
+    --glowyx-shadow-popup: 0 0 0 2px var(--foreground), 4px 4px 0 2px var(--foreground);
+    --glowyx-shadow-dialog: 0 0 0 2px var(--foreground), 6px 6px 0 2px var(--foreground);
+    --glowyx-shadow-drag: 0 0 0 2px var(--foreground), 10px 10px 0 2px var(--foreground);
+    --glowyx-card-line: initial;
+    --glowyx-depth-step: initial;
+    --glowyx-depth-ink: 100%;
+    --glowyx-depth-lift: initial;
+    --glowyx-line: 2px;
+    --glowyx-depth-press: 2px;
+    --glowyx-depth-pressed: 0 0 #0000;
+    --glowyx-depth-room: 4px;
+  }
+
+  /* The hard ones are drawn in the colour of the text, which is another one in a dark part. */
+  :where(
+    .depth-hard
+      :is(.dark, .light):not(
+        .depth-hard :is(.depth-flat, .depth-line, .depth-quiet, .depth-soft, .depth-deep) *
+      )
+  ) {
+    --glowyx-shadow-control: 2px 2px 0 0px var(--foreground);
+    --glowyx-shadow-card: 4px 4px 0 0px var(--foreground);
+    --glowyx-shadow-popup: 0 0 0 2px var(--foreground), 4px 4px 0 2px var(--foreground);
+    --glowyx-shadow-dialog: 0 0 0 2px var(--foreground), 6px 6px 0 2px var(--foreground);
+    --glowyx-shadow-drag: 0 0 0 2px var(--foreground), 10px 10px 0 2px var(--foreground);
+    --glowyx-line: 2px;
+    --glowyx-depth-ink: 100%;
+    --glowyx-depth-press: 2px;
+    --glowyx-depth-pressed: 0 0 #0000;
+    --glowyx-depth-room: 4px;
+  }
+
+  /* A wireframe is flat, whatever is around it or in it. */
+  .wireframe.wireframe.wireframe:where(
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+    :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+  ),
+  .wireframe.wireframe.wireframe
+    :is(.depth-flat, .depth-line, .depth-quiet, .depth-soft, .depth-deep, .depth-hard) {
+    --glowyx-shadow-control: initial;
+    --glowyx-shadow-card: initial;
+    --glowyx-shadow-popup: initial;
+    --glowyx-shadow-dialog: initial;
+    --glowyx-shadow-drag: initial;
+    --glowyx-card-line: initial;
+    --glowyx-depth-step: initial;
+    --glowyx-depth-ink: initial;
+    --glowyx-depth-lift: initial;
+    --glowyx-line: initial;
+    --glowyx-depth-press: initial;
+    --glowyx-depth-pressed: initial;
+    --glowyx-depth-room: initial;
+  }
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  [class~="shadow-xs"]:not([class*=":shadow-"]):where(
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+    :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+  ) {
+    --tw-shadow: var(
+      --glowyx-shadow-control,
+      0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05))
+    );
+  }
+
+  [class~="shadow-sm"]:not([class*=":shadow-"]):where(
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+    :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+  ) {
+    --tw-shadow: var(
+      --glowyx-shadow-card,
+      0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+      0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1))
+    );
+  }
+
+  [class~="shadow-md"]:not([class*=":shadow-"]):where(
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+    :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+  ) {
+    --tw-shadow: var(
+      --glowyx-shadow-popup,
+      0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+      0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1))
+    );
+  }
+
+  [class~="shadow-lg"]:not([class*=":shadow-"]):where(
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+    :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+  ) {
+    --tw-shadow: var(
+      --glowyx-shadow-popup,
+      0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+      0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1))
+    );
+  }
+
+  /* A card has the smallest step in a colour of its own. */
+  [class~="shadow-xs"][class~="bg-card"]:not([class*=":shadow-"]):where(
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+    :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+  ) {
+    --tw-shadow: var(--glowyx-shadow-card, 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05)));
+  }
+
+  [class~="bg-card"]:not([class*=":bg-"]):where(
+    :is(.depth-flat, .depth-soft),
+    :is(.depth-flat, .depth-soft) *,
+    :host(:is(.depth-flat, .depth-soft)) *
+  ) {
+    background-color: color-mix(
+      in oklab,
+      var(--card),
+      var(--foreground)
+        calc(var(--glowyx-depth-step, 0%) + var(--glowyx-depth-lift, 0%) * var(--glow-dark, 0))
+    );
+  }
+
+  [class~="border-border"]:not(
+    [class*=":border-"],
+    [class*="border-l-"],
+    [class*="border-r-"],
+    [class*="border-s-"],
+    [class*="border-e-"],
+    [class*="border-t-"],
+    [class*="border-b-"],
+    [class*="border-x-"],
+    [class*="border-y-"]
+  ):where(
+    :is(.depth-line, .depth-hard),
+    :is(.depth-line, .depth-hard) *,
+    :host(:is(.depth-line, .depth-hard)) *
+  ) {
+    border-color: color-mix(in oklab, var(--border), var(--foreground) var(--glowyx-depth-ink, 0%));
+  }
+
+  /* A button goes down into its shadow. */
+  [data-slot="button"][class~="shadow-xs"]:active:not(
+    :disabled,
+    [data-disabled],
+    [class*="active:translate-"]
+  ):where(.depth-hard, .depth-hard *, :host(.depth-hard) *) {
+    --tw-shadow: var(
+      --glowyx-depth-pressed,
+      var(--glowyx-shadow-control, 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05)))
+    );
+    translate: var(--glowyx-depth-press, 0) var(--glowyx-depth-press, 0);
+  }
+
+  /*
+ * Room for a shadow like a shape, so that a box that scrolls doesn't cut it. Under every class for a margin
+ * or a gap, which stand in Tailwind's next layer. Without Tailwind, styles.css has the same rule.
+ */
+  @layer components {
+    [class~="bg-card"][class~="shadow-xs"]:where(.depth-hard, .depth-hard *, :host(.depth-hard) *) {
+      margin-inline-end: var(--glowyx-depth-room, 0);
+      margin-block-end: var(--glowyx-depth-room, 0);
+    }
+  }
+}

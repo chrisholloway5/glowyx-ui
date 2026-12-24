@@ -1,0 +1,19 @@
+{
+  "id": "forward",
+  "title": "Forward",
+  "category": "communication",
+  "tags": ["pass on", "send on", "share message", "resend"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[9, 3.75], [3, 9.75], [9, 15.75]],
+      "flip": "x"
+    },
+    {
+      "role": "line",
+      "points": [[3, 9.75], [20.25, 9.75, 6], [20.25, 20.25]],
+      "flip": "x"
+    }
+  ]
+}

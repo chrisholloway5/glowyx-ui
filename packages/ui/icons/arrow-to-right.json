@@ -1,0 +1,21 @@
+{
+  "id": "arrow-to-right",
+  "title": "Arrow to right edge",
+  "category": "arrows",
+  "tags": ["to end", "tab key", "expand", "dock right"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 12, 17.25, 12]
+    },
+    {
+      "role": "line",
+      "points": [[12, 6.75], [17.25, 12], [12, 17.25]]
+    },
+    {
+      "role": "line",
+      "line": [21.75, 5.25, 21.75, 18.75]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "alphabet",
+  "title": "Alphabet blocks",
+  "category": "education",
+  "tags": ["letters", "spelling", "preschool", "kindergarten", "language"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [7.5, 2.25, 9, 9.75, 2.25]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 12, 9.75, 9.75, 2.25]
+    },
+    {
+      "role": "body",
+      "rect": [12, 12, 9.75, 9.75, 2.25]
+    },
+    {
+      "role": "cut",
+      "points": [[10.5, 8.75], [12, 5.5], [13.5, 8.75]]
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 12, 16.5, 12],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [12, 12.75, 12, 21.75],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "path": "M5.75 14.75h1.25a1 1 0 0 1 0 2h-1.25zM5.75 16.75h1.75a1 1 0 0 1 0 2h-1.75z"
+    },
+    {
+      "role": "cut",
+      "arc": [17.25, 16.75, 1.75, 50, 310]
+    }
+  ],
+  "allow": {
+    "cut": "the cuts are the seams between the blocks, half on each",
+    "pixels": "the top block stands in the middle of the two below"
+  }
+}

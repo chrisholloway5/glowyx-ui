@@ -1,0 +1,8 @@
+{
+  "id": "check",
+  "title": "Check",
+  "category": "interface",
+  "tags": ["done", "tick", "yes", "confirm", "selected", "ok"],
+  "shapes": [{ "role": "line", "points": [[3.75, 12], [9.25, 17.5], [20.25, 6.5]] }],
+  "allow": { "weight": "one stroke, as large as the plus" }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "message-x",
+  "title": "Message with cross",
+  "category": "communication",
+  "tags": ["delete comment", "close chat", "failed message", "dismiss comment"],
+  "shapes": [
+    {
+      "part": "message"
+    },
+    {
+      "part": "mark-cross",
+      "move": [0, -2.25]
+    }
+  ]
+}

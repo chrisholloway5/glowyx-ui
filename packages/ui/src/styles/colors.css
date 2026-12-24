@@ -1,0 +1,32 @@
+/*
+ * All colour scales. An app that uses a few of them takes their own files instead:
+ * `@import "glowyx-ui/colors/teal.css";`.
+ *
+ * Written by `node scripts/theme/color-scales.ts`. Don't edit it.
+ */
+@import "./colors/gray.css";
+@import "./colors/slate.css";
+@import "./colors/heather.css";
+@import "./colors/sage.css";
+@import "./colors/sand.css";
+@import "./colors/clay.css";
+@import "./colors/red.css";
+@import "./colors/vermilion.css";
+@import "./colors/orange.css";
+@import "./colors/amber.css";
+@import "./colors/yellow.css";
+@import "./colors/lime.css";
+@import "./colors/green.css";
+@import "./colors/emerald.css";
+@import "./colors/teal.css";
+@import "./colors/cyan.css";
+@import "./colors/sky.css";
+@import "./colors/blue.css";
+@import "./colors/cobalt.css";
+@import "./colors/indigo.css";
+@import "./colors/violet.css";
+@import "./colors/purple.css";
+@import "./colors/magenta.css";
+@import "./colors/rose.css";
+@import "./colors/white.css";
+@import "./colors/black.css";

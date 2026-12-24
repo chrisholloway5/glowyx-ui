@@ -1,0 +1,16 @@
+{
+  "id": "necklace",
+  "title": "Necklace",
+  "category": "fashion",
+  "tags": ["jewelry", "jewellery", "accessory", "pearls"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M3.75 2.25c0 7 3 11.25 8.25 11.25s8.25-4.25 8.25-11.25"
+    },
+    {
+      "role": "body",
+      "path": "M12 13.5c2.25 2.25 3.25 3.5 3.25 5a3.25 3.25 0 0 1-6.5 0c0-1.5 1-2.75 3.25-5z"
+    }
+  ]
+}

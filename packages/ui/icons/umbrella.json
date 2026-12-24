@@ -1,0 +1,20 @@
+{
+  "id": "umbrella",
+  "title": "Umbrella",
+  "category": "weather",
+  "tags": ["rain", "weather protection", "cover", "wet"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 13.5a9.75 9.75 0 0 1 19.5 0c-1.25-1.75-5.25-1.75-6.5 0-1.25-1.75-5.25-1.75-6.5 0-1.25-1.75-5.25-1.75-6.5 0z"
+    },
+    {
+      "role": "line",
+      "path": "M12 12.25v7.25a2.25 2.25 0 0 0 4.5 0"
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 3.75]
+    }
+  ]
+}

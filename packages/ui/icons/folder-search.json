@@ -1,0 +1,7 @@
+{
+  "id": "folder-search",
+  "title": "Folder with magnifying glass",
+  "category": "files",
+  "tags": ["find files", "browse", "look up", "directory"],
+  "shapes": [{ "part": "folder" }, { "part": "badge-search" }]
+}

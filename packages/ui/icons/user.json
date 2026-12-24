@@ -1,0 +1,11 @@
+{
+  "id": "user",
+  "title": "User",
+  "category": "people",
+  "tags": ["person", "account", "profile", "member", "customer", "avatar"],
+  "shapes": [
+    {
+      "part": "user"
+    }
+  ]
+}

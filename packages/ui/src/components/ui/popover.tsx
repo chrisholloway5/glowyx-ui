@@ -2,9 +2,19 @@
 
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { cn } from "cn";
-import { forwardRef, type ReactElement, type RefAttributes } from "react";
+import {
+  forwardRef,
+  type ReactElement,
+  type RefAttributes,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import { PopoverLayoutContext, type PopoverLayoutValue } from "../../lib/popover-layout-context.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
 export type PopoverProps<Payload = unknown> = BasePopover.Root.Props<Payload>;
@@ -25,7 +35,7 @@ export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>
 ) => ReactElement;
 
 const popoverClasses = [
-  "flex w-72 flex-col gap-3 p-4",
+  "flex w-(--glowyx-popover-width,--spacing(72)) flex-col gap-(--glowyx-gap-stack,--spacing(3)) p-(--glowyx-popover-pad,--spacing(4)) rounded-(--glowyx-popover-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) shadow-[shadow:var(--glowyx-popover-shadow,var(--glowyx-shadow-popup,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))))]",
   // Never taller than the space beside the trigger: what doesn't fit scrolls. The scroll padding
   // keeps the focus ring of a control that Tab scrolls to clear of the edge. At the end of the popover
   // the page stays still, or a half-filled form would leave the screen.
@@ -40,17 +50,49 @@ const popoverClasses = [
   "[:where(&.flex-col)>*]:shrink-0",
 ];
 
+/** The variable tells the parts of popover-layout.tsx how far they are from the edge. */
+const sizes = {
+  sm: "w-64 p-3 [--glowyx-popover-padding:0.75rem]",
+  md: "",
+  lg: "w-96",
+  auto: "w-max max-w-[min(32rem,var(--available-width))]",
+  trigger: "w-(--anchor-width) min-w-48",
+};
+
+const edgeToEdge = "gap-0 p-0 [--glowyx-popover-padding:0px]";
+
+/** The height of a PopoverArrow, in pixels. */
+const ARROW = 6;
+
+export interface PopoverContentOwnProps {
+  /**
+   * How wide it is: `"sm"` 16rem with less padding, `"md"` 18rem, `"lg"` 24rem, `"auto"` as wide as its
+   * content, up to 32rem, `"trigger"` as wide as its trigger, but at least 12rem. Never wider than the
+   * screen. Default `"md"`.
+   */
+  size?: "sm" | "md" | "lg" | "auto" | "trigger" | undefined;
+  /** `"none"` lets a list or a picture go to the edge. Default `"md"`. */
+  padding?: "md" | "none" | undefined;
+}
+
 export interface PopoverContentProps
-  extends BasePopover.Popup.Props,
+  extends PopoverContentOwnProps,
+    BasePopover.Popup.Props,
     Pick<
       BasePopover.Positioner.Props,
-      "side" | "sideOffset" | "align" | "alignOffset" | "collisionPadding" | "anchor"
+      | "side"
+      | "sideOffset"
+      | "align"
+      | "alignOffset"
+      | "collisionPadding"
+      | "collisionAvoidance"
+      | "anchor"
     >,
     Pick<BasePopover.Portal.Props, "container"> {}
 
 /**
- * The panel. It scrolls when it is taller than the space beside its trigger. For a list that scrolls
- * by itself between a title and a button, give the list `flex-1 overflow-y-auto`.
+ * The panel. It scrolls when it is taller than the space beside its trigger. For content that scrolls
+ * between a title and a button that stay, put it in a PopoverBody.
  */
 export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
   function PopoverContent(
@@ -61,30 +103,67 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       align,
       alignOffset,
       collisionPadding,
+      collisionAvoidance,
       anchor,
       container,
+      size,
+      padding,
+      children,
       ...props
     },
     ref,
   ) {
+    const popup = useRef<HTMLDivElement>(null);
+    const setPopup = useMergedRefs(ref, popup);
+    const [arrowPadding, setArrowPadding] = useState<number | null>(null);
+    const firstFocus: PopoverLayoutValue["firstFocus"] = useRef(null);
+    const layout = useMemo(() => ({ setArrowPadding, firstFocus }), []);
+    const hasArrow = arrowPadding !== null;
     return (
-      <BasePopover.Portal container={container}>
+      <BasePopover.Portal container={container} className={useThemeScope()}>
         <BasePopover.Positioner
           data-slot="popover-positioner"
           className={popupClasses.positioner}
           side={side}
-          sideOffset={sideOffset}
+          sideOffset={
+            !hasArrow
+              ? sideOffset
+              : typeof sideOffset === "function"
+                ? (data) => sideOffset(data) + ARROW
+                : sideOffset + ARROW
+          }
           align={align}
           alignOffset={alignOffset}
           collisionPadding={collisionPadding}
+          collisionAvoidance={collisionAvoidance}
+          arrowPadding={arrowPadding ?? undefined}
           anchor={anchor}
         >
           <BasePopover.Popup
-            ref={ref}
+            ref={setPopup}
             data-slot="popover-content"
-            className={mergeClassName(cn(popupClasses.surface, popoverClasses), className)}
+            data-size={size}
+            data-padding={padding}
+            // As Base UI does by itself, but for a close button in the header, which comes first and
+            // is the last thing people want. By touch no field gets it, or the keyboard would open.
+            initialFocus={(type) =>
+              type === "touch"
+                ? popup.current
+                : ((popup.current && firstFocus.current?.(popup.current)) ?? true)
+            }
+            className={mergeClassName(
+              cn(
+                popupClasses.surface,
+                popoverClasses,
+                sizes[size ?? "md"],
+                padding === "none" && edgeToEdge,
+              ),
+              className,
+            )}
             {...props}
-          />
+          >
+            <PopoverLayoutContext.Provider value={layout}>{children}</PopoverLayoutContext.Provider>
+          </BasePopover.Popup>
         </BasePopover.Positioner>
       </BasePopover.Portal>
     );

@@ -68,7 +68,7 @@ export function fixture(name: string, app = "") {
     await page.setContent(
       `<!doctype html><html dir="${dir}" class="${dark ? "dark" : ""}"><head>` +
         `<style>${styles}</style><style>${app}${host}</style></head>` +
-        `<body style="font-family: Georgia, serif"><div id="root"></div></body></html>`,
+        `<body style="font-family: Georgia, 'Liberation Serif', serif"><div id="root"></div></body></html>`,
     );
     await page.addScriptTag({ content: script });
     await page.locator("#root > *").first().waitFor({ state: "attached" });

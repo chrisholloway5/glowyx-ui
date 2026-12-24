@@ -18,6 +18,11 @@ updates:
       # The types follow the oldest Node the project supports (engines: >=22.18), so they offer no API it lacks.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # These hold React 18, on which every piece is checked beside the newest React.
+      - dependency-name: "react-18"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom-18"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-dev:
         dependency-type: development

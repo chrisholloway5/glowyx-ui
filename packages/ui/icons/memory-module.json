@@ -1,0 +1,17 @@
+{
+  "id": "memory-module",
+  "title": "Memory module",
+  "category": "devices",
+  "tags": ["ram", "hardware", "upgrade", "module"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 10.5, 2.25] },
+    { "role": "cut", "line": [6.75, 8.75, 6.75, 12.25] },
+    { "role": "cut", "line": [12, 8.75, 12, 12.25] },
+    { "role": "cut", "line": [17.25, 8.75, 17.25, 12.25] },
+    { "role": "line", "line": [5.25, 15.75, 5.25, 18.75] },
+    { "role": "line", "line": [8.25, 15.75, 8.25, 18.75] },
+    { "role": "line", "line": [11.25, 15.75, 11.25, 18.75] },
+    { "role": "line", "line": [15.75, 15.75, 15.75, 18.75] },
+    { "role": "line", "line": [18.75, 15.75, 18.75, 18.75] }
+  ]
+}

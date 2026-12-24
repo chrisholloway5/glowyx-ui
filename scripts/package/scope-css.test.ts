@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { transform } from "lightningcss";
 import { describe, expect, it } from "vitest";
 import { scopeStyles, unscopedSelectors } from "./scope-css.ts";
 
@@ -47,6 +50,12 @@ describe("scopeStyles", () => {
     expect(scoped(":where(.\\[\\:where\\(\\&\\)\\]\\:relative){position:relative}")).toBe(
       `:where(.\\[\\:where\\(\\&\\)\\]\\:relative${ours}){position:relative}`,
     );
+  });
+
+  it("leaves out Tailwind's text sizes for a part, since a page may have a --text-sm of its own", () => {
+    const sizes = "--text-sm:calc(.875rem*var(--glowyx-type-scale,1))";
+    expect(scoped(`[class*=letters-]{${sizes};--text-lg:2rem}`)).toBe("");
+    expect(scoped(`:root{${sizes};--radius:1rem}`)).toBe(`:root{${sizes};--radius:1rem}`);
   });
 
   it("reaches the rules inside media, container and feature queries", () => {
@@ -114,5 +123,32 @@ describe("unscopedSelectors", () => {
   it("names what could match an element that isn't ours", () => {
     const css = `*,::before{margin:0}@media print{.flex{display:flex}}h1 ${ours}{color:red}.dark a{color:red}`;
     expect(unscopedSelectors(css)).toEqual(["*", ":before", ".flex", ".dark a"]);
+  });
+
+  it("lets every rule of the theme through as it is, for all of them stand on a mode's class", () => {
+    const theme = readFileSync(
+      join(import.meta.dirname, "../../packages/ui/src/styles/tokens.css"),
+      "utf8",
+    );
+    const plain = transform({ filename: "a.css", code: Buffer.from(theme), minify: true });
+    expect(plain.code.toString()).toContain(".dark .light");
+    expect(scoped(theme)).toBe(plain.code.toString());
+    expect(unscopedSelectors(theme)).toEqual([]);
+    // Outside a dark part these are the page's own.
+    expect(
+      unscopedSelectors(".light{--a:b}.dark :where(.light){--a:b}.dark .light a{--a:b}"),
+    ).toEqual([".light", ".dark :where(.light)", ".dark .light a"]);
+  });
+
+  it("lets the wireframe mode's tokens through, on the page and in a shadow root", () => {
+    const css =
+      ":host(.wireframe),.wireframe.wireframe{--a:b}.wireframe.dark,.wireframe .dark,.dark .wireframe," +
+      ":host(.wireframe.dark),:host(.wireframe) .dark,:host(.dark) .wireframe{--a:c}";
+    expect(scoped(css)).toBe(css);
+    expect(unscopedSelectors(css)).toEqual([]);
+    expect(unscopedSelectors(".wireframe a,.wireframe .flex{color:red}")).toEqual([
+      ".wireframe a",
+      ".wireframe .flex",
+    ]);
   });
 });

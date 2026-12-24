@@ -1,0 +1,22 @@
+{
+  "id": "external-link",
+  "title": "External link",
+  "category": "arrows",
+  "tags": ["open in new tab", "outside", "leave", "launch", "website"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 6.75, 13.5, 13.5, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [10.5, 13.5, 20.25, 3.75],
+      "clear": 1.5
+    },
+    {
+      "role": "line",
+      "points": [[14.25, 3.75], [20.25, 3.75], [20.25, 9.75]]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "link-off",
+  "title": "Link off",
+  "category": "text",
+  "tags": ["unlink", "broken link", "remove link", "detach", "disconnect"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M8.75 8.25H4.5a3.75 3.75 0 0 0 0 7.5H8.75",
+      "turn": -45
+    },
+    {
+      "role": "line",
+      "path": "M15.25 8.25H19.5a3.75 3.75 0 0 1 0 7.5H15.25",
+      "turn": -45
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

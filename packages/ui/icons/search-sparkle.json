@@ -1,0 +1,15 @@
+{
+  "id": "search-sparkle",
+  "title": "AI search",
+  "category": "ai",
+  "tags": ["smart search", "semantic search", "ask", "answers"],
+  "shapes": [
+    {
+      "part": "lens"
+    },
+    {
+      "role": "dot",
+      "path": "M10 5.75A0.5 0.5 0 0 1 11 5.75C11.5 8.5 12.5 9.5 15.25 10A0.5 0.5 0 0 1 15.25 11C12.5 11.5 11.5 12.5 11 15.25A0.5 0.5 0 0 1 10 15.25C9.5 12.5 8.5 11.5 5.75 11A0.5 0.5 0 0 1 5.75 10C8.5 9.5 9.5 8.5 10 5.75Z"
+    }
+  ]
+}

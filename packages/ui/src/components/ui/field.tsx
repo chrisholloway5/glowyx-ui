@@ -39,7 +39,10 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
         data-slot="field"
         invalid={invalid}
         validationMode={settled === resets ? validationMode : "onBlur"}
-        className={mergeClassName([holdHiddenInputs, "flex flex-col gap-1.5"], className)}
+        className={mergeClassName(
+          [holdHiddenInputs, "flex flex-col gap-(--glowyx-field-gap,--spacing(1.5))"],
+          className,
+        )}
         {...props}
       />
     </FieldInvalidContext.Provider>
@@ -167,7 +170,7 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
       data-slot="fieldset"
       className={mergeClassName(
         // min-w-0 cancels the browser's min-inline-size: min-content on fieldsets.
-        [holdHiddenInputs, "flex min-w-0 flex-col gap-3"],
+        [holdHiddenInputs, "flex min-w-0 flex-col gap-(--glowyx-gap-stack,--spacing(3))"],
         className,
       )}
       {...props}

@@ -1,0 +1,148 @@
+import { describe, expect, it } from "vitest";
+import { type Drawing, drawing, drawingIds, readDrawing } from "./drawing.ts";
+import { toPathData } from "./geometry.ts";
+import { difference, picture, pictureOf } from "./pictures.ts";
+import { Region } from "./regions.ts";
+import { art, pens, svg, visibleShapes } from "./styles.ts";
+
+const make = (...shapes: unknown[]) => {
+  const one = drawing(
+    { id: "x", title: "X", category: "interface", tags: ["a", "b", "c", "d"], shapes },
+    "x",
+  );
+  expect(one.problems).toEqual([]);
+  return one;
+};
+const disc = { role: "body", circle: [12, 12, 9.75] };
+
+describe("the line styles", () => {
+  it("draw one geometry with three pens", () => {
+    const one = make(disc, { role: "cut", line: [8.25, 12, 15.75, 12] });
+    const d = "M2.25 12a9.75 9.75 0 0 1 19.5 0 9.75 9.75 0 0 1-19.5 0Zm6 0h7.5";
+    expect(art(one, "outline")).toEqual({ stroke: { d, width: 1.5 } });
+    expect(art(one, "thin")).toEqual({ stroke: { d, width: 1 } });
+    expect(art(one, "bold")).toEqual({ stroke: { d, width: 2.25 } });
+  });
+
+  it("leave the same gap around what stands in front, in outline and bold", () => {
+    const one = make(
+      { role: "line", line: [2.25, 12, 21.75, 12] },
+      { role: "body", circle: [18, 12, 3], clear: 1.5 },
+    );
+    for (const width of [pens.outline, pens.bold]) {
+      const [behind] = visibleShapes(one.shapes, width);
+      const end = behind?.subpaths[0]?.segments.at(-1)?.to[0] as number;
+      // From the ink of the line's round tip to the ink of the circle.
+      expect(18 - 3 - width / 2 - (end + width / 2)).toBeCloseTo(1.5, 2);
+    }
+  });
+
+  it("keep no gap among the shapes of one part", () => {
+    const { shapes } = make({ part: "user", clear: 1.5 });
+    expect(visibleShapes(shapes, 1.5)).toEqual(shapes);
+  });
+
+  it("leave shapes to one kind of style where the drawing says so", () => {
+    const one = make(disc, { role: "cut", line: [9, 12, 15, 12], only: "solid" });
+    expect(art(one, "outline").stroke?.d).not.toContain("h6");
+    expect(art(one, "solid").fill?.match(/M/gi)).toHaveLength(2);
+  });
+});
+
+describe("the solid style", () => {
+  it("fills the mass out to the ink of the outline, and cuts the lines out", () => {
+    const { fill, stroke } = art(make(disc, { role: "cut", line: [9, 12, 15, 12] }), "solid");
+    expect(stroke).toBeUndefined();
+    expect(fill).toBe(
+      "M1.5 12a10.5 10.5 0 0 1 21 0 10.5 10.5 0 0 1-21 0ZM15 11.25H9a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5Z",
+    );
+  });
+
+  it("takes a dot out of the mass and leaves one beside it filled", () => {
+    const one = make(
+      { role: "body", circle: [7.5, 12, 5.25] },
+      { role: "dot", circle: [7.5, 12, 1.5] },
+      { role: "dot", circle: [18, 12, 1.5] },
+    );
+    expect(art(one, "solid").fill?.match(/M/gi)).toHaveLength(3);
+  });
+
+  it("draws a drawing without mass with a heavy pen", () => {
+    const one = make({ part: "arrow" });
+    expect(art(one, "solid").stroke?.width).toBe(pens.heavy);
+  });
+});
+
+describe("the duotone style", () => {
+  it("lays a pale mass under the outline, without its holes", () => {
+    const one = make(disc, { role: "hole", circle: [12, 12, 3] });
+    const { tone, stroke } = art(one, "duotone");
+    expect(tone?.d.match(/M/gi)).toHaveLength(2);
+    expect(stroke).toEqual(art(one, "outline").stroke);
+  });
+
+  it("gives lines alone a halo, or draws the soft ones pale", () => {
+    expect(art(make({ part: "arrow" }), "duotone").tone).toMatchObject({ width: pens.halo });
+    const soft = make(
+      { role: "line", line: [3, 6, 21, 6] },
+      { role: "line", line: [3, 18, 21, 18], soft: true },
+    );
+    expect(art(soft, "duotone")).toEqual({
+      tone: { d: "M3 18H21", opacity: 0.4, width: 1.5 },
+      stroke: { d: "M3 6H21", width: 1.5 },
+    });
+  });
+});
+
+it("writes SVG files without ids, masks or styles", () => {
+  const file = svg(art(readDrawing("user-plus"), "duotone"));
+  expect(file).toMatch(
+    /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" width="24" height="24" viewBox/,
+  );
+  expect(file).not.toMatch(/\bid=|mask|clip|style/);
+});
+
+/** The solid style as a browser would paint it, black for ink and white for what is taken out. */
+async function painted({ shapes }: Drawing) {
+  let inside = "";
+  for (const shape of shapes) {
+    if (shape.only === "lines") continue;
+    // Gaps and dots need the operations that are being tested.
+    if (shape.clear !== undefined || shape.role === "dot") return;
+    const d = toPathData(shape.subpaths, 4);
+    const color = shape.role === "cut" || shape.role === "hole" ? "#fff" : "#000";
+    const width = shape.role === "line" ? pens.beside : shape.role === "hole" ? 0 : pens.outline;
+    const fill = shape.role === "body" || shape.role === "hole" ? color : "none";
+    inside += `<path d="${d}" fill="${fill}" stroke="${width ? color : "none"}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  // White paint is opaque too, so darkness is what counts: a filter turns it into opacity.
+  return picture(
+    `<filter id="f" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 1 0"/></filter><g filter="url(#f)">${inside}</g>`,
+    192,
+  );
+}
+
+it("computes the same solid picture as painting the shapes over one another", async () => {
+  let compared = 0;
+  for (const id of ["cloud", "cup", "file-text", "heart", "leaf", "mail", "settings", "package"]) {
+    const one = readDrawing(id);
+    const paint = await painted(one);
+    if (!paint) continue;
+    compared++;
+    expect(difference(paint, await pictureOf(art(one, "solid"), 192)), id).toBeLessThan(0.01);
+  }
+  expect(compared).toBeGreaterThan(5);
+});
+
+it("reads every drawing of the set, and each has something to show in every style", () => {
+  for (const id of drawingIds()) expect(readDrawing(id).problems, id).toEqual([]);
+});
+
+it("fits true arcs to what Skia returns", () => {
+  const [outer, inner] = Region.stroke(make(disc).shapes[0]?.subpaths ?? [], 1.5).outline();
+  const radii = [outer, inner].map((ring) => {
+    const arcs = ring?.segments.map((one) => (one.kind === "arc" ? one.radius : 0)) ?? [];
+    return Math.round((arcs[0] as number) * 100) / 100;
+  });
+  expect(radii.sort((a, b) => a - b)).toEqual([9, 10.5]);
+});

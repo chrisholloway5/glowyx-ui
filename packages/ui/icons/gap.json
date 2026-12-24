@@ -1,0 +1,43 @@
+{
+  "id": "gap",
+  "title": "Gap",
+  "category": "design",
+  "tags": ["spacing", "gutter", "space between", "auto layout"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 3.75], [5.25, 3.75, 1.5], [5.25, 20.25, 1.5], [2.25, 20.25]],
+      "only": "lines",
+      "soft": true
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 3.75], [5.25, 3.75, 1.5], [5.25, 20.25, 1.5], [2.25, 20.25]],
+      "flip": "x",
+      "only": "lines",
+      "soft": true
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 3, 16.5, 0.75],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [18.75, 3.75, 3, 16.5, 0.75],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [8.25, 12, 15.75, 12]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 9.75, 8.25, 14.25]
+    },
+    {
+      "role": "line",
+      "line": [15.75, 9.75, 15.75, 14.25]
+    }
+  ]
+}

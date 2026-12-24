@@ -1,0 +1,36 @@
+{
+  "id": "line-height",
+  "title": "Line height",
+  "category": "text",
+  "tags": ["leading", "line spacing", "row height", "spacing"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [5.25, 3.75, 5.25, 20.25]
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 6.75], [5.25, 3.75], [8.25, 6.75]]
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 17.25], [5.25, 20.25], [8.25, 17.25]]
+    },
+    {
+      "role": "line",
+      "line": [12.75, 5.25, 21.75, 5.25],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [12.75, 12, 21.75, 12],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [12.75, 18.75, 21.75, 18.75],
+      "soft": true
+    }
+  ]
+}

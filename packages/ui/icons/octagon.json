@@ -1,0 +1,26 @@
+{
+  "id": "octagon",
+  "title": "Octagon",
+  "category": "design",
+  "tags": ["shape", "geometry", "eight sides", "stop sign"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [8, 2.25],
+        [16, 2.25],
+        [21.75, 8],
+        [21.75, 16],
+        [16, 21.75],
+        [8, 21.75],
+        [2.25, 16],
+        [2.25, 8]
+      ],
+      "r": 1.5,
+      "close": true
+    }
+  ],
+  "allow": {
+    "weight": "a plain filled octagon is all mass, and it is the frame of octagon-alert"
+  }
+}

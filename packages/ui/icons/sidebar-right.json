@@ -1,0 +1,16 @@
+{
+  "id": "sidebar-right",
+  "title": "Right sidebar",
+  "category": "layout",
+  "tags": ["inspector", "details panel", "toggle sidebar", "drawer"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "dot",
+      "rect": [16.5, 6, 3, 12, 1]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { ChevronRightIcon, EllipsisIcon } from "lucide-react";
 import { forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -16,17 +17,26 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Br
   return usePart("nav", "breadcrumbs", "", props, ref, { "aria-label": label });
 });
 
-export type BreadcrumbsListProps = PartProps<"ol">;
+export interface BreadcrumbsListOwnProps {
+  /** The size of the text: `"sm"` is 12px, `"md"` 14px. Default `"md"`. */
+  size?: "sm" | "md" | undefined;
+}
+export type BreadcrumbsListProps = BreadcrumbsListOwnProps & PartProps<"ol">;
 
 /** The trail. Put a `BreadcrumbsSeparator` between its `BreadcrumbsItem`s. */
 export const BreadcrumbsList = forwardRef<HTMLElement, BreadcrumbsListProps>(
-  function BreadcrumbsList(props, ref) {
+  function BreadcrumbsList({ size = "md", ...props }, ref) {
     return usePart(
       "ol",
       "breadcrumbs-list",
-      "flex list-none flex-wrap items-center gap-1.5 wrap-break-word text-muted-foreground text-sm",
+      cn(
+        "flex list-none flex-wrap items-center gap-(--glowyx-breadcrumbs-gap,--spacing(1.5)) wrap-break-word text-muted-foreground text-(length:--glowyx-breadcrumbs-text,--theme(--text-sm))/[var(--tw-leading,--theme(--text-sm--line-height))]",
+        size === "sm" &&
+          "gap-(--glowyx-breadcrumbs-gap,--spacing(1)) text-(length:--glowyx-breadcrumbs-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))] [&_[data-slot=breadcrumbs-item]]:gap-(--glowyx-breadcrumbs-gap,--spacing(1)) [&_[data-slot=breadcrumbs-separator]>svg]:size-3",
+      ),
       props,
       ref,
+      { "data-size": size },
     );
   },
 );
@@ -39,7 +49,7 @@ export const BreadcrumbsItem = forwardRef<HTMLElement, BreadcrumbsItemProps>(
     return usePart(
       "li",
       "breadcrumbs-item",
-      "inline-flex min-w-0 items-center gap-1.5",
+      "inline-flex min-w-0 items-center gap-(--glowyx-breadcrumbs-gap,--spacing(1.5))",
       props,
       ref,
     );
@@ -55,7 +65,7 @@ export const BreadcrumbsLink = forwardRef<HTMLElement, BreadcrumbsLinkProps>(
       "a",
       "breadcrumbs-link",
       // The first class holds hidden text, which would otherwise escape a scrolling container.
-      "[:where(&:has(.sr-only))]:relative min-w-0 cursor-pointer rounded-sm focus-visible:outline-hidden transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring motion-reduce:transition-none",
+      "[:where(&:has(.sr-only))]:relative min-w-0 cursor-(--glowyx-cursor-action,pointer) rounded-sm focus-visible:outline-hidden transition-[color,box-shadow] duration-150 hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none",
       props,
       ref,
     );
@@ -73,18 +83,33 @@ export const BreadcrumbsPage = forwardRef<HTMLElement, BreadcrumbsPageProps>(
   },
 );
 
-export type BreadcrumbsSeparatorProps = PartProps<"li">;
+export interface BreadcrumbsSeparatorOwnProps {
+  /** The mark between two items. Default `"arrow"`. Children take its place. */
+  variant?: "arrow" | "slash" | "dot" | undefined;
+}
+export type BreadcrumbsSeparatorProps = BreadcrumbsSeparatorOwnProps & PartProps<"li">;
 
-/** The arrow between two items, hidden from screen readers. Pass children to replace it. */
+const separators = {
+  arrow: <ChevronRightIcon />,
+  slash: "/",
+  // Drawn as text, so that forced colours and paper keep it.
+  dot: "\u00b7",
+};
+
+/** The mark between two items, hidden from screen readers. Pass children to replace it. */
 export const BreadcrumbsSeparator = forwardRef<HTMLElement, BreadcrumbsSeparatorProps>(
-  function BreadcrumbsSeparator({ children, ...props }, ref) {
+  function BreadcrumbsSeparator({ variant = "arrow", children, ...props }, ref) {
     return usePart(
       "li",
       "breadcrumbs-separator",
-      "flex items-center [&>svg]:size-3.5 rtl:[&>svg]:rotate-180",
-      { ...props, children: children ?? <ChevronRightIcon /> },
+      cn(
+        "flex items-center [&>svg]:size-3.5 rtl:[&>svg]:rotate-180",
+        variant === "slash" && "px-0.5 opacity-60 forced-colors:opacity-100",
+        variant === "dot" && "px-0.5 font-bold opacity-60 forced-colors:opacity-100",
+      ),
+      { ...props, children: children ?? separators[variant] },
       ref,
-      { role: "presentation", "aria-hidden": "true" },
+      { role: "presentation", "aria-hidden": "true", "data-variant": variant },
     );
   },
 );

@@ -1,0 +1,21 @@
+{
+  "id": "phone-vibrate",
+  "title": "Phone vibrating",
+  "category": "devices",
+  "tags": ["vibrate", "haptic", "silent mode", "buzz"],
+  "shapes": [
+    { "role": "body", "rect": [6.75, 3.75, 10.5, 16.5, 3] },
+    { "role": "cut", "line": [11, 6.75, 13, 6.75] },
+    {
+      "role": "line",
+      "points": [[3.75, 7.5], [2.25, 9.75], [3.75, 12], [2.25, 14.25], [3.75, 16.5]],
+      "r": 1
+    },
+    {
+      "role": "line",
+      "points": [[3.75, 7.5], [2.25, 9.75], [3.75, 12], [2.25, 14.25], [3.75, 16.5]],
+      "r": 1,
+      "flip": "x"
+    }
+  ]
+}

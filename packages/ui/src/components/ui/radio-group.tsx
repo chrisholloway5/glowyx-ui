@@ -19,7 +19,10 @@ const Group = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
     <BaseRadioGroup
       ref={ref}
       data-slot="radio-group"
-      className={mergeClassName([holdHiddenInputs, "flex flex-col gap-3"], className)}
+      className={mergeClassName(
+        [holdHiddenInputs, "flex flex-col gap-(--glowyx-gap-stack,--spacing(3))"],
+        className,
+      )}
       {...props}
       value={current}
       onValueChange={(next, details) => {
@@ -49,16 +52,16 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
       data-slot="radio-group-item"
       className={mergeClassName(
         [
-          "peer inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-input bg-background p-0 text-primary-foreground shadow-xs",
+          "peer inline-flex size-(--glowyx-radio-group-size,--spacing(4)) shrink-0 items-center justify-center rounded-full border-(length:--glowyx-radio-group-line,var(--glowyx-line,1px)) border-input bg-background p-0 text-primary-foreground shadow-xs",
           "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-          "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
           "data-checked:border-primary data-checked:bg-primary",
-          "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
+          "aria-invalid:border-destructive aria-invalid:ring-(length:--glowyx-ring-width,3px) aria-invalid:ring-destructive/25",
           "not-forced-colors:aria-invalid:data-checked:border-destructive",
-          "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+          "data-invalid:border-destructive data-invalid:ring-(length:--glowyx-ring-width,3px) data-invalid:ring-destructive/25",
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
-          "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "data-readonly:cursor-default data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
           // The fill says what is on, so it prints without the browser's "background graphics" too.
           // An empty one does without: from the dark theme it would come out as a black one.
           "data-checked:[print-color-adjust:exact]",
@@ -82,7 +85,7 @@ export const RadioGroupItem = forwardRef<HTMLElement, RadioGroupItemProps>(funct
             <span
               aria-hidden="true"
               data-slot="radio-group-dot"
-              className="size-2 rounded-full bg-current forced-color-adjust-none"
+              className="size-(--glowyx-radio-group-mark,--spacing(2)) rounded-full bg-current forced-color-adjust-none"
             />
           </span>
         )}

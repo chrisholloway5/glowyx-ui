@@ -1,0 +1,36 @@
+{
+  "id": "load-balancer",
+  "title": "Load balancer",
+  "category": "data",
+  "tags": ["distribute traffic", "scale", "proxy", "routing"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 6, 3.75]
+    },
+    {
+      "role": "body",
+      "circle": [4.5, 19.5, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [12, 19.5, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [19.5, 19.5, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [9, 8.25, 5.5, 17.5]
+    },
+    {
+      "role": "line",
+      "line": [12, 9.75, 12, 17.25]
+    },
+    {
+      "role": "line",
+      "line": [15, 8.25, 18.5, 17.5]
+    }
+  ]
+}

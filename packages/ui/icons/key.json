@@ -1,0 +1,24 @@
+{
+  "id": "key",
+  "title": "Key",
+  "category": "security",
+  "tags": ["password", "access", "login", "unlock", "credentials"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [8.25, 15.75, 6]
+    },
+    {
+      "role": "dot",
+      "circle": [8.25, 15.75, 1.5]
+    },
+    {
+      "role": "line",
+      "points": [[12.5, 11.5], [20.25, 3.75], [21.75, 5.25]]
+    },
+    {
+      "role": "line",
+      "line": [17.25, 6.75, 19.5, 9]
+    }
+  ]
+}

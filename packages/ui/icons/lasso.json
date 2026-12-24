@@ -1,0 +1,11 @@
+{
+  "id": "lasso",
+  "title": "Lasso",
+  "category": "design",
+  "tags": ["free selection", "select area", "draw selection", "freehand select"],
+  "shapes": [
+    { "role": "line", "ellipse": [12, 8.25, 9.75, 6] },
+    { "role": "dot", "circle": [7.5, 13.5, 2.5] },
+    { "role": "line", "path": "M7.5 13.5c0 3 1.5 4.5 4.5 4.5s4.5 1 4.5 3.75" }
+  ]
+}

@@ -1,10 +1,14 @@
 # Welcome to the Glowyx UI wiki
 
-**Glowyx UI** is a free, open-source library of 46 components for React:
+**Glowyx UI** is a free, open-source library of <!-- sync:components -->416 components<!-- /sync:components --> for React:
 
-- **Everyday components:** buttons, form controls, dialogs, menus, tabs, tables. They're accessible, themeable and have light and dark mode built in.
-- **Charts:** line, bar and donut charts, and sparklines.
-- **Effects:** animated text and backgrounds that respect reduced-motion settings.
+- **Everyday components:** buttons, form controls, date pickers, dialogs, menus, tabs and tables, and pieces for chats and shops. They have light and dark mode, and take your own colours.
+- **Charts:** <!-- sync:charts -->56 charts<!-- /sync:charts -->, from lines, bars and donuts to heatmaps and funnels, without a chart library.
+- **Effects:** <!-- sync:effects -->38 effects<!-- /sync:effects --> for text, backgrounds and cards that respect reduced-motion settings, and <!-- sync:animated-icons -->20 animated icons<!-- /sync:animated-icons -->.
+
+Beside them are <!-- sync:icons -->1,245 icons<!-- /sync:icons --> in five styles, <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->, and <!-- sync:fonts -->130 fonts<!-- /sync:fonts --> with the lines that load them.
+
+Counted in every variant, size and state you can ask for with props, the library has <!-- sync:looks -->20,184 components and variants<!-- /sync:looks -->.
 
 Every component can be used **two ways**:
 
@@ -13,15 +17,17 @@ Every component can be used **two ways**:
 | How | `npm install glowyx-ui`, then import | `npx shadcn@latest add <component URL>` |
 | Best for | Teams who want a consistent kit and updates | Tailwind and shadcn/ui users who want to own and edit the code |
 | Needs Tailwind CSS? | No (prebuilt stylesheet included) | Yes (Tailwind CSS v4) |
+| Has the icons? | Yes | No: [the docs](https://glowyx-ui.com/docs/icons/) have the code of each |
 
-The [README](https://github.com/chrisholloway5/glowyx-ui#get-started) has the steps for both, with an example to paste into a new app.
+The [README](https://github.com/chrisholloway5/glowyx-ui#get-started) has the steps for both, with an example to paste into a new app. The guides to [Next.js](https://glowyx-ui.com/docs/nextjs/) and [Vite](https://glowyx-ui.com/docs/vite/) start from an empty folder.
 
-0.1.0 is the first release. 0.2.0, with 370 more components, charts, effects and animated icons, is built and in final testing: the [Roadmap](Roadmap) shows what is in it. Until 1.0, names and props may change between minor versions, and the [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) says what to do about each change.
+Until 1.0, names and props may change between minor versions, such as 0.2 and 0.3. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) says what to do about each change.
 
 ## Start here
 
-- [Docs](https://glowyx-ui.com/): a live preview, the props and accessibility notes for every component
-- [Component Catalogue](Component-Catalogue): every component, and the names of all that 0.2.0 adds
+- [Docs](https://glowyx-ui.com/): a page for every component, with its code, its props and notes on accessibility
+- [Theme maker](https://glowyx-ui.com/theme/): a whole theme from one colour
+- [Component Catalogue](Component-Catalogue): every component, hook, template, theme and font on one page, with what it is
 - [Roadmap](Roadmap): what each release holds, and what comes next
 - [FAQ](FAQ): how Glowyx UI compares with shadcn/ui and MUI, and other questions
 - [Design Principles](Design-Principles): the rules every component follows

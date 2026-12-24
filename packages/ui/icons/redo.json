@@ -1,0 +1,19 @@
+{
+  "id": "redo",
+  "title": "Redo",
+  "category": "arrows",
+  "tags": ["again", "repeat", "step forward", "restore change"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 8.25], [20.25, 8.25, 5.25], [20.25, 18.75, 5.25], [7.5, 18.75]],
+      "flip": "x"
+    },
+    {
+      "role": "line",
+      "points": [[8.25, 3.75], [3.75, 8.25], [8.25, 12.75]],
+      "flip": "x"
+    }
+  ]
+}

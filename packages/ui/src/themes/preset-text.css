@@ -1,0 +1,146 @@
+/*
+ * Four text sizes for the page or for a part of it: `letters-small`, `letters-normal`, which is the default
+ * and takes a part back to it, `letters-large` and `letters-largest`. They multiply what the browser and
+ * the theme are set to, and never replace it.
+ *
+ * In the package it is glowyx-ui/themes/preset-text.css, for after theme.css or styles.css.
+ * Written by scripts/theme/presets/shape-write.ts from shape-text.ts. Don't edit it.
+ */
+
+@layer theme {
+  :host(.letters-small.letters-small),
+  .letters-small.letters-small {
+    --glowyx-type-scale: 0.9375;
+    --glowyx-control-text-sm: max(
+      0.75rem,
+      calc(0.8125rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+    --glowyx-control-text-md: max(
+      0.75rem,
+      calc(0.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+  }
+
+  :host(.letters-normal.letters-normal),
+  .letters-normal.letters-normal {
+    --glowyx-type-scale: initial;
+    --glowyx-control-text-sm: initial;
+    --glowyx-control-text-md: initial;
+  }
+
+  :host(.letters-large.letters-large),
+  .letters-large.letters-large {
+    --glowyx-type-scale: 1.125;
+    --glowyx-control-text-sm: max(
+      0.75rem,
+      calc(0.8125rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+    --glowyx-control-text-md: max(
+      0.75rem,
+      calc(0.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+  }
+
+  :host(.letters-largest.letters-largest),
+  .letters-largest.letters-largest {
+    --glowyx-type-scale: 1.25;
+    --glowyx-control-text-sm: max(
+      0.75rem,
+      calc(0.8125rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+    --glowyx-control-text-md: max(
+      0.75rem,
+      calc(0.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+  }
+
+  /* A theme inside has a factor of its own, so they are worked out anew. */
+  :where(.letters-small, .letters-large, .letters-largest) :where([class*="theme-"]) {
+    --glowyx-control-text-sm: max(
+      0.75rem,
+      calc(0.8125rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+    --glowyx-control-text-md: max(
+      0.75rem,
+      calc(0.875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+    );
+  }
+}
+
+/* theme.css and styles.css let Tailwind's own steps follow, and these are the sizes between them. */
+:is([class^="text-[0.625rem]"], [class*=" text-[0.625rem]"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
+  font-size: max(
+    0.625rem,
+    calc(0.625rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+  );
+}
+
+:is([class^="text-[0.6875rem]"], [class*=" text-[0.6875rem]"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
+  font-size: max(
+    0.6875rem,
+    calc(0.6875rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+  );
+}
+
+:is([class^="text-[0.8125rem]"], [class*=" text-[0.8125rem]"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
+  font-size: max(
+    0.75rem,
+    calc(0.8125rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+  );
+}
+
+:is([class^="text-[0.9375rem]"], [class*=" text-[0.9375rem]"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
+  font-size: max(
+    0.75rem,
+    calc(0.9375rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+  );
+}
+
+:is([class^="text-[0.8125rem]/5"], [class*=" text-[0.8125rem]/5"]):not(
+  [class*="sm:text-"],
+  [class*="md:text-"],
+  [class*="lg:text-"],
+  [class*="xl:text-"]
+):where(
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest),
+  :is(.letters-small, .letters-normal, .letters-large, .letters-largest) *,
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)) *
+) {
+  line-height: calc(1.25rem * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1));
+}

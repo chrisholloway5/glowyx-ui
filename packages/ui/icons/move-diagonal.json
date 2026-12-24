@@ -1,0 +1,20 @@
+{
+  "id": "move-diagonal",
+  "title": "Resize diagonally",
+  "category": "arrows",
+  "tags": ["resize corner", "scale", "stretch", "drag corner"],
+  "allow": {
+    "lucide": "nothing but straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "line": [3.75, 3.75, 20.25, 20.25]
+    },
+    {
+      "role": "line",
+      "points": [[3.75, 10.5], [3.75, 3.75], [10.5, 3.75]],
+      "repeat": [2, 12, 12]
+    }
+  ]
+}

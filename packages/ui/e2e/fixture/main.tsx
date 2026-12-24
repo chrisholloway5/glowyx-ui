@@ -326,7 +326,7 @@ function NamedControls() {
     <div style={{ width: 300 }}>
       <Card>
         <CardContent>
-          {/* A multiple Select has no name on its absolute input: only the style tells. */}
+          {/* A multiple Select has no name on its absolute input: the one beside it tells. */}
           <Select multiple name="card">
             <SelectTrigger aria-label="In a card">
               <SelectValue placeholder="Pick some" />

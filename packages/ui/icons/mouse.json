@@ -1,0 +1,11 @@
+{
+  "id": "mouse",
+  "title": "Mouse",
+  "category": "devices",
+  "tags": ["click", "pointer device", "scroll", "computer mouse"],
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 13.5, 19.5, 6.75] },
+    { "role": "cut", "line": [12, 5.75, 12, 8.75] },
+    { "role": "cut", "line": [5.25, 12.75, 18.75, 12.75] }
+  ]
+}

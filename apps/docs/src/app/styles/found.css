@@ -1,0 +1,78 @@
+/*
+ * The page that isn't there: the light still falls, and where a piece would have stood it lands on
+ * nothing. A cone from the top edge, three colours across, and the pool it leaves on the floor.
+ */
+@layer components {
+  [data-empty-stage] {
+    --cone: 35%;
+    --pool: 62%;
+    position: relative;
+    overflow: hidden;
+  }
+  .dark [data-empty-stage] {
+    --cone: 44%;
+    --pool: 58%;
+  }
+  [data-empty-stage]::before,
+  [data-empty-stage]::after {
+    position: absolute;
+    content: "";
+  }
+  [data-empty-stage]::before {
+    inset: 0 0 17%;
+    background: conic-gradient(
+      from 163deg at 50% -16%,
+      transparent,
+      color-mix(in oklab, var(--glow-3) var(--cone), transparent) 3deg,
+      color-mix(in oklab, var(--glow-2) var(--cone), transparent) 14deg,
+      color-mix(in oklab, var(--glow-1) var(--cone), transparent) 28deg,
+      transparent 34deg
+    );
+    mask-image: linear-gradient(#000 8%, rgb(0 0 0 / 0.25));
+  }
+  [data-empty-stage]::after {
+    inset: auto 25% 8%;
+    aspect-ratio: 5.5;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--glow-1) var(--pool), transparent),
+      color-mix(in oklab, var(--glow-2) calc(var(--pool) * 0.55), transparent) 52%,
+      color-mix(in oklab, var(--glow-3) calc(var(--pool) * 0.35), transparent) 78%,
+      transparent
+    );
+  }
+  /* The piece that was meant stands in the light, with the pool of it at its foot. */
+  [data-found] {
+    position: absolute;
+    z-index: 1;
+    top: 17%;
+    left: 50%;
+    height: 62%;
+    aspect-ratio: 8 / 5;
+    translate: -50%;
+    animation: found 0.6s ease-out;
+  }
+  [data-found] img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+  .wireframe [data-found] img {
+    filter: grayscale(1);
+  }
+  @keyframes found {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-empty-stage]::before,
+    [data-empty-stage]::after {
+      content: none;
+    }
+  }
+}

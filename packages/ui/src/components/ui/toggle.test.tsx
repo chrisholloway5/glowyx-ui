@@ -6,6 +6,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Toggle, type ToggleProps, toggleVariants } from "./toggle.js";
 
 const variants = ["default", "outline"] as const;
@@ -94,7 +95,7 @@ describe("Toggle", () => {
   });
 
   it("draws its focus ring clear of its fill", () => {
-    const classes = toggleVariants().split(" ");
+    const classes = defaultClasses(toggleVariants());
     expect(classes).toContain("focus-visible:ring-offset-2");
     expect(classes).toContain("focus-visible:ring-offset-background");
   });

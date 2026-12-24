@@ -1,0 +1,30 @@
+{
+  "id": "fireplace",
+  "title": "Fireplace",
+  "category": "home",
+  "tags": ["warmth", "living room", "cozy", "cosy", "heating"],
+  "allow": {
+    "line": "the mantel shelf stands out on both sides of the mass",
+    "pixels": "the opening leaves room around the fire and beside it"
+  },
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 3.75, 0], [20.25, 3.75, 0], [20.25, 20.25, 0.75], [3.75, 20.25, 0.75]],
+      "close": true
+    },
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 21.75, 3.75]
+    },
+    {
+      "role": "hole",
+      "points": [[7.5, 20.25, 0], [7.5, 8.25, 3], [16.5, 8.25, 3], [16.5, 20.25, 0]],
+      "close": true
+    },
+    {
+      "role": "dot",
+      "path": "M12.25 11c.25 1.75 2 2.75 2 4.75a2.25 2.25 0 0 1-4.5 0c0-1.25.25-2 1-2.75.25.5.25.75.5 1 .5-.75 1-1.75 1-3z"
+    }
+  ]
+}

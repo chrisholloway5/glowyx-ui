@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "./avatar.js";
 
 // jsdom never loads an image, and Base UI preloads with `new window.Image()`. This stand-in
@@ -68,7 +69,40 @@ describe("Avatar", () => {
     );
     const avatar = screen.getByTestId("avatar");
     expect(avatar).toHaveAttribute("data-size", size);
-    expect(avatar).toHaveClass(box);
+    expect(defaultClasses(avatar)).toEqual(expect.arrayContaining([box]));
+  });
+
+  it.each([
+    ["xs", "size-6"],
+    ["xl", "size-16"],
+    ["2xl", "size-24"],
+  ] as const)("takes the %s size too", (size, box) => {
+    render(<Avatar size={size} data-testid="avatar" />);
+    expect(screen.getByTestId("avatar")).toHaveClass(box);
+  });
+
+  it("is a circle, or a square with corners of a quarter of its size", () => {
+    const { rerender } = render(<Avatar data-testid="avatar" />);
+    expect(screen.getByTestId("avatar")).toHaveAttribute("data-shape", "circle");
+    rerender(<Avatar shape="square" data-testid="avatar" />);
+    expect(screen.getByTestId("avatar")).toHaveAttribute("data-shape", "square");
+    expect(screen.getByTestId("avatar")).toHaveClass("rounded-[25%]");
+    expect(screen.getByTestId("avatar")).not.toHaveClass("rounded-full");
+  });
+
+  it("draws a person for initials that are empty, and leaves a fallback without any alone", () => {
+    const { container, rerender } = render(
+      <Avatar>
+        <AvatarFallback>{""}</AvatarFallback>
+      </Avatar>,
+    );
+    expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+    rerender(
+      <Avatar>
+        <AvatarFallback />
+      </Avatar>,
+    );
+    expect(container.querySelector("svg")).toBeNull();
   });
 
   it("is the md size when none is given", () => {
@@ -79,18 +113,20 @@ describe("Avatar", () => {
     );
     const avatar = screen.getByTestId("avatar");
     expect(avatar).toHaveAttribute("data-size", "md");
-    expect(avatar).toHaveClass("size-10", "text-sm");
+    expect(defaultClasses(avatar)).toEqual(expect.arrayContaining(["size-10", "text-sm"]));
   });
 
   it("is a circle that clips its picture", () => {
     render(<Avatar data-testid="avatar" />);
-    expect(screen.getByTestId("avatar")).toHaveClass(
-      "relative",
-      "flex",
-      "shrink-0",
-      "select-none",
-      "overflow-hidden",
-      "rounded-full",
+    expect(defaultClasses(screen.getByTestId("avatar"))).toEqual(
+      expect.arrayContaining([
+        "relative",
+        "flex",
+        "shrink-0",
+        "select-none",
+        "overflow-hidden",
+        "rounded-full",
+      ]),
     );
   });
 
@@ -149,9 +185,9 @@ describe("Avatar", () => {
       "items-center",
       "[:where(&>*):not(br)]:ring-2",
       "[:where(&>*):not(br)]:ring-background",
-      "[:where(&>:not([style*=fixed])~:not([style*=fixed])):not(br)]:-ms-(--glowyx-avatar-overlap)",
+      "[:where(&>:not([style*=fixed])~:not([style*=fixed])):not(br)]:-ms-(--glowyx-avatar-cover)",
     ]) {
-      expect(group, name).toHaveClass(name);
+      expect(defaultClasses(group), name).toEqual(expect.arrayContaining([name]));
     }
   });
 

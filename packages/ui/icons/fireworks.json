@@ -1,0 +1,27 @@
+{
+  "id": "fireworks",
+  "title": "Fireworks",
+  "category": "games",
+  "tags": ["celebration", "new year", "festival", "explosion"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [9, 11, 9, 8.25],
+      "repeat": [8, 9, 15]
+    },
+    {
+      "role": "line",
+      "path": "M18.25 2.25v1.5M18.25 7.75v1.5M14.75 5.75h1.5M20.25 5.75h1.5"
+    },
+    {
+      "role": "body",
+      "circle": [9, 15, 0.75],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "circle": [9, 15, 1.25],
+      "only": "lines"
+    }
+  ]
+}

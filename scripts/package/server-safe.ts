@@ -1,18 +1,42 @@
 import { posix } from "node:path";
 import { startsWithUseClient } from "../registry/lib.ts";
 
-/** What a server component can't call: createContext, and every hook but the two that only merge props. */
-const browserCall = /\b(?!usePart\b|useRender\b)(use[A-Z]\w*|createContext)\s*\(/g;
+/**
+ * What a server component can't call: createContext, and every hook but those that React has on the
+ * server too and Base UI's useRender, which only merges props.
+ */
+const browserCall =
+  /\b(?!(?:useRender|useId|useMemo|useCallback|useDebugValue)\b)(use[A-Z]\w*|createContext)\s*\(/g;
 
+/** The code without its comments. */
+const codeOf = (source: string) => source.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
+
+/** What a script takes from files of ours: the names of each import or re-export, and its file. */
+const ourImports = /(?:\{([^{}]*)\}\s*)?\bfrom\s*["'](\.[^"']+)["']/g;
+
+/** The names between an import's braces, as the other file has them. */
+const namesIn = (braces: string) =>
+  braces
+    .split(",")
+    .map((name) => name.trim().replace(/^type | as .+$/g, ""))
+    .filter(Boolean);
+
+/** Our own hooks are read where they are written, so only a call of somebody else's counts. */
 function browserCalls(source: string): string[] {
-  const code = source.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "");
-  return Array.from(code.matchAll(browserCall), ([, name]) => `${name}()`);
+  const code = codeOf(source);
+  const ours = new Set([
+    ...Array.from(code.matchAll(/\bfunction (use[A-Z]\w*)/g), ([, name]) => name),
+    ...Array.from(code.matchAll(ourImports), ([, braces = ""]) => namesIn(braces)).flat(),
+  ]);
+  return Array.from(code.matchAll(browserCall), ([, name]) => name)
+    .filter((name) => !ours.has(name))
+    .map((name) => `${name}()`);
 }
 
 /**
  * Checks where the built files carry "use client". Those `listed` are plain markup a server
  * component can render, so they have no directive, and neither they nor what they import may need
- * one. Every other component and hook starts with it. `sources` holds each built script by its path.
+ * one. They may draw a component of a file that has it, which is all a server can do with one. Every other component and hook starts with it. `sources` holds each built script by its path.
  */
 export function serverSafeProblems(
   sources: ReadonlyMap<string, string>,
@@ -21,16 +45,19 @@ export function serverSafeProblems(
   const problems: string[] = [];
 
   const checkImports = (path: string, from: string, seen: Set<string>) => {
-    const imports = (sources.get(from) ?? "").matchAll(/\bfrom\s*["'](\.[^"']+)["']/g);
-    for (const [, specifier = ""] of imports) {
+    const imports = codeOf(sources.get(from) ?? "").matchAll(ourImports);
+    for (const [, braces = "", specifier = ""] of imports) {
       const module = posix.join(posix.dirname(from), specifier);
-      if (seen.has(module)) continue;
-      seen.add(module);
       const source = sources.get(module) ?? "";
       if (startsWithUseClient(source)) {
+        const names = namesIn(braces);
+        if (names.length > 0 && names.every((name) => /^[A-Z][A-Za-z\d]*[a-z]/.test(name)))
+          continue;
         problems.push(`${path} imports ${module}, which starts with "use client"`);
         continue;
       }
+      if (seen.has(module)) continue;
+      seen.add(module);
       for (const call of browserCalls(source)) {
         problems.push(`${path} imports ${module}, which calls ${call} and so needs "use client"`);
       }
@@ -59,5 +86,5 @@ export function serverSafeProblems(
       problems.push(`${path} does not start with "use client", and is not listed as server-safe`);
     }
   }
-  return problems;
+  return [...new Set(problems)];
 }

@@ -1,0 +1,24 @@
+{
+  "id": "chart-treemap",
+  "title": "Treemap",
+  "category": "charts",
+  "tags": ["hierarchy", "share", "disk usage", "nested boxes"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3]
+    },
+    {
+      "role": "cut",
+      "line": [11.25, 3.75, 11.25, 20.25]
+    },
+    {
+      "role": "cut",
+      "line": [11.25, 11.25, 21.75, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [17.25, 11.25, 17.25, 20.25]
+    }
+  ]
+}

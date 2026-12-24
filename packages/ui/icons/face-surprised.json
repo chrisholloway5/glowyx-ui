@@ -1,0 +1,15 @@
+{
+  "id": "face-surprised",
+  "title": "Surprised face",
+  "category": "people",
+  "tags": ["shocked", "wow", "astonished", "emoji"],
+  "shapes": [
+    {
+      "part": "face"
+    },
+    {
+      "role": "hole",
+      "ellipse": [12, 16, 2.25, 2.5]
+    }
+  ]
+}

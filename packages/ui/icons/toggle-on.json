@@ -1,0 +1,17 @@
+{
+  "id": "toggle-on",
+  "title": "Toggle on",
+  "category": "status",
+  "tags": ["switch", "enabled", "active", "setting on"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 5.25, 19.5, 13.5, 6.75]
+    },
+    {
+      "role": "dot",
+      "circle": [15, 12, 3.75]
+    }
+  ]
+}

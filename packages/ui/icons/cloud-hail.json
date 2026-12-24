@@ -1,0 +1,24 @@
+{
+  "id": "cloud-hail",
+  "title": "Hail",
+  "category": "weather",
+  "tags": ["sleet", "ice", "storm", "forecast"],
+  "shapes": [
+    {
+      "part": "cloud",
+      "move": [0, -3]
+    },
+    {
+      "role": "dot",
+      "circle": [7.25, 19.5, 1.5]
+    },
+    {
+      "role": "line",
+      "line": [12.75, 18.75, 11.25, 21.75]
+    },
+    {
+      "role": "dot",
+      "circle": [16.75, 20.75, 1.5]
+    }
+  ]
+}

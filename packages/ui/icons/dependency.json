@@ -1,0 +1,26 @@
+{
+  "id": "dependency",
+  "title": "Dependency",
+  "category": "work",
+  "tags": ["blocked by", "relation", "linked task", "sequence"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 9, 6, 2.25]
+    },
+    {
+      "role": "body",
+      "rect": [14.25, 15.75, 7.5, 6, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[6.75, 8.25], [6.75, 18.75], [11.25, 18.75]],
+      "r": 2.25
+    },
+    {
+      "role": "line",
+      "points": [[9, 16.5], [11.25, 18.75], [9, 21]]
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 name: CI
 
+# A pull request may bring a piece's own files and nothing else: each job writes the lists for itself
+# first (npm run sync). docs/adding-a-piece.md tells the rest.
+
 on:
   push:
     branches: [main]
@@ -18,30 +21,67 @@ jobs:
   detect:
     name: Detect code
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       has_code: ${{ steps.check.outputs.has_code }}
+      shards: ${{ steps.check.outputs.shards }}
+      parts: ${{ steps.check.outputs.parts }}
+      browser_shards: ${{ steps.check.outputs.browser_shards }}
+      browser_parts: ${{ steps.check.outputs.browser_parts }}
+      test_shards: ${{ steps.check.outputs.test_shards }}
+      test_parts: ${{ steps.check.outputs.test_parts }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
       - id: check
         run: |
           if [ -f package.json ]; then
             echo "has_code=true" >> "$GITHUB_OUTPUT"
+            # As many jobs for the tests as the pieces need: "parts" is [1,2,…], "shards" how many.
+            node packages/ui/e2e/pieces/shards.ts >> "$GITHUB_OUTPUT"
           else
             echo "has_code=false" >> "$GITHUB_OUTPUT"
             echo "::notice::No package.json yet, so build and test are skipped."
           fi
 
-  build:
-    name: Lint, test and build (Node ${{ matrix.node }})
+  lint:
+    name: Lint and types
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # On main the lists are written: whoever lands pieces commits them.
+      - if: github.event_name == 'push'
+        run: npm run sync -- --check
+      - run: npm run sync
+      - run: npm run lint
+      - run: npm run typecheck
+
+  test:
+    name: Tests (Node ${{ matrix.node }}, ${{ matrix.part }} of ${{ needs.detect.outputs.test_shards }})
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         node: [22, 24]
+        part: ${{ fromJSON(needs.detect.outputs.test_parts) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,25 +91,34 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: npm run package:check
-      - run: npm run registry:check
-      - run: npm run docs:build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      # As docs.yml builds it for GitHub Pages. Last, because it replaces the site that the tests open.
-      - run: npm run docs:build
-        env:
-          REGISTRY_BASE_URL: https://glowyx-ui.com
+      - run: npm run sync
+      - run: npm test -- --shard=${{ matrix.part }}/${{ needs.detect.outputs.test_shards }}
+
+  icons:
+    name: Icons
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      # Every drawing against the rules, and against all the others.
+      - run: npm run icons:check
 
   react18:
     name: Component tests (React 18)
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -79,6 +128,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run sync
       # The peer range promises React 18.2, so run the ui tests on 18.3 too, with its types.
       - run: npm install --no-save --legacy-peer-deps react@18.3.1 react-dom@18.3.1 @types/react@18.3 @types/react-dom@18.3
       # That install can quietly keep React 19, so stop unless all four packages are on React 18.
@@ -98,3 +148,259 @@ jobs:
       - name: Type-check the copied sources against React 18's types
         run: npx tsc -p packages/ui/tsconfig.build.json --noEmit
       - run: npx vitest run --project ui
+
+  package:
+    name: Package (Node ${{ matrix.node }})
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: npm run package:check
+
+  registry:
+    name: Copy registry
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run registry:check
+
+  server:
+    name: Pieces on a server
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: node packages/ui/e2e/pieces/server.ts
+
+  pieces:
+    name: Pieces (${{ matrix.part }} of ${{ needs.detect.outputs.shards }})
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.detect.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: bash scripts/repo/browsers.sh chromium
+      - run: npx playwright test --project=pieces --workers=2 --shard=${{ matrix.part }}/${{ needs.detect.outputs.shards }}
+      # One of each sort of picture. docs.yml takes them all after the merge, where a mistake holds nothing back.
+      - if: matrix.part == 1
+        run: node scripts/docs/pictures.ts button dialog tooltip waves blur-text click-burst analytics-dashboard --out pictures
+
+  browser:
+    name: Browser tests (${{ matrix.part }} of ${{ needs.detect.outputs.browser_shards }})
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.detect.outputs.browser_parts) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: bash scripts/repo/browsers.sh chromium firefox webkit
+      - run: npx playwright test --project=package --project=items --project=items-firefox --project=items-webkit --shard=${{ matrix.part }}/${{ needs.detect.outputs.browser_shards }}
+
+  docs:
+    name: Docs site
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/glowyx-fonts
+          key: glowyx-fonts-${{ hashFiles('scripts/docs/font-files.json') }}
+          restore-keys: glowyx-fonts-
+      # The coloured code of the last deploy (docs.yml), so that only what changed is coloured again.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/glowyx-code
+          key: glowyx-code-${{ github.run_id }}
+          restore-keys: glowyx-code-
+      - run: npm run docs:build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-site
+          path: apps/docs/out
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  docs-browser:
+    name: Docs site in a browser (${{ matrix.part }} of 2)
+    needs: docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      # Lists that the tests read, and that the build of the site writes for itself.
+      - run: node scripts/docs/write-pages.ts
+      # theme-glows.spec.ts draws the glows with the built package.
+      - run: npm run build
+      # The site that the job before built.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docs-site
+          path: apps/docs/out
+      - run: bash scripts/repo/browsers.sh chromium
+      - run: npx playwright test --project=docs --shard=${{ matrix.part }}/2
+
+  pages:
+    name: Docs site for GitHub Pages
+    needs: detect
+    if: needs.detect.outputs.has_code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/glowyx-fonts
+          key: glowyx-fonts-${{ hashFiles('scripts/docs/font-files.json') }}
+          restore-keys: glowyx-fonts-
+      # The coloured code of the last deploy (docs.yml), so that only what changed is coloured again.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/glowyx-code
+          key: glowyx-code-${{ github.run_id }}
+          restore-keys: glowyx-code-
+      # Its pictures too: they count in what the site weighs. Those of new pieces aren't there yet.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            apps/docs/public/pictures
+            apps/docs/public/share
+          key: glowyx-pictures-${{ github.run_id }}
+          restore-keys: glowyx-pictures-
+      # Share images are drawn in it, from those pictures.
+      - run: bash scripts/repo/browsers.sh chromium
+      # As docs.yml builds it, which looks for dead links and for those that would leave the site.
+      - run: npm run docs:build
+        env:
+          REGISTRY_BASE_URL: https://glowyx-ui.com
+      # What it weighs, page by page: the table is on the run's page.
+      - run: node scripts/docs/limits.ts apps/docs/out
+
+  # The one check to ask for in the rules of a branch: its name stays, whatever the jobs above become.
+  passed:
+    name: CI passed
+    needs:
+      [
+        detect,
+        lint,
+        test,
+        icons,
+        react18,
+        package,
+        registry,
+        server,
+        pieces,
+        browser,
+        docs,
+        docs-browser,
+        pages,
+      ]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+          HAS_CODE: ${{ needs.detect.outputs.has_code }}
+        run: |
+          echo "$RESULTS"
+          case " $RESULTS " in
+            *" failure "* | *" cancelled "*) exit 1 ;;
+            # Without code there is nothing to run. With code, a job that was left out is a mistake.
+            *" skipped "*) [ "$HAS_CODE" = "false" ] ;;
+          esac

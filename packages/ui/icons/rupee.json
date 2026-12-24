@@ -1,0 +1,20 @@
+{
+  "id": "rupee",
+  "title": "Rupee",
+  "category": "math",
+  "tags": ["inr", "money", "currency", "price"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M6 3.75H9.75A4.5 4.5 0 0 1 9.75 12.75H6L13.5 20.25"
+    },
+    {
+      "role": "line",
+      "line": [9.75, 3.75, 18, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [6, 8.25, 18, 8.25]
+    }
+  ]
+}

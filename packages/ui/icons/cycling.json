@@ -1,0 +1,33 @@
+{
+  "id": "cycling",
+  "title": "Cycling",
+  "category": "sports",
+  "tags": ["bike ride", "cyclist", "spinning", "tour"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [17.25, 4.5, 2.25]
+    },
+    {
+      "role": "line",
+      "circle": [5.25, 17.25, 3]
+    },
+    {
+      "role": "line",
+      "circle": [18.75, 17.25, 3]
+    },
+    {
+      "role": "line",
+      "points": [
+        [12, 18.75],
+        [12.75, 14.75],
+        [8.25, 11.75],
+        [13, 7.75],
+        [15, 11.25],
+        [18.75, 11.25]
+      ],
+      "r": 0.75
+    }
+  ]
+}

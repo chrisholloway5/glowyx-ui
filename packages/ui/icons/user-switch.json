@@ -1,0 +1,19 @@
+{
+  "id": "user-switch",
+  "title": "Switch user",
+  "category": "people",
+  "tags": ["change account", "swap user", "impersonate", "switch profile"],
+  "shapes": [
+    {
+      "part": "user-beside"
+    },
+    {
+      "role": "line",
+      "points": [[15.75, 6.75], [21.75, 6.75], [19.25, 4.25]]
+    },
+    {
+      "role": "line",
+      "points": [[21.75, 11.25], [15.75, 11.25], [18.25, 13.75]]
+    }
+  ]
+}

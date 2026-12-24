@@ -1,0 +1,22 @@
+{
+  "id": "users-plus",
+  "title": "Users with plus",
+  "category": "people",
+  "tags": ["invite team", "add group", "new members", "create team"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [15, 7.5, 3.75]
+    },
+    {
+      "part": "user-beside",
+      "clear": 1.5
+    },
+    {
+      "part": "badge-plus"
+    }
+  ],
+  "allow": {
+    "centre": "the second person's shoulders lie wholly behind the badge and are left out: with the badge the drawing fills 1.5 to 22.5"
+  }
+}

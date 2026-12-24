@@ -1,0 +1,7 @@
+{
+  "id": "folder",
+  "title": "Folder",
+  "category": "files",
+  "tags": ["directory", "files", "archive", "project"],
+  "shapes": [{ "part": "folder" }]
+}

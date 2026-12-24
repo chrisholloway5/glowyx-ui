@@ -1,0 +1,49 @@
+/**
+ * An example of a menu needs links, and they lead to pages of an app that isn't there, "/orders", or to
+ * a part that isn't there either, "#prices". On
+ * the page that shows it, such an address is no mistake (site/made-up-links.tsx holds the click back).
+ */
+import type { Item } from "../../apps/docs/src/content/item.ts";
+import { hasPage, itemHref } from "../../apps/docs/src/content/kinds.ts";
+
+const literal = (text: string) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+
+/**
+ * The addresses in some code, as patterns: `/shop/${page}` is every address under /shop/, and
+ * `${pages[sign]}/${id}` every one under an address that the code names elsewhere.
+ */
+export function addressesIn(code: string): RegExp[] {
+  const plain = [...code.matchAll(/"((?:#|\/(?!\/))[^"\n]*)"/g)].map(([, address = ""]) => address);
+  const made = [...code.matchAll(/`((?:\$\{[^}`]*\})?(?:#|\/(?!\/))[^`\n]*)`/g)].flatMap(
+    ([, address = ""]) => {
+      const [first = "", ...rest] = address.split(/\$\{[^}]*\}/);
+      if (first) return [[first, ...rest]];
+      const [next = "", ...others] = rest;
+      return plain.map((start) => [start + next, ...others]);
+    },
+  );
+  return [...plain.map((address) => [address]), ...made].map(
+    (parts) => new RegExp(`^${parts.map(literal).join(".+")}$`),
+  );
+}
+
+/**
+ * Gives a function that says which addresses the examples on a page may hold. A page is named by its
+ * file in the export, such as "docs/components/tab-nav/index.html". `sources` gives a piece's files:
+ * its examples, or a template's own.
+ */
+export function madeUpLinks(
+  items: readonly Item[],
+  sources: (item: Item) => readonly string[],
+): (page: string) => readonly RegExp[] {
+  const pages = new Map<string, Item>();
+  for (const item of items) {
+    if (!hasPage(item)) continue;
+    pages.set(`${itemHref(item).slice(1)}index.html`, item);
+    if (item.kind === "block") pages.set(`blocks/${item.id}/index.html`, item);
+  }
+  return (page) => {
+    const item = pages.get(page);
+    return item ? sources(item).flatMap(addressesIn) : [];
+  };
+}

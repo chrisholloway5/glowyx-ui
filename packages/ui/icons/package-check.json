@@ -1,0 +1,14 @@
+{
+  "id": "package-check",
+  "title": "Package with check",
+  "category": "commerce",
+  "tags": ["delivered", "received", "in stock", "shipped"],
+  "shapes": [
+    {
+      "part": "package"
+    },
+    {
+      "part": "badge-check"
+    }
+  ]
+}

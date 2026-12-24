@@ -28,7 +28,7 @@ export const PaginationList = forwardRef<HTMLElement, PaginationListProps>(
     return usePart(
       "ul",
       "pagination-list",
-      "flex list-none flex-wrap items-center justify-center gap-1",
+      "flex list-none flex-wrap items-center justify-center gap-(--glowyx-pagination-gap,--spacing(1))",
       props,
       ref,
     );
@@ -73,6 +73,9 @@ function linkParts({
  * What is inside takes its colours. Out of use it is grey. Those classes name the same states as
  * buttonVariants does, `not-aria-busy` included, so that they take the place of Button's own grey.
  */
+const radius =
+  "rounded-(--glowyx-pagination-radius,var(--glowyx-button-radius,var(--glowyx-radius-control,calc(var(--radius)*4))))";
+
 const currentClasses = [
   "forced-color-adjust-none forced-colors:border-[Highlight] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:hover:bg-[Highlight]",
   "forced-colors:**:border-current! forced-colors:**:bg-transparent! forced-colors:**:text-inherit!",
@@ -107,7 +110,8 @@ export const PaginationLink = forwardRef<HTMLElement, PaginationLinkProps>(funct
     "pagination-link",
     cn(
       buttonVariants({ variant: current ? "outline" : "ghost" }),
-      "h-9 min-w-9 px-2.5 tabular-nums sm:h-10 sm:min-w-10 sm:px-3",
+      radius,
+      "h-(--glowyx-pagination-size,var(--glowyx-control-md,--spacing(9))) min-w-(--glowyx-pagination-size,var(--glowyx-control-md,--spacing(9))) px-2.5 tabular-nums sm:h-(--glowyx-pagination-size,var(--glowyx-control-md,--spacing(10))) sm:min-w-(--glowyx-pagination-size,var(--glowyx-control-md,--spacing(10))) sm:px-3",
       current && currentClasses,
     ),
     link.props,
@@ -127,7 +131,11 @@ export interface PaginationStepOwnProps {
 }
 export type PaginationPreviousProps = PaginationStepOwnProps & Omit<PartProps<"a">, "children">;
 
-const stepClasses = cn(buttonVariants({ variant: "ghost" }), "h-9 min-w-9 gap-1 px-2.5 sm:h-10");
+const stepClasses = cn(
+  buttonVariants({ variant: "ghost" }),
+  radius,
+  "h-(--glowyx-pagination-size,var(--glowyx-control-md,--spacing(9))) min-w-(--glowyx-pagination-size,var(--glowyx-control-md,--spacing(9))) gap-1 px-2.5 sm:h-(--glowyx-pagination-size,var(--glowyx-control-md,--spacing(10)))",
+);
 
 /**
  * The link to the page before. Below the sm breakpoint only its arrow shows; the name stays. Pass
@@ -212,7 +220,7 @@ export const PaginationEllipsis = forwardRef<HTMLElement, PaginationEllipsisProp
       "span",
       "pagination-ellipsis",
       // relative holds the hidden label, or it would escape a scrolling container.
-      "relative flex size-9 items-center justify-center text-muted-foreground sm:size-10 [&>svg]:size-4",
+      "relative flex size-(--glowyx-pagination-size,var(--glowyx-control-md,--spacing(9))) items-center justify-center text-muted-foreground sm:size-(--glowyx-pagination-size,var(--glowyx-control-md,--spacing(10))) [&>svg]:size-4",
       {
         ...props,
         children: (

@@ -1,0 +1,77 @@
+import { readFile } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+import type { Page } from "@playwright/test";
+import type * as probes from "./app/probes/index.ts";
+import { appDir } from "./build.ts";
+import type { Shown } from "./list.ts";
+
+declare global {
+  interface Window {
+    probes: typeof probes;
+  }
+}
+
+/** Nothing listens there. Every request is answered from the built app, so no run needs a port. */
+const origin = "http://localhost";
+
+const types: Readonly<Record<string, string>> = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".woff2": "font/woff2",
+};
+
+export interface PieceOptions {
+  /** Classes for the html element. Default none, which is light. */
+  mode?: "dark" | "wireframe" | "dark wireframe";
+  dir?: "rtl";
+  /** An app with Tailwind, or one that has only styles.css. Default "tailwind". */
+  styles?: "tailwind" | "prebuilt";
+  /** Two of it at once, taken away and put back. */
+  twice?: boolean;
+  /** Hears of each request for something that isn't the app's own. It gets no answer. */
+  onForeign?: (url: string) => void;
+}
+
+/**
+ * Opens one page of a piece, as `{ id, show }`: an example's name, "variants" or "block". Set the
+ * window's size and the media features before. A spec of a piece's own may use it too.
+ */
+export async function openPiece(
+  page: Page,
+  { id, show }: Pick<Shown, "id" | "show">,
+  { mode, dir, styles = "tailwind", twice = false, onForeign }: PieceOptions = {},
+): Promise<void> {
+  await page.route(/^https?:/, async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) {
+      onForeign?.(url.href);
+      return route.abort();
+    }
+    const path = url.pathname === "/" ? "index.html" : normalize(decodeURIComponent(url.pathname));
+    try {
+      const body = await readFile(join(appDir, path));
+      return await route.fulfill({
+        body,
+        contentType: types[extname(path)] ?? "application/octet-stream",
+      });
+    } catch {
+      onForeign?.(url.href);
+      return route.fulfill({ status: 404, body: "" });
+    }
+  });
+  const address = new URLSearchParams({ id, show, styles });
+  if (mode) address.set("mode", mode);
+  if (dir) address.set("dir", dir);
+  if (twice) address.set("twice", "");
+  await page.goto(`${origin}/?${address}`);
+  const ready = page.locator("html[data-ready]");
+  await ready.waitFor({ state: "attached" });
+  const problem = await ready.getAttribute("data-ready");
+  if (problem) throw new Error(problem);
+}

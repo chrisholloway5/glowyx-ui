@@ -1,0 +1,36 @@
+{
+  "id": "battery-charging",
+  "title": "Battery charging",
+  "category": "devices",
+  "tags": ["charge", "plugged in", "power", "charger"],
+  "shapes": [
+    { "part": "battery" },
+    {
+      "role": "dot",
+      "points": [
+        [12.75, 3.75, 0.5],
+        [5.75, 13, 0.75],
+        [9.75, 13, 0.25],
+        [8.25, 20.25, 0.5],
+        [15.25, 11, 0.75],
+        [11.25, 11, 0.25]
+      ],
+      "close": true,
+      "clear": 1.5,
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "points": [
+        [12, 7.5, 0.25],
+        [6, 12.75, 0.5],
+        [9.75, 12.75],
+        [9, 16.5, 0.25],
+        [15, 11.25, 0.5],
+        [11.25, 11.25]
+      ],
+      "close": true,
+      "only": "solid"
+    }
+  ]
+}

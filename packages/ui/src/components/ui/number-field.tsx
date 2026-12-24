@@ -3,32 +3,43 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { cn } from "cn";
 import { MinusIcon, PlusIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, forwardRef } from "react";
-import { useFormReset } from "../../hooks/use-form-reset.js";
+import { type ComponentPropsWithoutRef, forwardRef, useContext, useEffect, useRef } from "react";
+import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
+import { useFormReset, useOwnerValue, useResetValue } from "../../hooks/use-form-reset.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
+import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
+import {
+  type NumberScrubTarget,
+  numberScrubTargets,
+  scrubDetails,
+} from "../../lib/number-scrub-target.js";
 
 // The frame is the root, where a caller's className goes. The steppers sit inside it, so it has less
 // padding at its sides than Input.
-const frameClasses = [fieldClasses.box, fieldClasses.frameStates, "px-1 text-center"];
+const frameClasses = [
+  fieldClasses.box,
+  fieldClasses.frameStates,
+  "rounded-(--glowyx-number-field-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md)))) px-1 text-center",
+];
 
 const inputClasses = [
   fieldClasses.typing,
   // The text is the frame's. The width is there for narrow rows: without it, the input asks for the
   // browser's 20 characters.
-  "h-full min-h-6 w-full min-w-0 flex-1 border-0 bg-transparent text-[length:inherit] text-inherit tabular-nums [text-align:inherit]",
+  "h-full min-h-(--glowyx-target,--spacing(6)) w-full min-w-0 flex-1 border-0 bg-transparent text-[length:inherit] text-inherit tabular-nums [text-align:inherit]",
   // A number that is cut off would read as another number.
-  "text-ellipsis outline-none disabled:cursor-not-allowed",
+  "text-ellipsis outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
 ];
 
 // Button's ghost look: the hover fill and the full-strength focus ring. A square 3px clear of the
 // frame, so 24, 32 or 36px at the three sizes, and never less than the 24px a finger needs.
 const stepperClasses = [
-  "inline-flex aspect-square h-[calc(100%-6px)] min-h-6 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "inline-flex aspect-square [:where(&)]:w-(--glowyx-number-field-step-width,revert-layer) h-[calc(100%-6px)] min-h-(--glowyx-target,--spacing(6)) shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "hover:bg-muted hover:text-foreground",
-  "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:invisible",
+  "hover:bg-(--field-hover,--theme(--color-muted)) hover:text-foreground",
+  "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 data-readonly:invisible",
   "forced-colors:data-disabled:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];
@@ -50,6 +61,8 @@ function holdPasteTo(maxLength: number): BaseNumberField.Input.Props["onPaste"] 
 export interface NumberFieldOwnProps {
   /** The height and the text, as Button's: 32, 40 or 44px high. Default `"md"`. */
   size?: FieldSize | undefined;
+  /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
+  variant?: FieldVariant | undefined;
   /** Accessible name of the minus button. Default "Decrease". */
   decrementLabel?: string | undefined;
   /** Accessible name of the plus button. Default "Increase". */
@@ -77,6 +90,7 @@ export type NumberFieldProps = Omit<BaseNumberField.Root.Props, "children"> & Nu
 export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function NumberField(
   {
     size = "md",
+    variant,
     decrementLabel = "Decrease",
     incrementLabel = "Increase",
     placeholder,
@@ -93,11 +107,38 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     maxLength,
     tabIndex,
     className,
+    value,
+    defaultValue = null,
+    onValueChange,
     ...props
   },
   forwardedRef,
 ) {
   const { key, ref } = useFormReset(forwardedRef);
+  // Held here and not by Base UI, so that a Number Scrub in the field's label can change it.
+  const [current, setCurrent] = useResetValue(key, useOwnerValue(value, null), defaultValue);
+  const change: NonNullable<NumberFieldProps["onValueChange"]> = (next, details) => {
+    onValueChange?.(next, details);
+    if (!details.isCanceled) setCurrent(next);
+  };
+  const input = useRef<HTMLInputElement>(null);
+  const target: { current: NumberScrubTarget } = useRef({
+    value: current,
+    change: () => {},
+    commit: () => {},
+  });
+  useEffect(() => {
+    const { min, max, step, smallStep, largeStep, onValueCommitted } = props;
+    target.current = {
+      ...{ value: current, min, max, step, smallStep, largeStep },
+      change: (next, event) => change(next, scrubDetails(event)),
+      commit: (next, event) =>
+        onValueCommitted?.(next, scrubDetails(event) as BaseNumberField.Root.CommitEventDetails),
+    };
+    // A reset of the form brings another input.
+    if (input.current) numberScrubTargets.set(input.current, target);
+  });
+  const inherited = useContext(FieldVariantContext);
   // Only those that are given: Base UI's input has an autoComplete and an inputMode of its own,
   // which an undefined would take away.
   const inputProps = {
@@ -115,10 +156,17 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
       ref={ref}
       data-slot="number-field"
       className={mergeClassName(
-        cn(frameClasses, fieldClasses.height[size], fieldClasses.text[size]),
+        cn(
+          frameClasses,
+          fieldClasses.height[size],
+          fieldClasses.text[size],
+          fieldVariants[variant ?? inherited],
+        ),
         className,
       )}
       {...props}
+      value={current}
+      onValueChange={change}
     >
       <BaseNumberField.Group
         data-slot="number-field-group"
@@ -126,6 +174,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
       >
         {/* First in the document, because a label around the field belongs to the first control in it. */}
         <BaseNumberField.Input
+          ref={input}
           data-slot="number-field-input"
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}

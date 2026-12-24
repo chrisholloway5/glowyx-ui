@@ -1,0 +1,21 @@
+{
+  "id": "expand",
+  "title": "Expand",
+  "category": "arrows",
+  "tags": ["enlarge", "grow", "open", "full size", "bigger"],
+  "allow": {
+    "lucide": "nothing but straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "line": [13.5, 10.5, 20.25, 3.75],
+      "repeat": [2, 12, 12]
+    },
+    {
+      "role": "line",
+      "points": [[12.75, 3.75], [20.25, 3.75], [20.25, 11.25]],
+      "repeat": [2, 12, 12]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+import { randomBytes } from "node:crypto";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { Item } from "../../apps/docs/src/content/item.ts";
+import {
+  asMarkdown,
+  asText,
+  byPage,
+  chunkWith,
+  judge,
+  kindOf,
+  limits,
+  type Page,
+  scriptWeight,
+  show,
+  showsFile,
+  type Weights,
+  weigh,
+} from "./limits.ts";
+
+const items = [
+  { kind: "component", id: "button", variants: null },
+  { kind: "hook", id: "use-hover" },
+  { kind: "theme", id: "theme-sea" },
+  { kind: "block", id: "shop-home" },
+  { kind: "lib", id: "look" },
+] as unknown as Item[];
+
+let out: string;
+beforeEach(async () => {
+  out = await mkdtemp(join(tmpdir(), "glowyx-weights-"));
+});
+afterEach(() => rm(out, { recursive: true, force: true }));
+
+async function put(path: string, body: string): Promise<void> {
+  await mkdir(join(out, path, ".."), { recursive: true });
+  await writeFile(join(out, path), body);
+}
+/** Text that gzip can make no shorter than this. */
+const heavy = (bytes: number) => randomBytes(bytes).toString("base64");
+
+it("knows a page's kind by its address", () => {
+  const known = byPage(items);
+  const kinds = [
+    "index.html",
+    "docs/components/button/index.html",
+    "docs/hooks/use-hover/index.html",
+    "docs/themes/theme-sea/index.html",
+    "docs/blocks/shop-home/index.html",
+    "blocks/shop-home/index.html",
+    "docs/components/index.html",
+    "docs/categories/forms/index.html",
+    "docs/icons/arrows/index.html",
+    "docs/dark-mode/index.html",
+    "theme/index.html",
+  ].map((path) => kindOf(path, known));
+  expect(kinds).toEqual([
+    "landing",
+    "drawn",
+    "plain",
+    "plain",
+    "template",
+    "alone",
+    "list",
+    "list",
+    "list",
+    "guide",
+    "tool",
+  ]);
+});
+
+describe("scriptWeight", () => {
+  it("counts each script once, and only those that come with the page", async () => {
+    await put("_next/static/a.js", heavy(4000));
+    await put("_next/static/b.js", heavy(2000));
+    await put("_next/static/old.js", heavy(9000));
+    const html =
+      '<script src="/glowyx-ui/_next/static/a.js?v=1" async=""></script>' +
+      '<link rel="preload" as="script" fetchPriority="low" href="/glowyx-ui/_next/static/a.js"/>' +
+      '<link href="/glowyx-ui/_next/static/b.js" as="script" rel="preload"/>' +
+      '<link rel="preload" as="font" href="/glowyx-ui/_next/static/font.woff2"/>' +
+      '<script src="/glowyx-ui/_next/static/old.js" noModule=""></script>' +
+      '<script>self.push("/_next/static/late.js")</script>';
+    const [both, a, b] = await Promise.all([
+      scriptWeight(html, out),
+      scriptWeight('<script src="/_next/static/a.js"></script>', out),
+      scriptWeight('<script src="/_next/static/b.js"></script>', out),
+    ]);
+    expect(a).toBeGreaterThan(4000);
+    expect(both).toBe(a + b);
+  });
+
+  it("takes no missing file for one that weighs nothing", async () => {
+    await expect(scriptWeight('<script src="/_next/gone.js"></script>', out)).rejects.toThrow(
+      "gone.js",
+    );
+  });
+});
+
+it("finds the one chunk that has these words", async () => {
+  await put("_next/static/chunks/a.js", "Reorder every month");
+  await put("_next/static/chunks/b.js", "Type a name");
+  await put("_next/static/c.js", "Type a name");
+  expect(await chunkWith("every month", out)).toBe("_next/static/chunks/a.js");
+  await expect(chunkWith("Nobody", out)).rejects.toThrow('0 chunks hold "Nobody"');
+  await expect(chunkWith("Type", out)).rejects.toThrow('2 chunks hold "Type"');
+});
+
+it("tells a template's file on its page from a few lines to change", () => {
+  const file = [
+    'import { Button } from "@/components/ui/button";',
+    'export function ShopHome({ title = "All bikes" }: Props) {',
+    "  return <Button onClick={() => order(bike)}>Order this bike</Button>;",
+    "}",
+  ].join("\n");
+  const coloured = file
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replace(/(import|export|return)/g, '<span class="k">$1</span>');
+  expect(showsFile(`<pre>${coloured}</pre>`, file)).toBe(true);
+  expect(showsFile(`<pre>${file.split("\n")[0]}</pre><h1>All bikes</h1>`, file)).toBe(false);
+  expect(showsFile("<p>}</p>", "}")).toBe(false);
+});
+
+describe("judge", () => {
+  const { script, html, gz, average } = limits.drawn;
+  const page = (path: string, weights: Partial<Page> = {}): Page => ({
+    path,
+    kind: "drawn",
+    html: 100_000,
+    gz: 20_000,
+    script: 200_000,
+    ...weights,
+  });
+  const weights = (more: Partial<Weights>): Weights => ({
+    pages: [],
+    files: new Map(),
+    late: new Map(),
+    problems: [],
+    ...more,
+  });
+
+  it("says nothing of a site within its limits", () => {
+    const { rows, problems } = judge(weights({ pages: [page("docs/components/a/index.html")] }));
+    expect(problems).toEqual([]);
+    expect(rows.every(({ state }) => state === "good")).toBe(true);
+    expect(rows[0]).toMatchObject({ count: 1, sum: 200_000, average: 200_000, limit: script });
+  });
+
+  it("names each page that is over, and warns from 95%", () => {
+    const { rows, problems } = judge(
+      weights({
+        pages: [
+          page("docs/components/a/index.html", { script: script + 1 }),
+          page("docs/components/b/index.html", { gz: 0.95 * gz }),
+          page("docs/components/c/index.html", { html: 0.94 * html }),
+        ],
+      }),
+    );
+    expect(problems).toEqual([
+      `/docs/components/a/: ${show(script)} of script, gzipped, over ${show(script)}`,
+    ]);
+    expect(rows.slice(0, 3).map(({ state }) => state)).toEqual(["over", "good", "near"]);
+    expect(rows[0]?.largest[0]).toEqual({ name: "/docs/components/a/", size: script + 1 });
+  });
+
+  it("finds what has grown on every page in the average, where no single one is over", () => {
+    const heavier = { script: average.script + 1, html: average.html + 1 };
+    const { rows, problems } = judge(
+      weights({ pages: ["a", "b"].map((id) => page(`docs/components/${id}/index.html`, heavier)) }),
+    );
+    expect(problems).toEqual([
+      `Component: script, gzipped, on average: ${show(average.script)} of script, gzipped, over ${show(average.script)}`,
+      `Component: HTML on average: ${show(average.html)} of HTML, over ${show(average.html)}`,
+    ]);
+    const over = rows.filter(({ state }) => state === "over").map(({ title }) => title);
+    expect(over).toEqual(["Component: script, gzipped, on average", "Component: HTML on average"]);
+  });
+
+  it("adds up the lists of names, and holds each code file alone", () => {
+    const { problems } = judge(
+      weights({
+        late: new Map([
+          ["search/components.json", 60_000],
+          ["search/icons.json", 41_000],
+          ["search/texts.json", 60_000],
+          ["code/ours/a.tsx.json", 59_000],
+          ["code/ours/b.tsx.json", 61_000],
+        ]),
+      }),
+    );
+    expect(problems).toEqual([
+      "Search: all names: 101 kB together, gzipped, over 100 kB",
+      "/code/ours/b.tsx.json: 61 kB gzipped, over 60 kB",
+    ]);
+  });
+
+  it("holds the whole site against what GitHub Pages takes", () => {
+    const files = new Map([
+      ["docs/a.html", 800_000_000],
+      ["fonts/a/a.woff2", 31_000_000],
+      ["index.html", 20_000_000],
+    ]);
+    const { rows, problems } = judge(weights({ files }));
+    expect(problems).toEqual([
+      "Fonts to look at: 31 MB together, over 30 MB",
+      "The whole site: 851 MB altogether, over 850 MB",
+    ]);
+    const all = rows.find(({ title }) => title === "Whole site, by folder");
+    expect(all?.largest[0]).toEqual({ name: "/docs/", size: 800_000_000 });
+    expect(rows.at(-1)).toMatchObject({ unit: "files", count: 3 });
+  });
+
+  it("prints a table for the terminal and one for a run's summary", () => {
+    const { rows, problems } = judge(
+      weights({ pages: [page("docs/components/a/index.html", { script: script + 10_000 })] }),
+    );
+    const [weight, most] = [show(script + 10_000), show(script)];
+    expect(asText(rows)).toMatch(
+      new RegExp(`^OVER: Component: script, gzipped +1 +${weight}`, "m"),
+    );
+    const summary = asMarkdown(rows, problems);
+    expect(summary).toContain(
+      `- **/docs/components/a/: ${weight} of script, gzipped, over ${most}**`,
+    );
+    expect(summary).toContain(
+      `| **Component: script, gzipped (over)** | 1 | ${weight} | ${weight} |`,
+    );
+  });
+});
+
+it("reads an export", async () => {
+  await put("_next/a.js", heavy(3000));
+  await put("index.html", '<title>Home</title><script src="/_next/a.js"></script>');
+  await put("docs/index.html", '<meta http-equiv="refresh" content="0;url=/">');
+  await put("docs/components/button/index.html", '<script src="/_next/gone.js"></script>');
+  const line = 'export const shopHome = "All the bikes that we have in the shop";';
+  await put("docs/blocks/shop-home/index.html", `<pre>${line}</pre>`);
+  await put("search/components.json", "[]");
+  const weights = await weigh(out, items, () => [line]);
+  expect(weights.pages.map(({ path, kind }) => [path, kind])).toEqual([
+    ["docs/blocks/shop-home/index.html", "template"],
+    ["index.html", "landing"],
+  ]);
+  expect(weights.pages[1]?.script).toBeGreaterThan(3000);
+  expect(weights.files.size).toBe(6);
+  expect([...weights.late.keys()]).toEqual(["search/components.json"]);
+  expect(weights.problems).toHaveLength(2);
+  expect(weights.problems.join()).toMatch(/button.*gone\.js/);
+  expect(weights.problems.join()).toContain("shop-home/index.html holds a file of the template");
+});
+
+it("writes sizes as people read them", () => {
+  expect([999, 90_096, 1_234_567, 850_000_000].map(show)).toEqual([
+    "1 kB",
+    "90.1 kB",
+    "1.2 MB",
+    "850 MB",
+  ]);
+});

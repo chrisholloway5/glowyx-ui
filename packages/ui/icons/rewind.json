@@ -1,0 +1,22 @@
+{
+  "id": "rewind",
+  "title": "Rewind",
+  "category": "media",
+  "tags": ["back", "seek back", "reverse", "replay"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 3.75], [11.75, 12], [3.75, 20.25]],
+      "r": 1.5,
+      "close": true,
+      "flip": "x"
+    },
+    {
+      "role": "body",
+      "points": [[14.25, 3.75], [22.25, 12], [14.25, 20.25]],
+      "r": 1.5,
+      "close": true,
+      "flip": "x"
+    }
+  ]
+}

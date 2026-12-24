@@ -48,6 +48,9 @@ Every token from the spec's theming section, in OKLCH. Task 3 copies these into 
 | `glow-1` | `oklch(0.58 0.22 265)` | `oklch(0.7 0.18 265)` |
 | `glow-2` | `oklch(0.7 0.19 30)` | `oklch(0.76 0.16 30)` |
 | `glow-3` | `oklch(0.87 0.16 95)` | `oklch(0.88 0.15 95)` |
+| `glow-dark` | `0` | `1` |
+
+`glow-dark` is a number, not a colour: the effects' strengths differ by mode, and read it (effects design, §4.8).
 
 The three `glow-*` tokens are the effects' default colours: cobalt, coral and sun.
 

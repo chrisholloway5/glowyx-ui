@@ -1,0 +1,45 @@
+{
+  "id": "fingerprint",
+  "title": "Fingerprint",
+  "category": "security",
+  "tags": ["biometric", "touch", "identity", "sign in"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M3.75 14.25V10.5a8.25 8.25 0 0 1 12.5-7",
+      "soft": true,
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "path": "M18.75 5.75a8.25 8.25 0 0 1 1.5 4.75v3c0 1.5-.25 3-.5 4.25",
+      "soft": true,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "path": "M3.75 10.5a8.25 8.25 0 0 1 16.5 0v3a8.25 8.25 0 0 1-16.5 0z",
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "path": "M5.25 18.75c1-1.5 1.5-3.25 1.5-5.25v-3a5.25 5.25 0 0 1 10.5 0v3c0 2.25-.25 4.5-.75 6.75",
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "path": "M8.75 21c.75-2 1-4.5 1-7.5v-3a2.25 2.25 0 0 1 4.5 0v3c0 2.75-.25 5.25-1 8",
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "path": "M4.5 20c1.5-2 2.25-4 2.25-6.5v-3a5.25 5.25 0 0 1 10.5 0v3c0 2.75-.25 5.25-1 8.5",
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "path": "M8.25 22.5c1-2.5 1.5-5.5 1.5-9v-3a2.25 2.25 0 0 1 4.5 0v3c0 3.5-.5 6.75-1.5 9.75",
+      "only": "solid"
+    }
+  ]
+}

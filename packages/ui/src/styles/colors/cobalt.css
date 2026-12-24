@@ -1,0 +1,87 @@
+/* Written by `node scripts/theme/color-scales.ts`. Don't edit it. */
+@layer theme {
+  .dark .light,
+  :host(.dark) .light,
+  :host,
+  :root {
+    --glowyx-cobalt-1: oklch(0.99 0.004 265);
+    --glowyx-cobalt-2: oklch(0.975 0.011 265);
+    --glowyx-cobalt-3: oklch(0.95 0.023 265);
+    --glowyx-cobalt-4: oklch(0.925 0.035 265);
+    --glowyx-cobalt-5: oklch(0.895 0.05 265);
+    --glowyx-cobalt-6: oklch(0.85 0.073 265);
+    --glowyx-cobalt-7: oklch(0.78 0.111 265);
+    --glowyx-cobalt-8: oklch(0.65 0.185 265);
+    --glowyx-cobalt-9: oklch(0.52 0.22 265);
+    --glowyx-cobalt-10: oklch(0.47 0.22 265);
+    --glowyx-cobalt-11: oklch(0.5 0.198 265);
+    --glowyx-cobalt-12: oklch(0.3 0.099 265);
+    --glowyx-cobalt-a1: transparent;
+    --glowyx-cobalt-a2: oklch(0.52 0.257 263 / 0.028);
+    --glowyx-cobalt-a3: oklch(0.525 0.264 263 / 0.076);
+    --glowyx-cobalt-a4: oklch(0.5248 0.2634 262.96 / 0.124);
+    --glowyx-cobalt-a5: oklch(0.5261 0.2635 262.94 / 0.182);
+    --glowyx-cobalt-a6: oklch(0.5259 0.2637 262.95 / 0.269);
+    --glowyx-cobalt-a7: oklch(0.5246 0.2651 263.03 / 0.405);
+    --glowyx-cobalt-a8: oklch(0.5137 0.2711 263.42 / 0.653);
+    --glowyx-cobalt-a9: oklch(0.4554 0.253 263.78 / 0.839);
+    --glowyx-cobalt-a10: oklch(0.4238 0.2401 263.89 / 0.889);
+    --glowyx-cobalt-a11: oklch(0.4239 0.2304 263.64 / 0.833);
+    --glowyx-cobalt-a12: oklch(0.2328 0.1101 262.29 / 0.916);
+    --glowyx-cobalt-on: oklch(1 0 0);
+  }
+
+  :host(.dark),
+  .dark {
+    --glowyx-cobalt-1: oklch(0.17 0.031 265);
+    --glowyx-cobalt-2: oklch(0.2 0.038 265);
+    --glowyx-cobalt-3: oklch(0.245 0.066 265);
+    --glowyx-cobalt-4: oklch(0.285 0.088 265);
+    --glowyx-cobalt-5: oklch(0.33 0.104 265);
+    --glowyx-cobalt-6: oklch(0.385 0.114 265);
+    --glowyx-cobalt-7: oklch(0.46 0.132 265);
+    --glowyx-cobalt-8: oklch(0.56 0.165 265);
+    --glowyx-cobalt-10: oklch(0.57 0.22 265);
+    --glowyx-cobalt-11: oklch(0.8 0.1 265);
+    --glowyx-cobalt-12: oklch(0.95 0.023 265);
+    --glowyx-cobalt-a2: oklch(0.72 0.145 263 / 0.044);
+    --glowyx-cobalt-a3: oklch(0.6 0.215 264 / 0.152);
+    --glowyx-cobalt-a4: oklch(0.589 0.223 264.4 / 0.247);
+    --glowyx-cobalt-a5: oklch(0.5999 0.2166 264.59 / 0.339);
+    --glowyx-cobalt-a6: oklch(0.6255 0.2008 264.75 / 0.435);
+    --glowyx-cobalt-a7: oklch(0.6404 0.1917 264.88 / 0.582);
+    --glowyx-cobalt-a8: oklch(0.641 0.1913 264.94 / 0.808);
+    --glowyx-cobalt-a9: oklch(0.5618 0.2406 264.94 / 0.882);
+    --glowyx-cobalt-a10: oklch(0.5846 0.2262 264.97 / 0.96);
+    --glowyx-cobalt-a11: oklch(0.8 0.1 265 / 0.998);
+    --glowyx-cobalt-a12: oklch(0.9519 0.0226 264.69 / 0.997);
+  }
+}
+
+@theme default inline {
+  --color-cobalt-1: var(--glowyx-cobalt-1);
+  --color-cobalt-2: var(--glowyx-cobalt-2);
+  --color-cobalt-3: var(--glowyx-cobalt-3);
+  --color-cobalt-4: var(--glowyx-cobalt-4);
+  --color-cobalt-5: var(--glowyx-cobalt-5);
+  --color-cobalt-6: var(--glowyx-cobalt-6);
+  --color-cobalt-7: var(--glowyx-cobalt-7);
+  --color-cobalt-8: var(--glowyx-cobalt-8);
+  --color-cobalt-9: var(--glowyx-cobalt-9);
+  --color-cobalt-10: var(--glowyx-cobalt-10);
+  --color-cobalt-11: var(--glowyx-cobalt-11);
+  --color-cobalt-12: var(--glowyx-cobalt-12);
+  --color-cobalt-a1: var(--glowyx-cobalt-a1);
+  --color-cobalt-a2: var(--glowyx-cobalt-a2);
+  --color-cobalt-a3: var(--glowyx-cobalt-a3);
+  --color-cobalt-a4: var(--glowyx-cobalt-a4);
+  --color-cobalt-a5: var(--glowyx-cobalt-a5);
+  --color-cobalt-a6: var(--glowyx-cobalt-a6);
+  --color-cobalt-a7: var(--glowyx-cobalt-a7);
+  --color-cobalt-a8: var(--glowyx-cobalt-a8);
+  --color-cobalt-a9: var(--glowyx-cobalt-a9);
+  --color-cobalt-a10: var(--glowyx-cobalt-a10);
+  --color-cobalt-a11: var(--glowyx-cobalt-a11);
+  --color-cobalt-a12: var(--glowyx-cobalt-a12);
+  --color-cobalt-on: var(--glowyx-cobalt-on);
+}

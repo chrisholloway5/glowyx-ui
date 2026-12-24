@@ -1,0 +1,28 @@
+{
+  "id": "mirror",
+  "title": "Mirror",
+  "category": "home",
+  "tags": ["reflection", "bathroom", "dressing table", "beauty"],
+  "shapes": [
+    {
+      "role": "body",
+      "ellipse": [12, 9.75, 6.75, 7.5]
+    },
+    {
+      "role": "cut",
+      "line": [9.5, 9.5, 12.25, 6.75]
+    },
+    {
+      "role": "cut",
+      "line": [11, 12.25, 14.75, 8.5]
+    },
+    {
+      "role": "line",
+      "line": [12, 17.25, 12, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [7.5, 21.75, 16.5, 21.75]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { statusChip, statusClasses } from "../../lib/status-styles.js";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./dialog.js";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "./drawer.js";
@@ -617,7 +618,9 @@ describe("Toaster", () => {
   it("puts the viewport at its position", async () => {
     const { unmount } = render(<Toaster />);
     const viewport = document.querySelector("[data-slot=toast-viewport]");
-    expect(viewport).toHaveClass("right-4", "flex-col-reverse");
+    expect(defaultClasses(viewport)).toEqual(
+      expect.arrayContaining(["right-4", "flex-col-reverse"]),
+    );
     unmount();
     render(<Toaster position="top-center" />);
     expect(document.querySelector("[data-slot=toast-viewport]")).toHaveClass(
@@ -753,6 +756,15 @@ describe("Toaster", () => {
     expect(viewport).toHaveClass("extra", "fixed", "z-60");
     expect(viewport.className.endsWith("extra")).toBe(true);
     expect(viewport).toHaveAttribute("data-slot", "toast-viewport");
+  });
+
+  it("lets a caller's max-w- keep the toasts narrow at every width of the screen", () => {
+    render(<Toaster className="max-w-xs" />);
+    const viewport = screen.getByRole("region", { name: "Notifications" });
+    // One of ours behind a breakpoint would stay beside it, and win.
+    expect(viewport.className.split(" ").filter((name) => /(^|:)max-w-/.test(name))).toEqual([
+      "max-w-xs",
+    ]);
   });
 
   it("passes its ref, attributes and handlers to the viewport", async () => {

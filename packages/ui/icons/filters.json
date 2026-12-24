@@ -1,0 +1,31 @@
+{
+  "id": "filters",
+  "title": "Photo filters",
+  "category": "media",
+  "tags": ["effects", "looks", "color channels", "blend", "rgb"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 9, 6.75]
+    },
+    {
+      "role": "body",
+      "circle": [9, 14.25, 6.75]
+    },
+    {
+      "role": "body",
+      "circle": [15, 14.25, 6.75]
+    },
+    {
+      "role": "hole",
+      "path": "M12 8.25a6.75 6.75 0 0 1 0 12 6.75 6.75 0 0 1 0-12z",
+      "only": "solid",
+      "repeat": [3, 12, 12.5]
+    },
+    {
+      "role": "dot",
+      "path": "M12 8.25a6.75 6.75 0 0 1 3.75 6.5 6.75 6.75 0 0 1-7.5 0 6.75 6.75 0 0 1 3.75-6.5z",
+      "only": "solid"
+    }
+  ]
+}

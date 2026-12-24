@@ -1,0 +1,7 @@
+{
+  "id": "monitor",
+  "title": "Monitor",
+  "category": "devices",
+  "tags": ["screen", "display", "desktop", "computer"],
+  "shapes": [{ "part": "monitor" }]
+}

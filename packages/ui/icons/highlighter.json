@@ -1,0 +1,35 @@
+{
+  "id": "highlighter",
+  "title": "Highlighter",
+  "category": "text",
+  "tags": ["mark", "highlight text", "background color", "emphasize"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [7.5, 3],
+        [16.5, 3],
+        [16.5, 12],
+        [14.25, 15.75],
+        [14.25, 21],
+        [9.75, 18.75],
+        [9.75, 15.75],
+        [7.5, 12]
+      ],
+      "close": true,
+      "r": 0.75,
+      "turn": [45, 12, 12],
+      "move": [-0.75, -0.25]
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 15.75, 14.25, 15.75],
+      "turn": [45, 12, 12],
+      "move": [-0.75, -0.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 20.25, 20.25, 20.25]
+    }
+  ]
+}

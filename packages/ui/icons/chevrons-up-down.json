@@ -1,0 +1,19 @@
+{
+  "id": "chevrons-up-down",
+  "title": "Chevrons up and down",
+  "category": "arrows",
+  "tags": ["select", "combobox", "picker", "sort", "stepper"],
+  "allow": {
+    "lucide": "nothing but straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[6.75, 9], [12, 3.75], [17.25, 9]]
+    },
+    {
+      "role": "line",
+      "points": [[6.75, 15], [12, 20.25], [17.25, 15]]
+    }
+  ]
+}

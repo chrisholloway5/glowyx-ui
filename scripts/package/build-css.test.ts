@@ -32,7 +32,10 @@ function words(source: string): string[] {
   const templates = Array.from(code.matchAll(/`([^`]*)`/g), ([, text = ""]) =>
     text.replace(/\$\{[^}]*\}/g, " "),
   );
-  return [...strings, ...templates].flatMap((text) => text.split(/\s+/));
+  // A word that ends in a comma or a stop makes the whole text a sentence: no class does.
+  return [...strings, ...templates]
+    .filter((text) => !/[a-z][.,:;!?](\s|$)/.test(text))
+    .flatMap((text) => text.split(/\s+/));
 }
 
 describe("words", () => {
@@ -65,6 +68,7 @@ describe("words", () => {
       'usePart(\n    "tr",\n    "table-row",\n    "border-b",\n    props,\n  )',
       '<div data-slot="table" />',
       '<input type="hidden" />',
+      'console.warn("Take the hidden table off, or put it outside.")',
     ]) {
       expect(
         words(source).filter((word) => names.test(word)),
@@ -75,19 +79,34 @@ describe("words", () => {
 });
 
 describe("build.css", () => {
+  const files = ["components", "lib"].flatMap((dir) =>
+    readdirSync(join(src, dir), { recursive: true, encoding: "utf8" })
+      .filter((name) => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name))
+      .map((name) => join(dir, name)),
+  );
+
   // A class it leaves out does nothing on the prebuilt route, and nothing else would tell.
   it("leaves out no class that a component uses", () => {
-    expect(leftOut).toContain("hidden");
-    const files = ["components", "lib"].flatMap((dir) =>
-      readdirSync(join(src, dir), { recursive: true, encoding: "utf8" })
-        .filter((name) => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name))
-        .map((name) => join(dir, name)),
-    );
+    expect(leftOut).toContain("container");
     const used = files.flatMap((file) =>
       words(readFileSync(join(src, file), "utf8"))
         .filter((word) => leftOut.includes(word))
         .map((word) => `${file}: ${word}`),
     );
     expect(used).toEqual([]);
+  });
+
+  // Tailwind declares every name of our theme that it reads in a source, there and in no layer: a page
+  // without Tailwind that has a --color-primary of its own would lose it.
+  it("keeps the theme's names off the root", () => {
+    const theme = readFileSync(join(src, "styles", "theme-only.css"), "utf8");
+    const ours = new Set(theme.match(/(?<=^ {2})--[\w-]+(?=:)/gm));
+    expect(ours).toContain("--color-primary");
+    const read = files.flatMap(
+      (file) => readFileSync(join(src, file), "utf8").match(/(?<![\w-])--[\w-]+/g) ?? [],
+    );
+    const onRoot = [...new Set(read)].filter((name) => ours.has(name) && !leftOut.includes(name));
+    // These two have been there since 0.1.0, and a page may read them.
+    expect(onRoot.sort()).toEqual(["--color-foreground", "--color-secondary"]);
   });
 });

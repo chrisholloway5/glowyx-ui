@@ -1,0 +1,17 @@
+{
+  "id": "database-search",
+  "title": "Database search",
+  "category": "data",
+  "tags": ["query", "find records", "explore data", "lookup"],
+  "allow": {
+    "gap": "the badge's own gap, as in every drawing with it: the cut ends where the light begins"
+  },
+  "shapes": [
+    {
+      "part": "database"
+    },
+    {
+      "part": "badge-search"
+    }
+  ]
+}

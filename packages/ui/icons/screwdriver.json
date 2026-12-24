@@ -1,0 +1,51 @@
+{
+  "id": "screwdriver",
+  "title": "Screwdriver",
+  "category": "tools",
+  "tags": ["repair", "assemble", "diy", "tool"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [8.25, 0.5, 7.5, 11, 2.25],
+      "turn": 45
+    },
+    {
+      "role": "cut",
+      "line": [12, 3.75, 12, 8.25],
+      "turn": 45
+    },
+    {
+      "role": "line",
+      "line": [12, 11.5, 12, 18],
+      "turn": 45
+    },
+    {
+      "role": "dot",
+      "points": [
+        [11.25, 18],
+        [12.75, 18],
+        [14, 21, 0.5],
+        [13.25, 25, 0.25],
+        [10.75, 25, 0.25],
+        [10, 21, 0.5]
+      ],
+      "close": true,
+      "only": "lines",
+      "turn": 45
+    },
+    {
+      "role": "body",
+      "points": [
+        [11, 18],
+        [13, 18],
+        [14, 21, 0.5],
+        [13.25, 24.5, 0.25],
+        [10.75, 24.5, 0.25],
+        [10, 21, 0.5]
+      ],
+      "close": true,
+      "only": "solid",
+      "turn": 45
+    }
+  ]
+}

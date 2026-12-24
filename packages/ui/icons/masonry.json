@@ -1,0 +1,32 @@
+{
+  "id": "masonry",
+  "title": "Masonry",
+  "category": "layout",
+  "tags": ["brick layout", "waterfall layout", "pinboard", "uneven grid"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 4.5, 9, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 15.75, 4.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [9.75, 3.75, 4.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [9.75, 11.25, 4.5, 6, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [17.25, 3.75, 4.5, 7.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [17.25, 14.25, 4.5, 6, 1.5]
+    }
+  ]
+}

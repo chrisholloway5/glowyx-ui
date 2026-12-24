@@ -1,0 +1,14 @@
+{
+  "id": "folder-down",
+  "title": "Folder download",
+  "category": "files",
+  "tags": ["download folder", "export", "save all", "get"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-arrow-down"
+    }
+  ]
+}

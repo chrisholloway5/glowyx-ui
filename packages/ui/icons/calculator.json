@@ -1,0 +1,16 @@
+{
+  "id": "calculator",
+  "title": "Calculator",
+  "category": "devices",
+  "tags": ["calculate", "sum", "math", "maths", "accounting"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3.75] },
+    { "role": "hole", "rect": [6.75, 5.25, 10.5, 4.5, 0.75] },
+    { "role": "dot", "circle": [8.25, 13.5, 1] },
+    { "role": "dot", "circle": [12, 13.5, 1] },
+    { "role": "dot", "circle": [15.75, 13.5, 1] },
+    { "role": "dot", "circle": [8.25, 17.25, 1] },
+    { "role": "dot", "circle": [12, 17.25, 1] },
+    { "role": "dot", "circle": [15.75, 17.25, 1] }
+  ]
+}

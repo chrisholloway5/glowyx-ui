@@ -1,0 +1,15 @@
+{
+  "id": "face-laugh",
+  "title": "Laughing face",
+  "category": "people",
+  "tags": ["joy", "funny", "delighted", "emoji"],
+  "shapes": [
+    {
+      "part": "face"
+    },
+    {
+      "role": "hole",
+      "path": "M7.5 14.25h9a4.5 4.5 0 0 1-9 0z"
+    }
+  ]
+}

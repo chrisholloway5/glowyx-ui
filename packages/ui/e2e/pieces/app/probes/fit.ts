@@ -1,0 +1,215 @@
+import { frames, settle } from "./calm.ts";
+import { describe, few } from "./describe.ts";
+import { movement } from "./motion.ts";
+import { clear, shows } from "./sight.ts";
+
+/** Written in no colour, under something that draws it: there to be found, copied and read out. */
+function unseen(el: Element): boolean {
+  if (!clear(getComputedStyle(el).color)) return false;
+  // Such letters may also be cut out of a gradient behind them.
+  for (let up: Element | null = el; up; up = up.parentElement)
+    if (getComputedStyle(up).backgroundClip.includes("text")) return false;
+  return true;
+}
+
+/** Every text the page shows, with its boxes. */
+function texts(): { node: Node; parent: Element; boxes: DOMRect[] }[] {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const found: { node: Node; parent: Element; boxes: DOMRect[] }[] = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const parent = node.parentElement;
+    if (!node.textContent?.trim() || !parent || parent.closest("script, style, option")) continue;
+    if (!shows(parent) || unseen(parent)) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const boxes = Array.from(range.getClientRects()).filter(
+      (box) => box.width > 1 && box.height > 1,
+    );
+    if (boxes.length > 0) found.push({ node, parent, boxes });
+  }
+  return found;
+}
+
+/** Whether a transform puts a box where it is. What only lifts under the mouse has none until then. */
+function moved(el: Element): boolean {
+  const { transform, translate } = getComputedStyle(el);
+  return transform !== "none" || translate !== "none";
+}
+
+const runsOn = (el: Element) =>
+  el
+    .getAnimations()
+    .some(
+      (animation) =>
+        animation.effect?.getComputedTiming().endTime === Infinity &&
+        movement(animation).length > 0,
+    );
+
+const picture = "img, svg, canvas, video";
+
+/** Whether a text or a picture can be seen in full inside a box. */
+function within(el: Element, clip: DOMRect): boolean {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const box = (el.matches(picture) ? el : range).getBoundingClientRect();
+  return (
+    (Boolean(el.textContent?.trim()) || el.matches(`${picture}, :has(${picture})`)) &&
+    box.width > 1 &&
+    box.left >= clip.left - 1 &&
+    box.right <= clip.right + 1 &&
+    box.top >= clip.top - 1 &&
+    box.bottom <= clip.bottom + 1
+  );
+}
+
+/** Whether a button says that it unfolds this box, and that nobody has pressed it yet. */
+const folded = (box: Element) =>
+  box.id !== "" &&
+  document.querySelector(`[aria-expanded=false][aria-controls~="${CSS.escape(box.id)}"]`) !== null;
+
+/** Whether people move what is in this box about, as in a map: it takes the focus, for the arrow keys. */
+const map = (box: Element, text: Element) => {
+  if (box.getAttribute("tabindex") !== "0") return false;
+  for (let el: Element | null = text; el && el !== box; el = el.parentElement)
+    if (moved(el)) return true;
+  return false;
+};
+
+/**
+ * Whether a text that a box cuts off only waits its turn there: the rest of a folded text, a part of
+ * a map, a slide that can't be reached yet, a line of a marquee that runs, or a part of a row that a
+ * transform moves, wholly outside while another part shows. When nothing of the row shows, it was moved
+ * to the wrong place.
+ */
+function waits(text: Element, by: Element): boolean {
+  if (text.closest("[inert]") || folded(by) || map(by, text)) return true;
+  const clip = by.getBoundingClientRect();
+  const box = text.getBoundingClientRect();
+  const outside =
+    box.right <= clip.left + 1 ||
+    box.left >= clip.right - 1 ||
+    box.bottom <= clip.top + 1 ||
+    box.top >= clip.bottom - 1;
+  // A label that has no room is squeezed to nothing by its own box: a chart's, say, whose table has the number.
+  if ((clip.width <= 1.5 || clip.height <= 1.5) && text.closest("[aria-hidden=true]")) return true;
+  // Letters that an effect hides from screen readers are still there to be read, so not when half shows.
+  if (outside && text.closest("[aria-hidden=true]")) return true;
+  let part = text;
+  for (let el: Element | null = text; el && el !== by; el = el.parentElement) {
+    if (runsOn(el)) return true;
+    // What stands beside it in what moves, or beside what moves: a row's other slides, or the picture
+    // that a pane of words comes in over.
+    const others = [...el.children, ...(el.parentElement?.children ?? [])].filter(
+      (other) => other !== part && other !== el,
+    );
+    if (outside && el !== text && moved(el) && others.some((other) => within(other, clip)))
+      return true;
+    part = el;
+  }
+  return false;
+}
+
+/** Whether it cuts off what reaches past it by `contain`, and not by `overflow`. */
+const contained = ({ contain }: CSSStyleDeclaration) => /paint|strict|content/.test(contain);
+
+type Cut = { where: "side" | "box"; by: Element | null };
+
+/**
+ * What cuts a text off, if anything does: a box that hides what reaches past it, or the page's own
+ * side, beyond which nobody can scroll. Text that ends in an ellipsis is cut off on purpose, and what
+ * a box scrolls can be reached.
+ */
+function cutOf(parent: Element, boxes: DOMRect[]): Cut | undefined {
+  const left = Math.min(...boxes.map((box) => box.left));
+  const right = Math.max(...boxes.map((box) => box.right));
+  const top = Math.min(...boxes.map((box) => box.top));
+  const bottom = Math.max(...boxes.map((box) => box.bottom));
+  // A line's box is a little taller than what is drawn in it.
+  const slack = Math.min(...boxes.map((box) => box.height)) * 0.2 + 1;
+  let [checkX, checkY] = [true, true];
+  for (let el: Element | null = parent; el && el !== document.body; el = el.parentElement) {
+    const style = getComputedStyle(el);
+    const box = el.getBoundingClientRect();
+    if (style.textOverflow === "ellipsis" || style.webkitLineClamp !== "none") return;
+    if (style.display === "inline") continue;
+    if (/auto|scroll/.test(style.overflowX)) checkX = false;
+    if (/auto|scroll/.test(style.overflowY)) checkY = false;
+    const hidesX = /hidden|clip/.test(style.overflowX) || contained(style);
+    const hidesY = /hidden|clip/.test(style.overflowY) || contained(style);
+    if (checkX && hidesX && (left < box.left - 1 || right > box.right + 1)) {
+      return { where: "box", by: el };
+    }
+    if (checkY && hidesY && (top < box.top - slack || bottom > box.bottom + slack)) {
+      return { where: "box", by: el };
+    }
+    if (style.position === "fixed") break;
+  }
+  const width = document.documentElement.clientWidth;
+  if (checkX && (left + scrollX < -1 || right > width + 1)) return { where: "side", by: null };
+  return undefined;
+}
+
+/** Whether a box waits out of sight as a whole, such as a pane that isn't open: nobody sees what it cuts off there. */
+function away(box: Element): boolean {
+  const cut = box.parentElement && cutOf(box.parentElement, [box.getBoundingClientRect()]);
+  return Boolean(cut?.by && waits(box, cut.by));
+}
+
+function cuts(): Map<Node, string> {
+  const found = new Map<Node, string>();
+  for (const { node, parent, boxes } of texts()) {
+    const cut = cutOf(parent, boxes);
+    if (!cut || (cut.by && (waits(parent, cut.by) || away(cut.by)))) continue;
+    const by = cut.by ? `cut off by ${describe(cut.by)}` : "reaches past the side of the page";
+    found.set(node, `${describe(parent)} is ${by}`.replace("is reaches", "reaches"));
+  }
+  return found;
+}
+
+/** Texts that can't be read in full. */
+export const cutOff = (): string[] => few([...cuts().values()]);
+
+/** Whether a box holds it that scrolls sideways, or cuts off what reaches past it. */
+function scrolled(el: Element): boolean {
+  for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+    const style = getComputedStyle(up);
+    if (style.overflowX !== "visible" || contained(style)) return true;
+  }
+  return false;
+}
+
+/** Whether the page scrolls sideways, and what sticks out the furthest. */
+export function sideways(): string[] {
+  const page = document.scrollingElement ?? document.documentElement;
+  const width = document.documentElement.clientWidth;
+  if (page.scrollWidth <= width) return [];
+  const past = (el: Element) => {
+    const box = el.getBoundingClientRect();
+    return Math.max(box.right - width, -box.left);
+  };
+  const all = Array.from(document.body.querySelectorAll("*")).filter(
+    (el) => shows(el) && past(el) > 0,
+  );
+  // Where toasts appear spans the page, so it is as wide as something else makes it, and what a box
+  // scrolls makes no page wider.
+  const others = all.filter((el) => !el.closest("[data-slot=toast-viewport]") && !scrolled(el));
+  const out = (others.length > 0 ? others : all)
+    // The one that starts it: what holds it and fits, or is only as wide as it, says less.
+    .filter((el) => !Array.from(el.children).some((child) => past(child) >= past(el)))
+    .sort((a, b) => past(b) - past(a))
+    .slice(0, 3)
+    .map((el) => `${describe(el)} by ${Math.round(past(el))}px`);
+  return [
+    `the page is ${page.scrollWidth}px wide in ${width}px: ${out.join(", ") || "nothing visible sticks out"}`,
+  ];
+}
+
+/** Doubles the text's size, and says what doesn't fit any more that fitted before. */
+export async function largeText(): Promise<string[]> {
+  const before = cuts();
+  document.documentElement.style.fontSize = "200%";
+  await frames(2);
+  await settle();
+  const after = [...cuts()].filter(([node]) => !before.has(node)).map(([, problem]) => problem);
+  return [...sideways(), ...few(after)];
+}

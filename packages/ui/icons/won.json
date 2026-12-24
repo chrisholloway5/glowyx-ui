@@ -1,0 +1,17 @@
+{
+  "id": "won",
+  "title": "Won",
+  "category": "math",
+  "tags": ["krw", "money", "currency", "price"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3, 5.25], [7.5, 19], [12, 5.25], [16.5, 19], [21, 5.25]],
+      "r": 0.5
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12.75, 21.75, 12.75]
+    }
+  ]
+}

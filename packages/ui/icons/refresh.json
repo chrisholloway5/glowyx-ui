@@ -1,0 +1,18 @@
+{
+  "id": "refresh",
+  "title": "Refresh",
+  "category": "arrows",
+  "tags": ["reload", "sync", "update", "renew", "retry"],
+  "shapes": [
+    {
+      "role": "line",
+      "arc": [12, 12, 7.5, 222, 360],
+      "repeat": [2, 12, 12]
+    },
+    {
+      "role": "line",
+      "points": [[17.25, 9.75], [19.5, 12], [21.75, 9.75]],
+      "repeat": [2, 12, 12]
+    }
+  ]
+}

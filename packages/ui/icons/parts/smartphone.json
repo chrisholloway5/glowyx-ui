@@ -1,0 +1,7 @@
+{
+  "title": "Upright phone",
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 13.5, 19.5, 3.75] },
+    { "role": "cut", "line": [10.5, 5.25, 13.5, 5.25] }
+  ]
+}

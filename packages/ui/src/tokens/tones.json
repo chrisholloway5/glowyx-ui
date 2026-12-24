@@ -1,0 +1,252 @@
+{
+  "title": "Tones",
+  "description": "What each tone looks like under the pointer, pressed, as a quiet tint, as a line and as words. They follow the tone by themselves.",
+  "tokens": {
+    "primary-hover": {
+      "type": "color",
+      "description": "The fill of the main colour under the pointer.",
+      "derives": "color-mix(in oklab, var(--primary) 90%, transparent)",
+      "theme": ["oklch(0.474 0.209 265)", "oklch(0.726 0.141 265)"]
+    },
+    "primary-active": {
+      "type": "color",
+      "description": "The fill of the main colour while it is pressed.",
+      "derives": "color-mix(in oklab, var(--primary) 78%, var(--foreground))",
+      "theme": ["oklch(0.438 0.193 265)", "oklch(0.766 0.118 265)"]
+    },
+    "primary-soft": {
+      "type": "color",
+      "description": "A quiet tint of the main colour, for a badge, a note or a chosen row.",
+      "derives": "color-mix(in oklab, var(--primary) 12%, var(--background))"
+    },
+    "primary-soft-hover": {
+      "type": "color",
+      "description": "The same tint under the pointer.",
+      "derives": "color-mix(in oklab, var(--primary) 18%, var(--background))"
+    },
+    "primary-soft-foreground": {
+      "type": "color",
+      "description": "Words on that tint, in the hue of the main colour.",
+      "derives": "color-mix(in oklab, var(--primary) 50%, var(--foreground))",
+      "text": ["primary-soft", "primary-soft-hover"]
+    },
+    "primary-line": {
+      "type": "color",
+      "description": "A line in a tint of the main colour. It carries no meaning alone.",
+      "derives": "color-mix(in oklab, var(--primary) 35%, var(--background))"
+    },
+    "primary-text": {
+      "type": "color",
+      "description": "Words in the hue of the main colour, on the page, a card or its tint.",
+      "derives": "color-mix(in oklab, var(--primary) 70%, var(--foreground))",
+      "text": ["background", "card", "popover", "primary-soft", "primary-soft-hover"]
+    },
+    "accent-hover": {
+      "type": "color",
+      "description": "The fill of the accent under the pointer.",
+      "derives": "color-mix(in oklab, var(--accent) 92%, var(--foreground))"
+    },
+    "accent-active": {
+      "type": "color",
+      "description": "The fill of the accent while it is pressed.",
+      "derives": "color-mix(in oklab, var(--accent) 84%, var(--foreground))"
+    },
+    "accent-soft": {
+      "type": "color",
+      "description": "A quiet tint of the accent, for a badge, a note or a chosen row.",
+      "derives": "color-mix(in oklab, var(--accent-foreground) 12%, var(--background))"
+    },
+    "accent-soft-hover": {
+      "type": "color",
+      "description": "The same tint under the pointer.",
+      "derives": "color-mix(in oklab, var(--accent-foreground) 18%, var(--background))"
+    },
+    "accent-soft-foreground": {
+      "type": "color",
+      "description": "Words on that tint, in the hue of the accent.",
+      "derives": "color-mix(in oklab, var(--accent-foreground) 70%, var(--foreground))",
+      "text": ["accent-soft", "accent-soft-hover"]
+    },
+    "accent-line": {
+      "type": "color",
+      "description": "A line in a tint of the accent. It carries no meaning alone.",
+      "derives": "color-mix(in oklab, var(--accent-foreground) 35%, var(--background))"
+    },
+    "accent-text": {
+      "type": "color",
+      "description": "Words in the hue of the accent, on the page, a card or its tint.",
+      "derives": "color-mix(in oklab, var(--accent-foreground) 70%, var(--foreground))",
+      "text": ["background", "card", "popover", "accent-soft", "accent-soft-hover"]
+    },
+    "success-hover": {
+      "type": "color",
+      "description": "The fill of success under the pointer.",
+      "derives": "color-mix(in oklab, var(--success) 90%, var(--foreground))"
+    },
+    "success-active": {
+      "type": "color",
+      "description": "The fill of success while it is pressed.",
+      "derives": "color-mix(in oklab, var(--success) 78%, var(--foreground))"
+    },
+    "success-soft": {
+      "type": "color",
+      "description": "A quiet tint of success, for a badge, a note or a chosen row.",
+      "derives": "color-mix(in oklab, var(--success) 12%, var(--background))"
+    },
+    "success-soft-hover": {
+      "type": "color",
+      "description": "The same tint under the pointer.",
+      "derives": "color-mix(in oklab, var(--success) 18%, var(--background))"
+    },
+    "success-soft-foreground": {
+      "type": "color",
+      "description": "Words on that tint, in the hue of success.",
+      "derives": "color-mix(in oklab, var(--success) 50%, var(--foreground))",
+      "text": ["success-soft", "success-soft-hover"]
+    },
+    "success-line": {
+      "type": "color",
+      "description": "A line in a tint of success. It carries no meaning alone.",
+      "derives": "color-mix(in oklab, var(--success) 35%, var(--background))"
+    },
+    "success-text": {
+      "type": "color",
+      "description": "Words in the hue of success, on the page, a card or its tint.",
+      "derives": "color-mix(in oklab, var(--success) 60%, var(--foreground))",
+      "text": ["background", "card", "popover", "success-soft", "success-soft-hover"]
+    },
+    "warning-hover": {
+      "type": "color",
+      "description": "The fill of a warning under the pointer.",
+      "derives": "color-mix(in oklab, var(--warning) 94%, var(--warning-foreground))"
+    },
+    "warning-active": {
+      "type": "color",
+      "description": "The fill of a warning while it is pressed.",
+      "derives": "color-mix(in oklab, var(--warning) 88%, var(--warning-foreground))"
+    },
+    "warning-soft": {
+      "type": "color",
+      "description": "A quiet tint of a warning, for a badge, a note or a chosen row.",
+      "derives": "color-mix(in oklab, var(--warning) 12%, var(--background))"
+    },
+    "warning-soft-hover": {
+      "type": "color",
+      "description": "The same tint under the pointer.",
+      "derives": "color-mix(in oklab, var(--warning) 18%, var(--background))"
+    },
+    "warning-soft-foreground": {
+      "type": "color",
+      "description": "Words on that tint, in the hue of a warning.",
+      "derives": "color-mix(in oklab, var(--warning) 35%, var(--foreground))",
+      "text": ["warning-soft", "warning-soft-hover"]
+    },
+    "warning-line": {
+      "type": "color",
+      "description": "A line in a tint of a warning. It carries no meaning alone.",
+      "derives": "color-mix(in oklab, var(--warning) 35%, var(--background))"
+    },
+    "warning-text": {
+      "type": "color",
+      "description": "Words in the hue of a warning, on the page, a card or its tint.",
+      "derives": "color-mix(in oklab, var(--warning) 35%, var(--foreground))",
+      "text": ["background", "card", "popover", "warning-soft", "warning-soft-hover"]
+    },
+    "info-hover": {
+      "type": "color",
+      "description": "The fill of information under the pointer.",
+      "derives": "color-mix(in oklab, var(--info) 90%, var(--foreground))"
+    },
+    "info-active": {
+      "type": "color",
+      "description": "The fill of information while it is pressed.",
+      "derives": "color-mix(in oklab, var(--info) 78%, var(--foreground))"
+    },
+    "info-soft": {
+      "type": "color",
+      "description": "A quiet tint of information, for a badge, a note or a chosen row.",
+      "derives": "color-mix(in oklab, var(--info) 12%, var(--background))"
+    },
+    "info-soft-hover": {
+      "type": "color",
+      "description": "The same tint under the pointer.",
+      "derives": "color-mix(in oklab, var(--info) 18%, var(--background))"
+    },
+    "info-soft-foreground": {
+      "type": "color",
+      "description": "Words on that tint, in the hue of information.",
+      "derives": "color-mix(in oklab, var(--info) 50%, var(--foreground))",
+      "text": ["info-soft", "info-soft-hover"]
+    },
+    "info-line": {
+      "type": "color",
+      "description": "A line in a tint of information. It carries no meaning alone.",
+      "derives": "color-mix(in oklab, var(--info) 35%, var(--background))"
+    },
+    "info-text": {
+      "type": "color",
+      "description": "Words in the hue of information, on the page, a card or its tint.",
+      "derives": "color-mix(in oklab, var(--info) 60%, var(--foreground))",
+      "text": ["background", "card", "popover", "info-soft", "info-soft-hover"]
+    },
+    "destructive-hover": {
+      "type": "color",
+      "description": "The fill of danger under the pointer.",
+      "derives": "color-mix(in oklab, var(--destructive) 90%, transparent)",
+      "theme": ["oklch(0.504 0.2 27)", "oklch(0.696 0.194 27)"]
+    },
+    "destructive-active": {
+      "type": "color",
+      "description": "The fill of danger while it is pressed.",
+      "derives": "color-mix(in oklab, var(--destructive) 78%, var(--foreground))",
+      "theme": ["oklch(0.468 0.185 27)", "oklch(0.732 0.164 27)"]
+    },
+    "destructive-soft": {
+      "type": "color",
+      "description": "A quiet tint of danger, for a badge, a note or a chosen row.",
+      "derives": "color-mix(in oklab, var(--destructive) 12%, var(--background))"
+    },
+    "destructive-soft-hover": {
+      "type": "color",
+      "description": "The same tint under the pointer.",
+      "derives": "color-mix(in oklab, var(--destructive) 18%, var(--background))"
+    },
+    "destructive-soft-foreground": {
+      "type": "color",
+      "description": "Words on that tint, in the hue of danger.",
+      "derives": "color-mix(in oklab, var(--destructive) 50%, var(--foreground))",
+      "text": ["destructive-soft", "destructive-soft-hover"]
+    },
+    "destructive-line": {
+      "type": "color",
+      "description": "A line in a tint of danger. It carries no meaning alone.",
+      "derives": "color-mix(in oklab, var(--destructive) 35%, var(--background))"
+    },
+    "destructive-text": {
+      "type": "color",
+      "description": "Words in the hue of danger, on the page, a card or its tint.",
+      "derives": "color-mix(in oklab, var(--destructive) 70%, var(--foreground))",
+      "text": ["background", "card", "popover", "destructive-soft", "destructive-soft-hover"]
+    },
+    "secondary-hover": {
+      "type": "color",
+      "description": "The fill of the second button under the pointer.",
+      "derives": "color-mix(in oklab, var(--secondary) 90%, var(--foreground))"
+    },
+    "secondary-active": {
+      "type": "color",
+      "description": "The fill of the second button while it is pressed.",
+      "derives": "color-mix(in oklab, var(--secondary) 84%, var(--foreground))"
+    },
+    "muted-hover": {
+      "type": "color",
+      "description": "The fill of a quiet surface under the pointer.",
+      "derives": "color-mix(in oklab, var(--muted) 90%, var(--foreground))"
+    },
+    "muted-active": {
+      "type": "color",
+      "description": "The fill of a quiet surface while it is pressed.",
+      "derives": "color-mix(in oklab, var(--muted) 84%, var(--foreground))"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "yen",
+  "title": "Yen",
+  "category": "math",
+  "tags": ["jpy", "yuan", "cny", "money", "currency"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[5.25, 3.75], [12, 11.25, 0], [18.75, 3.75]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "line": [12, 11.25, 12, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [6.75, 11.25, 17.25, 11.25]
+    },
+    {
+      "role": "line",
+      "line": [6.75, 15.75, 17.25, 15.75]
+    }
+  ]
+}

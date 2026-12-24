@@ -1,0 +1,44 @@
+{
+  "id": "antenna",
+  "title": "Antenna",
+  "category": "connectivity",
+  "tags": ["tower", "transmitter", "broadcast", "cell tower", "mast"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 8.25], [17.25, 21.75], [6.75, 21.75]],
+      "r": 0.75,
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [8.5, 17.25, 15.5, 17.25]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 8.25, 2],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [12, 8.25, 1.25],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "arc": [12, 8.25, 5.25, -38, 30]
+    },
+    {
+      "role": "line",
+      "arc": [12, 8.25, 5.25, 150, 218]
+    },
+    {
+      "role": "line",
+      "arc": [12, 8.25, 9.75, -36, 36]
+    },
+    {
+      "role": "line",
+      "arc": [12, 8.25, 9.75, 144, 216]
+    }
+  ]
+}

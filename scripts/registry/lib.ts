@@ -1,9 +1,13 @@
 /**
- * Pure functions that turn packages/ui source files, and the docs' blocks, into shadcn registry
+ * Functions that turn packages/ui source files, and the docs' blocks, into shadcn registry
  * items. The registry and the npm package are built from the same files; blocks are only in the
  * registry.
  */
-import { posix } from "node:path";
+import { readFileSync } from "node:fs";
+import { join, posix } from "node:path";
+import { readThemeCss } from "../../apps/docs/src/content/theme-css.ts";
+import { repo, sourceOf } from "../items/load.ts";
+import type { CliFont } from "./font.ts";
 
 export const SRC_ROOT = "packages/ui/src";
 export const BLOCKS_ROOT = "apps/docs/src/blocks";
@@ -23,10 +27,12 @@ export interface ManifestItem {
   files: { path: string; type: string }[];
   /** The items somebody needs beside it that its files don't import, by name. */
   registryDependencies?: string[];
+  /** For a `registry:font`. */
+  font?: CliFont;
 }
 
 /** A rule's declarations, or the rules inside an at-rule. */
-type CssRule = { [name: string]: string | CssRule };
+export type CssRule = { [name: string]: string | CssRule };
 
 export interface RegistryItem {
   $schema: "https://ui.shadcn.com/schema/registry-item.json";
@@ -40,6 +46,7 @@ export interface RegistryItem {
   cssVars?: { theme?: TokenMap; light: TokenMap; dark: TokenMap };
   /** Rules the CLI merges into the project's stylesheet, by selector. */
   css?: Record<string, CssRule>;
+  font?: CliFont;
 }
 
 /** Which registry folder a source file belongs in: components (core and effects) go to `ui`. */
@@ -66,6 +73,8 @@ function pathUnder(root: string, repoPath: string): string | undefined {
  */
 export function outputPathFor(repoPath: string): string {
   const srcRelPath = pathUnder(SRC_ROOT, repoPath);
+  if (srcRelPath?.endsWith(".css"))
+    return `registry/${NAMESPACE}/styles/${posix.basename(srcRelPath)}`;
   if (srcRelPath) return registryPathFor(srcRelPath);
   const blockPath = pathUnder(BLOCKS_ROOT, repoPath);
   if (blockPath) return `registry/${NAMESPACE}/components/${blockPath}`;
@@ -75,9 +84,11 @@ export function outputPathFor(repoPath: string): string {
 /**
  * Where the CLI puts a block's file: in the block's own folder, under the user's components alias.
  * The path alone won't do. From that, shadcn 4.24.1 drops the block's folder on Windows, and
- * wherever the components folder has another name. A package file's type says where it goes.
+ * wherever the components folder has another name. A package file's type says where it goes. A stylesheet
+ * has no alias, so it goes into the folder `styles` beside package.json.
  */
 function targetFor(repoPath: string): string | undefined {
+  if (repoPath.endsWith(".css")) return `~/styles/${posix.basename(repoPath)}`;
   const blockPath = pathUnder(BLOCKS_ROOT, repoPath);
   return blockPath && `@components/${blockPath}`;
 }
@@ -100,9 +111,24 @@ function aliasFor(srcRelPath: string): string {
   return `@/registry/${NAMESPACE}/${folderFor(srcRelPath)}/${stem(srcRelPath)}`;
 }
 
-/** A string, or a comment. Each is read whole, so a string may hold a `//`, and a comment a quote. */
-const STRING_OR_COMMENT =
-  /(["'])(?:\\.|(?!\1)[^\\\n])*\1|`(?:\\[\s\S]|[^\\`])*`|\/\*[\s\S]*?\*\/|\/\/.*/g;
+/** What stands in a template between `${` and `}`, when it has no braces and no template of its own. */
+const HOLE = /\$\{(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|[^{}"'`])*\}/.source;
+
+/**
+ * A string, a comment, or a regular expression. Each is read whole, so a string may hold a `//`, a
+ * comment a quote, and a regular expression or a string in a template a backtick. A `/` starts a
+ * regular expression where a value may start, and divides, or ends a tag, anywhere else.
+ */
+const STRING_OR_COMMENT = new RegExp(
+  [
+    /(["'])(?:\\.|(?!\1)[^\\\n])*\1/.source,
+    `\`(?:\\\\[\\s\\S]|${HOLE}|(?!${HOLE})[^\\\\\`])*\``,
+    /\/\*[\s\S]*?\*\/|\/\/.*/.source,
+    /(?<=(?:[(,=:[!&|?{]|=>|\breturn)\s*)\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\/[a-z]*/
+      .source,
+  ].join("|"),
+  "g",
+);
 
 /**
  * The source with spaces for its comments, which may name a module without importing it. What's
@@ -110,7 +136,7 @@ const STRING_OR_COMMENT =
  */
 function withoutComments(source: string): string {
   return source.replace(STRING_OR_COMMENT, (match) =>
-    match.startsWith("/") ? match.replace(/\S/g, " ") : match,
+    /^\/[/*]/.test(match) ? match.replace(/\S/g, " ") : match,
   );
 }
 
@@ -164,26 +190,48 @@ function namesIn(braces: string): string[] {
 }
 
 /** Where a name exported from glowyx-ui comes from. */
-export interface BarrelEntry {
-  /** Its source file, such as `"components/ui/card.tsx"`. */
-  path: string;
-  /** The registry item that ships that file, such as `"card"`. */
-  item: string;
-}
+export type BarrelEntry =
+  | {
+      /** Its source file, such as `"components/ui/card.tsx"`. */
+      path: string;
+      /** The registry item that ships that file, such as `"card"`. */
+      item: string;
+    }
+  /** The module of a package that ours only passes on, such as `"@base-ui/react/direction-provider"`. */
+  | { from: string; path?: undefined; item?: undefined };
 
 /** The barrel's one form of export: a name it renames, or exports another way, isn't read. */
 const BARREL_EXPORT = /^export\s+(?:type\s+)?\{([^}]*)\}\s*from\s*(["'])([^"']+)\2/gm;
 
 /**
- * What index.ts passes on from Base UI for people who install the package. Whoever copies the
- * source has @base-ui/react already, so no item ships these, and no block imports them from us.
+ * The names that a source file does nothing but pass on from a package, each with that package's
+ * module. No item ships such a file: whoever copies our source imports from the package itself.
  */
-const PACKAGE_ONLY = new Set(["lib/direction-provider"]);
+function passedOn(source: string): Map<string, BarrelEntry> | undefined {
+  const code = withoutComments(source);
+  if (code.replace(BARREL_EXPORT, "").replace(/;/g, "").trim() !== "") return undefined;
+  const statements = [...code.matchAll(BARREL_EXPORT)];
+  if (statements.some(({ 3: from = "" }) => from.startsWith("."))) return undefined;
+  return new Map(
+    statements.flatMap(({ 1: braces = "", 3: from = "" }) =>
+      namesIn(braces).map((name) => [name.replace(/^type /, ""), { from }] as const),
+    ),
+  );
+}
+
+function readOrNothing(read: (path: string) => string, path: string): string {
+  try {
+    return read(path);
+  } catch {
+    return "";
+  }
+}
 
 /** Every name packages/ui/src/index.ts exports, values and types, with where it comes from. */
 export function parseBarrel(
   indexSource: string,
   items: readonly ManifestItem[],
+  read = (path: string) => readFileSync(join(repo, path), "utf8"),
 ): Map<string, BarrelEntry> {
   const shipped = new Map<string, BarrelEntry>();
   for (const item of items) {
@@ -196,11 +244,15 @@ export function parseBarrel(
   const code = withoutComments(indexSource);
   for (const [, braces = "", , specifier = ""] of code.matchAll(BARREL_EXPORT)) {
     const path = resolveRelative(specifier, "index.ts");
-    if (PACKAGE_ONLY.has(path)) continue;
     const entry = shipped.get(path);
-    if (!entry)
-      throw new Error(`${path} is exported from glowyx-ui, but no registry item ships it`);
-    for (const name of namesIn(braces)) barrel.set(name.replace(/^type /, ""), entry);
+    // Of a file with JSX there is no .ts, and then it does more than pass names on.
+    const others = entry ? undefined : passedOn(readOrNothing(read, `${SRC_ROOT}/${path}.ts`));
+    for (const name of namesIn(braces).map((each) => each.replace(/^type /, ""))) {
+      const from = entry ?? others?.get(name);
+      if (!from)
+        throw new Error(`${path} is exported from glowyx-ui, but no registry item ships it`);
+      barrel.set(name, from);
+    }
   }
   return barrel;
 }
@@ -226,7 +278,8 @@ const BARREL_IMPORT = /^import\s*(type\s*)?\{([^}]*\w[^}]*)\}\s*from\s*(["'])glo
 
 /**
  * Each `import … from "glowyx-ui"` becomes one import per source file, at that file's alias, so
- * a copied block uses the copied components. Any other string that names the library is refused.
+ * a copied block uses the copied components. A name that ours only passes on from a package comes from
+ * that package. Any other string that names the library is refused.
  * `registryNames` are the items those files are in.
  */
 export function splitBarrelImports(
@@ -241,6 +294,8 @@ export function splitBarrelImports(
   let copied = 0;
   for (const { 0: string, index } of code.matchAll(STRING_OR_COMMENT)) {
     if (!LIBRARY.test(string)) continue;
+    // Words on the page, such as `packages="glowyx-ui"`. Biome puts a space before any other `=`.
+    if (!starts.has(index) && /\s[a-z][\w-]*=$/i.test(code.slice(0, index))) continue;
     const start = starts.get(index) ?? index;
     const found = BARREL_IMPORT.exec(code.slice(start));
     if (!found) {
@@ -248,7 +303,7 @@ export function splitBarrelImports(
       throw new Error(`${repoPath} imports glowyx-ui in a form the registry can't split: ${lines}`);
     }
     const [statement, type, braces = ""] = found;
-    const namesByPath = new Map<string, string[]>();
+    const namesByModule = new Map<string, string[]>();
     for (const name of namesIn(braces)) {
       const exported = name.replace(/^type /, "").replace(/ as .+$/, "");
       const entry = barrel.get(exported);
@@ -256,11 +311,12 @@ export function splitBarrelImports(
         throw new Error(
           `${repoPath} imports "${exported}" from glowyx-ui, which its barrel doesn't export`,
         );
-      registryNames.add(entry.item);
-      namesByPath.set(entry.path, [...(namesByPath.get(entry.path) ?? []), name]);
+      if (entry.item) registryNames.add(entry.item);
+      const from = entry.item !== undefined ? aliasFor(entry.path) : entry.from;
+      namesByModule.set(from, [...(namesByModule.get(from) ?? []), name]);
     }
-    const imports = [...namesByPath].map(([path, names]) =>
-      importStatement(type ? "import type" : "import", names, aliasFor(path)),
+    const imports = [...namesByModule].map(([from, names]) =>
+      importStatement(type ? "import type" : "import", names, from),
     );
     content += source.slice(copied, start) + imports.join("\n");
     copied = start + statement.length;
@@ -301,35 +357,16 @@ export function collectDependencies(
   return { dependencies: [...dependencies].sort(), registryNames: [...registryNames].sort() };
 }
 
-function declarations(block: string): TokenMap {
-  const out: TokenMap = {};
-  for (const [, name, value] of block.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) {
-    if (name && value) out[name] = value.trim();
-  }
-  return out;
-}
+/** A theme's values, light and dark, from its CSS: see readThemeCss. */
+export const parseTokens: (css: string, file?: string) => Tokens = readThemeCss;
 
-/** The tokens in the block whose selector ends in `selector`. A theme without them is a mistake. */
-function tokensIn(css: string, selector: ":root" | ".dark"): TokenMap {
-  const block = new RegExp(`${selector.replace(".", "\\.")}\\s*\\{([^}]*)\\}`).exec(css)?.[1];
-  const tokens = declarations(block ?? "");
-  if (Object.keys(tokens).length === 0)
-    throw new Error(`tokens.css has no \`${selector} {\` block with tokens`);
-  return tokens;
-}
-
-/**
- * Splits tokens.css into light (`:root`) and dark (`.dark`). Light-only tokens such as radius
- * stay in light: the shadcn CLI writes light into :root, where they take effect.
- */
-export function parseTokens(css: string): Tokens {
-  return { light: tokensIn(css, ":root"), dark: tokensIn(css, ".dark") };
-}
-
-/** The corner steps in theme.css, `radius-sm` to `radius-xl`, each written from `--radius`. */
+/** The corner steps in theme-only.css, `radius-sm` to `radius-xl`, each written from `--radius`. */
 export function parseCorners(css: string): TokenMap {
-  const steps = Object.entries(declarations(css)).filter(([name]) => name.startsWith("radius-"));
-  if (steps.length === 0) throw new Error("theme.css has no --radius-<step> variables");
+  const steps = Array.from(
+    css.matchAll(/--(radius-[\w-]+)\s*:\s*([^;]+);/g),
+    ([, name = "", value = ""]) => [name, value.trim()] as const,
+  );
+  if (steps.length === 0) throw new Error("theme-only.css has no --radius-<step> variables");
   return Object.fromEntries(steps);
 }
 
@@ -355,46 +392,83 @@ function withSidebar(map: TokenMap): TokenMap {
 }
 
 /** The Tailwind utilities that take a colour, as in `bg-<colour>`. */
-const COLOUR_UTILITY =
-  "(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|shadow|caret|divide|accent|placeholder)";
-const STATUS_USE = new RegExp(
-  String.raw`\b${COLOUR_UTILITY}-(success|warning|info)(-foreground)?\b`,
-  "g",
-);
-/** shadcn's Tailwind 4 theme defines `destructive` but not `destructive-foreground`. */
-const DESTRUCTIVE_FOREGROUND_USE = new RegExp(
-  String.raw`\b${COLOUR_UTILITY}-destructive-foreground\b`,
-);
+const COLOURED = [
+  "bg|text|decoration|accent|caret|fill|stroke|outline|divide|placeholder|via|inset-ring",
+  "border(?:-[a-z]{1,2})?|ring(?:-offset)?|(?:inset-|drop-|text-)?shadow",
+  "(?:mask-(?:[a-z]+-)?)?(?:from|to)|scrollbar-(?:thumb|track)",
+].join("|");
+
+/** Whether a source names the token, as a variable, as Tailwind's colour or in a class that takes a colour. */
+export function usesToken(source: string, token: string): boolean {
+  // Most sources name none, and a plain search says so in a tenth of the time.
+  return (
+    source.includes(token) &&
+    new RegExp(`(?<![\\w-])(?:--(?:color-)?|(?:${COLOURED})-)${token}(?![\\w-])`).test(source)
+  );
+}
+
+const numbered = (name: string, from: number, to: number) =>
+  Array.from({ length: to - from + 1 }, (_, i) => `${name}-${from + i}`);
+
+/**
+ * The tokens that shadcn's Tailwind 4 theme doesn't define, or not in the colours we need, by what
+ * belongs together: a source that uses one gets its whole group. shadcn has `destructive`, but no
+ * `destructive-foreground`.
+ */
+const TOKEN_GROUPS = [
+  ["glow-1", "glow-2", "glow-3"],
+  numbered("chart", 1, 5),
+  numbered("chart", 6, 12),
+  numbered("chart-on", 1, 12),
+  [...numbered("chart-scale", 1, 7), ...numbered("chart-scale-on", 1, 7)],
+  [...numbered("chart-diverging", 1, 7), ...numbered("chart-diverging-on", 1, 7)],
+  ["success", "success-foreground"],
+  ["warning", "warning-foreground"],
+  ["info", "info-foreground"],
+  ["destructive-foreground"],
+  ["overlay"],
+  ["popup-shadow"],
+  ["shadow-color"],
+  ["glow-dark"],
+];
 
 /** The tokens beyond shadcn's that a source needs, so installing it brings them along. */
 export function cssVarsFor(
   source: string,
   tokens: Tokens,
 ): { light: TokenMap; dark: TokenMap } | undefined {
-  const names = new Set<string>();
-  if (/(?:--)?glow-\d/.test(source)) for (const n of ["glow-1", "glow-2", "glow-3"]) names.add(n);
-  if (/--chart-[1-5]\b/.test(source)) {
-    for (const n of [1, 2, 3, 4, 5]) names.add(`chart-${n}`);
-  }
-  for (const [, status] of source.matchAll(STATUS_USE)) {
-    if (status) {
-      names.add(status);
-      names.add(`${status}-foreground`);
-    }
-  }
-  if (DESTRUCTIVE_FOREGROUND_USE.test(source)) names.add("destructive-foreground");
-  for (const [, name] of source.matchAll(/var\(--(overlay|popup-shadow)\b/g)) {
-    if (name) names.add(name);
-  }
-  if (names.size === 0) return undefined;
+  const names = TOKEN_GROUPS.filter((group) =>
+    group.some((name) => usesToken(source, name)),
+  ).flat();
+  if (names.length === 0) return undefined;
   const pick = (map: TokenMap) =>
-    Object.fromEntries([...names].filter((n) => n in map).map((n) => [n, map[n] as string]));
+    Object.fromEntries(names.filter((n) => n in map).map((n) => [n, map[n] as string]));
   return { light: pick(tokens.light), dark: pick(tokens.dark) };
+}
+
+/**
+ * What Tailwind needs for the classes of role colours in a source, such as `bg-primary-soft`. Nobody declares
+ * a role, so the class itself has to know what stands in for it. `roles` holds that for each.
+ */
+export function roleColorsFor(source: string, roles: TokenMap): TokenMap | undefined {
+  const used = Object.entries(roles).filter(
+    ([name]) =>
+      source.includes(name) &&
+      new RegExp(`(?<![\\w-])(?:--color|${COLOURED})-${name}(?![\\w-])`).test(source),
+  );
+  if (used.length === 0) return undefined;
+  return Object.fromEntries(
+    used.map(([name, instead]) => [`color-${name}`, `var(--${name}, ${instead})`]),
+  );
 }
 
 interface BuildContext {
   baseUrl: string;
+  /** The default theme's. */
   tokens: Tokens;
+  /** What stands in for each colour that is declared nowhere, by its name. */
+  roles?: TokenMap;
+  wireframe?: Tokens;
   pkgDeps: Record<string, string>;
   barrel: ReadonlyMap<string, BarrelEntry>;
   read: (path: string) => string;
@@ -446,14 +520,106 @@ function serveBlockFile(
   return { content, dependencies, registryNames };
 }
 
+/** A mode's tokens as the declarations of a rule. */
+function asRule(tokens: TokenMap): CssRule {
+  return Object.fromEntries(Object.entries(tokens).map(([name, value]) => [`--${name}`, value]));
+}
+
+/** What a theme puts into a project: its tokens, light and dark, and what isn't a variable. */
+function themeRules(name: string, ctx: BuildContext): Pick<RegistryItem, "cssVars" | "css"> {
+  const file = sourceOf({ kind: "theme", id: name }) ?? "";
+  // What a theme leaves out stays as the default has it, as in an app that installed the package.
+  const own = name === "theme" ? ctx.tokens : parseTokens(ctx.read(file), file);
+  const { wireframe } = ctx;
+  // What only a theme states goes back to its default, as in tokens.css, or the theme's colour would show.
+  const back = Object.fromEntries(
+    Object.keys(own.light)
+      .filter((token) => !(token in ctx.tokens.light))
+      .map((token) => [token, "initial"]),
+  );
+  const grey = (tokens: TokenMap) => asRule({ ...back, ...withSidebar(tokens) });
+  return {
+    cssVars: {
+      // shadcn's own steps give other corners from the same --radius.
+      theme: parseCorners(ctx.read(`${SRC_ROOT}/styles/theme-only.css`)),
+      light: withSidebar({ ...ctx.tokens.light, ...own.light }),
+      dark: withSidebar({ ...ctx.tokens.dark, ...own.dark }),
+    },
+    // Not a variable, so it can't go in cssVars. In a layer, as in tokens.css, so that the CLI
+    // doesn't write it over a color-scheme in the project's own :root.
+    css: {
+      "@layer theme": { ":root": { "color-scheme": "light" } },
+      ".dark": { "color-scheme": "dark" },
+      ...(wireframe && {
+        ".wireframe.wireframe": grey(wireframe.light),
+        ".wireframe.dark, .wireframe .dark, .dark .wireframe": grey(wireframe.dark),
+      }),
+    },
+  };
+}
+
+/**
+ * The two switches between day and night, as tokens.css sets them. A copied file of colours reads them, and
+ * a project that only copies files has nothing else that sets them. Then both colours of a pair would count
+ * at once, which is no colour: a button in a part with `brand-teal` had no fill.
+ */
+const switches = `
+/* Which of each pair of colours counts: the first by day, the second in a dark part. */
+@layer theme {
+  .dark .light,
+  :host(.dark) .light,
+  :host,
+  :root {
+    --glowyx-if-light: initial;
+    --glowyx-if-dark: ;
+  }
+
+  :host(.dark),
+  .dark {
+    --glowyx-if-light: ;
+    --glowyx-if-dark: initial;
+  }
+}
+`;
+const withSwitches = (css: string) => (css.includes("var(--glowyx-if-") ? css + switches : css);
+
+/**
+ * Classes that give the page other colours or corners are served in no layer. shadcn's `init` writes a project's
+ * own to `:root` and `.dark` in none, and on `html` those would win over every class in a layer. The mode for
+ * more contrast needs no class, so there they go on winning: it doesn't know them, and would paint over them.
+ */
+function outOfLayer(css: string): string {
+  if (!/^ +--(?:background|primary|success|radius):/m.test(css) || css.includes("contrast-more")) {
+    return css;
+  }
+  return css.replace(
+    /^@layer theme \{\n([\s\S]*?)^\}\n/m,
+    (_, rules: string) =>
+      `/* In no layer, or a project's own :root and .dark would win. */\n${rules.replace(/^ {2}/gm, "")}`,
+  );
+}
+
 export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
   const dependencies = new Set<string>();
   const registryNames = new Set<string>(item.registryDependencies);
   let usedVars: { light: TokenMap; dark: TokenMap } | undefined;
+  let usedRoles: TokenMap | undefined;
 
   const files = item.files.map((file) => {
     const path = outputPathFor(file.path);
     const source = ctx.read(file.path);
+    const roles = roleColorsFor(source, ctx.roles ?? {});
+    if (roles) usedRoles = { ...usedRoles, ...roles };
+    // What stands in for a role is mixed from colours that the project may lack too.
+    const vars = cssVarsFor([source, ...Object.values(roles ?? {})].join("\n"), ctx.tokens);
+    if (vars) {
+      usedVars = {
+        light: { ...usedVars?.light, ...vars.light },
+        dark: { ...usedVars?.dark, ...vars.dark },
+      };
+    }
+    const place = { path, type: file.type, target: targetFor(file.path) };
+    if (path.endsWith(".css")) return { ...place, content: withSwitches(outOfLayer(source)) };
     // A lone one pairs with the next in the file, and an import between them would be missed. Write it as {"`"}.
     if (source.replace(STRING_OR_COMMENT, "").includes("`")) {
       throw new Error(`${file.path} has a backtick without a pair, so its imports can't be read`);
@@ -464,14 +630,7 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
       : serveBlockFile(source, file.path, item, ctx);
     for (const d of served.dependencies) dependencies.add(d);
     for (const n of served.registryNames) registryNames.add(n);
-    const vars = cssVarsFor(source, ctx.tokens);
-    if (vars) {
-      usedVars = {
-        light: { ...usedVars?.light, ...vars.light },
-        dark: { ...usedVars?.dark, ...vars.dark },
-      };
-    }
-    return { path, type: file.type, target: targetFor(file.path), content: served.content };
+    return { ...place, content: served.content };
   });
 
   const built: RegistryItem = {
@@ -485,20 +644,21 @@ export function buildItem(item: ManifestItem, ctx: BuildContext): RegistryItem {
     files,
   };
   if (item.type === "registry:theme") {
+    Object.assign(built, themeRules(item.name, ctx));
+  } else if (item.font) {
+    built.font = item.font;
+    const { dependency, weight = [] } = item.font;
+    const more = dependency.startsWith("@fontsource/") ? weight.filter((w) => w !== "400") : [];
+    if (more.length > 0) {
+      // The CLI installs the package in a project without next/font only, and imports one weight.
+      built.dependencies.push(dependency);
+      built.css = Object.fromEntries(more.map((w) => [`@import "${dependency}/${w}.css"`, {}]));
+    }
+  } else if (usedVars || usedRoles) {
     built.cssVars = {
-      // shadcn's own steps give other corners from the same --radius.
-      theme: parseCorners(ctx.read(`${SRC_ROOT}/styles/theme.css`)),
-      light: withSidebar(ctx.tokens.light),
-      dark: withSidebar(ctx.tokens.dark),
+      ...(usedRoles && { theme: usedRoles }),
+      ...(usedVars ?? { light: {}, dark: {} }),
     };
-    // Not a variable, so it can't go in cssVars. In a layer, as in tokens.css, so that the CLI
-    // doesn't write it over a color-scheme in the project's own :root.
-    built.css = {
-      "@layer theme": { ":root": { "color-scheme": "light" } },
-      ".dark": { "color-scheme": "dark" },
-    };
-  } else if (usedVars) {
-    built.cssVars = usedVars;
   }
   return built;
 }

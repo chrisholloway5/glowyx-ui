@@ -1,0 +1,395 @@
+/*
+ * The text styles as variables, in five scales: `@import "glowyx-ui/type-scale.css";` after theme.css or
+ * styles.css. The text parts work without it: each falls back to the standard scale. Import it to give a
+ * page, or a part of one, another scale with a class: type-compact, type-standard, type-reading,
+ * type-editorial or type-showcase; and for text in the languages named at the end.
+ *
+ * The values are typeScaleCss's, from lib/type-scale.ts: change them there. Displays and titles grow with
+ * the container they stand in, or else the window. All sizes follow the browser's text size.
+ *
+ * In Tailwind's lowest layer, like the tokens, so that an app's own values win wherever they stand.
+ */
+
+@layer theme {
+  :host,
+  :root,
+  .type-standard {
+    --glowyx-text-display-lg-size: clamp(2.3125rem, 2.3125rem + 4.8cqi - 15.36px, 3.75rem);
+    --glowyx-text-display-lg-line: 1.05;
+    --glowyx-text-display-lg-spacing: -0.025em;
+    --glowyx-text-display-lg-weight: 650;
+    --glowyx-text-display-md-size: clamp(2rem, 2rem + 3.34cqi - 10.688px, 3rem);
+    --glowyx-text-display-md-line: 1.08;
+    --glowyx-text-display-md-spacing: -0.022em;
+    --glowyx-text-display-md-weight: 650;
+    --glowyx-text-display-sm-size: clamp(1.75rem, 1.75rem + 1.67cqi - 5.344px, 2.25rem);
+    --glowyx-text-display-sm-line: 1.12;
+    --glowyx-text-display-sm-spacing: -0.02em;
+    --glowyx-text-display-sm-weight: 650;
+    --glowyx-text-title-xl-size: clamp(1.625rem, 1.625rem + 0.84cqi - 2.688px, 1.875rem);
+    --glowyx-text-title-xl-line: 1.2;
+    --glowyx-text-title-xl-spacing: -0.018em;
+    --glowyx-text-title-xl-weight: 600;
+    --glowyx-text-title-lg-size: clamp(1.375rem, 1.375rem + 0.42cqi - 1.344px, 1.5rem);
+    --glowyx-text-title-lg-line: 1.25;
+    --glowyx-text-title-lg-spacing: -0.014em;
+    --glowyx-text-title-lg-weight: 600;
+    --glowyx-text-title-md-size: clamp(1.1875rem, 1.1875rem + 0.21cqi - 0.672px, 1.25rem);
+    --glowyx-text-title-md-line: 1.35;
+    --glowyx-text-title-md-spacing: -0.01em;
+    --glowyx-text-title-md-weight: 600;
+    --glowyx-text-title-sm-size: 1.125rem;
+    --glowyx-text-title-sm-line: 1.4;
+    --glowyx-text-title-sm-spacing: -0.006em;
+    --glowyx-text-title-sm-weight: 600;
+    --glowyx-text-lead-size: clamp(1.125rem, 1.125rem + 0.42cqi - 1.344px, 1.25rem);
+    --glowyx-text-lead-line: 1.5;
+    --glowyx-text-lead-spacing: 0em;
+    --glowyx-text-lead-weight: 400;
+    --glowyx-text-body-lg-size: 1.125rem;
+    --glowyx-text-body-lg-line: 1.6;
+    --glowyx-text-body-lg-spacing: 0em;
+    --glowyx-text-body-lg-weight: 400;
+    --glowyx-text-body-size: 1rem;
+    --glowyx-text-body-line: 1.6;
+    --glowyx-text-body-spacing: 0em;
+    --glowyx-text-body-weight: 400;
+    --glowyx-text-body-sm-size: 0.875rem;
+    --glowyx-text-body-sm-line: 1.5;
+    --glowyx-text-body-sm-spacing: 0em;
+    --glowyx-text-body-sm-weight: 400;
+    --glowyx-text-label-size: 0.875rem;
+    --glowyx-text-label-line: 1.4;
+    --glowyx-text-label-spacing: 0em;
+    --glowyx-text-label-weight: 500;
+    --glowyx-text-caption-size: 0.75rem;
+    --glowyx-text-caption-line: 1.45;
+    --glowyx-text-caption-spacing: 0.005em;
+    --glowyx-text-caption-weight: 400;
+    --glowyx-text-eyebrow-size: 0.75rem;
+    --glowyx-text-eyebrow-line: 1.4;
+    --glowyx-text-eyebrow-spacing: 0.08em;
+    --glowyx-text-eyebrow-weight: 600;
+    --glowyx-text-code-size: 0.875em;
+    --glowyx-text-code-line: 1.5;
+    --glowyx-text-code-spacing: 0em;
+    --glowyx-text-code-weight: 400;
+  }
+
+  :host(.type-compact),
+  .type-compact {
+    --glowyx-text-display-lg-size: clamp(2rem, 2rem + 2.09cqi - 6.688px, 2.625rem);
+    --glowyx-text-display-lg-line: 1.05;
+    --glowyx-text-display-lg-spacing: -0.025em;
+    --glowyx-text-display-lg-weight: 650;
+    --glowyx-text-display-md-size: clamp(1.75rem, 1.75rem + 1.46cqi - 4.672px, 2.1875rem);
+    --glowyx-text-display-md-line: 1.08;
+    --glowyx-text-display-md-spacing: -0.022em;
+    --glowyx-text-display-md-weight: 650;
+    --glowyx-text-display-sm-size: clamp(1.5rem, 1.5rem + 1.05cqi - 3.36px, 1.8125rem);
+    --glowyx-text-display-sm-line: 1.12;
+    --glowyx-text-display-sm-spacing: -0.02em;
+    --glowyx-text-display-sm-weight: 650;
+    --glowyx-text-title-xl-size: clamp(1.3125rem, 1.3125rem + 0.63cqi - 2.016px, 1.5rem);
+    --glowyx-text-title-xl-line: 1.2;
+    --glowyx-text-title-xl-spacing: -0.018em;
+    --glowyx-text-title-xl-weight: 600;
+    --glowyx-text-title-lg-size: clamp(1.1875rem, 1.1875rem + 0.21cqi - 0.672px, 1.25rem);
+    --glowyx-text-title-lg-line: 1.25;
+    --glowyx-text-title-lg-spacing: -0.014em;
+    --glowyx-text-title-lg-weight: 600;
+    --glowyx-text-title-md-size: clamp(1rem, 1rem + 0.21cqi - 0.672px, 1.0625rem);
+    --glowyx-text-title-md-line: 1.35;
+    --glowyx-text-title-md-spacing: -0.01em;
+    --glowyx-text-title-md-weight: 600;
+    --glowyx-text-title-sm-size: 0.9375rem;
+    --glowyx-text-title-sm-line: 1.4;
+    --glowyx-text-title-sm-spacing: -0.006em;
+    --glowyx-text-title-sm-weight: 600;
+    --glowyx-text-lead-size: 1.125rem;
+    --glowyx-text-lead-line: 1.5;
+    --glowyx-text-lead-spacing: 0em;
+    --glowyx-text-lead-weight: 400;
+    --glowyx-text-body-lg-size: 1rem;
+    --glowyx-text-body-lg-line: 1.6;
+    --glowyx-text-body-lg-spacing: 0em;
+    --glowyx-text-body-lg-weight: 400;
+    --glowyx-text-body-size: 0.875rem;
+    --glowyx-text-body-line: 1.6;
+    --glowyx-text-body-spacing: 0em;
+    --glowyx-text-body-weight: 400;
+    --glowyx-text-body-sm-size: 0.8125rem;
+    --glowyx-text-body-sm-line: 1.5;
+    --glowyx-text-body-sm-spacing: 0em;
+    --glowyx-text-body-sm-weight: 400;
+    --glowyx-text-label-size: 0.75rem;
+    --glowyx-text-label-line: 1.4;
+    --glowyx-text-label-spacing: 0em;
+    --glowyx-text-label-weight: 500;
+    --glowyx-text-caption-size: 0.75rem;
+    --glowyx-text-caption-line: 1.45;
+    --glowyx-text-caption-spacing: 0.005em;
+    --glowyx-text-caption-weight: 400;
+    --glowyx-text-eyebrow-size: 0.75rem;
+    --glowyx-text-eyebrow-line: 1.4;
+    --glowyx-text-eyebrow-spacing: 0.08em;
+    --glowyx-text-eyebrow-weight: 600;
+    --glowyx-text-code-size: 0.875em;
+    --glowyx-text-code-line: 1.5;
+    --glowyx-text-code-spacing: 0em;
+    --glowyx-text-code-weight: 400;
+  }
+
+  :host(.type-reading),
+  .type-reading {
+    --glowyx-text-display-lg-size: clamp(2.3125rem, 2.3125rem + 3.55cqi - 11.36px, 3.375rem);
+    --glowyx-text-display-lg-line: 1.05;
+    --glowyx-text-display-lg-spacing: -0.025em;
+    --glowyx-text-display-lg-weight: 650;
+    --glowyx-text-display-md-size: clamp(2.0625rem, 2.0625rem + 2.5cqi - 8px, 2.8125rem);
+    --glowyx-text-display-md-line: 1.08;
+    --glowyx-text-display-md-spacing: -0.022em;
+    --glowyx-text-display-md-weight: 650;
+    --glowyx-text-display-sm-size: clamp(1.8125rem, 1.8125rem + 1.67cqi - 5.344px, 2.3125rem);
+    --glowyx-text-display-sm-line: 1.12;
+    --glowyx-text-display-sm-spacing: -0.02em;
+    --glowyx-text-display-sm-weight: 650;
+    --glowyx-text-title-xl-size: clamp(1.5625rem, 1.5625rem + 1.25cqi - 4px, 1.9375rem);
+    --glowyx-text-title-xl-line: 1.2;
+    --glowyx-text-title-xl-spacing: -0.018em;
+    --glowyx-text-title-xl-weight: 600;
+    --glowyx-text-title-lg-size: clamp(1.375rem, 1.375rem + 0.84cqi - 2.688px, 1.625rem);
+    --glowyx-text-title-lg-line: 1.25;
+    --glowyx-text-title-lg-spacing: -0.014em;
+    --glowyx-text-title-lg-weight: 600;
+    --glowyx-text-title-md-size: clamp(1.1875rem, 1.1875rem + 0.63cqi - 2.016px, 1.375rem);
+    --glowyx-text-title-md-line: 1.35;
+    --glowyx-text-title-md-spacing: -0.01em;
+    --glowyx-text-title-md-weight: 600;
+    --glowyx-text-title-sm-size: clamp(1.125rem, 1.125rem + 0.42cqi - 1.344px, 1.25rem);
+    --glowyx-text-title-sm-line: 1.4;
+    --glowyx-text-title-sm-spacing: -0.006em;
+    --glowyx-text-title-sm-weight: 600;
+    --glowyx-text-lead-size: clamp(1.3125rem, 1.3125rem + 0.42cqi - 1.344px, 1.4375rem);
+    --glowyx-text-lead-line: 1.5;
+    --glowyx-text-lead-spacing: 0em;
+    --glowyx-text-lead-weight: 400;
+    --glowyx-text-body-lg-size: clamp(1.1875rem, 1.1875rem + 0.21cqi - 0.672px, 1.25rem);
+    --glowyx-text-body-lg-line: 1.6;
+    --glowyx-text-body-lg-spacing: 0em;
+    --glowyx-text-body-lg-weight: 400;
+    --glowyx-text-body-size: clamp(1.0625rem, 1.0625rem + 0.21cqi - 0.672px, 1.125rem);
+    --glowyx-text-body-line: 1.6;
+    --glowyx-text-body-spacing: 0em;
+    --glowyx-text-body-weight: 400;
+    --glowyx-text-body-sm-size: clamp(0.9375rem, 0.9375rem + 0.21cqi - 0.672px, 1rem);
+    --glowyx-text-body-sm-line: 1.5;
+    --glowyx-text-body-sm-spacing: 0em;
+    --glowyx-text-body-sm-weight: 400;
+    --glowyx-text-label-size: clamp(0.9375rem, 0.9375rem + 0.21cqi - 0.672px, 1rem);
+    --glowyx-text-label-line: 1.4;
+    --glowyx-text-label-spacing: 0em;
+    --glowyx-text-label-weight: 500;
+    --glowyx-text-caption-size: clamp(0.8125rem, 0.8125rem + 0.21cqi - 0.672px, 0.875rem);
+    --glowyx-text-caption-line: 1.45;
+    --glowyx-text-caption-spacing: 0.005em;
+    --glowyx-text-caption-weight: 400;
+    --glowyx-text-eyebrow-size: clamp(0.8125rem, 0.8125rem + 0.21cqi - 0.672px, 0.875rem);
+    --glowyx-text-eyebrow-line: 1.4;
+    --glowyx-text-eyebrow-spacing: 0.08em;
+    --glowyx-text-eyebrow-weight: 600;
+    --glowyx-text-code-size: 0.875em;
+    --glowyx-text-code-line: 1.5;
+    --glowyx-text-code-spacing: 0em;
+    --glowyx-text-code-weight: 400;
+  }
+
+  :host(.type-editorial),
+  .type-editorial {
+    --glowyx-text-display-lg-size: clamp(2.6875rem, 2.6875rem + 10.84cqi - 34.688px, 5.9375rem);
+    --glowyx-text-display-lg-line: 1.05;
+    --glowyx-text-display-lg-spacing: -0.025em;
+    --glowyx-text-display-lg-weight: 650;
+    --glowyx-text-display-md-size: clamp(2.3125rem, 2.3125rem + 7.3cqi - 23.36px, 4.5rem);
+    --glowyx-text-display-md-line: 1.08;
+    --glowyx-text-display-md-spacing: -0.022em;
+    --glowyx-text-display-md-weight: 650;
+    --glowyx-text-display-sm-size: clamp(1.9375rem, 1.9375rem + 4.8cqi - 15.36px, 3.375rem);
+    --glowyx-text-display-sm-line: 1.12;
+    --glowyx-text-display-sm-spacing: -0.02em;
+    --glowyx-text-display-sm-weight: 650;
+    --glowyx-text-title-xl-size: clamp(1.625rem, 1.625rem + 2.92cqi - 9.344px, 2.5rem);
+    --glowyx-text-title-xl-line: 1.2;
+    --glowyx-text-title-xl-spacing: -0.018em;
+    --glowyx-text-title-xl-weight: 600;
+    --glowyx-text-title-lg-size: clamp(1.375rem, 1.375rem + 1.67cqi - 5.344px, 1.875rem);
+    --glowyx-text-title-lg-line: 1.25;
+    --glowyx-text-title-lg-spacing: -0.014em;
+    --glowyx-text-title-lg-weight: 600;
+    --glowyx-text-title-md-size: clamp(1.1875rem, 1.1875rem + 0.84cqi - 2.688px, 1.4375rem);
+    --glowyx-text-title-md-line: 1.35;
+    --glowyx-text-title-md-spacing: -0.01em;
+    --glowyx-text-title-md-weight: 600;
+    --glowyx-text-title-sm-size: clamp(1.0625rem, 1.0625rem + 0.63cqi - 2.016px, 1.25rem);
+    --glowyx-text-title-sm-line: 1.4;
+    --glowyx-text-title-sm-spacing: -0.006em;
+    --glowyx-text-title-sm-weight: 600;
+    --glowyx-text-lead-size: clamp(1.25rem, 1.25rem + 0.21cqi - 0.672px, 1.3125rem);
+    --glowyx-text-lead-line: 1.5;
+    --glowyx-text-lead-spacing: 0em;
+    --glowyx-text-lead-weight: 400;
+    --glowyx-text-body-lg-size: clamp(1.125rem, 1.125rem + 0.21cqi - 0.672px, 1.1875rem);
+    --glowyx-text-body-lg-line: 1.6;
+    --glowyx-text-body-lg-spacing: 0em;
+    --glowyx-text-body-lg-weight: 400;
+    --glowyx-text-body-size: clamp(1rem, 1rem + 0.21cqi - 0.672px, 1.0625rem);
+    --glowyx-text-body-line: 1.6;
+    --glowyx-text-body-spacing: 0em;
+    --glowyx-text-body-weight: 400;
+    --glowyx-text-body-sm-size: clamp(0.875rem, 0.875rem + 0.21cqi - 0.672px, 0.9375rem);
+    --glowyx-text-body-sm-line: 1.5;
+    --glowyx-text-body-sm-spacing: 0em;
+    --glowyx-text-body-sm-weight: 400;
+    --glowyx-text-label-size: clamp(0.875rem, 0.875rem + 0.21cqi - 0.672px, 0.9375rem);
+    --glowyx-text-label-line: 1.4;
+    --glowyx-text-label-spacing: 0em;
+    --glowyx-text-label-weight: 500;
+    --glowyx-text-caption-size: clamp(0.75rem, 0.75rem + 0.21cqi - 0.672px, 0.8125rem);
+    --glowyx-text-caption-line: 1.45;
+    --glowyx-text-caption-spacing: 0.005em;
+    --glowyx-text-caption-weight: 400;
+    --glowyx-text-eyebrow-size: clamp(0.75rem, 0.75rem + 0.21cqi - 0.672px, 0.8125rem);
+    --glowyx-text-eyebrow-line: 1.4;
+    --glowyx-text-eyebrow-spacing: 0.08em;
+    --glowyx-text-eyebrow-weight: 600;
+    --glowyx-text-code-size: 0.875em;
+    --glowyx-text-code-line: 1.5;
+    --glowyx-text-code-spacing: 0em;
+    --glowyx-text-code-weight: 400;
+  }
+
+  :host(.type-showcase),
+  .type-showcase {
+    --glowyx-text-display-lg-size: clamp(3.3125rem, 3.3125rem + 15.63cqi - 50.016px, 8rem);
+    --glowyx-text-display-lg-line: 1.05;
+    --glowyx-text-display-lg-spacing: -0.025em;
+    --glowyx-text-display-lg-weight: 650;
+    --glowyx-text-display-md-size: clamp(2.6875rem, 2.6875rem + 10cqi - 32px, 5.6875rem);
+    --glowyx-text-display-md-line: 1.08;
+    --glowyx-text-display-md-spacing: -0.022em;
+    --glowyx-text-display-md-weight: 650;
+    --glowyx-text-display-sm-size: clamp(2.1875rem, 2.1875rem + 6.05cqi - 19.36px, 4rem);
+    --glowyx-text-display-sm-line: 1.12;
+    --glowyx-text-display-sm-spacing: -0.02em;
+    --glowyx-text-display-sm-weight: 650;
+    --glowyx-text-title-xl-size: clamp(1.8125rem, 1.8125rem + 3.34cqi - 10.688px, 2.8125rem);
+    --glowyx-text-title-xl-line: 1.2;
+    --glowyx-text-title-xl-spacing: -0.018em;
+    --glowyx-text-title-xl-weight: 600;
+    --glowyx-text-title-lg-size: clamp(1.5rem, 1.5rem + 1.67cqi - 5.344px, 2rem);
+    --glowyx-text-title-lg-line: 1.25;
+    --glowyx-text-title-lg-spacing: -0.014em;
+    --glowyx-text-title-lg-weight: 600;
+    --glowyx-text-title-md-size: clamp(1.25rem, 1.25rem + 0.63cqi - 2.016px, 1.4375rem);
+    --glowyx-text-title-md-line: 1.35;
+    --glowyx-text-title-md-spacing: -0.01em;
+    --glowyx-text-title-md-weight: 600;
+    --glowyx-text-title-sm-size: clamp(1.125rem, 1.125rem + 0.21cqi - 0.672px, 1.1875rem);
+    --glowyx-text-title-sm-line: 1.4;
+    --glowyx-text-title-sm-spacing: -0.006em;
+    --glowyx-text-title-sm-weight: 600;
+    --glowyx-text-lead-size: 1.25rem;
+    --glowyx-text-lead-line: 1.5;
+    --glowyx-text-lead-spacing: 0em;
+    --glowyx-text-lead-weight: 400;
+    --glowyx-text-body-lg-size: 1.125rem;
+    --glowyx-text-body-lg-line: 1.6;
+    --glowyx-text-body-lg-spacing: 0em;
+    --glowyx-text-body-lg-weight: 400;
+    --glowyx-text-body-size: 1rem;
+    --glowyx-text-body-line: 1.6;
+    --glowyx-text-body-spacing: 0em;
+    --glowyx-text-body-weight: 400;
+    --glowyx-text-body-sm-size: 0.875rem;
+    --glowyx-text-body-sm-line: 1.5;
+    --glowyx-text-body-sm-spacing: 0em;
+    --glowyx-text-body-sm-weight: 400;
+    --glowyx-text-label-size: 0.875rem;
+    --glowyx-text-label-line: 1.4;
+    --glowyx-text-label-spacing: 0em;
+    --glowyx-text-label-weight: 500;
+    --glowyx-text-caption-size: 0.75rem;
+    --glowyx-text-caption-line: 1.45;
+    --glowyx-text-caption-spacing: 0.005em;
+    --glowyx-text-caption-weight: 400;
+    --glowyx-text-eyebrow-size: 0.75rem;
+    --glowyx-text-eyebrow-line: 1.4;
+    --glowyx-text-eyebrow-spacing: 0.08em;
+    --glowyx-text-eyebrow-weight: 600;
+    --glowyx-text-code-size: 0.875em;
+    --glowyx-text-code-line: 1.5;
+    --glowyx-text-code-spacing: 0em;
+    --glowyx-text-code-weight: 400;
+  }
+
+  /*
+   * What a script needs beyond the design for Latin letters. -leading-extra is added to every line
+   * height. -tracking multiplies the letter spacing: 0 for scripts whose letters join, which spacing
+   * tears apart. They follow lang, on html or on a part in another language, and a part in English
+   * inside an Arabic one gets the values for English again.
+   */
+  [lang] {
+    --glowyx-text-leading-extra: 0;
+    --glowyx-text-tracking: 1;
+  }
+
+  /* Hebrew and Yiddish. */
+  [lang|="he"],
+  [lang|="yi"] {
+    --glowyx-text-leading-extra: 0.05;
+  }
+
+  /* The Arabic script: Arabic, Persian, Pashto, Central Kurdish, Sindhi, Uyghur. */
+  [lang|="ar"],
+  [lang|="fa"],
+  [lang|="ps"],
+  [lang|="ckb"],
+  [lang|="sd"],
+  [lang|="ug"] {
+    --glowyx-text-leading-extra: 0.15;
+    --glowyx-text-tracking: 0;
+  }
+
+  /* Urdu, for the sloping lines of Nastaliq, in which phones and Macs set it. */
+  [lang|="ur"] {
+    --glowyx-text-leading-extra: 0.7;
+    --glowyx-text-tracking: 0;
+  }
+
+  /* Letters that hang from one line: Hindi, Marathi, Nepali, Sanskrit, Bengali, Assamese, Punjabi. */
+  [lang|="hi"],
+  [lang|="mr"],
+  [lang|="ne"],
+  [lang|="sa"],
+  [lang|="bn"],
+  [lang|="as"],
+  [lang|="pa"] {
+    --glowyx-text-leading-extra: 0.2;
+    --glowyx-text-tracking: 0;
+  }
+
+  /* Tall, stacked signs: Thai, Lao, Khmer, Burmese, Gujarati, Tamil, Telugu, Kannada, Malayalam, Sinhala. */
+  [lang|="th"],
+  [lang|="lo"],
+  [lang|="km"],
+  [lang|="my"],
+  [lang|="gu"],
+  [lang|="ta"],
+  [lang|="te"],
+  [lang|="kn"],
+  [lang|="ml"],
+  [lang|="si"] {
+    --glowyx-text-leading-extra: 0.2;
+    --glowyx-text-tracking: 0;
+  }
+}

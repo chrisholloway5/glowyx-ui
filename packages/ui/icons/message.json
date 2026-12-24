@@ -1,0 +1,7 @@
+{
+  "id": "message",
+  "title": "Message",
+  "category": "communication",
+  "tags": ["chat", "comment", "speech bubble", "talk", "conversation"],
+  "shapes": [{ "part": "message" }]
+}

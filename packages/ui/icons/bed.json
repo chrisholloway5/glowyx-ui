@@ -1,0 +1,32 @@
+{
+  "id": "bed",
+  "title": "Bed",
+  "category": "home",
+  "tags": ["bedroom", "sleep", "hotel", "furniture", "night"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 3.75, 2.25, 20.25]
+    },
+    {
+      "role": "body",
+      "rect": [5.25, 5.25, 7.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 12.75, 0], [21.75, 12.75, 3], [21.75, 17.25, 0], [2.25, 17.25, 0]],
+      "close": true
+    },
+    {
+      "role": "line",
+      "line": [21.75, 17.25, 21.75, 20.25],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [20.75, 16.5, 1, 3.75, 0.25],
+      "only": "solid"
+    }
+  ]
+}

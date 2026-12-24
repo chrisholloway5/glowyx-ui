@@ -1,0 +1,23 @@
+{
+  "id": "toggle-off",
+  "title": "Toggle off",
+  "category": "status",
+  "tags": ["switch", "disabled", "inactive", "setting off"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 5.25, 19.5, 13.5, 6.75]
+    },
+    {
+      "role": "hole",
+      "circle": [9, 12, 3],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "circle": [9, 12, 3.75],
+      "only": "solid"
+    }
+  ]
+}

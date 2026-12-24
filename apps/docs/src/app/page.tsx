@@ -1,70 +1,133 @@
-import Image from "next/image";
-import dark from "../../../../.github/assets/components-dark.png";
-import light from "../../../../.github/assets/components-light.png";
-import { componentDocs } from "../content/components";
-import { CodeBlock } from "../site/code-block";
-import { Hero } from "../site/hero";
-import { REGISTRY_URL } from "../site/install-tabs";
-import { SubHeading, TextLink } from "../site/prose";
+import { cn } from "cn";
+import { buttonVariants } from "glowyx-ui";
+import { Fragment } from "react";
+import { counts } from "../lists/counts.ts";
+import { FontsDoor, IconsDoor, iconsAreThere, TemplatesDoor, ThemesDoor } from "../site/home/doors";
+import { facts, inDigits, isThere, npm } from "../site/home/facts";
+import { HomeScript } from "../site/home/home-script";
+import { Footer, firstRelease, Install, npmCommand } from "../site/home/install";
+import { Lamp } from "../site/home/lamp";
+import { stripColors } from "../site/home/lamp-color";
+import { Later } from "../site/home/later";
+import { To } from "../site/home/links";
+import { MotionToggle } from "../site/home/motion-toggle";
+import { numberWord, onShow } from "../site/home/on-show";
+import { Wall } from "../site/home/wall";
+import { InstallCommand } from "../site/install-command";
+import { pageMetadata } from "../site/page-metadata";
+import { SiteHeader } from "../site/site-header";
+import { SiteLink } from "../site/site-link";
+import "./home.css";
 
-const picture =
-  "A pottery studio's page for a kiln, built with Glowyx UI: the temperature over a soft glow, a line chart of the firing against its plan, and a table of the next firings with progress bars and status badges. A popover is open in front, with toggles, a slider, a number field, a switch and two buttons.";
+export const metadata = pageMetadata("/");
+
+/** What the page says first, and what it asks for. */
+function Words() {
+  return (
+    <div className="home-words">
+      <h1>{inDigits(counts.components)} React components in your colour</h1>
+      <p>
+        Forms, charts, effects and whole pages, tested from the keyboard and{" "}
+        <To href="/docs/accessibility/">built to WCAG 2.2 AA</To>. Free and MIT licensed.
+      </p>
+      <div className="home-acts">
+        <SiteLink
+          href="/docs/components/"
+          className={cn(
+            buttonVariants({ size: "lg" }),
+            // At twice the text size a phone has no room for the words on one line.
+            "h-auto min-h-11 max-w-full whitespace-normal py-2 text-center",
+          )}
+        >
+          Browse components
+        </SiteLink>
+        <InstallCommand command={npmCommand} what="the npm command" />
+      </div>
+      {npm.released ? null : <p className="home-small">{firstRelease}</p>}
+      {npm.newest > 0 ? (
+        <p className="home-small">
+          {inDigits(npm.published)} on npm today, all {inDigits(counts.components)} to copy.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+/** Everything else there is, each number a way in. */
+function Numbers() {
+  return (
+    <p className="home-numbers">
+      {/* The largest first. One of a kind is nothing to count yet. */}
+      {facts
+        .filter(({ count }) => count > 1)
+        .sort((one, other) => other.count - one.count)
+        .map(({ count, one, several, href }) => {
+          const words = (
+            <>
+              <b>{inDigits(count)}</b> {count === 1 ? one : several}
+            </>
+          );
+          return (
+            <Fragment key={several}>
+              {isThere(href) ? <SiteLink href={href}>{words}</SiteLink> : <span>{words}</span>}{" "}
+            </Fragment>
+          );
+        })}
+      <span>
+        <b>{inDigits(counts.looks)}</b> looks, all set with props
+      </span>
+    </p>
+  );
+}
+
+function MadeOf() {
+  return (
+    <div className="home-made-of">
+      <p>
+        {numberWord(onShow.length)} components, working together:{" "}
+        {onShow.map(({ title, href }, at) => (
+          <Fragment key={title}>
+            {at > 0 ? ", " : ""}
+            <SiteLink href={href}>{title}</SiteLink>
+          </Fragment>
+        ))}
+        .
+      </p>
+      <noscript>
+        <p>Scripts are off, so this form is only a picture.</p>
+      </noscript>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <main id="content" tabIndex={-1} className="outline-none">
-      <Hero />
-
-      <section aria-labelledby="components" className="mx-auto max-w-5xl px-4 pt-20 sm:px-6">
-        <h2
-          id="components"
-          className="font-extrabold font-stretch-expanded text-3xl tracking-tight sm:text-4xl"
-        >
-          {componentDocs.length} components
-        </h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          Form controls, dialogs, menus, tables, charts and effects, in light and dark mode. Try
-          them together in the{" "}
-          <TextLink href="/docs/blocks/analytics-dashboard/" className="text-foreground">
-            Analytics dashboard
-          </TextLink>
-          , a whole page you can copy.
-        </p>
-        {/* A picture that isn't shown isn't loaded either: next/image loads them lazily. */}
-        <Image src={light} alt={picture} className="mt-10 h-auto w-full dark:hidden" />
-        <Image src={dark} alt={picture} className="mt-10 hidden h-auto w-full dark:block" />
-      </section>
-
-      <section aria-labelledby="install" className="mx-auto max-w-5xl px-4 py-20 sm:px-6">
-        <h2
-          id="install"
-          className="font-extrabold font-stretch-expanded text-3xl tracking-tight sm:text-4xl"
-        >
-          Two ways to install
-        </h2>
-        <p className="mt-4 text-muted-foreground">
-          <TextLink href="/docs/getting-started/" className="text-foreground">
-            Getting started
-          </TextLink>{" "}
-          has the rest: the styles to import, dark mode and a first component.
-        </p>
-        <div className="mt-10 grid gap-10 md:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-3">
-            <SubHeading>Install the package</SubHeading>
-            <p className="text-muted-foreground">
-              Import every component from one place and update them all with npm.
-            </p>
-            <CodeBlock lang="bash" code="npm install glowyx-ui" />
-          </div>
-          <div className="flex min-w-0 flex-col gap-3">
-            <SubHeading>Copy the source</SubHeading>
-            <p className="text-muted-foreground">
-              Own every line. The shadcn CLI copies a component into your project, ready to edit.
-            </p>
-            <CodeBlock lang="bash" code={`npx shadcn@latest add ${REGISTRY_URL}/button.json`} />
+    <>
+      <SiteHeader tools={<MotionToggle />} />
+      <main id="content" tabIndex={-1} className="home outline-none">
+        <HomeScript />
+        <div className="home-top">
+          <Lamp strip={stripColors()} />
+          <div className="home-first">
+            <Words />
+            <div className="home-show">
+              <div data-light="" aria-hidden="true" className="home-pool">
+                <i />
+              </div>
+              <Later part="form" props={{}} className="empty:min-h-92" />
+            </div>
+            <Numbers />
+            <MadeOf />
           </div>
         </div>
-      </section>
-    </main>
+        <Wall />
+        <TemplatesDoor />
+        {iconsAreThere ? <IconsDoor /> : null}
+        <FontsDoor />
+        <ThemesDoor />
+        <Install />
+        <Footer />
+      </main>
+    </>
   );
 }

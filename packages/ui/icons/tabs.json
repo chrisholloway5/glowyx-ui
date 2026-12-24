@@ -1,0 +1,24 @@
+{
+  "id": "tabs",
+  "title": "Tabs",
+  "category": "layout",
+  "tags": ["tabbed view", "sections", "switch view", "pages"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "dot",
+      "rect": [4.5, 6, 6, 3, 1]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 8.25, 18, 8.25]
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 11.25, 21.75, 11.25]
+    }
+  ]
+}

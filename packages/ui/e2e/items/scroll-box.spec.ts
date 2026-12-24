@@ -1,0 +1,61 @@
+import { expect, test } from "@playwright/test";
+import { fixture } from "../support.js";
+
+const open = fixture("../items/scroll-box.fixture");
+
+test("joins the Tab order when its content grows, and the arrow keys scroll it", async ({
+  page,
+}) => {
+  await open(page);
+  const box = page.getByTestId("growing");
+  await expect(box).not.toHaveAttribute("tabindex");
+  await page.getByRole("button", { name: "Change" }).click();
+  await expect(box).toHaveAttribute("tabindex", "0");
+  await page.keyboard.press("Tab");
+  await expect(box).toBeFocused();
+  expect(await box.evaluate((el) => getComputedStyle(el).outlineWidth)).toBe("3px");
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => box.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+  await expect(box).not.toHaveAttribute("data-start");
+});
+
+test("keeps the focus when everything fits again", { tag: "@engines" }, async ({ page }) => {
+  await open(page);
+  const box = page.getByTestId("growing");
+  await page.getByRole("button", { name: "Change" }).click();
+  await expect(box).toHaveAttribute("tabindex", "0");
+  await page.getByRole("button", { name: "Shorten soon" }).click();
+  await box.focus();
+  await expect(box).not.toHaveAttribute("data-overflows");
+  await expect(box).toBeFocused();
+  await box.blur();
+  await expect(box).not.toHaveAttribute("tabindex");
+});
+
+for (const dir of ["ltr", "rtl"]) {
+  test(`brings an element into sight without moving the page, ${dir}`, async ({ page }) => {
+    await open(page);
+    const box = page.getByTestId(`reveal-${dir}`);
+    const [outer, inner] = await Promise.all([
+      box.boundingBox(),
+      box.locator("[aria-current]").boundingBox(),
+    ]);
+    // In the middle: 50px of room on either side.
+    expect((inner?.x ?? 0) - (outer?.x ?? 0)).toBeCloseTo(50, 0);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+  });
+}
+
+test("finds each content where the reader left it", async ({ page }) => {
+  await open(page);
+  const box = page.getByTestId("files");
+  const place = () => box.evaluate((el) => [el.scrollLeft, el.scrollTop]);
+  await box.evaluate((el) => el.scrollTo(120, 700));
+  await expect.poll(place).toEqual([120, 700]);
+  // A frame, in which the browser tells of the scrolling.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => setTimeout(done))));
+  await page.getByRole("button", { name: "two.ts" }).click();
+  await expect.poll(place).toEqual([0, 0]);
+  await page.getByRole("button", { name: "one.ts" }).click();
+  await expect.poll(place).toEqual([120, 700]);
+});

@@ -26,12 +26,34 @@ describe("serverSafeProblems", () => {
   });
 
   it("fails a listed file that gains a hook", () => {
-    expect(problems({ "dist/components/ui/kbd.js": `${kbd}const id = useId();\n` })).toEqual([
-      'dist/components/ui/kbd.js calls useId(), which needs "use client"',
+    expect(problems({ "dist/components/ui/kbd.js": `${kbd}const id = useRef();\n` })).toEqual([
+      'dist/components/ui/kbd.js calls useRef(), which needs "use client"',
     ]);
     expect(problems({ "dist/components/ui/kbd.js": `${kbd}React.useState(0);\n` })).toEqual([
       'dist/components/ui/kbd.js calls useState(), which needs "use client"',
     ]);
+  });
+
+  it("passes a hook that React has on the server too, and one of ours that needs no more", () => {
+    const spinner = 'import { useRing } from "../../hooks/use-ring.js";\nuseId();\nuseRing();\n';
+    const withRing = (ring: string) =>
+      serverSafeProblems(
+        new Map([
+          ["dist/components/ui/spinner.js", spinner],
+          ["dist/hooks/use-ring.js", `function useRing() { ${ring}(); }\n`],
+        ]),
+        ["dist/components/ui/spinner.js", "dist/hooks/use-ring.js"],
+      );
+    expect(withRing("useMemo")).toEqual([]);
+    expect(withRing("useState")).toEqual([
+      'dist/components/ui/spinner.js imports dist/hooks/use-ring.js, which calls useState() and so needs "use client"',
+      'dist/hooks/use-ring.js calls useState(), which needs "use client"',
+    ]);
+  });
+
+  it("passes a listed file that only draws a client module's components", () => {
+    const draws = `import { Menu, MenuItem as Item } from "./menu.js";\n${kbd}`;
+    expect(problems({ "dist/components/ui/kbd.js": draws })).toEqual([]);
   });
 
   it("fails a listed file that makes a context", () => {

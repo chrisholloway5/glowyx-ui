@@ -1,0 +1,19 @@
+{
+  "id": "phone-plus",
+  "title": "Phone with plus",
+  "category": "communication",
+  "tags": ["add number", "new call", "add caller", "new contact number"],
+  "shapes": [
+    {
+      "part": "phone"
+    },
+    {
+      "role": "line",
+      "line": [17.25, 2.25, 17.25, 8.25]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 5.25, 20.25, 5.25]
+    }
+  ]
+}

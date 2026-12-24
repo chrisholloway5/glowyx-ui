@@ -1,0 +1,24 @@
+{
+  "id": "pyramid",
+  "title": "Pyramid",
+  "category": "design",
+  "tags": ["3d", "geometry", "shape", "triangle solid"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 1.5], [22.25, 16], [15.5, 21.25, 0.75], [1.75, 18.5]],
+      "r": 1.5,
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [12, 2.75, 15.5, 21],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [11.5, 0.25, 16, 23.5],
+      "only": "solid"
+    }
+  ]
+}

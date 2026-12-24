@@ -1,0 +1,12 @@
+{
+  "id": "touchpad",
+  "title": "Touchpad",
+  "category": "devices",
+  "tags": ["trackpad", "touch", "laptop", "pointing device"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3.75] },
+    { "role": "cut", "line": [2.25, 14.25, 21.75, 14.25] },
+    { "role": "cut", "line": [12, 14.25, 12, 20.25] }
+  ],
+  "allow": { "lucide": "plain geometry: a frame with two straight lines" }
+}

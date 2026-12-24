@@ -1,0 +1,35 @@
+{
+  "id": "folders",
+  "title": "Folders",
+  "category": "files",
+  "tags": ["multiple folders", "collections", "projects", "group"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [6.75, 17.25],
+        [6.75, 2.25, 2.25],
+        [11.25, 2.25, 1.5],
+        [13.5, 5.25, 1.5],
+        [21.75, 5.25],
+        [21.75, 17.25]
+      ],
+      "r": 3,
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [
+        [2.25, 21.75],
+        [2.25, 6.75, 2.25],
+        [6.75, 6.75, 1.5],
+        [9, 9.75, 1.5],
+        [17.25, 9.75],
+        [17.25, 21.75]
+      ],
+      "r": 3,
+      "close": true,
+      "clear": 1.5
+    }
+  ]
+}

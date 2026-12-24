@@ -1,0 +1,14 @@
+{
+  "id": "folder-check",
+  "title": "Folder with check",
+  "category": "files",
+  "tags": ["project done", "approved", "complete", "synced folder"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-check"
+    }
+  ]
+}

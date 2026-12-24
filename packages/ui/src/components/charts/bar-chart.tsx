@@ -8,9 +8,12 @@ import {
   forwardRef,
   type ReactElement,
   type RefAttributes,
+  useContext,
   useId,
   useMemo,
 } from "react";
+import { ChartGroupContext, ChartPanelContext } from "../../hooks/chart-context.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   barFills,
@@ -25,53 +28,92 @@ import {
   tickTexts,
   valueFormat,
 } from "../../lib/chart-utils.js";
+import { FramedBars, type FramedBarsProps } from "./bar-chart-additions.js";
+import type { ChartBarLabels } from "./chart-bars.js";
+import type { ChartBaseProps } from "./chart-frame.js";
 import {
   CartesianChart,
   ChartLegend,
   type ChartMarksView,
   type ChartSeriesView,
-  useChartLocale,
 } from "./chart-parts.js";
 
-export interface BarChartOwnProps<T extends object> {
+/**
+ * With the first thirteen props alone a chart is the plain one it always was. Any of the others, or a Chart Group or a
+ * Chart Panel around it, draws it on a Chart Frame, with that one's axes, tooltip and keyboard for both orientations.
+ */
+export interface BarChartOwnProps<T extends object = object> extends ChartBaseProps<T> {
   /** One row per category, in the order they are drawn. The chart never sorts. */
   data: readonly T[];
-  /** The text or number field that names each row: shown as written beside its bars or under them, in the tooltip and in the table. */
+  /** The text or number field that names each row: shown as written beside its bars or under them, in the tooltip and in the table. With `indexScale="time"` it holds dates as text, such as "2026-03-01", or milliseconds. */
   index: LabelKey<T>;
   /** The number fields to draw, one bar in each group, up to three. */
   series: readonly ChartSeries<NumericKey<T>>[];
-  /** Accessible name of the chart, and of its keyboard slider and table. */
-  label: string;
-  /** What the chart shows, read after its name. */
-  description?: string | undefined;
   /** Columns, or a list of rows for long names. Default "vertical". */
   orientation?: "vertical" | "horizontal" | undefined;
-  /** Default: more than one series. */
+  /**
+   * The values at the ends of the bars: beyond them, in them where they fit, or in them where they fit and else beyond.
+   * Default "none", and "outside" in a horizontal chart on a Chart Frame that has no `axis`.
+   */
+  labels?: ChartBarLabels | undefined;
+  /** The rows that keep their colour, by their text in the index field, while the others go grey. Null for none. */
+  highlight?: string | readonly string[] | null | undefined;
+  /** For one series: its colour, a tone for gains and one for losses, or a colour for each row. Default "series". */
+  colorBy?: "series" | "sign" | "row" | undefined;
+  /** A pale bar over the whole axis behind each bar. Default false. */
+  track?: boolean | undefined;
+  /** For one series: the field with each row's goal, a dashed line across its bar. */
+  goalKey?: NumericKey<T> | undefined;
+  /** Default "Goal". */
+  goalLabel?: string | undefined;
+  /** Stands after a goal that is reached. Default "reached". */
+  reachedLabel?: string | undefined;
+  /** For one series: the field with an earlier value, a wider pale bar behind. */
+  compareKey?: NumericKey<T> | undefined;
+  /** Names the earlier values, such as "Last year". Default "Before". */
+  compareLabel?: string | undefined;
+  /** Writes the change since the earlier value at the bar's end, in percent. Default false. */
+  changeLabels?: boolean | undefined;
+  /** Whether more is better, or less, as with costs. It decides on the tones and on when a goal is reached. Default "up". */
+  goodWhen?: "up" | "down" | undefined;
+  /** At most 3rem thick, 0.5rem, or the whole band. More than 60 columns take the whole band. Default "auto". */
+  barSize?: "auto" | "thin" | "full" | undefined;
+  /** Rows one after the other, or bars at their date, as wide as one period. Default "label". */
+  indexScale?: "label" | "time" | undefined;
+  /** The ends of the value axis. It always has zero: a `min` above it, and a `max` below it, change nothing. */
+  min?: number | undefined;
+  max?: number | undefined;
+  /** "symlog" spreads values that differ by powers of ten. Default "linear". */
+  valueScale?: "linear" | "symlog" | undefined;
+  /** In a horizontal chart, gridlines and an axis under the bars. Default false. */
+  axis?: boolean | undefined;
+}
+
+export type BarChartProps<T extends object = object> = BarChartOwnProps<T> &
+  Omit<PartProps<"figure">, "children" | "defaultValue">;
+
+/** What the plain chart takes, with the row type erased. */
+interface PlainProps extends Omit<PartProps<"figure">, "children" | "defaultValue"> {
+  data: readonly object[];
+  index: string;
+  series: readonly ChartSeries[];
+  label: string;
+  description?: string | undefined;
+  orientation?: "vertical" | "horizontal" | undefined;
   legend?: boolean | undefined;
   format?: Intl.NumberFormatOptions | undefined;
-  /** Vertical only. */
   axisFormat?: Intl.NumberFormatOptions | undefined;
   locale?: Intl.LocalesArgument | undefined;
-  /** Vertical only. */
   indexLabel?: string | undefined;
   noValueLabel?: string | undefined;
   emptyLabel?: string | undefined;
 }
 
-export type BarChartProps<T extends object> = BarChartOwnProps<T> &
-  Omit<PartProps<"figure">, "children">;
-
-/** The props with the row type erased, which `forwardRef` needs: the exported chart is cast back to its generic form. */
-type ErasedProps = Omit<BarChartOwnProps<object>, "data" | "index" | "series"> &
-  Omit<PartProps<"figure">, "children"> & {
-    data: readonly object[];
-    index: string;
-    series: readonly ChartSeries[];
-  };
-
 const rootClasses = {
-  vertical: "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-xs",
-  horizontal: "relative @container flex min-w-0 flex-col gap-3 text-xs",
+  vertical:
+    "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
+  horizontal:
+    "relative @container flex min-w-0 flex-col gap-3 text-(length:--glowyx-chart-axis-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
 };
 
 const percent = (n: number) => `${round(n)}%`;
@@ -146,7 +188,7 @@ function BarMarks({
               className={
                 zero
                   ? "stroke-foreground/30 [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]"
-                  : "stroke-border [vector-effect:non-scaling-stroke]"
+                  : "stroke-border [vector-effect:non-scaling-stroke] [:where(&)]:[stroke-width:var(--glowyx-chart-grid-line,revert-layer)]"
               }
             />
           );
@@ -186,8 +228,8 @@ function BarMarks({
                 // The edge at zero holds it, because borders can make a small bar taller than its value.
                 className={
                   value < 0
-                    ? "relative self-start rounded-b-[calc(var(--radius)/4)] transition-[height,top]"
-                    : "relative rounded-t-[calc(var(--radius)/4)] transition-[height,bottom]"
+                    ? "relative self-start rounded-b-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[height,top]"
+                    : "relative rounded-t-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[height,bottom]"
                 }
                 style={{
                   ...(value < 0 ? { top: percent(baseline) } : { bottom: percent(100 - baseline) }),
@@ -273,8 +315,8 @@ function BarRows({
                     className={cn(
                       "col-start-1 h-4 @md:col-start-2",
                       value < 0
-                        ? "justify-self-end rounded-s-[calc(var(--radius)/4)] transition-[margin-inline-end,width]"
-                        : "rounded-e-[calc(var(--radius)/4)] transition-[margin-inline-start,width]",
+                        ? "justify-self-end rounded-s-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[margin-inline-end,width]"
+                        : "rounded-e-[var(--glowyx-chart-bar-radius,calc(var(--radius)/4))] transition-[margin-inline-start,width]",
                     )}
                     style={{
                       ...(value < 0
@@ -305,7 +347,7 @@ function BarRows({
   );
 }
 
-const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
+const PlainBars = forwardRef<HTMLElement, PlainProps>(function BarChart(
   {
     data,
     index,
@@ -325,7 +367,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
   ref,
 ) {
   const descriptionId = `${useId()}-description`;
-  const resolved = useChartLocale(locale);
+  const resolved = useFormatLocale(locale);
   const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
   const formatTicks = (ticks: readonly number[]) => tickTexts(ticks, resolved, format, axisFormat);
 
@@ -393,6 +435,73 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
       ...(description && hasData ? { "aria-describedby": descriptionId } : {}),
     },
   );
+});
+
+/** These say how another prop is read. By themselves they change nothing, and a figure doesn't know them. */
+const words = ["goalLabel", "reachedLabel", "compareLabel", "goodWhen"] as const;
+
+type FrameProp = Exclude<keyof FramedBarsProps, keyof PlainProps | (typeof words)[number]>;
+/** Each of these needs a ChartFrame. A record, so that a prop that is forgotten here doesn't compile. */
+const frameProps: Record<FrameProp, true> = {
+  labels: true,
+  highlight: true,
+  colorBy: true,
+  track: true,
+  goalKey: true,
+  compareKey: true,
+  changeLabels: true,
+  barSize: true,
+  indexScale: true,
+  min: true,
+  max: true,
+  valueScale: true,
+  axis: true,
+  showLabel: true,
+  summary: true,
+  size: true,
+  legendPlacement: true,
+  tooltip: true,
+  indexAxis: true,
+  valueAxis: true,
+  grid: true,
+  guide: true,
+  rowWidth: true,
+  group: true,
+  timeZone: true,
+  annotations: true,
+  range: true,
+  defaultRange: true,
+  onRangeChange: true,
+  hiddenSeries: true,
+  defaultHiddenSeries: true,
+  onHiddenSeriesChange: true,
+  value: true,
+  defaultValue: true,
+  onValueChange: true,
+  idKey: true,
+  text: true,
+  children: true,
+  loading: true,
+  loadingLabel: true,
+  animate: true,
+};
+const frameNames = Object.keys(frameProps) as FrameProp[];
+
+const Chart = forwardRef<HTMLElement, FramedBarsProps>(function BarChart(props, ref) {
+  const group = useContext(ChartGroupContext);
+  const panel = useContext(ChartPanelContext);
+  const { legend } = props;
+  if (
+    group ||
+    panel ||
+    legend === "toggle" ||
+    frameNames.some((name) => props[name] !== undefined)
+  ) {
+    return <FramedBars {...props} ref={ref} />;
+  }
+  const plain = { ...props };
+  for (const name of words) delete plain[name];
+  return <PlainBars {...plain} legend={legend} ref={ref} />;
 });
 
 /** Bars that compare categories or periods, as columns or as ranked rows, with up to three series in each group. */

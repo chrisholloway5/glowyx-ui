@@ -22,17 +22,17 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
       data-slot="checkbox"
       className={mergeClassName(
         [
-          "peer inline-flex size-4 shrink-0 items-center justify-center rounded-[min(calc(var(--radius)/3),0.375rem)] border border-input bg-background p-0 text-primary-foreground shadow-xs",
+          "peer inline-flex size-(--glowyx-checkbox-size,--spacing(4)) shrink-0 items-center justify-center rounded-(--glowyx-checkbox-radius,var(--glowyx-radius-mark,min(calc(var(--radius)/3),0.375rem))) border-(length:--glowyx-checkbox-line,var(--glowyx-line,1px)) border-input bg-background p-0 text-primary-foreground shadow-xs",
           "focus-visible:outline-hidden transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-          "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
           "data-checked:border-primary data-checked:bg-primary",
           "data-indeterminate:border-primary data-indeterminate:bg-primary",
-          "aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/25",
+          "aria-invalid:border-destructive aria-invalid:ring-(length:--glowyx-ring-width,3px) aria-invalid:ring-destructive/25",
           "not-forced-colors:aria-invalid:data-checked:border-destructive not-forced-colors:aria-invalid:data-indeterminate:border-destructive",
-          "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+          "data-invalid:border-destructive data-invalid:ring-(length:--glowyx-ring-width,3px) data-invalid:ring-destructive/25",
           // Focused while invalid: the ring turns full-strength red, so focus still shows.
           "aria-invalid:focus-visible:ring-destructive data-invalid:focus-visible:ring-destructive",
-          "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "data-readonly:cursor-default data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
           // The fill says what is on, so it prints without the browser's "background graphics" too.
           // An empty box does without: from the dark theme it would come out as a black one.
           "data-checked:[print-color-adjust:exact] data-indeterminate:[print-color-adjust:exact]",
@@ -52,7 +52,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
     >
       <BaseCheckbox.Indicator
         data-slot="checkbox-indicator"
-        className="flex items-center justify-center text-current [&>svg]:size-3.5"
+        className="flex items-center justify-center text-current [&>svg]:size-(--glowyx-checkbox-mark,--spacing(3.5))"
         render={(indicatorProps, state) => (
           <span {...indicatorProps}>
             {state.indeterminate ? (
@@ -82,7 +82,10 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(func
     <BaseCheckboxGroup
       ref={ref}
       data-slot="checkbox-group"
-      className={mergeClassName([holdHiddenInputs, "flex flex-col gap-3"], className)}
+      className={mergeClassName(
+        [holdHiddenInputs, "flex flex-col gap-(--glowyx-gap-stack,--spacing(3))"],
+        className,
+      )}
       {...props}
       value={current}
       onValueChange={(next, details) => {

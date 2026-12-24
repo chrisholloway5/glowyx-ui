@@ -1,0 +1,7 @@
+{
+  "id": "star-off",
+  "title": "Star off",
+  "category": "interface",
+  "tags": ["unstar", "remove favorite", "remove favourite", "unrated"],
+  "shapes": [{ "part": "star" }, { "part": "slash" }]
+}

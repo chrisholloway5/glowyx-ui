@@ -1,0 +1,35 @@
+{
+  "id": "toothbrush",
+  "title": "Toothbrush",
+  "category": "fashion",
+  "tags": ["dental care", "hygiene", "brush teeth", "bathroom"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M12.75 9.75a2.25 2.25 0 0 1 0-4.5h2.25c1.5 0 2.5-.5 3.25-1.5 1.75 1.75 2 6-1.25 6z"
+    },
+    {
+      "role": "body",
+      "points": [[11.25, 9.75], [20.25, 9.75], [20.25, 15.75, 0], [11.25, 15.75, 0]],
+      "r": 0.75,
+      "close": true
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 15.75, 19.5, 3, 1.5]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 15.75, 14.25, 12.75]
+    },
+    {
+      "role": "cut",
+      "line": [17.25, 15.75, 17.25, 12.75]
+    },
+    {
+      "role": "cut",
+      "line": [11.25, 9.75, 20.25, 9.75],
+      "only": "solid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "breakpoint",
+  "title": "Breakpoint",
+  "category": "development",
+  "tags": ["debugger", "pause code", "stop", "inspect"],
+  "shapes": [
+    {
+      "role": "dot",
+      "circle": [6, 12, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [3.75, 5.25, 20.25, 5.25],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [12.75, 12, 20.25, 12],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [3.75, 18.75, 15.75, 18.75],
+      "soft": true
+    }
+  ]
+}

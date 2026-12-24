@@ -1,0 +1,28 @@
+{
+  "id": "thermometer-sun",
+  "title": "Hot",
+  "category": "weather",
+  "tags": ["heat", "high temperature", "summer", "warm"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M5.25 5.25a3 3 0 0 1 6 0v7a5.25 5.25 0 1 1-6 0z"
+    },
+    {
+      "role": "cut",
+      "path": "M8.25 8.25V15.75a.75 .75 0 1 1 0 1.5a.75 .75 0 1 1 0-1.5"
+    },
+    {
+      "role": "dot",
+      "circle": [18, 7.5, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [18, 3.5, 18, 3.25],
+      "repeat": [6, 18, 7.5]
+    }
+  ],
+  "allow": {
+    "gap": "the rays stay close to the small sun, so that its disc is bigger than they are"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "sort-z-a",
+  "title": "Sort Z to A",
+  "category": "text",
+  "tags": ["reverse alphabetical", "by name", "descending", "z first"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [6.75, 3.75, 6.75, 20.25],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "points": [[3, 16.5], [6.75, 20.25], [10.5, 16.5]],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "points": [[14.25, 2.25], [20.25, 2.25], [14.25, 9.75], [20.25, 9.75]]
+    },
+    {
+      "role": "line",
+      "points": [[14.25, 21.75], [14.25, 14.25, 3], [20.25, 14.25, 3], [20.25, 21.75]]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 18.75, 20.25, 18.75]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "tram",
+  "title": "Tram",
+  "category": "transport",
+  "tags": ["streetcar", "light rail", "public transport", "transit"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [7.5, 2.25, 16.5, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[12, 2.25], [14.25, 4.5], [12, 6.75]],
+      "r": 0.75
+    },
+    {
+      "role": "body",
+      "rect": [5.25, 6.75, 13.5, 12, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 12.75, 18.75, 12.75]
+    },
+    {
+      "role": "dot",
+      "circle": [8.75, 15.75, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [15.25, 15.75, 1]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 18.75, 6.75, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [15.75, 18.75, 17.25, 21.75]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "table-plus",
+  "title": "Table with plus",
+  "category": "text",
+  "tags": ["insert table", "new table", "add grid", "create table"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 8.25, 21.75, 8.25]
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 14.25, 21.75, 14.25]
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 8.25, 8.25, 20.25]
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
+}

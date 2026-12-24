@@ -1,0 +1,21 @@
+{
+  "id": "stroke-width",
+  "title": "Stroke width",
+  "category": "design",
+  "tags": ["line weight", "border width", "thickness", "outline"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [3.75, 5.25, 20.25, 5.25],
+      "soft": true
+    },
+    {
+      "role": "dot",
+      "rect": [3, 9, 18, 3, 1.5]
+    },
+    {
+      "role": "dot",
+      "rect": [3, 15, 18, 4.5, 2.25]
+    }
+  ]
+}

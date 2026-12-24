@@ -1,0 +1,15 @@
+{
+  "id": "message-plus",
+  "title": "Message with plus",
+  "category": "communication",
+  "tags": ["new chat", "start conversation", "add comment", "write message"],
+  "shapes": [
+    {
+      "part": "message"
+    },
+    {
+      "part": "mark-plus",
+      "move": [0, -2.25]
+    }
+  ]
+}

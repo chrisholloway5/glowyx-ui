@@ -1,0 +1,14 @@
+{
+  "id": "package-plus",
+  "title": "Package with plus",
+  "category": "commerce",
+  "tags": ["new shipment", "add product", "create order", "prepare parcel"],
+  "shapes": [
+    {
+      "part": "package"
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
+}

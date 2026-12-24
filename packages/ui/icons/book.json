@@ -1,0 +1,11 @@
+{
+  "id": "book",
+  "title": "Book",
+  "category": "education",
+  "tags": ["read", "manual", "guide", "documentation", "library"],
+  "shapes": [
+    {
+      "part": "book"
+    }
+  ]
+}

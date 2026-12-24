@@ -1,0 +1,28 @@
+{
+  "id": "align-axis-x",
+  "title": "Align horizontal centers",
+  "category": "design",
+  "tags": ["arrange", "center", "centre", "middle", "objects"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 5.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 9.75, 12, 14.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 18.75, 12, 21.75]
+    },
+    {
+      "role": "body",
+      "rect": [3.75, 5.25, 16.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 14.25, 10.5, 4.5, 1.5]
+    }
+  ]
+}

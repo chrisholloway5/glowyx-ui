@@ -1,0 +1,20 @@
+{
+  "id": "bolt",
+  "title": "Bolt",
+  "category": "home",
+  "tags": ["electricity", "power", "energy", "fast", "instant"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [14.25, 1.5, 0.75],
+        [3.75, 14.25, 1.5],
+        [11.25, 14.25, 0.5],
+        [9.75, 22.5, 0.75],
+        [20.25, 9.75, 1.5],
+        [12.75, 9.75, 0.5]
+      ],
+      "close": true
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { itemPage, testEffectPage } from "./page.js";
+
+const { open } = itemPage("animated-list");
+testEffectPage("animated-list", open, { scene: "Feed" });
+
+/** What a list's first item looks like at `ms` of its own clock, which includes its delay. */
+const at = (root: Locator, ms: number) =>
+  root
+    .locator("li")
+    .first()
+    .evaluate((el, time) => {
+      const [animation] = el.getAnimations();
+      if (!animation) throw new Error("It isn't animated");
+      animation.pause();
+      animation.currentTime = time;
+      const { filter, opacity, transform } = getComputedStyle(el);
+      return { filter, opacity: Number(opacity), transform };
+    }, ms);
+
+const opacities = (root: Locator) =>
+  root.locator("li").evaluateAll((all) => all.map((el) => Number(getComputedStyle(el).opacity)));
+
+/** Presses `button`, and gives where `item` is before it and in each of the next frames. */
+const follow = (item: Locator, button: string, frames = 40) =>
+  item.evaluate(
+    async (el, { button, frames }) => {
+      const control = [...document.querySelectorAll("button")].find(
+        (b) => b.textContent === button,
+      );
+      const before = el.getBoundingClientRect().top;
+      control?.click();
+      const tops: number[] = [];
+      for (let i = 0; i < frames; i++) {
+        await new Promise(requestAnimationFrame);
+        tops.push(el.getBoundingClientRect().top);
+      }
+      return { before, tops };
+    },
+    { button, frames },
+  );
+
+/** Every animation of the page has ended. */
+const atRest = (page: Page) =>
+  expect
+    .poll(() =>
+      page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length),
+    )
+    .toBe(0);
+
+/**
+ * Clicks `button`, which adds an item, waits until React has drawn it, and stops every animation there:
+ * on a busy machine one could end before the test's next look. Gives how each item starts to slide.
+ */
+const add = (page: Page, button = "Add") =>
+  page.evaluate(async (button) => {
+    const items = () => [...document.querySelectorAll("li")];
+    const { length } = items();
+    [...document.querySelectorAll("button")].find((b) => b.textContent === button)?.click();
+    while (items().length === length) await new Promise((resolve) => setTimeout(resolve));
+    return items().map((el) => {
+      const all = el.getAnimations();
+      for (const animation of all) animation.pause();
+      const frames = all.flatMap((a) => (a.effect as KeyframeEffect).getKeyframes()[0] ?? []);
+      return frames.flatMap(({ translate }) => (translate ? [String(translate)] : []));
+    });
+  }, button);
+
+test("an item rises over its light, and keeps nothing of it", { tag: "@engines" }, async ({
+  page,
+}) => {
+  const root = await open(page, "Slow");
+  const light = /^drop-shadow\(.* 0\.45\) 0px 4px 16px\)$/;
+  const start = await at(root, 0);
+  expect(start.opacity).toBeCloseTo(0.003, 3);
+  expect(start.transform).toBe("matrix(1, 0, 0, 1, 0, 12)");
+  expect(start.filter).toMatch(light);
+  const lit = await at(root, 10_280);
+  expect(lit.opacity).toBe(1);
+  expect(lit.filter).toMatch(light);
+  expect(await at(root, 10_700)).toEqual({ filter: "none", opacity: 1, transform: "none" });
+});
+
+test.describe("in forced colours", () => {
+  test.use({ forcedColors: "active" });
+
+  test("has no light, and still arrives", { tag: "@engines" }, async ({ page, browserName }) => {
+    test.skip(browserName === "webkit", "WebKit has no forced colours");
+    const root = await open(page, "Slow");
+    const start = await at(root, 0);
+    expect(start.opacity).toBeCloseTo(0.003, 3);
+    expect(start.filter).toMatch(/^drop-shadow\((rgba\(.*, 0\)|.* \/ 0\)) 0px 4px 16px\)$/);
+  });
+});
+
+test("three hundred items have settled within 1.35 seconds", { tag: "@engines" }, async ({
+  page,
+}) => {
+  const root = await open(page, "Hundreds", { hydrate: "never" });
+  const ends = await root.evaluate((el) =>
+    el
+      .getAnimations({ subtree: true })
+      .map((animation) => Number(animation.effect?.getComputedTiming().endTime)),
+  );
+  expect(ends).toHaveLength(300);
+  // The scene waits ten seconds first.
+  expect(Math.max(...ends)).toBeLessThanOrEqual(11_350);
+});
+
+test("shows every item without script, and at once under reduced motion", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const feed = await open(page, "Feed", { hydrate: "never" });
+  await page.waitForTimeout(2000);
+  expect(await opacities(feed)).toEqual([1, 1, 1, 1]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await opacities(await open(page, "Slow", { hydrate: "never" }))).toEqual([1, 1]);
+});
+
+test("the others move over for an item put on top", { tag: "@engines" }, async ({ page }) => {
+  const root = await open(page, "Feed");
+  // What moves at first may not have begun yet.
+  await page.waitForTimeout(300);
+  await atRest(page);
+  const old = root.locator("li", { hasText: "Row 1" });
+  // An engine may show the new place for some frames before the slide takes hold.
+  const { before, tops } = await follow(old, "Add", 10);
+  expect(Math.min(...tops)).toBeGreaterThanOrEqual(before);
+  expect(Math.min(...tops)).toBeLessThan(before + 72);
+  // WebKit says that nothing runs any more a frame before the last piece of the way is gone.
+  await expect.poll(() => old.evaluate((el) => getComputedStyle(el).translate)).toBe("none");
+  expect(await old.evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(before + 72, 0);
+});
+
+test("a second item on top of a moving list makes nothing jump", { tag: "@engines" }, async ({
+  page,
+}) => {
+  const root = await open(page, "Feed");
+  await atRest(page);
+  const old = root.locator("li", { hasText: "Row 1" });
+  /** Holds the animation at `index` at `ms`, and gives where the item is then. */
+  const hold = (index: number, ms: number) =>
+    old.evaluate(
+      (el, { index, ms }) => {
+        const animation = el.getAnimations()[index];
+        if (!animation) throw new Error(`No animation ${index}`);
+        animation.pause();
+        animation.currentTime = ms;
+        return el.getBoundingClientRect().top;
+      },
+      { index, ms },
+    );
+  await add(page);
+  const before = await hold(0, 100);
+  await add(page);
+  expect(await hold(1, 0)).toBeCloseTo(before, 0);
+});
+
+test("something above the list that grows doesn't count as a move", { tag: "@engines" }, async ({
+  page,
+}) => {
+  const root = await open(page, "Feed");
+  await atRest(page);
+  await root.evaluate((el) => {
+    const banner = document.createElement("div");
+    banner.style.height = "100px";
+    el.before(banner);
+  });
+  // One row and a gap.
+  const slide = ["0px -72px"];
+  expect(await add(page)).toEqual([[], slide, slide, slide, slide]);
+});
+
+test("under reduced motion an item is simply there, and nothing slides", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const root = await open(page, "Feed");
+  const { before, tops } = await follow(root.locator("li", { hasText: "Row 1" }), "Add", 4);
+  // React may draw the new list a frame after the click.
+  expect(tops.slice(1)).toEqual([before + 72, before + 72, before + 72]);
+  expect(await opacities(root)).toEqual([1, 1, 1, 1, 1]);
+});
+
+test("is held below the fold, prints whole, plays when it is seen, and stays", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const root = await open(page, "Below");
+  const all = (opacity: number) => Array.from({ length: 9 }, () => opacity);
+  await expect(root).toHaveAttribute("data-reveal", "armed");
+  expect(await opacities(root)).toEqual(all(0));
+  await page.emulateMedia({ media: "print" });
+  expect(await opacities(root)).toEqual(all(1));
+  await page.emulateMedia({ media: "screen" });
+  await root.scrollIntoViewIfNeeded();
+  await expect(root).toHaveAttribute("data-reveal", "playing");
+  await atRest(page);
+  // Shown again, as in a tab panel: an animation that isn't over would start anew.
+  const shown = await root.evaluate((el) => {
+    el.style.display = "none";
+    el.getBoundingClientRect();
+    el.style.display = "";
+    return [...el.querySelectorAll("li")].map((item) => Number(getComputedStyle(item).opacity));
+  });
+  expect(shown).toEqual(all(1));
+});
+
+test("a Tab into the eighth item of a held list shows it at once", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
+  const root = await open(page, "Below");
+  await expect(root).toHaveAttribute("data-reveal", "armed");
+  await page.getByRole("button", { name: "Before" }).focus();
+  await page.evaluate(() => {
+    document.addEventListener("focusin", (event) => {
+      const item = (event.target as Element).closest("li");
+      requestAnimationFrame(() => {
+        if (item) document.body.dataset.opacity = getComputedStyle(item).opacity;
+      });
+    });
+  });
+  // Safari's Tab leaves buttons out unless Option is held.
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  await expect(page.getByRole("button", { name: "Open" })).toBeFocused();
+  await expect(page.locator("body")).toHaveAttribute("data-opacity", "1");
+});
+
+// Each time the list begins 150 px above the top of what scrolls.
+for (const [scene, scroller, top] of [
+  ["LongInPage", "html", 450],
+  ["LongInItself", "[data-testid=rows]", 150],
+  ["LongInPanel", "[data-testid=panel]", 250],
+] as const) {
+  test(`${scene}: a row that people read stays put when one is added above`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await open(page, scene);
+    await page.locator(scroller).evaluate((el, y) => el.scrollTo(0, y), top);
+    await atRest(page);
+    const { before, tops } = await follow(page.getByTestId("row-6"), "Add");
+    await expect(page.getByTestId("row-0")).toHaveCount(1);
+    expect(before).toBeGreaterThan(0);
+    expect(tops.filter((top) => Math.abs(top - before) > 1)).toEqual([]);
+  });
+
+  test(`${scene}: the rows below stay put when the top one in view goes`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await open(page, scene);
+    await page.locator(scroller).evaluate((el, y) => el.scrollTo(0, y), top);
+    await atRest(page);
+    const { before, tops } = await follow(page.getByTestId("row-6"), "Dismiss 3");
+    await expect(page.getByTestId("row-3")).toHaveCount(0);
+    expect(before).toBeGreaterThan(0);
+    expect(tops.filter((top) => Math.abs(top - before) > 1)).toEqual([]);
+  });
+
+  test(`${scene}: the rows below close the gap when one further down goes`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await open(page, scene);
+    await page.locator(scroller).evaluate((el, y) => el.scrollTo(0, y), top);
+    await atRest(page);
+    const above = page.getByTestId("row-4");
+    const start = await above.evaluate((el) => el.getBoundingClientRect().top);
+    const { before, tops } = await follow(page.getByTestId("row-6"), "Dismiss 5", 2);
+    // Within two frames it has set out, and is not there yet.
+    expect(tops[1]).toBeLessThanOrEqual(before + 1);
+    expect(tops[1]).toBeGreaterThan(before - 60);
+    expect(await above.evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(start, 0);
+    await atRest(page);
+    const end = await page.getByTestId("row-6").evaluate((el) => el.getBoundingClientRect().top);
+    expect(end).toBeCloseTo(before - 60, 0);
+  });
+}
+
+test("a list that is shown with a new item in it has nothing to slide from", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Hidden");
+  await atRest(page);
+  await page.getByRole("button", { name: "Hide" }).click();
+  await expect(page.locator("li").first()).toBeHidden();
+  // Long enough for whatever watches the sizes of the items to have run.
+  await page.waitForTimeout(200);
+  expect(await add(page, "Show with news")).toEqual([[], [], [], []]);
+});
+
+test("a list that gets a new item just after it is shown slides by one row", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Hidden");
+  await atRest(page);
+  await page.getByRole("button", { name: "Hide" }).click();
+  await expect(page.locator("li").first()).toBeHidden();
+  await page.waitForTimeout(200);
+  const slide = ["0px -60px"];
+  expect(await add(page, "Show, then get news")).toEqual([[], slide, slide, slide]);
+});
+
+test("an item that grew is where the next one starts from", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Fixed");
+  await atRest(page);
+  await page.getByRole("button", { name: "More" }).click();
+  await page.waitForTimeout(200);
+  const { before, tops } = await follow(page.getByTestId("second"), "Add");
+  expect(Math.min(...tops)).toBeGreaterThanOrEqual(before - 0.5);
+  expect(tops[0]).toBeLessThan(before + 60);
+  expect(tops.at(-1)).toBeGreaterThan(before);
+});

@@ -1,0 +1,24 @@
+{
+  "id": "corner-radius",
+  "title": "Corner radius",
+  "category": "design",
+  "tags": ["rounded corner", "border radius", "round", "curve"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 13.5], [3.75, 3.75, 9], [13.5, 3.75]]
+    },
+    {
+      "role": "line",
+      "line": [3.75, 18, 3.75, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [18, 3.75, 20.25, 3.75]
+    },
+    {
+      "role": "dot",
+      "circle": [13.5, 13.5, 2.25]
+    }
+  ]
+}

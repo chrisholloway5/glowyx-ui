@@ -1,0 +1,70 @@
+{
+  "id": "comb",
+  "title": "Comb",
+  "category": "fashion",
+  "tags": ["hair", "barber", "hairdresser", "grooming"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 5.25, 1.5],
+        [21.75, 5.25, 1.5],
+        [21.75, 9.5, 1.5],
+        [15.75, 11.25, 1.5],
+        [2.25, 11.25, 1.5]
+      ],
+      "r": 0,
+      "close": true
+    },
+    {
+      "role": "body",
+      "rect": [3.75, 9.75, 12, 9, 0],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 12.75, 5.25, 21],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 12.75, 8.25, 21],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [11.25, 12.75, 11.25, 21],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 12.75, 14.25, 21],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [3.75, 11.25, 3.75, 18.75],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [6.75, 11.25, 6.75, 18.75],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [9.75, 11.25, 9.75, 18.75],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [12.75, 11.25, 12.75, 18.75],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "line": [15.75, 11.25, 15.75, 18.75],
+      "only": "lines"
+    }
+  ]
+}

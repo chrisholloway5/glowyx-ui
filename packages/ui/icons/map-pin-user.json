@@ -1,0 +1,20 @@
+{
+  "id": "map-pin-user",
+  "title": "Person on map",
+  "category": "maps",
+  "tags": ["live location", "meet here", "find friends", "contact address"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M13.75 21a2.75 2.75 0 0 1-3.5 0C6.5 18 3.75 14.5 3.75 10.5a8.25 8.25 0 0 1 16.5 0c0 4-2.75 7.5-6.5 10.5z"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 8, 2]
+    },
+    {
+      "role": "dot",
+      "path": "M9 15a.75.75 0 0 1-.75-1A3.5 3.5 0 0 1 11.5 11.5h1A3.5 3.5 0 0 1 15.75 14a.75.75 0 0 1-.75 1z"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "map-pin",
+  "title": "Map pin",
+  "category": "maps",
+  "tags": ["location", "place", "address", "marker", "position"],
+  "shapes": [{ "part": "map-pin" }]
+}

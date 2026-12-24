@@ -1,0 +1,21 @@
+{
+  "id": "shrink",
+  "title": "Shrink",
+  "category": "arrows",
+  "tags": ["collapse", "reduce", "smaller", "close", "compact"],
+  "allow": {
+    "lucide": "nothing but straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "line": [20.25, 3.75, 14.25, 9.75],
+      "repeat": [2, 12, 12]
+    },
+    {
+      "role": "line",
+      "points": [[14.25, 3.75], [14.25, 9.75], [20.25, 9.75]],
+      "repeat": [2, 12, 12]
+    }
+  ]
+}

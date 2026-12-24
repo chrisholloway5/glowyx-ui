@@ -1,0 +1,32 @@
+{
+  "id": "light-switch",
+  "title": "Light switch",
+  "category": "home",
+  "tags": ["turn on", "lamp", "dimmer", "electrical"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [5.25, 2.25, 13.5, 19.5, 3]
+    },
+    {
+      "role": "hole",
+      "rect": [8.25, 6.75, 7.5, 10.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 12, 15.75, 12],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "rect": [7.5, 6, 9, 12, 2],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [9.75, 8.25, 4.5, 3, 0.5],
+      "only": "solid"
+    }
+  ]
+}

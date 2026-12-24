@@ -1,0 +1,20 @@
+{
+  "id": "superscript",
+  "title": "Superscript",
+  "category": "text",
+  "tags": ["exponent", "power", "above", "raised text"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 8.25, 12.75, 18.75]
+    },
+    {
+      "role": "line",
+      "line": [12.75, 8.25, 2.25, 18.75]
+    },
+    {
+      "role": "line",
+      "path": "M16.5 6a2.25 2.25 0 0 1 4.5 0c0 1-.5 1.75-1.25 2.5l-3.25 2.75h5.25"
+    }
+  ]
+}

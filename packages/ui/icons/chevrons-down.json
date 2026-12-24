@@ -1,0 +1,22 @@
+{
+  "id": "chevrons-down",
+  "title": "Double chevron down",
+  "category": "arrows",
+  "tags": ["bottom", "scroll down", "jump down", "more"],
+  "allow": {
+    "size": "two heads of the arrows, as wide as the single chevron"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[5.25, 12], [12, 5.25], [18.75, 12]],
+      "turn": 180
+    },
+    {
+      "role": "line",
+      "points": [[5.25, 18.75], [12, 12], [18.75, 18.75]],
+      "soft": true,
+      "turn": 180
+    }
+  ]
+}

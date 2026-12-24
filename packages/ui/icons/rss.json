@@ -1,0 +1,21 @@
+{
+  "id": "rss",
+  "title": "Feed",
+  "category": "connectivity",
+  "tags": ["rss", "subscribe", "blog", "news feed", "syndication"],
+  "shapes": [
+    {
+      "role": "dot",
+      "circle": [5.75, 18.25, 2]
+    },
+    {
+      "role": "line",
+      "arc": [3.75, 20.25, 9, 270, 360]
+    },
+    {
+      "role": "line",
+      "arc": [3.75, 20.25, 16.5, 270, 360],
+      "soft": true
+    }
+  ]
+}

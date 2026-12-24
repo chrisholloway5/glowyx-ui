@@ -1,0 +1,16 @@
+{
+  "id": "equals",
+  "title": "Equals",
+  "category": "math",
+  "tags": ["equal", "same", "result", "formula"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [3.75, 8.25, 20.25, 8.25]
+    },
+    {
+      "role": "line",
+      "line": [3.75, 15.75, 20.25, 15.75]
+    }
+  ]
+}

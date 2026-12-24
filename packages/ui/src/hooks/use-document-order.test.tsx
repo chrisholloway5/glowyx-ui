@@ -1,0 +1,288 @@
+import { act, render, screen } from "@testing-library/react";
+import { memo, type ReactNode, StrictMode, Suspense } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { DocumentOrder, useDocumentOrder, useOrderLookup } from "./use-document-order.js";
+
+const renders = vi.fn();
+
+function Item({ id, kind = "note", title }: { id?: string; kind?: string; title?: string }) {
+  const { ref, index } = useDocumentOrder({ kind, id, data: title && { title } });
+  renders(id);
+  return (
+    <b ref={ref} data-testid={kind}>
+      {index + 1}
+    </b>
+  );
+}
+const MemoItem = memo(Item);
+
+function Pointer({ to, kind = "note" }: { to: string; kind?: string }) {
+  const item = useOrderLookup<{ title: string }>(kind).get(to);
+  return <i>{item ? `${item.data?.title ?? "Item"} ${item.index + 1}` : "somewhere"}</i>;
+}
+
+function All({ kind = "note" }: { kind?: string }) {
+  const { items } = useOrderLookup(kind);
+  return <output>{items.map(({ id, index }) => `${id}:${index}`).join(" ")}</output>;
+}
+
+/** As the docs say for a part that wakes up later than the rest. */
+function Told({ id }: { id: string }) {
+  const { ref, index } = useDocumentOrder({ kind: "note", id });
+  return (
+    <b ref={ref} data-testid="note" suppressHydrationWarning>
+      {index + 1}
+    </b>
+  );
+}
+
+function Lost() {
+  return <b>{useDocumentOrder({ kind: "note" }).index}</b>;
+}
+
+function Look({ onRender }: { onRender: (found: unknown) => void }) {
+  onRender(useOrderLookup("note"));
+  return null;
+}
+
+const numbers = (kind = "note") =>
+  screen.queryAllByTestId(kind).map((element) => Number(element.textContent));
+const all = () => screen.getByRole("status").textContent;
+const inOrder = (children: ReactNode) => <DocumentOrder>{children}</DocumentOrder>;
+
+afterEach(() => {
+  renders.mockClear();
+  vi.restoreAllMocks();
+});
+
+describe("useDocumentOrder", () => {
+  it("numbers each kind by the place in the page, wherever the things stand", () => {
+    render(
+      inOrder(
+        <>
+          <section>
+            <Item id="a" />
+            <Item kind="figure" id="x" />
+          </section>
+          <p>
+            <Item id="b" />
+          </p>
+          <Item kind="figure" id="y" />
+        </>,
+      ),
+    );
+    expect(numbers()).toEqual([1, 2]);
+    expect(numbers("figure")).toEqual([1, 2]);
+  });
+
+  it("numbers what is put in between, and draws only those after it again", () => {
+    const { rerender } = render(
+      inOrder(["a", "b", "c"].map((id) => <MemoItem key={id} id={id} />)),
+    );
+    renders.mockClear();
+    rerender(inOrder(["a", "new", "b", "c"].map((id) => <MemoItem key={id} id={id} />)));
+    // Without waiting: a number put right later would be seen wrong first.
+    expect(numbers()).toEqual([1, 2, 3, 4]);
+    expect(renders.mock.calls.flat()).not.toContain("a");
+    expect(renders.mock.calls.flat().filter((id) => id === "c")).toHaveLength(1);
+  });
+
+  it("leaves no gap when one is taken out", () => {
+    const { rerender } = render(
+      inOrder(["a", "b", "c"].map((id) => <MemoItem key={id} id={id} />)),
+    );
+    rerender(inOrder(["a", "c"].map((id) => <MemoItem key={id} id={id} />)));
+    expect(numbers()).toEqual([1, 2]);
+  });
+
+  it("counts anew when things change places, though none of them renders", async () => {
+    const list = (ids: string[]) => inOrder(ids.map((id) => <MemoItem key={id} id={id} />));
+    const { rerender } = render(
+      <>
+        {list(["a", "b", "c"])}
+        <span />
+      </>,
+    );
+    renders.mockClear();
+    await act(async () =>
+      rerender(
+        <>
+          {list(["c", "a", "b"])}
+          <span />
+        </>,
+      ),
+    );
+    expect(numbers()).toEqual([1, 2, 3]);
+  });
+
+  it("counts nothing twice in Strict Mode, with ids of its own or of the app", () => {
+    render(
+      <StrictMode>
+        {inOrder(
+          <>
+            <Item />
+            <Item id="b" />
+            <Item />
+            <All />
+          </>,
+        )}
+      </StrictMode>,
+    );
+    expect(numbers()).toEqual([1, 2, 3]);
+    expect(all()?.split(" ")).toHaveLength(3);
+  });
+
+  it("gives the browser the numbers that the server sent", async () => {
+    const page = (
+      <StrictMode>
+        {inOrder(
+          <>
+            <Pointer to="b" />
+            <Item id="a" title="First" />
+            <Item />
+            <Item id="b" title="Last" />
+            <Pointer to="b" />
+            <All />
+          </>,
+        )}
+      </StrictMode>
+    );
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(page);
+    document.body.append(host);
+    expect(numbers()).toEqual([1, 2, 3]);
+    // What is asked for before it was rendered isn't known yet.
+    expect([...host.querySelectorAll("i")].map((i) => i.textContent)).toEqual([
+      "somewhere",
+      "Last 3",
+    ]);
+    vi.mocked(console.error).mockClear();
+    const problem = vi.fn();
+    const root = await act(async () => hydrateRoot(host, page, { onRecoverableError: problem }));
+    expect(problem).not.toHaveBeenCalled();
+    expect(console.error).not.toHaveBeenCalled();
+    expect(numbers()).toEqual([1, 2, 3]);
+    expect(host.querySelector("i")?.textContent).toBe("Last 3");
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("puts the numbers right once a part that came late wakes up", async () => {
+    const page = inOrder(
+      <>
+        <Item id="a" />
+        <Suspense>
+          <Told id="late" />
+        </Suspense>
+        <Told id="after" />
+      </>,
+    );
+    const host = document.createElement("div");
+    host.innerHTML = renderToString(page);
+    document.body.append(host);
+    const problem = vi.fn();
+    const root = await act(async () => hydrateRoot(host, page, { onRecoverableError: problem }));
+    expect(problem).not.toHaveBeenCalled();
+    expect(numbers()).toEqual([1, 2, 3]);
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("gives two things with one id one number, and warns", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { rerender } = render(
+      inOrder(["1", "2", "3"].map((key) => <Item key={key} id={key === "3" ? "b" : "a"} />)),
+    );
+    expect(numbers()).toEqual([1, 1, 2]);
+    expect(warn).toHaveBeenCalledOnce();
+    expect(warn.mock.calls[0]?.[0]).toContain('id "a"');
+    // The second one stays when the first goes.
+    rerender(inOrder(["2", "3"].map((key) => <Item key={key} id={key === "3" ? "b" : "a"} />)));
+    expect(numbers()).toEqual([1, 2]);
+  });
+
+  it("says when its ref is on nothing", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(inOrder(<Lost />));
+    expect(warn.mock.calls[0]?.[0]).toContain("Put its ref on one");
+  });
+
+  it("says what is missing outside of a DocumentOrder", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() => render(<Item />)).toThrow(/no <DocumentOrder> around it.*"note"/);
+    expect(() => render(<DocumentOrder kinds={["figure"]}>{<Item />}</DocumentOrder>)).toThrow(
+      /"note"/,
+    );
+  });
+
+  it("counts only its own kinds, and leaves the others to the one around it", () => {
+    render(
+      inOrder(
+        <>
+          <Item id="a" />
+          <Item kind="figure" id="x" />
+          <DocumentOrder kinds={["note"]}>
+            <Item id="b" />
+            <Item kind="figure" id="y" />
+          </DocumentOrder>
+          <Item id="c" />
+        </>,
+      ),
+    );
+    expect(numbers()).toEqual([1, 1, 2]);
+    expect(numbers("figure")).toEqual([1, 2]);
+  });
+
+  it("compares the places of 500 things a few times for each change, not for each thing", () => {
+    const ids = Array.from({ length: 500 }, (_, i) => `n${i}`);
+    const compare = vi.spyOn(Node.prototype, "compareDocumentPosition");
+    const list = (ids: string[]) => inOrder(ids.map((id) => <MemoItem key={id} id={id} />));
+    const { rerender } = render(list(ids));
+    // They come in the order of the page: one look along the row.
+    expect(compare.mock.calls.length).toBeLessThan(1_000);
+    compare.mockClear();
+    rerender(list(["first", ...ids]));
+    expect(numbers().slice(0, 3)).toEqual([1, 2, 3]);
+    expect(numbers().at(-1)).toBe(501);
+    expect(compare.mock.calls.length).toBeLessThan(10_000);
+  });
+});
+
+describe("useOrderLookup", () => {
+  it("finds what stands further down, and hears of new data", () => {
+    const page = (title: string) =>
+      inOrder(
+        <>
+          <Pointer to="b" />
+          <Item id="a" />
+          <Item id="b" title={title} />
+          <All />
+        </>,
+      );
+    const { rerender, container } = render(page("Harbour"));
+    expect(container.querySelector("i")?.textContent).toBe("Harbour 2");
+    expect(all()).toBe("a:0 b:1");
+    rerender(page("Lighthouse"));
+    expect(container.querySelector("i")?.textContent).toBe("Lighthouse 2");
+  });
+
+  it("keeps the same answer while nothing changes", () => {
+    const seen = new Set<unknown>();
+    const page = () =>
+      inOrder(
+        <>
+          <Item id="a" title="Same" />
+          <Look onRender={(found) => seen.add(found)} />
+        </>,
+      );
+    const { rerender } = render(page());
+    const first = seen.size;
+    // The data is another object each time, with the same words.
+    rerender(page());
+    rerender(page());
+    expect(seen.size).toBe(first);
+  });
+});

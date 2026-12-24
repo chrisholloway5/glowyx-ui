@@ -1,0 +1,287 @@
+{
+  "title": "Effects",
+  "description": "Shadows, glows, blur, glass and gradients, by what they are for.",
+  "tokens": {
+    "shadow-color": {
+      "type": "color",
+      "description": "The colour of every shadow. Dark, with a little of the theme's hue, and never the text colour, which is near white at night.",
+      "light": "oklch(0.18 0.02 265)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": "oklch(0 0 0 / 0)",
+      "utility": false
+    },
+    "glowyx-shadow-strength": {
+      "type": "number",
+      "description": "How strong the shadow steps and the ready shadows are: 0 for none, 2 for twice as strong. At night they are doubled anyway.",
+      "derives": "1"
+    },
+    "glowyx-shadow-hard": {
+      "type": "color",
+      "description": "The colour of the shadows without blur, which are drawn like a shape.",
+      "derives": "var(--foreground)",
+      "utility": false
+    },
+    "glowyx-shadow-xs": {
+      "type": "shadow",
+      "description": "A shadow for what lies on the page: a button, a field.",
+      "derives": "0 1px 2px color-mix(in oklab, var(--shadow-color, #000) calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-shadow-sm": {
+      "type": "shadow",
+      "description": "A shadow for a small thing a little above the page.",
+      "derives": "0 1px 3px color-mix(in oklab, var(--shadow-color, #000) calc(9% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent), 0 1px 2px -1px color-mix(in oklab, var(--shadow-color, #000) calc(9% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-shadow-md": {
+      "type": "shadow",
+      "description": "A shadow for a card that lifts under the pointer.",
+      "derives": "0 4px 6px -1px color-mix(in oklab, var(--shadow-color, #000) calc(9% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent), 0 2px 4px -2px color-mix(in oklab, var(--shadow-color, #000) calc(9% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-shadow-lg": {
+      "type": "shadow",
+      "description": "A shadow for what floats: a bar, a small popup.",
+      "derives": "0 10px 15px -3px color-mix(in oklab, var(--shadow-color, #000) calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent), 0 4px 6px -4px color-mix(in oklab, var(--shadow-color, #000) calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-shadow-xl": {
+      "type": "shadow",
+      "description": "A shadow for a large popup.",
+      "derives": "0 20px 25px -5px color-mix(in oklab, var(--shadow-color, #000) calc(11% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent), 0 8px 10px -6px color-mix(in oklab, var(--shadow-color, #000) calc(11% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-shadow-2xl": {
+      "type": "shadow",
+      "description": "The deepest shadow, for what is far above the page.",
+      "derives": "0 25px 50px -12px color-mix(in oklab, var(--shadow-color, #000) calc(26% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-shadow-inset-sm": {
+      "type": "shadow",
+      "description": "A faint shade inside the upper edge.",
+      "derives": "inset 0 1px 1px color-mix(in oklab, var(--shadow-color, #000) calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-shadow-inset-md": {
+      "type": "shadow",
+      "description": "A shade inside the upper edge, as of a well.",
+      "derives": "inset 0 2px 4px color-mix(in oklab, var(--shadow-color, #000) calc(7% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-shadow-inset-lg": {
+      "type": "shadow",
+      "description": "A deep shade inside the upper edge.",
+      "derives": "inset 0 4px 8px color-mix(in oklab, var(--shadow-color, #000) calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-shadow-control": {
+      "type": "shadow",
+      "description": "The shadow of buttons and fields.",
+      "derives": "0 1px 2px 0 rgb(0 0 0 / 0.05)"
+    },
+    "glowyx-shadow-card": {
+      "type": "shadow",
+      "description": "The shadow of cards.",
+      "derives": "0 1px 2px 0 color-mix(in oklab, var(--foreground) 6%, transparent)"
+    },
+    "glowyx-shadow-popup": {
+      "type": "shadow",
+      "description": "The shadow of menus, lists and popovers.",
+      "derives": "var(--popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2))"
+    },
+    "glowyx-shadow-dialog": {
+      "type": "shadow",
+      "description": "The shadow of dialogs.",
+      "derives": "var(--popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2))"
+    },
+    "glowyx-shadow-floating": {
+      "type": "shadow",
+      "description": "The shadow of what stays above the page while it scrolls.",
+      "derives": "var(--popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2))"
+    },
+    "glowyx-shadow-drag": {
+      "type": "shadow",
+      "description": "The shadow of what is being dragged. The deepest of the roles.",
+      "derives": "0 28px 56px -12px color-mix(in oklab, var(--shadow-color, #000) calc(32% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent), 0 10px 20px -8px color-mix(in oklab, var(--shadow-color, #000) calc(16% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))), transparent)"
+    },
+    "glowyx-glow-strength": {
+      "type": "number",
+      "description": "How strong all glows are: 0 for none, 2 for twice as strong.",
+      "derives": "1"
+    },
+    "glowyx-glow-sm": {
+      "type": "size",
+      "description": "The blur of a glow close to its thing.",
+      "derives": "12px"
+    },
+    "glowyx-glow-md": {
+      "type": "size",
+      "description": "The blur of a glow as most glows have it.",
+      "derives": "24px"
+    },
+    "glowyx-glow-lg": {
+      "type": "size",
+      "description": "The blur of a glow that reaches far.",
+      "derives": "48px"
+    },
+    "glowyx-glow-xl": {
+      "type": "size",
+      "description": "The blur of a glow that fills a corner of the page.",
+      "derives": "96px"
+    },
+    "glowyx-glow-brand": {
+      "type": "shadow",
+      "description": "A glow in the colour of the theme's first light, as a box shadow.",
+      "derives": "0 0 var(--glowyx-glow-md, 24px) color-mix(in oklab, var(--glow-1) calc(35% * var(--glowyx-glow-strength, 1)), transparent)"
+    },
+    "glowyx-glow-primary": {
+      "type": "shadow",
+      "description": "A glow in the colour of the main colour, as a box shadow.",
+      "derives": "0 0 var(--glowyx-glow-md, 24px) color-mix(in oklab, var(--primary) calc(35% * var(--glowyx-glow-strength, 1)), transparent)"
+    },
+    "glowyx-glow-success": {
+      "type": "shadow",
+      "description": "A glow in the colour of success, as a box shadow.",
+      "derives": "0 0 var(--glowyx-glow-md, 24px) color-mix(in oklab, var(--success) calc(35% * var(--glowyx-glow-strength, 1)), transparent)"
+    },
+    "glowyx-glow-warning": {
+      "type": "shadow",
+      "description": "A glow in the colour of warning, as a box shadow.",
+      "derives": "0 0 var(--glowyx-glow-md, 24px) color-mix(in oklab, var(--warning) calc(35% * var(--glowyx-glow-strength, 1)), transparent)"
+    },
+    "glowyx-glow-info": {
+      "type": "shadow",
+      "description": "A glow in the colour of information, as a box shadow.",
+      "derives": "0 0 var(--glowyx-glow-md, 24px) color-mix(in oklab, var(--info) calc(35% * var(--glowyx-glow-strength, 1)), transparent)"
+    },
+    "glowyx-glow-error": {
+      "type": "shadow",
+      "description": "A glow in the colour of what went wrong, as a box shadow.",
+      "derives": "0 0 var(--glowyx-glow-md, 24px) color-mix(in oklab, var(--destructive) calc(35% * var(--glowyx-glow-strength, 1)), transparent)"
+    },
+    "glowyx-glow-focus": {
+      "type": "shadow",
+      "description": "A glow round what has the keyboard's focus, beside its ring. None by default.",
+      "derives": "0 0 #0000"
+    },
+    "glowyx-glow-text": {
+      "type": "shadow",
+      "description": "A glow behind large headings, as a text shadow. None by default.",
+      "derives": "0 0 #0000"
+    },
+    "glowyx-blur-sm": {
+      "type": "size",
+      "description": "The blur behind a thin veil.",
+      "derives": "4px"
+    },
+    "glowyx-blur-md": {
+      "type": "size",
+      "description": "The blur behind a pane one can see through.",
+      "derives": "8px"
+    },
+    "glowyx-blur-lg": {
+      "type": "size",
+      "description": "The blur behind frosted glass.",
+      "derives": "16px"
+    },
+    "glowyx-blur-xl": {
+      "type": "size",
+      "description": "The blur of large soft shapes in the background.",
+      "derives": "32px"
+    },
+    "glowyx-glass-tint": {
+      "type": "color",
+      "description": "The colour of frosted surfaces.",
+      "derives": "var(--card)",
+      "utility": false
+    },
+    "glowyx-glass-alpha": {
+      "type": "number",
+      "description": "How dense frosted surfaces are. More or less than 80% moves all three strengths by as much.",
+      "derives": "80%"
+    },
+    "glowyx-glass-saturation": {
+      "type": "number",
+      "description": "How much stronger the colours behind frosted surfaces look.",
+      "derives": "1.4"
+    },
+    "glowyx-gradient-brand": {
+      "type": "gradient",
+      "description": "The theme's two main lights in one run.",
+      "derives": "linear-gradient(135deg in oklab, var(--glow-1), var(--glow-2))"
+    },
+    "glowyx-gradient-surface": {
+      "type": "gradient",
+      "description": "A barely lighter upper edge for cards and sections.",
+      "derives": "linear-gradient(in oklab, color-mix(in oklab, var(--card), var(--background) 40%), var(--card))"
+    },
+    "glowyx-gradient-text": {
+      "type": "gradient",
+      "description": "The fill of large headings that have one.",
+      "derives": "linear-gradient(in oklab, var(--foreground), color-mix(in oklab, var(--foreground) 78%, var(--background)))"
+    },
+    "glowyx-gradient-line": {
+      "type": "gradient",
+      "description": "The theme's three lights along an edge.",
+      "derives": "linear-gradient(135deg in oklab, var(--glow-1), var(--glow-2), var(--glow-3))"
+    },
+    "glowyx-gradient-control": {
+      "type": "gradient",
+      "description": "Lies over the fill of the main button. None by default.",
+      "derives": "none"
+    },
+    "glowyx-angle": {
+      "type": "keyword",
+      "description": "The direction of the ready-made gradients.",
+      "derives": "135deg"
+    },
+    "glowyx-gradient-at": {
+      "type": "keyword",
+      "description": "The point that the ready-made radial gradients start from.",
+      "derives": "30% 20%"
+    },
+    "glowyx-edge-color": {
+      "type": "color",
+      "description": "The colour of a line or an edge from the effects. By default each has its own, most the border's.",
+      "derives": "var(--border)",
+      "utility": false
+    },
+    "glowyx-edge-radius": {
+      "type": "radius",
+      "description": "The corner that dashed, dotted and marked edges follow, for a box whose corner isn't one of the theme's.",
+      "derives": "calc(var(--radius) * 1.25)"
+    },
+    "glowyx-edge-out": {
+      "type": "size",
+      "description": "How far outside its box's padding an edge is drawn: the width of a border that the box has already.",
+      "derives": "0px"
+    },
+    "glowyx-grain": {
+      "type": "number",
+      "description": "How strong the grain on large surfaces is, from 0 to 1.",
+      "derives": "0"
+    },
+    "glowyx-seam": {
+      "type": "keyword",
+      "description": "A whole outline inside a card's edge, such as a dashed seam.",
+      "derives": "none"
+    },
+    "glowyx-opacity-disabled": {
+      "type": "number",
+      "description": "How much is left of a control that is out of use.",
+      "derives": "0.5"
+    },
+    "glowyx-opacity-quiet": {
+      "type": "number",
+      "description": "How much is left of what stands back, such as an icon beside a title.",
+      "derives": "0.7"
+    },
+    "glowyx-opacity-veil": {
+      "type": "number",
+      "description": "How dense a veil over a picture is.",
+      "derives": "0.22"
+    },
+    "glowyx-disabled-line": {
+      "type": "keyword",
+      "description": "The style of the edge of a control that is out of use: solid, or dashed.",
+      "derives": "solid"
+    },
+    "glowyx-disabled-filter": {
+      "type": "keyword",
+      "description": "A filter on a control that is out of use, such as grayscale(1).",
+      "derives": "none"
+    }
+  }
+}

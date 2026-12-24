@@ -1,0 +1,24 @@
+{
+  "id": "snowflake",
+  "title": "Snowflake",
+  "category": "weather",
+  "tags": ["cold", "winter", "frozen", "freeze", "frost"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 21.75],
+      "repeat": [3, 12, 12]
+    },
+    {
+      "role": "line",
+      "points": [[9.5, 3.75], [12, 6.25], [14.5, 3.75]],
+      "repeat": [6, 12, 12],
+      "soft": true
+    }
+  ]
+}

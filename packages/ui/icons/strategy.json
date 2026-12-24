@@ -1,0 +1,28 @@
+{
+  "id": "strategy",
+  "title": "Strategy",
+  "category": "business",
+  "tags": ["tactics", "plan", "playbook", "approach"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [6, 18, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [15.75, 2.25, 21.75, 8.25]
+    },
+    {
+      "role": "line",
+      "line": [21.75, 2.25, 15.75, 8.25]
+    },
+    {
+      "role": "line",
+      "path": "M12.75 18.75a6 6 0 0 0 6-6v-1.5"
+    },
+    {
+      "role": "line",
+      "points": [[15.75, 14.25], [18.75, 11.25], [21.75, 14.25]]
+    }
+  ]
+}

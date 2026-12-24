@@ -13,5 +13,12 @@ Thumbs.db
 *.log
 playwright-report/
 test-results/
-apps/docs/public/r/
 next-env.d.ts
+
+# Written by scripts/docs/write-pages.ts: a route for every piece, and the lists that pages read. A
+# .d.ts stands in for a list in a checkout that hasn't written any yet.
+apps/docs/src/app/**/(pieces)/
+apps/docs/src/generated/*
+!apps/docs/src/generated/*.d.ts
+# Written before a build: the registry, code, search, themes, icons, fonts and pictures
+apps/docs/public/*

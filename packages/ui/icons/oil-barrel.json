@@ -1,0 +1,24 @@
+{
+  "id": "oil-barrel",
+  "title": "Oil barrel",
+  "category": "tools",
+  "tags": ["petroleum", "crude", "fuel", "chemicals"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [5.25, 2.25, 13.5, 19.5, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 6.75, 18.75, 6.75]
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 17.25, 18.75, 17.25]
+    },
+    {
+      "role": "dot",
+      "path": "M12 8.75c1.5 1.5 2.5 2.75 2.5 4a2.5 2.5 0 0 1-5 0c0-1.25 1-2.5 2.5-4z"
+    }
+  ]
+}

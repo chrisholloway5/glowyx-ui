@@ -1,0 +1,22 @@
+{
+  "id": "playing-cards",
+  "title": "Playing cards",
+  "category": "games",
+  "tags": ["card game", "poker", "casino", "deck"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [4, 3.5, 10.5, 15, 2.25],
+      "turn": [-15, 9.25, 11]
+    },
+    {
+      "role": "body",
+      "rect": [11.25, 5.25, 10.5, 16.5, 2.25],
+      "clear": 1.5
+    },
+    {
+      "role": "dot",
+      "path": "M16.5 11.5a2 2 0 0 1 2.75 2.75L16.5 17.25 13.75 14.25a2 2 0 0 1 2.75-2.75z"
+    }
+  ]
+}

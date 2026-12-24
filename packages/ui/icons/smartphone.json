@@ -1,0 +1,11 @@
+{
+  "id": "smartphone",
+  "title": "Smartphone",
+  "category": "devices",
+  "tags": ["mobile", "phone", "cell", "device", "app"],
+  "shapes": [
+    {
+      "part": "smartphone"
+    }
+  ]
+}

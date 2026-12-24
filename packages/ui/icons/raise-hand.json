@@ -1,0 +1,19 @@
+{
+  "id": "raise-hand",
+  "title": "Raise hand",
+  "category": "communication",
+  "tags": ["ask to speak", "question", "volunteer", "attention"],
+  "shapes": [
+    {
+      "part": "hand"
+    },
+    {
+      "role": "line",
+      "line": [5.25, 4.5, 3.75, 3]
+    },
+    {
+      "role": "line",
+      "line": [20.25, 3.75, 21.75, 2.25]
+    }
+  ]
+}

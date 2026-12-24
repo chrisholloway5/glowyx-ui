@@ -1,0 +1,26 @@
+{
+  "id": "transfer",
+  "title": "Money transfer",
+  "category": "business",
+  "tags": ["send money", "exchange", "wire", "remittance"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 3.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 11.25, 12, 12.75]
+    },
+    {
+      "role": "line",
+      "line": [2.25, 5.25, 21, 5.25],
+      "repeat": [2, 12, 12]
+    },
+    {
+      "role": "line",
+      "points": [[18, 2.25], [21, 5.25], [18, 8.25]],
+      "repeat": [2, 12, 12]
+    }
+  ]
+}

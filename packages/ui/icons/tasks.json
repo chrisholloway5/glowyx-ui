@@ -1,0 +1,21 @@
+{
+  "id": "tasks",
+  "title": "Tasks",
+  "category": "work",
+  "tags": ["todo", "to dos", "backlog", "my work", "issues"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [6.75, 3.75, 15, 10.5, 3]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 8.25, 15, 12, 3],
+      "clear": 1.5
+    },
+    {
+      "role": "cut",
+      "points": [[6.5, 14.5], [8.75, 16.75], [13, 11.75]]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "list-tree",
+  "title": "Nested list",
+  "category": "text",
+  "tags": ["outline", "hierarchy", "tree view", "nested"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 5.25, 15.75, 5.25]
+    },
+    {
+      "role": "line",
+      "points": [[5.25, 5.25], [5.25, 12], [9.75, 12]],
+      "r": 2.25,
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [9.75, 12, 21.75, 12]
+    },
+    {
+      "role": "line",
+      "points": [[12.75, 12], [12.75, 18.75], [17.25, 18.75]],
+      "r": 2.25,
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [17.25, 18.75, 21.75, 18.75]
+    }
+  ]
+}

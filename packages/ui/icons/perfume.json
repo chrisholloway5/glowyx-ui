@@ -1,0 +1,36 @@
+{
+  "id": "perfume",
+  "title": "Perfume",
+  "category": "fashion",
+  "tags": ["fragrance", "scent", "cosmetics", "beauty"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [5.25, 9.75, 15, 12, 3]
+    },
+    {
+      "role": "body",
+      "rect": [9.75, 2.25, 6, 4.5, 1]
+    },
+    {
+      "role": "line",
+      "line": [12.75, 6.75, 12.75, 9.75]
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 15.75, 15.75, 15.75]
+    },
+    {
+      "role": "dot",
+      "circle": [5.75, 2.75, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [5.75, 6.25, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [2.75, 4.5, 1]
+    }
+  ]
+}

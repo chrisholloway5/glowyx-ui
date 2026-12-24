@@ -1,0 +1,16 @@
+{
+  "id": "strikethrough",
+  "title": "Strikethrough",
+  "category": "text",
+  "tags": ["crossed out", "deleted text", "format", "strike"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M16.75 5.25A5 5 0 0 0 12.25 2.25H11a4.75 4.75 0 0 0-4.75 4.75v.25a4.75 4.75 0 0 0 4.75 4.75H13a4.75 4.75 0 0 1 4.75 4.75v.25a4.75 4.75 0 0 1-4.75 4.75H11.75A5 5 0 0 1 7.25 18.75"
+    },
+    {
+      "role": "line",
+      "line": [2.25, 12, 21.75, 12]
+    }
+  ]
+}

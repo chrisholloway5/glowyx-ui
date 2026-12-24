@@ -1,0 +1,14 @@
+{
+  "id": "folder-lock",
+  "title": "Locked folder",
+  "category": "files",
+  "tags": ["private folder", "protected", "restricted", "secure"],
+  "shapes": [
+    {
+      "part": "folder"
+    },
+    {
+      "part": "badge-lock"
+    }
+  ]
+}

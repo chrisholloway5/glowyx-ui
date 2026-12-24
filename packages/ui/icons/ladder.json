@@ -1,0 +1,36 @@
+{
+  "id": "ladder",
+  "title": "Ladder",
+  "category": "tools",
+  "tags": ["climb", "steps", "decorate", "career steps"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [6.75, 3.75, 6.75, 20.25],
+      "turn": 20
+    },
+    {
+      "role": "line",
+      "line": [17.25, 3.75, 17.25, 20.25],
+      "turn": 20
+    },
+    {
+      "role": "line",
+      "line": [6.75, 6.75, 17.25, 6.75],
+      "soft": true,
+      "turn": 20
+    },
+    {
+      "role": "line",
+      "line": [6.75, 12, 17.25, 12],
+      "soft": true,
+      "turn": 20
+    },
+    {
+      "role": "line",
+      "line": [6.75, 17.25, 17.25, 17.25],
+      "soft": true,
+      "turn": 20
+    }
+  ]
+}

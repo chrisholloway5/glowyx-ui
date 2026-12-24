@@ -1,0 +1,18 @@
+{
+  "id": "face-plus",
+  "title": "Add reaction",
+  "category": "people",
+  "tags": ["react", "emoji picker", "insert emoji", "respond"],
+  "shapes": [
+    {
+      "part": "face"
+    },
+    {
+      "role": "cut",
+      "arc": [10.5, 12.5, 3.75, 55, 150]
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
+}

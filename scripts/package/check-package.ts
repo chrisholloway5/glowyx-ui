@@ -58,7 +58,8 @@ function check(): string[] {
   const tarball = join(folder, packed.filename);
   if (!run("publint/src/cli.js", ["run", tarball, "--strict"])) problems.push("publint failed");
   // The package is ES modules only, and its stylesheets have no types to find.
-  const attw = ["--profile", "esm-only", "--exclude-entrypoints", "styles.css", "theme.css"];
+  const stylesheets = Object.keys(manifest.exports ?? {}).filter((path) => path.endsWith(".css"));
+  const attw = ["--profile", "esm-only", "--exclude-entrypoints", ...stylesheets];
   if (!run("@arethetypeswrong/cli/dist/index.js", [tarball, ...attw])) {
     problems.push("@arethetypeswrong/cli failed");
   }

@@ -1,0 +1,21 @@
+{
+  "id": "aperture",
+  "title": "Aperture",
+  "category": "media",
+  "tags": ["lens", "shutter", "photography", "f-stop", "exposure"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "hole",
+      "polygon": [12, 12, 4.25, 6],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [15.75, 3, 15.75, 14],
+      "repeat": [6, 12, 12]
+    }
+  ]
+}

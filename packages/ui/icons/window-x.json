@@ -1,0 +1,14 @@
+{
+  "id": "window-x",
+  "title": "Window with cross",
+  "category": "layout",
+  "tags": ["close window", "quit", "page error", "exit app"],
+  "shapes": [
+    {
+      "part": "window"
+    },
+    {
+      "part": "badge-cross"
+    }
+  ]
+}

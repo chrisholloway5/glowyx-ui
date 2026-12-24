@@ -1,0 +1,32 @@
+{
+  "id": "fan",
+  "title": "Fan",
+  "category": "home",
+  "tags": ["cooling", "ventilation", "air", "blower"],
+  "allow": {
+    "gap": "the feet of the blades meet on the hub"
+  },
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M11 11.25C8.75 10 7.5 7.75 8 5.75c.5-2 2-3 4-3 2.25 0 3.5 1.5 3 3.5-.5 1.75-2 2.5-2 5z",
+      "repeat": [3, 12, 13.25]
+    },
+    {
+      "role": "body",
+      "circle": [12, 13.25, 2.25],
+      "clear": 0,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [12, 13.25, 3],
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "circle": [12, 13.25, 1.25],
+      "only": "solid"
+    }
+  ]
+}

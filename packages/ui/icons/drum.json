@@ -1,0 +1,17 @@
+{
+  "id": "drum",
+  "title": "Drum",
+  "category": "audio",
+  "tags": ["percussion", "beat", "instrument", "rhythm"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 11.25c0-2.5 4.25-4.5 9.75-4.5s9.75 2 9.75 4.5v5.25c0 2.5-4.25 4.5-9.75 4.5s-9.75-2-9.75-4.5z"
+    },
+    { "role": "hole", "ellipse": [12, 11.25, 9.75, 4.5] },
+    { "role": "cut", "line": [6.75, 15.25, 6.75, 20] },
+    { "role": "cut", "line": [17.25, 15.25, 17.25, 20] },
+    { "role": "line", "line": [2.25, 2.75, 9.75, 10.25] },
+    { "role": "line", "line": [21.75, 2.75, 14.25, 10.25] }
+  ]
+}

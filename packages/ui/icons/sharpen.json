@@ -1,0 +1,20 @@
+{
+  "id": "sharpen",
+  "title": "Sharpen",
+  "category": "media",
+  "tags": ["clarity", "detail", "enhance", "crisp"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 2.75], [21.75, 20.25], [2.25, 20.25]],
+      "r": 0.75,
+      "close": true
+    },
+    {
+      "role": "dot",
+      "points": [[12, 9], [16.5, 17.25], [7.5, 17.25]],
+      "r": 0.25,
+      "close": true
+    }
+  ]
+}

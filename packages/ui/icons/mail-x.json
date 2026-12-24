@@ -1,0 +1,14 @@
+{
+  "id": "mail-x",
+  "title": "Mail with cross",
+  "category": "communication",
+  "tags": ["bounced", "unsubscribe", "delivery failed", "undelivered"],
+  "shapes": [
+    {
+      "part": "mail"
+    },
+    {
+      "part": "badge-cross"
+    }
+  ]
+}

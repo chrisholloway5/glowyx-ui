@@ -22,6 +22,9 @@ function pack(change: Record<string, string | null> = {}): PackageFiles {
     ["dist/lib/a.js", ""],
     ["dist/lib/a.d.ts", ""],
     ["dist/styles.css", ""],
+    // For design tools.
+    ["dist/tokens.json", ""],
+    ["dist/tokens.resolver.json", ""],
   ]);
   for (const [path, text] of Object.entries(change)) {
     if (text === null) files.delete(path);
@@ -56,6 +59,7 @@ describe("packedProblems", () => {
     "dist/components/button.test.js",
     "dist/index.js.map",
     "dist/tsconfig.tsbuildinfo",
+    "dist/lib/tokens.json",
     "test/setup.ts",
   ])("refuses %s", (path) => {
     expect(packedProblems(pack({ [path]: "" }), manifest)).toEqual([`${path} should not be there`]);

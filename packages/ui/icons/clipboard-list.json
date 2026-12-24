@@ -1,0 +1,41 @@
+{
+  "id": "clipboard-list",
+  "title": "Clipboard with list",
+  "category": "files",
+  "tags": ["checklist", "survey", "tasks", "inventory", "orders"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 3.75, 16.5, 18, 3.75]
+    },
+    {
+      "role": "body",
+      "rect": [8.25, 2.25, 7.5, 3, 1.5],
+      "clear": 1.5
+    },
+    {
+      "role": "dot",
+      "circle": [8.25, 11.25, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [8.25, 14.25, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [8.25, 17.25, 1]
+    },
+    {
+      "role": "cut",
+      "line": [11.75, 11.25, 15.75, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [11.75, 14.25, 15.75, 14.25]
+    },
+    {
+      "role": "cut",
+      "line": [11.75, 17.25, 15.75, 17.25]
+    }
+  ]
+}

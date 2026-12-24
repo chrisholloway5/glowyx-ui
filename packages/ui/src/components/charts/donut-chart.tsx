@@ -5,12 +5,25 @@ import {
   type ForwardedRef,
   forwardRef,
   type ReactElement,
+  type ReactNode,
   type RefAttributes,
   useId,
   useMemo,
+  useRef,
   useState,
 } from "react";
+import { useOwnState } from "../../hooks/chart-context.js";
+import { useChartMotion } from "../../hooks/use-chart-motion.js";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { arcPath, shareAngles } from "../../lib/arc-path.js";
+import {
+  isPart,
+  mergeShares,
+  OTHER_SHARE,
+  type ShareRow,
+  shareColors,
+} from "../../lib/chart-shares.js";
 import {
   type ChartSeries,
   chartColors,
@@ -24,7 +37,8 @@ import {
   shares,
   valueFormat,
 } from "../../lib/chart-utils.js";
-import { useChartLocale } from "./chart-parts.js";
+import { PatternDefs, patternMark } from "./chart-patterns.js";
+import { ChartShareTable } from "./chart-share-table.js";
 
 export interface DonutChartOwnProps<T extends object> {
   /** One row per segment, drawn clockwise from the top in the order given. The chart never sorts. */
@@ -49,89 +63,65 @@ export interface DonutChartOwnProps<T extends object> {
   indexLabel?: string | undefined;
   noValueLabel?: string | undefined;
   emptyLabel?: string | undefined;
+  /** A whole ring, or the upper half of one, which is half as high. Default "full". */
+  shape?: "full" | "half" | undefined;
+  /** How wide the ring's band is: 8, 18 or 28% of its width. Default "md". */
+  thickness?: "thin" | "md" | "thick" | undefined;
+  /** The most the ring grows to: 8, 12 or 16rem. The legend takes the rest. Default "md". */
+  size?: "sm" | "md" | "lg" | undefined;
+  /** Square ends, or round ones that stay inside the segment. Default "square". */
+  corner?: "square" | "round" | undefined;
+  /** Tells segments apart by pattern as well as by colour. Default false. */
+  patterns?: boolean | undefined;
+  /** Beside the ring, always below it, or for screen readers alone. Default "end", which goes below in a narrow place. */
+  legend?: "end" | "bottom" | "none" | undefined;
+  /** What stands in the middle while no segment is pointed at or picked: the total, the largest, or never anything. Default "total". */
+  center?: "total" | "largest" | "none" | undefined;
+  /** Your own content for the middle, in place of `center`. */
+  children?: ReactNode | undefined;
+  /** The picked segment, by its text in the index field or by `idKey`, when you hold it. */
+  value?: string | null | undefined;
+  /** The segment that is picked to begin with. */
+  defaultValue?: string | null | undefined;
+  /** The segment that was picked, and null when it is pressed again. With it the legend's names are buttons, so with `legend="none"` nothing can be picked. */
+  onValueChange?: ((value: string | null) => void) | undefined;
+  /** The field that holds a row's id, where two rows may have the same name. Default the index field. */
+  idKey?: LabelKey<T> | undefined;
 }
 
 export type DonutChartProps<T extends object> = DonutChartOwnProps<T> &
-  Omit<PartProps<"figure">, "children">;
+  Omit<PartProps<"figure">, "children" | "defaultValue">;
 
 /** The props with the row type erased, which `forwardRef` needs: the exported chart is cast back to its generic form. */
-type ErasedProps = Omit<DonutChartOwnProps<object>, "data" | "index" | "series"> &
-  Omit<PartProps<"figure">, "children"> & {
+type ErasedProps = Omit<DonutChartOwnProps<object>, "data" | "index" | "series" | "idKey"> &
+  Omit<PartProps<"figure">, "children" | "defaultValue"> & {
     data: readonly object[];
     index: string;
+    idKey?: string | undefined;
     series: Omit<ChartSeries, "color">;
   };
 
-const RADIUS = 41;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+/** The width of the band in a ring 100 wide. */
+const strokes = { thin: 8, md: 18, thick: 28 } as const;
+/** The radius of the hole that the texts in the middle were measured in. */
+const HOLE = 32;
 /** The space after each segment. */
 const GAP = 1;
-/**
- * The least of the ring that a value takes: its gap, and as much again to be seen. A shorter arc would
- * draw next to nothing. The larger segments make the room, unless hundreds are all as small.
- */
-const LEAST_SHARE = (2 * GAP) / CIRCUMFERENCE;
-/** The merged row's id: no row of the data has it. */
-const OTHER = -1;
+/** The most that a corner is rounded by: a thick band with half circles for ends would be hard to compare. */
+const CORNER = 6;
 
-interface DonutRow {
-  /** The row's place in the data, which labels can't be: two rows may share one. */
-  id: number;
-  label: string;
-  value: number | null;
-}
+/** The ring's greatest width, and the least room for the text when there is no data. */
+const sizes = {
+  sm: { ring: "max-w-32", alone: "w-32", empty: { full: "min-h-32", half: "min-h-16" }, px: 128 },
+  md: { ring: "max-w-48", alone: "w-48", empty: { full: "min-h-48", half: "min-h-24" }, px: 192 },
+  lg: { ring: "max-w-64", alone: "w-64", empty: { full: "min-h-64", half: "min-h-32" }, px: 256 },
+} as const;
 
-const isDrawn = (row: DonutRow): row is DonutRow & { value: number } =>
-  row.value !== null && row.value > 0;
+/** The name in the middle, inside the hole. */
+const labelWidths = { thin: "max-w-[62%]", md: "max-w-1/2", thick: "max-w-[36%]" } as const;
 
-/**
- * The rows as listed: past `max` positive ones, the largest `max` stay where they are and the rest become one last
- * row. A single row left over goes last under its own name, which "Other" would hide.
- */
-function mergeRows(
-  rows: readonly DonutRow[],
-  max: number,
-  otherLabel: string,
-): readonly DonutRow[] {
-  const drawn = rows.filter(isDrawn);
-  if (drawn.length <= max) return rows;
-  // Sorting is stable, so the earlier of two equal rows stays.
-  const rest = drawn.sort((a, b) => b.value - a.value).slice(Math.max(0, max));
-  const merged = new Set(rest.map((row) => row.id));
-  const last =
-    rest.length === 1
-      ? rest
-      : [{ id: OTHER, label: otherLabel, value: rest.reduce((sum, row) => sum + row.value, 0) }];
-  return [...rows.filter((row) => !merged.has(row.id)), ...last];
-}
-
-/**
- * Each drawn row's colour. With a colour for every row of the data, a row keeps its own whichever
- * others are drawn. A shorter list goes to the segments as drawn, up to `max` of them, and starts
- * again past its end. Where that would give the last segment the first one's colour, which it
- * touches, it takes the next.
- */
-function ringColors(
-  drawn: readonly DonutRow[],
-  rowCount: number,
-  colors: readonly string[],
-  max: number,
-): string[] {
-  return drawn.map(({ id }, i) => {
-    if (id !== OTHER && colors.length >= rowCount) return colors[id] as string;
-    if (id === OTHER || i >= max) return "var(--muted-foreground)";
-    const meetsFirst = i > 0 && i === drawn.length - 1 && i % colors.length === 0;
-    return colors[(meetsFirst ? i + 1 : i) % colors.length] as string;
-  });
-}
-
-/**
- * A name in the legend. A table column never gets narrower than its longest word, so below the
- * ring a word may break anywhere to fit. Beside it, that would squeeze every name before the ring
- * gave way, so there only a word wider than the column's cap breaks. The cap is the chart's width
- * less 19rem (the ring, the gap, and 6rem for the swatch and numbers), and never under 6rem.
- */
-const nameClasses = "min-w-0 wrap-anywhere @sm:max-w-[max(6rem,100cqi-19rem)] @sm:wrap-break-word";
+const segmentClasses =
+  "transition-opacity duration-150 data-dimmed:opacity-35 motion-reduce:transition-none";
 
 const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   {
@@ -150,224 +140,306 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
     indexLabel,
     noValueLabel = "No data",
     emptyLabel = "No data",
+    shape = "full",
+    thickness = "md",
+    size = "md",
+    corner = "square",
+    patterns = false,
+    legend = "end",
+    center = "total",
+    children,
+    value: given,
+    defaultValue,
+    onValueChange,
+    idKey,
     ...props
   },
   ref,
 ) {
   const descriptionId = useId();
-  const resolved = useChartLocale(locale);
+  const resolved = useFormatLocale(locale);
   const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
   const formatShare = useMemo(() => valueFormat(resolved, { style: "percent" }), [resolved]);
   const [hovered, setHovered] = useState<number | null>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const patternId = useId();
 
-  const rows = mergeRows(
+  const rows = mergeShares(
     data.map((row, id) => ({
       id,
+      key: labelOf(row, idKey ?? index),
       label: labelOf(row, index),
       value: readValue(row, series.key),
     })),
     maxSegments,
     otherLabel,
   );
-  const drawn = rows.filter(isDrawn);
+  const drawn = rows.filter(isPart);
   const values = drawn.map((row) => row.value);
   const sum = values.reduce((total, value) => total + value, 0);
   const percents = shares(values);
-  const palette = ringColors(
+  const palette = shareColors(
     drawn,
     data.length,
     colors?.length ? colors : chartColors,
     maxSegments,
   );
-  const drawnShares = values.map((value) => Math.max(value / sum, LEAST_SHARE));
-  const segments = ringDashes(drawnShares, CIRCUMFERENCE, GAP).map((dash, i) => {
-    const { id, label } = drawn[i] as DonutRow;
-    const color = palette[i] as string;
-    return { ...dash, id, label, color, share: formatShare.format((percents[i] as number) / 100) };
-  });
+  const half = shape === "half";
+  const pixel = 100 / sizes[size].px;
+  const stroke = strokes[thickness];
+  const radius = 50 - stroke / 2;
+  const circumference = 2 * Math.PI * radius;
+  const length = half ? circumference / 2 : circumference;
+  /**
+   * The least of the ring that a value takes: its gap, and as much again to be seen. A shorter arc would
+   * draw next to nothing. The larger segments make the room, unless hundreds are all as small.
+   */
+  const least = (2 * GAP) / length;
+  const segments = drawn.map(({ id, label }, i) => ({
+    id,
+    label,
+    color: palette[i] as string,
+    share: formatShare.format((percents[i] as number) / 100),
+  }));
   const segmentOf = new Map(segments.map((segment) => [segment.id, segment]));
 
-  const active = hovered === null ? undefined : segmentOf.get(hovered);
+  const [picked, setPicked] = useOwnState(given, defaultValue ?? null, onValueChange);
+  // A value alone shows which one is picked, and leaves picking to something else on the page.
+  const canPick =
+    legend !== "none" &&
+    (onValueChange !== undefined || (given === undefined && defaultValue !== undefined));
+  const selected =
+    picked === null ? undefined : rows.find((row) => row.key !== null && row.key === picked);
+  const pick = (row: ShareRow | undefined) => {
+    if (canPick && row && row.key !== null) setPicked(row.key === picked ? null : row.key);
+  };
+
+  const pointed = hovered === null ? undefined : segmentOf.get(hovered);
   // A row that leaves the ring while hovered fires no pointerleave, and would light up again on its return.
-  if (hovered !== null && !active) setHovered(null);
+  if (hovered !== null && !pointed) setHovered(null);
+  const active = pointed ?? (selected && segmentOf.get(selected.id));
   const hover = (id: number) => ({
     onPointerEnter: () => setHovered(id),
     onPointerLeave: () => setHovered(null),
   });
 
+  // Plain segments are dashes of one circle, which CSS moves. What has round ends or an outline is a path.
+  const paths = corner === "round" || patterns;
+  const motion = useChartMotion([values.map((value) => value / sum)], {
+    ref: ringRef,
+    series: ["share"],
+    keys: drawn.map(({ id }) => String(id)),
+    animate: paths ? "change" : "none",
+    duration: 150,
+  });
+  const handOver = (id: number) =>
+    canPick && id !== OTHER_SHARE && "cursor-(--glowyx-cursor-action,pointer)";
+  const markOf = (id: number) => ({
+    "data-slot": "donut-chart-segment",
+    "data-dimmed": active && active.id !== id ? "" : undefined,
+    ...hover(id),
+    onClick: canPick ? () => pick(drawn.find((row) => row.id === id)) : undefined,
+  });
+  const drawPaths = () =>
+    shareAngles(motion.values[0] ?? [], {
+      from: half ? -90 : 0,
+      to: half ? 90 : 360,
+      least: least * (half ? 180 : 360),
+    }).map((arc, i) => {
+      const { id, color } = segments[i] as (typeof segments)[number];
+      const look = patterns
+        ? patternMark({ id: patternId, index: i, color, patterns })
+        : {
+            className: "fill-(--chart-color) forced-colors:fill-[CanvasText]",
+            style: colorOf(color),
+          };
+      return (
+        <path
+          key={id}
+          {...markOf(id)}
+          d={arcPath({
+            ...arc,
+            inner: 50 - stroke,
+            // Half of an outline lies outside of its segment.
+            outer: patterns ? 49.5 : 50,
+            gap: segments.length > 1 ? (patterns ? 1.75 : GAP) : 0,
+            corner: corner === "round" ? Math.min(CORNER, stroke / 2) : 0,
+          })}
+          className={cn(segmentClasses, handOver(id), look.className)}
+          style={look.style}
+        />
+      );
+    });
+  const drawCircles = () =>
+    ringDashes(
+      values.map((value) => Math.max(value / sum, least)),
+      // A half ring ends without a gap.
+      half && segments.length > 1 ? length + GAP : length,
+      GAP,
+    ).map(({ length, offset }, i) => {
+      const { id, color } = segments[i] as (typeof segments)[number];
+      return (
+        <circle
+          key={id}
+          {...markOf(id)}
+          cx={50}
+          cy={50}
+          r={radius}
+          strokeWidth={stroke}
+          // A circle's dashes begin at 3 o'clock.
+          transform={half ? "rotate(180 50 50)" : undefined}
+          className={cn(
+            "fill-none stroke-(--chart-color) transition-[stroke-dasharray,stroke-dashoffset,opacity] duration-150 data-dimmed:opacity-35 motion-reduce:transition-none forced-colors:stroke-[CanvasText]",
+            handOver(id),
+          )}
+          style={{
+            ...colorOf(color),
+            strokeDasharray: `${round(length)} ${round(circumference - length)}`,
+            strokeDashoffset: -round(offset),
+          }}
+        />
+      );
+    });
+
   const hasData = rows.some((row) => row.value !== null);
   const total = formatValue.format(sum);
-  const headline = active ? active.share : total;
+  const largest = segments[values.indexOf(Math.max(...values))];
+  const shown = active ?? (center === "largest" ? largest : undefined);
+  const headline = shown ? shown.share : total;
+  // The texts in the middle go with the hole. A half ring is narrower where the number stands.
+  const hole = (50 - stroke) / HOLE;
+  const tight = thickness === "thick";
+  // In percent of the ring's width. In a thick ring two lines are nearly as high as the hole.
+  const textSize = half
+    ? Math.min((70 * hole) / headline.length, 13.5 * hole)
+    : Math.min((88 * hole) / headline.length, tight ? 14 : 100);
+  const own = children !== undefined && children !== null && typeof children !== "boolean";
+
+  const table = (
+    <ChartShareTable
+      slot="donut-chart"
+      label={label}
+      rows={rows.map((row) => {
+        const segment = segmentOf.get(row.id);
+        return {
+          id: row.id,
+          label: row.label,
+          value: row.value === null ? null : formatValue.format(row.value),
+          share: segment?.share,
+          color: segment?.color,
+          pattern: patterns && segment ? segments.indexOf(segment) : undefined,
+          canPick: canPick && row.key !== null,
+        };
+      })}
+      head={[indexLabel ?? index, series.label, shareLabel]}
+      noValueLabel={noValueLabel}
+      totalLabel={totalLabel}
+      total={total}
+      patterns={{ id: patternId, patterns, pixel }}
+      size={size}
+      padded={canPick || given !== undefined}
+      picked={selected?.id}
+      onPick={canPick ? (id) => pick(rows.find((row) => row.id === id)) : undefined}
+      onHover={setHovered}
+    />
+  );
 
   return usePart(
     "figure",
     "donut-chart",
-    "relative @container min-w-0 break-inside-avoid",
+    cn(
+      "relative @container min-w-0 break-inside-avoid",
+      // By itself it is as wide as its ring, so that it can stand in a table row.
+      legend === "none" && [sizes[size].alone, "max-w-full"],
+    ),
     {
       ...props,
       children: hasData ? (
         <>
           <div
             data-slot="donut-chart-body"
-            className="flex flex-col items-center gap-4 @sm:flex-row"
+            className={cn("flex flex-col items-center gap-4", legend === "end" && "@sm:flex-row")}
           >
-            <div data-slot="donut-chart-ring" className="relative w-full max-w-48">
+            <div
+              ref={ringRef}
+              data-slot="donut-chart-ring"
+              className={cn("relative w-full", sizes[size].ring)}
+            >
               <svg
                 data-slot="donut-chart-svg"
                 aria-hidden="true"
-                viewBox="0 0 100 100"
-                className="-rotate-90 block aspect-square w-full"
+                viewBox={half ? "0 0 100 50" : "0 0 100 100"}
+                className={cn(
+                  !half && !paths && "-rotate-90",
+                  "block w-full",
+                  half ? "aspect-2/1" : "aspect-square",
+                )}
               >
-                {segments.map(({ id, color, length, offset }) => (
-                  <circle
-                    key={id}
-                    data-slot="donut-chart-segment"
-                    data-dimmed={active && active.id !== id ? "" : undefined}
-                    cx={50}
-                    cy={50}
-                    r={RADIUS}
-                    strokeWidth={18}
-                    className="fill-none stroke-(--chart-color) transition-[stroke-dasharray,stroke-dashoffset,opacity] duration-150 data-dimmed:opacity-35 motion-reduce:transition-none forced-colors:stroke-[CanvasText]"
-                    style={{
-                      ...colorOf(color),
-                      strokeDasharray: `${round(length)} ${round(CIRCUMFERENCE - length)}`,
-                      strokeDashoffset: -round(offset),
-                    }}
-                    {...hover(id)}
-                  />
-                ))}
+                {patterns ? <PatternDefs id={patternId} colors={palette} pixel={pixel} /> : null}
+                {paths ? <g transform="translate(50 50)">{drawPaths()}</g> : drawCircles()}
               </svg>
-              <div
-                data-slot="donut-chart-center"
-                aria-hidden="true"
-                className="@container pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center"
-              >
-                {/* The hole is 64% of the ring: a total longer than seven characters shrinks to stay inside it. */}
-                <bdi
-                  data-slot="donut-chart-center-value"
-                  className="whitespace-nowrap font-semibold text-2xl tabular-nums"
-                  style={{
-                    fontSize: `min(var(--text-2xl, 1.5rem), ${round(88 / headline.length)}cqi)`,
-                  }}
-                >
-                  {headline}
-                </bdi>
-                {/* The legend shows a segment's name whole, so it may be cut here. Nothing else shows the total's label, so a long one shrinks instead: it wraps, so by the root of its length. */}
-                <span
-                  data-slot="donut-chart-center-label"
+              {center === "none" && !own ? null : (
+                <div
+                  data-slot="donut-chart-center"
+                  // The table has these texts too. Your own may be nowhere else.
+                  aria-hidden={own ? undefined : "true"}
                   className={cn(
-                    "max-w-1/2 wrap-break-word text-muted-foreground text-xs",
-                    active && "line-clamp-2",
+                    "@container pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center",
+                    // On the base line of the half ring, where the hole is widest.
+                    half && "justify-end",
+                    own && "[&>*]:pointer-events-auto",
                   )}
-                  style={
-                    active
-                      ? undefined
-                      : {
-                          fontSize: `min(var(--text-xs, 0.75rem), ${round(36 / Math.sqrt(totalLabel.length))}cqi)`,
-                        }
-                  }
                 >
-                  {active ? active.label : totalLabel}
-                </span>
-              </div>
-            </div>
-            <table data-slot="donut-chart-legend" className="border-collapse text-xs">
-              <caption data-slot="donut-chart-caption" className="sr-only">
-                {label}
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col" data-slot="donut-chart-head" className="p-0">
-                    <span data-slot="donut-chart-head-text" className="sr-only">
-                      {indexLabel ?? index}
-                    </span>
-                  </th>
-                  <th scope="col" data-slot="donut-chart-head" className="p-0">
-                    <span data-slot="donut-chart-head-text" className="sr-only">
-                      {series.label}
-                    </span>
-                  </th>
-                  <th scope="col" data-slot="donut-chart-head" className="p-0">
-                    <span data-slot="donut-chart-head-text" className="sr-only">
-                      {shareLabel}
-                    </span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => {
-                  const segment = segmentOf.get(row.id);
-                  return (
-                    <tr
-                      key={row.id}
-                      data-slot="donut-chart-row"
-                      {...(segment ? hover(row.id) : undefined)}
-                    >
-                      <th
-                        scope="row"
-                        data-slot="donut-chart-row-header"
-                        className="py-1 ps-0 pe-3 text-start font-normal text-muted-foreground"
-                      >
-                        <span data-slot="donut-chart-name" className="flex items-center gap-1.5">
-                          <span
-                            data-slot="donut-chart-swatch"
-                            aria-hidden="true"
-                            className={cn(
-                              "size-2.5 shrink-0 rounded-[calc(var(--radius)/4)] bg-(--chart-color) [print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]",
-                              !segment && "invisible",
-                            )}
-                            style={segment ? colorOf(segment.color) : undefined}
-                          />
-                          <span data-slot="donut-chart-label" className={nameClasses}>
-                            {row.label}
-                          </span>
-                        </span>
-                      </th>
-                      <td
-                        data-slot="donut-chart-value"
-                        className="py-1 ps-0 pe-3 text-end tabular-nums"
-                      >
-                        {row.value === null ? (
-                          // Below the ring, the names take the room that a long text would squeeze them out of.
-                          <span
-                            data-slot="donut-chart-value-text"
-                            className="inline-block max-w-22 wrap-break-word @sm:max-w-none"
-                          >
-                            {noValueLabel}
-                          </span>
-                        ) : (
-                          // A right-to-left page would move the sign to the number's other end.
-                          <bdi data-slot="donut-chart-value-text" className="whitespace-nowrap">
-                            {formatValue.format(row.value)}
-                          </bdi>
+                  {own ? (
+                    children
+                  ) : (
+                    <>
+                      {/* The hole is 64% of the ring: a total longer than seven characters shrinks to stay inside it. */}
+                      <bdi
+                        data-slot="donut-chart-center-value"
+                        className={cn(
+                          "whitespace-nowrap font-semibold text-2xl tabular-nums",
+                          half && "leading-none",
                         )}
-                      </td>
-                      <td
-                        data-slot="donut-chart-share"
-                        className="py-1 ps-0 pe-0 text-end text-muted-foreground tabular-nums"
+                        style={{
+                          fontSize: `min(var(--text-2xl, 1.5rem), ${round(textSize)}cqi)`,
+                        }}
                       >
-                        {segment ? <bdi>{segment.share}</bdi> : null}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row" data-slot="donut-chart-foot" className="p-0">
-                    <span data-slot="donut-chart-foot-text" className="sr-only">
-                      {totalLabel}
-                    </span>
-                  </th>
-                  <td data-slot="donut-chart-foot" className="p-0">
-                    <span data-slot="donut-chart-foot-text" className="sr-only">
-                      {total}
-                    </span>
-                  </td>
-                  <td data-slot="donut-chart-foot" className="p-0" />
-                </tr>
-              </tfoot>
-            </table>
+                        {headline}
+                      </bdi>
+                      {/* The legend shows a segment's name whole, so it may be cut here. Nothing else shows the total's label, so a long one shrinks instead: it wraps, so by the root of its length. */}
+                      <span
+                        data-slot="donut-chart-center-label"
+                        className={cn(
+                          "wrap-break-word text-muted-foreground text-xs",
+                          labelWidths[thickness],
+                          shown && (half || tight ? "line-clamp-1" : "line-clamp-2"),
+                          // Too small to be read in a ring under 6rem, which has no legend beside it.
+                          legend === "none" && "@max-[6rem]:hidden",
+                        )}
+                        style={
+                          shown
+                            ? undefined
+                            : {
+                                fontSize: `min(var(--text-xs, 0.75rem), ${round((36 * hole) / Math.sqrt(totalLabel.length))}cqi)`,
+                              }
+                        }
+                      >
+                        {shown ? shown.label : totalLabel}
+                      </span>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+            {legend === "none" ? (
+              // A table never shrinks below its content, so the box around it does the hiding.
+              <div data-slot="donut-chart-hidden" className="sr-only">
+                {table}
+              </div>
+            ) : (
+              table
+            )}
           </div>
           {description ? (
             <p data-slot="donut-chart-description" id={descriptionId} className="sr-only">
@@ -378,7 +450,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
       ) : (
         <div
           data-slot="donut-chart-body"
-          className="wrap-anywhere flex min-h-48 items-center justify-center text-center text-muted-foreground text-sm"
+          className={cn(
+            "wrap-anywhere flex items-center justify-center text-center text-muted-foreground text-sm",
+            sizes[size].empty[shape],
+          )}
         >
           {emptyLabel}
         </div>

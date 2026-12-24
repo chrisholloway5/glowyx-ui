@@ -1,0 +1,24 @@
+{
+  "id": "motion-sensor",
+  "title": "Motion sensor",
+  "category": "home",
+  "tags": ["presence", "movement", "detector", "security"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 2.25h6a6 6 0 0 1-6 6z"
+    },
+    {
+      "role": "line",
+      "arc": [2.25, 2.25, 9.75, 5, 85]
+    },
+    {
+      "role": "body",
+      "circle": [16.5, 11.25, 3]
+    },
+    {
+      "role": "body",
+      "rect": [11.25, 17.25, 10.5, 4.5, 2.25]
+    }
+  ]
+}

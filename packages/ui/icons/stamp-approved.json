@@ -1,0 +1,28 @@
+{
+  "id": "stamp-approved",
+  "title": "Approved stamp",
+  "category": "business",
+  "tags": ["approval", "authorized", "authorised", "passed"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3, 5.5, 18, 13, 2.25],
+      "turn": -15
+    },
+    {
+      "role": "cut",
+      "points": [[6.5, 12.25], [8.5, 14.25], [11.75, 10]],
+      "turn": -15
+    },
+    {
+      "role": "cut",
+      "line": [14.75, 10.5, 17.25, 10.5],
+      "turn": -15
+    },
+    {
+      "role": "cut",
+      "line": [14.75, 13.5, 17.25, 13.5],
+      "turn": -15
+    }
+  ]
+}

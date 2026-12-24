@@ -1,0 +1,32 @@
+{
+  "id": "beach",
+  "title": "Beach",
+  "category": "travel",
+  "tags": ["holiday", "vacation", "seaside", "sun", "resort"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M6 9.75a7.5 7.5 0 0 1 15 0z",
+      "turn": [-20, 13.5, 9.75]
+    },
+    {
+      "role": "cut",
+      "path": "M10.5 9.75c0-3 1-6 3-7.5 2 1.5 3 4.5 3 7.5",
+      "turn": [-20, 13.5, 9.75]
+    },
+    {
+      "role": "line",
+      "line": [13.5, 9.75, 13.5, 22],
+      "turn": [-20, 13.5, 9.75]
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 14.75], [5.25, 18.75], [12.75, 18.75]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "line": [6.75, 18.75, 6.75, 21.75]
+    }
+  ]
+}

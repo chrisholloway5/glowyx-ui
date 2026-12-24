@@ -1,0 +1,19 @@
+{
+  "id": "cart-x",
+  "title": "Cart with cross",
+  "category": "commerce",
+  "tags": ["empty cart", "abandoned", "clear basket", "clear cart"],
+  "mirror": true,
+  "shapes": [
+    {
+      "part": "cart"
+    },
+    {
+      "part": "badge-cross",
+      "move": [-4.5, -13.5],
+      "clear": {
+        "rect": [13.5, 11.25, 10.5, 12.75, 5.25]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "door-closed",
+  "title": "Closed door",
+  "category": "buildings",
+  "tags": ["room", "closed", "private", "entrance"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[5.25, 21.75, 0], [5.25, 2.25, 3], [18.75, 2.25, 3], [18.75, 21.75, 0]],
+      "close": true
+    },
+    {
+      "role": "line",
+      "line": [2.25, 21.75, 21.75, 21.75]
+    },
+    {
+      "role": "dot",
+      "circle": [14.75, 12.75, 1.25]
+    }
+  ]
+}

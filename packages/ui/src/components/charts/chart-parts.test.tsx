@@ -1,12 +1,10 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { Profiler, useLayoutEffect } from "react";
-import { hydrateRoot } from "react-dom/client";
-import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog.js";
-import { CartesianChart, type CartesianChartProps, useChartLocale } from "./chart-parts.js";
+import { CartesianChart, type CartesianChartProps } from "./chart-parts.js";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 const rows30 = Array.from({ length: 30 }, (_, i) => `Day ${i + 1}`);
@@ -53,10 +51,6 @@ const eleven = {
   series: [{ key: "a", label: "A", color: "red" }],
   values: [Array.from({ length: 11 }, (_, i) => i * 10)],
 };
-
-function Probe() {
-  return <p>{new Intl.NumberFormat(useChartLocale(undefined)).format(1840)}</p>;
-}
 
 /** Reports each commit as it lands, before any effect of the chart beside it can change what it drew. */
 function Commits({ onCommit }: { onCommit: () => void }) {
@@ -875,34 +869,6 @@ describe("CartesianChart", () => {
       />,
     );
     expect(screen.getByText("Nothing yet")).toBeInTheDocument();
-  });
-
-  it("hydrates without a mismatch in another locale", async () => {
-    const html = renderToString(<Probe />);
-    expect(html).toContain("1,840");
-    const container = document.createElement("div");
-    container.innerHTML = html;
-    document.body.append(container);
-    // Also when the test fails, or what it leaves would break the next one.
-    onTestFinished(() => container.remove());
-
-    const Original = Intl.NumberFormat;
-    // A call with no locale formats in German, as a visitor's browser might.
-    class German extends Original {
-      constructor(locales?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
-        super(locales ?? "de-DE", options);
-      }
-    }
-    vi.spyOn(Intl, "NumberFormat").mockImplementation(German);
-    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
-    const onRecoverableError = vi.fn();
-    await act(async () => {
-      hydrateRoot(container, <Probe />, { onRecoverableError });
-    });
-    expect(consoleError).not.toHaveBeenCalled();
-    expect(onRecoverableError).not.toHaveBeenCalled();
-    await act(async () => {});
-    expect(container).toHaveTextContent("1.840");
   });
 
   it("has no axe violations", async () => {

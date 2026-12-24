@@ -1,0 +1,29 @@
+{
+  "id": "suitcase-person",
+  "title": "Traveler",
+  "category": "travel",
+  "tags": ["traveller", "tourist", "guest", "passenger"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [14.25, 4.5, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[11.25, 21.75], [14.25, 15], [17.25, 21.75]]
+    },
+    {
+      "role": "line",
+      "line": [14.25, 9.75, 14.25, 15]
+    },
+    {
+      "role": "line",
+      "points": [[5.25, 14.25], [7.5, 11.25], [14.25, 9.75], [17.25, 12.75], [20.25, 12.75]]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 14.25, 6, 7.5, 1.5]
+    }
+  ]
+}

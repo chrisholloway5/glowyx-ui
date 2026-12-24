@@ -1,0 +1,31 @@
+{
+  "id": "replay-10",
+  "title": "Back 10 seconds",
+  "category": "media",
+  "tags": ["rewind", "seek back", "skip back", "replay"],
+  "shapes": [
+    {
+      "role": "line",
+      "arc": [12, 13.5, 8.25, 270, 570],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "points": [[14.25, 3], [12, 5.25], [14.25, 7.5]]
+    },
+    {
+      "role": "line",
+      "points": [[7, 11.5], [8.25, 10.5], [8.25, 16.5]],
+      "r": 0.25
+    },
+    {
+      "role": "body",
+      "rect": [11.25, 10.5, 4.5, 6, 2.25]
+    },
+    {
+      "role": "hole",
+      "rect": [12.25, 11.5, 2.5, 4, 1.25],
+      "only": "solid"
+    }
+  ]
+}

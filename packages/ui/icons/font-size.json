@@ -1,0 +1,26 @@
+{
+  "id": "font-size",
+  "title": "Font size",
+  "category": "text",
+  "tags": ["text size", "bigger text", "scale", "reading size"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[2.25, 20.25], [6.75, 3], [11.25, 20.25]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "line": [4, 14.25, 9.5, 14.25]
+    },
+    {
+      "role": "line",
+      "points": [[15.25, 20.25], [18.5, 9.75], [21.75, 20.25]],
+      "r": 0.5
+    },
+    {
+      "role": "line",
+      "line": [16.25, 17.25, 20.75, 17.25]
+    }
+  ]
+}

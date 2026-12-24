@@ -1,0 +1,14 @@
+{
+  "id": "user-lock",
+  "title": "Locked user",
+  "category": "people",
+  "tags": ["private account", "permissions", "suspended", "access"],
+  "shapes": [
+    {
+      "part": "user"
+    },
+    {
+      "part": "badge-lock"
+    }
+  ]
+}

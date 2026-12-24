@@ -1,0 +1,29 @@
+{
+  "id": "salad",
+  "title": "Salad",
+  "category": "food",
+  "tags": ["vegetables", "healthy", "vegan", "diet", "bowl"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M14.25 12.75v-1.5a3 3 0 0 1 6 0v1.5z"
+    },
+    {
+      "role": "body",
+      "path": "M4.5 12.75c-2-3.5-1.25-7.5 1.25-10.5 4 1.75 6.75 6 5.25 10.5z"
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 8.25, 8, 12.75]
+    },
+    {
+      "role": "body",
+      "path": "M2.25 12.75h19.5c0 4.25-3 7.5-7.5 7.5h-4.5c-4.5 0-7.5-3.25-7.5-7.5z"
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 12.75, 21.75, 12.75],
+      "only": "solid"
+    }
+  ]
+}

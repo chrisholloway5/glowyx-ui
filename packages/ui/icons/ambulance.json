@@ -1,0 +1,48 @@
+{
+  "id": "ambulance",
+  "title": "Ambulance",
+  "category": "health",
+  "tags": ["emergency", "rescue", "paramedic", "hospital"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [7.5, 2.25, 11.25, 2.25]
+    },
+    {
+      "role": "body",
+      "points": [
+        [2.25, 18.75, 1.5],
+        [2.25, 5.25, 2.25],
+        [15.75, 5.25, 2.25],
+        [21.75, 12.75, 1.5],
+        [21.75, 18.75, 1.5]
+      ],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 8, 6.75, 11.5]
+    },
+    {
+      "role": "cut",
+      "line": [5, 9.75, 8.5, 9.75]
+    },
+    {
+      "role": "hole",
+      "points": [[11.25, 8.25], [14.25, 8.25], [17.75, 12.75], [11.25, 12.75]],
+      "close": true,
+      "r": 0.5
+    },
+    {
+      "role": "body",
+      "circle": [6.75, 18.75, 2.25],
+      "clear": 1.5
+    },
+    {
+      "role": "body",
+      "circle": [17.25, 18.75, 2.25],
+      "clear": 1.5
+    }
+  ]
+}

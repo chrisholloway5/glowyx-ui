@@ -1,0 +1,16 @@
+{
+  "id": "picture-in-picture",
+  "title": "Picture in picture",
+  "category": "media",
+  "tags": ["pip", "mini player", "floating video", "overlay"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "dot",
+      "rect": [11.25, 11.25, 7.5, 6, 1.5]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "user-cog",
+  "title": "User settings",
+  "category": "people",
+  "tags": ["account settings", "manage user", "admin", "role"],
+  "shapes": [
+    {
+      "part": "user"
+    },
+    {
+      "part": "badge-gear"
+    }
+  ],
+  "allow": {
+    "area": "the lowest tooth of the shared gear badge ends 0.18 over the edge, as in every drawing with it"
+  }
+}

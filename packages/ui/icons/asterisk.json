@@ -1,0 +1,16 @@
+{
+  "id": "asterisk",
+  "title": "Asterisk",
+  "category": "math",
+  "tags": ["required", "wildcard", "footnote", "star sign"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [12, 3.75, 12, 20.25],
+      "repeat": [3, 12, 12]
+    }
+  ],
+  "allow": {
+    "lucide": "the sign itself: three equal strokes through one point"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "title": "Motion",
+  "description": "Times, easings and distances. A reader who asks for less motion gets none, whatever these say.",
+  "tokens": {
+    "glowyx-time-instant": {
+      "type": "time",
+      "description": "The shortest step: a button that goes down.",
+      "derives": "80ms"
+    },
+    "glowyx-time-fast": {
+      "type": "time",
+      "description": "Small things that change: a mark, an icon.",
+      "derives": "120ms"
+    },
+    "glowyx-time-base": {
+      "type": "time",
+      "description": "What moves a short way.",
+      "derives": "180ms"
+    },
+    "glowyx-time-slow": {
+      "type": "time",
+      "description": "Large areas that slide in.",
+      "derives": "280ms"
+    },
+    "glowyx-time-slower": {
+      "type": "time",
+      "description": "What may be watched: an entrance.",
+      "derives": "420ms"
+    },
+    "glowyx-time-slowest": {
+      "type": "time",
+      "description": "The longest step, for a thing seen once.",
+      "derives": "700ms"
+    },
+    "glowyx-time-press": {
+      "type": "time",
+      "description": "A control that answers a press.",
+      "derives": "80ms"
+    },
+    "glowyx-time-hover": {
+      "type": "time",
+      "description": "Colours under the pointer, at the focus and when something is chosen.",
+      "derives": "150ms"
+    },
+    "glowyx-time-popup": {
+      "type": "time",
+      "description": "Menus, lists, popovers and tooltips.",
+      "derives": "150ms"
+    },
+    "glowyx-time-dialog": {
+      "type": "time",
+      "description": "Dialogs, drawers and what covers the page behind them.",
+      "derives": "150ms"
+    },
+    "glowyx-time-page": {
+      "type": "time",
+      "description": "One page or view that takes the place of another.",
+      "derives": "300ms"
+    },
+    "glowyx-time-toast": {
+      "type": "time",
+      "description": "Messages that come in at the edge.",
+      "derives": "150ms"
+    },
+    "glowyx-ease-linear": {
+      "type": "ease",
+      "description": "An even speed, for loops and for what follows a clock.",
+      "derives": "linear"
+    },
+    "glowyx-ease-standard": {
+      "type": "ease",
+      "description": "What moves from one place on the screen to another.",
+      "derives": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "glowyx-ease-enter": {
+      "type": "ease",
+      "description": "What comes in: quick at first, then it settles.",
+      "derives": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    "glowyx-ease-exit": {
+      "type": "ease",
+      "description": "What goes away.",
+      "derives": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    "glowyx-ease-emphasized": {
+      "type": "ease",
+      "description": "Large sheets that slide a long way.",
+      "derives": "cubic-bezier(0.32, 0.72, 0, 1)"
+    },
+    "glowyx-ease-overshoot": {
+      "type": "ease",
+      "description": "A little too far and back, for small marks.",
+      "derives": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+    },
+    "glowyx-ease-spring-soft": {
+      "type": "ease",
+      "description": "A spring that hardly swings.",
+      "derives": "linear(0, 0.109, 0.324, 0.544, 0.723, 0.852, 0.934, 0.981, 1.005, 1.014, 1.015, 1.013, 1.009, 1.006, 1.004, 1.002, 1)"
+    },
+    "glowyx-ease-spring-firm": {
+      "type": "ease",
+      "description": "A spring with one small swing.",
+      "derives": "linear(0, 0.13, 0.397, 0.672, 0.886, 1.02, 1.082, 1.094, 1.078, 1.052, 1.027, 1.008, 0.997, 0.992, 0.991, 0.993, 0.996, 0.998, 0.999, 1, 1)"
+    },
+    "glowyx-ease-spring-bouncy": {
+      "type": "ease",
+      "description": "A spring that swings a few times.",
+      "derives": "linear(0, 0.158, 0.499, 0.853, 1.112, 1.238, 1.245, 1.178, 1.086, 1.004, 0.953, 0.936, 0.944, 0.965, 0.988, 1.006, 1.015, 1.016, 1.012, 1.006, 1.001, 0.997, 0.996, 0.996, 0.998, 0.999, 1, 1.001, 1)"
+    },
+    "glowyx-travel-sm": {
+      "type": "size",
+      "description": "A short way: a hint, a tooltip.",
+      "derives": "4px"
+    },
+    "glowyx-travel-md": {
+      "type": "size",
+      "description": "The usual way that a popup or a message comes.",
+      "derives": "8px"
+    },
+    "glowyx-travel-lg": {
+      "type": "size",
+      "description": "A long way: a section that enters.",
+      "derives": "16px"
+    },
+    "glowyx-pop-scale": {
+      "type": "number",
+      "description": "The size from which a popup or a dialog grows. 1 lets it only fade.",
+      "derives": "0.95"
+    },
+    "glowyx-press-scale": {
+      "type": "number",
+      "description": "The size of a button while it is held down.",
+      "derives": "1"
+    },
+    "glowyx-press-shift": {
+      "type": "size",
+      "description": "How far a button sinks while it is held down.",
+      "derives": "0px"
+    },
+    "glowyx-stagger": {
+      "type": "time",
+      "description": "How long each thing of a row waits for the one before it.",
+      "derives": "40ms"
+    },
+    "glowyx-motion": {
+      "type": "number",
+      "description": "A factor on every time: 0.5 is twice as fast, 0 is at once. Loops that tell of work leave it out.",
+      "derives": "1"
+    },
+    "glowyx-motion-exit": {
+      "type": "number",
+      "description": "A factor on the time of what goes away, beside the other: 0.75 lets it leave faster than it came.",
+      "derives": "1"
+    }
+  }
+}

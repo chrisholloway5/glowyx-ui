@@ -1,0 +1,24 @@
+{
+  "id": "power-socket",
+  "title": "Power socket",
+  "category": "home",
+  "tags": ["outlet", "plug", "electricity", "mains"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 3.75, 16.5, 16.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "circle": [12, 12, 5.25]
+    },
+    {
+      "role": "dot",
+      "circle": [10, 12, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [14, 12, 1]
+    }
+  ]
+}

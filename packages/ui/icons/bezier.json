@@ -1,0 +1,44 @@
+{
+  "id": "bezier",
+  "title": "Bezier curve",
+  "category": "design",
+  "tags": ["vector", "path", "nodes", "anchor point", "easing"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 14.25, 6, 6, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [15.75, 14.25, 6, 6, 1.5]
+    },
+    {
+      "role": "line",
+      "path": "M5.25 14.25c0-6.5 2.5-9 6.75-9s6.75 2.5 6.75 9"
+    },
+    {
+      "role": "line",
+      "line": [3.75, 5.25, 20.25, 5.25]
+    },
+    {
+      "role": "dot",
+      "circle": [3.75, 5.25, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "circle": [20.25, 5.25, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [3.75, 5.25, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "circle": [20.25, 5.25, 1.5],
+      "only": "solid"
+    }
+  ]
+}

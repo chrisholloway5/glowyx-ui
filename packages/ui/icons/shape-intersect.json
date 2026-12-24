@@ -1,0 +1,23 @@
+{
+  "id": "shape-intersect",
+  "title": "Intersect shapes",
+  "category": "design",
+  "tags": ["boolean", "overlap", "common area", "mask"],
+  "shapes": [
+    {
+      "role": "line",
+      "rect": [2.25, 2.25, 13.5, 13.5, 3],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "rect": [8.25, 8.25, 13.5, 13.5, 3],
+      "soft": true
+    },
+    {
+      "role": "dot",
+      "points": [[7.5, 7.5, 3.75], [16.5, 7.5], [16.5, 16.5, 3.75], [7.5, 16.5]],
+      "close": true
+    }
+  ]
+}

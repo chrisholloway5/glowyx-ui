@@ -1,0 +1,10 @@
+{
+  "title": "Smaller person on the left, leaving room for something on the right",
+  "shapes": [
+    { "role": "body", "circle": [9, 7.5, 3.75] },
+    {
+      "role": "body",
+      "path": "M2.25 18a3.75 3.75 0 0 1 3.75-3.75h6a3.75 3.75 0 0 1 3.75 3.75 2.25 2.25 0 0 1-2.25 2.25h-9a2.25 2.25 0 0 1-2.25-2.25z"
+    }
+  ]
+}

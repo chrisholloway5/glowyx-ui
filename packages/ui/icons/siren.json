@@ -1,0 +1,42 @@
+{
+  "id": "siren",
+  "title": "Siren",
+  "category": "security",
+  "tags": ["emergency", "incident", "alarm", "police", "on call"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M6.75 17.25v-4.5a5.25 5.25 0 0 1 10.5 0v4.5z",
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [3.75, 17.25, 16.5, 4.5, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "path": "M6.75 15.75v-3a5.25 5.25 0 0 1 10.5 0v3z",
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [3.75, 18.75, 16.5, 3, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 3.75]
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 3.75],
+      "turn": [45, 12, 12.75]
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 3.75],
+      "turn": [-45, 12, 12.75]
+    }
+  ]
+}

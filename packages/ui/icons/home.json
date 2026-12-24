@@ -1,0 +1,7 @@
+{
+  "id": "home",
+  "title": "Home",
+  "category": "interface",
+  "tags": ["house", "start page", "main", "dashboard"],
+  "shapes": [{ "part": "home" }]
+}

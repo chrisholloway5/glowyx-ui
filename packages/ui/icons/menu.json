@@ -1,0 +1,11 @@
+{
+  "id": "menu",
+  "title": "Menu",
+  "category": "interface",
+  "tags": ["hamburger", "navigation", "main menu", "bars", "open sidebar"],
+  "shapes": [
+    { "role": "line", "line": [3.75, 5.25, 20.25, 5.25] },
+    { "role": "line", "line": [3.75, 12, 20.25, 12], "soft": true },
+    { "role": "line", "line": [3.75, 18.75, 20.25, 18.75] }
+  ]
+}

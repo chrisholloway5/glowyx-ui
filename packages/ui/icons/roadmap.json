@@ -1,0 +1,50 @@
+{
+  "id": "roadmap",
+  "title": "Roadmap",
+  "category": "work",
+  "tags": ["plan", "product roadmap", "releases", "quarters"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 12, 21.75, 12]
+    },
+    {
+      "role": "dot",
+      "circle": [5.25, 12, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [5.25, 12, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 12, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [12, 12, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "circle": [18.75, 12, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 12, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 10.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [11.25, 17.25, 10.5, 4.5, 1.5]
+    }
+  ]
+}

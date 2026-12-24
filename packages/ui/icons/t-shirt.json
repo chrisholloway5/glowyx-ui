@@ -1,0 +1,12 @@
+{
+  "id": "t-shirt",
+  "title": "T-shirt",
+  "category": "fashion",
+  "tags": ["clothing", "clothes", "apparel", "tee", "fashion"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.25 3.75a3.75 3 0 0 0 7.5 0h1.5l4.5 3.75-2.25 4-2.25-1v8.25a1.5 1.5 0 0 1-1.5 1.5h-7.5a1.5 1.5 0 0 1-1.5-1.5V10.5l-2.25 1-2.25-4 4.5-3.75z"
+    }
+  ]
+}

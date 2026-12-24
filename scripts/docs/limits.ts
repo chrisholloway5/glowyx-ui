@@ -1,0 +1,448 @@
+/**
+ * Weighs the finished docs site, by kind of page, and says what is over its limit:
+ *   node scripts/docs/limits.ts apps/docs/out
+ * Prints a table, and adds it to the summary of a run on GitHub. Exit 1 when something is over. From
+ * 95% of a limit it warns. A kB is 1,000 bytes.
+ */
+import { appendFileSync, existsSync } from "node:fs";
+import { readdir, readFile, stat } from "node:fs/promises";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { promisify } from "node:util";
+import { gzip } from "node:zlib";
+import type { Item } from "../../apps/docs/src/content/item.ts";
+import { hasPage, isDrawn, itemHref } from "../../apps/docs/src/content/kinds.ts";
+import { blockFiles, loadLibrary } from "../items/library.ts";
+
+interface Limit {
+  title: string;
+  /** All the script that comes with the page, gzipped. */
+  script: number;
+  /** Its HTML, as it is and gzipped. */
+  html: number;
+  gz: number;
+  /** What script and HTML may be on average: what grows on every page of the kind shows here first. */
+  average?: { script: number; html: number };
+}
+
+const kB = 1_000;
+const MB = 1_000_000;
+
+/**
+ * What a page may weigh, by its kind: what the heaviest one weighs, and 5 to 10% of room. Script is
+ * what a visitor waits for. Every page has 137 kB of Next.js and React and about 40 of our header,
+ * and one in the docs 12 more for the sidebar. HTML travels gzipped, at a tenth of its size: about
+ * half of it is the class names of our components. As it is, it counts for the whole site, by its
+ * average.
+ */
+export const limits = {
+  drawn: {
+    title: "Component",
+    // Period Picker has calendars, a select, tabs and the charts of its examples. Button's page has 235 kB.
+    script: 430 * kB,
+    // Year Calendar draws three years, and each of their days has its class names.
+    html: 1_290 * kB,
+    // The curves and the tables of four Ridgeline Charts: numbers that differ hardly shrink.
+    gz: 110 * kB,
+    average: { script: 288 * kB, html: 500 * kB },
+  },
+  plain: {
+    title: "Hook, theme, font",
+    // Preset Field shows a form with a select, a number field and a segmented control.
+    script: 318 * kB,
+    // Preset Brand shows each of its eighteen colours on the same card, field, switches and buttons.
+    html: 715 * kB,
+    // The code of all the files that Use Data Table brings along.
+    gz: 43 * kB,
+  },
+  // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
+  template: { title: "Template", script: 240 * kB, html: 235 * kB, gz: 27 * kB },
+  alone: { title: "Template alone", script: 314 * kB, html: 180 * kB, gz: 23 * kB },
+  // The names of 1,245 icons, to find one as you type, and a select and a slider for their look.
+  list: { title: "List", script: 323 * kB, html: 455 * kB, gz: 46 * kB },
+  // Getting Started has a dialog to try, and the steps for each way to begin.
+  guide: { title: "Guide", script: 260 * kB, html: 365 * kB, gz: 39 * kB },
+  // Its fields, sliders and selects, the sums of its colours, and the pieces that wear them at once.
+  tool: { title: "Theme maker", script: 423 * kB, html: 280 * kB, gz: 31 * kB },
+  // As it goes live, with all its pictures and with what npm has, it is heavier than in a pull request.
+  landing: { title: "Landing page", script: 232 * kB, html: 270 * kB, gz: 38 * kB },
+} as const satisfies Readonly<Record<string, Limit>>;
+
+export type PageKind = keyof typeof limits;
+
+/** What is fetched later, gzipped: each file, or all of them together. */
+const later: readonly { title: string; files: RegExp; most: number; together?: true }[] = [
+  {
+    title: "Search: all names",
+    files: /^search\/(?!texts|parts)[^/]+\.json$/,
+    most: 100 * kB,
+    together: true,
+  },
+  { title: "Search: sentences", files: /^search\/texts\.json$/, most: 60 * kB },
+  { title: "Search: props and headings", files: /^search\/parts\.json$/, most: 80 * kB },
+  { title: "Icons in one style", files: /^icons\/[^/]+\.json$/, most: 250 * kB },
+  { title: "Code file", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
+];
+
+/** GitHub Pages takes 1 GB. */
+export const whole = { bytes: 850 * MB, files: 40_000, fonts: 30 * MB } as const;
+
+/** A file's address says what kind of page it is. `undefined` for one that only leads on. */
+export function kindOf(path: string, items: ReadonlyMap<string, Item>): PageKind | undefined {
+  if (path === "index.html") return "landing";
+  if (/^blocks\/[^/]+\//.test(path)) return "alone";
+  if (path.startsWith("theme/")) return "tool";
+  const item = items.get(path);
+  if (item) return isDrawn(item) ? "drawn" : item.kind === "block" ? "template" : "plain";
+  const list = /^docs\/(?:components|blocks|hooks|themes|fonts|icons|variables|categories)\//;
+  return list.test(path) ? "list" : "guide";
+}
+
+/** Pieces by the file of their page in the export: "docs/components/button/index.html". */
+export const byPage = (items: readonly Item[]) =>
+  new Map(items.filter(hasPage).map((item) => [`${itemHref(item).slice(1)}index.html`, item]));
+
+const pack = promisify(gzip);
+const attribute = (tag: string, name: string) =>
+  new RegExp(`\\s${name}="([^"]*)"`, "i").exec(tag)?.[1];
+
+/**
+ * The scripts that come with a page, by their path in the export: every `<script src>` that a browser
+ * of today loads, and every one named ahead in a `<link rel="preload" as="script">`. Each once.
+ */
+export function scriptsOf(html: string): string[] {
+  const found = new Set<string>();
+  for (const [tag, name] of html.matchAll(/<(script|link)\s[^>]*>/gi)) {
+    const isScript = name?.toLowerCase() === "script";
+    if (isScript && /\snomodule\b/i.test(tag)) continue;
+    if (!isScript && !(/\srel="preload"/i.test(tag) && /\sas="script"/i.test(tag))) continue;
+    // From /_next/ on, so that a base path doesn't matter.
+    const [, path] = /(_next\/[^?#]*)/.exec(attribute(tag, isScript ? "src" : "href") ?? "") ?? [];
+    if (path) found.add(path);
+  }
+  return [...found];
+}
+
+/** Weighs files, each once: most pages load the same scripts. */
+function scales(out: string) {
+  const known = new Map<string, Promise<number>>();
+  return (path: string) => {
+    const weight =
+      known.get(path) ??
+      readFile(join(out, path)).then(async (bytes) => (await pack(bytes, { level: 9 })).length);
+    known.set(path, weight);
+    return weight;
+  };
+}
+
+/** The bytes of script that come with a page, gzipped. Throws when it names a file that isn't there. */
+export async function scriptWeight(
+  html: string,
+  out: string,
+  weigh: (path: string) => Promise<number> = scales(out),
+): Promise<number> {
+  const weights = await Promise.all(scriptsOf(html).map(weigh));
+  return weights.reduce((sum, weight) => sum + weight, 0);
+}
+
+/** The one script of the site that holds these words, by its path in the export: what loads late is found by them. */
+export async function chunkWith(text: string, out: string): Promise<string> {
+  const folder = join(out, "_next", "static");
+  const files = (await readdir(folder, { recursive: true })).filter((path) => path.endsWith(".js"));
+  const found: string[] = [];
+  for (const path of files) {
+    if ((await readFile(join(folder, path), "utf8")).includes(text)) found.push(path);
+  }
+  const [only] = found;
+  if (!only || found.length > 1) throw new Error(`${found.length} chunks hold "${text}"`);
+  return `_next/static/${only.replaceAll("\\", "/")}`;
+}
+
+const entities: Readonly<Record<string, string>> = {
+  "&lt;": "<",
+  "&gt;": ">",
+  "&amp;": "&",
+  "&quot;": '"',
+  "&#x27;": "'",
+};
+
+/** Whether a page shows this file, coloured or not. A few lines of it are none of a visitor's weight. */
+export function showsFile(html: string, source: string): boolean {
+  const lines = source
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 40);
+  if (lines.length === 0) return false;
+  const text = html
+    .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&(?:lt|gt|amp|quot|#x27);/g, (entity) => entities[entity] ?? entity);
+  return lines.filter((line) => text.includes(line)).length > lines.length / 2;
+}
+
+export interface Page {
+  path: string;
+  kind: PageKind;
+  html: number;
+  gz: number;
+  script: number;
+}
+
+export interface Weights {
+  pages: Page[];
+  /** Everything in the export, by its path. */
+  files: ReadonlyMap<string, number>;
+  /** What is fetched later, gzipped, by its path. */
+  late: ReadonlyMap<string, number>;
+  problems: string[];
+}
+
+/** Does something with each, a few at a time. */
+async function each<T>(all: readonly T[], run: (one: T) => Promise<void>): Promise<void> {
+  const queue = all.values();
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      for (const one of queue) await run(one);
+    }),
+  );
+}
+
+/** Reads the whole export. `sourcesOf` gives the text of a template's files. */
+export async function weigh(
+  out: string,
+  items: readonly Item[],
+  sourcesOf: (item: Item) => readonly string[] = () => [],
+): Promise<Weights> {
+  const entries = await readdir(out, { recursive: true, withFileTypes: true });
+  const files = new Map<string, number>();
+  await each(
+    entries.filter((entry) => entry.isFile()),
+    async (entry) => {
+      const path = join(entry.parentPath, entry.name);
+      const name = path.slice(join(out).length + 1).replaceAll("\\", "/");
+      files.set(name, (await stat(path)).size);
+    },
+  );
+
+  const byPath = byPage(items);
+  const weighFile = scales(out);
+  const pages: Page[] = [];
+  const problems: string[] = [];
+  const isPage = (path: string) => path.endsWith("/index.html") || path === "index.html";
+  await each([...files.keys()].filter(isPage).sort(), async (path) => {
+    const bytes = await readFile(join(out, path));
+    const html = bytes.toString("utf8");
+    const kind = kindOf(path, byPath);
+    // It leads on to another address, for a browser without script, and is next to nothing.
+    if (!kind || /<meta http-equiv="refresh"/i.test(html)) return;
+    try {
+      const script = await scriptWeight(html, out, weighFile);
+      pages.push({ path, kind, html: bytes.length, gz: (await pack(bytes)).length, script });
+    } catch (error) {
+      problems.push(`${path} names a script that isn't there: ${(error as Error).message}`);
+    }
+    const item = byPath.get(path);
+    if (item?.kind === "block" && sourcesOf(item).some((source) => showsFile(html, source))) {
+      problems.push(
+        `${path} holds a file of the template: its code has to come when it is asked for`,
+      );
+    }
+  });
+
+  const late = new Map<string, number>();
+  await each(
+    [...files.keys()].filter((path) => later.some(({ files }) => files.test(path))),
+    async (path) => {
+      late.set(path, await weighFile(path));
+    },
+  );
+  return { pages: pages.sort((a, b) => (a.path < b.path ? -1 : 1)), files, late, problems };
+}
+
+/** One line of the report. */
+export interface Row {
+  title: string;
+  count: number;
+  sum: number;
+  average: number;
+  /** The three largest, by name. */
+  largest: readonly { name: string; size: number }[];
+  limit: number;
+  unit: "bytes" | "files";
+  state: "good" | "near" | "over";
+}
+
+const total = (sizes: readonly number[]) => sizes.reduce((sum, size) => sum + size, 0);
+
+const NEAR = 0.95;
+const stateOf = (used: number, limit: number): Row["state"] =>
+  used > limit ? "over" : used >= NEAR * limit ? "near" : "good";
+
+/** Beside its title, what a limit holds against: the largest, unless told another number. */
+function row(
+  title: string,
+  all: readonly (readonly [name: string, size: number])[],
+  limit: number,
+  judged?: number,
+): Row {
+  const sorted = [...all].sort((a, b) => b[1] - a[1]);
+  const sum = total(all.map(([, size]) => size));
+  const used = judged ?? sorted[0]?.[1] ?? 0;
+  return {
+    title,
+    count: all.length,
+    sum,
+    average: all.length > 0 ? sum / all.length : 0,
+    largest: sorted.slice(0, 3).map(([name, size]) => ({ name, size })),
+    limit,
+    unit: "bytes",
+    state: stateOf(used, limit),
+  };
+}
+
+const nameOf = (path: string) => `/${path.replace(/index\.html$/, "")}`;
+
+/** Holds the weights against the limits: a row for each, and a line for each page or file that is over. */
+export function judge({ pages, files, late, problems: found }: Weights) {
+  const rows: Row[] = [];
+  const problems = [...found];
+  const over = (name: string, size: number, limit: number, what: string) => {
+    if (size > limit) problems.push(`${name}: ${show(size)} ${what}, over ${show(limit)}`);
+  };
+  for (const [kind, limit] of Object.entries(limits) as [PageKind, Limit][]) {
+    const own = pages.filter((page) => page.kind === kind);
+    if (own.length === 0) continue;
+    const by = (key: "html" | "gz" | "script") =>
+      own.map((page) => [nameOf(page.path), page[key]] as const);
+    rows.push(
+      row(`${limit.title}: script, gzipped`, by("script"), limit.script),
+      row(`${limit.title}: HTML`, by("html"), limit.html),
+      row(`${limit.title}: HTML, gzipped`, by("gz"), limit.gz),
+    );
+    for (const [key, what, unit] of [
+      ["script", "script, gzipped,", "of script, gzipped"],
+      ["html", "HTML", "of HTML"],
+    ] as const) {
+      const most = limit.average?.[key];
+      if (!most) continue;
+      const average = total(own.map((page) => page[key])) / own.length;
+      const title = `${limit.title}: ${what} on average`;
+      rows.push(row(title, by(key), most, average));
+      over(title, average, most, unit);
+    }
+    for (const { path, script, html, gz } of own) {
+      over(nameOf(path), script, limit.script, "of script, gzipped");
+      over(nameOf(path), html, limit.html, "of HTML");
+      over(nameOf(path), gz, limit.gz, "of HTML, gzipped");
+    }
+  }
+  for (const { title, files: which, most, together } of later) {
+    const own = [...late].filter(([path]) => which.test(path));
+    if (own.length === 0) continue;
+    const sum = total(own.map(([, size]) => size));
+    rows.push(row(`${title}, gzipped`, own, most, together && sum));
+    if (together) over(title, sum, most, "together, gzipped");
+    else for (const [path, size] of own) over(`/${path}`, size, most, "gzipped");
+  }
+  // By folder, which says where the weight is.
+  const folders = new Map<string, number>();
+  for (const [path, size] of files) {
+    const [folder = ""] = path.split("/");
+    const name = path.includes("/") ? `/${folder}/` : "/";
+    folders.set(name, (folders.get(name) ?? 0) + size);
+  }
+  const fonts = folders.get("/fonts/") ?? 0;
+  const own = [...files].filter(([path]) => path.startsWith("fonts/"));
+  if (fonts > 0) rows.push(row("Fonts to look at", own, whole.fonts, fonts));
+  over("Fonts to look at", fonts, whole.fonts, "together");
+  const bytes = total([...files.values()]);
+  rows.push({
+    ...row("Whole site, by folder", [...folders], whole.bytes, bytes),
+    count: files.size,
+  });
+  over("The whole site", bytes, whole.bytes, "altogether");
+  const count = files.size;
+  rows.push({
+    title: "Whole site: files",
+    count,
+    sum: count,
+    average: 0,
+    largest: [],
+    limit: whole.files,
+    unit: "files",
+    state: stateOf(count, whole.files),
+  });
+  if (count > whole.files) {
+    problems.push(`The whole site: ${number(count)} files, over ${number(whole.files)}`);
+  }
+  return { rows, problems };
+}
+
+const number = (value: number) => Math.round(value).toLocaleString("en-US");
+
+/** "257.1 kB", "1.2 MB", "850 MB". */
+export function show(bytes: number): string {
+  const [size, unit] = bytes >= MB ? [bytes / MB, "MB"] : [bytes / kB, "kB"];
+  return `${size.toLocaleString("en-US", { maximumFractionDigits: 1 })} ${unit}`;
+}
+
+const heads = ["", "Pages or files", "Sum", "Average", "Largest", "Limit"];
+const mark = { good: "", near: "near: ", over: "OVER: " };
+
+const cells = (row: Row) => {
+  if (row.unit === "files") return [row.title, number(row.count), "", "", "", number(row.limit)];
+  const largest = row.largest.map(({ name, size }) => `${name} ${show(size)}`).join(", ");
+  return [row.title, number(row.count), show(row.sum), show(row.average), largest, show(row.limit)];
+};
+
+/** The report for a terminal. */
+export function asText(rows: readonly Row[]): string {
+  const table = [
+    heads,
+    ...rows.map((row) => [mark[row.state] + row.title, ...cells(row).slice(1)]),
+  ];
+  const widths = heads.map((_, at) => Math.max(...table.map((line) => line[at]?.length ?? 0)));
+  return table
+    .map((line) =>
+      line
+        .map((cell, at) => cell.padEnd(widths[at] ?? 0))
+        .join("  ")
+        .trimEnd(),
+    )
+    .join("\n");
+}
+
+/** The report for the summary of a run on GitHub. */
+export function asMarkdown(rows: readonly Row[], problems: readonly string[]): string {
+  const line = (cells: readonly string[]) => `| ${cells.join(" | ")} |`;
+  return [
+    "## What the docs site weighs",
+    "",
+    ...problems.map((problem) => `- **${problem}**`),
+    ...(problems.length > 0 ? [""] : []),
+    line(heads),
+    line(heads.map((_, at) => (at === 0 || at === 4 ? "---" : "---:"))),
+    ...rows.map((row) => {
+      const [title = "", ...rest] = cells(row);
+      const state = { good: title, near: `${title} (over 95%)`, over: `**${title} (over)**` };
+      return line([state[row.state], ...rest]);
+    }),
+    "",
+  ].join("\n");
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const out = process.argv[2] ?? join(import.meta.dirname, "..", "..", "apps", "docs", "out");
+  if (!existsSync(join(out, "index.html"))) {
+    console.error(`${out} holds no site: run npm run docs:build first`);
+    process.exit(1);
+  }
+  const library = await loadLibrary();
+  const filesOf = (item: Item) => blockFiles(library, item.id).map(library.read);
+  const { rows, problems } = judge(await weigh(out, library.items, filesOf));
+  console.log(asText(rows));
+  const summary = process.env.GITHUB_STEP_SUMMARY;
+  if (summary) appendFileSync(summary, asMarkdown(rows, problems));
+  for (const problem of problems) console.error(problem);
+  if (problems.length > 0) process.exitCode = 1;
+}

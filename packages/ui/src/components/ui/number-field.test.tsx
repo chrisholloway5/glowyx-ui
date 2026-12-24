@@ -1,12 +1,30 @@
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
 import { Label } from "./label.js";
 import { NumberField } from "./number-field.js";
+
+/** Its owner keeps undefined for no number. */
+function Guests() {
+  const [guests, setGuests] = useState<number | undefined>(2);
+  return (
+    <>
+      <NumberField
+        aria-label="Guests"
+        value={guests}
+        onValueChange={(next) => setGuests(next ?? undefined)}
+      />
+      <button type="button" onClick={() => setGuests(undefined)}>
+        Clear
+      </button>
+    </>
+  );
+}
 
 describe("NumberField", () => {
   it("steps with its buttons and the arrow keys", async () => {
@@ -79,6 +97,16 @@ describe("NumberField", () => {
     await userEvent.click(screen.getByRole("button", { name: "Increase" }));
     expect(onValueChange).toHaveBeenCalledWith(3, expect.anything());
     expect(screen.getByRole("textbox", { name: "Guests" })).toHaveValue("2");
+  });
+
+  it("is empty when its owner takes the number back, also after typing", async () => {
+    render(<Guests />);
+    const input = screen.getByRole("textbox", { name: "Guests" });
+    await userEvent.clear(input);
+    await userEvent.type(input, "7");
+    expect(input).toHaveValue("7");
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(input).toHaveValue("");
   });
 
   it("submits its value under its name in a native form", () => {
@@ -248,11 +276,11 @@ describe("NumberField", () => {
   it("takes its height from size, and lets a height in className win", () => {
     const ref = createRef<HTMLDivElement>();
     const { rerender } = render(<NumberField ref={ref} aria-label="Guests" />);
-    expect(ref.current).toHaveClass("h-10");
+    expect(defaultClasses(ref.current)).toEqual(expect.arrayContaining(["h-10"]));
     rerender(<NumberField ref={ref} aria-label="Guests" size="sm" />);
-    expect(ref.current).toHaveClass("h-8");
+    expect(defaultClasses(ref.current)).toEqual(expect.arrayContaining(["h-8"]));
     rerender(<NumberField ref={ref} aria-label="Guests" size="lg" />);
-    expect(ref.current).toHaveClass("h-11");
+    expect(defaultClasses(ref.current)).toContain("h-11");
     rerender(<NumberField ref={ref} aria-label="Guests" size="lg" className="h-14" />);
     expect(ref.current).toHaveClass("h-14");
     expect(ref.current).not.toHaveClass("h-11");

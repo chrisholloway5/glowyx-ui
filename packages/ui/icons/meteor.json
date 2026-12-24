@@ -1,0 +1,36 @@
+{
+  "id": "meteor",
+  "title": "Meteor",
+  "category": "nature",
+  "tags": ["comet", "shooting star", "asteroid", "space"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [8.25, 15.75, 6]
+    },
+    {
+      "role": "dot",
+      "circle": [6.75, 15.5, 1.5]
+    },
+    {
+      "role": "dot",
+      "circle": [10.25, 17.75, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [9.5, 13, 0.75]
+    },
+    {
+      "role": "line",
+      "line": [15, 9, 21.75, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [9, 6.75, 13.5, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [17.25, 15, 21.75, 10.5]
+    }
+  ]
+}

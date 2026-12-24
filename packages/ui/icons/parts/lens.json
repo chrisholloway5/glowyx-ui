@@ -1,0 +1,7 @@
+{
+  "title": "Magnifying glass",
+  "shapes": [
+    { "role": "body", "circle": [10.5, 10.5, 8.25] },
+    { "role": "line", "line": [16.5, 16.5, 21, 21] }
+  ]
+}

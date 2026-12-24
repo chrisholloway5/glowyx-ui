@@ -1,0 +1,20 @@
+{
+  "id": "lira",
+  "title": "Lira",
+  "category": "math",
+  "tags": ["try", "money", "currency", "price"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M8.25 3.75V20.25A9.75 8.25 0 0 0 18.75 12"
+    },
+    {
+      "role": "line",
+      "line": [4.5, 11.25, 14.25, 6.75]
+    },
+    {
+      "role": "line",
+      "line": [4.5, 15.75, 14.25, 11.25]
+    }
+  ]
+}

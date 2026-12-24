@@ -1,0 +1,26 @@
+{
+  "id": "snail",
+  "title": "Snail",
+  "category": "nature",
+  "tags": ["slow", "garden", "animal", "patience"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [9.75, 10.5, 6.75]
+    },
+    {
+      "role": "cut",
+      "path": "M9.75 13.5a3 3 0 1 1 3-3"
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 20.25], [20.25, 20.25], [20.25, 9.75]],
+      "r": 3.75
+    },
+    {
+      "role": "line",
+      "points": [[18.5, 6], [20.25, 9.75], [21.75, 6]]
+    }
+  ]
+}

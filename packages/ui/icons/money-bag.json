@@ -1,0 +1,25 @@
+{
+  "id": "money-bag",
+  "title": "Money bag",
+  "category": "business",
+  "tags": ["budget", "funds", "wealth", "investment"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M9.75 6.75h4.5c3.5 2.25 6 6 6 9.75a5.25 5.25 0 0 1-5.25 5.25h-6a5.25 5.25 0 0 1-5.25-5.25c0-3.75 2.5-7.5 6-9.75z"
+    },
+    {
+      "role": "body",
+      "points": [[9.75, 6.75, 0.25], [7.5, 2.25, 1], [16.5, 2.25, 1], [14.25, 6.75, 0.25]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 6.75, 14.25, 6.75]
+    },
+    {
+      "role": "hole",
+      "circle": [12, 14.25, 3]
+    }
+  ]
+}

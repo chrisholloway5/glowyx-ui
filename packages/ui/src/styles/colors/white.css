@@ -1,0 +1,33 @@
+/* Written by `node scripts/theme/color-scales.ts`. Don't edit it. */
+@layer theme {
+  :host,
+  :root {
+    --glowyx-white-a1: oklch(1 0 0 / 0.03);
+    --glowyx-white-a2: oklch(1 0 0 / 0.06);
+    --glowyx-white-a3: oklch(1 0 0 / 0.1);
+    --glowyx-white-a4: oklch(1 0 0 / 0.15);
+    --glowyx-white-a5: oklch(1 0 0 / 0.2);
+    --glowyx-white-a6: oklch(1 0 0 / 0.3);
+    --glowyx-white-a7: oklch(1 0 0 / 0.4);
+    --glowyx-white-a8: oklch(1 0 0 / 0.5);
+    --glowyx-white-a9: oklch(1 0 0 / 0.6);
+    --glowyx-white-a10: oklch(1 0 0 / 0.7);
+    --glowyx-white-a11: oklch(1 0 0 / 0.8);
+    --glowyx-white-a12: oklch(1 0 0 / 0.9);
+  }
+}
+
+@theme default inline {
+  --color-white-a1: var(--glowyx-white-a1);
+  --color-white-a2: var(--glowyx-white-a2);
+  --color-white-a3: var(--glowyx-white-a3);
+  --color-white-a4: var(--glowyx-white-a4);
+  --color-white-a5: var(--glowyx-white-a5);
+  --color-white-a6: var(--glowyx-white-a6);
+  --color-white-a7: var(--glowyx-white-a7);
+  --color-white-a8: var(--glowyx-white-a8);
+  --color-white-a9: var(--glowyx-white-a9);
+  --color-white-a10: var(--glowyx-white-a10);
+  --color-white-a11: var(--glowyx-white-a11);
+  --color-white-a12: var(--glowyx-white-a12);
+}

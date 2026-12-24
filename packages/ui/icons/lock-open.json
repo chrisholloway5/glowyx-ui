@@ -1,0 +1,20 @@
+{
+  "id": "lock-open",
+  "title": "Open lock",
+  "category": "security",
+  "tags": ["unlock", "unlocked", "public", "access"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 9.75, 16.5, 12, 3.75]
+    },
+    {
+      "role": "line",
+      "path": "M6.75 9.75V7.5a5.25 5.25 0 0 1 9-3.75"
+    },
+    {
+      "role": "cut",
+      "line": [12, 14.25, 12, 17.25]
+    }
+  ]
+}

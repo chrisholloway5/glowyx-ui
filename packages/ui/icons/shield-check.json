@@ -1,0 +1,7 @@
+{
+  "id": "shield-check",
+  "title": "Shield with tick",
+  "category": "security",
+  "tags": ["protected", "secure", "verified", "safe", "guarantee"],
+  "shapes": [{ "part": "shield" }, { "part": "mark-check" }]
+}

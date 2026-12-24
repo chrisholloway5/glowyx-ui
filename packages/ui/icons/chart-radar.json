@@ -1,0 +1,15 @@
+{
+  "id": "chart-radar",
+  "title": "Radar chart",
+  "category": "charts",
+  "tags": ["spider chart", "skills", "comparison", "web"],
+  "shapes": [
+    { "role": "line", "polygon": [12, 13.25, 10.5, 5], "r": 1.5 },
+    {
+      "role": "body",
+      "points": [[12, 7.5], [18, 11.25], [14.25, 16], [8.25, 18], [8.5, 12.25]],
+      "r": 0.75,
+      "close": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "agent-steps",
+  "title": "Agent steps",
+  "category": "ai",
+  "tags": ["chain of thought", "reasoning steps", "plan", "trace"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [5.25, 3.75, 5.25, 11.25]
+    },
+    {
+      "role": "dot",
+      "circle": [5.25, 3.75, 2.25]
+    },
+    {
+      "role": "dot",
+      "circle": [5.25, 11.25, 2.25]
+    },
+    {
+      "role": "dot",
+      "path": "M18.25 2A0.5 0.5 0 0 1 19.25 2C19.5 4 20 4.5 22 4.75A0.5 0.5 0 0 1 22 5.75C20 6 19.5 6.5 19.25 8.5A0.5 0.5 0 0 1 18.25 8.5C18 6.5 17.5 6 15.5 5.75A0.5 0.5 0 0 1 15.5 4.75C17.5 4.5 18 4 18.25 2Z",
+      "move": [-13.5, 13.5]
+    },
+    {
+      "role": "line",
+      "line": [11.25, 3.75, 21, 3.75],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [11.25, 11.25, 17.25, 11.25],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [11.25, 18.75, 21, 18.75],
+      "soft": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "bell",
+  "title": "Bell",
+  "category": "interface",
+  "tags": ["notification", "alert", "reminder", "ring", "alarm"],
+  "shapes": [{ "part": "bell" }]
+}

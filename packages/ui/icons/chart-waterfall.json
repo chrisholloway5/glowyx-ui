@@ -1,0 +1,11 @@
+{
+  "id": "chart-waterfall",
+  "title": "Waterfall chart",
+  "category": "charts",
+  "tags": ["bridge chart", "profit and loss", "changes", "cumulative"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 12.75, 4.5, 9, 1.5] },
+    { "role": "body", "rect": [9.75, 2.25, 4.5, 10.5, 1.5] },
+    { "role": "body", "rect": [17.25, 2.25, 4.5, 13.5, 1.5] }
+  ]
+}

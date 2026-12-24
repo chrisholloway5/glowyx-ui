@@ -4,6 +4,7 @@ import { type ComponentPropsWithoutRef, createRef, useRef, useState, version } f
 import { renderToString } from "react-dom/server";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import * as ui from "../../index.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import { Field, FieldDescription } from "./field.js";
@@ -646,7 +647,9 @@ describe("Select", () => {
       </Select>,
     );
     const plain = screen.getByRole("combobox", { name: "Plain" });
-    expect(plain).toHaveClass("h-8", "w-full", "rounded-md", "px-2.5");
+    expect(defaultClasses(plain)).toEqual(
+      expect.arrayContaining(["h-8", "w-full", "rounded-md", "px-2.5"]),
+    );
     expect(plain).not.toHaveAttribute("size");
     const own = screen.getByRole("combobox", { name: "Own" });
     expect(own).toHaveClass("h-24", "w-24", "rounded-none", "px-8");

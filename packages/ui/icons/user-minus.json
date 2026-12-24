@@ -1,0 +1,14 @@
+{
+  "id": "user-minus",
+  "title": "User with minus",
+  "category": "people",
+  "tags": ["remove user", "unfollow", "leave", "revoke"],
+  "shapes": [
+    {
+      "part": "user"
+    },
+    {
+      "part": "badge-minus"
+    }
+  ]
+}

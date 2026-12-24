@@ -1,0 +1,22 @@
+{
+  "id": "arrow-down-right",
+  "title": "Arrow down right",
+  "category": "arrows",
+  "tags": ["south east", "diagonal", "decline", "corner"],
+  "mirror": true,
+  "allow": {
+    "size": "as long as the upright arrows, with the tip on the pixels"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "line": [5.25, 18.75, 18.75, 5.25],
+      "turn": 90
+    },
+    {
+      "role": "line",
+      "points": [[9, 5.25], [18.75, 5.25], [18.75, 15]],
+      "turn": 90
+    }
+  ]
+}

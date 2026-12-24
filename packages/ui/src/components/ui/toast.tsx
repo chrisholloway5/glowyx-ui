@@ -1,23 +1,37 @@
 "use client";
 
-import { Toast as BaseToast, type ToastManagerAddOptions } from "@base-ui/react/toast";
+import { Toast as BaseToast } from "@base-ui/react/toast";
 import { cn } from "cn";
 import { LoaderCircleIcon, XIcon } from "lucide-react";
 import {
+  type CSSProperties,
   type FocusEvent,
   forwardRef,
   type KeyboardEvent,
-  type ReactNode,
+  type MouseEvent,
   type Touch,
   type TouchEvent,
   useEffect,
+  useId,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { popupClasses } from "../../lib/popup-styles.js";
-import { statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
+import { type Status, statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
+import {
+  connectToaster,
+  isRepeatClick,
+  ToastClockContext,
+  type ToastData,
+  type ToastProgressCell,
+  toastManager,
+} from "../../lib/toast-store.js";
+import { quietButtonsOnSolid, toneChipOnSolid, toneSurfaces } from "../../lib/tone-styles.js";
+import { Progress } from "./progress.js";
+import { ToastTimer } from "./toast-extras.js";
 
 /** Where the toasts stack. */
 export type ToastPosition =
@@ -29,12 +43,16 @@ type SwipeDirections = NonNullable<BaseToast.Root.Props["swipeDirection"]>;
 // margin and the padding cancel out: they widen the box, to the edges of a narrow screen and no further,
 // so that its scrollbar stays on screen.
 const positionClasses: Record<ToastPosition, string> = {
-  "top-left": "left-4 -ml-4 flex-col px-4 sm:left-6 sm:-ml-6 sm:pr-8 sm:pl-6",
+  "top-left":
+    "left-(--glowyx-toast-edge,--spacing(4)) -ml-4 flex-col px-4 sm:left-(--glowyx-toast-edge,--spacing(6)) sm:-ml-6 sm:pr-8 sm:pl-6",
   "top-center": "left-1/2 flex-col -translate-x-1/2 px-4 sm:px-8",
-  "top-right": "right-4 -mr-4 flex-col px-4 sm:right-6 sm:-mr-6 sm:pr-6 sm:pl-8",
-  "bottom-left": "left-4 -ml-4 flex-col-reverse px-4 sm:left-6 sm:-ml-6 sm:pr-8 sm:pl-6",
+  "top-right":
+    "right-(--glowyx-toast-edge,--spacing(4)) -mr-4 flex-col px-4 sm:right-(--glowyx-toast-edge,--spacing(6)) sm:-mr-6 sm:pr-6 sm:pl-8",
+  "bottom-left":
+    "left-(--glowyx-toast-edge,--spacing(4)) -ml-4 flex-col-reverse px-4 sm:left-(--glowyx-toast-edge,--spacing(6)) sm:-ml-6 sm:pr-8 sm:pl-6",
   "bottom-center": "left-1/2 flex-col-reverse -translate-x-1/2 px-4 sm:px-8",
-  "bottom-right": "right-4 -mr-4 flex-col-reverse px-4 sm:right-6 sm:-mr-6 sm:pr-6 sm:pl-8",
+  "bottom-right":
+    "right-(--glowyx-toast-edge,--spacing(4)) -mr-4 flex-col-reverse px-4 sm:right-(--glowyx-toast-edge,--spacing(6)) sm:-mr-6 sm:pr-6 sm:pl-8",
 };
 
 /**
@@ -42,12 +60,15 @@ const positionClasses: Record<ToastPosition, string> = {
  * bottom of the screen that is the lowest, so it is raised, or the next one's shadow falls on its face.
  */
 const enterClasses: Record<ToastPosition, string> = {
-  "top-left": "data-starting-style:-translate-y-2",
-  "top-center": "data-starting-style:-translate-y-2",
-  "top-right": "data-starting-style:-translate-y-2",
-  "bottom-left": "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-2",
-  "bottom-center": "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-2",
-  "bottom-right": "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-2",
+  "top-left": "data-starting-style:-translate-y-(--glowyx-travel-md,8px)",
+  "top-center": "data-starting-style:-translate-y-(--glowyx-travel-md,8px)",
+  "top-right": "data-starting-style:-translate-y-(--glowyx-travel-md,8px)",
+  "bottom-left":
+    "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-(--glowyx-travel-md,8px)",
+  "bottom-center":
+    "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-(--glowyx-travel-md,8px)",
+  "bottom-right":
+    "z-[calc(100-var(--toast-index))] data-starting-style:translate-y-(--glowyx-travel-md,8px)",
 };
 
 const swipeDirections: Record<ToastPosition, SwipeDirections> = {
@@ -65,19 +86,20 @@ const thinScrollbar = "[scrollbar-color:var(--input)_transparent] [scrollbar-wid
 const toastClasses = {
   viewport: [
     // As high as the screen, less its margins, wherever a caller moves its edges: a taller stack scrolls.
+    // The width holds its own limit: as a max-w- behind sm: it would win over the caller's.
     // Presses go through it, so that the page beside the toasts stays in use.
-    "pointer-events-none fixed inset-y-4 z-60 flex w-[calc(100vw-2rem)] gap-2 overflow-y-auto overflow-x-hidden outline-none sm:inset-y-6 sm:w-90",
+    "pointer-events-none fixed inset-y-(--glowyx-toast-edge,--spacing(4)) z-60 flex w-[calc(100vw-2*var(--glowyx-toast-edge,1rem))] gap-(--glowyx-toast-gap,--spacing(2)) overflow-y-auto overflow-x-hidden outline-none sm:inset-y-(--glowyx-toast-edge,--spacing(6)) sm:w-[min(var(--glowyx-toast-width,--spacing(90)),calc(100vw-2*var(--glowyx-toast-edge,1.5rem)))]",
     // A box that scrolls clips on every side. This gives the shadow room outside the width and height
     // above, and keeps a toast that takes focus out of that room, part of which is off the screen.
     "-my-11 box-content scroll-py-11 py-11",
     // F6 puts focus on this box, which has no edge of its own to mark: its toasts show the ring.
-    "[&:focus-visible>[data-slot=toast]]:outline-hidden [&:focus-visible>[data-slot=toast]]:ring-[3px] [&:focus-visible>[data-slot=toast]]:ring-ring",
+    "[&:focus-visible_[data-slot=toast]]:outline-hidden [&:focus-visible_[data-slot=toast]]:ring-(length:--glowyx-ring-width,3px) [&:focus-visible_[data-slot=toast]]:ring-ring",
     thinScrollbar,
   ].join(" "),
   root: [
-    "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-lg border border-border bg-popover p-4 pe-12 text-popover-foreground",
-    popupClasses.shadow,
-    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+    "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-(--glowyx-toast-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) border-(length:--glowyx-line,1px) border-border bg-popover p-(--glowyx-toast-pad,--spacing(4)) pe-12 text-popover-foreground",
+    "shadow-[shadow:var(--glowyx-toast-shadow,var(--glowyx-shadow-popup,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))))]",
+    "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     "data-limited:hidden",
     // The slide uses the `translate` property and the swipe uses `transform`, so the
     // transition never animates a swipe that follows the finger.
@@ -89,7 +111,7 @@ const toastClasses = {
   // A long message scrolls here, so the buttons stay in view. The margin and the padding cancel out:
   // they leave room for the focus ring of a link at the edge.
   text: [
-    "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto rounded-sm p-1 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+    "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto rounded-sm p-1 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     thinScrollbar,
     // While it overflows it is a Tab stop, and its last line fades: a scrollbar may be hidden until it
     // is used. The padding ends the text above the fade. Not with focus: a mask cuts the ring off too.
@@ -104,195 +126,51 @@ const toastClasses = {
     buttonVariants({ variant: "outline", size: "sm" }),
     "mt-2 h-auto min-h-8 max-w-full self-start whitespace-normal py-1 text-start",
   ),
+  secondary: cn(
+    buttonVariants({ variant: "ghost", size: "sm" }),
+    "h-auto min-h-8 max-w-full whitespace-normal py-1 text-start",
+  ),
   close: cn(
     buttonVariants({ variant: "ghost", size: "icon" }),
     "absolute end-3 top-3.5 size-7 text-muted-foreground hover:text-foreground",
   ),
+  // The two quieter greys, the bar and the line are made for a popover's surface.
+  solid: [
+    "[&_[data-slot=toast-description]]:text-inherit [&_[data-slot=toast-figure]]:text-inherit [&_[data-slot=toast-text]]:[--ring:currentColor]",
+    "[&_[data-slot=progress-track]]:bg-current/25 [&_[data-slot=progress-indicator]]:bg-current [&>[data-slot=toast-timer]]:text-current/60",
+    quietButtonsOnSolid,
+  ].join(" "),
 };
 
-type Status = "info" | "success" | "warning" | "error";
-/** `high` toasts are read at once, by Alerts. */
-type ToastData = { high: boolean };
-type ToastItem = BaseToast.Root.ToastObject<ToastData>;
-type AddOptions = ToastManagerAddOptions<ToastData>;
-
-const manager = BaseToast.createToastManager<ToastData>();
-let mountedToasters = 0;
-let nextId = 0;
-/** The toast whose action is running, until a call shows another in its place. */
-let acting: string | undefined;
-/** Calls made while no Toaster is mounted, oldest first, each with its id. */
-let pending: (AddOptions & { id: string })[] = [];
-
-function newId(): string {
-  return `glowyx-toast-${++nextId}`;
-}
-
-function add(options: AddOptions & { id: string }): string {
-  const { id } = options;
-  const entry = options;
-  if (id === acting) acting = undefined;
-  if (mountedToasters > 0) {
-    manager.add(entry);
-  } else {
-    const index = pending.findIndex((queued) => queued.id === id);
-    if (index === -1) pending.push(entry);
-    else pending[index] = entry;
-  }
-  return id;
-}
-
-function dismiss(id?: string): void {
-  pending = id === undefined ? [] : pending.filter((entry) => entry.id !== id);
-  manager.close(id);
-}
-
-export interface ToastOptions {
-  /** A line of detail under the title. Given an Error, it shows its message. */
-  description?: ReactNode | Error | undefined;
-  /** A button that runs `onClick` once, then closes the toast. The toast waits for it: see `timeout`. */
-  action?: { label: ReactNode; onClick: () => void } | undefined;
-  /**
-   * Milliseconds before it goes away. 0 keeps it until it is closed. Default: 0 with an `action`,
-   * so that everyone has the time to reach it, and otherwise the Toaster's.
-   */
-  timeout?: number | undefined;
-  /** `"high"` is read at once. Default `"low"`, and `"high"` for `toast.error`. */
-  priority?: "low" | "high" | undefined;
-  /** Showing a toast with an id that is already showing replaces it in place. */
-  id?: string | undefined;
-  /** Called when it closes: by its button, its action, a swipe, its timeout or `toast.dismiss`. */
-  onClose?: (() => void) | undefined;
-}
-
-export interface ToastPromiseMessages<T> {
-  /** The title while the promise is pending. */
-  loading: ReactNode;
-  /** The title once it resolves, or a function that makes it from the value. */
-  success: ReactNode | ((value: T) => ReactNode);
-  /** The title once it rejects, or a function that makes it from the reason. Given an Error, it shows its message. */
-  error: ReactNode | Error | ((error: unknown) => ReactNode | Error);
-}
-
-// Not exported: `typeof toast` says the same, and `Toast` would read as the type of one toast.
-interface ToastFunction {
-  /** Shows a toast and returns its id. Given an Error as its title, it shows the error's message. */
-  (title: ReactNode | Error, options?: ToastOptions): string;
-  info(title: ReactNode | Error, options?: ToastOptions): string;
-  success(title: ReactNode | Error, options?: ToastOptions): string;
-  warning(title: ReactNode | Error, options?: ToastOptions): string;
-  /** An error is read at once, over what a screen reader is saying. */
-  error(title: ReactNode | Error, options?: ToastOptions): string;
-  /**
-   * Shows loading, then the outcome in its place, or as a new toast if the loading one was closed.
-   * Returns the promise it was given.
-   */
-  promise<T>(promise: Promise<T>, messages: ToastPromiseMessages<T>): Promise<T>;
-  /** Closes one toast, or every toast when given no id. */
-  dismiss(id?: string): void;
-}
-
 /**
- * React can't render an Error, and `.catch((e) => toast.error(e))` type-checks: its message is what to
- * show. So is that of anything else thrown that has one, such as the JSON of a failed request.
+ * A pile: every toast hangs from the edge, and only moves, so that one that comes or goes pushes no
+ * other. Closed, each looks out 8px behind the one before it and is as high as the newest, whose words
+ * alone are seen. Open, they stand as in a list. The newest has the same place in both.
  */
-function text(content: ReactNode | Error): ReactNode {
-  const { message } = (content ?? {}) as { message?: unknown };
-  return typeof message === "string" ? message : (content as ReactNode);
-}
+const pile = {
+  // It takes no room by itself, since what is in it hangs. Open, the viewport has to know how far to scroll.
+  box: "relative h-(--toast-frontmost-height) w-full shrink-0 [[data-expanded]>&]:h-(--glowyx-toast-pile-height)",
+  root: [
+    "absolute inset-x-0 z-[calc(100-var(--toast-index))]",
+    "h-[var(--toast-frontmost-height,var(--toast-height))] overflow-hidden data-expanded:h-(--toast-height) data-expanded:overflow-visible",
+    "[translate:0_calc(var(--glowyx-toast-way)*var(--toast-index)*8px)] data-expanded:[translate:0_calc(var(--glowyx-toast-way)*(var(--toast-offset-y)+var(--toast-index)*8px))]",
+    "[scale:calc(1-var(--toast-index)*0.05)] data-expanded:[scale:1]",
+    "data-starting-style:[translate:0_calc(var(--glowyx-toast-way)*-1*var(--glowyx-travel-md,8px))]!",
+    "transition-[opacity,translate,scale,height] [&>*]:transition-opacity motion-reduce:[&>*]:transition-none",
+    // The gap to the newer one belongs to the toast. Or the pointer would fall through it, and close the
+    // pile that it has just opened.
+    "data-expanded:after:absolute data-expanded:after:inset-x-0 data-expanded:after:h-2",
+  ].join(" "),
+  top: "top-0 origin-bottom [--glowyx-toast-way:1] data-expanded:after:bottom-full",
+  bottom: "bottom-0 origin-top [--glowyx-toast-way:-1] data-expanded:after:top-full",
+  behind: "not-data-expanded:[&>*]:opacity-0",
+  // Of a pile of ten, three are enough to see that it is one.
+  deep: "not-data-expanded:opacity-0",
+};
 
-/** The second press of a double click. By then the next toast may have moved under the pointer. */
-function isRepeatClick(event: { detail: number }): boolean {
-  return event.detail > 1;
-}
+export { type ToastOptions, type ToastPromiseMessages, toast } from "../../lib/toast-store.js";
 
-function show(
-  title: ReactNode | Error,
-  { action, description, id = newId(), priority, ...options }: ToastOptions = {},
-  type?: Status,
-): string {
-  // The toast can still be pressed while it fades.
-  let ran = false;
-  const shown = text(title);
-  return add({
-    // A failure without a message would be a red box with nothing in it, and nothing to read out.
-    title: type === "error" && (shown ?? "") === "" ? "Error" : shown,
-    type,
-    // Base UI merges a call with the id of a toast on screen into that toast. Each option starts
-    // at its default, so the call replaces the toast and keeps nothing it leaves out.
-    description: text(description),
-    onClose: undefined,
-    actionProps: undefined,
-    ...options,
-    // Undefined leaves it to the Toaster.
-    timeout: options.timeout ?? (action ? 0 : undefined),
-    // Not Base UI's own `priority`: see Alerts.
-    data: { high: (priority ?? (type === "error" ? "high" : "low")) === "high" },
-    id,
-    // Pressing the action runs it once, then closes the toast.
-    ...(action && {
-      actionProps: {
-        children: action.label,
-        onClick: (event) => {
-          if (ran || isRepeatClick(event)) return;
-          ran = true;
-          acting = id;
-          try {
-            action.onClick();
-          } finally {
-            // An action that throws must not leave a button that does nothing. One that shows its
-            // outcome with this toast's id has replaced the toast already.
-            if (acting === id) dismiss(id);
-            acting = undefined;
-          }
-        },
-      },
-    }),
-  });
-}
-
-function resolve<A, T>(message: T | ((arg: A) => T), arg: A): T {
-  return typeof message === "function" ? (message as (arg: A) => T)(arg) : message;
-}
-
-/** Shows a toast and returns its id. `<Toaster />` must be rendered somewhere to show it. */
-export const toast: ToastFunction = Object.assign(
-  (title: ReactNode | Error, options?: ToastOptions) => show(title, options),
-  {
-    info: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "info"),
-    success: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "success"),
-    warning: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "warning"),
-    error: (title: ReactNode | Error, options?: ToastOptions) => show(title, options, "error"),
-    promise<T>(promise: Promise<T>, messages: ToastPromiseMessages<T>): Promise<T> {
-      const id = add({ title: messages.loading, type: "loading", id: newId() });
-      // The outcome is shown with the loading toast's id: it replaces that toast while it is on
-      // screen, and shows as a toast again once it has been closed.
-      promise.then(
-        (value) => {
-          let title: ReactNode;
-          try {
-            title = resolve(messages.success, value);
-          } catch (error) {
-            // Nothing to show, and nothing left to wait for.
-            dismiss(id);
-            throw error;
-          }
-          show(title, { id }, "success");
-        },
-        (reason: unknown) => {
-          let title: ReactNode | Error;
-          try {
-            title = resolve(messages.error, reason);
-          } finally {
-            show(title, { id }, "error");
-          }
-        },
-      );
-      return promise;
-    },
-    dismiss,
-  },
-);
+type ToastItem = BaseToast.Root.ToastObject<ToastData>;
 
 /**
  * A pointer press on a toast's button must not move focus. An open Popover or non-modal Dialog that
@@ -317,32 +195,101 @@ function ignoreHeldEnter({ key, repeat, currentTarget }: KeyboardEvent) {
   page.addEventListener("keydown", onKeyDown, true);
 }
 
-function ToastIcon({ type }: { type?: string | undefined }) {
+function ToastIcon({ item, solid }: { item: ToastItem; solid: boolean }) {
+  const { type, data } = item;
+  const icon = data?.icon;
+  if (icon === null || icon === false) return null;
+  const chips = solid ? toneChipOnSolid : statusClasses;
   if (type === "loading") {
     return (
-      <span
-        data-slot="toast-icon"
-        aria-hidden="true"
-        className={cn(statusChip, statusClasses.default)}
-      >
-        <LoaderCircleIcon
-          data-slot="toast-spinner"
-          className="animate-spin motion-reduce:animate-none"
-        />
+      <span data-slot="toast-icon" aria-hidden="true" className={cn(statusChip, chips.default)}>
+        {icon ?? (
+          <LoaderCircleIcon
+            data-slot="toast-spinner"
+            className="animate-spin motion-reduce:animate-none"
+          />
+        )}
       </span>
     );
   }
-  if (type !== "info" && type !== "success" && type !== "warning" && type !== "error") return null;
-  const StatusIcon = statusIcons[type];
-  return (
-    <span data-slot="toast-icon" aria-hidden="true" className={cn(statusChip, statusClasses[type])}>
-      <StatusIcon />
+  const status = statusOf(type);
+  if (status !== "default") {
+    const StatusIcon = statusIcons[status];
+    return (
+      <span data-slot="toast-icon" aria-hidden="true" className={cn(statusChip, chips[status])}>
+        {icon ?? <StatusIcon />}
+      </span>
+    );
+  }
+  return icon === undefined ? null : (
+    <span
+      data-slot="toast-icon"
+      aria-hidden="true"
+      // As high as the title's line, so that a small icon stands beside its middle.
+      className="flex min-h-6 shrink-0 items-center justify-center [&>svg:not([class*='size-'])]:size-5"
+    >
+      {icon}
     </span>
   );
 }
 
+function statusOf(type: string | undefined): Status {
+  return type === "info" || type === "success" || type === "warning" || type === "error"
+    ? type
+    : "default";
+}
+
+const useProgress = (cell: ToastProgressCell) =>
+  useSyncExternalStore(cell.subscribe, cell.get, cell.get);
+
+const percentOf = (value: number) =>
+  Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : 0;
+
+/** The figure at the end of the title's line. Hidden from screen readers: the bar has it. */
+function ToastFigure({ cell }: { cell: ToastProgressCell }) {
+  const { value } = useProgress(cell);
+  if (value === null) return null;
+  return (
+    <span
+      data-slot="toast-figure"
+      aria-hidden="true"
+      className="shrink-0 text-muted-foreground text-sm tabular-nums leading-6"
+    >
+      {/* Rounded down: 99.6% isn't done. */}
+      {new Intl.NumberFormat(undefined, { style: "percent" }).format(
+        Math.floor(percentOf(value)) / 100,
+      )}
+    </span>
+  );
+}
+
+/** Says nothing by itself when it changes, or a screen reader would talk through the whole upload. */
+function ToastDetail({ cell }: { cell: ToastProgressCell }) {
+  return (
+    <BaseToast.Description
+      data-slot="toast-description"
+      aria-live="off"
+      className={toastClasses.description}
+    >
+      {useProgress(cell).description}
+    </BaseToast.Description>
+  );
+}
+
+function ToastBar({ cell, titleId }: { cell: ToastProgressCell; titleId: string }) {
+  const { value } = useProgress(cell);
+  return (
+    <Progress
+      value={value === null ? null : Math.floor(percentOf(value))}
+      aria-labelledby={titleId}
+      aria-live="off"
+      className="mt-2 mb-1 shrink-0 [&_[data-slot=progress-track]]:h-1"
+    />
+  );
+}
+
 /** The title and the description. While they are taller than their box, it joins the Tab order. */
-function ToastText() {
+function ToastText({ cell, titleId }: { cell: ToastProgressCell | undefined; titleId: string }) {
   const text = useRef<HTMLDivElement>(null);
   const [overflows, setOverflows] = useState(false);
   useEffect(() => {
@@ -363,8 +310,27 @@ function ToastText() {
       tabIndex={overflows ? 0 : undefined}
       className={toastClasses.text}
     >
-      <BaseToast.Title data-slot="toast-title" className={toastClasses.title} />
-      <BaseToast.Description data-slot="toast-description" className={toastClasses.description} />
+      {cell ? (
+        <>
+          <div data-slot="toast-title-row" className="flex items-start justify-between gap-3">
+            <BaseToast.Title
+              id={titleId}
+              data-slot="toast-title"
+              className={cn(toastClasses.title, "min-w-0")}
+            />
+            <ToastFigure cell={cell} />
+          </div>
+          <ToastDetail cell={cell} />
+        </>
+      ) : (
+        <>
+          <BaseToast.Title data-slot="toast-title" className={toastClasses.title} />
+          <BaseToast.Description
+            data-slot="toast-description"
+            className={toastClasses.description}
+          />
+        </>
+      )}
     </div>
   );
 }
@@ -436,50 +402,198 @@ function useKeptFocus(toasts: ToastItem[]) {
   };
 }
 
-function ToastList({ position, closeLabel }: { position: ToastPosition; closeLabel: string }) {
+/** Whether the window has the focus, as Base UI sees it: without it the toasts' clocks stand still. */
+function useWindowFocus(): boolean {
+  const [focused, setFocused] = useState(true);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // Both are also heard for the elements in the page. The window's own focus comes from nowhere.
+    const onBlur = (event: Event) => {
+      if (event.target !== window) return;
+      clearTimeout(timer);
+      setFocused(false);
+    };
+    const onFocus = (event: globalThis.FocusEvent) => {
+      if (event.relatedTarget) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => setFocused(true));
+    };
+    window.addEventListener("blur", onBlur, true);
+    window.addEventListener("focus", onFocus, true);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("blur", onBlur, true);
+      window.removeEventListener("focus", onFocus, true);
+    };
+  }, []);
+  return focused;
+}
+
+/** The second button, for which Base UI has no part. */
+function SecondaryAction({ item, solid }: { item: ToastItem; solid: boolean }) {
+  const button = item.data?.secondary;
+  if (!button) return null;
+  return (
+    <button
+      type="button"
+      data-slot="toast-secondary-action"
+      data-variant={solid ? "ghost" : undefined}
+      className={toastClasses.secondary}
+      onMouseDown={keepFocus}
+      onKeyDown={ignoreHeldEnter}
+      onClick={(event: MouseEvent) => {
+        if (!isRepeatClick(event)) button.onClick();
+      }}
+    >
+      {button.label}
+    </button>
+  );
+}
+
+interface ToastListProps {
+  position: ToastPosition;
+  closeLabel: string;
+  appearance: "card" | "solid";
+  stack: "list" | "pile";
+  timeout: number;
+}
+
+interface ToastCardProps {
+  item: ToastItem;
+  solid: boolean;
+  closeLabel: string;
+}
+
+/** What is in a toast. */
+function ToastCard({ item, solid, closeLabel }: ToastCardProps) {
+  const { progress: cell, secondary, dismissible = true, inline } = item.data ?? {};
+  const titleId = useId();
+  const action = (
+    <BaseToast.Action
+      data-slot="toast-action"
+      data-variant={solid ? "outline" : undefined}
+      className={
+        inline || secondary
+          ? cn(toastClasses.action, inline ? "-my-1 ms-auto self-center" : "mt-0")
+          : toastClasses.action
+      }
+      onMouseDown={keepFocus}
+      onKeyDown={ignoreHeldEnter}
+    />
+  );
+  return (
+    <>
+      <ToastIcon item={item} solid={solid} />
+      <BaseToast.Content
+        data-slot="toast-content"
+        className={
+          inline
+            ? cn(
+                toastClasses.content,
+                "flex-row flex-wrap items-center gap-x-3 gap-y-2 [&>[data-slot=toast-text]]:flex-[1_1_6rem]",
+              )
+            : toastClasses.content
+        }
+      >
+        <ToastText cell={cell} titleId={titleId} />
+        {cell && <ToastBar cell={cell} titleId={titleId} />}
+        {secondary ? (
+          <div data-slot="toast-actions" className="mt-2 flex flex-wrap gap-2">
+            {action}
+            <SecondaryAction item={item} solid={solid} />
+          </div>
+        ) : (
+          action
+        )}
+      </BaseToast.Content>
+      {dismissible && (
+        <BaseToast.Close
+          data-slot="toast-close"
+          data-variant={solid ? "ghost" : undefined}
+          aria-label={closeLabel}
+          // Base UI hides it until focus or the pointer is in the stack: it expects a pile that opens
+          // then, and a list is always open. Undefined undoes it.
+          aria-hidden={undefined}
+          className={toastClasses.close}
+          onMouseDown={keepFocus}
+          onKeyDown={ignoreHeldEnter}
+          onClick={(event) => {
+            if (isRepeatClick(event)) event.preventBaseUIHandler();
+          }}
+        >
+          <XIcon aria-hidden="true" />
+        </BaseToast.Close>
+      )}
+      {item.data?.timer && <ToastTimer />}
+    </>
+  );
+}
+
+function ToastList({ position, closeLabel, appearance, stack, timeout }: ToastListProps) {
   const { toasts } = BaseToast.useToastManager<ToastData>();
   const touchScroll = useTouchScroll(swipeDirections[position].length > 1);
   const keptFocus = useKeptFocus(toasts);
-  return toasts.map((item) => (
-    <BaseToast.Root
-      key={item.id}
-      toast={item}
-      swipeDirection={swipeDirections[position]}
-      // Alerts reads a high-priority toast. Off, so that the region around this one doesn't read it
-      // a second time.
-      {...(item.data?.high && { role: "alertdialog", "aria-live": "off" })}
-      {...touchScroll}
-      {...keptFocus}
-      data-slot="toast"
-      className={`${toastClasses.root} ${enterClasses[position]}`}
-    >
-      <ToastIcon type={item.type} />
-      <BaseToast.Content data-slot="toast-content" className={toastClasses.content}>
-        <ToastText />
-        <BaseToast.Action
-          data-slot="toast-action"
-          className={toastClasses.action}
-          onMouseDown={keepFocus}
-          onKeyDown={ignoreHeldEnter}
-        />
-      </BaseToast.Content>
-      <BaseToast.Close
-        data-slot="toast-close"
-        aria-label={closeLabel}
-        // Base UI hides it until focus or the pointer is in the stack: it expects a pile that opens
-        // then, and ours is always open. Undefined undoes it.
-        aria-hidden={undefined}
-        className={toastClasses.close}
-        onMouseDown={keepFocus}
-        onKeyDown={ignoreHeldEnter}
-        onClick={(event) => {
-          if (isRepeatClick(event)) event.preventBaseUIHandler();
-        }}
+  const windowFocused = useWindowFocus();
+  const solid = appearance === "solid";
+  const piled = stack === "pile";
+  const atTop = position.startsWith("top");
+  const open = toasts.filter((item) => item.transitionStatus !== "ending" && !item.limited);
+
+  const list = toasts.map((item) => {
+    const place = open.indexOf(item);
+    const time = item.type === "loading" ? 0 : (item.timeout ?? timeout);
+    return (
+      <BaseToast.Root
+        key={item.id}
+        toast={item}
+        swipeDirection={item.data?.dismissible === false ? [] : swipeDirections[position]}
+        // Alerts reads a high-priority toast. Off, so that the region around this one doesn't read it
+        // a second time.
+        {...(item.data?.high && { role: "alertdialog", "aria-live": "off" })}
+        {...touchScroll}
+        {...keptFocus}
+        data-slot="toast"
+        className={cn(
+          toastClasses.root,
+          piled
+            ? [
+                pile.root,
+                atTop ? pile.top : pile.bottom,
+                place > 0 && pile.behind,
+                place > 2 && pile.deep,
+              ]
+            : enterClasses[position],
+          item.data?.dismissible === false && "pe-4",
+          solid && [toneSurfaces.solid[statusOf(item.type)], toastClasses.solid],
+        )}
+        // Its state is the only place where Base UI says whether somebody is with the toasts.
+        render={(props, { expanded }) => (
+          <ToastClockContext.Provider
+            value={
+              time > 0
+                ? { timeout: time, running: windowFocused && !expanded, turn: item.updateKey ?? 0 }
+                : null
+            }
+          >
+            <div {...props} />
+          </ToastClockContext.Provider>
+        )}
       >
-        <XIcon aria-hidden="true" />
-      </BaseToast.Close>
-    </BaseToast.Root>
-  ));
+        <ToastCard item={item} solid={solid} closeLabel={closeLabel} />
+      </BaseToast.Root>
+    );
+  });
+  if (!piled) return list;
+  const heights = open.reduce((sum, { height = 0 }) => sum + height + 8, -8);
+  return (
+    <div
+      data-slot="toast-pile"
+      className={pile.box}
+      style={{ "--glowyx-toast-pile-height": `${Math.max(0, heights)}px` } as CSSProperties}
+    >
+      {list}
+    </div>
+  );
 }
 
 /**
@@ -532,6 +646,15 @@ export interface ToasterOwnProps extends Pick<BaseToast.Portal.Props, "container
    * A toast with an `action` stays until it is used or closed, unless its own `timeout` says otherwise.
    */
   timeout?: number | undefined;
+  /**
+   * A card with a coloured icon, or one filled with the colour of its status. Default `"card"`.
+   */
+  appearance?: "card" | "solid" | undefined;
+  /**
+   * `"list"` shows every toast whole. In a `"pile"` the older ones lie behind the newest until somebody
+   * points at them, taps them or comes to them with the keyboard. Default `"list"`.
+   */
+  stack?: "list" | "pile" | undefined;
   /** The landmark's accessible name. Default `"Notifications"`. */
   label?: string | undefined;
   /** Accessible name of each toast's close button. Default `"Close"`. */
@@ -548,6 +671,8 @@ export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster
     position = "bottom-right",
     limit = 3,
     timeout = 5000,
+    appearance = "card",
+    stack = "list",
     label = "Notifications",
     closeLabel = "Close",
     container,
@@ -558,18 +683,10 @@ export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster
   ref,
 ) {
   // A child's effects run before its parent's, so the Provider has subscribed by the time this flushes.
-  useEffect(() => {
-    mountedToasters++;
-    const queued = pending;
-    pending = [];
-    for (const entry of queued) manager.add(entry);
-    return () => {
-      mountedToasters--;
-    };
-  }, []);
+  useEffect(connectToaster, []);
   return (
-    <BaseToast.Provider toastManager={manager} limit={limit} timeout={timeout}>
-      <BaseToast.Portal container={container}>
+    <BaseToast.Provider toastManager={toastManager} limit={limit} timeout={timeout}>
+      <BaseToast.Portal container={container} className={useThemeScope()}>
         <BaseToast.Viewport
           ref={ref}
           aria-label={label}
@@ -588,7 +705,7 @@ export const Toaster = forwardRef<HTMLDivElement, ToasterProps>(function Toaster
             className,
           )}
         >
-          <ToastList position={position} closeLabel={closeLabel} />
+          <ToastList {...{ position, closeLabel, appearance, stack, timeout }} />
           <Alerts />
         </BaseToast.Viewport>
       </BaseToast.Portal>

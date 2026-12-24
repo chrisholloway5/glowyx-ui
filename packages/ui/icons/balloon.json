@@ -1,0 +1,34 @@
+{
+  "id": "balloon",
+  "title": "Balloon",
+  "category": "games",
+  "tags": ["party", "birthday", "celebration", "decoration"],
+  "shapes": [
+    {
+      "role": "body",
+      "ellipse": [12, 8.75, 6.25, 6.5]
+    },
+    {
+      "role": "dot",
+      "points": [[12, 14.75], [14, 17.75], [10, 17.75]],
+      "r": 0.5,
+      "close": true,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "points": [[12, 15.5], [13.25, 17.25], [10.75, 17.25]],
+      "r": 0.25,
+      "close": true,
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "path": "M12 18c0 2.5-3.25 1.25-3.25 3.75"
+    },
+    {
+      "role": "cut",
+      "path": "M8.75 8.5A3.25 3.25 0 0 1 11.25 5.5"
+    }
+  ]
+}

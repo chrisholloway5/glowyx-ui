@@ -1,0 +1,14 @@
+{
+  "id": "user-star",
+  "title": "Star user",
+  "category": "people",
+  "tags": ["favorite person", "favourite", "vip", "key contact", "top"],
+  "shapes": [
+    {
+      "part": "user"
+    },
+    {
+      "part": "badge-star"
+    }
+  ]
+}

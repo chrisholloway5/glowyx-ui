@@ -1,0 +1,16 @@
+{
+  "id": "eye",
+  "title": "Eye",
+  "category": "security",
+  "tags": ["view", "show", "visible", "preview", "watch"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 13.5C3.75 7.75 7.25 4.5 12 4.5s8.25 3.25 9.75 9c-2.5 3.75-5.75 5.25-9.75 5.25S4.75 17.25 2.25 13.5z"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 12, 3.5]
+    }
+  ]
+}

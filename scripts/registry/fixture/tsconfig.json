@@ -2,8 +2,9 @@
   "compilerOptions": {
     "strict": true,
     "exactOptionalPropertyTypes": true,
-    "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // As in a new Next.js app. Our own type check has the latest of both.
+    "target": "ES2017",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",

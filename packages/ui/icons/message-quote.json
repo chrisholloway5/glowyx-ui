@@ -1,0 +1,21 @@
+{
+  "id": "message-quote",
+  "title": "Message with quote",
+  "category": "communication",
+  "tags": ["testimonial", "cite", "quoted", "statement"],
+  "shapes": [
+    {
+      "part": "message"
+    },
+    {
+      "role": "dot",
+      "path": "M8 6.75h2a1 1 0 0 1 1 1v2.25a3 3 0 0 1-2.25 2.75.5.5 0 0 1-.5-.75l.75-1.25H8a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z",
+      "move": [0.25, 0]
+    },
+    {
+      "role": "dot",
+      "path": "M8 6.75h2a1 1 0 0 1 1 1v2.25a3 3 0 0 1-2.25 2.75.5.5 0 0 1-.5-.75l.75-1.25H8a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z",
+      "move": [5.75, 0]
+    }
+  ]
+}

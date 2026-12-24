@@ -32,7 +32,10 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
       // For useRevealInvalid: whether opening one section closes another.
       data-multiple={props.multiple ? "" : undefined}
       hiddenUntilFound={hiddenUntilFound}
-      className={mergeClassName("flex w-full flex-col", className)}
+      className={mergeClassName(
+        "flex w-full flex-col [:where(&)]:gap-(--glowyx-accordion-gap,revert-layer)",
+        className,
+      )}
       {...props}
     />
   );
@@ -52,7 +55,10 @@ export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(func
     <BaseAccordion.Item
       ref={ref}
       data-slot="accordion-item"
-      className={mergeClassName("border-border border-b last:border-b-0", className)}
+      className={mergeClassName(
+        "border-border border-b-(length:--glowyx-accordion-line,var(--glowyx-line,1px)) last:border-b-0",
+        className,
+      )}
       {...props}
     />
   );
@@ -89,17 +95,17 @@ export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerPr
           data-slot="accordion-trigger"
           className={mergeClassName(
             [
-              "flex flex-1 cursor-pointer items-start justify-between gap-4 rounded-md px-0 py-4 text-start font-medium text-sm wrap-anywhere focus-visible:outline-hidden",
+              "flex flex-1 cursor-(--glowyx-cursor-action,pointer) items-start justify-between gap-4 rounded-md px-0 py-(--glowyx-accordion-pad,--spacing(4)) text-start font-medium text-sm wrap-anywhere focus-visible:outline-hidden",
               // The ring is the outline of a box inside the trigger. It stands off the question and
               // off what is below, takes up no room and makes nothing scroll. The box starts 12px
               // from the trigger's top and bottom, or less where the trigger has little padding.
               "forced-colors:focus-visible:outline-none [:where(&:is(:focus-visible,:has(.sr-only)))]:relative",
               "focus-visible:before:absolute focus-visible:before:inset-x-2 focus-visible:before:inset-y-[min(12px,50%-6px)]",
-              "focus-visible:before:rounded-[calc(var(--radius)-10px)] focus-visible:before:outline-[3px] focus-visible:before:outline-ring focus-visible:before:outline-offset-[5px]",
+              "focus-visible:before:rounded-[calc(var(--radius)-10px)] focus-visible:before:outline-(length:--glowyx-ring-width,3px) focus-visible:before:outline-ring focus-visible:before:outline-offset-[5px]",
               // While the caller sets no `px-*`, which takes the place of our `px-0`.
               "focus-visible:[&[class~='px-0']]:before:inset-x-0",
               // disabled: is for a disabled fieldset, which sets no data-disabled on the buttons in it.
-              "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+              "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
               "forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
               "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
               "[&>svg]:text-muted-foreground hover:[&>svg]:text-foreground data-panel-open:[&>svg]:rotate-180",
@@ -168,7 +174,11 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
         render={(own, state) => <PanelElement {...own} as={render} state={state} />}
         {...props}
       >
-        <div ref={body} data-slot="accordion-body" className="flow-root wrap-break-word pb-4">
+        <div
+          ref={body}
+          data-slot="accordion-body"
+          className="flow-root wrap-break-word pb-(--glowyx-accordion-pad,--spacing(4))"
+        >
           {children}
         </div>
       </BaseAccordion.Panel>

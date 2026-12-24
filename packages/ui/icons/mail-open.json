@@ -1,0 +1,27 @@
+{
+  "id": "mail-open",
+  "title": "Open mail",
+  "category": "communication",
+  "tags": ["read email", "opened", "letter", "newsletter"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [5.25, 2.25, 13.5, 16, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [9, 6.75, 15, 6.75]
+    },
+    {
+      "role": "cut",
+      "line": [9, 9.75, 15, 9.75]
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 9.75, 1], [12, 16.5, 1.5], [21.75, 9.75, 1], [21.75, 21.75], [2.25, 21.75]],
+      "r": 3.75,
+      "close": true,
+      "clear": 1.5
+    }
+  ]
+}

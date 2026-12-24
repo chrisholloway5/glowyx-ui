@@ -2,6 +2,7 @@
 
 import { ContextMenu as BaseContextMenu } from "@base-ui/react/context-menu";
 import { forwardRef } from "react";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { menuContentClasses, popupClasses } from "../../lib/popup-styles.js";
 
@@ -33,7 +34,7 @@ export const ContextMenuContent = forwardRef<HTMLDivElement, ContextMenuContentP
     ref,
   ) {
     return (
-      <BaseContextMenu.Portal container={container}>
+      <BaseContextMenu.Portal container={container} className={useThemeScope()}>
         <BaseContextMenu.Positioner
           data-slot="context-menu-positioner"
           className={popupClasses.positioner}

@@ -21,7 +21,7 @@ const baseDurations = [20, 27, 34] as const;
 const styles = [
   "[data-glowyx-aurora] [data-aurora-layer]{position:absolute;width:70%;height:70%;border-radius:50%;",
   "background:radial-gradient(closest-side,var(--glowyx-aurora-color),transparent);",
-  "filter:blur(var(--glowyx-aurora-blur));opacity:.35;will-change:transform}",
+  "filter:blur(var(--glowyx-aurora-blur,80px));opacity:var(--glowyx-aurora-strength,0.35);will-change:transform}",
   "[data-glowyx-aurora] [data-aurora-layer]:nth-child(1){left:-15%;top:-20%}",
   "[data-glowyx-aurora] [data-aurora-layer]:nth-child(2){right:-20%;top:5%;animation-direction:reverse}",
   "[data-glowyx-aurora] [data-aurora-layer]:nth-child(3){left:10%;bottom:-30%}",
@@ -60,16 +60,7 @@ function seconds(value: number): string {
  * overflow: hidden`, or `className="relative isolate overflow-hidden"` with Tailwind.
  */
 export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
-  {
-    colors = defaultColors,
-    speed = 1,
-    paused = false,
-    blur = 80,
-    render,
-    className,
-    style,
-    ...props
-  },
+  { colors = defaultColors, speed = 1, paused = false, blur, render, className, style, ...props },
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
@@ -90,7 +81,10 @@ export const Aurora = forwardRef<HTMLElement, AuroraProps>(function Aurora(
       "glowyx pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]",
       className,
     ),
-    style: { "--glowyx-aurora-blur": `${blur}px`, ...style } as CSSProperties,
+    style: {
+      ...(blur !== undefined && { "--glowyx-aurora-blur": `${blur}px` }),
+      ...style,
+    } as CSSProperties,
     children: (
       <>
         {colors.map((color, i) => (

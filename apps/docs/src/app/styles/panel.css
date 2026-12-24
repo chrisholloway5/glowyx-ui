@@ -1,0 +1,151 @@
+/* The live panel at the top of a component's page (site/panel/). */
+
+/* One still pool of light behind a piece that stands in the middle. */
+.panel-light {
+  background-image: radial-gradient(
+    ellipse min(20rem, 40cqi) min(12rem, 24cqi) at center,
+    color-mix(in oklab, var(--glow-1) calc(12% + 4% * var(--glow-dark)), transparent),
+    transparent 75%
+  );
+}
+
+/* A usage says nothing of how its headline looks. On the stage it stands as it would in a page. */
+[data-panel-stage] {
+  section:not([class]) {
+    display: grid;
+    place-content: center;
+    padding: 2rem;
+  }
+  :is(h1, h2):not([class]) {
+    font-size: clamp(1.75rem, 5cqi, 3rem);
+    text-align: center;
+    text-wrap: balance;
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  &[data-panel-stage="fill"] :is(h1, h2):not([class]) {
+    font-size: clamp(2.25rem, 9cqi, 4rem);
+  }
+}
+
+/* What a panel holds open goes with its trigger when the page scrolls, or it would stay on the header. */
+:is([data-slot="tooltip-positioner"], [data-slot="preview-card-positioner"])[data-anchor-hidden] {
+  visibility: hidden;
+}
+
+/* What is chosen is neutral here: colour belongs to the piece. */
+[data-panel-controls] {
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+
+  :is([data-control], [role="group"], [role="switch"], button, input) {
+    scroll-margin-block: 1rem;
+  }
+}
+
+/* A stage that its own button holds. Written out, because :is() can't hold a pseudo-element. */
+[data-stopped] *,
+[data-stopped] *::before,
+[data-stopped] *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: it stops the motion of any piece */
+  animation-play-state: paused !important;
+}
+
+/* Under a low stage, which stays in sight over the controls, a control stops below it. */
+@container (max-width: 47.99rem) {
+  [data-panel][data-low]
+    [data-panel-controls]
+    :is([data-control], [role="group"], [role="switch"], button, input) {
+    scroll-margin-block-start: 45vh;
+  }
+}
+
+[data-panel-code] {
+  &[data-folded] pre {
+    max-height: 17.75rem;
+    overflow-y: hidden;
+  }
+  &[data-folded] [data-code-head] {
+    display: none;
+  }
+  &::before,
+  &::after {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 1;
+    height: 3.5rem;
+    pointer-events: none;
+    content: none;
+  }
+  &::before {
+    top: 0;
+    background: linear-gradient(var(--muted), transparent);
+  }
+  &::after {
+    bottom: 0;
+    background: linear-gradient(transparent, var(--muted));
+  }
+  &[data-above]::before,
+  &[data-below]::after {
+    content: "";
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-panel-code] [data-lit] {
+    animation: panel-lit 900ms ease-out;
+  }
+}
+@keyframes panel-lit {
+  from {
+    background-color: color-mix(in oklab, var(--glow-3) 55%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--glow-3) 55%, transparent);
+  }
+}
+
+/* One that nobody has started yet while motion is paused for the site. What plays once shows its end. */
+html[data-motion] [data-moves="always"]:not([data-told]) *,
+html[data-motion] [data-moves="always"]:not([data-told]) *::before,
+html[data-motion] [data-moves="always"]:not([data-told]) *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: it stops the motion of any piece */
+  animation-play-state: paused !important;
+}
+html[data-motion] [data-moves="once"]:not([data-told]) *,
+html[data-motion] [data-moves="once"]:not([data-told]) *::before,
+html[data-motion] [data-moves="once"]:not([data-told]) *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: it stops the motion of any piece */
+  animation: none !important;
+}
+
+@media (forced-colors: active) {
+  .panel-light {
+    background-image: none;
+  }
+  [data-panel-code]::before,
+  [data-panel-code]::after {
+    display: none;
+  }
+}
+
+/* On paper: the piece and all of its code. */
+@media print {
+  [data-panel] {
+    :is([data-panel-controls], [data-panel-button], [data-panel-more]) {
+      display: none;
+    }
+  }
+  [data-panel-code] {
+    &[data-folded] pre {
+      max-height: none;
+    }
+    &[data-folded] [data-code-head] {
+      display: inline;
+    }
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}

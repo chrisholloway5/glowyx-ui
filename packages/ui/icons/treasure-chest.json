@@ -1,0 +1,24 @@
+{
+  "id": "treasure-chest",
+  "title": "Treasure chest",
+  "category": "games",
+  "tags": ["loot", "reward", "bonus", "inventory"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 9.75a6 6 0 0 1 6-6h7.5a6 6 0 0 1 6 6V18a2.25 2.25 0 0 1-2.25 2.25h-15A2.25 2.25 0 0 1 2.25 18z"
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 11.25, 9.75, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 11.25, 21.75, 11.25]
+    },
+    {
+      "role": "cut",
+      "rect": [9.75, 9.75, 4.5, 4.5, 1]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";
 import {
   Collapsible,
@@ -63,7 +64,7 @@ describe("Collapsible", () => {
 
   it("dims its trigger and keeps it from opening when disabled", async () => {
     render(<Example disabled />);
-    expect(trigger().className).toContain("data-disabled:cursor-not-allowed");
+    expect(defaultClasses(trigger())).toContain("data-disabled:cursor-not-allowed");
     expect(trigger().className).toContain("data-disabled:opacity-50");
     await userEvent.click(trigger());
     expect(screen.queryByText(items)).toBeNull();

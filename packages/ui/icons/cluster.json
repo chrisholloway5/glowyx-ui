@@ -1,0 +1,38 @@
+{
+  "id": "cluster",
+  "title": "Cluster",
+  "category": "data",
+  "tags": ["nodes", "orchestration", "group", "cells"],
+  "allow": {
+    "pixels": "the hexagons share their sides, so all three stay the same size"
+  },
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [12, 2.25],
+        [16.75, 4.75],
+        [16.75, 10.5, 0],
+        [21.75, 13.25],
+        [21.75, 19],
+        [17, 21.75],
+        [12, 19, 0],
+        [7, 21.75],
+        [2.25, 19],
+        [2.25, 13.25],
+        [7.25, 10.5, 0],
+        [7.25, 4.75]
+      ],
+      "r": 0.75,
+      "close": true
+    },
+    {
+      "role": "cut",
+      "points": [[7.25, 10.5], [12, 13.25], [16.75, 10.5]]
+    },
+    {
+      "role": "cut",
+      "line": [12, 13.25, 12, 19]
+    }
+  ]
+}

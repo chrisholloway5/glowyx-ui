@@ -1,0 +1,26 @@
+{
+  "id": "octagon-alert",
+  "title": "Alert in octagon",
+  "category": "status",
+  "tags": ["critical", "stop", "severe", "blocked", "error"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [8, 2.25],
+        [16, 2.25],
+        [21.75, 8],
+        [21.75, 16],
+        [16, 21.75],
+        [8, 21.75],
+        [2.25, 16],
+        [2.25, 8]
+      ],
+      "r": 1.5,
+      "close": true
+    },
+    {
+      "part": "mark-alert"
+    }
+  ]
+}

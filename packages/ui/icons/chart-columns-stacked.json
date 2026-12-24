@@ -1,0 +1,32 @@
+{
+  "id": "chart-columns-stacked",
+  "title": "Stacked column chart",
+  "category": "charts",
+  "tags": ["composition", "parts", "share", "graph"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 11.25, 4.5, 10.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [9.75, 2.25, 4.5, 19.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [17.25, 6.75, 4.5, 15, 1.5]
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 17.25, 6.75, 17.25]
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 11.25, 14.25, 11.25]
+    },
+    {
+      "role": "cut",
+      "line": [17.25, 14.25, 21.75, 14.25]
+    }
+  ]
+}

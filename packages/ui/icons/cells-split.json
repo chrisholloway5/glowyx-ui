@@ -1,0 +1,32 @@
+{
+  "id": "cells-split",
+  "title": "Split cells",
+  "category": "text",
+  "tags": ["divide cell", "unmerge", "separate", "table"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 3.75, 12, 20.25]
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 12, 9, 12]
+    },
+    {
+      "role": "cut",
+      "points": [[7.5, 9.75], [5.25, 12], [7.5, 14.25]]
+    },
+    {
+      "role": "cut",
+      "line": [18.75, 12, 15, 12]
+    },
+    {
+      "role": "cut",
+      "points": [[16.5, 9.75], [18.75, 12], [16.5, 14.25]]
+    }
+  ]
+}

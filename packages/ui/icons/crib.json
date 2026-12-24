@@ -1,0 +1,53 @@
+{
+  "id": "crib",
+  "title": "Crib",
+  "category": "home",
+  "tags": ["cot", "nursery", "baby", "bedroom"],
+  "allow": {
+    "pixels": "the bars stand evenly between the posts"
+  },
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 6.75, 16.5, 9, 0]
+    },
+    {
+      "role": "cut",
+      "path": "M8 6.75v9M12 6.75v9M16 6.75v9",
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "path": "M5 8.25h2v6H5zM9 8.25h2v6H9zM13 8.25h2v6h-2zM17 8.25h2v6h-2z",
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [3.75, 2.25, 3.75, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [20.25, 2.25, 20.25, 20.25]
+    },
+    {
+      "role": "dot",
+      "circle": [3.75, 20.25, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [3.75, 20.25, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "circle": [20.25, 20.25, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [20.25, 20.25, 1.5],
+      "only": "solid"
+    }
+  ]
+}

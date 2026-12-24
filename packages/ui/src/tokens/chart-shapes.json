@@ -1,0 +1,36 @@
+{
+  "title": "Chart shapes",
+  "description": "The lines, bars and dots of every chart.",
+  "tokens": {
+    "glowyx-chart-line-width": {
+      "type": "size",
+      "description": "The line of a line chart.",
+      "derives": "2px"
+    },
+    "glowyx-chart-area-strength": {
+      "type": "number",
+      "description": "How strong a soft fill below a line is, from 0 to 1.",
+      "derives": "0.25"
+    },
+    "glowyx-chart-dot-size": {
+      "type": "size",
+      "description": "A dot on a line.",
+      "derives": "0.375rem"
+    },
+    "glowyx-chart-bar-radius": {
+      "type": "radius",
+      "description": "The corner at the end of a bar.",
+      "derives": "calc(var(--radius) / 4)"
+    },
+    "glowyx-chart-grid-line": {
+      "type": "size",
+      "description": "The lines behind a chart.",
+      "derives": "1px"
+    },
+    "glowyx-chart-axis-text": {
+      "type": "size",
+      "description": "The words and numbers of a chart; bigger ones need a wider chart.",
+      "derives": "0.75rem"
+    }
+  }
+}

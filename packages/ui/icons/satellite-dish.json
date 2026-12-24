@@ -1,0 +1,32 @@
+{
+  "id": "satellite-dish",
+  "title": "Satellite dish",
+  "category": "connectivity",
+  "tags": ["receiver", "broadcast", "reception", "ground station"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M6 5.25L17.25 16.5A8 8 0 0 1 6 5.25z"
+    },
+    {
+      "role": "dot",
+      "circle": [15, 7.25, 1.5]
+    },
+    {
+      "role": "line",
+      "line": [11.5, 10.75, 15, 7.25]
+    },
+    {
+      "role": "line",
+      "arc": [15, 7.25, 5.25, 290, 340]
+    },
+    {
+      "role": "line",
+      "line": [11.25, 18.25, 11.25, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [6.75, 21.75, 15.75, 21.75]
+    }
+  ]
+}

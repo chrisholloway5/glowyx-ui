@@ -1,7 +1,6 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { cn } from "cn";
 import { describe, expect, it } from "vitest";
+import { defaultThemeCss } from "../../test/themes.js";
 import { dialogClasses } from "./dialog-frame.js";
 import { popupClasses } from "./popup-styles.js";
 
@@ -10,12 +9,11 @@ const shadows = (classes: string) => classes.split(" ").filter((name) => /^shado
 
 describe("the classes that read --popup-shadow and --overlay", () => {
   it("fall back to the light values, for a copied component without our tokens", () => {
-    const css = readFileSync(join(import.meta.dirname, "..", "styles", "tokens.css"), "utf8");
     const light = (token: string) =>
-      new RegExp(`--${token}: ([^;]+);`).exec(css)?.[1]?.replaceAll(" ", "_");
+      new RegExp(`--${token}: ([^;]+);`).exec(defaultThemeCss)?.[1]?.replaceAll(" ", "_");
     expect(dialogClasses.backdrop).toContain(`bg-[var(--overlay,${light("overlay")})]`);
     expect(shadows(popupClasses.surface)).toEqual([
-      `shadow-[shadow:var(--popup-shadow,${light("popup-shadow")})]`,
+      `shadow-[shadow:var(--glowyx-shadow-popup,var(--popup-shadow,${light("popup-shadow")}))]`,
     ]);
   });
 

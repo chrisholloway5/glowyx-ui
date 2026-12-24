@@ -1,0 +1,7 @@
+{
+  "id": "lock",
+  "title": "Padlock",
+  "category": "security",
+  "tags": ["locked", "private", "password", "secure"],
+  "shapes": [{ "part": "lock" }]
+}

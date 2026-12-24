@@ -1,0 +1,38 @@
+{
+  "id": "unplug",
+  "title": "Unplugged",
+  "category": "connectivity",
+  "tags": ["disconnect", "not connected", "disconnected", "offline"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M7.25 7.5a.75.75 0 0 1 .75.75v7.5a.75.75 0 0 1-.75.75H6a4.5 4.5 0 0 1 0-9z",
+      "turn": -45
+    },
+    {
+      "role": "line",
+      "line": [-1.25, 12, 1.5, 12],
+      "turn": -45
+    },
+    {
+      "role": "line",
+      "line": [8, 9.75, 11, 9.75],
+      "turn": -45
+    },
+    {
+      "role": "line",
+      "line": [8, 14.25, 11, 14.25],
+      "turn": -45
+    },
+    {
+      "role": "body",
+      "path": "M15.25 7.5a.75.75 0 0 0-.75.75v7.5a.75.75 0 0 0 .75.75H18a4.5 4.5 0 0 0 0-9z",
+      "turn": -45
+    },
+    {
+      "role": "line",
+      "line": [22.5, 12, 25.25, 12],
+      "turn": -45
+    }
+  ]
+}

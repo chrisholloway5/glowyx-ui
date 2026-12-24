@@ -1,0 +1,31 @@
+{
+  "id": "mic-off",
+  "title": "Microphone off",
+  "category": "media",
+  "tags": ["mute", "muted", "no audio", "silence"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [8.25, 2.25, 7.5, 12, 3.75]
+    },
+    {
+      "role": "line",
+      "path": "M5.25 10.5a6.75 6.75 0 0 0 13.5 0",
+      "clear": {
+        "points": [[0, 0], [24, 24], [0, 24]],
+        "close": true
+      }
+    },
+    {
+      "role": "line",
+      "line": [12, 17.25, 12, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [8.25, 21.75, 15.75, 21.75]
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

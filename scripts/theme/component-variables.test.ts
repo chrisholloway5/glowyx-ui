@@ -1,0 +1,139 @@
+import { cn } from "cn";
+import { describe, expect, it } from "vitest";
+import { loadLibrary } from "../items/library.ts";
+import { plainCss, readsIn } from "./reads.ts";
+import { componentGroups, loadGroups } from "./tokens.ts";
+
+const library = await loadLibrary();
+/**
+ * Code without comments, where an example may stand. A field has a shadow for the colour of a
+ * caller's `shadow-red-500`, unseen without one, which the list doesn't say.
+ */
+const code = library.sources
+  .filter((path) => /\.tsx?$/.test(path))
+  .map((path) => library.read(path).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, ""))
+  .map((text) => text.replaceAll("0_1px_2px_0_var(--tw-shadow-color,#0000),", ""));
+
+/** What each variable has behind its comma, wherever it is read. */
+const fallbacks = new Map<string, Set<string>>();
+for (const { name, fallback } of code.flatMap(readsIn)) {
+  if (fallback === undefined) continue;
+  fallbacks.set(name, (fallbacks.get(name) ?? new Set()).add(fallback));
+}
+
+const shapes = loadGroups().filter(({ id }) => id === "layout" || id === "chart-shapes");
+const listed = [...shapes, ...componentGroups(library.items)].flatMap(({ tokens }) => tokens);
+
+const shadow = (role: string) =>
+  `var(--glowyx-shadow-${role}, var(--popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2)))`;
+/**
+ * Where a variable has another default in some places than the one in the list: at a small and a large
+ * size, on a phone, under the pointer, or because the app's --popup-shadow comes first.
+ */
+const elsewhere: Record<string, readonly string[]> = {
+  "glowyx-alert-gap": ["0.625rem"],
+  "glowyx-alert-pad": ["0.75rem"],
+  "glowyx-avatar-overlap": ["0.25rem", "0.375rem", "0.75rem", "1.25rem"],
+  "glowyx-breadcrumbs-gap": ["0.25rem"],
+  "glowyx-breadcrumbs-text": ["0.75rem"],
+  "glowyx-button-danger-fill": ["var(--destructive-hover, var(--destructive))"],
+  "glowyx-button-gap": [
+    "var(--glowyx-control-gap-xs, 0.25rem)",
+    "var(--glowyx-control-gap-sm, 0.375rem)",
+    "var(--glowyx-control-gap-lg, 0.5rem)",
+  ],
+  "glowyx-button-icon": ["var(--glowyx-icon-sm, 0.875rem)"],
+  "glowyx-chart-grid-line": ["revert-layer"],
+  "glowyx-chart-line-width": ["revert-layer"],
+  "glowyx-combobox-list-height": ["22.25rem"],
+  "glowyx-control-md": ["2.25rem"],
+  "glowyx-dialog-shadow": [shadow("dialog")],
+  "glowyx-fields-line-area": ["var(--glowyx-fields-line-hover, var(--input))"],
+  "glowyx-fields-pad": ["var(--glowyx-pad-field-sm, 0.625rem)", "var(--glowyx-pad-field-lg, 1rem)"],
+  "glowyx-input-text": [
+    "var(--glowyx-control-text-sm, 0.8125rem)",
+    "var(--glowyx-control-text-lg, 1rem)",
+  ],
+  "glowyx-line-strong": ["0.125rem"],
+  "glowyx-menu-item-radius": ["var(--glowyx-radius-item, @item)"],
+  "glowyx-pad-page": ["1rem", "2rem"],
+  "glowyx-pagination-size": ["var(--glowyx-control-md, 2.25rem)"],
+  "glowyx-popover-shadow": [shadow("popup")],
+  "glowyx-radius-item": ["@item"],
+  "glowyx-radius-popup": ["calc(var(--radius) * 0.75) + var(--glowyx-pad-popup, 0.25rem)"],
+  "glowyx-scroll-area-bar-size": ["0.5rem"],
+  "glowyx-slider-thumb": ["1rem", "1.5rem"],
+  "glowyx-slider-track": ["0.25rem", "0.5rem"],
+  "glowyx-table-cell-x": [
+    "min(var(--glowyx-pad-cell, 0.75rem), 0.5rem)",
+    "max(var(--glowyx-pad-cell, 0.75rem), 1rem)",
+  ],
+  "glowyx-table-cell-y": [
+    "min(var(--glowyx-pad-cell-y, 0.625rem), 0.375rem)",
+    "max(var(--glowyx-pad-cell-y, 0.625rem), 1rem)",
+  ],
+  "glowyx-tabs-height": [
+    "var(--glowyx-control-xs, 1.5rem)",
+    "calc(var(--glowyx-control-lg, 2.75rem) - 0.5rem)",
+    "var(--glowyx-control-md, 2.5rem)",
+    "var(--glowyx-control-lg, 2.75rem)",
+  ],
+  "glowyx-tabs-line": ["var(--glowyx-line-strong, 0.125rem)"],
+  "glowyx-tabs-radius": ["calc(var(--radius) * 1.25)", "calc(var(--radius) * 0.875)"],
+  "glowyx-textarea-pad": ["0.5rem"],
+  "glowyx-toast-edge": ["1rem"],
+  "glowyx-toast-shadow": [shadow("popup")],
+  "glowyx-tooltip-pad": ["0.75rem"],
+  "glowyx-tooltip-text": ["0.875rem"],
+};
+/** A row's corner goes by the popup's: that corner without the space between them. */
+const item =
+  "max(0px, var(--glowyx-radius-popup, calc(var(--radius) * 0.75) + var(--glowyx-pad-popup, 0.25rem)) - var(--glowyx-pad-popup, 0.25rem))";
+
+describe("a variable of space, size, corner or line", () => {
+  it("is read, with the default that its list states", () => {
+    const wrong = listed.flatMap(({ name, derives = "" }) => {
+      const stated = plainCss(derives);
+      const others = (elsewhere[name] ?? []).map((each) => plainCss(each.replace("@item", item)));
+      const read = [...(fallbacks.get(name) ?? [])];
+      if (read.length === 0) return [`--${name} is read nowhere`];
+      return [
+        ...read
+          .filter((each) => each !== stated && !others.includes(each))
+          .map((each) => `--${name} is ${each} in the sources and ${stated} in the list`),
+        ...others
+          .filter((each) => !read.includes(each))
+          .map((each) => `--${name} is ${each} nowhere any more`),
+        // These only: their default in the list is what the others come to.
+        ...(read.includes(stated) || others.length > 0
+          ? []
+          : [`--${name}: ${stated} is read nowhere`]),
+      ];
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  it("gives way to a class of the caller", () => {
+    const plain: Record<string, string> = {
+      cursor: "cursor-wait",
+      rounded: "rounded-none",
+      font: "font-black",
+      text: "text-9xl",
+    };
+    const ours = new Set(listed.map(({ name }) => name));
+    const kept = code
+      .flatMap((source) => source.split(/[\s"'`]+/))
+      .flatMap((name) => {
+        // A class in the short form, with what stands before its name: "sm:hover:h-(--glowyx-…)".
+        const [, before = "", utility = "", type, variable = ""] =
+          /^((?:.*\])?(?:[\w-]+:)*)([a-z]+(?:-[a-z]+)*)-\((?:([a-z]+):)?--(glowyx-[\w-]+)/.exec(
+            name,
+          ) ?? [];
+        if (!utility || utility === "bg" || type === "color" || !ours.has(variable)) return [];
+        const same = utility.startsWith("rounded-") ? `${utility}-none` : `${utility}-4`;
+        const own = `${before}${plain[utility] ?? same}`;
+        return cn(name, own) === own ? [] : [`${name} stays beside ${own}`];
+      });
+    expect(kept).toEqual([]);
+  });
+});

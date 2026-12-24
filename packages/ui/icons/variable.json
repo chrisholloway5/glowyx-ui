@@ -1,0 +1,24 @@
+{
+  "id": "variable",
+  "title": "Variable",
+  "category": "development",
+  "tags": ["value", "parameter", "dynamic", "expression"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M6.75 3.75a11 11 0 0 0 0 16.5"
+    },
+    {
+      "role": "line",
+      "path": "M17.25 3.75a11 11 0 0 1 0 16.5"
+    },
+    {
+      "role": "line",
+      "line": [9, 9, 15, 15]
+    },
+    {
+      "role": "line",
+      "line": [15, 9, 9, 15]
+    }
+  ]
+}

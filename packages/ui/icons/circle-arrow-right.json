@@ -1,0 +1,23 @@
+{
+  "id": "circle-arrow-right",
+  "title": "Arrow right in circle",
+  "category": "arrows",
+  "tags": ["next slide", "continue", "go", "proceed"],
+  "mirror": true,
+  "allow": {
+    "lucide": "a circle and straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 12, 16.5, 12]
+    },
+    {
+      "role": "cut",
+      "points": [[12, 7.5], [16.5, 12], [12, 16.5]]
+    }
+  ]
+}

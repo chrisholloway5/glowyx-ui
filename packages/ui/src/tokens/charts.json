@@ -1,0 +1,420 @@
+{
+  "title": "Charts",
+  "description": "More series, two scales, the text that reads on each colour, and the parts of a chart by name.",
+  "tokens": {
+    "chart-6": {
+      "type": "color",
+      "description": "The sixth series of a chart.",
+      "light": "oklch(0.41 0.15 20)",
+      "dark": "oklch(0.58 0.15 20)",
+      "wireframe": ["oklch(0.5 0 0)", "oklch(0.77 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-7": {
+      "type": "color",
+      "description": "The seventh series of a chart.",
+      "light": "oklch(0.585 0.132 160)",
+      "dark": "oklch(0.58 0.136 60)",
+      "wireframe": ["oklch(0.3 0 0)", "oklch(0.57 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-8": {
+      "type": "color",
+      "description": "The eighth series of a chart.",
+      "light": "oklch(0.66 0.15 280)",
+      "dark": "oklch(0.68 0.097 0)",
+      "wireframe": ["oklch(0.595 0 0)", "oklch(0.87 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-9": {
+      "type": "color",
+      "description": "The ninth series of a chart.",
+      "light": "oklch(0.41 0.128 40)",
+      "dark": "oklch(0.855 0.081 40)",
+      "wireframe": ["oklch(0.41 0 0)", "oklch(0.67 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-10": {
+      "type": "color",
+      "description": "The tenth series of a chart.",
+      "light": "oklch(0.36 0.145 0)",
+      "dark": "oklch(0.73 0.15 100)",
+      "wireframe": ["oklch(0.2 0 0)", "oklch(0.97 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-11": {
+      "type": "color",
+      "description": "The eleventh series of a chart.",
+      "light": "oklch(0.61 0.15 20)",
+      "dark": "oklch(0.58 0.15 0)",
+      "wireframe": ["oklch(0.475 0 0)", "oklch(0.6 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-12": {
+      "type": "color",
+      "description": "The twelfth series of a chart.",
+      "light": "oklch(0.56 0.101 220)",
+      "dark": "oklch(0.83 0.124 220)",
+      "wireframe": ["oklch(0.33 0 0)", "oklch(0.745 0 0)"],
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-scale-1": {
+      "type": "color",
+      "description": "The faintest step of a range: next to nothing.",
+      "light": "oklch(0.94 0.028 265)",
+      "dark": "oklch(0.302 0.082 265)",
+      "wireframe": ["oklch(0.94 0 0)", "oklch(0.302 0 0)"]
+    },
+    "chart-scale-2": {
+      "type": "color",
+      "description": "The second step of a range.",
+      "light": "oklch(0.838 0.079 265)",
+      "dark": "oklch(0.402 0.116 265)",
+      "wireframe": ["oklch(0.838 0 0)", "oklch(0.402 0 0)"]
+    },
+    "chart-scale-3": {
+      "type": "color",
+      "description": "The third step of a range.",
+      "light": "oklch(0.737 0.135 265)",
+      "dark": "oklch(0.501 0.14 265)",
+      "wireframe": ["oklch(0.737 0 0)", "oklch(0.501 0 0)"]
+    },
+    "chart-scale-4": {
+      "type": "color",
+      "description": "The middle step of a range.",
+      "light": "oklch(0.635 0.178 265)",
+      "dark": "oklch(0.601 0.15 265)",
+      "wireframe": ["oklch(0.635 0 0)", "oklch(0.601 0 0)"]
+    },
+    "chart-scale-5": {
+      "type": "color",
+      "description": "The fifth step of a range.",
+      "light": "oklch(0.533 0.175 265)",
+      "dark": "oklch(0.701 0.14 265)",
+      "wireframe": ["oklch(0.533 0 0)", "oklch(0.701 0 0)"]
+    },
+    "chart-scale-6": {
+      "type": "color",
+      "description": "The sixth step of a range.",
+      "light": "oklch(0.432 0.149 265)",
+      "dark": "oklch(0.8 0.099 265)",
+      "wireframe": ["oklch(0.432 0 0)", "oklch(0.8 0 0)"]
+    },
+    "chart-scale-7": {
+      "type": "color",
+      "description": "The strongest step of a range, dark by day and light by night.",
+      "light": "oklch(0.33 0.106 265)",
+      "dark": "oklch(0.9 0.048 265)",
+      "wireframe": ["oklch(0.33 0 0)", "oklch(0.9 0 0)"]
+    },
+    "chart-diverging-1": {
+      "type": "color",
+      "description": "The furthest below the middle, on a scale with two sides.",
+      "light": "oklch(0.42 0.137 38)",
+      "dark": "oklch(0.82 0.103 38)",
+      "wireframe": ["oklch(0.42 0 0)", "oklch(0.82 0 0)"]
+    },
+    "chart-diverging-2": {
+      "type": "color",
+      "description": "Well below the middle.",
+      "light": "oklch(0.593 0.105 38)",
+      "dark": "oklch(0.651 0.105 38)",
+      "wireframe": ["oklch(0.593 0 0)", "oklch(0.651 0 0)"]
+    },
+    "chart-diverging-3": {
+      "type": "color",
+      "description": "A little below the middle.",
+      "light": "oklch(0.767 0.052 38)",
+      "dark": "oklch(0.481 0.052 38)",
+      "wireframe": ["oklch(0.767 0 0)", "oklch(0.481 0 0)"]
+    },
+    "chart-diverging-4": {
+      "type": "color",
+      "description": "The middle itself, neither side.",
+      "light": "oklch(0.94 0.004 265)",
+      "dark": "oklch(0.312 0.004 265)",
+      "wireframe": ["oklch(0.94 0 0)", "oklch(0.312 0 0)"]
+    },
+    "chart-diverging-5": {
+      "type": "color",
+      "description": "A little above the middle.",
+      "light": "oklch(0.767 0.052 265)",
+      "dark": "oklch(0.481 0.052 265)",
+      "wireframe": ["oklch(0.767 0 0)", "oklch(0.481 0 0)"]
+    },
+    "chart-diverging-6": {
+      "type": "color",
+      "description": "Well above the middle.",
+      "light": "oklch(0.593 0.105 265)",
+      "dark": "oklch(0.651 0.105 265)",
+      "wireframe": ["oklch(0.593 0 0)", "oklch(0.651 0 0)"]
+    },
+    "chart-diverging-7": {
+      "type": "color",
+      "description": "The furthest above the middle.",
+      "light": "oklch(0.42 0.15 265)",
+      "dark": "oklch(0.82 0.089 265)",
+      "wireframe": ["oklch(0.42 0 0)", "oklch(0.82 0 0)"]
+    },
+    "chart-on-1": {
+      "type": "color",
+      "description": "Text on the colour of series 1.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-1"]
+    },
+    "chart-on-2": {
+      "type": "color",
+      "description": "Text on the colour of series 2.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-2"]
+    },
+    "chart-on-3": {
+      "type": "color",
+      "description": "Text on the colour of series 3.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-3"]
+    },
+    "chart-on-4": {
+      "type": "color",
+      "description": "Text on the colour of series 4.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(1 0 0)"],
+      "text": ["chart-4"]
+    },
+    "chart-on-5": {
+      "type": "color",
+      "description": "Text on the colour of series 5.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-5"]
+    },
+    "chart-on-6": {
+      "type": "color",
+      "description": "Text on the colour of series 6.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(1 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-6"]
+    },
+    "chart-on-7": {
+      "type": "color",
+      "description": "Text on the colour of series 7.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-7"]
+    },
+    "chart-on-8": {
+      "type": "color",
+      "description": "Text on the colour of series 8.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-8"]
+    },
+    "chart-on-9": {
+      "type": "color",
+      "description": "Text on the colour of series 9.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-9"]
+    },
+    "chart-on-10": {
+      "type": "color",
+      "description": "Text on the colour of series 10.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-10"]
+    },
+    "chart-on-11": {
+      "type": "color",
+      "description": "Text on the colour of series 11.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(1 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-11"]
+    },
+    "chart-on-12": {
+      "type": "color",
+      "description": "Text on the colour of series 12.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-12"]
+    },
+    "chart-scale-on-1": {
+      "type": "color",
+      "description": "Text on step 1 of a range.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(1 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(1 0 0)"],
+      "text": ["chart-scale-1"]
+    },
+    "chart-scale-on-2": {
+      "type": "color",
+      "description": "Text on step 2 of a range.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(1 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(1 0 0)"],
+      "text": ["chart-scale-2"]
+    },
+    "chart-scale-on-3": {
+      "type": "color",
+      "description": "Text on step 3 of a range.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(1 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(1 0 0)"],
+      "text": ["chart-scale-3"]
+    },
+    "chart-scale-on-4": {
+      "type": "color",
+      "description": "Text on step 4 of a range.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-scale-4"]
+    },
+    "chart-scale-on-5": {
+      "type": "color",
+      "description": "Text on step 5 of a range.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-scale-5"]
+    },
+    "chart-scale-on-6": {
+      "type": "color",
+      "description": "Text on step 6 of a range.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-scale-6"]
+    },
+    "chart-scale-on-7": {
+      "type": "color",
+      "description": "Text on step 7 of a range.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-scale-7"]
+    },
+    "chart-diverging-on-1": {
+      "type": "color",
+      "description": "Text on step 1 of a scale with two sides.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-diverging-1"]
+    },
+    "chart-diverging-on-2": {
+      "type": "color",
+      "description": "Text on step 2 of a scale with two sides.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-diverging-2"]
+    },
+    "chart-diverging-on-3": {
+      "type": "color",
+      "description": "Text on step 3 of a scale with two sides.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(1 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(1 0 0)"],
+      "text": ["chart-diverging-3"]
+    },
+    "chart-diverging-on-4": {
+      "type": "color",
+      "description": "Text on step 4 of a scale with two sides.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(1 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(1 0 0)"],
+      "text": ["chart-diverging-4"]
+    },
+    "chart-diverging-on-5": {
+      "type": "color",
+      "description": "Text on step 5 of a scale with two sides.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(1 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(1 0 0)"],
+      "text": ["chart-diverging-5"]
+    },
+    "chart-diverging-on-6": {
+      "type": "color",
+      "description": "Text on step 6 of a scale with two sides.",
+      "light": "oklch(0 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(0 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-diverging-6"]
+    },
+    "chart-diverging-on-7": {
+      "type": "color",
+      "description": "Text on step 7 of a scale with two sides.",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0 0 0)",
+      "wireframe": ["oklch(1 0 0)", "oklch(0 0 0)"],
+      "text": ["chart-diverging-7"]
+    },
+    "chart-up": {
+      "type": "color",
+      "description": "What went up, or a gain. Swap it with the next one where red means up.",
+      "derives": "var(--success)",
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-down": {
+      "type": "color",
+      "description": "What went down, or a loss.",
+      "derives": "var(--destructive)",
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-neutral": {
+      "type": "color",
+      "description": "What stayed as it was.",
+      "derives": "var(--muted-foreground)",
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-target": {
+      "type": "color",
+      "description": "The line of a goal or a limit.",
+      "derives": "var(--foreground)",
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-other": {
+      "type": "color",
+      "description": "All the rest, taken together.",
+      "derives": "var(--muted-foreground)",
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-grid": {
+      "type": "color",
+      "description": "The lines behind a chart.",
+      "derives": "var(--border)"
+    },
+    "chart-axis": {
+      "type": "color",
+      "description": "The words and numbers along the axes.",
+      "derives": "var(--muted-foreground)",
+      "text": ["background", "card", "popover"]
+    },
+    "chart-cursor": {
+      "type": "color",
+      "description": "The line at the place that is pointed at.",
+      "derives": "var(--foreground)",
+      "edge": ["background", "card", "popover"]
+    },
+    "chart-band": {
+      "type": "color",
+      "description": "Behind the group that is pointed at.",
+      "derives": "color-mix(in oklab, var(--foreground) 6%, transparent)"
+    }
+  }
+}

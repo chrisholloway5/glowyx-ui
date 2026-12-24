@@ -1,0 +1,16 @@
+{
+  "id": "u-turn",
+  "title": "U-turn",
+  "category": "arrows",
+  "tags": ["turn around", "reverse", "return", "go back"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M3.75 20.25V9.75a6 6 0 0 1 12 0v10.5"
+    },
+    {
+      "role": "line",
+      "points": [[11.25, 15.75], [15.75, 20.25], [20.25, 15.75]]
+    }
+  ]
+}

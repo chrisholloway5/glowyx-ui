@@ -1,0 +1,29 @@
+{
+  "id": "gloves",
+  "title": "Mitten",
+  "category": "fashion",
+  "tags": ["mittens", "winter", "warm", "accessory"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M18.75 15.75H8.25C7.5 13.5 5.75 13 4.25 11.25 2.75 9.25 5 6.75 7 8l1.25 1V7.5a5.25 5.25 0 0 1 10.5 0z"
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 15.75, 13.5, 6, 1.5]
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 15.75, 21.75, 15.75],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [11.25, 21.75, 11.25, 18.75]
+    },
+    {
+      "role": "cut",
+      "line": [15.75, 21.75, 15.75, 18.75]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "repository",
+  "title": "Repository",
+  "category": "development",
+  "tags": ["repo", "project", "source code", "package"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 2.25], [20.25, 2.25], [20.25, 18.75, 1.5], [3.75, 18.75, 1.5]],
+      "close": true,
+      "r": 3
+    },
+    {
+      "role": "body",
+      "points": [[8.25, 14.25], [12.75, 14.25], [12.75, 21.75], [10.5, 20], [8.25, 21.75]],
+      "close": true,
+      "r": 0.25,
+      "clear": {
+        "rect": [6, 15, 9, 8, 0]
+      }
+    },
+    {
+      "role": "cut",
+      "line": [3.75, 14.25, 20.25, 14.25]
+    }
+  ]
+}

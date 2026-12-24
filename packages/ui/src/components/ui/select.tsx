@@ -4,16 +4,20 @@ import { Select as BaseSelect } from "@base-ui/react/select";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { createContext, forwardRef, useContext, useEffect, useRef } from "react";
+import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
+import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { labelClasses } from "../../lib/label-classes.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
 const triggerClasses = [
   "flex items-center justify-between gap-2 py-1",
-  "cursor-default select-none whitespace-nowrap",
+  "cursor-(--glowyx-cursor-choice,default) select-none whitespace-nowrap",
   fieldClasses.box,
+  "rounded-(--glowyx-select-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
   fieldClasses.states,
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
@@ -91,8 +95,14 @@ export function Select<Value, Multiple extends boolean | undefined = false>({
         {...props}
       />
       {/* Knows the form. Base UI's own input would turn into a text field if it were given this ref,
-          and a second text field stops Enter from submitting a form that has no submit button. */}
-      <input ref={ref} type="hidden" form={props.form} />
+          and a second text field stops Enter from submitting a form that has no submit button.
+          With several values that input has no name, so this one says that it is there to hold. */}
+      <input
+        ref={ref}
+        type="hidden"
+        form={props.form}
+        data-unseen={props.multiple ? "" : undefined}
+      />
     </RestartedContext.Provider>
   );
 }
@@ -123,11 +133,17 @@ export interface SelectTriggerProps extends BaseSelect.Trigger.Props {
    * for `"md"`, for code written for shadcn/ui. Default `"md"`.
    */
   size?: FieldSize | "default" | undefined;
+  /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
+  variant?: FieldVariant | undefined;
 }
 
 /** The button that shows the value and opens the list. Without a visible label, give it an `aria-label`. */
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
-  function SelectTrigger({ size: sizeProp = "md", className, children, autoFocus, ...props }, ref) {
+  function SelectTrigger(
+    { size: sizeProp = "md", variant, className, children, autoFocus, ...props },
+    ref,
+  ) {
+    const inherited = useContext(FieldVariantContext);
     const restarted = useContext(RestartedContext);
     const size = sizeProp === "default" ? "md" : sizeProp;
     return (
@@ -140,6 +156,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
             fieldClasses.height[size],
             fieldClasses.padding[size],
             fieldClasses.text[size],
+            fieldVariants[variant ?? inherited],
           ],
           className,
         )}
@@ -219,7 +236,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
   ref,
 ) {
   return (
-    <BaseSelect.Portal container={container}>
+    <BaseSelect.Portal container={container} className={useThemeScope()}>
       <BaseSelect.Positioner
         data-slot="select-positioner"
         className={popupClasses.positioner}
@@ -237,7 +254,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           className={mergeClassName(
             cn(
               popupClasses.surface,
-              "relative flex max-h-(--available-height) min-w-(--anchor-width) flex-col data-[side=none]:max-h-none",
+              "relative flex max-h-[min(var(--available-height),var(--glowyx-select-list-height,100dvh))] min-w-(--anchor-width) flex-col data-[side=none]:max-h-none",
             ),
             className,
           )}
@@ -286,7 +303,10 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
     <BaseSelect.Item
       ref={ref}
       data-slot="select-item"
-      className={mergeClassName(popupClasses.item, className)}
+      className={mergeClassName(
+        [popupClasses.item, "[:where(&)]:min-h-(--glowyx-select-item-height,revert-layer)"],
+        className,
+      )}
       {...props}
     >
       <BaseSelect.ItemText data-slot="select-item-text" className={itemTextClasses}>

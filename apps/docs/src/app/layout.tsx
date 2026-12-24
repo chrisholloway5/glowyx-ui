@@ -1,19 +1,31 @@
-import { Toaster } from "glowyx-ui";
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { SITE_URL } from "../content/site.ts";
+import { FocusOnNavigate } from "../site/focus-on-navigate";
+import { NoScriptStyle } from "../site/no-script-style";
 import { SiteHeader } from "../site/site-header";
+import { SiteToaster } from "../site/site-toaster";
 import { ThemeScript } from "../site/theme-script";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
+/** The Latin letters of Archivo, which Google Fonts would serve too. Here, no build waits for it. */
+const archivo = localFont({
+  src: "../fonts/archivo.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   variable: "--font-archivo",
   display: "swap",
 });
 
+/**
+ * The pages draw it themselves. Named here, its code is in the root layout's file, which all of them
+ * have. Every page also gets the code of not-found.tsx, which has a header too, and would bring it twice.
+ */
+void SiteHeader;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Glowyx UI", template: "%s | Glowyx UI" },
   description:
     "Free, accessible React components, charts and animated effects. Install the package or copy the source.",
@@ -25,6 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <head>
         <ThemeScript />
+        <NoScriptStyle />
       </head>
       <body className="min-h-dvh font-sans antialiased">
         <a
@@ -33,9 +46,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        <SiteHeader />
+        <FocusOnNavigate />
         {children}
-        <Toaster />
+        <SiteToaster />
       </body>
     </html>
   );

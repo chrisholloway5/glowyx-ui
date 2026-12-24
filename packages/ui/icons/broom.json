@@ -1,0 +1,29 @@
+{
+  "id": "broom",
+  "title": "Broom",
+  "category": "home",
+  "tags": ["clean", "sweep", "housekeeping", "clear cache"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [12, -1.25, 12, 10],
+      "turn": 45
+    },
+    {
+      "role": "body",
+      "points": [[9.5, 10, 1.5], [14.5, 10, 1.5], [18, 20.75, 1], [6, 20.75, 1]],
+      "close": true,
+      "turn": 45
+    },
+    {
+      "role": "cut",
+      "line": [10.5, 15.75, 10, 20.75],
+      "turn": 45
+    },
+    {
+      "role": "cut",
+      "line": [13.5, 15.75, 14, 20.75],
+      "turn": 45
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import type {
   ReactNode,
   RefObject,
 } from "react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   barFills,
@@ -29,18 +29,6 @@ import { popupClasses } from "../../lib/popup-styles.js";
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
 const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
-
-const subscribeNothing = () => () => {};
-
-/** locale ?? ("en-US" until hydration ends, then undefined): the server's and the first client render agree. */
-export function useChartLocale(locale: Intl.LocalesArgument | undefined): Intl.LocalesArgument {
-  const hydrated = useSyncExternalStore(
-    subscribeNothing,
-    () => true,
-    () => false,
-  );
-  return locale ?? (hydrated ? undefined : "en-US");
-}
 
 export interface ChartSeriesView {
   key: string;
@@ -476,7 +464,7 @@ function DrawnChart({
         data-slot={`${chart}-plot`}
         // A finger that slides sideways moves the cursor, and not a drawer around the chart.
         data-base-ui-swipe-ignore="x"
-        className="@container relative mt-2 ml-(--chart-gutter) min-h-0 flex-1 touch-pan-y touch-pinch-zoom rounded-md has-[input:focus-visible]:outline-hidden has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring"
+        className="@container relative mt-2 ml-(--chart-gutter) min-h-0 flex-1 touch-pan-y touch-pinch-zoom rounded-md has-[input:focus-visible]:outline-hidden has-[input:focus-visible]:ring-(length:--glowyx-ring-width,3px) has-[input:focus-visible]:ring-ring"
         style={{ "--chart-gutter": gutter } as CSSProperties}
         {...cursor.plot}
       >

@@ -1,5 +1,10 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { __unstable__loadDesignSystem } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import {
+  type BarrelEntry,
   buildItem,
   collectDependencies,
   cssVarsFor,
@@ -10,6 +15,7 @@ import {
   parseTokens,
   registryPathFor,
   rewriteImports,
+  roleColorsFor,
   splitBarrelImports,
   startsWithUseClient,
 } from "./lib.ts";
@@ -56,6 +62,21 @@ const barrel = new Map([
   ["ChartSeries", chartUtils],
   ["NumericKey", chartUtils],
 ]);
+
+const theme: ManifestItem = {
+  name: "theme",
+  type: "registry:theme",
+  title: "Theme",
+  description: "Tokens.",
+  files: [],
+};
+const context = {
+  baseUrl: "https://x.test",
+  tokens,
+  pkgDeps: {},
+  barrel: new Map(),
+  read: () => "--radius-lg: var(--radius);",
+};
 
 const BLOCK = "apps/docs/src/blocks/sales";
 const split = (source: string) => splitBarrelImports(source, `${BLOCK}/sales.tsx`, barrel);
@@ -211,23 +232,63 @@ describe("registry lib", () => {
   });
 
   it("maps every name the barrel exports to its file and item", () => {
-    expect(parseBarrel(barrelSource, barrelItems)).toEqual(barrel);
+    const missing = () => {
+      throw new Error("no such file");
+    };
+    expect(parseBarrel(barrelSource, barrelItems, missing)).toEqual(barrel);
     // The item is the one that lists the file, whatever the file is called.
     const button = packageItem("button", "components/ui/button.tsx", "lib/button-variants.ts");
     expect(
-      parseBarrel('export { buttonVariants } from "./lib/button-variants.js";', [button]),
+      parseBarrel('export { buttonVariants } from "./lib/button-variants.js";', [button], missing),
     ).toEqual(new Map([["buttonVariants", { path: "lib/button-variants.ts", item: "button" }]]));
     const kbd = 'export { Kbd } from "./components/ui/kbd.js";';
-    expect(() => parseBarrel(kbd, barrelItems)).toThrow(
+    expect(() => parseBarrel(kbd, barrelItems, missing)).toThrow(
       new Error("components/ui/kbd is exported from glowyx-ui, but no registry item ships it"),
     );
-    expect(parseBarrel(`/*\n${kbd}\n*/\n${barrelSource}`, barrelItems)).toEqual(barrel);
+    expect(parseBarrel(`/*\n${kbd}\n*/\n${barrelSource}`, barrelItems, missing)).toEqual(barrel);
   });
 
   // Whoever copies the source has @base-ui/react, and imports the provider from there.
-  it("leaves out what only the package needs", () => {
-    const provider = 'export { DirectionProvider } from "./lib/direction-provider.js";';
-    expect(parseBarrel(`${provider}\n${barrelSource}`, barrelItems)).toEqual(barrel);
+  it("takes what our file only passes on from the package that it is in", () => {
+    const index = `export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";\n${barrelSource}`;
+    const file = (text: string) => (path: string) => {
+      expect(path).toBe("packages/ui/src/lib/direction-provider.ts");
+      return text;
+    };
+    const names = parseBarrel(
+      index,
+      barrelItems,
+      file(
+        '/** Ours. */\nexport {\n  DirectionProvider,\n  type DirectionProviderProps,\n} from "@base-ui/react/direction-provider";\n',
+      ),
+    );
+    const from = "@base-ui/react/direction-provider";
+    expect(names).toEqual(
+      new Map<string, BarrelEntry>([
+        ...barrel,
+        ["DirectionProvider", { from }],
+        ["DirectionProviderProps", { from }],
+      ]),
+    );
+    expect(
+      splitBarrelImports(
+        'import { Card, DirectionProvider } from "glowyx-ui";',
+        "examples/a.tsx",
+        names,
+      ),
+    ).toEqual({
+      content: `import { Card } from "@/registry/glowyx/ui/card";\nimport { DirectionProvider } from "${from}";`,
+      registryNames: ["card"],
+    });
+
+    // A file with code of its own has to be in an item, and so has what passes on another of ours.
+    for (const text of [
+      `export { DirectionProvider } from "${from}";\nexport const own = 1;`,
+      'export { DirectionProvider } from "./own.js";',
+    ])
+      expect(() => parseBarrel(index, barrelItems, file(text))).toThrow(
+        "lib/direction-provider is exported from glowyx-ui, but no registry item ships it",
+      );
   });
 
   it("splits a glowyx-ui import into one import per source file", () => {
@@ -312,6 +373,11 @@ export const title = cn("text-lg");
     }
   });
 
+  it("leaves the library's name alone where the page shows it", () => {
+    const shown = 'const add = <CommandSnippet packages="glowyx-ui" />;\n';
+    expect(split(shown).content).toBe(shown);
+  });
+
   it("fails on a glowyx-ui import it can't split", () => {
     for (const statement of [
       'import * as G from "glowyx-ui";',
@@ -386,6 +452,22 @@ export const title = cn("text-lg");
     expect(cssVarsFor("/** The overlay and its popup shadow. */", own)).toBeUndefined();
   });
 
+  it("adds the token that says which mode it is to sources that read it", () => {
+    const own = parseTokens(":root { --glow-dark: 0; } .dark { --glow-dark: 1; }");
+    expect(cssVarsFor('"opacity-[calc(0.26_+_0.1_*_var(--glow-dark,0))]"', own)).toEqual({
+      light: { "glow-dark": "0" },
+      dark: { "glow-dark": "1" },
+    });
+  });
+
+  it("adds the colour of the shadows to a stylesheet that reads it", () => {
+    const own = parseTokens(":root { --shadow-color: a; } .dark { --shadow-color: b; }");
+    expect(cssVarsFor(".x { color: var(--shadow-color, #000); }", own)).toEqual({
+      light: { "shadow-color": "a" },
+      dark: { "shadow-color": "b" },
+    });
+  });
+
   it("adds glow tokens only for sources that use them", () => {
     const vars = cssVarsFor('const c = "var(--glow-2, oklch(0.7 0.19 30))";', tokens);
     expect(Object.keys(vars?.light ?? {})).toEqual(["glow-1", "glow-2", "glow-3"]);
@@ -404,6 +486,60 @@ export const title = cn("text-lg");
     expect(vars?.dark["chart-5"]).toBe("oklch(0.6 0.15 330)");
   });
 
+  it("brings a scale with its text to a source that reads one of its steps", () => {
+    const names = ["chart-scale-1", "chart-scale-2", "chart-scale-on-1", "chart-scale-on-2"];
+    const block = names.map((name) => `--${name}: oklch(1 0 0);`).join("");
+    const own = parseTokens(`:root{${block}--chart-6: red;}.dark{${block}--chart-6: red;}`);
+    const vars = cssVarsFor('"var(--chart-scale-2, oklch(0.838 0.079 265))"', own);
+    expect(Object.keys(vars?.light ?? {})).toEqual(names);
+    expect(Object.keys(vars?.dark ?? {})).toEqual(names);
+    expect(cssVarsFor('"bg-chart-6"', own)).toEqual({
+      light: { "chart-6": "red" },
+      dark: { "chart-6": "red" },
+    });
+  });
+
+  it("brings the default of a role colour with a class that uses it", () => {
+    const soft = "color-mix(in oklab, var(--primary) 12%, var(--background))";
+    const roles = { "primary-soft": soft, link: "var(--primary)" };
+    expect(roleColorsFor('"hover:bg-primary-soft/50"', roles)).toEqual({
+      "color-primary-soft": `var(--primary-soft, ${soft})`,
+    });
+    expect(roleColorsFor('"bg-[color:--theme(--color-primary-soft)]"', roles)).toEqual({
+      "color-primary-soft": `var(--primary-soft, ${soft})`,
+    });
+    // It has its default with it already, and a word is no class.
+    expect(roleColorsFor('"bg-(--primary-soft,red)"; const link = 1;', roles)).toBeUndefined();
+    const built = buildItem(packageItem("card", "components/ui/card.tsx"), {
+      baseUrl: "https://x.test",
+      tokens,
+      roles,
+      pkgDeps: {},
+      barrel: new Map(),
+      read: () => 'export const Card = () => <a className="text-link" />;\n',
+    });
+    expect(built.cssVars).toEqual({
+      theme: { "color-link": "var(--link, var(--primary))" },
+      light: {},
+      dark: {},
+    });
+  });
+
+  it("brings what a role colour is mixed from, which a project of shadcn's may lack", () => {
+    const own = parseTokens(":root{--success: green;}.dark{--success: lime;}");
+    const built = buildItem(packageItem("card", "components/ui/card.tsx"), {
+      ...context,
+      tokens: own,
+      roles: { "success-soft": "color-mix(in oklab, var(--success) 12%, var(--background))" },
+      read: () => 'export const Card = () => <a className="bg-success-soft" />;\n',
+    });
+    expect(built.cssVars).toMatchObject({ light: { success: "green" }, dark: { success: "lime" } });
+    // Read as Tailwind's colour, it has to be there as well: Tailwind drops the whole class without it.
+    expect(cssVarsFor('"text-[color:--theme(--color-success)]"', own)?.light).toEqual({
+      success: "green",
+    });
+  });
+
   it("brings no chart tokens for another chart custom property", () => {
     expect(cssVarsFor("--chart-color: red", tokens)).toBeUndefined();
   });
@@ -414,6 +550,37 @@ export const title = cn("text-lg");
       success: "oklch(0.5 0.1 150)",
       "success-foreground": "oklch(1 0 0)",
     });
+  });
+
+  // A class it doesn't know draws nothing in a project that copies the item.
+  it("knows every Tailwind class that takes a colour", async () => {
+    const tailwind = createRequire(import.meta.url).resolve("tailwindcss/index.css");
+    const design = await __unstable__loadDesignSystem(
+      '@import "tailwindcss"; @theme { --color-success: green; }',
+      {
+        loadStylesheet: async (path, base) => ({
+          path,
+          base,
+          content: readFileSync(tailwind, "utf8"),
+        }),
+      },
+    );
+    const classes = design
+      .getClassList()
+      .map(([name]) => name)
+      .filter((name) => name.endsWith("-success"));
+    expect(classes).toContain("border-l-success");
+    expect(classes.filter((name) => !cssVarsFor(`"hover:${name}/50"`, tokens))).toEqual([]);
+    expect(cssVarsFor('"my-success data-success shadow-success-ish"', tokens)).toBeUndefined();
+  });
+
+  it("knows a colour by its variable, and a chart's or a glow's by its class", () => {
+    const brought = (source: string) => Object.keys(cssVarsFor(source, tokens)?.light ?? {});
+    const status = ["success", "success-foreground"];
+    expect(brought('style={{ color: "var(--success)" }}')).toEqual(status);
+    expect(brought('"bg-(--success-foreground)"')).toEqual(status);
+    expect(brought('"fill-chart-2"')).toHaveLength(5);
+    expect(brought('"bg-glow-2/20"')).toHaveLength(3);
   });
 
   // shadcn's Tailwind 4 theme defines destructive but no destructive-foreground.
@@ -629,6 +796,21 @@ export const title = cn("text-lg");
     expect(() => buildBlock({ "sales.tsx": quoted })).not.toThrow();
   });
 
+  it("reads a regular expression whole, and takes no division or end of a tag for one", () => {
+    const source = [
+      "const fence = /^`{3}|[/`'\"]/m;",
+      "const isTick = (text: string) => /`/.test(text);",
+      "const half = (a + b) / 2; // `",
+      'const Line = () => <a href="/">/ <br /></a>;',
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: it is source code
+      'const end = `${"`".repeat(3)} of ${half > 1 ? `${half} lines` : "one"}`;',
+      'import pad from "left-pad";',
+      "const ratio = a / b;",
+    ].join("\n");
+    const built = buildBlock({ "sales.tsx": source }, { "left-pad": "^1.3.0" });
+    expect(built.dependencies).toEqual(["left-pad@^1.3.0"]);
+  });
+
   it("takes no // or /* in a block's strings for a comment", () => {
     for (const string of [
       '"https://x.test"',
@@ -651,7 +833,7 @@ export const title = cn("text-lg");
         pkgDeps: {},
         barrel: new Map(),
         read: (path) =>
-          path === "packages/ui/src/styles/theme.css"
+          path === "packages/ui/src/styles/theme-only.css"
             ? "@theme inline { --color-card: var(--card); --radius-sm: calc(var(--radius) * 0.75); --radius-lg: var(--radius); }"
             : "",
       },
@@ -678,7 +860,7 @@ export const title = cn("text-lg");
       );
     const build = (type: string) =>
       buildItem(
-        { name: "x", type, title: "X", description: "X.", files: [] },
+        { name: "theme", type, title: "X", description: "X.", files: [] },
         {
           baseUrl: "https://x.test",
           tokens: { light: mode("light"), dark: mode("dark") },
@@ -705,9 +887,89 @@ export const title = cn("text-lg");
     expect(build("registry:ui").cssVars).toBeUndefined();
   });
 
+  it("builds another theme from its own file, over what it leaves to the default", () => {
+    const files: Record<string, string> = {
+      "packages/ui/src/styles/theme-only.css": "--radius-lg: var(--radius);",
+      "packages/ui/src/themes/moss.css":
+        "/* Moss. */ @layer theme { :host, :root { --background: ivory; --success: green; } :host(.dark), .dark { --background: black; } }",
+    };
+    const read = (path: string) => files[path] ?? "";
+    const moss = { ...theme, name: "moss" };
+    const { cssVars } = buildItem(moss, { ...context, read });
+    expect(cssVars?.light).toMatchObject({
+      ...tokens.light,
+      background: "ivory",
+      success: "green",
+    });
+    expect(cssVars?.dark).toMatchObject({ ...tokens.dark, background: "black" });
+    expect(() => buildItem({ ...theme, name: "fern" }, { ...context, read })).toThrow(
+      new Error("packages/ui/src/themes/fern.css has no `:root {` block with tokens"),
+    );
+  });
+
+  it("brings the wireframe mode with every theme, shadcn's Sidebar included", () => {
+    const wireframe = { light: { card: "white", radius: "0rem" }, dark: { card: "gray" } };
+    const { css } = buildItem(theme, { ...context, wireframe });
+    expect(css).toMatchObject({
+      ".wireframe.wireframe": { "--card": "white", "--radius": "0rem", "--sidebar": "white" },
+      ".wireframe.dark, .wireframe .dark, .dark .wireframe": {
+        "--card": "gray",
+        "--sidebar": "gray",
+      },
+    });
+    const button = packageItem("button", "components/ui/button.tsx");
+    expect(buildItem(button, { ...context, wireframe }).css).toBeUndefined();
+  });
+
+  it("takes a theme's own hover back in the wireframe mode", () => {
+    const sheet = `--radius-lg: var(--radius); @layer theme {
+      :root { --primary: red; --primary-hover: maroon; } .dark { --primary: pink; --primary-hover: ivory; } }`;
+    const wireframe = { light: { primary: "gray" }, dark: { primary: "silver" } };
+    const moss = { ...theme, name: "moss" };
+    const { css } = buildItem(moss, { ...context, wireframe, read: () => sheet });
+    expect(css).toMatchObject({
+      ".wireframe.wireframe": { "--primary": "gray", "--primary-hover": "initial" },
+      ".wireframe.dark, .wireframe .dark, .dark .wireframe": {
+        "--primary": "silver",
+        "--primary-hover": "initial",
+      },
+    });
+  });
+
+  it("passes a font on as the CLI takes it", () => {
+    const font = {
+      family: "'Inter Variable', sans-serif",
+      provider: "google",
+      import: "Inter",
+      variable: "--font-sans",
+      subsets: ["latin"],
+      dependency: "@fontsource-variable/inter",
+    } as const;
+    const item = { name: "inter", type: "registry:font", title: "Inter", description: "Text." };
+    const built = buildItem({ ...item, files: [], font }, context);
+    expect(built).toMatchObject({ type: "registry:font", files: [], font });
+    expect([built.dependencies, built.css]).toEqual([[], undefined]);
+  });
+
+  // From the package alone the CLI imports a font's regular weight and nothing else.
+  it("brings every weight of a font that isn't variable", () => {
+    const font = {
+      family: "'Lora', serif",
+      provider: "google",
+      import: "Lora",
+      variable: "--font-serif",
+      weight: ["400", "700"],
+      dependency: "@fontsource/lora",
+    } as const;
+    const item = { name: "lora", type: "registry:font", title: "Lora", description: "Text." };
+    const built = buildItem({ ...item, files: [], font }, context);
+    expect(built.dependencies).toEqual(["@fontsource/lora"]);
+    expect(built.css).toEqual({ '@import "@fontsource/lora/700.css"': {} });
+  });
+
   it("refuses a theme without corner steps", () => {
     expect(() => parseCorners("@theme inline { --color-card: var(--card); }")).toThrow(
-      new Error("theme.css has no --radius-<step> variables"),
+      new Error("theme-only.css has no --radius-<step> variables"),
     );
   });
 
@@ -716,7 +978,7 @@ export const title = cn("text-lg");
   it("sets color-scheme with the theme, and with no other item", () => {
     const build = (type: string) =>
       buildItem(
-        { name: "x", type, title: "X", description: "X.", files: [] },
+        { name: "theme", type, title: "X", description: "X.", files: [] },
         {
           baseUrl: "https://x.test",
           tokens,
@@ -730,6 +992,38 @@ export const title = cn("text-lg");
       ".dark": { "color-scheme": "dark" },
     });
     expect(build("registry:ui").css).toBeUndefined();
+  });
+
+  it("serves classes that give the page other colours or corners in no layer, and others in theirs", () => {
+    const read = (path: string) => readFileSync(join(import.meta.dirname, "../..", path), "utf8");
+    const layer = /^@layer theme \{\n([\s\S]*?)^\}$/gm;
+    const layered = (css: string) =>
+      Array.from(css.matchAll(layer), ([, rules = ""]) => rules).join("");
+    const plain = (css: string) => css.replace(/\s+/g, "");
+    const sheets = (name: string) => {
+      const item = packageItem(name, `themes/${name}.css`);
+      const ctx = { baseUrl: "https://x.test", tokens, pkgDeps: {}, barrel, read };
+      return [
+        read(item.files[0]?.path ?? ""),
+        buildItem(item, ctx).files[0]?.content ?? "",
+      ] as const;
+    };
+    const colours = ["preset-brand", "preset-gray", "preset-night", "mode-signals"];
+    for (const name of [...colours, "preset-radius"]) {
+      const [ours, copied] = sheets(name);
+      expect(plain(copied), name).toContain(plain(layered(ours)));
+      // What is still in one are the switches between day and night, which no project sets.
+      const set = layered(copied).replace(/--glowyx-if-(?:light|dark):/g, "");
+      expect(set, name).not.toMatch(/--[\w-]+:/);
+    }
+    // The mode for more contrast works without a class, so a project's own colours have to win over it.
+    for (const name of ["preset-density", "mode-contrast"]) {
+      const [ours, copied] = sheets(name);
+      expect(layered(copied), name).toContain(layered(ours));
+      expect(copied.split("@layer theme").length, name).toBeGreaterThanOrEqual(
+        ours.split("@layer theme").length,
+      );
+    }
   });
 });
 

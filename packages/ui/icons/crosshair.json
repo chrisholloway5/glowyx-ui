@@ -1,0 +1,17 @@
+{
+  "id": "crosshair",
+  "title": "Crosshair",
+  "category": "design",
+  "tags": ["aim", "precise", "target pointer", "position"],
+  "shapes": [
+    {
+      "role": "line",
+      "circle": [12, 12, 7.5]
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 6.75],
+      "repeat": [4, 12, 12]
+    }
+  ]
+}

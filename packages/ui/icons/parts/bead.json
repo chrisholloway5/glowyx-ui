@@ -1,0 +1,4 @@
+{
+  "title": "Round dot that grows with the pen, for rows and grids of dots",
+  "shapes": [{ "role": "dot", "circle": [12, 12, 1] }, { "role": "line", "circle": [12, 12, 1] }]
+}

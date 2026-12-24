@@ -1,10 +1,10 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, expectTypeOf, it } from "vitest";
+import { defaultThemeCss } from "../../test/themes.js";
 import {
   areaPath,
   barFills,
   chartColors,
+  exactFormat,
   fitStride,
   indexAt,
   type LabelKey,
@@ -40,6 +40,30 @@ function seeded(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+describe("exactFormat", () => {
+  const write = (values: (number | null)[], format?: Intl.NumberFormatOptions) =>
+    values.map((value) =>
+      value === null ? "" : exactFormat(values, "en-US", format).format(value),
+    );
+  it("takes the digits that tell small numbers apart", () => {
+    expect(write([0.0001, 0.0002, null, 0.0003])).toEqual(["0.0001", "0.0002", "", "0.0003"]);
+    expect(write([0.0015, 0.0005], { style: "percent" })).toEqual(["0.15%", "0.05%"]);
+    expect(write([0.0001])).toEqual(["0.0001"]);
+    expect(write([100.0001, 100.0003])).toEqual(["100.0001", "100.0003"]);
+    expect(write([0.0001, 0.0004], { style: "currency", currency: "USD" })).toEqual([
+      "$0.0001",
+      "$0.0004",
+    ]);
+  });
+  it("leaves ordinary numbers and a format with digits of its own alone", () => {
+    expect(write([0.2534, 0.9], { style: "percent" })).toEqual(["25%", "90%"]);
+    expect(write([1234.5678, 2])).toEqual(["1,234.568", "2"]);
+    expect(write([0, 0])).toEqual(["0", "0"]);
+    expect(write([0.0001, 0.0002], { maximumFractionDigits: 2 })).toEqual(["0", "0"]);
+    expect(write([5_000_000], { notation: "compact" })).toEqual(["5M"]);
+  });
+});
 
 describe("niceTicks", () => {
   it.each([
@@ -427,8 +451,7 @@ describe("number formats", () => {
 
 describe("colours and styles", () => {
   it("falls back to the theme's light values", () => {
-    const css = readFileSync(join(import.meta.dirname, "..", "styles", "tokens.css"), "utf8");
-    const root = /:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+    const root = /:root\s*\{([^}]*)\}/.exec(defaultThemeCss)?.[1] ?? "";
     chartColors.forEach((color, i) => {
       const n = i + 1;
       const value = new RegExp(`--chart-${n}:\\s*([^;]+);`).exec(root)?.[1];

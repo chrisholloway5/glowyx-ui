@@ -1,0 +1,17 @@
+{
+  "id": "less-or-equal",
+  "title": "Less than or equal",
+  "category": "math",
+  "tags": ["smaller", "at most", "comparison", "condition", "maximum"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[18.75, 3.75], [5.25, 9.75], [18.75, 15.75]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "line": [5.25, 20.25, 18.75, 20.25]
+    }
+  ]
+}

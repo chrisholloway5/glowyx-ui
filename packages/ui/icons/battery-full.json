@@ -1,0 +1,36 @@
+{
+  "id": "battery-full",
+  "title": "Battery full",
+  "category": "devices",
+  "tags": ["charged", "full power", "100 percent", "fully charged"],
+  "shapes": [
+    {
+      "part": "battery"
+    },
+    {
+      "role": "dot",
+      "rect": [4.5, 9, 3, 6, 1],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "rect": [9, 9, 3, 6, 1],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "rect": [13.5, 9, 3, 6, 1],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "rect": [3.75, 8.25, 13.5, 7.5, 2.25],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [6, 10.5, 9, 3, 0.25],
+      "only": "solid"
+    }
+  ]
+}

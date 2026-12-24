@@ -1,0 +1,17 @@
+{
+  "id": "loader-ring",
+  "title": "Loader ring",
+  "category": "status",
+  "tags": ["loading", "spinner", "progress", "wait", "busy"],
+  "shapes": [
+    {
+      "role": "line",
+      "arc": [12, 12, 9.75, 0, 120],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "arc": [12, 12, 9.75, 120, 270]
+    }
+  ]
+}

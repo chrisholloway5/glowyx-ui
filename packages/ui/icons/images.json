@@ -1,0 +1,26 @@
+{
+  "id": "images",
+  "title": "Images",
+  "category": "media",
+  "tags": ["gallery", "photos", "album", "media library"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [6.75, 3.75, 15, 12, 3]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 8.25, 15, 12, 3],
+      "clear": 1.5
+    },
+    {
+      "role": "dot",
+      "circle": [6.5, 12.25, 1.25]
+    },
+    {
+      "role": "cut",
+      "points": [[6.5, 17.25], [11, 12.75], [14.25, 16]],
+      "r": 0.75
+    }
+  ]
+}

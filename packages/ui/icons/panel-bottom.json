@@ -1,0 +1,16 @@
+{
+  "id": "panel-bottom",
+  "title": "Bottom panel",
+  "category": "layout",
+  "tags": ["footer", "console", "bottom sheet", "dock"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "dot",
+      "rect": [4.5, 15, 15, 3, 1]
+    }
+  ]
+}

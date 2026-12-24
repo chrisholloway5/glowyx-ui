@@ -1,0 +1,20 @@
+{
+  "id": "chart-bars",
+  "title": "Bar chart",
+  "category": "charts",
+  "tags": ["ranking", "horizontal bars", "comparison", "graph"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 13.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 9.75, 19.5, 4.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 17.25, 9, 4.5, 1.5]
+    }
+  ]
+}

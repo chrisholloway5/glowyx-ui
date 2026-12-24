@@ -1,0 +1,28 @@
+{
+  "id": "git-fork",
+  "title": "Fork",
+  "category": "development",
+  "tags": ["copy repository", "split project", "derive", "own copy"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [5.25, 5.25, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [18.75, 5.25, 2.25]
+    },
+    {
+      "role": "body",
+      "circle": [12, 18.75, 2.25]
+    },
+    {
+      "role": "line",
+      "path": "M5.25 7.5v1.5A3.75 3.75 0 0 0 9 12.75h6A3.75 3.75 0 0 0 18.75 9V7.5"
+    },
+    {
+      "role": "line",
+      "line": [12, 12.75, 12, 16.5]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "smoke-detector",
+  "title": "Smoke detector",
+  "category": "home",
+  "tags": ["fire alarm", "sensor", "safety", "carbon monoxide"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 2.25, 1],
+        [21.75, 2.25, 1],
+        [21.75, 6.75, 1.5],
+        [17.25, 6.75, 0.5],
+        [15.75, 9.75, 1.5],
+        [8.25, 9.75, 1.5],
+        [6.75, 6.75, 0.5],
+        [2.25, 6.75, 1.5]
+      ],
+      "close": true
+    },
+    {
+      "role": "dot",
+      "circle": [12, 6, 1.25]
+    },
+    {
+      "role": "line",
+      "path": "M6.75 21.75c-3-3 3-5.25 0-8.5"
+    },
+    {
+      "role": "line",
+      "path": "M12 21.75c-3-3 3-5.25 0-8.5"
+    },
+    {
+      "role": "line",
+      "path": "M17.25 21.75c-3-3 3-5.25 0-8.5"
+    }
+  ]
+}

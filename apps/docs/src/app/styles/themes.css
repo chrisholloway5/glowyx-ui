@@ -1,0 +1,288 @@
+/* Styles of the site's own that Tailwind's classes can't say. One file for each part of the site. */
+
+/*
+ * A theme or a font that somebody puts on (site/theme/apply.ts) spreads over the page from what they
+ * pressed. The old look lies still under it, and nothing waits for it: a press goes to the page below.
+ */
+html[data-dressing]::view-transition {
+  pointer-events: none;
+}
+html[data-dressing]::view-transition-old(root) {
+  animation: none;
+}
+html[data-dressing]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: dress 0.6s cubic-bezier(0.3, 0, 0.1, 1);
+}
+@keyframes dress {
+  from {
+    clip-path: circle(0 at var(--dress-x) var(--dress-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--dress-x) var(--dress-y));
+  }
+}
+
+/*
+ * The theme maker's bar at the foot of the window hides nothing that has the focus, and no toast lies over
+ * it: site-toaster.tsx reads --over-foot. A `body:has() …` would do that too, but a browser then looks at
+ * all of the page again whenever anything that some `:has()` asks for changes on it.
+ */
+@media (min-width: 17.01rem) and (max-width: 63.99rem) and (min-height: 26.01rem) {
+  html:has([data-foot-bar]) {
+    --over-foot: calc(var(--foot, 4.5rem) + 15px);
+    scroll-padding-bottom: calc(var(--foot, 4.5rem) + 1rem);
+  }
+}
+
+/* Gallery */
+
+/* A table of variables. What a cell looks like is said here, once: two hundred rows weigh a third of
+   what they would with classes on each. */
+.values-box {
+  container: values / inline-size;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  overflow: hidden;
+}
+
+.values {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.values thead th {
+  padding: 0.625rem 1rem;
+  text-align: start;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.values tbody :is(th, td) {
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  text-align: start;
+  vertical-align: top;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.values :is(code, button) {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+/* With less room, a variable's values go under its name, each with the head of its column. */
+@container values (width < 44rem) {
+  .values,
+  .values tbody {
+    display: block;
+  }
+
+  .values thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .values tbody tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.5rem 1rem;
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+  }
+
+  .values tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .values tbody :is(th, td) {
+    border: 0;
+    padding: 0;
+  }
+
+  .values tbody :is(th, .values-wide) {
+    grid-column: 1 / -1;
+  }
+
+  .values td[data-head]::before {
+    display: block;
+    margin-bottom: 0.125rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    content: attr(data-head);
+  }
+
+  /* A screen reader has the column's head already. */
+  @supports (content: "x" / "x") {
+    .values td[data-head]::before {
+      content: attr(data-head) / "";
+    }
+  }
+}
+
+/* On a phone the head stands beside its value, or a row would be six lines tall. */
+@container values (width < 22rem) {
+  .values td[data-head] {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .values td[data-head]::before {
+    flex: none;
+    width: 4rem;
+    line-height: 1.25rem;
+  }
+
+  .values tbody tr {
+    gap: 0.25rem;
+  }
+}
+
+/* Variables */
+
+@container values (width >= 44rem) {
+  .values[data-modes="true"] tbody th {
+    width: 31%;
+  }
+}
+
+/* With one value to a variable there is room for it beside the name. */
+.values-short {
+  container-name: short;
+}
+
+.values tr {
+  scroll-margin-top: 6rem;
+}
+
+.values tr:target {
+  background: var(--muted);
+}
+
+.var-name {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.var-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 28rem), 1fr));
+  gap: 2.5rem 1.5rem;
+  align-items: end;
+}
+
+/* What a variable holds: a colour, a gradient, a corner, a shadow, a length, a curve or a letter. */
+.var-sample {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: calc(var(--radius) * 0.4);
+}
+
+.var-sample > span {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.var-sample:is([data-type="color"], [data-type="gradient"]) > span,
+.var-tile {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 18%, transparent);
+  forced-color-adjust: none;
+}
+
+.var-sample[data-type="radius"] {
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.var-sample[data-type="radius"] > span {
+  border: solid var(--foreground);
+  border-width: 2px 0 0 2px;
+  border-radius: 0;
+}
+
+.var-sample[data-type="shadow"] {
+  background: var(--muted);
+}
+
+.var-sample[data-type="shadow"] > span {
+  width: 55%;
+  height: 55%;
+  background: var(--card);
+}
+
+.var-sample[data-type="size"] > span {
+  height: 0.5rem;
+  justify-self: start;
+  border-radius: 1px;
+  background: var(--foreground);
+}
+
+.var-sample[data-type="font"] > span {
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+svg.var-sample {
+  border-radius: 0;
+  background: var(--muted);
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* The colours of a group, each with the text that goes on it. */
+.var-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2rem, 1fr));
+  gap: 0.25rem;
+}
+
+.var-tiles[data-named="true"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+  gap: 1rem 0.75rem;
+}
+
+.var-tiles a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.var-tile {
+  display: flex;
+  align-items: end;
+  height: 2rem;
+  border-radius: calc(var(--radius) * 0.3);
+}
+
+.var-tiles[data-named="true"] .var-tile {
+  height: 5rem;
+  border-radius: calc(var(--radius) * 0.625);
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.var-tile-name {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.var-tiles a:hover .var-tile-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -1,0 +1,49 @@
+{
+  "id": "crypto",
+  "title": "Crypto coin",
+  "category": "math",
+  "tags": ["cryptocurrency", "token", "blockchain", "web3", "digital money"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "points": [[12, 6.25], [17.25, 9], [17.25, 15], [12, 17.75], [6.75, 15], [6.75, 9]],
+      "close": true
+    },
+    {
+      "role": "dot",
+      "circle": [12, 6.25, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "circle": [17.25, 15, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "circle": [6.75, 15, 1.75],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "circle": [12, 6.25, 1.75],
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "circle": [17.25, 15, 1.75],
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "circle": [6.75, 15, 1.75],
+      "only": "solid"
+    }
+  ],
+  "allow": {
+    "gap": "the nodes are small and round, the rim stays clear of them"
+  }
+}

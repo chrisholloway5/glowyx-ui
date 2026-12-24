@@ -1,0 +1,19 @@
+{
+  "id": "cart-plus",
+  "title": "Cart with plus",
+  "category": "commerce",
+  "tags": ["add to cart", "buy", "add to basket", "put in trolley"],
+  "mirror": true,
+  "shapes": [
+    {
+      "part": "cart"
+    },
+    {
+      "part": "badge-plus",
+      "move": [-4.5, -13.5],
+      "clear": {
+        "rect": [13.5, 11.25, 10.5, 12.75, 5.25]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+import { text } from "node:stream/consumers";
+import { renderToStaticMarkup } from "react-dom/server";
+import { prerenderToNodeStream } from "react-dom/static";
+import { afterEach, expect, it, vi } from "vitest";
+import { items } from "../../lists/items.ts";
+import { ThemePage } from "../pages/theme-page";
+import { NpmNote } from "./theme-install";
+
+afterEach(() => vi.unstubAllEnvs());
+
+const note = (id: string, title: string) =>
+  renderToStaticMarkup(<NpmNote item={{ id, title }} />).replace(/<[^>]+>/g, "");
+
+it("says which theme npm doesn't have yet, by the file that the package would hand out", () => {
+  vi.stubEnv("NPM_VERSION", "0.2.0");
+  vi.stubEnv("NPM_EXPORTS", ". ./theme.css ./themes/theme-forest.css");
+  expect(note("theme", "Glowyx theme")).toBe("");
+  expect(note("theme-forest", "Forest")).toBe("");
+  expect(note("preset-radius", "Radius")).toMatch(
+    /The version on npm doesn(?:'|&#x27;)t have Radius yet/,
+  );
+});
+
+it("offers a theme in the words of every package manager, and says before the first release what npm lacks", async () => {
+  vi.stubEnv("NPM_VERSION", "0.0.0");
+  vi.stubEnv("NPM_EXPORTS", ".");
+  const item = items.find((each) => each.id === "theme");
+  if (item?.kind !== "theme") throw new Error("Our own theme has gone.");
+  // Its code is coloured on the way, so the page takes a moment.
+  const page = await text((await prerenderToNodeStream(<ThemePage item={item} />)).prelude);
+  expect(page).toContain('aria-label="Package manager"');
+  expect(page).toMatch(/The package isn(?:'|&#x27;)t on npm yet/);
+});

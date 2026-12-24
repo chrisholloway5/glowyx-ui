@@ -1,0 +1,31 @@
+{
+  "id": "user-square",
+  "title": "User in square",
+  "category": "people",
+  "tags": ["portrait", "contact", "profile photo", "headshot"],
+  "shapes": [
+    {
+      "part": "square"
+    },
+    {
+      "role": "cut",
+      "circle": [12, 9, 2.5],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "path": "M7.25 16.75a4.25 4.25 0 0 1 4-2.5h1.5a4.25 4.25 0 0 1 4 2.5",
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 9, 3.25],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "path": "M6.5 17a4.75 4.75 0 0 1 4.75-3.25h1.5a4.75 4.75 0 0 1 4.75 3.25 1 1 0 0 1-1 1.25h-9a1 1 0 0 1-1-1.25z",
+      "only": "solid"
+    }
+  ]
+}

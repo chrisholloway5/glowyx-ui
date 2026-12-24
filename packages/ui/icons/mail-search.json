@@ -1,0 +1,14 @@
+{
+  "id": "mail-search",
+  "title": "Mail search",
+  "category": "communication",
+  "tags": ["find email", "search inbox", "look up", "find message"],
+  "shapes": [
+    {
+      "part": "mail"
+    },
+    {
+      "part": "badge-search"
+    }
+  ]
+}

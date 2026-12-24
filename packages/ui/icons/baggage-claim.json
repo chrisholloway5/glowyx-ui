@@ -1,0 +1,33 @@
+{
+  "id": "baggage-claim",
+  "title": "Baggage claim",
+  "category": "travel",
+  "tags": ["carousel", "airport", "collect bags", "arrivals"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 5.25, 16.5, 7.5, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[9.75, 5.25], [9.75, 2.25], [14.25, 2.25], [14.25, 5.25]],
+      "r": 1.5
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 15.75, 19.5, 6, 3]
+    },
+    {
+      "role": "dot",
+      "circle": [6.75, 18.75, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 18.75, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [17.25, 18.75, 1]
+    }
+  ]
+}

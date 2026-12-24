@@ -1,0 +1,17 @@
+{
+  "id": "greater-or-equal",
+  "title": "Greater than or equal",
+  "category": "math",
+  "tags": ["bigger", "at least", "comparison", "condition", "minimum"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[5.25, 3.75], [18.75, 9.75], [5.25, 15.75]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "line": [5.25, 20.25, 18.75, 20.25]
+    }
+  ]
+}

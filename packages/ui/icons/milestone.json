@@ -1,0 +1,33 @@
+{
+  "id": "milestone",
+  "title": "Milestone",
+  "category": "work",
+  "tags": ["achievement", "checkpoint", "phase", "project goal"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 21.75, 1.5],
+        [2.25, 18.75, 1.5],
+        [7.5, 18.75, 0],
+        [7.5, 15.75, 1.5],
+        [12.75, 15.75, 0],
+        [12.75, 12.75, 1.5],
+        [21.75, 12.75, 1.5],
+        [21.75, 21.75, 2.25]
+      ],
+      "close": true
+    },
+    {
+      "role": "line",
+      "line": [15.75, 2.25, 15.75, 12.75]
+    },
+    {
+      "role": "body",
+      "points": [[15.75, 2.25], [21.75, 5.25], [15.75, 8.25]],
+      "r": 0.75,
+      "close": true
+    }
+  ]
+}

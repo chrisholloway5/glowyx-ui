@@ -1,0 +1,22 @@
+{
+  "id": "volleyball",
+  "title": "Volleyball",
+  "category": "sports",
+  "tags": ["beach volleyball", "team sport", "ball", "net game"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 9.75]
+    },
+    {
+      "role": "cut",
+      "path": "M12 12c-2.5-2.5-3-6-1.25-9.75",
+      "repeat": [3, 12, 12]
+    },
+    {
+      "role": "cut",
+      "path": "M10.25 9.25c-3 0-6 1.75-7.75 5",
+      "repeat": [3, 12, 12]
+    }
+  ]
+}

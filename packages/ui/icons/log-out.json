@@ -1,0 +1,15 @@
+{
+  "id": "log-out",
+  "title": "Log out",
+  "category": "interface",
+  "tags": ["sign out", "exit", "leave", "end session", "door"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 12, 16.5, 3.75] },
+    {
+      "role": "line",
+      "path": "M8.25 12H21.75M17.75 8L21.75 12L17.75 16",
+      "clear": { "rect": [5.75, 9.5, 16, 5, 2.5] }
+    }
+  ]
+}

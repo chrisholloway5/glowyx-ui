@@ -1,0 +1,49 @@
+{
+  "id": "planet",
+  "title": "Planet",
+  "category": "nature",
+  "tags": ["space", "saturn", "astronomy", "universe"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 5.75],
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "path": "M6.5 9.75A11.5 2.5 0 0 0 6.5 14.25",
+      "turn": -45,
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "path": "M6.5 14.25A11.5 2.5 0 0 0 17.5 14.25",
+      "turn": -45,
+      "only": "lines"
+    },
+    {
+      "role": "line",
+      "path": "M17.5 14.25A11.5 2.5 0 0 0 17.5 9.75",
+      "turn": -45,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "ellipse": [12, 12, 10.75, 1.75],
+      "turn": -45,
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "circle": [12, 12, 5.75],
+      "only": "solid",
+      "clear": 1
+    },
+    {
+      "role": "cut",
+      "path": "M5.5 13.25C8.5 14.75 15.5 14.75 18.5 13.25",
+      "turn": -45,
+      "only": "solid"
+    }
+  ]
+}

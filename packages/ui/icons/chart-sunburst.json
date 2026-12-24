@@ -1,0 +1,14 @@
+{
+  "id": "chart-sunburst",
+  "title": "Sunburst chart",
+  "category": "charts",
+  "tags": ["hierarchy", "levels", "nested rings", "breakdown"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 6] },
+    { "role": "cut", "line": [12, 6, 12, 18] },
+    { "role": "cut", "line": [12, 12, 18, 12] },
+    { "role": "line", "arc": [12, 12, 9.75, 280, 350] },
+    { "role": "line", "arc": [12, 12, 9.75, 10, 80] },
+    { "role": "line", "arc": [12, 12, 9.75, 135, 225] }
+  ]
+}

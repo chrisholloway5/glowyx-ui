@@ -3,30 +3,39 @@
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
-import { createContext, forwardRef, useContext, useMemo, useState } from "react";
+import { createContext, forwardRef, useCallback, useContext, useMemo, useState } from "react";
+import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
+import { useMergedRefs } from "../../hooks/use-merged-refs.js";
+import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
+import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
-const frameClasses = ["relative flex items-center", fieldClasses.box, fieldClasses.frameStates];
+const frameClasses = [
+  "relative flex items-center",
+  fieldClasses.box,
+  fieldClasses.frameStates,
+  "rounded-(--glowyx-combobox-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
+];
 
 const inputClasses = [
   "h-full min-w-0 flex-1 text-ellipsis border-0 bg-transparent py-1 text-foreground",
   // The browser paints an autofilled input in a colour of its own, right into its corners.
   "rounded-s-[inherit]",
-  "outline-none disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  "outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
   fieldClasses.typing,
 ];
 
 // Button's ghost look: the hover fill and the full-strength focus ring.
 const iconButtonClasses = [
-  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "hover:bg-muted hover:text-foreground",
-  "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "hover:bg-(--field-hover,--theme(--color-muted)) hover:text-foreground",
+  "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
   // The frame dims them. `disabled:` is for a native disabled fieldset, which sets no data-disabled.
-  "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
 
@@ -84,6 +93,9 @@ function putNamedFirst(
 /** Whether a reset of the form has started the Combobox again. */
 const RestartedContext = createContext(false);
 
+/** What has been typed since the list opened. */
+const TypedContext = createContext("");
+
 function ComboboxRoot({
   autoHighlight = true,
   defaultOpen,
@@ -94,7 +106,8 @@ function ComboboxRoot({
   ...props
 }: RootProps) {
   const { key, ref } = useFormReset<HTMLInputElement>(undefined, {
-    part: "[data-slot=combobox-frame]",
+    // The second one is a ComboboxTrigger that is drawn as another button, without a frame.
+    part: "[data-slot=combobox-frame],[data-slot=searchable-select-trigger]",
   });
   const { itemToStringLabel, locale } = props;
   // What has been typed since the list opened. The value's own text, once chosen, isn't.
@@ -108,33 +121,35 @@ function ComboboxRoot({
   );
   return (
     <RestartedContext.Provider value={key > 0}>
-      <BaseCombobox.Root
-        key={key}
-        autoHighlight={autoHighlight}
-        // Starting again after a reset must not open the list again.
-        defaultOpen={key === 0 && defaultOpen}
-        {...props}
-        items={ordered}
-        onInputValueChange={(text, details) => {
-          const { inputType } = details.event as InputEvent;
-          // Spaces alone don't open the list, so nothing would clear them, and they hide the placeholder.
-          if (text !== "" && text.trim() === "" && inputType?.startsWith("insert")) {
-            details.cancel();
-            return;
-          }
-          onInputValueChange?.(text, details);
-          if (details.reason === "input-change" && !details.isCanceled) setTyped(text.trim());
-        }}
-        onOpenChange={(open, details) => {
-          onOpenChange?.(open, details);
-          if (open && details.reason !== "input-change") setTyped("");
-        }}
-        onOpenChangeComplete={(open) => {
-          onOpenChangeComplete?.(open);
-          // Not before: the options would change places while the list fades out.
-          if (!open) setTyped("");
-        }}
-      />
+      <TypedContext.Provider value={typed}>
+        <BaseCombobox.Root
+          key={key}
+          autoHighlight={autoHighlight}
+          // Starting again after a reset must not open the list again.
+          defaultOpen={key === 0 && defaultOpen}
+          {...props}
+          items={ordered}
+          onInputValueChange={(text, details) => {
+            const { inputType } = details.event as InputEvent;
+            // Spaces alone don't open the list, so nothing would clear them, and they hide the placeholder.
+            if (text !== "" && text.trim() === "" && inputType?.startsWith("insert")) {
+              details.cancel();
+              return;
+            }
+            onInputValueChange?.(text, details);
+            if (details.reason === "input-change" && !details.isCanceled) setTyped(text.trim());
+          }}
+          onOpenChange={(open, details) => {
+            onOpenChange?.(open, details);
+            if (open && details.reason !== "input-change") setTyped("");
+          }}
+          onOpenChangeComplete={(open) => {
+            onOpenChangeComplete?.(open);
+            // Not before: the options would change places while the list fades out.
+            if (!open) setTyped("");
+          }}
+        />
+      </TypedContext.Provider>
       {/* Knows the form. Base UI's own input would turn into a text field if it were given this ref,
           and a second text field stops Enter from submitting a form that has no submit button. */}
       <input ref={ref} type="hidden" form={props.form} />
@@ -161,6 +176,8 @@ export interface ComboboxInputProps
   extends Omit<BaseCombobox.Input.Props, "size" | "disabled" | "readOnly" | "required"> {
   /** The height, as Button's: `sm` is 32px, `md` 40px and `lg` 44px. Default `"md"`. */
   size?: FieldSize | undefined;
+  /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
+  variant?: FieldVariant | undefined;
   /** Shows a button that clears the choice, or all of them with `multiple`. Default `false`. */
   showClear?: boolean | undefined;
   /** Accessible name of the clear button. Default `"Clear selection"`. */
@@ -174,6 +191,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
   function ComboboxInput(
     {
       size = "md",
+      variant,
       className,
       showClear = false,
       clearLabel = "Clear selection",
@@ -183,11 +201,15 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
     },
     ref,
   ) {
+    const inherited = useContext(FieldVariantContext);
     const restarted = useContext(RestartedContext);
     return (
       <BaseCombobox.InputGroup
         data-slot="combobox-frame"
-        className={mergeClassName([...frameClasses, fieldClasses.height[size]], className)}
+        className={mergeClassName(
+          [...frameClasses, fieldClasses.height[size], fieldVariants[variant ?? inherited]],
+          className,
+        )}
       >
         <BaseCombobox.Input
           ref={ref}
@@ -251,7 +273,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
     ref,
   ) {
     return (
-      <BaseCombobox.Portal container={container}>
+      <BaseCombobox.Portal container={container} className={useThemeScope()}>
         <BaseCombobox.Positioner
           data-slot="combobox-positioner"
           className={popupClasses.positioner}
@@ -268,8 +290,14 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
             className={mergeClassName(
               cn(
                 popupClasses.surface,
+                "flex w-(--combobox-width,var(--anchor-width)) flex-col",
                 // This height cuts a row through its text, which says that the list goes on.
-                "flex max-h-[min(var(--available-height),19.5rem)] w-(--anchor-width) flex-col",
+                "max-h-[min(var(--available-height),var(--combobox-max-height,var(--glowyx-combobox-list-height,19.5rem)))]",
+                // With a ComboboxSearch in it, which measures the whole list and sets the width. Only
+                // the variables change, so that a size in className still wins.
+                "min-h-(--combobox-min-height,auto)",
+                "has-[[data-slot=combobox-search]]:[--combobox-max-height:var(--glowyx-combobox-list-height,22.25rem)] has-[[data-slot=combobox-search]]:[--combobox-width:max-content]",
+                "data-[side=top]:has-[[data-slot=combobox-search]]:[--combobox-min-height:min(var(--combobox-height,0px),var(--available-height),22.25rem)]",
               ),
               className,
             )}
@@ -313,9 +341,20 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(functi
   { className, children, ...props },
   ref,
 ) {
+  const typed = useContext(TypedContext);
+  const shared = useMergedRefs(ref);
+  // Enter takes an option by its place, and Base UI hears only a moment later that options have
+  // changed places: an Enter in between would take the one that was first before. A new ref for each
+  // text has React hand the options out again, and then Base UI counts them at once.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new function for each text
+  const counted = useCallback(
+    (element: HTMLDivElement | null) => shared(element),
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
+    [shared, typed],
+  );
   return (
     <BaseCombobox.Item
-      ref={ref}
+      ref={counted}
       data-slot="combobox-item"
       className={mergeClassName(popupClasses.item, className)}
       {...props}

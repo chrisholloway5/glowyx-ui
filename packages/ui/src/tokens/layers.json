@@ -1,0 +1,71 @@
+{
+  "title": "Layers",
+  "description": "What lies over what. An app with a widget at 9999 raises the ones that have to lie over it.",
+  "tokens": {
+    "glowyx-layer-below": {
+      "type": "number",
+      "description": "Behind the content of its own part, as a pattern.",
+      "derives": "-1"
+    },
+    "glowyx-layer-base": {
+      "type": "number",
+      "description": "Level with the content.",
+      "derives": "0"
+    },
+    "glowyx-layer-raised": {
+      "type": "number",
+      "description": "Over what is beside it, inside one part.",
+      "derives": "1"
+    },
+    "glowyx-layer-sticky": {
+      "type": "number",
+      "description": "What stays in sight inside a scrolling part: a table's head.",
+      "derives": "20"
+    },
+    "glowyx-layer-sidebar": {
+      "type": "number",
+      "description": "The bar beside the page.",
+      "derives": "30"
+    },
+    "glowyx-layer-header": {
+      "type": "number",
+      "description": "Bars at the top and the bottom of the page.",
+      "derives": "40"
+    },
+    "glowyx-layer-drawer": {
+      "type": "number",
+      "description": "Drawers and sheets.",
+      "derives": "50"
+    },
+    "glowyx-layer-overlay": {
+      "type": "number",
+      "description": "What covers the page behind a dialog.",
+      "derives": "50"
+    },
+    "glowyx-layer-dialog": {
+      "type": "number",
+      "description": "Dialogs, over what covers the page.",
+      "derives": "50"
+    },
+    "glowyx-layer-popup": {
+      "type": "number",
+      "description": "Menus, lists, popovers and tooltips. The same as a dialog: the one opened later lies on top.",
+      "derives": "50"
+    },
+    "glowyx-layer-toast": {
+      "type": "number",
+      "description": "Messages, over dialogs too.",
+      "derives": "60"
+    },
+    "glowyx-layer-tour": {
+      "type": "number",
+      "description": "Guided tours, and the link that skips to the content.",
+      "derives": "70"
+    },
+    "glowyx-layer-top": {
+      "type": "number",
+      "description": "Over everything, a stranger's widget too.",
+      "derives": "2147483647"
+    }
+  }
+}

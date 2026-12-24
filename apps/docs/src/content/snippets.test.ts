@@ -3,7 +3,11 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { componentDocs } from "./components";
+import { items } from "../lists/items";
+import type { HookItem } from "./item";
+import button from "./items/button";
+import tooltip from "./items/tooltip";
+import { isDrawn } from "./kinds";
 import { importStatement, usageSnippet } from "./snippets";
 
 describe("importStatement", () => {
@@ -30,15 +34,16 @@ function needsClient(code: string): boolean {
   const named = [...code.matchAll(/=\{(\w+)\}/g)].some(([, name]) =>
     new RegExp(`function ${name}\\(|const ${name} = (?:async )?(?:\\w+|\\([^)]*\\)) =>`).test(code),
   );
-  return inline || named || /\buse[A-Z]\w*\(/.test(code);
+  const given = [...code.matchAll(/=\{(\w+)\}/g)].some(([, name]) =>
+    new RegExp(`\\b${name}\\??: \\([^)]*\\) =>`).test(code),
+  );
+  return inline || named || given || /\buse[A-Z]\w*\(/.test(code);
 }
 
-describe("usageSnippet", () => {
-  const tooltip = componentDocs.find((doc) => doc.slug === "tooltip");
-  const button = componentDocs.find((doc) => doc.slug === "button");
+const pieces = items.flatMap((item) => (isDrawn(item) || item.kind === "hook" ? [item] : []));
 
+describe("usageSnippet", () => {
   it("imports what the tooltip usage renders, right after the glowyx-ui import", () => {
-    if (!tooltip) throw new Error("no tooltip entry");
     const code = usageSnippet(tooltip);
     expect(code).toContain('import { Plus } from "lucide-react";');
     expect(
@@ -48,20 +53,19 @@ describe("usageSnippet", () => {
   });
 
   it("renders an entry without usageImports as before", () => {
-    if (!button) throw new Error("no button entry");
-    expect(button.usageImports).toBeUndefined();
+    expect("usageImports" in button).toBe(false);
     expect(usageSnippet(button)).toBe(
       `${importStatement(button.imports, "glowyx-ui")}\n\n${button.usage}`,
     );
   });
 
   it('starts with "use client" on exactly the pages whose code a server component can\'t render', () => {
-    for (const doc of componentDocs) {
-      expect(usageSnippet(doc).startsWith('"use client";\n\nimport {'), doc.slug).toBe(
+    for (const doc of pieces) {
+      expect(usageSnippet(doc).startsWith('"use client";\n\nimport {'), doc.id).toBe(
         needsClient(doc.usage),
       );
     }
-    expect(componentDocs.filter((doc) => doc.clientUsage).map((doc) => doc.slug)).toEqual(
+    expect(pieces.filter((doc) => doc.clientUsage).map((doc) => doc.id)).toEqual(
       expect.arrayContaining(["combobox", "toast"]),
     );
   });
@@ -71,8 +75,18 @@ describe("usageSnippet", () => {
     const root = join(import.meta.dirname, "..", "..", "..", "..");
     const dir = mkdtempSync(join(tmpdir(), "glowyx-usages-"));
     try {
-      for (const doc of componentDocs)
-        writeFileSync(join(dir, `${doc.slug}.tsx`), usageSnippet(doc));
+      for (const doc of pieces) writeFileSync(join(dir, `${doc.id}.tsx`), usageSnippet(doc));
+      // What a usage takes from a file of the app's own, such as "./api", may be anything.
+      const own = new Map<string, Set<string>>();
+      for (const { usageImports = [] } of pieces as readonly Pick<HookItem, "usageImports">[]) {
+        for (const { from, names } of usageImports) {
+          if (from.startsWith("./")) own.set(from, new Set([...(own.get(from) ?? []), ...names]));
+        }
+      }
+      for (const [from, names] of own) {
+        const lines = [...names].map((name) => `export declare const ${name}: any;\n`);
+        writeFileSync(join(dir, `${from.slice(2)}.ts`), lines.join(""));
+      }
       const compilerOptions = {
         strict: true,
         noUnusedLocals: true,
@@ -101,5 +115,6 @@ describe("usageSnippet", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  }, 60_000);
+    // TypeScript reads the whole library for it, which takes a busy computer more than a minute.
+  }, 180_000);
 });

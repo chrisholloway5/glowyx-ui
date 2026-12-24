@@ -1,0 +1,21 @@
+{
+  "id": "waves",
+  "title": "Waves",
+  "category": "nature",
+  "tags": ["water", "sea", "ocean", "swim", "river"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M2.25 6c1.75-2 3-2 4.75 0s3.25 2 5 0s3.25-2 5 0s3 2 4.75 0"
+    },
+    {
+      "role": "line",
+      "path": "M2.25 12c1.75-2 3-2 4.75 0s3.25 2 5 0s3.25-2 5 0s3 2 4.75 0"
+    },
+    {
+      "role": "line",
+      "path": "M2.25 18c1.75-2 3-2 4.75 0s3.25 2 5 0s3.25-2 5 0s3 2 4.75 0",
+      "soft": true
+    }
+  ]
+}

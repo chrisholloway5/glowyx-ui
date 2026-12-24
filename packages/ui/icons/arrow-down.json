@@ -1,0 +1,12 @@
+{
+  "id": "arrow-down",
+  "title": "Arrow down",
+  "category": "arrows",
+  "tags": ["down", "south", "decrease", "below"],
+  "shapes": [
+    {
+      "part": "arrow",
+      "turn": 90
+    }
+  ]
+}

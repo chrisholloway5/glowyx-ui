@@ -1,0 +1,24 @@
+{
+  "id": "high-heel",
+  "title": "High heel",
+  "category": "fashion",
+  "tags": ["shoe", "women's shoes", "footwear", "elegant"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M3 5.25c2.5 5 6 8.25 11.25 9 4 .5 7.5 1.25 7.5 4.5h-7.5c-3.5 0-5-5.5-10.5-6.75z"
+    },
+    {
+      "role": "line",
+      "line": [3.75, 12, 3.75, 18.75],
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "points": [[3, 5.25], [6.25, 12.75], [4.25, 18.75], [3.75, 18.75]],
+      "r": 0,
+      "close": true,
+      "only": "solid"
+    }
+  ]
+}

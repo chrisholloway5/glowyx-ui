@@ -1,0 +1,21 @@
+{
+  "id": "sphere",
+  "title": "Sphere",
+  "category": "design",
+  "tags": ["3d", "ball", "globe shape", "geometry"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "path": "M2.25 12a9.75 5.25 0 0 0 19.5 0",
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "path": "M1.25 12.25C5.5 18.75 18.5 18.75 22.75 12.25",
+      "only": "solid"
+    }
+  ]
+}

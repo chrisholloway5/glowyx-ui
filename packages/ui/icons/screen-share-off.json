@@ -1,0 +1,15 @@
+{
+  "id": "screen-share-off",
+  "title": "Stop sharing screen",
+  "category": "communication",
+  "tags": ["end presentation", "stop presenting", "sharing off", "end screen sharing"],
+  "shapes": [
+    {
+      "part": "monitor"
+    },
+    {
+      "part": "mark-cross",
+      "move": [0, -1.5]
+    }
+  ]
+}

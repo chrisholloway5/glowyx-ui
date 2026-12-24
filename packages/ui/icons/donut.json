@@ -1,0 +1,40 @@
+{
+  "id": "donut",
+  "title": "Donut",
+  "category": "food",
+  "tags": ["doughnut", "sweet", "dessert", "pastry"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 9.75]
+    },
+    {
+      "role": "hole",
+      "circle": [12, 12, 3]
+    },
+    {
+      "role": "cut",
+      "line": [6.25, 8.25, 7.25, 7.25]
+    },
+    {
+      "role": "cut",
+      "line": [12.5, 5.5, 14, 6]
+    },
+    {
+      "role": "cut",
+      "line": [18, 9.5, 18.25, 11]
+    },
+    {
+      "role": "cut",
+      "line": [17, 16, 16, 17]
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 17.75, 11.25, 18.25]
+    },
+    {
+      "role": "cut",
+      "line": [5.5, 13, 6, 14.5]
+    }
+  ]
+}

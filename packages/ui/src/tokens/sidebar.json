@@ -1,0 +1,51 @@
+{
+  "title": "Sidebar",
+  "description": "The names that shadcn/ui gives its sidebar. Until an app sets them they follow the card.",
+  "tokens": {
+    "sidebar": {
+      "type": "color",
+      "description": "The sidebar itself.",
+      "derives": "var(--card)"
+    },
+    "sidebar-foreground": {
+      "type": "color",
+      "description": "Text in the sidebar.",
+      "derives": "var(--card-foreground)",
+      "text": ["sidebar"]
+    },
+    "sidebar-primary": {
+      "type": "color",
+      "description": "The page that is open, where it is filled.",
+      "derives": "var(--primary)",
+      "edge": ["sidebar"]
+    },
+    "sidebar-primary-foreground": {
+      "type": "color",
+      "description": "Text on the page that is open.",
+      "derives": "var(--primary-foreground)",
+      "text": ["sidebar-primary"]
+    },
+    "sidebar-accent": {
+      "type": "color",
+      "description": "An entry under the pointer.",
+      "derives": "var(--accent)"
+    },
+    "sidebar-accent-foreground": {
+      "type": "color",
+      "description": "Text of an entry under the pointer.",
+      "derives": "var(--accent-foreground)",
+      "text": ["sidebar-accent"]
+    },
+    "sidebar-border": {
+      "type": "color",
+      "description": "Lines in and beside the sidebar.",
+      "derives": "var(--border)"
+    },
+    "sidebar-ring": {
+      "type": "color",
+      "description": "The focus ring in the sidebar.",
+      "derives": "var(--ring)",
+      "edge": ["sidebar"]
+    }
+  }
+}

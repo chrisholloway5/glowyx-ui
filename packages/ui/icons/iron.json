@@ -1,0 +1,20 @@
+{
+  "id": "iron",
+  "title": "Iron",
+  "category": "fashion",
+  "tags": ["ironing", "laundry", "press", "steam"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 18.75c0-5.25 4-9 9.75-9h7.5l2.25 9z"
+    },
+    {
+      "role": "line",
+      "path": "M9 5.25h7.5a2.25 2.25 0 0 1 2.25 1.75l.75 2.75"
+    },
+    {
+      "role": "cut",
+      "line": [9.75, 14.25, 15.75, 14.25]
+    }
+  ]
+}

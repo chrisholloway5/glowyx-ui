@@ -1,0 +1,23 @@
+{
+  "id": "file-spreadsheet",
+  "title": "Spreadsheet file",
+  "category": "files",
+  "tags": ["csv", "sheet", "table", "cells", "data"],
+  "shapes": [
+    {
+      "part": "file"
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 12.75, 18.75, 12.75]
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 17.25, 18.75, 17.25]
+    },
+    {
+      "role": "cut",
+      "line": [12, 12.75, 12, 21.75]
+    }
+  ]
+}

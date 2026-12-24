@@ -1,27 +1,37 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { clampRgb, differenceCiede2000, formatCss, interpolate, rgb, wcagContrast } from "culori";
 import { describe, expect, it } from "vitest";
+import { defaultTheme, ownThemes, themes, wireframeTheme } from "../../test/themes.js";
 import { buttonVariants } from "../lib/button-variants.js";
 
 // jsdom replaces the global URL, which node:fs rejects, so read by directory path.
-const css = readFileSync(join(import.meta.dirname, "tokens.css"), "utf8");
-const themeCss = readFileSync(join(import.meta.dirname, "theme.css"), "utf8");
+const read = (name: string) => readFileSync(join(import.meta.dirname, name), "utf8");
+const css = read("tokens.css");
+const themeCss = read("theme-only.css");
 
-/** Read the `--name: value;` declarations inside the first `selector { … }` block. */
-function declarations(selector: string): Record<string, string> {
-  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const block = new RegExp(`(?:^|[\\s}])${escaped}\\s*\\{([^}]*)\\}`).exec(css);
-  if (!block?.[1]) throw new Error(`No ${selector} block in tokens.css`);
-  const result: Record<string, string> = {};
-  for (const [, name, value] of block[1].matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)) {
-    if (name && value) result[name] = value.trim();
-  }
-  return result;
-}
+const modes = defaultTheme;
+const greys = wireframeTheme;
 
-const modes = { light: declarations(":root"), dark: declarations(".dark") };
+/** What every theme paints by itself, where the default theme takes a mix of another colour. */
+const painted = readdirSync(join(import.meta.dirname, "..", "tokens"))
+  .filter((file) => file.endsWith(".json"))
+  .flatMap((file) =>
+    Object.entries<{ theme?: unknown }>(JSON.parse(read(join("..", "tokens", file))).tokens),
+  )
+  .flatMap(([name, { theme }]) => (theme ? [name] : []));
 
+/** Every theme in both modes, and the greys of the wireframe mode. */
+const looks = [
+  ...themes,
+  {
+    name: "the wireframe mode",
+    light: { ...modes.light, ...greys.light },
+    dark: { ...modes.light, ...greys.light, ...modes.dark, ...greys.dark },
+  },
+];
+
+/** The five that every chart starts with. */
 const chartTokens = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] as const;
 
 const colourTokens = [
@@ -111,7 +121,9 @@ function blend(mark: string | undefined, alpha: number, surface: string | undefi
   };
 }
 
-describe("theme tokens", () => {
+describe.each(looks)("$name", ({ light, dark }) => {
+  const modes = { light, dark };
+
   it.each(pairs)("%s on %s meets 4.5:1 in light and dark", (fg, bg) => {
     for (const [mode, tokens] of Object.entries(modes)) {
       const ratio = wcagContrast(tokens[fg] ?? "", tokens[bg] ?? "");
@@ -206,7 +218,12 @@ describe("theme tokens", () => {
       /:hover:bg-\[color-mix\(in_oklab,--theme\(--color-([\w-]+)\)_(\d+)%,--theme\(--color-foreground\)\)\]/.exec(
         classes,
       );
-    const plain = /:hover:bg-([a-z]+)(?:\/(\d+))?(?: |$)/.exec(classes);
+    // A name, or the one that a variable falls back to, for none of these themes sets the variable:
+    // bg-(--primary-hover,color-mix(…--theme(--color-primary)_90%,transparent)), bg-(--…-fill,…)/90.
+    const plain =
+      /:hover:bg-(?:\([^ ]*?--theme\(--color-)?([a-z]+)(?:\)(?:_(\d+)%,transparent\))?\)+)?(?:\/(\d+))?(?: |$)/.exec(
+        classes,
+      );
     // A link with a label is underlined instead.
     if (!mix && !plain) expect([variant, size]).toEqual(["link", undefined]);
     for (const [mode, tokens] of Object.entries(modes)) {
@@ -219,7 +236,11 @@ describe("theme tokens", () => {
               "oklab",
             )(1 - Number(mix[2]) / 100)
           : plain
-            ? blend(token(plain[1] ?? ""), Number(plain[2] ?? 100) / 100, token(surface))
+            ? blend(
+                token(plain[1] ?? ""),
+                Number(plain[2] ?? plain[3] ?? 100) / 100,
+                token(surface),
+              )
             : rest;
         for (const [state, under] of Object.entries({ rest, hover })) {
           const pressed = blend(token("foreground"), Number(press[1]) / 100, formatCss(under));
@@ -271,24 +292,6 @@ describe("theme tokens", () => {
     }
   });
 
-  it("defines every token in both modes", () => {
-    for (const token of colourTokens) {
-      expect(modes.light[token], `--${token} in :root`).toMatch(/^oklch\(/);
-      expect(modes.dark[token], `--${token} in .dark`).toMatch(/^oklch\(/);
-    }
-    expect(modes.light.radius).toBe("1rem");
-    expect(modes.dark.radius).toBeUndefined();
-  });
-
-  // The pairs above are of tokens. The classes read theme.css: one wrong name there, and a label takes
-  // the colour of its button.
-  it("gives every colour utility the token of its own name", () => {
-    const mapped = [...themeCss.matchAll(/--color-([\w-]+):\s*([^;]+);/g)].map(
-      ([, name, value]) => [name, value],
-    );
-    expect(mapped).toEqual(colourTokens.map((name) => [name, `var(--${name})`]));
-  });
-
   // The highlight is `muted` on `popover`, and for the keyboard it marks where you are. The contrast
   // ratio alone flatters two very dark colours, so the difference the eye sees is held as well.
   it("shows the highlight on a popup at least as clearly in dark mode as in light", () => {
@@ -323,6 +326,51 @@ describe("theme tokens", () => {
     expect(dark).toBeGreaterThanOrEqual(light ?? Number.NaN);
   });
 
+  // An effect's light on words, as Gradient Text draws them: some of the text colour is mixed in.
+  it("the lights keep 4.5:1 as words, once deepened", () => {
+    for (const [mode, tokens] of Object.entries(modes)) {
+      for (const [light, share] of [
+        ["glow-1", 0.9],
+        ["glow-2", 0.7],
+      ] as const) {
+        const words = interpolate(
+          [tokens[light] ?? "", tokens.foreground ?? ""],
+          "oklab",
+        )(1 - share);
+        for (const surface of ["background", "card", "muted"] as const) {
+          const ratio = wcagContrast(clampRgb(words), tokens[surface] ?? "");
+          expect(ratio, `${light} on ${surface} in ${mode} mode`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+  });
+});
+
+describe("the default theme's file", () => {
+  it("defines every token in both modes", () => {
+    for (const token of colourTokens) {
+      expect(modes.light[token], `--${token} in :root`).toMatch(/^oklch\(/);
+      expect(modes.dark[token], `--${token} in .dark`).toMatch(/^oklch\(/);
+    }
+    expect(modes.light.radius).toBe("1rem");
+    expect(modes.dark.radius).toBeUndefined();
+  });
+
+  // The pairs above are of tokens. The classes read theme-only.css: one wrong name there, and a label takes
+  // the colour of its button.
+  it("gives every colour utility the token of its own name", () => {
+    const mapped = new Map(
+      Array.from(themeCss.matchAll(/--color-([\w-]+):\s*([^;]+);/g), ([, name, value]) => [
+        name,
+        value,
+      ]),
+    );
+    for (const name of colourTokens) expect(mapped.get(name)).toBe(`var(--${name})`);
+    // One that isn't declared has its default behind the comma.
+    for (const [name, value] of mapped)
+      expect(value).toMatch(new RegExp(`^var\\(\\s*--${name}[,)]`));
+  });
+
   // In dark mode both are black: a near-white veil would light the page up behind a dialog. Light
   // mode has `foreground` written out. An app that switches to dark in another way than `.dark`
   // keeps the light values, and its own `--foreground` is near-white then, or no colour at all.
@@ -334,6 +382,12 @@ describe("theme tokens", () => {
     expect(modes.dark["popup-shadow"]).toBe("0 12px 32px oklch(0 0 0 / 0.5)");
   });
 
+  // A `dark:` class can't say so: it may follow the system, while the tokens follow a class.
+  it("says which mode it is in a number", () => {
+    expect(modes.light["glow-dark"]).toBe("0");
+    expect(modes.dark["glow-dark"]).toBe("1");
+  });
+
   // shadcn's Sidebar isn't ours: only the registry's theme item colours it.
   it("leaves shadcn's sidebar tokens to the registry", () => {
     expect(css).not.toContain("--sidebar");
@@ -342,9 +396,11 @@ describe("theme tokens", () => {
   // Without it the browser draws white scrollbars, black date icons and pale autofill in dark mode.
   // The light line is in a layer, so that an app's own color-scheme wins over it.
   it("tells the browser which mode its own parts are in", () => {
-    expect(css.match(/color-scheme: light;/g)).toHaveLength(1);
-    expect(css).toMatch(/@layer theme \{\s*:host,\s+:root \{\s*color-scheme: light;/);
-    expect(css).toMatch(/\.dark\s*\{\s*color-scheme: dark;/);
+    expect(css).toMatch(/@layer theme \{[^{]*:host,\s+:root \{\s*color-scheme: light;/);
+    expect(css).toMatch(/^\.dark \{\s*color-scheme: dark;/m);
+    // A light part of a dark page.
+    expect(css).toMatch(/^:host\(\.dark\) \.light \{\s*color-scheme: light;/m);
+    expect(css.match(/color-scheme: light;/g)).toHaveLength(2);
   });
 
   // `:root` matches nothing in a shadow tree. There the host element carries the tokens.
@@ -354,9 +410,75 @@ describe("theme tokens", () => {
   });
 
   // An app may have its own values in `@layer base`. One of ours outside a layer would beat them.
-  it("sets every value in Tailwind's lowest layer", () => {
+  it("sets every value in Tailwind's lowest layer, but for the wireframe mode's", () => {
     const outside = css.replace(/^@layer theme \{[\s\S]*?^\}/m, "");
     expect(outside).toContain("color-scheme: dark;");
-    expect(outside).not.toMatch(/^\s*--/m);
+    const greys = /^:host\((?:\.wireframe)+\),\s[^{]*\{[^}]*\}/m;
+    expect(outside).toMatch(greys);
+    expect(outside.replace(greys, "")).not.toMatch(/^\s*--/m);
   });
 });
+
+describe("the wireframe mode's values", () => {
+  it("are greys, for every colour and in both modes", () => {
+    for (const [mode, tokens] of Object.entries(greys)) {
+      for (const token of colourTokens) {
+        expect(tokens[token], `--${token} in ${mode} mode`).toMatch(/^oklch\([\d.]+ 0 0\)$/);
+      }
+    }
+  });
+
+  it("square the corners, and lay no shadow under a popup", () => {
+    expect(greys.light.radius).toBe("0rem");
+    expect(greys.dark.radius).toBeUndefined();
+    for (const tokens of Object.values(greys)) expect(tokens["popup-shadow"]).toBe("0 0 #0000");
+  });
+
+  it("tell the five colours of a chart apart, most of all each from the next", () => {
+    for (const [mode, tokens] of Object.entries(greys)) {
+      const greyOf = (name: string) => Number(/[\d.]+/.exec(tokens[name] ?? "")?.[0]);
+      chartTokens.forEach((name, i) => {
+        chartTokens.slice(i + 1).forEach((other, k) => {
+          const step = Math.abs(greyOf(name) - greyOf(other));
+          const least = k === 0 ? 0.18 : 0.08;
+          expect(step, `${name} and ${other} in ${mode} mode`).toBeGreaterThan(least);
+        });
+      });
+    }
+  });
+});
+
+describe.skipIf(ownThemes.length === 0).each(ownThemes)(
+  "themes/$name.css",
+  ({ name, sheet, light, dark }) => {
+    // Its class says where it holds. Anything about a component would break with the next release.
+    it("holds a comment and rules for its own class, in Tailwind's lowest layer", () => {
+      expect(sheet).toMatch(/^\/\* [^*]+\*\/\n@layer theme \{\n[\s\S]+\n\}\n$/);
+      const selectors = Array.from(sheet.matchAll(/^ {2}(\S.*?),?(?: \{)?$/gm), ([, each]) => each);
+      const own = [`:host(.${name})`, `.${name}`];
+      const allowed = [...own, ...own.map((each) => `${each} :where(.dark, .light)`)];
+      expect(selectors.filter((each) => each !== "}" && !allowed.includes(each ?? ""))).toEqual([]);
+    });
+
+    // What it left out, its backdrop too, would come from a theme round it. What is declared nowhere else
+    // would keep its value for day in a dark part.
+    it("states all that the default theme has for each mode, and nothing else", () => {
+      const all = [...Object.keys(modes.dark), ...painted].filter((token) => token !== "glow-dark");
+      for (const own of [light, dark]) expect(Object.keys(own).sort()).toEqual(all.sort());
+    });
+
+    // Without this line the page has the source and shows the default's colour.
+    it("takes the value of its mode for each colour it states", () => {
+      for (const token of Object.keys(light)) {
+        expect(sheet).toMatch(new RegExp(`^ {4}--${token}:\\s+var\\(--glowyx-if-light,`, "m"));
+      }
+    });
+
+    // From a colour in any other form the shadcn CLI makes no utility classes in the app.
+    it("writes every colour as oklch(…)", () => {
+      for (const [mode, own] of Object.entries({ light, dark }))
+        for (const token of colourTokens)
+          expect(own[token], `--${token} in ${mode} mode`).toMatch(/^oklch\(/);
+    });
+  },
+);

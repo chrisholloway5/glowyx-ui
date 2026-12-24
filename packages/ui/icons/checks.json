@@ -1,0 +1,22 @@
+{
+  "id": "checks",
+  "title": "Double check",
+  "category": "status",
+  "tags": ["read", "delivered", "all done", "seen", "double tick"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 11.75, 7, 16.5],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "line": [12.75, 10.75, 15.75, 7.75],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "points": [[8.25, 11.75], [13, 16.5], [21.75, 7.75]]
+    }
+  ]
+}

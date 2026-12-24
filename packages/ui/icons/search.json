@@ -1,0 +1,10 @@
+{
+  "id": "search",
+  "title": "Search",
+  "category": "interface",
+  "tags": ["find", "magnifying glass", "look up", "filter"],
+  "shapes": [
+    { "part": "lens" },
+    { "role": "cut", "arc": [10.5, 10.5, 4.5, 180, 270], "only": "solid" }
+  ]
+}

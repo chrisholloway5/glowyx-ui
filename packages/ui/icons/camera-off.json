@@ -1,0 +1,29 @@
+{
+  "id": "camera-off",
+  "title": "Camera off",
+  "category": "media",
+  "tags": ["no photos", "disabled camera", "blocked", "photography not allowed"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 6.75, 3],
+        [6.75, 6.75, 1],
+        [8.5, 3.75, 1.5],
+        [15.5, 3.75, 1.5],
+        [17.25, 6.75, 1],
+        [21.75, 6.75, 3],
+        [21.75, 20.25, 3.75],
+        [2.25, 20.25, 3.75]
+      ],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "circle": [12, 13.5, 3.75]
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

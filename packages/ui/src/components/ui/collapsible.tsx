@@ -30,9 +30,9 @@ export const CollapsibleTrigger = forwardRef<HTMLButtonElement, CollapsibleTrigg
         data-slot="collapsible-trigger"
         className={mergeClassName(
           [
-            "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+            "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
             // disabled: is for a disabled fieldset, which sets no data-disabled on the buttons in it.
-            "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+            "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
             "forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
             "forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
           ],

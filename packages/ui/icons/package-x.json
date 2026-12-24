@@ -1,0 +1,14 @@
+{
+  "id": "package-x",
+  "title": "Package with cross",
+  "category": "commerce",
+  "tags": ["out of stock", "failed delivery", "lost parcel", "damaged"],
+  "shapes": [
+    {
+      "part": "package"
+    },
+    {
+      "part": "badge-cross"
+    }
+  ]
+}

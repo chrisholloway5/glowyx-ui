@@ -1,0 +1,38 @@
+{
+  "id": "interview",
+  "title": "Interview",
+  "category": "communication",
+  "tags": ["conversation", "job interview", "one to one", "consultation"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [8.25, 2.25],
+        [15.75, 2.25],
+        [15.75, 8.25],
+        [13.5, 8.25, 0],
+        [12, 10.5, 0.5],
+        [10.5, 8.25, 0],
+        [8.25, 8.25]
+      ],
+      "r": 2.25,
+      "close": true
+    },
+    {
+      "role": "body",
+      "circle": [6, 12, 2.25]
+    },
+    {
+      "role": "body",
+      "path": "M2.25 20.25a3 3 0 0 1 3-3h1.5a3 3 0 0 1 3 3a1.5 1.5 0 0 1-1.5 1.5h-4.5a1.5 1.5 0 0 1-1.5-1.5z"
+    },
+    {
+      "role": "body",
+      "circle": [18, 12, 2.25]
+    },
+    {
+      "role": "body",
+      "path": "M14.25 20.25a3 3 0 0 1 3-3h1.5a3 3 0 0 1 3 3a1.5 1.5 0 0 1-1.5 1.5h-4.5a1.5 1.5 0 0 1-1.5-1.5z"
+    }
+  ]
+}

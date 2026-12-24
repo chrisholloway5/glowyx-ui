@@ -1,0 +1,46 @@
+{
+  "id": "projector",
+  "title": "Projector",
+  "category": "media",
+  "tags": ["cinema", "presentation", "beamer", "screening"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [5.25, 6.75, 3]
+    },
+    {
+      "role": "hole",
+      "circle": [5.25, 6.75, 1.25],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "circle": [13.5, 7.5, 2.25]
+    },
+    {
+      "role": "hole",
+      "circle": [13.5, 7.5, 1],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 12.75, 13.5, 7.5, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [6, 16.5, 8.25, 16.5]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 13.5, 21, 11.25]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 16.5, 21.75, 16.5]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 19.5, 21, 21.75]
+    }
+  ]
+}
