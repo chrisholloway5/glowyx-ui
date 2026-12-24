@@ -1,7 +1,9 @@
 import type { BlockItem, DrawnItem, HookItem } from "../content/item.ts";
+import { hasPage } from "../content/kinds.ts";
 import { importStatement, usageSnippet } from "../content/snippets.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files as filesByPiece } from "../lists/files.ts";
+import { items } from "../lists/items.ts";
 import { BlockFiles, readBlockFiles } from "./block-files";
 import { CodeBlock } from "./code-block";
 import { ComponentLinks } from "./component-links";
@@ -37,8 +39,8 @@ function itemName(url: string): string {
   return url.slice(url.lastIndexOf("/") + 1).replace(/\.json$/, "");
 }
 
-/** The item's files and npm packages, followed by those of every item it depends on. */
-function collect(name: string) {
+/** The files and npm packages of these items, each followed by those of every item it depends on. */
+function collect(...names: string[]) {
   const files = new Map<string, string>();
   const packages = new Set<string>();
   const items = new Set<string>();
@@ -52,7 +54,7 @@ function collect(name: string) {
     for (const dependency of item.dependencies ?? []) packages.add(packageName(dependency));
     for (const url of item.registryDependencies ?? []) visit(itemName(url));
   };
-  visit(name);
+  for (const name of names) visit(name);
   return { files: [...files], packages: [...packages], items };
 }
 
@@ -62,8 +64,9 @@ function importedOn(item: DrawnItem | HookItem) {
   const packages = new Set<string>();
   for (const code of [usageSnippet(item), ...item.examples.map(readExample)]) {
     for (const name of importedNames(code, "glowyx-ui")) pieces.add(pieceWith(name).id);
+    // "./api" is a file of the reader's own.
     for (const [, from = ""] of code.matchAll(/^import [^"]* from "([^"]+)";/gm))
-      if (from !== "glowyx-ui" && from !== "react") packages.add(from);
+      if (from !== "glowyx-ui" && from !== "react" && !from.startsWith(".")) packages.add(from);
   }
   return { pieces: [...pieces], packages: [...packages] };
 }
@@ -93,10 +96,13 @@ function LightWay({ item }: { item: DrawnItem }) {
 
 /** Package / CLI / Manual install instructions for one piece that is a file of its own. */
 export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
-  const { files, packages, items } = collect(item.id);
+  const { packages, items: copied } = collect(item.id);
   const used = importedOn(item);
   // What the page's own code needs beside the piece and what comes with it.
-  const others = used.pieces.filter((slug) => !items.has(slug)).sort();
+  const others = used.pieces.filter((slug) => !copied.has(slug)).sort();
+  // Shared code has no page to be copied from, so its files stand with the piece's own.
+  const withPage = others.filter((slug) => items.some((each) => each.id === slug && hasPage(each)));
+  const { files } = collect(item.id, ...others.filter((slug) => !withPage.includes(slug)));
   const brought = new Set([item.id, ...others].flatMap((name) => collect(name).packages));
   const toInstall = [...new Set([...packages, ...used.packages])];
   const folder = item.kind === "hook" ? "hooks" : "components/ui";
@@ -163,9 +169,9 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
               {toInstall.length > 0 ? (
                 <CodeBlock lang="bash" code={`npm install ${toInstall.join(" ")}`} />
               ) : null}
-              {others.length > 0 ? (
+              {withPage.length > 0 ? (
                 <P>
-                  The usage and examples on this page also need <ComponentLinks slugs={others} />.
+                  The usage and examples on this page also need <ComponentLinks slugs={withPage} />.
                   Copy each from its own page.
                 </P>
               ) : null}

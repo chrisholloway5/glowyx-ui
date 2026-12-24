@@ -63,7 +63,8 @@ function importsOf(sources: string[]) {
     if (from === "glowyx-ui")
       for (const [name] of names.matchAll(/[A-Za-z]\w*(?=\s*[,}]| as )/g)) items.add(itemOf(name));
     else if (from.startsWith("@/")) files.add(from.slice(2));
-    else if (from !== "react" && from !== "react-dom") packages.add(packageOf(from));
+    else if (from !== "react" && from !== "react-dom" && !from.startsWith("."))
+      packages.add(packageOf(from));
   }
   return { items: [...items], packages: [...packages], files: [...files] };
 }
@@ -153,11 +154,11 @@ describe.each(installed.map((item) => [item.id, item] as const))("%s", (_, item)
     );
     const unmapped = files.filter(({ code }) => code.includes("@/registry/"));
     expect(unmapped.map(({ title }) => title)).toEqual([]);
-    // A hook may need nothing but React, and then there is no command to install nothing.
-    if (item.kind !== "hook") expect(imported.packages.length).toBeGreaterThan(0);
+    // A piece may need nothing but React, and then there is no command to install nothing.
     expect(installed).not.toContain("");
     expect(installed).toEqual(expect.arrayContaining([...imported.packages, ...needed().packages]));
-    const copied = withDependencies(item.id).map((item) => item.name);
-    expect([...copied, ...linked]).toEqual(expect.arrayContaining(needed().items));
+    const copied = files.map(({ title }) => title.replace(/^.*\/|\.tsx?$/g, ""));
+    const elsewhere = linked.flatMap(withDependencies).map((item) => item.name);
+    expect([...copied, ...elsewhere]).toEqual(expect.arrayContaining(needed().items));
   });
 });
