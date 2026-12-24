@@ -3,21 +3,29 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import { type CSSProperties, forwardRef, useRef } from "react";
+import { type CSSProperties, forwardRef, useCallback, useEffect, useRef } from "react";
+import { useAttach } from "../../hooks/use-attach.js";
+import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { within } from "../../lib/effect-numbers.js";
 import { cobalt, coral, sun } from "../../lib/glow.js";
 
 const glows = [cobalt, coral, sun];
 
+/** Pixels a second at speed 1. */
+const pace = 140;
+/** The size of a light, in pixels, on the border and on the surface. build() makes both smaller in a small box. */
+const ringSize = 40;
+const spillSize = 120;
+
 // The ring's mask leaves only the part of its lights that lies on the border. Chrome before 120 knows
 // the prefixed form alone.
 const styles = [
-  "[data-border-beam-ring]{--glowyx-border-beam-size:var(--glowyx-border-beam-ring-size,40px);",
+  `[data-border-beam-ring]{--glowyx-border-beam-size:var(--glowyx-border-beam-ring-size,${ringSize}px);`,
   "position:absolute;inset:0;box-sizing:border-box;border-radius:inherit;padding:var(--glowyx-border-beam-width);",
   "-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;",
   "mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}",
-  "[data-border-beam-spill]{--glowyx-border-beam-size:var(--glowyx-border-beam-spill-size,120px);",
+  `[data-border-beam-spill]{--glowyx-border-beam-size:var(--glowyx-border-beam-spill-size,${spillSize}px);`,
   "position:absolute;inset:0;border-radius:inherit;overflow:hidden}",
   "[data-border-beam-light]{position:absolute;left:0;top:0;",
   "width:var(--glowyx-border-beam-size);height:var(--glowyx-border-beam-size);",
@@ -81,6 +89,60 @@ function colorAt(colors: readonly string[], t: number): string {
   return `color-mix(in oklab, ${to} ${Math.round(k * k * (3 - 2 * k) * 100)}%, ${from})`;
 }
 
+type Corner = [x: number, y: number];
+
+/** A computed radius, such as "20px", "50%" or "50% 30%", in pixels of a box this large. */
+function cornerOf(radius: string, w: number, h: number): Corner {
+  const [x = "", y = x] = radius.split(" ");
+  const pixels = (value: string, side: number) => {
+    const number = Number.parseFloat(value) || 0;
+    return value.endsWith("%") ? (number / 100) * side : number;
+  };
+  return [pixels(x, w), pixels(y, h)];
+}
+
+/** Points along the middle of the ring, clockwise from the middle of the top left corner, with the distance to each. */
+function trace(
+  w: number,
+  h: number,
+  [tl, tr, br, bl]: readonly [Corner, Corner, Corner, Corner],
+  width: number,
+) {
+  // CSS shrinks radii that don't fit, all by one factor.
+  const fit = Math.min(
+    1,
+    w / (tl[0] + tr[0] || 1),
+    w / (bl[0] + br[0] || 1),
+    h / (tl[1] + bl[1] || 1),
+    h / (tr[1] + br[1] || 1),
+  );
+  const m = width / 2;
+  const inner = ([x, y]: Corner): Corner => [Math.max(0, x * fit - m), Math.max(0, y * fit - m)];
+  const [a, b, c, d] = [inner(tl), inner(tr), inner(br), inner(bl)];
+  const points: Corner[] = [];
+  const arc = (cx: number, cy: number, [rx, ry]: Corner, from: number, to: number) => {
+    // A point about every 9 px. A square corner is one point.
+    const n = rx && ry ? Math.max(2, Math.ceil((Math.max(rx, ry) * (to - from)) / 90 / 6)) : 0;
+    for (let i = 0; i <= n; i++) {
+      const angle = ((from + (to - from) * (n ? i / n : 0)) * Math.PI) / 180;
+      points.push([cx + rx * Math.cos(angle), cy + ry * Math.sin(angle)]);
+    }
+  };
+  arc(m + a[0], m + a[1], a, 225, 270);
+  arc(w - m - b[0], m + b[1], b, 270, 360);
+  arc(w - m - c[0], h - m - c[1], c, 0, 90);
+  arc(m + d[0], h - m - d[1], d, 90, 180);
+  arc(m + a[0], m + a[1], a, 180, 225);
+
+  let lap = 0;
+  const at = points.map(([x, y], i) => {
+    const before = points[i - 1];
+    if (before) lap += Math.hypot(x - before[0], y - before[1]);
+    return lap;
+  });
+  return { points, at, lap };
+}
+
 /**
  * A light that travels around the edge of a card or a button at one pace, and falls softly on the
  * surface as it passes. Put it last inside the element it outlines, which needs `position: relative`.
@@ -92,8 +154,121 @@ export const BorderBeam = forwardRef<HTMLElement, BorderBeamProps>(function Bord
   const ref = useRef<HTMLElement>(null);
   const long = within(length, 20, 620, 140);
   const thick = within(width, 1, 20, 2);
-  const { stopped } = useSpeed(speed, paused);
+  const { rate, stopped } = useSpeed(speed, paused);
   const running = useRunning(ref, stopped);
+  const reduced = useReducedMotion();
+  const moving = running && !reduced;
+
+  const lights = useRef<Animation[]>([]);
+  /** The part of the lap that is done, from 0 to 1. It outlives the animations. */
+  const progress = useRef(0);
+  const moves = useRef(false);
+  const settle = useCallback(() => {
+    // All in one task, so that they start in the same frame and stay one light.
+    for (const light of lights.current) {
+      if (moves.current) light.play();
+      else light.pause();
+    }
+  }, []);
+  // Before useAttach: what it builds reads this.
+  useEffect(() => {
+    moves.current = moving;
+    settle();
+  }, [moving, settle]);
+
+  const attach = useCallback(
+    (root: HTMLElement) => {
+      // Without these the light rests where the CSS puts it.
+      if (typeof root.animate !== "function" || typeof ResizeObserver !== "function") return;
+      const { spill, ring } = lightsOf(long);
+      const tail = [...spill, ...ring];
+      let duration = 0;
+
+      const clear = () => {
+        const [first] = lights.current;
+        // Asked before cancel, which takes the time away. A light that never moved has none.
+        if (first) progress.current = ((Number(first.currentTime) || 0) % duration) / duration;
+        for (const light of lights.current) light.cancel();
+        lights.current = [];
+      };
+
+      const build = () => {
+        const host = root.offsetParent;
+        if (!host) return;
+        const edge = getComputedStyle(host);
+        // On the border itself, unless the host would cut the light off there.
+        root.style.inset =
+          edge.overflowX === "visible"
+            ? [
+                edge.borderTopWidth,
+                edge.borderRightWidth,
+                edge.borderBottomWidth,
+                edge.borderLeftWidth,
+              ]
+                .map((side) => `${-Number.parseFloat(side) || 0}px`)
+                .join(" ")
+            : "0px";
+        const [w, h] = [root.offsetWidth, root.offsetHeight];
+        if (!w || !h) return;
+        clear();
+
+        const shape = getComputedStyle(root);
+        const { points, at, lap } = trace(
+          w,
+          h,
+          [
+            cornerOf(shape.borderTopLeftRadius, w, h),
+            cornerOf(shape.borderTopRightRadius, w, h),
+            cornerOf(shape.borderBottomRightRadius, w, h),
+            cornerOf(shape.borderBottomLeftRadius, w, h),
+          ],
+          Math.min(thick, w / 2, h / 2),
+        );
+        // No larger than the box is high, or a light on the top edge would light the bottom one too.
+        const size = Math.min(ringSize, w, h);
+        // Half a light apart at most, or the tail falls into dots.
+        const reach = Math.min(long, 0.4 * lap, ((ring.length - 1) * size) / 2);
+        root.style.setProperty("--glowyx-border-beam-ring-size", `${size}px`);
+        root.style.setProperty(
+          "--glowyx-border-beam-spill-size",
+          `${Math.min(spillSize, reach)}px`,
+        );
+
+        duration = (lap / (pace * rate)) * 1000;
+        const keyframes = points.map(([x, y], i) => ({
+          transform: `translate(${Number(x.toFixed(3))}px,${Number(y.toFixed(3))}px)`,
+          offset: (at[i] as number) / lap,
+        }));
+        const pieces = root.querySelectorAll("[data-border-beam-light]");
+        lights.current = tail.flatMap(({ t }, i) => {
+          const light = pieces[i]?.animate(keyframes, {
+            duration,
+            iterations: Number.POSITIVE_INFINITY,
+            // Its place in the tail is all in here, so every light has the same currentTime.
+            delay: -(1 - (t * reach) / lap) * duration,
+          });
+          if (!light) return [];
+          light.currentTime = progress.current * duration;
+          return light;
+        });
+        settle();
+      };
+
+      build();
+      // The host, not the root: build() changes the root's own box, and in a panel that opens the
+      // browser would report that as a ResizeObserver loop.
+      const host = root.offsetParent ?? root.parentElement;
+      const observer = new ResizeObserver(build);
+      if (host) observer.observe(host, { box: "border-box" });
+      return () => {
+        observer.disconnect();
+        clear();
+      };
+    },
+    [long, thick, rate, settle],
+  );
+  useAttach(ref, attach);
+
   const shades = colors?.length ? colors : glows;
   const { spill, ring } = lightsOf(long);
 
@@ -121,7 +296,10 @@ export const BorderBeam = forwardRef<HTMLElement, BorderBeamProps>(function Bord
       "forced-colors:hidden print:hidden",
       className,
     ),
-    style: { "--glowyx-border-beam-width": `${thick}px`, ...style } as CSSProperties,
+    style: {
+      "--glowyx-border-beam-width": `${thick}px`,
+      ...style,
+    } as CSSProperties,
     children: (
       <>
         <span data-border-beam-spill="">{spill.map(draw)}</span>

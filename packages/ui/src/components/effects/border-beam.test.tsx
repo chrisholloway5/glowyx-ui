@@ -145,3 +145,198 @@ describe("BorderBeam at rest", () => {
     expect(beam().style.inset).toBe("");
   });
 });
+
+describe("BorderBeam's way round", () => {
+  it.each(["20px", "50%", "9999px", "48px 0px 24px 8px"])(
+    "keeps one pace with corners of %s",
+    (borderRadius) => {
+      const made = recordAnimate();
+      show({ style: { borderRadius } });
+      const at = path(made[0] as MockAnimation);
+      const paces = at.slice(1).flatMap((to, i) => {
+        const from = at[i] as (typeof at)[number];
+        const far = Math.hypot(to.x - from.x, to.y - from.y);
+        // Corners that touch give two keyframes at one place.
+        return far > 0.02 ? [far / (to.offset - from.offset)] : [];
+      });
+      expect(Math.max(...paces) / Math.min(...paces)).toBeLessThan(1.01);
+      expect([at[0]?.offset, at.at(-1)?.offset]).toEqual([0, 1]);
+      expect(
+        Math.hypot((at.at(-1)?.x ?? 0) - (at[0]?.x ?? 9), (at.at(-1)?.y ?? 0) - (at[0]?.y ?? 9)),
+      ).toBeLessThan(0.02);
+    },
+  );
+
+  it("goes 140 pixels a second, and twice as far at speed 2", () => {
+    const made = recordAnimate();
+    const { set } = show();
+    const lap = 2 * 360 + 2 * 160 + 2 * Math.PI * 19;
+    const slow = timing(made[0] as MockAnimation).duration;
+    expect(Math.abs(slow / ((lap / 140) * 1000) - 1)).toBeLessThan(0.01);
+    set({ speed: 2 });
+    expect(timing(live(made)[0] as MockAnimation).duration).toBeCloseTo(slow / 2, 3);
+  });
+
+  it("is as long as length says, up to 40% of the way round, and shrinks with a thin box", () => {
+    const made = recordAnimate();
+    /** Pixels between the first and the last light of the ring, and the size of a light. */
+    const light = (props: BorderBeamProps) => {
+      made.length = 0;
+      const { beam, unmount } = show(props);
+      const ring = made.filter((one) => one.target.closest("[data-border-beam-ring]")).map(timing);
+      const { duration = 0, delay = 0 } = ring[0] ?? {};
+      const found = [
+        (((ring.at(-1)?.delay ?? 0) - delay) / duration) * (duration / 1000) * 140,
+        Number.parseFloat(css(beam(), "ring-size")),
+        Number.parseFloat(css(beam(), "spill-size")),
+      ].map(Math.round);
+      unmount();
+      return found;
+    };
+    expect(light({})).toEqual([140, 40, 120]);
+    Object.assign(box, { width: 100, height: 40 });
+    const lap = 2 * 60 + 2 * Math.PI * 19;
+    const [tail = 0, ring, spill] = light({ style: { borderRadius: 9999 } });
+    expect(Math.abs(tail - 0.4 * lap)).toBeLessThan(1);
+    expect([ring, spill]).toEqual([40, tail]);
+    Object.assign(box, { width: 300, height: 16 });
+    expect(light({})[1]).toBe(16);
+  });
+
+  it("starts in the middle of the top left corner and goes clockwise, along the middle of the line", () => {
+    const made = recordAnimate();
+    show();
+    const at = path(made[0] as MockAnimation);
+    const corner = 20 - 19 * Math.SQRT1_2;
+    expect(Math.abs((at[0]?.x ?? 0) - corner)).toBeLessThan(0.05);
+    expect(Math.abs((at[0]?.y ?? 0) - corner)).toBeLessThan(0.05);
+    expect(Math.min(...at.map(({ y }) => y))).toBe(1);
+    expect(Math.max(...at.map(({ x }) => x))).toBe(399);
+    expect(at.find(({ y }) => y === 1)?.x).toBeLessThan(21);
+  });
+
+  it.each([
+    ["-1px", {}],
+    ["0px", { overflowX: "hidden" }],
+    ["0px", { overflowX: "clip" }],
+  ] as const)("reaches %s past a host with a 1px border and %o", (inset, more) => {
+    recordAnimate();
+    const { beam } = show({}, { border: "1px solid red", ...more });
+    expect(beam().style.inset).toBe(inset);
+  });
+
+  it("waits for a host that isn't there yet", () => {
+    const made = recordAnimate();
+    box.shown = false;
+    const { host } = show();
+    expect(made).toHaveLength(0);
+    box.shown = true;
+    triggerResize(host);
+    expect(live(made)).toHaveLength(13);
+  });
+});
+
+describe("BorderBeam's stopping and going on", () => {
+  const seen = (beam: () => HTMLElement, is = true) => act(() => triggerIntersection(beam(), is));
+  /** Puts every light in the same part of its lap. */
+  const put = (made: MockAnimation[], laps: number) => {
+    for (const one of live(made)) one.currentTime = laps * timing(one).duration;
+  };
+  /** The share of the lap that every light is in, to three decimals. */
+  const shares = (made: MockAnimation[]) => [
+    ...new Set(live(made).map((one) => Number(share(one).toFixed(3)))),
+  ];
+
+  it("moves only once it is seen, all lights in one go", () => {
+    const made = recordAnimate();
+    const { beam } = show();
+    expect(live(made).filter(plays)).toHaveLength(0);
+    seen(beam);
+    expect(live(made).filter(plays)).toHaveLength(13);
+    seen(beam, false);
+    expect(live(made).filter(plays)).toHaveLength(0);
+  });
+
+  it("stays paused through a resize, at the same share of the lap", () => {
+    const made = recordAnimate();
+    const { beam, host, set } = show();
+    seen(beam);
+    put(made, 1.25);
+    set({ paused: true });
+    expect(live(made).filter(plays)).toHaveLength(0);
+    box.width = 300;
+    triggerResize(host);
+    expect(made).toHaveLength(26);
+    expect(live(made)).toHaveLength(13);
+    expect(live(made).filter(plays)).toHaveLength(0);
+    expect(shares(made)).toEqual([0.25]);
+  });
+
+  it.each([{ speed: 3 }, { width: 6 }, { length: 160 }])(
+    "keeps its place when it gets %o",
+    (next) => {
+      const made = recordAnimate();
+      const { beam, set } = show();
+      seen(beam);
+      put(made, 0.7);
+      const before = live(made);
+      set(next);
+      const now = live(made);
+      expect(now.length).toBeGreaterThanOrEqual(13);
+      expect(now.filter((one) => before.includes(one))).toEqual([]);
+      expect(now.every(plays)).toBe(true);
+      expect(shares(made)).toEqual([0.7]);
+    },
+  );
+
+  it("only pauses at speed 0, and builds nothing for a new colour", () => {
+    const made = recordAnimate();
+    const { beam, set } = show({ speed: 2 });
+    seen(beam);
+    set({ speed: 0 });
+    set({ speed: 0, colors: ["red"] });
+    expect(made).toHaveLength(13);
+    expect(made.filter(plays)).toHaveLength(0);
+  });
+
+  it("watches the host and not itself, also when render changes its tag", () => {
+    const made = recordAnimate();
+    const { beam, host, set } = show();
+    triggerResize(beam());
+    expect(made).toHaveLength(13);
+    put(made, 0.4);
+    set({ render: <em /> });
+    expect(beam().tagName).toBe("EM");
+    expect(live(made)).toHaveLength(13);
+    expect(live(made).every(({ target }) => beam().contains(target))).toBe(true);
+    expect(shares(made)).toEqual([0.4]);
+    triggerResize(beam());
+    expect(made).toHaveLength(26);
+    triggerResize(host);
+    expect(made).toHaveLength(39);
+  });
+
+  it("is built and never played under reduced motion", () => {
+    setReducedMotion(true);
+    const made = recordAnimate();
+    const { beam } = show();
+    seen(beam);
+    expect(live(made)).toHaveLength(13);
+    expect(made.flatMap((one) => one.play.mock.calls)).toEqual([]);
+    expect(live(made).filter(plays)).toHaveLength(0);
+  });
+
+  it("cancels everything when it goes, and has one set of lights in StrictMode", () => {
+    const made = recordAnimate();
+    const { unmount } = render(
+      <StrictMode>
+        <div>
+          <BorderBeam />
+        </div>
+      </StrictMode>,
+    );
+    expect(live(made)).toHaveLength(13);
+    unmount();
+    expect(live(made)).toHaveLength(0);
+  });
+});
