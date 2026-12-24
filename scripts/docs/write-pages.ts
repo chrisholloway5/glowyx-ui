@@ -18,7 +18,13 @@ import {
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Item, PageItem } from "../../apps/docs/src/content/item.ts";
-import { categories, hasPage, itemHref, kinds } from "../../apps/docs/src/content/kinds.ts";
+import {
+  categories,
+  hasPage,
+  isDrawn,
+  itemHref,
+  kinds,
+} from "../../apps/docs/src/content/kinds.ts";
 import { loadItems, repo } from "../items/load.ts";
 
 const HEAD = "// Written by scripts/docs/write-pages.ts. Don't edit it.\n";
@@ -116,15 +122,39 @@ function pagesOf(item: PageItem): [path: string, text: string][] {
     (example) => `import ${pascal(example)} from "@/examples/${example}.tsx";`,
   );
   const drawn = item.examples.map((example) => `${quote(example)}: ${pascal(example)}`).join(", ");
+  const variants = isDrawn(item) && item.variants !== null;
+  const table: [string, string][] = [
+    [
+      `${folder}/variants.tsx`,
+      // A client file, so that the drawings are loaded when somebody opens the table.
+      `${HEAD}"use client";
+
+import { VariantsTable, type VariantsTableProps } from "@/site/variants-table";
+
+const load = () => import("@/variants/${id}.tsx");
+
+export function Variants(props: Omit<VariantsTableProps, "load">) {
+  return <VariantsTable load={load} {...props} />;
+}
+`,
+    ],
+  ];
   return [
     [
       main,
       route(
-        [entry, ...examples, template(name, file), tools],
+        [
+          entry,
+          ...examples,
+          template(name, file),
+          tools,
+          ...(variants ? [`import { Variants } from "./variants";`] : []),
+        ],
         "metadataOf(item)",
-        `<${name} item={item} examples={{ ${drawn} }} />`,
+        `<${name} item={item} examples={{ ${drawn} }}${variants ? " variants={Variants}" : ""} />`,
       ),
     ],
+    ...(variants ? table : []),
   ];
 }
 

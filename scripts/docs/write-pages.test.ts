@@ -66,6 +66,17 @@ describe("generatedFiles", () => {
     }
   });
 
+  it("loads the drawings of its variants from a file beside it, for the pieces that have some", () => {
+    const files = generatedFiles(all);
+    for (const item of all) {
+      if (!("variants" in item)) continue;
+      const beside = files.get(page(`components/${item.id}`).replace("page.tsx", "variants.tsx"));
+      if (item.variants) expect(beside).toContain(`import("@/variants/${item.id}.tsx")`);
+      else expect(beside, item.id).toBeUndefined();
+      expect(files.get(page(`components/${item.id}`))).not.toContain("@/variants/");
+    }
+  });
+
   it("gives a block its page, and one where it stands alone", () => {
     const files = generatedFiles([block]);
     expect(files.get(page("blocks/pricing-3"))).toContain("<BlockPage item={item} />");

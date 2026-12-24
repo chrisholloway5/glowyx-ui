@@ -5,6 +5,9 @@ import { items } from "../src/lists/items";
 const pieces = items.filter(hasPage);
 const folders = new Set(pieces.map(({ kind }) => `/docs/${kinds[kind].page}/`));
 const drawn = new Set(pieces.filter(isDrawn).map(itemHref));
+const withVariants = new Set(
+  pieces.filter((item) => isDrawn(item) && item.variants !== null).map(itemHref),
+);
 
 for (const path of [
   "/",
@@ -29,6 +32,10 @@ for (const path of [
       );
       await expect(page.getByRole("tab", { name: "CLI" })).toBeVisible();
       await expect(page.getByRole("table", { name: /props/i }).first()).toBeVisible();
+    }
+    if (withVariants.has(path)) {
+      await page.getByRole("button", { name: /^Show all \d+ variants$/ }).click();
+      await expect(page.getByRole("button", { name: "Hide the variants" })).toBeVisible();
     }
     const width = await page.evaluate(async () => {
       await document.fonts.ready;
