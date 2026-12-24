@@ -117,6 +117,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |
 | [Sidebar](https://chrisholloway5.github.io/glowyx-ui/docs/components/sidebar/) | The side of an app: opens, folds to icons, can be resized, and is a drawer on phones. |
 | [Skip Link](https://chrisholloway5.github.io/glowyx-ui/docs/components/skip-link/) | Lets keyboard users jump past the navigation, straight to the page's content. |
+| [Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/stepper/) | Shows the steps of a task: what is done, where you are and what comes. |
 | [Tab Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/tab-nav/) | Links that look like tabs, for the pages of one thing: overview, activity, settings. |
 | [Table of Contents](https://chrisholloway5.github.io/glowyx-ui/docs/components/table-of-contents/) | Lists a page's headings beside the text and marks the one being read. |
 | [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/) | Panels of content shown one at a time, chosen from a row of tabs. |
@@ -130,6 +131,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Grid](https://chrisholloway5.github.io/glowyx-ui/docs/components/grid/) | Puts things in equal columns, or in as many as fit, with one gap for all. |
 | [Labelled Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/labelled-separator/) | A line with a word in it: "or" between two ways to sign in, or a date in a chat. |
 | [Layout Item](https://chrisholloway5.github.io/glowyx-ui/docs/components/layout-item/) | A child of Stack or Grid that hugs its content, fills the space or keeps a size. |
+| [List and Detail](https://chrisholloway5.github.io/glowyx-ui/docs/components/list-detail/) | A list beside the chosen entry; on a phone one at a time, with a way back. |
 | [Overflow List](https://chrisholloway5.github.io/glowyx-ui/docs/components/overflow-list/) | A row that shows what fits and gathers the rest under a "more" button. |
 | [Resizable Panels](https://chrisholloway5.github.io/glowyx-ui/docs/components/resizable-panels/) | Panes beside or above each other whose borders can be dragged or moved by keys. |
 | [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/) | A scrolling region with a slim scrollbar drawn in the theme. |

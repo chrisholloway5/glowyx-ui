@@ -395,7 +395,7 @@ export const ListDetailList = forwardRef<HTMLElement, ListDetailListProps>(funct
   const region = (
     <ScrollBox
       {...(props as ScrollBoxProps)}
-      ref={useMergedRefs<HTMLElement>(list, ref)}
+      ref={useMergedRefs(list as RefObject<HTMLElement>, ref)}
       axis="y"
       role="region"
       data-slot="list-detail-list"
@@ -493,7 +493,7 @@ export const ListDetailContent = forwardRef<HTMLElement, ListDetailContentProps>
     const region = (
       <ScrollBox
         {...(props as ScrollBoxProps)}
-        ref={useMergedRefs<HTMLElement>(content, ref)}
+        ref={useMergedRefs(content as RefObject<HTMLElement>, ref)}
         axis="y"
         role="region"
         // Its place is found again once it is there: a skeleton may be shorter.

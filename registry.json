@@ -1051,6 +1051,18 @@
       ]
     },
     {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "Shows the steps of a task: what is done, where you are and what comes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tab-nav",
       "type": "registry:ui",
       "title": "Tab Nav",
@@ -1143,6 +1155,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/layout-item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "list-detail",
+      "type": "registry:ui",
+      "title": "List and Detail",
+      "description": "A list beside the chosen entry; on a phone one at a time, with a way back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/list-detail.tsx",
           "type": "registry:ui"
         }
       ]

@@ -577,6 +577,10 @@
       "types": "./dist/components/ui/list.d.ts",
       "default": "./dist/components/ui/list.js"
     },
+    "./list-detail": {
+      "types": "./dist/components/ui/list-detail.d.ts",
+      "default": "./dist/components/ui/list-detail.js"
+    },
     "./load-more": {
       "types": "./dist/components/ui/load-more.d.ts",
       "default": "./dist/components/ui/load-more.js"
@@ -940,6 +944,10 @@
     "./status": {
       "types": "./dist/components/ui/status.d.ts",
       "default": "./dist/components/ui/status.js"
+    },
+    "./stepper": {
+      "types": "./dist/components/ui/stepper.d.ts",
+      "default": "./dist/components/ui/stepper.js"
     },
     "./submit-key": {
       "types": "./dist/lib/submit-key.d.ts",

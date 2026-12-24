@@ -337,6 +337,7 @@ import lineChartItem from "../content/items/line-chart.ts";
 import linkItem from "../content/items/link.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
 import listItem from "../content/items/list.ts";
+import listDetailItem from "../content/items/list-detail.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
 import magneticItem from "../content/items/magnetic.ts";
@@ -462,6 +463,7 @@ import statFigureItem from "../content/items/stat-figure.ts";
 import stateIconItem from "../content/items/state-icon.ts";
 import statusItem from "../content/items/status.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
+import stepperItem from "../content/items/stepper.ts";
 import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
 import switchItem from "../content/items/switch.ts";
@@ -690,6 +692,7 @@ export const items: readonly Item[] = [
   paginationItem,
   sidebarItem,
   skipLinkItem,
+  stepperItem,
   tabNavItem,
   tableOfContentsItem,
   tabsItem,
@@ -698,6 +701,7 @@ export const items: readonly Item[] = [
   gridItem,
   labelledSeparatorItem,
   layoutItemItem,
+  listDetailItem,
   overflowListItem,
   resizablePanelsItem,
   scrollAreaItem,

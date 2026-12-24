@@ -44,7 +44,7 @@ for (const dir of ["ltr", "rtl"] as const) {
     const boxes = await nav
       .locator("[data-slot=stepper-indicator]")
       .evaluateAll((circles) => circles.map((circle) => circle.getBoundingClientRect().x));
-    const sorted = boxes.toSorted((a, b) => a - b);
+    const sorted = [...boxes].sort((a, b) => a - b);
     for (const [i, x] of sorted.slice(1).entries()) {
       expect(x - (sorted[i] as number)).toBeGreaterThan(40);
     }
