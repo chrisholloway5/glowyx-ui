@@ -28,11 +28,16 @@ function settled(name: string): string {
 }
 
 function shortName(name: string): string {
-  const [, utility, value, slash = ""] =
+  const [, utility, read, slash = ""] =
     /^(.*-)\((?:[a-z]+:)?--glowyx-[\w-]+,(.*)\)(\/(?:\[.*\]|\d+))?$/.exec(name) ??
     /^(.*ring-offset-)\[length:(.*)\]$/.exec(name) ??
     [];
-  if (!utility || value === undefined) return name;
+  if (!utility || read === undefined) return name;
+  // Of two steps the one that counts, as in a small table's `min(--spacing(3),--spacing(2))`.
+  const value = read.replace(
+    /^(min|max)\(--spacing\(([\d.]+)\),--spacing\(([\d.]+)\)\)$/,
+    (_, which: "min" | "max", one, two) => `--spacing(${Math[which](Number(one), Number(two))})`,
+  );
   const scale =
     /^--spacing\((.*)\)$/.exec(value) ??
     /^--theme\(--(?:radius|text|container|font-weight|color)-([\w-]+)\)$/.exec(value);

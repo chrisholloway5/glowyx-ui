@@ -28,7 +28,7 @@ export const popupClasses = {
     motion,
   ].join(" "),
   item: [
-    "relative flex cursor-(--glowyx-cursor-choice,default) select-none items-center gap-2 rounded-(--glowyx-radius-item,max(0px,var(--glowyx-radius-popup,--theme(--radius-sm)_+_var(--glowyx-pad-popup,--spacing(1)))_-_var(--glowyx-pad-popup,--spacing(1)))) py-1.5 ps-2 pe-8 text-sm wrap-anywhere outline-none",
+    "relative flex cursor-(--glowyx-cursor-choice,default) select-none items-center gap-2 rounded-(--glowyx-radius-item,max(0px,var(--glowyx-radius-popup,--theme(--radius-sm)_+_var(--glowyx-pad-popup,--spacing(1)))_-_var(--glowyx-pad-popup,--spacing(1)))) py-(--glowyx-pad-item,--spacing(1.5)) ps-2 pe-8 text-sm wrap-anywhere outline-none",
     // No specificity, so that a size of the icon's own wins.
     "[:where(&>svg)]:size-4",
     // What has no text to wrap keeps its size: an icon, a colour dot, a picture, a key.

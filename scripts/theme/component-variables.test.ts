@@ -56,8 +56,14 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-scroll-area-bar-size": ["0.5rem"],
   "glowyx-slider-thumb": ["1rem", "1.5rem"],
   "glowyx-slider-track": ["0.25rem", "0.5rem"],
-  "glowyx-table-cell-x": ["0.5rem", "1rem"],
-  "glowyx-table-cell-y": ["0.375rem", "1rem"],
+  "glowyx-table-cell-x": [
+    "min(var(--glowyx-pad-cell, 0.75rem), 0.5rem)",
+    "max(var(--glowyx-pad-cell, 0.75rem), 1rem)",
+  ],
+  "glowyx-table-cell-y": [
+    "min(var(--glowyx-pad-cell-y, 0.625rem), 0.375rem)",
+    "max(var(--glowyx-pad-cell-y, 0.625rem), 1rem)",
+  ],
   "glowyx-tabs-height": [
     "var(--glowyx-control-xs, 1.5rem)",
     "calc(var(--glowyx-control-lg, 2.75rem) - 0.5rem)",
