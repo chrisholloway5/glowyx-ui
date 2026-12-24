@@ -6,10 +6,10 @@ import { Command } from "../site/command";
 import { FontsDoor, IconsDoor, iconsAreThere, TemplatesDoor } from "../site/home/doors";
 import { facts, inDigits, isThere, npm } from "../site/home/facts";
 import { Footer, Install, npmCommand } from "../site/home/install";
+import { Later } from "../site/home/later";
 import { To } from "../site/home/links";
 import { MotionToggle } from "../site/home/motion-toggle";
 import { numberWord, onShow } from "../site/home/on-show";
-import { OrderForm } from "../site/home/order-form";
 import { Wall } from "../site/home/wall";
 import { pageMetadata } from "../site/page-metadata";
 import { SiteHeader } from "../site/site-header";
@@ -104,7 +104,7 @@ export default function Home() {
               <div data-light="" aria-hidden="true" className="home-pool">
                 <i />
               </div>
-              <OrderForm />
+              <Later part="form" props={{}} className="empty:min-h-92" />
             </div>
             <Numbers />
             <MadeOf />

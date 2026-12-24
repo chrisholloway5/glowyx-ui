@@ -259,6 +259,44 @@
   flex-grow: 0.4865;
 }
 
+/* The fields of the doors, and what answers them. */
+.home-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.home-lines {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: clamp(1.625rem, 3.6cqi, 2.75rem);
+}
+.home-lines li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  min-height: 5.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-block: 0.875rem;
+}
+.home-said {
+  min-width: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.home-face {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+.home-face a {
+  border-radius: calc(var(--radius) * 0.25);
+  color: var(--foreground);
+  font-weight: 500;
+  text-underline-offset: 4px;
+}
+
 .home-route {
   display: flex;
   flex-direction: column;
@@ -308,11 +346,12 @@
 
 /* What answers the pointer and the keyboard. */
 .home-made-of a:hover,
-.home-numbers a:hover {
+.home-numbers a:hover,
+.home-face a:hover {
   color: var(--foreground);
   text-decoration: underline;
 }
-.home :is(.home-made-of, .home-numbers, .home-piece, .home-screens) a:focus-visible {
+.home :is(.home-made-of, .home-numbers, .home-piece, .home-screens, .home-face) a:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }

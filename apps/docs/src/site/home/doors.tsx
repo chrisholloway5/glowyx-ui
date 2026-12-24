@@ -4,7 +4,9 @@ import { Picture } from "../picture";
 import type { Width } from "../picture-src";
 import { SiteLink } from "../site-link";
 import { fontCount, inDigits, isThere, pick, templates } from "./facts";
+import { Later } from "./later";
 import { AllOf } from "./links";
+import { typefaces } from "./typefaces";
 
 /** Words beside a thing: four columns and seven. */
 export function Door({
@@ -118,7 +120,7 @@ export function FontsDoor() {
       words="Open fonts, served from this site."
       all={<AllOf href="/docs/fonts/">All {inDigits(fontCount)} fonts</AllOf>}
     >
-      <p>…</p>
+      <Later part="words" props={{ fonts: typefaces }} />
     </Door>
   );
 }
