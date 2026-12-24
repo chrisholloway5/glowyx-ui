@@ -12,8 +12,10 @@ const keyframes =
 const headerClasses = [
   "flex items-start justify-between gap-3",
   // The value takes what the label leaves. Short of room it wraps first, down to 5rem or its longest
-  // word, so that a one-word label stays whole. Only then does the label wrap.
-  "*:data-[slot=progress-value]:max-w-max *:data-[slot=progress-value]:shrink-0 *:data-[slot=progress-value]:grow *:data-[slot=progress-value]:basis-20",
+  // word, so that a one-word label stays whole. Only then does the label wrap. A value on its own, or
+  // with a width or flex class of the user's, is left as it is.
+  "[&>[data-slot=progress-value]:not(:only-child,[class*='w-'],[class*='flex-'],[class*='basis-'],[class*='grow'])]:max-w-max",
+  "[&>[data-slot=progress-value]:not(:only-child,[class*='w-'],[class*='flex-'],[class*='basis-'],[class*='grow'])]:flex-[1_0_5rem]",
 ].join(" ");
 
 const trackClasses = [

@@ -226,6 +226,31 @@ test("a value wraps before a label's word breaks, and stops at a readable width"
   expect(value?.width).toBeGreaterThanOrEqual(80);
 });
 
+test("a value takes the width that its own class gives it", async ({ page }) => {
+  // What these classes are in the user's own Tailwind.
+  await open(page, {
+    host: ".w-full { width: 100% } .w-32 { width: 8rem } .flex-1 { flex: 1 } .text-center { text-align: center }",
+  });
+  const box = async (testId: string, slot: string) => {
+    const found = await part(page, testId, slot).boundingBox();
+    if (!found) throw new Error("The element isn't drawn");
+    return found;
+  };
+  for (const [prefix, component] of [
+    ["", "slider"],
+    ["progress-", "progress"],
+  ] as const) {
+    const track = await box(`${prefix}alone`, `${component}-track`);
+    const alone = await box(`${prefix}alone`, `${component}-value`);
+    expect(alone.width, `${component}: w-full`).toBeCloseTo(track.width, 1);
+    const wide = await box(`${prefix}wide`, `${component}-value`);
+    expect(wide.width, `${component}: w-32`).toBeCloseTo(128, 1);
+    const label = await box(`${prefix}filling`, `${component}-label`);
+    const filling = await box(`${prefix}filling`, `${component}-value`);
+    expect(filling.width, `${component}: flex-1`).toBeCloseTo(track.width - label.width - 12, 1);
+  }
+});
+
 test("tracks, fills and thumbs are square at radius 0 and round by default", async ({ page }) => {
   const parts = [
     ["low", "slider-track"],

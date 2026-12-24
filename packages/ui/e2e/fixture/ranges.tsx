@@ -128,6 +128,29 @@ function App() {
           <ProgressValue>{() => "1,200 MB of 3,400 MB"}</ProgressValue>
         </Progress>
       </div>
+      {/* Values with a width of the user's own: alone, and beside a label. */}
+      <Slider data-testid="alone" defaultValue={40} aria-label="Alone">
+        <SliderValue className="w-full text-center" />
+      </Slider>
+      <Progress data-testid="progress-alone" value={35} aria-label="Alone">
+        <ProgressValue className="w-full text-center" />
+      </Progress>
+      <Slider data-testid="wide" defaultValue={40}>
+        <SliderLabel>Zoom</SliderLabel>
+        <SliderValue className="w-32" />
+      </Slider>
+      <Progress data-testid="progress-wide" value={35}>
+        <ProgressLabel>Upload</ProgressLabel>
+        <ProgressValue className="w-32" />
+      </Progress>
+      <Slider data-testid="filling" defaultValue={40}>
+        <SliderLabel>Zoom</SliderLabel>
+        <SliderValue className="flex-1 text-center" />
+      </Slider>
+      <Progress data-testid="progress-filling" value={35}>
+        <ProgressLabel>Upload</ProgressLabel>
+        <ProgressValue className="flex-1 text-center" />
+      </Progress>
       <Slider data-testid="icon" defaultValue={40}>
         <SliderLabel>
           <svg aria-hidden="true" width="16" height="16" />
