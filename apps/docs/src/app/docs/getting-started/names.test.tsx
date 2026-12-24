@@ -6,6 +6,7 @@ import {
   Aurora,
   Badge,
   Button,
+  buttonVariants,
   Combobox,
   ComboboxContent,
   ComboboxGroup,
@@ -127,6 +128,21 @@ describe("the names table", () => {
     );
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(screen.getByRole("button").className).toContain("glowyx");
+  });
+
+  it("keeps a link that looks like a Button a link, with buttonVariants", async () => {
+    await show(
+      <>
+        <a href="/login" className={buttonVariants()}>
+          Log in
+        </a>
+        <Button nativeButton={false} render={<a href="/join">Join</a>} />
+      </>,
+    );
+    expect(screen.getByRole("link").textContent).toBe("Log in");
+    expect(screen.getByRole("link").className).toContain("glowyx");
+    // Why the row doesn't say render here: a screen reader hears a button.
+    expect(screen.getByText("Join").getAttribute("role")).toBe("button");
   });
 
   it("calls onClick on a menu item, and never onSelect", async () => {

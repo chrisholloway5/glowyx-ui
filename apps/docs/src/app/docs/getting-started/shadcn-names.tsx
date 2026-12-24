@@ -18,7 +18,12 @@ export const shadcnNames: NameRow[] = [
   {
     shadcn: ["asChild"],
     glowyx: ["render={<Button />}"],
-    note: "The text stays in the trigger, not in the Button.",
+    note: (
+      <>
+        On a trigger. The text stays in the trigger, not in the Button. For a link that looks like a
+        Button, write <InlineCode>{"<a className={buttonVariants()}>"}</InlineCode> instead.
+      </>
+    ),
   },
   {
     shadcn: ["onSelect"],
