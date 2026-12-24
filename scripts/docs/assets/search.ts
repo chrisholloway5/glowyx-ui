@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { familyTitle, tradeTitle } from "../../../apps/docs/src/content/families.ts";
+import { familyTitle, templateWords } from "../../../apps/docs/src/content/families.ts";
 import type { DrawnItem, HookItem, Item, PageItem } from "../../../apps/docs/src/content/item.ts";
 import {
   categories,
@@ -45,16 +45,9 @@ function tagOf(item: PageItem): string {
 const listed = (id: string, names: readonly string[]) =>
   [...new Set([...names, ...(otherNames[id] ?? [])])].join(", ");
 
-/** What else people call it. A template also goes by its family and by the trades it is made for. */
-function wordsOf(item: PageItem): string {
-  if (item.kind !== "block") return listed(item.id, item.keywords);
-  const { id, keywords, family, trades = [] } = item;
-  return listed(id, [
-    ...keywords,
-    ...(family ? [familyTitle(family)] : []),
-    ...trades.map((trade) => tradeTitle(trade)),
-  ]);
-}
+/** What else people call it. */
+const wordsOf = (item: PageItem): string =>
+  listed(item.id, item.kind === "block" ? templateWords(item) : item.keywords);
 
 function rowOf(item: PageItem, pictures: string): NameRow {
   const shot = item.kind === "block" ? `${item.id}-1280-light.webp` : `${item.id}-light.webp`;
