@@ -4,6 +4,77 @@
  * browser that can. Kept free of "use client".
  */
 
+/*
+ * The shapes and their names are the standard's. TypeScript has all of them by itself since 6.0, and the
+ * type check of an app with an older one reads this file too. Partial, and no `| undefined`: JSON can
+ * leave a key out, but has a value for every key it has.
+ */
+
+type KeyValues = { first: string } & Partial<{ second: string }>;
+
+type PublicKeyCredentialDescriptorJSON = { id: string; type: string } & Partial<{
+  transports: string[];
+}>;
+
+type ExtensionInputs = Partial<{
+  appid: string;
+  credProps: boolean;
+  largeBlob: Partial<{ read: boolean; support: string; write: string }>;
+  prf: Partial<{ eval: KeyValues; evalByCredential: Record<string, KeyValues> }>;
+}>;
+
+type ExtensionOutputs = Partial<{
+  appid: boolean;
+  credProps: Partial<{ rk: boolean }>;
+  largeBlob: Partial<{ blob: string; supported: boolean; written: boolean }>;
+  prf: Partial<{ enabled: boolean; results: KeyValues }>;
+}>;
+
+/** What a server sends for signing in. */
+export type PublicKeyCredentialRequestOptionsJSON = { challenge: string } & Partial<{
+  allowCredentials: PublicKeyCredentialDescriptorJSON[];
+  extensions: ExtensionInputs;
+  hints: string[];
+  rpId: string;
+  timeout: number;
+  userVerification: string;
+}>;
+
+/** What a server sends for a new passkey. */
+export type PublicKeyCredentialCreationOptionsJSON = {
+  challenge: string;
+  pubKeyCredParams: PublicKeyCredentialParameters[];
+  rp: PublicKeyCredentialRpEntity;
+  user: { id: string; name: string; displayName: string };
+} & Partial<{
+  attestation: string;
+  authenticatorSelection: AuthenticatorSelectionCriteria;
+  excludeCredentials: PublicKeyCredentialDescriptorJSON[];
+  extensions: ExtensionInputs;
+  hints: string[];
+  timeout: number;
+}>;
+
+type Answer<Response> = {
+  id: string;
+  rawId: string;
+  type: string;
+  response: { clientDataJSON: string; authenticatorData: string } & Response;
+  clientExtensionResults: ExtensionOutputs;
+} & Partial<{ authenticatorAttachment: string }>;
+
+/** What a server gets from signing in. */
+export type AuthenticationResponseJSON = Answer<
+  { signature: string } & Partial<{ userHandle: string }>
+>;
+
+/** What a server gets for a new passkey. */
+export type RegistrationResponseJSON = Answer<
+  { attestationObject: string; publicKeyAlgorithm: number; transports: string[] } & Partial<{
+    publicKey: string;
+  }>
+>;
+
 function toBuffer(text: string): ArrayBuffer {
   const bytes = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
   return Uint8Array.from(bytes, (sign) => sign.charCodeAt(0)).buffer;
