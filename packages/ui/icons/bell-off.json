@@ -1,7 +1,7 @@
 {
   "id": "bell-off",
   "title": "Bell off",
-  "category": "communication",
+  "category": "interface",
   "tags": ["mute", "silent", "do not disturb", "notifications off"],
   "shapes": [{ "part": "bell" }, { "part": "slash" }]
 }

@@ -1,0 +1,14 @@
+{
+  "id": "bell-snooze",
+  "title": "Snoozed bell",
+  "category": "interface",
+  "tags": ["snooze", "later", "quiet hours", "pause alerts"],
+  "shapes": [
+    { "part": "bell" },
+    {
+      "role": "line",
+      "points": [[16.25, 2.25], [21.75, 2.25], [16.25, 8.25], [21.75, 8.25]],
+      "clear": { "rect": [13.5, -1.5, 12, 12, 3] }
+    }
+  ]
+}

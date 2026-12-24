@@ -1,0 +1,7 @@
+{
+  "id": "bookmark-plus",
+  "title": "Bookmark with plus",
+  "category": "interface",
+  "tags": ["save for later", "add bookmark", "collect", "keep"],
+  "shapes": [{ "part": "bookmark" }, { "part": "mark-plus", "move": [0, -2.25] }]
+}

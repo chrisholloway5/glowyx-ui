@@ -1,0 +1,8 @@
+{
+  "id": "zoom-out",
+  "title": "Zoom out",
+  "category": "interface",
+  "tags": ["reduce", "smaller", "farther", "overview", "magnifying glass"],
+  "shapes": [{ "part": "lens" }, { "part": "mark-minus", "move": [-1.5, -1.5] }],
+  "allow": { "pixels": "the mark sits in the middle of the lens" }
+}

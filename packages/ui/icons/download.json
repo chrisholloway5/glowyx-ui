@@ -1,0 +1,15 @@
+{
+  "id": "download",
+  "title": "Download",
+  "category": "interface",
+  "tags": ["save", "get", "export", "install", "arrow down"],
+  "shapes": [
+    { "role": "line", "line": [12, 3.75, 12, 15.75] },
+    { "role": "line", "points": [[7.5, 11.25], [12, 15.75], [16.5, 11.25]] },
+    {
+      "role": "line",
+      "points": [[3.75, 14.25], [3.75, 20.25], [20.25, 20.25], [20.25, 14.25]],
+      "r": 3.75
+    }
+  ]
+}

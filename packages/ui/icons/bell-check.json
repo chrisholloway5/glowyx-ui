@@ -1,0 +1,19 @@
+{
+  "id": "bell-check",
+  "title": "Bell with check",
+  "category": "interface",
+  "tags": ["subscribed", "all read", "alert set", "notifications on"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M5.25 9a6.75 6.75 0 0 1 13.5 0v3.25l1.5 2.75a1.5 1.5 0 0 1-1.25 2.25H5a1.5 1.5 0 0 1-1.25-2.25l1.5-2.75z"
+    },
+    {
+      "role": "line",
+      "path": "M9.25 20.25c.5.75 1.5 1.5 2.75 1.5"
+    },
+    {
+      "part": "badge-check"
+    }
+  ]
+}

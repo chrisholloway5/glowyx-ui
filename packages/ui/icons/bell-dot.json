@@ -1,7 +1,7 @@
 {
   "id": "bell-dot",
   "title": "Bell with dot",
-  "category": "communication",
+  "category": "interface",
   "tags": ["unread", "new notification", "alert", "badge"],
   "shapes": [{ "part": "bell" }, { "part": "badge-dot" }]
 }

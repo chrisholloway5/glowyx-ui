@@ -1,0 +1,7 @@
+{
+  "id": "bookmark-check",
+  "title": "Bookmark with check",
+  "category": "interface",
+  "tags": ["saved", "in collection", "bookmarked", "kept"],
+  "shapes": [{ "part": "bookmark" }, { "part": "mark-check", "move": [0, -2.25] }]
+}

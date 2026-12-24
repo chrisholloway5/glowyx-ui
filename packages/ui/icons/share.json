@@ -1,0 +1,14 @@
+{
+  "id": "share",
+  "title": "Share",
+  "category": "interface",
+  "tags": ["social", "send", "spread", "network", "distribute"],
+  "mirror": true,
+  "shapes": [
+    { "role": "body", "circle": [6, 12, 3.75] },
+    { "role": "body", "circle": [19.5, 5.25, 2.25] },
+    { "role": "body", "circle": [19.5, 18.75, 2.25] },
+    { "role": "line", "line": [9.5, 10.25, 17.5, 6.25] },
+    { "role": "line", "line": [9.5, 13.75, 17.5, 17.75] }
+  ]
+}
