@@ -5,20 +5,20 @@ import {
   forwardRef,
   type ReactElement,
   type RefAttributes,
+  useContext,
   useId,
   useMemo,
 } from "react";
+import { ChartGroupContext, ChartPanelContext } from "../../hooks/chart-context.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import type { IndexScaleKind } from "../../lib/chart-scales.js";
 import {
   areaPath,
-  type ChartSeries,
   colorOf,
-  type LabelKey,
   labelOf,
   lineDashes,
   linePath,
-  type NumericKey,
   readValue,
   round,
   seriesColor,
@@ -27,45 +27,92 @@ import {
   valueRuns,
 } from "../../lib/chart-utils.js";
 import { CartesianChart, type ChartMarksView, type ChartSeriesView } from "./chart-parts.js";
+import {
+  type ErasedLineChartProps,
+  FramedLineChart,
+  type LineChartOwnProps,
+  type LineChartProps,
+  type LineChartSeries,
+  type LineChartZone,
+} from "./line-chart-additions.js";
 
-export interface LineChartSeries<K extends string = string> extends ChartSeries<K> {
-  /** Fills the area under the line, fading to its base. Default false. */
-  area?: boolean | undefined;
-}
+export type { LineChartOwnProps, LineChartProps, LineChartSeries, LineChartZone };
 
-export interface LineChartOwnProps<T extends object> {
-  /** One row per point, in the order they are drawn. The chart never sorts. */
-  data: readonly T[];
-  /** The text or number field that names each row: shown as written on the x axis, in the tooltip and in the table. */
-  index: LabelKey<T>;
-  /** The number fields to draw, one line each, up to five. */
-  series: readonly LineChartSeries<NumericKey<T>>[];
-  /** Accessible name of the chart, and of its keyboard slider and table. */
-  label: string;
-  /** What the chart shows, read after its name. */
-  description?: string | undefined;
-  /** Default "smooth". */
-  curve?: "smooth" | "linear" | undefined;
-  /** Default: more than one series. */
-  legend?: boolean | undefined;
-  format?: Intl.NumberFormatOptions | undefined;
-  axisFormat?: Intl.NumberFormatOptions | undefined;
-  locale?: Intl.LocalesArgument | undefined;
-  indexLabel?: string | undefined;
-  noValueLabel?: string | undefined;
-  emptyLabel?: string | undefined;
-}
+/** What a chart without a frame takes. */
+type PlainProps =
+  | "data"
+  | "index"
+  | "series"
+  | "label"
+  | "description"
+  | "curve"
+  | "legend"
+  | "format"
+  | "axisFormat"
+  | "locale"
+  | "indexLabel"
+  | "noValueLabel"
+  | "emptyLabel";
 
-export type LineChartProps<T extends object> = LineChartOwnProps<T> &
-  Omit<PartProps<"figure">, "children">;
+/** Any of the others needs one, whatever its value: a chart mustn't be made anew when a choice is taken back. */
+const framed: Readonly<Record<Exclude<keyof LineChartOwnProps, PlainProps>, true>> = {
+  showLabel: true,
+  summary: true,
+  size: true,
+  loading: true,
+  loadingLabel: true,
+  animate: true,
+  legendPlacement: true,
+  tooltip: true,
+  indexAxis: true,
+  valueAxis: true,
+  grid: true,
+  guide: true,
+  rowWidth: true,
+  group: true,
+  timeZone: true,
+  annotations: true,
+  range: true,
+  defaultRange: true,
+  onRangeChange: true,
+  hiddenSeries: true,
+  defaultHiddenSeries: true,
+  onHiddenSeriesChange: true,
+  value: true,
+  defaultValue: true,
+  onValueChange: true,
+  idKey: true,
+  text: true,
+  children: true,
+  indexScale: true,
+  valueScale: true,
+  baseline: true,
+  min: true,
+  max: true,
+  gaps: true,
+  points: true,
+  labels: true,
+  rebase: true,
+  zones: true,
+  forecastLabel: true,
+  noBaseLabel: true,
+};
+const framedSeries = [
+  "points",
+  "forecastFrom",
+  "rowLabelKey",
+  "muted",
+  "axis",
+  "format",
+] as const satisfies readonly (keyof LineChartSeries)[];
 
-/** The props with the row type erased, which `forwardRef` needs: the exported chart is cast back to its generic form. */
-type ErasedProps = Omit<LineChartOwnProps<object>, "data" | "index" | "series"> &
-  Omit<PartProps<"figure">, "children"> & {
-    data: readonly object[];
-    index: string;
-    series: readonly LineChartSeries[];
-  };
+const needsFrame = (props: ErasedLineChartProps) =>
+  Object.entries(props).some(
+    ([name, value]) => value !== undefined && Object.hasOwn(framed, name),
+  ) ||
+  props.legend === "toggle" ||
+  props.curve?.startsWith("step") === true ||
+  props.series.some((item) => framedSeries.some((name) => item[name] !== undefined));
 
 function LineMarks({
   view,
@@ -210,7 +257,7 @@ function LineMarks({
   );
 }
 
-const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
+const PlainChart = forwardRef<HTMLElement, ErasedLineChartProps>(function LineChart(
   {
     data,
     index,
@@ -249,7 +296,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
     "line-chart",
     "relative @container flex h-64 min-w-0 break-inside-avoid flex-col gap-3 text-xs",
     {
-      ...props,
+      // Without a frame there is nothing of the frame's among them.
+      ...(props as Omit<PartProps<"figure">, "children">),
       children: (
         <CartesianChart
           chart="line-chart"
@@ -262,7 +310,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
           values={values}
           formatValue={(value) => formatValue.format(value)}
           formatTicks={formatTicks}
-          legend={legend ?? series.length > 1}
+          legend={Boolean(legend ?? series.length > 1)}
           swatch="line"
           indexLabel={indexLabel ?? index}
           noValueLabel={noValueLabel}
@@ -273,7 +321,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
               view={view}
               series={views}
               values={values}
-              curve={curve}
+              curve={curve as "smooth" | "linear"}
               gradientId={`${id}-area`}
             />
           )}
@@ -288,7 +336,14 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
   );
 });
 
+/** Within a Chart Panel or a Chart Group the frame is what they speak to. */
+const Chart = forwardRef<HTMLElement, ErasedLineChartProps>(function LineChart(props, ref) {
+  const outer = [useContext(ChartPanelContext), useContext(ChartGroupContext)];
+  const Drawn = outer.some(Boolean) || needsFrame(props) ? FramedLineChart : PlainChart;
+  return <Drawn {...props} ref={ref} />;
+});
+
 /** A trend over an ordered axis, with up to five series, any of which can fill the area beneath it. */
-export const LineChart = Chart as unknown as <T extends object>(
-  props: LineChartProps<T> & RefAttributes<HTMLElement>,
+export const LineChart = Chart as unknown as <T extends object, S extends IndexScaleKind = "label">(
+  props: LineChartProps<T, S> & RefAttributes<HTMLElement>,
 ) => ReactElement;
