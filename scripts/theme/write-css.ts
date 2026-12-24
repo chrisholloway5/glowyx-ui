@@ -242,11 +242,28 @@ function utilityLines(groups: readonly TokenGroup[]): string[] {
   ];
 }
 
-/** Tailwind's steps of text. The first three stop at 12px, however small the factor. */
-const TEXT_STEPS = "xs sm base lg xl 2xl 3xl 4xl 5xl 6xl 7xl 8xl 9xl".split(" ");
+/** Tailwind's steps of text, in rem. The first three stop at 12px, however small the factor. */
+const TEXT_STEPS = {
+  xs: 0.75,
+  sm: 0.875,
+  base: 1,
+  lg: 1.125,
+  xl: 1.25,
+  "2xl": 1.5,
+  "3xl": 1.875,
+  "4xl": 2.25,
+  "5xl": 3,
+  "6xl": 3.75,
+  "7xl": 4.5,
+  "8xl": 6,
+  "9xl": 8,
+};
 
-const textLines = TEXT_STEPS.map((step, at) => {
-  const size = `calc(--theme(--text-${step} inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))`;
+const textLines = Object.entries(TEXT_STEPS).map(([step, rem], at) => {
+  // The size behind the comma is for an app without that step, as after `--text-*: initial`, and for the
+  // first versions of Tailwind 4.0, which don't know `inline`. Both would stop the build without it.
+  const own = `--theme(--text-${step} inline, ${rem}rem)`;
+  const size = `calc(${own} * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))`;
   return `--text-${step}: ${at < 3 ? `max(0.75rem, ${size})` : size};`;
 });
 

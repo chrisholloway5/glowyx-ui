@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { compile } from "@tailwindcss/node";
 import { JSDOM } from "jsdom";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parseCorners } from "../registry/lib.ts";
@@ -75,6 +76,19 @@ describe("an app's own text sizes", () => {
       expect(changed.map(({ localName }) => localName).sort()).toEqual(["b", "main"]);
     },
   );
+});
+
+describe("an app with a scale of its own in place of Tailwind's", () => {
+  it("still compiles, and its sizes follow the reader's", async () => {
+    const own = "@theme { --text-*: initial; --text-sm: 13px; }";
+    const { build } = await compile([tailwind, theme, own].join("\n"), {
+      base: src,
+      onDependency: () => {},
+    });
+    const css = build(["text-sm", "text-9xl"]).replace(/\s+/g, "");
+    expect(css).toContain("--text-sm:max(0.75rem,calc(13px*var(--glowyx-type-scale,1)");
+    expect(css).not.toContain(".text-9xl");
+  });
 });
 
 describe("the corner steps", () => {

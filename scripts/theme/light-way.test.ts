@@ -185,8 +185,10 @@ describe("an app that takes the classes of every piece", { timeout: 180_000 }, (
     ).toEqual([...folders, "hooks", "lib"]);
   });
 
-  // They came with 4.1. An earlier Tailwind takes them for a path without quotes, and stops the build.
-  it("has no line that stops Tailwind 4.0: `@source not` or `@source inline()`", () => {
+  // `@source not` and `@source inline()` came with 4.1: an earlier Tailwind takes them for a path without
+  // quotes. 4.0.6 does not know `--theme(… inline)`, and looks for a variable with that whole name.
+  // Each stops the build of the app, unless the last one has a value behind its comma.
+  it("has no line that stops Tailwind 4.0", () => {
     const read = (name: string): string => {
       const css = readFileSync(join(src, "styles", name), "utf8");
       const imported = Array.from(css.matchAll(/^@import "\.\/(.+)";$/gm), ([, file = ""]) => file);
@@ -195,5 +197,6 @@ describe("an app that takes the classes of every piece", { timeout: 180_000 }, (
     const theme = read("theme.css");
     expect(theme).toContain("--primary: ");
     expect(theme.match(/@source (?!").*/g) ?? []).toEqual([]);
+    expect(theme.match(/--theme\([^,)]*\binline\)/g) ?? []).toEqual([]);
   });
 });
