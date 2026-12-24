@@ -15,8 +15,6 @@ const triggerClasses = [
   "cursor-default select-none whitespace-nowrap",
   fieldClasses.box,
   fieldClasses.states,
-  // The browser already paints it GrayText, which is too faint at half strength.
-  "forced-colors:disabled:opacity-100 forced-colors:data-disabled:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
 
