@@ -13,6 +13,11 @@ const room = {
   right: { alignItems: "center", paddingRight: "19rem" },
 };
 
+/** By hand, because React 18 has no `inert` that is true. */
+const makeInert = (box: HTMLElement | null) => {
+  box?.setAttribute("inert", "");
+};
+
 export default function ConfirmPopoverVariant({
   variant,
   side,
@@ -21,7 +26,7 @@ export default function ConfirmPopoverVariant({
   const cell = useRef<HTMLDivElement>(null);
   return (
     // An open one is only looked at here: each would take the focus from the next.
-    <div inert className="max-w-full overflow-x-auto">
+    <div ref={makeInert} className="max-w-full overflow-x-auto">
       <div
         ref={cell}
         className="relative flex h-48 w-[26rem] justify-center p-1"

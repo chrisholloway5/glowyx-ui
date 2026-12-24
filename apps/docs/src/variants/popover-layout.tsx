@@ -22,6 +22,11 @@ const room = {
   right: { alignItems: "center", paddingRight: "18rem" },
 };
 
+/** By hand, because React 18 has no `inert` that is true. */
+const makeInert = (box: HTMLElement | null) => {
+  box?.setAttribute("inert", "");
+};
+
 export default function PopoverLayoutVariant({
   size,
   padding,
@@ -31,7 +36,7 @@ export default function PopoverLayoutVariant({
   const cell = useRef<HTMLDivElement>(null);
   return (
     // The popover stands in the drawing itself, and scrolls with it. It is a picture: it can't be closed.
-    <div inert className="max-w-full overflow-x-auto">
+    <div ref={makeInert} className="max-w-full overflow-x-auto">
       <div
         ref={cell}
         className="relative flex h-44 w-[25rem] justify-center p-1"

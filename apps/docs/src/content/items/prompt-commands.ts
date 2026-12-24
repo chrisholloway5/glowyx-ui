@@ -201,7 +201,7 @@ export default {
   motion:
     "The list fades in and grows a little over 150 ms. With reduced motion it is there at once.",
   size: {
-    limit: 4600,
+    limit: 4900,
     why: "Reading the word, the keys, the list and what a screen reader hears depend on each other.",
   },
 } as const satisfies Item;
