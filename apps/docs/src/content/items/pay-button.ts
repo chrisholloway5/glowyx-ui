@@ -33,7 +33,8 @@ const props: PropDocs<PayButtonOwnProps> = {
   },
   onStatusChange: {
     type: "(status, details: { error?: unknown }) => void",
-    description: "Called with each new status. error is what your promise was rejected with.",
+    description:
+      "Called with each new status. error is what the promise of onPay or onCheck was rejected with. Without this handler it goes to the console.",
   },
   message: {
     type: "ReactNode",

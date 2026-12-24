@@ -119,6 +119,22 @@ describe("paying", () => {
     expect(button()).toHaveTextContent("Pay €80.00");
   });
 
+  it("says the sum that changed meanwhile, once the payment is refused", async () => {
+    vi.useFakeTimers();
+    const { start, resolve } = payment();
+    const { rerender } = draw({ onPay: start });
+    fireEvent.click(button());
+    rerender(element({ onPay: start, amount: 80 }));
+    await resolve({ error: "Your card has expired." });
+    act(() => vi.advanceTimersByTime(400));
+    expect(spoken()).toBe("The total is now €80.00.");
+  });
+
+  it("survives a sum that is no number", () => {
+    draw({ amount: Number.NaN });
+    expect(button()).toBeVisible();
+  });
+
   it("asks for patience when it takes long", async () => {
     vi.useFakeTimers();
     const { start, resolve } = payment();
@@ -210,6 +226,22 @@ describe("a payment without an answer", () => {
     expect(pay.start).toHaveBeenCalledTimes(2);
   });
 
+  it("is said once after each check, and hands on why a check failed", async () => {
+    vi.useFakeTimers();
+    const check = payment<PayCheck>();
+    const onStatusChange = vi.fn();
+    draw({ status: "unclear", onCheck: check.start, onStatusChange });
+    fireEvent.click(button());
+    // Gone while it is checked, so that the alert speaks again with the answer.
+    expect(alert()).toBe("");
+    const offline = new Error("offline");
+    await check.reject(offline);
+    expect(alert()).toMatch(/^Warning: We can't tell yet/);
+    act(() => vi.advanceTimersByTime(400));
+    expect(spoken()).toBe("");
+    expect(onStatusChange).toHaveBeenCalledWith("unclear", { error: offline });
+  });
+
   it("asks for a yes in the bank's app", async () => {
     const pay = payment();
     const { rerender } = draw({ onPay: pay.start });
@@ -248,6 +280,20 @@ it("leads to what is missing instead of paying", async () => {
   await userEvent.click(button());
   expect(onBlockedPress).toHaveBeenCalledOnce();
   expect(onPay).not.toHaveBeenCalled();
+});
+
+it("isn't blocked by an empty reason", async () => {
+  const onPay = vi.fn();
+  draw({ onPay, blocked: "" });
+  await userEvent.click(button());
+  expect(onPay).toHaveBeenCalledOnce();
+});
+
+it("says what is missing beside the reason of a refusal", () => {
+  draw({ status: "error", message: "Card declined.", blocked: "Choose another card." });
+  expect(alert()).toBe("Error: Card declined.");
+  expect(line()).toBe("Choose another card.");
+  expect(button()).toHaveAccessibleDescription("Choose another card.");
 });
 
 describe("in a form", () => {

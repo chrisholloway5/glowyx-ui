@@ -92,7 +92,10 @@ export interface PayButtonOwnProps extends Pick<MoneySettings, "currency" | "loc
   onCheck?: (() => Promise<PayCheck>) | undefined;
   /** Where the payment stands, when you keep it yourself, as a form does that pays when it is sent. */
   status?: PayStatus | undefined;
-  /** Runs with each new status. `error` is what your promise was rejected with. */
+  /**
+   * Runs with each new status. `error` is what the promise of `onPay` or `onCheck` was rejected with.
+   * Without this handler it goes to the console.
+   */
   onStatusChange?: ((status: PayStatus, details: { error?: unknown }) => void) | undefined;
   /** The line below the button, in place of the one that goes with the status. */
   message?: ReactNode | undefined;
@@ -191,7 +194,10 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
 
   // The sum that is being paid stays, whatever the cart does in the meantime.
   const [kept, setKept] = useState({ amount, currency });
-  if (open && (kept.amount !== amount || kept.currency !== currency)) setKept({ amount, currency });
+  // Object.is: NaN would never equal itself, and be kept again for ever.
+  if (open && !(Object.is(kept.amount, amount) && kept.currency === currency)) {
+    setKept({ amount, currency });
+  }
   const sum = open ? { amount, currency } : kept;
   const total =
     sum.amount === null || Number(sum.amount) === 0
@@ -207,6 +213,20 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
       mounted.current = false;
     };
   }, []);
+
+  const paidWords = words.paid(total);
+  const sayStatus = useStableCallback(() => {
+    if (status === "pending") announce(words.pending);
+    else if (status === "paid") announce(paidWords);
+    else announce("");
+  });
+  const statusBefore = useRef(status);
+  // Before a new sum is said, which would be taken back again otherwise: after a refusal both change.
+  useIsomorphicLayoutEffect(() => {
+    if (statusBefore.current === status) return;
+    statusBefore.current = status;
+    sayStatus();
+  }, [status, sayStatus]);
 
   const worth = `${Number(sum.amount)} ${sum.currency}`;
   const worthBefore = useRef(worth);
@@ -228,24 +248,12 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
     };
   }, [pending, slowAfter]);
 
-  const paidWords = words.paid(total);
-  const sayStatus = useStableCallback(() => {
-    if (status === "pending") announce(words.pending);
-    else if (status === "paid") announce(paidWords);
-    else announce("");
-  });
-  const statusBefore = useRef(status);
-  useEffect(() => {
-    if (statusBefore.current === status) return;
-    statusBefore.current = status;
-    sayStatus();
-  }, [status, sayStatus]);
-
   const report = (next: Partial<Outcome> & Pick<Outcome, "status">, error?: unknown) => {
     // Whoever has left the page isn't told any more.
     if (!mounted.current) return;
     setOwn({ reason: null, notCharged: false, ...next });
-    onStatusChange?.(next.status, error === undefined ? {} : { error });
+    if (onStatusChange) onStatusChange(next.status, error === undefined ? {} : { error });
+    else if (error !== undefined) console.error(error);
   };
 
   const conclude = (answer: PayAnswer) => {
@@ -289,16 +297,13 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
     busy.current = false;
     if (!mounted.current) return;
     setChecking(false);
-    if (found === "unclear") {
-      // The line may be there already, and then a screen reader would hear nothing of the answer.
-      announce(words.unclear);
-      if (status === "unclear") return;
-    }
+    // As before. The line was gone while it was checked, so a screen reader reads it again.
+    if (found === "unclear" && status === "unclear" && error === undefined) return;
     report({ status: found === "failed" ? "error" : found }, error);
   };
 
   const canCheck = waits && onCheck !== undefined;
-  const isBlocked = open && blocked != null && blocked !== false;
+  const isBlocked = open && Boolean(blocked);
   const stuck = status === "unclear" && !canCheck;
 
   let line: ReactNode = null;
@@ -310,10 +315,13 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
     const reason = own.status === "error" && own.reason ? own.reason : words.failed;
     line = own.status === "error" && own.notCharged ? `${reason} ${words.notCharged}` : reason;
   }
-  if (isBlocked && status === "idle") line = blocked;
-  else if (pressedTooSoon && open && total) line = words.changed(total);
   // What nobody may miss is said at once, the rest when the screen reader is quiet.
-  const urgent = (status === "error" || status === "unclear") && !pending && !pressedTooSoon;
+  const urgent = (status === "error" || status === "unclear") && !pending;
+  const alert = urgent ? line : null;
+  // Stands beside the reason of a refusal, which may be what blocks it.
+  let note: ReactNode = urgent ? null : line;
+  if (isBlocked) note = blocked;
+  else if (pressedTooSoon && open && total) note = words.changed(total);
 
   const label = status === "paid" ? paidWords : canCheck ? words.check : words[action](total);
   const Icon = status === "paid" ? CheckIcon : canCheck ? RefreshCwIcon : LockIcon;
@@ -394,21 +402,21 @@ export const PayButton = forwardRef<HTMLElement, PayButtonProps>(function PayBut
         </span>
       </Button>
       <InlineMessage
+        live="assertive"
+        tone={status === "error" ? "error" : "warning"}
+        data-slot="pay-button-alert"
+        className={cn(alert && "mt-2")}
+      >
+        {alert}
+      </InlineMessage>
+      <InlineMessage
         id={`${id}-line`}
         live="polite"
         tone={status === "confirm" ? "info" : "default"}
         data-slot="pay-button-line"
-        className={cn("text-muted-foreground", line && !urgent && "mt-2")}
+        className={cn("text-muted-foreground", note && "mt-2")}
       >
-        {urgent ? null : line}
-      </InlineMessage>
-      <InlineMessage
-        live="assertive"
-        tone={status === "error" ? "error" : "warning"}
-        data-slot="pay-button-alert"
-        className={cn(line && urgent && "mt-2")}
-      >
-        {urgent ? line : null}
+        {note}
       </InlineMessage>
       {region}
     </div>
