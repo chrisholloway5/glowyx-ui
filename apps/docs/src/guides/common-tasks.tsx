@@ -46,15 +46,13 @@ export const guide: Guide = {
               Checkbox and Switch: <InlineCode>false</InlineCode>
             </li>
             <li>
-              Slider: a number, such as <InlineCode>0</InlineCode>
-            </li>
-            <li>
-              Select, Combobox, Radio Group and Number Field: <InlineCode>null</InlineCode>
+              Select, Combobox and Radio Group: <InlineCode>null</InlineCode>
             </li>
             <li>
               A group where several can be chosen: <InlineCode>[]</InlineCode>
             </li>
           </List>
+          <P>Slider and Number Field need none of this: they show a value whenever it comes.</P>
           <Snippet file="late-values.tsx" title="settings-form.tsx" />
         </>
       ),
