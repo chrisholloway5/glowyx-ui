@@ -337,6 +337,47 @@ describe("groupByTime", () => {
       { at: "2018-11-03", v: 1 },
       { at: "2018-11-04", v: 1 },
     ]);
+    // Samoa went from 29 to 31 December 2011.
+    expect(days("2011-12-29", "2011-12-31", "Pacific/Apia")).toEqual([
+      { at: "2011-12-29", v: 1 },
+      { at: "2011-12-31", v: 1 },
+    ]);
+  });
+
+  it("has a row for an hour that a clock change cuts short", () => {
+    const hours = (from: string, to: string, timeZone: string) =>
+      groupByTime(
+        [
+          { at: from, v: 1 },
+          { at: to, v: 1 },
+        ],
+        { index: "at", unit: "hour", values: { v: "sum" }, timeZone },
+      ).map((row) => row.at);
+    // From 2:00 to 2:30.
+    expect(hours("2026-10-03T14:42Z", "2026-10-03T16:42Z", "Australia/Lord_Howe")).toEqual([
+      "2026-10-04T01:00:00+10:30",
+      "2026-10-04T02:00:00+11:00",
+      "2026-10-04T03:00:00+11:00",
+    ]);
+    // From 2:45 to 3:45, so both hours seem to begin at the same moment.
+    expect(hours("2026-09-26T13:20Z", "2026-09-26T14:20Z", "Pacific/Chatham")).toEqual([
+      "2026-09-27T02:00:00+12:45",
+      "2026-09-27T03:00:00+13:45",
+      "2026-09-27T04:00:00+13:45",
+    ]);
+  });
+
+  it("knows the minute a clock changes, also off the quarter hour", () => {
+    // At 00:01 to 01:01.
+    const rows = [{ at: "2011-03-13T01:11", v: 1 }];
+    expect(
+      groupByTime(rows, {
+        index: "at",
+        unit: "minute",
+        values: { v: "sum" },
+        timeZone: "America/St_Johns",
+      }),
+    ).toEqual([{ at: "2011-03-13T01:11:00-02:30", v: 1 }]);
   });
 
   it("starts weeks on Monday, and quarters and years on their first day", () => {

@@ -165,29 +165,34 @@ function offsetIn(timeZone: string): (time: number) => number {
     minute: "numeric",
     second: "numeric",
   });
-  const seen = new Map<number, number>();
   const read = (time: number) => {
-    let offset = seen.get(time);
-    if (offset === undefined) {
-      const part: Record<string, string> = {};
-      for (const { type, value } of format.formatToParts(time)) part[type] = value;
-      const year = part.era === "BC" ? 1 - Number(part.year) : Number(part.year);
-      const clockTime =
-        Number(part.hour) * HOUR + Number(part.minute) * MINUTE + Number(part.second) * SECOND;
-      offset = utc(year, Number(part.month), Number(part.day), clockTime) - time;
-      seen.set(time, offset);
-    }
-    return offset;
+    const part: Record<string, string> = {};
+    for (const { type, value } of format.formatToParts(time)) part[type] = value;
+    const year = part.era === "BC" ? 1 - Number(part.year) : Number(part.year);
+    const clockTime =
+      Number(part.hour) * HOUR + Number(part.minute) * MINUTE + Number(part.second) * SECOND;
+    return utc(year, Number(part.month), Number(part.day), clockTime) - time;
   };
-  // Asking Intl for every row is what makes this slow. Clocks change on a quarter of an hour, and never twice in four
-  // days, so where both ends of four days agree, all between them do.
-  const span = 4 * DAY;
+  // Asking Intl for every row is what makes this slow. No zone changes its clock twice in four days, so for each four
+  // the offsets at both ends will do, with the second between them at which the one becomes the other.
+  const size = 4 * DAY;
+  const spans = new Map<number, { before: number; change: number; after: number }>();
   const offsetAt = (time: number) => {
-    const from = Math.floor(time / span) * span;
-    const offset = read(from);
-    return offset === read(from + span)
-      ? offset
-      : read(Math.floor(time / (15 * MINUTE)) * 15 * MINUTE);
+    const from = Math.floor(time / size) * size;
+    let span = spans.get(from);
+    if (!span) {
+      const before = spans.get(from - size)?.after ?? read(from);
+      const after = spans.get(from + size)?.before ?? read(from + size);
+      let change = from + size;
+      for (let low = from; before !== after && change - low > SECOND; ) {
+        const middle = low + Math.floor((change - low) / 2 / SECOND) * SECOND;
+        if (read(middle) === before) low = middle;
+        else change = middle;
+      }
+      span = { before, change, after };
+      spans.set(from, span);
+    }
+    return time < span.change ? span.before : span.after;
   };
   zones.set(timeZone, offsetAt);
   return offsetAt;
@@ -240,6 +245,14 @@ function startOf(local: number, unit: GroupUnit): number {
   return utc(date.getUTCFullYear(), (unit === "quarter" ? month - (month % 3) : month) + 1, 1);
 }
 
+/** Whether a zone had the day that begins at `day`. Samoa went from 29 to 31 December 2011. */
+function hadDay(day: number, offsetAt: (time: number) => number): boolean {
+  const noon = day + DAY / 2;
+  const before = offsetAt(day - DAY);
+  const after = offsetAt(day + 2 * DAY);
+  return before === after || offsetAt(noon - before) === before || offsetAt(noon - after) === after;
+}
+
 /** The start of the next period on the calendar. */
 function after(start: number, unit: GroupUnit): number {
   if (unit === "day") return start + DAY;
@@ -264,6 +277,7 @@ const finite = (value: number) => (Number.isFinite(value) ? value : null);
 /** The values of one period as one. A sum too large for a number is null, as any value that can't be drawn. */
 function combine(values: readonly number[], method: GroupMethod): number | null {
   const count = values.length;
+  if (method === "count") return count;
   if (count === 0) return null;
   if (method === "first") return values[0] as number;
   if (method === "last") return values[count - 1] as number;
@@ -277,7 +291,6 @@ function combine(values: readonly number[], method: GroupMethod): number | null 
   }
   const sum = values.reduce((a, b) => a + b, 0);
   if (method === "sum") return finite(sum);
-  if (method === "count") return count;
   // The parts of the mean fit where their sum doesn't.
   return finite(sum) === null ? values.reduce((a, b) => a + b / count, 0) : sum / count;
 }
@@ -308,7 +321,9 @@ export function groupByTime<
   const periodAt = (time: number) => {
     const offset = offsetAt(time);
     const local = startOf(time + offset, unit);
-    const start = size ? local - offset : local;
+    let start = size ? local - offset : local;
+    // An hour cut short by a clock change can seem to begin with the one before it. It comes after that one.
+    if (size && offsetAt(start) !== offset) start += 1;
     let period = periods.get(start);
     if (!period) {
       period = { text: size ? clockText(local, offset) : dayText(local), lists: null };
@@ -329,11 +344,19 @@ export function groupByTime<
     );
   }
   if (size) {
-    for (let time = first.time; time < last.time; time += size) periodAt(time);
+    for (let time = first.time; time < last.time; time += size) {
+      periodAt(time);
+      if (offsetAt(time) === offsetAt(time + size)) continue;
+      // Where a clock changes by half an hour, or at a quarter to three, an hour is cut short and a step can miss it.
+      const next = Math.min(time + size, last.time);
+      for (let minute = time; minute < next; minute += MINUTE) periodAt(minute);
+    }
   } else {
     const [start = 0, end = start] = periods.keys();
     for (let day = after(start, unit); day < end; day = after(day, unit)) {
-      periods.set(day, { text: dayText(day), lists: null });
+      if (unit !== "day" || hadDay(day, offsetAt)) {
+        periods.set(day, { text: dayText(day), lists: null });
+      }
     }
   }
 
