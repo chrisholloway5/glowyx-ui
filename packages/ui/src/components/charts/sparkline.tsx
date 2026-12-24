@@ -121,7 +121,8 @@ export const Sparkline = forwardRef<HTMLElement, SparklineProps>(function Sparkl
   const bars = wins || variant === "bar";
   // `Array.from` visits an array's holes too, so they are missing values like any other.
   const given = Array.from(data, (_, index) => readValue(data, String(index)));
-  const drawn = bars ? joinNeighbours(given, mostBars[size]) : given;
+  // A win and a loss have no mean: together they would be a draw that never was.
+  const drawn = bars && !wins ? joinNeighbours(given, mostBars[size]) : given;
   const runs = valueRuns(drawn);
   const values = runs.flatMap((run) => run.values);
 

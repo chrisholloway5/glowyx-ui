@@ -357,6 +357,13 @@ describe("Sparkline", () => {
     expect(bars()).toHaveLength(20);
   });
 
+  it("never joins wins and losses, which would make draws or hide a loss", () => {
+    const data = Array.from({ length: 90 }, (_, i) => (i % 3 === 0 ? -1 : 1));
+    render(<Sparkline variant="win-loss" size="sm" mark="none" data={data} />);
+    expect(bars()).toHaveLength(90);
+    expect(bars().filter(([, , top]) => top === 55)).toHaveLength(30);
+  });
+
   it("draws wins and losses as long as each other, and a zero as a short line", () => {
     render(
       <Sparkline

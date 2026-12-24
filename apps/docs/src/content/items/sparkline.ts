@@ -142,7 +142,7 @@ export default {
     {
       id: "bars",
       title: "Bars",
-      text: "Bars always stand on zero, because they are read by their length. A Sparkline has room for 20, 30 or 60 of them, by `size`. With more values each bar is the mean of a few neighbours.",
+      text: "Bars always stand on zero, because they are read by their length. A Sparkline has room for 20, 30 or 60 of them, by `size`. With more values each bar is the mean of a few neighbours. Wins and losses are never joined: past those numbers their bars get thinner, so give only as many as people should tell apart.",
     },
     {
       id: "layout",
