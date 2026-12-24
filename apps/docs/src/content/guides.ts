@@ -63,6 +63,7 @@ export const guideList = [
       "z-index",
       "scrollbar",
       "jest",
+      "vitest",
       "shadow dom",
     ],
   },

@@ -105,11 +105,17 @@ export const guide: Guide = {
     },
     {
       id: "tests-with-jest",
-      title: "Tests with Jest",
+      title: "Tests with Vitest or Jest",
       content: (
         <>
           <P>
-            Vitest needs nothing. Jest can stop at the import with “Must use import to load ES
+            In code that you test, import from a component's own path, such as{" "}
+            <InlineCode>glowyx-ui/button</InlineCode>. An import from{" "}
+            <InlineCode>glowyx-ui</InlineCode> makes Vitest and Jest load every component, again for
+            each test file, which takes seconds.
+          </P>
+          <P>
+            Vitest needs no setting. Jest can stop at the import with “Must use import to load ES
             Module”, because the package holds ES modules only and Jest leaves installed packages as
             they are. Let it transform this one in your Jest config:
           </P>
