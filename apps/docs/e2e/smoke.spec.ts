@@ -52,6 +52,22 @@ test("theme toggle switches and remembers dark mode", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
 });
 
+for (const width of [390, 1440]) {
+  test(`a long command stops short of its Copy button at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const command = page.locator("figure", { hasText: "npx shadcn@latest add" });
+    const code = command.locator("pre");
+    expect(await code.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeGreaterThan(0);
+    const [text, copy] = [
+      await code.boundingBox(),
+      await command.getByRole("button", { name: "Copy" }).boundingBox(),
+    ];
+    if (!text || !copy) throw new Error("no command or no Copy button");
+    expect(text.x + text.width).toBeLessThanOrEqual(copy.x);
+  });
+}
+
 test("skip link moves focus to the main content", async ({ page }) => {
   await page.goto("/docs/getting-started/");
   await page.keyboard.press("Tab");
