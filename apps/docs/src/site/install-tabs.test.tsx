@@ -229,7 +229,7 @@ describe("the words of an installation", () => {
   it("say when npm hasn't got the piece", () => {
     vi.stubEnv("NPM_EXPORTS", ". ./button");
     expect(readTab(find("dialog"), "Package").text).toMatch(
-      /^Dialog isn't in the version on npm yet\./,
+      /^The version on npm doesn't have Dialog yet\./,
     );
     expect(readTab(find("button"), "Package").text).not.toContain("on npm yet");
     vi.unstubAllEnvs();

@@ -47,7 +47,7 @@ export function cardsCss(all: readonly Item[]): string {
     return [
       plainCss(
         css,
-        shownOn(sort, css).shown.map(({ name }) => name),
+        shownOn(item.id, css).shown.map(({ name }) => name),
       ),
     ];
   });
