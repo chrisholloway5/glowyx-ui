@@ -6,9 +6,14 @@
  */
 @import "./theme-only.css";
 
-/* The classes of every component. theme-only.css leaves this folder out, and the later line wins. */
-@source "./";
-/* The icons are path data and nothing else: their one class is in lib. */
-@source not "./icons";
-/* The tokens for design tools: names and numbers. */
-@source not "./*.json";
+/*
+ * The classes of every component. theme-only.css leaves this folder out, and the later lines bring the
+ * scripts back. Not in one line for the whole folder: that one counts in node_modules alone, and the
+ * package may be a folder of the app. The icons are path data and nothing else: their one class is in lib.
+ */
+@source "./components/charts/*.js";
+@source "./components/effects/*.js";
+@source "./components/icons/*.js";
+@source "./components/ui/*.js";
+@source "./hooks/*.js";
+@source "./lib/*.js";
