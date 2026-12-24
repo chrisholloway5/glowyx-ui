@@ -1,8 +1,8 @@
 import { cn } from "cn";
+import { ArrowUpRightIcon } from "lucide-react";
 import { type ForwardedRef, forwardRef, isValidElement, type ReactNode } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { textClasses } from "../../lib/type-classes.js";
-import { LinkMark } from "./link-mark.js";
 
 export interface LinkOwnProps {
   /**
@@ -14,10 +14,12 @@ export interface LinkOwnProps {
   /** The colour. Default `"primary"`; a `plain` link takes the colour around it. */
   tone?: "primary" | "default" | "muted" | "error" | undefined;
   /**
-   * Marks a link to another site with an arrow. `"auto"` does so when the address has another host than
-   * the page. Default `false`.
+   * Marks a link to another site with an arrow. `"auto"` does so for every address with a host that
+   * isn't in `ownHosts`. Default `false`.
    */
   external?: boolean | "auto" | undefined;
+  /** The hosts that are yours, for `external="auto"`: `["example.com", "docs.example.com"]`. */
+  ownHosts?: readonly string[] | undefined;
   /**
    * Opens the link in a new tab, and says so: with the arrow, and with words for screen readers.
    * Default `false`, or `true` with `target="_blank"`.
@@ -50,7 +52,7 @@ function warnOfNoAddress() {
   }
   warned = true;
   console.warn(
-    'Link: it has no address to lead to. For something to do, use a Button with variant="link" instead of href="#" or onClick alone. For the page people are on, leave both out.',
+    'Link: it has no address to lead to. For something to do, use a Button with variant="link" instead of href="#" or onClick alone. For a page still to come, leave both out.',
   );
 }
 
@@ -58,6 +60,41 @@ function warnOfNoAddress() {
 const runsScript = (href: string) =>
   // biome-ignore lint/suspicious/noControlCharactersInRegex: they are what a browser skips.
   /^[\u0000-\u0020]*javascript:/i.test(href.replace(/[\t\n\r]/g, ""));
+
+/**
+ * Whether an address leads to another site. It asks for a list of hosts and not for the page's, which a
+ * server doesn't know: so the arrow is there from the start, or never.
+ */
+function leadsOutside(href: string, ownHosts: readonly string[]): boolean {
+  // An address without a host, a mail address and a phone number lead to no other site.
+  const [, address] = /^\s*((?:https?:)?[\\/]{2}.*)$/is.exec(href) ?? [];
+  if (address === undefined) return false;
+  try {
+    const { host } = new URL(address, "https://a.invalid");
+    return !ownHosts.some((own) => own.toLowerCase() === host);
+  } catch {
+    return false;
+  }
+}
+
+/** The sign after a link's words, for the eye only: the arrow, or an icon of the caller's. */
+function mark(icon: ReactNode) {
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="link-mark"
+      className={cn(
+        "select-none whitespace-nowrap text-muted-foreground [&_svg:not([class*='size-'])]:size-[0.8em] [&_svg]:ms-[0.2em] [&_svg]:inline-block [&_svg]:align-baseline",
+        // The arrow points out of the text, whichever way it runs. Somebody's own icon may not turn.
+        icon === undefined && "rtl:[&_svg]:-scale-x-100",
+      )}
+    >
+      {/* A word joiner: no line ends between it and the letter before, so the mark is never alone on the next. */}
+      {"\u2060"}
+      {icon === undefined ? <ArrowUpRightIcon /> : icon}
+    </span>
+  );
+}
 
 const variantClasses = {
   underline: "underline decoration-current/75 hover:decoration-2 hover:decoration-current",
@@ -68,13 +105,14 @@ const variantClasses = {
 
 /**
  * A text link. Pass `render` to use your router's link. Without an address it is plain text that can't
- * be followed, for the page people are on.
+ * be followed, for a page that isn't there yet.
  */
 export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
   {
     variant = "underline",
     tone = variant === "plain" ? undefined : "primary",
     external = false,
+    ownHosts = [],
     target,
     newTab = target === "_blank",
     newTabLabel = "opens in a new tab",
@@ -93,10 +131,11 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
   const inner = isValidElement<{ href?: unknown }>(render) ? render.props.href : undefined;
   const address = href ?? (typeof inner === "string" ? inner : undefined);
   // React 18 lets such an address through, and one that somebody typed would run in the page.
-  const safe = href !== undefined && runsScript(href) ? undefined : href;
+  const safe = !href || !runsScript(href) ? (href ?? undefined) : undefined;
   // A router's link may name its place in another way, such as `to`.
-  const leads = safe !== undefined || (render !== undefined && href === undefined);
+  const leads = safe !== undefined || (render !== undefined && href == null);
   const opens = newTab && leads;
+  const outside = external === "auto" ? leadsOutside(address ?? "", ownHosts) : external;
   if (address === "#" || (!leads && props.onClick)) warnOfNoAddress();
 
   return usePart(
@@ -126,18 +165,12 @@ export const Link = forwardRef<HTMLElement, LinkProps>(function Link(
       ...props,
       // A router's link fails without an address.
       render: leads ? render : undefined,
+      // What can't be followed can't be pressed either: with onClick only a mouse could.
+      onClick: leads ? props.onClick : undefined,
       children: (
         <>
           {children}
-          {leads && icon !== null && (icon !== undefined || external || opens) && (
-            <LinkMark
-              href={
-                external === "auto" && !opens && icon === undefined ? (address ?? "") : undefined
-              }
-            >
-              {icon}
-            </LinkMark>
-          )}
+          {leads && icon !== null && (icon !== undefined || outside || opens) && mark(icon)}
           {opens && (
             <span data-slot="link-note" className="sr-only">
               {/* A space that no browser drops at the start of a box, so that the words don't run together. */}

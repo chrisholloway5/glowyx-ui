@@ -19,7 +19,12 @@ const linkProps: PropDocs<LinkOwnProps> = {
     type: 'boolean | "auto"',
     default: "false",
     description:
-      'Marks a link to another site with an arrow. "auto" does so when the address has another host than the page.',
+      'Marks a link to another site with an arrow. "auto" does so when the address has a host that isn\'t in ownHosts.',
+  },
+  ownHosts: {
+    type: "readonly string[]",
+    description:
+      'The hosts that are yours, for external="auto", such as ["example.com", "docs.example.com"].',
   },
   newTab: {
     type: "boolean",
@@ -88,13 +93,20 @@ export default {
     {
       id: "no-address",
       title: "Without an address",
-      text: "Leave out `href` for the page people are on. The words stay, and nobody can follow them or reach them with Tab. The same happens to an address that begins with `javascript:`, so that one which somebody typed can't run in your page. Check such addresses on your server as well.",
-      code: '<Link aria-current="page">Billing</Link>',
+      text: "Leave out `href` for a page that isn't there yet. The words stay, and nobody can follow them or reach them with Tab. The same happens to an address that begins with `javascript:`, so that one which somebody typed can't run in your page. Check such addresses on your server as well.",
+      code: "<Link>Handbook (in June)</Link>",
+    },
+    {
+      id: "current-page",
+      title: "The page people are on",
+      text: 'Keep its address and add `aria-current="page"`. A screen reader then says that it is the current page, and it can still be opened again or copied.',
+      code: '<Link href="/billing" aria-current="page">\n  Billing\n</Link>',
     },
     {
       id: "auto",
       title: "Which links lead outside",
-      text: "With `external=\"auto\"`, a server can't know the page's host, so its HTML has the arrow on every address with a host of its own. In the browser it goes from those that lead to your own site: write these without the host, as in `/terms`, and nothing moves.",
+      text: "With `external=\"auto\"` the arrow stands after every address that has a host, such as `https://example.org`, and never after one like `/terms`. Name your own hosts in `ownHosts`, each with its subdomain. Link doesn't ask the browser for the page's host: a server doesn't know it, and the arrow would come and go while the page loads.",
+      code: '<Link href={address} external="auto" ownHosts={["example.com", "docs.example.com"]}>\n  {title}\n</Link>',
     },
   ],
   props: [

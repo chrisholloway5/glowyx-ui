@@ -1,8 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { type AnchorHTMLAttributes, createRef, forwardRef } from "react";
-import { hydrateRoot } from "react-dom/client";
-import { renderToString } from "react-dom/server";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Link } from "./link.js";
@@ -137,18 +136,21 @@ describe("Link", () => {
 
   it("tells by the host whether a link leads outside", () => {
     const { rerender } = render(<Link external="auto">A</Link>);
-    const own = window.location.origin;
+    const ownHosts = ["Acme.test", "acme.test:8080"];
     for (const [href, outside] of [
       ["https://example.com/a", true],
       ["//example.com", true],
-      [`${own}/a`, false],
+      ["https://acme.test/a", false],
+      ["http://ACME.test:8080/a", false],
+      ["https://docs.acme.test", true],
+      ["https://acme.test.example.com", true],
       ["/a", false],
       ["a?next=https://example.com", false],
       ["mailto:a@example.com", false],
       ["https://", false],
     ] as const) {
       rerender(
-        <Link href={href} external="auto">
+        <Link href={href} external="auto" ownHosts={ownHosts}>
           A
         </Link>,
       );
@@ -156,31 +158,31 @@ describe("Link", () => {
     }
   });
 
-  it("hydrates a link to the page's own host without a word, and takes the mark away", async () => {
-    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  it("draws the same on a server as in the browser, whatever the page's host is", () => {
     const own = (
       <Link href={`${window.location.origin}/a`} external="auto">
         A
       </Link>
     );
-    const container = document.body.appendChild(document.createElement("div"));
-    container.innerHTML = renderToString(own);
+    const { container } = render(own);
     expect(mark()).not.toBeNull();
-    const root = hydrateRoot(container, own);
-    await vi.waitFor(() => expect(mark()).toBeNull());
-    expect(error).not.toHaveBeenCalled();
-    root.unmount();
-    container.remove();
+    const server = document.createElement("div");
+    server.innerHTML = renderToStaticMarkup(own);
+    expect(server.innerHTML).toBe(container.innerHTML);
   });
 
-  it("is no link to follow without an address: no focus, and marked as disabled", async () => {
+  it("is no link to follow without an address: no focus, no press, and marked as disabled", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const onClick = vi.fn();
+    // null is what a page's data has where there is no address.
     render(
-      <Link external newTab aria-current="page">
+      <Link href={null as unknown as undefined} external newTab onClick={onClick}>
         Here
       </Link>,
     );
+    await userEvent.click(link());
+    expect(onClick).not.toHaveBeenCalled();
     expect(link()).toHaveAttribute("aria-disabled", "true");
-    expect(link()).toHaveAttribute("aria-current", "page");
     expect(link()).not.toHaveAttribute("href");
     expect(link()).not.toHaveAttribute("target");
     expect(link()).toHaveTextContent(/^Here$/);
@@ -259,14 +261,16 @@ describe("Link", () => {
         <Link href="https://example.com" newTab>
           guide
         </Link>{" "}
-        and <Link aria-current="page">this page</Link>.
+        and <Link>the page to come</Link>.
       </p>,
     );
     await expectNoA11yViolations(container);
   });
 
-  // Last: it is said once for each page.
-  it("says once that # is no address", () => {
+  it("says once that # is no address", async () => {
+    // A module of its own, as it is said once for each page.
+    vi.resetModules();
+    const { Link } = await import("./link.js");
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(<Link href="/a#b">A</Link>);
     expect(warn).not.toHaveBeenCalled();
