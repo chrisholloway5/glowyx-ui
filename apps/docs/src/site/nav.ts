@@ -12,6 +12,34 @@ export interface NavCategory {
   pages: readonly NavPage[];
 }
 
+/** "button-group" as "Button Group": most titles are their piece's id in words. */
+export const titleOfId = (id: string): string =>
+  id
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+
+/** A category as the generated list has it: pieces of one folder, each by its id, and its title where the id doesn't say it. */
+export type PackedCategory = readonly [
+  id: string,
+  title: string,
+  all: NavPage,
+  folder: string,
+  pieces: readonly (string | readonly [id: string, title: string])[],
+];
+
+/** The list of all pages is in the script of every page, so it says nothing twice. */
+export const unpack = (packed: readonly PackedCategory[]): readonly NavCategory[] =>
+  packed.map(([id, title, all, folder, pieces]) => ({
+    id,
+    title,
+    all,
+    pages: pieces.map((piece): NavPage => {
+      const [name, text] = typeof piece === "string" ? [piece, titleOfId(piece)] : piece;
+      return [`${folder}/${name}/`, text];
+    }),
+  }));
+
 /** The address of a page of the docs. */
 export const docsHref = (path: string) => `/docs/${path}`;
 

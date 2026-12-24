@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { hasPage, isDrawn, itemHref } from "../content/kinds.ts";
 import { doors, guides, nav } from "../generated/nav";
+import { items } from "../lists/items.ts";
 import { mainLinks } from "./main-links";
 import { categoryAt, mainLinkAt, type NavCategory, neighbours } from "./nav";
 
@@ -50,6 +52,14 @@ describe("where a page belongs", () => {
 });
 
 describe("the list that the sidebar gets", () => {
+  it("has every piece under its own title and address", () => {
+    const listed = new Map(nav.flatMap(({ pages }) => pages));
+    const pieces = items.filter(hasPage).filter((item) => isDrawn(item) || item.kind === "hook");
+    expect(listed.size).toBe(pieces.length);
+    for (const item of pieces)
+      expect(listed.get(itemHref(item).replace("/docs/", "")), item.id).toBe(item.title);
+  });
+
   it("names no page twice, and has no empty group", () => {
     const paths = [
       ...guides.map(([path]) => path),

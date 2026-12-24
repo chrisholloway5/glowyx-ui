@@ -140,7 +140,7 @@ describe("generatedFiles", () => {
     expect(files.has(page("categories/hooks"))).toBe(false);
     expect(files.has(page("categories/website-templates"))).toBe(false);
     expect(nav).toContain(
-      `"title":"Charts","all":["categories/charts/","All ${charts.length} charts"],"pages":[["components/`,
+      `["charts","Charts",["categories/charts/","All ${charts.length} charts"],"components",["`,
     );
   });
 

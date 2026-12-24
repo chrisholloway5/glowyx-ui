@@ -8,12 +8,12 @@ import {
   categories,
   hasPage,
   isDrawn,
-  itemHref,
   kinds,
   themeSort,
 } from "../../../apps/docs/src/content/kinds.ts";
 import { ownPages } from "../../../apps/docs/src/content/pages.ts";
 import { counts } from "../../../apps/docs/src/lists/counts.ts";
+import { type PackedCategory, titleOfId } from "../../../apps/docs/src/site/nav.ts";
 import { HEAD } from "./route.ts";
 import type { PageWriter } from "./types.ts";
 
@@ -57,11 +57,18 @@ export const navList: PageWriter = (all) => {
   const listed = all.filter(isListed);
   const groups = Object.entries(categories).flatMap(([id, title]) => {
     if (!hasWords(id)) return [];
-    const pages = listed
-      .filter(({ category }) => category === id)
-      .map((item) => [afterDocs(itemHref(item)), item.title]);
-    const first = [afterDocs(categoryPath(id)), allOf(id, pages.length)];
-    return pages.length > 0 ? [JSON.stringify({ id, title, all: first, pages })] : [];
+    const inside = listed.filter(({ category }) => category === id);
+    // All pieces of a category stand in one folder.
+    const folder = inside[0] && kinds[inside[0].kind].page;
+    if (!folder) return [];
+    const group: PackedCategory = [
+      id,
+      title,
+      [afterDocs(categoryPath(id)), allOf(id, inside.length)],
+      folder,
+      inside.map((item) => (item.title === titleOfId(item.id) ? item.id : [item.id, item.title])),
+    ];
+    return [JSON.stringify(group)];
   });
   const guides = ownPages
     .filter(({ group, soon }) => group === "guides" && !soon)
@@ -70,14 +77,14 @@ export const navList: PageWriter = (all) => {
   return new Map([
     [
       "generated/nav.ts",
-      `${HEAD}import type { NavCategory, NavDoor, NavPage } from "../site/nav";
+      `${HEAD}import { type NavCategory, type NavDoor, type NavPage, unpack } from "../site/nav";
 
 export const guides: readonly NavPage[] = [${guides.join(", ")}];
 
 export const doors: readonly NavDoor[] = [${doors.join(", ")}];
 
-export const nav: readonly NavCategory[] = [${groups.map((group) => `\n  ${group},`).join("")}
-];
+export const nav: readonly NavCategory[] = unpack([${groups.map((group) => `\n  ${group},`).join("")}
+]);
 `,
     ],
   ]);
