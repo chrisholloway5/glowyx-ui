@@ -72,11 +72,16 @@ async function faults(page: Page): Promise<string[]> {
     const found: string[] = [];
     const bottom = (selector: string) =>
       document.querySelector(selector)?.getBoundingClientRect().bottom ?? Number.NaN;
+    const left = (selector: string) =>
+      document.querySelector(selector)?.getBoundingClientRect().left ?? Number.NaN;
+    const right = (selector: string) =>
+      document.querySelector(selector)?.getBoundingClientRect().right ?? Number.NaN;
     const { scrollWidth, scrollHeight, clientWidth, clientHeight } = document.documentElement;
     if (scrollWidth > clientWidth || scrollHeight > clientHeight)
       found.push("the page is larger than the picture");
     if (!(bottom(".queue") <= bottom(".window"))) found.push("the window cuts the table");
     if (!(bottom(".adjust") < bottom(".firing"))) found.push("the popover reaches the table");
+    if (!(right(".curve") < left(".adjust"))) found.push("the popover covers the chart");
     for (const cell of document.querySelectorAll(".queue th, .queue td"))
       if (cell.scrollWidth > cell.clientWidth) found.push(`"${cell.textContent}" is cut off`);
     if (![...document.fonts].some((font) => font.status === "loaded"))

@@ -73,7 +73,9 @@ body {
   line-height: 48px;
   letter-spacing: -0.02em;
 }
+/* It ends where the popover starts, so the whole firing is in the picture. */
 .curve {
+  width: 552px;
   height: 244px;
 }
 
