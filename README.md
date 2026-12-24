@@ -218,6 +218,8 @@ The style is in the name: `CalendarIcon` is the outline, and the others are `Cal
 
 Every colour and corner is a CSS variable: change one, and every component follows. The [Theme maker](https://glowyx-ui.com/theme/) works out a whole theme from one colour, checks its contrast and gives you the CSS. You can also [set the variables by hand](https://glowyx-ui.com/docs/theming/).
 
+To change one trait and leave the rest, import a [preset](https://glowyx-ui.com/docs/themes/#presets) and put its class on the page or on a part of it. There are presets for the main colour, greys, corners, density, depth, fields, focus, motion, text size and darker nights, and modes for more contrast and clearer status colours.
+
 The components use the font of your page. The docs have <!-- sync:fonts -->130 fonts<!-- /sync:fonts --> and <!-- sync:pairings -->20 pairings<!-- /sync:pairings --> to [choose from](https://glowyx-ui.com/docs/fonts/), each with the lines that load it. They aren't in the package.
 
 To settle what goes where before anyone talks about colours, add the class `wireframe` to `<html>`: it [turns every component grey](https://glowyx-ui.com/docs/theming/#wireframe-mode).
