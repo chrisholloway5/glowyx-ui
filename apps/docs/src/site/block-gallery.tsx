@@ -130,8 +130,7 @@ function Kinds({
               .filter(([id]) => areaOf(id) === area)
               .map(([id, count]) => (
                 <Toggle key={id} value={id} className={quietChip}>
-                  {kindTitle(id)}
-                  <Count>{count}</Count>
+                  {kindTitle(id)} <Count>{count}</Count>
                 </Toggle>
               ))}
           </div>
@@ -167,8 +166,7 @@ function Families({
       </Toggle>
       {families.map(([id, each]) => (
         <Toggle key={id} value={id} className={quietChip}>
-          {familyTitle(id)}
-          <Count>{each}</Count>
+          {familyTitle(id)} <Count>{each}</Count>
         </Toggle>
       ))}
     </ToggleGroup>
@@ -215,12 +213,19 @@ function Choice({
 }
 
 /** The screen that all cards show. */
-function Screens({ value, onChoose }: { value: Screen; onChoose: (screen: Screen) => void }) {
+function Screens({
+  value,
+  onChoose,
+}: {
+  /** None before the window is known. */
+  value: Screen | undefined;
+  onChoose: (screen: Screen) => void;
+}) {
   return (
     <ToggleGroup
       aria-label="Show them on"
       size="sm"
-      value={[value]}
+      value={value ? [value] : []}
       // Pressing the chosen screen again sends no value, and changes nothing.
       onValueChange={([next]) => isScreen(next) && onChoose(next)}
       className="flex-nowrap gap-1"
@@ -371,7 +376,7 @@ export function BlockGallery({
             />
           </div>
         ) : null}
-        <Screens value={screen} onChoose={chooseScreen} />
+        <Screens value={here ? screen : undefined} onChoose={chooseScreen} />
       </div>
       {large ? null : families}
       <div className="flex min-h-8 flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground text-sm">

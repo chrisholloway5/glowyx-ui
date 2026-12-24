@@ -1,7 +1,14 @@
-/* The gallery's own bar stands under the header from 1024 px, so what takes the focus keeps clear of both. */
+/*
+ * The gallery's own bar stands under the header from 1024 px, so what takes the focus below it keeps
+ * clear of both. Not as the page's scroll-padding: that would move the page for the bar's own fields.
+ */
 @media (min-width: 64rem) {
-  html:has([data-gallery-bar]) {
-    scroll-padding-top: calc(var(--head) + 5rem);
+  [data-gallery-bar] ~ * :is(a, button) {
+    scroll-margin-top: 5rem;
+  }
+
+  [data-gallery-bar] :is(button, input) {
+    scroll-margin-top: -1rem;
   }
 }
 

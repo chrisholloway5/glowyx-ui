@@ -103,6 +103,10 @@ describe("generatedFiles", () => {
     expect(files.get("app/blocks/(pieces)/pricing-3/page.tsx")).toContain(
       'import { Pricing3 } from "@/blocks/pricing-3/pricing-3.tsx";',
     );
+    // From there a link leads back to its page.
+    expect(files.get("app/blocks/(pieces)/pricing-3/page.tsx")).toContain(
+      '<FullPage id="pricing-3">',
+    );
   });
 
   it("gives a font a page that asks no other host for it", () => {
@@ -113,7 +117,7 @@ describe("generatedFiles", () => {
 
   it("lists the pieces of each folder on a page of their own, and all of them in the sidebar", () => {
     const files = generatedFiles([block, font]);
-    expect(files.get(page("blocks"))).toContain('<Overview page="blocks" />');
+    expect(files.get(page("blocks"))).toContain("<BlocksPage />");
     expect(files.get(page("fonts"))).toContain("<FontsPage />");
     expect(files.has(page("hooks"))).toBe(false);
     expect(files.get(page("fonts"))).toContain('pageMetadata("/docs/fonts/")');

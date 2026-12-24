@@ -138,9 +138,9 @@ export function BlockFrame({
   const choosing = columnWidth !== undefined && columnWidth >= CHOOSE_FROM;
   // The border of the stage is 1 px at each side.
   const room = (columnWidth ?? MOST) - (choosing ? 2 * SIDE + 2 : 2);
-  const width = choosing ? chosen : Math.max(LEAST, room);
-  const scale = Math.min(1, room / width);
   const measured = columnWidth !== undefined;
+  const width = choosing || !measured ? chosen : Math.max(LEAST, room);
+  const scale = Math.min(1, room / width);
 
   return (
     <div className="@container flex flex-col gap-3">
