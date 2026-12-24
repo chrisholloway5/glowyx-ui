@@ -28,7 +28,8 @@ const cuttableWord = new RegExp(`^(?:[${cuttable}][${marks}]*)+$`);
 const letter = new RegExp(`[^${marks}][${marks}]*`, "g");
 const staysInline =
   /[\u0590-\u08ff\u0e00-\u109f\u1780-\u17ff\u1950-\u19ff\u1a20-\u1aaf\u200e\u200f\u202a-\u202e\u2066-\u2069\u3001-\u3029\u3030-\u30ff\u3400-\u4dbf\u4e00-\u9fff\ua980-\ua9df\uaa00-\uaadf\uf900-\ufaff\ufb1d-\ufdff\ufe70-\ufeff\uff01-\uffee\u{10800}-\u{10fff}\u{1e800}-\u{1efff}\u{20000}-\u{3ffff}]/u;
-const space = /([ \t\n\r\f]+)/;
+// U+3000 is the space that Japanese and Chinese set between phrases.
+const space = /([ \t\n\r\f\u3000]+)/;
 // Lines may break after a hyphen or dash between letters, so the word is cut there too.
 const letters = "A-Za-z\\u00c0-\\u024f\\u0370-\\u052f";
 const hyphen = new RegExp(`([${letters}][-\\u2010\\u2013\\u2014])(?=[${letters}])`);

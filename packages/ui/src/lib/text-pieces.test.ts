@@ -30,6 +30,14 @@ describe("textPieces", () => {
     expect(words("-5 to 10-20")).toEqual(["-5", " ", "to", " ", "10-20"]);
   });
 
+  it("takes the wide space of Japanese and Chinese for a space", () => {
+    expect(words("春の新作\u3000先行予約")).toEqual(["春の新作", "\u3000", "先行予約"]);
+    expect(pieces("春の\u3000先行")).toEqual([
+      ["春", "の"],
+      ["先", "行"],
+    ]);
+  });
+
   it("leaves words that a no-break space joins as one", () => {
     expect(words("10\u00a0km")).toEqual(["10\u00a0km"]);
   });
@@ -76,7 +84,7 @@ describe("textPieces", () => {
       ...["か", "カ", "が", "か\u3099", "ー"],
       ...["س", "ل", "ا", "م", "\u064e"],
       ...["✨", "👩‍👧", "🇳🇴", "👍🏽"],
-      ...[" ", "\t", "\n", "\r", "\f"],
+      ...[" ", "\t", "\n", "\r", "\f", "\u3000"],
     ];
     for (let i = 0; i < 1000; i++) {
       const length = Math.floor(next() * 40);
