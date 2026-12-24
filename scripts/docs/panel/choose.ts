@@ -47,7 +47,8 @@ function defaultOf(text: string | undefined): { value?: unknown; always: boolean
     const read = readCode(text);
     if (read) return { value: read.value, always: true };
   }
-  const [, first] = /^("[^"]*"|-?\d+(?:\.\d+)?),? /.exec(text) ?? [];
+  // Of several words nobody can say which one it is here.
+  const [, first] = /^("[^"]*"(?! or ")|-?\d+(?:\.\d+)?),? /.exec(text) ?? [];
   return { ...(first && { value: JSON.parse(first) }), always: false };
 }
 

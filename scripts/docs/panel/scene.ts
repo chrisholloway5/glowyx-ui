@@ -5,7 +5,7 @@ import { join } from "node:path";
 import type { DrawnItem, Item } from "../../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../../apps/docs/src/content/kinds.ts";
 import { usageSnippet } from "../../../apps/docs/src/content/snippets.ts";
-import type { Control } from "../../../apps/docs/src/site/panel/control.ts";
+import { type Control, TEXT } from "../../../apps/docs/src/site/panel/control.ts";
 import { ENTRIES, repo, sourceOf } from "../../items/load.ts";
 import { readModule } from "../../items/modules.ts";
 import { controlFor, textControl } from "./choose.ts";
@@ -21,7 +21,7 @@ export type Stage = "center" | "wide" | "fill";
 
 /** How the stage's own button works. */
 export interface Moves {
-  /** The part whose `paused` it is. */
+  /** The part whose `paused` it is. Without one, the scene has a button of its own. */
   part?: string;
   /** `always`: it moves without end. `once`: it can be played again. */
   how: "always" | "once";
@@ -42,11 +42,16 @@ const read = (path: string) => readFileSync(path, "utf8").replaceAll("\r\n", "\n
 
 const readText = (path: string) => (existsSync(path) ? read(path) : undefined);
 
+/** Without the lines that are for this repository's linter. */
+const withoutNotes = (code: string) =>
+  code.replaceAll(/^[ \t]*(?:\/\/ biome-ignore .*|\{\/\* biome-ignore .*\*\/\})\n/gm, "");
+
 /** The code of a scene, by its key. */
 function codeOf(item: DrawnItem, key: string): string | undefined {
   if (key === "usage") return `${usageSnippet(item)}\n`;
   const folder = key === "playground" ? "playgrounds" : "examples";
-  return readText(join(DOCS, folder, `${key === "playground" ? item.id : key}.tsx`));
+  const code = readText(join(DOCS, folder, `${key === "playground" ? item.id : key}.tsx`));
+  return code && withoutNotes(code);
 }
 
 /** The parts of a piece: what its own file exports. */
@@ -76,8 +81,9 @@ function controlsIn(item: DrawnItem, scene: Scene, parts: ReadonlySet<string>): 
     const tag = parts.has(part) ? scene.tags.get(part) : undefined;
     if (!tag) continue;
     const isMain = part === main;
-    const own = Object.entries(rows).flatMap(
-      ([prop, row]) => controlFor({ item, tag, prop, row, main: isMain }) ?? [],
+    const own = Object.entries(rows).flatMap(([prop, row]) =>
+      // The words between the tags have a control of their own.
+      prop === TEXT ? [] : (controlFor({ item, tag, prop, row, main: isMain }) ?? []),
     );
     const axes = isMain ? Object.keys(item.variants?.axes ?? {}) : [];
     const place = ({ prop }: Control) => (axes.includes(prop) ? axes.indexOf(prop) : axes.length);
@@ -87,14 +93,19 @@ function controlsIn(item: DrawnItem, scene: Scene, parts: ReadonlySet<string>): 
   return controls;
 }
 
+/** Whether the scene has a button of its own that stops the motion. */
+const hasOwnPause = ({ tags }: Scene) =>
+  [...tags.values()].some(({ attributes }) =>
+    attributes.some(({ prop, literal }) => prop === "paused" && !literal),
+  );
+
 /** A stage's Pause, Play and Play again. */
 function movesOf(item: DrawnItem, scene: Scene, parts: ReadonlySet<string>): Moves | undefined {
   for (const { component: part, rows } of item.props) {
     const tag = parts.has(part) ? scene.tags.get(part) : undefined;
     if (!tag || rows.paused?.type !== "boolean") continue;
-    // The scene has a button of its own for it.
-    if (tag.attributes.some(({ prop }) => prop === "paused")) return undefined;
-    return { part, how: "always", ...(rows.loop && { loop: part }) };
+    const own = hasOwnPause(scene);
+    return { ...(!own && { part }), how: "always", ...(rows.loop && !own && { loop: part }) };
   }
   if (item.kind !== "effect") return undefined;
   const plays = item.props.some(
@@ -123,15 +134,18 @@ function find(item: DrawnItem): FoundPanel | undefined {
     : item.panel?.example
       ? [item.panel.example]
       : [first, "usage", ...others];
-  let best: { read: Scene; controls: Control[] } | undefined;
+  const found: { read: Scene; controls: Control[] }[] = [];
   for (const key of keys) {
     const code = codeOf(item, key);
     const scene = code === undefined ? undefined : readScene(key, code);
     if (!scene) continue;
     const controls = controlsIn(item, scene, parts);
-    if (controls.length > (best?.controls.length ?? 0)) best = { read: scene, controls };
-    if (controls.length >= ENOUGH) break;
+    if (controls.length > 0) found.push({ read: scene, controls });
   }
+  const most = Math.max(0, ...found.map(({ controls }) => controls.length));
+  const enough = found.filter(({ controls }) => controls.length >= Math.min(ENOUGH, most));
+  // An example with a Pause of its own comes second: the stage has that button, and its code says `paused`.
+  const best = enough.find(({ read }) => !hasOwnPause(read)) ?? enough[0];
   if (!best) return undefined;
   const moves = movesOf(item, best.read, parts);
   return {
