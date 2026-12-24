@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -331,6 +331,28 @@ describe("in a form", () => {
     await userEvent.click(screen.getByRole("button", { name: "Reset" }));
     await vi.waitFor(() => expect(sent()).toEqual([["min", "50"]]));
     expect(box("To")).toHaveValue("");
+  });
+
+  it("forgets crossed numbers on reset, also when the range is still the first one", async () => {
+    render(
+      <form>
+        <RangeFilter defaultValue={[10, 20]} swapOnBlur={false} names={["price", "price"]}>
+          <RangeFilterFields />
+        </RangeFilter>
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    // The field is another one after a reset.
+    const from = () => screen.getByLabelText<HTMLInputElement>("From");
+    await userEvent.clear(from());
+    await userEvent.type(from(), "50");
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(screen.getByRole("alert")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    await waitFor(() => expect(from()).toHaveValue("10"));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(from().validationMessage).toBe("");
   });
 
   it("isn't held back by a number past the limits or between two steps", async () => {

@@ -96,6 +96,8 @@ type Ends = [from: number | null, to: number | null];
 
 interface RangeFilterContextValue {
   value: RangeFilterValue;
+  /** How often its form was reset. */
+  resets: number;
   /** What the slider shows: inside the limits, in order, and with a number at an open end. */
   shown: [number, number];
   /** The limits as they were given, and as the slider has them. */
@@ -228,6 +230,7 @@ export const RangeFilter = forwardRef<HTMLFieldSetElement, RangeFilterProps>(fun
     <RangeFilterContext.Provider
       value={{
         value,
+        resets: key,
         shown: from > to ? [to, from] : [from, to],
         given: [givenMin, givenMax],
         min,
@@ -274,7 +277,14 @@ export const RangeFilter = forwardRef<HTMLFieldSetElement, RangeFilterProps>(fun
         {names?.map(
           (name, end) =>
             value[end] != null && (
-              <input key={name} type="hidden" name={name} value={value[end]} form={form} />
+              // Both may have one name.
+              <input
+                key={end ? "to" : "from"}
+                type="hidden"
+                name={name}
+                value={value[end]}
+                form={form}
+              />
             ),
         )}
       </Fieldset>
@@ -305,7 +315,7 @@ export type RangeFilterFieldsProps = Omit<ComponentPropsWithoutRef<"div">, "chil
 export const RangeFilterFields = forwardRef<HTMLDivElement, RangeFilterFieldsProps>(
   function RangeFilterFields({ className, onBlur, onKeyDown, ...props }, ref) {
     const filter = useRangeFilter("RangeFilterFields");
-    const { value, given, labels, size, swapOnBlur } = filter;
+    const { value, resets, given, labels, size, swapOnBlur } = filter;
     const messageId = useId();
     const inputs = [useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null)] as const;
     /** What was typed and isn't the filter's yet. A ref too: leaving a field changes and settles it at once. */
@@ -317,11 +327,11 @@ export const RangeFilterFields = forwardRef<HTMLDivElement, RangeFilterFieldsPro
       setDrawn(next);
     };
     const [from, to] = value;
-    // biome-ignore lint/correctness/useExhaustiveDependencies: a new value, from the slider or the page, is newer than what was typed
+    // biome-ignore lint/correctness/useExhaustiveDependencies: a new value, from the slider or the page, is newer than what was typed, and a reset of the form forgets it
     useEffect(() => {
       draft([undefined, undefined]);
       setRefused(false);
-    }, [from, to]);
+    }, [from, to, resets]);
 
     const typed = (): Ends => {
       const [first, second] = drafts.current;
