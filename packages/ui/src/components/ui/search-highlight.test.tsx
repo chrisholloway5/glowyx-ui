@@ -26,8 +26,30 @@ describe("SearchHighlight", () => {
     expect(marks).toEqual(["Café", "Paris"]);
     expect(root.tagName).toBe("SPAN");
     expect(root).toHaveAttribute("data-slot", "search-highlight");
-    // React's empty strings make no text of their own.
-    expect(root.childNodes[0]?.textContent).toBe("A ");
+  });
+
+  it("goes on in a page that a browser has translated", () => {
+    const { container, rerender } = render(<SearchHighlight query="e">Rye bread</SearchHighlight>);
+    const translate = () => {
+      const texts = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      const all: Node[] = [];
+      while (texts.nextNode()) all.push(texts.currentNode);
+      for (const text of all) {
+        const font = document.createElement("font");
+        text.parentNode?.replaceChild(font, text);
+        font.append("traduit");
+      }
+    };
+    for (const [query, text] of [
+      ["r", "Rye bread"],
+      ["zebra", "Rye bread"],
+      ["r", "Rye bread"],
+      ["r", "Rye rolls"],
+    ] as const) {
+      translate();
+      rerender(<SearchHighlight query={query}>{text}</SearchHighlight>);
+      expect(container.textContent).toBe(text);
+    }
   });
 
   it("takes a list as phrases, and signs as they are", () => {
@@ -151,7 +173,7 @@ describe("SearchHighlight", () => {
   it("renders on a server", () => {
     const html = renderToStaticMarkup(<SearchHighlight query="e">Rye</SearchHighlight>);
     expect(html).toMatch(
-      /^<span data-slot="search-highlight"[^>]*>Ry<mark [^>]+>e<\/mark><\/span>$/,
+      /^<span data-slot="search-highlight"[^>]*><span data-slot="search-highlight-text">Ry<mark [^>]+>e<\/mark><\/span><\/span>$/,
     );
   });
 });

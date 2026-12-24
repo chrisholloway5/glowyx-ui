@@ -215,11 +215,16 @@ export const SearchHighlight = forwardRef<HTMLElement, SearchHighlightProps>(
           pieces.length === 0 ? (
             `${dots.before}${text.slice(at, to)}${dots.after}`
           ) : (
-            <>
+            // A page translator puts elements of its own in place of text, and React then throws when it
+            // takes one away. So other marks come in an element that is new as a whole.
+            <span
+              key={`${shown.map(({ start, end }) => `${start}-${end}`)} ${from}-${to} ${text}`}
+              data-slot="search-highlight-text"
+            >
               {dots.before}
               {pieces}
               {`${text.slice(at, to)}${dots.after}`}
-            </>
+            </span>
           ),
       },
       ref,
