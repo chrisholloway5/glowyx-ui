@@ -99,7 +99,7 @@ export default {
   ],
   imports: ["AddressCheck"],
   usage:
-    "<AddressCheck\n  entered={typed}\n  suggested={found}\n  onValueChange={(value, address) => save(address)}\n  onEdit={backToForm}\n/>",
+    '<AddressCheck\n  entered={{ line1: "21 Mill Lane", city: "London", postalCode: "NW6 1NA", country: "GB" }}\n  suggested={{ line1: "21 Mill Lane", city: "London", postalCode: "NW6 1NB", country: "GB" }}\n  name="address"\n/>',
   examples: [
     "address-check-basic",
     "address-check-incomplete",

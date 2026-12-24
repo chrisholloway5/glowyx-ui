@@ -143,7 +143,7 @@ export default {
     "VoucherAction",
   ],
   usage:
-    '<Voucher until="2027-05-31">\n  <VoucherValue percent={15} />\n  <VoucherTitle>Spring coats</VoucherTitle>\n  <VoucherTerms>From €40, on coats only</VoucherTerms>\n  <VoucherCode />\n  <VoucherAction onCollect={collect} />\n</Voucher>',
+    '<Voucher until="2027-05-31">\n  <VoucherValue percent={15} />\n  <VoucherTitle>Spring coats</VoucherTitle>\n  <VoucherTerms>From €40, on coats only</VoucherTerms>\n  <VoucherCode value="SPRING15" />\n  <VoucherAction href="/coats" />\n</Voucher>',
   examples: [
     "voucher-basic",
     "voucher-gift-card",
