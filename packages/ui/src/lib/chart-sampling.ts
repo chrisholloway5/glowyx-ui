@@ -88,8 +88,11 @@ export type TimeKey<T> = {
 export type GroupUnit =
   "second" | "minute" | "hour" | "day" | "week" | "month" | "quarter" | "year";
 
-/** How the values of one period become one. "first" and "last" go by time, not by the order of the rows. */
-export type GroupMethod = "sum" | "mean" | "median" | "min" | "max" | "first" | "last";
+/**
+ * How the values of one period become one. "count" says how many there are. "first" and "last" go by time, not by the
+ * order of the rows.
+ */
+export type GroupMethod = "count" | "sum" | "mean" | "median" | "min" | "max" | "first" | "last";
 
 export interface GroupByTimeOptions<I extends string, K extends string> {
   /**
@@ -104,8 +107,8 @@ export interface GroupByTimeOptions<I extends string, K extends string> {
   /** Whose calendar the periods follow, as an IANA name. Default "UTC". */
   timeZone?: string | undefined;
   /**
-   * What a period without rows holds. "zero" writes 0 for each "sum", where no rows means none, such as orders by day.
-   * Everything else stays null. Default "null".
+   * What a period without rows holds. "zero" writes 0 for each "sum" and "count", where no rows means none, such as
+   * orders by day. Everything else stays null. Default "null".
    */
   fill?: "null" | "zero" | undefined;
 }
@@ -274,6 +277,7 @@ function combine(values: readonly number[], method: GroupMethod): number | null 
   }
   const sum = values.reduce((a, b) => a + b, 0);
   if (method === "sum") return finite(sum);
+  if (method === "count") return count;
   // The parts of the mean fit where their sum doesn't.
   return finite(sum) === null ? values.reduce((a, b) => a + b / count, 0) : sum / count;
 }
@@ -347,7 +351,7 @@ export function groupByTime<
     .map(([, { text, lists }]) => {
       const group: Record<string, string | number | null> = { [index]: text };
       keys.forEach((key, k) => {
-        const none = fill === "zero" && values[key] === "sum" ? 0 : null;
+        const none = fill === "zero" && /^(sum|count)$/.test(values[key]) ? 0 : null;
         group[key] = lists ? combine(lists[k] as number[], values[key]) : none;
       });
       return group as TimeGroup<I, K>;

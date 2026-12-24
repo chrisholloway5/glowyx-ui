@@ -181,6 +181,26 @@ describe("groupByTime", () => {
     expect(rows[1]).toEqual({ at: "2026-02-01", total: 0, stock: null });
   });
 
+  it("counts the values of each period", () => {
+    const rows = groupByTime(orders, {
+      index: "at",
+      unit: "month",
+      values: { total: "count", stock: "count" },
+      fill: "zero",
+    });
+    expect(rows.map(({ total, stock }) => [total, stock])).toEqual([
+      [2, 1],
+      [0, 0],
+      [1, 1],
+    ]);
+    const [, empty] = groupByTime(orders, {
+      index: "at",
+      unit: "month",
+      values: { total: "count" },
+    });
+    expect(empty?.total).toBeNull();
+  });
+
   it("leaves a sum missing where there are rows but no values: that isn't zero", () => {
     const rows = [
       { at: "2026-01-01", total: null },
