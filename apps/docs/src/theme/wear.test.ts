@@ -43,7 +43,9 @@ describe("a theme that the site wears", () => {
     expect(css).not.toMatch(/@layer|:host|\/\*/);
     expect(css).toContain("html:root,");
     expect(css).toContain("html.dark,");
-    expect(css).toContain("--popup-shadow:0 12px 32px oklch(0.18 0.02 265 / 0.2)");
+    expect(css).toContain(
+      "--popup-shadow:var(--glowyx-light-popup-shadow,0 12px 32px oklch(0.18 0.02 265 / 0.2));",
+    );
     expect(valid(css)).toEqual([]);
   });
 

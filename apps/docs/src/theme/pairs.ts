@@ -39,6 +39,16 @@ export const linkPairs = [
 
 const surfaces = ["background", "card", "popover"] as const;
 
+const steps = (kind: string, count: number) =>
+  Array.from({ length: count }, (_, i) => [kind, i + 1] as const);
+
+/** The words on a chart's own colours, 4.5:1: black or white, whichever reads better. */
+export const chartTextPairs = [
+  ...steps("chart", 12),
+  ...steps("chart-scale", 7),
+  ...steps("chart-diverging", 7),
+].map(([kind, step]) => [`${kind}-on-${step}`, `${kind}-${step}`] as const);
+
 /** What marks a control, its state or a value in a chart: 3:1. */
 export const edgePairs = [
   ...(["primary", "ring", "input", "destructive"] as const).flatMap((mark) =>
@@ -46,8 +56,8 @@ export const edgePairs = [
   ),
   ["ring", "muted"],
   ["primary", "muted"],
-  ...(["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] as const).flatMap((mark) =>
-    surfaces.map((surface) => [mark, surface] as const),
+  ...steps("chart", 12).flatMap(([kind, step]) =>
+    surfaces.map((surface) => [`${kind}-${step}`, surface] as const),
   ),
 ] as const;
 
@@ -79,20 +89,28 @@ export interface PairContrast {
   least: 4.5 | 3;
 }
 
-/**
- * The contrast of each pair in one mode, from its values by name: `{ "--primary": "oklch(…)" }`.
- * A pair whose colours aren't both written as `oklch(…)` is left out.
- */
-export function pairsOf(tokens: Readonly<Record<string, string>>): PairContrast[] {
-  const measure = (least: 4.5 | 3) => (pair: readonly [string, string]) => {
+const measured = (
+  tokens: Readonly<Record<string, string>>,
+  pairs: readonly (readonly [string, string])[],
+  least: 4.5 | 3,
+): PairContrast[] =>
+  pairs.flatMap((pair) => {
     const [mark, surface] = pair;
     const [top, under] = pair.map((name) => readOklch(tokens[`--${name}`]));
     if (!top || !under) return [];
     const ratio = contrast(oklchToRgb(top), oklchToRgb(under));
     return [{ name: `${mark} on ${surface}`, mark, surface, ratio, least }];
-  };
-  return [...textPairs.flatMap(measure(4.5)), ...edgePairs.flatMap(measure(3))];
-}
+  });
+
+/**
+ * The contrast of each pair in one mode, from its values by name: `{ "--primary": "oklch(…)" }`.
+ * A pair whose colours aren't both written as `oklch(…)` is left out. So are the words on a chart's
+ * colours: no colour in the middle has a text that stands out much more than 4.5:1.
+ */
+export const pairsOf = (tokens: Readonly<Record<string, string>>): PairContrast[] => [
+  ...measured(tokens, textPairs, 4.5),
+  ...measured(tokens, edgePairs, 3),
+];
 
 /** A mode's variables, each with the value it has there. */
 export const inMode = (
@@ -106,10 +124,11 @@ export function closestPair(
 ): PairContrast & { mode: "light" | "dark" } {
   const all = (["light", "dark"] as const).flatMap((mode) => {
     const named = Object.entries(inMode(values, mode)).map(([name, value]) => [`--${name}`, value]);
-    return pairsOf(Object.fromEntries(named)).map((pair) => ({ ...pair, mode }));
+    return measured(Object.fromEntries(named), [...textPairs, ...chartTextPairs], 4.5).map(
+      (pair) => ({ ...pair, mode }),
+    );
   });
-  const words = all.filter(({ least }) => least === 4.5);
-  return words.reduce((closest, pair) => (pair.ratio < closest.ratio ? pair : closest));
+  return all.reduce((closest, pair) => (pair.ratio < closest.ratio ? pair : closest));
 }
 
 /** A ratio as it may be printed next to "or better": cut, never rounded up. */
