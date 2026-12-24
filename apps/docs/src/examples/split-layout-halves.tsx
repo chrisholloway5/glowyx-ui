@@ -2,7 +2,7 @@ import { Button, SplitLayout, SplitLayoutAside, SplitLayoutMain } from "glowyx-u
 
 export default function SplitLayoutHalves() {
   return (
-    <SplitLayout equal align="center" className="max-w-4xl">
+    <SplitLayout equal align="center" stackBelow="sm" className="max-w-4xl">
       <SplitLayoutMain>
         <h3 className="font-semibold text-3xl">Bread that takes its time</h3>
         <p className="mt-3 text-muted-foreground leading-7">

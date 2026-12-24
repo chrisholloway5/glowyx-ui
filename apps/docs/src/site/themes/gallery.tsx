@@ -353,7 +353,11 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
         </Part>
       ) : null}
       {shownModes.length > 0 ? (
-        <Part id="modes" title="Modes" lead="What changes a whole page for a while.">
+        <Part
+          id="modes"
+          title="Modes"
+          lead="Changes that some people need, from a setting in your app or in their system."
+        >
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
             {shownModes.map((mode) => (
               <li key={mode.id} className="min-w-0 border-border border-t pt-4">

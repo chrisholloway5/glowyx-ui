@@ -1,4 +1,4 @@
-/** preset-radius.css: seven corner styles, from square to full. */
+/** preset-radius.css: seven corner styles, from square to pill. */
 import { type ShapeSheet, usage, type Values } from "./shape-sheet.ts";
 
 /**

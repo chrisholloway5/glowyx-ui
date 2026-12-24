@@ -169,18 +169,21 @@ function StylesInstallation({ item }: { item: StylesItem }) {
   );
 }
 
-/** What a class sets, as it stands in the file. A long list is told by its number. */
+/** What a class sets. A long list is told by its number and a long value by its first two lines: the file has it all. */
 const SAID = 4;
 
 function Sets({ sets: all }: Pick<ThemeClass, "sets">) {
   // `initial` only takes a variable away again, which a class outside may have set.
   const sets = all.filter(([, value]) => value !== "initial");
-  if (sets.length === 0) return null;
+  if (sets.length === 0)
+    return all.length > 0 ? (
+      <p className="text-muted-foreground text-sm">The default, to take a part back to it.</p>
+    ) : null;
   const more = sets.length - SAID;
   return (
     <p className="wrap-anywhere font-mono text-code text-muted-foreground leading-relaxed">
       {sets.slice(0, SAID).map(([name, value]) => (
-        <span key={name} className="block">
+        <span key={name} className="line-clamp-2">
           {name}: {value}
         </span>
       ))}
@@ -318,7 +321,8 @@ export function ModePage({ item, examples }: FilePage) {
   const css = readTheme(item.id);
   const [name] = classesOf(css);
   const ours = tokensOf(readTheme("theme"));
-  const changes = variablesIn(css);
+  // Tailwind's own, which draw a line around glass, are nobody's to set.
+  const changes = variablesIn(css).filter((change) => !change.name.startsWith("--tw-"));
   const rows = (mode: "light" | "dark"): ValueRow[] =>
     changes.flatMap((change): ValueRow[] => {
       const before = inMode(ours, mode)[change.name];
@@ -334,7 +338,7 @@ export function ModePage({ item, examples }: FilePage) {
       title={item.title}
       lead={item.description}
       path={back}
-      facts="Works on a whole page, over any theme."
+      facts="For a page or a part of it, over any theme."
       sections={[
         {
           id: "installation",
@@ -360,7 +364,7 @@ export function ModePage({ item, examples }: FilePage) {
           ? [
               {
                 id: "changes",
-                title: "What it changes",
+                title: "Its variables",
                 content: (
                   <>
                     <P>

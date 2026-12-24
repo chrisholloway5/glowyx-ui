@@ -144,7 +144,7 @@ export default {
   exampleTitles: {
     "list-detail-router": "With a router, and entries that load",
     "list-detail-three-columns": "Folders, list and content",
-    "list-detail-resizable": "A line to drag, and a third column",
+    "list-detail-resizable": "A line to drag, and a third column from 72rem on",
   },
   notes: [
     {

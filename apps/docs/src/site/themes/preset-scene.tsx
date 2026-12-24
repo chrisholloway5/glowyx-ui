@@ -67,13 +67,15 @@ export function PresetScene({
               {...(focused ? { "data-focused": "", className: drawnFocus } : {})}
             />
           </Field>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm">Save</Button>
-            <Button size="sm" variant="outline">
-              Cancel
-            </Button>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="flex items-center gap-2">
+              <Button size="sm">Save</Button>
+              <Button size="sm" variant="outline">
+                Cancel
+              </Button>
+            </span>
             {still ? null : (
-              <span className="ms-auto flex items-center gap-2 text-sm">
+              <span className="flex items-center gap-2 text-sm">
                 <Switch id={id} defaultChecked />
                 <label htmlFor={id}>Gift</label>
               </span>

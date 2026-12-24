@@ -51,12 +51,14 @@ const places = [
 
 export default function ExpandingPanelsPlaces() {
   return (
-    <ExpandingPanels label="Where to walk" className="h-[34rem] sm:h-96">
-      {places.map(({ id, title, text, src }) => (
-        <ExpandingPanel key={id} value={id} title={title} background={<Image src={src} alt="" />}>
-          <ExpandingPanelContent>{text}</ExpandingPanelContent>
-        </ExpandingPanel>
-      ))}
-    </ExpandingPanels>
+    <div className="@container w-full">
+      <ExpandingPanels label="Where to walk" className="h-[34rem] @min-[40rem]:h-96">
+        {places.map(({ id, title, text, src }) => (
+          <ExpandingPanel key={id} value={id} title={title} background={<Image src={src} alt="" />}>
+            <ExpandingPanelContent>{text}</ExpandingPanelContent>
+          </ExpandingPanel>
+        ))}
+      </ExpandingPanels>
+    </div>
   );
 }

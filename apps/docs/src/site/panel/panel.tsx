@@ -63,8 +63,8 @@ const WITHOUT_SCRIPT =
 
 const stages: Readonly<Record<Stage, string>> = {
   center:
-    "panel-light flex min-h-40 flex-1 flex-col items-center justify-center-safe p-6 @md:min-h-64 @3xl:min-h-80",
-  wide: "flex min-h-40 w-full flex-1 flex-col items-center justify-center-safe p-4 @md:min-h-64 @md:p-8 @3xl:min-h-80",
+    "panel-light flex min-h-40 flex-1 flex-col items-center justify-center-safe p-6 @md:min-h-64 @3xl:min-h-80 @3xl:px-5",
+  wide: "flex min-h-40 w-full flex-1 flex-col items-center justify-center-safe p-4 @md:min-h-64 @md:p-8 @3xl:min-h-80 @3xl:px-5",
   fill: "grid min-h-56 flex-1 *:min-h-full @md:min-h-80",
 };
 

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { items } from "../lists/items.ts";
 import type { PageItem } from "./item.ts";
-import { hasPage, isDrawn } from "./kinds.ts";
+import { hasPage, isDrawn, themeSort } from "./kinds.ts";
 import { fence, listMarkdown, llmsText, neededFor, pieceMarkdown } from "./markdown.ts";
 import { allPages } from "./pages.ts";
 import { REGISTRY_URL, SITE_URL } from "./site.ts";
@@ -144,8 +144,10 @@ describe("a piece's page as Markdown", () => {
 
   it("names the class of each theme that has one", () => {
     expect(
-      wrong((text, { kind }) => {
-        const [, name] = (kind === "theme" && /^ *\.(theme-[\w-]+) \{/m.exec(text)) || [];
+      wrong((text, { id, kind }) => {
+        // The page of a preset may name a theme's class too, to say how to change that theme.
+        const isTheme = kind === "theme" && themeSort(id) === "theme";
+        const [, name] = (isTheme && /^ *\.(theme-[\w-]+) \{/m.exec(text)) || [];
         return name !== undefined && !text.includes(`<html class="${name}">`);
       }),
     ).toEqual([]);

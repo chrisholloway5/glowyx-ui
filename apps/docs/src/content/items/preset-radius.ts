@@ -4,7 +4,7 @@ export default {
   kind: "theme",
   id: "preset-radius",
   title: "Corner presets",
-  description: "Seven corner styles, from square to full, for a page or a part of it.",
+  description: "Seven corner styles, from square to pill, for a page or a part of it.",
   category: "themes",
   keywords: ["border radius", "rounded corners", "square corners", "pill", "sharp", "roundness"],
   usage:

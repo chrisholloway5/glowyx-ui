@@ -16,7 +16,7 @@ export interface ThemeClass {
   sample: Sample;
   /** It changes something in dark mode alone. */
   darkOnly: boolean;
-  /** The variables it sets, as by day. */
+  /** The variables it sets by day. Of one that only changes something in dark mode, those by night. */
   sets: readonly (readonly [name: string, value: string])[];
 }
 
@@ -215,7 +215,7 @@ export function classesOf(css: string): ThemeClass[] {
     sample: sampleOf(rules.map(onItself).join("")),
     darkOnly: dark,
     sets: valuesIn(rules).flatMap((set): [string, string][] => {
-      const value = set.light ?? set.dark;
+      const value = dark ? (set.light ?? set.dark) : set.light;
       return value === undefined ? [] : [[set.name, value]];
     }),
   }));

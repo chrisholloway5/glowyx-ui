@@ -19,6 +19,7 @@ export default function ListDetailResizable() {
         open={open}
         onOpenChange={setOpen}
         listWidth="15rem"
+        narrowBelow="sm"
         resizable
         saveAs="repairs"
         labels={{ resize: "Resize the list of repairs", aside: "The repair in short" }}
