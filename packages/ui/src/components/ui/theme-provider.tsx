@@ -29,11 +29,14 @@ import {
 import { type ThemeSettings, themeClasses } from "../../lib/theme-settings.js";
 
 export interface ThemeState {
-  /** What the person chose, or the default. `undefined` on a server and until hydration is over. */
+  /**
+   * What the person chose, or the default. `undefined` on a server and until hydration is over, unless
+   * your app gives the provider its `mode`.
+   */
   mode: ThemeMode | undefined;
-  /** The mode one sees: `mode`, with the device's answer for `"system"`. `undefined` as long as `mode` is. */
+  /** The mode one sees: `mode`, with the device's answer for `"system"`. `undefined` until it is known. */
   resolvedMode: "light" | "dark" | undefined;
-  /** What the device asks for. `undefined` as long as `mode` is. */
+  /** What the device asks for. `undefined` on a server and until hydration is over. */
   systemMode: "light" | "dark" | undefined;
   /** The mode that this page has, whatever the person chose: `setMode` then does nothing. */
   forcedMode: "light" | "dark" | undefined;
@@ -314,6 +317,16 @@ function Store({
     applied.current = dressPage(look, applied.current, !transition);
     writeThemeColor(themeColor);
   }, [applyTo, hydrated, resolvedMode, settings, allowed, transition, themeColor]);
+  // An app that draws `<html>` itself writes the whole class anew when its own part of it changes, and
+  // later in the commit than an effect above runs. So look once more after each render.
+  useIsomorphicLayoutEffect(() => {
+    if (applyTo === "none" || !hydrated || !resolvedMode) return;
+    applied.current = dressPage(
+      { mode: resolvedMode, settings, allowed },
+      applied.current,
+      !transition,
+    );
+  });
 
   /** What a controlled provider was asked for last: a second change in one event builds on it. */
   const asked = useRef<ThemeSettings | undefined>(undefined);

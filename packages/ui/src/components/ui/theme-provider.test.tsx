@@ -301,6 +301,32 @@ it("knows nothing on a server, and hydrates without a difference", () => {
   box.remove();
 });
 
+it("stays on html when the app writes a class of its own there anew", () => {
+  // As a layout does that takes the classes from the cookie, or a font for the language.
+  const layout = (className: string) => (
+    <html lang="en" className={className} suppressHydrationWarning>
+      <head />
+      <body>
+        <ThemeProvider storage="none">
+          <Reader />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+  deviceIsDark = true;
+  root.className = "light";
+  root.innerHTML = renderToString(layout("light")).replace(/^<html[^>]*>|<\/html>$/g, "");
+  let page: Root | undefined;
+  act(() => {
+    page = hydrateRoot(document, layout("light"));
+  });
+  expect(classes()).toBe("dark");
+  act(() => page?.render(layout("font-greek")));
+  expect(classes()).toBe("dark font-greek");
+  expect(root.style.colorScheme).toBe("dark");
+  act(() => page?.unmount());
+});
+
 it("says what to add when there is no provider", () => {
   vi.spyOn(console, "error").mockImplementation(() => {});
   expect(() => render(<Reader />)).toThrow("useTheme needs a <ThemeProvider>");
