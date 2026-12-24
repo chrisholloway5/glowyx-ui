@@ -44,7 +44,7 @@ export const popupClasses = {
     "[:where(&>:not(svg)+:not([data-slot]))]:max-w-[calc(100%-3.5rem)]",
     // A shortcut that doesn't fit beside its label goes below it, at the item's end.
     "has-[>[data-slot=menu-shortcut]]:flex-wrap has-[>[data-slot=menu-shortcut]]:gap-y-0",
-    // The fill alone is 1.1:1 against the popup, so a line in `input` (3:1) marks the item.
+    // The fill alone is under 1.2:1 against the popup, so a line in `input` (3:1) marks the item.
     "data-highlighted:bg-muted data-highlighted:inset-ring data-highlighted:inset-ring-input",
     // The arrow keys stop at a disabled item. Half of `input` would be 1.7:1, half of this is 3.5:1.
     "data-disabled:pointer-events-none data-disabled:opacity-50 data-disabled:data-highlighted:inset-ring-foreground",
