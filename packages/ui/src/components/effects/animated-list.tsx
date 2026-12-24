@@ -127,7 +127,7 @@ function makeRoom(
   const above = items[(first < 0 ? items.length : first) - 1];
   if (above ? origin + above.offsetTop + above.offsetHeight <= edge : origin < edge) return;
 
-  // All sizes are read before the first animation starts, or each start would have the next one measure anew.
+  // Every size is read before the first animation starts: a start makes the next one measure anew.
   const moves: { el: HTMLElement; x: number; y: number }[] = [];
   for (const [el, to] of now) {
     const from = old.get(el);
@@ -303,7 +303,8 @@ export const AnimatedList = forwardRef<HTMLElement, AnimatedListProps>(function 
     } as CSSProperties,
     children: (
       <>
-        {/* First, so that last: on an item finds the last one. Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+        {/* First, so that last: on an item finds the last one. */}
+        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
         <style {...{ href: "glowyx-animated-list", precedence: "default" }}>{styles}</style>
         {markItems(children, { index: 0 })}
       </>
