@@ -179,10 +179,10 @@ const labelRows: PropDocs<FileUploadLabels> = {
     description: "The same line while files are held above it that don't fit.",
   },
   rules: {
-    type: "({ kinds, types, maxSize, maxFiles }) => string",
+    type: "({ kinds, types, minSize, maxSize, maxFiles }) => string",
     default: '"PDF or images, up to 10 MB each, 5 files at most"',
     description:
-      "What is allowed, written from accept, maxSize and maxFiles. An empty text shows none.",
+      "What is allowed, written from accept, minSize, maxSize and maxFiles. An empty text shows none.",
   },
   refused: {
     type: "(name, problem, rules) => string",
@@ -326,7 +326,7 @@ export default {
     {
       id: "form",
       title: "Sent with the form",
-      text: "Without `upload` the files go with the form, each under the `name`: exactly those in the list, also after one was removed. Files that were on the server already send their `value` or `id` as text, so your server knows which ones stay.",
+      text: "Without `upload` the files go with the form, each under the `name`: exactly those in the list, also after one was removed. Files that were on the server already send their `value` or `id` as text, so your server knows which ones stay. The `validate` of the Field and `onFormSubmit` get only the names, as one text with commas: take the files from the form's data.",
       code: 'const entries = formData.getAll("receipts");\nconst added = entries.filter((entry) => entry instanceof File);\nconst kept = entries.filter((entry) => typeof entry === "string");',
     },
     {

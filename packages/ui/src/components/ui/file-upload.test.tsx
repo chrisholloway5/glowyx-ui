@@ -177,6 +177,15 @@ describe("FileUpload", () => {
     expect(refused()).toEqual([]);
   });
 
+  it("names the least size, and calls no file empty that isn't", () => {
+    const { rerender } = render(<FileUpload minSize={1000} maxSize={2000} locale="en-US" />);
+    expect(screen.getByText("From 1 kB to 2 kB")).toBeVisible();
+    choose(file("Scan.pdf", undefined, 500));
+    expect(refused()).toEqual(["Scan.pdf is too small. It needs 1 kB or more."]);
+    rerender(<FileUpload minSize={1000} multiple locale="en-US" />);
+    expect(screen.getByText("At least 1 kB each")).toBeVisible();
+  });
+
   it("says a folder is one, and sums up very many", () => {
     render(<FileUpload maxFiles={2} />);
     drop(zone(), [new File([], "Holiday")], "Holiday");
@@ -481,6 +490,27 @@ describe("the parts of a FileUpload", () => {
     ]);
     fireEvent.click(screen.getByRole("button", { name: "Try Sea.png again" }));
     expect(screen.getAllByRole("progressbar")).toHaveLength(1);
+  });
+
+  it("keeps the focus in an item of your own when its file is tried again", async () => {
+    const { upload, task } = server();
+    render(
+      <FileUpload upload={upload}>
+        <FileUploadList>
+          {(each) => (
+            <FileUploadItem file={each}>
+              <FileUploadItemActions />
+            </FileUploadItem>
+          )}
+        </FileUploadList>
+      </FileUpload>,
+    );
+    choose(lease);
+    await task("Lease.pdf").fail();
+    screen.getByRole("button", { name: "Try Lease.pdf again" }).focus();
+    await userEvent.keyboard("{Enter}");
+    // Not on the cross beside it: a second press on Enter would remove the file.
+    expect(screen.getByRole("listitem")).toHaveFocus();
   });
 
   it("opens a file on the server in another tab, and shows a picture from there", () => {

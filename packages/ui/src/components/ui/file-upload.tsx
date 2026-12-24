@@ -103,7 +103,9 @@ export interface FileUploadRules {
   kinds: FileKind[];
   /** Single types that are taken: `"PDF"`, `"DOCX"`. */
   types: string[];
-  /** The most that one file may have, written out: `"10 MB"`. */
+  /** The least that one file has to have, written out: `"10 kB"`. `null` when it only mustn't be empty. */
+  minSize: string | null;
+  /** The most that one file may have: `"10 MB"`. */
   maxSize: string | null;
   maxFiles: number | null;
 }
@@ -169,7 +171,9 @@ function whyRefused(name: string, problem: FileUploadProblem, rules: FileUploadR
     case "too-large":
       return `${name} is too large. The limit is ${rules.maxSize}.`;
     case "too-small":
-      return `${name} is empty.`;
+      return rules.minSize
+        ? `${name} is too small. It needs ${rules.minSize} or more.`
+        : `${name} is empty.`;
     case "too-many":
       return `${name} was not added. The limit is ${files(rules.maxFiles ?? 1)}.`;
     case "duplicate":
@@ -185,12 +189,17 @@ const english: FileUploadLabels = {
   drop: (many) => (many ? "Drop files here" : "Drop a file here"),
   release: (many) => (many ? "Let go to add them" : "Let go to add it"),
   wrongType: "This type of file can't be added here",
-  rules: ({ kinds, types, maxSize, maxFiles }) => {
+  rules: ({ kinds, types, minSize, maxSize, maxFiles }) => {
     const names = [...types, ...kinds.map((kind) => plurals[kind] ?? kind)];
     const last = names.pop();
+    const size = minSize
+      ? maxSize
+        ? `from ${minSize} to ${maxSize}`
+        : `at least ${minSize}`
+      : maxSize && `up to ${maxSize}`;
     const text = [
       names.length > 0 ? `${names.join(", ")} or ${last}` : last,
-      maxSize && `up to ${maxSize}${maxFiles === 1 ? "" : " each"}`,
+      size && `${size}${maxFiles === 1 ? "" : " each"}`,
       maxFiles !== null && maxFiles > 1 && `${files(maxFiles)} at most`,
     ]
       .filter(Boolean)
@@ -463,6 +472,7 @@ export const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function File
   const many = multiple && maxFiles !== 1;
   const rules: FileUploadRules = {
     ...readAccept(accept),
+    minSize: minSize !== undefined && minSize > 1 ? formatBytes(minSize, { locale }) : null,
     maxSize: maxSize === undefined ? null : formatBytes(maxSize, { locale }),
     maxFiles: many ? (maxFiles ?? null) : 1,
   };
@@ -881,12 +891,15 @@ export const FileUploadDropzone = forwardRef<HTMLElement, FileUploadDropzoneProp
     });
     const isWrong = over && fits === false;
     const isRow = variant === "compact";
+    // Not the area as a whole: its button fades by itself.
+    const faded = disabled && "opacity-50 forced-colors:opacity-100";
 
     const line = (
       <span
         data-slot="file-upload-line"
         className={cn(
           "font-medium",
+          faded,
           isWrong && "text-destructive",
           // A phone has nothing to drop.
           !over && "[@media(hover:none)_and_(pointer:coarse)]:hidden",
@@ -900,13 +913,17 @@ export const FileUploadDropzone = forwardRef<HTMLElement, FileUploadDropzoneProp
         shape="circle"
         size={size}
         tone={isWrong ? "error" : over ? "brand" : "default"}
-        className="transition-colors duration-150 motion-reduce:transition-none"
+        className={cn("transition-colors duration-150 motion-reduce:transition-none", faded)}
       >
         <UploadIcon />
       </IconTile>
     );
     const allowed = rules && (
-      <span id={id} data-slot="file-upload-rules" className="text-muted-foreground text-xs/4">
+      <span
+        id={id}
+        data-slot="file-upload-rules"
+        className={cn("text-muted-foreground text-xs/4", faded)}
+      >
         {rules}
       </span>
     );
@@ -1128,7 +1145,7 @@ const OwnItem = forwardRef<HTMLElement, PartProps<"li"> & { file: UploadFile }>(
   const item = usePart(
     "li",
     "file-upload-item",
-    "relative flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-card-foreground text-sm wrap-anywhere data-[state=error]:border-destructive",
+    "relative flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-2.5 text-card-foreground text-sm wrap-anywhere focus-visible:outline-[3px] focus-visible:outline-offset-2 data-[state=error]:border-destructive",
     {
       ...props,
       children: (
@@ -1208,7 +1225,15 @@ export const FileUploadItemActions = forwardRef<HTMLSpanElement, FileUploadItemA
                 {...button}
                 data-slot="file-item-retry"
                 label={again(file.name)}
-                onClick={() => retry(file)}
+                onClick={({ currentTarget: pressed }) => {
+                  // This button goes. Not to the one beside it: a second Enter would remove the file.
+                  const item = pressed.closest<HTMLElement>("[data-slot=file-upload-item]");
+                  if (item && activeIn(pressed) === pressed) {
+                    item.tabIndex = -1;
+                    item.focus({ preventScroll: true });
+                  }
+                  retry(file);
+                }}
               >
                 <RotateCwIcon />
               </IconButton>
