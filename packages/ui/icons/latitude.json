@@ -1,0 +1,36 @@
+{
+  "id": "latitude",
+  "title": "Coordinates",
+  "category": "maps",
+  "tags": ["latitude", "longitude", "position", "gps coordinates"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [12, 12, 9.75]
+    },
+    {
+      "role": "cut",
+      "line": [3, 8.25, 21, 8.25]
+    },
+    {
+      "role": "cut",
+      "line": [3, 15.75, 21, 15.75]
+    },
+    {
+      "role": "cut",
+      "path": "M14.25 8.25c.75 4.5 0 10-1.5 13.5"
+    },
+    {
+      "role": "dot",
+      "circle": [14.25, 8.25, 2.25],
+      "clear": 1.5,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "circle": [14.25, 8.25, 1.5],
+      "clear": 1.5,
+      "only": "solid"
+    }
+  ]
+}

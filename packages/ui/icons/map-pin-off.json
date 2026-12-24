@@ -1,0 +1,14 @@
+{
+  "id": "map-pin-off",
+  "title": "Map pin off",
+  "category": "maps",
+  "tags": ["location hidden", "no address", "private place", "location off"],
+  "shapes": [
+    {
+      "part": "map-pin"
+    },
+    {
+      "part": "slash"
+    }
+  ]
+}

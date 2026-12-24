@@ -1,0 +1,22 @@
+{
+  "id": "street-view",
+  "title": "Street view",
+  "category": "maps",
+  "tags": ["panorama", "look around", "on site", "pedestrian"],
+  "shapes": [
+    {
+      "role": "line",
+      "ellipse": [12, 17.25, 9.75, 4.5]
+    },
+    {
+      "role": "body",
+      "points": [[7.5, 9.75, 2.25], [16.5, 9.75, 2.25], [14.25, 18, 1.5], [9.75, 18, 1.5]],
+      "close": true,
+      "clear": 1.5
+    },
+    {
+      "role": "body",
+      "circle": [12, 4.5, 2.25]
+    }
+  ]
+}
