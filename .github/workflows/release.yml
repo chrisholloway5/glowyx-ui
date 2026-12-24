@@ -22,6 +22,7 @@ jobs:
   check:
     name: Check the version
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       build: ${{ steps.check.outputs.build }}
       stage: ${{ steps.check.outputs.stage }}
@@ -53,6 +54,7 @@ jobs:
     needs: check
     if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     outputs:
       integrity: ${{ steps.package.outputs.integrity }}
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
@@ -86,6 +88,7 @@ jobs:
     needs: [check, gate, pack]
     if: github.event_name == 'release' && needs.check.outputs.stage == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: npm
     permissions:
       contents: read

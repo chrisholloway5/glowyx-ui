@@ -223,6 +223,13 @@ describe("release.yml", () => {
     expect(after).toContain("npm run build");
   });
 
+  // The limit is six hours otherwise, and no other release can start in that time.
+  it("stops a job that hangs", () => {
+    const own = jobs.filter((text) => text.includes("    runs-on: "));
+    expect(own.length).toBe(3);
+    for (const text of own) expect(text).toMatch(/^ {4}timeout-minutes: \d\d$/m);
+  });
+
   it("stages only for a published release, once the check, all of CI and the packing have passed", () => {
     expect(job("gate")).toContain("\n    uses: ./.github/workflows/ci.yml\n");
     expect(job("stage")).toContain("\n    needs: [check, gate, pack]\n");
