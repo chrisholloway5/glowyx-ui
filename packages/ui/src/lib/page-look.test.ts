@@ -186,9 +186,15 @@ describe("definePageLook", () => {
 });
 
 describe("checkPageLook", () => {
+  const file = readFileSync(join(import.meta.dirname, "page-look.ts"), "utf8");
+  // The theme has more colours than a look: those of the tones and most of the charts' follow by themselves.
+  const known = file.slice(0, file.indexOf("} as const")).matchAll(/^ {2}"?([\w-]+)"?: "oklch\(/gm);
+  const names = new Set(Array.from(known, ([, name]) => name));
   const colours = (values: Readonly<Record<string, string>>) =>
     Object.fromEntries(
-      Object.entries(values).filter(([, value]) => value.startsWith("oklch(")),
+      Object.entries(values).filter(
+        ([name, value]) => names.has(name) && value.startsWith("oklch("),
+      ),
     ) as LookColors;
   const [light, dark] = [colours(defaultTheme.light), colours(defaultTheme.dark)];
 
@@ -198,9 +204,7 @@ describe("checkPageLook", () => {
     expect(checkPageLook({ name: "empty", ...plain })).toEqual([]);
     // Each colour that stands in the file: a wrong one there shows as soon as the others are far off.
     for (const [mode, colors] of Object.entries({ light, dark })) {
-      const source = readFileSync(join(import.meta.dirname, "page-look.ts"), "utf8").split(
-        "const usualDark",
-      )[mode === "light" ? 0 : 1];
+      const source = file.split("const usualDark")[mode === "light" ? 0 : 1];
       for (const [name, value] of Object.entries(colors)) {
         expect(source).toMatch(
           new RegExp(`"?\\b${name}"?: "${value?.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")}"`),

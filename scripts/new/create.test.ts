@@ -93,8 +93,16 @@ describe("newPiece", () => {
     const { "glow-dark": _, ...light } = parseTokens(
       read("packages/ui/src/styles/tokens.css"),
     ).light;
-    expect(parseTokens(css).light).toEqual(light);
-    expect(Object.keys(parseTokens(css).dark)).toHaveLength(35);
+    // The tones' colours under the pointer as well, which the default theme states elsewhere.
+    const more = Object.keys(parseTokens(css).light).filter((name) => !(name in light));
+    expect(more.sort()).toEqual([
+      "destructive-active",
+      "destructive-hover",
+      "primary-active",
+      "primary-hover",
+    ]);
+    expect(parseTokens(css).light).toMatchObject(light);
+    expect(Object.keys(parseTokens(css).dark)).toHaveLength(Object.keys(light).length + 3);
     expect(css).toContain("\n  .theme-sample {");
     expect(css).not.toContain("color-scheme");
   });

@@ -1,5 +1,5 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
-import { type ReactNode, StrictMode, useRef, useState } from "react";
+import { type ReactNode, StrictMode, useRef, useState, version } from "react";
 import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -28,6 +28,9 @@ const inertCount = () => document.querySelectorAll("[inert]").length;
 const settle = () => act(async () => {});
 const focusOn = (element: HTMLElement) => act(() => element.focus());
 
+// React 18 knows no `inert` that is true.
+const inert = { inert: Number.parseInt(version, 10) < 19 ? "" : true } as object;
+
 function Site({ open, panel, extra }: { open: boolean; panel?: ReactNode; extra?: ReactNode }) {
   return (
     <>
@@ -38,7 +41,7 @@ function Site({ open, panel, extra }: { open: boolean; panel?: ReactNode; extra?
         <p>
           <button type="button">Open</button>
         </p>
-        <aside inert>
+        <aside {...inert}>
           <button type="button">Asleep</button>
         </aside>
         {extra}

@@ -183,6 +183,9 @@ describe("openDialog", () => {
     const below = screen.getByRole("dialog", { name: "First" });
     const { answer: second } = await askNow("Second");
     fireEvent.keyDown(below, { key: "Escape" });
+    // With React 18 the focus takes a little longer to get there.
+    const above = screen.getByRole("dialog", { name: "Second" });
+    await waitFor(() => expect(above.contains(document.activeElement)).toBe(true));
     await userEvent.keyboard("{Escape}");
     expect(await second).toBeUndefined();
     await waitFor(() => expect(screen.queryByText("Second")).toBeNull());
