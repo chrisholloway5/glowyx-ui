@@ -17,7 +17,14 @@ const selected = (page: Page, name?: string) =>
 
 test("a drag changes the number and is one commit, a press selects it", {
   tag: "@engines",
-}, async ({ page }) => {
+}, async ({ page, browserName }) => {
+  // Under a mouse that is only played, Firefox puts a locked pointer back to the middle and counts that
+  // as a move. A browser may refuse the lock, and then the drag goes on without it.
+  if (browserName === "firefox") {
+    await page.addInitScript(() => {
+      Element.prototype.requestPointerLock = () => Promise.reject(new Error("no lock"));
+    });
+  }
   await open(page);
   for (const [at, name, before] of [
     [0, "Width", 320],

@@ -43,6 +43,8 @@ test("the line stays under the pointer, and pushes the next one on", { tag: "@en
       "pointercancel",
       "gotpointercapture",
       "lostpointercapture",
+      "dragstart",
+      "selectstart",
     ]) {
       window.addEventListener(
         type,

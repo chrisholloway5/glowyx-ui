@@ -75,8 +75,9 @@ test("leaving the page stops the sound", { tag: "@engines" }, async ({ page }) =
   const audio = await player(page, "Walk").locator("audio").elementHandle();
   await player(page, "Walk").getByRole("button", { name: "Play, Walk" }).click();
   await expect
-    .poll(() => audio?.evaluate((audio) => (audio as HTMLAudioElement).currentTime))
-    .toBeGreaterThan(0.1);
+    // Not its time: WebKit on a computer without a loudspeaker plays, but stays where it is.
+    .poll(() => audio?.evaluate((audio) => (audio as HTMLAudioElement).paused))
+    .toBe(false);
   await page.getByRole("button", { name: "Leave" }).click();
   await expect
     .poll(() => audio?.evaluate((audio) => (audio as HTMLAudioElement).paused))

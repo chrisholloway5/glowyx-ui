@@ -33,7 +33,8 @@ for (const dir of ["ltr", "rtl"] as const) {
       dir === "ltr" ? "25" : "75",
     );
     // Past the edge it stays at the edge.
-    await page.mouse.move(box.x - 40, box.y - 40, { steps: 5 });
+    // Inside the window: outside it Firefox says nothing of the mouse here.
+    await page.mouse.move(Math.max(1, box.x - 40), Math.max(1, box.y - 40), { steps: 5 });
     await expect(code(picker)).toHaveValue(dir === "ltr" ? "#ffffff" : "#ff0000");
     await expect(page.getByLabel(`${dir} saved`)).toHaveText("");
     await page.mouse.up();
@@ -42,14 +43,15 @@ for (const dir of ["ltr", "rtl"] as const) {
     // The colour under the thumb of the hue is the one it gives.
     const hue = await boxOf(picker.locator("[data-slot=color-picker-hue]"));
     await page.mouse.click(hue.x + 10 + (hue.width - 20) / 3, hue.y + hue.height / 2);
-    await expect(picker.getByRole("slider", { name: "Hue" })).toHaveValue(
-      dir === "ltr" ? "120" : "240",
-    );
+    const slider = picker.getByRole("slider", { name: "Hue" });
+    // Firefox and Safari know only whole pixels, and one of them is more than a degree.
+    await expect
+      .poll(async () => Math.abs(Number(await slider.inputValue()) - (dir === "ltr" ? 120 : 240)))
+      .toBeLessThanOrEqual(2);
     // The key to the right goes to the right.
+    const before = Number(await slider.inputValue());
     await page.keyboard.press("ArrowRight");
-    await expect(picker.getByRole("slider", { name: "Hue" })).toHaveValue(
-      dir === "ltr" ? "121" : "239",
-    );
+    await expect(slider).toHaveValue(String(before + (dir === "ltr" ? 1 : -1)));
   });
 }
 

@@ -121,7 +121,21 @@ test("the caret stays in sight, beside the numbers too", { tag: "@engines" }, as
   await short.focus();
   for (let i = 0; i < 12; i++) await page.keyboard.press("Enter");
   await page.keyboard.type("x".repeat(70));
-  await expect.poll(() => caretIsInSight(page, "Short")).toEqual(inSight);
+  await expect
+    .poll(async () => {
+      const now = await caretIsInSight(page, "Short");
+      if (now.below) return now;
+      // How it lies there, for the browser that doesn't bring it into view.
+      const frame = short.locator("xpath=ancestor::*[@data-slot='code-field-frame']");
+      const lies = await frame.evaluate(({ scrollTop, scrollHeight, clientHeight, children }) => [
+        scrollTop,
+        scrollHeight,
+        clientHeight,
+        ...Array.from(children, (child) => child.getBoundingClientRect().height),
+      ]);
+      return { ...now, lies };
+    })
+    .toEqual(inSight);
   await page.keyboard.press("Home");
   await expect.poll(() => caretIsInSight(page, "Short")).toEqual(inSight);
   await page.keyboard.press("End");
