@@ -57,6 +57,15 @@ describe("SampleLogo", () => {
     expect(shape()).toBe(drawn({ mark: 5 }));
   });
 
+  it.each(["sans", "serif", "mono", "wide"] as const)(
+    "has a line high enough for its letters in %s, since what sticks out is cut off",
+    (typeface) => {
+      render(<SampleLogo name="Osterfen" typeface={typeface} size="lg" />);
+      // A font size after it would take it out again.
+      expect(screen.getByText("Osterfen")).toHaveClass("leading-normal", "truncate");
+    },
+  );
+
   it("draws no mark in the layout word", () => {
     render(<SampleLogo name="Osterfen" layout="word" />);
     expect(mark()).toBeNull();

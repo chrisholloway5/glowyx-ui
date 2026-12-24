@@ -290,7 +290,8 @@ export const SampleLogo = forwardRef<HTMLSpanElement, SampleLogoProps>(function 
         data-slot="sample-logo-name"
         // Or a long name would lose its beginning, and not its end, on a page from right to left.
         dir="auto"
-        className={cn("block min-w-0 max-w-full truncate leading-normal", typefaces[typeface])}
+        // The line's height comes last: `cn` drops one that stands before a font size.
+        className={cn("block min-w-0 max-w-full truncate", typefaces[typeface], "leading-normal")}
       >
         {name}
       </span>
