@@ -127,7 +127,8 @@ test("prints what stands there at rest, and goes on where it was", async ({ page
     matchMedia("print").addEventListener("change", ({ matches }) => {
       if (!matches) return;
       const { flat, phase } = el.dataset;
-      el.title = [el.style.getPropertyValue("--scene"), phase, flat === ""].join(" ");
+      const found = [el.style.getPropertyValue("--scene"), phase, flat === ""];
+      el.setAttribute("title", found.join(" "));
     });
   });
   await page.pdf();

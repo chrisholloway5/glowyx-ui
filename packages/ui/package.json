@@ -1453,6 +1453,10 @@
       "types": "./dist/components/ui/scroll-row.d.ts",
       "default": "./dist/components/ui/scroll-row.js"
     },
+    "./scroll-scene": {
+      "types": "./dist/components/effects/scroll-scene.d.ts",
+      "default": "./dist/components/effects/scroll-scene.js"
+    },
     "./scroll-to": {
       "types": "./dist/lib/scroll-to.d.ts",
       "default": "./dist/lib/scroll-to.js"
@@ -1688,6 +1692,10 @@
     "./text-copies": {
       "types": "./dist/lib/text-copies.d.ts",
       "default": "./dist/lib/text-copies.js"
+    },
+    "./text-highlight": {
+      "types": "./dist/components/effects/text-highlight.d.ts",
+      "default": "./dist/components/effects/text-highlight.js"
     },
     "./text-hue": {
       "types": "./dist/lib/text-hue.d.ts",

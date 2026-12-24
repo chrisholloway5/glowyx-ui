@@ -324,6 +324,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Scramble Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/scramble-text/) | Text that comes through as static and resolves into words. |
 | [Shimmer Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/shimmer-text/) | Muted text with a light that crosses it, rests, and crosses again. |
 | [Split Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/split-text/) | Text that arrives as light, letter by letter, and cools into its own colour. |
+| [Text Highlight](https://chrisholloway5.github.io/glowyx-ui/docs/components/text-highlight/) | Runs a marker over key words when the reader reaches them. |
 | [Typewriter](https://chrisholloway5.github.io/glowyx-ui/docs/components/typewriter/) | Text that types itself, each letter still lit as it lands. |
 
 ## Background effects
@@ -358,6 +359,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Orbit](https://chrisholloway5.github.io/glowyx-ui/docs/components/orbit/) | Icons or pictures that circle round something in the middle. |
 | [Press Ripple](https://chrisholloway5.github.io/glowyx-ui/docs/components/press-ripple/) | A soft wave of light from the point where something is pressed. |
 | [Pulse Ring](https://chrisholloway5.github.io/glowyx-ui/docs/components/pulse-ring/) | Rings that spread from a small thing people should notice. |
+| [Scroll Scene](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-scene/) | Holds a stage on the screen while scrolling moves what is on it. |
 | [Spotlight Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |
 | [Tilt Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/tilt-card/) | A card that turns towards the pointer while a blade of light slides through it. |
 

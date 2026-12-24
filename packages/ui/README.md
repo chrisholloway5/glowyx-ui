@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->363 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->365 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -140,9 +140,9 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Overlays** (19): Alert Dialog, Bottom Sheet, Confirm, Confirm Popover, Context Menu, Dialog, Dialog Host, Dialog Layout, Drawer, Drawer Layout, Hover Card, Menu [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#overlays)
 - **Feedback** (24): Alert, Alert Actions, Banner, Callout, Circular Progress, Cookie Consent, Empty State, Floating Card, Inline Message, Load State, Loading Overlay, Permission Prompt [and 12 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#feedback)
 - **Charts** (45): Area Chart, Bar Chart, Bar List, Box Plot, Bump Chart, Candlestick Chart, Cause Diagram, Chart Annotations, Chart Axis, Chart Frame, Chart Group, Chart Legend [and 33 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#charts)
-- **Text effects** (8): Blur Text, Count Up, Gradient Text, Rotating Text, Scramble Text, Shimmer Text, Split Text, Typewriter
+- **Text effects** (9): Blur Text, Count Up, Gradient Text, Rotating Text, Scramble Text, Shimmer Text, Split Text, Text Highlight, Typewriter
 - **Background effects** (6): Aurora, Beams, Grid Pattern, Particles, Seeded Art, Waves
-- **Interactive effects** (19): Animated List, Auto Height, Beam Connector, Border Beam, Click Burst, Dock, Expanding Panels, Flip Card, Hover Fill, Hover Highlight, Hover Swap, Image Trail [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#interactive-effects)
+- **Interactive effects** (20): Animated List, Auto Height, Beam Connector, Border Beam, Click Burst, Dock, Expanding Panels, Flip Card, Hover Fill, Hover Highlight, Hover Swap, Image Trail [and 8 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#interactive-effects)
 - **Animated icons** (17): Animated Icon, Chevron Toggle Icon, Copy Check Icon, Favourite Icons, Icon Swap, Menu Close Icon, Open Close Icons, Play Pause Icon, Plus Toggle Icon, Repeat Mode Icon, Search Close Icon, Send Stop Icon [and 5 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#icons)
 - **Chat and AI** (19): Agent Plan, Conversation List, Conversation Marker, Generated Image, Link Guard, Message, Message Editor, Microphone Picker, Model Mark, Prompt Commands, Prompt Input, Prompt Template [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#ai)
 - **Commerce** (22): Add to Cart Button, Add-on Picker, Address Display, Cart Button, Cart Line, Checkout Section, Coupon Field, Delivery Tracker, Order Summary, Pay Button, Payment Field Frame, Payment Mark [and 10 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#commerce)
@@ -153,7 +153,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->17,620 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->17,642 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

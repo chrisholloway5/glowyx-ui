@@ -3237,6 +3237,18 @@
       ]
     },
     {
+      "name": "text-highlight",
+      "type": "registry:ui",
+      "title": "Text Highlight",
+      "description": "Runs a marker over key words when the reader reaches them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/text-highlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "typewriter",
       "type": "registry:ui",
       "title": "Typewriter",
@@ -3520,6 +3532,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/pulse-ring.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-scene",
+      "type": "registry:ui",
+      "title": "Scroll Scene",
+      "description": "Holds a stage on the screen while scrolling moves what is on it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/scroll-scene.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11106,6 +11130,18 @@
       ]
     },
     {
+      "name": "use-focus-in-sight",
+      "type": "registry:hook",
+      "title": "useFocusInSight",
+      "description": "Scrolls to a focused control that a sticky or moved layer keeps out of sight.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-focus-in-sight.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-format-locale",
       "type": "registry:hook",
       "title": "useFormatLocale",
@@ -11262,6 +11298,18 @@
       ]
     },
     {
+      "name": "use-scroll-animation",
+      "type": "registry:hook",
+      "title": "useScrollAnimation",
+      "description": "Plays keyframes by scrolling instead of by time.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-scroll-animation.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-section-pointer",
       "type": "registry:hook",
       "title": "useSectionPointer",
@@ -11269,6 +11317,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-section-pointer.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-text-overlay",
+      "type": "registry:hook",
+      "title": "useTextOverlay",
+      "description": "Moves copies of letters or lines while the real text stays one piece.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-text-overlay.ts",
           "type": "registry:hook"
         }
       ]

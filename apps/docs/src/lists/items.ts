@@ -627,6 +627,7 @@ import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollRowItem from "../content/items/scroll-row.ts";
+import scrollSceneItem from "../content/items/scroll-scene.ts";
 import scrollToItem from "../content/items/scroll-to.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchCloseIconItem from "../content/items/search-close-icon.ts";
@@ -703,6 +704,7 @@ import tagsInputItem from "../content/items/tags-input.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import textCopiesItem from "../content/items/text-copies.ts";
+import textHighlightItem from "../content/items/text-highlight.ts";
 import textHueItem from "../content/items/text-hue.ts";
 import textMaskItem from "../content/items/text-mask.ts";
 import textPiecesItem from "../content/items/text-pieces.ts";
@@ -791,6 +793,7 @@ import useFieldGroupItem from "../content/items/use-field-group.ts";
 import useFileDropItem from "../content/items/use-file-drop.ts";
 import useFitScaleItem from "../content/items/use-fit-scale.ts";
 import useFocusHandoverItem from "../content/items/use-focus-handover.ts";
+import useFocusInSightItem from "../content/items/use-focus-in-sight.ts";
 import useFocusTrapItem from "../content/items/use-focus-trap.ts";
 import useFocusWithinItem from "../content/items/use-focus-within.ts";
 import useFormResetItem from "../content/items/use-form-reset.ts";
@@ -846,6 +849,7 @@ import useRevealItem from "../content/items/use-reveal.ts";
 import useRevealInvalidItem from "../content/items/use-reveal-invalid.ts";
 import useRovingFocusItem from "../content/items/use-roving-focus.ts";
 import useRunningItem from "../content/items/use-running.ts";
+import useScrollAnimationItem from "../content/items/use-scroll-animation.ts";
 import useScrollLockItem from "../content/items/use-scroll-lock.ts";
 import useScrollProgressItem from "../content/items/use-scroll-progress.ts";
 import useScrollRestoreItem from "../content/items/use-scroll-restore.ts";
@@ -863,6 +867,7 @@ import useStickToBottomItem from "../content/items/use-stick-to-bottom.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
 import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
+import useTextOverlayItem from "../content/items/use-text-overlay.ts";
 import useThemeScopeItem from "../content/items/use-theme-scope.ts";
 import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
 import useTightRowItem from "../content/items/use-tight-row.ts";
@@ -1172,6 +1177,7 @@ export const items: readonly Item[] = [
   scrambleTextItem,
   shimmerTextItem,
   splitTextItem,
+  textHighlightItem,
   typewriterItem,
   auroraItem,
   beamsItem,
@@ -1196,6 +1202,7 @@ export const items: readonly Item[] = [
   orbitItem,
   pressRippleItem,
   pulseRingItem,
+  scrollSceneItem,
   spotlightCardItem,
   tiltCardItem,
   animatedIconItem,
@@ -1777,6 +1784,7 @@ export const items: readonly Item[] = [
   useChartRangeItem,
   useCurrentLinkItem,
   useFocusHandoverItem,
+  useFocusInSightItem,
   useFormatLocaleItem,
   useFormResetItem,
   useFrameItem,
@@ -1790,7 +1798,9 @@ export const items: readonly Item[] = [
   useRevealItem,
   useRevealInvalidItem,
   useRunningItem,
+  useScrollAnimationItem,
   useSectionPointerItem,
+  useTextOverlayItem,
   useThemeScopeItem,
   useTightRowItem,
   variantOptionsItem,

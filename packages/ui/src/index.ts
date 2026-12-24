@@ -496,6 +496,13 @@ export {
   type ScrambleTextProps,
 } from "./components/effects/scramble-text.js";
 export {
+  ScrollScene,
+  type ScrollSceneOwnProps,
+  type ScrollSceneProps,
+  ScrollSceneStage,
+  type ScrollSceneStageProps,
+} from "./components/effects/scroll-scene.js";
+export {
   SeededArt,
   type SeededArtOwnProps,
   type SeededArtProps,
@@ -515,6 +522,11 @@ export {
   type SpotlightCardOwnProps,
   type SpotlightCardProps,
 } from "./components/effects/spotlight-card.js";
+export {
+  TextHighlight,
+  type TextHighlightOwnProps,
+  type TextHighlightProps,
+} from "./components/effects/text-highlight.js";
 export {
   TiltCard,
   type TiltCardOwnProps,

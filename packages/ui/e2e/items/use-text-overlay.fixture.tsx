@@ -8,7 +8,7 @@ declare global {
   interface Window {
     overlays: Record<string, TextOverlay>;
     /** Covers a text, and says how many copies there are and how far off the worst is, in px. */
-    missOf: (name: string, by: By) => { copies: number; off: number };
+    copyMissOf: (name: string, by: By) => { copies: number; off: number };
   }
 }
 window.overlays = {};
@@ -30,7 +30,7 @@ function lettersOf(root: Element) {
   return found;
 }
 
-window.missOf = (name, by) => {
+window.copyMissOf = (name, by) => {
   const all = document.querySelector(`[data-testid="${name}"]`) as HTMLElement;
   const [text, layer] = [all.children[0], all.children[1]] as [HTMLElement, HTMLElement];
   const copies = window.overlays[name]?.cover(by) ?? [];

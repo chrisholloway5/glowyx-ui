@@ -4,7 +4,7 @@ import { fixture } from "../support.js";
 const open = fixture("../items/use-text-overlay.fixture");
 
 const missOf = (page: Page, name: string, by: "line" | "word" | "letter") =>
-  page.evaluate(([name, by]) => window.missOf(name, by), [name, by] as const);
+  page.evaluate(([name, by]) => window.copyMissOf(name, by), [name, by] as const);
 
 test("copies lie on the letters of the text", { tag: "@engines" }, async ({
   page,
