@@ -44,7 +44,9 @@ describe("the pairs of a theme", () => {
 
   it("know how much each state of a control mixes", () => {
     const button = "lib/button-variants.ts";
-    expect(found(button, /hover:bg-primary\/(\d+)/g)).toEqual([shares.hovered]);
+    expect(found(button, /--theme\(--color-primary\)_(\d+)%,transparent/g)).toEqual([
+      shares.hovered,
+    ]);
     expect(found(button, /--color-foreground\/(\d+)%\)\]/g)).toEqual([
       shares.pressed,
       shares.pressedLink,
