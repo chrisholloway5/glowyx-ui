@@ -384,15 +384,27 @@ export const FormActions = forwardRef<HTMLElement, FormActionsProps>(function Fo
       // Actions that stick do so within their parent, so nothing outside it gets under them.
       const parent = sticky && bar.parentElement;
       if (!parent) return;
+      let pressed: EventTarget | null = null;
+      const onPress = ({ target }: MouseEvent) => {
+        pressed = target;
+        // The browser moves the focus as soon as this event is over.
+        setTimeout(() => {
+          pressed = null;
+        });
+      };
       const onFocus = ({ target }: FocusEvent) => {
         const field = target as HTMLElement;
-        // A button under a pointer stays where it is: it would move away before the click.
-        if (bar.contains(field) || !field.matches(":focus-visible")) return;
+        // What is under a pointer stays where it is: it would move away before the click.
+        if (bar.contains(field) || field.contains(pressed as Node | null)) return;
         // By then the browser has scrolled by itself.
         requestAnimationFrame(() => uncover(field, bar));
       };
+      parent.addEventListener("mousedown", onPress, true);
       parent.addEventListener("focusin", onFocus);
-      return () => parent.removeEventListener("focusin", onFocus);
+      return () => {
+        parent.removeEventListener("mousedown", onPress, true);
+        parent.removeEventListener("focusin", onFocus);
+      };
     },
     [sticky],
   );
@@ -407,9 +419,10 @@ export const FormActions = forwardRef<HTMLElement, FormActionsProps>(function Fo
       stackOnPhone &&
         "max-sm:flex-col max-sm:flex-nowrap max-sm:items-stretch max-sm:[&>:first-child:not(:only-child)]:me-0",
       sticky &&
+        // `data-sticky:`, because styles.css leaves the bare word out: it stands in too many comments.
         // The shadow covers the focus rings of the fields that pass under it. A margin would do so as
         // well, but make a parent without padding scroll sideways.
-        "sticky bottom-(--glowyx-inset-bottom,0px) z-10 border-border border-t bg-(--glowyx-form-actions-fill,var(--background)) pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[-0.25rem_0_var(--glowyx-form-actions-fill,var(--background)),0.25rem_0_var(--glowyx-form-actions-fill,var(--background))]",
+        "data-sticky:sticky bottom-(--glowyx-inset-bottom,0px) z-10 border-border border-t bg-(--glowyx-form-actions-fill,var(--background)) pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[-0.25rem_0_var(--glowyx-form-actions-fill,var(--background)),0.25rem_0_var(--glowyx-form-actions-fill,var(--background))]",
     ),
     props,
     ref,

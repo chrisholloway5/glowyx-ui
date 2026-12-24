@@ -13,6 +13,14 @@ import {
   FormSectionHeader,
   FormSectionTitle,
   Input,
+  RadioGroup,
+  RadioGroupItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Textarea,
 } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
@@ -68,6 +76,18 @@ function App() {
                 <Input />
               </Field>
             ))}
+            <Field name="country">
+              <FieldLabel>Country</FieldLabel>
+              <Select required>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="pt">Portugal</SelectItem>
+                </SelectContent>
+              </Select>
+            </Field>
+            <div style={{ height: 600 }} />
           </FormSectionContent>
         </FormSection>
         <FormActions sticky>

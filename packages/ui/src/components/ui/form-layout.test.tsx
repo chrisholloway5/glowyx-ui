@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { renderToString } from "react-dom/server";
@@ -196,8 +196,6 @@ describe("FormActions", () => {
     const scrolled = vi.fn();
     for (const el of [covered, clear]) {
       el.scrollIntoView = () => scrolled(el, el.style.scrollMarginBottom);
-      // jsdom doesn't know :focus-visible, which an input always has while it has the focus.
-      vi.spyOn(el, "matches").mockReturnValue(true);
     }
     const focus = async (el: HTMLElement) => {
       act(() => el.focus());
@@ -212,6 +210,10 @@ describe("FormActions", () => {
     await focus(covered);
     expect(scrolled.mock.calls).toEqual([[covered, "68px"]]);
     expect(covered.style.scrollMarginBottom).toBe("");
+    // Under a pointer it stays, or the click would miss it.
+    fireEvent.mouseDown(covered);
+    await focus(covered);
+    expect(scrolled).toHaveBeenCalledTimes(1);
     rerender(form(false));
     await focus(covered);
     expect(scrolled).toHaveBeenCalledTimes(1);

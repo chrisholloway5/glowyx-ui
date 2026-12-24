@@ -55,6 +55,7 @@ for (const dir of ["ltr", "rtl"] as const) {
     await open(page, { dir });
     const actions = page.locator("[data-slot=form-actions]");
     await input(page, "Question 1").first().focus();
+    await expect(actions).toBeInViewport({ ratio: 0.9 });
     for (let i = 2; i <= 24; i++) {
       await page.keyboard.press("Tab");
       const field = input(page, new RegExp(`^Question ${i}$`));
@@ -70,6 +71,26 @@ for (const dir of ["ltr", "rtl"] as const) {
     expect(y + height).toBeLessThanOrEqual(501);
   });
 }
+
+test("buttons that stick don't cover a wrong field either that the form goes to", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 500 });
+  await open(page);
+  const country = page.getByRole("combobox", { name: "Country" });
+  // Close to the foot of the window, where the browser finds it in view.
+  await country.evaluate((element) => element.scrollIntoView({ block: "end" }));
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(country).toBeFocused();
+  const actions = await box(page.locator("[data-slot=form-actions]"));
+  expect(actions.y).toBeLessThan(500);
+  await expect
+    .poll(async () => {
+      const { y, height } = await box(country);
+      return y + height <= actions.y;
+    })
+    .toBe(true);
+});
 
 test("nothing scrolls sideways on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 600 });
