@@ -107,6 +107,12 @@ describe("createMediaStore", () => {
     expect(listener).toHaveBeenCalledTimes(3);
   });
 
+  it("hears that enough has come to play through", () => {
+    const { store, element } = attached({ readyState: 3 });
+    tell(element, "canplaythrough", { readyState: 4 });
+    expect(store.getState().readyState).toBe(4);
+  });
+
   it("knows a live stream, and a length that isn't known yet", () => {
     const { store, element } = attached({ duration: Number.NaN, seekable: ranges() });
     expect(store.getState()).toMatchObject({ duration: null, live: false, seekable: null });
@@ -176,6 +182,9 @@ describe("createMediaStore", () => {
     expect(element.currentTime).toBe(0);
     set(element, { duration: Number.NaN, seekable: ranges() });
     actions.seek(500);
+    expect(element.currentTime).toBe(500);
+    // jsdom takes any number; a browser throws at one without an end.
+    actions.seek(Number.POSITIVE_INFINITY);
     expect(element.currentTime).toBe(500);
   });
 

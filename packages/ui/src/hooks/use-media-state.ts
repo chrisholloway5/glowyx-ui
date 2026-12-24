@@ -88,7 +88,7 @@ const initial: MediaState = {
 const errors = [null, "aborted", "network", "decode", "unsupported"] as const;
 
 const events =
-  "play playing pause ended waiting seeking seeked timeupdate durationchange loadstart loadedmetadata loadeddata canplay progress emptied volumechange ratechange error".split(
+  "play playing pause ended waiting seeking seeked timeupdate durationchange loadstart loadedmetadata loadeddata canplay canplaythrough progress emptied volumechange ratechange error".split(
     " ",
   );
 
@@ -255,7 +255,9 @@ export function createMediaStore(): MediaStore {
     const start = seekable.length ? seekable.start(0) : 0;
     const end = seekable.length ? seekable.end(seekable.length - 1) : duration;
     // Before its length is known the browser keeps the time, and begins there.
-    element.currentTime = Math.max(start, Math.min(time, Number.isFinite(end) ? end : time));
+    const target = Math.max(start, Math.min(time, Number.isFinite(end) ? end : time));
+    // The end of something without a known end: a browser throws at that.
+    if (Number.isFinite(target)) element.currentTime = target;
     refresh();
   }
 
