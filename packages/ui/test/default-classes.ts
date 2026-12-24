@@ -11,9 +11,9 @@ export function defaultClasses(of: Element | string | null | undefined): string[
     .filter((name) => name !== "" && !name.includes("revert-layer"));
 }
 
-/** Without our variables: `var(--glowyx-line,1px)` is `1px`. */
+/** Without our variables, and without a caller's `shadow-red-500`: `var(--glowyx-line,1px)` is `1px`. */
 function settled(name: string): string {
-  const [read] = /var\(--glowyx-[\w-]+,/.exec(name) ?? [];
+  const [read] = /var\(--(?:glowyx-[\w-]+|tw-shadow-color),/.exec(name) ?? [];
   if (!read) return name;
   const start = name.indexOf(read);
   const from = start + read.length;
