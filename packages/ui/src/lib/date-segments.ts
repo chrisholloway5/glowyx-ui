@@ -376,8 +376,8 @@ export function dateRules(options: DateRulesOptions): DateSegmentRules {
     start: (part, now) => {
       const begin = has("year") ? now : now.slice(11);
       const at = limitProblem(tokens, begin, min, max);
-      // Each text says more than the one before, or nothing about the part.
-      const texts = [now, startAt, at && (at === "too-early" ? min : max)];
+      // Each text goes before the one in front of it, as far as it says something about the part.
+      const texts = [now, at && (at === "too-early" ? min : max), startAt];
       const parts = Object.assign({}, ...texts.map((text) => text && readValue(text)));
       const number = (parts as DateSegmentParts)[part] ?? 0;
       const by = Math.min(Math.max(1, Math.trunc(step ?? 1) || 1), 60);

@@ -72,6 +72,7 @@ describe("limits", () => {
     expect(start("2028-03-01")).toBe(2028);
     expect(start(undefined, "2010-03-01")).toBe(2010);
     expect(start(undefined, undefined, "2027-01-01")).toBe(2027);
+    expect(start("2028-03-01", "2040-03-01", "2030-01-01")).toBe(2030);
   });
 });
 
