@@ -19,18 +19,22 @@ export interface IconGroup {
 
 /**
  * The classes of all cells, once on their list: written on each of a thousand, they would weigh more
- * than the names. Every box has its size from the start, so nothing moves when icons are drawn, and
- * the browser leaves out what is far from the window.
+ * than the names. A cell's size comes from its list alone (`contain-strict`) and its icon takes what
+ * the name leaves, so another size changes one value of each list and nothing in the cells.
+ * `content-visibility` would save a little more, and take the names out of Chrome's accessibility tree.
  */
 const listClass = [
   "grid grid-cols-[repeat(auto-fill,minmax(min(100%,5.75rem),1fr))] overflow-hidden rounded-lg border border-border",
-  "[&>li]:-me-px [&>li]:-mb-px [&>li]:h-[calc(var(--icon)+4.75rem)] [&>li]:border-border [&>li]:border-e [&>li]:border-b [&>li]:[content-visibility:auto]",
-  "[&_button]:grid [&_button]:size-full [&_button]:cursor-pointer [&_button]:grid-rows-[1fr_2rem] [&_button]:justify-items-center [&_button]:gap-2 [&_button]:px-1 [&_button]:pt-3 [&_button]:pb-2 [&_button]:text-muted-foreground [&_button]:text-xs [&_button]:leading-4",
+  "[&>li]:-me-px [&>li]:-mb-px [&>li]:contain-strict [&>li]:relative [&>li]:border-border [&>li]:border-e [&>li]:border-b",
+  "[&_button]:absolute [&_button]:inset-0 [&_button]:cursor-pointer [&_button]:text-xs [&_button]:leading-4",
   "[&_button]:scroll-mt-20 @2xl:[&_button]:scroll-mt-40 [&_button]:scroll-mb-6",
-  "[&_button:hover]:bg-muted [&_button:hover]:text-foreground [&_button:focus-visible]:outline-hidden [&_button:focus-visible]:ring-[3px] [&_button:focus-visible]:ring-ring [&_button:focus-visible]:ring-inset forced-colors:[&_button:focus-visible]:outline-2 forced-colors:[&_button:focus-visible]:-outline-offset-2",
-  "[&_svg]:size-(--icon) [&_svg]:self-center [&_svg]:text-(--ink) [&_svg]:fill-none",
-  "[&_span]:line-clamp-2 [&_span]:w-full [&_span]:wrap-anywhere [&_span]:text-center",
+  "[&_button:hover]:bg-muted [&_button:focus-visible]:outline-hidden [&_button:focus-visible]:ring-[3px] [&_button:focus-visible]:ring-ring [&_button:focus-visible]:ring-inset forced-colors:[&_button:focus-visible]:outline-2 forced-colors:[&_button:focus-visible]:-outline-offset-2",
+  "[&_svg]:absolute [&_svg]:inset-x-0 [&_svg]:top-4 [&_svg]:mx-auto [&_svg]:h-[calc(100%-4.75rem)] [&_svg]:fill-none",
+  "[&_span]:line-clamp-2 [&_span]:absolute [&_span]:inset-x-1 [&_span]:bottom-2.5 [&_span]:h-8 [&_span]:wrap-anywhere [&_span]:text-center [&_span]:text-muted-foreground [&_button:hover_span]:text-foreground",
 ].join(" ");
+
+/** A row: the icon, and what `listClass` keeps for the space round it and two lines of its name. */
+const rowOf = (size: number) => `calc(${size}px + 4.75rem)`;
 
 const Cell = memo(function Cell({
   id,
@@ -103,9 +107,7 @@ export function IconGrid({
       className="flex flex-col gap-10"
       style={
         {
-          "--icon": `${look.size}px`,
-          "--ink":
-            cssColor(look.color) === "currentColor" ? "var(--foreground)" : cssColor(look.color),
+          color: cssColor(look.color),
           ...(look.tone && { "--glowyx-icon-tone": look.tone / 100 }),
         } as React.CSSProperties
       }
@@ -128,7 +130,7 @@ export function IconGrid({
             className={
               quiet
                 ? "sr-only"
-                : "flex @2xl:scroll-mt-40 scroll-mt-20 items-baseline gap-2 font-semibold text-lg"
+                : "flex text-foreground @2xl:scroll-mt-40 scroll-mt-20 items-baseline gap-2 font-semibold text-lg"
             }
           >
             {href ? (
@@ -145,7 +147,7 @@ export function IconGrid({
               {icons.length}
             </span>
           </h2>
-          <ul className={listClass}>
+          <ul className={listClass} style={{ gridAutoRows: rowOf(look.size) }}>
             {icons.map(([icon, name, mirror]) => (
               <Cell
                 key={icon}

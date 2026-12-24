@@ -253,8 +253,12 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
               if (event.key === "ArrowDown" && cell) {
                 event.preventDefault();
                 cell.focus();
-              } else if (event.key === "Enter" && q.trim() && cell?.dataset.icon) {
-                open(cell.dataset.icon);
+              } else if (event.key === "Enter" && q.trim()) {
+                // The list may still be a letter behind.
+                const [best] = findPieces(rows, q).filter(
+                  ([id]) => !category || byId.get(id)?.category === category,
+                );
+                if (best) open(best[0]);
               }
             }}
             className="ps-9"
