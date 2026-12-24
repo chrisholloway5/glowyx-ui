@@ -106,6 +106,7 @@ test("the block page shows the code and three ways to install it", async ({ page
 
   // Hundreds of lines scroll in their own box, so the sections below stay within reach.
   for (const file of [code.locator("pre").first(), manual.locator("pre").last()]) {
+    await expect(file).not.toBeEmpty();
     const box = await file.evaluate((el) => [el.clientHeight, el.scrollHeight]);
     expect(box[0]).toBeLessThan(400);
     expect(box[1]).toBeGreaterThan(1000);
@@ -191,8 +192,11 @@ test("the gallery of templates shows each as a picture that nothing gets stuck i
   const entry = page.locator("main section li").first();
   await expect(entry.locator("iframe")).toHaveCount(1);
   await expect(page.frameLocator("main iframe").first().locator("main h1")).toBeVisible();
-  // Neither Tab nor a screen reader goes into it.
-  await page.locator("main").focus();
+  // Neither Tab nor a screen reader goes into it. With more templates a filter and links stand before it.
+  await entry.getByRole("link").evaluate((link) => {
+    const stops = [...document.querySelectorAll<HTMLElement>("main, main :is(a, button, input)")];
+    stops[stops.indexOf(link as HTMLElement) - 1]?.focus();
+  });
   await page.keyboard.press("Tab");
   await expect(entry.getByRole("link")).toBeFocused();
   await page.keyboard.press("Enter");

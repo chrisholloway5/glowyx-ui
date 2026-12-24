@@ -42,7 +42,7 @@ test("the sidebar opens the group you are in and marks the page", async ({ page 
   await group(page, "Charts").click();
   await sidebar.getByRole("link", { name: "Drawer", exact: true }).click();
   await expect(page.locator("main h1")).toHaveText("Drawer");
-  await expect(sidebar.getByRole("link", { name: "Line Chart" })).toBeVisible();
+  await expect(sidebar.getByRole("link", { name: "Line Chart", exact: true })).toBeVisible();
   await expect(dialog).not.toHaveAttribute("aria-current", "page");
 });
 
@@ -86,16 +86,20 @@ test("the sidebar opens at the page you are on, however far down its list", asyn
   await page.setViewportSize({ width: 1280, height: 420 });
   await page.goto("/docs/components/toggle-group/");
   const nav = sidebarOf(page);
-  await expect(nav.getByRole("link", { name: "Toggle Group" })).toBeInViewport({ ratio: 1 });
+  await expect(nav.getByRole("link", { name: "Toggle Group", exact: true })).toBeInViewport({
+    ratio: 1,
+  });
   expect(await nav.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
   await page.getByRole("link", { name: "Glowyx UI" }).first().click();
   await page.getByRole("link", { name: "Browse components" }).click();
   await expect(nav.getByRole("link", { name: "Components", exact: true })).toBeInViewport({
     ratio: 1,
   });
-  await page.locator("main").getByRole("link", { name: "Sparkline" }).click();
+  await page.locator("main").getByRole("link", { name: "Sparkline", exact: true }).click();
   await expect(page.locator("main h1")).toHaveText("Sparkline");
-  await expect(nav.getByRole("link", { name: "Sparkline" })).toBeInViewport({ ratio: 1 });
+  await expect(nav.getByRole("link", { name: "Sparkline", exact: true })).toBeInViewport({
+    ratio: 1,
+  });
 });
 
 test("on a phone the sidebar opens from a Browse docs button and closes after a choice", async ({
@@ -136,7 +140,10 @@ test("the list of components leads to each category, by a link or by its address
   await expect(charts).toBeInViewport();
   await page.goto("/docs/components/");
   await expect(charts).not.toBeInViewport();
-  await page.getByRole("navigation", { name: "Categories" }).getByText("Charts").click();
+  await page
+    .getByRole("navigation", { name: "Categories" })
+    .getByText("Charts", { exact: true })
+    .click();
   await expect(charts).toBeInViewport();
 });
 
