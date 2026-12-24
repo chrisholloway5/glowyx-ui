@@ -377,6 +377,67 @@
   flex-direction: column;
   gap: 0.5rem;
 }
+.home-styles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.home-styles > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.75rem 0.25rem 0.875rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.home-styles > div + div {
+  border-inline-start: 1px solid var(--border);
+}
+.home-styles svg {
+  width: min(4.5rem, 70%);
+  color: var(--foreground);
+}
+.home-icons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+.home-icons a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: calc(var(--radius) * 0.625);
+  padding: 0.875rem 0.25rem 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+.home-icons a > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.home-icons svg {
+  width: 1.75rem;
+  color: var(--foreground);
+}
+.home-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-height: 2rem;
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
 .home-lines {
   margin-top: 1.5rem;
   border-top: 1px solid var(--border);
@@ -456,14 +517,19 @@
   margin-inline-start: auto;
 }
 
-/* What answers the pointer and the keyboard. */
+/* What answers the pointer, the keyboard and what is typed. */
+.home-icons[data-stale] svg {
+  opacity: 0.35;
+}
 .home-made-of a:hover,
 .home-numbers a:hover,
 .home-face a:hover {
   color: var(--foreground);
   text-decoration: underline;
 }
-.home :is(.home-made-of, .home-numbers, .home-piece, .home-screens, .home-face) a:focus-visible {
+.home
+  :is(.home-made-of, .home-numbers, .home-piece, .home-screens, .home-face, .home-icons)
+  a:focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
@@ -472,6 +538,10 @@
   & > :is(.home-plate, .home-screen) {
     border-color: var(--foreground);
   }
+}
+.home-icons [data-in-hand] {
+  background: var(--muted);
+  color: var(--foreground);
 }
 
 @container home (width < 60rem) {
@@ -539,6 +609,9 @@
   }
   .home-facts > div {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .home-icons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .home-screens ul {
     flex-wrap: wrap;

@@ -9,12 +9,14 @@ import {
   useState,
 } from "react";
 import { LoadFailed } from "../load-failed";
+import type * as IconsFile from "./icon-finder";
 import type * as FormFile from "./reorder-form";
 import type * as WordsFile from "./your-words";
 
 /** What on this page answers a visitor, each in a file of its own. */
 interface Props {
   form: object;
+  icons: ComponentProps<typeof IconsFile.IconFinder>;
   words: ComponentProps<typeof WordsFile.YourWords>;
 }
 type Parts = { [P in keyof Props]: ComponentType<Props[P]> };
@@ -22,6 +24,7 @@ export type Part = keyof Props;
 
 const load: { [P in Part]: () => Promise<Parts[P]> } = {
   form: () => import("./reorder-form").then((file) => file.ReorderForm),
+  icons: () => import("./icon-finder").then((file) => file.IconFinder),
   words: () => import("./your-words").then((file) => file.YourWords),
 };
 
@@ -31,12 +34,13 @@ const drawn: Parts | undefined =
   typeof window === "undefined"
     ? {
         form: (require("./reorder-form") as typeof FormFile).ReorderForm,
+        icons: (require("./icon-finder") as typeof IconsFile).IconFinder,
         words: (require("./your-words") as typeof WordsFile).YourWords,
       }
     : undefined;
 
 /** What is said to be missing when its file can't be had. */
-const names: Record<Part, string> = { form: "form", words: "field" };
+const names: Record<Part, string> = { form: "form", icons: "field", words: "field" };
 
 /** A part's props belong to its name, which TypeScript loses once the two are apart. */
 type AnyPart = ComponentType<object>;

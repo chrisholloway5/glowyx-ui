@@ -4,6 +4,7 @@ import { Picture } from "../picture";
 import type { Width } from "../picture-src";
 import { SiteLink } from "../site-link";
 import { fontCount, inDigits, isThere, pick, templates } from "./facts";
+import { firstIcons, firstSample } from "./icon-picks";
 import { Later } from "./later";
 import { AllOf } from "./links";
 import { typefaces } from "./typefaces";
@@ -107,7 +108,7 @@ export function IconsDoor() {
       words={`${inDigits(counts.drawings)} drawings, each in five styles. Type a thing or a job.`}
       all={<AllOf href="/docs/icons/">All {inDigits(counts.drawings)} icons</AllOf>}
     >
-      <p>…</p>
+      <Later part="icons" props={{ first: firstIcons(), sample: firstSample() }} />
     </Door>
   );
 }
