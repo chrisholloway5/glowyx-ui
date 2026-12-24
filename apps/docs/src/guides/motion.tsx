@@ -35,6 +35,10 @@ export const guide: Guide = {
           </P>
           <Snippet file="page-motion.tsx" title="page-motion.tsx" />
           <P>
+            The icons come from lucide-react. If your app doesn't have it, run{" "}
+            <InlineCode>npm install lucide-react</InlineCode>.
+          </P>
+          <P>
             Put one <InlineCode>PauseButton</InlineCode> near the top of the page and pass{" "}
             <InlineCode>usePaused()</InlineCode> to each effect. There is no provider to add. This
             is the panel above, and its button works for this whole site:

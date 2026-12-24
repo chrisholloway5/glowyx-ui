@@ -1,14 +1,21 @@
+import { colorFamilies, systemFonts, typeScales } from "glowyx-ui";
+import { Fragment } from "react";
+import { type ThemeSort, themeSort } from "../content/kinds.ts";
 import { chartColoursCode } from "../content/shared/charts.ts";
 import { items } from "../lists/items.ts";
 import { CodeBlock } from "../site/code-block";
-import { A, GuideLink, List, Snippet, WhenThere } from "../site/guide-parts";
+import { A, GuideLink, List, Names, Snippet, WhenThere } from "../site/guide-parts";
 import { InlineCode, P } from "../site/prose";
 import { BrandSample } from "./brand-sample";
 import { TokenList } from "./token-list";
 import type { Guide } from "./types";
 
-/** Whether there are themes besides the one that the page is about. */
-const otherThemes = items.some(({ id, kind }) => kind === "theme" && id.startsWith("theme-"));
+/** The stylesheets of `themes/`, besides the theme that the page is about. */
+const sheets = (...sorts: ThemeSort[]) =>
+  items.flatMap(({ id, kind }) =>
+    kind === "theme" && id !== "theme" && sorts.includes(themeSort(id)) ? [id] : [],
+  );
+const otherThemes = sheets("theme").length > 0;
 
 /** What a Tailwind prefix asks for, wherever a theme or a mode has to win. */
 const NeedsLayer = ({ children }: { children: string }) => (
@@ -16,6 +23,16 @@ const NeedsLayer = ({ children }: { children: string }) => (
     {children}
   </GuideLink>
 );
+
+/** Names as code in a sentence. */
+function Codes({ names }: { names: readonly string[] }) {
+  return names.map((name, i) => (
+    <Fragment key={name}>
+      {i === 0 ? null : i === names.length - 1 ? " and " : ", "}
+      <InlineCode>{name}</InlineCode>
+    </Fragment>
+  ));
+}
 
 export const guide: Guide = {
   lead: (
@@ -83,6 +100,18 @@ export const guide: Guide = {
             <A href="/docs/components/theme-provider/#settings">Theme Provider</A>, which remembers
             what they chose.
           </P>
+          <List>
+            <li>
+              Without Tailwind, import the same files after <InlineCode>styles.css</InlineCode>.
+              With a Tailwind prefix, <NeedsLayer>they need a layer</NeedsLayer>.
+            </li>
+            <li>What you set by hand, as above, wins over a preset.</li>
+            <li>
+              For a part, <Names ids={["theme-scope"]} /> sets the classes, on the menus and dialogs
+              that open from it too:{" "}
+              <InlineCode>{'<ThemeScope brand="teal" density="compact">'}</InlineCode>.
+            </li>
+          </List>
         </>
       ),
     },
@@ -201,7 +230,10 @@ export const guide: Guide = {
           />
           <P>
             <A href="/docs/fonts/">Fonts</A> has typefaces that go with the components, and the
-            lines that load each one.
+            lines that load each one. To load none, import{" "}
+            <InlineCode>glowyx-ui/system-fonts.css</InlineCode> after the theme and put one of its
+            classes on the <InlineCode>html</InlineCode> element. They take fonts that devices have
+            already: <Codes names={Object.keys(systemFonts).map((name) => `font-stack-${name}`)} />.
           </P>
         </>
       ),
@@ -257,9 +289,10 @@ export const guide: Guide = {
           </P>
           <P>
             Menus, dialogs, tooltips and toasts are drawn at the end of the page, outside your
-            section, so they keep the page's theme. Put the class on their content as well if you
-            want them to match. <GuideLink to="dark-mode">Dark mode</GuideLink> covers the whole
-            page.
+            section, so they keep the page's theme. <Names ids={["theme-scope"]} /> in place of your
+            element gives them the section's: <InlineCode>{'<ThemeScope mode="dark">'}</InlineCode>.
+            By hand, put the class on their content as well.{" "}
+            <GuideLink to="dark-mode">Dark mode</GuideLink> covers the whole page.
           </P>
         </>
       ),
@@ -292,6 +325,37 @@ export const guide: Guide = {
             </GuideLink>
             .
           </P>
+        </>
+      ),
+    },
+    {
+      id: "for-your-own-elements",
+      title: "For your own elements",
+      content: (
+        <>
+          <P>
+            The package has more stylesheets, for what you draw yourself. Import one after the
+            theme:
+          </P>
+          <List>
+            <li>
+              <InlineCode>glowyx-ui/colors.css</InlineCode>: {colorFamilies.length} colours in
+              twelve steps, for light and dark. With Tailwind CSS v4 they are classes, such as{" "}
+              <InlineCode>bg-teal-3</InlineCode>, and without it variables, such as{" "}
+              <InlineCode>--glowyx-teal-3</InlineCode>. One colour alone has a file of its own, such
+              as <InlineCode>glowyx-ui/colors/teal.css</InlineCode>.
+            </li>
+            <li>
+              <InlineCode>glowyx-ui/type-scale.css</InlineCode>: sizes, line heights and weights for
+              text, as variables such as <InlineCode>--glowyx-text-title-lg-size</InlineCode>. A
+              class on the page or on a part picks one of these sets:{" "}
+              <Codes names={Object.keys(typeScales).map((name) => `type-${name}`)} />.
+            </li>
+            <li>
+              Ready classes with effects: <Names ids={sheets("style")} />. Their pages have the
+              lines to import.
+            </li>
+          </List>
         </>
       ),
     },

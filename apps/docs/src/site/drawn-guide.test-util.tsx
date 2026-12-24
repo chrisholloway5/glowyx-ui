@@ -11,7 +11,7 @@ import type { Guide } from "../guides/types";
 import { GuidePage } from "./pages/guide-page";
 
 // The first guide that a file draws loads the whole library, which takes its time on a busy machine.
-vi.setConfig({ testTimeout: 120_000 });
+vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 });
 
 /** For tests alone, in a file with `// @vitest-environment jsdom`. */
 export interface DrawnGuide {
