@@ -109,7 +109,10 @@ export interface PriceTiersOwnProps extends Pick<MoneySettings, "currency" | "lo
    * holds for those within it. The bills differ greatly. Default `"volume"`.
    */
   mode?: "volume" | "graduated" | undefined;
-  /** The least that can be ordered. The first step begins there. Default `1`. */
+  /**
+   * The least that can be ordered. By volume the first step begins there. Graduated steps count from
+   * the first piece all the same, since each piece is charged at its own. Default `1`.
+   */
   min?: number | undefined;
   /** What a saving is reckoned from. Default: the price of the first step. */
   basePrice?: MoneyAmount | undefined;
@@ -134,12 +137,12 @@ interface Step extends PriceTier {
   from: number;
 }
 
-/** The steps from the lowest up, each with its first quantity. */
-function stepsOf(tiers: readonly PriceTier[], min: number): Step[] {
-  let from = min;
+/** The steps from the lowest up, each with its first quantity. What ends before `first` is left out. */
+function stepsOf(tiers: readonly PriceTier[], first: number): Step[] {
+  let from = first;
   return [...tiers]
     .sort((a, b) => (a.upTo ?? Infinity) - (b.upTo ?? Infinity) || 0)
-    .filter(({ upTo }) => (upTo ?? Infinity) >= min)
+    .filter(({ upTo }) => (upTo ?? Infinity) >= first)
     .map((tier) => {
       const step = { ...tier, from };
       from = (tier.upTo ?? Infinity) + 1;
@@ -193,13 +196,13 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
   const write = (amount: MoneyAmount) =>
     money.format(amount, currency ? { digits: digitsOf(amount, currency) } : {});
 
-  const steps = stepsOf(tiers, min);
+  const steps = stepsOf(tiers, mode === "graduated" ? 1 : min);
   const quantity =
     givenQuantity === undefined || !Number.isFinite(givenQuantity)
       ? undefined
       : Math.floor(givenQuantity);
   const at =
-    quantity === undefined
+    quantity === undefined || quantity < min
       ? -1
       : steps.findIndex(({ from, upTo }) => quantity >= from && quantity <= (upTo ?? Infinity));
   const current = steps[at];
@@ -511,7 +514,7 @@ export const PriceTiers = forwardRef<HTMLDivElement, PriceTiersProps>(function P
           {...naming}
           value={current?.from ?? null}
           onValueChange={(from) => {
-            if (from !== null) onQuantityChange(from);
+            if (from !== null) onQuantityChange(Math.max(from, min));
           }}
           className="gap-0"
         >

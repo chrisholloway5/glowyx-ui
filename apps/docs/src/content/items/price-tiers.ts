@@ -26,7 +26,8 @@ const props: PropDocs<PriceTiersOwnProps> = {
   min: {
     type: "number",
     default: "1",
-    description: "The least that can be ordered. The first step begins there.",
+    description:
+      "The least that can be ordered. By volume the first step begins there. Graduated steps count from the first piece all the same.",
   },
   basePrice: {
     type: "number | string",

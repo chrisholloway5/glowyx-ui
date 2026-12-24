@@ -106,6 +106,24 @@ describe("the total", () => {
     expect(part("mode")).toBe("Each step's price holds for those within it, not for all.");
   });
 
+  it("counts from the first piece when it is graduated, whatever the least is", () => {
+    const onQuantityChange = vi.fn();
+    render(
+      <Tiers
+        mode="graduated"
+        min={5}
+        quantity={12}
+        onQuantityChange={onQuantityChange}
+        tiers={[{ upTo: 3, unitAmount: 20 }, ...tiers]}
+      />,
+    );
+    expect(texts("rowheader")).toEqual(["1 to 3", "4 to 10", "11 to 49", "50 or more"]);
+    expect(part("total")).toBe("Total for 12: 3 × €20.00 + 7 × €10.00 + 2 × €9.00 = €148.00");
+    // Its lowest quantity is less than can be ordered.
+    fireEvent.click(screen.getByRole("radio", { name: /^4 to 10/ }));
+    expect(onQuantityChange.mock.calls).toEqual([[5]]);
+  });
+
   it("marks the step in words too", () => {
     render(<Tiers quantity={12} />);
     expect(screen.getAllByRole("row")[2]).toHaveAttribute("data-selected");
