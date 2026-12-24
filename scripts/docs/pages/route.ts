@@ -36,12 +36,18 @@ export interface Route {
 
 export function route({ path, imports, before, page, full }: Route): string {
   const name = full ? "fullPageMetadata" : "pageMetadata";
-  return `${HEAD}${[...imports, `import { ${name} } from "@/site/page-metadata";`].join("\n")}
+  const all = [...imports, `import { ${name} } from "@/site/page-metadata";`];
+  // Where it stands alone a template is left out of search engines, so there is nothing to tell them.
+  if (!full) all.push(`import { StructuredData } from "@/site/structured-data";`);
+  const drawn = full
+    ? page
+    : `(\n    <>\n      <StructuredData path=${quote(path)} />\n      ${page}\n    </>\n  )`;
+  return `${HEAD}${all.join("\n")}
 ${before ? `\n${before}\n` : ""}
 export const metadata = ${name}(${quote(path)});
 
 export default function Page() {
-  return ${page};
+  return ${drawn};
 }
 `;
 }
