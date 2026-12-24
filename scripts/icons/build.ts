@@ -1,11 +1,24 @@
 /**
  * Writes the icons into packages/ui/dist/icons: one module per drawing with a component for each
- * style, their types, and an index of them all. Run: `node scripts/icons/build.ts [ids]`, without ids
+ * style, their types, and an index of them all. A drawing that hasn't changed comes from what an
+ * earlier build kept in node_modules/.cache, because working out five styles takes time. Run: `node scripts/icons/build.ts [ids]`, without ids
  * for the whole set. `--out <folder>` writes somewhere else; `--svg <folder>` also writes a plain SVG
  * file for each icon, `<style>/<id>.svg`, and icons.json with their titles, categories and tags.
  */
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { createHash } from "node:crypto";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { type Drawing, drawingIds, iconsFolder, readDrawing } from "./drawing.ts";
 import { type Art, art, type Style, styles, svg } from "./styles.ts";
@@ -62,21 +75,105 @@ export const indexSource = (ids: readonly string[], types = false) =>
     .map((id) => `export { ${list(id)} } from "./${id}.js";`)
     .join("\n")}\n`;
 
+/** What a drawing becomes, kept under the hash of everything that it is made from. */
+interface Kept {
+  hash: string;
+  source: string;
+  types: string;
+}
+
+const pathkit = createRequire(import.meta.url).resolve("pathkit-wasm/package.json");
+/** Beside the installed packages, so that checkouts which share those share this too. */
+const keptFile = join(dirname(realpathSync(pathkit)), "..", ".cache", "glowyx", "icons.json");
+/** Says what the last build of the whole set wrote in this checkout, and where. */
+const doneFile = join(iconsFolder, "../../../node_modules/.cache/glowyx/icons-done.txt");
+
+function readKept(file: string): Record<string, Kept> {
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    // There is none yet, or it is broken: every drawing is worked out again.
+    return {};
+  }
+}
+
+/** Another build may read or write the file at this moment, so it changes in one step. */
+function writeKept(file: string, kept: Record<string, Kept>): void {
+  const own = `${file}.${process.pid}`;
+  try {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(own, JSON.stringify(kept));
+    renameSync(own, file);
+  } catch {
+    // The icons are written all the same, and the next build takes longer.
+    rmSync(own, { force: true });
+  }
+}
+
+/** The hash of all that decides, beside a drawing's own file, what becomes of it. */
+function hashOfTools(from: string): string {
+  const files = (folder: string, ending: RegExp) =>
+    existsSync(folder)
+      ? readdirSync(folder)
+          .filter((name) => ending.test(name))
+          .sort()
+          .map((name) => join(folder, name))
+      : [];
+  const hash = createHash("sha256");
+  for (const file of [
+    pathkit,
+    ...files(import.meta.dirname, /(?<!\.test)\.ts$/),
+    ...files(join(from, "parts"), /\.json$/),
+  ]) {
+    hash.update(`${file.replace(/^.*[\\/]/, "")}\0`).update(readFileSync(file));
+  }
+  return hash.digest("hex");
+}
+
+/**
+ * Changes when a drawing comes, goes or is saved again. It doesn't open their files, because opening
+ * a thousand takes seconds on a busy machine.
+ */
+function printOf(ids: readonly string[], from: string, tools: string): string {
+  const hash = createHash("sha256").update(tools);
+  for (const id of ids) {
+    const { size, mtimeMs } = statSync(join(from, `${id}.json`));
+    hash.update(`${id} ${size} ${mtimeMs}\n`);
+  }
+  return hash.digest("hex");
+}
+
+/** The folder that has the whole set, and what it was made from. */
+const readDone = () => (existsSync(doneFile) ? readFileSync(doneFile, "utf8").split("\n") : []);
+
+/** Whether `out` still has what the last build of the whole set wrote from the same files. */
+function isDone(print: string, out: string, count: number): boolean {
+  const [folder, made] = readDone();
+  return (
+    folder === out &&
+    made === print &&
+    existsSync(out) &&
+    // A module and its types for each drawing, and those of the index.
+    readdirSync(out).length === 2 * count + 2
+  );
+}
+
 export interface BuildOptions {
   ids?: readonly string[];
   from?: string;
   out: string;
   svg?: string | undefined;
+  /** The file that keeps what a build made. Default: one in node_modules/.cache. */
+  kept?: string;
 }
 
 /** Builds some or all drawings. Returns what is wrong, and then has written nothing. */
-export function build({ ids, from = iconsFolder, out, svg: plain }: BuildOptions): string[] {
-  const drawings = (ids ?? drawingIds(from)).map((id) => readDrawing(id, from));
-  const problems = drawings.flatMap(({ id, problems }) =>
-    problems.map((problem) => `${id}: ${problem}`),
-  );
+export function build(options: BuildOptions): string[] {
+  const { ids, from = iconsFolder, out, svg: plain, kept: file = keptFile } = options;
+  const all = ids ?? drawingIds(from);
   const owners = new Map<string, string>();
-  for (const { id } of drawings) {
+  const problems: string[] = [];
+  for (const id of all) {
     for (const style of styles) {
       const name = componentName(id, style);
       const owner = owners.get(name);
@@ -84,26 +181,54 @@ export function build({ ids, from = iconsFolder, out, svg: plain }: BuildOptions
       owners.set(name, id);
     }
   }
+
+  const tools = hashOfTools(from);
+  const print = ids || plain ? undefined : printOf(all, from, tools);
+  if (print && problems.length === 0 && isDone(print, out, all.length)) return [];
+  const hashOf = (id: string) => {
+    const own = join(from, `${id}.json`);
+    const text = existsSync(own) ? readFileSync(own) : "";
+    return createHash("sha256").update(`${tools}\0${id}\0`).update(text).digest("hex");
+  };
+  const kept = readKept(file);
+  // Plain files need the drawings themselves.
+  const fresh = new Map(
+    all
+      .map((id) => [id, hashOf(id)] as const)
+      .filter(([id, hash]) => plain || kept[id]?.hash !== hash)
+      .map(([id, hash]) => [id, { hash, one: readDrawing(id, from) }]),
+  );
+  for (const [id, { one }] of fresh) {
+    problems.push(...one.problems.map((problem) => `${id}: ${problem}`));
+  }
   if (problems.length > 0) return problems;
 
+  if (readDone()[0] === out) rmSync(doneFile);
   // Whatever an earlier build left there is gone, but only when the whole set is written.
   if (!ids) rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   if (plain) for (const style of styles) mkdirSync(join(plain, style), { recursive: true });
-  for (const one of drawings) {
+  for (const [id, { hash, one }] of fresh) {
     const arts = new Map(styles.map((style) => [style, art(one, style)]));
-    writeFileSync(join(out, `${one.id}.js`), moduleSource(one.id, arts, one.mirror));
-    writeFileSync(join(out, `${one.id}.d.ts`), moduleTypes(one));
+    kept[id] = { hash, source: moduleSource(id, arts, one.mirror), types: moduleTypes(one) };
     if (!plain) continue;
-    for (const [style, drawn] of arts) {
-      writeFileSync(join(plain, style, `${one.id}.svg`), svg(drawn));
-    }
+    for (const [style, drawn] of arts) writeFileSync(join(plain, style, `${id}.svg`), svg(drawn));
   }
-  const all = drawings.map(({ id }) => id);
+  for (const id of all) {
+    const made = kept[id];
+    if (!made) continue;
+    writeFileSync(join(out, `${id}.js`), made.source);
+    writeFileSync(join(out, `${id}.d.ts`), made.types);
+  }
   writeFileSync(join(out, "index.js"), indexSource(all));
   writeFileSync(join(out, "index.d.ts"), indexSource(all, true));
+  if (fresh.size > 0) writeKept(file, kept);
+  if (print) {
+    mkdirSync(dirname(doneFile), { recursive: true });
+    writeFileSync(doneFile, `${out}\n${print}`);
+  }
   if (plain) {
-    const about = drawings.map(({ id, title, category, tags, mirror }) => ({
+    const about = Array.from(fresh.values(), ({ one: { id, title, category, tags, mirror } }) => ({
       id,
       title,
       category,

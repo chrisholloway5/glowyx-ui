@@ -1,10 +1,18 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { build, componentName, indexSource, moduleSource } from "./build.ts";
-import { readDrawing } from "./drawing.ts";
+import { iconsFolder, readDrawing } from "./drawing.ts";
 import { large, save, sheet } from "./sheet.ts";
 import { styles } from "./styles.ts";
 
@@ -61,6 +69,43 @@ it("writes nothing when a drawing is wrong", () => {
     "no-such-icon: there is no file no-such-icon.json",
   ]);
   expect(existsSync(out)).toBe(false);
+});
+
+it("keeps what it made until the drawing or a part of it changes", () => {
+  const from = join(folder, "drawings");
+  const out = join(folder, "built");
+  const kept = join(folder, "kept.json");
+  mkdirSync(from);
+  cpSync(join(iconsFolder, "parts"), join(from, "parts"), { recursive: true });
+  cpSync(join(iconsFolder, "bell.json"), join(from, "bell.json"));
+  const options = { ids: ["bell"], from, out, kept };
+  const built = () => {
+    expect(build(options)).toEqual([]);
+    return readFileSync(join(out, "bell.js"), "utf8");
+  };
+  const first = built();
+
+  // Marked, to see whether it is taken from there.
+  const mark = () => {
+    const made = JSON.parse(readFileSync(kept, "utf8"));
+    made.bell.source = "// kept";
+    writeFileSync(kept, JSON.stringify(made));
+  };
+  mark();
+  expect(built()).toBe("// kept");
+
+  const drawing = JSON.parse(readFileSync(join(from, "bell.json"), "utf8"));
+  writeFileSync(join(from, "bell.json"), JSON.stringify({ ...drawing, title: "Loud bell" }));
+  expect(built()).toBe(first);
+  expect(readFileSync(join(out, "bell.d.ts"), "utf8")).toContain("/** Loud bell, solid. */");
+
+  mark();
+  const part = join(from, "parts", "bell.json");
+  writeFileSync(part, `${readFileSync(part, "utf8")}\n`);
+  expect(built()).toBe(first);
+
+  writeFileSync(kept, "not JSON");
+  expect(built()).toBe(first);
 });
 
 it("draws sheets with a row for each drawing, light and dark", async () => {
