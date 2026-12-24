@@ -25,7 +25,7 @@ export default {
     class: "serif",
     scripts: ["Latin"],
     italic: true,
-    latinKb: 24,
+    latinKb: 25,
     suits: "headlines, posters and menus",
     goesWith: [
       {

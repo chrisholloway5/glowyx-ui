@@ -29,7 +29,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 24,
+    latinKb: 25,
     suits: "finance, dashboards and product pages",
     goesWith: [
       {

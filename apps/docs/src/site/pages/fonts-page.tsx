@@ -3,6 +3,7 @@ import { itemHref } from "../../content/kinds.ts";
 import { fontFiles } from "../../generated/font-files";
 import { items } from "../../lists/items.ts";
 import { DocsPage } from "../docs-page";
+import { inKb } from "../fonts/facts";
 import { stackOf } from "../fonts/family";
 import { FontLine } from "../fonts/font-line";
 import { FontsGallery } from "../fonts/fonts-gallery";
@@ -21,7 +22,7 @@ function Line({ item }: { item: Family }) {
   const own = ownSpecimen(item);
   const latin = isLatin(item);
   // Those of the letters it is made for: 20 kB of Latin ones say nothing of a font for Urdu.
-  const kb = latin ? about.latinKb : Math.round((fontFiles[id]?.ownBytes ?? 0) / 1024);
+  const kb = latin ? about.latinKb : inKb(fontFiles[id]?.ownBytes ?? 0);
   return (
     <FontLine
       row={{

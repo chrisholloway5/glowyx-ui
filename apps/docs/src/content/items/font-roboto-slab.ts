@@ -28,7 +28,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 33,
+    latinKb: 34,
     suits: "headings, labels and technical blogs",
     goesWith: [
       {

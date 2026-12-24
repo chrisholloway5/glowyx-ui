@@ -36,7 +36,7 @@ export default {
       },
     ],
     axesCss: "wdth.css",
-    latinKb: 29,
+    latinKb: 30,
     suits: "children, games and sweets",
     goesWith: [
       {

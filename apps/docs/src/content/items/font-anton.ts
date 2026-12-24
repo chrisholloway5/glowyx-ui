@@ -24,7 +24,7 @@ export default {
   about: {
     class: "display",
     scripts: ["Latin", "Vietnamese"],
-    latinKb: 18,
+    latinKb: 19,
     suits: "very large headlines and sale banners",
     goesWith: [
       {

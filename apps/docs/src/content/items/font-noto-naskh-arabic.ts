@@ -30,7 +30,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 19,
+    latinKb: 20,
     suits: "articles and books in Arabic",
     goesWith: [
       {

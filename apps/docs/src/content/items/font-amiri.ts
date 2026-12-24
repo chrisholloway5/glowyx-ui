@@ -24,7 +24,7 @@ export default {
     scripts: ["Arabic", "Latin"],
     languages: ["ar"],
     italic: true,
-    latinKb: 19,
+    latinKb: 20,
     suits: "Arabic books, poems and vocalised texts",
     goesWith: [
       {

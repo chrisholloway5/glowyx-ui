@@ -304,7 +304,7 @@ describe("the gallery", () => {
     await waitFor(() => expect(lines().length).toBeLessThan(families.length));
     const urdu = screen.getByRole("link", { name: "Noto Nastaliq Urdu", hidden: true });
     // Its Latin letters have 20 kB.
-    expect(urdu.closest("li")?.textContent).toContain("Arabic, 233 kB");
+    expect(urdu.closest("li")?.textContent).toContain("Arabic, 239 kB");
     expect(urdu.closest("li")?.hidden).toBe(true);
     const parts = screen.getByRole("link", { name: "Noto Sans JP", hidden: true }).closest("li");
     expect(parts?.textContent).toContain("Japanese, in parts");

@@ -29,7 +29,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 35,
+    latinKb: 36,
     suits: "code blocks for readers who like ligatures",
     goesWith: [
       {

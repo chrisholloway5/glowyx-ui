@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 47,
+    latinKb: 48,
     suits: "portfolios, fashion and headings in light weights",
     goesWith: [
       {

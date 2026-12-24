@@ -31,7 +31,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 32,
+    latinKb: 33,
     sliced: true,
     suits: "articles and books in traditional Chinese",
     goesWith: [

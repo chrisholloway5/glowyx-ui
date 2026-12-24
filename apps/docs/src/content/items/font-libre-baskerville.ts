@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 33,
+    latinKb: 34,
     suits: "law, universities and formal letters",
     goesWith: [
       {

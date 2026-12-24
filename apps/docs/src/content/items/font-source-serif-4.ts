@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "opsz.css",
     italic: true,
-    latinKb: 50,
+    latinKb: 51,
     suits: "articles, documentation and reports",
     goesWith: [
       {

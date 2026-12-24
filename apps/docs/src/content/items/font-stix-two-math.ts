@@ -31,7 +31,7 @@ export default {
   about: {
     class: "serif",
     scripts: ["Maths"],
-    latinKb: 394,
+    latinKb: 403,
     suits: "formulas on pages with STIX Two Text",
     goesWith: [
       {

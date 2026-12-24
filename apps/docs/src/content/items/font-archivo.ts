@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "wdth.css",
     italic: true,
-    latinKb: 34,
+    latinKb: 35,
     suits: "headlines of any width, news and documentation",
     goesWith: [
       {
