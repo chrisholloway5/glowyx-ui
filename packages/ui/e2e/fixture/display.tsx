@@ -117,6 +117,9 @@ const orders = [
   { id: "#1040", mark: { "data-selected": false } },
   { id: "#1039", mark: { "aria-selected": true } },
   { id: "#1038", mark: { "aria-selected": false } },
+  // What shadcn/ui's data table sets, with TanStack Table.
+  { id: "#1037", mark: { "data-state": "selected" } },
+  { id: "#1036", mark: { "data-state": false } },
 ];
 
 function Orders() {

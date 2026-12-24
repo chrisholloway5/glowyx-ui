@@ -1141,7 +1141,7 @@ const tableRowProps: Record<string, PropRow> = {
     type: "boolean",
     default: "false",
     description:
-      "Gives a selected row a background. The fill is faint, so keep a checkbox in the row as the sign.",
+      'Gives a selected row a background, as data-state="selected" does in code written for shadcn/ui. The fill is faint, so keep a checkbox in the row as the sign.',
   },
 };
 

@@ -100,15 +100,20 @@ describe("Table", () => {
           <TableRow data-selected={true} className="data-selected:bg-accent" />
           <TableRow data-selected={false} />
           <TableRow aria-selected={false} />
+          <TableRow data-state="selected" className="data-[state=selected]:bg-accent" />
+          <TableRow data-state="selected" />
         </TableBody>
       </Table>,
     );
-    const [selected, plain, unselected] = screen.getAllByRole("row");
+    const [selected, plain, unselected, fromShadcn, withoutClass] = screen.getAllByRole("row");
     expect(selected).toHaveAttribute("data-selected", "true");
     expect(selected).toHaveClass("data-selected:bg-accent");
     expect(selected).not.toHaveClass("data-selected:bg-primary/12");
     expect(plain).not.toHaveAttribute("data-selected");
     expect(unselected).toHaveAttribute("aria-selected", "false");
+    expect(fromShadcn).toHaveClass("data-[state=selected]:bg-accent");
+    expect(fromShadcn).not.toHaveClass("data-[state=selected]:bg-primary/12");
+    expect(withoutClass).toHaveClass("data-[state=selected]:bg-primary/12");
   });
 
   it("doesn't submit a surrounding form", async () => {

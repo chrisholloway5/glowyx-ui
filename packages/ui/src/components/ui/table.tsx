@@ -81,6 +81,8 @@ export const TableRow = forwardRef<HTMLElement, TableRowProps>(function TableRow
     cn(
       // Not muted: an avatar, a skeleton or a secondary badge would disappear in the row.
       "border-border border-b data-selected:bg-primary/12 aria-selected:bg-primary/12",
+      // What code written for shadcn/ui sets, as in TanStack Table's examples.
+      "data-[state=selected]:bg-primary/12 forced-colors:data-[state=selected]:outline-2",
       // Forced colours draw no fill of ours. A frame does it there and not Highlight behind the row,
       // which would leave the links, badges and muted text in its cells hard to read.
       "forced-colors:data-selected:outline-2 forced-colors:aria-selected:outline-2",

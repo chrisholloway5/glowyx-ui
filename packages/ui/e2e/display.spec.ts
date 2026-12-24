@@ -194,8 +194,10 @@ test("a selected row has a background, and one that says false has none", async 
     .locator("tbody tr")
     .evaluateAll((rows) => rows.map((row) => getComputedStyle(row).backgroundColor));
   const none = "rgba(0, 0, 0, 0)";
-  expect(fills.map((fill) => fill !== none)).toEqual([false, true, false, true, false, false]);
+  const marked = [false, true, false, true, false, true, false, false];
+  expect(fills.map((fill) => fill !== none)).toEqual(marked);
   expect(fills[1]).toBe(fills[3]);
+  expect(fills[1]).toBe(fills[5]);
 });
 
 for (const dark of [false, true]) {
@@ -357,7 +359,7 @@ for (const colorScheme of ["light", "dark"] as const) {
           }),
         );
       const frame = `2px ${await systemColor(page, "Highlight")}`;
-      expect(rows.map((row) => row.frame)).toEqual(["", frame, "", frame, "", ""]);
+      expect(rows.map((row) => row.frame)).toEqual(["", frame, "", frame, "", frame, "", ""]);
       const [plain, selected] = rows;
       // The fill keeps its transparency and takes the page's colour, so it is not seen.
       const rgb = (color = "") => color.match(/\d+/g)?.slice(0, 3);
