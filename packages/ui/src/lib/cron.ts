@@ -36,7 +36,7 @@ export type ParsedCron =
   | { schedule: CronSchedule; error?: undefined }
   | { schedule?: undefined; error: "empty" }
   | {
-      schedule?: undefined;
+      schedule?: never | undefined;
       /** There aren't five parts. */
       error: "fields";
       /** The first part that is missing. Left out when there are too many. */
@@ -45,7 +45,7 @@ export type ParsedCron =
       count: number;
     }
   | {
-      schedule?: undefined;
+      schedule?: never | undefined;
       /** A number is outside its part. */
       error: "range";
       field: CronPart;
@@ -55,7 +55,7 @@ export type ParsedCron =
       max: number;
     }
   | {
-      schedule?: undefined;
+      schedule?: never | undefined;
       /** Something that isn't cron, or that only some schedulers know. */
       error: "syntax";
       /** Left out for a word such as "@reboot", which stands for all five. */

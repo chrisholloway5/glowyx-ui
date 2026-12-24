@@ -120,7 +120,7 @@ interface YearCalendarBaseProps
   /** Nothing can be used. Default `false`. */
   disabled?: boolean | undefined;
   /** The moment on the server, so that its HTML can show this year and today. */
-  now?: DateSettings["now"];
+  now?: DateSettings["now"] | undefined;
   /** Your own words. Those you leave out are English, or a DateSettingsProvider's. */
   labels?:
     | { [Name in keyof YearCalendarLabels]?: YearCalendarLabels[Name] | undefined }
@@ -130,10 +130,10 @@ interface YearCalendarBaseProps
 export interface YearCalendarNoneProps extends YearCalendarBaseProps {
   /** What a press chooses: nothing, a day, or a first and a last day. Default `"none"`. */
   selection?: "none" | undefined;
-  value?: undefined;
-  defaultValue?: undefined;
-  onValueChange?: undefined;
-  acrossDisabled?: undefined;
+  value?: never | undefined;
+  defaultValue?: never | undefined;
+  onValueChange?: never | undefined;
+  acrossDisabled?: never | undefined;
 }
 
 export interface YearCalendarSingleProps extends YearCalendarBaseProps {
@@ -145,7 +145,7 @@ export interface YearCalendarSingleProps extends YearCalendarBaseProps {
   defaultValue?: PlainDate | null | undefined;
   /** Runs with the day that was pressed. */
   onValueChange?: ((value: PlainDate) => void) | undefined;
-  acrossDisabled?: undefined;
+  acrossDisabled?: never | undefined;
 }
 
 export interface YearCalendarRangeProps extends YearCalendarBaseProps {
