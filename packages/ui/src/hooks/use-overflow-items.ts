@@ -280,7 +280,8 @@ export function useOverflowItems({
       for (const [index, item] of items) row.setHidden(item, next.has(index));
       if (more) row.setHidden(more, next.size === 0);
       if (back) focusIn(back);
-      focusMore.current = hadFocus;
+      // Without a new answer no render follows, and a later one has nothing to do with this focus.
+      focusMore.current = hadFocus && (row.stale || !!more);
       if (more) moveToMore();
       commit(() => setHidden((now) => (isSame(now, next) ? now : next)));
     };

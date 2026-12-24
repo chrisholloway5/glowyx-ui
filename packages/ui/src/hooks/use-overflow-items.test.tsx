@@ -15,6 +15,7 @@ function Row({
   itemWidth = 50,
   itemStyle,
   moreWidth = () => 30,
+  withMore = true,
   ...options
 }: Partial<UseOverflowItemsOptions> & {
   width?: number | "auto";
@@ -22,6 +23,7 @@ function Row({
   itemWidth?: number | "auto";
   itemStyle?: CSSProperties;
   moreWidth?: (hidden: number) => number;
+  withMore?: boolean;
 }) {
   const { ref, itemRef, moreRef, hidden } = useOverflowItems({ count: labels.length, ...options });
   return (
@@ -37,7 +39,7 @@ function Row({
             {label}
           </button>
         ))}
-        {hidden.size > 0 && (
+        {withMore && hidden.size > 0 && (
           <button
             ref={moreRef}
             type="button"
@@ -262,6 +264,19 @@ describe("useOverflowItems", () => {
     expect(more()).toHaveFocus();
     resize(290);
     expect(item("Archive")).toHaveFocus();
+  });
+
+  it("leaves the focus where somebody took it when the button only comes later", () => {
+    const { rerender } = render(<Row withMore={false} />);
+    act(() => item("Delete").focus());
+    rerender(<Row withMore={false} width={210} />);
+    act(() => triggerResize(screen.getByTestId("row")));
+    act(() => vi.advanceTimersByTime(16));
+    expect(hidden()).toBe("Move,Delete");
+    act(() => item("Reply").focus());
+    rerender(<Row width={210} />);
+    expect(more()).toBeVisible();
+    expect(item("Reply")).toHaveFocus();
   });
 
   it("leaves the focus where it is when another item goes", () => {
