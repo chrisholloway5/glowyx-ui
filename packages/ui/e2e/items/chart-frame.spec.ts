@@ -70,9 +70,9 @@ for (const width of [320, 1280]) {
 }
 
 for (const dir of ["ltr", "rtl"] as const) {
-  test(`a wide plot scrolls under a value axis that stays, with the cursor's row in view, ${dir}`, async ({
-    page,
-  }) => {
+  test(`a wide plot scrolls under a value axis that stays, with the cursor's row in view, ${dir}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await page.setViewportSize({ width: 500, height: 900 });
     await open(page, { dir });
     const scroll = chart(page, "Wide").locator('[data-slot="chart-frame-scroll"]');

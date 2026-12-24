@@ -1447,7 +1447,7 @@ function Cursor({
   const inView = (place: number) => {
     const box = scrollRef.current;
     if (!look.rowWidth || !box || !(box.clientWidth > 0)) return place;
-    const at = ((place / 100) * box.scrollWidth - fromLeft(box)) / box.clientWidth;
+    const at = ((place / 100) * box.scrollWidth - box.scrollLeft) / box.clientWidth;
     return Math.min(100, Math.max(0, at * 100));
   };
   const active: ChartActiveView = {
@@ -1484,7 +1484,7 @@ function Cursor({
   useBrowserLayoutEffect(() => {
     const box = scrollRef.current;
     if (!scrolls || at === null || !box) return;
-    const place = (at / 100) * box.scrollWidth - fromLeft(box);
+    const place = (at / 100) * box.scrollWidth - box.scrollLeft;
     const room = box.clientWidth * 0.1;
     if (place < 1) box.scrollLeft += place - room;
     else if (place > box.clientWidth - 1) box.scrollLeft += place - box.clientWidth + room;
@@ -1505,12 +1505,6 @@ function Cursor({
 
   return <ChartActiveContext.Provider value={active}>{children}</ChartActiveContext.Provider>;
 }
-
-/** How far a box is scrolled from its left end. In a page from right to left, scrollLeft counts back from the right one. */
-const fromLeft = (box: HTMLElement) =>
-  getComputedStyle(box).direction === "rtl"
-    ? box.scrollLeft + box.scrollWidth - box.clientWidth
-    : box.scrollLeft;
 
 /** The plot with its axes, and below it what is added to the chart. */
 function Stage({ children }: { children: ReactNode }) {
@@ -1595,10 +1589,10 @@ function PlotShell({ children }: { children: ReactNode }) {
   const upright = orientation === "vertical";
   const count = visible.length;
 
-  // The latest rows of a time axis are what one came for, and else the first, which a page from right to left would hide.
+  // The latest rows of a time axis are what one came for, and else the first.
   useBrowserLayoutEffect(() => {
     const box = scrollRef.current;
-    if (rowWidth && box) box.scrollLeft = startsAtEnd ? box.scrollWidth : -box.scrollWidth;
+    if (rowWidth && box) box.scrollLeft = startsAtEnd ? box.scrollWidth : 0;
   }, [rowWidth, startsAtEnd, scrollRef]);
 
   const { groups, indexAxis } = look;
@@ -1650,8 +1644,9 @@ function PlotShell({ children }: { children: ReactNode }) {
         data-slot={`${slot}-scroll`}
         className={cn(
           "absolute inset-0 grid",
-          // Room above for the dots and texts at the upper edge, which a scroll box cuts.
-          rowWidth && "-top-2 overflow-x-auto overflow-y-hidden pt-2 [scrollbar-width:thin]",
+          // Room above for the dots and texts at the upper edge, which a scroll box cuts. It scrolls from the left on every page, as the plot runs: in one that scrolls from the right, Safari doesn't keep the box's own sticky children in view.
+          rowWidth &&
+            "-top-2 overflow-x-auto overflow-y-hidden pt-2 [direction:ltr] [scrollbar-width:thin]",
         )}
       >
         {/* As large as the plot, so that focus scrolls all of it into view, with the axis below. Unseen: the ring after it stands for it. In here, because a box that scrolls needs something in it that takes the focus. The position is written out because styles/build.css leaves Tailwind's word for it out. */}
@@ -1675,7 +1670,11 @@ function PlotShell({ children }: { children: ReactNode }) {
         />
         <div
           data-slot={`${slot}-inner`}
-          className="@container relative h-full min-w-0 [grid-area:1/1]"
+          className={cn(
+            "@container relative h-full min-w-0 [grid-area:1/1]",
+            // The texts go by the page again.
+            rowWidth && "rtl:[direction:rtl]",
+          )}
           style={rowWidth ? { width: `max(100%, ${count} * ${rowWidth})` } : undefined}
         >
           <div
