@@ -36,6 +36,7 @@ export const drawings = {
   "chart-legend": () => import("../variants/chart-legend.tsx"),
   "chart-table": () => import("../variants/chart-table.tsx"),
   "chart-tooltip": () => import("../variants/chart-tooltip.tsx"),
+  "chart-zoom": () => import("../variants/chart-zoom.tsx"),
   checkbox: () => import("../variants/checkbox.tsx"),
   "chevron-toggle-icon": () => import("../variants/chevron-toggle-icon.tsx"),
   "choice-card": () => import("../variants/choice-card.tsx"),

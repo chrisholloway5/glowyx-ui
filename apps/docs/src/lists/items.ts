@@ -54,6 +54,7 @@ import chartColorScaleItem from "../content/items/chart-color-scale.ts";
 import chartContextItem from "../content/items/chart-context.ts";
 import chartFigureItem from "../content/items/chart-figure.ts";
 import chartFrameItem from "../content/items/chart-frame.ts";
+import chartGroupItem from "../content/items/chart-group.ts";
 import chartIndicatorsItem from "../content/items/chart-indicators.ts";
 import chartLayoutItem from "../content/items/chart-layout.ts";
 import chartLegendItem from "../content/items/chart-legend.ts";
@@ -72,6 +73,7 @@ import chartTableItem from "../content/items/chart-table.ts";
 import chartTimeItem from "../content/items/chart-time.ts";
 import chartTooltipItem from "../content/items/chart-tooltip.ts";
 import chartUtilsItem from "../content/items/chart-utils.ts";
+import chartZoomItem from "../content/items/chart-zoom.ts";
 import checkboxItem from "../content/items/checkbox.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
@@ -772,9 +774,11 @@ export const items: readonly Item[] = [
   chartAnnotationsItem,
   chartAxisItem,
   chartFrameItem,
+  chartGroupItem,
   chartLegendItem,
   chartTableItem,
   chartTooltipItem,
+  chartZoomItem,
   donutChartItem,
   lineChartItem,
   sparklineItem,

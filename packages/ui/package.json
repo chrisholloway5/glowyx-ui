@@ -189,6 +189,10 @@
       "types": "./dist/components/charts/chart-frame.d.ts",
       "default": "./dist/components/charts/chart-frame.js"
     },
+    "./chart-group": {
+      "types": "./dist/components/charts/chart-group.d.ts",
+      "default": "./dist/components/charts/chart-group.js"
+    },
     "./chart-indicators": {
       "types": "./dist/lib/chart-indicators.d.ts",
       "default": "./dist/lib/chart-indicators.js"
@@ -220,6 +224,10 @@
     "./chart-tooltip": {
       "types": "./dist/components/charts/chart-tooltip.d.ts",
       "default": "./dist/components/charts/chart-tooltip.js"
+    },
+    "./chart-zoom": {
+      "types": "./dist/components/charts/chart-zoom.d.ts",
+      "default": "./dist/components/charts/chart-zoom.js"
     },
     "./checkbox": {
       "types": "./dist/components/ui/checkbox.d.ts",

@@ -121,6 +121,28 @@ describe("ChartZoom", () => {
     expect(slot("hint")).toBeNull();
   });
 
+  it("takes the hint back when the plot is pressed", () => {
+    render(chart());
+    fireEvent.pointerMove(view(), { ...mouse, buttons: 0, clientX: 10 });
+    fireEvent.pointerMove(view(), { ...mouse, buttons: 0, clientX: 20 });
+    fireEvent.wheel(view(), { deltaY: 100 });
+    act(() => vi.advanceTimersByTime(400));
+    expect(slot("hint")).not.toBeNull();
+    fireEvent.pointerDown(view(), { ...mouse, clientX: 20 });
+    expect(slot("hint")).toBeNull();
+  });
+
+  it("goes along when the chart is turned", () => {
+    const turned = (orientation: "vertical" | "horizontal") =>
+      chart({ drag: "select" }, { mode: "band", orientation });
+    const { rerender } = render(turned("vertical"));
+    rerender(turned("horizontal"));
+    fireEvent.pointerDown(view(), { ...mouse, clientX: 10, clientY: 50 });
+    fireEvent.pointerMove(view(), { ...mouse, clientX: 12, clientY: 150 });
+    expect((slot("box") as HTMLElement).style.top).toBe("25%");
+    expect((slot("box") as HTMLElement).style.height).toBe("50%");
+  });
+
   it("drags what shows along, and stops at both ends", () => {
     render(chart({}, { defaultRange: [25, 75] }));
     expect(view().style.cursor).toBe("grab");
@@ -163,6 +185,13 @@ describe("ChartZoom", () => {
     // The other way of dragging.
     drag(200, 160, { shiftKey: true });
     expect(range()).toEqual([30, 80]);
+  });
+
+  it("shows the bars whose middle was marked, whole", () => {
+    // Ten bars, each 40px wide: the middle of the third is at 100px, and that of the seventh at 260px.
+    render(chart({ drag: "select" }, { mode: "band", data: rows.slice(0, 10) }));
+    drag(94, 264);
+    expect(range()).toEqual([2, 6]);
   });
 
   it("zooms with plus and minus round the row of the slider, moves with Shift, and resets with 0", () => {

@@ -1689,6 +1689,18 @@
       ]
     },
     {
+      "name": "chart-group",
+      "type": "registry:ui",
+      "title": "Chart Group",
+      "description": "Ties several charts together: one cursor, one range, one legend, one scale.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-legend",
       "type": "registry:ui",
       "title": "Chart Legend",
@@ -1720,6 +1732,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/chart-tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-zoom",
+      "type": "registry:ui",
+      "title": "Chart Zoom",
+      "description": "Zoom and pan inside a chart by wheel, pinch, drag, buttons or keys.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-zoom.tsx",
           "type": "registry:ui"
         }
       ]

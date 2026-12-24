@@ -81,7 +81,7 @@ export default {
     {
       id: "limits",
       title: "How far it goes",
-      text: "The zoom stops at three rows, or on an axis of times and numbers at the shortest stretch that three of them take. Moving stops at the first and the last row. The value axis fits what shows, unless it has to begin at zero, as under areas and bars.",
+      text: "The zoom stops at three rows, or on an axis of times and numbers at the shortest stretch that three of them take. Moving stops at the first and the last row. The value axis fits what shows, unless it has to begin at zero, as under areas and bars. Where rows run down, fewer rows make a lower chart: a height in `className`, such as `h-80`, keeps it still.",
     },
     {
       id: "toolbar-elsewhere",

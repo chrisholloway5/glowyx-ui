@@ -53,6 +53,14 @@ export {
   useChartFrame,
 } from "./components/charts/chart-frame.js";
 export {
+  ChartGroup,
+  type ChartGroupOwnProps,
+  type ChartGroupProps,
+  type ChartGroupSync,
+  type UseChartGroupReturn,
+  useChartGroup,
+} from "./components/charts/chart-group.js";
+export {
   ChartLegend,
   ChartLegendItem,
   type ChartLegendItemProps,
@@ -100,6 +108,14 @@ export {
   ChartTooltipRow,
   useChartTooltip,
 } from "./components/charts/chart-tooltip.js";
+export {
+  ChartZoom,
+  type ChartZoomProps,
+  type ChartZoomText,
+  ChartZoomToolbar,
+  type ChartZoomToolbarOwnProps,
+  type ChartZoomToolbarProps,
+} from "./components/charts/chart-zoom.js";
 export {
   DonutChart,
   type DonutChartOwnProps,

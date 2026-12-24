@@ -355,6 +355,8 @@ function listen(latest: { current: Latest }, show: Show): () => void {
     letGo();
   };
   const onPointerDown = (event: PointerEvent) => {
+    // Whoever takes hold of the plot has found another way.
+    noHint();
     if (event.button !== 0 || event.pointerType === "touch") return;
     // A link in a tooltip that is held.
     if (event.target instanceof Element && event.target.closest("a,button")) return;
@@ -411,12 +413,19 @@ function listen(latest: { current: Latest }, show: Show): () => void {
     if (!marks || !moved) return;
     const now = along(event);
     if (Math.abs(now - at) * box().length < STILL) return;
-    const { from, to, low, high } = view();
+    const { from, low, high } = view();
     const valueAt = (place: number) => low + place * (high - low);
-    latest.current.frame.range.set([
-      Math.max(from, valueAt(Math.min(at, now)) + from - low),
-      Math.min(to, valueAt(Math.max(at, now)) + to - high),
-    ]);
+    const [first, last] = [valueAt(Math.min(at, now)), valueAt(Math.max(at, now))];
+    const { range, visible, indexScale } = latest.current.frame;
+    // Bars have room beside the first and the last. Those whose middle was marked are meant, whole.
+    const rows =
+      low < from
+        ? visible.flatMap((row) => {
+            const value = indexScale.values[row] ?? null;
+            return value !== null && value >= first && value <= last ? [value] : [];
+          })
+        : [];
+    range.set([rows[0] ?? first, rows[rows.length - 1] ?? last]);
   };
 
   // Two fingers.
@@ -525,8 +534,8 @@ function listen(latest: { current: Latest }, show: Show): () => void {
   return () => {
     remove();
     cancelAnimationFrame(asked);
-    clearTimeout(timer);
-    window.removeEventListener("keydown", onEscape, true);
+    noHint();
+    letGo();
   };
 }
 
@@ -564,7 +573,8 @@ export function ChartZoom({
     latest.current = { frame, wheel, drag };
   });
 
-  useEffect(() => listen(latest, { box: setBox, hint: setHint, active }), []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the listeners ask once which way the rows run
+  useEffect(() => listen(latest, { box: setBox, hint: setHint, active }), [orientation]);
 
   const { isFull } = range;
   // biome-ignore lint/correctness/useExhaustiveDependencies: `latest` has both, and these two say when it changes
@@ -648,8 +658,9 @@ export function ChartZoom({
           {hint ? (
             <span
               data-slot="chart-zoom-hint"
-              // At the foot: the tooltip of the row under the pointer stands at the top.
-              className="absolute inset-0 flex items-end justify-center p-2 text-center"
+              // At the foot: the tooltip of the row under the pointer stands at the top. In a low plot the two meet, and the
+              // hint lies in front, since it goes by itself.
+              className="absolute inset-0 z-10 flex items-end justify-center p-2 text-center"
             >
               <span
                 data-slot="chart-zoom-hint-text"
