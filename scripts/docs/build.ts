@@ -9,7 +9,7 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { siteProblems, siteSettings } from "./deployed.ts";
-import { flattenSegmentDirs } from "./flatten-segments.ts";
+import { removeSegments } from "./remove-segments.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const out = join(repo, "apps", "docs", "out");
@@ -37,8 +37,8 @@ run(process.execPath, [
 run(process.execPath, [join(repo, "scripts", "docs", "write-assets.ts")]);
 run("npm", ["run", "build", "-w", "docs"]);
 
-const flattened = await flattenSegmentDirs(out);
-if (flattened > 0) console.log(`\nflattened ${flattened} prefetch segment files`);
+const { files, bytes } = await removeSegments(out);
+console.log(`\nremoved ${files} files that no link fetches, ${(bytes / 1e6).toFixed(1)} MB`);
 
 const problems = await siteProblems(out, basePath);
 if (problems.length > 0) {

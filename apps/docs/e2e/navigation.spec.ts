@@ -46,6 +46,25 @@ test("the sidebar opens the group you are in and marks the page", async ({ page 
   await expect(dialog).not.toHaveAttribute("aria-current", "page");
 });
 
+test("a link fetches nothing before it is followed, and then its page alone", async ({ page }) => {
+  const fetched: string[] = [];
+  page.on("response", (response) => {
+    const { pathname } = new URL(response.url());
+    if (pathname.endsWith(".txt")) fetched.push(`${response.status()} ${pathname}`);
+  });
+  await page.goto("/docs/components/dialog/");
+  const drawer = sidebarOf(page).getByRole("link", { name: "Drawer", exact: true });
+  await drawer.hover();
+  await drawer.focus();
+  await page.waitForLoadState("networkidle");
+  expect(fetched).toEqual([]);
+
+  await drawer.click();
+  await expect(page.locator("main h1")).toHaveText("Drawer");
+  // The build removes the files for anything else (scripts/docs/remove-segments.ts).
+  expect(fetched).toEqual(["200 /docs/components/drawer/index.txt"]);
+});
+
 test("the sidebar works with JavaScript still to come", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
