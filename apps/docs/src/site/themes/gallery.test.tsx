@@ -65,6 +65,11 @@ describe("ThemeGallery", () => {
     ).toEqual(["Themes", "Presets", "Modes"]);
   });
 
+  it("has a heading over the themes, also when there is nothing but themes", () => {
+    render(<ThemeGallery themes={cards.themes.slice(0, 1)} presets={[]} modes={[]} styles={[]} />);
+    screen.getByRole("heading", { level: 2, name: "Themes" });
+  });
+
   it("finds by what people call a piece", async () => {
     render(<ThemeGallery {...cards} />);
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "volcano" } });

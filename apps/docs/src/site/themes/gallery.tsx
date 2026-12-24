@@ -327,9 +327,7 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
         </p>
       ) : null}
 
-      {/* Alone on the page they have its own heading. */}
-      {total === themes.length ? plates : null}
-      {ofColour.length > 0 && total > themes.length ? (
+      {ofColour.length > 0 ? (
         <Part id="themes" title="Themes">
           {plates}
         </Part>
