@@ -93,6 +93,14 @@ describe("generatedFiles", () => {
     );
   });
 
+  // Next.js knows no parts of a font such as STIX Two Math, and its types refuse an empty list.
+  it("names no subsets of a font that Next.js has whole", () => {
+    const whole: FontItem = { ...font, font: { ...font.font, subsets: [] } };
+    expect(generatedFiles([whole]).get(page("fonts/jetbrains-mono"))).toContain(
+      'const font = JetBrains_Mono({ weight: ["400","700"], display: "swap" });',
+    );
+  });
+
   it("lists the pieces of each folder on a page of their own, and all of them in the sidebar", () => {
     const files = generatedFiles([block, font]);
     expect(files.get(page("blocks"))).toContain('<Overview page="blocks" />');
