@@ -556,6 +556,34 @@ test("rows that move on keep their labels in every frame", async ({ page }) => {
   }
 });
 
+test("labels thin out again when only their text gets wider", async ({ page }) => {
+  await open(page, { host: "[data-testid=minutes]{width:700px}" });
+  await page.evaluate(() => {
+    // What a browser reports when a size changes again in the frame that handles it.
+    window.addEventListener("error", (event) => {
+      document.body.dataset.error = event.message;
+    });
+  });
+  const root = page.getByTestId("minutes");
+  const labels = (chart: string) =>
+    root.locator(`[data-slot=${chart}-x-label]`).evaluateAll((els) => {
+      const seen = els.filter((el) => getComputedStyle(el).visibility === "visible");
+      return {
+        some: seen.length > 1,
+        cut: seen.filter((el) => el.scrollWidth > el.clientWidth + 1).length,
+      };
+    });
+  for (const chart of ["line-chart", "bar-chart"]) {
+    await expect(root.locator(`[data-slot=${chart}-x-axis]`)).toHaveAttribute("data-measured", "");
+    expect(await labels(chart), chart).toEqual({ some: true, cut: 0 });
+  }
+  // As a visitor's own tool sets the letters apart, but further, so that it matters in any font.
+  await page.addStyleTag({ content: "[data-slot] { letter-spacing: 0.5em !important }" });
+  for (const chart of ["line-chart", "bar-chart"])
+    await expect.poll(() => labels(chart), chart).toEqual({ some: true, cut: 0 });
+  await expect(page.locator("body")).not.toHaveAttribute("data-error");
+});
+
 test("a long word in emptyLabel wraps inside its chart", async ({ page }) => {
   await open(page, { host: "[data-testid=empty]{width:288px}" });
   const text = await page.getByTestId("empty").evaluate((el) => {

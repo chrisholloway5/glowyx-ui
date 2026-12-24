@@ -409,8 +409,14 @@ function DrawnChart({
       );
     };
     // A browser calls this once on observe, so the labels are measured without reading layout elsewhere.
-    const observer = new ResizeObserver(() => flushSync(measure));
+    const observer = new ResizeObserver((entries) => {
+      // A label alone waits for the next frame: in this one its size may change again, which browsers report as an error.
+      if (entries.some(({ target }) => target === axis)) flushSync(measure);
+      else measure();
+    });
     observer.observe(axis);
+    // Their text can get wider without the axis, by a font that comes late or a visitor's own letter spacing.
+    for (const label of axis.children) observer.observe(label);
     return () => observer.disconnect();
   }, [mode, labelsKey]);
 
