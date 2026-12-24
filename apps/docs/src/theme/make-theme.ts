@@ -6,7 +6,8 @@
  * gives the theme that would have been made around it. A colour that tokens.css gains later follows
  * the same rule, without a line here.
  *
- * With another theme to start from, only what carries the brand is made anew, on that theme's surfaces.
+ * With another theme to start from, only what carries the brand is made anew, on that theme's surfaces,
+ * and its small print if the brand's tint would swallow it.
  */
 
 import type { ThemeValues } from "../content/theme-css.ts";
@@ -169,17 +170,24 @@ function palette(
   const surfaces = [rgb("background"), rgb("card"), rgb("popover")];
   const muted = rgb("muted");
   const text = rgb("foreground");
-  const small = rgb("muted-foreground");
+  let small = rgb("muted-foreground");
   const meets = (ratio: number, mark: Rgb, on: Rgb[]) =>
     on.every((s) => contrast(mark, s) >= ratio);
   /**
    * What a colour has to keep. A theme to start from has been checked by rules of its own, and what its
-   * own colour doesn't keep, another one needn't either, or none would be found.
+   * own colour doesn't keep, another one needn't either, or none would be found. So each rule is about
+   * one surface: words that are hard to read on `muted` alone stay readable everywhere else. And what it
+   * keeps without our hair to spare, another keeps as closely.
    */
   type Rule = (candidate: Oklch) => boolean;
-  const wanted = (rules: readonly Rule[], before: Oklch | undefined): Rule => {
-    const kept = before ? rules.filter((rule) => rule(before)) : rules;
-    return (candidate) => kept.every((rule) => rule(candidate));
+  type Measure = (candidate: Oklch) => number;
+  const wanted = (least: number, measures: readonly Measure[], before: Oklch | undefined): Rule => {
+    const law = least === TEXT ? 4.5 : 3;
+    const kept = measures.flatMap((measure) => {
+      const had = before ? measure(before) : least;
+      return had < law ? [] : [{ measure, need: Math.min(least, had) }];
+    });
+    return (candidate) => kept.every(({ measure, need }) => measure(candidate) >= need);
   };
 
   // Buttons, links and checked controls. The chosen colour stays if it can carry the words.
@@ -190,33 +198,42 @@ function palette(
     const fills = [fill, ...surfaces.map((s) => over(fill, shares.hovered, s))];
     return meets(TEXT, words, [...fills, ...fills.map(press)]) && meets(EDGE, fill, surfaces);
   };
-  const link: Rule = (candidate) =>
-    meets(TEXT, oklchToRgb(candidate), [
+  /** The candidate, and what a share of it leaves of a surface. */
+  const tinted =
+    (share: number, surface: Rgb, ratio: (fill: Rgb, ground: Rgb) => number): Measure =>
+    (candidate) => {
+      const fill = oklchToRgb(candidate);
+      return ratio(fill, over(fill, share, surface));
+    };
+  const read = [
+    ...[
       ...surfaces,
       muted,
       ...surfaces.flatMap((s) => [
         over(text, shares.pressedLink, s),
         over(text, shares.pressedIconLink, over(muted, shares.hoveredIconLink, s)),
-        over(oklchToRgb(candidate), shares.selectedRow, s),
       ]),
-    ]);
-  const row: Rule = (candidate) =>
-    meets(
-      TEXT,
-      small,
-      surfaces.map((s) => over(oklchToRgb(candidate), shares.selectedRow, s)),
-    );
-  const states: Rule = (candidate) => {
-    const fill = oklchToRgb(candidate);
-    const toggles = surfaces.flatMap((s) => shares.pressedToggle.map((a) => over(fill, a, s)));
-    const still = over(fill, shares.stillProgress, muted);
-    return (
-      meets(TEXT, text, toggles) &&
-      meets(EDGE, fill, toggles) &&
-      meets(EDGE, still, [...surfaces, muted])
-    );
-  };
-  const others = wanted([link, row, states], start?.primary);
+    ].map(
+      (s): Measure =>
+        (candidate) =>
+          contrast(oklchToRgb(candidate), s),
+    ),
+    ...surfaces.flatMap((s) => [
+      tinted(shares.selectedRow, s, contrast),
+      // On another theme's surfaces the small print gives way, below.
+      ...(start ? [] : [tinted(shares.selectedRow, s, (_, ground) => contrast(small, ground))]),
+      ...shares.pressedToggle.map((a) => tinted(a, s, (_, ground) => contrast(text, ground))),
+    ]),
+  ];
+  const seen = [
+    ...surfaces.flatMap((s) => shares.pressedToggle.map((a) => tinted(a, s, contrast))),
+    ...[...surfaces, muted].map((s) =>
+      tinted(shares.stillProgress, muted, (_, still) => contrast(still, s)),
+    ),
+  ];
+  const reads = wanted(TEXT, read, start?.primary);
+  const shows = wanted(EDGE, seen, start?.primary);
+  const others: Rule = (candidate) => reads(candidate) && shows(candidate);
   const isButton: Rule = (candidate) => label(candidate) && others(candidate);
 
   let button: BrandUse["button"] = "exact";
@@ -231,6 +248,19 @@ function palette(
     out.primary = light && color < 1 && isButton(grey) ? grey : first;
   }
   const primary = out.primary;
+  if (start) {
+    // A darker brand tints a selected row more than the theme's own did. Its small print follows, by as
+    // little as will do: no colour of a button could make up for it.
+    const row = (color: Oklch, s: Rgb) => over(oklchToRgb(color), shares.selectedRow, s);
+    const rows = surfaces.map((s) => {
+      const had = contrast(small, row(start.primary, s));
+      return { ground: row(primary, s), need: Math.min(TEXT, had) };
+    });
+    out["muted-foreground"] = settle(out["muted-foreground"], light ? -0.005 : 0.005, (candidate) =>
+      rows.every(({ ground, need }) => contrast(oklchToRgb(candidate), ground) >= need),
+    );
+    small = rgb("muted-foreground");
+  }
   out["chart-1"] = primary;
   out.ring = light ? fitToSrgb([primary[0] + 0.05, primary[1], primary[2]]) : primary;
   const before = start ?? own[mode];
@@ -249,20 +279,19 @@ function palette(
   const [background, card] = surfaces as [Rgb, Rgb];
   const underText = (index: 0 | 1 | 2): Rule =>
     wanted(
+      TEXT,
       [
-        (candidate) =>
-          contrast(small, over(oklchToRgb(candidate), glowUnderText[mode][index], background)) >=
-          TEXT,
-        (candidate) => contrast(small, over(oklchToRgb(candidate), GLOW_ON_CARD, card)) >= TEXT,
+        tinted(glowUnderText[mode][index], background, (_, ground) => contrast(small, ground)),
+        tinted(GLOW_ON_CARD, card, (_, ground) => contrast(small, ground)),
       ],
       start?.[(["glow-1", "glow-2", "glow-3"] as const)[index]],
     );
   const asText = (index: 0 | 1): Rule =>
     wanted(
-      [
-        (candidate) =>
-          meets(TEXT, mixOklab(candidate, glowInText[index], out.foreground), [...surfaces, muted]),
-      ],
+      TEXT,
+      [...surfaces, muted].map(
+        (s) => (candidate) => contrast(mixOklab(candidate, glowInText[index], out.foreground), s),
+      ),
       start?.[(["glow-1", "glow-2"] as const)[index]],
     );
 
@@ -303,21 +332,29 @@ function palette(
   const apart = light || primary[0] > 0.8 ? -0.005 : 0.005;
   const grounds = [...surfaces, ...surfaces.map((s) => over(text, shares.chartBand, s))];
   for (const name of ["chart-2", "chart-3", "chart-4", "chart-5"] as const) {
-    const mark = settle(
-      out[name],
-      apart,
-      (candidate) =>
-        meets(EDGE, oklchToRgb(candidate), grounds) &&
-        series.every((other) => difference(candidate, other) >= APART),
-    );
+    const drawn: Rule = (candidate) => meets(EDGE, oklchToRgb(candidate), grounds);
+    const free: Rule = (candidate) =>
+      drawn(candidate) && series.every((other) => difference(candidate, other) >= APART);
+    // The other way, if this one ends before a place is free. A mark that can't be seen helps nobody.
+    const mark =
+      [apart, -apart].map((step) => settle(out[name], step, free)).find(free) ??
+      settle(out[name], light ? -0.005 : 0.005, drawn);
     series.push(mark);
     out[name] = mark;
   }
   return { colors: out, use: { button, glow } };
 }
 
+/** The last one made. The page, its CSS and the words about it ask for the same one, many times a second. */
+let last: { hex: string; start: ThemeValues | undefined; theme: Theme } | undefined;
+
 /** The whole theme from a six-digit hex colour, on the surfaces of `start` if there is one. */
 export function makeTheme(hex: string, start?: ThemeValues): Theme {
+  if (last?.hex !== hex || last.start !== start) last = { hex, start, theme: made(hex, start) };
+  return last.theme;
+}
+
+function made(hex: string, start: ThemeValues | undefined): Theme {
   const brand = exactOklch(hex);
   const [, c, h] = brand;
   const grey = c < 0.02;

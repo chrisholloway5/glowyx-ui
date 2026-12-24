@@ -263,11 +263,27 @@ describe("a theme from one colour", () => {
 
 /** A theme as somebody might draw it: warm paper, a dark that isn't black, small corners. */
 const rose = valuesOf({ ...defaultSettings, brand: "#be185d", radius: 0.5 });
+/** One without room to spare: small print that only just reads, and a grey that its own pink doesn't. */
+const narrow: ThemeValues = {
+  light: {
+    ...rose.light,
+    muted: "oklch(0.88 0.01 4)",
+    "muted-foreground": "oklch(0.525 0.02 4)",
+  },
+  dark: {
+    ...rose.dark,
+    muted: "oklch(0.36 0.01 4)",
+    popover: "oklch(0.3 0.012 4)",
+    "muted-foreground": "oklch(0.7 0.015 4)",
+  },
+};
 const written = existsSync(join(ui, "themes"))
-  ? readdirSync(join(ui, "themes")).filter((file) => file.endsWith(".css"))
+  ? // Presets, modes and styles lie beside them, and have no colours to start from.
+    readdirSync(join(ui, "themes")).filter((file) => /^theme-.*\.css$/.test(file))
   : [];
 const starts: [string, ThemeValues][] = [
   ["rose", rose],
+  ["a narrow one", narrow],
   ...written.map((file): [string, ThemeValues] => [
     file,
     readThemeCss(readFileSync(join(ui, "themes", file), "utf8"), file),
