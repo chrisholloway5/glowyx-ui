@@ -137,8 +137,8 @@ export const FieldItem = forwardRef<HTMLDivElement, FieldItemProps>(function Fie
           "flex flex-col gap-1",
           // Both line up under the label's text: a 16px checkbox or radio, or a 40px switch, and
           // the label's 8px gap. A variable, so a padding of their own still wins.
-          "[&>:is([data-slot=field-description],[data-slot=field-error])]:[--glowyx-field-indent:calc(var(--spacing)*6)]",
-          "has-[[data-slot=switch]]:[&>:is([data-slot=field-description],[data-slot=field-error])]:[--glowyx-field-indent:calc(var(--spacing)*12)]",
+          "[&>:is([data-slot=field-description],[data-slot=field-error])]:[--glowyx-field-indent:--spacing(6)]",
+          "has-[[data-slot=switch]]:[&>:is([data-slot=field-description],[data-slot=field-error])]:[--glowyx-field-indent:--spacing(12)]",
         ],
         className,
       )}
