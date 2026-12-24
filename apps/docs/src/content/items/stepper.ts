@@ -179,7 +179,7 @@ export default {
       code: '<StepperList>\n  <StepperItem value="address" status="error">\n    <StepperTrigger>\n      <StepperIndicator />\n      <StepperTitle>Address</StepperTitle>\n      <StepperDescription>Where we deliver</StepperDescription>\n    </StepperTrigger>\n  </StepperItem>\n</StepperList>',
     },
     {
-      id: "content",
+      id: "what-it-asks-for",
       title: "What a step asks for",
       text: "Put a `StepperContent` below the list, with the `value` of its step, or in the item of a vertical Stepper, where it stands between the lines. When people go on by a button, move the focus to the heading or the first field of the next step yourself: a Stepper doesn't take the focus away from anything.",
     },

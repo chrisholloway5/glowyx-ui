@@ -70,7 +70,7 @@ export default {
       text: "What is open in the first render is simply there. `initial: true` plays the way in then, too, but not on a page that came from a server, where the element was visible already. Keyframes under `data-open` run on such a page as soon as the browser draws it, before any script.",
     },
     {
-      id: "content",
+      id: "while-it-leaves",
       title: "What it shows while it leaves",
       text: "The hook keeps the element, not its content. If the message is empty by the time the box fades, hold the last one, as the second example does.",
     },

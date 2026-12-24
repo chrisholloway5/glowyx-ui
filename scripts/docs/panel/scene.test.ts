@@ -1,9 +1,13 @@
 import { expect, it } from "vitest";
 import { loadItems } from "../../items/load.ts";
-import { findPanel } from "./scene.ts";
+import { findPanel, panelOf } from "./scene.ts";
 
 /** The address of a file on this very site, where a piece asks for a picture, a film or a sound. */
 const OWN_FILE = /\b(?:src|poster|thumbnail)(?:=|: )"\/(?!\/)[^"]*"/g;
+
+it("draws the usage where that has more to change than the first example", () => {
+  expect(panelOf("button")?.scene).toBe("usage");
+});
 
 it("draws no scene with a file that the site hasn't got", async () => {
   const asking = (await loadItems()).flatMap((item) => {

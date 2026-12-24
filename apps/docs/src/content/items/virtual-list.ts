@@ -195,7 +195,7 @@ export default {
       text: "With `window`, an item that scrolls away leaves the page and forgets its state, such as whether it was opened. Keep that in your data. The item with the focus stays.",
     },
     {
-      id: "more",
+      id: "loading-more",
       title: "Loading more",
       text: "`onVisibleRangeChange` says which items are in view. Ask for the next ones a little before the end, and set `loading` meanwhile. Items that arrive in front move nothing on screen.",
       code: "<VirtualList\n  items={posts}\n  loading={isFetching}\n  onVisibleRangeChange={({ last }) => {\n    if (last > posts.length - 20 && hasMore && !isFetching) fetchMore();\n  }}\n>",

@@ -27,6 +27,8 @@ const homes = new Map(
   ).flat(),
 );
 const blocks = items.flatMap((item) => (item.kind === "block" ? [item] : []));
+/** Addresses on a piece's page that stand outside its sections: the frame's, the panel's, the foot's. */
+const taken = ["content", "on-this-page", "playground", "built-with", "used-in", "more"];
 
 /** Every text of an entry in which backticks mark code. */
 function markedTexts(item: Item): string[] {
@@ -55,6 +57,13 @@ describe("every entry", () => {
   it.each(items)("$id: closes every backtick that marks code", (item) => {
     for (const text of markedTexts(item)) expect(text.split("`").length % 2, text).toBe(1);
   });
+
+  it.each(withUsage)(
+    "$id: gives no note an address that its page has already",
+    ({ notes = [] }) => {
+      expect(notes.map(({ id }) => id).filter((id) => taken.includes(id))).toEqual([]);
+    },
+  );
 
   it("uses every example file on exactly one page, and names it after that page's piece", () => {
     const files = readdirSync(join(docsRoot, "src", "examples"))
