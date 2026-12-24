@@ -18,5 +18,6 @@ function getServerSnapshot(): boolean {
 
 /** `false` while the browser tab is hidden. Always `true` on the server. */
 export function usePageVisible(): boolean {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  // A new function each time, as in useReducedMotion.
+  return useSyncExternalStore(subscribe, () => getSnapshot(), getServerSnapshot);
 }

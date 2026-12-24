@@ -21,5 +21,7 @@ function getServerSnapshot(): boolean {
 
 /** `true` while the user asks the system for reduced motion. Always `false` on the server. */
 export function useReducedMotion(): boolean {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  // A new function each time: React 18 forgets a change that is seen in a render that sets state, and
+  // then takes the way back for no change.
+  return useSyncExternalStore(subscribe, () => getSnapshot(), getServerSnapshot);
 }
