@@ -230,5 +230,5 @@ export default {
   accessibility:
     'An ordered list in a landmark with a name, and one step with aria-current="step". These are no tabs: there are no arrow keys, and Tab stops at each step. A step reads "Step 2 of 5, Address, completed", also where there is no room to show its name. With linear, a step that can\'t be reached yet keeps its place in the Tab order and has aria-disabled="true". Read-only and compact ones are a plain list. With StepperContent inside the items the list is a named group and no landmark. Done has a tick, an error and a warning have a mark, so colour is never the only sign. The Stepper doesn\'t announce a change: move the focus to the new step\'s content, and that is read.',
   motion:
-    "The line to the next step fills over 300ms when a step gets done, and a circle changes colour over 150ms. With reduced motion both are there at once, and the spinner of a loading step stands still.",
+    "The line to the next step fills over 300 ms when a step gets done, and a circle changes colour over 150 ms. With reduced motion both are there at once, and the spinner of a loading step stands still.",
 } as const satisfies Item;

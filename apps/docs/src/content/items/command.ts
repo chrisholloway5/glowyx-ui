@@ -59,7 +59,7 @@ const commandProps: PropDocs<CommandOwnProps<unknown>> = {
     type: "boolean",
     default: "false",
     description:
-      "Whether results are on their way. The last ones stay until then, greyed, also when items is empty in the meantime. The line shows after 150ms.",
+      "Whether results are on their way. The last ones stay until then, greyed, also when items is empty in the meantime. The line shows after 150 ms.",
   },
   error: {
     type: "ReactNode",

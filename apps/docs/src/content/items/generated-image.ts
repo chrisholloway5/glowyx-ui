@@ -231,7 +231,7 @@ export default {
   accessibility:
     "It says once that a picture is being made and once that it is there, never the numbers between; a group says it once for all. alt is what the picture shows, and the prompt is only its description. When a button goes because it was pressed, the focus stays with the picture. The buttons are always there, not only under a mouse.",
   motion:
-    "The clouds and points move only while the picture is made and on the screen, by CSS alone. The finished one sharpens in 400ms. With reduced motion nothing moves, and the picture is simply there.",
+    "The clouds and points move only while the picture is made and on the screen, by CSS alone. The finished one sharpens in 400 ms. With reduced motion nothing moves, and the picture is simply there.",
   size: {
     limit: 5600,
     why: "It is a picture with its waiting, its failure, its versions and its buttons.",

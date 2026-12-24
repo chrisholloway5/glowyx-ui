@@ -576,6 +576,8 @@ test.describe("by touch", () => {
       await page.waitForTimeout(16);
     }
     await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    // No finger is back sooner. Chrome is still ending a scroll, and keeps a touch that comes now to itself.
+    await page.waitForTimeout(100);
   }
 
   async function centre(locator: Locator) {

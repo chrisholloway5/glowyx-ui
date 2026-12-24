@@ -290,7 +290,7 @@ export function IconFinder({ category: only, first, sample, onNpm }: IconFinderP
       </div>
       {/* In a high and wide window it stays too: a look is chosen while looking at any of the icons. */}
       <div
-        className={`${FADE} -mx-1 flex flex-wrap items-center gap-x-6 gap-y-2 bg-background px-1 pt-2 pb-2 [@media(scripting:none)]:hidden [@media(min-height:44rem)]:@2xl:sticky [@media(min-height:44rem)]:@2xl:top-[calc(var(--head)+3.75rem)] [@media(min-height:44rem)]:@2xl:z-10 @max-2xl:after:hidden [@media(max-height:43.99rem)]:after:hidden`}
+        className={`${FADE} -mx-1 flex flex-wrap items-center gap-x-6 gap-y-2 bg-background px-1 pt-2 pb-2 [@media(scripting:none)]:hidden [@media(min-height:44rem)]:@2xl:sticky [@media(min-height:44rem)]:@2xl:top-[calc(var(--head)+3.5rem)] [@media(min-height:44rem)]:@2xl:z-10 @max-2xl:after:hidden [@media(max-height:43.99rem)]:after:hidden`}
       >
         <StyleSwitch
           value={style}

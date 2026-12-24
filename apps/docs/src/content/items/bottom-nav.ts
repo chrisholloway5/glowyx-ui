@@ -181,5 +181,5 @@ export default {
   accessibility:
     'A nav with a name and a list of links, the current one with aria-current="page". Items without an address are buttons with aria-current="true", never tabs. A badge is part of the name: "Inbox, 4 new". Every item is at least 48px high, and five of them fit a screen 320px wide. The current one differs by the shape behind its icon and by its weight, not only by its colour. Labels stay on one line and are cut only when large text leaves no room.',
   motion:
-    "The shape behind the icon glides to the new item over 200ms, and the bar leaves and comes back in the same time. With reduced motion both happen at once, and the page jumps to its start.",
+    "The shape behind the icon glides to the new item over 200 ms, and the bar leaves and comes back in the same time. With reduced motion both happen at once, and the page jumps to its start.",
 } as const satisfies Item;

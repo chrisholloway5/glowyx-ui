@@ -205,5 +205,5 @@ export default {
   accessibility:
     'The trigger is a button with aria-expanded, and its name stays "Menu" while the picture changes to a cross. The drawer and the whole screen are modal dialogs with a title; the panel below a header is a disclosure. In it is a nav with a name and lists. The current page has aria-current="page", and a closed group that holds it is marked too. Rows are at least 48px high. The footer stays in view while the links scroll, with text at 200% as well.',
   motion:
-    "The two lines of the button turn into a cross, the panel slides in or unrolls, and groups unfold or slide over 200ms. The group with the current page is open at once. With reduced motion nothing slides.",
+    "The two lines of the button turn into a cross, the panel slides in or unrolls, and groups unfold or slide over 200 ms. The group with the current page is open at once. With reduced motion nothing slides.",
 } as const satisfies Item;

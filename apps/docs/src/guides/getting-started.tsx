@@ -462,8 +462,8 @@ ${sourceLine(files.button ?? [])}`}
             <Moved id="nextjs-with-webpack" to="Next.js with webpack">
               : one setting keeps unused components out of the browser.
             </Moved>
-            <Moved id="tests-with-jest" to="Tests with Jest">
-              : one line of its config. Vitest needs nothing.
+            <Moved id="tests-with-jest" to="Tests with Vitest or Jest">
+              : the import that loads fast, and a line for Jest's config.
             </Moved>
             <Moved id="right-to-left" to="Right to left">
               : the arrow keys need a provider.

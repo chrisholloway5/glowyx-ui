@@ -1,11 +1,12 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { Bell, Copy } from "lucide-react";
-import { createRef } from "react";
+import { createElement, createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { defaultClasses } from "../../../test/default-classes.js";
+import { fromServer, hasServerComponents } from "../../../test/from-server.js";
 import { IconButton, IconToggle } from "./icon-button.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu.js";
 import { ToggleGroup } from "./toggle-group.js";
@@ -141,6 +142,13 @@ describe("IconButton", () => {
     await userEvent.tab();
     expect(button()).toHaveFocus();
     await waitFor(() => expect(tooltip()).toHaveTextContent("Nothing to copy"));
+  });
+
+  it.runIf(hasServerComponents)("stays a link when a server component hands it over", async () => {
+    const link = await fromServer(createElement("a", { href: "/code" }));
+    render(<IconButton label="Our code" render={link} />);
+    expect(screen.getByRole("link", { name: "Our code" })).toHaveAttribute("href", "/code");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
   it("renders as a link, which stays one and has the button's looks", async () => {

@@ -44,6 +44,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/region-data",
     "lib/status-styles",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "add-to-cart-button": [
     "components/ui/add-to-cart-button",
@@ -106,6 +107,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "agent-plan": [
     "components/ui/agent-plan",
@@ -278,6 +280,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-reveal",
     "lib/effect-numbers",
     "lib/glow",
+    "lib/unwrap-element",
   ],
   "animated-weather": [
     "components/icons/animated-weather",
@@ -333,6 +336,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "app-store-button": [
     "components/ui/app-store-button",
@@ -352,6 +356,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   "area-chart": [
     "components/charts/area-chart",
@@ -437,6 +442,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/state-icon",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
     "lib/webvtt",
   ],
   aurora: ["components/effects/aurora", "hooks/use-in-view", "hooks/use-page-visible"],
@@ -520,6 +526,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/tone-styles",
+    "lib/unwrap-element",
     "lib/window-layout",
   ],
   "back-to-top": [
@@ -963,6 +970,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   callout: [
     "components/ui/callout",
@@ -1001,6 +1009,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "candlestick-chart": [
     "components/charts/candlestick-chart",
@@ -1052,6 +1061,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/money",
     "lib/region-data",
+    "lib/unwrap-element",
   ],
   "cart-line": [
     "components/ui/cart-line",
@@ -1083,6 +1093,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/money",
     "lib/region-data",
     "lib/status-styles",
+    "lib/unwrap-element",
   ],
   "cause-diagram": [
     "components/charts/cause-diagram",
@@ -1276,6 +1287,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   "chart-player": [
     "components/charts/chart-player",
@@ -1450,6 +1462,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/clip-while-moving",
     "lib/hold-hidden-inputs",
     "lib/merge-class-name",
+    "lib/unwrap-element",
   ],
   "chevron-toggle-icon": ["components/icons/chevron-toggle-icon", "lib/state-icon"],
   "choice-card": [
@@ -1491,6 +1504,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/status-styles",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "click-burst": [
     "components/effects/click-burst",
@@ -1537,6 +1551,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "code-field": [
     "components/ui/code-field",
@@ -1685,6 +1700,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   comment: [
     "components/ui/comment",
@@ -2041,6 +2057,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "copy-check-icon": ["components/icons/copy-check-icon", "lib/state-icon"],
   "copy-field": [
@@ -2190,6 +2207,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/table-model",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   "data-table-filters": [
     "components/ui/data-table-filters",
@@ -2320,6 +2338,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "data-table-views": [
     "components/ui/data-table-views",
@@ -2366,6 +2385,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "date-field": [
     "components/ui/date-field",
@@ -2603,6 +2623,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "density-chart": [
     "components/charts/density-chart",
@@ -2667,6 +2688,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "device-frame": [
     "components/ui/device-frame",
@@ -2877,7 +2899,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/window-layout",
   ],
-  "drop-cap": ["components/ui/drop-cap", "hooks/use-part"],
+  "drop-cap": ["components/ui/drop-cap", "hooks/use-part", "lib/unwrap-element"],
   "dumbbell-chart": [
     "components/charts/dumbbell-chart",
     "components/charts/chart-annotations",
@@ -3021,6 +3043,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "error-summary": ["components/ui/error-summary", "hooks/use-part", "lib/status-styles"],
   "expanding-button": [
@@ -3029,6 +3052,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-part",
     "lib/button-variants",
     "lib/merge-class-name",
+    "lib/unwrap-element",
   ],
   "expanding-card": [
     "components/effects/expanding-card",
@@ -3124,7 +3148,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/field-trigger-styles",
     "lib/field-variants",
   ],
-  figure: ["components/ui/figure", "hooks/use-part"],
+  figure: ["components/ui/figure", "hooks/use-part", "lib/unwrap-element"],
   "file-item": [
     "components/ui/file-item",
     "components/ui/button",
@@ -3159,6 +3183,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   "file-type-icon": ["components/ui/file-type-icon", "lib/file-kind"],
   "file-upload": [
@@ -3208,6 +3233,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tone-styles",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   "fit-text": [
     "components/ui/fit-text",
@@ -3218,6 +3244,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/observe-size",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   "flip-card": [
     "components/effects/flip-card",
@@ -3336,6 +3363,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "gift-options": [
     "components/ui/gift-options",
@@ -3516,6 +3544,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/observe-size",
     "lib/tabbable",
+    "lib/unwrap-element",
   ],
   "hover-swap": [
     "components/effects/hover-swap",
@@ -3539,6 +3568,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "icon-swap": ["components/icons/icon-swap", "lib/state-icon"],
   "icon-tile": [
@@ -3555,6 +3585,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-isomorphic-layout-effect",
     "hooks/use-merged-refs",
     "hooks/use-part",
+    "lib/unwrap-element",
   ],
   "image-compare": [
     "components/ui/image-compare",
@@ -3604,6 +3635,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-part",
     "hooks/use-stable-callback",
     "lib/popup-styles",
+    "lib/unwrap-element",
   ],
   "image-markup": [
     "components/ui/image-markup",
@@ -3641,6 +3673,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "image-placeholder": ["components/ui/image-placeholder", "hooks/use-part"],
   "image-trail": [
@@ -3664,6 +3697,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/rate-limit",
     "lib/status-styles",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "info-tip": [
     "components/ui/info-tip",
@@ -3679,6 +3713,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   "inline-edit": [
     "components/ui/inline-edit",
@@ -3706,6 +3741,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "inline-list": [
     "components/ui/inline-list",
@@ -3715,6 +3751,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-part",
     "hooks/use-stable-callback",
     "lib/tabbable",
+    "lib/unwrap-element",
   ],
   "inline-message": [
     "components/ui/inline-message",
@@ -3817,6 +3854,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/safe-url",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
     "lib/window-layout",
   ],
   "like-button": [
@@ -3883,7 +3921,13 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/linear-gauge-layout",
     "lib/measure-scale",
   ],
-  link: ["components/ui/link", "hooks/use-part", "lib/type-classes", "lib/type-scale"],
+  link: [
+    "components/ui/link",
+    "hooks/use-part",
+    "lib/type-classes",
+    "lib/type-scale",
+    "lib/unwrap-element",
+  ],
   "link-guard": [
     "components/ui/link-guard",
     "components/icons/copy-check-icon",
@@ -3924,6 +3968,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "link-overlay": [
     "components/ui/link-overlay",
@@ -3931,6 +3976,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-part",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   "liquid-gauge": [
     "components/charts/liquid-gauge",
@@ -3972,6 +4018,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   listbox: [
     "components/ui/listbox",
@@ -4004,6 +4051,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/popup-styles",
     "lib/rate-limit",
+    "lib/unwrap-element",
   ],
   "live-chart": [
     "components/charts/live-chart",
@@ -4082,6 +4130,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/hold-hidden-inputs",
     "lib/merge-class-name",
     "lib/status-styles",
+    "lib/unwrap-element",
   ],
   "loading-overlay": [
     "components/ui/loading-overlay",
@@ -4212,6 +4261,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "masked-input": [
     "components/ui/masked-input",
@@ -4260,6 +4310,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/state-icon",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
     "lib/webvtt",
   ],
   "media-player-options": [
@@ -4295,6 +4346,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/state-icon",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
     "lib/webvtt",
   ],
   "mention-text": ["components/ui/mention-text", "hooks/use-part"],
@@ -4374,6 +4426,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   meter: [
     "components/ui/meter",
@@ -4525,6 +4578,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "month-picker": [
     "components/ui/month-picker",
@@ -4680,6 +4734,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   navbar: [
     "components/ui/navbar",
@@ -4806,6 +4861,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tone-styles",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   "order-summary": [
     "components/ui/order-summary",
@@ -4853,6 +4909,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-tight-row",
     "lib/layout-props",
     "lib/status-styles",
+    "lib/unwrap-element",
   ],
   "page-dots": [
     "components/ui/page-dots",
@@ -5175,6 +5232,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/tone-styles",
+    "lib/unwrap-element",
     "lib/window-layout",
   ],
   "pickup-picker": [
@@ -5251,6 +5309,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/toggle-style",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "pie-chart": [
     "components/charts/pie-chart",
@@ -5466,6 +5525,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/time-zone",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "product-card": [
     "components/ui/product-card",
@@ -5480,6 +5540,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-part",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   "product-illustrations": ["components/ui/product-illustrations", "components/ui/illustration"],
   progress: ["components/ui/progress", "lib/label-classes", "lib/merge-class-name"],
@@ -5541,6 +5602,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "prompt-input": [
     "components/ui/prompt-input",
@@ -5573,6 +5635,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "prompt-queue": [
     "components/ui/prompt-queue",
@@ -5603,6 +5666,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "prompt-template": [
     "components/ui/prompt-template",
@@ -5640,6 +5704,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-part",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   "pulse-ring": [
     "components/effects/pulse-ring",
@@ -5696,6 +5761,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/label-classes",
     "lib/merge-class-name",
     "lib/tabbable",
+    "lib/unwrap-element",
   ],
   "radio-group": [
     "components/ui/radio-group",
@@ -5969,6 +6035,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabs-row",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   "responsive-dialog": [
     "components/ui/responsive-dialog",
@@ -6086,6 +6153,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   "review-card": [
     "components/ui/review-card",
@@ -6129,6 +6197,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "ridgeline-chart": [
     "components/charts/ridgeline-chart",
@@ -6368,6 +6437,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "seeded-art": ["components/effects/seeded-art", "lib/glow", "lib/seeded-random"],
   "segmented-control": [
@@ -6411,6 +6481,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   "send-stop-icon": ["components/icons/send-stop-icon", "lib/state-icon"],
   separator: ["components/ui/separator", "lib/merge-class-name"],
@@ -6486,6 +6557,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   "shimmer-text": [
     "components/effects/shimmer-text",
@@ -6509,6 +6581,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/observe-size",
     "lib/state-icon",
     "lib/tabbable",
+    "lib/unwrap-element",
   ],
   sidebar: [
     "components/ui/sidebar",
@@ -6538,6 +6611,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   sidenote: [
     "components/ui/sidenote",
@@ -6559,6 +6633,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/type-classes",
     "lib/type-scale",
+    "lib/unwrap-element",
   ],
   skeleton: ["components/ui/skeleton", "hooks/use-part"],
   "skeleton-layouts": [
@@ -6655,6 +6730,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   "spam-trap": ["components/ui/spam-trap", "lib/read-spam-trap"],
   sparkline: [
@@ -6681,6 +6757,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/state-icon",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   spinner: ["components/ui/spinner", "hooks/use-part", "lib/effect-numbers"],
   "split-button": [
@@ -6730,7 +6807,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/glow",
     "lib/hold-hidden-inputs",
   ],
-  stack: ["components/ui/stack", "hooks/use-part", "lib/layout-props"],
+  stack: ["components/ui/stack", "hooks/use-part", "lib/layout-props", "lib/unwrap-element"],
   "stacked-bar-chart": [
     "components/charts/stacked-bar-chart",
     "components/charts/chart-annotations",
@@ -6784,7 +6861,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
   ],
   status: ["components/ui/status", "hooks/use-part", "lib/status-styles", "lib/tone-styles"],
-  stepper: ["components/ui/stepper", "hooks/use-part", "hooks/use-steps"],
+  stepper: ["components/ui/stepper", "hooks/use-part", "hooks/use-steps", "lib/unwrap-element"],
   "sticky-bar": [
     "components/ui/sticky-bar",
     "hooks/use-attach",
@@ -6817,6 +6894,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/media-store",
     "lib/popup-styles",
     "lib/tabbable",
+    "lib/unwrap-element",
   ],
   "stock-status": [
     "components/ui/stock-status",
@@ -7252,6 +7330,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/tool-approval-text",
+    "lib/unwrap-element",
   ],
   "tool-picker": [
     "components/ui/tool-picker",
@@ -7296,6 +7375,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/toggle-style",
     "lib/tone-styles",
+    "lib/unwrap-element",
   ],
   toolbar: [
     "components/ui/toolbar",
@@ -7322,6 +7402,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   tooltip: [
     "components/ui/tooltip",
@@ -7341,6 +7422,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
   ],
   "tornado-chart": [
     "components/charts/tornado-chart",
@@ -7439,6 +7521,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/toggle-style",
     "lib/trace-chart-rows",
     "lib/trace-tree",
+    "lib/unwrap-element",
   ],
   transcript: [
     "components/ui/transcript",
@@ -7827,6 +7910,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-part",
     "lib/media-time",
     "lib/safe-url",
+    "lib/unwrap-element",
   ],
   "video-player": [
     "components/ui/video-player",
@@ -7865,6 +7949,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/state-icon",
     "lib/theme-scope-context",
     "lib/theme-settings",
+    "lib/unwrap-element",
     "lib/webvtt",
   ],
   "video-thumbnail": [
@@ -7879,6 +7964,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-part",
     "hooks/use-reduced-motion",
     "lib/media-time",
+    "lib/unwrap-element",
     "lib/webvtt",
   ],
   "violin-chart": [
@@ -7973,6 +8059,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-settings",
     "lib/time-zone",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "voice-orb": [
     "components/ui/voice-orb",
@@ -8069,6 +8156,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/chart-time",
     "lib/chart-utils",
     "lib/popup-styles",
+    "lib/unwrap-element",
     "lib/waffle-cells",
   ],
   "waterfall-chart": [
@@ -8228,6 +8316,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/theme-scope-context",
     "lib/theme-settings",
     "lib/toggle-style",
+    "lib/unwrap-element",
   ],
   "workflow-node": [
     "components/ui/workflow-node",

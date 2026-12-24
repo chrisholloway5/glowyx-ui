@@ -6,7 +6,6 @@ import {
   createContext,
   type FocusEvent,
   forwardRef,
-  isValidElement,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -27,6 +26,7 @@ import { type Space, spaceSteps } from "../../lib/layout-props.js";
 import { observeSize } from "../../lib/observe-size.js";
 import type { PanelSize } from "../../lib/panel-sizes.js";
 import { isFocusable } from "../../lib/tabbable.js";
+import { isLink } from "../../lib/unwrap-element.js";
 import {
   ResizableHandle,
   type ResizableHandleLabels,
@@ -543,11 +543,6 @@ export interface ListDetailBackOwnProps {
   label?: string | undefined;
 }
 export type ListDetailBackProps = ListDetailBackOwnProps & Omit<PartProps<"button">, "children">;
-
-/** Whether what `render` draws is a link: an `a`, or a router's link with a place to go to. */
-const isLink = (render: unknown) =>
-  isValidElement<object>(render) &&
-  (render.type === "a" || "href" in render.props || "to" in render.props);
 
 /**
  * Leads back to the list. It stands in the content and shows only where the list has no room beside it.

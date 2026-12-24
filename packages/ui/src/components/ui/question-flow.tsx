@@ -29,6 +29,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { tabbableIn } from "../../lib/tabbable.js";
+import { typeOf } from "../../lib/unwrap-element.js";
 import { Button } from "./button.js";
 import { Field, FieldDescription, type FieldDescriptionProps, FieldError } from "./field.js";
 import { Progress } from "./progress.js";
@@ -609,8 +610,8 @@ const typesText = "input:not([type=radio],[type=checkbox],[type=button],[type=su
 const isControl = (child: ReactNode): child is ReactElement<ControlProps> =>
   isValidElement(child) &&
   typeof child.type !== "string" &&
-  child.type !== FlowQuestionTitle &&
-  child.type !== FlowQuestionHint;
+  typeOf(child) !== FlowQuestionTitle &&
+  typeOf(child) !== FlowQuestionHint;
 
 /**
  * One question. The first component in it after the title and the hint is its control: it gets the

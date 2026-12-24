@@ -68,7 +68,7 @@ export function PresetScene({
             />
           </Field>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-2">
+            <span className="flex flex-wrap items-center gap-2">
               <Button size="sm">Save</Button>
               <Button size="sm" variant="outline">
                 Cancel

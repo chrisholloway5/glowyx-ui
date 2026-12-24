@@ -105,5 +105,5 @@ export default {
   accessibility:
     "A button with a name. While it isn't shown it is hidden from everybody: Tab passes it by and screen readers don't find it. With the focus on it, it stays. main or the area gets the focus without a ring around all of it, and loses its tabindex again when the focus leaves. The ring of progress is only for the eye.",
   motion:
-    "It fades in over 150ms and rises by 8px. The page rides back smoothly; from far down it first jumps to two screens below the start, so that nobody waits through a long blur. A finger, or a wheel turned down, stops the ride. With reduced motion it jumps, and the button comes without a fade.",
+    "It fades in over 150 ms and rises by 8px. The page rides back smoothly; from far down it first jumps to two screens below the start, so that nobody waits through a long blur. A finger, or a wheel turned down, stops the ride. With reduced motion it jumps, and the button comes without a fade.",
 } as const satisfies Item;
