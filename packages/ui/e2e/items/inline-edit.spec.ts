@@ -29,7 +29,7 @@ test("no letter moves when text and field change places", everywhere, async ({ p
   // field lies on it with the same letters.
   expect(await linesOf(page.locator("[data-slot=inline-edit-size]"))).toEqual(before);
   const field = page.getByRole("textbox", { name: "title" });
-  const same = await field.evaluate((element) => {
+  const same = await field.evaluate((element: HTMLElement) => {
     const frame = element.parentElement as HTMLElement;
     const [own, around] = [getComputedStyle(element), getComputedStyle(frame)];
     const names = ["font", "letterSpacing", "paddingTop", "paddingLeft", "paddingRight"] as const;
@@ -76,7 +76,7 @@ test("the field grows with its lines, an empty last one too", async ({ page }) =
   await open(page, "Lines");
   await page.getByRole("button", { name: "Edit note" }).click();
   const field = page.getByRole("textbox", { name: "note" });
-  const height = () => field.evaluate((element) => element.offsetHeight);
+  const height = () => field.evaluate((element: HTMLElement) => element.offsetHeight);
   const hidden = () => field.evaluate((element) => element.scrollHeight - element.clientHeight);
   const before = await height();
   expect(await hidden()).toBe(0);
