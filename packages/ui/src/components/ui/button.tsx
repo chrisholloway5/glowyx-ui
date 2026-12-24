@@ -18,8 +18,8 @@ export interface ButtonOwnProps {
   /**
    * Height and padding: `sm` 32px, `md` 40px, `lg` 44px. The icon sizes are squares of 24, 32, 40
    * and 44px; name them with an `aria-label`. To resize an icon, put a class such as `size-5` on
-   * the icon itself. `"default"` is another name for `"md"`, for code
-   * written for shadcn/ui. Default `"md"`.
+   * the icon itself. `"default"` is another name for `"md"`, for code written for shadcn/ui. Default
+   * `"md"`.
    */
   size?: "sm" | "md" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | undefined;
   /**
