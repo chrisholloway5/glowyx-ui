@@ -39,7 +39,7 @@ Object.assign(window, {
   show: (props: Omit<ImageMarkupProps, "label">) =>
     root.render(
       <div id="place" style={{ width: 500, marginBottom: 2000 }}>
-        <ImageMarkup label="Screenshot" actionsRef={actions} {...(props as ImageMarkupProps)}>
+        <ImageMarkup {...(props as ImageMarkupProps)} label="Screenshot" actionsRef={actions}>
           <ImageMarkupToolbar />
           <ImageMarkupCanvas />
           <State />

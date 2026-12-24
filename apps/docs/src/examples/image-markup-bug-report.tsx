@@ -54,7 +54,11 @@ export default function ImageMarkupBugReport() {
       <div className="flex w-full max-w-2xl flex-col items-start gap-3">
         <p className="text-sm">Thank you. This is what we got:</p>
         {/* biome-ignore lint/performance/noImgElement: the file is on this device already. */}
-        <img src={url} alt="The marked screenshot" className="w-full rounded-xl border border-border" />
+        <img
+          src={url}
+          alt="The marked screenshot"
+          className="w-full rounded-xl border border-border"
+        />
         <Button variant="outline" onClick={() => setSent(null)}>
           Start again
         </Button>

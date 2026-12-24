@@ -945,7 +945,7 @@ export const ImageMarkupCanvas = forwardRef<HTMLElement, ImageMarkupCanvasProps>
         onPan({
           ...begun,
           ...{ button: 0, pointerType: "touch", isPrimary: true, defaultPrevented: false },
-        } as ReactPointerEvent<HTMLElement>);
+        } as unknown as ReactPointerEvent<HTMLElement>);
         onPan(event);
         return;
       }
