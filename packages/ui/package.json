@@ -201,6 +201,10 @@
       "types": "./dist/components/effects/count-up.d.ts",
       "default": "./dist/components/effects/count-up.js"
     },
+    "./date-field": {
+      "types": "./dist/components/ui/date-field.d.ts",
+      "default": "./dist/components/ui/date-field.js"
+    },
     "./date-format": {
       "types": "./dist/lib/date-format.d.ts",
       "default": "./dist/lib/date-format.js"
@@ -725,6 +729,10 @@
       "types": "./dist/components/effects/tilt-card.d.ts",
       "default": "./dist/components/effects/tilt-card.js"
     },
+    "./time-field": {
+      "types": "./dist/components/ui/time-field.d.ts",
+      "default": "./dist/components/ui/time-field.js"
+    },
     "./time-zone": {
       "types": "./dist/lib/time-zone.d.ts",
       "default": "./dist/lib/time-zone.js"
@@ -800,6 +808,10 @@
     "./use-copy": {
       "types": "./dist/hooks/use-copy.d.ts",
       "default": "./dist/hooks/use-copy.js"
+    },
+    "./use-date-segments": {
+      "types": "./dist/hooks/use-date-segments.d.ts",
+      "default": "./dist/hooks/use-date-segments.js"
     },
     "./use-date-settings": {
       "types": "./dist/hooks/use-date-settings.d.ts",

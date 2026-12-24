@@ -74,7 +74,7 @@ export interface UseDateSegmentsOptions<Reason extends string = never> {
   /** Where the arrow keys begin in empty parts. Default now. */
   startAt?: string | null | undefined;
   /** Default: American English until the page is hydrated, and the reader's own after that. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** Where it is now, for the arrow keys in empty parts. Default: where the reader is. */
   timeZone?: TimeZoneId | undefined;
   /** Takes the parts out of use. */
@@ -99,10 +99,10 @@ export interface DateSegmentInputProps {
   placeholder: string;
   "aria-label": string;
   "aria-valuemin": number;
-  "aria-valuemax"?: number;
-  "aria-valuenow"?: number;
+  "aria-valuemax"?: number | undefined;
+  "aria-valuenow"?: number | undefined;
   "aria-valuetext": string;
-  "aria-invalid"?: true;
+  "aria-invalid"?: true | undefined;
   "data-date-segment": DateFieldPart;
   autoComplete: "off";
   spellCheck: false;

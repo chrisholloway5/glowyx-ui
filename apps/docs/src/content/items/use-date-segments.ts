@@ -125,8 +125,9 @@ export default {
     "custom date field",
   ],
   imports: ["DateSegment", "DateSegmentLiteral", "dateFieldOrder", "useDateSegments"],
+  usageImports: [{ from: "react", names: ["useState"] }],
   usage:
-    'export function Alarm() {\n  const { segments, groupProps } = useDateSegments({\n    parts: dateFieldOrder("en-GB", "minute", { timeOnly: true }),\n    locale: "en-GB",\n    defaultValue: "07:30",\n    onValueChange: (time) => save(time),\n  });\n\n  return (\n    <div role="group" aria-label="Alarm" dir="ltr" {...groupProps}>\n      {segments.map((segment, i) =>\n        segment.type === "literal" ? (\n          <DateSegmentLiteral key={i}>{segment.text}</DateSegmentLiteral>\n        ) : (\n          <DateSegment key={segment.type} segment={segment} />\n        ),\n      )}\n    </div>\n  );\n}',
+    'export function Alarm() {\n  const [time, setTime] = useState<string | null>("07:30");\n  const { segments, groupProps } = useDateSegments({\n    parts: dateFieldOrder("en-GB", "minute", { timeOnly: true }),\n    locale: "en-GB",\n    value: time,\n    onValueChange: setTime,\n  });\n\n  return (\n    <div role="group" aria-label="Alarm" dir="ltr" {...groupProps}>\n      {segments.map((segment, i) =>\n        segment.type === "literal" ? (\n          <DateSegmentLiteral key={i}>{segment.text}</DateSegmentLiteral>\n        ) : (\n          <DateSegment key={segment.type} segment={segment} />\n        ),\n      )}\n    </div>\n  );\n}',
   clientUsage: true,
   examples: ["use-date-segments-own", "use-date-segments-in-a-form"],
   exampleTitles: { "use-date-segments-own": "In a frame of your own" },

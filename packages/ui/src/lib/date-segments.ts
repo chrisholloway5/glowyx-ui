@@ -328,8 +328,8 @@ export function dateRules(options: DateRulesOptions): DateSegmentRules {
 
   const readTime = (text: string, dayPeriod?: number): DateSegmentParts | undefined => {
     const { value, halfMissing } = parseTypedTime(text, { locale, hourCycle: to12 ? 12 : 24 }) as {
-      value?: string;
-      halfMissing?: true;
+      value?: string | undefined;
+      halfMissing?: true | undefined;
     };
     const read = value && readValue(value);
     if (!read) return;

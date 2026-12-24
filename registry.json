@@ -353,6 +353,18 @@
       ]
     },
     {
+      "name": "date-field",
+      "type": "registry:ui",
+      "title": "Date Field",
+      "description": "A date typed part by part, in the order the reader's language writes it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-presets",
       "type": "registry:ui",
       "title": "Date Presets",
@@ -372,6 +384,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/relative-time.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "time-field",
+      "type": "registry:ui",
+      "title": "Time Field",
+      "description": "A time of day typed part by part, on a 12 or a 24 hour clock.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/time-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3910,6 +3934,18 @@
       ]
     },
     {
+      "name": "use-date-segments",
+      "type": "registry:hook",
+      "title": "useDateSegments",
+      "description": "The engine behind date, time and duration fields: one small input for each part.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-date-segments.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-date-settings",
       "type": "registry:hook",
       "title": "useDateSettings",
@@ -4798,6 +4834,18 @@
       ]
     },
     {
+      "name": "date-field-parts",
+      "type": "registry:component",
+      "title": "Date Field Parts",
+      "description": "The frame, the parts and the form's side that Date Field and Time Field share.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-field-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-format",
       "type": "registry:lib",
       "title": "Date Format",
@@ -4829,6 +4877,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/date-presets-link.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-segments",
+      "type": "registry:lib",
+      "title": "Date Segments",
+      "description": "The sums behind a date or a time typed part by part, some of them still missing.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/date-segments.ts",
           "type": "registry:lib"
         }
       ]

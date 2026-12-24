@@ -37,7 +37,7 @@ export interface DatePartsOwnProps<Reason extends string> {
   /** Called with a whole value, and with `null` when it is empty or was left without one of its parts. */
   onValueChange?: ((value: string | null) => void) | undefined;
   /** The language whose order, digits and names it has. Default: the DateSettingsProvider's, else the reader's. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** A clock with AM and PM, or one to 23. Default: the locale's. */
   hourCycle?: HourCycle | undefined;
   /** The name the value is submitted under. */
@@ -59,9 +59,9 @@ export interface DatePartsOwnProps<Reason extends string> {
   /** Shows a button that empties the field. Default `false`. */
   clearable?: boolean | undefined;
   /** In front of the parts, such as an icon. */
-  prefix?: ReactNode;
+  prefix?: ReactNode | undefined;
   /** Behind the parts, such as a button. */
-  suffix?: ReactNode;
+  suffix?: ReactNode | undefined;
   /** Called when the focus leaves the field, or Enter is pressed, and what stands there can't be used. */
   onInvalid?: ((reason: DateSegmentProblem | Reason) => void) | undefined;
   /** The first part, to focus the field from code. */

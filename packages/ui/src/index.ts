@@ -454,6 +454,13 @@ export {
   type CopyButtonProps,
 } from "./components/ui/copy-button.js";
 export {
+  DateField,
+  type DateFieldLabels,
+  type DateFieldOwnProps,
+  type DateFieldProblem,
+  type DateFieldProps,
+} from "./components/ui/date-field.js";
+export {
   DatePresets,
   type DatePresetsOwnProps,
   type DatePresetsProps,
@@ -1007,6 +1014,13 @@ export {
 } from "./components/ui/tabs.js";
 export { Textarea, type TextareaOwnProps, type TextareaProps } from "./components/ui/textarea.js";
 export {
+  TimeField,
+  type TimeFieldLabels,
+  type TimeFieldOwnProps,
+  type TimeFieldProblem,
+  type TimeFieldProps,
+} from "./components/ui/time-field.js";
+export {
   Toaster,
   type ToasterOwnProps,
   type ToasterProps,
@@ -1096,6 +1110,18 @@ export {
   type UseCopyReturn,
   useCopy,
 } from "./hooks/use-copy.js";
+export {
+  DateSegment,
+  type DateSegmentInputProps,
+  DateSegmentLiteral,
+  type DateSegmentLiteralProps,
+  type DateSegmentPart,
+  type DateSegmentProps,
+  type DateSegmentText,
+  type UseDateSegmentsOptions,
+  type UseDateSegmentsReturn,
+  useDateSegments,
+} from "./hooks/use-date-segments.js";
 export {
   type DateCalendarSystem,
   type DateLabels,
@@ -1397,6 +1423,12 @@ export {
   resolvePeriod,
   shiftPeriod,
 } from "./lib/date-periods.js";
+export type {
+  DateSegmentParts,
+  DateSegmentProblem,
+  DateSegmentRules,
+  DateSegmentRun,
+} from "./lib/date-segments.js";
 export {
   addDays,
   addMonths,

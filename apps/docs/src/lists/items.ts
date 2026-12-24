@@ -57,10 +57,13 @@ import countTextItem from "../content/items/count-text.ts";
 import countUpItem from "../content/items/count-up.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
+import dateFieldItem from "../content/items/date-field.ts";
+import dateFieldPartsItem from "../content/items/date-field-parts.ts";
 import dateFormatItem from "../content/items/date-format.ts";
 import datePeriodsItem from "../content/items/date-periods.ts";
 import datePresetsItem from "../content/items/date-presets.ts";
 import datePresetsLinkItem from "../content/items/date-presets-link.ts";
+import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
 import dialogItem from "../content/items/dialog.ts";
@@ -371,6 +374,7 @@ import textareaItem from "../content/items/textarea.ts";
 import themeItem from "../content/items/theme.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
 import tiltCardItem from "../content/items/tilt-card.ts";
+import timeFieldItem from "../content/items/time-field.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
 import toastItem from "../content/items/toast.ts";
 import toggleItem from "../content/items/toggle.ts";
@@ -393,6 +397,7 @@ import useClickOutsideItem from "../content/items/use-click-outside.ts";
 import useControllableStateItem from "../content/items/use-controllable-state.ts";
 import useCopyItem from "../content/items/use-copy.ts";
 import useCurrentLinkItem from "../content/items/use-current-link.ts";
+import useDateSegmentsItem from "../content/items/use-date-segments.ts";
 import useDateSettingsItem from "../content/items/use-date-settings.ts";
 import useDeadlineItem from "../content/items/use-deadline.ts";
 import useDebouncedCallbackItem from "../content/items/use-debounced-callback.ts";
@@ -494,8 +499,10 @@ export const items: readonly Item[] = [
   textareaItem,
   toggleItem,
   toggleGroupItem,
+  dateFieldItem,
   datePresetsItem,
   relativeTimeItem,
+  timeFieldItem,
   avatarItem,
   badgeItem,
   cardItem,
@@ -748,6 +755,7 @@ export const items: readonly Item[] = [
   useClickOutsideItem,
   useControllableStateItem,
   useCopyItem,
+  useDateSegmentsItem,
   useDateSettingsItem,
   useDeadlineItem,
   useDebouncedCallbackItem,
@@ -822,9 +830,11 @@ export const items: readonly Item[] = [
   countTextItem,
   createIconItem,
   dashboardMathItem,
+  dateFieldPartsItem,
   dateFormatItem,
   datePeriodsItem,
   datePresetsLinkItem,
+  dateSegmentsItem,
   dateUtilsItem,
   rateLimitItem,
   decimalTextItem,

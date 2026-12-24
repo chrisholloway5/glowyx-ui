@@ -44,8 +44,10 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Date Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-field/) | A date typed part by part, in the order the reader's language writes it. |
 | [Date Presets](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-presets/) | Ready periods such as the last 7 days, as a list or chips beside a calendar. |
 | [Relative Time](https://chrisholloway5.github.io/glowyx-ui/docs/components/relative-time/) | How long ago or how soon, in the reader's language, kept up to date by itself. |
+| [Time Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/time-field/) | A time of day typed part by part, on a 12 or a 24 hour clock. |
 
 ## Data display
 
@@ -373,6 +375,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useClickOutside](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-click-outside/) | Calls you when somebody presses outside an element, but not when they scroll. |
 | [useControllableState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-controllable-state/) | State that a component keeps itself, or leaves to its owner, with one line. |
 | [useCopy](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-copy/) | Copies text and tells for two seconds whether it worked. |
+| [useDateSegments](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-date-segments/) | The engine behind date, time and duration fields: one small input for each part. |
 | [useDateSettings](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-date-settings/) | One place to set language, time zone, first weekday and clock for all date pieces. |
 | [useDeadline](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-deadline/) | Counts down to a moment in time, right even after the computer has slept. |
 | [useDebouncedCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-debounced-callback/) | Waits for a pause before it calls your function, and cleans up after itself. |
