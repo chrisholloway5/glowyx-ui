@@ -322,6 +322,9 @@ export const BreadcrumbsTrail = forwardRef<HTMLElement, BreadcrumbsTrailProps>(
             phone === "scroll" && "max-sm:-m-1 max-sm:p-1",
             // One line that is cut off, until it is known what fits. Then the focus rings need the room.
             fold === "width" && !hydrated && "overflow-hidden",
+            phone === "fold" && !hydrated && "max-sm:overflow-hidden",
+            // Elsewhere nothing scrolls, and the box that could would cut the focus rings off.
+            phone === "scroll" && hydrated && "sm:overflow-visible",
           )}
         >
           {items.map((entry, index) => {

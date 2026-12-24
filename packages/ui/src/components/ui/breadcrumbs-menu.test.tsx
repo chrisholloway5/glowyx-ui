@@ -151,6 +151,11 @@ describe("BreadcrumbsTrail", () => {
     expect(list()).toHaveAttribute("data-axis", "x");
   });
 
+  it("scrolls on a phone only: elsewhere nothing would cut the focus rings off", () => {
+    render(<Row width={900} phone="scroll" />);
+    expect(list()).toHaveClass("sm:overflow-visible");
+  });
+
   it("folds by width on a phone when asked, whatever it does elsewhere", () => {
     setPhone(true);
     render(<Row width={200} fold="none" phone="fold" />);
@@ -210,6 +215,9 @@ describe("BreadcrumbsTrail", () => {
     for (const { href } of trail().slice(0, -1)) expect(html).toContain(`href="${href}"`);
     expect(html).toContain("overflow-hidden");
     expect(html).toContain("flex-nowrap");
+    expect(renderToString(<BreadcrumbsTrail items={trail()} fold="none" phone="fold" />)).toContain(
+      "max-sm:overflow-hidden",
+    );
   });
 
   it("forwards ref and puts className last", () => {
