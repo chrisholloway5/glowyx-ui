@@ -20,6 +20,7 @@ import areaChartItem from "../content/items/area-chart.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
+import audioPlayerItem from "../content/items/audio-player.ts";
 import auroraItem from "../content/items/aurora.ts";
 import autoHeightItem from "../content/items/auto-height.ts";
 import autocompleteItem from "../content/items/autocomplete.ts";
@@ -792,6 +793,7 @@ import useWakeLockItem from "../content/items/use-wake-lock.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
 import videoEmbedItem from "../content/items/video-embed.ts";
+import videoPlayerItem from "../content/items/video-player.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
 import voiceOrbItem from "../content/items/voice-orb.ts";
@@ -908,6 +910,7 @@ export const items: readonly Item[] = [
   tagItem,
   timelineItem,
   virtualListItem,
+  audioPlayerItem,
   avatarExtrasItem,
   browserFrameItem,
   callGridItem,
@@ -923,6 +926,7 @@ export const items: readonly Item[] = [
   photoCollageItem,
   transcriptItem,
   videoEmbedItem,
+  videoPlayerItem,
   videoThumbnailItem,
   waveformItem,
   accordionItem,

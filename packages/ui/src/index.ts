@@ -658,6 +658,12 @@ export {
   type AspectRatioProps,
 } from "./components/ui/aspect-ratio.js";
 export {
+  AudioPlayer,
+  type AudioPlayerLabels,
+  type AudioPlayerOwnProps,
+  type AudioPlayerProps,
+} from "./components/ui/audio-player.js";
+export {
   Autocomplete,
   AutocompleteContent,
   type AutocompleteContentProps,
@@ -3263,6 +3269,13 @@ export {
   type VideoEmbedOwnProps,
   type VideoEmbedProps,
 } from "./components/ui/video-embed.js";
+export {
+  VideoPlayer,
+  type VideoPlayerCaptions,
+  type VideoPlayerLabels,
+  type VideoPlayerOwnProps,
+  type VideoPlayerProps,
+} from "./components/ui/video-player.js";
 export {
   VideoThumbnail,
   type VideoThumbnailLabels,

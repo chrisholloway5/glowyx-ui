@@ -1169,6 +1169,18 @@
       ]
     },
     {
+      "name": "audio-player",
+      "type": "registry:ui",
+      "title": "Audio Player",
+      "description": "Plays a song, an episode or a voice note, from one small row to a full card.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/audio-player.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar-extras",
       "type": "registry:ui",
       "title": "Avatar Extras",
@@ -1344,6 +1356,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/video-embed.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:ui",
+      "title": "Video Player",
+      "description": "A video with captions, chapters, speed, picture in picture and fullscreen.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/video-player.tsx",
           "type": "registry:ui"
         }
       ]

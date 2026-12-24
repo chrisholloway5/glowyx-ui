@@ -122,6 +122,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Audio Player](https://chrisholloway5.github.io/glowyx-ui/docs/components/audio-player/) | Plays a song, an episode or a voice note, from one small row to a full card. |
 | [Avatar Extras](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar-extras/) | Avatars in more sizes and shapes, with a corner mark or a name beside them. |
 | [Browser Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/browser-frame/) | Puts a page of yours in a plain browser or app window, live or as a picture. |
 | [Call Grid](https://chrisholloway5.github.io/glowyx-ui/docs/components/call-grid/) | Tiles for the people in a video call: who speaks, who is muted, whose camera is off. |
@@ -137,6 +138,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Photo Collage](https://chrisholloway5.github.io/glowyx-ui/docs/components/photo-collage/) | The photos of a post or a message as one tidy block, however many there are. |
 | [Transcript](https://chrisholloway5.github.io/glowyx-ui/docs/components/transcript/) | The words of a video or recording, marked as they are said and pressed to jump. |
 | [Video Embed](https://chrisholloway5.github.io/glowyx-ui/docs/components/video-embed/) | Another site's video that loads only when somebody presses play. |
+| [Video Player](https://chrisholloway5.github.io/glowyx-ui/docs/components/video-player/) | A video with captions, chapters, speed, picture in picture and fullscreen. |
 | [Video Thumbnail](https://chrisholloway5.github.io/glowyx-ui/docs/components/video-thumbnail/) | The still of a video with its length, how much was watched, and a short preview. |
 | [Waveform](https://chrisholloway5.github.io/glowyx-ui/docs/components/waveform/) | Draws a recording's loudness to seek in, or a voice while somebody speaks. |
 

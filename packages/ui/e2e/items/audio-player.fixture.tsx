@@ -13,6 +13,20 @@ function makeSound(seconds: number) {
   );
 }
 
+/**
+ * Newer browsers write the length into a WebM file after all, and older ones don't. Here it is blotted
+ * out: an element that means nothing (EC) takes the place of the one with the length (44 89).
+ */
+async function withoutLength(recording: Blob): Promise<Blob> {
+  const bytes = new Uint8Array(await recording.arrayBuffer());
+  const at = bytes.findIndex(
+    (byte, i) =>
+      byte === 0x44 && bytes[i + 1] === 0x89 && (bytes[i + 2] === 0x84 || bytes[i + 2] === 0x88),
+  );
+  if (at >= 0 && at < 1000) bytes.set([0xec, (bytes[at + 2] ?? 0) + 1], at);
+  return new Blob([bytes], { type: recording.type });
+}
+
 /** A second and a half of a hum, as a browser records it: the file doesn't know how long it is. */
 async function record(): Promise<string> {
   const context = new AudioContext();
@@ -28,11 +42,13 @@ async function record(): Promise<string> {
     recorder.onstop = () => resolve();
   });
   recorder.start();
-  await new Promise((resolve) => setTimeout(resolve, 1500));
+  // By the sound's own clock, which falls behind on a full machine.
+  const end = context.currentTime + 1.5;
+  while (context.currentTime < end) await new Promise((resolve) => setTimeout(resolve, 50));
   recorder.stop();
   await done;
   await context.close();
-  return URL.createObjectURL(new Blob(parts, { type: recorder.mimeType }));
+  return URL.createObjectURL(await withoutLength(new Blob(parts, { type: recorder.mimeType })));
 }
 
 const sound = makeSound(20);

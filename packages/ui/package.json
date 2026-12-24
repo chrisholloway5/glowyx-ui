@@ -77,6 +77,10 @@
       "types": "./dist/lib/audio-peaks.d.ts",
       "default": "./dist/lib/audio-peaks.js"
     },
+    "./audio-player": {
+      "types": "./dist/components/ui/audio-player.d.ts",
+      "default": "./dist/components/ui/audio-player.js"
+    },
     "./aurora": {
       "types": "./dist/components/effects/aurora.d.ts",
       "default": "./dist/components/effects/aurora.js"
@@ -1980,6 +1984,10 @@
     "./video-embed": {
       "types": "./dist/components/ui/video-embed.d.ts",
       "default": "./dist/components/ui/video-embed.js"
+    },
+    "./video-player": {
+      "types": "./dist/components/ui/video-player.d.ts",
+      "default": "./dist/components/ui/video-player.js"
     },
     "./video-thumbnail": {
       "types": "./dist/components/ui/video-thumbnail.d.ts",

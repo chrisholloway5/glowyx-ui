@@ -12,11 +12,32 @@ test("a recording that doesn't know its length shows the true one, from the star
   page,
 }) => {
   await open(page);
+  // What the files say of themselves, each under its address.
+  await page.evaluate(() => {
+    const lengths: Record<string, number[]> = {};
+    Object.assign(window, { lengths });
+    document.addEventListener(
+      "durationchange",
+      ({ target }) => {
+        const { currentSrc, duration } = target as HTMLAudioElement;
+        lengths[currentSrc] = [...(lengths[currentSrc] ?? []), duration];
+      },
+      true,
+    );
+  });
   await page.getByRole("button", { name: "Record" }).click();
   const recorded = player(page, "Recorded");
   // A second and a half, or a little more on a full machine.
   await expect(recorded).toContainText(/0:00 \/ 0:0[1-4]/);
   await expect(recorded.getByRole("slider")).toBeEnabled();
+  // Or there would have been nothing to look for.
+  const lengths = await recorded
+    .locator("audio")
+    .evaluate(
+      (audio: HTMLAudioElement) =>
+        (window as unknown as { lengths: Record<string, number[]> }).lengths[audio.currentSrc],
+    );
+  expect(lengths?.[0]).toBe(Number.POSITIVE_INFINITY);
   await recorded.getByRole("button", { name: "Play, Recorded" }).click();
   await expect(recorded.getByRole("button", { name: "Play again, Recorded" })).toBeVisible();
 });
