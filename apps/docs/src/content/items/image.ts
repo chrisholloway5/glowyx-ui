@@ -131,7 +131,7 @@ export default {
     {
       id: "dark-mode",
       title: "Two pictures for two modes",
-      text: "With `darkSrc` both pictures are in the HTML and the class `dark` hides one, so nothing flashes, and a dark part of a light page is right too. Browsers don't load a lazy picture that isn't displayed. With `loading=\"eager\"` they load both. `srcSet` and `sizes` belong to `src` alone.",
+      text: "With `darkSrc` both pictures are in the HTML and the class `dark` hides one, so nothing flashes, and a dark part of a light page is right too. Browsers don't load a lazy picture that isn't displayed. With `loading=\"eager\"` they load both, and `onStatusChange` tells of both. `srcSet` and `sizes` belong to `src` alone.",
     },
   ],
   props: [

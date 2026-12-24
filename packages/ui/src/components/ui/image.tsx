@@ -117,7 +117,7 @@ const modeClasses = {
 } as const;
 
 const shimmerCss =
-  "@keyframes glowyx-image-shimmer{to{translate:100% 0}}[data-glowyx-image-shimmer]{translate:-100% 0}[data-glowyx-image-shimmer]:dir(rtl){scale:-1 1;animation-direction:reverse}@media (prefers-reduced-motion:no-preference){[data-glowyx-image-shimmer]{animation:glowyx-image-shimmer 1.6s ease-in-out infinite}}";
+  "@keyframes glowyx-image-shimmer{to{translate:100% 0}}[data-glowyx-image-shimmer]{translate:-100% 0}[data-glowyx-image-shimmer]:dir(rtl){animation-direction:reverse}@media (prefers-reduced-motion:no-preference){[data-glowyx-image-shimmer]{animation:glowyx-image-shimmer 1.6s ease-in-out infinite}}";
 
 /** What lies behind the picture until it is there. */
 function Waiting({
@@ -341,7 +341,7 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(function Image(
 
   const [status, setStatus] = useState<ImageStatus>(src || fallbackSrc ? "loading" : "idle");
   const told = (next: ImageStatus) => {
-    // Of two pictures only the one of the present mode has any news.
+    // Of two lazy pictures only the one of the present mode has any news.
     if (next === status) return;
     setStatus(next);
     onStatusChange?.(next);
