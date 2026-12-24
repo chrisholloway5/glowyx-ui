@@ -158,6 +158,23 @@ describe("ShowMore", () => {
     expect(document.activeElement).toBe(content());
   });
 
+  it("folds at once when it is pressed again while it still opens", () => {
+    const cancel = vi.fn();
+    const animate = vi.fn(() => ({ cancel }) as unknown as Animation);
+    HTMLElement.prototype.animate = animate;
+    try {
+      render(<ShowMore>Text</ShowMore>);
+      fireEvent.click(button() as HTMLElement);
+      expect(animate).toHaveBeenCalledTimes(1);
+      expect(cancel).not.toHaveBeenCalled();
+      fireEvent.click(button() as HTMLElement);
+      expect(cancel).toHaveBeenCalledTimes(1);
+      expect(content().hasAttribute("data-folded")).toBe(true);
+    } finally {
+      Reflect.deleteProperty(HTMLElement.prototype, "animate");
+    }
+  });
+
   it("leaves it to its owner when it is controlled", () => {
     const onOpenChange = vi.fn();
     const { rerender } = render(

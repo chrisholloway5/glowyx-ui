@@ -194,7 +194,15 @@ export const ShowMore = forwardRef<HTMLElement, ShowMoreProps>(function ShowMore
   });
 
   // After every render, since any may have brought another text.
-  useIsomorphicLayoutEffect(() => update());
+  useIsomorphicLayoutEffect(() => {
+    // Folded while it still opens: the animation would hold it open to its end, and measuring waits for it.
+    const running = opening.current;
+    if (folded && running) {
+      opening.current = undefined;
+      running.cancel();
+    }
+    update();
+  });
   useEffect(() => {
     const element = content.current;
     if (!element || !body.current) return;
@@ -242,6 +250,8 @@ export const ShowMore = forwardRef<HTMLElement, ShowMoreProps>(function ShowMore
     if (!animation) return;
     opening.current = animation;
     animation.onfinish = animation.oncancel = () => {
+      // The next one may be on its way already.
+      if (opening.current !== animation) return;
       opening.current = undefined;
       update();
     };
