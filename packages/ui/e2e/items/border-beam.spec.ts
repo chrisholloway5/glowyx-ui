@@ -11,12 +11,12 @@ import {
 const { open } = effectPage("border-beam");
 testEffectPage("border-beam", open, { scene: "Plan", continuous: true });
 
-/** The middle of each light, in pixels of the viewport. */
+/** The middle of each light, in pixels of the viewport, and its size. */
 const middles = (root: Locator) =>
   root.locator("[data-border-beam-light]").evaluateAll((lights) =>
     lights.map((light) => {
       const { x, y, width, height } = light.getBoundingClientRect();
-      return { x: x + width / 2, y: y + height / 2 };
+      return { x: x + width / 2, y: y + height / 2, size: Math.round(width) };
     }),
   );
 
@@ -77,6 +77,7 @@ test("starts where the server drew it", async ({ page }) => {
   const tall = page.getByTestId("tall");
   await expect.poll(async () => (await animations(tall)).length).toBe(13);
   const built = await middles(tall);
+  expect(drawn.map(({ size }) => size)).toEqual(built.map(({ size }) => size));
   drawn.forEach(({ x, y }, i) => {
     expect(Math.hypot(x - (built[i]?.x ?? 0), y - (built[i]?.y ?? 0))).toBeLessThan(10);
   });
@@ -131,6 +132,18 @@ for (const dark of [false, true]) {
     await expect(await open(page, "Lit", { dark })).toBeVisible();
     // A lap of this card takes 7.5 s.
     const moments = Array.from({ length: 16 }, (_, i) => i / 2);
+    const words = page.getByTestId("words");
+    expect(
+      await worstContrast(page, words, "var(--muted-foreground)", moments),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test(`the longest light on a small tile leaves muted text readable in ${dark ? "dark" : "light"} mode`, async ({
+    page,
+  }) => {
+    await expect(await open(page, "Tile", { dark })).toBeVisible();
+    // A lap of this tile takes 3.5 s.
+    const moments = Array.from({ length: 18 }, (_, i) => i / 5);
     const words = page.getByTestId("words");
     expect(
       await worstContrast(page, words, "var(--muted-foreground)", moments),

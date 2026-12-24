@@ -26,7 +26,8 @@ const styles = [
   "-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;",
   "mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}",
   `[data-border-beam-spill]{--glowyx-border-beam-size:var(--glowyx-border-beam-spill-size,${spillSize}px);`,
-  "position:absolute;inset:0;border-radius:inherit;overflow:hidden}",
+  "position:absolute;inset:0;border-radius:inherit;overflow:hidden;",
+  "opacity:var(--glowyx-border-beam-spill-alpha,1)}",
   "[data-border-beam-light]{position:absolute;left:0;top:0;",
   "width:var(--glowyx-border-beam-size);height:var(--glowyx-border-beam-size);",
   "margin:calc(var(--glowyx-border-beam-size) / -2);border-radius:50%;",
@@ -67,7 +68,7 @@ function lightsOf(length: number): { spill: Light[]; ring: Light[] } {
   const under = Math.max(Math.ceil(length / 70) + 1, 3);
   const on = Math.min(Math.ceil(length / 16) + 1, 32);
   return {
-    // Muted text keeps 4.5:1 under these, in both modes.
+    // Muted text keeps 4.5:1 under these, in both modes. build() dims them where they lie closer.
     spill: Array.from({ length: under }, (_, i) => ({
       t: 0.05 + (0.9 * i) / (under - 1),
       alpha: 0.2 - (0.08 * i) / (under - 1),
@@ -183,6 +184,8 @@ export const BorderBeam = forwardRef<HTMLElement, BorderBeamProps>(function Bord
       const { spill, ring } = lightsOf(long);
       const tail = [...spill, ...ring];
       let duration = 0;
+      const set = (name: string, value: string) =>
+        root.style.setProperty(`--glowyx-border-beam-${name}`, value);
 
       const clear = () => {
         const [first] = lights.current;
@@ -219,11 +222,11 @@ export const BorderBeam = forwardRef<HTMLElement, BorderBeamProps>(function Bord
         const size = Math.min(ringSize, w, h);
         // Half a light apart at most, or the tail falls into dots.
         const reach = Math.min(long, 0.4 * lap, ((ring.length - 1) * size) / 2);
-        root.style.setProperty("--glowyx-border-beam-ring-size", `${size}px`);
-        root.style.setProperty(
-          "--glowyx-border-beam-spill-size",
-          `${Math.min(spillSize, reach)}px`,
-        );
+        set("ring-size", `${size}px`);
+        set("spill-size", `${Math.min(spillSize, reach)}px`);
+        // A long light in a small box has its spill pushed together. Dimmed by as much, it puts no more
+        // colour behind the text than in a large box.
+        set("spill-alpha", `${Math.max(spillSize, reach) / Math.max(spillSize, long)}`);
 
         duration = (lap / (pace * rate)) * 1000;
         const keyframes = points.map(([x, y], i) => ({

@@ -203,6 +203,20 @@ describe("BorderBeam's way round", () => {
     expect(light({})[1]).toBe(16);
   });
 
+  it.each([
+    ["1", 140, 400],
+    ["1", 620, 1200],
+    ["0.317", 620, 160],
+  ])(
+    "lights the surface at %s of its strength, %s px long in a box %s px wide",
+    (alpha, length, side) => {
+      recordAnimate();
+      Object.assign(box, { width: side, height: side === 160 ? 100 : 400 });
+      const { beam } = show({ length, style: { borderRadius: 12 } });
+      expect(Number(css(beam(), "spill-alpha")).toFixed(3)).toBe(Number(alpha).toFixed(3));
+    },
+  );
+
   it("starts in the middle of the top left corner and goes clockwise, along the middle of the line", () => {
     const made = recordAnimate();
     show();

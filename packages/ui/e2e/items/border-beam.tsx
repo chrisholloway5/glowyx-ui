@@ -60,6 +60,18 @@ export function Lit() {
   );
 }
 
+/** The longest light on a tile much smaller than it, with ordinary text close to the edge. */
+export function Tile() {
+  return (
+    <main style={{ padding: 40 }}>
+      <div style={{ ...card, width: 160, height: 100, padding: 12, borderRadius: 14 }}>
+        <div data-testid="words" style={{ height: "100%" }} />
+        <BorderBeam length={620} />
+      </div>
+    </main>
+  );
+}
+
 /** A beam that is mounted in a closed panel. */
 export function Closed() {
   const [open, setOpen] = useState(false);
