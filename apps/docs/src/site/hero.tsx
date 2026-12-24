@@ -3,8 +3,8 @@
 import { cn } from "cn";
 import { Aurora, Button, buttonVariants, GradientText } from "glowyx-ui";
 import { Pause, Play } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
+import { SiteLink } from "./site-link";
 
 /** The top of the home page, with a button that stops the light and the heading's gradient. */
 export function Hero() {
@@ -22,10 +22,10 @@ export function Hero() {
           the package, or copy the source into your project with the shadcn CLI.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link href="/docs/getting-started/" className={buttonVariants({ size: "lg" })}>
+          <SiteLink href="/docs/getting-started/" className={buttonVariants({ size: "lg" })}>
             Get started
-          </Link>
-          <Link
+          </SiteLink>
+          <SiteLink
             href="/docs/components/"
             // With large text on a phone the label is wider than the window: then it wraps.
             className={cn(
@@ -34,7 +34,7 @@ export function Hero() {
             )}
           >
             Browse components
-          </Link>
+          </SiteLink>
         </div>
       </div>
       {/* In the corner, under the header's theme switch. */}

@@ -1,12 +1,12 @@
 import { cn } from "cn";
-import Link from "next/link";
-import { type ComponentPropsWithoutRef, Fragment, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import { SiteLink, type SiteLinkProps } from "./site-link";
 
 /** Page title and the sentence that says what the page is for. */
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
     <header className="flex max-w-3xl flex-col gap-3">
-      <h1 className="wrap-break-word font-extrabold font-stretch-expanded text-4xl tracking-tight">
+      <h1 className="wrap-break-word font-extrabold font-stretch-expanded text-[min(2.25rem,11.5vw)] leading-[1.11] tracking-tight">
         {/* The name of a hook is one long word: on a phone it breaks before a capital. */}
         {title.split(/(?<=[a-z])(?=[A-Z])/).map((part, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the parts of a fixed text, never reordered
@@ -69,8 +69,8 @@ const textLinkClasses =
   "rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring";
 
 /** A link in running text. */
-export function TextLink({ className, ...props }: ComponentPropsWithoutRef<typeof Link>) {
-  return <Link className={cn(textLinkClasses, className)} {...props} />;
+export function TextLink({ className, ...props }: SiteLinkProps) {
+  return <SiteLink className={cn(textLinkClasses, className)} {...props} />;
 }
 
 /** A link to a part of the same page. The browser follows it, so Tab goes on from that part. */

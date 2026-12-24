@@ -1,9 +1,9 @@
 "use client";
 
 import { buttonVariants, Toggle, ToggleGroup } from "glowyx-ui";
-import Link from "next/link";
 import { type CSSProperties, useState } from "react";
 import { withBasePath } from "./base-path";
+import { SiteLink } from "./site-link";
 import { useWidth } from "./use-width";
 
 const screens = {
@@ -40,9 +40,9 @@ export function BlockFrame({ fullPage, label }: { fullPage: string; label: strin
             </Toggle>
           ))}
         </ToggleGroup>
-        <Link href={fullPage} className={buttonVariants({ variant: "outline", size: "sm" })}>
+        <SiteLink href={fullPage} className={buttonVariants({ variant: "outline", size: "sm" })}>
           Open full page
-        </Link>
+        </SiteLink>
       </div>
       {/* The stylesheet sizes it, so nothing below moves once the script has measured it. A column as
           narrow as a phone gets no screen to shrink, but the block at the column's own width. */}
