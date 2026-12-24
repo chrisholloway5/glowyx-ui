@@ -1444,7 +1444,7 @@ function Cursor({
   const inView = (place: number) => {
     const box = scrollRef.current;
     if (!look.rowWidth || !box || !(box.clientWidth > 0)) return place;
-    const at = ((place / 100) * box.scrollWidth - box.scrollLeft) / box.clientWidth;
+    const at = ((place / 100) * box.scrollWidth - fromLeft(box)) / box.clientWidth;
     return Math.min(100, Math.max(0, at * 100));
   };
   const active: ChartActiveView = {
@@ -1481,12 +1481,10 @@ function Cursor({
   useBrowserLayoutEffect(() => {
     const box = scrollRef.current;
     if (!scrolls || at === null || !box) return;
-    const place = (at / 100) * box.scrollWidth;
+    const place = (at / 100) * box.scrollWidth - fromLeft(box);
     const room = box.clientWidth * 0.1;
-    if (place < box.scrollLeft + 1) box.scrollLeft = place - room;
-    else if (place > box.scrollLeft + box.clientWidth - 1) {
-      box.scrollLeft = place - box.clientWidth + room;
-    }
+    if (place < 1) box.scrollLeft += place - room;
+    else if (place > box.clientWidth - 1) box.scrollLeft += place - box.clientWidth + room;
   }, [scrolls, at, scrollRef]);
 
   usePanelHandle(
@@ -1504,6 +1502,12 @@ function Cursor({
 
   return <ChartActiveContext.Provider value={active}>{children}</ChartActiveContext.Provider>;
 }
+
+/** How far a box is scrolled from its left end. In a page from right to left, scrollLeft counts back from the right one. */
+const fromLeft = (box: HTMLElement) =>
+  getComputedStyle(box).direction === "rtl"
+    ? box.scrollLeft + box.scrollWidth - box.clientWidth
+    : box.scrollLeft;
 
 /** The plot with its axes, and below it what is added to the chart. */
 function Stage({ children }: { children: ReactNode }) {
@@ -1588,10 +1592,10 @@ function PlotShell({ children }: { children: ReactNode }) {
   const upright = orientation === "vertical";
   const count = visible.length;
 
-  // The latest rows of a time axis are what one came for.
+  // The latest rows of a time axis are what one came for, and else the first, which a page from right to left would hide.
   useBrowserLayoutEffect(() => {
     const box = scrollRef.current;
-    if (rowWidth && startsAtEnd && box) box.scrollLeft = box.scrollWidth;
+    if (rowWidth && box) box.scrollLeft = startsAtEnd ? box.scrollWidth : -box.scrollWidth;
   }, [rowWidth, startsAtEnd, scrollRef]);
 
   const { groups, indexAxis } = look;
@@ -1650,7 +1654,7 @@ function PlotShell({ children }: { children: ReactNode }) {
         {/* As large as the plot, so that focus scrolls all of it into view, with the axis below. Unseen: the ring after it stands for it. In here, because a box that scrolls needs something in it that takes the focus. The position is written out because styles/build.css leaves Tailwind's word for it out. */}
         <input
           data-slot={`${slot}-cursor`}
-          className="peer pointer-events-none [position:sticky] left-0 z-1 m-0 h-[calc(100%-var(--chart-foot))] w-[100cqi] scroll-mt-1 scroll-mb-8 self-start opacity-0 outline-none [grid-area:1/1]"
+          className="peer pointer-events-none [position:sticky] inset-x-0 z-1 m-0 h-[calc(100%-var(--chart-foot))] w-[100cqi] scroll-mt-1 scroll-mb-8 self-start opacity-0 outline-none [grid-area:1/1]"
           aria-label={frame.label}
           aria-describedby={frame.descriptionId}
           {...cursor.input}
@@ -1659,7 +1663,7 @@ function PlotShell({ children }: { children: ReactNode }) {
           data-slot={`${slot}-ring`}
           aria-hidden="true"
           className={cn(
-            "pointer-events-none [position:sticky] left-0 z-1 h-[calc(100%-var(--chart-foot))] w-[100cqi] self-start rounded-md [grid-area:1/1]",
+            "pointer-events-none [position:sticky] inset-x-0 z-1 h-[calc(100%-var(--chart-foot))] w-[100cqi] self-start rounded-md [grid-area:1/1]",
             // A scroll box would cut one that lies outside.
             rowWidth
               ? "peer-focus-visible:outline-[3px] peer-focus-visible:outline-ring peer-focus-visible:-outline-offset-[3px]"

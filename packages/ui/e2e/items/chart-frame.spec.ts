@@ -69,36 +69,49 @@ for (const width of [320, 1280]) {
   });
 }
 
-test("a wide plot scrolls under a value axis that stays, with the cursor's row in view", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 500, height: 900 });
-  await open(page);
-  const scroll = chart(page, "Wide").locator('[data-slot="chart-frame-scroll"]');
-  const [tick] = await boxes(page, "Wide", "chart-frame-tick");
-  const slider = page.getByRole("slider", { name: "Wide" });
-  await slider.focus();
-  const inside = async (row: string) => {
-    await expect(slider).toHaveAttribute("aria-valuetext", new RegExp(`^${row}`));
-    const view = await scroll.boundingBox();
-    const [dot] = await boxes(page, "Wide", "chart-frame-active-dot");
-    if (!view || !dot) throw new Error("There is no plot or no dot.");
-    expect(dot.right).toBeGreaterThan(view.x);
-    expect(dot.left).toBeLessThan(view.x + view.width);
-    // The slider, and with it the focus ring, stays over the part that shows.
-    expect((await slider.boundingBox())?.x).toBeCloseTo(view.x, 0);
-  };
-  await page.keyboard.press("End");
-  await inside("2026-03-01");
-  const end = await scroll.evaluate((el) => el.scrollLeft);
-  expect(end).toBeGreaterThan(500);
-  await page.keyboard.press("Home");
-  await inside("2026-01-01");
-  expect(await scroll.evaluate((el) => el.scrollLeft)).toBeLessThan(end);
-  expect((await boxes(page, "Wide", "chart-frame-tick"))[0]?.left).toBe(tick?.left);
-  // The page itself doesn't scroll sideways.
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(500);
-});
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`a wide plot scrolls under a value axis that stays, with the cursor's row in view, ${dir}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 500, height: 900 });
+    await open(page, { dir });
+    const scroll = chart(page, "Wide").locator('[data-slot="chart-frame-scroll"]');
+    /** How far the first row is to the left of what shows. */
+    const scrolled = async () => {
+      const [plot] = await boxes(page, "Wide", "chart-frame-plot");
+      return ((await scroll.boundingBox())?.x ?? 0) - (plot?.left ?? 0);
+    };
+    // It begins with its first rows, on the left in every page.
+    expect(Math.abs(await scrolled())).toBeLessThan(2);
+    const [tick] = await boxes(page, "Wide", "chart-frame-tick");
+    const slider = page.getByRole("slider", { name: "Wide" });
+    await slider.focus();
+    const inside = async (row: string) => {
+      await expect(slider).toHaveAttribute("aria-valuetext", new RegExp(`^${row}`));
+      const view = await scroll.boundingBox();
+      const over = await slider.boundingBox();
+      const [dot] = await boxes(page, "Wide", "chart-frame-active-dot");
+      const [card] = await boxes(page, "Wide", "chart-tooltip");
+      if (!view || !over || !dot || !card) throw new Error("There is no plot, dot or tooltip.");
+      expect(dot.right).toBeGreaterThan(view.x);
+      expect(dot.left).toBeLessThan(view.x + view.width);
+      // The tooltip stands beside the row, on the side that has room.
+      expect(Math.max(card.left - dot.right, dot.left - card.right)).toBeGreaterThan(0);
+      expect(Math.max(card.left - dot.right, dot.left - card.right)).toBeLessThan(40);
+      // The slider, and with it the focus ring, stays over the part that shows.
+      expect(Math.abs(over.x - view.x)).toBeLessThan(2);
+    };
+    await page.keyboard.press("End");
+    await inside("2026-03-01");
+    expect(await scrolled()).toBeGreaterThan(500);
+    await page.keyboard.press("Home");
+    await inside("2026-01-01");
+    expect(await scrolled()).toBeLessThan(100);
+    expect((await boxes(page, "Wide", "chart-frame-tick"))[0]?.left).toBe(tick?.left);
+    // The page itself doesn't scroll sideways.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(500);
+  });
+}
 
 test("a mouse meets the row under it", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 900 });
