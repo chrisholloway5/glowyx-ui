@@ -213,7 +213,11 @@ export function timelineRows<State extends { value: string; label: string }>(
   const rows = data.map((row, i) => {
     const fields = row as Record<string, unknown>;
     const lane = labelOf(row, laneKey);
-    const from = read(fields[startKey]);
+    const start = fields[startKey];
+    const from = read(start);
+    // A Date as text depends on the clock and the language of the device.
+    const begins =
+      start instanceof Date && from !== null ? start.toISOString() : labelOf(row, startKey);
     const end = endKey === undefined ? undefined : fields[endKey];
     const open = endKey !== undefined && (end === null || end === undefined);
     return {
@@ -224,7 +228,7 @@ export function timelineRows<State extends { value: string; label: string }>(
       open,
       state: stateOf(stateKey === undefined ? "" : labelOf(row, stateKey)),
       name: nameKey === undefined ? "" : labelOf(row, nameKey),
-      id: idOf(idKey === undefined ? `${lane} ${labelOf(row, startKey)}` : labelOf(row, idKey)),
+      id: idOf(idKey === undefined ? `${lane} ${begins}` : labelOf(row, idKey)),
     };
   });
   const happened = events.map(({ lane, at, label }, i) => ({

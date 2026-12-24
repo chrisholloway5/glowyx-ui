@@ -88,7 +88,7 @@ const timelineChartProps = {
   value: {
     type: "string | null",
     description:
-      "The picked span, by its idKey, or else by its lane and its start with a space between. With it, with defaultValue or with onValueChange, a click, a tap or Enter picks a span.",
+      "The picked span, by its idKey, or else by its lane and its start with a space between (a Date as its ISO text). With it, with defaultValue or with onValueChange, a click, a tap or Enter picks a span.",
   },
   defaultValue: { type: "string | null", description: "The span that is picked to begin with." },
   onValueChange: {

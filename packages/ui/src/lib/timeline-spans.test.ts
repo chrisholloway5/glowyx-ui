@@ -159,6 +159,26 @@ describe("timelineRows", () => {
   });
 });
 
+it("names a span by its lane and its start, a Date as the same text on every device", () => {
+  const start = new Date(Date.UTC(2026, 2, 10, 6));
+  const { all } = timelineRows([{ lane: "A", from: start }], {
+    keys: {
+      laneKey: "lane",
+      startKey: "from",
+      endKey: undefined,
+      stateKey: undefined,
+      nameKey: undefined,
+      idKey: undefined,
+    },
+    states: [{ value: "", label: "" }],
+    events: [],
+    now: null,
+    laneOrder: "given",
+    read: (at) => (at as Date).getTime(),
+  });
+  expect(all[0]?.id).toBe("A 2026-03-10T06:00:00.000Z");
+});
+
 describe("what an item holds", () => {
   it("counts time that overlaps once, and gaps not at all", () => {
     expect(timelineSum({ spans: [span(0, 0, 10), span(0, 5, 12), span(0, 20, 25)] })).toBe(17);
