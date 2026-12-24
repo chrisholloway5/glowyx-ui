@@ -62,6 +62,12 @@ export interface GeoView {
   project(place: GeoPlace): Point | null;
   /** The place at a point, or `null` beside the map. */
   invert(point: Point): GeoPlace | null;
+  /**
+   * From where to where to draw a line between two places so that it goes the short way round. That is one pair of
+   * points, or two when the way leads over the map's edge: it leaves at one side and comes in at the other, at the same
+   * latitude. Empty when a place can't be.
+   */
+  link(from: GeoPlace, to: GeoPlace): (readonly [from: Point, to: Point])[];
 }
 
 export interface GeoProjection {
@@ -207,6 +213,21 @@ function viewOf(
       // Written so that NaN is outside too.
       if (!(Math.abs(lon) <= 180 + 1e-9 && Math.abs(lat) <= end + 1e-9)) return null;
       return { longitude: wrap(lon + center), latitude: held(lat, end) };
+    },
+    link(from, to) {
+      const a = project(from);
+      const b = project(to);
+      if (!a || !b) return [];
+      const start = wrap(from.longitude - center);
+      const way = wrap(to.longitude - center) - start;
+      if (plane || Math.abs(way) <= 180) return [[a, b]];
+      const edge = -180 * Math.sign(way);
+      const share = (edge - start) / (way + 2 * edge || 1);
+      const latitude = from.latitude + (to.latitude - from.latitude) * share;
+      return [
+        [a, put(edge, latitude)],
+        [put(-edge, latitude), b],
+      ];
     },
   };
 }
@@ -604,6 +625,8 @@ export interface GeoCenter extends Point {
   /** The size of the whole part, from edge to edge. */
   width: number;
   height: number;
+  /** How wide the part is at this very point: a longer name reaches over the border. */
+  room: number;
 }
 
 /** Twice the area, and the middle weighted by it. */
@@ -626,7 +649,8 @@ function weigh(points: readonly Point[]): { area: number; x: number; y: number }
 }
 
 /**
- * A point inside the largest part of an area, for its name or its mark, with that part's size on the map: an area of a few pixels needs a ring to be found. `null` for a shape without areas.
+ * A point inside the largest part of an area, for its name or its mark, with the room for a name and that part's size
+ * on the map: an area of a few pixels needs a ring to be found. `null` for a shape without areas.
  */
 export function geoCenter(
   geometry: GeoGeometry | null | undefined,
@@ -681,5 +705,5 @@ export function geoCenter(
     }
     if (holds) break;
   }
-  return { x, y: middle.y, width: right - left, height: bottom - top };
+  return { x, y: middle.y, width: right - left, height: bottom - top, room };
 }

@@ -136,6 +136,55 @@ describe("projection", () => {
     }
   });
 
+  it.each(round)("%s links two places the short way round", (name) => {
+    const view = projection(name).fit("world", { width: 800 });
+    expect(view.link(berlin, nairobi)).toEqual([[place(view, berlin), place(view, nairobi)]]);
+    const [out, back, ...more] = view.link(wellington, honolulu);
+    expect(more).toEqual([]);
+    expect(out?.[0]).toEqual(place(view, wellington));
+    expect(back?.[1]).toEqual(place(view, honolulu));
+    // It leaves the map at the latitude at which it comes in, where the way crosses that meridian.
+    const share = (180 - wellington.longitude) / (360 + honolulu.longitude - wellington.longitude);
+    const latitude = wellington.latitude + (honolulu.latitude - wellington.latitude) * share;
+    const there = view.invert(out?.[1] as { x: number; y: number });
+    expect([there?.longitude, there?.latitude]).toEqual([
+      expect.closeTo(180, 6),
+      expect.closeTo(latitude, 6),
+    ]);
+    const here = view.invert(back?.[0] as { x: number; y: number });
+    expect([here?.longitude, here?.latitude]).toEqual([
+      expect.closeTo(-180, 6),
+      expect.closeTo(latitude, 6),
+    ]);
+    // And the way back is the same line.
+    const home = view.link(honolulu, wellington);
+    for (const [i, pair] of [back, out].entries()) {
+      for (const j of [0, 1] as const) {
+        expect(home[i]?.[j].x).toBeCloseTo(pair?.[1 - j]?.x as number, 6);
+        expect(home[i]?.[j].y).toBeCloseTo(pair?.[1 - j]?.y as number, 6);
+      }
+    }
+    // From one edge to the other is no way at all, but up or down.
+    const along = view.link({ longitude: -180, latitude: 5 }, { longitude: 180, latitude: 9 });
+    expect(along.flat().every(({ x, y }) => Number.isFinite(x) && Number.isFinite(y))).toBe(true);
+    // With the date line in the middle nothing is cut.
+    const turned = projection(name, { center: 180 }).fit("world", { width: 800 });
+    expect(turned.link(wellington, honolulu)).toHaveLength(1);
+  });
+
+  it("links nothing to a place that can't be, and goes straight on a plane", () => {
+    const view = projection().fit("world", { width: 800 });
+    expect(view.link(berlin, { longitude: 3, latitude: Number.NaN })).toEqual([]);
+    expect(view.link(berlin, berlin)).toHaveLength(1);
+    const hall = projection("plane").fit([0, 0, 1000, 1000], { width: 1000 });
+    expect(hall.link({ longitude: 1, latitude: 2 }, { longitude: 900, latitude: 5 })).toEqual([
+      [
+        { x: 1, y: 2 },
+        { x: 900, y: 5 },
+      ],
+    ]);
+  });
+
   it("has no place beside the map", () => {
     const view = projection("equal-earth").fit([-180, -90, 180, 90], { width: 800, padding: 10 });
     expect(view.invert({ x: 12, y: 12 })).toBeNull();
@@ -535,6 +584,7 @@ describe("geoCenter", () => {
     expect(center?.y).toBeCloseTo(70, 6);
     expect(center?.width).toBeCloseTo(40, 6);
     expect(center?.height).toBeCloseTo(20, 6);
+    expect(center?.room).toBeCloseTo(40, 6);
   });
 
   it("lies inside a crescent, and beside a hole", () => {
@@ -556,6 +606,9 @@ describe("geoCenter", () => {
     const inside = geoCenter(crescent, view);
     expect(inside?.x).toBeGreaterThan(180);
     expect(inside?.x).toBeLessThan(185);
+    // It is 40 wide as a whole, but a name has only its back to stand on.
+    expect(inside?.width).toBeCloseTo(40, 6);
+    expect(inside?.room).toBeCloseTo(5, 6);
     const ring = [box(0, 0, 40, 40), box(5, 5, 35, 35)].flatMap(
       (b) => b.coordinates as number[][][],
     );
@@ -572,7 +625,7 @@ describe("geoCenter", () => {
     });
     // The larger piece runs from 0 to 70 and is hollow up to 60. The hole goes on at 340.
     const center = geoCenter({ type: "Polygon", coordinates: rings }, cut);
-    expect(center?.x).toBeCloseTo(65, 6);
+    expect(center).toMatchObject({ x: expect.closeTo(65, 6), room: expect.closeTo(10, 6) });
   });
 
   it("finds an area too small to draw, and nothing where there is none", () => {
@@ -592,7 +645,7 @@ describe("geoCenter", () => {
       },
       view,
     );
-    expect(flat).toEqual({ x: 183, y: 87, width: 0, height: 0 });
+    expect(flat).toEqual({ x: 183, y: 87, width: 0, height: 0, room: 0 });
     expect(geoCenter(null, view)).toBeNull();
     expect(
       geoCenter(
