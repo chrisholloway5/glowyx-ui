@@ -295,6 +295,14 @@ describe("the order", () => {
     const { layout } = lay(flow("a>b 5, b>c 5, c>d 5"));
     for (const { from, to } of layout.ribbons) expect(to.y).toBeCloseTo(from.y, 9);
   });
+
+  it("puts nodes that want the same place evenly around it", () => {
+    const { at } = lay(flow("a>x 5, b>x 5, x>p 3, x>q 3, x>r 2, x>s 2"), { ...box, nodeGap: 20 });
+    const middle = (at.x?.y ?? 0) + (at.x?.height ?? 0) / 2;
+    expect(at.a?.height).toBeCloseTo(120, 6);
+    expect(middle - (at.a?.y ?? 0)).toBeCloseTo(130, 6);
+    expect((at.b?.y ?? 0) + 120 - middle).toBeCloseTo(130, 6);
+  });
 });
 
 describe("downwards", () => {
@@ -368,7 +376,7 @@ describe("numbers that break other layouts", () => {
     { width: 300, height: 0 },
     { width: 0, height: 300 },
     { width: 3, height: 3 },
-    { width: 300, height: 200, nodeWidth: 1e6, nodeGap: 1e6 },
+    { width: 300, height: 200, nodeWidth: 1e6, nodeGap: 1e6, passes: 1e12 },
     { width: 300, height: 200, nodeWidth: 0, nodeGap: 0, passes: 0 },
     {
       width: 300,
@@ -417,12 +425,19 @@ it("gives the same picture twice, and leaves the graph as it was", () => {
   expect(JSON.stringify(data)).toBe(before);
 });
 
+/** The quickest of five runs in milliseconds, since a busy machine makes any one of them slow. */
+function quickest(run: () => void): number {
+  const times = Array.from({ length: 5 }, () => {
+    const start = performance.now();
+    run();
+    return performance.now() - start;
+  });
+  return Math.min(...times);
+}
+
 it("lays out 2,000 links between 500 nodes in a few milliseconds", () => {
   const data = graph(null, stages(6, 80, 5));
   expect(data.links).toHaveLength(2000);
-  sankeyLayout(data, box);
-  const start = performance.now();
-  sankeyLayout(data, box);
-  // The limit only catches work that grows with the square.
-  expect(performance.now() - start).toBeLessThan(300);
+  // About 14 ms on a quiet machine. The limit only catches work that grows with the square.
+  expect(quickest(() => sankeyLayout(data, box))).toBeLessThan(300);
 });

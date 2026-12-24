@@ -17,7 +17,7 @@ export interface SankeyOptions {
   align?: "start" | "spread" | "end" | undefined;
   /** "auto" orders each column so that few ribbons cross. "data" keeps the nodes' own order. Default "auto". */
   order?: "auto" | "data" | undefined;
-  /** How often the columns are gone through to bring linked nodes level. 0 only stacks them. Default 12. */
+  /** How often the columns are gone through to bring linked nodes level. 0 only stacks them, 100 is the most. Default 12. */
   passes?: number | undefined;
 }
 
@@ -341,7 +341,7 @@ export function sankeyLayout(graph: Graph, options: SankeyOptions): SankeyLayout
   attach();
   let best = [...tops];
   let bestSlant = slant();
-  const passes = size(options.passes, 12);
+  const passes = Math.min(100, size(options.passes, 12));
   for (let pass = 0; pass < passes && bestSlant > 0; pass++) {
     const forward = pass % 2 === 0;
     for (const column of forward ? columns : [...columns].reverse()) level(column, forward);
