@@ -149,6 +149,38 @@ describe("usePasskey", () => {
     expect(result.current.failure).toBeNull();
   });
 
+  it("reports options that can't be fetched for the quiet request, and doesn't fetch them for ever", async () => {
+    // What fetch throws when your own time limit aborts it, here long after the start.
+    const error = new DOMException("Too slow", "AbortError");
+    const start = Date.now();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(start);
+    const getSignInOptions = vi.fn(async () => {
+      if (getSignInOptions.mock.calls.length > 3) return new Promise<never>(() => {});
+      clock.mockReturnValue(Date.now() + 5000);
+      throw error;
+    });
+    const { result, onError } = await use({ suggest: true, getSignInOptions });
+    clock.mockRestore();
+    expect(getSignInOptions).toHaveBeenCalledTimes(1);
+    expect(onError).toHaveBeenCalledExactlyOnceWith(error);
+    expect(result.current.failure).toBeNull();
+  });
+
+  it("doesn't sign in with a challenge from before a passkey was made", async () => {
+    let hold = false;
+    const getSignInOptions = vi.fn(async () =>
+      hold ? new Promise<never>(() => {}) : signInOptions,
+    );
+    const { create, signIn } = await use({ suggest: true, getSignInOptions });
+    await create();
+    hold = true;
+    await at(1).fail("NotAllowedError");
+    await signIn();
+    // One for the start, one for the suggestions again and one for the button.
+    expect(getSignInOptions).toHaveBeenCalledTimes(3);
+    expect(requests).toHaveLength(2);
+  });
+
   it("holds one quiet request in a page, and gives it back when a dialog goes", async () => {
     await use({ suggest: true });
     const dialog = await use({ suggest: true });

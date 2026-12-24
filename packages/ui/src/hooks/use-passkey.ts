@@ -275,6 +275,9 @@ export function usePasskey(options: UsePasskeyOptions): UsePasskeyReturn {
     let asked = Number.POSITIVE_INFINITY;
     let timeout: number | undefined;
     let answered = false;
+    const early = ready.current;
+    // Used up, or out of date: many servers know only the last challenge they made.
+    ready.current = null;
     try {
       let call: () => Promise<Credential | null>;
       if (action === "create") {
@@ -283,8 +286,6 @@ export function usePasskey(options: UsePasskeyOptions): UsePasskeyReturn {
         call = () => navigator.credentials.create({ publicKey: readCreationOptions(json), signal });
       } else {
         // Safari opens its window only soon after the press, so don't wait for the server twice.
-        const early = ready.current;
-        ready.current = null;
         const json =
           early && Date.now() - early.at < FRESH ? early.json : await fetchSignIn(signal);
         timeout = json.timeout;
@@ -319,7 +320,7 @@ export function usePasskey(options: UsePasskeyOptions): UsePasskeyReturn {
 
     const wait = async (mine: AbortController) => {
       const { signal } = mine;
-      let asked = Date.now();
+      let asked = Number.POSITIVE_INFINITY;
       try {
         const json = await fetchSignIn(signal);
         signal.throwIfAborted();
@@ -345,7 +346,9 @@ export function usePasskey(options: UsePasskeyOptions): UsePasskeyReturn {
         }
       } catch (error) {
         if (signal.aborted) return;
-        const kind = kinds[(error as Error | undefined)?.name ?? ""] ?? "unknown";
+        // An error of the server's options isn't the browser's, whatever its name.
+        const inBrowser = asked < Number.POSITIVE_INFINITY;
+        const kind = (inBrowser && kinds[(error as Error | undefined)?.name ?? ""]) || "unknown";
         // Nobody pressed anything, so there is nothing to show.
         if (isOurs(kind)) report(error);
         if (kind !== "canceled" || Date.now() - asked < AT_ONCE) return;
