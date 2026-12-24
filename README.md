@@ -228,10 +228,7 @@ Add the class `dark` to `<html>`, and every component switches to its dark colou
 
 ## What comes next
 
-- **0.2.0:** more effects, among them text reveals, particle and grid backgrounds, tilt and spotlight cards, a marquee and a dock.
-- **After that:** prop playgrounds, a theme customiser and search in the docs.
-
-The [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) has the full list. If something is missing from it, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
+Page templates to copy, more themes, and more components and charts. The [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) says what is planned, and what each release brought. If something is missing from it, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
 
 ## Versions
 
