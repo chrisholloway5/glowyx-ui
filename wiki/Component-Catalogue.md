@@ -527,7 +527,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/) | Eighteen colours for buttons, links and focus, over any theme and any grey. |
 | [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/) | Status colours over any theme that people who confuse red and green can tell apart. |
-| [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/) | Seven corner styles, from square to full, for a page or a part of it. |
+| [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/) | Seven corner styles, from square to pill, for a page or a part of it. |
 | [Density presets](https://glowyx-ui.com/docs/themes/preset-density/) | Four densities that change heights and gaps, never the reading size. |
 | [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/) | Six kinds of depth: flat, line, quiet, soft, deep and hard. |
 | [Field presets](https://glowyx-ui.com/docs/themes/preset-field/) | Four looks for everything people type and pick in: outline, filled, underline, plain. |

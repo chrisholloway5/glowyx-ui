@@ -4915,7 +4915,7 @@
       "name": "preset-radius",
       "type": "registry:item",
       "title": "Corner presets",
-      "description": "Seven corner styles, from square to full, for a page or a part of it.",
+      "description": "Seven corner styles, from square to pill, for a page or a part of it.",
       "files": [
         {
           "path": "packages/ui/src/themes/preset-radius.css",
