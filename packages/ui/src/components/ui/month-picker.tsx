@@ -11,6 +11,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
   useContext,
+  useEffect,
   useImperativeHandle,
   useRef,
   useState,
@@ -473,6 +474,13 @@ function MonthView({
     setHovered(null);
     onDraftChange?.(next ? { start: next, end: null } : null);
   };
+
+  const giveUp = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    giveUp.current = anchor ? () => onDraftChange?.(null) : null;
+  });
+  // A popup that is closed takes the half range with it.
+  useEffect(() => () => giveUp.current?.(), []);
 
   const press = (tile: PeriodValue) => {
     // Safari gives a pressed button no focus.
@@ -1005,7 +1013,11 @@ export const MonthPickerField = forwardRef<HTMLDivElement, MonthPickerFieldProps
         min={min && periodRange(min).start.slice(0, 7)}
         max={max && periodRange(max).end.slice(0, 7)}
         isDateDisabled={isDisabled}
-        labels={{ unavailable: "This month isn't available.", ...labels }}
+        labels={{
+          ...labels,
+          clear: labels?.clear ?? words.clear,
+          unavailable: labels?.unavailable ?? "This month isn't available.",
+        }}
         suffix={
           <>
             {suffix}

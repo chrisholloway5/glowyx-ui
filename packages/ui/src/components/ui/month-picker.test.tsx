@@ -272,6 +272,29 @@ describe("a range", () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
+  it("tells that half a range is given up when its popup closes", async () => {
+    const user = userEvent.setup();
+    const onDraftChange = vi.fn();
+    render(
+      <MonthPicker range locale="en-GB" now={now}>
+        <MonthPickerTrigger aria-label="Season" />
+        <MonthPickerContent>
+          <MonthGrid onDraftChange={onDraftChange} />
+        </MonthPickerContent>
+      </MonthPicker>,
+    );
+    await user.click(screen.getByRole("combobox"));
+    await user.click(await screen.findByRole("button", { name: /^\S+, July/ }));
+    await user.click(document.body);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(onDraftChange.mock.calls).toEqual([[{ start: "2026-07", end: null }], [null]]);
+    await user.click(screen.getByRole("combobox"));
+    await user.click(await screen.findByRole("button", { name: /^\S+, July/ }));
+    await user.click(tile(/^\S+, August/));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(onDraftChange).toHaveBeenCalledTimes(3);
+  });
+
   it("doesn't run over a month that is ruled out", async () => {
     const user = userEvent.setup();
     render(<Grid range isDisabled={(month) => month === "2026-06"} />);
@@ -362,6 +385,15 @@ describe("in a field", () => {
     await user.keyboard("06");
     await user.click(document.body);
     expect(await screen.findByText("This month isn't available.")).toBeVisible();
+  });
+
+  it("takes the picker's word for its clear button", () => {
+    render(
+      <Picker defaultValue="2026-02" labels={{ clear: "Leeren" }}>
+        <MonthPickerField clearable labels={{ unavailable: undefined }} />
+      </Picker>,
+    );
+    expect(tile("Leeren")).toBeVisible();
   });
 
   it("is off with its Field, and opens nothing when it is read-only", async () => {

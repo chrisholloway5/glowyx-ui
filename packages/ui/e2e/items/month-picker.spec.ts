@@ -63,3 +63,28 @@ test("the tiles share the width, and fit on a narrow screen", async ({ page }) =
     .evaluateAll((tiles) => tiles.map((tile) => Math.round(tile.getBoundingClientRect().width)));
   expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1);
 });
+
+test("a value that is too long keeps its start in a page from right to left", async ({ page }) => {
+  await openPage(page);
+  await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+  const value = page
+    .getByRole("combobox", { name: "Season" })
+    .locator("[data-slot=month-picker-trigger-value]");
+  /** How far the first letter is from the left of the box, and all of it from the right. */
+  const gaps = () =>
+    value.evaluate((node) => {
+      const range = document.createRange();
+      range.setStart(node.firstChild as Node, 0);
+      range.setEnd(node.firstChild as Node, 1);
+      const [first, text] = [range.getBoundingClientRect(), node.getBoundingClientRect()];
+      range.selectNodeContents(node);
+      return {
+        start: first.left - text.left,
+        end: text.right - range.getBoundingClientRect().right,
+      };
+    });
+  // With room it stands at the right, as the page reads.
+  expect(Math.abs((await gaps()).end)).toBeLessThanOrEqual(1);
+  await page.addStyleTag({ content: "[data-slot=field-trigger-frame]{width:130px}" });
+  expect(Math.abs((await gaps()).start)).toBeLessThanOrEqual(1);
+});

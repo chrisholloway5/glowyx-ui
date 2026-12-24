@@ -300,7 +300,16 @@ export const PickerFieldTrigger = forwardRef<HTMLButtonElement, PickerFieldTrigg
                 close();
               }}
             >
-              {children ?? <FieldTriggerValue>{text}</FieldTriggerValue>}
+              {children ?? (
+                // By its own direction, or an English value in an Arabic page is cut off at its start.
+                <FieldTriggerValue>
+                  {text && (
+                    <span dir="auto" data-slot={`${slot}-value`}>
+                      {text}
+                    </span>
+                  )}
+                </FieldTriggerValue>
+              )}
             </FieldTrigger>
           }
         />
