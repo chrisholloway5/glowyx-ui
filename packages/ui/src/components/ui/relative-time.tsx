@@ -38,13 +38,13 @@ export interface RelativeTimeOwnProps {
   /** From how many days away on it is the date, with `format="auto"`. Default `7`. */
   threshold?: number | undefined;
   /** How that date is written. Default `"medium"`: 24 Dec 2026. */
-  dateStyle?: FormatDateOptions["dateStyle"];
+  dateStyle?: FormatDateOptions["dateStyle"] | undefined;
   /** `"muted"` for a time beside what matters more. Default `"default"`, the colour around it. */
   tone?: "default" | "muted" | undefined;
   /** Shows the full date and time on hover and focus, which makes it a tab stop. Default `false`. */
   tooltip?: boolean | undefined;
   /** Default: that of DateSettingsProvider, else the visitor's. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** Whose yesterday it is. Default: that of DateSettingsProvider, else the visitor's. */
   timeZone?: TimeZoneId | undefined;
   /**

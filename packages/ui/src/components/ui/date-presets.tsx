@@ -69,9 +69,9 @@ export interface DatePresetsOwnProps {
   /** The first day of a week, 0 (Sunday) to 6. Default: that of DateSettingsProvider, else the locale's. */
   weekStartsOn?: Weekday | undefined;
   /** The month a year begins with, 1 to 12, for quarters and years. Default `1`. */
-  fiscalYearStart?: DatePeriodSettings["fiscalYearStart"];
+  fiscalYearStart?: DatePeriodSettings["fiscalYearStart"] | undefined;
   /** Default: that of DateSettingsProvider, else the visitor's. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** Where it is today. Default: that of DateSettingsProvider, else the visitor's. */
   timeZone?: TimeZoneId | undefined;
   /** The time on the server, for the mark in its HTML. Default: that of DateSettingsProvider. */

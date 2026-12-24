@@ -32,7 +32,7 @@ export interface FormatRelativeTimeOptions extends RelativeChangeOptions {
   /** The time it is. */
   now: InstantLike;
   /** Default: the environment's own. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** "long": 3 hours ago. "short": 3 hr. ago. "narrow": 3h ago. Default "long". */
   unitStyle?: "long" | "short" | "narrow" | undefined;
   /** "auto" says yesterday, today and tomorrow, "always" 1 day ago. Default "auto". */
@@ -40,7 +40,7 @@ export interface FormatRelativeTimeOptions extends RelativeChangeOptions {
   /** Says how long and not when: 3 hours. Default `false`. */
   elapsed?: boolean | undefined;
   /** How the date is written from `threshold` on. Default "medium": 24 Dec 2026. */
-  dateStyle?: FormatDateOptions["dateStyle"];
+  dateStyle?: FormatDateOptions["dateStyle"] | undefined;
   /** For a text that stands alone: Yesterday. In a sentence it is yesterday. Default `false`. */
   standalone?: boolean | undefined;
 }
@@ -49,9 +49,9 @@ export interface DayLabelOptions {
   /** The reader's day. */
   today: PlainDate;
   /** Default: the environment's own. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** How a day further away is written. The year is there only when it isn't this one. Default "long". */
-  dateStyle?: FormatDateOptions["dateStyle"];
+  dateStyle?: FormatDateOptions["dateStyle"] | undefined;
   /** `false` for a label inside a sentence: yesterday. Default `true`: Yesterday. */
   standalone?: boolean | undefined;
 }
