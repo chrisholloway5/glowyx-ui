@@ -79,7 +79,8 @@ function CssToCopy({ code, label }: { code: string; label: string }) {
         className="flex flex-wrap items-center gap-x-4 gap-y-2 print:hidden"
         data-needs-script=""
       >
-        <Button onClick={copy}>
+        {/* At doubled text on a small phone the words take two lines. */}
+        <Button onClick={copy} className="h-auto min-h-10 max-w-full whitespace-normal py-1.5">
           <Copy aria-hidden="true" /> Copy the CSS
         </Button>
         <span role="status" className="text-sm">
