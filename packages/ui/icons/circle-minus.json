@@ -1,0 +1,14 @@
+{
+  "id": "circle-minus",
+  "title": "Minus in circle",
+  "category": "status",
+  "tags": ["remove", "subtract", "delete", "exclude"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "part": "mark-minus"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "square-check",
+  "title": "Check in square",
+  "category": "status",
+  "tags": ["checkbox", "checked", "task done", "selected", "tick box"],
+  "shapes": [
+    {
+      "part": "square"
+    },
+    {
+      "part": "mark-check"
+    }
+  ]
+}

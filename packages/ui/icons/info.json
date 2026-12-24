@@ -1,0 +1,19 @@
+{
+  "id": "info",
+  "title": "Info",
+  "category": "status",
+  "tags": ["information", "about", "details", "note", "hint"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "points": [[10, 11.25], [12, 11.25], [12, 16.5]]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 7.75, 1]
+    }
+  ]
+}

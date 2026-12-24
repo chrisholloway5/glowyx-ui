@@ -1,0 +1,14 @@
+{
+  "id": "circle-x",
+  "title": "Cross in circle",
+  "category": "status",
+  "tags": ["failed", "error", "clear input", "rejected", "cancel"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "part": "mark-cross"
+    }
+  ]
+}

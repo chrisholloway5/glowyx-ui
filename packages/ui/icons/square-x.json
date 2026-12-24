@@ -1,0 +1,14 @@
+{
+  "id": "square-x",
+  "title": "Cross in square",
+  "category": "status",
+  "tags": ["close", "remove", "declined", "no", "exclude"],
+  "shapes": [
+    {
+      "part": "square"
+    },
+    {
+      "part": "mark-cross"
+    }
+  ]
+}

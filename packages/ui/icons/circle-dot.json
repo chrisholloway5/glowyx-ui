@@ -1,0 +1,15 @@
+{
+  "id": "circle-dot",
+  "title": "Dot in circle",
+  "category": "status",
+  "tags": ["radio button", "selected", "option", "active", "open issue"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 12, 3.75]
+    }
+  ]
+}

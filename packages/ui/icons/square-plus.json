@@ -1,0 +1,14 @@
+{
+  "id": "square-plus",
+  "title": "Plus in square",
+  "category": "status",
+  "tags": ["add", "expand", "new item", "insert"],
+  "shapes": [
+    {
+      "part": "square"
+    },
+    {
+      "part": "mark-plus"
+    }
+  ]
+}

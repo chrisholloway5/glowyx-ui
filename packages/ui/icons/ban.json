@@ -1,0 +1,23 @@
+{
+  "id": "ban",
+  "title": "Ban",
+  "category": "status",
+  "tags": ["forbidden", "block", "not allowed", "prohibited", "disabled"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "line": [5.25, 5.25, 18.75, 18.75],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "path": "M5.5 10.25a6.75 6.75 0 0 1 13 0z",
+      "turn": 45,
+      "repeat": [2, 12, 12],
+      "only": "solid"
+    }
+  ]
+}
