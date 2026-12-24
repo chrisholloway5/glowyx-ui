@@ -535,6 +535,7 @@ test("the block page previews the dashboard at each width, or at one you drag it
 
   await page.getByRole("link", { name: "Open full page" }).click();
   await expect(page).toHaveURL(/\/blocks\/analytics-dashboard\/$/);
+  await expect(page).toHaveTitle("Analytics dashboard, full page | Glowyx UI");
   await expect(page.getByRole("navigation", { name: "Docs" })).toHaveCount(0);
   await expect(page.locator("main h1")).toHaveText("Overview");
 });

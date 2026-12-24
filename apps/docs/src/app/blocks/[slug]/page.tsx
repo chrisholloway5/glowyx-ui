@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const doc = blockDocs.find((entry) => entry.slug === slug);
   if (!doc) notFound();
-  return { title: doc.title, description: doc.description };
+  return { title: `${doc.title}, full page`, description: doc.description };
 }
 
 /** A block alone, at the visitor's width, as it would be in an app. */
