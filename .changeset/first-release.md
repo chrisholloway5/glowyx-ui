@@ -46,7 +46,7 @@ Until 1.0, a minor version such as 0.2.0 may change how a component is used. Thi
 ### Overlays and feedback
 
 - **Alert**: a message that stands out from the page, with an optional status.
-- **Toast**: short messages that go away on their own. Call `toast()` from anywhere.
+- **Toast**: short messages that go away on their own, or wait for an answer. Call `toast()` from anywhere.
 - **Dialog**: a window over the page that keeps focus inside and returns it on closing.
 - **Alert Dialog**: asks people to confirm before something happens.
 - **Drawer**: a panel that slides in from an edge of the screen and can be swiped away.

@@ -43,7 +43,7 @@ Every component in Glowyx UI, and every effect planned for the next release. The
 | Component | What it is |
 |---|---|
 | [Alert](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert/) | A message that stands out from the page, with an optional status. |
-| [Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast/) | Short messages at the edge of the screen that go away on their own. |
+| [Toast](https://chrisholloway5.github.io/glowyx-ui/docs/components/toast/) | Short messages at the edge of the screen that go away on their own, or wait for an answer. |
 | [Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog/) | A window over the page that traps focus and returns it when it closes. |
 | [Alert Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-dialog/) | Asks the user to confirm before an action happens. |
 | [Drawer](https://chrisholloway5.github.io/glowyx-ui/docs/components/drawer/) | A panel that slides in from an edge of the screen and can be swiped away. |
