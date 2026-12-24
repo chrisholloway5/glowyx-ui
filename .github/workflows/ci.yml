@@ -225,7 +225,7 @@ jobs:
       - run: npx playwright test --project=pieces --workers=2 --shard=${{ matrix.part }}/${{ needs.detect.outputs.shards }}
       # One of each sort of picture. docs.yml takes them all after the merge, where a mistake holds nothing back.
       - if: matrix.part == 1
-        run: node scripts/docs/pictures.ts button dialog tooltip waves analytics-dashboard --out pictures
+        run: node scripts/docs/pictures.ts button dialog tooltip waves blur-text click-burst analytics-dashboard --out pictures
 
   browser:
     name: Browser tests (${{ matrix.part }} of ${{ needs.detect.outputs.browser_shards }})
