@@ -18,13 +18,19 @@ const names = {
   short: around(["N", "NE", "E", "SE", "S", "SW", "W", "NW"]),
 };
 
+/** Of a scale by area: they lie closer towards the rim. */
+const rings = [0.25, 0.5, 0.75, 1].map((share) => ({
+  fraction: Math.sqrt(share),
+  text: String(share * 100),
+}));
+
 function App() {
   return (
     <main>
       {[240, 288, 319, 321, 400, 700].map((width) =>
         (["long", "short"] as const).map((kind) => (
           <div key={`${kind}-${width}`} data-testid={`${kind}-${width}`} style={{ width }}>
-            <PolarGrid slot="plot" axes={names[kind]} rings={[{ fraction: 1, text: "100" }]} />
+            <PolarGrid slot="plot" axes={names[kind]} rings={rings} />
           </div>
         )),
       )}

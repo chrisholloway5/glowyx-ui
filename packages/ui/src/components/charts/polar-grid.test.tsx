@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -89,6 +89,13 @@ describe("PolarGrid", () => {
     ]);
   });
 
+  it("keeps the hours of a clock as they are at any width", () => {
+    const hours = ["0:00", "6:00", "12:00", "18:00"];
+    render(<Grid axes={hours.map((label, i) => ({ label, angle: i * 90 }))} />);
+    expect(all("name").map((el) => el.textContent)).toEqual(hours);
+    expect(all("key")).toHaveLength(0);
+  });
+
   it("keeps short names at any width", () => {
     render(<Grid axes={around(["Mon", "Tue", "Wed", "Thu"])} />);
     expect(all("name-number")).toHaveLength(0);
@@ -119,9 +126,33 @@ describe("PolarGrid", () => {
   it("writes the rings' numbers beside the first spoke", () => {
     render(<Grid axes={qualities.map((axis) => ({ ...axis, angle: axis.angle + 90 }))} />);
     expect(all("ring-text").map((el) => [el.textContent, el.style.left, el.style.top])).toEqual([
-      ["50", "calc(75% + 0.125rem)", "50%"],
       ["100", "calc(100% + 0.125rem)", "50%"],
+      ["50", "calc(75% + 0.125rem)", "50%"],
     ]);
+  });
+
+  it("leaves out every second number where rings lie close, but never the rim's", () => {
+    const at = (fractions: number[], axes = qualities) => {
+      cleanup();
+      render(
+        <Grid
+          axes={axes}
+          rings={fractions.map((fraction) => ({ fraction, text: `${fraction * 100}` }))}
+        />,
+      );
+      return all("ring-text").map((el) => /@max-\[\d+rem\]:hidden/.exec(el.className)?.[0]);
+    };
+    const bare = [{ label: "", angle: 0 }];
+    expect(at([0.25, 0.5, 0.75, 1], bare)).toEqual([
+      undefined,
+      "@max-[12rem]:hidden",
+      undefined,
+      "@max-[12rem]:hidden",
+    ]);
+    // The rings of a scale by area lie closer towards the rim.
+    expect(at([0.25, 0.5, 0.75, 1].map(Math.sqrt), bare)[1]).toBe("@max-[16rem]:hidden");
+    expect(at([0.95, 1], bare)).toEqual([undefined]);
+    expect(at([1], bare)).toEqual([undefined]);
   });
 
   it("holds the chart's marks in the drawing, and its overlay where a screen reader finds it", () => {

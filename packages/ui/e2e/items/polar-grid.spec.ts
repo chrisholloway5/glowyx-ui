@@ -76,6 +76,29 @@ test("turns names into numbers with a key under 20rem, but short ones", async ({
   expect(short.key).toBeNull();
 });
 
+test("keeps the rings' numbers apart in a small grid", async ({ page }) => {
+  await open(page);
+  for (const [name, count] of [
+    ["short-240", 2],
+    ["long-288", 2],
+    ["long-321", 2],
+    ["long-400", 2],
+    ["short-700", 4],
+  ] as const) {
+    const numbers = await page.getByTestId(name).evaluate((card) =>
+      [...card.querySelectorAll("[data-slot=plot-ring-text]")]
+        .map((el) => el.getBoundingClientRect())
+        .filter(({ height }) => height > 0)
+        .map(({ top, bottom }) => ({ top, bottom })),
+    );
+    expect(numbers, name).toHaveLength(count);
+    for (let i = 1; i < numbers.length; i++) {
+      // From the rim inwards, so each is below the one before.
+      expect(numbers[i]?.top, name).toBeGreaterThanOrEqual((numbers[i - 1]?.bottom ?? 0) - 0.5);
+    }
+  }
+});
+
 test("keeps its names with 200% text", async ({ page }) => {
   await open(page, { host: "html{font-size:200%}" });
   const plot = await measure(page, "long-700");

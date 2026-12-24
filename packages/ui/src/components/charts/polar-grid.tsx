@@ -52,8 +52,8 @@ const NAMED = 20;
 /** The widest a name can be there, and the radius that is left, both in rem. */
 const NARROW_NAME = (NAMED * SIDE) / 100 - GAP;
 const NARROW_RADIUS = NAMED / 2 - (NAMED * SIDE) / 100;
-/** Names of up to this many letters, such as Mon, N or 12, fit any width. */
-const SHORT = 4;
+/** Names up to this wide, in rem, such as Mon, NW or 12:00, fit any grid: an hour or a number is never a number's key. */
+const SHORT = 3;
 
 /** The width of a sign as a part of the font's size: rather too much than too little. */
 function signWidth(sign: string): number {
@@ -117,6 +117,26 @@ function roomFor(axes: readonly PolarAxis[]) {
   return { name, top, bottom };
 }
 
+/** Up to which width of the grid, in rem, every second ring goes without its number. */
+const thinned = [
+  [12, "@max-[12rem]:hidden"],
+  [16, "@max-[16rem]:hidden"],
+  [20, "@max-[20rem]:hidden"],
+  [24, "@max-[24rem]:hidden"],
+] as const;
+
+/**
+ * The class for every second ring's number, or null to leave it out at any width: numbers on rings that lie close would
+ * cover each other in a small grid.
+ */
+function thinRings(radii: readonly number[], side: number): string | null {
+  const sorted = [...radii].sort((a, b) => a - b);
+  const closest = Math.min(...sorted.slice(1).map((at, i) => at - (sorted[i] as number)));
+  // The radius that gives each number its line, and the width that leaves it beside the names or their 30%.
+  const needed = Math.min((2 * LINE) / closest + 2 * side, (100 * LINE) / closest / (50 - SIDE));
+  return thinned.find(([width]) => needed <= width)?.[1] ?? null;
+}
+
 /** Where a name stands: outside the rim, and with the side that faces the circle at its spoke. */
 function placeName(angle: number): CSSProperties {
   const { x, y } = pointOnCircle(angle, 1);
@@ -150,12 +170,20 @@ export function PolarGrid({
 }: PolarGridProps) {
   const { name, top, bottom } = roomFor(axes);
   const side = name > 0 ? name + GAP : 0;
-  const numbered = axes.some(({ label }) => label.length > SHORT);
+  const numbered = axes.some(({ label }) => widthOf(label) > SHORT);
   const named = axes.flatMap((axis, index) => (axis.label === "" ? [] : [{ ...axis, index }]));
   const straight = shape === "polygon" && axes.length > 2;
   const drawn = rings.filter(({ fraction }) => fraction >= 0 && Number.isFinite(fraction));
   const reach = (fraction: number) => inner + fraction * (radius - inner);
   const firstAngle = axes[0]?.angle ?? 0;
+  const numbers = drawn
+    .filter(({ text }) => text)
+    .map(({ fraction, text }) => ({ text, at: reach(fraction) / radius }))
+    .sort((a, b) => b.at - a.at);
+  const thin = thinRings(
+    numbers.map(({ at }) => at),
+    side,
+  );
 
   return (
     <div data-slot={slot} className={cn("@container mx-auto w-full max-w-md text-xs", className)}>
@@ -234,15 +262,20 @@ export function PolarGrid({
             data-slot={`${slot}-texts`}
             className="pointer-events-none absolute inset-0 text-muted-foreground"
           >
-            {drawn.map(({ fraction, text }, i) => {
-              if (!text) return null;
-              const { x, y } = pointOnCircle(firstAngle, reach(fraction) / radius);
+            {numbers.map(({ text, at }, i) => {
+              // From the rim inwards, so that the rim keeps its number.
+              const second = i % 2 === 1;
+              if (second && thin === null) return null;
+              const { x, y } = pointOnCircle(firstAngle, at);
               return (
                 <bdi
                   // biome-ignore lint/suspicious/noArrayIndexKey: a ring is its place
                   key={i}
                   data-slot={`${slot}-ring-text`}
-                  className="absolute -translate-y-1/2 whitespace-nowrap rounded-xs bg-card/85 px-0.5 leading-tight tabular-nums"
+                  className={cn(
+                    "absolute -translate-y-1/2 whitespace-nowrap rounded-xs bg-card/85 px-0.5 leading-tight tabular-nums",
+                    second && thin,
+                  )}
                   style={{
                     left: `calc(${round(50 + x * 50)}% + 0.125rem)`,
                     top: `${round(50 + y * 50)}%`,
