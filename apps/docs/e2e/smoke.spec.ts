@@ -165,9 +165,9 @@ for (const mode of ["light", "dark"] as const) {
       "href",
       "/docs/getting-started/",
     );
-    await main.getByRole("link", { name: "Components" }).click();
+    await main.getByRole("link", { name: "All components" }).click();
     await expect(page).toHaveURL(/\/docs\/components\/$/);
-    await expect(page.locator("main h1")).toHaveText("Components");
+    await expect(page.locator("main h1")).toHaveText("All components");
   });
 }
 

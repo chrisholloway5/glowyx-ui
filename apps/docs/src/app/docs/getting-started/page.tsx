@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import { itemHref } from "../../../content/kinds";
 import { chartColoursCode } from "../../../content/shared/charts.ts";
+import { REGISTRY_URL as REGISTRY } from "../../../content/site.ts";
 import { sourceLine } from "../../../content/source-line";
 import { files } from "../../../lists/files";
 import { items } from "../../../lists/items";
 import { CodeBlock } from "../../../site/code-block";
-import { REGISTRY_URL as REGISTRY } from "../../../site/install-tabs";
+import { pageMetadata } from "../../../site/page-metadata";
 import {
   InlineCode,
   P,
@@ -18,7 +18,7 @@ import {
 import { prebuiltSize } from "./prebuilt-size";
 import { ShadcnNames } from "./shadcn-names";
 
-export const metadata: Metadata = { title: "Getting started" };
+export const metadata = pageMetadata("/docs/getting-started/");
 
 const newAppStyles = `body {
   background: var(--background);

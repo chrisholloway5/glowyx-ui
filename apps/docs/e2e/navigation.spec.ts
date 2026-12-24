@@ -90,7 +90,7 @@ test("the sidebar opens at the page you are on, however far down its list", asyn
   expect(await nav.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
   await page.getByRole("link", { name: "Glowyx UI" }).first().click();
   await page.getByRole("link", { name: "Browse components" }).click();
-  await expect(nav.getByRole("link", { name: "Components", exact: true })).toBeInViewport({
+  await expect(nav.getByRole("link", { name: "All components", exact: true })).toBeInViewport({
     ratio: 1,
   });
   await page.locator("main").getByRole("link", { name: "Sparkline" }).click();

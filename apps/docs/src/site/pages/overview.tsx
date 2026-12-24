@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
 import { categories, hasPage, itemHref, kinds } from "../../content/kinds.ts";
 import { items } from "../../lists/items.ts";
-import type { EntryGroup } from "../find-pieces";
-import { OverviewList } from "../overview-list";
+import { type EntryGroup, OverviewList } from "../overview-list";
 import { PageHeader } from "../prose";
 
 interface Facts {
@@ -14,7 +12,7 @@ interface Facts {
 /** What the list of each folder of /docs/ says over it. */
 const facts: Readonly<Record<string, Facts>> = {
   components: {
-    title: "Components",
+    title: "All components",
     noun: "components",
     lead: (count) =>
       `All ${count} components, with the charts and the effects. Every component's page has a live preview, the code, the props and accessibility notes.`,
@@ -48,11 +46,6 @@ function factsOf(page: string): Facts {
   const found = facts[page];
   if (!found) throw new Error(`site/pages/overview.tsx doesn't know the folder "${page}"`);
   return found;
-}
-
-export function overviewMetadata(page: string): Metadata {
-  const { title, lead } = factsOf(page);
-  return { title, description: lead(piecesOf(page).length) };
 }
 
 /** The page with all pieces whose pages stand in one folder of /docs/. */

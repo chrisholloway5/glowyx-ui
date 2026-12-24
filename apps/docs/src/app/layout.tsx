@@ -2,6 +2,7 @@ import { Toaster } from "glowyx-ui";
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
+import { SITE_URL } from "../content/site.ts";
 import { SiteHeader } from "../site/site-header";
 import { ThemeScript } from "../site/theme-script";
 import "./globals.css";
@@ -14,6 +15,7 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Glowyx UI", template: "%s | Glowyx UI" },
   description:
     "Free, accessible React components, charts and animated effects. Install the package or copy the source.",

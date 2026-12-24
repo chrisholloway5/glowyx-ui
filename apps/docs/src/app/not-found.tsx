@@ -20,7 +20,7 @@ export default function NotFound() {
           <TextLink href="/docs/getting-started/">Getting started</TextLink>
         </li>
         <li>
-          <TextLink href="/docs/components/">Components</TextLink>
+          <TextLink href="/docs/components/">All components</TextLink>
         </li>
       </ul>
     </main>
