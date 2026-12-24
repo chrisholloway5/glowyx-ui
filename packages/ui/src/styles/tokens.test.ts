@@ -195,7 +195,7 @@ describe("theme tokens", () => {
     ["ghost", undefined, "foreground"],
     ["link", undefined, "primary"],
     ["link", undefined, "primary", "icon"],
-  ] as const)("the %s button's press shows, its label at 4.5:1", (variant, fill, label, size) => {
+  ] as const)("the %s button's press shows, its label at 4.5:1", (variant, fill, label, size?) => {
     const classes = buttonVariants({ variant, size });
     const press = /:active:inset-shadow-\[[\d_]+px_--theme\(--color-foreground\/(\d+)%\)\]/.exec(
       classes,
