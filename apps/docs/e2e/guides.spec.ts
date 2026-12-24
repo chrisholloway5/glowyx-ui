@@ -340,6 +340,8 @@ test.describe("Getting started", () => {
   }) => {
     await page.goto(`${path}#prefix-or-v3`);
     await expect(page.locator("#prefix-or-v3")).toBeInViewport();
+    // Next.js writes the address that it was opened with once more as the page starts to work.
+    await page.waitForLoadState("networkidle");
     await page.evaluate(() => {
       window.location.hash = "#dark-mode";
     });
