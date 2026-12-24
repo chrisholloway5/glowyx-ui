@@ -10,7 +10,7 @@ const names = [
   "Verfügbarkeitsanforderungen",
   "Price",
 ];
-const rows = names.map((name, i) => ({ name, now: 90 - i * 9, then: 40 + i * 8 }));
+const rows = names.map((name, i) => ({ name, now: 90 - i * 9, last: 40 + i * 8 }));
 
 function App() {
   return (
@@ -22,7 +22,7 @@ function App() {
             index="name"
             series={[
               { key: "now", label: "This year" },
-              { key: "then", label: "Last year" },
+              { key: "last", label: "Last year" },
             ]}
             max={100}
             label={`Radar ${width}`}
