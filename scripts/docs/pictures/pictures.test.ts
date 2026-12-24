@@ -76,6 +76,7 @@ describe("the crop round a piece", () => {
     expect(cropInside(box, 90).y).toBe(90 - ROOM);
     expect(cropInside(box, 20).y).toBe(10);
     expect(cropInside(box, 200).y).toBe(110);
+    expect(cropInside(box, 10).y).toBe(10 - ROOM);
   });
 
   it("tells a message in the corner from a menu under its button", () => {

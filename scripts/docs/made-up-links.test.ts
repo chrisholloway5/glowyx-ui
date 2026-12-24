@@ -22,6 +22,14 @@ describe("addressesIn", () => {
     expect(fits(code, "/orders")).toBe(false);
   });
 
+  it("finds the parts of a page that some code names", () => {
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: the code of a template
+    const code = '<a href="#prices">Prices</a>; <a href={`#${id}`}>';
+    expect(fits(code, "#prices")).toBe(true);
+    expect(fits(code, "#anything")).toBe(true);
+    expect(fits('<a href="#prices">', "#anything")).toBe(false);
+  });
+
   it("leaves other sites and plain words alone", () => {
     expect(addressesIn(`"//example.com/a" "https://example.com/" "and/or"`)).toEqual([]);
   });

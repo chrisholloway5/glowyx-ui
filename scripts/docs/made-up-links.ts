@@ -1,5 +1,6 @@
 /**
- * An example of a menu needs links, and they lead to pages of an app that isn't there: "/orders". On
+ * An example of a menu needs links, and they lead to pages of an app that isn't there, "/orders", or to
+ * a part that isn't there either, "#prices". On
  * the page that shows it, such an address is no mistake (site/made-up-links.tsx holds the click back).
  */
 import type { Item } from "../../apps/docs/src/content/item.ts";
@@ -9,10 +10,12 @@ const literal = (text: string) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
 
 /** The addresses in some code, as patterns: `/shop/${page}` is every address under /shop/. */
 export function addressesIn(code: string): RegExp[] {
-  return [...code.matchAll(/"(\/(?!\/)[^"\n]*)"|`(\/(?!\/)[^`\n]*)`/g)].map(([, plain, made]) => {
-    const parts = plain === undefined ? (made ?? "").split(/\$\{[^}]*\}/) : [plain];
-    return new RegExp(`^${parts.map(literal).join(".+")}$`);
-  });
+  return [...code.matchAll(/"((?:#|\/(?!\/))[^"\n]*)"|`((?:#|\/(?!\/))[^`\n]*)`/g)].map(
+    ([, plain, made]) => {
+      const parts = plain === undefined ? (made ?? "").split(/\$\{[^}]*\}/) : [plain];
+      return new RegExp(`^${parts.map(literal).join(".+")}$`);
+    },
+  );
 }
 
 /**
