@@ -35,6 +35,12 @@ export const fieldClasses = {
     md: "h-(--glowyx-control-md,--spacing(10))",
     lg: "h-(--glowyx-control-lg,--spacing(11))",
   },
+  /** In place of `height`: with one line of parts and a button of 28 or 32px it is as high, and it grows with a second line. */
+  growing: {
+    sm: "min-h-(--glowyx-control-sm,--spacing(8))",
+    md: "min-h-(--glowyx-control-md,--spacing(10)) py-[min(--spacing(1),(var(--glowyx-control-md,--spacing(10))_-_2px_-_--spacing(7))/2)]",
+    lg: "min-h-(--glowyx-control-lg,--spacing(11)) py-[min(--spacing(1),(var(--glowyx-control-lg,--spacing(11))_-_2px_-_--spacing(8))/2)]",
+  },
   padding: {
     sm: "px-(--glowyx-fields-pad,var(--glowyx-pad-field-sm,--spacing(2.5)))",
     md: "px-(--glowyx-fields-pad,var(--glowyx-pad-field-md,--spacing(3)))",

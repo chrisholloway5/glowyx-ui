@@ -10,12 +10,12 @@ export const chipClasses = {
   /**
    * The inside of a field that holds chips and perhaps an input, in place of `fieldClasses.height`
    * and `padding`. With one row of chips it is exactly as high as Input at the same size, and it
-   * grows from there.
+   * grows from there. `--chip-row-y` is what stands above and below them.
    */
   row: {
-    sm: "flex min-h-(--glowyx-control-sm,--spacing(8)) flex-wrap items-center gap-x-1 gap-y-0.5 px-1 py-[min(--spacing(1),(var(--glowyx-control-sm,--spacing(8))_-_2px_-_--spacing(5.5))/2)]",
-    md: "flex min-h-(--glowyx-control-md,--spacing(10)) flex-wrap items-center gap-x-1 gap-y-0.5 px-1.5 py-[min(--spacing(1.5),(var(--glowyx-control-md,--spacing(10))_-_2px_-_--spacing(6.5))/2)]",
-    lg: "flex min-h-(--glowyx-control-lg,--spacing(11)) flex-wrap items-center gap-x-1.5 gap-y-0.5 px-1.5 py-[min(--spacing(1.5),(var(--glowyx-control-lg,--spacing(11))_-_2px_-_--spacing(7.5))/2)]",
+    sm: "flex min-h-(--glowyx-control-sm,--spacing(8)) flex-wrap items-center gap-x-1 gap-y-0.5 px-1 py-(--chip-row-y) [--chip-row-y:calc((var(--glowyx-control-sm,--spacing(8))_-_2px_-_--spacing(5.5))/2)]",
+    md: "flex min-h-(--glowyx-control-md,--spacing(10)) flex-wrap items-center gap-x-1 gap-y-0.5 px-1.5 py-(--chip-row-y) [--chip-row-y:calc((var(--glowyx-control-md,--spacing(10))_-_2px_-_--spacing(6.5))/2)]",
+    lg: "flex min-h-(--glowyx-control-lg,--spacing(11)) flex-wrap items-center gap-x-1.5 gap-y-0.5 px-1.5 py-(--chip-row-y) [--chip-row-y:calc((var(--glowyx-control-lg,--spacing(11))_-_2px_-_--spacing(7.5))/2)]",
   },
   /** The box. One that takes the focus itself, as Combobox's chips do, shows it. */
   chip: [

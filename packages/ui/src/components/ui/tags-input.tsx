@@ -391,9 +391,9 @@ const inputHeights: Record<FieldSize, string> = {
 };
 
 const clearSizes: Record<FieldSize, string> = {
-  sm: "end-[3px] top-[min(3px,(var(--glowyx-control-sm,--spacing(8))_-_2px_-_--spacing(6))/2)] size-6 [&_svg]:size-3.5",
-  md: "end-[5px] top-[min(5px,(var(--glowyx-control-md,--spacing(10))_-_2px_-_--spacing(7))/2)] size-7 [&_svg]:size-4",
-  lg: "end-[5px] top-[min(5px,(var(--glowyx-control-lg,--spacing(11))_-_2px_-_--spacing(8))/2)] size-8 [&_svg]:size-4",
+  sm: "size-6 [&_svg]:size-3.5",
+  md: "size-7 [&_svg]:size-4",
+  lg: "size-8 [&_svg]:size-4",
 };
 
 interface ValidityProps {
@@ -893,7 +893,8 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
             tabIndex={isListOpen ? -1 : undefined}
             aria-label={labels.clear}
             className={cn(
-              "absolute inline-flex cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
+              // In the middle of the first row, whose chips are 2px lower than it.
+              "absolute end-(--chip-row-y) top-(--chip-row-y) -m-px inline-flex cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
               "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
               "hover:bg-(--field-hover,--theme(--color-muted)) hover:text-foreground",
               "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",

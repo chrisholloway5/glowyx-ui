@@ -7,19 +7,22 @@ import { fieldVariants } from "./field-variants.js";
 
 const sizes: FieldSize[] = ["sm", "md", "lg"];
 
-/** The number in the one class that starts with `name`: a quarter of a rem each, 4px. Of a `min()` the first one, which holds at Input's usual height. */
+/** The number in the one class that starts with `name`: a quarter of a rem each, 4px. */
 const steps = (classes: string, name: string) => {
   const found = defaultClasses(classes).filter((each) => each.startsWith(`${name}-`));
   expect(found, name).toHaveLength(1);
-  const value = found[0]?.slice(name.length + 1) ?? "";
-  return Number(value.match(/^\[min\(--spacing\(([\d.]+)\)/)?.[1] ?? value) * 4;
+  return Number(found[0]?.slice(name.length + 1)) * 4;
 };
 
 describe("chipClasses", () => {
   it.each(sizes)("fills a field to the height of Input with one row of chips: %s", (size) => {
     const input = steps(fieldClasses.height[size], "h");
-    const room = 2 * steps(chipClasses.row[size], "py") + 2; // The field's border.
-    expect(steps(chipClasses.size[size], "h") + room).toBe(input);
+    // What is left above and below a chip, within the field's border of 2px.
+    const left = /--spacing\((\d+)\)\)_-_2px_-_--spacing\(([\d.]+)\)\)\/2/.exec(
+      chipClasses.row[size],
+    );
+    expect(Number(left?.[1]) * 4).toBe(input);
+    expect(Number(left?.[2]) * 4).toBe(steps(chipClasses.size[size], "h"));
     expect(steps(chipClasses.row[size], "min-h")).toBe(input);
   });
 
