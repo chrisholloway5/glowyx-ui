@@ -73,6 +73,32 @@ export function Stretched() {
   );
 }
 
+/** Things without a background of their own, so that what lies behind their words shows. */
+export function Bare() {
+  return (
+    <main style={{ display: "flex", gap: 80, padding: 80 }}>
+      <Magnetic>
+        <Button variant="link">Talk to us</Button>
+      </Magnetic>
+      <Magnetic>
+        <Button variant="ghost">Talk to us</Button>
+      </Magnetic>
+    </main>
+  );
+}
+
+/** Small print as close below as the docs allow. */
+export function Caption() {
+  return (
+    <main style={{ width: 160, padding: 80, textAlign: "center" }}>
+      <Magnetic>
+        <Button size="lg">Start free</Button>
+      </Magnetic>
+      <p style={{ height: 20, margin: "16px 0 0", fontSize: 14 }}>No card required</p>
+    </main>
+  );
+}
+
 /** A press starts work, as in a form: the button loads under a pointer that hasn't moved. */
 export function Busy() {
   const [loading, setLoading] = useState(false);

@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { effectPage, testEffectPage } from "./page.js";
+import { contrastNextToText, effectPage, picture, testEffectPage } from "./page.js";
 
 // Firefox can say here that the machine has no mouse, so that (hover: hover) is false, though the test
 // moves one. 6 is a mouse: a fine pointer that can hover.
@@ -160,6 +160,66 @@ test("takes the room in a column, a grid and a row that its button takes alone",
   }
   expect(all.map(([bare]) => bare?.width === 300)).toEqual([true, true, false]);
 });
+
+for (const dark of [false, true]) {
+  test(`its light leaves words without a background readable, ${dark ? "dark" : "light"}`, async ({
+    page,
+  }) => {
+    await open(page, "Bare", { dark });
+    for (const variant of [0, 1]) {
+      const root = page.locator("[data-glowyx-magnetic]").nth(variant);
+      const { x, y, width, height } = await boxOf(root);
+      // On it, and beside it, where a ghost button has no fill of its own yet.
+      for (const down of [height - 4, height + 20]) {
+        await page.mouse.move(x + width * 0.8, y + down);
+        await expect.poll(async () => (await drawn(root)).light).toBeCloseTo(0.8, 2);
+        const [worst] = await contrastNextToText(page, root.getByRole("button"), [0]);
+        expect(worst, `button ${variant}, pointer at ${down}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+}
+
+/** WCAG's relative luminance of a colour in bytes. */
+const luminance = (rgb: number[]) => {
+  const [r = 0, g = 0, b = 0] = rgb.map((byte) => {
+    const v = byte / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+for (const dark of [false, true]) {
+  test(`small print 16 px away stays readable under its light, ${dark ? "dark" : "light"}`, async ({
+    page,
+  }) => {
+    const root = await open(page, "Caption", { dark });
+    const { x, y, width, height } = await boxOf(root);
+    await page.mouse.move(x + width / 2, y + height + 30);
+    await expect.poll(async () => (await drawn(root)).light).toBeCloseTo(0.8, 2);
+    // The light lies over the words too, so the ink takes its colour as the paper does. Read both
+    // as plain areas: edges of letters would count as neither.
+    const caption = page.getByText("No card required");
+    const area = await boxOf(caption);
+    const fill = async (background: string) => {
+      await caption.evaluate((el, value) => {
+        el.style.color = "transparent";
+        el.style.background = value;
+      }, background);
+      return picture(page, area);
+    };
+    const ink = await fill("var(--muted-foreground)");
+    const paper = await fill("transparent");
+    let worst = Number.POSITIVE_INFINITY;
+    for (let row = 0; row < ink.height; row++)
+      for (let column = 0; column < ink.width; column++) {
+        const a = luminance(ink.at(column, row));
+        const b = luminance(paper.at(column, row));
+        worst = Math.min(worst, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
+      }
+    expect(worst).toBeGreaterThanOrEqual(4.5);
+  });
+}
 
 test("prints at rest and without its light", async ({ page }) => {
   const root = await open(page, "Hero");

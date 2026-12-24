@@ -17,7 +17,7 @@ const magneticProps: PropDocs<MagneticOwnProps> = {
   color: {
     type: "string",
     default: "the theme's coral glow",
-    description: 'Colour of the light behind it. "transparent" turns it off.',
+    description: 'Colour of the light around it. "transparent" turns it off.',
   },
 };
 
@@ -35,7 +35,7 @@ export default {
     {
       id: "neighbours",
       title: "Neighbours",
-      text: "Only the one nearest the pointer leans. Leave a gap wider than `distance` between two, so that the one that leans can't touch the next.",
+      text: "Only the one nearest the pointer leans. Leave a gap wider than `distance` between two, so that the one that leans can't touch the next. Leave 16 pixels or more to the text around it: closer, the light falls on the words while the pointer is near.",
     },
     {
       id: "full-width",
@@ -47,11 +47,6 @@ export default {
       title: "Where to use it",
       text: "Wrap one or two things that matter, not every row of a table, and not running text: its contents don't wrap across lines. Don't put one inside another.",
     },
-    {
-      id: "without-a-fill",
-      title: "Links and ghost buttons",
-      text: 'The light is behind what you wrap, so it shines through anything without a background of its own and can make its words hard to read. Give that a background, or turn the light off with `color="transparent"`.',
-    },
   ],
   examples: ["magnetic-call-to-action", "magnetic-icon-button"],
   props: [{ component: "Magnetic", rows: magneticProps, inherits: renderNote("span") }],
@@ -60,5 +55,5 @@ export default {
   accessibility:
     "Magnetic adds nothing for screen readers or the keyboard: the button inside keeps its name, its focus ring and its place in the Tab order. It never moves out from under the pointer, and it ignores touch. Around a disabled or loading button it stays still and dark.",
   motion:
-    "Only transforms and opacity change, and only while the pointer is near. With reduced motion it stays still and lights up on hover.",
+    "Only transforms, a shadow and opacity change, and only while the pointer is near. With reduced motion it stays still and lights up on hover.",
 } as const satisfies Item;

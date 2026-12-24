@@ -15,9 +15,10 @@ const magnets: PointerRivals = new Map();
 const idle = ":disabled,[data-disabled],[aria-disabled=true]";
 
 const styles = [
-  // The light goes further than the thing in front of it, so it shows on the pointer's side.
-  "[data-magnetic-light]{background:var(--glowyx-magnetic-color);filter:blur(9px);opacity:var(--glowyx-magnetic-light,0);transform:translate3d(calc(var(--glowyx-magnetic-x,0px)*1.75),calc(var(--glowyx-magnetic-y,0px)*1.75),0)}",
-  "[data-magnetic-pull]{transform:translate3d(var(--glowyx-magnetic-x,0),var(--glowyx-magnetic-y,0),0)}",
+  // The light goes further than the button, so it shows on the pointer's side. It is a shadow, because
+  // a browser never paints one inside its own box: words without a background stay readable.
+  "[data-magnetic-light]{box-shadow:calc(var(--glowyx-magnetic-x,0px)*.75) calc(var(--glowyx-magnetic-y,0px)*.75) 18px -4px var(--glowyx-magnetic-color);opacity:var(--glowyx-magnetic-light,0)}",
+  "[data-magnetic-light],[data-magnetic-pull]{transform:translate3d(var(--glowyx-magnetic-x,0),var(--glowyx-magnetic-y,0),0)}",
   // Nothing follows the pointer without script or under reduced motion: the light comes up on hover.
   "[data-glowyx-magnetic]:not([data-following]) [data-magnetic-light]{transition:opacity .2s ease-out}",
   "@media (hover:hover){[data-glowyx-magnetic]:not([data-following]):hover [data-magnetic-light]{opacity:.8}}",
@@ -40,7 +41,7 @@ export interface MagneticOwnProps {
   distance?: number | undefined;
   /** How far outside its edge the pull begins, in pixels, from 0 to 400. Default `32`. */
   reach?: number | undefined;
-  /** Colour of the light behind it. `"transparent"` turns it off. Default: the theme's coral glow. */
+  /** Colour of the light around it. `"transparent"` turns it off. Default: the theme's coral glow. */
   color?: string | undefined;
 }
 
@@ -86,7 +87,7 @@ export const Magnetic = forwardRef<HTMLElement, MagneticProps>(function Magnetic
         <span
           data-magnetic-light=""
           aria-hidden="true"
-          className="glowyx pointer-events-none absolute inset-1 -z-10 rounded-[calc(var(--radius,1rem)*4)]"
+          className="glowyx pointer-events-none absolute inset-0 -z-10 rounded-[calc(var(--radius,1rem)*4)]"
         />
         <span data-magnetic-pull="" className="glowyx grid min-w-0 flex-auto">
           {children}
