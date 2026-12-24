@@ -29,6 +29,7 @@ import {
   candlestickView,
   candleWidth,
   lastOf,
+  rowsOfCandles,
 } from "../../lib/candlestick-rows.js";
 import { toneStyle } from "../../lib/chart-marks.js";
 import type { TimeKey } from "../../lib/chart-sampling.js";
@@ -391,7 +392,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CandlestickChart(
   const dated = read.every((at, i) => at !== null && (i === 0 || at >= (read[i - 1] ?? at)));
   const times = dated ? (read as number[]) : null;
   const byName = indexScale === "label";
-  const { size, periods, shown, labels, short, placed, nameless } = candlestickView({
+  const { size, periods, candles, shown, labels, short, placed, nameless } = candlestickView({
     prices,
     names,
     read,
@@ -468,8 +469,6 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CandlestickChart(
 
   const numbers = new Intl.NumberFormat(locale);
   const side = valueAxis.side ?? "start";
-  const convert = (next: ChartRange, how: (at: number, end: 0 | 1) => number): ChartRange =>
-    next && byName ? [how(next[0], 0), how(next[1], 1)] : next;
 
   const chart = (
     <ChartFrame
@@ -519,12 +518,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CandlestickChart(
           : undefined
       }
       onValueChange={picks ? setPicked : undefined}
-      range={convert(range, (at) => Math.floor(at / size))}
-      onRangeChange={(next) =>
-        setRange(
-          convert(next, (at, end) => Math.min(data.length - 1, at * size + (end ? size - 1 : 0))),
-        )
-      }
+      range={byName ? candles : range}
+      onRangeChange={(next) => setRange(byName ? rowsOfCandles(next, size, data.length) : next)}
       details={(row, places) => {
         const words = wordsOf(periods[row] as CandlestickPeriod);
         const has = facts.flatMap((label, i) => (words[i] ? [{ label, text: words[i] }] : []));

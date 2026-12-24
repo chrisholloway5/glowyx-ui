@@ -173,6 +173,23 @@ interface Placed {
   to?: Place | undefined;
 }
 
+type Range = readonly [from: number, to: number] | null;
+
+/**
+ * A range of rows as one of candles, each of `size` of the `count` rows: those that lie wholly in it, and the last one,
+ * which may have fewer rows. A share of a row stays one, or a drag would lose it at every step.
+ */
+export function candlesOfRows(range: Range, size: number, count: number) {
+  if (!range) return null;
+  const [from, to] = [Math.min(...range), Math.max(...range)];
+  const last = Math.ceil(count / size) - 1;
+  return [from / size, to >= count - 1 ? last : (to - size + 1) / size] as [number, number];
+}
+
+/** The way back: all rows of these candles. */
+export const rowsOfCandles = (range: Range, size: number, count: number) =>
+  range && ([range[0] * size, Math.min(count - 1, (range[1] + 1) * size - 1)] as [number, number]);
+
 export interface CandlestickViewOptions<A> {
   prices: readonly CandlestickPrices[];
   names: readonly string[];
@@ -184,7 +201,7 @@ export interface CandlestickViewOptions<A> {
   byName: boolean;
   closeOnly: boolean;
   /** What shows, in rows or in milliseconds. */
-  range: readonly [number, number] | null;
+  range: Range;
   annotations: readonly A[];
   gatheredLabel: string;
   locale: Intl.LocalesArgument;
@@ -211,7 +228,10 @@ export function candlestickView<A extends { type: string }>({
   };
   const size = Math.max(1, Math.ceil(prices.filter((_, row) => isShown(row)).length / MOST));
   const periods = gatherCandles(prices, size, closeOnly);
-  const asked = periods.flatMap((period, i) => (isShown(period.from) ? [i] : []));
+  const candles = byName ? candlesOfRows(range, size, prices.length) : null;
+  const asked = periods.flatMap((period, i) =>
+    (candles ? i >= candles[0] && i <= candles[1] : isShown(period.from)) ? [i] : [],
+  );
   // The frame never shows fewer than three, and which neighbours it adds is its own affair.
   const shown =
     asked.length > 2
@@ -264,7 +284,7 @@ export function candlestickView<A extends { type: string }>({
       return [i, marked.has(i) ? (labels[i] as string) : words];
     }),
   );
-  return { size, periods, shown, labels, short, placed, nameless: ticks === null };
+  return { size, periods, candles, shown, labels, short, placed, nameless: ticks === null };
 }
 
 /** What the axis of these candles has to reach, and with how many digits its prices are written. */

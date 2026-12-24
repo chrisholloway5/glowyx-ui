@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   besideTicks,
   type CandlestickPrices,
+  candlesOfRows,
   candlestickFault,
   candlestickReach,
   candlestickView,
@@ -11,6 +12,7 @@ import {
   periodTicks,
   priceDigits,
   rowOfPlace,
+  rowsOfCandles,
 } from "./candlestick-rows.js";
 
 const row = (
@@ -109,6 +111,25 @@ describe("rowOfPlace", () => {
   it("finds nothing after the last, and only names where rows have no time", () => {
     expect(rowOfPlace("2026-03-01", names, times, "UTC")).toBe(-1);
     expect(rowOfPlace("2026-02-07", names, null, "UTC")).toBe(-1);
+  });
+});
+
+describe("ranges of gathered rows", () => {
+  it("comes back from candles to the same candles, shares of one too", () => {
+    for (const range of [[10, 50] as const, [10.4, 50.7] as const, [0, 299] as const]) {
+      const again = candlesOfRows(rowsOfCandles(range, 3, 899), 3, 899);
+      expect(again?.[0]).toBeCloseTo(range[0]);
+      expect(again?.[1]).toBeCloseTo(range[1]);
+    }
+    expect(candlesOfRows(null, 3, 899)).toBeNull();
+    expect(rowsOfCandles(null, 3, 899)).toBeNull();
+  });
+
+  it("leaves out a candle with rows from before the range, and keeps the latest", () => {
+    expect(candlesOfRows([4, 898], 3, 899)).toEqual([4 / 3, 299]);
+    expect(rowsOfCandles([2, 299], 3, 899)).toEqual([6, 898]);
+    // A range of rows alone is one of candles.
+    expect(candlesOfRows([20.5, 40.5], 1, 899)).toEqual([20.5, 40.5]);
   });
 });
 
