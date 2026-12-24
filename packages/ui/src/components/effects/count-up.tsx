@@ -105,7 +105,9 @@ function plan({ value, from, moving }: Span, count: number, formatter: Intl.Numb
   const lead = moving ? 0 : hold;
   const amounts = Array.from({ length: lead + count }, (_, row) => {
     const t = Math.max(0, row - lead) / Math.max(1, count - 1);
-    const eased = 1 - (1 - (moving ? t : t * t)) ** 3;
+    // Multiplied, not raised to a power: ** differs in its last bit from one engine to the next.
+    const rest = 1 - (moving ? t : t * t);
+    const eased = 1 - rest * rest * rest;
     return row === lead + count - 1 ? target : Math.round(start + (target - start) * eased);
   });
   const table = amounts.map((amount) => String(amount).padStart(places, "0"));

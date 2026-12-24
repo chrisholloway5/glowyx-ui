@@ -37,6 +37,15 @@ export function Compact() {
   );
 }
 
+/** Large enough for the last bit of a calculation to show. */
+export function Largest() {
+  return (
+    <p>
+      <CountUp value={Number.MAX_SAFE_INTEGER} />
+    </p>
+  );
+}
+
 /** In black throughout: only its place can tell the reel from the text. */
 export function Spaced() {
   return (

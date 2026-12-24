@@ -267,6 +267,12 @@ for (const { locale, scene, first, second } of [
   });
 }
 
+test("the server and the browser count the largest number in the same rows", async ({ page }) => {
+  // A row that differs is a hydration warning, which fails any test here.
+  const root = await open(page, "Largest");
+  await expect(root.locator("[aria-hidden]")).toHaveText("9,007,199,254,740,991");
+});
+
 test("a digit doesn't move sideways when its reel gives way to the text", async ({ page }) => {
   const root = await open(page, "Spaced", { hydrate: "never" });
   const box = await root.boundingBox();
