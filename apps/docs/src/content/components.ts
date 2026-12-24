@@ -2470,7 +2470,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [{ keys: "Enter or Space", action: "Presses or releases it." }],
     accessibility:
-      "Give an icon-only toggle an aria-label, and the group one too. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
+      "Give an icon-only toggle an aria-label. To put several together, use Toggle Group. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
     motion: "Colours change over 150 ms; at once with reduced motion.",
   },
   {
