@@ -1,0 +1,169 @@
+/**
+ * Writes a route for every piece into apps/docs/src/app. `npm run dev` and `npm run build` in
+ * apps/docs run it first, and Git ignores what it writes.
+ *
+ * One route with a parameter would do for all of them, but Next.js puts whatever a route can show
+ * into the script of each page made from it. With a route of its own, a page holds its own examples.
+ */
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+import type { Item, PageItem } from "../../apps/docs/src/content/item.ts";
+import { hasPage, kinds } from "../../apps/docs/src/content/kinds.ts";
+import { loadItems, repo } from "../items/load.ts";
+
+const HEAD = "// Written by scripts/docs/write-pages.ts. Don't edit it.\n";
+
+/** The route groups that hold nothing but what is written here. */
+const ROUTES = ["app/docs/(pieces)", "app/blocks/(pieces)"];
+
+const quote = (text: string) => JSON.stringify(text);
+
+/** "button-in-a-form" → "ButtonInAForm" */
+const pascal = (id: string) =>
+  id.replace(/(?:^|-)(\w)/g, (_, first: string) => first.toUpperCase());
+
+function route(imports: string[], metadata: string, page: string): string {
+  return `${HEAD}${imports.join("\n")}
+
+export const metadata = ${metadata};
+
+export default function Page() {
+  return ${page};
+}
+`;
+}
+
+/** The files of a piece's own pages, by their path in apps/docs/src. */
+function pagesOf(item: PageItem): [path: string, text: string][] {
+  const { id, kind } = item;
+  const folder = `app/docs/(pieces)/${kinds[kind].page}/${id}`;
+  const entry = `import item from "@/content/items/${id}.ts";`;
+  const template = (name: string, file: string) =>
+    `import { ${name} } from "@/site/pages/${file}";`;
+  const tools = `import { metadataOf } from "@/site/pages/metadata";`;
+  const main = `${folder}/page.tsx`;
+
+  if (kind === "block") {
+    const block = `import { ${pascal(id)} } from "@/blocks/${id}/${id}.tsx";`;
+    return [
+      [
+        main,
+        route(
+          [block, entry, template("BlockPage", "block-page"), tools],
+          "metadataOf(item)",
+          `<BlockPage item={item}>\n      <${pascal(id)} />\n    </BlockPage>`,
+        ),
+      ],
+      [
+        `app/blocks/(pieces)/${id}/page.tsx`,
+        route(
+          [block, entry, tools, template("FullPage", "full-page")],
+          "metadataOf(item, { alone: true })",
+          `<FullPage>\n      <${pascal(id)} />\n    </FullPage>`,
+        ),
+      ],
+    ];
+  }
+  if (kind === "theme") {
+    return [
+      [
+        main,
+        route(
+          [entry, template("ThemePage", "theme-page"), tools],
+          "metadataOf(item)",
+          "<ThemePage item={item} />",
+        ),
+      ],
+    ];
+  }
+  if (kind === "font") {
+    const { import: name, subsets, weights } = item.font;
+    // Next.js reads the call as it stands here, and serves the files itself.
+    const load = `const font = ${name}({ subsets: ${JSON.stringify(subsets)}, ${
+      weights ? `weight: ${JSON.stringify(weights)}, ` : ""
+    }display: "swap" });`;
+    return [
+      [
+        main,
+        route(
+          [
+            `import { ${name} } from "next/font/google";`,
+            entry,
+            template("FontPage", "font-page"),
+            tools,
+            "",
+            load,
+          ],
+          "metadataOf(item)",
+          "<FontPage item={item} className={font.className} />",
+        ),
+      ],
+    ];
+  }
+
+  const [name, file] = kind === "hook" ? ["HookPage", "hook-page"] : ["DrawnPage", "drawn-page"];
+  const examples = item.examples.map(
+    (example) => `import ${pascal(example)} from "@/examples/${example}.tsx";`,
+  );
+  const drawn = item.examples.map((example) => `${quote(example)}: ${pascal(example)}`).join(", ");
+  return [
+    [
+      main,
+      route(
+        [entry, ...examples, template(name, file), tools],
+        "metadataOf(item)",
+        `<${name} item={item} examples={{ ${drawn} }} />`,
+      ),
+    ],
+  ];
+}
+
+/** Every file to write, by its path in apps/docs/src. */
+export function generatedFiles(all: readonly Item[]): Map<string, string> {
+  const items = all.filter(hasPage);
+  return new Map([...items.flatMap(pagesOf)]);
+}
+
+function filesIn(folder: string): string[] {
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name));
+}
+
+/** Writes what changed and removes what no piece needs any more. Gives the number of each. */
+export function writePages(all: readonly Item[], src = join(repo, "apps", "docs", "src")) {
+  const files = new Map([...generatedFiles(all)].map(([path, text]) => [join(src, path), text]));
+  let written = 0;
+  let removed = 0;
+  for (const [path, text] of files) {
+    // A file that stays as it is keeps its date, so a running `next dev` doesn't compile it again.
+    if (existsSync(path) && readFileSync(path, "utf8") === text) continue;
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, text);
+    written += 1;
+  }
+  for (const root of ROUTES) {
+    for (const path of filesIn(join(src, root))) {
+      if (files.has(path)) continue;
+      rmSync(path);
+      removed += 1;
+      if (readdirSync(dirname(path)).length === 0) rmdirSync(dirname(path));
+    }
+  }
+  return { written, removed, pages: files.size };
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const { written, removed } = writePages(await loadItems());
+  console.log(`docs pages: ${written} written, ${removed} removed`);
+}

@@ -1,14 +1,15 @@
 // @vitest-environment jsdom
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { parseBarrel } from "../../../../scripts/registry/lib";
-import { componentDocs } from "../content/components";
+import type { DrawnItem, HookItem } from "../content/item";
+import { isDrawn } from "../content/kinds";
 import { usageSnippet } from "../content/snippets";
-import type { ComponentDoc } from "../content/types";
+import { items } from "../lists/items";
 import { InstallTabs, REGISTRY_URL } from "./install-tabs";
 import { type RegistryItem, readItem } from "./registry-item";
 
@@ -18,6 +19,7 @@ const out = mkdtempSync(join(tmpdir(), "glowyx-install-"));
 
 // The registry this source builds, not the one a docs build may have left in public/r.
 vi.mock("./registry-item", () => ({
+  hasItem: (name: string) => existsSync(join(out, "r", `${name}.json`)),
   readItem: (name: string) => JSON.parse(readFileSync(join(out, "r", `${name}.json`), "utf8")),
 }));
 // Highlighting splits the code into spans, and takes long for every file of every component.
@@ -76,9 +78,9 @@ function withDependencies(name: string): RegistryItem[] {
 }
 
 /** What the page shows for one way to install its component. */
-function readTab(doc: ComponentDoc, title: "Package" | "CLI" | "Manual") {
+function readTab(item: DrawnItem | HookItem, title: "Package" | "CLI" | "Manual") {
   const page = new DOMParser().parseFromString(
-    renderToStaticMarkup(<InstallTabs doc={doc} />),
+    renderToStaticMarkup(<InstallTabs item={item} />),
     "text/html",
   );
   const titles = [...page.querySelectorAll("[role=tab]")].map((tab) => tab.textContent);
@@ -98,34 +100,36 @@ function readTab(doc: ComponentDoc, title: "Package" | "CLI" | "Manual") {
     installed: argumentsOf("npm install"),
     added: argumentsOf("npx shadcn@latest add"),
     linked: [...panel.querySelectorAll("a")].flatMap(
-      (link) => /\/docs\/components\/([\w-]+)\/?$/.exec(link.href)?.[1] ?? [],
+      (link) => /\/docs\/(?:components|hooks)\/([\w-]+)\/?$/.exec(link.href)?.[1] ?? [],
     ),
   };
 }
 
-describe.each(componentDocs.map((doc) => [doc.slug, doc] as const))("%s", (_, doc) => {
+const installed = items.flatMap((item) => (isDrawn(item) || item.kind === "hook" ? [item] : []));
+
+describe.each(installed.map((item) => [item.id, item] as const))("%s", (_, item) => {
   /** What the page's own code imports: its usage, and its examples. */
   const needed = () =>
     importsOf([
-      usageSnippet(doc),
-      ...doc.examples.map((key) =>
+      usageSnippet(item),
+      ...item.examples.map((key) =>
         readFileSync(join(docsRoot, "src", "examples", `${key}.tsx`), "utf8"),
       ),
     ]);
 
   it("installs what its page imports with the package", () => {
-    expect(readTab(doc, "Package").installed).toEqual(
+    expect(readTab(item, "Package").installed).toEqual(
       expect.arrayContaining(["glowyx-ui", ...needed().packages]),
     );
   });
 
   it("adds what its page imports with the CLI", () => {
-    const { added, installed } = readTab(doc, "CLI");
+    const { added, installed } = readTab(item, "CLI");
     const slugs = added.map((url) => {
       expect(url.startsWith(`${REGISTRY_URL}/`), url).toBe(true);
       return url.slice(REGISTRY_URL.length + 1).replace(/\.json$/, "");
     });
-    expect(slugs[0]).toBe(doc.registryName);
+    expect(slugs[0]).toBe(item.id);
     const items = slugs.flatMap(withDependencies);
     expect(items.map((item) => item.name)).toEqual(expect.arrayContaining(needed().items));
     const packages = items.flatMap((item) => item.dependencies ?? []).map(packageOf);
@@ -133,17 +137,20 @@ describe.each(componentDocs.map((doc) => [doc.slug, doc] as const))("%s", (_, do
   });
 
   it("shows every file to copy by hand, as the CLI writes it, and names their packages", () => {
-    const { files, installed, linked } = readTab(doc, "Manual");
+    const { files, installed, linked } = readTab(item, "Manual");
     const imported = importsOf(files.map((file) => file.code));
-    expect(files.map((file) => file.title)).toContain(`components/ui/${doc.registryName}.tsx`);
+    const own = item.kind === "hook" ? `hooks/${item.id}.ts` : `components/ui/${item.id}.tsx`;
+    expect(files.map((file) => file.title)).toContain(own);
     expect(files.map((file) => file.title.replace(/\.tsx?$/, ""))).toEqual(
       expect.arrayContaining(imported.files),
     );
     const unmapped = files.filter(({ code }) => code.includes("@/registry/"));
     expect(unmapped.map(({ title }) => title)).toEqual([]);
-    expect(imported.packages.length).toBeGreaterThan(0);
+    // A hook may need nothing but React, and then there is no command to install nothing.
+    if (item.kind !== "hook") expect(imported.packages.length).toBeGreaterThan(0);
+    expect(installed).not.toContain("");
     expect(installed).toEqual(expect.arrayContaining([...imported.packages, ...needed().packages]));
-    const copied = withDependencies(doc.registryName).map((item) => item.name);
+    const copied = withDependencies(item.id).map((item) => item.name);
     expect([...copied, ...linked]).toEqual(expect.arrayContaining(needed().items));
   });
 });

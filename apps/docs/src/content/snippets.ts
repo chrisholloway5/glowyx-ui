@@ -1,4 +1,4 @@
-import type { ComponentDoc } from "./types";
+import type { DrawnItem, HookItem } from "./item.ts";
 
 /** An import statement, one name per line once it would pass 80 characters, as a formatter prints it. */
 export function importStatement(names: readonly string[], from: string): string {
@@ -9,7 +9,7 @@ export function importStatement(names: readonly string[], from: string): string 
 
 /** A page's usage block: `"use client"` where the code needs it, the glowyx-ui import, any `usageImports`, a blank line, then the usage. */
 export function usageSnippet(
-  doc: Pick<ComponentDoc, "imports" | "usageImports" | "clientUsage" | "usage">,
+  doc: Pick<DrawnItem | HookItem, "imports" | "usageImports" | "clientUsage" | "usage">,
 ): string {
   const imports = [
     importStatement(doc.imports, "glowyx-ui"),

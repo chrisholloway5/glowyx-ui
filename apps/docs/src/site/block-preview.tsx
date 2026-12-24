@@ -1,20 +1,21 @@
-import { blocks } from "../blocks";
-import { BlockFiles, readBlockFiles } from "./block-files";
+import type { ReactNode } from "react";
 import { BlockFrame } from "./block-frame";
 import { Tabs } from "./tabs";
 
 /** A block running live, with a Code tab that shows its files exactly as they are. */
 export function BlockPreview({
-  slug,
-  files,
+  id,
   label,
+  code,
+  children,
 }: {
-  slug: string;
-  files: readonly string[];
+  id: string;
   label: string;
+  /** The block's files. */
+  code: ReactNode;
+  /** The block itself. */
+  children: ReactNode;
 }) {
-  const Block = blocks[slug];
-  if (!Block) throw new Error(`No block "${slug}" in src/blocks/index.ts`);
   return (
     <Tabs
       label={label}
@@ -22,15 +23,12 @@ export function BlockPreview({
         {
           title: "Preview",
           content: (
-            <BlockFrame fullPage={`/blocks/${slug}/`} label={label}>
-              <Block />
+            <BlockFrame fullPage={`/blocks/${id}/`} label={label}>
+              {children}
             </BlockFrame>
           ),
         },
-        {
-          title: "Code",
-          content: <BlockFiles files={readBlockFiles({ slug, files })} />,
-        },
+        { title: "Code", content: code },
       ]}
     />
   );

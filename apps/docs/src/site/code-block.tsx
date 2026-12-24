@@ -7,7 +7,7 @@ import {
 import { codeColorVars } from "./code-colors";
 import { CopyButton } from "./copy-button";
 
-export type CodeLang = "tsx" | "bash" | "css" | "json" | "html";
+export type CodeLang = "tsx" | "ts" | "bash" | "css" | "json" | "html";
 
 const theme = createCssVariablesTheme({ name: "glowyx" });
 let highlighter: Promise<Highlighter> | undefined;
@@ -15,7 +15,7 @@ let highlighter: Promise<Highlighter> | undefined;
 function getHighlighter(): Promise<Highlighter> {
   highlighter ??= createHighlighter({
     themes: [theme],
-    langs: ["tsx", "bash", "css", "json", "html"],
+    langs: ["tsx", "ts", "bash", "css", "json", "html"],
     engine: createJavaScriptRegexEngine(),
   });
   return highlighter;
