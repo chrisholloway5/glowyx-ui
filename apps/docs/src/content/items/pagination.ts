@@ -95,4 +95,19 @@ export default {
   accessibility:
     'Pagination is a navigation landmark named "Pagination" (set label to rename it). Mark the current page with current, which sets aria-current="page". On small screens Previous and Next show only their arrows and keep their names. A disabled link is announced as unavailable, is left out of the Tab order and does nothing when clicked, whatever you pass to render. If you change the page without a reload, a Next with a plain href keeps the focus when the last page disables it. A router\'s link in render is replaced and loses it, so move the focus yourself, for example to the heading of the results. paginationRange keeps the number of entries steady, so the control doesn\'t change width from page to page.',
   motion: "Colours change over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-pagination-size",
+      default: "var(--glowyx-control-md, 2.5rem)",
+      description:
+        "The height and least width of a page's number; 2.25rem on a phone while it isn't set.",
+    },
+    { name: "--glowyx-pagination-gap", default: "0.25rem", description: "Between the numbers." },
+    {
+      name: "--glowyx-pagination-radius",
+      type: "radius",
+      default: "var(--glowyx-button-radius, var(--glowyx-radius-control, calc(var(--radius) * 4)))",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

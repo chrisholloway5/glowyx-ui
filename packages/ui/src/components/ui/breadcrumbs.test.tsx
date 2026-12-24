@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import {
   Breadcrumbs,
   BreadcrumbsEllipsis,
@@ -115,8 +116,12 @@ describe("Breadcrumbs", () => {
         </BreadcrumbsList>
       </Breadcrumbs>,
     );
-    expect(screen.getByRole("link", { name: "Home" })).toHaveClass("cursor-pointer");
-    expect(screen.getByRole("button", { name: "More" })).toHaveClass("cursor-pointer");
+    expect(defaultClasses(screen.getByRole("link", { name: "Home" }))).toEqual(
+      expect.arrayContaining(["cursor-pointer"]),
+    );
+    expect(defaultClasses(screen.getByRole("button", { name: "More" }))).toEqual(
+      expect.arrayContaining(["cursor-pointer"]),
+    );
   });
 
   it("merges className last and forwards ref", () => {

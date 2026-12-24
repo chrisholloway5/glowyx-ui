@@ -101,4 +101,21 @@ export default {
     "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. An open panel is a region named by its trigger. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out. Form fields in a closed section are still sent with their form. If the first invalid field is in one, the section opens and the field takes the focus. Leave at least 8px free at each side of the accordion, also in a box that scrolls: a trigger's focus ring reaches that far past its text.",
   motion:
     "A section opens and closes over 150 ms, and its arrow turns; with reduced motion both happen at once.",
+  variables: [
+    {
+      name: "--glowyx-accordion-pad",
+      default: "1rem",
+      description: "The space above and below in a section.",
+    },
+    {
+      name: "--glowyx-accordion-gap",
+      default: "revert-layer",
+      description: "Between the sections; by itself they touch.",
+    },
+    {
+      name: "--glowyx-accordion-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line between the sections.",
+    },
+  ],
 } as const satisfies Item;

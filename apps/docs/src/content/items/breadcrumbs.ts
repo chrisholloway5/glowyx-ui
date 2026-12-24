@@ -70,4 +70,12 @@ export default {
   accessibility:
     'Breadcrumbs is a navigation landmark named "Breadcrumbs" (set label to rename it) holding an ordered list. BreadcrumbsPage marks the current page with aria-current. Separators are hidden from screen readers, and their arrows point the other way in right-to-left pages.',
   motion: "Colours change over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-breadcrumbs-gap",
+      default: "0.375rem",
+      description: "Between the steps and their arrows.",
+    },
+    { name: "--glowyx-breadcrumbs-text", default: "0.875rem", description: "The text." },
+  ],
 } as const satisfies Item;

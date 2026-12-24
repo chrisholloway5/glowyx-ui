@@ -82,21 +82,22 @@ const PlaceContext = createContext<TabPlace>({ as: "row" });
 
 export const useTabPlace = () => useContext(PlaceContext);
 
-const pillCorners = "rounded-[calc(var(--radius)*4)]";
+const pillCorners =
+  "rounded-(--glowyx-tabs-radius,var(--glowyx-radius-control,calc(var(--radius)*4)))";
 
 /** The short bar under the words of a selected tab that has a fill. */
 const shortBar =
-  "after:pointer-events-none after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary";
+  "after:pointer-events-none after:absolute after:inset-x-3 after:bottom-0.5 after:h-(--glowyx-tabs-line,var(--glowyx-line-strong,--spacing(0.5))) after:rounded-full after:bg-primary";
 const glow =
   "after:shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)]";
 const lineBar = {
-  across: `after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary ${glow}`,
-  down: `after:pointer-events-none after:absolute after:inset-y-0 after:start-0 after:w-0.5 after:bg-primary ${glow}`,
+  across: `after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-(--glowyx-tabs-line,var(--glowyx-line-strong,--spacing(0.5))) after:bg-primary ${glow}`,
+  down: `after:pointer-events-none after:absolute after:inset-y-0 after:start-0 after:w-(--glowyx-tabs-line,var(--glowyx-line-strong,--spacing(0.5))) after:bg-primary ${glow}`,
 };
 const topBar = {
   across:
-    "after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:h-0.5 after:rounded-full after:bg-primary",
-  down: "after:pointer-events-none after:absolute after:inset-y-2 after:start-0 after:w-0.5 after:rounded-full after:bg-primary",
+    "after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:h-(--glowyx-tabs-line,var(--glowyx-line-strong,--spacing(0.5))) after:rounded-full after:bg-primary",
+  down: "after:pointer-events-none after:absolute after:inset-y-2 after:start-0 after:w-(--glowyx-tabs-line,var(--glowyx-line-strong,--spacing(0.5))) after:rounded-full after:bg-primary",
 };
 
 const bars = {
@@ -134,8 +135,8 @@ const indicator = {
   enclosed: "border border-border bg-card",
 };
 const indicatorSeam = {
-  across: "rounded-t-md border-b-card",
-  down: "rounded-s-md border-e-card",
+  across: "rounded-t-(--glowyx-tabs-radius,--theme(--radius-md)) border-b-card",
+  down: "rounded-s-(--glowyx-tabs-radius,--theme(--radius-md)) border-e-card",
 };
 
 const shapes = {
@@ -150,8 +151,9 @@ const shapes = {
   },
   enclosed: {
     // The fill stops short of the border, or a tab under the pointer would cover the panel's edge.
-    across: "rounded-t-md border border-transparent bg-clip-padding focus-visible:ring-inset",
-    down: "rounded-s-md border border-transparent bg-clip-padding focus-visible:ring-inset",
+    across:
+      "rounded-t-(--glowyx-tabs-radius,--theme(--radius-md)) border border-transparent bg-clip-padding focus-visible:ring-inset",
+    down: "rounded-s-(--glowyx-tabs-radius,--theme(--radius-md)) border border-transparent bg-clip-padding focus-visible:ring-inset",
   },
 };
 
@@ -165,10 +167,26 @@ const hovered = {
 const texts = { sm: "text-[0.8125rem]", md: "text-sm", lg: "text-base" };
 const sizes = {
   // The tray adds 8px of its own.
-  pill: { sm: "h-6 px-2.5", md: "h-8 px-3.5", lg: "h-9 px-4" },
-  ghost: { sm: "h-8 px-2.5", md: "h-10 px-3.5", lg: "h-11 px-4" },
-  line: { sm: "h-8 px-2.5", md: "h-10 px-3", lg: "h-11 px-4" },
-  enclosed: { sm: "h-8 px-3", md: "h-10 px-4", lg: "h-11 px-5" },
+  pill: {
+    sm: "h-(--glowyx-tabs-height,var(--glowyx-control-xs,--spacing(6))) px-2.5",
+    md: "h-(--glowyx-tabs-height,var(--glowyx-control-sm,--spacing(8))) px-3.5",
+    lg: "h-(--glowyx-tabs-height,calc(var(--glowyx-control-lg,--spacing(11))-0.5rem)) px-4",
+  },
+  ghost: {
+    sm: "h-(--glowyx-tabs-height,var(--glowyx-control-sm,--spacing(8))) px-2.5",
+    md: "h-(--glowyx-tabs-height,var(--glowyx-control-md,--spacing(10))) px-3.5",
+    lg: "h-(--glowyx-tabs-height,var(--glowyx-control-lg,--spacing(11))) px-4",
+  },
+  line: {
+    sm: "h-(--glowyx-tabs-height,var(--glowyx-control-sm,--spacing(8))) px-2.5",
+    md: "h-(--glowyx-tabs-height,var(--glowyx-control-md,--spacing(10))) px-3",
+    lg: "h-(--glowyx-tabs-height,var(--glowyx-control-lg,--spacing(11))) px-4",
+  },
+  enclosed: {
+    sm: "h-(--glowyx-tabs-height,var(--glowyx-control-sm,--spacing(8))) px-3",
+    md: "h-(--glowyx-tabs-height,var(--glowyx-control-md,--spacing(10))) px-4",
+    lg: "h-(--glowyx-tabs-height,var(--glowyx-control-lg,--spacing(11))) px-5",
+  },
 };
 
 /** What a tab looks like beside what all of them share. */
@@ -196,8 +214,8 @@ const hairline = {
 };
 
 const pillTray = [
-  "rounded-[calc(var(--radius)*4)] bg-muted p-1",
-  "data-[orientation=vertical]:rounded-xl",
+  "rounded-(--glowyx-tabs-radius,var(--glowyx-radius-control,calc(var(--radius)*4))) bg-muted p-1",
+  "data-[orientation=vertical]:rounded-(--glowyx-tabs-radius,--theme(--radius-xl))",
   // Forced colours drop the fill. The padding keeps the edge clear of a tab's focus outline.
   "forced-colors:border forced-colors:border-[CanvasText] forced-colors:p-1.5 forced-colors:scroll-px-1.5",
 ];
@@ -580,9 +598,9 @@ function MenuBox({
               data-slot="tabs-more"
               aria-label={labels?.moreName?.(count) ?? `${text} ${count === 1 ? "tab" : "tabs"}`}
               className={cn(
-                "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 whitespace-nowrap font-medium text-muted-foreground",
+                "relative inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center gap-1 whitespace-nowrap font-medium text-muted-foreground",
                 "transition-[color,background-color] duration-150 hover:text-foreground motion-reduce:transition-none data-popup-open:text-foreground",
-                "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+                "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
                 classes,
                 "min-w-0 flex-none px-2.5",
               )}

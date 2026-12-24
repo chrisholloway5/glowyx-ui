@@ -28,14 +28,14 @@ export interface ScrollAreaProps extends BaseScrollArea.Root.Props {
 
 const scrollbarClasses = "flex touch-none select-none p-0.5";
 const scrollbarSizes = {
-  sm: "data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2",
-  md: "data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-2.5",
+  sm: "data-[orientation=horizontal]:h-(--glowyx-scroll-area-bar-size,--spacing(2)) data-[orientation=vertical]:w-(--glowyx-scroll-area-bar-size,--spacing(2))",
+  md: "data-[orientation=horizontal]:h-(--glowyx-scroll-area-bar-size,--spacing(2.5)) data-[orientation=vertical]:w-(--glowyx-scroll-area-bar-size,--spacing(2.5))",
 };
 // Out of sight it lets the pointer through to what it covers.
 const onHover =
   "pointer-events-none opacity-0 transition-opacity duration-150 data-hovering:pointer-events-auto data-hovering:opacity-100 data-scrolling:pointer-events-auto data-scrolling:opacity-100 motion-reduce:transition-none";
 const thumbClasses =
-  "rounded-full bg-input forced-colors:bg-[ButtonText] data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full";
+  "rounded-(--glowyx-scroll-area-thumb-radius,calc(infinity*1px)) bg-input forced-colors:bg-[ButtonText] data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full";
 
 /**
  * A scrolling region with a slim scrollbar drawn in the theme. The caller sets its size, as in
@@ -77,7 +77,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
         role={label || labelledBy ? "region" : undefined}
         aria-label={label}
         aria-labelledby={labelledBy}
-        className="min-h-0 flex-auto rounded-[inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2"
+        className="min-h-0 flex-auto rounded-[inherit] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2"
       >
         <BaseScrollArea.Content data-slot="scroll-area-content" className={holdHiddenInputs}>
           {children}

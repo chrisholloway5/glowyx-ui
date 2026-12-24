@@ -66,7 +66,7 @@ export type TabsListProps = BaseTabs.List.Props & TabsListOwnProps;
 /** What every list has, whatever its variant. */
 const listClasses = (state: BaseTabs.List.State) =>
   cn(
-    "inline-flex max-w-full shrink-0 items-center gap-1 overflow-x-auto scroll-px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+    "inline-flex max-w-full shrink-0 items-center gap-(--glowyx-tabs-gap,--spacing(1)) overflow-x-auto scroll-px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
     "data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
     // Only as tall as its tabs, and no taller than Tabs. By state, as a data variant would beat the caller's self-stretch.
     state.orientation === "vertical" ? "max-h-full self-start" : "",
@@ -122,12 +122,12 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
       data-slot="tabs-trigger"
       className={mergeClassName(
         [
-          "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150",
-          "hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring data-active:text-foreground",
+          "relative inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150",
+          "hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring data-active:text-foreground",
           look,
           "data-[orientation=vertical]:justify-start",
           // disabled: is for a disabled fieldset, which sets no data-disabled on the tabs in it.
-          "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
           "not-forced-colors:disabled:not-data-active:hover:text-muted-foreground",
           "not-forced-colors:data-disabled:not-data-active:hover:text-muted-foreground",
           // Forced colours drop the fills and the ring, so the selected tab is drawn as a selection.
@@ -165,7 +165,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function
       className={mergeClassName(
         [
           holdHiddenInputs,
-          "min-w-0 flex-1 wrap-break-word rounded-md focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "min-w-0 flex-1 wrap-break-word rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           // The panel that enclosed tabs open into. No specificity, so that the caller's p-0 wins.
           "[:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:border [:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:border-border",
           "[:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:bg-card [:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:p-4 [:where([data-slot=tabs]:has(>[data-slot^=tabs-list][data-variant=enclosed])>&)]:text-card-foreground",

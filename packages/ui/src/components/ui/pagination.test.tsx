@@ -4,6 +4,7 @@ import { type ComponentProps, createRef, forwardRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { paginationRange } from "../../lib/pagination-range.js";
 import {
   Pagination,
@@ -232,7 +233,9 @@ describe("Pagination", () => {
 
   it("draws the current page in the outline style and the others ghost", () => {
     render(<Example />);
-    expect(screen.getByRole("link", { name: "5" })).toHaveClass("border", "border-input");
+    expect(defaultClasses(screen.getByRole("link", { name: "5" }))).toEqual(
+      expect.arrayContaining(["border", "border-input"]),
+    );
     expect(screen.getByRole("link", { name: "4" })).not.toHaveClass("border-input");
   });
 

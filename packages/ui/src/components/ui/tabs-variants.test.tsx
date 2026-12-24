@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import {
   Tabs,
   TabsContent,
@@ -75,8 +76,8 @@ describe("TabsList looks", () => {
   it("draws exactly what 0.1.0 drew without the new props", () => {
     render(<Shop />);
     const list = screen.getByRole("tablist");
-    expect(sorted(list.className)).toEqual(sorted(LIST_010));
-    expect(sorted(screen.getAllByRole("tab")[0]?.className ?? "")).toEqual(sorted(TAB_010));
+    expect(defaultClasses(list).sort()).toEqual(sorted(LIST_010));
+    expect(defaultClasses(screen.getAllByRole("tab")[0]).sort()).toEqual(sorted(TAB_010));
     expect(list.parentElement).toHaveAttribute("data-slot", "tabs");
   });
 
@@ -85,8 +86,7 @@ describe("TabsList looks", () => {
       const ref = createRef<HTMLDivElement>();
       const { unmount } = render(<Shop list={{ overflow, ref, className: "gap-3" } as never} />);
       expect(ref.current).toBe(screen.getByRole("tablist"));
-      expect(ref.current).toHaveClass("gap-3");
-      expect(ref.current).not.toHaveClass("gap-1");
+      expect(defaultClasses(ref.current).filter((name) => /^gap-/.test(name))).toEqual(["gap-3"]);
       unmount();
     }
   });

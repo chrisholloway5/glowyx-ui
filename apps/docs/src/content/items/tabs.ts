@@ -214,4 +214,25 @@ export default {
     'Name the list with aria-label, or with aria-labelledby pointing at a heading. Only the selected tab is in the Tab order. The arrow keys move between tabs and show each panel as they reach it; pass activateOnFocus={false} when a panel is slow to show, so Enter or Space chooses it. A list too wide for its container scrolls sideways, and the focused or newly selected tab scrolls into view, without moving the page. The arrows of overflow="arrows" are for the pointer alone and hidden from screen readers, as the arrow keys do the same. The button of overflow="menu" stands after the list, says how many tabs are behind it, and gives the focus to the tab that is chosen there. A count is part of the tab\'s name. A vertical list scrolls inside Tabs when Tabs has a height; if it only has a max-height, pass className="self-stretch" to TabsList. In a right-to-left page, wrap your app in DirectionProvider with direction="rtl" as well as setting dir="rtl": the arrow keys follow the provider, not dir.',
   motion:
     "Colours change over 150 ms, and a TabsIndicator glides for 200 ms. With reduced motion both change at once, and a row jumps instead of scrolling.",
+  variables: [
+    {
+      name: "--glowyx-tabs-height",
+      default: "var(--glowyx-control-sm, 2rem)",
+      description:
+        "The height of a tab, whatever the list's size. Unset, it goes by variant and size.",
+    },
+    { name: "--glowyx-tabs-gap", default: "0.25rem", description: "Between the tabs." },
+    {
+      name: "--glowyx-tabs-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description:
+        "The corner of the tray and of the tabs. Tabs with a line below them keep theirs.",
+    },
+    {
+      name: "--glowyx-tabs-line",
+      default: "var(--glowyx-line-strong, 2px)",
+      description: "How thick the line at the chosen tab is.",
+    },
+  ],
 } as const satisfies Item;

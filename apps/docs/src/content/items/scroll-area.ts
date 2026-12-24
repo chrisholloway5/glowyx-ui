@@ -70,4 +70,17 @@ export default {
   ],
   accessibility:
     "Once its content overflows, the scrolling region joins the Tab order, so keyboard users can scroll it. Name it with aria-label or aria-labelledby, or a screen reader has nothing to say when it stops there. The scrollbar is for the pointer and is hidden from screen readers. The region cuts off what reaches past its edge, so give content that holds controls some padding, or their focus rings are cut off too.",
+  variables: [
+    {
+      name: "--glowyx-scroll-area-bar-size",
+      default: "0.625rem",
+      description: "How thick the scroll bar is.",
+    },
+    {
+      name: "--glowyx-scroll-area-thumb-radius",
+      type: "radius",
+      default: "calc(infinity * 1px)",
+      description: "The corner of its thumb.",
+    },
+  ],
 } as const satisfies Item;
