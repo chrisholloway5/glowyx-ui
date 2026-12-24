@@ -20,7 +20,7 @@ const manifest = (sideEffects?: string[]) =>
     name: "glowyx-ui",
     type: "module",
     sideEffects,
-    exports: { ".": "./dist/index.js" },
+    exports: { ".": "./dist/index.js", "./icons": "./dist/icons/index.js" },
   });
 
 /**
@@ -44,6 +44,13 @@ export const ${name} = forwardRef((props, ref) =>
 );
 `;
 
+/** An icon's module, as scripts/icons/build.ts writes it. */
+const icon = (name: string, extra = "") => `import { createIcon } from "../lib/create-icon.js";
+${extra}
+export const ${name}Icon = /* @__PURE__ */ createIcon("${name}Icon", { fill: "M2 2h20v20Z" });
+export const ${name}SolidIcon = /* @__PURE__ */ createIcon("${name}SolidIcon", { fill: "M1 1h22v22Z" });
+`;
+
 /** Text that is over the budget even gzipped, as hashes hardly shrink. */
 const heavy = Array.from({ length: 400 }, (_, i) =>
   createHash("sha512").update(`${i}`).digest("base64"),
@@ -64,6 +71,14 @@ export { Button } from "./components/ui/button.js";
     "dist/components/charts/line-chart.js": component("LineChart", "line-chart"),
     "dist/components/charts/sparkline.js": component("Sparkline", "sparkline"),
     "dist/components/ui/button.js": component("Button", "button"),
+    "dist/icons/index.js": `export { BellIcon, BellSolidIcon } from "./bell.js";
+export { CalendarIcon, CalendarSolidIcon } from "./calendar.js";
+`,
+    "dist/icons/bell.js": icon("Bell"),
+    "dist/icons/calendar.js": icon("Calendar"),
+    "dist/lib/create-icon.js": `import { forwardRef } from "react";
+export const createIcon = (name, paths) => forwardRef(() => [name, paths]);
+`,
     ...changed,
   };
   for (const [path, text] of Object.entries(files)) {
@@ -110,6 +125,19 @@ describe("check-size", { timeout: 30_000 }, () => {
       code: 1,
       printed: "",
       problems: "the Button build contains chart code\n",
+    });
+  });
+
+  it("fails an icon that brings another icon or its own other styles along", () => {
+    const extra = 'import { BellIcon } from "./bell.js";\nglobalThis.probe = BellIcon;';
+    const also = "globalThis.probe2 = CalendarSolidIcon;";
+    install({ "dist/icons/calendar.js": `${icon("Calendar", extra)}${also}\n` });
+
+    expect(check()).toEqual({
+      code: 1,
+      printed: "",
+      problems:
+        "the CalendarIcon build contains bell.js\nthe CalendarIcon build contains the other styles\n",
     });
   });
 
@@ -161,6 +189,7 @@ the BarChart build contains donut-chart.js, line-chart.js, sparkline.js
 the DonutChart build contains bar-chart.js, line-chart.js, sparkline.js
 the LineChart build contains bar-chart.js, donut-chart.js, sparkline.js
 the Sparkline build contains bar-chart.js, donut-chart.js, line-chart.js
+the CalendarIcon build contains bell.js
 `,
     });
   });

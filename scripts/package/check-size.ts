@@ -6,7 +6,7 @@
  * node_modules (default: this repo).
  */
 import { existsSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build, createLogger, type Rolldown } from "vite";
 
@@ -119,10 +119,15 @@ for (const name of readdirSync(join(dist, "components", "charts"))) {
 const size = gzipSync(all.code).length;
 if (size > BUDGET) problems.push(`the charts are ${size} B gzipped, over the ${BUDGET} B budget`);
 
-// One icon in one style: its paths and the few lines that all icons share.
+// One icon in one style: its paths, and the few lines that all icons share.
 const icon = await bundle("CalendarIcon", ["CalendarIcon"], "glowyx-ui/icons");
-const others = icon.files.filter((file) => /\/dist\/icons\/(?!calendar\.js|index\.js)/.test(file));
-if (others.length > 0) problems.push(`the CalendarIcon build contains ${others.join(", ")}`);
+const others = icon.files
+  .filter((file) => /\/dist\/icons\/(?!calendar\.js|index\.js)/.test(file))
+  .map((file) => basename(file));
+if (others.length > 0) {
+  // There may be a thousand of them, and a few tell enough.
+  problems.push(`the CalendarIcon build contains ${others.slice(0, 3).join(", ")}`);
+}
 if (icon.code.includes("CalendarSolidIcon")) {
   problems.push("the CalendarIcon build contains the other styles");
 }
