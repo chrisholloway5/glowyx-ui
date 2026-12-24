@@ -30,6 +30,7 @@ export default {
   usage:
     'export function ThemeButton() {\n  return (\n    <Button\n      variant="ghost"\n      size="icon"\n      aria-label="Change the theme"\n      onClick={() => document.documentElement.classList.toggle("dark")}\n    >\n      <ThemeIcon />\n    </Button>\n  );\n}',
   clientUsage: true,
+  picture: { example: "theme-icon-states" },
   examples: ["theme-icon-basic", "theme-icon-states", "theme-icon-menu"],
   exampleTitles: { "theme-icon-menu": "In a menu of themes" },
   notes: [

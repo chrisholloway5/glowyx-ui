@@ -102,6 +102,7 @@ export default {
   usageImports: [{ from: "lucide-react", names: ["Search"] }],
   usage:
     'export function SearchField() {\n  return (\n    <Field>\n      <FieldLabel>Search</FieldLabel>\n      <InputGroup>\n        <InputGroupAddon>\n          <Search aria-hidden="true" />\n        </InputGroupAddon>\n        <InputGroupInput type="search" />\n      </InputGroup>\n    </Field>\n  );\n}',
+  picture: { example: "input-group-text" },
   examples: [
     "input-group-basic",
     "input-group-text",

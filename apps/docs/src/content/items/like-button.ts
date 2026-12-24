@@ -83,6 +83,7 @@ export default {
   keywords: ["heart", "favourite", "favorite", "upvote", "star", "bookmark", "reaction", "counter"],
   imports: ["LikeButton"],
   usage: "<LikeButton defaultCount={128} />",
+  picture: { example: "like-button-icons" },
   examples: [
     "like-button-basic",
     "like-button-saved-by-a-server",
