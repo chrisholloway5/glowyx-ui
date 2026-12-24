@@ -2735,7 +2735,7 @@ export const componentDocs: ComponentDoc[] = [
     examples: ["spinner-basic"],
     props: [{ component: "Spinner", rows: spinnerProps, inherits: renderNote("span") }],
     accessibility:
-      'It has role status and is named "Loading" (set label to rename it). Next to text that already says so, pass aria-hidden.',
+      'It has role status and holds the hidden text "Loading", which screen readers read (set label to change it). Next to text that already says so, pass aria-hidden.',
     motion: "It spins; with reduced motion it holds still.",
   },
   {
