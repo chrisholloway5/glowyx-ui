@@ -77,7 +77,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
         role={label || labelledBy ? "region" : undefined}
         aria-label={label}
         aria-labelledby={labelledBy}
-        className="min-h-0 flex-auto rounded-[inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="min-h-0 flex-auto rounded-[inherit] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2"
       >
         <BaseScrollArea.Content data-slot="scroll-area-content" className={holdHiddenInputs}>
           {children}

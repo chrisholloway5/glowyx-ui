@@ -547,8 +547,8 @@ function useRowClasses() {
   const { size, variant } = useLevels();
   return cn(
     navItemClasses({ size, variant: variant === "divided" ? "plain" : "soft" }),
-    // Icon and arrow stay on the first line of a long name.
-    "items-start",
+    // Icon and arrow stay on the first line of a long name. The list cuts off an outline around a row.
+    "items-start forced-colors:focus-visible:-outline-offset-2",
     variant === "divided" &&
       // In forced colours the current row has a ::before, and in the row it would push the text in.
       "forced-colors:before:absolute rounded-none py-3 [:where(&:not(:disabled,[data-disabled]))]:hover:bg-muted/60",
