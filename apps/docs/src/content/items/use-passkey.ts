@@ -148,4 +148,8 @@ export default {
   },
   accessibility:
     "The browser's window takes the focus and gives it back to the button, so don't disable the button meanwhile: use Button's `loading`. Put `failure.message` into an element with `role=\"status\"` that is in the page from the start. Never make a passkey the only way in.",
+  size: {
+    limit: 2700,
+    why: "It keeps the page's requests out of each other's way, the quiet ones too, and brings a sentence for each of seven failures.",
+  },
 } as const satisfies Item;

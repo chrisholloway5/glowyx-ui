@@ -1,6 +1,7 @@
 /**
  * Passkey options and answers as JSON, for browsers that can't turn them into buffers and back by
- * themselves. Kept free of "use client".
+ * themselves. Extensions stay as they are: those with buffers of their own, such as largeBlob, need a
+ * browser that can. Kept free of "use client".
  */
 
 function toBuffer(text: string): ArrayBuffer {
@@ -28,7 +29,7 @@ export function readRequestOptions(
     ...json,
     challenge: toBuffer(json.challenge),
     allowCredentials: toDescriptors(json.allowCredentials),
-  } as PublicKeyCredentialRequestOptions;
+  } as unknown as PublicKeyCredentialRequestOptions;
 }
 
 /** The options for making a passkey, with buffers where the server wrote text. */
@@ -43,7 +44,7 @@ export function readCreationOptions(
     challenge: toBuffer(json.challenge),
     user: { ...json.user, id: toBuffer(json.user.id) },
     excludeCredentials: toDescriptors(json.excludeCredentials),
-  } as PublicKeyCredentialCreationOptions;
+  } as unknown as PublicKeyCredentialCreationOptions;
 }
 
 /** What the browser gave, as the text a server reads. */
