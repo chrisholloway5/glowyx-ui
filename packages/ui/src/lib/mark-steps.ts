@@ -204,9 +204,11 @@ export function treeStep<T>(
 
     switch (key) {
       case inwards: {
-        // What is inside a mark comes right after it.
-        const child = marks[from + 1];
-        return child && child.level > mark.level ? from + 1 : from;
+        // What is inside a mark comes right after it, and so does the next branch where a mark has nothing inside.
+        for (let above = marks[from + 1]?.parent; above; above = above.parent) {
+          if (above === mark.node) return from + 1;
+        }
+        return from;
       }
       case outwards: {
         // By the tree and not by the level alone: a chart may leave out the marks of some parents.

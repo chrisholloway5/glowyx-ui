@@ -237,6 +237,20 @@ describe("treeStep", () => {
     expect(step(at, UP)).toBe(at);
   });
 
+  it("goes into no other branch from a mark without children", () => {
+    const atlas = {
+      name: "World",
+      children: [
+        { name: "Atlantis", value: 9 },
+        { name: "Asia", children: [{ name: "Japan", value: 5 }] },
+      ],
+    };
+    // Asia has no mark of its own, so that Japan comes right after Atlantis.
+    const leaves = partitionLayout(hierarchy(atlas)[0] as never).filter(({ open }) => !open);
+    expect(leaves.map(({ level }) => level)).toEqual([1, 2]);
+    expect(treeStep(leaves)(0, DOWN)).toBe(0);
+  });
+
   it("goes out of small parts that were merged", () => {
     const merged = partitionLayout(hierarchy(root)[0] as never, { least: 0.3 });
     const rest = merged.findIndex((mark) => mark.merged);
