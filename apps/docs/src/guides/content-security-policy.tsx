@@ -21,6 +21,7 @@ export const guide: Guide = {
       content: (
         <>
           <CodeBlock
+            wrap
             lang="tsx"
             code={`Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-…'; style-src 'self' 'unsafe-inline'`}
           />
