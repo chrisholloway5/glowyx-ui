@@ -12,7 +12,7 @@ export default function SidenotePicture() {
         <Image
           src={lamp}
           alt="A small lighthouse with a red band, its lamp lit at dusk"
-          ratio="4/3"
+          ratio={4 / 3}
         />
         <p className="mt-2">The lamp on Tern Rock, lit by hand until 1988.</p>
       </Sidenote>
