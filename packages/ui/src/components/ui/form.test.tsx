@@ -164,10 +164,14 @@ describe("Form", () => {
     expect(await screen.findByText("This email has an account already.", error)).toBeVisible();
     expect(field("Email")).toHaveFocus();
     await waitFor(() => expect(spoken).toHaveTextContent("This email has an account already."));
-    // The server's error still stands in the way, and is said again.
+    // The server's error still stands in the way, and is said again: the region is emptied first.
+    // It can be full again before the next line runs, so its changes are recorded.
+    const changes: (string | null)[] = [];
+    const recorder = new MutationObserver(() => changes.push(spoken?.textContent ?? null));
+    recorder.observe(spoken as Element, { childList: true });
     await userEvent.keyboard("{Enter}");
-    expect(spoken).toBeEmptyDOMElement();
-    await waitFor(() => expect(spoken).toHaveTextContent("This email has an account already."));
+    await waitFor(() => expect(changes).toEqual(["", "This email has an account already."]));
+    recorder.disconnect();
   });
 
   it("says nothing when the focus moves to the first wrong field", async () => {
