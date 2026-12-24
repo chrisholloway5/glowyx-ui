@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AreaChart, type AreaChartProps } from "./area-chart.js";
 
 const rows = [
@@ -141,10 +141,10 @@ describe("AreaChart", () => {
     expect(slots("column")[0]).toHaveStyle({ left: "50%" });
   });
 
-  it("writes the names into the layers in place of the legend", () => {
+  it("writes the names into the layers, and keeps the legend for those that are too thin", () => {
     render(chart({ labels: "inside" }));
     expect(slots("name").map((name) => name.textContent)).toEqual(["Search", "Direct", "Social"]);
-    expect(document.querySelector('[data-slot="chart-legend"]')).toBeNull();
+    expect(document.querySelector('[data-slot="chart-legend"]')).not.toBeNull();
   });
 
   it("fills with patterns that a stretched drawing doesn't bend", () => {
@@ -152,6 +152,85 @@ describe("AreaChart", () => {
     const [first] = slots("area");
     expect(first?.tagName).toBe("SPAN");
     expect(first?.style.clipPath).toMatch(/^polygon\(/);
+  });
+
+  it("breaks where a row has no value at all, in shares too", () => {
+    const data = [
+      ...rows,
+      { month: "Apr", search: null, direct: null, social: null },
+      { month: "May", search: 20, direct: 10, social: 5 },
+      { month: "Jun", search: 30, direct: 10, social: 5 },
+    ] as unknown as Row[];
+    const { rerender } = render(chart({ data }));
+    const pieces = () => slots("area").map((area) => area.getAttribute("d")?.match(/M/g)?.length);
+    expect(pieces()).toEqual([2, 2, 2]);
+    rerender(chart({ data, layout: "percent" }));
+    expect(pieces()).toEqual([2, 2, 2]);
+    rerender(chart({ data, fill: "pattern" }));
+    expect(slots("area")).toHaveLength(6);
+    // A row alone between two gaps is a narrow column.
+    rerender(chart({ data: [...data.slice(2, 5), data[3], data[0]] as Row[] }));
+    expect(slots("column").length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("writes a place on the axis of shares as a share", () => {
+    render(
+      chart({
+        layout: "percent",
+        format: { style: "currency", currency: "EUR" },
+        guide: "both",
+        annotations: [{ type: "line", axis: "value", at: 0.25 }],
+      }),
+    );
+    expect(screen.getByText("25%", { selector: "li" })).toBeInTheDocument();
+    fireEvent.change(slider(), { target: { value: "0" } });
+    expect(slots("value-pill")[0]).toHaveTextContent(/^53%$/);
+  });
+
+  it("measures an average on the whole stack, and names it", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(chart({ annotations: [{ type: "average" }, { type: "average", series: "direct" }] }));
+    // 75, 50 and 95.
+    expect(slots("annotations")[0]?.textContent).toBe("Average (Total): 73.3");
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+
+  it("draws one row as its fill says", () => {
+    const one = rows.slice(0, 1);
+    const { rerender } = render(chart({ data: one, fill: "solid" }));
+    const classes = () => slots("column").map((column) => column.className);
+    expect(new Set(classes()).size).toBe(1);
+    rerender(chart({ data: one, fill: "pattern" }));
+    expect(new Set(classes()).size).toBe(3);
+  });
+
+  it("keeps a layer's pattern when the order changes", () => {
+    const reversed = { fill: "pattern", series: [...series].reverse() } as const;
+    const { rerender } = render(chart({ ...reversed, order: "largest-first" }));
+    const look = () =>
+      Object.fromEntries(slots("area").map((area) => [area.dataset.series, area.className]));
+    const sorted = look();
+    // The largest lies at the bottom, and so is the first to be drawn.
+    expect(slots("area").map((area) => area.dataset.series)).toEqual([
+      "search",
+      "direct",
+      "social",
+    ]);
+    rerender(chart(reversed));
+    expect(slots("area").map((area) => area.dataset.series)).toEqual([
+      "social",
+      "direct",
+      "search",
+    ]);
+    expect(look()).toEqual(sorted);
+  });
+
+  it("bends the areas that lie in front of each other, and no stack", () => {
+    const { rerender } = render(chart());
+    expect(slots("area")[0]?.getAttribute("d")).not.toContain("C");
+    rerender(chart({ layout: "overlaid" }));
+    expect(slots("area")[0]?.getAttribute("d")).toContain("C");
   });
 
   it("is whole in the server's page, and says when there is nothing", () => {

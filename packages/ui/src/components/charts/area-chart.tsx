@@ -23,6 +23,10 @@ import { ChartAreas, ChartLines } from "./chart-lines.js";
 /** One layer: the number field it reads, its name, and an optional colour. */
 export type AreaChartSeries<K extends string = string> = ChartSeries<K>;
 
+/**
+ * A row without any value is a gap. Where only some layers lack one, the others go on, and those that lack it have no
+ * thickness there: the row's sum is one of what is known.
+ */
 export interface AreaChartOwnProps<T extends object = object> extends ChartBaseProps<T> {
   /** One row for each point in time. */
   data: readonly T[];
@@ -35,7 +39,10 @@ export interface AreaChartOwnProps<T extends object = object> extends ChartBaseP
    * with any, the chart draws "overlaid" and says so in its summary. Default "stacked".
    */
   layout?: "stacked" | "percent" | "overlaid" | undefined;
-  /** A smooth stack bends its upper layers for what happens below them. Default "linear". */
+  /**
+   * Default "linear" for a stack, where a bend in one layer would bend all those above it, and "smooth" for areas that lie
+   * in front of each other, as in a Line Chart.
+   */
   curve?: Extract<ChartCurve, "smooth" | "linear" | "step"> | undefined;
   /** A tint, the full colour or the patterns. Overlaid areas are always soft. Default "soft". */
   fill?: "soft" | "solid" | "pattern" | undefined;
@@ -45,7 +52,10 @@ export interface AreaChartOwnProps<T extends object = object> extends ChartBaseP
   order?: "given" | "largest-first" | undefined;
   /** In a stack, adds the sum of a row to tooltip, slider and table. Default true. */
   total?: boolean | undefined;
-  /** Writes the names into the layers where they fit, in place of the legend. Default "none". */
+  /**
+   * Writes the names into the layers where they fit. The legend stays for those that are too thin; with `legend={false}`
+   * it goes. Default "none".
+   */
   labels?: "none" | "inside" | undefined;
   /** Of more series, the smallest become one grey layer on top. Default 8. */
   maxSeries?: number | undefined;
@@ -130,7 +140,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function AreaChart(
     data,
     series: given,
     layout = "stacked",
-    curve = "linear",
+    curve: givenCurve,
     fill = "soft",
     order = "given",
     total = true,
@@ -138,9 +148,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function AreaChart(
     maxSeries = 8,
     otherLabel = "Other",
     overlaidNote = "The areas lie in front of each other from zero, because values below zero can't be stacked.",
-    legend,
     tooltip = true,
     axisFormat,
+    annotations,
     children,
     ...props
   },
@@ -161,30 +171,41 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function AreaChart(
       return own.length > 0 ? sumOf(own) : null;
     });
     layers = layers.filter((layer) => kept.has(layer));
-    if (order === "largest-first") layers.sort((a, b) => b.sum - a.sum);
     layers.push({
       key: "other of the series",
       label: otherLabel,
       color: toneStyle("neutral").color,
       values,
-      sum: sumOf(values),
+      // On top, however large it is.
+      sum: Number.NEGATIVE_INFINITY,
     });
-  } else if (order === "largest-first") layers.sort((a, b) => b.sum - a.sum);
+  }
 
   const values = layers.map((layer) => layer.values);
   const negative = values.some((line) => line.some((value) => value !== null && value < 0));
   const drawn = negative ? "overlaid" : layout;
   const inParts = drawn === "percent";
   const stacked = drawn !== "overlaid";
+  const curve = givenCurve ?? (stacked ? "linear" : "smooth");
+  // Only how they lie: a layer that changed its place in the list would change its pattern, too.
+  const sumAt = (s: number) => layers[s]?.sum ?? 0;
+  const upwards = layers.map((_, s) => s);
+  if (order === "largest-first") upwards.sort((a, b) => sumAt(b) - sumAt(a));
 
-  const spans = (shown: readonly number[]): StackSpan[][] => {
+  const spans = (shown: readonly number[]): (StackSpan | null)[][] => {
+    const lying = upwards.filter((s) => shown.includes(s));
     const stack = stackValues(
-      shown.map((s) => values[s] ?? []),
+      lying.map((s) => values[s] ?? []),
       { offset: inParts ? "percent" : "none" },
     );
-    return inParts
-      ? stack.map((line) => line.map(({ from, to }) => ({ from: from / 100, to: to / 100 })))
-      : stack;
+    const part = inParts ? 100 : 1;
+    // A row without any value is one that nobody knows, and none that fell to zero.
+    const known = data.map((_, row) => shown.some((s) => (values[s]?.[row] ?? null) !== null));
+    return shown.map((s) =>
+      (stack[lying.indexOf(s)] ?? []).map(({ from, to }, row) =>
+        known[row] ? { from: from / part, to: to / part } : null,
+      ),
+    );
   };
   const shareAt = (s: number, row: number, shown: readonly number[]) => {
     const parts = shares(shown.map((other) => values[other]?.[row] ?? 0));
@@ -208,11 +229,18 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function AreaChart(
       values={values}
       spans={stacked ? spans : undefined}
       noteAt={inParts ? shareAt : undefined}
+      stacked={stacked}
+      levelFormat={inParts ? { style: "percent" } : undefined}
       total={total && drawn === "stacked"}
       max={inParts ? 1 : undefined}
       axisFormat={axisFormat ?? (inParts ? { style: "percent" } : undefined)}
       swatch={!stacked ? "line" : fill === "soft" ? "area" : fill === "solid" ? "cell" : "bar"}
-      legend={legend ?? (named ? false : undefined)}
+      // An average of sums has no place among shares.
+      annotations={
+        inParts
+          ? annotations?.filter(({ type }) => !["average", "median", "trend"].includes(type))
+          : annotations
+      }
       tooltip={
         tooltip && stacked ? { sort: "stack", ...(tooltip === true ? {} : tooltip) } : tooltip
       }
@@ -220,7 +248,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function AreaChart(
     >
       <ChartPlot>
         {stacked ? (
-          <ChartAreas base="stack" curve={curve} fill={fill} />
+          <ChartAreas
+            base="stack"
+            keys={upwards.map((s) => layers[s]?.key ?? "")}
+            curve={curve}
+            fill={fill}
+          />
         ) : (
           <>
             <ChartAreas keys={byPeak} curve={curve} />
