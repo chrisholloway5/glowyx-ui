@@ -122,6 +122,34 @@ describe("Hover Fill", () => {
     expect(clip()).toBe("circle(0% at 50% 50%)");
   });
 
+  it("fills for a focus that was there before it", () => {
+    render(
+      <Button variant="outline" autoFocus>
+        <HoverFill />
+        Start free
+      </Button>,
+    );
+    expect(screen.getByRole("button")).toHaveFocus();
+    pass(400);
+    expect(screen.getByRole("button")).toHaveAttribute("data-filled");
+  });
+
+  it("stays filled when its colours change under the pointer", () => {
+    const fill = (textColor: string) => (
+      <button type="button">
+        <HoverFill textColor={textColor} />
+        Follow
+      </button>
+    );
+    const { rerender } = render(fill("white"));
+    const host = screen.getByRole("button");
+    fireEvent.pointerEnter(host, at(100, 120));
+    pass(400);
+    rerender(fill("black"));
+    expect(host).toHaveAttribute("data-filled");
+    expect(host.style.getPropertyValue("--glowyx-hover-fill-text")).toBe("black");
+  });
+
   it("notices a pointer that was there before it", () => {
     const { host, clip } = show();
     fireEvent.pointerMove(host, at(200, 120));

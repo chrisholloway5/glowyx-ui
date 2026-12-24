@@ -3,7 +3,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
-import { type CSSProperties, forwardRef, useCallback, useRef } from "react";
+import { type CSSProperties, forwardRef, useCallback, useEffect, useRef } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 
@@ -117,7 +117,6 @@ export const HoverFill = forwardRef<HTMLElement, HoverFillProps>(function HoverF
       const parent = host;
 
       parent.dataset.hoverFillHost = current ? "current" : "";
-      parent.style.setProperty("--glowyx-hover-fill-text", textColor);
       // Over the parent's border too, or a line of another colour would stay around the fill.
       el.style.inset = getComputedStyle(parent).borderWidth.replace(/[\d.]+/g, "-$&");
 
@@ -189,6 +188,11 @@ export const HoverFill = forwardRef<HTMLElement, HoverFillProps>(function HoverF
       parent.addEventListener("pointerleave", leave);
       parent.addEventListener("focusin", focus);
       parent.addEventListener("focusout", blur);
+      // A button that took the focus as it came, or before the script did.
+      if (parent.matches(":focus-visible") || parent.querySelector(":focus-visible")) {
+        focused = true;
+        turn(true, middle);
+      }
       return () => {
         clearTimeout(timer);
         parent.removeEventListener("pointerenter", enter);
@@ -202,9 +206,16 @@ export const HoverFill = forwardRef<HTMLElement, HoverFillProps>(function HoverF
         front.style.clipPath = "";
       };
     },
-    [from, shape, textColor, time, current],
+    [from, shape, time, current],
   );
   useAttach(ref, attach);
+  // Apart from the rest, so that another colour doesn't empty a parent that is filled. After every
+  // commit, since a new attachment has just taken it off the parent.
+  useEffect(() => {
+    ref.current
+      ?.closest<HTMLElement>("[data-hover-fill-host]")
+      ?.style.setProperty("--glowyx-hover-fill-text", textColor);
+  });
 
   const own: Record<string, unknown> = {
     "aria-hidden": "true",
