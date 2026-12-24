@@ -195,7 +195,8 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
     "video-embed",
     cn(
       "@container/video-embed relative isolate grid w-full min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto_1fr] overflow-hidden rounded-xl bg-muted [print-color-adjust:exact]",
-      "has-[>[data-slot=video-embed-button]:focus-visible]:ring-[3px] has-[>[data-slot=video-embed-button]:focus-visible]:ring-ring has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-2 has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-background",
+      // The outline is for forced colours, which take the ring away. The button's own is cut off by the box.
+      "has-[>[data-slot=video-embed-button]:focus-visible]:outline-hidden has-[>[data-slot=video-embed-button]:focus-visible]:ring-[3px] has-[>[data-slot=video-embed-button]:focus-visible]:ring-ring has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-2 has-[>[data-slot=video-embed-button]:focus-visible]:ring-offset-background",
       "forced-colors:border",
       onPicture ? "text-white" : "text-foreground",
     ),
@@ -270,7 +271,7 @@ export const VideoEmbed = forwardRef<HTMLElement, VideoEmbedProps>(function Vide
               "shadow-[0_0_2rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_55%,transparent)] transition-[scale,box-shadow] duration-150 motion-reduce:transition-none",
               "peer-hover/press:scale-105 peer-hover/press:shadow-[0_0_3rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_80%,transparent)] motion-reduce:peer-hover/press:scale-100",
               "rounded-full forced-colors:border [&_svg]:size-5",
-              kind === "video" || isOpen ? "size-14" : "min-h-11 max-w-[calc(100%-2rem)] px-5",
+              kind === "video" || isOpen ? "size-14" : "min-h-11 max-w-[calc(100%-2rem)] px-5 py-2",
               (isLoaded || refused) && "invisible",
             )}
           >

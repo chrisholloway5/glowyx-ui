@@ -67,3 +67,21 @@ test("a small box grows with its words, and none lies on another", { tag: "@engi
   const box = await crowded.boundingBox();
   expect(notice.bottom).toBeLessThanOrEqual((box?.y ?? 0) + (box?.height ?? 0) + 1);
 });
+
+test.describe("in forced colours", () => {
+  test.use({ forcedColors: "active" });
+
+  test("the focus is seen, outside of the box that cuts off the rest", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName === "webkit", "WebKit has no forced colours");
+    await open(page);
+    const film = page.getByTestId("film");
+    await expect(film).toHaveCSS("outline-style", "none");
+    await page.keyboard.press("Tab");
+    await expect(film.getByRole("button")).toBeFocused();
+    await expect(film).toHaveCSS("outline-style", "solid");
+    await expect(film).toHaveCSS("outline-width", "2px");
+  });
+});
