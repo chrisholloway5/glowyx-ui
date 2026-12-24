@@ -200,6 +200,98 @@ test("a long command is whole on a phone and keeps clear of its button", async (
   expect((code?.x ?? 0) + (code?.width ?? 0)).toBeLessThanOrEqual(copy?.x ?? 0);
 });
 
+test("one choice of package manager holds for each command, on the next page too", async ({
+  page,
+}) => {
+  await page.goto(guideHref("vite"));
+  const commands = page.locator("main .code code", { hasText: /shadcn|vite|install|add/ });
+  await expect(commands.first()).toHaveText(/^npm create vite@latest my-app -- /);
+  await page.getByRole("button", { name: "pnpm", exact: true }).first().click();
+  await expect(commands.first()).toHaveText(/^pnpm create vite my-app --template /);
+  await expect(page.locator("main code", { hasText: /^np[mx] / })).toHaveCount(0);
+  await page.goto(guideHref("getting-started"));
+  await expect(page.locator("main .code code").first()).toHaveText("pnpm add glowyx-ui");
+});
+
+test("the panel in Arabic obeys the keys the way it says", async ({ page }) => {
+  await page.goto(guideHref("right-to-left"));
+  const tab = (name: string) => page.getByRole("tab", { name });
+  await tab("الأسبوع").click();
+  await page.keyboard.press("ArrowLeft");
+  await expect(tab("الشهر")).toBeFocused();
+  await page.getByRole("switch", { name: "DirectionProvider" }).click();
+  await expect(page.getByText("the choice goes right")).toBeVisible();
+  await tab("الأسبوع").click();
+  await page.keyboard.press("ArrowLeft");
+  await expect(tab("اليوم")).toBeFocused();
+});
+
+test("each name in the table has the whole width of a phone", async ({ page }) => {
+  await page.setViewportSize({ width: NARROW, height: 800 });
+  await page.goto(guideHref("getting-started"));
+  const shares = await page
+    .locator("main table")
+    .first()
+    .evaluate((table) =>
+      [...table.querySelectorAll("tbody :is(th, td)")].map(
+        (cell) => cell.getBoundingClientRect().width / table.getBoundingClientRect().width,
+      ),
+    );
+  expect(shares.length).toBeGreaterThan(10);
+  expect(Math.min(...shares)).toBeGreaterThan(0.95);
+});
+
+for (const [slug, words] of [
+  ["getting-started", ["Edit profile", "Ines Sousa", "Save"]],
+  ["dark-mode", ["Ines Sousa", "New", "Weekly report", "Cancel"]],
+] as const) {
+  test(`the picture in ${slug} keeps its words whole in large text on a phone`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: NARROW, height: 800 });
+    await page.goto(guideHref(slug));
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    const picture = page.locator("main [inert]").first();
+    await expect(picture.locator("[data-slot]").first()).toBeAttached();
+    const broken = await picture.evaluate((box, expected) => {
+      const edge = box.getBoundingClientRect();
+      const found: string[] = [];
+      const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? "";
+        if (!expected.some((each) => each === text)) continue;
+        // One word, one line: more boxes than words is a word in pieces.
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const boxes = [...range.getClientRects()];
+        const outside = boxes.some(({ left, right }) => left < edge.left || right > edge.right);
+        if (boxes.length > text.split(" ").length || outside) found.push(text);
+      }
+      return found;
+    }, words);
+    expect(broken).toEqual([]);
+  });
+}
+
+for (const slug of ["right-to-left", "common-tasks"] as const) {
+  test(`the switches in ${slug} show their names in large text on a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: NARROW, height: 800 });
+    await page.goto(guideHref(slug));
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    const names = page.locator("main [role=switch] ~ code");
+    await expect(names.first()).toBeVisible();
+    const over = await names.evaluateAll((all) =>
+      all.map((name) => {
+        const range = document.createRange();
+        range.selectNodeContents(name);
+        // The page's own margin is 16 px of its 320.
+        return Math.max(0, range.getBoundingClientRect().right - (innerWidth - 16));
+      }),
+    );
+    expect(Math.max(...over)).toBe(0);
+  });
+}
+
 test.describe("Getting started", () => {
   const path = guideHref("getting-started");
 
