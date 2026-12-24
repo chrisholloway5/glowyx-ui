@@ -3,13 +3,20 @@ import {
   Button,
   Checkbox,
   CheckboxGroup,
+  Combobox,
+  ComboboxInput,
   Field,
   FieldError,
   FieldLabel,
   Form,
   Input,
+  NumberField,
   RadioGroup,
   RadioGroupItem,
+  Select,
+  SelectTrigger,
+  SelectValue,
+  Slider,
   Switch,
 } from "glowyx-ui";
 import {
@@ -219,6 +226,16 @@ function Next() {
         <RadioGroupItem aria-label="Another" value="another" />
         <Input aria-label="Which plan" />
       </RadioGroup>
+      <NumberField aria-label="Seats" />
+      <Select items={["Red", "Blue"]}>
+        <SelectTrigger aria-label="Colour">
+          <SelectValue />
+        </SelectTrigger>
+      </Select>
+      <Combobox items={["Paris", "Rome"]}>
+        <ComboboxInput aria-label="Trip" />
+      </Combobox>
+      <Slider thumbLabels={["Volume"]} />
       <Button type="submit">Send</Button>
     </form>
   );

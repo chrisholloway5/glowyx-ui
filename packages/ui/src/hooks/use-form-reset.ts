@@ -107,10 +107,6 @@ export function useFormReset<E extends Element>(
 
   const ref = useCallback(
     (node: E | null) => {
-      // The old control goes: the page may have moved the focus since the reset, into it even.
-      if (!node && element.current && focused.current) {
-        focused.current = focusFrom(element.current, undefined);
-      }
       element.current = node;
       // A ref function may return its own clean-up (React 19), and then expects no call with null.
       if (node === null && cleanUp.current) {
@@ -148,9 +144,18 @@ export function useFormReset<E extends Element>(
       const form = formOf(element.current);
       if (form && form === event.target) queueMicrotask(() => restart(event));
     };
+    // The page may move the focus before React has replaced the control, into the old one even.
+    const onFocus = () => {
+      const was = focused.current;
+      if (was?.own.isConnected) focused.current = focusFrom(was.own, part);
+    };
     // On its way down, so that a page that stops the event on its way up doesn't hide it.
     root.addEventListener("reset", onReset, true);
-    return () => root.removeEventListener("reset", onReset, true);
+    root.addEventListener("focusin", onFocus, true);
+    return () => {
+      root.removeEventListener("reset", onReset, true);
+      root.removeEventListener("focusin", onFocus, true);
+    };
   }, [part, busy]);
 
   // If the element that had the focus went with the old control, its twin in the same place takes

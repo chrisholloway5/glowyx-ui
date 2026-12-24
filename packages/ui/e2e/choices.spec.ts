@@ -194,7 +194,20 @@ test("a save that resets the form and says so above it leaves the focus where it
   }
 });
 
-for (const next of ["Email", "Which plan", "News", "Weekly", "Pro"]) {
+/** What the page of the form "next" puts the focus on after a save. */
+const nextControls = [
+  "Email",
+  "Which plan",
+  "News",
+  "Weekly",
+  "Pro",
+  "Seats",
+  "Colour",
+  "Trip",
+  "Volume",
+];
+
+for (const next of nextControls) {
   test(`a page that puts the focus on ${next} after a save keeps it there`, async ({ page }) => {
     await open(page);
     const form = page.getByTestId("next");
@@ -214,6 +227,27 @@ for (const next of ["Email", "Which plan", "News", "Weekly", "Pro"]) {
     }
   });
 }
+
+test("a page that moves the focus between the reset and React's next step keeps it there", async ({
+  page,
+}) => {
+  await open(page);
+  const form = page.getByTestId("next");
+  for (const next of nextControls) {
+    const control = form.locator(`[aria-label="${next}"]`);
+    await form.getByRole("button", { name: "Send" }).focus();
+    await control.evaluate(async (element) => {
+      element.closest("form")?.reset();
+      // The controls hear of the reset in a microtask, and React replaces them after the last one.
+      for (let i = 0; i < 5; i += 1) await null;
+      (element as HTMLElement).focus();
+      if (!element.isConnected) throw new Error("React has replaced the control already");
+    });
+    // Long enough for a control that starts again to have moved the focus.
+    await page.evaluate(() => new Promise((done) => setTimeout(done, 100)));
+    await expect(control, next).toBeFocused();
+  }
+});
 
 test("a page that moves the focus in the same step as the reset keeps it there", async ({
   page,
