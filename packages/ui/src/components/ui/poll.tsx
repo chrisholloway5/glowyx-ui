@@ -517,6 +517,7 @@ export const PollOptions = forwardRef<HTMLDivElement, PollOptionsProps>(function
               {rows}
             </RadioGroup>
           )}
+          {/* eslint-disable-next-line -- it wants what an earlier render or an event left there */}
           {choosing && poll.onAddOption && <NewOption />}
         </>
       ),

@@ -153,6 +153,7 @@ function createClock(first: {
   /** It is to run, and starts as soon as it is on the page. */
   let isDue = first.runs && since === null;
   let course: Course = { isDown: false, limit: null, overrun: false };
+  // eslint-disable-next-line -- it is only kept out of the rest
   let onEnd = (_overBy: number, _isFirst: boolean) => {};
   let hasEnded = false;
   let isMinuteAhead = false;

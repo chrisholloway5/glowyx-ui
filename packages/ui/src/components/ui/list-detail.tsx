@@ -390,6 +390,7 @@ export const ListDetailList = forwardRef<HTMLElement, ListDetailListProps>(funct
   const note = (target: EventTarget) => {
     // Safari doesn't focus a button that is pressed, so a press counts as well.
     const entry = (target as Element).closest<HTMLElement>("a, button, [tabindex]");
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     if (entry && entry !== list.current) origin.current = entry;
   };
   const region = (
@@ -429,6 +430,7 @@ export const ListDetailList = forwardRef<HTMLElement, ListDetailListProps>(funct
       </div>
     );
   }
+  // eslint-disable-next-line -- it is only kept out of the rest
   const { resize, aside: _, ...words } = labels ?? {};
   return (
     <>
@@ -478,6 +480,7 @@ export const ListDetailContent = forwardRef<HTMLElement, ListDetailContentProps>
     useIsomorphicLayoutEffect(() => {
       // Without a key nobody can tell whether it is the same entry, so it begins at its top.
       if (open && narrow && restoreKey === undefined && content.current) {
+        // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
         content.current.scrollTop = 0;
       }
     }, [open]);

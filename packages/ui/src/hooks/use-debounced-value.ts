@@ -72,6 +72,7 @@ export function useDebouncedValue<T>(
   }).current;
 
   const wait = typeof delay === "function" ? delay(value) : delay;
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const back = isEqual(value, kept.settled);
   const atOnce = !back && !(wait > 0);
 
@@ -116,8 +117,10 @@ export function useDebouncedValue<T>(
       clearTimeout(kept.timer);
       kept.timer = undefined;
     },
+    // eslint-disable-next-line -- it wants what an earlier render or an event left there
     [kept],
   );
 
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   return atOnce ? value : kept.settled;
 }

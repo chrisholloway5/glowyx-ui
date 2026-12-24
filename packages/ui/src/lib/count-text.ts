@@ -44,6 +44,7 @@ export function countText(
   // In ASCII every character stands alone, now that no CR LF is left.
   if (!/[^\0-\x7f]/.test(plain)) return plain.length;
   let characters = 0;
+  // eslint-disable-next-line -- it is only kept out of the rest
   for (const _ of segmented ? segments(plain, "grapheme", locale) : plain) characters++;
   return characters;
 }

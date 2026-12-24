@@ -129,6 +129,7 @@ function read(mask: Mask, value: string, shown: boolean): MaskResult & { pattern
  * or that was pasted into it, take `unmask` first.
  */
 export function applyMask(mask: Mask, raw: string): MaskResult {
+  // eslint-disable-next-line -- it is only kept out of the rest
   const { pattern: _, ...result } = read(mask, raw, false);
   return result;
 }

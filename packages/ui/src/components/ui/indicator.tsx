@@ -166,6 +166,7 @@ export const Indicator = forwardRef<HTMLSpanElement, IndicatorProps>(function In
   // A control says its description itself. Everything else, such as a picture, doesn't, and there the
   // label has to be read as text.
   const [described, setDescribed] = useState(false);
+  // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
     const holder = root.current?.querySelector<HTMLElement>(`[aria-describedby~="${id}"]`);
     setDescribed(Boolean(holder && holder.tabIndex >= 0));

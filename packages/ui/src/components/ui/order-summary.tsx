@@ -248,6 +248,7 @@ export const OrderSummary = forwardRef<HTMLElement, OrderSummaryProps>(function 
   useEffect(() => {
     checkSoon();
     return () => clearTimeout(timer.current);
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, [checkSoon, String(total), busy, currency]);
 
   const addShare = useCallback(
@@ -283,6 +284,7 @@ export const OrderSummary = forwardRef<HTMLElement, OrderSummaryProps>(function 
   // biome-ignore lint/correctness/useExhaustiveDependencies: labels stands for the words made of it.
   const context = useMemo(
     () => latest,
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
     [variant, size, collapsible, open, toggle, total, labels, titleId, addShare, reportHeader],
   );
 

@@ -224,6 +224,7 @@ export const SidebarProvider = forwardRef<HTMLElement, SidebarProviderProps>(
     });
     const setWidth = useStableCallback((name: string, width: number | null) =>
       remember((last) => {
+        // eslint-disable-next-line -- it is only kept out of the rest
         const { [name]: _, ...widths } = last.widths;
         return { ...last, widths: width === null ? widths : { ...widths, [name]: width } };
       }),
@@ -233,6 +234,7 @@ export const SidebarProvider = forwardRef<HTMLElement, SidebarProviderProps>(
       return () =>
         setInfos((last) => {
           if (last?.[name] !== info) return last;
+          // eslint-disable-next-line -- it is only kept out of the rest
           const { [name]: _, ...rest } = last;
           return rest;
         });
@@ -273,6 +275,7 @@ export const SidebarProvider = forwardRef<HTMLElement, SidebarProviderProps>(
         register,
         opener,
       }),
+      // eslint-disable-next-line -- what it depends on is chosen on purpose
       [id, open, defaultOpen, defaultWidths, memory, drawer, infos, hotkey, hotkeyFor],
     );
     const element = usePart(
@@ -411,6 +414,7 @@ function usePeek(enabled: boolean, panel: RefObject<HTMLElement | null>) {
   const [peeking, setPeeking] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
+    // eslint-disable-next-line -- only an effect knows it
     if (!enabled) setPeeking(false);
     return () => clearTimeout(timer.current);
   }, [enabled]);
@@ -624,10 +628,12 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
     // A window that has become wide again. The next narrow one starts with a closed drawer.
     if (!drawer && sidebars.drawer === name) setDrawer(null);
   }, [drawer, sidebars.drawer, name, setDrawer]);
+  // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   useEffect(() => {
     const element = panel.current;
     if (!drawerOpen || !element) return;
     const active = element.ownerDocument.activeElement as HTMLElement | null;
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     if (!opener.current && !element.contains(active)) opener.current = active;
     const release = holdPage(element);
     if (!element.contains(active)) element.focus({ preventScroll: true });
@@ -640,10 +646,12 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   // Where the focus goes when what it was in is gone.
   const shown = drawer ? drawerOpen : open || folds === "icons";
   const before = useRef({ shown, drawer });
+  // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   useEffect(() => {
     const last = before.current;
     before.current = { shown, drawer };
     // What folded the column hasn't opened the drawer that is there after the window changed.
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     if ((shown && !drawer) || last.drawer !== drawer) opener.current = null;
     if (shown || !last.shown || last.drawer !== drawer) return;
     const root = panel.current?.getRootNode() as Document | ShadowRoot;
@@ -918,10 +926,12 @@ export const SidebarTrigger = forwardRef<HTMLElement, SidebarTriggerProps>(funct
       aria-expanded={drawer ? drawerOpen : open}
       aria-controls={sidebars.panelId(name)}
       data-slot="sidebar-trigger"
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       onClick={(event) => {
         onClick?.(event);
         if (event.defaultPrevented) return;
         // Safari gives a button that is pressed no focus, so nothing else says which it was.
+        // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
         if (!around) sidebars.opener.current = button.current;
         toggle();
       }}

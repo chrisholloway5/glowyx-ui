@@ -161,6 +161,7 @@ export const DatePartsFrame = forwardRef(function DatePartsFrame<Reason extends 
     check,
     step,
     locale,
+    // eslint-disable-next-line -- it is only kept out of the rest
     hourCycle: _,
     name,
     form,
@@ -189,6 +190,7 @@ export const DatePartsFrame = forwardRef(function DatePartsFrame<Reason extends 
   useImperativeHandle(
     inputRef,
     () => root.current?.querySelector("[data-date-segment]") as HTMLInputElement,
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
     [first],
   );
   const inherited = useContext(FieldVariantContext);

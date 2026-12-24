@@ -43,7 +43,7 @@ export interface DataColumn<Row> {
   searchable?: boolean | undefined;
   /** What a cell is edited with, in Data Grid alone: the name of an editor, or one of your own. */
   // biome-ignore lint/suspicious/noExplicitAny: Data Grid says what an editor gets.
-  edit?: string | ComponentType<any> | undefined;
+  edit?: string | ComponentType<any> | undefined; // eslint-disable-line -- as said above
   /** What is wrong with a new value, in Data Grid alone. `undefined` for nothing. */
   validate?(value: unknown, row: Row): string | undefined;
   align?: "start" | "center" | "end" | undefined;

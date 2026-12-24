@@ -808,6 +808,7 @@ const menuCurrent =
   "aria-[current=page]:font-medium before:absolute before:inset-y-[30%] before:start-0 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 aria-[current=page]:before:opacity-100 forced-colors:before:bg-current";
 
 const MenuLink = forwardRef<HTMLElement, PartProps<"a"> & { disabled: boolean; current: boolean }>(
+  // eslint-disable-next-line -- it is only kept out of the rest
   function MenuLink({ disabled, current, className: _row, id, children, ...props }, ref) {
     if (disabled) {
       return (

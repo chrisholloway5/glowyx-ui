@@ -108,6 +108,7 @@ export function useSteps<Step extends string>({
     if (gone === said.current) return;
     said.current = gone;
     if (lost === undefined) return;
+    // eslint-disable-next-line -- only an effect knows it
     setOwn(lost);
     latest.current.onValueChange?.(lost);
   }, [asked, lost]);

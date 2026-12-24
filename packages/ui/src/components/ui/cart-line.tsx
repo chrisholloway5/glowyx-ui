@@ -185,6 +185,7 @@ export const CartLine = forwardRef<HTMLElement, CartLineProps>(function CartLine
   // biome-ignore lint/correctness/useExhaustiveDependencies: labels stands for the words made of it.
   const context = useMemo(
     () => latest,
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
     [name, quantity, density, status, readOnly, labels, notes, addNote],
   );
 

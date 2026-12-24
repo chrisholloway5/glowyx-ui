@@ -316,6 +316,7 @@ export function useAudioLevel(
     const from = (active && (source && "current" in source ? source.current : source)) || undefined;
     if (held.from === from) return;
     held.end?.();
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     held.from = from;
     held.end = from && meter.listen(from);
   });

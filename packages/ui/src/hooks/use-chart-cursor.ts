@@ -288,9 +288,11 @@ export function useChartCursor({
   }, [itemsKey]);
 
   // After the effect above, which needs the id from before the marks changed.
+  // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   useBrowserLayoutEffect(() => {
     latest.current = items;
     if (count === 0) return;
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     place.current = selected === null ? null : (items[Math.min(selected, count - 1)] ?? null);
   });
 

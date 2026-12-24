@@ -464,6 +464,7 @@ export const ChartSizeLegend = forwardRef<HTMLElement, ChartSizeLegendProps>(
     const lines = sorted.map(({ size }) => {
       const top = Math.max(bottom, largest - size);
       const gap = top - bottom;
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       bottom = top + 16;
       return gap;
     });

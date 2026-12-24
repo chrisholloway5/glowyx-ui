@@ -325,6 +325,9 @@ function AutocompleteRoot({
   );
 }
 
+// biome-ignore lint/suspicious/noExplicitAny: as Base UI does, so that the type comes from the groups
+type AnyGroups = readonly { items: readonly any[] }[]; // eslint-disable-line -- as said above
+
 /**
  * A text field with suggestions. Its value is the text itself, whether or not it is one of the items:
  * that is the difference from Combobox. Nothing is highlighted by itself, so Enter submits what was
@@ -332,8 +335,7 @@ function AutocompleteRoot({
  */
 // The cast keeps the type of the items for `onItemSelect`, also of those in groups.
 export const Autocomplete = AutocompleteRoot as {
-  // biome-ignore lint/suspicious/noExplicitAny: as Base UI does, so that the type comes from the groups
-  <Groups extends readonly { items: readonly any[] }[]>(
+  <Groups extends AnyGroups>(
     props: Omit<AutocompleteProps<Groups[number]["items"][number]>, "items"> & { items: Groups },
   ): ReactElement;
   <Item>(
@@ -518,6 +520,7 @@ export const AutocompleteContent = forwardRef<HTMLDivElement, AutocompleteConten
     const { nothing } = useOffer(context);
     const { hasContent } = context;
     useIsomorphicLayoutEffect(() => {
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       hasContent.current = true;
       return () => {
         hasContent.current = false;
@@ -600,11 +603,15 @@ export const AutocompleteItem = forwardRef<HTMLDivElement, AutocompleteItemProps
         className={mergeClassName(cn(popupClasses.item, "pe-2"), className)}
         {...props}
         // Both can choose it: a mouse button may go down on one item and up on another.
+        // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
         onMouseUp={(event) => {
+          // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
           pressed.current = props.value;
           onMouseUp?.(event);
         }}
+        // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
         onClick={(event) => {
+          // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
           pressed.current = props.value;
           onClick?.(event);
         }}

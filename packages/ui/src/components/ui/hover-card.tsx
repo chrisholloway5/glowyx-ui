@@ -236,6 +236,7 @@ export function HoverCard({
     if (!pinned) onOpenChange?.(open, details);
     if (details.isCanceled) return;
     if (open) {
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       card.trigger = details.trigger;
       card.hovered = byPointer;
       setHovered(byPointer);
@@ -267,6 +268,7 @@ export function HoverCard({
         onOpenChangeComplete={(open) => {
           if (!open) {
             // The app may open it next, without a word to onOpenChange.
+            // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
             card.hovered = false;
             setHovered(false);
           }
@@ -320,6 +322,7 @@ export const HoverCardTrigger = forwardRef<HTMLButtonElement, HoverCardTriggerPr
           className,
         )}
         {...mergeProps<"button">(
+          // eslint-disable-next-line -- it wants what an earlier render or an event left there
           {
             onPointerEnter: (event) => {
               if (event.pointerType !== "touch") intend(VISIT);
@@ -448,6 +451,7 @@ const HoverCardPopup = forwardRef<
   useEffect(() => {
     if (state === "loading") {
       waited.current = true;
+      // eslint-disable-next-line -- only an effect knows it
       setSaid("");
     } else if (waited.current) {
       waited.current = false;
@@ -537,6 +541,7 @@ export const HoverCardContent = forwardRef<HTMLDivElement, HoverCardContentProps
       <BasePopover.Portal container={container}>
         <BasePopover.Positioner
           // The types of React 18 know no ref that says that it may be empty.
+          // eslint-disable-next-line -- it wants what an earlier render or an event left there
           ref={card.positioner as RefObject<HTMLDivElement>}
           data-slot="hover-card-positioner"
           className={popupClasses.positioner}

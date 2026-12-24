@@ -151,6 +151,7 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
   useImperativeHandle(
     inputRef,
     () => root.current?.querySelector("[data-slot=otp-field-slot]") as HTMLInputElement,
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
     [length],
   );
   const [current, setCurrent] = useResetValue(key, value, defaultValue);

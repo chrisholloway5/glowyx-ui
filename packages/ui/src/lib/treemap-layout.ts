@@ -124,7 +124,7 @@ export function treemapLayout<T>(
       );
 
     let kept = shown.length;
-    let places: Area[] = [];
+    let places: Area[];
     // Merging moves the others, so it goes on until all of them can be seen. Every round keeps fewer.
     for (;;) {
       const values = shown.slice(0, kept).map((child) => child.value);

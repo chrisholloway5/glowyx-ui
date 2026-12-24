@@ -175,6 +175,7 @@ export function useHeadings(
   // After every render, since only that finds an element that came later or was replaced. And once more
   // in an effect: the ref of an element around this component is still empty in the first.
   useIsomorphicLayoutEffect(look);
+  // eslint-disable-next-line -- only an effect knows it
   useEffect(look);
 
   // What a selector finds may come without a render of ours.

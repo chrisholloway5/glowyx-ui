@@ -679,6 +679,6 @@ export function useRecords<Row>(options: UseRecordsOptions<Row>): RecordsModel<R
 
   const { rows: base } = options;
   // biome-ignore lint/correctness/useExhaustiveDependencies: `version` says that the changes are others.
-  const rows = useMemo(() => records.draw(base), [records, base, version]);
+  const rows = useMemo(() => records.draw(base), [records, base, version]); // eslint-disable-line -- as said above
   return { ...records.actions, rows, lastChange: records.lastChange() };
 }

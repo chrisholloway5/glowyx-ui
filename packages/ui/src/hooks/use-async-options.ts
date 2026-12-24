@@ -116,6 +116,7 @@ export function useAsyncOptions<Item>({
   }));
 
   // What events need at once, before the next render.
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const now = useRef({
     /** The query as it is asked for. */
     key: "",

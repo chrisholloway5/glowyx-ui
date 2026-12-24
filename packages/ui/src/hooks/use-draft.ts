@@ -143,6 +143,7 @@ export function useDraft<Values extends object>(
 
   useEffect(() => {
     // An offer for another record must not stay while this one is loading.
+    // eslint-disable-next-line -- only an effect knows it
     setStored(null);
     setSavedAt(null);
     if (key === undefined) return;

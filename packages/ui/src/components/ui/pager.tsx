@@ -257,15 +257,17 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
   // What was asked for counts until the list has come, or until the app has gone to a page itself.
   // biome-ignore lint/correctness/useExhaustiveDependencies: a page asked for without any loading is done with at once
   useEffect(() => {
+    // eslint-disable-next-line -- only an effect knows it
     if (!loading) setAsked(undefined);
   }, [loading, asked]);
   // Or the arrow would be marked again when the list loads anew by itself.
   useEffect(() => (loading ? () => setIsBack(undefined) : undefined), [loading]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: the app's new page is what matters, not what it is
-  useEffect(() => setAsked(undefined), [pageProp]);
+  useEffect(() => setAsked(undefined), [pageProp]); // eslint-disable-line -- as said above
 
   /** What the app was told about last, so that it hears of it once. */
   const told = useRef<string | undefined>(undefined);
+  // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
     // While the list loads, its numbers may be those of another one.
     if (loading) return;
@@ -273,6 +275,7 @@ export const Pager = forwardRef<HTMLElement, PagerProps>(function Pager(
     if (now === told.current) return;
     told.current = now;
     if (!isGone) return;
+    // eslint-disable-next-line -- only an effect knows it
     setOwnPage(pageCount);
     onPageChange?.(pageCount, { reason: "gone" });
   });

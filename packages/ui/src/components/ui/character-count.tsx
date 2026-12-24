@@ -83,6 +83,7 @@ function useTextBeside(ref: { current: Element | null }, enabled: boolean): stri
   const [text, setText] = useState<string | null>(null);
 
   // After every render, since the field may have got another control, or its owner another value.
+  // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
     const found = enabled ? controlBeside(ref.current) : null;
     setControl(found);
@@ -184,6 +185,7 @@ export const CharacterCount = forwardRef<HTMLElement, CharacterCountProps>(funct
   useEffect(() => {
     if (last.current !== null && last.current !== count) announce(near ? words : "");
     last.current = count;
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, [count]);
 
   const part = max > 0 ? Math.min((count ?? 0) / max, 1) : 1;

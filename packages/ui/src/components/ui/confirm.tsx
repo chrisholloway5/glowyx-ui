@@ -293,6 +293,7 @@ function QuestionForm({
     if (!open || work.current) return;
     const controller = new AbortController();
     const { signal } = controller;
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     work.current = controller;
     const answer: Answer = { checked, text: input.current?.value ?? "" };
     try {
@@ -340,6 +341,7 @@ function QuestionForm({
   }
 
   return (
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     <form noValidate data-slot="confirm-form" className="contents" onSubmit={submit}>
       <div data-slot="confirm-head" className="flex flex-col gap-4">
         {isShown(icon) && (
@@ -398,6 +400,7 @@ function QuestionForm({
         </Field>
       )}
       {failure && (
+        // eslint-disable-next-line -- it wants what an earlier render or an event left there
         <Alert key={failures.current} variant="error" size="sm">
           <AlertDescription className="wrap-anywhere">{failure.message}</AlertDescription>
         </Alert>

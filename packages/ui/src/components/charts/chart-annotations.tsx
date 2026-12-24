@@ -485,7 +485,7 @@ function Events({ placed }: { placed: readonly PlacedAnnotation[] }) {
         if (!first) return null;
         const last = group[group.length - 1] as typeof first;
         const at = (first.place + last.place) / 2;
-        let inside: ReactNode = null;
+        let inside: ReactNode;
         if (group.length > 1) {
           inside =
             first.icon === "number" ? `${first.number}–${last.number}` : String(group.length);
@@ -676,6 +676,7 @@ export function ChartAnnotations({ items, layer, betweenLabel }: ChartAnnotation
       textAt: (row) => annotationTexts(placed, row).join(", ") || null,
     });
     return () => contribute(id, null);
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, [alone, contribute, id, words, reach]);
 
   return (

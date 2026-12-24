@@ -530,6 +530,7 @@ const RowLink = forwardRef<HTMLElement, TabNavLinkProps>(function RowLink(
 
 /** The current page is never in the menu, so nobody has to ask whether it is this one. */
 const MenuLink = forwardRef<HTMLElement, TabNavLinkProps>(function MenuLink(
+  // eslint-disable-next-line -- it is only kept out of the rest
   { current: _current, match: _match, icon, disabled, className: _tab, children, ...props },
   ref,
 ) {

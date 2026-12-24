@@ -337,6 +337,7 @@ function StandIn({ control, ...group }: StandInProps): ReactElement {
     onFocus,
     onBlur,
     onKeyDown,
+    // eslint-disable-next-line -- it is only kept out of the rest
     onChange: _,
     name: fieldName,
     "aria-labelledby": labelledBy,
@@ -349,7 +350,9 @@ function StandIn({ control, ...group }: StandInProps): ReactElement {
     typeof ownName === "object" ? ownName[i] : (fieldName as string | undefined);
 
   const report = useRef(() => {});
+  // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   useBrowserLayoutEffect(() => {
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     handlers.current = { onFocus, onBlur, onKeyDown };
     report.current = () =>
       tell({
@@ -372,6 +375,7 @@ function StandIn({ control, ...group }: StandInProps): ReactElement {
   return createElement(
     Fragment,
     null,
+    // eslint-disable-next-line -- it wants what an earlier render or an event left there
     createElement("input", {
       ...props,
       type: "text",
@@ -446,6 +450,7 @@ export function FieldGroupInput(props: FieldGroupInputProps): ReactElement {
     }
   });
 
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   return createElement(BaseField.Control, {
     ref: attach,
     name: typeof name === "string" ? name : undefined,

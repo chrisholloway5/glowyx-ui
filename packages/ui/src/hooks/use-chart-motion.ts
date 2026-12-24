@@ -228,6 +228,7 @@ function useEntrance(ref: RefObject<Element | null>, wanted: boolean, still: boo
   else if (phase === "wait" && inView) setPhase("play");
 
   // No dependency list: the plot may come later than the chart, with its data.
+  // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
     if (phase !== "look" || !ref.current) return;
     setPhase(onScreen(ref.current) ? "done" : "wait");

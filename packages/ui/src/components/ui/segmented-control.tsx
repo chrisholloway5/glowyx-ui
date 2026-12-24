@@ -107,6 +107,7 @@ const Group = forwardRef<HTMLDivElement, SegmentedControlProps>(function Segment
     const { left, right } = item.getBoundingClientRect();
     if (left < view.left) group.scrollLeft -= view.left - left;
     else if (right > view.right) group.scrollLeft += right - view.right;
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, [current]);
 
   const look = useMemo(() => ({ variant, size, orientation }), [variant, size, orientation]);

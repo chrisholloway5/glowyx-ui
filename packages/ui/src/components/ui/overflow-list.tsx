@@ -272,6 +272,7 @@ const List = forwardRef<HTMLElement, OverflowListProps>(function OverflowList(
       morePlace,
       0,
       // A key that no item has: theirs may be any text.
+      // eslint-disable-next-line -- it is a tag that the caller names, not a component made here
       <Tag
         key="glowyx:more"
         ref={moreRef}

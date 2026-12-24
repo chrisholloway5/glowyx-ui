@@ -262,6 +262,7 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
   const inset = useEdgeInset(side, { active: phase === "open" && strategy === "fixed" });
 
   const getList = useCallback(
+    // eslint-disable-next-line -- the compiler may leave this one as it is
     () => target?.current ?? anchor.current?.parentElement ?? null,
     [target],
   );
@@ -272,6 +273,7 @@ export const SelectionBar = forwardRef<HTMLDivElement, SelectionBarProps>(functi
       const timer = setTimeout(() => setPhase("open"), phase === "closing" ? 0 : LATE);
       return () => clearTimeout(timer);
     }
+    // eslint-disable-next-line -- only an effect knows it
     if (phase === "open") setPhase(replaces ? "closed" : "closing");
     if (phase !== "closing") return;
     let current = true;

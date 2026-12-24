@@ -182,6 +182,7 @@ function useInner(): Inner {
 
 /** What a part of your own needs to know of the MediaPlayer it is in. It throws outside of one. */
 export function useMediaPlayer(): MediaPlayerContextValue {
+  // eslint-disable-next-line -- it is only kept out of the rest
   const { attach: _, preview: __, kind: ___, native: ____, ...context } = useInner();
   return context;
 }
@@ -257,13 +258,16 @@ function useHabits(
     stored.current = value;
   });
 
+  // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   useEffect(() => {
     if (!key || !known || !element || has) return;
     if (stored.current) {
       // Not by the store's action, which also lifts the mute that lets a video start by itself.
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       element.volume = stored.current.volume;
       store.actions.setRate(stored.current.rate);
     }
+    // eslint-disable-next-line -- only an effect knows it
     setGiven({ element, key });
   }, [key, known, element, has, store]);
 
@@ -443,6 +447,7 @@ export const MediaPlayer = forwardRef<HTMLDivElement, MediaPlayerProps>(function
           // Black as the picture's own ground: in full screen it is all there is round it.
           "data-fullscreen:flex data-fullscreen:size-full data-fullscreen:flex-col data-fullscreen:justify-center data-fullscreen:rounded-none data-fullscreen:border-0 data-[surface=over-video]:data-fullscreen:bg-black",
         ),
+        // eslint-disable-next-line -- it wants what an earlier render or an event left there
         { ...props, onKeyDown: mergeKeys(onKeyDown, props.onKeyDown) },
         useMergedRefs(container, ref) as unknown as ForwardedRef<HTMLElement>,
         {

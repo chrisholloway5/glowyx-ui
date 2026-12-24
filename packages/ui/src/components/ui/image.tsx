@@ -365,6 +365,7 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(function Image(
     imageClassName: cn(fit === "cover" ? "object-cover" : "object-contain", imageClassName),
     onStatusChange: told,
   };
+  // eslint-disable-next-line -- it is only kept out of the rest
   const { id: _, srcSet: __, sizes: ___, ...darkProps } = props;
   const imgProps = focalPoint
     ? { style: { objectPosition: `${percent(focalPoint.x)} ${percent(focalPoint.y)}` } }

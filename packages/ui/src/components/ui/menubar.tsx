@@ -200,6 +200,7 @@ export function MenubarMenu({ children, ...props }: MenubarMenuProps) {
     if (isHidden) setHides(hides + 1);
   }
   if (place.in === "more") {
+    // eslint-disable-next-line -- it is only kept out of the rest
     const { modal, openOnHover, handle, triggerId, defaultTriggerId, ...own } =
       props as BaseMenu.Root.Props & { openOnHover?: unknown };
     return <BaseMenu.SubmenuRoot {...own}>{children}</BaseMenu.SubmenuRoot>;

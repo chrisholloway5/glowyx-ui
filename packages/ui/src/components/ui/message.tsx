@@ -1,5 +1,6 @@
 "use client";
 
+import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import { cn } from "cn";
 import { Children, createContext, forwardRef, type ReactNode, useContext, useMemo } from "react";
 import { useDateSettings } from "../../hooks/use-date-settings.js";
@@ -15,7 +16,6 @@ import {
   toRunStatus,
 } from "../../lib/run-status.js";
 import { epochOf, type InstantLike, type TimeZoneId, toWallTime } from "../../lib/time-zone.js";
-import { Avatar, type AvatarProps } from "./avatar.js";
 
 type From = "user" | "assistant" | "system";
 type Size = "sm" | "md";
@@ -183,27 +183,38 @@ export const Message = forwardRef<HTMLElement, MessageProps>(function Message(
   );
 });
 
-export type MessageAvatarProps = Omit<AvatarProps, "size">;
+export type MessageAvatarProps = BaseAvatar.Root.Props & {
+  /** A circle for people, a square with round corners for companies, teams and apps. Default "circle". */
+  shape?: "circle" | "square" | undefined;
+};
 
 /**
  * The author's picture or initials: an AvatarImage and an AvatarFallback go inside. A screen reader
  * passes it by, since the message is named by its author.
  */
 export const MessageAvatar = forwardRef<HTMLSpanElement, MessageAvatarProps>(function MessageAvatar(
-  { className, render, ...props },
+  { shape = "circle", className, render, ...props },
   ref,
 ) {
   const { size, atEnd, grouped } = useContext(MessageContext);
   return (
-    <Avatar
+    // Not our Avatar: a copied project may keep an avatar of its own, whose sizes are others.
+    <BaseAvatar.Root
       ref={ref}
       data-slot="message-avatar"
-      size={size === "sm" ? "xs" : "sm"}
+      data-size={size === "sm" ? "xs" : "sm"}
+      data-shape={shape}
       // With `render` it may be a link, which has to be found.
       aria-hidden={render ? undefined : true}
       render={render}
       className={mergeClassName(
-        ["absolute top-0", atEnd ? "end-0" : "start-0", grouped ? "invisible" : ""],
+        [
+          "absolute top-0 flex shrink-0 select-none overflow-hidden forced-colors:border",
+          shape === "square" ? "rounded-[25%]" : "rounded-full",
+          size === "sm" ? "size-6 text-[0.625rem]" : "size-8 text-xs",
+          atEnd ? "end-0" : "start-0",
+          grouped ? "invisible" : "",
+        ],
         className,
       )}
       {...props}

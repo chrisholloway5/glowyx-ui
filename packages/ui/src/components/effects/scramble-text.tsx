@@ -42,6 +42,7 @@ const mayBreak = new RegExp(
 const afterHyphen = /^(?:-[\u0100-\u1fff]|‐.)$/;
 
 /** A letter that runs left to right. Digits, signs and « » have no direction of their own. */
+// eslint-disable-next-line -- the marks stand for themselves
 const leftToRight = /[A-Za-z\u00c0-\u0589\u0900-\u1fff\u3040-\ud7ff]/;
 
 /** The same number for the same place, on the server and in every browser. */

@@ -103,7 +103,9 @@ interface WordsProps
 function Words({ value, now, elapsed, id, ...options }: WordsProps): ReactNode {
   const { locale, timeZone, threshold, unitStyle, dateStyle } = options;
   const every = useCallback(
+    // eslint-disable-next-line -- the compiler may leave this one as it is
     (time: number) => nextRelativeChange(value, time, { timeZone, threshold }),
+    // eslint-disable-next-line -- the compiler may leave this one as it is
     [value, timeZone, threshold],
   );
   const time = useNow({ every, now });

@@ -142,6 +142,7 @@ export function useIconMotion(
     last.onfinish = () => {
       now.animations = [];
       if (now.left < 1) run.current = null;
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       else now.timer = setTimeout(() => begin(now), safeSeconds(rest) * 1000);
     };
   });

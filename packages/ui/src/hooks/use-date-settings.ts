@@ -169,6 +169,7 @@ function isSame(a: unknown, b: unknown): boolean {
 /** The object of an earlier render while it says the same, so that what depends on it rests. */
 function useSame<Value>(value: Value): Value {
   const last = useRef(value);
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const same = isSame(last.current, value) ? last.current : value;
   useEffect(() => {
     last.current = same;

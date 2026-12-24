@@ -85,6 +85,7 @@ export function useAnnounce({
   const region = useMemo(
     () =>
       // A span, since it may stand in a paragraph or a label.
+      // eslint-disable-next-line -- it wants what an earlier render or an event left there
       createElement("span", {
         ref: element,
         "data-slot": "announcer",

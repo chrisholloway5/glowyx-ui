@@ -619,6 +619,7 @@ export const CalendarFrame = forwardRef<HTMLDivElement, CalendarFrameProps>(func
         role="group"
         data-slot="calendar-frame"
         data-size={size}
+        // eslint-disable-next-line -- it wants what an earlier render or an event left there
         data-disabled={calendar.disabled ? "" : undefined}
         className={cn(
           "relative flex w-fit max-w-full flex-col gap-2 text-foreground",
@@ -646,6 +647,7 @@ export const CalendarFrame = forwardRef<HTMLDivElement, CalendarFrameProps>(func
         {footer}
         {/* The arrow keys move the focus, which is said by itself. A button leaves it where it is. */}
         <span aria-live="polite" data-slot="calendar-status" className="sr-only">
+          {/* eslint-disable-next-line -- it wants what an earlier render or an event left there */}
           {calendar.message}
         </span>
       </div>

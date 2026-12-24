@@ -417,6 +417,7 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
     // Said once when it comes up, since the focus stays on the control.
     const [spoken, setSpoken] = useState("");
     const told = useRef(errors);
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
     useEffect(() => {
       const before = told.current;
       told.current = errors;

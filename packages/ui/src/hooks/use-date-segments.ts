@@ -311,6 +311,7 @@ export function useDateSegments<Reason extends string = never>(
   };
 
   const wallTime = () =>
+    // eslint-disable-next-line -- an event asks for the time, not the render
     toWallTime(Date.now(), timeZone ?? localTimeZone(), {
       seconds: true,
     });

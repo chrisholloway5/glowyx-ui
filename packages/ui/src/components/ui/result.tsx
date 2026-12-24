@@ -159,6 +159,7 @@ export const ResultTitle = forwardRef<HTMLElement, ResultTitleProps>(function Re
     // After the first paint, and after a dialog that has just lost its focused button has seen to it.
     const frame = requestAnimationFrame(() => title.current?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(frame);
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, []);
 
   return usePart(

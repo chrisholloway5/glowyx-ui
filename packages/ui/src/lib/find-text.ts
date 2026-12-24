@@ -27,11 +27,14 @@ export interface FindTextOptions {
 /** Accents and vowel points: not the signs of Indic or Japanese scripts, which make another letter. */
 const accents =
   "\\u0300-\\u036f\\u0483-\\u0489\\u0591-\\u05bd\\u05bf\\u05c1\\u05c2\\u05c4\\u05c5\\u05c7\\u0610-\\u061a\\u064b-\\u065f\\u0670\\u06d6-\\u06dc\\u06df-\\u06e4\\u06e7\\u06e8\\u06ea-\\u06ed\\u1ab0-\\u1aff\\u1dc0-\\u1dff\\u20d0-\\u20ff\\ufe20-\\ufe2f";
+// eslint-disable-next-line -- the marks stand for themselves
 const accent = new RegExp(`[${accents}]`, "g");
+// eslint-disable-next-line -- the marks stand for themselves
 const startsWithAccent = new RegExp(`^[${accents}]`);
 /** The two marks that turn a kana into another: か is no part of が. */
 const startsWithVoicing = /^[\u3099\u309a]/;
 /** What is folded at once: a run of space, or a sign with the accents that follow it. */
+// eslint-disable-next-line -- the marks stand for themselves
 const unit = new RegExp(`\\s+|[^][${accents}]*`, "gu");
 /** Signs without a width: soft hyphens, joiners, marks of direction, variation selectors. */
 const unseen = /[\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069]|[\ufe00-\ufe0f]/;

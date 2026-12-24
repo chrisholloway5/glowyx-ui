@@ -132,6 +132,7 @@ function Asked({
   ...props
 }: ConfirmIdentityProps & { dialog: StepUpProviderProps["dialog"] }): ReactElement {
   const [started, setStarted] = useState(false);
+  // eslint-disable-next-line -- only an effect knows it
   useEffect(() => setStarted(true), []);
   return createElement(dialog, { ...props, open: started && open });
 }
@@ -202,6 +203,7 @@ export function StepUpProvider({
 
   return createElement(
     ProtectContext.Provider,
+    // eslint-disable-next-line -- it wants what an earlier render or an event left there
     { value: protect },
     children,
     question &&
@@ -209,6 +211,7 @@ export function StepUpProvider({
       createElement(
         Suspense,
         { fallback: null },
+        // eslint-disable-next-line -- it wants what an earlier render or an event left there
         createElement(Asked, {
           // Another question starts anew: a password typed for the last one is gone.
           key: question.key,

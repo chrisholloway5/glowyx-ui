@@ -394,6 +394,7 @@ export function useScrollSpy(options: UseScrollSpyOptions): UseScrollSpyReturn {
   // After every render, since only that finds an element that came later or was replaced. And once more
   // in an effect: the ref of an element around this component is still empty in the first.
   useBrowserLayoutEffect(look);
+  // eslint-disable-next-line -- only an effect knows it
   useEffect(look);
 
   useBrowserLayoutEffect(() => {

@@ -302,6 +302,7 @@ function CommandRoot(
   useEffect(() => {
     if (!waiting) last.current = given;
   });
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const groups = waiting ? last.current : given;
 
   const found = useMemo(() => {
@@ -432,10 +433,13 @@ function CommandRoot(
 
 /** One ref that fills two. */
 function useBoth<E>(own: { current: E | null }, given: ForwardedRef<E>) {
+  // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   return useMemo(
     () => (element: E | null) => {
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       own.current = element;
       if (typeof given === "function") given(element);
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       else if (given) given.current = element;
     },
     [own, given],
@@ -608,7 +612,7 @@ export interface CommandListOwnProps<Item> {
   renderGroup?: ((group: CommandItemGroup<Item>, rows: ReactNode) => ReactNode) | undefined;
 }
 // biome-ignore lint/suspicious/noExplicitAny: the items are Command's, whose type no context carries here.
-export type CommandListProps<Item = any> = CommandListOwnProps<Item> &
+export type CommandListProps<Item = any> = CommandListOwnProps<Item> & // eslint-disable-line -- as said above
   Omit<PartProps<"div">, "children" | "id">;
 
 /** The items that match. It scrolls when it is higher than 21.5rem, or what `max-h-*` you give it. */

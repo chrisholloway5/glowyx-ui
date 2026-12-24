@@ -172,10 +172,13 @@ function useGroup(part: string): Group {
 
 /** One ref that fills two. */
 function useBoth<E>(own: { current: E | null }, given: ForwardedRef<E>) {
+  // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   return useMemo(
     () => (element: E | null) => {
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       own.current = element;
       if (typeof given === "function") given(element);
+      // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
       else if (given) given.current = element;
     },
     [own, given],
@@ -514,6 +517,7 @@ export const ResizablePanel = forwardRef<HTMLElement, ResizablePanelProps>(funct
   ]);
   const latest = useRef(onOpenChange);
   useEffect(() => {
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     latest.current = onOpenChange;
   });
 

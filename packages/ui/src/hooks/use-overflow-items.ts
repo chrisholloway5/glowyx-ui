@@ -196,6 +196,7 @@ export function useOverflowItems({
 }: UseOverflowItemsOptions): UseOverflowItemsReturn {
   const [hidden, setHidden] = useState(none);
   const measure = useRef<(commit: (update: () => void) => void) => void>(() => {});
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const [row] = useState(() => createRow(() => measure.current(flushSync)));
   /** The width of the "more" button when it was last there. */
   const moreWidth = useRef(0);

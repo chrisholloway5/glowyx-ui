@@ -208,6 +208,7 @@ export const openDialog: OpenDialog = <Answer,>(
 /** Hands one dialog its props. It starts closed, so that it opens with its animation. */
 function Hosted({ entry }: { entry: Entry }) {
   const [started, setStarted] = useState(false);
+  // eslint-disable-next-line -- only an effect knows it
   useEffect(() => setStarted(true), []);
   return entry.render({ ...entry.dialog, open: started && entry.open });
 }

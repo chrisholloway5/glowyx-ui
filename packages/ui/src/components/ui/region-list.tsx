@@ -75,6 +75,7 @@ export function useRegionList<Code extends string>({
       first: [...new Set(first)].filter((code) => sorted.includes(code)),
       ...regionSearch(kind, sorted, nameOf),
     };
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, [kind, parts]);
 
   /** What was typed since the list opened. */

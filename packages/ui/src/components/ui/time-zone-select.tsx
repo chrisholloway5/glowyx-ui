@@ -495,6 +495,7 @@ export const TimeZoneSelect = forwardRef<HTMLInputElement, TimeZoneSelectProps>(
     const groups = useMemo(
       () =>
         wanted && slot !== null ? timeZoneGroups({ zones, pinned, at: slot, locale, labels }) : [],
+      // eslint-disable-next-line -- what it depends on is chosen on purpose
       [wanted, slot, locale, zoneKey, pinKey],
     );
     // biome-ignore lint/correctness/useExhaustiveDependencies: getSearchTerms may be written in the render
@@ -507,6 +508,7 @@ export const TimeZoneSelect = forwardRef<HTMLInputElement, TimeZoneSelectProps>(
         );
         return made;
       };
+      // eslint-disable-next-line -- what it depends on is chosen on purpose
     }, [groups]);
     const results = useMemo(() => {
       if (!typed) return undefined;

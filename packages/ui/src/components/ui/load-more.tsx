@@ -312,6 +312,7 @@ export const LoadMore = forwardRef<HTMLElement, LoadMoreProps>(function LoadMore
   // Which box scrolls may only show once there is enough in it, so it is asked again each time.
   const box = useRef<Element | null>(null);
   const [hasBox, setHasBox] = useState(false);
+  // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
     if (!watches) return;
     box.current = findBox();

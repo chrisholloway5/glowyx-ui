@@ -13,7 +13,7 @@ export interface AddressField<T> {
 }
 
 // biome-ignore lint/suspicious/noExplicitAny: a field of any type fits, and only `any` goes both ways.
-export type AddressFields = Readonly<Record<string, AddressField<any>>>;
+export type AddressFields = Readonly<Record<string, AddressField<any>>>; // eslint-disable-line -- as said above
 
 export type AddressState<Fields extends AddressFields> = {
   [Name in keyof Fields]: Fields[Name] extends AddressField<infer T> ? T : never;
@@ -335,6 +335,7 @@ function keptState(): unknown {
   if (state === null || typeof state !== "object" || !("__NA" in state)) return state;
   // Next.js takes a change with its own mark for one of its own, and its router would never hear of
   // it. Without the mark it follows, and puts the mark back.
+  // eslint-disable-next-line -- it is only kept out of the rest
   const { __NA, ...rest } = state;
   return rest;
 }

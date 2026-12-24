@@ -55,6 +55,7 @@ function useFitting(
   const key = `${angle}${wrap}${labels.map(({ place, text }) => `\u0000${text}\u0001${round(place)}`).join("")}`;
   const [fitting, setFitting] = useState<(Fitting & { key: string }) | null>(null);
   const latest = useRef(labels);
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   latest.current = labels;
 
   // Before the browser paints, or new rows would show a frame with the server's choice first.
@@ -132,6 +133,7 @@ function LowerLabels({
   let known: string | undefined;
   let before: string | undefined;
   const majors = listed.flatMap(({ major, place }, i) => {
+    // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     known = major ?? known;
     if (!isShown.has(i) || !known || known === before) return [];
     before = known;

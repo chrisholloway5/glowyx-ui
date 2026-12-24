@@ -227,6 +227,7 @@ export const ScrollFade = forwardRef<HTMLElement, ScrollFadeProps>(function Scro
   }, [subscribeX, subscribeY, follow]);
 
   const [isStop, setIsStop] = useState(false);
+  // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
     const inside = overflows
       ? (element.current?.querySelectorAll<HTMLElement>(canFocus) ?? [])

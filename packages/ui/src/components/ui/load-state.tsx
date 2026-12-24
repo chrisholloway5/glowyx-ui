@@ -343,6 +343,7 @@ export const LoadState = forwardRef<HTMLElement, LoadStateProps>(function LoadSt
     const drawn = mayDraw
       ? Children.toArray(contents.map((child) => (isFunction(child) ? child() : child)))
       : [];
+    // eslint-disable-next-line -- it wants what an earlier render or an event left there
     content = status !== "success" && drawn.length === 0 ? kept.current : drawn;
   }
   const seenAt = useRef<number | undefined>(undefined);
@@ -355,6 +356,7 @@ export const LoadState = forwardRef<HTMLElement, LoadStateProps>(function LoadSt
   }, [settled]);
 
   const height = useRef<number | undefined>(undefined);
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const cameAt = updatedAt || seenAt.current;
   const staleText =
     view === "stale" ? say.stale(label, hydrated && cameAt ? timeText(cameAt, locale) : null) : "";

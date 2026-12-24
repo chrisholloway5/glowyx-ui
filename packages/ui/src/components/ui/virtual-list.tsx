@@ -381,6 +381,7 @@ const List = forwardRef<HTMLElement, VirtualListProps>(function VirtualList(
 
   const { atStart, atEnd, overflowing } = useScrollState({ target: box });
   const [hasStops, setHasStops] = useState(true);
+  // eslint-disable-next-line -- what it depends on is chosen on purpose
   useEffect(() => {
     const element = box.current;
     // Whoever is on the box stays there when something in it can take the focus as well.

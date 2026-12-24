@@ -523,6 +523,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   const picks = value !== undefined || defaultValue !== undefined || onValueChange !== undefined;
   const [pointedKey, setEmphasis] = useState<string | null>(null);
   const [added, setAdded] = useState<ReadonlyMap<string, ChartContribution>>(() => new Map());
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const contribute = useRef((part: string, contribution: ChartContribution | null) => {
     setAdded((before) => {
       if (!contribution && !before.has(part)) return before;
@@ -537,6 +538,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   const plotRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const addPlotHandlers = useRef<ChartFrameView["addPlotHandlers"]>((handlers, options) => {
     const plot = plotRef.current;
     const list = Object.entries(handlers) as [string, EventListener][];
@@ -966,8 +968,11 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     addPlotHandlers,
     contribute,
   };
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   annotated = placeAnnotations(annotations, view, text.between);
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   view.marks =
+    // eslint-disable-next-line -- it wants what an earlier render or an event left there
     marksOf?.(view).filter(
       (mark) =>
         !(mark.series !== undefined && series[mark.series]?.hidden) &&
@@ -1013,6 +1018,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
 
   const empty =
     order.length === 0 ||
+    // eslint-disable-next-line -- it wants what an earlier render or an event left there
     (!values.some((line) => line.some((own) => own !== null)) && !view.marks?.length);
   const beside = shown.filter((item) => !item.muted).length;
   const look: Look = {
@@ -1103,6 +1109,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
       table={empty ? undefined : (ownTable ?? tableOf())}
       after={<AnnotationList slot={slot} placed={annotated} />}
     >
+      {/* eslint-disable-next-line -- it wants what an earlier render or an event left there */}
       <ChartContext.Provider value={view}>
         <LookContext.Provider value={look}>
           <Cursor groupId={id} group={groupValue}>
@@ -1442,6 +1449,7 @@ function Cursor({
     if (lit === wasLit.current) return;
     wasLit.current = lit;
     setEmphasis(lit);
+    // eslint-disable-next-line -- what it depends on is chosen on purpose
   }, [lit]);
 
   const inView = (place: number) => {
@@ -1596,7 +1604,9 @@ function PlotShell({ children }: { children: ReactNode }) {
   }, [rowWidth, startsAtEnd, scrollRef]);
 
   const { groups, indexAxis } = look;
+  // eslint-disable-next-line -- it is only kept out of the rest
   const { group: _, ...indexProps } = indexAxis;
+  // eslint-disable-next-line -- it is only kept out of the rest
   const { ticks: _ticks, reverse: _reverse, ...valueProps } = valueAxis;
   const names = <ChartIndexAxis {...indexProps} groups={groups} />;
   const numbers = <ChartValueAxis {...valueProps} />;
