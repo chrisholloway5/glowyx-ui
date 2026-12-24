@@ -60,13 +60,27 @@ function within(el: Element, clip: DOMRect): boolean {
   );
 }
 
+/** Whether a button says that it unfolds this box, and that nobody has pressed it yet. */
+const folded = (box: Element) =>
+  box.id !== "" &&
+  document.querySelector(`[aria-expanded=false][aria-controls~="${CSS.escape(box.id)}"]`) !== null;
+
+/** Whether people move what is in this box about, as in a map: it takes the focus, for the arrow keys. */
+const map = (box: Element, text: Element) => {
+  if (box.getAttribute("tabindex") !== "0") return false;
+  for (let el: Element | null = text; el && el !== box; el = el.parentElement)
+    if (moved(el)) return true;
+  return false;
+};
+
 /**
- * Whether a text that a box cuts off only waits its turn there: a slide that can't be reached yet, a
- * line of a marquee that runs, or a part of a row that a transform moves, wholly outside while another
- * part shows. When nothing of the row shows, it was moved to the wrong place.
+ * Whether a text that a box cuts off only waits its turn there: the rest of a folded text, a part of
+ * a map, a slide that can't be reached yet, a line of a marquee that runs, or a part of a row that a
+ * transform moves, wholly outside while another part shows. When nothing of the row shows, it was moved
+ * to the wrong place.
  */
 function waits(text: Element, by: Element): boolean {
-  if (text.closest("[inert]")) return true;
+  if (text.closest("[inert]") || folded(by) || map(by, text)) return true;
   const clip = by.getBoundingClientRect();
   const box = text.getBoundingClientRect();
   const outside =

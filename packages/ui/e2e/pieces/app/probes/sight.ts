@@ -25,6 +25,10 @@ export const hasWords = (el: Element): boolean =>
 
 /** Whether an element draws anything by itself: words, a picture, a fill, an edge or a shadow. */
 export function paints(el: Element): boolean {
+  if (el instanceof SVGGeometryElement) {
+    const { fill, stroke } = getComputedStyle(el);
+    return fill !== "none" || stroke !== "none";
+  }
   if (
     el instanceof SVGElement ||
     el.matches("img, canvas, video, input, select, textarea, iframe")
