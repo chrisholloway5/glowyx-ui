@@ -46,7 +46,7 @@ const props: PropDocs<SeatPickerOwnProps> = {
   actionsRef: {
     type: "Ref<SeatPickerActions>",
     description:
-      "Has best(count, { zone, notes }), which chooses the best free seats, says so and returns their ids, or null when there aren't so many.",
+      "Has best(count, { zone, notes }), which chooses the best free seats, says so and returns their ids, or null when there aren't so many. It never chooses more than max.",
   },
   seatShape: {
     type: '"round" | "square"',

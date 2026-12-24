@@ -405,7 +405,7 @@ export const SeatPicker = forwardRef<HTMLDivElement, SeatPickerProps>(function S
 ) {
   const { key: resets, ref } = useFormReset(forwardedRef as ForwardedRef<HTMLDivElement>);
   const [value, setValue] = useResetValue(resets, valueProp, defaultValue);
-  const [notice, setNotice] = useState<Notice | null>(null);
+  const [notice, setNotice] = useResetValue<Notice | null>(resets, undefined, null);
   const [limits, setLimits] = useState<Limits>({ atMin: true, atMax: false });
   const layout = useRef<HTMLDivElement>(null);
   // What takes the focus when the form refuses the choice, or its label is pressed: the seat Tab goes to.
@@ -500,6 +500,7 @@ export const SeatPicker = forwardRef<HTMLDivElement, SeatPickerProps>(function S
         return null;
       }
       change(found, "best", found);
+      if (found.length === 0) return found;
       say(
         words.best({ places: placesOf(found), count: wanted, together: beside !== null }),
         beside === null,
@@ -519,10 +520,13 @@ export const SeatPicker = forwardRef<HTMLDivElement, SeatPickerProps>(function S
     change(rest, "taken", ids);
     say(words.lost(placesOf(ids), rest.length));
   });
-  // An owner may keep the seat all the same, and is told once for each list.
+  // An owner may keep the seat all the same, and is told once for each list. A reset may bring it back.
   const told = useRef<{ seats: readonly Seat[]; lost: string } | null>(null);
   useEffect(() => {
-    if (!lost || lost === "[]") return;
+    if (!lost || lost === "[]") {
+      told.current = null;
+      return;
+    }
     if (told.current?.seats === seats && told.current.lost === lost) return;
     told.current = { seats, lost };
     letGo(JSON.parse(lost) as string[]);
@@ -652,7 +656,7 @@ interface DrawnSeat {
   note: string | undefined;
   shape: SeatShape;
   /** In place of the number or the sign. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 /** The shape, and what stands in it. */
@@ -1131,7 +1135,9 @@ export const SeatPickerMap = forwardRef<HTMLDivElement, SeatPickerMapProps>(func
           data-slot="seat-picker-details"
           className="wrap-anywhere m-0 min-w-0 py-1.5 text-muted-foreground"
         >
-          {details}
+          <span dir="auto" data-slot="seat-picker-details-text">
+            {details}
+          </span>
         </p>
         {showZoom && <SeatPickerZoom className="shrink-0" />}
       </div>
@@ -1306,11 +1312,14 @@ export const SeatPickerList = forwardRef<HTMLDivElement, SeatPickerListProps>(
     const root = useRef<HTMLDivElement>(null);
     const ref = useMergedRefs(root, forwardedRef);
     // The cross that was pressed goes. The next one takes the focus, or the one before, or the list.
-    const removed = useRef<number | null>(null);
+    const removed = useRef<{ id: string; at: number } | null>(null);
     useEffect(() => {
-      const at = removed.current;
+      // An owner that asks a server first lets it go later, or never.
+      if (removed.current === null || value.includes(removed.current.id)) return;
+      const { at } = removed.current;
       removed.current = null;
-      if (at === null) return;
+      const { activeElement, body } = document;
+      if (activeElement && activeElement !== body) return;
       const crosses = root.current?.querySelectorAll<HTMLElement>("li button") ?? [];
       (crosses[at] ?? crosses[at - 1] ?? root.current)?.focus();
     });
@@ -1347,7 +1356,9 @@ export const SeatPickerList = forwardRef<HTMLDivElement, SeatPickerListProps>(
         </p>
         {value.length === 0 ? (
           <p data-slot="seat-picker-empty" className="m-0 text-muted-foreground">
-            {words.empty}
+            <span dir="auto" data-slot="seat-picker-empty-text">
+              {words.empty}
+            </span>
           </p>
         ) : (
           <ul
@@ -1392,7 +1403,7 @@ export const SeatPickerList = forwardRef<HTMLDivElement, SeatPickerListProps>(
                       tooltip={false}
                       className="-me-1.5"
                       onClick={(event) => {
-                        removed.current = i;
+                        removed.current = { id, at: i };
                         toggle(id, event.nativeEvent);
                       }}
                     >

@@ -1557,6 +1557,10 @@
       "types": "./dist/components/ui/searchable-select.d.ts",
       "default": "./dist/components/ui/searchable-select.js"
     },
+    "./seat-picker": {
+      "types": "./dist/components/ui/seat-picker.d.ts",
+      "default": "./dist/components/ui/seat-picker.js"
+    },
     "./seeded-art": {
       "types": "./dist/components/effects/seeded-art.d.ts",
       "default": "./dist/components/effects/seeded-art.js"
@@ -2364,6 +2368,10 @@
     "./use-window-size": {
       "types": "./dist/hooks/use-window-size.d.ts",
       "default": "./dist/hooks/use-window-size.js"
+    },
+    "./variant-matrix": {
+      "types": "./dist/components/ui/variant-matrix.d.ts",
+      "default": "./dist/components/ui/variant-matrix.js"
     },
     "./variant-options": {
       "types": "./dist/lib/variant-options.d.ts",

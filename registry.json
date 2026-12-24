@@ -4499,6 +4499,18 @@
       ]
     },
     {
+      "name": "seat-picker",
+      "type": "registry:ui",
+      "title": "Seat Picker",
+      "description": "Chooses seats on a plan of a hall, a bus or a plane, by hand or the best ones free.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/seat-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "stock-status",
       "type": "registry:ui",
       "title": "Stock Status",
@@ -4518,6 +4530,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/subscription-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "variant-matrix",
+      "type": "registry:ui",
+      "title": "Variant Matrix",
+      "description": "Orders many variants at once: sizes across, colours down, a number in each cell.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/variant-matrix.tsx",
           "type": "registry:ui"
         }
       ]

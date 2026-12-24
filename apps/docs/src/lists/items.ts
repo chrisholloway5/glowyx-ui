@@ -668,6 +668,7 @@ import searchCloseIconItem from "../content/items/search-close-icon.ts";
 import searchFieldItem from "../content/items/search-field.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
 import searchableSelectItem from "../content/items/searchable-select.ts";
+import seatPickerItem from "../content/items/seat-picker.ts";
 import seatPlanItem from "../content/items/seat-plan.ts";
 import seededArtItem from "../content/items/seeded-art.ts";
 import seededRandomItem from "../content/items/seeded-random.ts";
@@ -922,6 +923,7 @@ import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
 import useWakeLockItem from "../content/items/use-wake-lock.ts";
 import useWhyRenderItem from "../content/items/use-why-render.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
+import variantMatrixItem from "../content/items/variant-matrix.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
 import videoEmbedItem from "../content/items/video-embed.ts";
 import videoPlayerItem from "../content/items/video-player.ts";
@@ -1326,8 +1328,10 @@ export const items: readonly Item[] = [
   quantityStepperItem,
   ratingSummaryItem,
   returnsPickerItem,
+  seatPickerItem,
   stockStatusItem,
   subscriptionOptionsItem,
+  variantMatrixItem,
   wishlistButtonItem,
   analyticsDashboardItem,
   effectGlassItem,

@@ -475,7 +475,7 @@ interface SumProps {
   quantity: number;
   money: string | null;
   /** Shows the money alone, where the pieces stand beside it. */
-  onlyMoney?: boolean;
+  onlyMoney?: boolean | undefined;
   look: Look;
 }
 

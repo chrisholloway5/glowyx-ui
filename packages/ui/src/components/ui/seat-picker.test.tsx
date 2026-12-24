@@ -289,6 +289,13 @@ describe("the best seats", () => {
     expect(part("notice")).toMatch(/^There are no 4 seats side by side\. The nearest are chosen:/);
   });
 
+  it("are none when none are asked for", () => {
+    const { best } = withActions({ defaultValue: ["stalls-A-1"] });
+    expect(best(0)).toEqual([]);
+    expect(chosen()).toEqual([]);
+    expect(part("notice")).toBeUndefined();
+  });
+
   it("leave the choice when there aren't enough", () => {
     const { best } = withActions({
       seats: hall.map((each) => ({ ...each, status: "taken" as const })),
@@ -316,6 +323,23 @@ describe("the list", () => {
     expect(list).toHaveFocus();
     expect(part("empty")).toBe("No seats chosen yet.");
     expect(part("total")).toBeUndefined();
+  });
+
+  it("goes on to the next cross when its owner lets the seat go later", async () => {
+    const value = ["stalls-A-1", "stalls-A-2"];
+    const { rerender } = render(<Picker value={value} />);
+    const cross = (number: number) =>
+      screen.getByRole("button", { name: `Remove Row A, seat ${number}` });
+    await userEvent.click(cross(1));
+    rerender(<Picker value={value} noGaps />);
+    expect(cross(1)).toHaveFocus();
+    rerender(<Picker value={["stalls-A-2"]} />);
+    expect(cross(2)).toHaveFocus();
+    // Not when somebody has gone elsewhere meanwhile.
+    await userEvent.click(cross(2));
+    act(() => seat("Row C, seat 3").focus());
+    rerender(<Picker value={[]} />);
+    expect(seat("Row C, seat 3")).toHaveFocus();
   });
 
   it("has no prices when there are none", () => {
@@ -354,6 +378,35 @@ describe("in a form", () => {
     expect(new FormData(form).getAll("seats")).toEqual(["stalls-A-1", "stalls-A-2"]);
     await userEvent.click(screen.getByRole("button", { name: "Reset" }));
     await vi.waitFor(() => expect(chosen()).toEqual(["stalls-A-1"]));
+  });
+
+  it("lets a seat that is taken by now go again after a reset", async () => {
+    const seats = but({ "stalls-A-1": { status: "taken" } });
+    render(
+      <form>
+        <Picker seats={seats} defaultValue={["stalls-A-1"]} />
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    expect(chosen()).toEqual([]);
+    fireEvent.click(seat("Row B, seat 1"));
+    expect(part("notice")).toBeUndefined();
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    await vi.waitFor(() => expect(part("notice")).toMatch(/^Somebody else was quicker/));
+    expect(chosen()).toEqual([]);
+  });
+
+  it("takes its line away with a reset", async () => {
+    render(
+      <form>
+        <Picker seats={but({ "stalls-A-1": { status: "taken" } })} />
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    fireEvent.click(seat("Row A, seat 1"));
+    expect(part("notice")).toBe("Row A, seat 1 is taken.");
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    await vi.waitFor(() => expect(part("notice")).toBeUndefined());
   });
 
   it("can be required, and takes its Field's label", async () => {

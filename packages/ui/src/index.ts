@@ -3432,6 +3432,34 @@ export {
   type ComboboxValueProps,
 } from "./components/ui/searchable-select.js";
 export {
+  type Seat,
+  type SeatBlockOptions,
+  SeatPicker,
+  type SeatPickerActions,
+  type SeatPickerChange,
+  type SeatPickerDecor,
+  type SeatPickerLabels,
+  SeatPickerLegend,
+  type SeatPickerLegendProps,
+  SeatPickerList,
+  type SeatPickerListProps,
+  SeatPickerMap,
+  type SeatPickerMapOwnProps,
+  type SeatPickerMapProps,
+  type SeatPickerOwnProps,
+  type SeatPickerPlace,
+  type SeatPickerProps,
+  SeatPickerSeat,
+  type SeatPickerSeatOwnProps,
+  type SeatPickerSeatProps,
+  type SeatPickerSeatState,
+  type SeatPickerZone,
+  SeatPickerZoom,
+  type SeatPickerZoomProps,
+  type SeatStatus,
+  seatBlock,
+} from "./components/ui/seat-picker.js";
+export {
   SegmentedControl,
   SegmentedControlItem,
   type SegmentedControlItemProps,
@@ -4062,6 +4090,15 @@ export {
   type UseUndoableReturn,
   useUndoable,
 } from "./components/ui/undo-toast.js";
+export {
+  VariantMatrix,
+  type VariantMatrixChange,
+  type VariantMatrixLabels,
+  type VariantMatrixOwnProps,
+  type VariantMatrixProps,
+  type VariantMatrixValue,
+  type VariantMatrixVariant,
+} from "./components/ui/variant-matrix.js";
 export {
   VideoEmbed,
   type VideoEmbedLabels,

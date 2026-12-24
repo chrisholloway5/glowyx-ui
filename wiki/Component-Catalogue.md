@@ -454,8 +454,10 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Quantity Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
 | [Rating Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
 | [Returns Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/returns-picker/) | Picks what to send back from an order: which, how many, why, and what comes back. |
+| [Seat Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/seat-picker/) | Chooses seats on a plan of a hall, a bus or a plane, by hand or the best ones free. |
 | [Stock Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
 | [Subscription Options](https://chrisholloway5.github.io/glowyx-ui/docs/components/subscription-options/) | Chooses between buying once and getting it regularly, with how often and what it saves. |
+| [Variant Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/variant-matrix/) | Orders many variants at once: sizes across, colours down, a number in each cell. |
 | [Wishlist Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
 
 ## App templates
