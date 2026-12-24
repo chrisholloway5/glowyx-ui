@@ -22,13 +22,14 @@ it("lists each item's files in the index at the paths the item serves them at", 
   }
 });
 
-it("lets no item import another component's file, which a project may have of its own", () => {
+it("lets no component import another component's file, which a project may have of its own", () => {
   const { items } = read("registry") as { items: RegistryItem[] };
   // shadcn asks before it replaces a file. Whoever keeps their own dialog.tsx must still be able
   // to add Drawer, so what components share comes from lib/ or hooks/, or from a file whose name
-  // shadcn doesn't use.
+  // shadcn doesn't use. A block is made of whole components, so it has to import them.
   const ours = new Set(["chart-parts", "menu"]);
-  const imported = items.flatMap(({ name }) =>
+  const components = items.filter(({ type }) => type !== "registry:block");
+  const imported = components.flatMap(({ name }) =>
     (read(name) as RegistryItem).files.flatMap(({ content }) =>
       Array.from(
         content.matchAll(/from "@\/registry\/glowyx\/ui\/([\w-]+)"/g),
