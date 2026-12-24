@@ -14,6 +14,8 @@ interface Rules<Args extends unknown[]> {
   key: string;
   /** How long a call holds back the next one, in milliseconds. */
   pause: number;
+  /** The longest a call may wait while others keep coming, in milliseconds. */
+  most: number;
   leading: boolean;
   /** What becomes of a waiting call when the component goes. */
   onUnmount: "cancel" | "flush";
@@ -29,6 +31,8 @@ function changeable<Args extends unknown[]>(run: Run<Args>, first: Rules<Args>) 
   let held: Args | undefined;
   /** When it was last called, or last ran. */
   let last = Number.NEGATIVE_INFINITY;
+  /** Since when a call waits. */
+  let since = 0;
 
   const speak = (...args: Args) => {
     if (muted) return;
@@ -42,6 +46,7 @@ function changeable<Args extends unknown[]>(run: Run<Args>, first: Rules<Args>) 
     if (gone) return;
     held = args;
     last = Date.now();
+    if (!limiter.isPending()) since = last;
     limiter(...args);
     if (freeWhenHidden && document.visibilityState === "hidden") limiter.flush();
   };
@@ -60,6 +65,8 @@ function changeable<Args extends unknown[]>(run: Run<Args>, first: Rules<Args>) 
     },
     change(rules: Rules<Args>) {
       const waiting = limiter.isPending() ? held : undefined;
+      // The new limiter counts from now on. If the time changes with each call, that would never end.
+      const overdue = Date.now() - since >= rules.most;
       limiter.cancel();
       limiter = rules.limit(speak);
       freeWhenHidden = rules.freeWhenHidden;
@@ -69,9 +76,9 @@ function changeable<Args extends unknown[]>(run: Run<Args>, first: Rules<Args>) 
       if (rules.leading && (waiting || Date.now() - last < rules.pause)) {
         limiter(...((waiting ?? []) as Args));
       }
-      if (waiting) limiter(...waiting);
+      if (waiting && !overdue) limiter(...waiting);
       muted = false;
-      // The new rules hold nothing. A call that waited isn't lost by that.
+      // Overdue, or the new rules hold nothing: a call that waited isn't lost by that.
       if (waiting && !limiter.isPending()) speak(...waiting);
     },
   };

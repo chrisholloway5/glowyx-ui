@@ -36,6 +36,7 @@ export function useDebouncedCallback<Args extends unknown[]>(
     limit: (run) => debounce(run, delay, { leading, trailing, maxWait }),
     key: `${delay} ${leading} ${trailing} ${maxWait}`,
     pause: delay,
+    most: maxWait ?? Number.POSITIVE_INFINITY,
     leading,
     onUnmount,
   });

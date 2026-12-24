@@ -98,6 +98,16 @@ describe("useDebouncedCallback", () => {
     expect(ran).toEqual(["one a", "one c"]);
   });
 
+  it("keeps to maxWait when the delay changes with each call", () => {
+    const { result, rerender, ran } = start({ maxWait: 1000 });
+    for (let call = 0; call < 24; call += 1) {
+      result.current(String(call));
+      rerender({ maxWait: 1000, delay: 300 + call });
+      pass(100);
+    }
+    expect(ran).toHaveLength(2);
+  });
+
   it("doesn't lose a waiting call to options that hold none", () => {
     const { result, rerender, ran } = start();
     result.current("a");

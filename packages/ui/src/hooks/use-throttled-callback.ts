@@ -32,6 +32,7 @@ export function useThrottledCallback<Args extends unknown[]>(
     limit: (run) => throttle(run, interval, { leading, trailing }),
     key: `${interval} ${leading} ${trailing}`,
     pause: interval === "frame" ? FRAME : interval,
+    most: interval === "frame" ? FRAME : interval,
     leading,
     onUnmount,
     freeWhenHidden: interval === "frame",

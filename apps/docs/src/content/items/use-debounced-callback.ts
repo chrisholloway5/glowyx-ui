@@ -58,7 +58,7 @@ export default {
     {
       id: "change",
       title: "A new delay",
-      text: "A waiting call stays when `delay` or `maxWait` changes, and waits the new time from then on. It isn't lost either when you turn `trailing` off: it is made at once.",
+      text: "A waiting call stays when `delay` or `maxWait` changes, and waits the new time from then on, but no longer than `maxWait` if the delay keeps changing. It isn't lost either when you turn `trailing` off: it is made at once.",
     },
     {
       id: "is-pending",

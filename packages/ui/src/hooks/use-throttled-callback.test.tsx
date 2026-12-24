@@ -83,6 +83,18 @@ describe("useThrottledCallback", () => {
     expect(result.current.runs).toBe(2);
   });
 
+  it("still runs on the way when the interval changes with each call", () => {
+    const { result, rerender, ran } = start();
+    for (let call = 0; call < 20; call += 1) {
+      result.current(String(call));
+      rerender({ interval: 100 + call });
+      pass(20);
+    }
+    // 400 ms of calls: the first one, and one about every 120 ms.
+    expect(ran.length).toBeGreaterThanOrEqual(3);
+    expect(ran.length).toBeLessThanOrEqual(5);
+  });
+
   it("runs once a frame", () => {
     const { result, ran } = start({ interval: "frame" });
     for (const text of ["a", "b", "c"]) result.current(text);
