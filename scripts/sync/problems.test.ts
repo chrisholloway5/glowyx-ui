@@ -32,6 +32,10 @@ it("has nothing to say when every piece is right", async () => {
       ...entry("theme", "ocean"),
       "packages/ui/src/themes/ocean.css": "",
       ...entry("font", "inter"),
+      ...entry("lib", "side", { exports: ["side", "Side"] }),
+      // One name in several declarations: overloads, and a value with its type.
+      [`${lib}/side.ts`]:
+        "export function side(at: 1): 1;\nexport function side(at: 2): 2;\nexport function side(at: number) { return at; }\nexport const Side = {};\nexport type Side = keyof typeof Side;",
       ...entry("block", "price-list"),
       [`${blocks}/price-list/price-list.tsx`]:
         'import { rows } from "./rows";\nexport const PriceList = rows;',
