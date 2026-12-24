@@ -6,6 +6,7 @@ const { open } = itemPage("load-more");
 const requests = (page: Page) =>
   page.evaluate(() => Number(document.documentElement.dataset.requests ?? 0));
 const entry = (page: Page, n: number) => page.getByText(`Entry ${n}`, { exact: true });
+const answer = (page: Page) => page.evaluate(() => document.dispatchEvent(new Event("answer")));
 const topOf = async (page: Page, n: number) => (await entry(page, n).boundingBox())?.y ?? -999;
 
 test("fills a tall window, then waits, and two fast scrolls send one request", {
@@ -40,12 +41,15 @@ test("the old entries stay where they are, and a key leads to the first new one"
   await button.click();
   await expect(page.getByRole("button", { name: "Loading" })).toBeVisible();
   expect((await page.getByRole("button").boundingBox())?.width).toBe(width);
+  await answer(page);
   await expect(entry(page, 30)).toBeAttached();
   expect(await topOf(page, 20)).toBe(before);
 
   await expect(button).toBeVisible();
   await button.focus();
   await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "Loading" })).toBeFocused();
+  await answer(page);
   await expect(entry(page, 31)).toBeFocused();
   await expect(entry(page, 31)).toBeInViewport();
 });

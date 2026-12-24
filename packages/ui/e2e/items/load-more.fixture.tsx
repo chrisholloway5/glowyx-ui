@@ -40,7 +40,7 @@ export function Auto() {
   );
 }
 
-/** A button below a list in the page. */
+/** A button below a list in the page. The test says when the answer comes. */
 export function Press() {
   const [to, setTo] = useState(20);
   return (
@@ -51,7 +51,7 @@ export function Press() {
       <LoadMore
         hasMore={to < 60}
         onLoadMore={async () => {
-          await pause(60);
+          await new Promise((done) => document.addEventListener("answer", done, { once: true }));
           setTo((to) => to + 10);
         }}
       />
