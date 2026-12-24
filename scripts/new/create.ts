@@ -98,7 +98,8 @@ export function toDos(files: readonly (readonly [string, string])[]): string[] {
   return files.flatMap(([path, text]) =>
     text.split("\n").flatMap((line, index) => {
       const [, what] = line.match(/TODO: (.+?)(?: \*\/)?$/) ?? [];
-      return what ? [`${path}:${index + 1} ${what.replace(/",?$|"\],?$|" \}\],?$/, "")}`] : [];
+      // In a text, what follows the last quote is code.
+      return what ? [`${path}:${index + 1} ${what.replace(/"[\s,)}\]]*$/, "")}`] : [];
     }),
   );
 }

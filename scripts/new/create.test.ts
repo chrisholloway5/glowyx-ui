@@ -70,6 +70,8 @@ describe("newPiece", () => {
       const all = toDos(files);
       expect(all.length).toBeGreaterThan(0);
       expect(all).toHaveLength(files.flatMap(([, text]) => text.match(/TODO:/g) ?? []).length);
+      // Nothing of the code around the words.
+      expect(all.filter((line) => /["'`,;(){}[\]]$/.test(line))).toEqual([]);
     }
     const files: [string, string][] = [
       [
