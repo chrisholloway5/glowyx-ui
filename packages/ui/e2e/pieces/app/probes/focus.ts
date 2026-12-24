@@ -11,13 +11,25 @@ const guard = (el: Element) => el.matches("[data-base-ui-focus-guard], [data-bas
 const pressed =
   "a[href], button, input, select, textarea, [role=button], [role=checkbox], [role=gridcell], [role=link], [role^=menuitem], [role=option], [role=radio], [role=slider], [role=spinbutton], [role=switch], [role=tab], [role=treeitem]";
 
+/** Whether it is in a list that a text field steers: the arrow keys choose there, and the field keeps the focus. */
+function steered(el: Element): boolean {
+  const list = el.closest("[role=listbox], [role=grid], [role=tree], [role=menu]");
+  if (!list?.id) return false;
+  const id = CSS.escape(list.id);
+  return document.querySelector(`:is(input, textarea)[aria-controls~="${id}"]`) !== null;
+}
+
 /**
  * What no key leads to: a place that script moves the focus to, such as a dialog or the page's main
- * part, or a field that is hidden from screen readers as well, such as a trap for robots.
+ * part, a field that is hidden from screen readers as well, such as a trap for robots, a line that a
+ * field chooses, or a button whose popup is open and has the focus.
  */
 const offTheWay = (el: Element) =>
   el.getAttribute("tabindex") === "-1" &&
-  (!el.matches(pressed) || el.closest("[aria-hidden=true]") !== null);
+  (!el.matches(pressed) ||
+    el.closest("[aria-hidden=true]") !== null ||
+    el.matches("[data-popup-open]") ||
+    steered(el));
 
 /** The name a screen reader says for each of them. */
 async function namesOf(els: readonly Element[]): Promise<Map<Element, string>> {

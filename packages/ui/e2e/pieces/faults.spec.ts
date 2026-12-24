@@ -46,6 +46,7 @@ const faults: Readonly<Record<string, RegExp>> = {
 const soundPages = [
   "sound",
   "sound-carousel",
+  "sound-command",
   "sound-countdown",
   "sound-marquee",
   "sound-ticker",
