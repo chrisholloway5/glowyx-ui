@@ -1,13 +1,18 @@
 // @vitest-environment jsdom
-import { readFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { wcagContrast } from "culori";
 import * as glowyx from "glowyx-ui";
 import { prerender } from "react-dom/static";
 import { compile } from "tailwindcss";
 import { beforeAll, describe, expect, it } from "vitest";
+import { sourceLine } from "../../../content/source-line";
+import { files } from "../../../lists/files";
 import GettingStarted from "./page";
+import { prebuiltSize } from "./prebuilt-size";
 import { shadcnNames } from "./shadcn-names";
 
 const styles = join(import.meta.dirname, "../../../../../../packages/ui/src/styles");
@@ -72,16 +77,46 @@ describe("Getting started", () => {
     const plugin = createRequire(import.meta.url).resolve("@tailwindcss/postcss");
     const postcss = createRequire(plugin)("postcss");
     const sheets = snippets.filter((snippet) => snippet.includes('@import "tailwindcss"'));
-    expect(sheets).toHaveLength(2);
+    expect(sheets).toHaveLength(3);
     for (const sheet of sheets) {
       // Only their own lines: the package's stylesheets aren't built when this runs.
-      const css = sheet.replace(/@import "glowyx-ui\/[^;]*;/g, "");
+      const css = sheet.replace(/@(import|source|source not) "[^"]*glowyx-ui[^;]*;/g, "");
       const { default: tailwind } = await import("@tailwindcss/postcss");
       const result = await postcss([tailwind({ base: styles, optimize: false })]).process(css, {
         from: join(import.meta.dirname, "app.css"),
       });
       expect(result.css).toContain("@layer theme");
     }
+  });
+
+  // light-way.test.ts compiles the same lines in an app: it gets what the pieces need and no more.
+  it("names Button's files, with the rest of the package left out above them", () => {
+    const lines = snippetWith("theme-only.css").split("\n");
+    expect(lines.filter((line) => line.startsWith("@"))).toEqual([
+      '@import "tailwindcss";',
+      '@import "glowyx-ui/theme-only.css";',
+      '@source not "../node_modules/glowyx-ui";',
+      sourceLine(files.button ?? []),
+    ]);
+  });
+
+  it("says what the prebuilt stylesheet weighs, and nothing before there is one", () => {
+    const folder = mkdtempSync(join(tmpdir(), "glowyx-size-"));
+    const file = join(folder, "styles.css");
+    try {
+      expect(prebuiltSize(file)).toBeUndefined();
+      // Random bytes don't shrink.
+      writeFileSync(file, randomBytes(16_500));
+      expect(prebuiltSize(file)).toBe("17 kB");
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  });
+
+  it("names the class that the wireframe mode has in the theme", () => {
+    const tokens = readFileSync(join(styles, "tokens.css"), "utf8");
+    const [, name] = /class="(\w+)"/.exec(snippetWith("<html class=")) ?? [];
+    expect(tokens).toContain(`.${name}.${name} {`);
   });
 
   it("puts the prebuilt styles below an app's own prefixed classes", async () => {
@@ -160,11 +195,14 @@ describe("Getting started", () => {
     expect(left(pnpm("react"))).toBe(true);
   });
 
-  // A code block is 356px wide on a 390px phone: 39 characters, less its padding. A URL can't break.
+  // A code block is 356px wide on a 390px phone: 39 characters, less its padding. A URL can't break,
+  // and neither can a path.
   it("keeps its code within the width of a phone", () => {
     const lines = snippets.flatMap((snippet) => snippet.split("\n"));
     expect(lines.length).toBeGreaterThan(50);
-    expect(lines.filter((line) => line.length > 39 && !line.includes("https://"))).toEqual([]);
+    expect(lines.filter((line) => line.length > 39 && !/https:|node_modules/.test(line))).toEqual(
+      [],
+    );
   });
 
   it("links to every section in order, and to nothing that isn't there", () => {

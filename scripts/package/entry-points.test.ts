@@ -13,7 +13,6 @@ const good = {
   "./card": entry("components/ui/card"),
   "./styles.css": { types: "./dist/styles.css.d.ts", default: "./dist/styles.css" },
   "./theme.css": { types: "./dist/theme.css.d.ts", default: "./dist/theme.css" },
-  "./theme-only.css": { types: "./dist/theme-only.css.d.ts", default: "./dist/theme-only.css" },
   "./package.json": "./package.json",
 };
 const files = new Set(
@@ -85,13 +84,7 @@ describe("entryPointProblems", () => {
 
   // Each is a documented import that nothing else in the build looks up by its name.
   it("names a stylesheet, the barrel or package.json when it has no entry", () => {
-    for (const path of [
-      ".",
-      "./styles.css",
-      "./theme.css",
-      "./theme-only.css",
-      "./package.json",
-    ] as const) {
+    for (const path of [".", "./styles.css", "./theme.css", "./package.json"] as const) {
       const { [path]: _, ...exports } = good;
       expect(entryPointProblems(exports, index, files)).toEqual([
         expect.stringContaining(`package.json lacks the export "${path}": `),

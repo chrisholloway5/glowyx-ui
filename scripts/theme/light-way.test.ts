@@ -37,7 +37,7 @@ const drawn = [
     ],
     index: "month",
     series: [{ key: "orders", label: "Orders" }],
-    "aria-label": "Orders",
+    label: "Orders",
   }),
   h(Aurora, { key: "aurora" }),
 ];
@@ -105,12 +105,14 @@ function utilities(css: string): Set<string> {
 }
 
 const themeOnly = '@import "glowyx-ui/theme-only.css";';
+/** Needed where the package is linked, as pnpm and workspaces do, and no harm where it isn't. */
+const rest = '@source not "../node_modules/glowyx-ui";';
 const lines = () => pieces.map((id) => sourceLine(filesOf(id)));
 
 beforeAll(() => {
   folder = mkdtempSync(join(tmpdir(), "glowyx-light-"));
   copied = install("copied");
-  light = utilities(compiled(copied, themeOnly, ...lines()));
+  light = utilities(compiled(copied, themeOnly, rest, ...lines()));
 }, 180_000);
 afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
@@ -144,8 +146,8 @@ describe("an app that uses three pieces", { timeout: 180_000 }, () => {
 
   it("gets no more where the package is linked, with the line that leaves the rest out", () => {
     const linked = install("linked");
-    const rest = '@source not "../node_modules/glowyx-ui";';
     expect(utilities(compiled(linked, themeOnly, rest, ...lines()))).toEqual(light);
+    expect(utilities(compiled(copied, themeOnly, ...lines()))).toEqual(light);
     // Without it, it gets more than it needs, and nothing is missing.
     const more = utilities(compiled(linked, themeOnly, ...lines()));
     expect([...light].filter((name) => !more.has(name))).toEqual([]);
