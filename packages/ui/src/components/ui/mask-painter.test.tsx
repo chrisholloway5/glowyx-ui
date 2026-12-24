@@ -208,7 +208,7 @@ it("undoes and does again every step, by buttons, keys and from outside", async 
   );
   expect(tool("Undo")).toHaveAttribute("aria-disabled", "true");
   await user.click(tool("More"));
-  await user.click(screen.getByRole("menuitem", { name: "Select all" }));
+  await user.click(await screen.findByRole("menuitem", { name: "Select all" }));
   act(() => actions.current?.clear());
   act(() => actions.current?.invert());
   expect(shares).toEqual([1, 0, 1]);

@@ -1057,6 +1057,10 @@
       "types": "./dist/components/effects/marquee.d.ts",
       "default": "./dist/components/effects/marquee.js"
     },
+    "./mask-painter": {
+      "types": "./dist/components/ui/mask-painter.d.ts",
+      "default": "./dist/components/ui/mask-painter.js"
+    },
     "./masked-input": {
       "types": "./dist/components/ui/masked-input.d.ts",
       "default": "./dist/components/ui/masked-input.js"
@@ -1120,6 +1124,10 @@
     "./model-mark": {
       "types": "./dist/components/ui/model-mark.d.ts",
       "default": "./dist/components/ui/model-mark.js"
+    },
+    "./model-settings": {
+      "types": "./dist/components/ui/model-settings.d.ts",
+      "default": "./dist/components/ui/model-settings.js"
     },
     "./money": {
       "types": "./dist/lib/money.d.ts",
@@ -1360,6 +1368,10 @@
     "./prompt-input": {
       "types": "./dist/components/ui/prompt-input.d.ts",
       "default": "./dist/components/ui/prompt-input.js"
+    },
+    "./prompt-queue": {
+      "types": "./dist/components/ui/prompt-queue.d.ts",
+      "default": "./dist/components/ui/prompt-queue.js"
     },
     "./prompt-template": {
       "types": "./dist/components/ui/prompt-template.d.ts",

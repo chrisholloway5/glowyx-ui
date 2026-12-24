@@ -4151,6 +4151,18 @@
       ]
     },
     {
+      "name": "mask-painter",
+      "type": "registry:ui",
+      "title": "Mask Painter",
+      "description": "Paint over the part of a picture that should be made anew, and get the mask.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/mask-painter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
@@ -4199,6 +4211,18 @@
       ]
     },
     {
+      "name": "model-settings",
+      "type": "registry:ui",
+      "title": "Model Settings",
+      "description": "Sets how a model answers, such as its randomness and length, and shows what is untouched.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/model-settings.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "prompt-commands",
       "type": "registry:ui",
       "title": "Prompt Commands",
@@ -4218,6 +4242,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-queue",
+      "type": "registry:ui",
+      "title": "Prompt Queue",
+      "description": "Prompts written while the assistant is busy, to reorder, edit or send now.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prompt-queue.tsx",
           "type": "registry:ui"
         }
       ]
@@ -10311,6 +10347,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/mark-steps.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mask-painter-drawing",
+      "type": "registry:lib",
+      "title": "Mask Painter Drawing",
+      "description": "The strokes of a mask, how they are drawn and undone, and the file they become.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/mask-painter-drawing.ts",
           "type": "registry:lib"
         }
       ]

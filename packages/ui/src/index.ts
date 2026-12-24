@@ -2356,6 +2356,24 @@ export {
   type LocalTimeZone,
 } from "./components/ui/local-time.js";
 export {
+  MaskPainter,
+  MaskPainterCanvas,
+  type MaskPainterCanvasOwnProps,
+  type MaskPainterCanvasProps,
+  type MaskPainterChange,
+  type MaskPainterFile,
+  type MaskPainterFileOptions,
+  type MaskPainterHandle,
+  type MaskPainterLabels,
+  type MaskPainterOwnProps,
+  type MaskPainterProps,
+  type MaskPainterTool,
+  MaskPainterTools,
+  type MaskPainterToolsProps,
+  type UseMaskPainterReturn,
+  useMaskPainter,
+} from "./components/ui/mask-painter.js";
+export {
   MaskedInput,
   type MaskedInputDetails,
   type MaskedInputExpected,
@@ -2559,6 +2577,25 @@ export {
   type ModelMarkProps,
   modelInitials,
 } from "./components/ui/model-mark.js";
+export {
+  type ModelChoiceSetting,
+  type ModelNumberSetting,
+  type ModelRangeSetting,
+  ModelSetting,
+  type ModelSettingEntry,
+  type ModelSettingOwnProps,
+  type ModelSettingProps,
+  ModelSettings,
+  type ModelSettingsChangeDetails,
+  type ModelSettingsLabels,
+  type ModelSettingsOwnProps,
+  type ModelSettingsProps,
+  ModelSettingsReset,
+  type ModelSettingsResetProps,
+  type ModelSettingsValue,
+  type ModelSwitchSetting,
+  type ModelWordsSetting,
+} from "./components/ui/model-settings.js";
 export {
   MonthGrid,
   type MonthGridItemState,
@@ -3147,6 +3184,17 @@ export {
   type UsePromptInputReturn,
   usePromptInput,
 } from "./components/ui/prompt-input.js";
+export {
+  PromptQueue,
+  type PromptQueueChangeDetails,
+  type PromptQueueEntry,
+  PromptQueueItem,
+  type PromptQueueItemOwnProps,
+  type PromptQueueItemProps,
+  type PromptQueueLabels,
+  type PromptQueueOwnProps,
+  type PromptQueueProps,
+} from "./components/ui/prompt-queue.js";
 export {
   PromptTemplate,
   PromptTemplateActions,

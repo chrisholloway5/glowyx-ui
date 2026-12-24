@@ -289,7 +289,7 @@ describe("PromptQueueItem", () => {
     await userEvent.click(button("Edit: Add a test"));
     expect(onEdit).toHaveBeenCalledOnce();
     await userEvent.click(button("More: Add a test"));
-    const names = screen.getAllByRole("menuitem").map((item) => item.textContent);
+    const names = (await screen.findAllByRole("menuitem")).map((item) => item.textContent);
     expect(names).toEqual(["Edit", "Remove"]);
     await userEvent.click(screen.getByRole("menuitem", { name: "Remove" }));
     expect(onRemove).toHaveBeenCalledOnce();

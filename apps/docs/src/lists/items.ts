@@ -507,6 +507,8 @@ import magneticItem from "../content/items/magnetic.ts";
 import markActionItem from "../content/items/mark-action.ts";
 import markStepsItem from "../content/items/mark-steps.ts";
 import marqueeItem from "../content/items/marquee.ts";
+import maskPainterItem from "../content/items/mask-painter.ts";
+import maskPainterDrawingItem from "../content/items/mask-painter-drawing.ts";
 import maskedInputItem from "../content/items/masked-input.ts";
 import matchScoreItem from "../content/items/match-score.ts";
 import matrixCellsItem from "../content/items/matrix-cells.ts";
@@ -528,6 +530,7 @@ import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
 import mobileNavItem from "../content/items/mobile-nav.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
+import modelSettingsItem from "../content/items/model-settings.ts";
 import moneyItem from "../content/items/money.ts";
 import monthPickerItem from "../content/items/month-picker.ts";
 import multiSelectItem from "../content/items/multi-select.ts";
@@ -608,6 +611,7 @@ import progressItem from "../content/items/progress.ts";
 import progressRingItem from "../content/items/progress-ring.ts";
 import promptCommandsItem from "../content/items/prompt-commands.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
+import promptQueueItem from "../content/items/prompt-queue.ts";
 import promptTemplateItem from "../content/items/prompt-template.ts";
 import promptTemplatePartsItem from "../content/items/prompt-template-parts.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
@@ -1310,12 +1314,15 @@ export const items: readonly Item[] = [
   conversationMarkerItem,
   generatedImageItem,
   linkGuardItem,
+  maskPainterItem,
   messageItem,
   messageEditorItem,
   microphonePickerItem,
   modelMarkItem,
+  modelSettingsItem,
   promptCommandsItem,
   promptInputItem,
+  promptQueueItem,
   promptTemplateItem,
   responseComparisonItem,
   toolApprovalItem,
@@ -1773,6 +1780,7 @@ export const items: readonly Item[] = [
   liveChartMathItem,
   markActionItem,
   markStepsItem,
+  maskPainterDrawingItem,
   matchScoreItem,
   matrixCellsItem,
   measureScaleItem,
