@@ -1,8 +1,17 @@
 import type { CSSProperties } from "react";
 
-/** The keys of `T` whose values are numbers, `null` or `undefined`: what a series may read. */
+/**
+ * The keys of `T` whose values are numbers, `null` or `undefined`: what a series may read. With an index signature,
+ * such as `{ month: string; [team: string]: string | number }`, any key will do if its value may be a number.
+ */
 export type NumericKey<T> = {
-  [K in keyof T]-?: T[K] extends number | null | undefined ? K : never;
+  [K in keyof T]-?: T[K] extends number | null | undefined
+    ? K
+    : string extends K
+      ? number extends T[K]
+        ? K
+        : never
+      : never;
 }[keyof T] &
   string;
 

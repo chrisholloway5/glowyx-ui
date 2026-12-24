@@ -486,4 +486,12 @@ describe("types", () => {
       "a" | "c"
     >();
   });
+
+  it("takes any key of rows whose fields are known only at run time, if numbers may be among them", () => {
+    type Pivoted = { month: string; [team: string]: string | number };
+    expectTypeOf<NumericKey<Pivoted>>().toEqualTypeOf<string>();
+    expectTypeOf<LabelKey<Pivoted>>().toEqualTypeOf<string>();
+    expectTypeOf<NumericKey<Record<string, unknown>>>().toEqualTypeOf<string>();
+    expectTypeOf<NumericKey<Record<string, string>>>().toEqualTypeOf<never>();
+  });
 });
