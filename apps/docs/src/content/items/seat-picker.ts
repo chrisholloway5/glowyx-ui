@@ -159,7 +159,7 @@ export default {
   },
   usageImports: [{ from: "react", names: ["useState"] }],
   usage:
-    'const seats = seatBlock({ rows: 6, perRow: 10, aisleAfter: 5, zone: "stalls" });\nconst zones = [{ id: "stalls", label: "Stalls", price: 28 }];\n\nexport function Seats() {\n  const [chosen, setChosen] = useState<string[]>([]);\n  return (\n    <SeatPicker\n      seats={seats}\n      zones={zones}\n      currency="EUR"\n      max={4}\n      value={chosen}\n      onValueChange={setChosen}\n    />\n  );\n}',
+    'const seats = seatBlock({ rows: 6, perRow: 10, aisleAfter: 5, zone: "stalls" });\nconst zones = [{ id: "stalls", label: "Stalls", price: 28 }];\n\nexport function Seats() {\n  const [chosen, setChosen] = useState(["stalls-C-5"]);\n  return (\n    <SeatPicker\n      seats={seats}\n      zones={zones}\n      currency="EUR"\n      max={4}\n      value={chosen}\n      onValueChange={setChosen}\n    />\n  );\n}',
   examples: [
     "seat-picker-basic",
     "seat-picker-hall",
