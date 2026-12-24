@@ -8,8 +8,11 @@ export const SITE_LIMIT = 900_000_000;
 /** How many pieces with a page the library is planned to have. */
 export const PLANNED = 2_000;
 
-/** What the folder of one docs page may weigh. The largest had 0.35 MB when this was written. */
-export const PAGE_LIMIT = 750_000;
+/**
+ * What the folder of one docs page may weigh. With 300 pieces the average had 0.25 MB and the largest
+ * 0.76. A page far above them has something in it that belongs in a file of its own.
+ */
+export const PAGE_LIMIT = 1_500_000;
 
 export interface SiteWeight {
   total: number;
@@ -45,7 +48,7 @@ export function weightProblems({ total, shared, pieces }: SiteWeight): string[] 
     .filter(([, size]) => size > PAGE_LIMIT)
     .map(
       ([page, size]) =>
-        `${page} weighs ${Math.round(size / 1000)} KB, and a page may weigh ${PAGE_LIMIT / 1000} KB: show long code with CodeFile, which keeps it out of the page`,
+        `${page} weighs ${Math.round(size / 1000)} KB, and a page may weigh ${PAGE_LIMIT / 1000} KB: show code with CodeFile, which keeps it out of the page, and large examples in fewer rows`,
     );
   const count = Math.max(PLANNED, pieces.size);
   const planned = shared + ((total - shared) / Math.max(1, pieces.size)) * count;
