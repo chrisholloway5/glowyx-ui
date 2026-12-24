@@ -12,7 +12,7 @@ export interface ApprovalTextPart {
 
 /** Controls, format characters, private and broken ones, and letters and spaces without a picture. */
 const unseen =
-  /^[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}\p{Variation_Selector}\u115F\u1160\u17B4\u17B5\u2000-\u200A\u205F\u2800\u3164\uFFA0]$/u;
+  /^(?:[\p{Cc}\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}\p{Variation_Selector}\u115F\u1160\u17B4\u17B5\u2000-\u200A\u205F\u2800\u3164\uFFA0]|\u034F)$/u;
 /** Lines and tabs do what they look like. The others are format characters with a picture, in Arabic. */
 const plain = /^[\n\t\u0600-\u0605\u06DD\u070F\u0890\u0891\u08E2]$/u;
 /** Scripts in which a joiner between two letters is spelling. */

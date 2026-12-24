@@ -186,6 +186,18 @@ describe("ToolApproval", () => {
     expect(onAllow).toHaveBeenCalledTimes(1);
   });
 
+  it("doesn't send a form around it with Enter in a field", async () => {
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Scene confirmText="yes" detail={{ name: "subject", editable: true }} />
+        <button type="submit">Send</button>
+      </form>,
+    );
+    for (const field of screen.getAllByRole("textbox")) await userEvent.type(field, "a{Enter}");
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it("asks for a reason, takes it back with Escape, and sends it", async () => {
     const onDeny = vi.fn();
     const onKeyDown = vi.fn();
@@ -239,6 +251,34 @@ describe("ToolApproval", () => {
       expect(word).toHaveValue("");
     });
 
+    it("also when an answer comes back that was given to other details", async () => {
+      vi.useFakeTimers();
+      let fail = (_: Error) => {};
+      const onAllow = vi.fn(() => new Promise((_, reject) => (fail = reject)));
+      const { rerender } = render(<Scene command="rm a.txt" onAllow={onAllow} />);
+      act(() => button("Allow").click());
+      rerender(<Scene command="rm -r ." onAllow={onAllow} />);
+      await settle();
+      await act(async () => fail(new Error("No connection.")));
+      expect(group()).toHaveTextContent("The details have changed. Read them again.");
+      act(() => button("Allow").click());
+      expect(onAllow).toHaveBeenCalledTimes(1);
+      act(() => vi.advanceTimersByTime(1000));
+      act(() => button("Allow").click());
+      expect(onAllow).toHaveBeenCalledTimes(2);
+    });
+
+    it("says of which request, since several may wait", async () => {
+      vi.useFakeTimers();
+      const { rerender } = render(<Scene command="rm a.txt" />);
+      rerender(<Scene command="rm -r ." />);
+      await settle();
+      act(() => vi.advanceTimersByTime(600));
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Approval needed: Send an email. The details have changed. Read them again.",
+      );
+    });
+
     it("but not for the same details drawn again, or for what people type", async () => {
       const detail = { name: "subject", editable: true, value: "a\u200Bb" };
       const { rerender } = render(<Scene detail={detail} />);
@@ -269,7 +309,7 @@ describe("ToolApproval", () => {
         scope: undefined,
         values: { subject: "Invoice 123" },
       });
-      expect(group()).toHaveTextContent("You corrected: Subject");
+      expect(group()).toHaveTextContent("Corrected: Subject");
       await userEvent.click(button("Show details"));
       expect(screen.getByText("Invoice 123")).toBeVisible();
     });
@@ -282,13 +322,49 @@ describe("ToolApproval", () => {
       expect(group()).toHaveTextContent("New suggestion: Invoice 13");
     });
 
+    it("send what the field shows, also when the value changes in the meantime", async () => {
+      const onAllow = vi.fn();
+      const { rerender } = render(<Scene detail={detail} onAllow={onAllow} />);
+      const field = screen.getByRole("textbox");
+      await userEvent.type(field, "3");
+      vi.useFakeTimers();
+      rerender(<Scene detail={{ ...detail, value: "Invoice 13" }} onAllow={onAllow} />);
+      // Back to what was asked first, which isn't what is asked now.
+      fireEvent.change(field, { target: { value: "Invoice 12" } });
+      act(() => vi.advanceTimersByTime(1000));
+      act(() => button("Allow").click());
+      expect(onAllow).toHaveBeenCalledWith({
+        scope: undefined,
+        values: { subject: "Invoice 12" },
+      });
+    });
+
+    it("that were taken back make room for a new value", async () => {
+      const { rerender } = render(<Scene detail={detail} />);
+      await userEvent.type(screen.getByRole("textbox"), "3{Backspace}");
+      rerender(<Scene detail={{ ...detail, value: "Invoice 13" }} />);
+      expect(screen.getByRole("textbox")).toHaveValue("Invoice 13");
+    });
+
+    it("of a row that has gone don't go out", async () => {
+      vi.useFakeTimers();
+      const onAllow = vi.fn();
+      const { rerender } = render(<Scene detail={detail} onAllow={onAllow} />);
+      fireEvent.change(screen.getByRole("textbox"), { target: { value: "Mine" } });
+      rerender(<Scene command="Another one" onAllow={onAllow} />);
+      await settle();
+      act(() => vi.advanceTimersByTime(1000));
+      act(() => button("Allow").click());
+      expect(onAllow).toHaveBeenCalledWith({ scope: undefined, values: {} });
+    });
+
     it("that were taken back are none", async () => {
       const onAllow = vi.fn();
       render(<Scene detail={detail} onAllow={onAllow} />);
       await userEvent.type(screen.getByRole("textbox"), "3{Backspace}");
       await userEvent.click(button("Allow"));
       expect(onAllow).toHaveBeenCalledWith({ scope: undefined, values: {} });
-      expect(group()).not.toHaveTextContent("corrected");
+      expect(group()).not.toHaveTextContent(/corrected/i);
     });
 
     it("don't show in a request that was denied", async () => {

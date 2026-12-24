@@ -12,6 +12,7 @@ describe("approvalTextParts", () => {
     expect(marked("rm \u202Etxt.exe")).toBe("rm [U+202E]txt.exe");
     expect(marked("a\u200Bb\u2066c\uFEFF")).toBe("a[U+200B]b[U+2066]c[U+FEFF]");
     expect(marked("x\u3164y\u2800")).toBe("x[U+3164]y[U+2800]");
+    expect(marked("a\u034Fb")).toBe("a[U+034F]b");
     expect(marked("hi\u{E0041}")).toBe("hi[U+E0041]");
     expect(marked("\u001B[2K")).toBe("[U+001B][2K");
   });

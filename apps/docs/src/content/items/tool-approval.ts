@@ -188,12 +188,12 @@ export default {
     {
       id: "changes",
       title: "When the request changes",
-      text: "If the title, the details or the risk change while it waits, the buttons rest for 800 milliseconds and a typed word is cleared, so nobody allows what they haven't seen. That also holds while an input is still streaming in. Don't put a clock into the details: each second would be a change.",
+      text: "If the title, the details or the risk change while it waits, the buttons rest for 800 milliseconds and a typed word is cleared, so nobody allows what they haven't seen. That also holds while an input is still streaming in. Don't put a clock into the details: each second would be a change. For another request altogether, change the `key`: that one begins without the typed words, the corrections and the answer of the last one.",
     },
     {
       id: "corrections",
       title: "Corrections",
-      text: "`values` has only the rows that differ from what was asked, by their `name`: `{ ...input, ...values }` is what to run. If the assistant changes a value that somebody has corrected already, the correction stays and the new value is written below it.",
+      text: "`values` has only the rows that differ from what was asked, by their `name`: `{ ...input, ...values }` is what to run. If the assistant changes a value that somebody has corrected already, the correction stays and the new value is written below it. What the field shows is what you get.",
     },
     {
       id: "receipt",

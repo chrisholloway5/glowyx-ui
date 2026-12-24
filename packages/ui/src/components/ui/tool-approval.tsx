@@ -132,7 +132,7 @@ const english: ToolApprovalLabels = {
       ? "Expired, nothing was done"
       : `${settledWords[status]}${by ? ` by ${by}` : ""}`,
   you: "you",
-  corrections: (labels) => `You corrected: ${labels.join(", ")}`,
+  corrections: (labels) => `Corrected: ${labels.join(", ")}`,
   showDetails: "Show details",
   hideDetails: "Hide details",
   askAgain: "Ask again",
@@ -165,9 +165,14 @@ const isPromise = (value: unknown): value is PromiseLike<unknown> =>
 interface Edit {
   value: string;
   label: string;
-  /** What stood there before the correction. */
+  /** What was asked when the correction began. */
   from: string;
 }
+
+/** Keeps Enter in a field from sending a form around it. */
+const holdEnter = (event: KeyboardEvent) => {
+  if (event.key === "Enter") event.preventDefault();
+};
 
 /** What was pressed. It is `pending` until the handler's promise is settled. */
 interface Decision extends ToolApprovalAnswer {
@@ -287,30 +292,44 @@ function useApproval({
     if (waiting) answering.current = null;
   }, [waiting]);
 
+  const readTitle = () =>
+    root.current?.querySelector("[data-slot=tool-approval-title]")?.textContent ?? "";
+
   const locked = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [isLocked, setLocked] = useState(false);
+  /** Set when that happened while an answer was on its way. */
+  const missed = useRef(false);
   /** Something else will be done now than people have read. */
   const touch = useStableCallback(() => {
-    if (!waiting || decision) return;
+    if (!waiting) return;
+    if (decision) missed.current = true;
+    else lock();
+  });
+  const lock = () => {
     locked.current = true;
     setLocked(true);
     setTyped("");
     setMissing(false);
-    announce(labels.updated);
+    announce(`${labels.needed(readTitle())}. ${labels.updated}`);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
       locked.current = false;
       setLocked(false);
     }, LOCK);
-  });
+  };
   useEffect(
     () => () => {
       clearTimeout(timer.current);
       locked.current = false;
+      // It may only be hidden, and come back without the timer.
+      setLocked(false);
     },
     [],
   );
+
+  /** What is asked now, by the names of the fields that are there. */
+  const asked = useRef(new Map<string, string>());
 
   const decide = (kind: Decision["kind"], reason?: string) => {
     if (!waiting || answering.current || locked.current) return;
@@ -322,8 +341,11 @@ function useApproval({
     }
     const token = {};
     answering.current = token;
+    missed.current = false;
     const corrected = allow
-      ? Object.entries(edits).filter(([, { value, from }]) => value !== from)
+      ? Object.entries(edits).filter(
+          ([name, { value }]) => asked.current.has(name) && asked.current.get(name) !== value,
+        )
       : [];
     const answer: ToolApprovalAnswer = {
       scope: allow ? scope?.value : undefined,
@@ -339,6 +361,7 @@ function useApproval({
       answering.current = null;
       setDecision(null);
       setError(labels.failed(problem));
+      if (missed.current) lock();
     };
 
     setError(null);
@@ -364,9 +387,8 @@ function useApproval({
   const isLast = waiting && remaining !== null && remaining <= LAST;
   // When it appears, and once more in the last minute. Not for each second, or for another word.
   const remind = useStableCallback(() => {
-    const title = root.current?.querySelector("[data-slot=tool-approval-title]")?.textContent;
     const left = isLast && remaining !== null && labels.timeLeft(Math.ceil(remaining / 1000));
-    announce([labels.needed(title ?? ""), left].filter(Boolean).join(". "));
+    announce([labels.needed(readTitle()), left].filter(Boolean).join(". "));
   });
   // biome-ignore lint/correctness/useExhaustiveDependencies: isLast says when, remind what
   useEffect(() => {
@@ -403,7 +425,18 @@ function useApproval({
     ...{ root, id, region, announce, labels, size, risk, reversible, status, waiting },
     ...{ offered, scope, setChosen, confirmText, denyWithReason, onExtend, onAskAgain },
     ...{ decision, decide, error, isLocked, touch, remaining },
-    ...{ edits, setEdits, typed, setTyped, isMissing, setMissing, denying, setDenying },
+    ...{
+      edits,
+      setEdits,
+      asked,
+      readTitle,
+      typed,
+      setTyped,
+      isMissing,
+      setMissing,
+      denying,
+      setDenying,
+    },
     ...{ open, setOpen },
   };
 }
@@ -655,7 +688,7 @@ export const ToolApprovalDetail = forwardRef<HTMLElement, ToolApprovalDetailProp
     ref,
   ) {
     const approval = useContextOf("ToolApprovalDetail");
-    const { labels, edits, setEdits, touch, waiting, decision } = approval;
+    const { labels, edits, setEdits, asked, touch, waiting, decision } = approval;
     const [Term, Value] = useContext(ListContext)
       ? (["dt", "dd"] as const)
       : (["div", "div"] as const);
@@ -666,7 +699,7 @@ export const ToolApprovalDetail = forwardRef<HTMLElement, ToolApprovalDetailProp
     const isField = canEdit && waiting;
     const shown = isField ? (edit?.value ?? text) : (decision?.values[name ?? ""] ?? text);
     const isCorrected = isField
-      ? edit !== undefined && edit.value !== edit.from
+      ? edit !== undefined && edit.value !== text
       : shown !== undefined && name !== undefined && name in (decision?.values ?? {});
 
     // A field keeps its text where the page's text doesn't show it.
@@ -675,6 +708,16 @@ export const ToolApprovalDetail = forwardRef<HTMLElement, ToolApprovalDetailProp
       if (canEdit && last.current !== text) touch();
       last.current = text;
     }, [canEdit, text, touch]);
+
+    // Only a field that is there can send a correction.
+    useEffect(() => {
+      const names = asked.current;
+      if (!canEdit || name === undefined || text === undefined) return;
+      names.set(name, text);
+      return () => {
+        names.delete(name);
+      };
+    }, [asked, canEdit, name, text]);
 
     const field = {
       ...own,
@@ -686,14 +729,16 @@ export const ToolApprovalDetail = forwardRef<HTMLElement, ToolApprovalDetailProp
       "aria-describedby": `${id}notes`,
       onValueChange: (next: string) => {
         if (name === undefined || text === undefined) return;
-        setEdits((all) => ({
-          ...all,
-          [name]: { value: next, label, from: all[name]?.from ?? text },
-        }));
+        setEdits(({ [name]: last, ...others }) =>
+          // Taken back, it is no correction, and a new value takes its place.
+          next === text
+            ? others
+            : { ...others, [name]: { value: next, label, from: last?.from ?? text } },
+        );
       },
     };
     const hasHidden = isField && approvalTextParts(shown ?? "").some((part) => part.hidden);
-    const isLate = isCorrected && isField && edit?.from !== text && edit?.value !== text;
+    const isLate = isCorrected && isField && edit?.from !== text;
 
     return usePart(
       "div",
@@ -732,7 +777,7 @@ export const ToolApprovalDetail = forwardRef<HTMLElement, ToolApprovalDetailProp
               ) : multiline ? (
                 <Textarea autoGrow rows={3} {...field} />
               ) : (
-                <Input size="sm" {...field} />
+                <Input size="sm" {...field} onKeyDown={holdEnter} />
               )}
               <span
                 {...own}
@@ -843,6 +888,7 @@ const Actions = forwardRef<HTMLElement, ToolApprovalActionsProps & { approval: A
                     setTyped(next);
                     setMissing(false);
                   }}
+                  onKeyDown={holdEnter}
                 />
                 {isMissing && (
                   <p
@@ -1026,15 +1072,14 @@ export type ToolApprovalReceiptProps = Omit<PartProps<"div">, "children"> &
 export const ToolApprovalReceipt = forwardRef<HTMLElement, ToolApprovalReceiptProps>(
   function ToolApprovalReceipt(props, ref) {
     const approval = useContextOf("ToolApprovalReceipt");
-    const { root, status, waiting, announce, labels, decision } = approval;
+    const { root, status, waiting, announce, labels, decision, readTitle } = approval;
     const by = props.by ?? (decision ? labels.you : undefined);
 
     // Read when the focus comes to it, else said.
     const say = useStableCallback(() => {
       const element = root.current;
       if (status === "waiting" || element?.contains(element.ownerDocument.activeElement)) return;
-      const title = element?.querySelector("[data-slot=tool-approval-title]")?.textContent;
-      announce(`${labels.settled(status, by)}. ${title}`);
+      announce(`${labels.settled(status, by)}. ${readTitle()}`);
     });
     const wasWaiting = useRef(waiting);
     useEffect(() => {
