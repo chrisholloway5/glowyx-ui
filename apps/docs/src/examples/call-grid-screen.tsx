@@ -32,7 +32,7 @@ const stagePlan = (
       <path d="M210 120h70v44h-70zM372 130a30 30 0 1 0 60 0 30 30 0 1 0-60 0" />
     </g>
     <path fill="#d46a6a" d="M300 206h40v28h-40z" />
-    <g fill="#33415c" fontFamily="system-ui, sans-serif" fontSize="17">
+    <g fill="#33415c" fontFamily="system-ui, sans-serif" fontSize="17" direction="ltr">
       <text x="24" y="38" fontSize="22" fontWeight="600">
         Act two, the harbour
       </text>
