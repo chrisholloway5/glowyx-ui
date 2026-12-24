@@ -57,7 +57,7 @@ import { FormValue } from "./form-value.js";
 import { Image } from "./image.js";
 import { ImagePlaceholder } from "./image-placeholder.js";
 import { InlineMessage } from "./inline-message.js";
-import { QuantityStepper } from "./quantity-stepper.js";
+import { QuantityStepper, type QuantityStepperLabels } from "./quantity-stepper.js";
 import { RadioGroup, RadioGroupItem } from "./radio-group.js";
 
 type Layout = "rows" | "chips" | "cards";
@@ -151,6 +151,7 @@ interface PickerContextValue {
   /** Whether what is missing is shown already. */
   checked: boolean;
   words: AddOnPickerLabels;
+  quantityLabels: Partial<QuantityStepperLabels> | undefined;
 }
 
 const PickerContext = createContext<PickerContextValue | null>(null);
@@ -271,6 +272,8 @@ export interface AddOnPickerOwnProps {
   locale?: Intl.LocalesArgument | undefined;
   /** The words, for another language. */
   labels?: Partial<AddOnPickerLabels> | undefined;
+  /** The words of the steppers, with `type="amounts"`. */
+  quantityLabels?: Partial<QuantityStepperLabels> | undefined;
   /** Gets `validate`, for the button that puts it all in the cart. */
   actionsRef?: Ref<AddOnPickerActions> | undefined;
 }
@@ -303,6 +306,7 @@ const Picker = forwardRef<HTMLDivElement, Omit<AddOnPickerProps, "currency" | "l
       showLimits = true,
       disabled = false,
       labels,
+      quantityLabels,
       actionsRef,
       className,
       children,
@@ -426,11 +430,12 @@ const Picker = forwardRef<HTMLDivElement, Omit<AddOnPickerProps, "currency" | "l
       disabled,
       checked,
       words: { ...defaultLabels, ...labels },
+      quantityLabels,
     };
     // biome-ignore lint/correctness/useExhaustiveDependencies: labels stands for the words made of it.
     const context = useMemo(
       () => latest,
-      [rules, plate, layout, size, showLimits, disabled, checked, labels],
+      [rules, plate, layout, size, showLimits, disabled, checked, labels, quantityLabels],
     );
 
     return (
@@ -1005,7 +1010,7 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
                 ),
               )
         }
-        labels={{ max: () => fullText }}
+        labels={{ ...picker.quantityLabels, max: () => fullText }}
         disabled={disabled}
         aria-describedby={describedBy}
         onValueChange={(next, { event }) => change(name, value, next, event)}

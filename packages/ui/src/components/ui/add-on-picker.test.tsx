@@ -379,3 +379,8 @@ it("passes axe", async () => {
   );
   await expectNoA11yViolations(container);
 });
+
+it("takes the words of the steppers", () => {
+  draw({ type: "amounts", max: 2 }, { quantityLabels: { add: (name) => `${name} hinzufügen` } });
+  expect(screen.getByRole("button", { name: "Olives hinzufügen" })).toBeInTheDocument();
+});

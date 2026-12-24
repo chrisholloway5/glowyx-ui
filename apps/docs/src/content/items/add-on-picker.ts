@@ -44,6 +44,10 @@ const props: PropDocs<AddOnPickerOwnProps> = {
     description:
       "The words: rule, chosen, limit, optionLimit, missing, tooMany, includedRule, included, someIncluded, none, plus and minus.",
   },
+  quantityLabels: {
+    type: "Partial<QuantityStepperLabels>",
+    description: "The words of the steppers, with type amounts.",
+  },
   actionsRef: {
     type: "Ref<{ validate: () => boolean }>",
     description:
