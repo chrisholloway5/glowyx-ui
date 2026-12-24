@@ -94,6 +94,10 @@ export default {
     "mixed value",
     "math in input",
   ],
+  size: {
+    limit: 4200,
+    why: "It holds the drag, which no browser has, and a whole field with typed sums and mixed numbers.",
+  },
   imports: ["NumberFieldCompact"],
   usage:
     'export function SizeFields() {\n  return (\n    <div className="grid w-60 grid-cols-2 gap-2">\n      <NumberFieldCompact label="Width" handle="W" unit="px" defaultValue={320} min={0} />\n      <NumberFieldCompact label="Height" handle="H" unit="px" defaultValue={180} min={0} />\n    </div>\n  );\n}',
