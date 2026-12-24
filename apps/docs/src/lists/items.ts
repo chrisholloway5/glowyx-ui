@@ -319,6 +319,7 @@ import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
 import inputGroupItem from "../content/items/input-group.ts";
 import inputGroupContextItem from "../content/items/input-group-context.ts";
+import itemListItem from "../content/items/item-list.ts";
 import kbdItem from "../content/items/kbd.ts";
 import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.ts";
 import labelItem from "../content/items/label.ts";
@@ -515,6 +516,7 @@ import useConnectionItem from "../content/items/use-connection.ts";
 import useControllableStateItem from "../content/items/use-controllable-state.ts";
 import useCopyItem from "../content/items/use-copy.ts";
 import useCurrentLinkItem from "../content/items/use-current-link.ts";
+import useDataTableItem from "../content/items/use-data-table.ts";
 import useDateSegmentsItem from "../content/items/use-date-segments.ts";
 import useDateSettingsItem from "../content/items/use-date-settings.ts";
 import useDeadlineItem from "../content/items/use-deadline.ts";
@@ -650,6 +652,7 @@ export const items: readonly Item[] = [
   iconTileItem,
   illustrationItem,
   indicatorItem,
+  itemListItem,
   kbdItem,
   pollItem,
   showMoreItem,
@@ -940,6 +943,7 @@ export const items: readonly Item[] = [
   useConnectionItem,
   useControllableStateItem,
   useCopyItem,
+  useDataTableItem,
   useDateSegmentsItem,
   useDateSettingsItem,
   useDeadlineItem,

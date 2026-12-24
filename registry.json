@@ -665,6 +665,18 @@
       ]
     },
     {
+      "name": "item-list",
+      "type": "registry:ui",
+      "title": "Item List",
+      "description": "Rows with a picture or icon, a title, a line of detail and actions.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/item-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -728,7 +740,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "A semantic table with a caption, header, body, footer and sortable columns.",
+      "description": "Rows and columns, with sorting, a header that stays and pinned columns.",
       "files": [
         {
           "path": "packages/ui/src/components/ui/table.tsx",
@@ -4650,6 +4662,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-copy.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-data-table",
+      "type": "registry:hook",
+      "title": "useDataTable",
+      "description": "Holds a table's sort, filters, page, selection and columns, and gives its rows.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-data-table.ts",
           "type": "registry:hook"
         }
       ]

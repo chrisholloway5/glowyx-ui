@@ -521,6 +521,10 @@
       "types": "./dist/components/ui/input-group.d.ts",
       "default": "./dist/components/ui/input-group.js"
     },
+    "./item-list": {
+      "types": "./dist/components/ui/item-list.d.ts",
+      "default": "./dist/components/ui/item-list.js"
+    },
     "./kbd": {
       "types": "./dist/components/ui/kbd.d.ts",
       "default": "./dist/components/ui/kbd.js"
@@ -1104,6 +1108,10 @@
     "./use-copy": {
       "types": "./dist/hooks/use-copy.d.ts",
       "default": "./dist/hooks/use-copy.js"
+    },
+    "./use-data-table": {
+      "types": "./dist/hooks/use-data-table.d.ts",
+      "default": "./dist/hooks/use-data-table.js"
     },
     "./use-date-segments": {
       "types": "./dist/hooks/use-date-segments.d.ts",

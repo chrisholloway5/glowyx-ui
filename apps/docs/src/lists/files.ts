@@ -71,6 +71,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tabbable",
     "lib/toggle-style",
+    "lib/tone-styles",
   ],
   "animated-icon": [
     "components/icons/animated-icon",
@@ -442,6 +443,8 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/chart-utils",
     "lib/merge-class-name",
     "lib/pagination-range",
+    "lib/status-styles",
+    "lib/tone-styles",
   ],
   "chart-tooltip": [
     "components/charts/chart-tooltip",
@@ -876,6 +879,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/input-group-context",
     "lib/merge-class-name",
   ],
+  "item-list": [
+    "components/ui/item-list",
+    "hooks/use-controllable-state",
+    "hooks/use-part",
+    "hooks/use-stable-callback",
+  ],
   kbd: ["components/ui/kbd", "hooks/use-part"],
   label: ["components/ui/label", "hooks/use-part", "lib/hold-hidden-inputs", "lib/label-classes"],
   "labelled-separator": [
@@ -1239,6 +1248,8 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
     "lib/observe-size",
     "lib/popup-styles",
+    "lib/status-styles",
+    "lib/tone-styles",
   ],
   "preview-card": ["components/ui/preview-card", "lib/merge-class-name", "lib/popup-styles"],
   price: [
@@ -1623,7 +1634,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/popup-styles",
     "lib/status-styles",
   ],
-  table: ["components/ui/table", "hooks/use-part"],
+  table: ["components/ui/table", "hooks/use-part", "lib/status-styles", "lib/tone-styles"],
   "table-of-contents": [
     "components/ui/table-of-contents",
     "components/ui/tooltip",
@@ -1789,6 +1800,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-connection": ["hooks/use-connection", "hooks/use-page-visible"],
   "use-controllable-state": ["hooks/use-controllable-state", "hooks/use-stable-callback"],
   "use-copy": ["hooks/use-copy", "hooks/use-stable-callback", "lib/copy-text"],
+  "use-data-table": ["hooks/use-data-table", "lib/query-conditions", "lib/table-model"],
   "use-date-segments": [
     "hooks/use-date-segments",
     "hooks/use-format-locale",

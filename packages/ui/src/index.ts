@@ -943,6 +943,34 @@ export {
   type InputGroupTextOwnProps,
   type InputGroupTextProps,
 } from "./components/ui/input-group.js";
+export {
+  Item,
+  ItemActions,
+  type ItemActionsOwnProps,
+  type ItemActionsProps,
+  ItemContent,
+  type ItemContentProps,
+  ItemDescription,
+  type ItemDescriptionOwnProps,
+  type ItemDescriptionProps,
+  ItemList,
+  type ItemListChangeDetails,
+  ItemListGroup,
+  type ItemListGroupOwnProps,
+  type ItemListGroupProps,
+  type ItemListOwnProps,
+  type ItemListProps,
+  ItemMedia,
+  type ItemMediaOwnProps,
+  type ItemMediaProps,
+  ItemMeta,
+  type ItemMetaProps,
+  type ItemOwnProps,
+  type ItemProps,
+  ItemTitle,
+  type ItemTitleOwnProps,
+  type ItemTitleProps,
+} from "./components/ui/item-list.js";
 export { Kbd, type KbdProps } from "./components/ui/kbd.js";
 export { Label, type LabelProps } from "./components/ui/label.js";
 export { SeparatorLabel, type SeparatorLabelProps } from "./components/ui/labelled-separator.js";
@@ -1615,6 +1643,7 @@ export {
   TableCaption,
   type TableCaptionProps,
   TableCell,
+  type TableCellOwnProps,
   type TableCellProps,
   TableFooter,
   type TableFooterProps,
@@ -1623,8 +1652,10 @@ export {
   type TableHeaderProps,
   type TableHeadOwnProps,
   type TableHeadProps,
+  type TableOwnProps,
   type TableProps,
   TableRow,
+  type TableRowOwnProps,
   type TableRowProps,
   TableSortButton,
   type TableSortButtonProps,
@@ -1870,6 +1901,11 @@ export {
   type UseCopyReturn,
   useCopy,
 } from "./hooks/use-copy.js";
+export {
+  type DataTableModel,
+  type UseDataTableOptions,
+  useDataTable,
+} from "./hooks/use-data-table.js";
 export {
   DateSegment,
   type DateSegmentInputProps,

@@ -75,12 +75,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Icon Tile](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-tile/) | An icon on a tinted shape, for features, lists, cards and empty states. |
 | [Illustration](https://chrisholloway5.github.io/glowyx-ui/docs/components/illustration/) | The frame for a picture beside a message: its size, colours and movement. |
 | [Indicator](https://chrisholloway5.github.io/glowyx-ui/docs/components/indicator/) | A number or dot on the corner of an icon, a button or an avatar. |
+| [Item List](https://chrisholloway5.github.io/glowyx-ui/docs/components/item-list/) | Rows with a picture or icon, a title, a line of detail and actions. |
 | [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
 | [Poll](https://chrisholloway5.github.io/glowyx-ui/docs/components/poll/) | A question with a few answers to choose from and what others chose. |
 | [Show More](https://chrisholloway5.github.io/glowyx-ui/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Stat](https://chrisholloway5.github.io/glowyx-ui/docs/components/stat/) | One figure with its name, its change and room for a small chart. |
 | [Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/status/) | A dot or icon with a word: online, delayed, failed, or any state of your own. |
-| [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) | A semantic table with a caption, header, body, footer and sortable columns. |
+| [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) | Rows and columns, with sorting, a header that stays and pinned columns. |
 | [Tag](https://chrisholloway5.github.io/glowyx-ui/docs/components/tag/) | A small label for a topic or a person that can be a link or be removed. |
 | [Timeline](https://chrisholloway5.github.io/glowyx-ui/docs/components/timeline/) | Events in order along a line: an order's journey, a history, a plan. |
 | [Virtual List](https://chrisholloway5.github.io/glowyx-ui/docs/components/virtual-list/) | Shows thousands of rows smoothly by drawing only those near the view. |
@@ -445,6 +446,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useConnection](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-connection/) | Tells whether requests really get through, not only what the browser believes. |
 | [useControllableState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-controllable-state/) | State that a component keeps itself, or leaves to its owner, with one line. |
 | [useCopy](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-copy/) | Copies text and tells for two seconds whether it worked. |
+| [useDataTable](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-data-table/) | Holds a table's sort, filters, page, selection and columns, and gives its rows. |
 | [useDateSegments](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-date-segments/) | The engine behind date, time and duration fields: one small input for each part. |
 | [useDateSettings](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-date-settings/) | One place to set language, time zone, first weekday and clock for all date pieces. |
 | [useDeadline](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-deadline/) | Counts down to a moment in time, right even after the computer has slept. |

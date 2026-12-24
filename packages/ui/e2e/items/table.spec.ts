@@ -14,7 +14,7 @@ const rect = (locator: Locator) =>
 /** How visible the shadow at a cell's edge is, once it has faded in. */
 const shadow = (cell: Locator, pseudo = "::after") =>
   cell.evaluate((cell, pseudo) => getComputedStyle(cell, pseudo).opacity, pseudo);
-const scrollTo = (box: Locator, left: number, top = 0) =>
+const scrollBox = (box: Locator, left: number, top = 0) =>
   box.evaluate((box, [left, top]) => box.scrollTo(left as number, top as number), [left, top]);
 
 for (const [id, sign] of [
@@ -45,7 +45,7 @@ for (const [id, sign] of [
       await expect.poll(() => shadow(cells.nth(10))).toBe("1");
       expect(await shadow(cells.nth(11))).toBe("0");
 
-      await scrollTo(box, sign * 160);
+      await scrollBox(box, sign * 160);
       await expect.poll(() => shadow(cells.nth(1))).toBe("1");
       expect(await shadow(cells.nth(0))).toBe("0");
       const after = await Promise.all(pinned.map(rect));
@@ -58,7 +58,7 @@ for (const [id, sign] of [
       const name = await rect(box.locator("thead th").nth(1));
       expect(Math.abs(name.left - (after[1]?.left ?? 0))).toBeLessThanOrEqual(1);
 
-      await scrollTo(box, sign * 10_000);
+      await scrollBox(box, sign * 10_000);
       await expect.poll(() => shadow(cells.nth(10))).toBe("0");
     },
   );
@@ -67,7 +67,7 @@ for (const [id, sign] of [
 test("a pinned cell hides what scrolls under it", async ({ page }) => {
   await open(page, "Page");
   const box = boxOf(page, "wide");
-  await scrollTo(box, 200, 300);
+  await scrollBox(box, 200, 300);
   const top = await box.evaluate((box) => {
     const at = (cell: Element | undefined) => {
       const { left, top, width, height } = (cell as Element).getBoundingClientRect();
@@ -88,7 +88,7 @@ test("a pinned cell hides what scrolls under it", async ({ page }) => {
 test("a phone keeps the first pinned columns that leave room to read", async ({ page }) => {
   await open(page, "Page");
   const box = boxOf(page, "phone");
-  await scrollTo(box, 300);
+  await scrollBox(box, 300);
   const row = box.locator("tbody tr").first().locator("> *");
   const frame = await rect(box);
   expect((await rect(row.nth(0))).left).toBeCloseTo(frame.left, 0);
@@ -117,7 +117,7 @@ test(
           inner.right <= (end?.left ?? 0) + 1
         );
       });
-    await scrollTo(box, 400, 500);
+    await scrollBox(box, 400, 500);
     const from = box.getByRole("button", { name: "Aug 14", exact: true });
     await from.focus();
     const back = browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab";
@@ -143,7 +143,7 @@ test("the header stays in the box, with a shadow while rows lie under it", async
   const month = head.locator("th").nth(3);
   const { top } = await rect(head);
   expect(await shadow(month, "::before")).toBe("0");
-  await scrollTo(box, 0, 200);
+  await scrollBox(box, 0, 200);
   await expect.poll(() => shadow(month, "::before")).toBe("1");
   expect((await rect(head)).top).toBeCloseTo(top, 0);
 });
