@@ -55,11 +55,41 @@ test("gives the focus to the new code, and shows it there", { tag: "@engines" },
   page,
 }) => {
   await open(page);
-  const button = page.getByRole("button", { name: "New code" });
+  const button = page
+    .locator("[data-slot=qr-code-plate]:has([aria-label='Sign in'])")
+    .getByRole("button", { name: "New code" });
   await button.focus();
   await page.keyboard.press("Enter");
   await expect(button).toHaveCount(0);
   const code = page.getByRole("img", { name: "Sign in" });
   await expect(code).toBeFocused();
   await expect(code).not.toHaveCSS("box-shadow", "none");
+});
+
+test("cuts nothing off that stands on a small plate", async ({ page }) => {
+  await open(page);
+  const cut = await page.locator("[data-slot=qr-code-plate]").evaluateAll((plates) =>
+    plates.flatMap((plate) => {
+      const room = plate.getBoundingClientRect();
+      return [...plate.querySelectorAll("p, button")]
+        .filter((part) => {
+          const range = document.createRange();
+          range.selectNodeContents(part);
+          return [part.getBoundingClientRect(), range.getBoundingClientRect()].some(
+            (box) =>
+              box.left < room.left - 0.5 ||
+              box.right > room.right + 0.5 ||
+              box.top < room.top - 0.5 ||
+              box.bottom > room.bottom + 0.5,
+          );
+        })
+        .map((part) => part.textContent);
+    }),
+  );
+  expect(cut).toEqual([]);
+  // As long as the words fit, it is a square.
+  const box = await page
+    .locator("[data-slot=qr-code-plate]:has([aria-label='Sign in'])")
+    .boundingBox();
+  expect(box?.height).toBe(box?.width);
 });

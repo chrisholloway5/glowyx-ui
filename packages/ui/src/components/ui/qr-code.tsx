@@ -336,11 +336,12 @@ export const QrCode = forwardRef<HTMLElement, QrCodeProps>(function QrCode(
             data-slot="qr-code-frame"
             className="w-full rounded-xl shadow-[0_0_2rem_color-mix(in_oklab,var(--primary)_calc(var(--glow-dark,0)*35%),transparent)]"
           >
-            {/* `light` gives all that stands on the plate the colours of the light mode. */}
+            {/* `light` gives all that stands on the plate the colours of the light mode. Without
+                overflow-hidden the plate grows higher than a square when its words need that. */}
             <div
               data-slot="qr-code-plate"
               aria-busy={state === "loading" || undefined}
-              className={`light relative grid aspect-square w-full grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden rounded-xl text-black [print-color-adjust:exact] forced-color-adjust-none *:[grid-area:1/1] ${surfaces[surface]}`}
+              className={`light relative grid aspect-square w-full grid-cols-[minmax(0,1fr)] place-items-center rounded-xl text-black [print-color-adjust:exact] forced-color-adjust-none *:[grid-area:1/1] ${surfaces[surface]}`}
             >
               {drawing ? (
                 <svg
@@ -392,10 +393,13 @@ export const QrCode = forwardRef<HTMLElement, QrCodeProps>(function QrCode(
               {(expired || onRefresh) && (
                 <div
                   data-slot="qr-code-cover"
-                  className="grid max-w-full justify-items-center gap-2 p-3 text-center"
+                  className="@container grid w-full grid-cols-[minmax(0,1fr)] justify-items-center gap-2 p-2 text-center"
                 >
                   {expired && (
-                    <p data-slot="qr-code-expired" className="wrap-anywhere font-medium text-sm">
+                    <p
+                      data-slot="qr-code-expired"
+                      className="max-w-full wrap-anywhere font-medium text-sm"
+                    >
                       {expiredLabel}
                     </p>
                   )}

@@ -99,9 +99,29 @@ function Login() {
   );
 }
 
+/** Small, and with words that don't fit into a square. */
+function Small() {
+  return (
+    <>
+      <QrCode value={text} label="Small" size={96} state="expired" onRefresh={() => {}} />
+      <QrCode
+        value={text}
+        label="Long words"
+        size={96}
+        state="expired"
+        expiredLabel="Sicherheitsüberprüfungscode abgelaufen"
+        refreshLabel="Zugangsberechtigung anfordern"
+        onRefresh={() => {}}
+      />
+      <QrCode value={"a".repeat(3000)} label="Too long" size={96} />
+    </>
+  );
+}
+
 createRoot(document.getElementById("root") as HTMLElement).render(
   <>
     <Codes />
     <Login />
+    <Small />
   </>,
 );

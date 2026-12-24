@@ -57,9 +57,14 @@ export function QrCodeRefresh({
           loading={pending}
           onClick={() => void refresh()}
           // Long words in another language go on in a second line.
-          className="h-auto min-h-8 max-w-full whitespace-normal py-1"
+          className="h-auto min-h-8 max-w-full whitespace-normal wrap-anywhere py-1"
         >
-          <RefreshCwIcon aria-hidden="true" />
+          {/* On a small code the words need its room. */}
+          <RefreshCwIcon
+            aria-hidden="true"
+            data-slot="qr-code-refresh-icon"
+            className="@max-[6.5rem]:hidden"
+          />
           {refreshLabel}
         </Button>
       )}
