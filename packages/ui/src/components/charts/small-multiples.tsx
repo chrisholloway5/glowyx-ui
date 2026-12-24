@@ -16,6 +16,7 @@ import {
   ChartContext,
   type ChartFrameView,
   type ChartSeriesView,
+  type ChartSwatchKind,
   useChartActive,
   useChartFrame,
   useOwnState,
@@ -127,7 +128,7 @@ type ErasedProps = Omit<SmallMultiplesOwnProps<object>, "index" | "groupKey" | "
 const slot = "small-multiples";
 const plotHeights = { sm: "h-16", md: "h-24", lg: "h-36" } as const;
 const tickCounts = { sm: 2, md: 3, lg: 4 } as const;
-const grey = "color-mix(in oklab, var(--foreground, currentColor) 18%, transparent)";
+const grey = "color-mix(in oklab, var(--foreground, currentColor) 26%, transparent)";
 /** The two keys can't meet in another way: no field's name begins with a number and a space. */
 const keyOf = (group: number, series: string) => `${group} ${series}`;
 
@@ -138,6 +139,7 @@ interface PanelsProps {
   reference: number;
   series: readonly SmallMultiplesSeries[];
   chart: NonNullable<ErasedProps["chart"]>;
+  swatch: ChartSwatchKind;
   zero: boolean;
   own: boolean;
   ghost: boolean;
@@ -159,8 +161,9 @@ interface PanelsProps {
 function PanelValue({
   group,
   series,
+  swatch,
   write,
-}: Pick<PanelsProps, "series" | "write"> & { group: PanelGroup }) {
+}: Pick<PanelsProps, "series" | "swatch" | "write"> & { group: PanelGroup }) {
   const { visible, series: all } = useChartFrame("SmallMultiples");
   const { row } = useChartActive("SmallMultiples");
   const at = row ?? visible[visible.length - 1] ?? -1;
@@ -178,7 +181,9 @@ function PanelValue({
             data-slot={`${slot}-value`}
             className="inline-flex items-center gap-1"
           >
-            {series.length > 1 ? <ChartSwatch swatch="dot" index={s} color={item.color} /> : null}
+            {series.length > 1 ? (
+              <ChartSwatch swatch={swatch} index={s} color={item.color} />
+            ) : null}
             {/* As wide as the longest, or a name beside it would break anew at every step. */}
             <bdi
               data-slot={`${slot}-value-text`}
@@ -277,6 +282,7 @@ function Panels({
   reference,
   series,
   chart,
+  swatch,
   zero,
   own,
   ghost,
@@ -456,7 +462,7 @@ function Panels({
                     </span>
                   )}
                   <ChartContext.Provider value={views[i] as ChartFrameView}>
-                    <PanelValue group={panel} series={series} write={write} />
+                    <PanelValue group={panel} series={series} swatch={swatch} write={write} />
                   </ChartContext.Provider>
                 </div>
                 <div
@@ -760,6 +766,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function SmallMultiples(
         reference={referenceAt}
         series={series}
         chart={chart}
+        swatch={swatch}
         zero={zero}
         own={own}
         ghost={ghost && !own}
