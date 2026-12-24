@@ -260,8 +260,8 @@ function useChartCursor(
       onPointerLeave: (event: PointerEvent<HTMLElement>) => {
         if (event.pointerType === "touch") return;
         mouseOver.current = false;
-        // With the focus here the mouse moved the slider, which stays where it was put.
-        if (focused.current && shown) select(index ?? count - 1);
+        // With the focus here the tooltip goes back to the slider's own row.
+        if (focused.current) setPointed(null);
         else leave();
       },
       // The finger is scrolling the page after all, and no press elsewhere may follow to hide the tooltip.

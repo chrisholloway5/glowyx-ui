@@ -374,13 +374,15 @@ describe("CartesianChart", () => {
     expect(tooltip()).toHaveTextContent("Wed");
   });
 
-  it("keeps the tooltip while the input has focus after the pointer leaves", () => {
+  it("goes back to the slider's row when the pointer leaves a chart with the focus", () => {
     render(<Harness />);
-    vi.spyOn(plot(), "getBoundingClientRect").mockReturnValue({ left: 0, width: 400 } as DOMRect);
     act(() => slider().focus());
-    fireEvent.pointerMove(plot(), { clientX: 100, pointerType: "mouse" });
-    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    fireEvent.change(slider(), { target: { value: "3" } });
+    hover(100);
     expect(tooltip()).toHaveTextContent("Tue");
+    fireEvent.pointerLeave(plot(), { pointerType: "mouse" });
+    expect(tooltip()).toHaveTextContent("Thu");
+    expect(slider().getAttribute("aria-valuetext")).toMatch(/^Thu:/);
   });
 
   it("hides the tooltip on blur, unless the mouse is still over the plot", () => {
