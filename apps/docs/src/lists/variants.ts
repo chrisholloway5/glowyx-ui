@@ -287,5 +287,7 @@ export const drawings = {
   "waffle-chart": () => import("../variants/waffle-chart.tsx"),
   "waterfall-chart": () => import("../variants/waterfall-chart.tsx"),
   waveform: () => import("../variants/waveform.tsx"),
+  "wheel-picker": () => import("../variants/wheel-picker.tsx"),
   "wishlist-button": () => import("../variants/wishlist-button.tsx"),
+  "year-calendar": () => import("../variants/year-calendar.tsx"),
 } as const satisfies Readonly<Record<string, () => Promise<{ default: ComponentType<never> }>>>;

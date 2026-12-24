@@ -86,6 +86,8 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Time Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/time-picker/) | A time to type or to pick, from a list of steps or from columns. |
 | [Time Zone Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/time-zone-select/) | Find a time zone by city, country, short name or offset, with its time right now. |
 | [Timer](https://chrisholloway5.github.io/glowyx-ui/docs/components/timer/) | A stopwatch or a set time that runs down, with start, pause and laps. |
+| [Wheel Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/wheel-picker/) | Columns that roll and snap to a value, for dates and times on a phone. |
+| [Year Calendar](https://chrisholloway5.github.io/glowyx-ui/docs/components/year-calendar/) | Twelve small months at once, with days marked by kind, for holidays and leave. |
 
 ## Data display
 

@@ -149,6 +149,7 @@ import countUpItem from "../content/items/count-up.ts";
 import countrySelectItem from "../content/items/country-select.ts";
 import couponFieldItem from "../content/items/coupon-field.ts";
 import createIconItem from "../content/items/create-icon.ts";
+import cronItem from "../content/items/cron.ts";
 import cropGeometryItem from "../content/items/crop-geometry.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
@@ -814,10 +815,12 @@ import waterfallStepsItem from "../content/items/waterfall-steps.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
+import wheelPickerItem from "../content/items/wheel-picker.ts";
 import windowLayoutItem from "../content/items/window-layout.ts";
 import wishlistButtonItem from "../content/items/wishlist-button.ts";
 import workHoursItem from "../content/items/work-hours.ts";
 import worldOutlineItem from "../content/items/world-outline.ts";
+import yearCalendarItem from "../content/items/year-calendar.ts";
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
 export const items: readonly Item[] = [
@@ -892,6 +895,8 @@ export const items: readonly Item[] = [
   timePickerItem,
   timeZoneSelectItem,
   timerItem,
+  wheelPickerItem,
+  yearCalendarItem,
   avatarItem,
   badgeItem,
   cardItem,
@@ -1442,6 +1447,7 @@ export const items: readonly Item[] = [
   copyTextItem,
   countTextItem,
   createIconItem,
+  cronItem,
   cropGeometryItem,
   dashboardMathItem,
   dashboardPartsItem,

@@ -449,6 +449,10 @@
       "types": "./dist/components/ui/coupon-field.d.ts",
       "default": "./dist/components/ui/coupon-field.js"
     },
+    "./cron": {
+      "types": "./dist/lib/cron.d.ts",
+      "default": "./dist/lib/cron.js"
+    },
     "./data-table-bulk-bar": {
       "types": "./dist/components/ui/data-table-bulk-bar.d.ts",
       "default": "./dist/components/ui/data-table-bulk-bar.js"
@@ -2053,9 +2057,17 @@
       "types": "./dist/lib/webvtt.d.ts",
       "default": "./dist/lib/webvtt.js"
     },
+    "./wheel-picker": {
+      "types": "./dist/components/ui/wheel-picker.d.ts",
+      "default": "./dist/components/ui/wheel-picker.js"
+    },
     "./wishlist-button": {
       "types": "./dist/components/ui/wishlist-button.d.ts",
       "default": "./dist/components/ui/wishlist-button.js"
+    },
+    "./year-calendar": {
+      "types": "./dist/components/ui/year-calendar.d.ts",
+      "default": "./dist/components/ui/year-calendar.js"
     },
     "./icons": {
       "types": "./dist/icons/index.d.ts",

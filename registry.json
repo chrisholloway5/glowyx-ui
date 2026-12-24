@@ -857,6 +857,30 @@
       ]
     },
     {
+      "name": "wheel-picker",
+      "type": "registry:ui",
+      "title": "Wheel Picker",
+      "description": "Columns that roll and snap to a value, for dates and times on a phone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/wheel-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "year-calendar",
+      "type": "registry:ui",
+      "title": "Year Calendar",
+      "description": "Twelve small months at once, with days marked by kind, for holidays and leave.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/year-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
@@ -8077,6 +8101,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/create-icon.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "cron",
+      "type": "registry:lib",
+      "title": "Cron",
+      "description": "Checks a cron schedule, says it in words and lists its next runs in a time zone.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/cron.ts",
           "type": "registry:lib"
         }
       ]

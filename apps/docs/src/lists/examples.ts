@@ -1584,10 +1584,17 @@ export const examples = {
   "waveform-shapes": () => import("../examples/waveform-shapes.tsx"),
   "waves-from-the-top": () => import("../examples/waves-from-the-top.tsx"),
   "waves-hero": () => import("../examples/waves-hero.tsx"),
+  "wheel-picker-date": () => import("../examples/wheel-picker-date.tsx"),
+  "wheel-picker-height": () => import("../examples/wheel-picker-height.tsx"),
+  "wheel-picker-time": () => import("../examples/wheel-picker-time.tsx"),
+  "wheel-picker-touch": () => import("../examples/wheel-picker-touch.tsx"),
   "wishlist-button-basic": () => import("../examples/wishlist-button-basic.tsx"),
   "wishlist-button-on-a-picture": () => import("../examples/wishlist-button-on-a-picture.tsx"),
   "wishlist-button-saved-list": () => import("../examples/wishlist-button-saved-list.tsx"),
   "wishlist-button-several-lists": () => import("../examples/wishlist-button-several-lists.tsx"),
   "wishlist-button-when-saving-fails": () =>
     import("../examples/wishlist-button-when-saving-fails.tsx"),
+  "year-calendar-holidays": () => import("../examples/year-calendar-holidays.tsx"),
+  "year-calendar-leave": () => import("../examples/year-calendar-leave.tsx"),
+  "year-calendar-school": () => import("../examples/year-calendar-school.tsx"),
 } as const satisfies Readonly<Record<string, () => Promise<{ default: ComponentType }>>>;

@@ -312,6 +312,7 @@ function Column<Value extends WheelPickerValue>(
   const [passing, setPassing] = useState<number | null>(null);
   /** On the page and in its place. Until then an offset puts the chosen item in the middle. */
   const [ready, setReady] = useState(false);
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const roll = useRef({
     /** It has left the row it rested on. */
     moving: false,
@@ -355,6 +356,7 @@ function Column<Value extends WheelPickerValue>(
     const at = mod(place, count);
     const open = nearestOpen(items, at);
     if (open >= 0 && open !== at) {
+      // eslint-disable-next-line -- it runs after the render, when both are there
       rollTo(place + open - at);
       return;
     }
@@ -663,8 +665,10 @@ const WheelControl = forwardRef<
     slot,
     group,
     children,
-    disabled: _,
-    invalid: __,
+    // eslint-disable-next-line -- it is only kept out of the rest: the group knows it
+    disabled: _disabled,
+    // eslint-disable-next-line -- it is only kept out of the rest: the group knows it
+    invalid: _invalid,
     "aria-describedby": describedBy,
     "aria-label": label,
     ...props

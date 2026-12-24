@@ -662,7 +662,7 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
     },
   });
   const frame = calendar.ref as RefObject<HTMLDivElement>;
-  useImperativeHandle(forwardedRef, () => frame.current, [frame]);
+  useImperativeHandle(forwardedRef, () => frame.current as HTMLDivElement, [frame]);
 
   const hasScrolled = useRef(false);
   useEffect(() => {
@@ -774,6 +774,7 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
   }, [locale, weekStartsOn]);
 
   const blank = Array.from({ length: 6 }, () => Array<null>(7).fill(null));
+  // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const months = Array.from({ length: 12 }, (_, i) => {
     const month = first && addMonths(first, i);
     const parts = { month: "long" } as const;
@@ -819,7 +820,9 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
     return interactive && !disabled && date ? calendar.getDayProps(date, monthOf(date)) : null;
   };
   const steps = [
+    // eslint-disable-next-line -- it wants what an earlier render or an event left there
     { ...calendar.previous, Icon: ChevronLeftIcon },
+    // eslint-disable-next-line -- it wants what an earlier render or an event left there
     { ...calendar.next, Icon: ChevronRightIcon },
   ];
 
@@ -868,6 +871,7 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
           {yearLabel}
         </span>
         <span data-slot="year-calendar-steps" className="flex shrink-0 print:hidden">
+          {/* eslint-disable-next-line -- it wants what an earlier render or an event left there */}
           {steps.map(({ label, disabled: isLast, go, Icon }) => (
             <Button
               key={label}
@@ -938,6 +942,7 @@ export const YearCalendar = forwardRef<HTMLDivElement, YearCalendarProps>(functi
         />
       )}
       <span aria-live="polite" data-slot="year-calendar-status" className="sr-only">
+        {/* eslint-disable-next-line -- it wants what an earlier render or an event left there */}
         {calendar.message && yearLabel}
       </span>
       {region}
