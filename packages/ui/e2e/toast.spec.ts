@@ -535,13 +535,15 @@ test.describe("a long message", () => {
       expect(await mask()).toBe("none");
       await page.keyboard.press("End");
       await expect.poll(rest).toBeLessThanOrEqual(1);
-      // At its end, the last line is above the fade.
-      const last = await text.evaluate((el) => {
-        const line = document.createRange();
-        line.selectNodeContents(el);
-        return el.getBoundingClientRect().bottom - line.getBoundingClientRect().bottom;
-      });
-      expect(last).toBeGreaterThanOrEqual(32);
+      // At its end, the last line is above the fade. End scrolls smoothly, and a pixel before the end
+      // is still on the way there, so this waits for the line itself.
+      const last = () =>
+        text.evaluate((el) => {
+          const line = document.createRange();
+          line.selectNodeContents(el);
+          return el.getBoundingClientRect().bottom - line.getBoundingClientRect().bottom;
+        });
+      await expect.poll(last).toBeGreaterThanOrEqual(32);
       for (const name of ["Retry", "Close"]) {
         await page.keyboard.press("Tab");
         await expect(toast.getByRole("button", { name })).toBeFocused();
