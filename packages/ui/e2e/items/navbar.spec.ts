@@ -16,7 +16,7 @@ const boxOf = async (part: Locator) => {
 };
 const scrollTo = (page: Page, y: number) =>
   page.evaluate(async (top) => {
-    scrollTo(0, top);
+    window.scrollTo(0, top);
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
   }, y);
 
