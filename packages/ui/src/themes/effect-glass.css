@@ -32,6 +32,8 @@
       color: var(--card-foreground);
     }
 
+    -webkit-backdrop-filter: blur(var(--glowyx-blur-md, 8px))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(var(--glowyx-blur-md, 8px)) saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
       inset 0 1px 0
@@ -56,6 +58,7 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
@@ -68,17 +71,19 @@
         .glass-thick-primary
       )
       & {
-      background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+      background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
     }
 
     @media (prefers-reduced-transparency: reduce) {
       background-color: var(--glowyx-glass-tint, var(--card));
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
 
     @media (prefers-contrast: more) {
       background-color: var(--glowyx-glass-tint, var(--card));
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
@@ -86,6 +91,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -107,6 +113,8 @@
       color: var(--card-foreground);
     }
 
+    -webkit-backdrop-filter: blur(var(--glowyx-blur-md, 8px))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(var(--glowyx-blur-md, 8px)) saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
       inset 0 1px 0
@@ -131,6 +139,7 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
@@ -143,7 +152,7 @@
         .glass-thick-primary
       )
       & {
-      background-color: color-mix(in oklab, var(--primary) 8%, transparent);
+      background-color: color-mix(in oklab, var(--primary) 6%, transparent);
     }
 
     @media (prefers-reduced-transparency: reduce) {
@@ -152,6 +161,7 @@
         var(--glowyx-glass-tint, var(--card)),
         var(--primary) 14%
       );
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
@@ -162,6 +172,7 @@
         var(--glowyx-glass-tint, var(--card)),
         var(--primary) 14%
       );
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
@@ -169,6 +180,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -187,6 +199,8 @@
     );
     color: oklch(0.98 0.003 265);
     print-color-adjust: exact;
+    -webkit-backdrop-filter: blur(var(--glowyx-blur-md, 8px))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(var(--glowyx-blur-md, 8px)) saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
       inset 0 1px 0 color-mix(in oklab, white 16%, transparent),
@@ -210,17 +224,20 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
     @media (prefers-reduced-transparency: reduce) {
       background-color: oklch(0.18 0.01 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
 
     @media (prefers-contrast: more) {
       background-color: oklch(0.18 0.01 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
@@ -228,6 +245,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -245,6 +263,8 @@
       transparent
     );
     color: oklch(0.18 0.01 265);
+    -webkit-backdrop-filter: blur(var(--glowyx-blur-md, 8px))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(var(--glowyx-blur-md, 8px)) saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
       inset 0 1px 0 color-mix(in oklab, white 80%, transparent),
@@ -268,17 +288,20 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
     @media (prefers-reduced-transparency: reduce) {
       background-color: oklch(0.99 0.003 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
 
     @media (prefers-contrast: more) {
       background-color: oklch(0.99 0.003 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
@@ -286,6 +309,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -306,6 +330,8 @@
       color: var(--card-foreground);
     }
 
+    -webkit-backdrop-filter: blur(var(--glowyx-blur-lg, 16px))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(var(--glowyx-blur-lg, 16px)) saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
       inset 0 1px 0
@@ -330,6 +356,7 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
@@ -342,17 +369,19 @@
         .glass-thick-primary
       )
       & {
-      background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+      background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
     }
 
     @media (prefers-reduced-transparency: reduce) {
       background-color: var(--glowyx-glass-tint, var(--card));
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
 
     @media (prefers-contrast: more) {
       background-color: var(--glowyx-glass-tint, var(--card));
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
@@ -360,6 +389,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -381,6 +411,8 @@
       color: var(--card-foreground);
     }
 
+    -webkit-backdrop-filter: blur(var(--glowyx-blur-lg, 16px))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(var(--glowyx-blur-lg, 16px)) saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
       inset 0 1px 0
@@ -405,6 +437,7 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
@@ -417,7 +450,7 @@
         .glass-thick-primary
       )
       & {
-      background-color: color-mix(in oklab, var(--primary) 8%, transparent);
+      background-color: color-mix(in oklab, var(--primary) 6%, transparent);
     }
 
     @media (prefers-reduced-transparency: reduce) {
@@ -426,6 +459,7 @@
         var(--glowyx-glass-tint, var(--card)),
         var(--primary) 14%
       );
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
@@ -436,6 +470,7 @@
         var(--glowyx-glass-tint, var(--card)),
         var(--primary) 14%
       );
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
@@ -443,6 +478,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -461,6 +497,8 @@
     );
     color: oklch(0.98 0.003 265);
     print-color-adjust: exact;
+    -webkit-backdrop-filter: blur(var(--glowyx-blur-lg, 16px))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(var(--glowyx-blur-lg, 16px)) saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
       inset 0 1px 0 color-mix(in oklab, white 16%, transparent),
@@ -484,17 +522,20 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
     @media (prefers-reduced-transparency: reduce) {
       background-color: oklch(0.18 0.01 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
 
     @media (prefers-contrast: more) {
       background-color: oklch(0.18 0.01 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
@@ -502,6 +543,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -519,6 +561,8 @@
       transparent
     );
     color: oklch(0.18 0.01 265);
+    -webkit-backdrop-filter: blur(var(--glowyx-blur-lg, 16px))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(var(--glowyx-blur-lg, 16px)) saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
       inset 0 1px 0 color-mix(in oklab, white 80%, transparent),
@@ -542,17 +586,20 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
     @media (prefers-reduced-transparency: reduce) {
       background-color: oklch(0.99 0.003 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
 
     @media (prefers-contrast: more) {
       background-color: oklch(0.99 0.003 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
@@ -560,6 +607,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -580,6 +628,8 @@
       color: var(--card-foreground);
     }
 
+    -webkit-backdrop-filter: blur(calc(var(--glowyx-blur-lg, 16px) * 1.5))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(calc(var(--glowyx-blur-lg, 16px) * 1.5))
       saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
@@ -605,6 +655,7 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
@@ -617,17 +668,19 @@
         .glass-thick-primary
       )
       & {
-      background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+      background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
     }
 
     @media (prefers-reduced-transparency: reduce) {
       background-color: var(--glowyx-glass-tint, var(--card));
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
 
     @media (prefers-contrast: more) {
       background-color: var(--glowyx-glass-tint, var(--card));
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
@@ -635,6 +688,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -656,6 +710,8 @@
       color: var(--card-foreground);
     }
 
+    -webkit-backdrop-filter: blur(calc(var(--glowyx-blur-lg, 16px) * 1.5))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(calc(var(--glowyx-blur-lg, 16px) * 1.5))
       saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
@@ -681,6 +737,7 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
@@ -693,7 +750,7 @@
         .glass-thick-primary
       )
       & {
-      background-color: color-mix(in oklab, var(--primary) 8%, transparent);
+      background-color: color-mix(in oklab, var(--primary) 6%, transparent);
     }
 
     @media (prefers-reduced-transparency: reduce) {
@@ -702,6 +759,7 @@
         var(--glowyx-glass-tint, var(--card)),
         var(--primary) 14%
       );
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
@@ -712,6 +770,7 @@
         var(--glowyx-glass-tint, var(--card)),
         var(--primary) 14%
       );
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px var(--input);
     }
@@ -719,6 +778,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -737,6 +797,8 @@
     );
     color: oklch(0.98 0.003 265);
     print-color-adjust: exact;
+    -webkit-backdrop-filter: blur(calc(var(--glowyx-blur-lg, 16px) * 1.5))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(calc(var(--glowyx-blur-lg, 16px) * 1.5))
       saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
@@ -761,17 +823,20 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
     @media (prefers-reduced-transparency: reduce) {
       background-color: oklch(0.18 0.01 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
 
     @media (prefers-contrast: more) {
       background-color: oklch(0.18 0.01 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
@@ -779,6 +844,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;
@@ -796,6 +862,8 @@
       transparent
     );
     color: oklch(0.18 0.01 265);
+    -webkit-backdrop-filter: blur(calc(var(--glowyx-blur-lg, 16px) * 1.5))
+      saturate(var(--glowyx-glass-saturation, 1.4));
     backdrop-filter: blur(calc(var(--glowyx-blur-lg, 16px) * 1.5))
       saturate(var(--glowyx-glass-saturation, 1.4));
     --tw-inset-shadow:
@@ -820,17 +888,20 @@
         .glass-thick-light
       )
       & {
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
 
     @media (prefers-reduced-transparency: reduce) {
       background-color: oklch(0.99 0.003 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
 
     @media (prefers-contrast: more) {
       background-color: oklch(0.99 0.003 265);
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       --tw-inset-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 55%, transparent);
     }
@@ -838,6 +909,7 @@
     @media (forced-colors: active) {
       background-color: Canvas;
       color: CanvasText;
+      -webkit-backdrop-filter: none;
       backdrop-filter: none;
       &:not(:focus-visible) {
         outline: 1px solid CanvasText;

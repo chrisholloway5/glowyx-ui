@@ -46,13 +46,19 @@ const inside = (names: readonly Tint[]) =>
     .flatMap((tint) => Object.keys(strengths).map((strength) => `.glass-${strength}-${tint}`))
     .join(", ")}) &`;
 
+/** Safari before 18 knows it by its old name only, and Tailwind adds that when it builds, not while one works. */
+const behind = (filter: string): Styles => ({
+  "-webkit-backdrop-filter": filter,
+  "backdrop-filter": filter,
+});
+
 function pane(strength: Strength, tint: Tint): Styles {
   const { alpha, blur } = strengths[strength];
   const { fill, fixed, light, shade } = tints[tint];
   const filter = `blur(${blur}) saturate(var(--glowyx-glass-saturation, 1.4))`;
   const solid: Styles = {
     "background-color": fill,
-    "backdrop-filter": "none",
+    ...behind("none"),
     "--tw-inset-shadow": `inset 0 0 0 1px ${fixed ? film("currentcolor", "55%") : "var(--input)"}`,
   };
   return {
@@ -62,18 +68,19 @@ function pane(strength: Strength, tint: Tint): Styles {
     ...(tint === "light" && { color: INK }),
     // The text of a card, as long as nothing on the pane says another: this has no specificity.
     ...(!fixed && { ":where(&)": { color: "var(--card-foreground)" } }),
-    "backdrop-filter": filter,
+    ...behind(filter),
     "--tw-inset-shadow": [
       `inset 0 1px 0 ${film("white", above(light, fixed))}`,
       `inset 0 -1px 0 ${film("black", shade)}`,
     ].join(", "),
     "box-shadow": boxShadow,
     // A filter inside a filter doesn't see the page, only costs: the pane inside is a faint tint.
-    [inside(["card", "primary", "dark", "light"])]: { "backdrop-filter": "none" },
+    [inside(["card", "primary", "dark", "light"])]: behind("none"),
     ...(!fixed && {
+      // Faint enough for 4.5:1 to stay, also where white shines through the thinnest pane.
       // Not in the two with a look of their own, whose text might be the other way round.
       [inside(["card", "primary"])]: {
-        "background-color": film(tint === "primary" ? "var(--primary)" : "var(--foreground)", "8%"),
+        "background-color": film(tint === "primary" ? "var(--primary)" : "var(--foreground)", "6%"),
       },
     }),
     "@media (prefers-reduced-transparency: reduce)": solid,
@@ -81,7 +88,7 @@ function pane(strength: Strength, tint: Tint): Styles {
     [FORCED]: {
       "background-color": "Canvas",
       color: "CanvasText",
-      "backdrop-filter": "none",
+      ...behind("none"),
       "&:not(:focus-visible)": { outline: "1px solid CanvasText", "outline-offset": "-1px" },
     },
   };

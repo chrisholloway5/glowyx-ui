@@ -28,7 +28,7 @@ test("a pane blurs the page, and one inside it only has a tint", everywhere, asy
   }
   const inside = await seen(page, ".pane > p");
   expect(inside.map(({ filter }) => filter)).toEqual(names.map(() => "none"));
-  expect(inside.filter(({ alpha }) => Math.abs(alpha - 0.08) < 0.01)).toHaveLength(6);
+  expect(inside.filter(({ alpha }) => Math.abs(alpha - 0.06) < 0.01)).toHaveLength(6);
 });
 
 test("--glowyx-glass-alpha moves all three strengths", everywhere, async ({ page }) => {
