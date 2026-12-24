@@ -1008,13 +1008,7 @@ export const title = cn("text-lg");
         buildItem(item, ctx).files[0]?.content ?? "",
       ] as const;
     };
-    const colours = [
-      "preset-brand",
-      "preset-gray",
-      "preset-night",
-      "mode-contrast",
-      "mode-signals",
-    ];
+    const colours = ["preset-brand", "preset-gray", "preset-night", "mode-signals"];
     for (const name of [...colours, "preset-radius"]) {
       const [ours, copied] = sheets(name);
       expect(plain(copied), name).toContain(plain(layered(ours)));
@@ -1022,8 +1016,14 @@ export const title = cn("text-lg");
       const set = layered(copied).replace(/--glowyx-if-(?:light|dark):/g, "");
       expect(set, name).not.toMatch(/--[\w-]+:/);
     }
-    const [ours, copied] = sheets("preset-density");
-    expect(layered(copied)).toBe(layered(ours));
+    // The mode for more contrast works without a class, so a project's own colours have to win over it.
+    for (const name of ["preset-density", "mode-contrast"]) {
+      const [ours, copied] = sheets(name);
+      expect(layered(copied), name).toContain(layered(ours));
+      expect(copied.split("@layer theme").length, name).toBeGreaterThanOrEqual(
+        ours.split("@layer theme").length,
+      );
+    }
   });
 });
 

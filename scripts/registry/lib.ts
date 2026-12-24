@@ -585,10 +585,13 @@ const withSwitches = (css: string) => (css.includes("var(--glowyx-if-") ? css + 
 
 /**
  * Classes that give the page other colours or corners are served in no layer. shadcn's `init` writes a project's
- * own to `:root` and `.dark` in none, and on `html` those would win over every class in a layer.
+ * own to `:root` and `.dark` in none, and on `html` those would win over every class in a layer. The mode for
+ * more contrast needs no class, so there they go on winning: it doesn't know them, and would paint over them.
  */
 function outOfLayer(css: string): string {
-  if (!/^ +--(?:background|primary|success|radius):/m.test(css)) return css;
+  if (!/^ +--(?:background|primary|success|radius):/m.test(css) || css.includes("contrast-more")) {
+    return css;
+  }
   return css.replace(
     /^@layer theme \{\n([\s\S]*?)^\}\n/m,
     (_, rules: string) =>
