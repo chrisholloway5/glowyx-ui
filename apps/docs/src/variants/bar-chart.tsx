@@ -16,7 +16,13 @@ const bars = [
   { key: "online", label: "Online" },
 ] as const;
 
-export default function BarChartVariant({ orientation, series }: CombinationOf<typeof item>) {
+export default function BarChartVariant({
+  orientation,
+  series,
+  labels,
+  barSize,
+  state,
+}: CombinationOf<typeof item>) {
   return (
     <BarChart
       data={days}
@@ -24,9 +30,12 @@ export default function BarChartVariant({ orientation, series }: CombinationOf<t
       series={bars.slice(0, series)}
       label="Orders by shop"
       orientation={orientation}
+      labels={labels}
+      barSize={barSize}
+      highlight={state === "highlighted" ? "Tue" : null}
+      {...(state === "selected" ? { defaultValue: "Tue" } : {})}
       locale="en-US"
-      // Bars that lie down take as much height as they need.
-      className={orientation === "vertical" ? "h-64 w-72" : "h-auto w-72"}
+      className="w-72"
     />
   );
 }
