@@ -24,7 +24,9 @@ function startCamera() {
     pen.fillText(now.toLocaleTimeString("en-GB"), 24, 44);
   };
   draw();
-  const timer = setInterval(draw, 100);
+  // With reduced motion the buoy lies still.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const timer = still ? undefined : setInterval(draw, 100);
   return { stream: canvas.captureStream?.(10), stop: () => clearInterval(timer) };
 }
 
