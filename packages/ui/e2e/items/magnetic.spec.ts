@@ -1,0 +1,173 @@
+import { expect, type Locator, test } from "@playwright/test";
+import { effectPage, testEffectPage } from "./page.js";
+
+// Firefox can say here that the machine has no mouse, so that (hover: hover) is false, though the test
+// moves one. 6 is a mouse: a fine pointer that can hover.
+test.use({
+  launchOptions: {
+    firefoxUserPrefs: { "ui.primaryPointerCapabilities": 6, "ui.allPointerCapabilities": 6 },
+  },
+});
+
+const { open } = effectPage("magnetic");
+testEffectPage("magnetic", open, { scene: "Hero" });
+
+/** How far it leans and how bright its light is, as the browser draws them. */
+const drawn = (root: Locator) =>
+  root.evaluate((el) => {
+    const style = (piece: string) =>
+      getComputedStyle(el.querySelector(`[data-magnetic-${piece}]`) as Element);
+    const { m41, m42 } = new DOMMatrix(style("pull").transform);
+    return { x: m41, y: m42, light: Number(style("light").opacity) };
+  });
+
+const boxOf = async (root: Locator) => {
+  const box = await root.boundingBox();
+  if (!box) throw new Error("No box");
+  return box;
+};
+
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`leans towards the pointer and lets go beyond its reach, ${dir}`, async ({ page }) => {
+    const root = await open(page, "Pair", { dir });
+    const box = await boxOf(root);
+    const middle = box.y + box.height / 2;
+    // Away from its neighbour.
+    const way = dir === "ltr" ? -1 : 1;
+    const edge = way < 0 ? box.x : box.x + box.width;
+    await page.mouse.move(edge + way * 30, middle);
+    await expect.poll(async () => Math.round((await drawn(root)).x * way)).toBe(8);
+    await expect.poll(async () => (await drawn(root)).light).toBeCloseTo(0.8, 1);
+    expect(await boxOf(root)).toEqual(box);
+    await page.mouse.move(edge + way * 33, middle);
+    await expect.poll(() => drawn(root)).toEqual({ x: 0, y: 0, light: 0 });
+  });
+}
+
+test("a click lands wherever it was aimed, while the button moves", async ({ page }) => {
+  const root = await open(page, "Pair");
+  const { x, y, width, height } = await boxOf(root);
+  let clicks = 0;
+  for (const across of [2, width - 2])
+    for (const down of [2, height - 2])
+      for (const wait of [30, 120, 600]) {
+        await page.mouse.move(5, 5);
+        await page.waitForTimeout(900);
+        await page.mouse.move(x + across, y + down);
+        await page.waitForTimeout(wait);
+        await page.mouse.down();
+        await page.mouse.up();
+        clicks++;
+      }
+  await expect(page.locator("output")).toHaveText(String(clicks));
+});
+
+test("one light and one lean for two neighbours", async ({ page }) => {
+  const first = await open(page, "Pair");
+  const second = page.locator("[data-glowyx-magnetic]").nth(1);
+  const { x, y, width, height } = await boxOf(first);
+  await page.evaluate(() => {
+    const pulls = [...document.querySelectorAll("[data-magnetic-pull]")];
+    const seen = { gap: Number.POSITIVE_INFINITY };
+    Object.assign(window, { seen });
+    const look = () => {
+      const [a, b] = pulls.map((el) => el.getBoundingClientRect());
+      if (a && b) seen.gap = Math.min(seen.gap, b.left - a.right);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  for (let turn = 0; turn < 4; turn++) {
+    const to = x + width + (turn % 2 ? -10 : 26);
+    await page.mouse.move(to, y + height / 2, { steps: 6 });
+    await page.waitForTimeout(turn % 2 ? 80 : 160);
+  }
+  expect(
+    await page.evaluate(() => (window as unknown as { seen: { gap: number } }).seen.gap),
+  ).toBeGreaterThan(8);
+  await page.mouse.move(x + width - 10, y + height / 2);
+  await expect
+    .poll(async () => [(await drawn(first)).light, (await drawn(second)).light])
+    .toEqual([0.8, 0]);
+});
+
+test("goes back to rest when it is scrolled out of reach of a still pointer", async ({ page }) => {
+  const root = await open(page, "Pair");
+  const { x, y } = await boxOf(root);
+  await page.mouse.move(x + 20, y + 10);
+  await expect.poll(async () => (await drawn(root)).light).toBeCloseTo(0.8, 1);
+  await page.mouse.wheel(0, 100);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(100);
+  await expect.poll(() => drawn(root)).toEqual({ x: 0, y: 0, light: 0 });
+});
+
+for (const [how, hydrate, reducedMotion] of [
+  ["without script", "never", "no-preference"],
+  ["under reduced motion", "now", "reduce"],
+] as const) {
+  test(`${how} it stays put and lights up on hover, but not round a disabled button`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    let root = await open(page, "Hero", { hydrate });
+    await root.hover();
+    await expect.poll(() => drawn(root)).toEqual({ x: 0, y: 0, light: 0.8 });
+    await page.mouse.move(600, 500);
+    root = await open(page, "Disabled", { hydrate });
+    await root.hover({ force: true });
+    await page.waitForTimeout(400);
+    expect(await drawn(root)).toEqual({ x: 0, y: 0, light: 0 });
+  });
+}
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`its light goes out when a press starts the button loading, motion: ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    const root = await open(page, "Busy");
+    await root.hover();
+    await expect.poll(async () => (await drawn(root)).light).toBeCloseTo(0.8, 1);
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(page.getByRole("button")).toHaveAttribute("aria-busy", "true");
+    await expect.poll(async () => (await drawn(root)).light).toBe(0);
+  });
+}
+
+test("fills its parent when both are told to", async ({ page }) => {
+  await open(page, "Wide");
+  expect((await boxOf(page.getByRole("button"))).width).toBe(300);
+});
+
+test("prints at rest and without its light", async ({ page }) => {
+  const root = await open(page, "Hero");
+  await root.hover({ position: { x: 4, y: 4 } });
+  await expect.poll(async () => (await drawn(root)).x).toBeLessThan(-1);
+  await page.emulateMedia({ media: "print" });
+  expect(await drawn(root)).toMatchObject({ x: 0, y: 0 });
+  await expect(root.locator("[data-magnetic-light]")).toBeHidden();
+});
+
+test.describe("in forced colours", () => {
+  test.use({ forcedColors: "active" });
+  test.skip(({ browserName }) => browserName === "webkit", "Safari has no forced colours");
+
+  test("leans without a light", async ({ page }) => {
+    const root = await open(page, "Hero");
+    await root.hover({ position: { x: 4, y: 4 } });
+    await expect.poll(async () => (await drawn(root)).x).toBeLessThan(-1);
+    await expect(root.locator("[data-magnetic-light]")).toBeHidden();
+  });
+});
+
+test.describe("on a touch screen", () => {
+  test.use({ hasTouch: true });
+
+  test("nothing sticks after a tap", async ({ page }) => {
+    const root = await open(page, "Hero");
+    await root.tap();
+    await page.waitForTimeout(400);
+    expect(await drawn(root)).toEqual({ x: 0, y: 0, light: 0 });
+  });
+});
