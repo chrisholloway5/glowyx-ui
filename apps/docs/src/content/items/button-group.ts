@@ -55,13 +55,13 @@ export default {
     {
       id: "parts",
       title: "What can go inside",
-      text: "Buttons, an Input, a Select's trigger, a Number Field, and `ButtonGroupText` for a quiet word. The corners follow from a part's place, so a Tooltip or a Menu around a button changes nothing, and neither does a part that isn't there. An element of your own around several parts has to draw no box: give it the class `contents`. A group with an Input is as wide as its place. With `render`, the text can be the field's label:",
+      text: "Buttons, an Input, a Select's trigger, a Number Field, and `ButtonGroupText` for a quiet word. The corners follow from a part's place, so a Tooltip or a Menu around a button changes nothing, and neither does a part that isn't there. An element of your own around several parts has to draw no box: give it the class `contents`. A group with an Input is as wide as its place, and the Input takes the room that is left: `className=\"w-20 flex-none\"` keeps one short. With `render`, the text can be the field's label:",
       code: '<ButtonGroup aria-label="Shop address">\n  <ButtonGroupText render={<label htmlFor="shop" />}>shops.example/</ButtonGroupText>\n  <Input id="shop" name="shop" />\n</ButtonGroup>',
     },
     {
       id: "groups",
       title: "Several groups in a row",
-      text: "Put them into a group with `attached={false}`, as in the last example. It gives them a gap and a name of their own.",
+      text: "Put them into a group with `attached={false}`, as in the last example. It gives them a gap and a name of their own. A joined group never joins the groups inside it.",
     },
   ],
   props: [{ component: "ButtonGroup", rows: buttonGroupProps, inherits: partsNote }],

@@ -21,7 +21,7 @@ export default function ButtonGroupWithInput() {
             Apply
           </Button>
         </ButtonGroup>
-        <FieldDescription>
+        <FieldDescription aria-live="polite">
           {applied ? `${applied} is on your order.` : "One code for each order."}
         </FieldDescription>
       </Field>
