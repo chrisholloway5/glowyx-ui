@@ -369,7 +369,8 @@ const checkboxGroupProps = {
 const radioGroupProps = {
   value: {
     type: "string",
-    description: "The value of the checked option. Use with onValueChange to control the group.",
+    description:
+      "The value of the checked option. Use with onValueChange to control the group. Both keep the type of your values, such as a union of strings.",
   },
   defaultValue: {
     type: "string",
@@ -2456,7 +2457,14 @@ export const componentDocs: ComponentDoc[] = [
         inherits: everyPropOf("toggle", "Base UI Toggle"),
       },
     ],
-    notes: [pressedColourNote],
+    notes: [
+      pressedColourNote,
+      {
+        id: "own-toggle",
+        title: "A toggle of your own",
+        text: "`toggleVariants` gives the classes of a Toggle to one you build yourself. It takes `variant` and `size`, and the element looks pressed while it has `data-pressed`, which Base UI's Toggle sets. Call it in a client component: its file is one.",
+      },
+    ],
     keyboard: [{ keys: "Enter or Space", action: "Presses or releases it." }],
     accessibility:
       "Give an icon-only toggle an aria-label, and the group one too. A toggle is not a form field: use Switch or Checkbox for values a form submits.",
