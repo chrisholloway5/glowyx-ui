@@ -127,25 +127,26 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- sync:groups -->
 
-- **Forms and inputs** (66): Autocomplete, Button, Button Group, Character Count, Checkbox, Checkbox List, Choice Card, Choice Chips, Code Field, Color Picker, Color Swatch Picker, Combobox [and 54 more](https://glowyx-ui.com/docs/components/#forms)
-- **Dates and times** (21): Calendar, Calendar Parts, Date Field, Date Picker, Date Presets, Date Range Field, Date Range Picker, Date Strip, Local Time, Month Picker, Opening Hours, Period Picker [and 9 more](https://glowyx-ui.com/docs/components/#dates)
-- **Data display** (33): Avatar, Badge, Card, Code Block, Command Snippet, Comment, Data Table Bulk Bar, Data Table Filters, Data Table Pagination, Data Table Toolbar, Data Table Views, Description List [and 21 more](https://glowyx-ui.com/docs/components/#data-display)
-- **Media** (24): Audio Player, Avatar Extras, Avatar Upload, Browser Frame, Call Grid, Camera Capture, Device Frame, Document Viewer, Figure, Image, Image Compare, Image Cropper [and 12 more](https://glowyx-ui.com/docs/components/#media)
-- **Navigation** (28): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Load More, Menubar, Mobile Nav, Nav Levels [and 16 more](https://glowyx-ui.com/docs/components/#navigation)
-- **Layout** (17): Aspect Ratio, Container, Grid, Labelled Separator, Layout Item, List and Detail, Overflow List, Resizable Panels, Scroll Area, Scroll Fade, Scroll Row, Separator [and 5 more](https://glowyx-ui.com/docs/components/#layout)
-- **Overlays** (19): Alert Dialog, Bottom Sheet, Confirm, Confirm Popover, Context Menu, Dialog, Dialog Host, Dialog Layout, Drawer, Drawer Layout, Hover Card, Menu [and 7 more](https://glowyx-ui.com/docs/components/#overlays)
-- **Feedback** (29): Alert, Alert Actions, Banner, Callout, Circular Progress, Connection Notice, Cookie Consent, Empty State, Error Boundary, Feedback Prompt, Floating Card, Inline Message [and 17 more](https://glowyx-ui.com/docs/components/#feedback)
-- **Charts** (56): Area Chart, Bar Chart, Bar List, Bar Race Chart, Box Plot, Bump Chart, Calendar Heatmap, Candlestick Chart, Cause Diagram, Chart Annotations, Chart Axis, Chart Frame [and 44 more](https://glowyx-ui.com/docs/components/#charts)
-- **Text effects** (9): Blur Text, Count Up, Gradient Text, Rotating Text, Scramble Text, Shimmer Text, Split Text, Text Highlight, Typewriter
-- **Background effects** (6): Aurora, Beams, Grid Pattern, Particles, Seeded Art, Waves
-- **Interactive effects** (23): Animated List, Auto Height, Beam Connector, Border Beam, Click Burst, Dock, Expanding Card, Expanding Panels, Flip Card, Glow Border, Hover Fill, Hover Highlight [and 11 more](https://glowyx-ui.com/docs/components/#interactive-effects)
-- **Animated icons** (20): Animated Health Icons, Animated Icon, Animated Weather Icons, Chevron Toggle Icon, Copy Check Icon, Favourite Icons, Icon Swap, Layout Toggle Icons, Menu Close Icon, Open Close Icons, Play Pause Icon, Plus Toggle Icon [and 8 more](https://glowyx-ui.com/docs/components/#icons)
-- **Chat and AI** (22): Agent Plan, Conversation List, Conversation Marker, Generated Image, Link Guard, Mask Painter, Message, Message Editor, Microphone Picker, Model Mark, Model Settings, Prompt Commands [and 10 more](https://glowyx-ui.com/docs/components/#ai)
-- **Commerce** (32): Add to Cart Button, Add-on Picker, Address Display, App Store Button, Cart Button, Cart Line, Checkout Section, Coupon Field, Delivery Tracker, Free Shipping Meter, Gift Options, Order Card [and 20 more](https://glowyx-ui.com/docs/components/#commerce)
-- **App templates** (1): Analytics dashboard
-- **Themes** (5): Frosted surfaces, Glowyx theme, Gradients, Lines and edges, Shadows
-- **Typography** (161): Abril Fatface, Academic Pairing, Alfa Slab One, Amiri, Anton, Archivo, Atkinson Hyperlegible Mono, Atkinson Hyperlegible Next, Be Vietnam Pro, Bebas Neue, Big Shoulders, Bitter, and more: 138 under [Fonts](https://glowyx-ui.com/docs/fonts/#typography), 11 under [Components](https://glowyx-ui.com/docs/components/#typography)
-- **Hooks** (102): useAddressState, useAnnounce, useAsyncAction, useAsyncOptions, useAudioLevel, useAutoAdvance, useBreakpoint, useClickOutside, useConfirmPress, useConnection, useControllableState, useCopy [and 90 more](https://glowyx-ui.com/docs/hooks/#hooks)
+- [**Forms and inputs** (66)](https://glowyx-ui.com/docs/categories/forms/): Button, Input, Select, Combobox, Multi Select, Slider, File Upload, Color Picker
+- [**Dates and times** (21)](https://glowyx-ui.com/docs/categories/dates/): Calendar, Date Picker, Date Range Picker, Date Field, Time Picker, Year Calendar, Timer, Opening Hours
+- [**Data display** (33)](https://glowyx-ui.com/docs/categories/data-display/): Table, Virtual List, Sortable List, Card, Badge, Avatar, Timeline, Code Block
+- [**Media** (24)](https://glowyx-ui.com/docs/categories/media/): Image, Lightbox, Image Cropper, Image Compare, Video Player, Audio Player, Waveform, Document Viewer
+- [**Navigation** (28)](https://glowyx-ui.com/docs/categories/navigation/): Tabs, Accordion, Navbar, Sidebar, Breadcrumbs, Pagination, Stepper, Command
+- [**Layout** (17)](https://glowyx-ui.com/docs/categories/layout/): Stack, Grid, Container, Resizable Panels, Scroll Area, List and Detail, Overflow List, Theme Provider
+- [**Overlays** (19)](https://glowyx-ui.com/docs/categories/overlays/): Dialog, Alert Dialog, Drawer, Popover, Tooltip, Menu, Context Menu, Hover Card
+- [**Feedback** (29)](https://glowyx-ui.com/docs/categories/feedback/): Toast, Alert, Banner, Progress, Spinner, Skeleton, Empty State, Cookie Consent
+- [**Charts** (56)](https://glowyx-ui.com/docs/categories/charts/): Line Chart, Bar Chart, Area Chart, Donut Chart, Sparkline, Heatmap, Candlestick Chart, Funnel Chart
+- [**Text effects** (9)](https://glowyx-ui.com/docs/categories/text-effects/): Blur Text, Count Up, Gradient Text, Rotating Text, Scramble Text, Shimmer Text, Split Text, Text Highlight, Typewriter
+- [**Background effects** (6)](https://glowyx-ui.com/docs/categories/background-effects/): Aurora, Beams, Grid Pattern, Particles, Seeded Art, Waves
+- [**Interactive effects** (23)](https://glowyx-ui.com/docs/categories/interactive-effects/): Spotlight Card, Tilt Card, Border Beam, Marquee, Dock, Magnetic, Flip Card, Scroll Scene
+- [**Animated icons** (20)](https://glowyx-ui.com/docs/categories/icons/): Menu Close Icon, Copy Check Icon, Theme Icon, Play Pause Icon, Favourite Icons, Chevron Toggle Icon, Task Status Icon, Animated Weather Icons
+- [**Chat and AI** (22)](https://glowyx-ui.com/docs/categories/ai/): Message, Prompt Input, Prompt Commands, Conversation List, Agent Plan, Tool Approval, Voice Input, Generated Image
+- [**Commerce** (32)](https://glowyx-ui.com/docs/categories/commerce/): Product Card, Price, Variant Picker, Cart Line, Order Summary, Delivery Tracker, Seat Picker, Review Card
+- [**App templates** (1)](https://glowyx-ui.com/docs/blocks/): Analytics dashboard
+- [**Themes and styles** (5)](https://glowyx-ui.com/docs/themes/): Glowyx theme, Frosted surfaces, Gradients, Lines and edges, Shadows
+- [**Typography** (11)](https://glowyx-ui.com/docs/categories/typography/): Link, List, Truncate, Fit Text, Drop Cap, Pull Quote, Sidenote, Search Highlight
+- [**Fonts and pairings** (150)](https://glowyx-ui.com/docs/fonts/): Inter, Geist, Playfair Display, JetBrains Mono, Atkinson Hyperlegible Next, Noto Sans Arabic, Noto Sans JP, Editorial Pairing
+- [**Hooks** (102)](https://glowyx-ui.com/docs/hooks/): useCopy, useHotkey, useMediaQuery, useInView, useUndo, useScrollLock, useDataTable, useVirtualRows
 
 <!-- /sync:groups -->
 

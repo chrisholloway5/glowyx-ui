@@ -86,8 +86,18 @@ describe("the front pages", () => {
 
   it.each(["README.md", "packages/ui/README.md"])("%s counts every group", (page) => {
     const text = read(page).replaceAll("&nbsp;", " ").replaceAll("**", "");
-    for (const [category, count] of Object.entries(counts.categories)) {
-      const group = `${categories[category as keyof typeof categories]} (${count})`;
+    const { typography, themes, ...others } = counts.categories;
+    const groups = [
+      ...Object.entries(others).map(
+        ([category, count]) => [categories[category as keyof typeof others], count] as const,
+      ),
+      ["Themes and styles", themes],
+      // Among so many fonts nobody would find the rest of Typography.
+      [categories.typography, typography - counts.kinds.font],
+      ["Fonts and pairings", counts.kinds.font],
+    ] as const;
+    for (const [title, count] of groups) {
+      const group = `${title} (${count})`;
       expect(text.includes(group), group).toBe(count > 0);
     }
   });
