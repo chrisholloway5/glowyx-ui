@@ -71,6 +71,8 @@ interface List {
   winner: string | null;
   /** A link says that it fits the path, and how well. Returns how it takes that back. */
   claim: (link: string, length: number) => () => void;
+  /** Opens or closes some branches and groups. */
+  change: (values: readonly string[], open: boolean) => void;
 }
 const ListContext = createContext<List | null>(null);
 
@@ -83,12 +85,10 @@ function useList(): List {
 /** Which branches are open. Apart from the rest, so that opening one doesn't draw every link again. */
 interface Openness {
   open: readonly string[];
-  /** Opens or closes some. */
-  change: (values: readonly string[], open: boolean) => void;
   /** False while the page starts: a branch that opens then does so at once, without motion. */
   settled: boolean;
 }
-const OpennessContext = createContext<Openness>({ open: [], change: () => {}, settled: true });
+const OpennessContext = createContext<Openness>({ open: [], settled: true });
 
 /** Where in the list a part is. */
 interface Place {
@@ -109,6 +109,10 @@ interface Branch {
   textId: string;
   panelId: string;
   menuOpen: boolean;
+  /** What the link of its own page is known by when it says that it fits the path. */
+  linkId: string;
+  /** Whether this is the second of two copies of that link, which lets the first one say it. */
+  again?: boolean | undefined;
 }
 const BranchContext = createContext<Branch | null>(null);
 
@@ -195,7 +199,7 @@ export const NavList = forwardRef<HTMLElement, NavListProps>(function NavList(
   useInsertionEffect(() => {
     latest.current = change;
   });
-  const stableChange = useCallback<Openness["change"]>(
+  const stableChange = useCallback<List["change"]>(
     (values, opens) => latest.current(values, opens),
     [],
   );
@@ -218,13 +222,10 @@ export const NavList = forwardRef<HTMLElement, NavListProps>(function NavList(
   }, [collapsed]);
 
   const list = useMemo<List>(
-    () => ({ path, size, variant, truncate, winner, claim }),
-    [path, size, variant, truncate, winner, claim],
+    () => ({ path, size, variant, truncate, winner, claim, change: stableChange }),
+    [path, size, variant, truncate, winner, claim, stableChange],
   );
-  const openness = useMemo<Openness>(
-    () => ({ open, change: stableChange, settled }),
-    [open, stableChange, settled],
-  );
+  const openness = useMemo<Openness>(() => ({ open, settled }), [open, settled]);
   const place = useMemo<Place>(
     () => ({ as: collapsed ? "icons" : "rows", level: 1, trail: [] }),
     [collapsed],
@@ -281,8 +282,8 @@ export const NavList = forwardRef<HTMLElement, NavListProps>(function NavList(
 
 /** Whether a branch is open, and that it opens when the page changes to one in it. */
 function useOpenness(value: string, opens = true) {
-  const { path } = useList();
-  const { open, change, settled } = useContext(OpennessContext);
+  const { path, change } = useList();
+  const { open, settled } = useContext(OpennessContext);
   const { trail } = useContext(PlaceContext);
   const holdsCurrent = opens && value.startsWith("/") && isCurrentPath(value, path);
   // `path` is there so that on another page in it, it opens again.
@@ -413,7 +414,7 @@ export const NavListLabel = forwardRef<HTMLElement, NavListLabelProps>(function 
     "div",
     "nav-list-label",
     icons
-      ? "pointer-events-none relative mx-auto my-2 h-px w-5 bg-border forced-colors:bg-[CanvasText] [li:first-child>&]:h-0"
+      ? "pointer-events-none relative mx-auto my-2 h-px w-5 bg-border forced-colors:bg-[CanvasText] [li:first-child>&]:my-0 [li:first-child>&]:h-0"
       : "flex min-h-8 items-center justify-between gap-2 ps-(--glowyx-nav-list-pad) pe-1 pb-0.5 font-medium text-muted-foreground text-xs wrap-anywhere",
     {
       ...props,
@@ -485,6 +486,8 @@ const BranchItem = forwardRef<HTMLElement, { value: string } & Omit<PartProps<"l
     const place = useContext(PlaceContext);
     const { open, holdsCurrent } = useOpenness(value);
     const [menuOpen, setMenuOpen] = useState(false);
+    const inMenu = useMemo<Place>(() => ({ ...place, as: "menu", level: 0 }), [place]);
+    const linkId = `${id}-link`;
     const branch: Branch = {
       value,
       open,
@@ -492,6 +495,7 @@ const BranchItem = forwardRef<HTMLElement, { value: string } & Omit<PartProps<"l
       textId: `${id}-text`,
       panelId: `${id}-panel`,
       menuOpen,
+      linkId,
     };
     const parts = <BranchContext.Provider value={branch}>{children}</BranchContext.Provider>;
     return usePart(
@@ -505,9 +509,16 @@ const BranchItem = forwardRef<HTMLElement, { value: string } & Omit<PartProps<"l
             // The same parts twice: the first makes a button of them, the second the entries of its menu.
             <Menu open={menuOpen} onOpenChange={setMenuOpen}>
               {parts}
-              <MenuContent side="inline-end" align="start" sideOffset={8} className="max-w-72">
-                <PlaceContext.Provider value={{ ...place, as: "menu", level: 0 }}>
-                  <MenuBranch value={value}>{children}</MenuBranch>
+              <MenuContent
+                side="inline-end"
+                align="start"
+                sideOffset={8}
+                className="max-w-[min(18rem,var(--available-width))]"
+              >
+                <PlaceContext.Provider value={inMenu}>
+                  <MenuBranch value={value} linkId={linkId}>
+                    {children}
+                  </MenuBranch>
                 </PlaceContext.Provider>
               </MenuContent>
             </Menu>
@@ -521,20 +532,40 @@ const BranchItem = forwardRef<HTMLElement, { value: string } & Omit<PartProps<"l
 );
 
 /** An item in a menu, where every branch is open: there is nothing to unfold in there. */
-function MenuBranch({ value, children }: { value?: string | undefined; children: ReactNode }) {
+function MenuBranch({
+  value,
+  linkId,
+  children,
+}: {
+  value?: string | undefined;
+  /** From the icon that opens the menu, where the same link stands already. */
+  linkId?: string | undefined;
+  children: ReactNode;
+}) {
   const id = useId();
   const branch: Branch | null =
     value === undefined
       ? null
-      : { value, open: true, holdsCurrent: false, textId: id, panelId: "", menuOpen: false };
+      : {
+          value,
+          open: true,
+          holdsCurrent: false,
+          textId: `${id}-text`,
+          panelId: "",
+          menuOpen: false,
+          linkId: linkId ?? `${id}-link`,
+          again: linkId !== undefined,
+        };
   return <BranchContext.Provider value={branch}>{children}</BranchContext.Provider>;
 }
 
 const slot = (name: string) => `nav-list-${name}`;
 
-/** The children of a row with their text in an element of its own, and that text. */
-function useRow(children: ReactNode, textId?: string) {
-  const { truncate } = useList();
+const letterSizes = { sm: "text-[0.8125rem]", md: "text-sm", lg: "text-base" };
+
+/** The children of a row with their text in an element of its own, and its name. */
+function useRow(children: ReactNode, textId?: string, label?: string) {
+  const { truncate, size } = useList();
   const icons = useContext(PlaceContext).as === "icons";
   const texts: string[] = [];
   const nodes: ReactNode[] = [];
@@ -565,6 +596,7 @@ function useRow(children: ReactNode, textId?: string) {
   }
   endRun();
   const text = texts.join(" ");
+  const name = label ?? text;
   if (icons) {
     nodes.push(
       // For an item without an icon. With one, it isn't shown.
@@ -572,13 +604,13 @@ function useRow(children: ReactNode, textId?: string) {
         key="letter"
         aria-hidden="true"
         data-slot={slot("letter")}
-        className="font-medium [:has(>[data-slot=nav-list-icon])>&]:hidden"
+        className={cn("font-medium [:has(>[data-slot=nav-list-icon])>&]:hidden", letterSizes[size])}
       >
-        {text.match(/[\p{L}\p{N}]\p{M}*/u)?.[0].toUpperCase() ?? "·"}
+        {name.match(/[\p{L}\p{N}]\p{M}*/u)?.[0].toUpperCase() ?? "·"}
       </span>,
     );
   }
-  return { text, nodes };
+  return { text, name, nodes };
 }
 
 export interface NavListLinkOwnProps {
@@ -600,13 +632,18 @@ export type NavListLinkProps = NavListLinkOwnProps & PartProps<"a">;
 
 /** Whether a link is the current one. Opens the branches around it when it is. */
 function useCurrent({ href, current, match }: NavListLinkOwnProps & { href?: string | undefined }) {
-  const id = useId();
-  const { path, winner, claim } = useList();
+  const ownId = useId();
+  const branch = useContext(BranchContext);
+  const id = branch?.linkId ?? ownId;
+  const { path, winner, claim, change } = useList();
   const { trail } = useContext(PlaceContext);
-  const { change } = useContext(OpennessContext);
   const fits = current ?? (href !== undefined && isCurrentPath(href, path, match));
   const length = current ? Number.POSITIVE_INFINITY : (href?.split(/[?#]/, 1)[0]?.length ?? 0);
-  useBrowserLayoutEffect(() => (fits ? claim(id, length) : undefined), [fits, claim, id, length]);
+  const claims = fits && !branch?.again;
+  useBrowserLayoutEffect(
+    () => (claims ? claim(id, length) : undefined),
+    [claims, claim, id, length],
+  );
   const chosen = fits && (current || winner === id);
   // `path` is there so that on another page of it, they open again.
   useBrowserLayoutEffect(() => {
@@ -651,8 +688,9 @@ function useRowClasses() {
   return cn(
     navItemClasses({ size, variant, collapsed }),
     collapsed
-      ? // What isn't ours, such as a translated name in an element, is a name too.
-        "[&>:not([data-slot])]:sr-only"
+      ? // What isn't ours, such as a translated name, is a name too: in an element, or as bare text
+        // from a component, which only its size can hide.
+        "[&>:not([data-slot])]:sr-only [&]:text-[0px]"
       : // Icon, count and arrow stay on the first line of a long name, beside the button of the row.
         "peer/nav-row items-start pe-(--glowyx-nav-list-end)",
     variant === "line" && "border-s-0",
@@ -671,14 +709,15 @@ export const NavListLink = forwardRef<HTMLElement, NavListLinkProps>(function Na
   const { as } = useContext(PlaceContext);
   const branch = useContext(BranchContext);
   const isCurrent = useCurrent({ href: props.href, current, match });
-  const { text, nodes } = useRow(children, branch?.textId);
+  const { text, name, nodes } = useRow(children, branch?.textId, label);
   const late = useLate(pending);
   const classes = useRowClasses();
-  const name = label ?? text;
+  // Without a text of its own, the row itself names its branch.
+  const nameId = text ? undefined : branch?.textId;
 
   if (as === "menu") {
     return (
-      <MenuLink {...props} disabled={disabled} current={isCurrent} ref={ref}>
+      <MenuLink id={nameId} {...props} disabled={disabled} current={isCurrent} ref={ref}>
         {nodes}
       </MenuLink>
     );
@@ -702,8 +741,7 @@ export const NavListLink = forwardRef<HTMLElement, NavListLinkProps>(function Na
   const link = (
     <LinkPart
       data-slot={slot("link")}
-      // Without a text of its own, the row itself names the button that opens its pages.
-      id={text ? undefined : branch?.textId}
+      id={nameId}
       aria-current={isCurrent ? "page" : undefined}
       aria-busy={pending || undefined}
       data-late={late ? "" : undefined}
@@ -770,16 +808,22 @@ const menuCurrent =
   "aria-[current=page]:font-medium before:absolute before:inset-y-[30%] before:start-0 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 aria-[current=page]:before:opacity-100 forced-colors:before:bg-current";
 
 const MenuLink = forwardRef<HTMLElement, PartProps<"a"> & { disabled: boolean; current: boolean }>(
-  function MenuLink({ disabled, current, className: _row, children, ...props }, ref) {
+  function MenuLink({ disabled, current, className: _row, id, children, ...props }, ref) {
     if (disabled) {
       return (
-        <MenuItem disabled data-slot={slot("menu-link")} ref={ref as ForwardedRef<HTMLDivElement>}>
+        <MenuItem
+          id={id}
+          disabled
+          data-slot={slot("menu-link")}
+          ref={ref as ForwardedRef<HTMLDivElement>}
+        >
           {children}
         </MenuItem>
       );
     }
     return (
       <MenuLinkItem
+        id={id}
         {...(props as object)}
         ref={ref as ForwardedRef<HTMLAnchorElement>}
         data-slot={slot("menu-link")}
@@ -934,7 +978,7 @@ export const NavListSubTrigger = forwardRef<HTMLElement, NavListSubTriggerProps>
 
 function useSubTrigger() {
   const { value, open, panelId } = useBranch("NavListSubTrigger");
-  const { change } = useContext(OpennessContext);
+  const { change } = useList();
   return {
     type: "button",
     "aria-expanded": open,
@@ -1000,8 +1044,8 @@ const SubArrow = forwardRef<HTMLElement, NavListSubTriggerProps>(function SubArr
 });
 
 function SubIcon({ label, children }: NavListSubTriggerOwnProps & { children: ReactNode }) {
-  const { text, nodes } = useRow(children);
-  return <MenuButton name={label ?? text}>{nodes}</MenuButton>;
+  const { name, nodes } = useRow(children, undefined, label);
+  return <MenuButton name={name}>{nodes}</MenuButton>;
 }
 
 /** The name of a branch that has no page, over its pages in a menu. */
@@ -1030,8 +1074,8 @@ export const NavListSub = forwardRef<HTMLElement, NavListSubProps>(function NavL
   { children, ...props },
   ref,
 ) {
-  const { variant } = useList();
-  const { settled, change } = useContext(OpennessContext);
+  const { variant, change } = useList();
+  const { settled } = useContext(OpennessContext);
   const place = useContext(PlaceContext);
   const { value, open, textId, panelId } = useBranch("NavListSub");
   const inside = useMemo<Place>(

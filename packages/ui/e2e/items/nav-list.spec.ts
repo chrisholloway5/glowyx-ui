@@ -127,6 +127,26 @@ test("the focus stays on its entry when the list folds and unfolds", async ({ pa
   await expect(page.locator("[data-slot=nav-list-text]", { hasText: "Help" })).toBeVisible();
 });
 
+test("text from a component of the app's own takes no room among icons", async ({ page }) => {
+  await open(page);
+  await page.keyboard.press("b");
+  const [news, help] = [await box(link(page, "Newsletter")), await box(link(page, "Help"))];
+  expect([news.width, news.height]).toEqual([help.width, help.height]);
+  // The icon stands in the middle, and isn't pushed aside by what can't be seen.
+  const middle = await box(link(page, "Newsletter").locator("svg"));
+  expect(middle.x + middle.width / 2).toBeCloseTo(news.x + news.width / 2, 0);
+});
+
+test("the menu of a branch is no wider than the room beside its icon", async ({ page }) => {
+  await page.setViewportSize({ width: 460, height: 600 });
+  await open(page);
+  await page.keyboard.press("b");
+  await button(page, /Projects/).click();
+  const menu = page.getByRole("menu");
+  await expect.poll(async () => (await box(menu)).right).toBeLessThanOrEqual(460);
+  expect((await box(menu)).x).toBeGreaterThan((await box(button(page, /Projects/))).right);
+});
+
 test("a tooltip names an icon", async ({ page }) => {
   await open(page);
   await page.keyboard.press("b");

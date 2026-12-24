@@ -25,6 +25,9 @@ const icon = (
   </NavListIcon>
 );
 
+/** Text that the list can't see in its children, as from a component that translates. */
+const Translated = () => "Newsletter";
+
 function Example(props: Omit<NavListProps, "label">) {
   return (
     <NavList label="Main" {...props}>
@@ -61,6 +64,12 @@ function Example(props: Omit<NavListProps, "label">) {
       <NavListGroup label="Nothing in here">{[]}</NavListGroup>
       <NavListItem>
         <NavListLink href="#help">{icon}Help</NavListLink>
+      </NavListItem>
+      <NavListItem>
+        <NavListLink href="#news" label="Newsletter">
+          {icon}
+          <Translated />
+        </NavListLink>
       </NavListItem>
     </NavList>
   );

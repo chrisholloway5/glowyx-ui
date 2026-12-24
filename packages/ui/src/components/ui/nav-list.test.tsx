@@ -24,6 +24,14 @@ import {
 
 type Props = Partial<NavListProps>;
 
+/** Text that a list can't see in its children, as from a component that translates. */
+const Translated = ({ text }: { text: string }) => text;
+
+function RouterLink({ href, onDraw }: { href?: string; onDraw: () => void }) {
+  onDraw();
+  return <a href={href}>Team</a>;
+}
+
 function Pages(props: Props) {
   return (
     <NavList label="Settings" {...props}>
@@ -193,6 +201,26 @@ describe("NavList", () => {
     rerender(<Tree path="/projects/apollo/files/7" {...props} />);
     expect(button("Apollo")).toHaveAttribute("aria-expanded", "true");
     expect(button("Guides")).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("doesn't draw the links again when a branch opens or closes", async () => {
+    const drawn = vi.fn();
+    render(
+      <NavList label="Main">
+        <NavListItem>
+          <NavListLink href="/team" render={<RouterLink onDraw={drawn} />} />
+        </NavListItem>
+        <NavListItem value="guides">
+          <NavListSubTrigger>Guides</NavListSubTrigger>
+          <NavListSub />
+        </NavListItem>
+      </NavList>,
+    );
+    await act(() => new Promise((done) => requestAnimationFrame(done)));
+    drawn.mockClear();
+    await userEvent.click(button("Guides"));
+    expect(button("Guides")).toHaveAttribute("aria-expanded", "true");
+    expect(drawn).not.toHaveBeenCalled();
   });
 
   it("lets the caller name the arrow in other words", () => {
@@ -484,6 +512,64 @@ describe("a collapsed NavList", () => {
     await waitFor(() => expect(trigger).toHaveFocus());
   });
 
+  it("marks the branch's own page in the menu too, and once", async () => {
+    render(<Tree collapsed path="/projects" />);
+    const trigger = button("Projects");
+    for (const _ of ["opened", "opened again"]) {
+      await userEvent.click(trigger);
+      const menu = await screen.findByRole("menu");
+      expect(within(menu).getByRole("menuitem", { name: "Projects" })).toHaveAttribute(
+        "aria-current",
+        "page",
+      );
+      expect(document.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
+      await userEvent.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+      expect(trigger).toHaveAttribute("aria-current", "true");
+    }
+  });
+
+  it("asks once for the branch of the page in an open menu, however often it is drawn", async () => {
+    const asked = vi.fn();
+    // A caller that says no, so that there is something to ask for each time.
+    const tree = () => (
+      <Tree collapsed path="/docs/theming" openGroups={[]} onOpenGroupsChange={asked} />
+    );
+    const { rerender } = render(tree());
+    await userEvent.click(button("Guides"));
+    await screen.findByRole("menu");
+    expect(asked).toHaveBeenCalledTimes(1);
+    rerender(tree());
+    expect(asked).toHaveBeenCalledTimes(1);
+  });
+
+  it("takes the letter and the name from the label when a component writes the text", async () => {
+    render(
+      <NavList label="Main" collapsed>
+        <NavListItem value="/reports">
+          <NavListLink href="/reports" label="Reports">
+            <Translated text="Reports" />
+          </NavListLink>
+          <NavListSub>
+            <NavListItem>
+              <NavListLink href="/reports/sales">Sales</NavListLink>
+            </NavListItem>
+          </NavListSub>
+        </NavListItem>
+        <NavListItem value="/guides">
+          <NavListSubTrigger label="Guides">
+            <Translated text="Guides" />
+          </NavListSubTrigger>
+          <NavListSub />
+        </NavListItem>
+      </NavList>,
+    );
+    const letters = document.querySelectorAll("[data-slot=nav-list-letter]");
+    expect(Array.from(letters, (letter) => letter.textContent)).toEqual(["R", "G"]);
+    await userEvent.click(button("Reports"));
+    expect(await screen.findByRole("group", { name: "Reports" })).toBeVisible();
+  });
+
   it("shows a collapsible group even when it was closed, under a line", () => {
     render(
       <NavList label="Main" collapsed>
@@ -582,7 +668,7 @@ describe("the parts of NavList", () => {
     expect(anchor.current).not.toHaveClass("text-muted-foreground");
   });
 
-  it("run the caller's handlers beside their own, and let them prevent it", async () => {
+  it("run the caller's handlers beside their own", () => {
     const onClick = vi.fn();
     render(
       <NavList label="Main">
