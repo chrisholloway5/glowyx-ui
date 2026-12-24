@@ -1,6 +1,6 @@
 {
   "title": "Type",
-  "description": "Faces, sizes, line heights and weights. Every size is multiplied by the two factors.",
+  "description": "Faces, sizes, line heights and weights. Every size is multiplied by the two factors. A title that grows with the room it has takes its step as the largest size, and keeps its smallest.",
   "tokens": {
     "glowyx-font-sans": {
       "type": "font",

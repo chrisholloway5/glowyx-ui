@@ -2,4 +2,4 @@
 "glowyx-ui": minor
 ---
 
-Add the type variables to the list and to `tokens.json`: a ladder of twelve sizes, the fifteen text styles, and `--glowyx-type-scale`, one factor that makes the text parts of a section larger or smaller.
+Add variables for type: a ladder of twelve sizes, the fifteen text styles, and `--glowyx-type-scale`, one factor that makes the headline of a Hero, lists and all text from `textClasses` larger or smaller in a section. `tokens.json` has those that are a plain number or length.

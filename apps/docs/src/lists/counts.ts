@@ -41,7 +41,7 @@ export const counts = {
     hooks: 83,
   },
   /** CSS variables that an app may set. */
-  variables: 36,
+  variables: 187,
   /** Ready values for them: the colours of each theme, by day and by night, and each named shadow. */
   styles: 136,
 } as const;
