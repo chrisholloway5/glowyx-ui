@@ -46,9 +46,9 @@ export interface FieldTriggerOwnProps {
   /** The look: a border, a soft fill, or neither until it has the focus. Default `"outline"`, or what a `FieldVariantProvider` around it says. */
   variant?: FieldVariant | undefined;
   /** What shows while FieldTriggerValue is empty. Screen readers read it as a hint, not as the value. */
-  placeholder?: ReactNode;
+  placeholder?: ReactNode | undefined;
   /** An icon before the value. Decoration, so it isn't read. */
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
   /** Where the value stands: at the start, or at the end for amounts. Default `"start"`. */
   align?: "start" | "end" | undefined;
   /** Shows a button that clears the value while there is one. Default `false`. */
@@ -175,7 +175,11 @@ export const FieldTrigger = forwardRef<HTMLButtonElement, FieldTriggerProps>(fun
           )}
           <span
             data-slot="field-trigger-content"
-            className={cn("flex min-w-0 flex-1", align === "end" && "text-end tabular-nums")}
+            className={cn(
+              "flex min-w-0 flex-1",
+              // The second one is for a placeholder, and for words beside a picture.
+              align === "end" && "text-end *:justify-end tabular-nums",
+            )}
           >
             {children ?? <FieldTriggerValue />}
           </span>

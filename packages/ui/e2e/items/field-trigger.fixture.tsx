@@ -59,9 +59,24 @@ function Color() {
   );
 }
 
+/** Amounts, and what stands there while there is none. */
+function Amounts() {
+  return (
+    <div style={{ width: 240, margin: 16 }}>
+      <FieldTrigger aria-label="Sum" align="end">
+        <FieldTriggerValue data-testid="sum">
+          <span>12.00</span>
+        </FieldTriggerValue>
+      </FieldTrigger>
+      <FieldTrigger aria-label="No sum" align="end" placeholder="0.00" />
+    </div>
+  );
+}
+
 createRoot(document.getElementById("root") as HTMLElement).render(
   <div>
     <Color />
     <Sizes />
+    <Amounts />
   </div>,
 );

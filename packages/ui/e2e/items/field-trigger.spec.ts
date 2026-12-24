@@ -48,3 +48,14 @@ test("its popup is as wide as the field, and the clear button opens nothing", as
   await expect(trigger).toBeFocused();
   await expect(popup).toHaveCount(0);
 });
+
+test("an amount and its placeholder both stand at the end", async ({ page }) => {
+  await open(page);
+  for (const name of ["Sum", "No sum"]) {
+    const trigger = page.getByRole("combobox", { name, exact: true });
+    const value = await box(trigger.locator("[data-slot=field-trigger-value]"));
+    const text = await box(trigger.locator("[data-slot=field-trigger-value] > span"));
+    expect(text.x + text.width, name).toBeCloseTo(value.x + value.width, 0);
+    expect(text.x - value.x, name).toBeGreaterThan(50);
+  }
+});

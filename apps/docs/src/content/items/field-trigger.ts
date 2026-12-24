@@ -110,6 +110,12 @@ export default {
       code: "<FormValue value={seat} required focusRef={trigger}>\n  {(field) => (\n    <Popover>\n      <PopoverTrigger ref={trigger} render={<FieldTrigger {...field} />} />\n      …\n    </Popover>\n  )}\n</FormValue>",
     },
     {
+      id: "value",
+      title: "What stands in it",
+      text: "`FieldTriggerValue` takes text, `chips`, or anything that isn't a control. An icon that belongs to the field goes in `icon`. When one stands beside words in the value, put the words in a `<span>`, so that a long text ends in dots.",
+      code: "<FieldTriggerValue>\n  <Flag country={country} />\n  <span>{country.name}</span>\n</FieldTriggerValue>",
+    },
+    {
       id: "width",
       title: "As wide as the field",
       text: "In the popover, `--anchor-width` is the width of the field, border included.",
