@@ -235,8 +235,10 @@ function nextDay(day: PlainDate, today: PlainDate, threshold: number): PlainDate
       next = clampDate(addDays(day, (count + 1) * 7), null, addMonths(day, 1));
     } else next = addMonths(day, (count + 1) * (unit === "year" ? 12 : 1));
     if (Number.isFinite(edge)) next = clampDate(next, null, addDays(day, edge));
+  } else if (threshold <= 0) {
+    return null;
   } else if (away >= threshold) {
-    next = addDays(day, 1 - Math.max(edge, 1));
+    next = addDays(day, 1 - edge);
   } else {
     const { unit, count } = inDays(today, day);
     if (unit === "day") next = addDays(today, 1);

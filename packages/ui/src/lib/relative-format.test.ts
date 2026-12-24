@@ -136,6 +136,8 @@ describe("nextRelativeChange", () => {
     expect(wait("2026-12-24T09:15:00Z", "2026-12-24T22:30:00Z")).toBe(30 * MINUTE);
     expect(wait("2026-12-22", NOW)).toBe(10 * HOUR);
     expect(wait("2026-12-10", NOW, 7)).toBe(Number.POSITIVE_INFINITY);
+    // Always the date, also on the day itself.
+    expect(wait("2026-12-31", NOW, 0)).toBe(Number.POSITIVE_INFINITY);
   });
 
   it("wakes up neither too early nor too late", () => {
