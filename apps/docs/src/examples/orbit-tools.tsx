@@ -20,10 +20,10 @@ export default function OrbitTools() {
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-4">
       <Orbit paused={paused}>
-        <span className="flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-          <Sparkles aria-hidden="true" className="size-7" />
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground sm:size-14">
+          <Sparkles aria-hidden="true" className="size-6 sm:size-7" />
         </span>
-        <OrbitRing aria-label="Built in" radius={0.56} reverse itemSize={40}>
+        <OrbitRing aria-label="Built in" radius={0.5} reverse itemSize={36}>
           <OrbitItem>
             <Mail aria-label="Mail" />
           </OrbitItem>
