@@ -285,6 +285,9 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
               data-told={stopped === undefined ? undefined : ""}
               data-stopped={held && !ends ? "" : undefined}
               className={cn(
+                // The stage is the window of what stands on it: a bar that is fixed to the window's edge
+                // would lie under the site's own header.
+                "contain-layout",
                 "relative flex min-w-0 flex-col bg-background @3xl:sticky @3xl:top-(--head) @3xl:h-full",
                 // Beside a long column of controls it stays in sight, and the piece near its top.
                 stage !== "fill" &&
