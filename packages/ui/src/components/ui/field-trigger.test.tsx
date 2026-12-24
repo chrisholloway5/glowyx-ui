@@ -5,6 +5,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { FieldVariantProvider } from "../../hooks/field-variant-provider.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./dialog.js";
@@ -239,8 +240,10 @@ describe("FieldTrigger", () => {
       </FieldVariantProvider>,
     );
     const [one, two] = screen.getAllByRole("combobox").map((each) => each.parentElement);
-    expect(one).toHaveClass("[--field-bg:var(--muted)]", "h-10");
-    expect(two).toHaveClass("h-11", "w-40");
+    expect(defaultClasses(one)).toEqual(
+      expect.arrayContaining(["[--field-bg:var(--muted)]", "h-10"]),
+    );
+    expect(defaultClasses(two)).toEqual(expect.arrayContaining(["h-11", "w-40"]));
     expect(two).not.toHaveClass("w-full");
   });
 

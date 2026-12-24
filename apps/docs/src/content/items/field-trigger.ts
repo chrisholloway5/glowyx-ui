@@ -168,4 +168,12 @@ export default {
   ],
   accessibility:
     "The button has the role `combobox`, whose text is the value, so give it a name: `aria-label`, or a Field with FormValue. Give the popup a title, such as PopoverTitle. The clear button stands beside the trigger and not in it. Chips without room are read all the same.",
+  variables: [
+    {
+      name: "--glowyx-field-trigger-chip-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.75)",
+      description: "The corner of a chosen value.",
+    },
+  ],
 } as const satisfies Item;

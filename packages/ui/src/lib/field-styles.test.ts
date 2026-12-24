@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { describe, expect, it } from "vitest";
+import { defaultClasses } from "../../test/default-classes.js";
 import { buttonVariants } from "./button-variants.js";
 import { type FieldSize, fieldClasses } from "./field-styles.js";
 
@@ -25,14 +26,16 @@ describe("fieldClasses", () => {
   });
 
   it.each(sizes)("is as high as a button of the same size: %s", (size) => {
-    expect(buttonVariants({ size }).split(" ")).toContain(fieldClasses.height[size]);
+    expect(defaultClasses(buttonVariants({ size }))).toEqual(
+      expect.arrayContaining(defaultClasses(fieldClasses.height[size])),
+    );
   });
 
   it.each(sizes)("keeps its text at 16px under a finger, so iOS doesn't zoom in: %s", (size) => {
     const classes = fieldClasses.text[size].split(" ");
-    if (classes.includes("text-base")) return;
-    expect(classes).toContain("[--field-text:1rem]");
+    const base = size === "lg" ? "--theme(--text-base)" : "1rem";
+    expect(classes).toContain(`[--field-text:${base}]`);
     // It undoes the smaller step from a breakpoint up.
-    expect(classes).toContain("pointer-coarse:[--field-text:1rem]");
+    expect(classes).toContain(`pointer-coarse:[--field-text:${base}]`);
   });
 });

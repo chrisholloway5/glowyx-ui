@@ -55,4 +55,58 @@ export default {
     "Give every input a visible label. Put it in a Field with a FieldLabel: the label names the input, and a FieldDescription or FieldError is read after it. See Field.",
   motion:
     "The border and focus ring change over 150 ms. With reduced motion on, they change at once.",
+  variables: [
+    {
+      name: "--glowyx-input-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-input-height-sm",
+      default: "var(--glowyx-control-sm, 2rem)",
+      description: "The height of a small one.",
+    },
+    {
+      name: "--glowyx-input-height-md",
+      default: "var(--glowyx-control-md, 2.5rem)",
+      description: "The height of the middle one.",
+    },
+    {
+      name: "--glowyx-input-height-lg",
+      default: "var(--glowyx-control-lg, 2.75rem)",
+      description: "The height of a large one.",
+    },
+    {
+      name: "--glowyx-input-pad-sm",
+      default: "var(--glowyx-pad-field-sm, 0.625rem)",
+      description: "The space at the sides of a small one.",
+    },
+    {
+      name: "--glowyx-input-pad-md",
+      default: "var(--glowyx-pad-field-md, 0.75rem)",
+      description: "The space at the sides of the middle one.",
+    },
+    {
+      name: "--glowyx-input-pad-lg",
+      default: "var(--glowyx-pad-field-lg, 1rem)",
+      description: "The space at the sides of a large one.",
+    },
+    {
+      name: "--glowyx-input-bg",
+      type: "color",
+      default: "var(--background)",
+      description: "The fill.",
+    },
+    {
+      name: "--glowyx-input-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line around it.",
+    },
+    {
+      name: "--glowyx-input-text",
+      default: "var(--glowyx-control-text-md, 0.875rem)",
+      description: "The text, at every size; a phone keeps 16px, or iOS would zoom in.",
+    },
+  ],
 } as const satisfies Item;

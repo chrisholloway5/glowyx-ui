@@ -209,4 +209,17 @@ export default {
     "Label the input with FieldLabel or a Label's htmlFor. Put a ComboboxEmpty in the list so people hear when nothing matches. ComboboxGroupLabel names a group of options and must sit inside a ComboboxGroup.",
   motion:
     "The list fades and scales in over 150 ms; with reduced motion it appears at once. It draws every option that matches, so pass limit={50} above a few hundred: on a processor slowed down four times, a list of 10,000 took over three seconds to open without it, and half a second with it.",
+  variables: [
+    {
+      name: "--glowyx-combobox-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      description: "The corner of the field.",
+    },
+    {
+      name: "--glowyx-combobox-list-height",
+      default: "19.5rem",
+      description: "The most height of the open list.",
+    },
+  ],
 } as const satisfies Item;

@@ -37,4 +37,18 @@ export default {
   ],
   accessibility:
     "Use Label outside a Field. Inside a Field, use FieldLabel: it finds its control by itself. Put a sentence with links into one <span>: a label sets its parts side by side, so each link and each run of text would get a column of its own. If the sentence wraps, give the label items-start and the checkbox mt-px, so the box stays beside the first line.",
+  variables: [
+    { name: "--glowyx-label-text", default: "0.875rem", description: "The text." },
+    {
+      name: "--glowyx-label-weight",
+      type: "number",
+      default: "500",
+      description: "How bold it is.",
+    },
+    {
+      name: "--glowyx-label-gap",
+      default: "var(--glowyx-gap-inline, 0.5rem)",
+      description: "Between the words and the mark beside them.",
+    },
+  ],
 } as const satisfies Item;

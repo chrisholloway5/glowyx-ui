@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { describe, expect, it } from "vitest";
+import { defaultClasses } from "../../test/default-classes.js";
 import { fieldClasses } from "./field-styles.js";
 import { type FieldVariant, fieldVariants } from "./field-variants.js";
 
@@ -12,7 +13,7 @@ describe("fieldVariants", () => {
   });
 
   it.each(looks)("replaces the border colour, the fill and the shadow of the box: %s", (look) => {
-    const classes = cn(fieldClasses.box, fieldVariants[look]).split(" ");
+    const classes = defaultClasses(cn(fieldClasses.box, fieldVariants[look]));
     expect(classes).not.toContain("border-input");
     expect(classes).not.toContain("shadow-xs");
     expect(classes).not.toContain("[--field-bg:var(--background)]");

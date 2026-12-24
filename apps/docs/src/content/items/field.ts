@@ -91,4 +91,11 @@ export default {
   variants: { axes: { description: [true, false], state: ["default", "invalid", "disabled"] } },
   accessibility:
     "FieldLabel names the control. FieldDescription and FieldError are read after its name. Only a Switch in a FieldItem needs help with that: give the FieldDescription an id and pass it to the Switch as aria-describedby. In a label that holds links, put the whole sentence in one span: see Label.",
+  variables: [
+    {
+      name: "--glowyx-field-gap",
+      default: "0.375rem",
+      description: "Between label, control and message.",
+    },
+  ],
 } as const satisfies Item;

@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { describe, expect, it } from "vitest";
+import { defaultClasses } from "../../test/default-classes.js";
 import { chipClasses } from "./chip-styles.js";
 import { type FieldSize, fieldClasses } from "./field-styles.js";
 import { fieldVariants } from "./field-variants.js";
@@ -8,7 +9,7 @@ const sizes: FieldSize[] = ["sm", "md", "lg"];
 
 /** The number in the one class that starts with `name`: a quarter of a rem each, 4px. */
 const steps = (classes: string, name: string) => {
-  const found = classes.split(" ").filter((each) => each.startsWith(`${name}-`));
+  const found = defaultClasses(classes).filter((each) => each.startsWith(`${name}-`));
   expect(found, name).toHaveLength(1);
   return Number(found[0]?.slice(name.length + 1)) * 4;
 };
@@ -33,7 +34,7 @@ describe("chipClasses", () => {
 
   it("takes the place of the tone when it is wrong", () => {
     const { chip, tone, size, invalid } = chipClasses;
-    const classes = cn(chip, tone.default, size.md, invalid).split(" ");
+    const classes = defaultClasses(cn(chip, tone.default, size.md, invalid));
     expect(classes).toEqual(expect.arrayContaining(["border", ...invalid.split(" ")]));
     expect(classes).not.toContain("border-border");
     expect(classes).not.toContain("text-foreground");

@@ -13,15 +13,15 @@ export const chipClasses = {
    * grows from there.
    */
   row: {
-    sm: "flex min-h-8 flex-wrap items-center gap-x-1 gap-y-0.5 px-1 py-1",
-    md: "flex min-h-10 flex-wrap items-center gap-x-1 gap-y-0.5 px-1.5 py-1.5",
-    lg: "flex min-h-11 flex-wrap items-center gap-x-1.5 gap-y-0.5 px-1.5 py-1.5",
+    sm: "flex min-h-(--glowyx-control-sm,--spacing(8)) flex-wrap items-center gap-x-1 gap-y-0.5 px-1 py-1",
+    md: "flex min-h-(--glowyx-control-md,--spacing(10)) flex-wrap items-center gap-x-1 gap-y-0.5 px-1.5 py-1.5",
+    lg: "flex min-h-(--glowyx-control-lg,--spacing(11)) flex-wrap items-center gap-x-1.5 gap-y-0.5 px-1.5 py-1.5",
   },
   /** The box. One that takes the focus itself, as Combobox's chips do, shows it. */
   chip: [
     // Without a button at its end, it has as much room there as at its start.
-    "inline-flex min-w-0 max-w-full items-center gap-1 rounded-sm border ps-2 pe-2 has-[button]:pe-1",
-    "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-hidden",
+    "inline-flex min-w-0 max-w-full items-center gap-1 rounded-(--glowyx-field-trigger-chip-radius,--theme(--radius-sm)) border-(length:--glowyx-line,1px) ps-2 pe-2 has-[button]:pe-1",
+    "focus-visible:border-ring focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:outline-hidden",
     "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText]",
   ].join(" "),
   tone: {
@@ -43,7 +43,7 @@ export const chipClasses = {
    * "Remove Berlin".
    */
   remove: [
-    "relative inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent text-muted-foreground",
+    "relative inline-flex size-4 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full bg-transparent text-muted-foreground",
     "after:absolute after:-inset-1 after:content-['']",
     "hover:bg-foreground/12 hover:text-foreground",
     "focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden",

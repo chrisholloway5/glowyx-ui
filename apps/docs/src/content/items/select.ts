@@ -160,4 +160,22 @@ export default {
     "Name it with SelectFieldLabel, or with aria-label on SelectTrigger. The trigger is read as a combobox with its value. SelectGroupLabel names a group of options and must sit inside a SelectGroup; shadcn/ui calls that part SelectLabel.",
   motion:
     "The list fades and scales in over 150 ms; with reduced motion it appears at once. With a mouse, the open list lines the chosen option up with the trigger; set alignItemWithTrigger={false} to open it below.",
+  variables: [
+    {
+      name: "--glowyx-select-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      description: "The corner of the field.",
+    },
+    {
+      name: "--glowyx-select-item-height",
+      default: "revert-layer",
+      description: "The least height of a row; by itself a row is as high as its text.",
+    },
+    {
+      name: "--glowyx-select-list-height",
+      default: "100dvh",
+      description: "The most height of the open list; it never gets higher than the room there is.",
+    },
+  ],
 } as const satisfies Item;

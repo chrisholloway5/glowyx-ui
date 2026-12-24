@@ -82,7 +82,10 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
     <BaseForm
       ref={ref}
       data-slot="form"
-      className={mergeClassName("relative flex flex-col gap-6", className)}
+      className={mergeClassName(
+        "relative flex flex-col gap-(--glowyx-form-gap,var(--glowyx-gap-group,--spacing(6)))",
+        className,
+      )}
       errors={given.errors}
       onResetCapture={(event) => {
         onResetCapture?.(event);

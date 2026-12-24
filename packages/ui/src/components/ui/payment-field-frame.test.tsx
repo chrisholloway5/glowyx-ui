@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { FieldVariantProvider } from "../../hooks/field-variant-provider.js";
 import {
   PaymentFieldFrame,
@@ -163,7 +164,7 @@ describe("PaymentFieldFrame", () => {
       </FieldVariantProvider>,
     );
     expect(slot("box")).toHaveAttribute("data-variant", "outline");
-    expect(slot("box")).toHaveClass("min-h-11");
+    expect(defaultClasses(slot("box"))).toEqual(expect.arrayContaining(["min-h-11"]));
     expect(slot("box")).toHaveStyle({ minHeight: "80px" });
   });
 

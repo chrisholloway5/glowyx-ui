@@ -53,4 +53,23 @@ export default {
     "Label it like Input. autoGrow uses CSS field-sizing; in browsers without it, the field keeps its height and scrolls. Give it a max height so it cannot push the page down without limit.",
   motion:
     "The border and focus ring change over 150 ms. With reduced motion on, they change at once.",
+  variables: [
+    {
+      name: "--glowyx-textarea-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      description: "The corner.",
+    },
+    { name: "--glowyx-textarea-min-height", default: "5rem", description: "The least height." },
+    {
+      name: "--glowyx-textarea-pad",
+      default: "var(--glowyx-pad-field-md, 0.75rem)",
+      description: "The space inside; 0.5rem above and below while it isn't set.",
+    },
+    {
+      name: "--glowyx-textarea-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line around it.",
+    },
+  ],
 } as const satisfies Item;

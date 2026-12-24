@@ -10,11 +10,10 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 const textareaClasses = [
   fieldClasses.box,
-  fieldClasses.padding.md,
   fieldClasses.text.md,
   fieldClasses.typing,
   fieldClasses.states,
-  "flex min-h-20 resize-y py-2",
+  "flex min-h-(--glowyx-textarea-min-height,--spacing(20)) rounded-(--glowyx-textarea-radius,var(--glowyx-radius-field,--theme(--radius-md))) border-(length:--glowyx-textarea-line,var(--glowyx-line,1px)) px-(--glowyx-textarea-pad,var(--glowyx-pad-field-md,--spacing(3))) resize-y py-(--glowyx-textarea-pad,--spacing(2))",
 ];
 
 export interface TextareaOwnProps {

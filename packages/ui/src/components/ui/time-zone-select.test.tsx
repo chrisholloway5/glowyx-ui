@@ -5,6 +5,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Field, FieldLabel } from "./field.js";
 import { TimeZoneSelect, type TimeZoneSelectProps, timeZoneGroups } from "./time-zone-select.js";
 
@@ -291,7 +292,9 @@ describe("TimeZoneSelect", () => {
     const ref = createRef<HTMLInputElement>();
     render(<TimeZoneSelect ref={ref} aria-label="Zone" size="sm" className="w-60" zones={zones} />);
     expect(ref.current).toBe(screen.getByRole("combobox", { name: "Zone" }));
-    expect(ref.current?.parentElement).toHaveClass("w-60", "h-8");
+    expect(defaultClasses(ref.current?.parentElement)).toEqual(
+      expect.arrayContaining(["w-60", "h-8"]),
+    );
   });
 
   it("is drawn on a server without a clock, and taken over without a complaint", async () => {

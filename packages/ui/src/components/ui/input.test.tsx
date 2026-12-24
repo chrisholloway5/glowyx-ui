@@ -3,6 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Input } from "./input.js";
 
 describe("Input", () => {
@@ -41,10 +42,12 @@ describe("Input", () => {
         <Input aria-label="Tall" size="lg" className="h-14" />
       </>,
     );
-    expect(screen.getByLabelText("Small")).toHaveClass("h-8");
-    expect(screen.getByLabelText("Middle")).toHaveClass("h-10");
-    expect(screen.getByLabelText("Large")).toHaveClass("h-11");
-    expect(screen.getByLabelText("Tall")).toHaveClass("h-14");
+    expect(defaultClasses(screen.getByLabelText("Small"))).toEqual(expect.arrayContaining(["h-8"]));
+    expect(defaultClasses(screen.getByLabelText("Middle"))).toEqual(
+      expect.arrayContaining(["h-10"]),
+    );
+    expect(defaultClasses(screen.getByLabelText("Large"))).toContain("h-11");
+    expect(defaultClasses(screen.getByLabelText("Tall"))).toContain("h-14");
     expect(screen.getByLabelText("Tall")).not.toHaveClass("h-11");
     // HTML's size is a number of characters.
     expect(screen.getByLabelText("Small")).not.toHaveAttribute("size");

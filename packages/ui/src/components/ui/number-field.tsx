@@ -17,25 +17,29 @@ import {
 
 // The frame is the root, where a caller's className goes. The steppers sit inside it, so it has less
 // padding at its sides than Input.
-const frameClasses = [fieldClasses.box, fieldClasses.frameStates, "px-1 text-center"];
+const frameClasses = [
+  fieldClasses.box,
+  fieldClasses.frameStates,
+  "rounded-(--glowyx-number-field-radius,var(--glowyx-radius-field,--theme(--radius-md))) px-1 text-center",
+];
 
 const inputClasses = [
   fieldClasses.typing,
   // The text is the frame's. The width is there for narrow rows: without it, the input asks for the
   // browser's 20 characters.
-  "h-full min-h-6 w-full min-w-0 flex-1 border-0 bg-transparent text-[length:inherit] text-inherit tabular-nums [text-align:inherit]",
+  "h-full min-h-(--glowyx-target,--spacing(6)) w-full min-w-0 flex-1 border-0 bg-transparent text-[length:inherit] text-inherit tabular-nums [text-align:inherit]",
   // A number that is cut off would read as another number.
-  "text-ellipsis outline-none disabled:cursor-not-allowed",
+  "text-ellipsis outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
 ];
 
 // Button's ghost look: the hover fill and the full-strength focus ring. A square 3px clear of the
 // frame, so 24, 32 or 36px at the three sizes, and never less than the 24px a finger needs.
 const stepperClasses = [
-  "inline-flex aspect-square h-[calc(100%-6px)] min-h-6 shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "inline-flex aspect-square [:where(&)]:w-(--glowyx-number-field-step-width,revert-layer) h-[calc(100%-6px)] min-h-(--glowyx-target,--spacing(6)) shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
-  "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:invisible",
+  "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 data-readonly:invisible",
   "forced-colors:data-disabled:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];

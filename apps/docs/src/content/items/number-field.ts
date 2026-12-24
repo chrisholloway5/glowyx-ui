@@ -141,4 +141,17 @@ export default {
     "Label it with FieldLabel, or with a Label whose htmlFor matches the id you pass. Don't put a Label around it: the input's name would hold the names of its buttons too. Tab skips the minus and plus buttons; the arrow keys do the same job. Pass locale when the page renders on the server, so the server and the browser format the number the same way.",
   motion:
     "The frame's ring and the buttons' colours change over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-number-field-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-field, calc(var(--radius) * 0.875))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-number-field-step-width",
+      default: "revert-layer",
+      description: "The width of the plus and the minus; by itself they are square.",
+    },
+  ],
 } as const satisfies Item;

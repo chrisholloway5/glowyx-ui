@@ -34,17 +34,17 @@ const RowContext = createContext<Row | null>(null);
 
 /** As high as an Input of the same size, and higher when what is inside needs it. */
 const boxHeights: Record<FieldSize, string> = {
-  sm: "min-h-8 gap-2 py-0.5",
-  md: "min-h-10 gap-2 py-1",
-  lg: "min-h-11 gap-2.5 py-1",
+  sm: "min-h-(--glowyx-control-sm,--spacing(8)) gap-2 py-0.5",
+  md: "min-h-(--glowyx-control-md,--spacing(10)) gap-2 py-1",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11)) gap-2.5 py-1",
 };
 
 /** An Input's states, told by props: nobody outside a frame of another site can see its focus. */
 const boxStates = [
-  "data-focused:border-ring data-focused:ring-[3px] data-focused:ring-ring",
-  "data-invalid:border-destructive data-invalid:ring-[3px] data-invalid:ring-destructive/25",
+  "data-focused:border-ring data-focused:ring-(length:--glowyx-ring-width,3px) data-focused:ring-ring",
+  "data-invalid:border-destructive data-invalid:ring-(length:--glowyx-ring-width,3px) data-invalid:ring-destructive/25",
   "data-focused:data-invalid:border-destructive data-focused:data-invalid:ring-destructive",
-  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+  "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
   // Forced colours paint over the red and draw no ring.
   "forced-colors:data-invalid:border-2 forced-colors:data-invalid:border-dashed",
   "forced-colors:data-focused:outline-2 forced-colors:data-focused:outline-[Highlight]",

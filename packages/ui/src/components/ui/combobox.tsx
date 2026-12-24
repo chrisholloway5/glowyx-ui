@@ -12,24 +12,29 @@ import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
-const frameClasses = ["relative flex items-center", fieldClasses.box, fieldClasses.frameStates];
+const frameClasses = [
+  "relative flex items-center",
+  fieldClasses.box,
+  fieldClasses.frameStates,
+  "rounded-(--glowyx-combobox-radius,var(--glowyx-radius-field,--theme(--radius-md)))",
+];
 
 const inputClasses = [
   "h-full min-w-0 flex-1 text-ellipsis border-0 bg-transparent py-1 text-foreground",
   // The browser paints an autofilled input in a colour of its own, right into its corners.
   "rounded-s-[inherit]",
-  "outline-none disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  "outline-none disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
   fieldClasses.typing,
 ];
 
 // Button's ghost look: the hover fill and the full-strength focus ring.
 const iconButtonClasses = [
-  "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[calc(var(--radius)*4)] bg-transparent text-muted-foreground",
+  "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
-  "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+  "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
   // The frame dims them. `disabled:` is for a native disabled fieldset, which sets no data-disabled.
-  "disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
+  "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
 
@@ -281,11 +286,11 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
                 popupClasses.surface,
                 "flex w-(--combobox-width,var(--anchor-width)) flex-col",
                 // This height cuts a row through its text, which says that the list goes on.
-                "max-h-[min(var(--available-height),var(--combobox-max-height,19.5rem))]",
+                "max-h-[min(var(--available-height),var(--combobox-max-height,var(--glowyx-combobox-list-height,19.5rem)))]",
                 // With a ComboboxSearch in it, which measures the whole list and sets the width. Only
                 // the variables change, so that a size in className still wins.
                 "min-h-(--combobox-min-height,auto)",
-                "has-[[data-slot=combobox-search]]:[--combobox-max-height:22.25rem] has-[[data-slot=combobox-search]]:[--combobox-width:max-content]",
+                "has-[[data-slot=combobox-search]]:[--combobox-max-height:var(--glowyx-combobox-list-height,22.25rem)] has-[[data-slot=combobox-search]]:[--combobox-width:max-content]",
                 "data-[side=top]:has-[[data-slot=combobox-search]]:[--combobox-min-height:min(var(--combobox-height,0px),var(--available-height),22.25rem)]",
               ),
               className,

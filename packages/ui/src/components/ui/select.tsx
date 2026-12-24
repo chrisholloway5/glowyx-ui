@@ -15,8 +15,9 @@ import { popupClasses } from "../../lib/popup-styles.js";
 
 const triggerClasses = [
   "flex items-center justify-between gap-2 py-1",
-  "cursor-default select-none whitespace-nowrap",
+  "cursor-(--glowyx-cursor-choice,default) select-none whitespace-nowrap",
   fieldClasses.box,
+  "rounded-(--glowyx-select-radius,var(--glowyx-radius-field,--theme(--radius-md)))",
   fieldClasses.states,
   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
 ];
@@ -247,7 +248,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           className={mergeClassName(
             cn(
               popupClasses.surface,
-              "relative flex max-h-(--available-height) min-w-(--anchor-width) flex-col data-[side=none]:max-h-none",
+              "relative flex max-h-[min(var(--available-height),var(--glowyx-select-list-height,100dvh))] min-w-(--anchor-width) flex-col data-[side=none]:max-h-none",
             ),
             className,
           )}
@@ -296,7 +297,10 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(function S
     <BaseSelect.Item
       ref={ref}
       data-slot="select-item"
-      className={mergeClassName(popupClasses.item, className)}
+      className={mergeClassName(
+        [popupClasses.item, "[:where(&)]:min-h-(--glowyx-select-item-height,revert-layer)"],
+        className,
+      )}
       {...props}
     >
       <BaseSelect.ItemText data-slot="select-item-text" className={itemTextClasses}>

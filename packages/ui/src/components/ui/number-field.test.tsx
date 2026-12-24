@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
 import { Label } from "./label.js";
 import { NumberField } from "./number-field.js";
@@ -248,11 +249,11 @@ describe("NumberField", () => {
   it("takes its height from size, and lets a height in className win", () => {
     const ref = createRef<HTMLDivElement>();
     const { rerender } = render(<NumberField ref={ref} aria-label="Guests" />);
-    expect(ref.current).toHaveClass("h-10");
+    expect(defaultClasses(ref.current)).toEqual(expect.arrayContaining(["h-10"]));
     rerender(<NumberField ref={ref} aria-label="Guests" size="sm" />);
-    expect(ref.current).toHaveClass("h-8");
+    expect(defaultClasses(ref.current)).toEqual(expect.arrayContaining(["h-8"]));
     rerender(<NumberField ref={ref} aria-label="Guests" size="lg" />);
-    expect(ref.current).toHaveClass("h-11");
+    expect(defaultClasses(ref.current)).toContain("h-11");
     rerender(<NumberField ref={ref} aria-label="Guests" size="lg" className="h-14" />);
     expect(ref.current).toHaveClass("h-14");
     expect(ref.current).not.toHaveClass("h-11");
