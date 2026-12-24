@@ -11,7 +11,7 @@ import type { Library } from "../items/library.ts";
 import { countsOf, drawingFiles } from "./docs-lists.ts";
 import { picks } from "./front-picks.ts";
 
-const site = "https://glowyx-ui.com";
+export const site = "https://glowyx-ui.com";
 
 /** How many pieces of a group a README names. The group's own link leads to all of them. */
 const NAMED = 8;
@@ -55,7 +55,7 @@ export function groups(items: readonly Item[]): Group[] {
   });
 }
 
-const link = (item: PageItem) => `[${item.title}](${site}${itemHref(item)})`;
+export const link = (item: PageItem) => `[${item.title}](${site}${itemHref(item)})`;
 
 /** The pieces of a group that a README names: its picks, then the first of the list. */
 function named({ id, own }: Group): readonly PageItem[] {
@@ -175,7 +175,8 @@ export function fill(
       }
     }
     filled += text.slice(copied, start);
-    filled += "words" in part ? part.words : `\n\n${part.lines}\n\n`;
+    if ("words" in part) filled += part.words;
+    else filled += part.lines ? `\n\n${part.lines}\n\n` : "\n";
     copied = next.index;
   }
   return { text: filled + text.slice(copied), problems };
