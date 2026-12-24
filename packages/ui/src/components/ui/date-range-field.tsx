@@ -302,6 +302,7 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
     useImperativeHandle(
       inputRef,
       () => root.current?.querySelector("[data-date-segment]") as HTMLInputElement,
+      // eslint-disable-next-line -- what it depends on is chosen on purpose
       [first],
     );
     const inherited = useContext(FieldVariantContext);

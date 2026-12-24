@@ -58,9 +58,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Calendar](https://chrisholloway5.github.io/glowyx-ui/docs/components/calendar/) | A month to pick a day from, or several days, with keys, limits and marks. |
 | [Calendar Parts](https://chrisholloway5.github.io/glowyx-ui/docs/components/calendar-parts/) | The month, its header, its keys and its days: what all calendars here are made of. |
 | [Date Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-field/) | A date typed part by part, in the order the reader's language writes it. |
 | [Date Presets](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-presets/) | Ready periods such as the last 7 days, as a list or chips beside a calendar. |
+| [Date Range Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/date-range-field/) | A start and an end typed into one frame, checked as one range. |
+| [Opening Hours](https://chrisholloway5.github.io/glowyx-ui/docs/components/opening-hours/) | Whether a place is open now, when that changes, and its hours of the week. |
+| [Range Calendar](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-calendar/) | A calendar to pick a first and a last day, over as many months as it takes. |
 | [Relative Time](https://chrisholloway5.github.io/glowyx-ui/docs/components/relative-time/) | How long ago or how soon, in the reader's language, kept up to date by itself. |
 | [Time Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/time-field/) | A time of day typed part by part, on a 12 or a 24 hour clock. |
 | [Time Zone Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/time-zone-select/) | Find a time zone by city, country, short name or offset, with its time right now. |

@@ -153,6 +153,10 @@
       "types": "./dist/lib/button-variants.d.ts",
       "default": "./dist/lib/button-variants.js"
     },
+    "./calendar": {
+      "types": "./dist/components/ui/calendar.d.ts",
+      "default": "./dist/components/ui/calendar.js"
+    },
     "./calendar-parts": {
       "types": "./dist/components/ui/calendar-parts.d.ts",
       "default": "./dist/components/ui/calendar-parts.js"
@@ -356,6 +360,10 @@
     "./date-presets": {
       "types": "./dist/components/ui/date-presets.d.ts",
       "default": "./dist/components/ui/date-presets.js"
+    },
+    "./date-range-field": {
+      "types": "./dist/components/ui/date-range-field.d.ts",
+      "default": "./dist/components/ui/date-range-field.js"
     },
     "./date-utils": {
       "types": "./dist/lib/date-utils.d.ts",
@@ -745,6 +753,10 @@
       "types": "./dist/components/icons/open-close-icons.d.ts",
       "default": "./dist/components/icons/open-close-icons.js"
     },
+    "./opening-hours": {
+      "types": "./dist/components/ui/opening-hours.d.ts",
+      "default": "./dist/components/ui/opening-hours.js"
+    },
     "./order-summary": {
       "types": "./dist/components/ui/order-summary.d.ts",
       "default": "./dist/components/ui/order-summary.js"
@@ -856,6 +868,10 @@
     "./radio-group": {
       "types": "./dist/components/ui/radio-group.d.ts",
       "default": "./dist/components/ui/radio-group.js"
+    },
+    "./range-calendar": {
+      "types": "./dist/components/ui/range-calendar.d.ts",
+      "default": "./dist/components/ui/range-calendar.js"
     },
     "./rate-limit": {
       "types": "./dist/lib/rate-limit.d.ts",

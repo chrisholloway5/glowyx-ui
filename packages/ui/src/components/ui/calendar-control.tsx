@@ -124,6 +124,7 @@ export const CalendarControl = forwardRef<HTMLDivElement, CalendarControlProps>(
       today,
       getDayDescription,
       minimalDays,
+      // eslint-disable-next-line -- it is only kept out of the rest
       disabled: _disabled,
       readOnly,
       locale,
@@ -135,8 +136,11 @@ export const CalendarControl = forwardRef<HTMLDivElement, CalendarControlProps>(
       system,
       labels,
       marks,
+      // eslint-disable-next-line -- it is only kept out of the rest
       form: _form,
+      // eslint-disable-next-line -- it is only kept out of the rest
       required: _required,
+      // eslint-disable-next-line -- it is only kept out of the rest
       invalid: _invalid,
       footer,
       className,

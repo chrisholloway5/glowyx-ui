@@ -40,6 +40,8 @@ import breadcrumbsMenuItem from "../content/items/breadcrumbs-menu.ts";
 import buttonItem from "../content/items/button.ts";
 import buttonGroupItem from "../content/items/button-group.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
+import calendarItem from "../content/items/calendar.ts";
+import calendarControlItem from "../content/items/calendar-control.ts";
 import calendarPartsItem from "../content/items/calendar-parts.ts";
 import callGridItem from "../content/items/call-grid.ts";
 import callGridSeatsItem from "../content/items/call-grid-seats.ts";
@@ -116,6 +118,8 @@ import dateFormatItem from "../content/items/date-format.ts";
 import datePeriodsItem from "../content/items/date-periods.ts";
 import datePresetsItem from "../content/items/date-presets.ts";
 import datePresetsLinkItem from "../content/items/date-presets-link.ts";
+import dateRangeFieldItem from "../content/items/date-range-field.ts";
+import dateRangeTextItem from "../content/items/date-range-text.ts";
 import dateSegmentsItem from "../content/items/date-segments.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import decimalTextItem from "../content/items/decimal-text.ts";
@@ -387,6 +391,7 @@ import numberFieldItem from "../content/items/number-field.ts";
 import numberTextItem from "../content/items/number-text.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
 import openCloseIconsItem from "../content/items/open-close-icons.ts";
+import openingHoursItem from "../content/items/opening-hours.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
@@ -426,6 +431,7 @@ import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
+import rangeCalendarItem from "../content/items/range-calendar.ts";
 import rateLimitItem from "../content/items/rate-limit.ts";
 import ratingItem from "../content/items/rating.ts";
 import ratingSummaryItem from "../content/items/rating-summary.ts";
@@ -701,9 +707,13 @@ export const items: readonly Item[] = [
   textareaItem,
   toggleItem,
   toggleGroupItem,
+  calendarItem,
   calendarPartsItem,
   dateFieldItem,
   datePresetsItem,
+  dateRangeFieldItem,
+  openingHoursItem,
+  rangeCalendarItem,
   relativeTimeItem,
   timeFieldItem,
   timeZoneSelectItem,
@@ -1117,6 +1127,7 @@ export const items: readonly Item[] = [
   backgroundFrameItem,
   boxGeometryItem,
   buttonVariantsItem,
+  calendarControlItem,
   callGridSeatsItem,
   cardClassesItem,
   chartAxisMathItem,
@@ -1158,6 +1169,7 @@ export const items: readonly Item[] = [
   dateFormatItem,
   datePeriodsItem,
   datePresetsLinkItem,
+  dateRangeTextItem,
   dateSegmentsItem,
   dateUtilsItem,
   rateLimitItem,

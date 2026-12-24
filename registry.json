@@ -521,6 +521,18 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month to pick a day from, or several days, with keys, limits and marks.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "calendar-parts",
       "type": "registry:ui",
       "title": "Calendar Parts",
@@ -552,6 +564,42 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/date-presets.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-range-field",
+      "type": "registry:ui",
+      "title": "Date Range Field",
+      "description": "A start and an end typed into one frame, checked as one range.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-range-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "opening-hours",
+      "type": "registry:ui",
+      "title": "Opening Hours",
+      "description": "Whether a place is open now, when that changes, and its hours of the week.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/opening-hours.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "range-calendar",
+      "type": "registry:ui",
+      "title": "Range Calendar",
+      "description": "A calendar to pick a first and a last day, over as many months as it takes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/range-calendar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6138,6 +6186,18 @@
       ]
     },
     {
+      "name": "calendar-control",
+      "type": "registry:component",
+      "title": "Calendar Control",
+      "description": "The limits, the marks and the form's side that Calendar and Range Calendar share.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/calendar-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "call-grid-seats",
       "type": "registry:lib",
       "title": "Call Grid Seats",
@@ -6625,6 +6685,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/date-presets-link.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-range-text",
+      "type": "registry:lib",
+      "title": "Date Range Text",
+      "description": "Reads two dates out of one pasted text, and says how long a range is, for Date Range Field.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/date-range-text.ts",
           "type": "registry:lib"
         }
       ]

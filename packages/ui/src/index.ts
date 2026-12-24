@@ -587,6 +587,14 @@ export {
   type ButtonGroupTextProps,
 } from "./components/ui/button-group.js";
 export {
+  Calendar,
+  type CalendarLabels,
+  type CalendarMultipleProps,
+  type CalendarOwnProps,
+  type CalendarProps,
+  type CalendarSingleProps,
+} from "./components/ui/calendar.js";
+export {
   CalendarDay,
   type CalendarDayButtonProps,
   type CalendarDayChoice,
@@ -889,6 +897,14 @@ export {
   type DatePresetsOwnProps,
   type DatePresetsProps,
 } from "./components/ui/date-presets.js";
+export {
+  DateRangeField,
+  type DateRangeFieldLabels,
+  type DateRangeFieldOwnProps,
+  type DateRangeFieldProblem,
+  type DateRangeFieldProps,
+  type DateRangeSide,
+} from "./components/ui/date-range-field.js";
 export {
   type DeliveryStepStatus,
   DeliveryTracker,
@@ -1506,6 +1522,19 @@ export {
   type NumberTextProps,
 } from "./components/ui/number-text.js";
 export {
+  OpeningHours,
+  type OpeningHoursLabels,
+  type OpeningHoursOwnProps,
+  type OpeningHoursProps,
+  type OpeningHoursState,
+  OpeningHoursStatus,
+  type OpeningHoursStatusOwnProps,
+  type OpeningHoursStatusProps,
+  OpeningHoursTable,
+  type OpeningHoursTableOwnProps,
+  type OpeningHoursTableProps,
+} from "./components/ui/opening-hours.js";
+export {
   OrderSummary,
   OrderSummaryHeader,
   type OrderSummaryHeaderOwnProps,
@@ -1764,6 +1793,14 @@ export {
   type RadioGroupItemProps,
   type RadioGroupProps,
 } from "./components/ui/radio-group.js";
+export {
+  RangeCalendar,
+  type RangeCalendarLabels,
+  type RangeCalendarOwnProps,
+  type RangeCalendarProps,
+  type RangeDateMatcher,
+  type WholeDateRange,
+} from "./components/ui/range-calendar.js";
 export {
   Rating,
   RatingDisplay,

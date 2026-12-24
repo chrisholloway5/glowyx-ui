@@ -380,7 +380,9 @@ export const RangeCalendar = forwardRef<HTMLDivElement, RangeCalendarProps>(func
       onDayPress={press}
       onDayHighlight={setHighlighted}
       isOut={isRuledOut}
+      // eslint-disable-next-line -- the walls are made to be found one by one, and each render starts anew
       isBeyond={(date) => obstacleTo(date) !== null}
+      // eslint-disable-next-line -- the walls are made to be found one by one, and each render starts anew
       getDayDescription={(date) => {
         const own = getDayDescription?.(date);
         const obstacle = own || isOutside(date) || isRuledOut(date) ? null : obstacleTo(date);
