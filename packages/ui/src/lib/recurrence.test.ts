@@ -202,6 +202,10 @@ describe("the text of iCalendar", () => {
     // It ends at 23:59:59, and an event at 9:00 has been by then. One a minute later hasn't.
     expect(until({ ...newYork, start: "2026-12-01T09:00" })).toBe("2026-12-24");
     const early = "FREQ=DAILY;UNTIL=20261224T140000Z";
+    // Without a zone both are read in UTC, and nothing is thrown at somebody's file.
+    expect(parseRecurrence(early, { start: "2026-12-01T15:00:00Z" })).toMatchObject({
+      until: "2026-12-23",
+    });
     const at = (start: string) => parseRecurrence(early, { ...newYork, start });
     expect(at("2026-12-01T09:00")).toHaveProperty("until", "2026-12-24");
     expect(at("2026-12-01T09:01")).toHaveProperty("until", "2026-12-23");

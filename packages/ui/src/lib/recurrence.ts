@@ -207,7 +207,7 @@ function readUntil(text: string, options: ParseRecurrenceOptions): PlainDate | n
     const wall = toWallTime(`${day}T${time}Z`, timeZone, { seconds: true });
     [day = "", time = ""] = wall.split("T");
   }
-  const first = start === undefined ? "" : readStart(start, timeZone).time;
+  const first = start === undefined ? "" : readStart(start, timeZone ?? "UTC").time;
   // The end is a moment. An event later on that day doesn't happen any more.
   return first > time ? addDays(day, -1) : day;
 }
