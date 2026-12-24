@@ -592,6 +592,18 @@
       ]
     },
     {
+      "name": "use-format-locale",
+      "type": "registry:hook",
+      "title": "useFormatLocale",
+      "description": "The locale numbers are written in: the caller's, or the visitor's own once the page has hydrated.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-format-locale.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-in-view",
       "type": "registry:hook",
       "title": "useInView",

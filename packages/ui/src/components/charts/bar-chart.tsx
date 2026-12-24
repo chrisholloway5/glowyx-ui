@@ -11,6 +11,7 @@ import {
   useId,
   useMemo,
 } from "react";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   barFills,
@@ -30,7 +31,6 @@ import {
   ChartLegend,
   type ChartMarksView,
   type ChartSeriesView,
-  useChartLocale,
 } from "./chart-parts.js";
 
 export interface BarChartOwnProps<T extends object> {
@@ -325,7 +325,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
   ref,
 ) {
   const descriptionId = `${useId()}-description`;
-  const resolved = useChartLocale(locale);
+  const resolved = useFormatLocale(locale);
   const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
   const formatTicks = (ticks: readonly number[]) => tickTexts(ticks, resolved, format, axisFormat);
 

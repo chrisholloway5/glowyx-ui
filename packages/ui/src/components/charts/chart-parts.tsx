@@ -10,7 +10,7 @@ import type {
   ReactNode,
   RefObject,
 } from "react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   barFills,
@@ -29,18 +29,6 @@ import { popupClasses } from "../../lib/popup-styles.js";
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
 const useBrowserLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
-
-const subscribeNothing = () => () => {};
-
-/** locale ?? ("en-US" until hydration ends, then undefined): the server's and the first client render agree. */
-export function useChartLocale(locale: Intl.LocalesArgument | undefined): Intl.LocalesArgument {
-  const hydrated = useSyncExternalStore(
-    subscribeNothing,
-    () => true,
-    () => false,
-  );
-  return locale ?? (hydrated ? undefined : "en-US");
-}
 
 export interface ChartSeriesView {
   key: string;

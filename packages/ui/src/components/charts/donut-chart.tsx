@@ -10,6 +10,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   type ChartSeries,
@@ -24,7 +25,6 @@ import {
   shares,
   valueFormat,
 } from "../../lib/chart-utils.js";
-import { useChartLocale } from "./chart-parts.js";
 
 export interface DonutChartOwnProps<T extends object> {
   /** One row per segment, drawn clockwise from the top in the order given. The chart never sorts. */
@@ -155,7 +155,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   ref,
 ) {
   const descriptionId = useId();
-  const resolved = useChartLocale(locale);
+  const resolved = useFormatLocale(locale);
   const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
   const formatShare = useMemo(() => valueFormat(resolved, { style: "percent" }), [resolved]);
   const [hovered, setHovered] = useState<number | null>(null);

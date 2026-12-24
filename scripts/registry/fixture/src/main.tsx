@@ -3,6 +3,7 @@ import { forwardRef, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { AnalyticsDashboard } from "@/components/analytics-dashboard/analytics-dashboard";
 import { useFormReset } from "@/hooks/use-form-reset";
+import { useFormatLocale } from "@/hooks/use-format-locale";
 import { useInView } from "@/hooks/use-in-view";
 import { usePageVisible } from "@/hooks/use-page-visible";
 import { type PartProps, usePart } from "@/hooks/use-part";
@@ -34,7 +35,7 @@ import {
 } from "@/ui/breadcrumbs";
 import { Button } from "@/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
-import { useChartLocale } from "@/ui/chart-parts";
+import { ChartSwatch } from "@/ui/chart-parts";
 import { Checkbox, CheckboxGroup } from "@/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/ui/collapsible";
 import {
@@ -139,7 +140,12 @@ const Note = forwardRef<HTMLElement, PartProps<"p">>(function Note(props, ref) {
 });
 
 function ChartLocale() {
-  return <Note>{String(useChartLocale(undefined))}</Note>;
+  return (
+    <Note>
+      {String(useFormatLocale(undefined))}
+      <ChartSwatch swatch="line" index={0} color="var(--chart-1)" />
+    </Note>
+  );
 }
 
 function App() {

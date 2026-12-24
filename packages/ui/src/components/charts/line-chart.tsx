@@ -8,6 +8,7 @@ import {
   useId,
   useMemo,
 } from "react";
+import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   areaPath,
@@ -25,12 +26,7 @@ import {
   valueFormat,
   valueRuns,
 } from "../../lib/chart-utils.js";
-import {
-  CartesianChart,
-  type ChartMarksView,
-  type ChartSeriesView,
-  useChartLocale,
-} from "./chart-parts.js";
+import { CartesianChart, type ChartMarksView, type ChartSeriesView } from "./chart-parts.js";
 
 export interface LineChartSeries<K extends string = string> extends ChartSeries<K> {
   /** Fills the area under the line, fading to its base. Default false. */
@@ -235,7 +231,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
 ) {
   const id = useId();
   const descriptionId = `${id}-description`;
-  const resolved = useChartLocale(locale);
+  const resolved = useFormatLocale(locale);
   const formatValue = useMemo(() => valueFormat(resolved, format), [resolved, format]);
   const formatTicks = (ticks: readonly number[]) => tickTexts(ticks, resolved, format, axisFormat);
 
