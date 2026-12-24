@@ -2229,6 +2229,18 @@
       ]
     },
     {
+      "name": "open-close-icons",
+      "type": "registry:ui",
+      "title": "Open Close Icons",
+      "description": "Lock, folder, letter, box, book, link, plug and phone in both states.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/open-close-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "play-pause-icon",
       "type": "registry:ui",
       "title": "Play Pause Icon",
@@ -2248,6 +2260,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/plus-toggle-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "repeat-mode-icon",
+      "type": "registry:ui",
+      "title": "Repeat Mode Icon",
+      "description": "Shows whether a player repeats nothing, the whole list or one song.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/repeat-mode-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-close-icon",
+      "type": "registry:ui",
+      "title": "Search Close Icon",
+      "description": "A magnifier that turns into a cross or an arrow while searching.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/search-close-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2296,6 +2332,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/icons/theme-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "transfer-progress-icon",
+      "type": "registry:ui",
+      "title": "Transfer Progress Icon",
+      "description": "A download or upload arrow that fills a ring and ends in a tick.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/transfer-progress-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "volume-icon",
+      "type": "registry:ui",
+      "title": "Volume Icon",
+      "description": "A speaker whose waves follow the volume.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/volume-icon.tsx",
           "type": "registry:ui"
         }
       ]

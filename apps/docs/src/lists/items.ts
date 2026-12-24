@@ -384,6 +384,7 @@ import nearControlItem from "../content/items/near-control.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberTextItem from "../content/items/number-text.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
+import openCloseIconsItem from "../content/items/open-close-icons.ts";
 import orderSummaryItem from "../content/items/order-summary.ts";
 import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
@@ -434,6 +435,7 @@ import regionSearchItem from "../content/items/region-search.ts";
 import relativeFormatItem from "../content/items/relative-format.ts";
 import relativeTimeItem from "../content/items/relative-time.ts";
 import rememberedItem from "../content/items/remembered.ts";
+import repeatModeIconItem from "../content/items/repeat-mode-icon.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
 import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
@@ -457,6 +459,7 @@ import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
+import searchCloseIconItem from "../content/items/search-close-icon.ts";
 import searchFieldItem from "../content/items/search-field.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
 import searchableSelectItem from "../content/items/searchable-select.ts";
@@ -535,6 +538,7 @@ import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import traceTreeItem from "../content/items/trace-tree.ts";
 import transcriptItem from "../content/items/transcript.ts";
+import transferProgressIconItem from "../content/items/transfer-progress-icon.ts";
 import treeDataItem from "../content/items/tree-data.ts";
 import treeLayoutItem from "../content/items/tree-layout.ts";
 import treemapLayoutItem from "../content/items/treemap-layout.ts";
@@ -639,6 +643,7 @@ import useWakeLockItem from "../content/items/use-wake-lock.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
+import volumeIconItem from "../content/items/volume-icon.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
@@ -834,12 +839,17 @@ export const items: readonly Item[] = [
   favoriteIconsItem,
   iconSwapItem,
   menuCloseIconItem,
+  openCloseIconsItem,
   playPauseIconItem,
   plusToggleIconItem,
+  repeatModeIconItem,
+  searchCloseIconItem,
   sendStopIconItem,
   slashToggleIconsItem,
   taskStatusIconItem,
   themeIconItem,
+  transferProgressIconItem,
+  volumeIconItem,
   conversationMarkerItem,
   messageItem,
   modelMarkItem,

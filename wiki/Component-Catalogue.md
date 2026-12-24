@@ -255,12 +255,17 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Favourite Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/favorite-icons/) | Heart, star, bookmark, thumb and pin that fill when they are chosen. |
 | [Icon Swap](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-swap/) | Changes one icon for another with a short movement, whatever the icons are. |
 | [Menu Close Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu-close-icon/) | Menu lines that turn into a cross when the menu opens. |
+| [Open Close Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/open-close-icons/) | Lock, folder, letter, box, book, link, plug and phone in both states. |
 | [Play Pause Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/play-pause-icon/) | A play triangle that turns into two pause bars. |
 | [Plus Toggle Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/plus-toggle-icon/) | A plus that turns into a minus, a cross or a tick. |
+| [Repeat Mode Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/repeat-mode-icon/) | Shows whether a player repeats nothing, the whole list or one song. |
+| [Search Close Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/search-close-icon/) | A magnifier that turns into a cross or an arrow while searching. |
 | [Send Stop Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/send-stop-icon/) | A send arrow that turns into a stop square while an answer is written. |
 | [Slash Toggle Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/slash-toggle-icons/) | Eye, microphone, camera, bell and others that are struck through when off. |
 | [Task Status Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/task-status-icon/) | One icon from waiting to working to done or failed. |
 | [Theme Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/theme-icon/) | A sun that turns into a moon with the theme, without a flash on loading. |
+| [Transfer Progress Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/transfer-progress-icon/) | A download or upload arrow that fills a ring and ends in a tick. |
+| [Volume Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/volume-icon/) | A speaker whose waves follow the volume. |
 
 ## Chat and AI
 

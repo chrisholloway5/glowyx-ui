@@ -1503,6 +1503,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/merge-class-name",
   ],
   "number-text": ["components/ui/number-text", "hooks/use-format-locale", "hooks/use-part"],
+  "open-close-icons": ["components/icons/open-close-icons", "lib/state-icon"],
   "order-summary": [
     "components/ui/order-summary",
     "components/ui/badge",
@@ -1844,6 +1845,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/relative-format",
     "lib/time-zone",
   ],
+  "repeat-mode-icon": ["components/icons/repeat-mode-icon", "lib/state-icon"],
   "resizable-panels": [
     "components/ui/resizable-panels",
     "components/ui/menu",
@@ -1913,6 +1915,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/observe-size",
     "lib/tabbable",
   ],
+  "search-close-icon": ["components/icons/search-close-icon", "lib/state-icon"],
   "search-field": [
     "components/ui/search-field",
     "components/ui/button",
@@ -2343,6 +2346,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/text-pieces",
     "lib/webvtt",
   ],
+  "transfer-progress-icon": ["components/icons/transfer-progress-icon", "lib/state-icon"],
   truncate: [
     "components/ui/truncate",
     "components/ui/tooltip",
@@ -2521,6 +2525,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/observe-size",
     "lib/tabbable",
   ],
+  "volume-icon": ["components/icons/volume-icon", "lib/state-icon"],
   waveform: [
     "components/ui/waveform",
     "hooks/use-attach",

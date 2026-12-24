@@ -733,6 +733,10 @@
       "types": "./dist/lib/observe-size.d.ts",
       "default": "./dist/lib/observe-size.js"
     },
+    "./open-close-icons": {
+      "types": "./dist/components/icons/open-close-icons.d.ts",
+      "default": "./dist/components/icons/open-close-icons.js"
+    },
     "./order-summary": {
       "types": "./dist/components/ui/order-summary.d.ts",
       "default": "./dist/components/ui/order-summary.js"
@@ -881,6 +885,10 @@
       "types": "./dist/lib/remembered.d.ts",
       "default": "./dist/lib/remembered.js"
     },
+    "./repeat-mode-icon": {
+      "types": "./dist/components/icons/repeat-mode-icon.d.ts",
+      "default": "./dist/components/icons/repeat-mode-icon.js"
+    },
     "./resizable-panels": {
       "types": "./dist/components/ui/resizable-panels.d.ts",
       "default": "./dist/components/ui/resizable-panels.js"
@@ -932,6 +940,10 @@
     "./scroll-range": {
       "types": "./dist/lib/scroll-range.d.ts",
       "default": "./dist/lib/scroll-range.js"
+    },
+    "./search-close-icon": {
+      "types": "./dist/components/icons/search-close-icon.d.ts",
+      "default": "./dist/components/icons/search-close-icon.js"
     },
     "./search-field": {
       "types": "./dist/components/ui/search-field.d.ts",
@@ -1192,6 +1204,10 @@
     "./transcript": {
       "types": "./dist/components/ui/transcript.d.ts",
       "default": "./dist/components/ui/transcript.js"
+    },
+    "./transfer-progress-icon": {
+      "types": "./dist/components/icons/transfer-progress-icon.d.ts",
+      "default": "./dist/components/icons/transfer-progress-icon.js"
     },
     "./tree-data": {
       "types": "./dist/lib/tree-data.d.ts",
@@ -1524,6 +1540,10 @@
     "./virtual-list": {
       "types": "./dist/components/ui/virtual-list.d.ts",
       "default": "./dist/components/ui/virtual-list.js"
+    },
+    "./volume-icon": {
+      "types": "./dist/components/icons/volume-icon.d.ts",
+      "default": "./dist/components/icons/volume-icon.js"
     },
     "./waveform": {
       "types": "./dist/components/ui/waveform.d.ts",

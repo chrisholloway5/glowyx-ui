@@ -269,6 +269,26 @@ export {
   type MenuCloseIconProps,
 } from "./components/icons/menu-close-icon.js";
 export {
+  BookToggleIcon,
+  type BookToggleIconProps,
+  BoxToggleIcon,
+  type BoxToggleIconProps,
+  FolderToggleIcon,
+  type FolderToggleIconProps,
+  LinkToggleIcon,
+  type LinkToggleIconProps,
+  LockToggleIcon,
+  type LockToggleIconOwnProps,
+  type LockToggleIconProps,
+  MailToggleIcon,
+  type MailToggleIconProps,
+  PhoneToggleIcon,
+  type PhoneToggleIconProps,
+  PlugToggleIcon,
+  type PlugToggleIconProps,
+  type SheetToggleIconOwnProps,
+} from "./components/icons/open-close-icons.js";
+export {
   PlayPauseIcon,
   type PlayPauseIconOwnProps,
   type PlayPauseIconProps,
@@ -278,6 +298,19 @@ export {
   type PlusToggleIconOwnProps,
   type PlusToggleIconProps,
 } from "./components/icons/plus-toggle-icon.js";
+export {
+  RepeatModeIcon,
+  type RepeatModeIconOwnProps,
+  type RepeatModeIconProps,
+  ShuffleToggleIcon,
+  type ShuffleToggleIconOwnProps,
+  type ShuffleToggleIconProps,
+} from "./components/icons/repeat-mode-icon.js";
+export {
+  SearchCloseIcon,
+  type SearchCloseIconOwnProps,
+  type SearchCloseIconProps,
+} from "./components/icons/search-close-icon.js";
 export {
   SendStopIcon,
   type SendStopIconOwnProps,
@@ -314,6 +347,16 @@ export {
   type ThemeIconOwnProps,
   type ThemeIconProps,
 } from "./components/icons/theme-icon.js";
+export {
+  TransferProgressIcon,
+  type TransferProgressIconOwnProps,
+  type TransferProgressIconProps,
+} from "./components/icons/transfer-progress-icon.js";
+export {
+  VolumeIcon,
+  type VolumeIconOwnProps,
+  type VolumeIconProps,
+} from "./components/icons/volume-icon.js";
 export {
   Accordion,
   AccordionContent,

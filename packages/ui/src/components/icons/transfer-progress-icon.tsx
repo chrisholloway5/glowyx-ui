@@ -159,11 +159,11 @@ export const TransferProgressIcon = forwardRef<SVGSVGElement, TransferProgressIc
         </g>
         <g
           data-slot="transfer-progress-icon-turn"
-          // Held and not taken away when it is done, so that the ring closes from where it is.
+          // Held and not taken away when it is done, so that the ring closes from where it is. With a
+          // value too: some servers name the size only when all of it is there.
           className={cn(
             "origin-center",
-            (turns || (state === "done" && given === undefined)) &&
-              "animate-spin motion-reduce:animate-none",
+            (turns || state === "done") && "animate-spin motion-reduce:animate-none",
             !(running && turns) && held,
           )}
         >

@@ -107,6 +107,9 @@ describe("TransferProgressIcon", () => {
       rerender(<TransferProgressIcon state={state} />);
       expect(part("-turn")).toHaveClass("animate-spin", paused);
     }
+    // Many servers name the size only when all of it is there.
+    rerender(<TransferProgressIcon state="done" value={1} />);
+    expect(part("-turn")).toHaveClass("animate-spin", paused);
     // The gap of a failed one belongs at the foot.
     rerender(<TransferProgressIcon state="failed" />);
     expect(part("-turn")).not.toHaveClass("animate-spin");
