@@ -51,7 +51,7 @@ export default {
   keywords: ["quote", "quotation", "citation", "cite", "epigraph", "testimonial", "typography"],
   imports: ["Blockquote", "BlockquoteText", "BlockquoteSource", "InlineQuote"],
   usage:
-    "export function Letter() {\n  return (\n    <Blockquote>\n      <BlockquoteText>The door knows, and so do we.</BlockquoteText>\n      <BlockquoteSource>Caretaker of a rowing club</BlockquoteSource>\n    </Blockquote>\n  );\n}",
+    "export function Letter() {\n  return (\n    <>\n      <p>\n        He calls it <InlineQuote>the good door</InlineQuote>, and explains:\n      </p>\n      <Blockquote>\n        <BlockquoteText>The door knows, and so do we.</BlockquoteText>\n        <BlockquoteSource>Caretaker of a rowing club</BlockquoteSource>\n      </Blockquote>\n    </>\n  );\n}",
   examples: [
     "blockquote-with-source",
     "blockquote-looks",
