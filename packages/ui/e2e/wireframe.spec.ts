@@ -70,6 +70,40 @@ for (const [theme, css] of Object.entries(themes)) {
   }
 }
 
+// Getting started gives a Tailwind with a prefix the stylesheet in a layer of its own, and says this.
+test.describe("in the layer glowyx", () => {
+  const own = both("red", "tomato");
+  for (const [what, css, html, expected] of [
+    [
+      "takes a theme of ours in the same layer",
+      `@layer glowyx { ${themes["another of our themes"]} }`,
+      "",
+      ["red", "9px"],
+    ],
+    [
+      "takes no theme of ours outside it",
+      themes["another of our themes"],
+      "",
+      ["oklch(50% .22 265)", "1rem"],
+    ],
+    ["leaves an app's own colours as they are", own, "wireframe", ["red", "9px"]],
+    [
+      "greys an app's own colours in the same layer",
+      `@layer glowyx { ${own} }`,
+      "wireframe",
+      light,
+    ],
+    ["greys them in dark mode too", `@layer glowyx { ${own} }`, "dark wireframe", dark],
+  ] as const) {
+    test(what, async ({ page }) => {
+      await page.setContent(
+        `<html class="${html}"><head><style>@layer theme, base, glowyx, components, utilities; @layer glowyx { ${styles} }</style><style>${css}</style></head><body>${inside}</body></html>`,
+      );
+      expect(await values(page)).toEqual(expected);
+    });
+  }
+});
+
 test("leaves what is beside it as it was", async ({ page }) => {
   await page.setContent(
     `<style>${styles}</style><div class="wireframe"></div><div>${inside}</div>`,

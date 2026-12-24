@@ -303,6 +303,22 @@ export default function GettingStarted() {
             them, don&apos;t: take them out of the layer.
           </P>
           <P>
+            Your own colours and shadcn/ui&apos;s win over{" "}
+            <PartLink to="wireframe-mode">wireframe mode</PartLink> as well. It turns them grey only
+            if they are in <InlineCode>@layer glowyx</InlineCode>, below the import.
+          </P>
+          {theme ? (
+            <>
+              <P>
+                One of the package&apos;s other themes goes in the same layer, below the import:
+              </P>
+              <CodeBlock
+                lang="css"
+                code={`@import "glowyx-ui/themes/${theme.id}.css"\n  layer(glowyx);`}
+              />
+            </>
+          ) : null}
+          <P>
             With v3, import <InlineCode>glowyx-ui/styles.css</InlineCode> as in a project without
             Tailwind. Use 3.4.2 or later: the reset in older versions takes the colour off our
             buttons. If yours has shadcn/ui, move it to Tailwind CSS v4 first. The stylesheet would
@@ -440,6 +456,9 @@ export default function GettingStarted() {
               it takes its place:
             </P>
             <CodeBlock lang="css" code={`@import "glowyx-ui/themes/${theme.id}.css";`} />
+            <P>
+              With a Tailwind prefix, <PartLink to="prefix-or-v3">it needs a layer</PartLink>.
+            </P>
           </>
         ) : null}
       </Section>
@@ -452,6 +471,10 @@ export default function GettingStarted() {
           dark mode, over any theme, your own too:
         </P>
         <CodeBlock lang="html" code={wireframe} />
+        <P>
+          With a Tailwind prefix, your own colours{" "}
+          <PartLink to="prefix-or-v3">need a layer for that</PartLink>.
+        </P>
         <P>
           On any other element, it changes what is inside. Dialogs, menus and other popups open at
           the end of the page, outside that element, so they keep their colours.

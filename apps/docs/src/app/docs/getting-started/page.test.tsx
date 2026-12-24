@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { prerender } from "react-dom/static";
 import { compile } from "tailwindcss";
 import { transformWithOxc } from "vite";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { sourceLine } from "../../../content/source-line";
 import { files } from "../../../lists/files";
 import GettingStarted from "./page";
@@ -134,6 +134,32 @@ describe("Getting started", () => {
     const tokens = readFileSync(join(styles, "tokens.css"), "utf8");
     const [, name] = /class="(\w+)"/.exec(snippetWith("<html class=")) ?? [];
     expect(tokens).toContain(`.${name}.${name} {`);
+  });
+
+  // wireframe.spec.ts holds both in a browser.
+  it("says what a layer of our own changes for wireframe mode and for a theme of ours", async () => {
+    const theme = { kind: "theme", id: "moss", title: "Moss" };
+    vi.resetModules();
+    vi.doMock("../../../lists/items", async (original) => {
+      const { items } = await original<typeof import("../../../lists/items")>();
+      return { items: [theme, ...items] };
+    });
+    try {
+      const { default: WithTheme } = await import("./page");
+      const { prelude } = await prerender(<WithTheme />);
+      const text = await new Response(prelude).text();
+      const section = new DOMParser()
+        .parseFromString(text, "text/html")
+        .getElementById("prefix-or-v3");
+      const said = section?.textContent.replace(/\s+/g, " ");
+      expect(said).toContain('@import "glowyx-ui/themes/moss.css" layer(glowyx);');
+      expect(said).toContain("grey only if they are in @layer glowyx");
+    } finally {
+      vi.doUnmock("../../../lists/items");
+      vi.resetModules();
+    }
+    const wireframe = page.getElementById("wireframe-mode")?.closest("section");
+    expect(wireframe?.querySelector('a[href="#prefix-or-v3"]')).not.toBeNull();
   });
 
   it("puts the prebuilt styles below an app's own prefixed classes", async () => {
