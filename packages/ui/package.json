@@ -705,6 +705,10 @@
       "types": "./dist/components/ui/expanding-button.d.ts",
       "default": "./dist/components/ui/expanding-button.js"
     },
+    "./expanding-card": {
+      "types": "./dist/components/effects/expanding-card.d.ts",
+      "default": "./dist/components/effects/expanding-card.js"
+    },
     "./expanding-panels": {
       "types": "./dist/components/effects/expanding-panels.d.ts",
       "default": "./dist/components/effects/expanding-panels.js"
@@ -829,6 +833,10 @@
       "types": "./dist/components/ui/gift-options.d.ts",
       "default": "./dist/components/ui/gift-options.js"
     },
+    "./glow-border": {
+      "types": "./dist/components/effects/glow-border.d.ts",
+      "default": "./dist/components/effects/glow-border.js"
+    },
     "./gradient-text": {
       "types": "./dist/components/effects/gradient-text.d.ts",
       "default": "./dist/components/effects/gradient-text.js"
@@ -872,6 +880,10 @@
     "./hover-highlight": {
       "types": "./dist/components/effects/hover-highlight.d.ts",
       "default": "./dist/components/effects/hover-highlight.js"
+    },
+    "./hover-reveal": {
+      "types": "./dist/components/effects/hover-reveal.d.ts",
+      "default": "./dist/components/effects/hover-reveal.js"
     },
     "./hover-swap": {
       "types": "./dist/components/effects/hover-swap.d.ts",

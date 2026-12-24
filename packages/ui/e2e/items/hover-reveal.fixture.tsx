@@ -55,6 +55,15 @@ export function Unfolds() {
   );
 }
 
+/** Two beside each other on a small phone. */
+export function Small() {
+  return (
+    <Card aside="Boathouse on the north shore" width={134} height={100}>
+      <a href="#more">The old frame stayed, and the glass is new</a>
+    </Card>
+  );
+}
+
 export function Edges() {
   return (
     <>

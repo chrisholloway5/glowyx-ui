@@ -19,15 +19,18 @@ import {
   useMemo,
   useRef,
 } from "react";
+import { useAttach } from "../../hooks/use-attach.js";
 import { useClickOutside } from "../../hooks/use-click-outside.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useFocusWithin } from "../../hooks/use-focus-within.js";
 import { useOverlayBody } from "../../hooks/use-overlay-body.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { within } from "../../lib/effect-numbers.js";
+import { observeSize } from "../../lib/observe-size.js";
 
 const content = "[data-hover-reveal-content]";
 const v = (name: string) => `--glowyx-hover-reveal-${name}`;
+const least = v("least");
 /** 1 while the content is away and 0 while it is there. Everything that moves is a product of it. */
 const away = `var(${v("away")})`;
 
@@ -228,9 +231,13 @@ export const HoverReveal = forwardRef<HTMLElement, HoverRevealProps>(function Ho
   useEffect(() => {
     const view = ref.current?.ownerDocument.defaultView;
     if (!open || !view) return;
+    let asked = false;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.isComposing) return;
       if (!hovered.current && !focused) return;
+      // An owner who keeps it open must not keep everybody in the dialog around it.
+      if (asked) return;
+      asked = true;
       event.preventDefault();
       event.stopPropagation();
       setOpen(false, { reason: "escape-key", event });
@@ -251,6 +258,8 @@ export const HoverReveal = forwardRef<HTMLElement, HoverRevealProps>(function Ho
       // Not overflow-hidden: the browser would scroll the frame to a link that has the focus.
       "glowyx group/hover-reveal relative isolate block aspect-4/3 w-full min-w-0 overflow-clip rounded-xl bg-muted",
       "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+      // Room for the line that stays, the fade over it and two lines more, however small the frame is.
+      "min-h-[var(--glowyx-hover-reveal-least,0px)]",
       // On paper the words stand under the picture, in black: a browser leaves the scrim out.
       "print:aspect-auto print:h-auto",
       // A hairline that keeps a pale picture off a pale page.
@@ -363,6 +372,19 @@ const parts = {
     "inset-y-0 start-0 w-3/4 justify-end pe-10 [--glowyx-hover-reveal-angle:calc(90deg*var(--glowyx-hover-reveal-side))]",
   end: "inset-y-0 end-0 w-3/4 justify-end ps-10 [--glowyx-hover-reveal-angle:calc(-90deg*var(--glowyx-hover-reveal-side))]",
 };
+/** Tells the frame how much room the line that stays needs, whether it is open or not. */
+function askForRoom(line: HTMLElement): (() => void) | undefined {
+  const frame = line.closest<HTMLElement>("[data-glowyx-hover-reveal]");
+  if (!frame) return undefined;
+  const stop = observeSize(line, ({ height }) => {
+    frame.style.setProperty(least, `calc(${Math.ceil(height)}px + 7rem)`);
+  });
+  return () => {
+    stop();
+    frame.style.removeProperty(least);
+  };
+}
+
 const pane = "inset-x-0 max-h-full bg-card/92 text-card-foreground backdrop-blur-sm";
 
 /**
@@ -377,7 +399,9 @@ export const HoverRevealContent = forwardRef<HTMLElement, HoverRevealContentProp
     // focus then brings it in, and the arrow keys scroll it.
     const { ref: more, bodyProps } = useOverlayBody();
     const { tabIndex, role } = bodyProps;
-    const held = aside !== undefined && aside !== null;
+    const held = aside !== undefined && aside !== null && aside !== false && aside !== "";
+    const line = useRef<HTMLDivElement>(null);
+    useAttach(line, askForRoom);
     const side = (from === "start" || from === "end") && !held;
     const place = side || from === "top" ? from : "foot";
     const name = held ? { "aria-labelledby": id } : { "aria-label": label };
@@ -402,6 +426,7 @@ export const HoverRevealContent = forwardRef<HTMLElement, HoverRevealContentProp
           <>
             {held && (
               <div
+                ref={line}
                 id={id}
                 data-hover-reveal-aside=""
                 className={cn(

@@ -78,7 +78,7 @@ export default {
     {
       id: "size",
       title: "Size and picture",
-      text: "The frame is as wide as its place and has the proportions 4 to 3. A class changes that: `aspect-square`, or a height. The picture fills it and is cut to fit. Without a picture the frame is a quiet grey.",
+      text: "The frame is as wide as its place and has the proportions 4 to 3. A class changes that: `aspect-square`, or a height. The picture fills it and is cut to fit. Without a picture the frame is a quiet grey. A frame that is too small for its `aside` and two lines more gets higher, so that nothing is cut off beside a second card on a phone.",
     },
     {
       id: "always",

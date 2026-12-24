@@ -371,10 +371,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Border Beam](https://chrisholloway5.github.io/glowyx-ui/docs/components/border-beam/) | A light that travels around the edge of a card or button. |
 | [Click Burst](https://chrisholloway5.github.io/glowyx-ui/docs/components/click-burst/) | A small burst of light from the point you click. |
 | [Dock](https://chrisholloway5.github.io/glowyx-ui/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
+| [Expanding Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/expanding-card/) | A card that grows into a full view of itself and back. |
 | [Expanding Panels](https://chrisholloway5.github.io/glowyx-ui/docs/components/expanding-panels/) | A row of panels in which the chosen one grows and the others make room. |
 | [Flip Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/flip-card/) | A card with two sides that turns over when it is asked to. |
+| [Glow Border](https://chrisholloway5.github.io/glowyx-ui/docs/components/glow-border/) | A line of coloured light round any element: still, breathing or turning. |
 | [Hover Fill](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-fill/) | Colour that fills a button or row from the side the pointer comes in. |
 | [Hover Highlight](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-highlight/) | A soft pane that glides to the item under the pointer or the focus. |
+| [Hover Reveal](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-reveal/) | A picture or card that uncovers more when pointed at, focused or tapped. |
 | [Hover Swap](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-swap/) | Button words that roll over to a second line on hover or focus. |
 | [Image Trail](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-trail/) | Pictures that appear along the pointer's way and fade behind it. |
 | [Magnetic](https://chrisholloway5.github.io/glowyx-ui/docs/components/magnetic/) | Makes a button lean towards the pointer, with a little light on that side. |

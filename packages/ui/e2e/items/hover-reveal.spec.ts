@@ -65,6 +65,18 @@ test("long text under a line is a stop of its own, and scrolls inside the frame"
   );
 });
 
+test("a frame too small for its words grows, and no more when it opens", async ({ page }) => {
+  const card = await open(page, "Small");
+  const height = async () => (await card.boundingBox())?.height ?? 0;
+  await expect.poll(height).toBeGreaterThan(150);
+  await expect(page.getByText("Boathouse")).toBeInViewport({ ratio: 1 });
+  const before = await height();
+  await page.keyboard.press("Tab");
+  const room = page.locator("[data-hover-reveal-room]");
+  await expect.poll(async () => (await room.boundingBox())?.height ?? 0).toBeGreaterThan(50);
+  expect(await height()).toBe(before);
+});
+
 test("comes from the side the pointer came from, on a wide and on a tall card", async ({
   page,
 }) => {

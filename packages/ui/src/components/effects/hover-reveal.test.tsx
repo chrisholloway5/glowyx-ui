@@ -95,6 +95,27 @@ describe("HoverReveal", () => {
     expect(pane()).toHaveAttribute("data-open");
   });
 
+  it("lets Escape through once its owner has kept it open", () => {
+    const around = vi.fn();
+    document.addEventListener("keydown", around);
+    render(<Card open />);
+    fireEvent.pointerEnter(frame(), mouse);
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(around).not.toHaveBeenCalled();
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(around).toHaveBeenCalledTimes(1);
+    document.removeEventListener("keydown", around);
+  });
+
+  it.each([false, null, ""])("has no line that stays for an aside of %j", (aside) => {
+    render(
+      <HoverReveal>
+        <HoverRevealContent aside={aside}>Words</HoverRevealContent>
+      </HoverReveal>,
+    );
+    expect(pane()).not.toHaveAttribute("data-aside");
+  });
+
   it("does what its owner says", () => {
     const onOpenChange = vi.fn();
     const { rerender } = render(<Card open={false} onOpenChange={onOpenChange} />);

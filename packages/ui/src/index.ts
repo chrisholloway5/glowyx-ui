@@ -462,6 +462,25 @@ export {
   type DockProps,
 } from "./components/effects/dock.js";
 export {
+  ExpandingCard,
+  ExpandingCardClose,
+  type ExpandingCardCloseOwnProps,
+  type ExpandingCardCloseProps,
+  ExpandingCardContent,
+  type ExpandingCardContentProps,
+  type ExpandingCardOwnProps,
+  ExpandingCardPreview,
+  type ExpandingCardPreviewProps,
+  type ExpandingCardProps,
+  ExpandingCardShared,
+  type ExpandingCardSharedOwnProps,
+  type ExpandingCardSharedProps,
+  ExpandingCardTitle,
+  type ExpandingCardTitleProps,
+  ExpandingCardTrigger,
+  type ExpandingCardTriggerProps,
+} from "./components/effects/expanding-card.js";
+export {
   ExpandingPanel,
   ExpandingPanelContent,
   type ExpandingPanelContentProps,
@@ -485,6 +504,11 @@ export {
   type FlipCardTriggerProps,
 } from "./components/effects/flip-card.js";
 export {
+  GlowBorder,
+  type GlowBorderOwnProps,
+  type GlowBorderProps,
+} from "./components/effects/glow-border.js";
+export {
   GradientText,
   type GradientTextOwnProps,
   type GradientTextProps,
@@ -507,6 +531,17 @@ export {
   type HoverHighlightOwnProps,
   type HoverHighlightProps,
 } from "./components/effects/hover-highlight.js";
+export {
+  HoverReveal,
+  HoverRevealContent,
+  type HoverRevealContentOwnProps,
+  type HoverRevealContentProps,
+  type HoverRevealDetails,
+  HoverRevealMedia,
+  type HoverRevealMediaProps,
+  type HoverRevealOwnProps,
+  type HoverRevealProps,
+} from "./components/effects/hover-reveal.js";
 export {
   HoverSwap,
   type HoverSwapOwnProps,

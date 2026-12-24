@@ -3683,6 +3683,18 @@
       ]
     },
     {
+      "name": "expanding-card",
+      "type": "registry:ui",
+      "title": "Expanding Card",
+      "description": "A card that grows into a full view of itself and back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/expanding-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "expanding-panels",
       "type": "registry:ui",
       "title": "Expanding Panels",
@@ -3707,6 +3719,18 @@
       ]
     },
     {
+      "name": "glow-border",
+      "type": "registry:ui",
+      "title": "Glow Border",
+      "description": "A line of coloured light round any element: still, breathing or turning.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/glow-border.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "hover-fill",
       "type": "registry:ui",
       "title": "Hover Fill",
@@ -3726,6 +3750,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/hover-highlight.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hover-reveal",
+      "type": "registry:ui",
+      "title": "Hover Reveal",
+      "description": "A picture or card that uncovers more when pointed at, focused or tapped.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/hover-reveal.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9831,6 +9867,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/event-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "expanding-card-flight",
+      "type": "registry:lib",
+      "title": "Expanding Card Flight",
+      "description": "The way of an Expanding Card and its picture to the large view, and back.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/expanding-card-flight.ts",
           "type": "registry:lib"
         }
       ]

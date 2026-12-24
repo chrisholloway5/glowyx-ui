@@ -243,6 +243,8 @@ import errorBoundaryItem from "../content/items/error-boundary.ts";
 import errorSummaryItem from "../content/items/error-summary.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
 import expandingButtonItem from "../content/items/expanding-button.ts";
+import expandingCardItem from "../content/items/expanding-card.ts";
+import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
 import expandingPanelsItem from "../content/items/expanding-panels.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
@@ -431,6 +433,7 @@ import geoProjectionItem from "../content/items/geo-projection.ts";
 import giftOptionsItem from "../content/items/gift-options.ts";
 import globeLandItem from "../content/items/globe-land.ts";
 import glowItem from "../content/items/glow.ts";
+import glowBorderItem from "../content/items/glow-border.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
 import graphDataItem from "../content/items/graph-data.ts";
 import gridItem from "../content/items/grid.ts";
@@ -447,6 +450,7 @@ import hotkeyItem from "../content/items/hotkey.ts";
 import hoverCardItem from "../content/items/hover-card.ts";
 import hoverFillItem from "../content/items/hover-fill.ts";
 import hoverHighlightItem from "../content/items/hover-highlight.ts";
+import hoverRevealItem from "../content/items/hover-reveal.ts";
 import hoverSwapItem from "../content/items/hover-swap.ts";
 import iconButtonItem from "../content/items/icon-button.ts";
 import iconPartsItem from "../content/items/icon-parts.ts";
@@ -1280,10 +1284,13 @@ export const items: readonly Item[] = [
   borderBeamItem,
   clickBurstItem,
   dockItem,
+  expandingCardItem,
   expandingPanelsItem,
   flipCardItem,
+  glowBorderItem,
   hoverFillItem,
   hoverHighlightItem,
+  hoverRevealItem,
   hoverSwapItem,
   imageTrailItem,
   magneticItem,
@@ -1742,6 +1749,7 @@ export const items: readonly Item[] = [
   emailFieldSuggestItem,
   emptyStateAnnouncerItem,
   eventLayoutItem,
+  expandingCardFlightItem,
   feedXmlItem,
   fieldStylesItem,
   fieldTriggerStylesItem,
