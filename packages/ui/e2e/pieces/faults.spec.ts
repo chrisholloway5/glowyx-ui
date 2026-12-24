@@ -11,6 +11,7 @@ const faults: Readonly<Record<string, RegExp>> = {
   "console-second": /^error: only one at a time$/,
   "console-request": /^asks for https:\/\/example\.com\/portrait\.png/,
   "console-late": /^error: a late complaint$/,
+  "axe-bar": /^color-contrast: /,
   "axe-dark": /^in dark mode, color-contrast: /,
   "axe-target": /^target-size: /,
   "narrow-wide": /^at 320px, the page is \d+px wide in 320px: div "Wide" by \d+px$/,
@@ -47,10 +48,12 @@ const faults: Readonly<Record<string, RegExp>> = {
 /** Pages with nothing wrong, so no check may say anything of them. */
 const soundPages = [
   "sound",
+  "sound-bar",
   "sound-carousel",
   "sound-command",
   "sound-cut-name",
   "sound-countdown",
+  "sound-covered",
   "sound-folded",
   "sound-loading",
   "sound-marquee",

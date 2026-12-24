@@ -147,7 +147,7 @@ export default {
     {
       id: "settings",
       title: "Themes and other settings",
-      text: "Besides the mode it remembers a theme, a main colour, corners, density and all else in `themeSettings`. Import the file of each from `glowyx-ui/themes/`. Your themes have to be named in `allowed`; a stored name that isn't in the lists is ignored, so nobody can put a class into your page through the storage. Only what a person chose is stored, so a new default of yours reaches everybody else.",
+      text: "Besides the mode it remembers a theme, a main colour, corners, density and all else in `themeSettings`. This version has no stylesheet for them: style their classes in your own CSS. Your themes have to be named in `allowed`; a stored name that isn't in the lists is ignored, so nobody can put a class into your page through the storage. Only what a person chose is stored, so a new default of yours reaches everybody else.",
       code: '<ThemeProvider\n  allowed={{ theme: ["ink", "forest"], density: ["compact", "normal"] }}\n  defaultSettings={{ theme: "forest" }}\n>\n  {children}\n</ThemeProvider>',
     },
     {

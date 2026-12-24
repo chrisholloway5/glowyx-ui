@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { HoursSpan, WeeklyHours } from "../../lib/availability-utils.js";
 import { Field, FieldError } from "./field.js";
@@ -69,6 +69,11 @@ function stubPosition(answer: "here" | 1 | 2) {
   });
   return getCurrentPosition;
 }
+
+// The reader's own clock counts as soon as the page is there, whatever `now` says.
+beforeEach(() => {
+  vi.setSystemTime(now);
+});
 
 afterEach(() => {
   Reflect.deleteProperty(navigator, "geolocation");

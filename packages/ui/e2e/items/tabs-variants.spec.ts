@@ -117,8 +117,12 @@ test("the row with a menu settles at every width, down to one tab", async ({ pag
       .poll(async () => {
         const more = section.getByRole("button", { name: /more tabs?$/ });
         const box = await section.boundingBox();
-        const last = (await more.count()) ? await more.boundingBox() : await list.boundingBox();
-        return (last?.x ?? 0) + (last?.width ?? 0) <= (box?.x ?? 0) + (box?.width ?? 0) + 0.5;
+        // The button can go between the two looks at it.
+        const last = await ((await more.count()) ? more : list)
+          .boundingBox({ timeout: 500 })
+          .catch(() => null);
+        if (!box || !last) return false;
+        return last.x + last.width <= box.x + box.width + 0.5;
       }, `${width}`)
       .toBe(true);
     // The row is measured a frame after its width has changed.

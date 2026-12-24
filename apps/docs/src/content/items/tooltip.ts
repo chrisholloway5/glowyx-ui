@@ -69,8 +69,18 @@ const tooltipTriggerProps: PropDocs<Pick<TooltipTriggerProps, "delay" | "closeDe
 };
 
 const tooltipContentProps: PropDocs<
-  Pick<TooltipContentProps, "side" | "sideOffset" | "align" | "container">
+  Pick<TooltipContentProps, "variant" | "size" | "side" | "sideOffset" | "align" | "container">
 > = {
+  variant: {
+    type: '"inverted" | "surface"',
+    default: '"inverted"',
+    description: "Dark on light, or a surface like a card.",
+  },
+  size: {
+    type: '"sm" | "md"',
+    default: '"sm"',
+    description: "The size of the text and the room around it. md suits two lines.",
+  },
   side: sideRow("the tooltip", "the trigger", '"top"'),
   sideOffset: { ...sideOffsetRow("the tooltip", "the trigger"), default: "8" },
   align: alignRow("the tooltip", "the trigger"),

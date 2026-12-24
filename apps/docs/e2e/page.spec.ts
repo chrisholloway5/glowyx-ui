@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
 import { MOTION_KEY } from "../src/site/motion-key";
 
 /** The files of code that a page asks for, by the end of their address. */
@@ -73,7 +74,7 @@ test("nothing moves when code arrives, whether its box scrolls or shows all of i
   expect(await heights()).toEqual(before);
 });
 
-test("a file is copied without being opened", async ({ page, context }) => {
+withClipboard("a file is copied without being opened", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/select/");
   const manual = await openManual(page);

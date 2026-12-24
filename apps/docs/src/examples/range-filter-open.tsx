@@ -1,3 +1,5 @@
+"use client";
+
 import { FieldsetLegend, RangeFilter, RangeFilterFields, RangeFilterSlider } from "glowyx-ui";
 
 export default function RangeFilterOpen() {

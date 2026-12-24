@@ -58,6 +58,7 @@ export const ThemeIcon = forwardRef<SVGSVGElement, ThemeIconProps>(function Them
         "theme-icon",
         own,
         cn(lines[weight], theme === undefined && followTheme[shows], className),
+        props,
       )}
       // Without a theme only CSS knows which of the two it is.
       data-on={theme && !system && moon ? "" : undefined}

@@ -486,7 +486,8 @@ describe("ColorField", () => {
     // Enter takes the text and sends it with the form.
     await userEvent.keyboard("tomato{Enter}");
     expect(onSubmit).toHaveBeenLastCalledWith("#ff6347");
-    expect(screen.queryByText("Choose a colour.")).toBeNull();
+    // It leaves with a transition.
+    await waitFor(() => expect(screen.queryByText("Choose a colour.")).toBeNull());
     await userEvent.click(screen.getByText("Accent colour"));
     expect(input()).toHaveFocus();
     await userEvent.click(screen.getByRole("button", { name: "Undo" }));

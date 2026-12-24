@@ -257,8 +257,9 @@ function Refs({
             variant={variant}
             data-kind={kind}
             className={cn(whole ? "max-w-full whitespace-normal" : "min-w-0")}
-            // The longer name gives way first, or a short one beside it would lose its only letters.
-            style={{ flexShrink: whole ? undefined : name.length }}
+            // The longer name gives way first, or a short one beside it would lose its only letters. By its
+            // length alone the short one would still lose a few pixels, and with them its last letter.
+            style={{ flexShrink: whole ? undefined : name.length ** 4 }}
           >
             <Icon aria-hidden="true" />
             <span data-slot={`${slot}-ref-kind`} className="sr-only">{`${text[kind]} `}</span>

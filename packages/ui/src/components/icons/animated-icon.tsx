@@ -150,7 +150,9 @@ export const AnimatedIcon = forwardRef<SVGSVGElement, AnimatedIconProps>(functio
       strokeWidth={iconWeights[weight ?? defaults.weight ?? "regular"]}
       strokeLinecap="round"
       strokeLinejoin="round"
-      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+      {...(label || props["aria-label"] || props["aria-labelledby"]
+        ? { role: "img", "aria-label": label || undefined }
+        : { "aria-hidden": true })}
       className={cn(
         "shrink-0",
         mirror && "rtl:-scale-x-100",

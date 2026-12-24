@@ -371,17 +371,22 @@ test("toast.promise settles when the function that makes its message throws", as
         throw new Error(`no ${outcome} message`);
       };
       const save = new Promise((resolve, reject) => {
-        setTimeout(outcome === "resolve" ? resolve : reject, 50);
+        Object.assign(window, { settle: outcome === "resolve" ? resolve : reject });
       });
       const messages = { loading: "Saving", success: message, error: message };
       window.show.promise(save, messages).catch(() => {});
     }, outcome);
+  // The test settles the promise itself: the loading toast has to be seen first, however slow the page is.
+  const settle = () => page.evaluate(() => (window as unknown as { settle: () => void }).settle());
   await start("reject");
+  await expect(toasts(page)).toHaveText("Saving");
+  await settle();
   await expect(toasts(page)).toHaveText("Error");
   await page.evaluate(() => window.show.dismiss());
   await expect(toasts(page)).toHaveCount(0);
   await start("resolve");
   await expect(toasts(page)).toHaveText("Saving");
+  await settle();
   await expect(toasts(page)).toHaveCount(0);
   expect(errors).toEqual(["no reject message", "no resolve message"]);
 });
@@ -530,13 +535,15 @@ test.describe("a long message", () => {
       expect(await mask()).toBe("none");
       await page.keyboard.press("End");
       await expect.poll(rest).toBeLessThanOrEqual(1);
-      // At its end, the last line is above the fade.
-      const last = await text.evaluate((el) => {
-        const line = document.createRange();
-        line.selectNodeContents(el);
-        return el.getBoundingClientRect().bottom - line.getBoundingClientRect().bottom;
-      });
-      expect(last).toBeGreaterThanOrEqual(32);
+      // At its end, the last line is above the fade. End scrolls smoothly, and a pixel before the end
+      // is still on the way there, so this waits for the line itself.
+      const last = () =>
+        text.evaluate((el) => {
+          const line = document.createRange();
+          line.selectNodeContents(el);
+          return el.getBoundingClientRect().bottom - line.getBoundingClientRect().bottom;
+        });
+      await expect.poll(last).toBeGreaterThanOrEqual(32);
       for (const name of ["Retry", "Close"]) {
         await page.keyboard.press("Tab");
         await expect(toast.getByRole("button", { name })).toBeFocused();

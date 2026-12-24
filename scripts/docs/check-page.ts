@@ -66,6 +66,14 @@ export async function pageProblems(page: Page, expected: Expected): Promise<stri
         .then(() => opened.waitFor()),
     );
   }
+  // Of two with one address, links and names find the first alone.
+  const twice = await page.evaluate(() => {
+    const ids = Array.from(document.querySelectorAll("#content, h2[id], h3[id]"), ({ id }) => id);
+    return [...new Set(ids)].filter(
+      (id) => document.querySelectorAll(`#${CSS.escape(id)}`).length > 1,
+    );
+  });
+  for (const id of twice) problems.push(`has two parts with the address #${id}`);
   const width = await page.evaluate(async () => {
     await document.fonts.ready;
     return document.documentElement.scrollWidth;

@@ -180,7 +180,7 @@ export default {
     "The frame is a group with the name, hint and error of its Field, and in it are two more: “Start date” and “End date”. Each part is a spinbutton whose name comes in the language of `locale`. The arrow keys go from one date into the other. Only the date that is wrong is marked, or both when it is about the two together. The length is read with the hint. Without a Field, give it an `aria-label`.",
   motion: datePartsMotion,
   size: {
-    limit: 4100,
+    limit: 4200,
     why: "Two dates that speak as one, eleven sentences for what can be wrong with either or both, a locked side, and the looks of the frame.",
   },
 } as const satisfies Item;

@@ -22,6 +22,15 @@ describe("addressesIn", () => {
     expect(fits(code, "/orders")).toBe(false);
   });
 
+  it("takes each of them where a made one begins with a value", () => {
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: the code of an example
+    const code = 'const to = { "@": "/people", "#": "/topics" }; <a href={`${to[sign]}/${id}`}>';
+    expect(fits(code, "/people/jonas")).toBe(true);
+    expect(fits(code, "/topics/accounts")).toBe(true);
+    expect(fits(code, "/topics/")).toBe(false);
+    expect(fits(code, "/orders/accounts")).toBe(false);
+  });
+
   it("finds the parts of a page that some code names", () => {
     // biome-ignore lint/suspicious/noTemplateCurlyInString: the code of a template
     const code = '<a href="#prices">Prices</a>; <a href={`#${id}`}>';

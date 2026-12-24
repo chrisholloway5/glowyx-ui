@@ -11,7 +11,7 @@ const rows: PropDocs<ThemeScopeOwnProps> = {
   },
   theme: {
     type: "string",
-    description: "A theme by the name of its file: forest for glowyx-ui/themes/theme-forest.css.",
+    description: "The name of a theme of your own: forest gives the class theme-forest.",
   },
   popups: {
     type: '"inherit" | "page"',
@@ -97,15 +97,15 @@ export default {
   notes: [
     {
       id: "files",
-      title: "Import what you use",
-      text: "`mode` and `wireframe` are in the theme that you have already. A theme and every other setting is a file of its own in `glowyx-ui/themes/`; without it the prop only gives a class that nothing answers to.",
+      title: "What has no stylesheet yet",
+      text: "`mode` and `wireframe` are in the theme that you have already. This version has no stylesheet for the other settings: each gives a class, such as `theme-forest` or `density-compact`, and changes nothing until your own CSS styles it.",
       lang: "css",
-      code: '@import "glowyx-ui/theme.css";\n@import "glowyx-ui/themes/theme-forest.css";\n@import "glowyx-ui/themes/preset-density.css";',
+      code: ".theme-forest {\n  --primary: oklch(0.5 0.13 155);\n}",
     },
     {
       id: "nesting",
       title: "One in another",
-      text: "What is left out goes on from outside: a compact table in a dark part is dark and compact. A theme brings its own main colour, greys, corners and shadows, so those of a scope around it end there.",
+      text: "What is left out goes on from outside: a compact table in a dark part is dark and compact.",
     },
     {
       id: "background",

@@ -84,8 +84,9 @@ export const CardFooter = forwardRef<HTMLElement, CardFooterProps>(function Card
     cn(
       "flex items-center gap-3 px-(--glowyx-card-pad,var(--glowyx-pad-card,--spacing(6)))",
       // A wrapping row never shrinks a field or a text to fit: it moves the button below it. A
-      // combobox is Select's trigger, which is a field. What is fixed is Base UI's, beside a trigger.
-      "[:where(&:not(:has(>:not(a,button:not([role=combobox]),[style*=fixed]))))]:flex-wrap",
+      // combobox is Select's trigger, which is a field. The last two are Base UI's, beside the
+      // trigger of what is open. Not by their style: see holdHiddenInputs.
+      "[:where(&:not(:has(>:not(a,button:not([role=combobox]),[data-base-ui-focus-guard],span[aria-owns]))))]:flex-wrap",
     ),
     props,
     ref,

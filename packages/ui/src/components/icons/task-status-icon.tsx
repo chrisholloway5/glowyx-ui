@@ -129,6 +129,7 @@ export const TaskStatusIcon = forwardRef<SVGSVGElement, TaskStatusIconProps>(
             colored && ["text-(--glowyx-tone) forced-colors:text-inherit", toneRing[tones[state]]],
             className,
           ),
+          props,
         )}
         data-on={undefined}
         data-off={undefined}

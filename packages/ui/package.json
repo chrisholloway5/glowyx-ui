@@ -2589,6 +2589,18 @@
       "types": "./dist/icons/*.d.ts",
       "default": "./dist/icons/*.js"
     },
+    "./language-styles.css": {
+      "types": "./dist/language-styles.css.d.ts",
+      "default": "./dist/language-styles.css"
+    },
+    "./system-fonts.css": {
+      "types": "./dist/system-fonts.css.d.ts",
+      "default": "./dist/system-fonts.css"
+    },
+    "./type-scale.css": {
+      "types": "./dist/type-scale.css.d.ts",
+      "default": "./dist/type-scale.css"
+    },
     "./themes/effect-glass.css": {
       "types": "./dist/themes/effect-glass.css.d.ts",
       "default": "./dist/themes/effect-glass.css"
@@ -2748,12 +2760,18 @@
   "keywords": [
     "react",
     "components",
+    "component-library",
     "ui",
     "tailwindcss",
     "base-ui",
     "shadcn",
+    "charts",
+    "icons",
+    "hooks",
     "animation",
-    "accessibility"
+    "accessibility",
+    "dark-mode",
+    "typescript"
   ],
   "scripts": {
     "build": "node ../../scripts/package/empty-dist.ts && tsc -p tsconfig.build.json && node ../../scripts/icons/build.ts && tailwindcss -i src/styles/build.css -o dist/styles.css --minify && node ../../scripts/package/copy-css.ts && node ../../scripts/package/check-dist.ts && node ../../scripts/package/check-size.ts",

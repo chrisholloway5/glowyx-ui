@@ -84,6 +84,11 @@ const lineChartProps = {
     description: "Stands below the plot for a line that can't be rebased.",
   },
   ...chartBaseRows,
+  summary: {
+    ...chartBaseRows.summary,
+    default: "true on a Chart Frame",
+    description: `${chartBaseRows.summary.description} A chart with no prop marked Frame has no such sentence: set summary to have it. Frame.`,
+  },
   legend: {
     ...chartBaseRows.legend,
     default: "more than one series that isn't muted, whose names aren't at the ends",

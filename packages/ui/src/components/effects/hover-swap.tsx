@@ -28,8 +28,9 @@ const styles = [
   "{justify-content:inherit;gap:inherit;text-decoration:inherit}",
   // A box that cuts by a mask keeps its baseline, which one with overflow would lose. The fade lies
   // in the outer half of the padding, clear of the tails that hang out of a tight line, and the margin
-  // takes that padding back.
-  "[data-hover-swap-clip]{box-sizing:border-box;position:relative;padding:.3em .15em;margin:-.3em -.15em;",
+  // takes that padding back. The mask hides the line that waits beside the first one, and `contain` keeps
+  // it from making the page wider.
+  "[data-hover-swap-clip]{box-sizing:border-box;position:relative;contain:paint;padding:.3em .15em;margin:-.3em -.15em;",
   "--glowyx-hover-swap-edge:#000 .15em,#000 calc(100% - .15em),transparent;",
   "-webkit-mask-image:linear-gradient(transparent,var(--glowyx-hover-swap-edge));",
   "mask-image:linear-gradient(transparent,var(--glowyx-hover-swap-edge))}",

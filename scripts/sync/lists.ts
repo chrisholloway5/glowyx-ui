@@ -24,6 +24,7 @@ import { fill, pageParts } from "./front-pages.ts";
 import { barrel, packageExports, serverSafeList } from "./package-lists.ts";
 import { Problems, problemsOf } from "./problems.ts";
 import { registryItems } from "./registry-items.ts";
+import { ROADMAP, roadmapParts } from "./roadmap.ts";
 
 const FIRST_LINE = "// Written by `npm run sync` from the pieces' own files. Don't edit it.";
 
@@ -56,7 +57,8 @@ export const written = [
   ...Object.keys(sheets),
   MANIFEST,
   REGISTRY,
-  ...Object.keys(pageParts({ items: [] })),
+  ...Object.keys(pageParts({ items: [], files: () => [] })),
+  ROADMAP,
 ];
 
 /** The text of a JSON file with another value for a key, in its place. */
@@ -93,7 +95,10 @@ export async function lists(root = repo): Promise<Lists> {
     ...problemsOf(library),
     ...tokenProblems(loadGroups(root), componentGroups(library.items)),
   ];
-  const pages = Object.entries(pageParts(library)).map(([path, parts]) => {
+  const pages = Object.entries({
+    ...pageParts(library),
+    [ROADMAP]: roadmapParts(library),
+  }).map(([path, parts]) => {
     const page = fill(library.read(path), parts);
     problems.push(...page.problems.map((problem) => `${path}: ${problem}`));
     return [path, page.text] as const;

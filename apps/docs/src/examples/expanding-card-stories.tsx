@@ -58,7 +58,7 @@ const stories = [
 
 export default function ExpandingCardStories() {
   return (
-    <ul className="grid w-full max-w-4xl gap-5 sm:grid-cols-3">
+    <ul className="grid w-full max-w-4xl grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-5">
       {stories.map(({ title, lead, alt, picture, text }) => (
         <li key={title} className="grid">
           <ExpandingCard>
