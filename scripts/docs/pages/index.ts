@@ -8,6 +8,7 @@ import { navList } from "./nav.ts";
 import { overviewPages } from "./overview.ts";
 import { panels } from "./panels.ts";
 import { pictureList } from "./pictures.ts";
+import { searchStart } from "./search.ts";
 import { themePages } from "./theme.ts";
 import type { PageWriter } from "./types.ts";
 import { variablePages } from "./variables.ts";
@@ -18,6 +19,7 @@ export const pageWriters = {
   panels,
   overview: overviewPages,
   nav: navList,
+  search: searchStart,
   block: blockPages,
   theme: themePages,
   variables: variablePages,
