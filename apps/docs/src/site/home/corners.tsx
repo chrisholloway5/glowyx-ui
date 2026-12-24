@@ -1,10 +1,7 @@
 "use client";
 
 import { Button, Toggle, ToggleGroup } from "glowyx-ui";
-import type { ReactNode } from "react";
-import { toQuery } from "../../theme/settings";
 import { chipClass } from "../chosen";
-import { TextLink } from "../prose";
 import {
   resetHomeSettings,
   setHomeSettings,
@@ -48,8 +45,8 @@ export function Corners() {
   );
 }
 
-/** There only when there is something to go back from. */
-export function BackToStart() {
+/** There only when there is something to go back from. `onBack` says that it is done. */
+export function BackToStart({ onBack }: { onBack: () => void }) {
   const changed = useChanged();
   const own = useHasOwn();
   if (!changed) return null;
@@ -62,23 +59,10 @@ export function BackToStart() {
         document
           .querySelector<HTMLElement>("[aria-labelledby=corners] [data-pressed]")
           ?.focus({ preventScroll: true });
-        resetHomeSettings().catch(() => {});
+        resetHomeSettings().then(onBack, () => {});
       }}
     >
       {own ? "Back to your theme" : "Back to cobalt"}
     </Button>
-  );
-}
-
-/** A link to the theme maker that takes the colour, the corners and the start along. */
-export function MakerLink({ children }: { children: ReactNode }) {
-  const settings = useHomeSettings();
-  return (
-    <TextLink
-      href={`/theme/${toQuery(settings)}`}
-      className="font-medium decoration-1 hover:decoration-2"
-    >
-      {children}
-    </TextLink>
   );
 }

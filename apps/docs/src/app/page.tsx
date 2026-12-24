@@ -3,7 +3,7 @@ import { buttonVariants } from "glowyx-ui";
 import { Fragment } from "react";
 import { counts } from "../lists/counts.ts";
 import { Command } from "../site/command";
-import { FontsDoor, IconsDoor, iconsAreThere, TemplatesDoor } from "../site/home/doors";
+import { FontsDoor, IconsDoor, iconsAreThere, TemplatesDoor, ThemesDoor } from "../site/home/doors";
 import { facts, inDigits, isThere, npm } from "../site/home/facts";
 import { HomeScript } from "../site/home/home-script";
 import { Footer, Install, npmCommand } from "../site/home/install";
@@ -119,6 +119,7 @@ export default function Home() {
         <TemplatesDoor />
         {iconsAreThere ? <IconsDoor /> : null}
         <FontsDoor />
+        <ThemesDoor />
         <Install />
         <Footer />
       </main>

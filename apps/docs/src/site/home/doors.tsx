@@ -7,6 +7,8 @@ import { fontCount, inDigits, isThere, pick, templates } from "./facts";
 import { firstIcons, firstSample } from "./icon-picks";
 import { Later } from "./later";
 import { AllOf } from "./links";
+import { MakerLink } from "./maker-link";
+import { hasFinished, themeTiles } from "./theme-tiles";
 import { typefaces } from "./typefaces";
 
 /** Words beside a thing: four columns and seven. */
@@ -122,6 +124,29 @@ export function FontsDoor() {
       all={<AllOf href="/docs/fonts/">All {inDigits(fontCount)} fonts</AllOf>}
     >
       <Later part="words" props={{ fonts: typefaces }} />
+    </Door>
+  );
+}
+
+export function ThemesDoor() {
+  const count = counts.themes.theme;
+  return (
+    <Door
+      id="themes"
+      title="Or take a finished theme"
+      words={
+        hasFinished
+          ? `${inDigits(count)} themes, each in light and dark. Click one and this page wears it.`
+          : "Eight colours, each worked out into a whole theme, in light and dark. Click one and this page wears it."
+      }
+      all={
+        <>
+          {hasFinished ? <AllOf href="/docs/themes/">All {inDigits(count)} themes</AllOf> : null}{" "}
+          {isThere("/theme/") ? <MakerLink>Make your own</MakerLink> : null}
+        </>
+      }
+    >
+      <Later part="themes" props={{ tiles: themeTiles() }} />
     </Door>
   );
 }

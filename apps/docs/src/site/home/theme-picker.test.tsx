@@ -1,0 +1,77 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { resetHomeSettings } from "./home-theme";
+import { ThemePicker } from "./theme-picker";
+import type { ThemeTile } from "./theme-tiles";
+import { roundTheWheel, spread, TILES, themeTiles } from "./theme-tiles";
+
+const styleText = () => document.getElementById("glowyx-custom-theme")?.textContent ?? "";
+const press = (name: string) => act(async () => screen.getByRole("button", { name }).click());
+
+beforeEach(() => sessionStorage.clear());
+afterEach(async () => {
+  cleanup();
+  vi.unstubAllGlobals();
+  await resetHomeSettings();
+});
+
+it("shows eight themes, each in its own light and dark colours", () => {
+  const tiles = themeTiles();
+  expect(tiles).toHaveLength(TILES);
+  for (const { colors } of tiles) {
+    expect(colors.light["--primary"]).toBeTruthy();
+    expect(colors.dark["--background"]).not.toBe(colors.light["--background"]);
+  }
+});
+
+it("spreads what it shows over all there is, round the colour wheel with the greys last", () => {
+  const all = ["#111111", "#0000ff", "#ff0000", "#00ff00"].map((brand) => ({ brand }));
+  expect(roundTheWheel(all).map(({ brand }) => brand)).toEqual([
+    "#ff0000",
+    "#00ff00",
+    "#0000ff",
+    "#111111",
+  ]);
+  expect(spread([1, 2, 3, 4, 5, 6, 7], 3)).toEqual([1, 4, 7]);
+  expect(spread([1, 2], 3)).toEqual([1, 2]);
+});
+
+it("dresses the page with a press, keeps the corners, and takes it off with a second one", async () => {
+  const tiles = themeTiles();
+  const title = tiles[0]?.title ?? "";
+  render(<ThemePicker tiles={tiles} />);
+  await press("Square");
+  await press(title);
+  expect(screen.getByRole("button", { name: title }).getAttribute("aria-pressed")).toBe("true");
+  expect(styleText()).toContain("--radius:0rem");
+  expect(styleText()).toContain("--primary:");
+  expect(screen.getByRole("status").textContent).toBe(`This page now wears ${title}.`);
+  await press(title);
+  expect(styleText()).toBe("");
+  expect(screen.getByRole("status").textContent).toBe("The page is back in the theme it had.");
+});
+
+it("offers the way back only while there is one", async () => {
+  render(<ThemePicker tiles={themeTiles()} />);
+  expect(screen.queryByRole("button", { name: "Back to cobalt" })).toBeNull();
+  await press("Soft");
+  await press("Back to cobalt");
+  expect(styleText()).toBe("");
+  expect(screen.queryByRole("button", { name: "Back to cobalt" })).toBeNull();
+});
+
+it("says when a theme can't be had, and leaves the page as it is", async () => {
+  vi.stubGlobal("fetch", async () => new Response("", { status: 500 }));
+  const far: ThemeTile = {
+    title: "Volcano",
+    from: "theme-volcano",
+    brand: "#dc2626",
+    radius: 0.5,
+    colors: { light: {}, dark: {} },
+  };
+  render(<ThemePicker tiles={[far]} />);
+  await act(async () => void fireEvent.click(screen.getByRole("button", { name: "Volcano" })));
+  expect(await screen.findByText("Volcano couldn't be loaded. Try again.")).toBeTruthy();
+  expect(styleText()).toBe("");
+});
