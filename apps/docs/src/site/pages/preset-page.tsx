@@ -209,25 +209,23 @@ const endOf = ({ item, examples = {} }: FilePage): DocsSection[] =>
     ? [...moreExamples(item, examples, null), ...accessibilitySection(item.accessibility)]
     : [];
 
-/** How to see what a picture can't show. */
-const TRIED: Readonly<Record<string, string>> = {
-  "preset-focus": "Each field shows it here. Press Tab to see it on the rest.",
-  "preset-motion": "Turn the switches to see how each moves.",
+/** What the forms of a preset don't show at first sight. */
+const hints: Readonly<Record<string, string>> = {
+  "preset-focus": " Each field is drawn as if you were typing in it.",
+  "preset-motion": " Press the switch in each form to see how it moves.",
 };
 
 /** The page of a preset: the same form in each of its classes. */
 export function PresetPage({ item, examples }: FilePage) {
   const css = readTheme(item.id);
   const all = classesOf(css);
-  const example =
-    shownOn("preset", css, "shown" in item ? item.shown : undefined).shown[0]?.name ?? "";
-  const tried = TRIED[item.id];
+  const example = shownOn(item.id, css).shown[0]?.name ?? "";
   return (
     <DocsPage
       title={item.title}
       lead={item.description}
       path={back}
-      facts={`${classes(all.length)}, for a page or a part of it, over any theme. A click on a name copies it.${tried ? ` ${tried}` : ""}`}
+      facts={`${classes(all.length)}, for a page or a part of it, over any theme. A click on a name copies it.${hints[item.id] ?? ""}`}
       wide={
         <ul className="grid gap-x-5 gap-y-9 sm:grid-cols-[repeat(auto-fill,minmax(18rem,1fr))]">
           {all.map(({ name, darkOnly, sets }) => (
@@ -360,6 +358,8 @@ export function ModePage({ item, examples }: FilePage) {
         },
         ...usageOf(item),
         ...noteSections(item.notes),
+        ...endOf({ item, examples }),
+        // Last, as it is long: on a phone it is ten screens to look something up in.
         ...(tables.length > 0
           ? [
               {
@@ -388,7 +388,6 @@ export function ModePage({ item, examples }: FilePage) {
               },
             ]
           : []),
-        ...endOf({ item, examples }),
       ]}
       foot={<PageFoot item={item} />}
     />

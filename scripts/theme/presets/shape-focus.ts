@@ -1,5 +1,5 @@
 /** preset-focus.css: five ways to show what has the focus. */
-import { type ShapeSheet, usage } from "./shape-sheet.ts";
+import { inside, type ShapeSheet, usage } from "./shape-sheet.ts";
 
 /** Fixed colours. One of the light and the dark one stands out from any surface, by day and by night. */
 export const DARK = "#0b0c0c";
@@ -40,6 +40,9 @@ const shadow = (lines: string) =>
 const ring = "var(--tw-ring-offset-shadow), var(--tw-ring-shadow)";
 
 const others = ["ring", "double", "inset", "glow"].map((name) => `.focus-style-${name}`);
+const changed = inside(
+  ...["double", "block", "inset", "glow"].map((name) => `focus-style-${name}`),
+);
 
 export const focus: ShapeSheet = {
   id: "preset-focus",
@@ -74,30 +77,30 @@ ${usage("preset-focus", "shape-focus.ts")}`,
   // without a value gives what those say, so a part can take the default back. Forced colours have the
   // system's own outline, and none of this.
   rules: `@media (forced-colors: none) {
-${ringed} {
+${ringed}${changed} {
 ${shadow(`var(--glowyx-focus-lines, ${ring})`)}
 outline: var(--glowyx-focus-line, none);
 outline-offset: -2px;
 }
 
 /* What draws its ring inside, because its box would cut it, does so in every style. */
-${ringed}[class*="ring-inset"] {
+${ringed}[class*="ring-inset"]${changed} {
 ${shadow(`var(--glowyx-focus-lines-inside, ${ring})`)}
 }
 
 /* Two lines inside a box of 16px would hide its tick. */
-${ringed}${small}:not([class*="ring-inset"]) {
+${ringed}${small}:not([class*="ring-inset"])${changed} {
 ${shadow(`var(--glowyx-focus-lines-small, var(--glowyx-focus-lines, ${ring}))`)}
 outline: none;
 }
 
 /* Links and other words. */
-${outlined} {
+${outlined}${changed} {
 ${shadow("var(--glowyx-focus-lines-text, 0 0 #0000)")}
 outline-color: var(--glowyx-focus-text-ring, var(--ring));
 }
 
-${outlined}[class*="-outline-offset-["] {
+${outlined}[class*="-outline-offset-["]${changed} {
 ${shadow("var(--glowyx-focus-lines-inside, 0 0 #0000)")}
 }
 

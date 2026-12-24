@@ -8,7 +8,6 @@ export default {
     "Four looks for everything people type and pick in: outline, filled, underline, plain.",
   category: "themes",
   keywords: ["input style", "filled input", "underline input", "borderless input", "form", "field"],
-  shown: "fields-filled",
   usage:
     'export function GuestForm() {\n  return (\n    <Form className="fields-underline">\n      <Field name="guest">\n        <FieldLabel>Guest</FieldLabel>\n        <Input />\n      </Field>\n    </Form>\n  );\n}',
   notes: [

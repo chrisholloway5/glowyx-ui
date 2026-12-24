@@ -158,7 +158,7 @@ function installation(item: DrawnItem | HookItem, snippets: Parts): Parts {
   return [
     "## Installation",
     "### Install the package",
-    ...(onNpm(item.id) ? [] : [notOnNpm()]),
+    ...(onNpm(item.id) ? [] : [notOnNpm(item.title)]),
     fence("bash", ["npm install glowyx-ui", ...packages].join(" ")),
     ...(item.kind === "hook"
       ? []

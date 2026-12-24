@@ -7,7 +7,6 @@ export default {
   description: "Six kinds of depth: flat, line, quiet, soft, deep and hard.",
   category: "themes",
   keywords: ["shadow", "elevation", "flat design", "neobrutalism", "border", "surface"],
-  shown: "depth-hard",
   usage:
     'export function Plans() {\n  return (\n    <section className="depth-soft">\n      <Card>\n        <CardTitle>For one</CardTitle>\n      </Card>\n    </section>\n  );\n}',
   notes: [
@@ -34,8 +33,8 @@ export default {
     {
       id: "own",
       title: "Shadows of your own",
-      text: "Each kind reads a variable: `--glowyx-shadow-control` for buttons and fields, `--glowyx-shadow-card`, `--glowyx-shadow-popup`, `--glowyx-shadow-dialog` and `--glowyx-shadow-drag`. Set them on the element that has the class, or in your theme.",
-      code: ".theme-forest {\n  --glowyx-shadow-card: 0 2px 8px oklch(0.3 0.05 155 / 0.12);\n}",
+      text: 'Each kind reads a variable: `--glowyx-shadow-control` for buttons and fields, `--glowyx-shadow-card`, `--glowyx-shadow-popup`, `--glowyx-shadow-dialog` and `--glowyx-shadow-drag`. They count in every depth but the quiet one, which looks as if there were no class at all. Set them on the element that has the class, as in `<main className="depth-soft my-page">`: a rule of your own wins over it.',
+      code: ".my-page {\n  --glowyx-shadow-card: 0 2px 8px oklch(0.3 0.05 155 / 0.12);\n}",
     },
   ],
   examples: ["preset-shadow-switch", "preset-shadow-all"],

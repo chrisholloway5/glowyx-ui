@@ -7,7 +7,6 @@ export default {
   description: "Five focus styles that are all strong enough to find at a glance.",
   category: "themes",
   keywords: ["focus ring", "focus visible", "outline", "keyboard", "accessibility", "wcag"],
-  shown: "focus-style-block",
   usage:
     'export function Banner() {\n  return (\n    <div className="focus-style-double bg-primary p-6">\n      <Button variant="secondary">See the plans</Button>\n    </div>\n  );\n}',
   notes: [

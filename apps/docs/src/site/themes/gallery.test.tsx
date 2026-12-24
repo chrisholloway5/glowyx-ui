@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { items } from "../../lists/items.ts";
 import { keptIn, showTheme } from "../theme/apply";
+import { readTheme } from "../theme-tokens";
 import { ThemeGallery } from "./gallery";
-import type { ThemeCard, ThemeCards } from "./theme-list.ts";
+import { type ThemeCard, type ThemeCards, themeCards } from "./theme-list.ts";
 
 const theme = (id: string, title: string, more: Partial<ThemeCard> = {}): ThemeCard => ({
   id,
@@ -87,20 +89,21 @@ describe("ThemeGallery", () => {
     expect(titles()).toHaveLength(15);
   });
 
+  it("asks for no colour, corner or contrast while there are hardly any themes", async () => {
+    render(<ThemeGallery {...themeCards(items, readTheme)} themes={cards.themes.slice(0, 1)} />);
+    const field = screen.getByRole("searchbox");
+    for (const name of ["Blue", "Round", /contrast/])
+      expect(screen.queryByRole("button", { name })).toBeNull();
+    // Each word that the field gives as an example finds something.
+    for (const word of (field.getAttribute("placeholder") ?? "").split(", ")) {
+      fireEvent.change(field, { target: { value: word } });
+      await screen.findByText(/^[1-9]\d* of \d+$/);
+    }
+  });
+
   it("has no filter for a handful of pieces", () => {
     render(<ThemeGallery {...cards} themes={cards.themes.slice(0, 1)} />);
     expect(screen.queryByRole("searchbox")).toBeNull();
-  });
-
-  it("filters by colour, corners and contrast only where there are themes to choose from", () => {
-    const styles = Array.from({ length: 12 }, (_, at) => ({
-      ...theme(`effect-${at}`, `Style ${at}`),
-      count: 0,
-      shown: [],
-    }));
-    render(<ThemeGallery {...cards} themes={cards.themes.slice(0, 1)} styles={styles} />);
-    const filter = screen.getByRole("searchbox").closest("search") as HTMLElement;
-    expect(within(filter).queryAllByRole("button")).toHaveLength(0);
   });
 
   it("leads to the maker, and picks another theme for whoever can't choose", async () => {

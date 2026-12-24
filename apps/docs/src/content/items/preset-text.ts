@@ -7,7 +7,6 @@ export default {
   description: "Four text sizes for a page or a part of it, on top of what the browser is set to.",
   category: "themes",
   keywords: ["font size", "text size", "large text", "zoom", "type scale", "accessibility"],
-  shown: "letters-large",
   usage:
     'export function Help() {\n  return (\n    <article className="letters-large">\n      <h2>Opening times</h2>\n      <p>We are open from 9 to 17, and until 20 on Thursday.</p>\n    </article>\n  );\n}',
   notes: [
@@ -22,6 +21,11 @@ export default {
       text: "The text of every component, and line heights with it. With Tailwind your own `text-sm`, `text-lg` and so on follow as well, also where your theme has given them other sizes. The height of a button and of a field stays: it has room for the largest text. Take `density-touch` with it where they should grow too.",
     },
     {
+      id: "copied",
+      title: "With copied files",
+      text: "Tailwind's sizes follow by a rule in the package's `theme.css`, which the CLI doesn't copy. Without it buttons, fields and headings follow and most other text doesn't. Copy the rule that sets `--text-xs` to `--text-9xl` from that file into your stylesheet.",
+    },
+    {
       id: "own",
       title: "Your own text",
       text: "A size that you write yourself follows if it reads the same factor.",
@@ -30,7 +34,7 @@ export default {
     {
       id: "between",
       title: "Any size in between",
-      text: "Set `--glowyx-type-scale` in the `style` of the element that has the class, for a setting with finer steps. A theme has a factor of its own, `--glowyx-type-base`, and the two are multiplied.",
+      text: "Set `--glowyx-type-scale` in the `style` of the element that has the class, for a setting with finer steps. A theme may have a factor of its own, `--glowyx-type-base`, and the two are multiplied. With Tailwind it counts inside one of the four classes, so give the page `letters-normal`.",
       code: '<html className="letters-normal" style={{ "--glowyx-type-scale": 1.0625 }}>',
     },
     {

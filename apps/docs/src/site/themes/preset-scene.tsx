@@ -16,14 +16,14 @@ import {
 } from "glowyx-ui";
 import { useId } from "react";
 
-/** A field's own ring, but while it says `data-focused`: preset-focus.css knows it in this form too. */
-const ringClass =
+/** The ring that a field has while it is focused, in the words that the focus presets look for. */
+const drawnFocus =
   "data-focused:border-ring data-focused:ring-(length:--glowyx-ring-width,3px) data-focused:ring-ring";
 
 /**
  * A small form that wears a preset's class. The same form for each class of a preset, so that what
- * differs is the class. `still`, on a card, it can only be looked at. With `focused` its field looks as
- * if somebody were in it, for the classes that say how that looks.
+ * differs is the class. `still`, on a card, it can only be looked at. `focused` draws its field as it
+ * is while somebody types in it: a preset for the focus shows nothing otherwise.
  */
 export function PresetScene({
   name,
@@ -64,7 +64,7 @@ export function PresetScene({
             <Input
               defaultValue="14 Quay Road"
               autoComplete="off"
-              {...(focused && { "data-focused": "", className: ringClass })}
+              {...(focused ? { "data-focused": "", className: drawnFocus } : {})}
             />
           </Field>
           <div className="flex flex-wrap items-center justify-between gap-2">

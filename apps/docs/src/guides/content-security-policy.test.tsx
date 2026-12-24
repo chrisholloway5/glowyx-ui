@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { NextRequest } from "next/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readSnippet } from "../content/recipes";
 import { repoRoot } from "../content/repo";
 import { dataPictures, frames, pageData, styleElements } from "../content/what-pieces-do";
@@ -11,6 +11,8 @@ import { proxy } from "../snippets/csp-proxy";
 const nonceOf = (policy: string | null) => /'nonce-([^']+)'/.exec(policy ?? "")?.[1];
 
 describe("The proxy", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it("sends one nonce to the browser and to Next.js, a new one each time", () => {
     const seen = [1, 2].map(() => {
       const { headers } = proxy(new NextRequest("https://example.com/"));
@@ -21,6 +23,17 @@ describe("The proxy", () => {
       return nonce;
     });
     expect(seen[0]).not.toBe(seen[1]);
+  });
+
+  it("lets eval through in development alone, where React asks for it", () => {
+    const scripts = () => {
+      const { headers } = proxy(new NextRequest("https://example.com/"));
+      return /script-src ([^;]*)/.exec(headers.get("Content-Security-Policy") ?? "")?.[1];
+    };
+    vi.stubEnv("NODE_ENV", "production");
+    expect(scripts()).toMatch(/^'self' 'nonce-[^']+' 'strict-dynamic'$/);
+    vi.stubEnv("NODE_ENV", "development");
+    expect(scripts()).toMatch(/^'self' 'nonce-[^']+' 'strict-dynamic' 'unsafe-eval'$/);
   });
 
   it("writes no nonce beside 'unsafe-inline', which would switch it off", () => {

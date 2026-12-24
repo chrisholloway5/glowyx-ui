@@ -16,6 +16,7 @@ import type { DrawnItem } from "../content/item.ts";
 import { chipClass } from "./chosen";
 import { FilterBar } from "./filter-bar";
 import { findPieces, type NameRow } from "./find-pieces";
+import { focusFilter } from "./focus-on-navigate";
 import { useListQuery } from "./list-query";
 import { LoadFailed } from "./load-failed";
 import { pictureSizes, pictureSrc } from "./picture-src";
@@ -233,7 +234,10 @@ export function PieceFinder({
           <Button
             variant="outline"
             size="sm"
-            onClick={() => set({ q: "", values: { category: "", kind: "", new: "" } })}
+            onClick={(press) => {
+              set({ q: "", values: { category: "", kind: "", new: "" } });
+              focusFilter(press);
+            }}
           >
             Show all again
           </Button>

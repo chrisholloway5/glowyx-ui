@@ -92,12 +92,6 @@ describe.each(ofSort("preset").map((item) => [item.id, item] as const))(
       expect(sectionOf(page, "accessibility")?.querySelector("li, p")).not.toBeNull();
     });
 
-    it("shows on its card a class that the file has", () => {
-      const css = readFileSync(join(ui, "src/themes", `${id}.css`), "utf8");
-      const names = classesOf(css).map(({ name }) => name);
-      expect(names).toContain(item.shown ?? names[0]);
-    });
-
     it("shows the focus where the classes are about it, and nowhere else", () => {
       const focused = page.querySelectorAll("[role=group] [data-focused]");
       const forms = page.querySelectorAll("[role=group][aria-label^='A form with']");

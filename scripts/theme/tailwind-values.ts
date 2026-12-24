@@ -18,7 +18,10 @@ const of = (scale: Record<string, number>, name: string, unit: string, whole: st
   return value === undefined ? whole : `${value}${unit}`;
 };
 
-/** `--spacing(4)` is 1rem, and `--theme(--text-sm)` is 0.875rem. What isn't known stays as it stands. */
+/**
+ * `--spacing(4)` is 1rem, and `--theme(--text-sm)` is 0.875rem. A shadow says its value itself, behind the
+ * comma. What isn't known stays as it stands.
+ */
 export const resolveTailwind = (value: string) =>
   value
     .replace(/--spacing\(([\d.]+)\)/g, (_, steps: string) => `${Number(steps) / 4}rem`)
@@ -28,6 +31,7 @@ export const resolveTailwind = (value: string) =>
       of(steps.container, name, "rem", whole),
     )
     .replace(/--theme\(--font-weight-(\w+)\)/g, (whole, name) => of(steps.weight, name, "", whole))
+    .replace(/--theme\(--shadow-\w+, ?((?:[^()]|\([^()]*\))*)\)/g, "$1")
     .replace(/--theme\(--color-([a-z-]+)\)/g, "var(--$1)")
     .replace(
       /--theme\(--color-([a-z-]+)\/(\d+%)\)/g,

@@ -1,6 +1,6 @@
 /** preset-motion.css: five temperaments, from no movement at all to springy. */
 import { loadGroups } from "../tokens.ts";
-import { type ShapeSheet, usage } from "./shape-sheet.ts";
+import { inside, type ShapeSheet, usage } from "./shape-sheet.ts";
 
 const spring = loadGroups()
   .flatMap(({ tokens }) => tokens)
@@ -19,6 +19,11 @@ const EASE =
   "var(--tw-ease, var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1)))";
 const time = (factor: string) => `calc(${DURATION} * ${factor})`;
 const FACTOR = "var(--glowyx-motion, 1)";
+/** All five: beside the default an app may give a factor of its own. */
+const timed = inside(
+  ...["none", "calm", "normal", "quick", "springy"].map((name) => `motion-${name}`),
+);
+const springy = inside("motion-springy");
 
 /** What swings in the springy style. A menu, a list and a tooltip come too often for it. */
 const swinging = `:is(${[
@@ -83,18 +88,18 @@ ${usage("preset-motion", "shape-motion.ts")}`,
   // In no layer and after styles.css, so that they win over the component's own time. What has no value
   // gives that back, so a part can take the default again.
   rules: `@media (prefers-reduced-motion: no-preference) {
-${moving}${strong},
-[class*="before:transition"]${strong}::before,
-[class*="after:transition"]${strong}::after {
+${moving}${strong}${timed},
+[class*="before:transition"]${strong}${timed}::before,
+[class*="after:transition"]${strong}${timed}::after {
 transition-duration: ${time(FACTOR)};
 }
 
-${swinging}${moving}${strong} {
+${swinging}${moving}${strong}${springy} {
 transition-duration: ${time(`var(--glowyx-motion-swing, ${FACTOR})`)};
 transition-timing-function: var(--glowyx-motion-spring, ${EASE});
 }
 
-[data-slot="button"]:active:not(:disabled, [data-disabled]) {
+[data-slot="button"]:active:not(:disabled, [data-disabled], [class*="active:scale-"])${springy} {
 scale: var(--glowyx-press-scale, 1);
 }
 

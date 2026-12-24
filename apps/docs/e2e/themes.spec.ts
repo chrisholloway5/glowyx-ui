@@ -70,6 +70,13 @@ test("a theme's page draws it in both modes, whatever the page wears", async ({ 
   expect([await ground("Light"), await ground("Dark")]).toEqual(before);
 });
 
+test("a mode can be tried before the long list of what it changes", async ({ page }) => {
+  await page.goto("/docs/themes/mode-contrast/");
+  const heads = await page.getByRole("main").getByRole("heading", { level: 2 }).allTextContents();
+  expect(heads).toContain("Examples");
+  expect(heads.at(-1)).toBe("What it changes");
+});
+
 withClipboard(
   "a click on a variable's name copies it as CSS reads it",
   async ({ page, context }) => {

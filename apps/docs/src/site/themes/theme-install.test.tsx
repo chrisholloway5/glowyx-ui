@@ -8,15 +8,17 @@ import { NpmNote } from "./theme-install";
 
 afterEach(() => vi.unstubAllEnvs());
 
-const note = (id: string) =>
-  renderToStaticMarkup(<NpmNote item={{ id }} />).replace(/<[^>]+>/g, "");
+const note = (id: string, title: string) =>
+  renderToStaticMarkup(<NpmNote item={{ id, title }} />).replace(/<[^>]+>/g, "");
 
 it("says which theme npm doesn't have yet, by the file that the package would hand out", () => {
   vi.stubEnv("NPM_VERSION", "0.2.0");
   vi.stubEnv("NPM_EXPORTS", ". ./theme.css ./themes/theme-forest.css");
-  expect(note("theme")).toBe("");
-  expect(note("theme-forest")).toBe("");
-  expect(note("preset-radius")).toMatch(/^This isn(?:'|&#x27;)t in the version on npm yet/);
+  expect(note("theme", "Glowyx theme")).toBe("");
+  expect(note("theme-forest", "Forest")).toBe("");
+  expect(note("preset-radius", "Radius")).toMatch(
+    /The version on npm doesn(?:'|&#x27;)t have Radius yet/,
+  );
 });
 
 it("offers a theme in the words of every package manager, and says before the first release what npm lacks", async () => {

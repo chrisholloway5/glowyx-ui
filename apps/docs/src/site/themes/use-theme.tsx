@@ -5,13 +5,12 @@ import { Button } from "glowyx-ui";
 import { Check } from "lucide-react";
 import { type ComponentPropsWithoutRef, useState } from "react";
 import { loadTheme, showTheme, useVisitTheme } from "../theme/apply";
+import { WAY_BACK } from "../your-theme";
 
 /** The press that counts: a slow file must not undo a later choice. */
 let latest = 0;
 
-/** Where "Back to ours" stands: in the header, or from 640 px down in its menu. */
-export const wornMessage = (title: string) =>
-  `The site now uses ${title}. Back to ours is at the top of the page.`;
+export const wornMessage = (title: string) => `The site now uses ${title}. ${WAY_BACK}`;
 
 /** Puts a theme on the whole site, and says what happened. */
 export async function wear(

@@ -39,6 +39,14 @@ test(
   },
 );
 
+test("a factor of one's own does beside any of them", async ({ page }) => {
+  await open(page, "Nested", { moving: true });
+  await page.evaluate(() => document.documentElement.style.setProperty("--glowyx-motion", "0.8"));
+  expect(await timeOf(page, "outer", "button"), "without a class").toBe(150);
+  await wear(page, { root: "motion-normal" });
+  expect(await timeOf(page, "outer", "button")).toBeCloseTo(120, 1);
+});
+
 /** How long a popup takes from the first moment to the last, and from which size it grows. */
 async function openingOf(page: Page, name: string, slot: string) {
   const popup = page.locator(`[data-slot="${slot}"]`);

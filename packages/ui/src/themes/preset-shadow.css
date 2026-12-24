@@ -267,8 +267,13 @@
   }
 
   /* A wireframe is flat, whatever is around it or in it. */
-  .wireframe.wireframe.wireframe,
-  .wireframe.wireframe.wireframe [class*="depth-"] {
+  .wireframe.wireframe.wireframe:where(
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+    :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+    :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+  ),
+  .wireframe.wireframe.wireframe
+    :is(.depth-flat, .depth-line, .depth-quiet, .depth-soft, .depth-deep, .depth-hard) {
     --glowyx-shadow-control: initial;
     --glowyx-shadow-card: initial;
     --glowyx-shadow-popup: initial;
@@ -285,11 +290,19 @@
   }
 }
 
-[class~="shadow-xs"]:not([class*=":shadow-"]) {
+[class~="shadow-xs"]:not([class*=":shadow-"]):where(
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+  :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+) {
   --tw-shadow: var(--glowyx-shadow-control, 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05)));
 }
 
-[class~="shadow-sm"]:not([class*=":shadow-"]) {
+[class~="shadow-sm"]:not([class*=":shadow-"]):where(
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+  :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+) {
   --tw-shadow: var(
     --glowyx-shadow-card,
     0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
@@ -297,7 +310,11 @@
   );
 }
 
-[class~="shadow-md"]:not([class*=":shadow-"]) {
+[class~="shadow-md"]:not([class*=":shadow-"]):where(
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+  :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+) {
   --tw-shadow: var(
     --glowyx-shadow-popup,
     0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
@@ -305,7 +322,11 @@
   );
 }
 
-[class~="shadow-lg"]:not([class*=":shadow-"]) {
+[class~="shadow-lg"]:not([class*=":shadow-"]):where(
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+  :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+) {
   --tw-shadow: var(
     --glowyx-shadow-popup,
     0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
@@ -314,11 +335,19 @@
 }
 
 /* A card has the smallest step in a colour of its own. */
-[class~="shadow-xs"][class~="bg-card"]:not([class*=":shadow-"]) {
+[class~="shadow-xs"][class~="bg-card"]:not([class*=":shadow-"]):where(
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard),
+  :is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard) *,
+  :host(:is(.depth-flat, .depth-line, .depth-soft, .depth-deep, .depth-hard)) *
+) {
   --tw-shadow: var(--glowyx-shadow-card, 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05)));
 }
 
-[class~="bg-card"]:not([class*=":bg-"]) {
+[class~="bg-card"]:not([class*=":bg-"]):where(
+  :is(.depth-flat, .depth-soft),
+  :is(.depth-flat, .depth-soft) *,
+  :host(:is(.depth-flat, .depth-soft)) *
+) {
   background-color: color-mix(
     in oklab,
     var(--card),
@@ -327,12 +356,30 @@
   );
 }
 
-[class~="border-border"]:not([class*=":border-"]) {
+[class~="border-border"]:not(
+  [class*=":border-"],
+  [class*="border-l-"],
+  [class*="border-r-"],
+  [class*="border-s-"],
+  [class*="border-e-"],
+  [class*="border-t-"],
+  [class*="border-b-"],
+  [class*="border-x-"],
+  [class*="border-y-"]
+):where(
+  :is(.depth-line, .depth-hard),
+  :is(.depth-line, .depth-hard) *,
+  :host(:is(.depth-line, .depth-hard)) *
+) {
   border-color: color-mix(in oklab, var(--border), var(--foreground) var(--glowyx-depth-ink, 0%));
 }
 
 /* A button goes down into its shadow. */
-[data-slot="button"][class~="shadow-xs"]:active:not(:disabled, [data-disabled]) {
+[data-slot="button"][class~="shadow-xs"]:active:not(
+  :disabled,
+  [data-disabled],
+  [class*="active:translate-"]
+):where(.depth-hard, .depth-hard *, :host(.depth-hard) *) {
   --tw-shadow: var(
     --glowyx-depth-pressed,
     var(--glowyx-shadow-control, 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05)))
@@ -340,16 +387,13 @@
   translate: var(--glowyx-depth-press, 0) var(--glowyx-depth-press, 0);
 }
 
-/* Room for a shadow like a shape, so that a box that scrolls doesn't cut it. A margin of yours wins. */
-:where([class~="bg-card"][class~="shadow-xs"]):not(
-  [class*=" m-"],
-  [class*=" mx-"],
-  [class*=" my-"],
-  [class*=" me-"],
-  [class*=" mr-"],
-  [class*=" mb-"],
-  [class*="-m"]
-) {
-  margin-inline-end: var(--glowyx-depth-room, 0);
-  margin-block-end: var(--glowyx-depth-room, 0);
+/*
+ * Room for a shadow like a shape, so that a box that scrolls doesn't cut it. Under every class for a margin
+ * or a gap, which stand in Tailwind's next layer. Without Tailwind, styles.css has the same rule.
+ */
+@layer components {
+  [class~="bg-card"][class~="shadow-xs"]:where(.depth-hard, .depth-hard *, :host(.depth-hard) *) {
+    margin-inline-end: var(--glowyx-depth-room, 0);
+    margin-block-end: var(--glowyx-depth-room, 0);
+  }
 }

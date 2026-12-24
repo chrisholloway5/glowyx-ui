@@ -6,6 +6,7 @@ import { Palette, Shuffle } from "lucide-react";
 import { type ReactNode, useDeferredValue, useId, useMemo, useState } from "react";
 import { chipClass, swatchClass, swatchRingClass, swatchToggleClass } from "../chosen";
 import { findPieces, type NameRow } from "../find-pieces";
+import { focusFilter, type Press } from "../focus-on-navigate";
 import { useListQuery } from "../list-query";
 import { PartLink } from "../prose";
 import { SiteLink } from "../site-link";
@@ -21,9 +22,6 @@ const NAMES = ["hue", "corner", "contrast"];
 
 /** With fewer pieces a filter is more in the way than it helps. */
 const FILTER_FROM = 12;
-
-/** With fewer themes there is nothing to choose between: no filter by what only themes have, and no surprise. */
-const CHOICE_FROM = 3;
 
 const hrefOf = (id: string) => `/docs/themes/${id}/`;
 const count = (number: number, one: string) => `${number} ${one}${number === 1 ? "" : "es"}`;
@@ -61,9 +59,9 @@ function Presets({ presets }: { presets: readonly ClassCard[] }) {
               {first ? (
                 <PresetScene
                   still
-                  focused={preset.id === "preset-focus"}
                   name={first.name}
                   darkOnly={first.darkOnly}
+                  focused={preset.id === "preset-focus"}
                   className="bg-transparent"
                 />
               ) : null}
@@ -179,6 +177,8 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
     hues: new Set(themes.flatMap((theme) => theme.hues)),
     corners: new Set(themes.map((theme) => theme.corner)),
   };
+  /** Enough themes to choose from by colour, and to be surprised by. */
+  const choice = themes.length > 2;
   const parts = [
     ["themes", "Themes", ofColour.length],
     ["presets", "Presets", shownPresets.length],
@@ -192,7 +192,10 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
       ))}
     </ul>
   );
-  const clear = () => change({ q: "", values: { hue: "", corner: "", contrast: "" } });
+  const clear = (press: Press) => {
+    change({ q: "", values: { hue: "", corner: "", contrast: "" } });
+    focusFilter(press);
+  };
 
   const isPart = parts.filter(([, , number]) => number > 0).length > 1;
 
@@ -226,7 +229,7 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
           <SiteLink href="/theme/" className={buttonVariants({ variant: "outline", size: "sm" })}>
             <Palette aria-hidden="true" /> Make your own
           </SiteLink>
-          {themes.length >= CHOICE_FROM ? (
+          {choice ? (
             <Button variant="ghost" size="sm" onClick={surprise} data-needs-script="">
               <Shuffle aria-hidden="true" /> Surprise me
             </Button>
@@ -244,12 +247,12 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
                 id={inputId}
                 type="search"
                 autoComplete="off"
-                placeholder="Corners, contrast, shadow"
+                placeholder={choice ? "Forest, print, shadow" : "Corners, dark, shadow"}
                 value={q}
                 onValueChange={(next) => change({ q: next })}
               />
             </div>
-            {themes.length >= CHOICE_FROM ? (
+            {choice ? (
               <>
                 <fieldset className="min-w-0">
                   <legend className="sr-only">Colour</legend>

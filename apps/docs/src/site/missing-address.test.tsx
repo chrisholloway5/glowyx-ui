@@ -30,11 +30,11 @@ describe("the address that has no page", () => {
     expect(renderToString(<MissingAddress />).replace(/<[^>]*>/g, "")).toBe("Nothing here");
   });
 
-  it("is shown as people read it, without the site's own path", () => {
+  it("is shown as people read it, without the site's own path", async () => {
     vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/glowyx-ui");
     at("/glowyx-ui/docs/gr%C3%B6%C3%9Fe/");
     expect(screen.getByText("/docs/größe/")).toHaveProperty("dir", "ltr");
-    expect(answer).toHaveBeenCalledWith("/docs/größe/");
+    await waitFor(() => expect(answer).toHaveBeenCalledWith("/docs/größe/"));
   });
 
   it("stands as it is when it can't be read", () => {
