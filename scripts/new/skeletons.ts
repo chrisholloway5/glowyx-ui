@@ -69,13 +69,14 @@ const words = {
     'motion: "TODO: say what moves, what happens to it with reduced motion, and what it costs.",',
 };
 
-function note({ id, title }: NewPiece, end = ""): Files {
+/** What the changelog says of it. A template and a font have none: the package doesn't hold them. */
+function note({ id, title }: NewPiece): Files {
   return {
     [`.changeset/${id}.md`]: `---
 "glowyx-ui": minor
 ---
 
-**${title}:** TODO: say what it does for the people who use the library, in one or two sentences.${end}
+**${title}:** TODO: say what it does for the people who use the library, in one or two sentences.
 `,
   };
 }
@@ -600,7 +601,6 @@ export default {
   ${words.accessibility}
 } as const satisfies Item;
 `,
-    ...note(piece, " In the copy registry."),
   };
 }
 
@@ -624,7 +624,7 @@ export default {
   ${words.keywords}
 } as const satisfies Item;
 `,
-    ...note(piece, " In the copy registry."),
+    ...note(piece),
   };
 }
 
@@ -653,7 +653,6 @@ export default {
   },
 } as const satisfies Item;
 `,
-    ...note(piece, " In the copy registry."),
   };
 }
 

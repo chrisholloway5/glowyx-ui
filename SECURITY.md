@@ -48,4 +48,5 @@ Out of scope:
 - Secret scanning with push protection is on.
 - CodeQL scans all code.
 - OpenSSF Scorecard checks the project's supply-chain practices every week.
-- Pull requests that add dependencies with known vulnerabilities are blocked by dependency review.
+- Dependency review fails a pull request that adds a dependency with a known vulnerability of moderate severity or worse.
+- A version reaches npm from the Release workflow, with a record of where it was built (provenance), and only after a person approves it with a second factor.

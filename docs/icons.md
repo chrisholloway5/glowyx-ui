@@ -63,14 +63,16 @@ Draw from the thing itself and these rules. Don't open, copy or trace another ic
 1. Say the thing in one sentence, choose its keyline, and look at the nearest drawings that exist.
 2. Write the file, then look at it on the grid, and in every style and size:
    ```sh
-   node scripts/icons/sheet.ts cup key <file.png> --large
-   node scripts/icons/sheet.ts cup key <file.png>
+   node scripts/icons/sheet.ts <id> <file.png> --large
+   node scripts/icons/sheet.ts <id> <file.png>
    ```
-   Fourteen drawings fit on a page; more go on to `<file>-2.png`. A category works in place of ids.
-3. `node scripts/icons/check.ts cup key` says what to do. **mend** has to be put right; **look** wants a second look and may stay. If a complaint doesn't hold, say why in the file: `"allow": { "opening": "the small triangle may close" }`.
+   Several ids work, such as `cup key`, and so does a category. Fourteen drawings fit on a page; more go on to `<file>-2.png`.
+3. `node scripts/icons/check.ts <id>` says what to do. **mend** has to be put right; **look** wants a second look and may stay. If a complaint doesn't hold, say why in the file: `"allow": { "opening": "the small triangle may close" }`.
 4. Look again at 16 px: is it known at a glance, as heavy as `file`, `user` and `settings`, and does the solid style say the same thing?
 5. `npx biome format --write <your files>`.
+6. `npm run icons:check` checks the whole set and finds doubles, in about a minute. CI runs it too.
+7. Add a note for the changelog: `npx changeset`, `minor` for a new icon.
 
-Before the set is built, `npm run icons:check` checks all of it and finds doubles. `node scripts/icons/build.ts` writes the modules into `packages/ui/dist/icons` as part of `npm run build`; with `--svg <folder>` it writes plain SVG files too.
+`npm run build` writes the modules into `packages/ui/dist/icons`, and people import one as `import { CupIcon, CupSolidIcon } from "glowyx-ui/icons/cup"`. `node scripts/icons/build.ts --svg <folder>` writes plain SVG files too.
 
 Good ones to learn from: `cup` (body and lines), `calendar` (floating details), `home` (its own solid), `users` and `car` (the gap), `settings` (hole), `bell-off` (slash), `package` (points), `leaf` (free curves), `sun` (repeat), `wifi` (soft lines).
