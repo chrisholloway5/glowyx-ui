@@ -69,6 +69,7 @@ const holds = new Map(
   ),
 );
 const [drawings] = holds.get("Icons")?.parts ?? [];
+const [typefaces] = holds.get("Fonts")?.parts ?? [];
 
 const pageLink = ({ title, slug }: { title: string; slug: string }) =>
   `[${title}](${site}/docs/components/${slug}/)`;
@@ -201,15 +202,19 @@ describe("the front pages", () => {
     },
   );
 
-  it.each(pages.filter((page) => page !== "wiki/Roadmap.md"))(
+  it.each([...pages.filter((page) => page !== "wiki/Roadmap.md"), "docs/visibility-plan.md"])(
     "%s states no other count",
     (page) => {
       const text = read(page);
-      const facts: [RegExp, number][] = [
+      const facts: [RegExp, number | undefined][] = [
         [/(\d+) (?:React )?components\b/g, components.length],
         [/(\d+) core components\b/g, core],
         [/(\d+) charts\b/g, charts.length],
         [/(\d+) (?:animated )?effects\b/g, effects.length],
+        [/(\d+) more components\b/g, newNames.length],
+        [/(\d+) more hooks\b/g, newHooks.length],
+        [/([\d,]+) icons\b/g, drawings],
+        [/([\d,]+) typefaces\b/g, typefaces],
       ];
       for (const [claim, count] of facts)
         for (const [words, digits] of text.matchAll(claim))
