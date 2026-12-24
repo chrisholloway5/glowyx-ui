@@ -78,6 +78,9 @@ function update(document: Document, page: Page): void {
     // What leads to one of them can't be inert as a whole. Its other parts can.
     const way = new Set<Node>([...kept].flatMap(aroundOf));
     const go = (parent: Element | ShadowRoot) => {
+      // React may put other parts in here, as when a list has loaded. Not at the body, where what
+      // comes is a popup.
+      if (parent !== document.body) page.observer.observe(parent, { childList: true });
       for (const child of parent.children) {
         const isNew = !known.has(child) && (parent === document.body || child.matches(PORTAL));
         if (!own.has(child) && (isNew || kept.has(child))) continue;
@@ -88,9 +91,6 @@ function update(document: Document, page: Page): void {
       }
     };
     go(document.body);
-    // React may put other parts beside the way, as when a list has loaded. Not at the body, where
-    // what comes is a popup.
-    for (const part of aroundOf(element)) page.observer.observe(part, { childList: true });
   }
   for (const element of page.inert) {
     if (wanted.has(element)) continue;

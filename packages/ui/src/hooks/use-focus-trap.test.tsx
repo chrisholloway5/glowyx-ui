@@ -283,6 +283,22 @@ describe("useFocusTrap", () => {
     expect(isInert(button("Choice"))).toBe(false);
   });
 
+  it("stops what comes later beside a live region elsewhere on the page", async () => {
+    const page = (loaded: boolean) => (
+      <>
+        <main>
+          <p role="status">Loading</p>
+          {loaded && <button type="button">Loaded</button>}
+        </main>
+        <Panel>{two}</Panel>
+      </>
+    );
+    const { rerender } = render(page(false));
+    rerender(page(true));
+    await waitFor(() => expect(isInert(button("Loaded"))).toBe(true));
+    expect(isInert(screen.getByRole("status"))).toBe(false);
+  });
+
   it("lets two end in any order, and gives the focus back past both", async () => {
     for (const last of ["inner", "outer", "both"]) {
       const { rerender, unmount } = render(<Stack outer={false} inner={false} />);
