@@ -1,6 +1,6 @@
 /**
  * Holds the files of the search against the finished pages: a result that leads to a section or a
- * heading must find it there. scripts/docs/deployed.ts asks it.
+ * heading must find it there. scripts/docs/build.ts asks it.
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";

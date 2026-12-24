@@ -6,7 +6,7 @@
  *   NPM_VERSION, NPM_EXPORTS  what npm has today (scripts/docs/ask-npm.ts); without them, everything
  * The address must end in the base path, and be the site's own unless it is on this machine. The
  * result is checked for dead links, double titles, files from other hosts and localhost, and each page
- * for what search engines and chats look for.
+ * for what search engines and chats look for, and for what our own search leads to.
  * What the site weighs is another question: scripts/docs/limits.ts. Pictures aren't taken here, and
  * where one is missing the site shows an empty plate: npm run docs:pictures takes them.
  */
@@ -22,6 +22,7 @@ import { foundProblems } from "./found.ts";
 import { guideTwins } from "./guide-twins.ts";
 import { madeUpLinks } from "./made-up-links.ts";
 import { removeSegments } from "./remove-segments.ts";
+import { searchProblems } from "./search-links.ts";
 import { writeShares } from "./share.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
@@ -76,7 +77,11 @@ const madeUp = madeUpLinks(library.items, (item) =>
 );
 // The table of props leads to a control, and the panel unfolds the part that it stands in.
 const allowed = (page: string) => [...madeUp(page), /^#control-/];
-const problems = [...(await siteProblems(out, settings, allowed)), ...(await foundProblems(out))];
+const problems = [
+  ...(await siteProblems(out, settings, allowed)),
+  ...(await foundProblems(out)),
+  ...(await searchProblems(out)),
+];
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);
   process.exit(1);
