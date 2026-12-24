@@ -156,7 +156,7 @@ Copied components take the colours your project already has. For the Glowyx colo
 
 ### Dark mode
 
-Add the class `dark` to `<html>`, and every component switches to its dark colours. So does the page, if its background and text use `--background` and `--foreground` as above. The docs show [how to follow the system setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#dark-mode).
+Add the class `dark` to `<html>`, and every component switches to its dark colours. So does the page, if its background and text use `--background` and `--foreground` as above. With the Glowyx theme, the scrollbars, date icons and other parts that the browser draws turn dark too. The docs show [how to follow the system setting](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#dark-mode).
 
 ## What comes next
 
