@@ -29,7 +29,7 @@ export const chartBaseRows = {
     type: 'boolean | "toggle"',
     default: "more than one series",
     description:
-      'Names the series. With "toggle" each name is a button that hides or shows its series; a double press leaves only that one.',
+      'Names the series. Names that need several rows on a phone make the chart higher, and the plot stays. With "toggle" each name is a button that hides or shows its series; a double press leaves only that one.',
   },
   legendPlacement: {
     type: '"top" | "bottom" | "end"',
@@ -145,12 +145,13 @@ export const chartBaseRows = {
   loadingLabel: {
     type: "string",
     default: '"Loading"',
-    description: "What a screen reader says for the placeholder.",
+    description:
+      "What a screen reader says for the placeholder. Whoever was on the plot is there again when the rows come back.",
   },
   text: {
     type: "Partial<ChartFrameText>",
     description:
-      "The words the chart writes itself, for another language: the total, the summary's sentences, the buttons and the hidden table.",
+      "The words the chart writes itself, for another language: the total, that every series is switched off, the summary's sentences, the buttons and the hidden table.",
   },
   children: {
     type: "ReactNode",
@@ -179,7 +180,10 @@ export const chartDataRows = {
 
 export const chartKeyboard = [
   { keys: "Tab", action: "Moves to the plot, at the latest row, or at the one you left." },
-  { keys: "Arrow Right or Arrow Up", action: "Moves to the next row." },
+  {
+    keys: "Arrow Right or Arrow Up",
+    action: "Moves to the next row. Where rows run down, Arrow Down does, and Arrow Up goes back.",
+  },
   { keys: "Arrow Left or Arrow Down", action: "Moves to the previous row." },
   { keys: "Page Up or Page Down", action: "Jumps a tenth of the rows." },
   { keys: "Home or End", action: "Moves to the first or the last row." },
@@ -189,7 +193,7 @@ export const chartKeyboard = [
 
 /** What every chart on a ChartFrame does for people who don't see it, or don't use a mouse. */
 export const chartAccessibility =
-  "The chart is a figure named by label, and described by description or by a summary in words. Its plot is one stop in the Tab order, a slider that reads each row with its values. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers; above 500 rows it has the count, the lowest, the median and the highest of each series. Forced colours and print keep the marks.";
+  "The chart is a figure named by label, and described by description or by a summary in words. Its plot is one stop in the Tab order, a slider that reads each row with its values. Touch users tap or slide sideways, and the page still scrolls. A table of every value follows the plot for screen readers, with the series that are switched off too; above 500 rows it has the count, the lowest, the median and the highest of each series. Forced colours and print keep the marks.";
 
 export const chartFrameMotion =
   "Values glide to their new places in 200 ms. With reduced motion, in a hidden tab and above 1,000 marks they are there at once. The tooltip follows the pointer at once.";

@@ -21,7 +21,7 @@ const kindRows = {
   line: {
     type: "{ axis, at, label?, tone?, dash? }",
     description:
-      "A target or a limit, or a moment. On the value axis `at` is a number, which the axis then always reaches; on the index axis it is a row's text, a time or a number.",
+      "A target or a limit, or a moment. On the value axis `at` is a number, which the axis then always reaches; on the index axis it is a row's text, a time or a number. On an axis of times it is a date.",
   },
   band: {
     type: "{ axis, from, to, label?, tone? }",
@@ -36,7 +36,7 @@ const kindRows = {
   "average, median, trend": {
     type: "{ series?, label? }",
     description:
-      "Worked out from the values in sight, of the first series unless you name one by its key. None is drawn for fewer than two values.",
+      "Worked out from the values in sight, of the first series unless you name one by its key, and in a stack always of the whole. With several series the label says whose it is. None is drawn for fewer than two values.",
   },
 } satisfies Record<string, PropRow>;
 

@@ -33,10 +33,26 @@ const ownRows = {
     type: "Intl.NumberFormatOptions",
     description: "How a number on the index axis is written.",
   },
+  extents: {
+    type: "([from, to] | null)[]",
+    description:
+      "From where to where each row goes on an axis of times or numbers, such as the edges of a histogram's bins. Bars, the band under the cursor and the tooltip take the whole stretch.",
+  },
+  indexTicks: {
+    type: "(string | number | Date)[]",
+    description: "Where the index axis has its ticks, in place of round numbers.",
+  },
+  rowText: {
+    type: "(row: number) => string",
+    default: "what the axis writes",
+    description:
+      "The name of a row in full, where the axis has a short one: for the tooltip, the slider, the table and the summary.",
+  },
   valueScale: {
-    type: '"linear" | "log" | "symlog"',
+    type: '"linear" | "log" | "symlog" | "time"',
     default: '"linear"',
-    description: "How values are spread along their axis.",
+    description:
+      "How values are spread along their axis. With time the fields are dates, and the axis goes from the first to the last.",
   },
   baseline: {
     type: '"zero" | "data"',
@@ -46,6 +62,16 @@ const ownRows = {
   },
   min: { type: "number", description: "The lower end of the value axis." },
   max: { type: "number", description: "The upper end of the value axis." },
+  rowHeight: {
+    type: "number | ((row: number) => number)",
+    default: "by its bars",
+    description: "In a horizontal chart, the height of each row in rem, for all or each its own.",
+  },
+  gutters: {
+    type: "{ start?: string[] | number, end?: string[] | number }",
+    description:
+      "Room beside the plot for the names that ChartEndLabels writes: the names, or how many characters. Under 28rem the end keeps its room and the start gives way.",
+  },
   secondAxis: {
     type: "{ min?, max?, title?, format?, align? }",
     description:
@@ -65,6 +91,17 @@ const ownRows = {
     description:
       "From where to where each value is drawn, for stacks, floating bars and ranges. stackValues makes them.",
   },
+  stacked: {
+    type: "boolean",
+    default: "false",
+    description: "Whether the spans lie on one another. An average is then one of the whole.",
+  },
+  levelFormat: {
+    type: "Intl.NumberFormatOptions",
+    default: "format",
+    description:
+      'How a place on the value axis is written where it isn\'t one of the values, such as { style: "percent" } for shares.',
+  },
   reach: { type: "number[]", description: "More values that the axis has to reach." },
   total: {
     type: "boolean",
@@ -76,24 +113,45 @@ const ownRows = {
     description: "What stands after a value in grey, such as its share.",
   },
   details: {
-    type: "(row: number) => ChartDetail[]",
-    description: "The lines of the tooltip and the slider, in place of the series' values.",
+    type: "(row: number, shown: number[]) => ChartGivenDetail[]",
+    description:
+      "The lines of the tooltip and the slider, in place of the series' values. One with the place of its series as series goes when that is switched off. Of too many the first stay.",
   },
   table: {
     type: "{ head, rows, foot? }",
     description: "The hidden table, in place of one with the series' values.",
   },
-  summaryText: { type: "string", description: "The summary, in place of the frame's own." },
+  summaryText: {
+    type: "string | ((shown: number[]) => string)",
+    description: "The summary, in place of the frame's own, such as for a ranking.",
+  },
   summaryNote: { type: "string", description: "A sentence after the summary." },
+  emphasis: {
+    type: "string | null",
+    default: "null",
+    description:
+      "The key of the series that stands out while the others fade. One that is pointed at in the legend goes first.",
+  },
+  activeDots: {
+    type: "boolean",
+    default: "true",
+    description: "The dots on lines and areas at the row one is on.",
+  },
+  marks: {
+    type: "(frame: ChartFrameView) => ChartFrameMark[]",
+    description:
+      "The marks to walk and to pick, where a row has several: { id, row, series?, x, y, width?, height?, title?, details? }, with places in percent of the plot. value is then the id of one.",
+  },
   pointer: {
     type: '"index" | "mark"',
     default: '"index"',
     description:
-      "Which row a pointer means: the nearest along the index axis, or the one whose mark is nearest, within 24px.",
+      "Which row a pointer means: the nearest along the index axis, or the one whose mark is nearest, within 24px. useChartActive then has its series.",
   },
   cursor: {
-    type: "{ locate?, step?, textAt?, start?, onPick? }",
-    description: "The cursor's own ways, in row numbers.",
+    type: "{ locate?, step?, textAt?, start?, onPick?, series? }",
+    description:
+      "The cursor's own ways, in row numbers. With series: true the arrow keys across the rows go from one series to the next, and the others fade.",
   },
   slot: {
     type: "string",
@@ -140,6 +198,8 @@ export default {
   clientUsage: true,
   examples: [
     "chart-frame-basic",
+    "chart-frame-bins",
+    "chart-frame-names",
     "chart-frame-time",
     "chart-frame-log",
     "chart-frame-selected",
@@ -163,6 +223,16 @@ export default {
       title: "Draw your own marks",
       text: "What stands inside `ChartPlot` is drawn over the gridlines. A component there calls `useChartFrame()` and gets places in percent of the plot: `x(row)` along the names, `y(value)` along the values, `point(row, value)` for both, `band` for the width of a row, and `visible` for the rows to draw. The frame adds the axes, the legend, the tooltip, the keyboard, the table and the states. `useChartActive()` answers the row one is on; a component that calls it renders with every step of the pointer, so keep it small.",
     },
+    {
+      id: "ready-marks",
+      title: "Marks that are there already",
+      text: "`ChartLines`, `ChartAreas`, `ChartBars` and `ChartPoints` draw the series. `ChartPath` draws a line of your own, with points in percent of the plot: `x(row)` or `indexScale.at(number)` from the left, and `y(value)` from the top. `ChartEndLabels` stands after `ChartPlot` and names each line where it ends, in the room that `gutters` makes.",
+    },
+    {
+      id: "rankings",
+      title: "Places in a ranking",
+      text: 'Turn the axis round with `valueAxis={{ reverse: true }}` and leave half a place of air: `min={0.5}` and `max={places + 0.5}`. Lines with `curve="level"` stay on their place and change it between two rows. Of too many series the tooltip keeps the best places. The summary only knows numbers, so write what matters as `summaryText`.',
+    },
     layoutNote(
       "A Chart Frame is 16rem tall, or 10 and 24rem with `size`. Pass `className` to change that, such as `h-80`. A horizontal one is as high as its rows need.",
       "The plot doesn't mirror in a right-to-left page, so the marks, axes and arrow keys follow the screen, while the legend, tooltip and table follow the page.",
@@ -173,7 +243,7 @@ export default {
   accessibility: chartAccessibility,
   motion: `The frame itself moves nothing. ${chartFrameMotion.replace("Values glide", "The library's marks glide")}`,
   size: {
-    limit: 9_000,
+    limit: 10_800,
     why: "It stands in for the same code in some ninety charts: scales, axes, cursor, words and table.",
   },
 } as const satisfies Item;

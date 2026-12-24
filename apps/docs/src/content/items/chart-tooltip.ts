@@ -6,12 +6,13 @@ const placement = {
   type: '"beside" | "top" | "mark"',
   default: '"beside"',
   description:
-    "Beside the row; along the plot's upper edge, for marks that fill the plot; or above the one mark that is meant, which is the default of a horizontal chart. In a plot under 20rem it is a strip along the bottom, or along the top for a mark in the lower half.",
+    "Beside the row; along the plot's upper edge, for marks that fill the plot; or above the one mark that is meant, which is the default of a horizontal chart. In a plot under 20rem it takes three quarters of the width at most.",
 } satisfies PropRow;
 const max = {
   type: "number",
   default: "8",
-  description: "Most rows. Of more, the largest stay and a last line counts the others.",
+  description:
+    "Most rows. Of more, the largest stay, or the smallest on an axis with small values on top, and a last line counts the others. A plot under 20rem has four at most.",
 } satisfies PropRow;
 const sort = {
   type: '"series" | "value" | "stack"',
@@ -104,6 +105,11 @@ export default {
   },
   notes: [
     {
+      id: "small-charts",
+      title: "Small round charts",
+      text: "Over a ring or a gauge of 12rem a card covers half of the marks. Name the mark in the hole in the middle instead, or below the chart, and keep the tooltip for charts with a plot around their marks.",
+    },
+    {
       id: "own-content",
       title: "Your own content",
       text: "Pass an element as `content`, whose component calls `useChartTooltip`. It answers `{ title, rows }` for the row that shows, with `key`, `label`, `color`, `value` and `text` in each row. The slider still says the values.",
@@ -116,4 +122,8 @@ export default {
   ],
   accessibility:
     "While it follows the cursor it is hidden from screen readers, because the chart's slider says the same words. Held, it is a group named by its title, and its links are in the Tab order after the slider. It shows nothing that the chart's table doesn't have.",
+  size: {
+    limit: 3_300,
+    why: "It is one card for every chart: it finds its side by CSS alone, sorts, compares, pins and shortens its list, and stands without a chart too.",
+  },
 } as const satisfies Item;
