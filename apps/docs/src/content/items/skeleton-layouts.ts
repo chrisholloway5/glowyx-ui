@@ -53,7 +53,7 @@ const rowsProps: PropDocs<SkeletonRowsOwnProps> = {
     type: "boolean",
     default: "false",
     description:
-      "Draws tr elements, for a TableBody. className and the other props then go to every row, and ref and id to the first. render isn't used there.",
+      "Draws tr elements, for a TableBody. className and the other props then go to every row, and ref and id to the first.",
   },
   animation,
 };
@@ -127,7 +127,7 @@ export default {
     {
       id: "fit",
       title: "What SkeletonFit covers",
-      text: 'Text gets one bar with straight ends for each line, as long as its words. Pictures, icons, buttons, fields, avatars and badges become one block with their own corners. The frame around them stays. Two marks change that: `data-skeleton="block"` makes one shape of an element, such as a chart or a tag of your own, and `data-skeleton="keep"` leaves one as it is. Words that stand loose beside a kept element stay too: put them in an element of their own.',
+      text: 'Text gets one bar with straight ends for each line, as long as its words. Pictures, icons, buttons, links with buttonVariants(), fields, avatars and badges become one block with their own corners. Native checkboxes, radio buttons and sliders turn pale. The frame around them stays. Two marks change that: `data-skeleton="block"` makes one shape of an element, such as a chart or a tag of your own, and `data-skeleton="keep"` leaves one as it is. Words that stand loose beside a kept element stay too: put them in an element of their own.',
       code: '<CardTitle data-skeleton="keep">Sales this week</CardTitle>\n<div data-skeleton="block" className="h-40 rounded-sm">\n  <SalesChart />\n</div>',
     },
     {
