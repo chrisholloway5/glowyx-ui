@@ -12,6 +12,7 @@ import {
   countsOf,
   examplesList,
   filesList,
+  groupsList,
   itemsList,
   variantsList,
 } from "./docs-lists.ts";
@@ -36,6 +37,7 @@ const whole: Readonly<Record<string, (library: Library) => string>> = {
   "apps/docs/src/lists/blocks.ts": blocksList,
   "apps/docs/src/lists/files.ts": filesList,
   "apps/docs/src/lists/counts.ts": countsList,
+  "apps/docs/src/lists/groups.ts": groupsList,
 };
 
 /** Every file that sync writes, all of it or a part. */

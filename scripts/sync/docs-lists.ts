@@ -1,8 +1,11 @@
 /** The lists that the docs site reads, apps/docs/src/lists. */
 import type { Item, Kind } from "../../apps/docs/src/content/item.ts";
-import { categories, kinds } from "../../apps/docs/src/content/kinds.ts";
+import { categories, kinds, type ThemeSort, themeSort } from "../../apps/docs/src/content/kinds.ts";
 import { countLooks } from "../../apps/docs/src/content/variants.ts";
+import { categories as iconCategories } from "../icons/drawing.ts";
+import { styles as iconStyles } from "../icons/styles.ts";
 import { byPath, type Library, neededFiles } from "../items/library.ts";
+import { variableGroups, variableRows } from "../items/variables.ts";
 
 /** "alert-dialog" as "AlertDialog". */
 export const pascal = (id: string) =>
@@ -90,11 +93,55 @@ export function filesList(library: Library): string {
 export const files: Readonly<Record<string, readonly string[]>> = ${object(rows)};`;
 }
 
+const ICONS = "packages/ui/icons";
+
+/** How many drawings each category of icons has, for those that have some. */
+function iconsByCategory({ files, read }: Pick<Library, "files" | "read">) {
+  const found = files(ICONS)
+    // The folder parts/ holds shapes that several drawings share.
+    .filter((path) => path.endsWith(".json") && !path.slice(ICONS.length + 1).includes("/"))
+    .map((path) => (JSON.parse(read(path)) as { category: string }).category);
+  return iconCategories
+    .map((id) => [id, found.filter((category) => category === id).length] as const)
+    .filter(([, count]) => count > 0);
+}
+
+const variablesByGroup = ({ items, root }: Pick<Library, "items" | "root">) => {
+  const rows = variableRows(items, root);
+  return Object.entries(variableGroups)
+    .map(([id, title]) => [id, title, rows.filter(({ group }) => group === id).length] as const)
+    .filter(([, , count]) => count > 0);
+};
+
+const sum = (numbers: readonly number[]) => numbers.reduce((total, number) => total + number, 0);
+
+/** "ai" as "AI", "arrows" as "Arrows". */
+const iconTitle = (id: string) => (id === "ai" ? "AI" : id.charAt(0).toUpperCase() + id.slice(1));
+
+/** The groups with pages of their own that aren't made of pieces. */
+export function groupsList(library: Library): string {
+  const icons = iconsByCategory(library).map(
+    ([id, count]) => [id, JSON.stringify({ title: iconTitle(id), count })] as const,
+  );
+  const variables = variablesByGroup(library).map(
+    ([id, title, count]) => [id, JSON.stringify({ title, count })] as const,
+  );
+  return `interface Group { title: string; count: number }
+
+/** The categories of the drawn icons, by the end of each one's address. */
+export const iconGroups: Readonly<Record<string, Group>> = ${object(icons)};
+
+/** The groups of CSS variables, by the end of each one's address. */
+export const variableGroups: Readonly<Record<string, Group>> = ${object(variables)};`;
+}
+
 export interface Counts {
   components: number;
   looks: number;
   kinds: Record<Kind, number>;
   categories: Record<keyof typeof categories, number>;
+  pairings: number;
+  themes: Record<ThemeSort, number>;
 }
 
 export function countsOf({ items }: Pick<Library, "items">): Counts {
@@ -103,22 +150,36 @@ export function countsOf({ items }: Pick<Library, "items">): Counts {
     Object.fromEntries(
       Object.keys(keys).map((key) => [key, count((item) => fits(item, key))]),
     ) as Record<Key, number>;
+  const sorts = { theme: 0, preset: 0, mode: 0, style: 0 } satisfies Record<ThemeSort, number>;
   return {
     components: count(({ kind }) => ["component", "chart", "effect", "icon"].includes(kind)),
-    looks: items.reduce((sum, item) => sum + countLooks(item), 0),
+    looks: items.reduce((all, item) => all + countLooks(item), 0),
     kinds: each(kinds, (item, kind) => item.kind === kind),
     categories: each(categories, (item, key) => item.kind !== "lib" && item.category === key),
+    pairings: count((item) => item.kind === "font" && item.pairing !== undefined),
+    themes: each(sorts, (item, sort) => item.kind === "theme" && themeSort(item.id) === sort),
   };
 }
 
 export function countsList(library: Library): string {
-  const { components, looks, ...more } = countsOf(library);
+  const { components, looks, pairings, themes, ...more } = countsOf(library);
+  const drawings = sum(iconsByCategory(library).map(([, count]) => count));
+  const variables = sum(variablesByGroup(library).map(([, , count]) => count));
   return `/** What the library holds. */
 export const counts = {
   /** Components, charts, effects and animated icons. */
   components: ${components},
   /** Each of them in each combination of its variants. */
   looks: ${looks},
+  /** Icons, and the same in each of their styles. */
+  drawings: ${drawings},
+  drawnIcons: ${drawings * iconStyles.length},
+  /** CSS variables that an app may set. */
+  variables: ${variables},
+  /** Fonts that go together. \`kinds.font\` counts them too. */
+  pairings: ${pairings},
+  /** By sort. What people call a theme is \`theme\`: colours for everything. */
+  themes: ${JSON.stringify(themes)},
   kinds: ${JSON.stringify(more.kinds)},
   categories: ${JSON.stringify(more.categories)},
 } as const;`;
