@@ -17,6 +17,7 @@ export type Item =
   | HookItem
   | BlockItem
   | ThemeItem
+  | StylesItem
   | FontItem
   | LibItem;
 
@@ -92,7 +93,17 @@ export interface ItemVariable {
   /** "--glowyx-<id>-<what>". */
   name: `--glowyx-${string}`;
   /** What it holds. Default: "size". */
-  type?: "color" | "size" | "radius" | "shadow" | "time" | "ease" | "font" | "number" | "keyword";
+  type?:
+    | "color"
+    | "size"
+    | "radius"
+    | "shadow"
+    | "time"
+    | "ease"
+    | "font"
+    | "number"
+    | "gradient"
+    | "keyword";
   /** What stands behind the comma: a value, or an expression that reads other variables. */
   default: string;
   /** One sentence: what it changes. */
@@ -191,6 +202,22 @@ export interface BlockItem extends WithPage {
 export interface ThemeItem extends WithPage {
   kind: "theme";
   category: "themes";
+}
+
+/**
+ * Ready styles as classes, such as shadows or gradients, in a file that an app imports if it wants them:
+ * themes/<id>.css, written by scripts/theme/effects/write.ts. It is no theme, so it has examples.
+ */
+export interface StylesItem extends WithPage {
+  kind: "theme";
+  category: "themes";
+  /** The usage code: TSX with the classes on it. */
+  usage: string;
+  /** Files in src/examples, without .tsx, each named "<id>-<name>". The first opens the page. */
+  examples: Filled<string>;
+  /** A heading for an example whose file name doesn't give a good one. */
+  exampleTitles?: Readonly<Record<string, string>>;
+  accessibility: string;
 }
 
 /** The variable of a font for one script. Such a font stands beside the page's own, for some languages. */

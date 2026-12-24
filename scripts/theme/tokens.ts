@@ -34,7 +34,10 @@ import { repo } from "../items/load.ts";
 
 export const TOKENS = "packages/ui/src/tokens";
 
-/** What a variable holds, by which the docs draw a sample of it. A `keyword` is a word of CSS: `solid`. */
+/**
+ * What a variable holds, by which the docs draw a sample of it. A `gradient` is any
+ * image that CSS draws by itself, a `keyword` a word of CSS: `solid`.
+ */
 export const tokenTypes = [
   "color",
   "size",
@@ -44,6 +47,7 @@ export const tokenTypes = [
   "ease",
   "font",
   "number",
+  "gradient",
   "keyword",
 ] as const;
 export type TokenType = (typeof tokenTypes)[number];
