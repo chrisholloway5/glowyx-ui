@@ -1,0 +1,28 @@
+{
+  "id": "align-axis-y",
+  "title": "Align vertical centers",
+  "category": "design",
+  "tags": ["arrange", "center", "centre", "middle", "objects"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 12, 5.25, 12]
+    },
+    {
+      "role": "line",
+      "line": [9.75, 12, 14.25, 12]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 12, 21.75, 12]
+    },
+    {
+      "role": "body",
+      "rect": [5.25, 3.75, 4.5, 16.5, 1.5]
+    },
+    {
+      "role": "body",
+      "rect": [14.25, 6.75, 4.5, 10.5, 1.5]
+    }
+  ]
+}

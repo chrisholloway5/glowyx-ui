@@ -1,0 +1,21 @@
+{
+  "id": "padding",
+  "title": "Padding",
+  "category": "design",
+  "tags": ["inner space", "inset", "spacing", "box model"],
+  "shapes": [
+    {
+      "part": "square"
+    },
+    {
+      "role": "cut",
+      "points": [[6.75, 8.25], [6.75, 6.75, 0.75], [8.25, 6.75]],
+      "repeat": [4, 12, 12]
+    },
+    {
+      "role": "cut",
+      "line": [11.25, 6.75, 12.75, 6.75],
+      "repeat": [4, 12, 12]
+    }
+  ]
+}

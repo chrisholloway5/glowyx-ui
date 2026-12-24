@@ -1,0 +1,32 @@
+{
+  "id": "easel",
+  "title": "Easel",
+  "category": "design",
+  "tags": ["painting", "art", "artist", "canvas", "exhibition"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 5.25]
+    },
+    {
+      "role": "body",
+      "rect": [5.25, 5.25, 13.5, 10.5, 1.5]
+    },
+    {
+      "role": "line",
+      "line": [3, 15.75, 21, 15.75]
+    },
+    {
+      "role": "line",
+      "line": [7.5, 15.75, 5.25, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [16.5, 15.75, 18.75, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [12, 15.75, 12, 19.5]
+    }
+  ]
+}

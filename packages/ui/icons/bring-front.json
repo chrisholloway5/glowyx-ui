@@ -1,0 +1,30 @@
+{
+  "id": "bring-front",
+  "title": "Bring to front",
+  "category": "design",
+  "tags": ["top layer", "arrange", "above", "order"],
+  "shapes": [
+    {
+      "role": "line",
+      "rect": [2.25, 2.25, 9, 9, 2.25],
+      "soft": true
+    },
+    {
+      "role": "line",
+      "rect": [12.75, 12.75, 9, 9, 2.25],
+      "soft": true
+    },
+    {
+      "role": "dot",
+      "rect": [6.75, 6.75, 10.5, 10.5, 2.25],
+      "clear": 1.5,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [7.5, 7.5, 9, 9, 1.5],
+      "clear": 1.5,
+      "only": "solid"
+    }
+  ]
+}

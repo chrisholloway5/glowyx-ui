@@ -1,0 +1,30 @@
+{
+  "id": "pen-tool",
+  "title": "Pen tool",
+  "category": "design",
+  "tags": ["vector", "bezier", "draw path", "anchor"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.25 8.25h7.5l3.5 5.25c-.75 3.5-4 6.25-7.25 8.25c-3.25-2-6.5-4.75-7.25-8.25z"
+    },
+    {
+      "role": "cut",
+      "line": [12, 21.75, 12, 14.25]
+    },
+    {
+      "role": "dot",
+      "circle": [12, 14.25, 1.5],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "circle": [12, 14.25, 1.5],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [6.75, 2.25, 10.5, 3, 0.75]
+    }
+  ]
+}

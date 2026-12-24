@@ -1,0 +1,23 @@
+{
+  "id": "shape-union",
+  "title": "Unite shapes",
+  "category": "design",
+  "tags": ["boolean", "merge", "add", "combine", "pathfinder"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [2.25, 2.25],
+        [15.75, 2.25],
+        [15.75, 8.25, 0.75],
+        [21.75, 8.25],
+        [21.75, 21.75],
+        [8.25, 21.75],
+        [8.25, 15.75, 0.75],
+        [2.25, 15.75]
+      ],
+      "r": 3,
+      "close": true
+    }
+  ]
+}

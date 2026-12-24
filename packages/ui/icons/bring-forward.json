@@ -1,0 +1,33 @@
+{
+  "id": "bring-forward",
+  "title": "Bring forward",
+  "category": "design",
+  "tags": ["one layer up", "arrange", "raise", "order"],
+  "shapes": [
+    {
+      "role": "line",
+      "rect": [2.25, 2.25, 10.5, 10.5, 2.25],
+      "soft": true
+    },
+    {
+      "role": "dot",
+      "rect": [10.5, 10.5, 10.5, 10.5, 2.25],
+      "clear": 1.5,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "rect": [11.25, 11.25, 9, 9, 1.5],
+      "clear": 1.5,
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [18.75, 2.25, 18.75, 7.5]
+    },
+    {
+      "role": "line",
+      "points": [[16.5, 4.5], [18.75, 2.25], [21, 4.5]]
+    }
+  ]
+}

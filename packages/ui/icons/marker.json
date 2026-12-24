@@ -1,0 +1,39 @@
+{
+  "id": "marker",
+  "title": "Marker",
+  "category": "design",
+  "tags": ["felt tip", "draw", "annotate", "whiteboard pen"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 21.75, 2.25], [3.75, 9.75, 1.5], [12.75, 9.75, 1.5], [12.75, 21.75, 2.25]],
+      "close": true
+    },
+    {
+      "role": "body",
+      "points": [[5.25, 9.75], [6, 5.25, 0.75], [10.5, 5.25, 0.75], [11.25, 9.75]],
+      "close": true
+    },
+    {
+      "role": "dot",
+      "points": [[6.75, 5.25], [6.75, 3.25, 0.5], [9.75, 1.5, 0.5], [9.75, 5.25]],
+      "close": true,
+      "only": "lines"
+    },
+    {
+      "role": "body",
+      "points": [[7.5, 5.25], [7.5, 3.75, 0.25], [9, 2.75, 0.25], [9, 5.25]],
+      "close": true,
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [3.75, 9.75, 12.75, 9.75],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "rect": [15.75, 11.25, 4.5, 10.5, 1.5]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "margin",
+  "title": "Margin",
+  "category": "design",
+  "tags": ["outer space", "spacing", "box model", "outside"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 7.5], [3.75, 3.75, 3], [7.5, 3.75]],
+      "repeat": [4, 12, 12]
+    },
+    {
+      "role": "line",
+      "line": [10.5, 3.75, 13.5, 3.75],
+      "repeat": [4, 12, 12]
+    },
+    {
+      "role": "body",
+      "rect": [8.25, 8.25, 7.5, 7.5, 2.25]
+    }
+  ]
+}

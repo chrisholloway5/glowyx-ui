@@ -1,0 +1,14 @@
+{
+  "id": "component",
+  "title": "Component",
+  "category": "design",
+  "tags": ["design system", "module", "symbol", "reusable", "element"],
+  "shapes": [
+    {
+      "role": "body",
+      "polygon": [12, 6, 4, 4],
+      "r": 0.75,
+      "repeat": [4, 12, 12]
+    }
+  ]
+}
