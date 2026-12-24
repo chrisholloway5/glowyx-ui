@@ -243,11 +243,11 @@ export default function GettingStarted() {
             them, don&apos;t: take them out of the layer.
           </P>
           <P>
-            With v3, import <InlineCode>glowyx-ui/styles.css</InlineCode> below your own stylesheet:
-            above it, Tailwind&apos;s reset takes the colour off our buttons. If yours has
-            shadcn/ui, move it to Tailwind CSS v4 first. The stylesheet would restyle its
-            components, and the bare numbers in its v3 theme would leave ours without most of their
-            colours.
+            With v3, import <InlineCode>glowyx-ui/styles.css</InlineCode> as in a project without
+            Tailwind. Use 3.4.2 or later: the reset in older versions takes the colour off our
+            buttons. If yours has shadcn/ui, move it to Tailwind CSS v4 first. The stylesheet would
+            restyle its components, and the bare numbers in its v3 theme would leave ours without
+            most of their colours.
           </P>
         </div>
       </Section>
