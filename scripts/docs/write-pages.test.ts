@@ -1,0 +1,127 @@
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { BlockItem, FontItem, Item } from "../../apps/docs/src/content/item.ts";
+import { loadItems, repo } from "../items/load.ts";
+import { generatedFiles, writePages } from "./write-pages.ts";
+
+const all = await loadItems();
+const page = (path: string) => `app/docs/(pieces)/${path}/page.tsx`;
+
+const block: BlockItem = {
+  kind: "block",
+  id: "pricing-3",
+  title: "Pricing",
+  description: "Three plans side by side.",
+  category: "website-templates",
+  keywords: ["plans"],
+  makeItYours: [{ text: "Change the plans." }],
+  accessibility: "Each plan is a heading.",
+};
+const font: FontItem = {
+  kind: "font",
+  id: "jetbrains-mono",
+  title: "JetBrains Mono",
+  description: "A typeface for code.",
+  category: "typography",
+  keywords: ["code"],
+  font: {
+    family: "JetBrains Mono",
+    import: "JetBrains_Mono",
+    variable: "--font-mono",
+    fallback: "ui-monospace, monospace",
+    dependency: "@fontsource/jetbrains-mono",
+    weights: ["400", "700"],
+    subsets: ["latin"],
+    licence: "OFL-1.1",
+    source: "https://github.com/JetBrains/JetBrainsMono",
+  },
+};
+
+describe("generatedFiles", () => {
+  // The reason for all of this: what a route can show is in the script of each page made from it.
+  it("gives each piece a route that imports its own examples and nobody else's", () => {
+    const files = generatedFiles(all);
+    for (const item of all) {
+      if (!("examples" in item)) continue;
+      const folder = item.kind === "hook" ? "hooks" : "components";
+      const text = files.get(page(`${folder}/${item.id}`)) ?? "";
+      const imported = [...text.matchAll(/from "@\/examples\/([\w-]+)\.tsx"/g)].map(
+        ([, name]) => name,
+      );
+      expect(imported, item.id).toEqual([...item.examples]);
+      expect(text).toContain(`from "@/content/items/${item.id}.ts"`);
+      expect(text).not.toContain("@/lists/");
+    }
+  });
+
+  it("gives a block its page, and one where it stands alone", () => {
+    const files = generatedFiles([block]);
+    expect(files.get(page("blocks/pricing-3"))).toContain("<BlockPage item={item}>");
+    expect(files.get("app/blocks/(pieces)/pricing-3/page.tsx")).toContain(
+      'import { Pricing3 } from "@/blocks/pricing-3/pricing-3.tsx";',
+    );
+  });
+
+  it("loads a font by a call that Next.js can read", () => {
+    expect(generatedFiles([font]).get(page("fonts/jetbrains-mono"))).toContain(
+      'const font = JetBrains_Mono({ subsets: ["latin"], weight: ["400","700"], display: "swap" });',
+    );
+  });
+
+  it("gives shared code no page", () => {
+    const lib: Item = { kind: "lib", id: "glow", title: "Glow", description: "Light." };
+    expect([...generatedFiles([lib]).keys()].filter((path) => path.includes("glow"))).toEqual([]);
+  });
+});
+
+describe("writePages", () => {
+  let src: string;
+  beforeEach(() => {
+    src = mkdtempSync(join(tmpdir(), "glowyx-pages-"));
+  });
+  afterEach(() => rmSync(src, { recursive: true, force: true }));
+
+  it("writes only what changed, and removes the pages of a piece that is gone", () => {
+    const pages = join(src, "app", "docs", "(pieces)");
+    expect(writePages([block, font], src).removed).toBe(0);
+    const path = join(pages, "blocks", "pricing-3", "page.tsx");
+    utimesSync(path, 1, 1);
+    writeFileSync(join(pages, "blocks", "pricing-3", "old.tsx"), "");
+
+    expect(writePages([block], src)).toMatchObject({ removed: expect.any(Number) });
+    expect(statSync(path).mtimeMs).toBe(1000);
+    expect(existsSync(join(pages, "blocks", "pricing-3", "old.tsx"))).toBe(false);
+    expect(existsSync(join(pages, "fonts", "jetbrains-mono"))).toBe(false);
+    expect(writePages([block], src)).toMatchObject({ written: 0, removed: 0 });
+  });
+
+  it("leaves the site's own pages alone", () => {
+    const own = join(src, "app", "docs", "getting-started");
+    mkdirSync(own, { recursive: true });
+    writeFileSync(join(own, "page.tsx"), "mine");
+    writePages([block], src);
+    expect(readFileSync(join(own, "page.tsx"), "utf8")).toBe("mine");
+  });
+
+  it("writes nothing that Git would take in", () => {
+    const paths = [...generatedFiles(all).keys()].map((path) => `apps/docs/src/${path}`);
+    const run = spawnSync("git", ["check-ignore", "--stdin"], {
+      cwd: repo,
+      input: paths.join("\n"),
+      encoding: "utf8",
+    });
+    expect(run.stdout.trim().split(/\r?\n/).sort()).toEqual(paths.sort());
+  });
+});

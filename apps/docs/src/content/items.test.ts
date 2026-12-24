@@ -1,98 +1,103 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { examples } from "../examples/index";
 import { items } from "../lists/items";
-import { blockDocs } from "./blocks";
-import {
-  chartColoursCode,
-  chartColoursNote,
-  componentDocs,
-  partsNote,
-  renderNote,
-} from "./components";
-import { nav } from "./nav";
+import type { Item } from "./item";
+import { hasPage, isDrawn } from "./kinds";
+import { chartColoursCode, chartColoursNote } from "./shared/charts";
+import { partsNote, renderNote } from "./shared/parts";
+import { usageSnippet } from "./snippets";
 
 const docsRoot = join(import.meta.dirname, "..", "..");
-const registry = JSON.parse(readFileSync(join(docsRoot, "..", "..", "registry.json"), "utf8")) as {
-  items: { name: string; type: string }[];
-};
+const drawn = items.filter(isDrawn);
+const withUsage = items.flatMap((item) => (isDrawn(item) || item.kind === "hook" ? [item] : []));
+const blocks = items.flatMap((item) => (item.kind === "block" ? [item] : []));
 
-describe("componentDocs", () => {
-  it("documents every registry item that is a component", () => {
-    const components = registry.items
-      .filter((item) => item.type === "registry:ui")
-      .map((item) => item.name)
-      .sort();
-    expect(componentDocs.map((doc) => doc.registryName).sort()).toEqual(components);
+/** Every text of an entry in which backticks mark code. */
+function markedTexts(item: Item): string[] {
+  if (item.kind === "lib") return [];
+  return [
+    ...(item.notes ?? []).map(({ text }) => text),
+    ...("makeItYours" in item ? item.makeItYours.map(({ text }) => text) : []),
+    ...("accessibility" in item && item.accessibility ? [item.accessibility] : []),
+    ...("motion" in item && item.motion ? [item.motion] : []),
+  ];
+}
+
+describe("every entry", () => {
+  it.each(items)("$id: says what it is in one sentence", ({ description, title }) => {
+    expect(title.trim()).toBe(title);
+    expect(description).toMatch(/^[A-Z0-9].*[.!?]$/);
   });
 
-  it("points every example key at a real file and component", () => {
-    for (const doc of componentDocs) {
-      expect(doc.examples.length, doc.slug).toBeGreaterThan(0);
-      for (const key of doc.examples) {
-        expect(key.startsWith(`${doc.slug}-`), key).toBe(true);
-        expect(examples[key], key).toBeTypeOf("function");
-        expect(existsSync(join(docsRoot, "src", "examples", `${key}.tsx`)), key).toBe(true);
-      }
-    }
+  it.each(items.filter(hasPage))("$id: has other names for the search", ({ keywords, title }) => {
+    expect(keywords.length).toBeGreaterThanOrEqual(3);
+    expect(keywords.length).toBeLessThanOrEqual(8);
+    expect(new Set(keywords).size).toBe(keywords.length);
+    expect(keywords.filter((word) => word !== word.trim() || word === title)).toEqual([]);
   });
 
-  it("uses every example file on exactly one page", () => {
+  it.each(items)("$id: closes every backtick that marks code", (item) => {
+    for (const text of markedTexts(item)) expect(text.split("`").length % 2, text).toBe(1);
+  });
+
+  it("uses every example file on exactly one page, and names it after that page's piece", () => {
     const files = readdirSync(join(docsRoot, "src", "examples"))
       .filter((file) => file.endsWith(".tsx"))
-      .map((file) => file.slice(0, -".tsx".length))
-      .sort();
-    expect(items.flatMap((item) => ("examples" in item ? item.examples : [])).sort()).toEqual(
-      files,
+      .map((file) => file.slice(0, -".tsx".length));
+    expect(withUsage.flatMap((item) => [...item.examples]).sort()).toEqual(files.sort());
+    for (const { id, examples } of withUsage)
+      for (const example of examples) expect(example.startsWith(`${id}-`), example).toBe(true);
+  });
+
+  it.each(withUsage)("$id: imports every component its usage renders", (item) => {
+    const code = usageSnippet(item);
+    const imported = [...code.matchAll(/^import \{([^}]*)\}/gm)].flatMap(([, names = ""]) =>
+      names.split(",").map((name) => name.trim()),
     );
-    expect(Object.keys(examples).sort()).toEqual(files);
+    const declared = [...code.matchAll(/(?:function|const)\s+([A-Z]\w*)/g)].map(([, name]) => name);
+    const used = [...code.matchAll(/<([A-Z]\w*)[\s/>]/g)].map(([, name]) => name);
+    // A type between angle brackets, as in useRef<HTMLDivElement>, is no component.
+    const missing = used.filter(
+      (name = "") =>
+        !imported.includes(name) && !declared.includes(name) && !/^HTML\w*Element$/.test(name),
+    );
+    expect(missing).toEqual([]);
   });
 
-  it("lists the examples in alphabetical order", () => {
-    const keys = Object.keys(examples);
-    expect(keys).toEqual([...keys].sort());
+  it.each(drawn)("$id: has rows in each of its props tables", ({ props }) => {
+    for (const { component, rows } of props)
+      expect(Object.keys(rows).length, component).toBeGreaterThan(0);
+  });
+});
+
+describe("blocks", () => {
+  // shadcn/ui's own greys are 1.5:1 on a white card, and the CLI keeps them.
+  it("give chart colours to paste for the dashboard's charts", () => {
+    const dashboard = blocks.find(({ id }) => id === "analytics-dashboard");
+    const colours = dashboard?.makeItYours.find(({ code }) => code === chartColoursCode);
+    expect(colours?.lang).toBe("css");
+    expect(colours?.text).toContain("shadcn/ui's default chart colours are greys");
   });
 
-  it("uses unique slugs that match the registry names", () => {
-    const slugs = componentDocs.map((doc) => doc.slug);
-    expect(new Set(slugs).size).toBe(slugs.length);
-    for (const doc of componentDocs) expect(doc.slug).toBe(doc.registryName);
-  });
-
-  it("imports every component its usage renders", () => {
-    for (const doc of componentDocs) {
-      const imported = new Set([
-        ...doc.imports,
-        ...(doc.usageImports ?? []).flatMap((i) => i.names),
-      ]);
-      const declared = new Set(
-        [...doc.usage.matchAll(/(?:function|const)\s+([A-Z]\w*)/g)].map((match) => match[1]),
-      );
-      const used = [...doc.usage.matchAll(/<([A-Z]\w*)/g)].map((match) => match[1] as string);
-      for (const name of used)
-        expect(imported.has(name) || declared.has(name), `${doc.slug}: ${name}`).toBe(true);
-    }
-  });
-
-  it("closes every backtick that marks code in a note", () => {
-    for (const doc of componentDocs) {
-      for (const { id, text } of doc.notes ?? [])
-        expect(text.split("`").length % 2, `${doc.slug}: ${id}`).toBe(1);
-    }
-  });
-
-  it("gives every page at least one props table", () => {
-    for (const doc of componentDocs) {
-      expect(doc.props.length, doc.slug).toBeGreaterThan(0);
-      for (const table of doc.props)
-        expect(Object.keys(table.rows).length, doc.slug).toBeGreaterThan(0);
-    }
+  it.each(blocks)("$id: links every piece it is built with, and no other", ({ id, builtWith }) => {
+    if (!builtWith) return; // The page then lists what the files import.
+    const folder = join(docsRoot, "src", "blocks", id);
+    const names = readdirSync(folder)
+      .filter((file) => !file.includes(".test."))
+      .map((file) => readFileSync(join(folder, file), "utf8"))
+      .flatMap((code) => [...code.matchAll(/import \{([^}]*)\} from "glowyx-ui"/g)])
+      .flatMap(([, list = ""]) => list.split(",").map((name) => name.trim()));
+    const used = withUsage.filter(({ imports }) => imports.some((name) => names.includes(name)));
+    expect([...new Set(builtWith.flatMap(({ components }) => components))].sort()).toEqual(
+      used.map((item) => item.id).sort(),
+    );
+    expect(existsSync(join(folder, `${id}.tsx`))).toBe(true);
   });
 });
 
 describe("props tables and keyboard tables", () => {
-  const page = (slug: string) => componentDocs.find((doc) => doc.slug === slug);
+  const page = (id: string) => drawn.find((item) => item.id === id);
 
   // flex and gap on these parts do nothing for the children, and in shadcn/ui they do.
   it("says on both pages that a panel's className doesn't lay out its children", () => {
@@ -116,7 +121,7 @@ describe("props tables and keyboard tables", () => {
 });
 
 describe("effect pages", () => {
-  const page = (slug: string) => componentDocs.find((doc) => doc.slug === slug);
+  const page = (id: string) => drawn.find((item) => item.id === id);
 
   // Without Tailwind, relative isolate overflow-hidden does nothing on an element of the reader's own.
   it("shows Aurora in a parent that holds the light in, with and without Tailwind", () => {
@@ -138,16 +143,16 @@ describe("effect pages", () => {
 });
 
 describe("chart pages", () => {
-  const charts = componentDocs.filter((doc) => doc.category === "charts");
+  const charts = drawn.filter((item) => item.kind === "chart");
 
   it("gives every chart page its layout and chart colours notes", () => {
     expect(charts.length).toBeGreaterThan(0);
     for (const doc of charts) {
       expect(
         doc.notes?.map((note) => note.id),
-        doc.slug,
+        doc.id,
       ).toEqual(["layout", "chart-colours"]);
-      expect(doc.notes?.at(-1), doc.slug).toEqual(chartColoursNote);
+      expect(doc.notes?.at(-1), doc.id).toEqual(chartColoursNote);
     }
   });
 
@@ -176,7 +181,7 @@ describe("chart pages", () => {
 
   it("describes only parts that the page's chart has", () => {
     const text = (slug: string) => {
-      const doc = charts.find((chart) => chart.slug === slug);
+      const doc = charts.find((chart) => chart.id === slug);
       return `${doc?.notes?.[0]?.text} ${doc?.motion}`;
     };
     expect(text("donut-chart")).not.toMatch(/\b(lines|axes|arrow keys|tooltip|bars|columns)\b/i);
@@ -189,13 +194,13 @@ describe("chart pages", () => {
   });
 
   it("gives a centred donut a width, which auto margins take away in a grid or a flex column", () => {
-    const text = charts.find((doc) => doc.slug === "donut-chart")?.notes?.[0]?.text;
+    const text = charts.find((doc) => doc.id === "donut-chart")?.notes?.[0]?.text;
     expect(text).toContain('`className="mx-auto w-full max-w-sm"`');
     expect(text).toContain('`style={{ width: "100%", maxWidth: "24rem", marginInline: "auto" }}`');
   });
 
   it("says how to size a sparkline with and without Tailwind", () => {
-    const sparkline = charts.find((doc) => doc.slug === "sparkline");
+    const sparkline = charts.find((doc) => doc.id === "sparkline");
     // styles.css has no w-16, so without Tailwind that class would leave a sparkline no width.
     expect(sparkline?.notes?.[0]?.text).toContain(
       "Pass `className` to change that, such as `h-6 w-16`. Without Tailwind, set `width` and `height` in `style` instead.",
@@ -225,58 +230,5 @@ describe("props table notes", () => {
       text: "Every part also takes render, className and any attribute of its element. More on render in",
       ...useRender,
     });
-  });
-});
-
-describe("nav", () => {
-  it("lists the guides first, each named like its page", () => {
-    expect(nav[0]).toEqual({
-      title: "Guides",
-      items: [
-        { title: "Getting started", href: "/docs/getting-started/" },
-        { title: "Components", href: "/docs/components/" },
-      ],
-    });
-  });
-
-  it("lists every component page once, named like its page", () => {
-    for (const doc of componentDocs) {
-      const items = nav.flatMap((group) => group.items);
-      expect(items.filter((item) => item.href === `/docs/components/${doc.slug}/`)).toEqual([
-        { title: doc.title, href: `/docs/components/${doc.slug}/` },
-      ]);
-    }
-    const hrefs = nav.slice(1).flatMap((group) => group.items.map((item) => item.href));
-    expect(hrefs.sort()).toEqual(
-      [
-        ...componentDocs.map((doc) => `/docs/components/${doc.slug}/`),
-        ...blockDocs.map((doc) => `/docs/blocks/${doc.slug}/`),
-      ].sort(),
-    );
-  });
-
-  it("lists each block page after its category's components", () => {
-    const charts = nav.find((group) => group.title === "Charts and dashboard");
-    expect(charts?.items.map((item) => item.title)).toEqual([
-      "Line Chart",
-      "Bar Chart",
-      "Donut Chart",
-      "Sparkline",
-      "Analytics dashboard",
-    ]);
-    expect(charts?.items.at(-1)?.href).toBe("/docs/blocks/analytics-dashboard/");
-  });
-
-  it("groups components under the spec's category names, in the spec's order", () => {
-    expect(nav.map((group) => group.title)).toEqual([
-      "Guides",
-      "Forms and inputs",
-      "Data display",
-      "Overlays and feedback",
-      "Navigation and layout",
-      "Text effects",
-      "Background effects",
-      "Charts and dashboard",
-    ]);
   });
 });

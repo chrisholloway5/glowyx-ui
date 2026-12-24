@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { examples } from "../examples";
+import type { ReactNode } from "react";
 import { CodeBlock } from "./code-block";
 import { Tabs } from "./tabs";
 
@@ -10,9 +10,16 @@ export function readExample(key: string): string {
 }
 
 /** An example running live, with a Code tab that shows its file exactly as it is. */
-export function Preview({ exampleKey, label }: { exampleKey: string; label: string }) {
-  const Example = examples[exampleKey];
-  if (!Example) throw new Error(`No example "${exampleKey}" in src/examples/index.ts`);
+export function Preview({
+  exampleKey,
+  label,
+  children,
+}: {
+  exampleKey: string;
+  label: string;
+  /** The example itself. */
+  children: ReactNode;
+}) {
   return (
     <Tabs
       label={label}
@@ -21,7 +28,7 @@ export function Preview({ exampleKey, label }: { exampleKey: string; label: stri
           title: "Preview",
           content: (
             <div className="flex min-h-52 items-center justify-center rounded-lg border border-border bg-background p-6 sm:p-10">
-              <Example />
+              {children}
             </div>
           ),
         },

@@ -1,11 +1,11 @@
-import { componentDocs } from "../content/components";
-import { importStatement, usageSnippet } from "../content/snippets";
-import type { BlockDoc, ComponentDoc } from "../content/types";
+import type { BlockItem, DrawnItem, HookItem } from "../content/item.ts";
+import { importStatement, usageSnippet } from "../content/snippets.ts";
 import { BlockFiles, readBlockFiles } from "./block-files";
 import { CodeBlock } from "./code-block";
 import { ComponentLinks } from "./component-links";
 import { readExample } from "./preview";
 import { InlineCode, P, TextLink } from "./prose";
+import { importedNames, pieceWith } from "./public-names";
 import { readItem } from "./registry-item";
 import { Tabs } from "./tabs";
 
@@ -54,38 +54,16 @@ function collect(name: string) {
   return { files: [...files], packages: [...packages], items };
 }
 
-const EXPORT = /^export (?:(?:function|const|type|interface) (\w+)|\{([^}]*)\})/gm;
-let exportedBy: Map<string, string> | undefined;
-
-/** The slug of the component that exports `name`, as the registry's own files say. */
-function componentWith(name: string): string {
-  if (!exportedBy) {
-    exportedBy = new Map();
-    for (const { slug, registryName } of componentDocs)
-      for (const { content } of readItem(registryName).files)
-        for (const [, declared, listed = ""] of content.matchAll(EXPORT))
-          for (const each of (declared ?? listed).split(",")) exportedBy.set(each.trim(), slug);
-  }
-  const slug = exportedBy.get(name);
-  if (!slug) throw new Error(`No component in the registry exports "${name}"`);
-  return slug;
-}
-
-/** What a page's own code, its usage and its examples, imports: our components, and npm packages. */
-function importedOn(doc: ComponentDoc) {
-  const components = new Set<string>();
+/** What a page's own code, its usage and its examples, imports: our pieces, and npm packages. */
+function importedOn(item: DrawnItem | HookItem) {
+  const pieces = new Set<string>();
   const packages = new Set<string>();
-  for (const code of [usageSnippet(doc), ...doc.examples.map(readExample)]) {
-    for (const [, names = "", from = ""] of code.matchAll(/^import ([^"]*) from "([^"]+)";/gm)) {
-      if (from === "glowyx-ui") {
-        for (const name of names.replace(/^type |[{}]/g, "").split(",")) {
-          const exported = name.trim().replace(/^type | as .+$/g, "");
-          if (exported) components.add(componentWith(exported));
-        }
-      } else if (from !== "react") packages.add(from);
-    }
+  for (const code of [usageSnippet(item), ...item.examples.map(readExample)]) {
+    for (const name of importedNames(code, "glowyx-ui")) pieces.add(pieceWith(name).id);
+    for (const [, from = ""] of code.matchAll(/^import [^"]* from "([^"]+)";/gm))
+      if (from !== "glowyx-ui" && from !== "react") packages.add(from);
   }
-  return { components: [...components], packages: [...packages] };
+  return { pieces: [...pieces], packages: [...packages] };
 }
 
 function ThemeNote() {
@@ -97,13 +75,15 @@ function ThemeNote() {
   );
 }
 
-/** Package / CLI / Manual install instructions for one component. */
-export function InstallTabs({ doc }: { doc: ComponentDoc }) {
-  const { files, packages, items } = collect(doc.registryName);
-  const used = importedOn(doc);
-  // What the page's own code needs beside the component and what comes with it.
-  const others = used.components.filter((slug) => !items.has(slug)).sort();
-  const brought = new Set([doc.registryName, ...others].flatMap((name) => collect(name).packages));
+/** Package / CLI / Manual install instructions for one piece that is a file of its own. */
+export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
+  const { files, packages, items } = collect(item.id);
+  const used = importedOn(item);
+  // What the page's own code needs beside the piece and what comes with it.
+  const others = used.pieces.filter((slug) => !items.has(slug)).sort();
+  const brought = new Set([item.id, ...others].flatMap((name) => collect(name).packages));
+  const toInstall = [...new Set([...packages, ...used.packages])];
+  const folder = item.kind === "hook" ? "hooks" : "components/ui";
   const otherPackages = used.packages.filter((name) => !brought.has(name));
   const otherCommands = [
     others.length > 0 &&
@@ -120,7 +100,7 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
             <div className="flex flex-col gap-3">
               <ThemeNote />
               <CodeBlock lang="bash" code={["npm install glowyx-ui", ...used.packages].join(" ")} />
-              <CodeBlock lang="tsx" code={importStatement(doc.imports, "glowyx-ui")} />
+              <CodeBlock lang="tsx" code={importStatement(item.imports, "glowyx-ui")} />
             </div>
           ),
         },
@@ -130,12 +110,15 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
             <div className="flex flex-col gap-3">
               <CodeBlock
                 lang="bash"
-                code={`npx shadcn@latest add ${REGISTRY_URL}/${doc.registryName}.json`}
+                code={`npx shadcn@latest add ${REGISTRY_URL}/${item.id}.json`}
               />
               <P>
                 The CLI copies the source into your project, along with anything it builds on, and
                 installs its packages. Import it from where the CLI put it, such as{" "}
-                <InlineCode>@/components/ui/{doc.registryName}</InlineCode>.
+                <InlineCode>
+                  @/{folder}/{item.id}
+                </InlineCode>
+                .
               </P>
               {otherCommands.length > 0 ? (
                 <>
@@ -155,13 +138,14 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
             <div className="flex flex-col gap-3">
               <ThemeNote />
               <P>
-                Install the packages, then copy each file into your project. The imports assume
-                shadcn&apos;s default <InlineCode>@/</InlineCode> aliases.
+                {toInstall.length > 0
+                  ? "Install the packages, then copy each file into your project."
+                  : "Copy each file into your project."}{" "}
+                The imports assume shadcn&apos;s default <InlineCode>@/</InlineCode> aliases.
               </P>
-              <CodeBlock
-                lang="bash"
-                code={`npm install ${[...new Set([...packages, ...used.packages])].join(" ")}`}
-              />
+              {toInstall.length > 0 ? (
+                <CodeBlock lang="bash" code={`npm install ${toInstall.join(" ")}`} />
+              ) : null}
               {others.length > 0 ? (
                 <P>
                   The usage and examples on this page also need <ComponentLinks slugs={others} />.
@@ -180,8 +164,8 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
 }
 
 /** Package / CLI / Manual install instructions for a block: its files are yours to copy each way. */
-export function BlockInstallTabs({ block }: { block: BlockDoc }) {
-  const { files, dependencies = [], registryDependencies = [] } = readItem(block.registryName);
+export function BlockInstallTabs({ block }: { block: BlockItem }) {
+  const { files, dependencies = [], registryDependencies = [] } = readItem(block.id);
   const packages = dependencies.map(packageName).join(" ");
   return (
     <Tabs
@@ -198,7 +182,7 @@ export function BlockInstallTabs({ block }: { block: BlockDoc }) {
               </P>
               <CodeBlock lang="bash" code={`npm install glowyx-ui ${packages}`} />
               <P>Then copy these files into one folder of your project.</P>
-              <BlockFiles files={readBlockFiles(block)} />
+              <BlockFiles files={readBlockFiles(block.id)} />
             </div>
           ),
         },
@@ -208,17 +192,17 @@ export function BlockInstallTabs({ block }: { block: BlockDoc }) {
             <div className="flex flex-col gap-3">
               <CodeBlock
                 lang="bash"
-                code={`npx shadcn@latest add ${REGISTRY_URL}/${block.registryName}.json`}
+                code={`npx shadcn@latest add ${REGISTRY_URL}/${block.id}.json`}
               />
               <P>
                 Or, with the Glowyx registry in <InlineCode>components.json</InlineCode>, as{" "}
                 <TextLink href="/docs/getting-started/">Getting started</TextLink> shows:
               </P>
-              <CodeBlock lang="bash" code={`npx shadcn@latest add @glowyx/${block.registryName}`} />
+              <CodeBlock lang="bash" code={`npx shadcn@latest add @glowyx/${block.id}`} />
               <P>
                 The CLI puts the block&apos;s files in{" "}
-                <InlineCode>components/{block.slug}/</InlineCode> and the components they use in
-                your <InlineCode>ui</InlineCode> folder, and installs their packages.
+                <InlineCode>components/{block.id}/</InlineCode> and the components they use in your{" "}
+                <InlineCode>ui</InlineCode> folder, and installs their packages.
               </P>
               <P>
                 If your project already has a file of the same name as one of those, such as

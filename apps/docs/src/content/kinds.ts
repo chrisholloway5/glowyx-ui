@@ -1,4 +1,4 @@
-import type { Item, Kind, PageItem } from "./item.ts";
+import type { DrawnItem, Item, Kind, PageItem } from "./item.ts";
 
 export interface KindFacts {
   /** What several are called. */
@@ -37,6 +37,11 @@ export const kinds: Readonly<Record<Kind, KindFacts>> = {
   font: { title: "Fonts", page: "fonts" },
   lib: { title: "Shared code" },
 };
+
+/** Whether it draws something from props: a component, a chart, an effect or an icon. */
+export const isDrawn = (item: Item): item is DrawnItem => "variants" in item;
+
+export const hasPage = (item: Item): item is PageItem => item.kind !== "lib";
 
 export type ItemCategory = PageItem["category"];
 

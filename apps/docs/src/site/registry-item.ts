@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export interface RegistryItem {
@@ -8,7 +8,11 @@ export interface RegistryItem {
   files: { path: string; content: string }[];
 }
 
+// The docs build writes the registry into public/r before Next.js runs (scripts/docs/build.ts).
+const pathOf = (name: string) => join(process.cwd(), "public", "r", `${name}.json`);
+
+export const hasItem = (name: string): boolean => existsSync(pathOf(name));
+
 export function readItem(name: string): RegistryItem {
-  // The docs build writes the registry into public/r before Next.js runs (scripts/docs/build.ts).
-  return JSON.parse(readFileSync(join(process.cwd(), "public", "r", `${name}.json`), "utf8"));
+  return JSON.parse(readFileSync(pathOf(name), "utf8"));
 }
