@@ -717,7 +717,10 @@ export const VariantOptionValue = forwardRef<HTMLElement, VariantOptionValueProp
   },
 );
 
-export type VariantOptionValuesProps = Omit<ComponentPropsWithoutRef<"div">, "onChange">;
+export type VariantOptionValuesProps = Omit<
+  ComponentPropsWithoutRef<"div">,
+  "onChange" | "defaultValue"
+>;
 
 /** The option's values, to choose one. Give it VariantOptionValue children to arrange them yourself. */
 export const VariantOptionValues = forwardRef<HTMLDivElement, VariantOptionValuesProps>(
