@@ -36,8 +36,9 @@ export interface RaceBar {
   value: number;
 }
 
+/** To twelve figures, which drops the noise of a sum: 0.1 + 0.2 has one digit, and not seventeen. */
 function digitsOf(value: number): number {
-  const [figures = "", exponent] = String(value).split("e");
+  const [figures = "", exponent] = String(Number(value.toPrecision(12))).split("e");
   return Math.max(0, (figures.split(".")[1]?.length ?? 0) - Number(exponent ?? 0));
 }
 
@@ -163,7 +164,8 @@ export function raceBars(race: RaceRanks, position: number, top: number, parts: 
 
 /**
  * How far the axis has to reach at a position: the least and the largest value of anybody in sight so far. It only grows,
- * and is never short of a bar on its way, since values between two times lie between theirs.
+ * and is never short of a bar on its way, since values between two times lie between theirs. Only one that comes in with
+ * its first value may be longer.
  */
 export function raceReach(race: RaceRanks, position: number, top: number): [number, number] {
   let ends: [number, number] = [0, 0];

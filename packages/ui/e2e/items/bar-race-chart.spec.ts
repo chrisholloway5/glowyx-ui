@@ -37,6 +37,30 @@ test("writes each name once, in its bar or after it, and the number beyond the b
   }
 });
 
+test("cuts a name that fits nowhere, and never writes out of the chart", async ({ page }) => {
+  await open(page);
+  for (const name of ["Long", "Losses"]) {
+    const chart = chartOf(page, name);
+    const frame = await box(chart);
+    for (const row of await part(chart, "row").all()) {
+      const which = `${name} ${await row.getAttribute("data-name")}`;
+      const boxes = [await box(part(row, "name")), await box(part(row, "name-after"))];
+      const shown = boxes.filter(({ width }) => width > 1);
+      expect(shown, which).toHaveLength(1);
+      for (const { x, width } of [...shown, await box(part(row, "value"))]) {
+        expect(width, which).toBeGreaterThan(5);
+        expect(x, which).toBeGreaterThanOrEqual(frame.x - 0.5);
+        expect(x + width, which).toBeLessThanOrEqual(frame.x + frame.width + 0.5);
+      }
+    }
+  }
+  // Below zero there is no room after the bars, so a short one has its name before it.
+  const short = part(chartOf(page, "Losses"), "row").first();
+  const after = await box(part(short, "name-after"));
+  expect(after.width).toBeGreaterThan(50);
+  expect(after.x + after.width).toBeLessThan((await box(part(short, "bar"))).x);
+});
+
 test("keeps names beside the bars off them and in the chart", async ({ page }) => {
   await open(page);
   const chart = chartOf(page, "Narrow beside");

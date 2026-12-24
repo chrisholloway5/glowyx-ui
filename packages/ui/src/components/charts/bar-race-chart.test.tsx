@@ -93,6 +93,20 @@ describe("BarRaceChart", () => {
     expect(tops.size).toBeGreaterThan(3);
   });
 
+  it("writes the same digits all the way, and the number as it is when it stands", () => {
+    render(chart({ data: rowsOf({ A: [7.9, 8.1], B: [1, 4] }) }));
+    seen();
+    expect(numberOf("B")).toBe("1");
+    fireEvent.click(button());
+    for (let i = 0; i < 50; i++) {
+      pass(16);
+      expect(numberOf("A")).toMatch(/^\d\.\d$/);
+      expect(numberOf("B")).toMatch(/^\d\.\d$/);
+    }
+    pass(600);
+    expect(numberOf("B")).toBe("4");
+  });
+
   it("brings in a new leader with its own number, and no longer than the plot", () => {
     render(chart({ data: rowsOf({ A: [5, 5], B: [null, 80] }), defaultPlaying: true }));
     seen();
@@ -187,6 +201,21 @@ describe("BarRaceChart", () => {
     pass(800);
     expect(ranking()[0]).toBe("Bergen");
     expect(said()).toBe("");
+  });
+
+  it("doesn't take an owner's step for the reader's after it has refused one", () => {
+    const { rerender } = render(chart({ step: 0, onStepChange: () => {} }));
+    goTo(3);
+    pass(800);
+    rerender(chart({ step: 2, onStepChange: () => {} }));
+    pass(800);
+    expect(ranking()[0]).toBe("Bergen");
+    expect(said()).toBe("");
+  });
+
+  it("writes places in the reader's figures", () => {
+    render(chart({ locale: "ar-EG" }));
+    expect(slider()).toHaveAttribute("aria-valuetext", "Oslo: People ٧١, Place ١");
   });
 
   it("leaves step and playing to an owner who holds them", () => {

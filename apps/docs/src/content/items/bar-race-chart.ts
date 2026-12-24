@@ -51,7 +51,7 @@ const barRaceChartProps = {
     type: '"inside" | "beside"',
     default: '"inside"',
     description:
-      "The names at the end of their bars, and after a bar that is too short for its name; or in a column before the bars.",
+      "The names at the end of their bars, and next to a bar that is too short for its name; or in a column before the bars. A name that fits nowhere is cut, and the tooltip has it whole.",
   },
   colors: {
     type: "Record<string, string>",

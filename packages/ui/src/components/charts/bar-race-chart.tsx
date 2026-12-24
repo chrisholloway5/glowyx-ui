@@ -40,6 +40,7 @@ import {
   type LabelKey,
   type NumericKey,
   round,
+  valueFormat,
 } from "../../lib/chart-utils.js";
 import { type ChartBaseProps, ChartFrame, ChartPlot } from "./chart-frame.js";
 import { ChartPlayer, useChartPlayer } from "./chart-player.js";
@@ -188,7 +189,9 @@ function Bars({ bars, look }: { bars: readonly RaceBar[]; look: Look }) {
     },
   );
   const start = y(base());
-  // One that isn't in sight, or never was, still keeps the others back.
+  // Names that don't fit into their bars stand after them, or before them where the wider side of the zero line is.
+  const ahead = start > 50;
+  // One of the race that isn't in sight now still keeps the others back.
   const follows = picked !== null && names.includes(picked);
 
   return (
@@ -204,12 +207,28 @@ function Bars({ bars, look }: { bars: readonly RaceBar[]; look: Look }) {
         const end = start + ((drawn[1]?.[i] ?? start) - start) * reveal;
         const length = Math.abs(end - start);
         const back = end < start;
+        const room = ahead ? Math.min(start, end) : 100 - Math.max(start, end);
+        // Beside a bar that is longer than the room there, a name would run out of the chart. It stays in, and is cut.
+        const kept = length >= room;
         const own = text === picked;
         const shade = shadeOf(colors[name] as string, follows && !own ? 3 : 0);
         const icon = icons[text];
         // Millions of pixels where the bar is long enough for its name, and less than none where it isn't.
         const fits = `(${round(length)}cqi - ${longestText([text]) + 1}ch - ${icon ? 2.375 : 1}rem) * 9999`;
         const label = <Name icon={icon}>{text}</Name>;
+        const outside = inside ? (
+          <span
+            data-slot={`${slot}-name-after`}
+            className="flex items-center gap-1.5 overflow-hidden font-medium"
+            style={{
+              maxWidth: kept ? 0 : `clamp(0px, -1 * ${fits}, ${round(room)}cqi - 0.5rem)`,
+            }}
+          >
+            {label}
+            {/* In the box, so that it goes with the name. */}
+            <span data-slot={`${slot}-gap`} className="w-0.5 shrink-0" />
+          </span>
+        ) : null;
         return (
           <div
             key={text}
@@ -250,7 +269,7 @@ function Bars({ bars, look }: { bars: readonly RaceBar[]; look: Look }) {
                 <span
                   data-slot={`${slot}-name`}
                   className="flex min-w-0 items-center gap-1.5 overflow-hidden"
-                  style={{ maxWidth: `clamp(0px, ${fits}, 100%)` }}
+                  style={{ maxWidth: kept ? "100%" : `clamp(0px, ${fits}, 100%)` }}
                 >
                   <span
                     data-slot={`${slot}-name-inner`}
@@ -272,23 +291,22 @@ function Bars({ bars, look }: { bars: readonly RaceBar[]; look: Look }) {
                 {label}
               </span>
             )}
+            {ahead && outside ? (
+              <span
+                data-slot={`${slot}-start`}
+                className="absolute inset-y-0 flex items-center whitespace-nowrap text-foreground"
+                style={{ right: percent(100 - Math.min(start, end)), translate: "-6px 0" }}
+              >
+                {outside}
+              </span>
+            ) : null}
             <span
               data-slot={`${slot}-end`}
               className="absolute inset-y-0 flex items-center whitespace-nowrap text-foreground"
               // A bar that goes back has its texts on the other side of where it starts, off the names.
               style={{ left: percent(Math.max(start, end)), translate: "6px 0" }}
             >
-              {inside ? (
-                <span
-                  data-slot={`${slot}-name-after`}
-                  className="flex items-center gap-1.5 overflow-hidden font-medium"
-                  style={{ maxWidth: `clamp(0px, -1 * ${fits}, 45cqi)` }}
-                >
-                  {label}
-                  {/* In the box, so that it goes with the name. */}
-                  <span data-slot={`${slot}-gap`} className="w-0.5 shrink-0" />
-                </span>
-              ) : null}
+              {ahead ? null : outside}
               <bdi
                 data-slot={`${slot}-value`}
                 className={cn("tabular-nums", own && "font-semibold")}
@@ -388,13 +406,30 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
   const ref = useMergedRefs(forwardedRef, player.ref as unknown as Ref<HTMLElement>);
 
   // Once for the whole race, and not with every frame.
-  const { number, longest, times, results } = useMemo(() => {
+  const { number, steady, ordinal, longest, times, results } = useMemo(() => {
     const all = race.values.flat();
     const number = exactFormat(all, locale, format);
+    const {
+      notation,
+      minimumFractionDigits: least = 0,
+      maximumFractionDigits: most = 0,
+    } = number.resolvedOptions();
+    // On the way from 7.9 to 8.1 there is an "8", which would make the number jump. So all have the same digits.
+    const own = race.digits - (format?.style === "percent" ? 2 : 0);
+    const steady =
+      notation === "standard"
+        ? valueFormat(locale, {
+            ...format,
+            minimumFractionDigits: Math.max(least, Math.min(own, most)),
+            maximumFractionDigits: most,
+          })
+        : number;
     const unit = indexScale === "time" ? timeUnit(race.steps as readonly number[], timeZone) : null;
     return {
       number,
-      longest: longestText(all.map((value) => (value === null ? "" : number.format(value)))),
+      steady,
+      ordinal: valueFormat(locale),
+      longest: longestText(all.map((value) => (value === null ? "" : steady.format(value)))),
       times: race.steps.map((at) =>
         unit ? formatTime(at as number, unit, locale, timeZone) : String(at),
       ),
@@ -402,10 +437,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
     };
   }, [race, locale, format, indexScale, timeZone]);
   // Between two times no number has more digits than the data. The zero takes the sign off a rounded -0.1.
-  const write = (value: number | null | undefined) =>
+  const write = (value: number | null | undefined, by = number) =>
     value === null || value === undefined
       ? noValueLabel
-      : number.format(Number(value.toFixed(digits)) + 0);
+      : by.format(Number(value.toFixed(digits)) + 0);
+  const placeText = (place: number) => ordinal.format(place + 1);
 
   // At rest it stands at a time that there is: between two, the numbers would belong to neither.
   const position = playing ? player.position : step;
@@ -422,7 +458,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
   });
   const said = ranking
     .slice(0, 3)
-    .map((name, place) => `${place + 1} ${names[name]} ${write(now[name])}`)
+    .map((name, place) => `${placeText(place)} ${names[name]} ${write(now[name])}`)
     .join(", ");
 
   // While it plays nothing is said. When it stops, or somebody moves the slider, the player says the time, and this who leads.
@@ -433,8 +469,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
     if (playing) announce("");
     else if (moved.current || before.current) announce(said);
     before.current = playing;
-    moved.current = false;
   }, [playing, said, announce]);
+  // After every render: an owner who refuses the reader's step, and later sets one, isn't the reader.
+  useEffect(() => {
+    moved.current = false;
+  });
 
   const marks = ({ y, base }: ReturnType<typeof useChartFrame>): ChartFrameMark[] => {
     const start = y(base());
@@ -445,7 +484,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
       const value = now[name] ?? null;
       const details: ChartGivenDetail[] = [
         { key: "value", label: valueLabel, value, text: write(value) },
-        { key: "place", label: placeLabel, value: place + 1, text: String(place + 1) },
+        { key: "place", label: placeLabel, value: place + 1, text: placeText(place) },
       ];
       return {
         id: names[name] as string,
@@ -496,8 +535,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
           header: names[name] as string,
           cells: [
             write(value),
-            place === null ? noValueLabel : String(place + 1),
-            `${best + 1} (${times[bestStep]})`,
+            place === null ? noValueLabel : placeText(place),
+            `${placeText(best)} (${times[bestStep]})`,
           ],
         })),
       }}
@@ -523,7 +562,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
           aria-hidden="true"
           className="absolute right-0 bottom-0 whitespace-nowrap pb-[0.1em] font-bold text-foreground/12 tabular-nums leading-none forced-colors:hidden"
           style={{
-            fontSize: `min(${round(Math.min(4.5, rows * rowHeights[size] * 0.9))}rem, ${round(110 / longestText(times))}cqi)`,
+            fontSize: `min(${round(Math.min(4.5, rows * rowHeights[size] * 0.7))}rem, ${round(110 / longestText(times))}cqi)`,
           }}
         >
           <bdi>{times[step]}</bdi>
@@ -538,7 +577,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarRaceChart(
             inside,
             large: size === "lg",
             duration: playing ? 0 : GLIDE,
-            write,
+            write: (value) => write(value, playing ? steady : number),
           }}
         />
         <Active />

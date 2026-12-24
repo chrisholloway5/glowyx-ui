@@ -69,6 +69,7 @@ describe("raceRanks", () => {
     expect(race({ A: [1, 2.25, 3.1] }).digits).toBe(2);
     expect(race({ A: [1e-7] }).digits).toBe(7);
     expect(race({ A: [1e21] }).digits).toBe(0);
+    expect(race({ A: [0.1 + 0.2, 7] }).digits).toBe(1);
   });
 
   it("is empty without rows", () => {

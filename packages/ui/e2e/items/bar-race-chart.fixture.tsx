@@ -10,6 +10,8 @@ const values = {
 const rows = Object.entries(values).flatMap(([name, list]) =>
   list.map((value, i) => ({ name, value, year: 2000 + i })),
 );
+const rowsOf = (values: Record<string, number>) =>
+  Object.entries(values).map(([name, value]) => ({ name, value, year: 2000 }));
 const shared = {
   data: rows,
   index: "year",
@@ -30,6 +32,22 @@ createRoot(document.getElementById("root") as HTMLElement).render(
       <div dir="rtl">
         <BarRaceChart {...shared} label="Mirrored" total />
       </div>
+    </div>
+    <div style={{ width: 288 }}>
+      <BarRaceChart
+        {...shared}
+        label="Long"
+        data={rowsOf({
+          "Donaudampfschifffahrtsgesellschaft of the upper river": 9,
+          "The association of all the ferries on the lower river": 5,
+          "The association of all the ferries on the lake": 1,
+        })}
+      />
+      <BarRaceChart
+        {...shared}
+        label="Losses"
+        data={rowsOf({ "Halden Bay": -1, "Port Amsel": -4, Calder: -9 })}
+      />
     </div>
   </>,
 );
