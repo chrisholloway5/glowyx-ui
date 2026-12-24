@@ -57,6 +57,23 @@ test("the menu of languages opens in full screen", async ({ page }) => {
   await expect(cue(page)).toHaveText("Ist das die Glocke?");
 });
 
+test("a speed is written the same way in a page from right to left", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+  await film(page).getByRole("button", { name: "Settings" }).click();
+  const now = film(page).getByRole("menuitem", { name: /Speed/ }).getByText("1×");
+  const sides = await now.evaluate((element) => {
+    const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode() as Text;
+    return [0, 1].map((at) => {
+      const range = document.createRange();
+      range.setStart(text, at);
+      range.setEnd(text, at + 1);
+      return range.getBoundingClientRect().left;
+    });
+  });
+  expect(sides[0]).toBeLessThan(sides[1] as number);
+});
+
 test("the keyboard goes into the captions of the settings and back to the button", async ({
   page,
 }) => {

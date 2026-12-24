@@ -198,8 +198,30 @@ describe("MediaCaptions", () => {
     expect(captions()).toHaveAttribute("data-size", "lg");
   });
 
+  it("takes up what is stored under another name, and leaves that alone", () => {
+    vi.useFakeTimers();
+    const german = JSON.stringify({ value: { language: "de", size: "lg" }, at: Date.now() });
+    localStorage.setItem("joren:captions", german);
+    tracks = [new Track("en"), new Track("de")];
+    const player = (name: string) => (
+      <Film>
+        <MediaCaptions storageKey={name} />
+        <MediaCaptionsToggle />
+      </Film>
+    );
+    const { rerender } = render(player("mara"));
+    fireEvent.keyDown(root(), { key: "c", code: "KeyC" });
+    expect(tracks.map(({ mode }) => mode)).toEqual(["hidden", "disabled"]);
+    rerender(player("joren"));
+    expect(tracks.map(({ mode }) => mode)).toEqual(["disabled", "hidden"]);
+    expect(captions()).toHaveAttribute("data-size", "lg");
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(localStorage.getItem("joren:captions")).toBe(german);
+  });
+
   it("doesn't fall over what else is stored", () => {
-    localStorage.setItem("film:captions", '{"size":"huge","language":7}');
+    const value = { size: "huge", backdrop: "text", language: 7 };
+    localStorage.setItem("film:captions", JSON.stringify({ value, at: Date.now() }));
     tracks = [new Track("en")];
     render(
       <Film>
@@ -241,6 +263,12 @@ describe("MediaCaptionsToggle", () => {
     const names = within(menu).getAllByRole("menuitemradio");
     expect(names.map((item) => item.textContent)).toEqual(["Off", "English", "German"]);
     expect(names[0]).toHaveAttribute("aria-checked", "true");
+    // The file's own name is in its language, "German" is in the reader's.
+    expect(names.map((item) => item.querySelector("[lang]")?.getAttribute("lang"))).toEqual([
+      undefined,
+      "en",
+      undefined,
+    ]);
     fireEvent.click(names[2] as HTMLElement);
     expect(tracks.map(({ mode }) => mode)).toEqual(["disabled", "showing"]);
   });
@@ -371,6 +399,45 @@ describe("MediaChapters", () => {
     tell({ currentTime: 70 });
     expect(second).toHaveAttribute("aria-current", "true");
     expect(screen.getAllByRole("button").filter((each) => each.ariaCurrent)).toHaveLength(1);
+    // What a browser may say after it was sent to 65.
+    tell({ currentTime: 0 });
+    tell({ currentTime: 64.999999 });
+    expect(second).toHaveAttribute("aria-current", "true");
+  });
+
+  it("moves its row along, also after a press, but not under the keyboard", () => {
+    const scrollBy = vi.fn();
+    Object.assign(HTMLElement.prototype, { scrollBy });
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: Element,
+    ) {
+      const place = this.parentElement ? Array.from(this.parentElement.children).indexOf(this) : 0;
+      return this.localName === "li"
+        ? new DOMRect(place * 160, 0, 160, 80)
+        : new DOMRect(0, 0, 200, 80);
+    });
+    render(
+      <Film chapters={chapters}>
+        <MediaChapters layout="row" />
+      </Film>,
+    );
+    const first = button(/Before dawn/);
+    first.focus();
+    let byKey = true;
+    const query = Element.prototype.querySelector;
+    vi.spyOn(Element.prototype, "querySelector").mockImplementation(function (
+      this: Element,
+      selector: string,
+    ) {
+      return selector === ":focus-visible" ? (byKey ? first : null) : query.call(this, selector);
+    });
+    tell({ currentTime: 70 });
+    expect(scrollBy).not.toHaveBeenCalled();
+    byKey = false;
+    tell({ currentTime: 0 });
+    tell({ currentTime: 70 });
+    expect(scrollBy).toHaveBeenCalledWith({ left: 120, behavior: "smooth" });
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollBy");
   });
 
   it("jumps and stays paused", () => {

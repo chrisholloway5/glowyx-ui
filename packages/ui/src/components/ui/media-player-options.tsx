@@ -251,14 +251,19 @@ export const MediaCaptions = forwardRef<HTMLDivElement, MediaCaptionsProps>(func
     { defaultValue: null, parse: readChoice },
   );
   const stored = useRef(value);
+  const kept = useRef<CaptionsChoice | null>(null);
   useEffect(() => {
     stored.current = value;
   });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: under another key there is another choice.
   useEffect(() => {
     if (known && stored.current) captions.restore(stored.current);
-  }, [captions, known]);
+  }, [captions, known, storageKey]);
   useEffect(() => {
-    if (chosen) setValue(chosen);
+    // Under another key it is nobody's choice yet.
+    if (!chosen || chosen === kept.current) return;
+    kept.current = chosen;
+    setValue(chosen);
   }, [chosen, setValue]);
 
   // The bar is one row or two, by the room that it has.
@@ -398,7 +403,8 @@ function CaptionLanguages({ label, offLabel }: { label: string; offLabel: string
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: two may have one name, and the list only grows at its end.
           <MenuRadioItem key={`${index} ${name}`} value={index}>
-            <span dir="auto" lang={track.language || undefined}>
+            {/* Without a name of its own it has one in the reader's language. */}
+            <span dir="auto" lang={(track.label && track.language) || undefined}>
               {name}
             </span>
           </MenuRadioItem>
@@ -552,7 +558,7 @@ export type MediaSettingsProps = FinishedButtonProps<MediaSettingsOwnProps>;
 
 const defaultSpeeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
-/** "1.5×" as the reader writes a number. */
+/** "1.5×" as the reader writes a number. It stands in a `bdi`, or a page in Arabic would show "×1.5". */
 const speedText = (rate: number, locale: Intl.LocalesArgument) =>
   `${new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(rate)}×`;
 
@@ -585,7 +591,7 @@ function Choices<Value extends string | number>({
       <MenuGroupLabel>{label}</MenuGroupLabel>
       {options.map((option) => (
         <MenuRadioItem key={option.value} value={option.value}>
-          <span>{option.label}</span>
+          <bdi>{option.label}</bdi>
           {option.detail && (
             <span data-slot="media-settings-detail" className="text-muted-foreground">
               {option.detail}
@@ -733,7 +739,7 @@ export const MediaSettings = forwardRef<HTMLElement, MediaSettingsProps>(functio
                     data-slot="media-settings-now"
                     className="flex-1 ps-3 text-end text-muted-foreground"
                   >
-                    {now}
+                    <bdi>{now}</bdi>
                   </span>
                 </MenuSubTrigger>
                 <MenuContent container={container} className={className}>
@@ -778,14 +784,17 @@ export const MediaSpeed = forwardRef<HTMLElement, MediaSpeedProps>(function Medi
       className={mergeClassName("w-auto min-w-[6ch] px-1 font-semibold tabular-nums", className)}
       onClick={pressFirst(props.onClick, () => store.actions.setRate(faster))}
     >
-      {props.children ?? text}
+      {props.children ?? <bdi>{text}</bdi>}
     </MediaButton>
   );
 });
 
-/** Which chapter it is in, by its place in the list. `-1` before the first. */
+/**
+ * Which chapter it is in, by its place in the list. `-1` before the first. A player that was sent to 10
+ * can say 9.999999.
+ */
 const chapterIndex = (chapters: readonly MediaChapter[], time: number) =>
-  chapters.filter(({ start }) => start <= time).length - 1;
+  chapters.filter(({ start }) => start <= time + 0.001).length - 1;
 
 export interface MediaChaptersOwnProps {
   /** The chapters. Default the player's own. */
@@ -863,11 +872,13 @@ const ChapterList = forwardRef<HTMLOListElement, MediaChaptersProps & { store: M
     const box = useRef<HTMLOListElement>(null);
     const row = layout === "row";
 
-    // The row goes along with the recording, unless somebody is in it. Only the row moves, not the page.
+    // The row goes along with the recording, unless a mouse or the keyboard is in it: a press leaves the
+    // focus there, and a finger the hover. Only the row moves, not the page.
     useEffect(() => {
       const line = box.current;
       const item = line?.children[now];
-      if (!row || !line || !item || line.matches(":hover,:focus-within")) return;
+      if (!row || !line || !item || line.querySelector(":focus-visible")) return;
+      if (line.matches(":hover") && window.matchMedia?.("(hover: hover)").matches) return;
       const room = line.getBoundingClientRect();
       const place = item.getBoundingClientRect();
       const left =
@@ -1412,7 +1423,7 @@ export const MediaFeedback = forwardRef<HTMLDivElement, MediaFeedbackProps>(
             className="dark flex size-20 scale-110 flex-col items-center justify-center gap-0.5 rounded-full bg-background/70 font-semibold text-foreground text-xs tabular-nums opacity-0 transition-[opacity,scale] duration-300 data-shown:scale-100 data-shown:opacity-100 data-shown:duration-75 motion-reduce:transition-none forced-colors:border forced-colors:bg-[Canvas] [&_svg]:size-7"
           >
             {sign.icon}
-            {sign.text && <span>{sign.text}</span>}
+            {sign.text && <bdi>{sign.text}</bdi>}
           </span>
         ),
       },
