@@ -188,6 +188,7 @@ describe("the picks", () => {
 
   it("are enough for every group that a README doesn't name in full", () => {
     const short = all.filter(({ id, own }) => own.length > 9 && picks[id]?.length !== 8);
-    expect(short.map(({ id }) => id)).toEqual([]);
+    const todo = short.map(({ id }) => `name the eight best known of "${id}" in front-picks.ts`);
+    expect(todo).toEqual([]);
   });
 });
