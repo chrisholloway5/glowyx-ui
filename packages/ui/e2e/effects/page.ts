@@ -473,74 +473,81 @@ export function testEffectPage(
   open: ReturnType<typeof effectPage>["open"],
   { scene, continuous = false, settle }: PageChecks,
 ): void {
-  test("nothing runs under reduced motion, with script or without", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    for (const hydrate of ["never", "now"] as const) {
-      const root = await open(page, scene, { hydrate });
-      await page.waitForTimeout(200);
-      expect(await running(root), hydrate).toBe(0);
-    }
-  });
+  // The group says in a report which effect failed.
+  test.describe(slug, () => {
+    test("nothing runs under reduced motion, with script or without", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      for (const hydrate of ["never", "now"] as const) {
+        const root = await open(page, scene, { hydrate });
+        await page.waitForTimeout(200);
+        expect(await running(root), hydrate).toBe(0);
+      }
+    });
 
-  test("an app's reset changes nothing about its pieces", async ({ page }) => {
-    const plain = await pieces(await open(page, scene, { hydrate: "never" }), slug);
-    const reset = await pieces(await open(page, scene, { hydrate: "never", host: "reset" }), slug);
-    expect(reset).toEqual(plain);
-  });
+    test("an app's reset changes nothing about its pieces", async ({ page }) => {
+      const plain = await pieces(await open(page, scene, { hydrate: "never" }), slug);
+      const reset = await pieces(
+        await open(page, scene, { hydrate: "never", host: "reset" }),
+        slug,
+      );
+      expect(reset).toEqual(plain);
+    });
 
-  test("fits a 320px screen", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
-    await open(page, scene);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  });
+    test("fits a 320px screen", async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await open(page, scene);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    });
 
-  test("prints its words, and forces no colour onto paper", async ({ page }) => {
-    await page.emulateMedia({ media: "print" });
-    const root = await open(page, scene);
-    const found = await root.evaluate((el) => {
-      const alpha = (colour: string) =>
-        colour === "transparent"
-          ? 0
-          : Number(
-              /^rgba\(.*, ([\d.]+)\)$|\/ ([\d.]+)\)$/.exec(colour)?.slice(1).find(Boolean) ?? 1,
-            );
-      return [el, ...el.querySelectorAll("*")].flatMap((piece) => {
-        const style = getComputedStyle(piece);
-        const problems: string[] = [];
-        if (style.getPropertyValue("print-color-adjust") === "exact") problems.push("exact");
-        const words = [...piece.childNodes].some(
-          (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
-        );
-        if (words && piece.localName !== "style") {
-          const paint = style.getPropertyValue("-webkit-text-fill-color");
-          if (alpha(style.color) < 1 || alpha(paint) < 1) problems.push(`${style.color}, ${paint}`);
-        }
-        return problems.map((problem) => `${piece.localName}: ${problem}`);
+    test("prints its words, and forces no colour onto paper", async ({ page }) => {
+      await page.emulateMedia({ media: "print" });
+      const root = await open(page, scene);
+      const found = await root.evaluate((el) => {
+        const alpha = (colour: string) =>
+          colour === "transparent"
+            ? 0
+            : Number(
+                /^rgba\(.*, ([\d.]+)\)$|\/ ([\d.]+)\)$/.exec(colour)?.slice(1).find(Boolean) ?? 1,
+              );
+        return [el, ...el.querySelectorAll("*")].flatMap((piece) => {
+          const style = getComputedStyle(piece);
+          const problems: string[] = [];
+          if (style.getPropertyValue("print-color-adjust") === "exact") problems.push("exact");
+          const words = [...piece.childNodes].some(
+            (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+          );
+          if (words && piece.localName !== "style") {
+            const paint = style.getPropertyValue("-webkit-text-fill-color");
+            if (alpha(style.color) < 1 || alpha(paint) < 1)
+              problems.push(`${style.color}, ${paint}`);
+          }
+          return problems.map((problem) => `${piece.localName}: ${problem}`);
+        });
       });
+      expect(found).toEqual([]);
     });
-    expect(found).toEqual([]);
-  });
 
-  if (!continuous) return;
+    if (!continuous) return;
 
-  test("paused holds everything still, after a resize too", async ({ page }) => {
-    const root = await open(page, scene);
-    await expect.poll(() => running(root)).toBeGreaterThan(0);
-    await expectPausedStill(
-      page,
-      root,
-      () => page.getByRole("button", { name: "Pause motion" }).click(),
-      settle,
-    );
-  });
-
-  test("stands still while it is scrolled away", async ({ page }) => {
-    const root = await open(page, scene);
-    await expect.poll(() => running(root)).toBeGreaterThan(0);
-    await page.evaluate(() => {
-      document.body.style.paddingBottom = "300vh";
-      window.scrollTo(0, document.body.scrollHeight);
+    test("paused holds everything still, after a resize too", async ({ page }) => {
+      const root = await open(page, scene);
+      await expect.poll(() => running(root)).toBeGreaterThan(0);
+      await expectPausedStill(
+        page,
+        root,
+        () => page.getByRole("button", { name: "Pause motion" }).click(),
+        settle,
+      );
     });
-    await expect.poll(() => running(root)).toBe(0);
+
+    test("stands still while it is scrolled away", async ({ page }) => {
+      const root = await open(page, scene);
+      await expect.poll(() => running(root)).toBeGreaterThan(0);
+      await page.evaluate(() => {
+        document.body.style.paddingBottom = "300vh";
+        window.scrollTo(0, document.body.scrollHeight);
+      });
+      await expect.poll(() => running(root)).toBe(0);
+    });
   });
 }

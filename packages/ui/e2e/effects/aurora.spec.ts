@@ -1,7 +1,8 @@
 import { expect, type Page, test } from "@playwright/test";
-import { effectPage, expectGoesOnFromPause, picture, states } from "./page.js";
+import { effectPage, expectGoesOnFromPause, picture, states, testEffectPage } from "./page.js";
 
 const { open } = effectPage("aurora");
+testEffectPage("aurora", open, { scene: "Hero", continuous: true });
 
 test("paused holds the frame Aurora is on, and it goes on from there", async ({ page }) => {
   await expectGoesOnFromPause(page, await open(page, "Hero"));
