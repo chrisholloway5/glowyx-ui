@@ -357,7 +357,7 @@ export const DockItem = forwardRef<HTMLElement, DockItemProps>(function DockItem
   const own: Record<string, unknown> = {
     "data-dock-item": "",
     className: cn(
-      "glowyx group/dock-item relative m-0 box-border flex min-w-11 cursor-pointer flex-col items-center border-0 bg-transparent px-0.5 py-0 [font:inherit] text-muted-foreground no-underline outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground disabled:cursor-not-allowed disabled:opacity-50 data-active:text-foreground motion-reduce:transition-none [&[aria-current]:not([aria-current=false])]:text-foreground",
+      "glowyx group/dock-item relative m-0 box-border flex min-w-11 cursor-pointer flex-col items-center border-0 bg-transparent px-0.5 py-0 [font:inherit] text-muted-foreground no-underline outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground disabled:cursor-not-allowed data-active:text-foreground motion-reduce:transition-none [&[aria-current]:not([aria-current=false])]:text-foreground",
       className,
     ),
     children: (
@@ -366,7 +366,7 @@ export const DockItem = forwardRef<HTMLElement, DockItemProps>(function DockItem
         <span
           data-dock-icon=""
           aria-hidden="true"
-          className="glowyx -mx-0.5 flex size-11 items-center justify-center rounded-md group-focus-visible/dock-item:shadow-[0_0_0_calc(3px/var(--glowyx-dock-scale,1))_var(--ring,oklch(0.55_0.22_265))] group-focus-visible/dock-item:outline-hidden [&_svg:not([class*='size-'])]:size-5.5 [&_svg]:shrink-0"
+          className="glowyx -mx-0.5 flex size-11 items-center justify-center rounded-md group-focus-visible/dock-item:shadow-[0_0_0_calc(3px/var(--glowyx-dock-scale,1))_var(--ring,oklch(0.55_0.22_265))] group-focus-visible/dock-item:outline-hidden group-disabled/dock-item:opacity-50 [&_svg:not([class*='size-'])]:size-5.5 [&_svg]:shrink-0"
         >
           {children}
         </span>
@@ -375,10 +375,11 @@ export const DockItem = forwardRef<HTMLElement, DockItemProps>(function DockItem
           aria-hidden="true"
           className="glowyx pointer-events-none absolute -z-10"
         />
-        {/* The after: box fills the gap to a floating label, so that the pointer can reach it. */}
+        {/* The after: box fills the gap to a floating label, so that the pointer can reach it. Dimmed here
+            and not with the item: a label that floats over the page must not let it through. */}
         <span
           data-dock-label=""
-          className="glowyx box-border whitespace-nowrap pt-[3px] pb-0.5 text-[0.6875rem] leading-3.5 [@media(hover:hover)_and_(min-width:640px)]:after:absolute [@media(hover:hover)_and_(min-width:640px)]:after:inset-x-0 [@media(hover:hover)_and_(min-width:640px)]:after:-inset-y-3"
+          className="glowyx box-border whitespace-nowrap pt-[3px] pb-0.5 text-[0.6875rem] leading-3.5 group-disabled/dock-item:opacity-50 [@media(hover:hover)_and_(min-width:640px)]:after:absolute [@media(hover:hover)_and_(min-width:640px)]:after:inset-x-0 [@media(hover:hover)_and_(min-width:640px)]:after:-inset-y-3"
         >
           {label}
         </span>
