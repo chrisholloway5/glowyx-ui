@@ -2,7 +2,7 @@
 
 import { cn } from "cn";
 import { Button } from "glowyx-ui";
-import { type ComponentPropsWithoutRef, useEffect, useRef, useState } from "react";
+import { type ComponentPropsWithoutRef, Fragment, useEffect, useRef, useState } from "react";
 
 const messages = {
   idle: "",
@@ -62,21 +62,7 @@ export function CopyCommand({
   );
 }
 
-/** Whether what an element holds is wider than it. */
-function useOverflow() {
-  const ref = useRef<HTMLElement>(null);
-  const [over, setOver] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const observer = new ResizeObserver(() => setOver(element.scrollWidth > element.clientWidth));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, over] as const;
-}
-
-/** One line to run, with a Copy button in words. Several lines are a CodeBlock. */
+/** What to run, line by line, with a Copy button in words. */
 export function Command({
   command,
   what,
@@ -87,8 +73,6 @@ export function Command({
   what: string;
   className?: string;
 }) {
-  const [line, scrolls] = useOverflow();
-  const [program = "", ...rest] = command.split(" ");
   return (
     <div
       className={cn(
@@ -97,16 +81,21 @@ export function Command({
       )}
     >
       {/* With large text the button goes under the command, which would be a few letters wide beside it.
-          On a phone it wraps, so that nothing is hidden. Wider windows scroll it, and only a line that
-          does so takes the focus. */}
+          A long command wraps, so that nobody runs what they can't see. */}
       <code
-        ref={line}
         dir="ltr"
-        {...(scrolls && { tabIndex: 0, role: "group", "aria-label": what })}
-        className="min-w-0 flex-1 basis-40 rounded-sm font-mono text-code leading-8 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring max-sm:py-1 max-sm:leading-5 max-sm:wrap-anywhere sm:overflow-x-auto sm:whitespace-nowrap"
+        className="min-w-0 flex-1 basis-40 whitespace-pre-wrap wrap-anywhere font-mono text-code leading-6 max-sm:leading-5"
       >
-        {program}
-        {rest.length > 0 ? <span className="s"> {rest.join(" ")}</span> : null}
+        {command.split("\n").map((line, i) => {
+          const [program = "", ...rest] = line.split(" ");
+          return (
+            <Fragment key={line}>
+              {i > 0 ? "\n" : null}
+              {program}
+              {rest.length > 0 ? <span className="s"> {rest.join(" ")}</span> : null}
+            </Fragment>
+          );
+        })}
       </code>
       <CopyCommand command={command} what={what} />
     </div>

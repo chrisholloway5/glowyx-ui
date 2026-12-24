@@ -4,6 +4,7 @@ import { Toggle, ToggleGroup } from "glowyx-ui";
 import { chipClass } from "./chosen";
 import { Command } from "./command";
 import { inManager, managers, setManager, useManager } from "./package-manager";
+import { InlineCode } from "./prose";
 
 function ManagerChoice() {
   const manager = useManager();
@@ -64,4 +65,9 @@ export function InstallCommand({
       {own}
     </div>
   );
+}
+
+/** A command of npm's inside a sentence, in the words of the program that the visitor uses. */
+export function CommandWords({ command }: { command: string }) {
+  return <InlineCode>{inManager(command, useManager())}</InlineCode>;
 }

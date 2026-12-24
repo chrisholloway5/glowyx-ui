@@ -10,12 +10,21 @@ export const MANAGER_KEY = "glowyx-packages";
 const adds = { pnpm: "pnpm add", yarn: "yarn add", bun: "bun add" } as const;
 const runs = { pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx --bun" } as const;
 
-/** A command of npm's as another program wants it: "npm install x" → "pnpm add x". */
+/** Commands of npm's, a line each, as another program wants them: "npm install x" → "pnpm add x". */
 export function inManager(command: string, manager: Manager): string {
   if (manager === "npm") return command;
-  return command
-    .replace(/^npm install /, `${adds[manager]} `)
-    .replace(/^npx /, `${runs[manager]} `);
+  return (
+    command
+      // The others pass options on by themselves, and always take the newest.
+      .replace(
+        /^npm create ([\w-]+)@latest(.*?) -- /gm,
+        (_, app: string, rest: string) => `${manager} create ${app}${rest} `,
+      )
+      .replace(/^npx create-/gm, `${manager} create `)
+      .replace(/^npm install (?=\S)/gm, `${adds[manager]} `)
+      .replace(/^npm run /gm, `${manager} run `)
+      .replace(/^npx /gm, `${runs[manager]} `)
+  );
 }
 
 const isManager = (text: string | null): text is Manager =>

@@ -3,10 +3,10 @@ import { type GuideSlug, guideHref } from "../content/guides.ts";
 import { type Lang, type RecipeName, readSnippet, recipes, type Step } from "../content/recipes.ts";
 import { HelloStill } from "../guides/hello-still";
 import { CodeBlock, type CodeLang } from "./code-block";
-import { Command } from "./command";
 import { ComponentLinks } from "./component-links";
+import { CommandWords, InstallCommand } from "./install-command";
 import { pageAt } from "./page-metadata";
-import { InlineCode, P, TextLink, TextWithCode } from "./prose";
+import { P, TextLink, TextWithCode } from "./prose";
 
 /** A link to a guide, or to a part of one. */
 export function GuideLink({
@@ -41,7 +41,7 @@ export function WhenThere({
 
 export function List({ children }: { children: ReactNode }) {
   return (
-    <ul className="flex max-w-[36rem] list-disc flex-col gap-2 ps-5 leading-7 marker:text-muted-foreground">
+    <ul className="flex max-w-[36rem] list-disc text-pretty flex-col gap-2 ps-5 leading-7 marker:text-muted-foreground">
       {children}
     </ul>
   );
@@ -87,10 +87,12 @@ export function Snippet({
 
 function StepBody({ step, number }: { step: Step; number: number }) {
   if ("run" in step) {
-    return step.run.includes("\n") ? (
-      <CodeBlock lang="bash" code={step.run} />
-    ) : (
-      <Command command={step.run} what={`the command of step ${number}`} />
+    return (
+      <InstallCommand
+        command={step.run}
+        what={`the command of step ${number}`}
+        choice={number === 1}
+      />
     );
   }
   const lang: Lang = step.lang;
@@ -149,7 +151,7 @@ export function Recipe({
         }))}
       />
       <P>
-        Run <InlineCode>{start}</InlineCode> and open the address it prints. You should see “It
+        Run <CommandWords command={start} /> and open the address it prints. You should see “It
         glows” and a Carry on button, with soft colours moving behind them.
         {again ? null : " Here it is, held still:"}
       </P>

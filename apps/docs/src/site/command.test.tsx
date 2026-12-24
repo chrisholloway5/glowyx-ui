@@ -1,26 +1,15 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Command } from "./command";
 
 const writeText = vi.fn();
-let resized: () => void;
 const press = () => act(async () => screen.getByRole("button").click());
 
 beforeEach(() => {
   vi.useFakeTimers();
   writeText.mockReset().mockResolvedValue(undefined);
   vi.stubGlobal("navigator", { clipboard: { writeText } });
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      constructor(callback: () => void) {
-        resized = callback;
-      }
-      observe() {}
-      disconnect() {}
-    },
-  );
   render(<Command command="npm install glowyx-ui" what="the npm command" />);
 });
 afterEach(() => {
@@ -33,7 +22,7 @@ describe("Command", () => {
   it("colours the program and the rest", () => {
     const line = document.querySelector("code");
     expect(line?.textContent).toBe("npm install glowyx-ui");
-    expect([...(line?.children ?? [])].map((part) => part.textContent)).toEqual([
+    expect([...(line?.querySelectorAll("span") ?? [])].map((part) => part.textContent)).toEqual([
       " install glowyx-ui",
     ]);
   });
@@ -68,12 +57,13 @@ describe("Command", () => {
     expect(screen.getByRole("status").textContent).toMatch(/^Couldn't copy/);
   });
 
-  it("takes the focus only while it scrolls", () => {
-    const line = document.querySelector("code") as HTMLElement;
-    expect(line.hasAttribute("tabindex")).toBe(false);
-    Object.defineProperty(line, "scrollWidth", { value: 400 });
-    act(() => resized());
-    expect(screen.getByRole("group", { name: "the npm command" })).toBe(line);
-    expect(line.tabIndex).toBe(0);
+  it("shows every line and copies them all", async () => {
+    cleanup();
+    render(<Command command={"npx create-next-app@latest my-app\ncd my-app"} what="the command" />);
+    expect(document.querySelector("code")?.textContent).toBe(
+      "npx create-next-app@latest my-app\ncd my-app",
+    );
+    await press();
+    expect(writeText).toHaveBeenCalledWith("npx create-next-app@latest my-app\ncd my-app");
   });
 });

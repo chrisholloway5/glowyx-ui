@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { InstallCommand } from "./install-command";
+import { CommandWords, InstallCommand } from "./install-command";
 import { inManager, MANAGER_KEY } from "./package-manager";
 
 beforeEach(() => {
@@ -37,12 +37,13 @@ it("changes every command of the page with one choice, and keeps it", () => {
     <>
       <InstallCommand command="npm install glowyx-ui" what="the npm command" choice />
       <InstallCommand command="npx shadcn@latest add x" what="the CLI command" />
+      <CommandWords command="npm run dev" />
     </>,
   );
   const text = () => [...document.querySelectorAll("code")].map((code) => code.textContent);
-  expect(text()).toEqual(["npm install glowyx-ui", "npx shadcn@latest add x"]);
+  expect(text()).toEqual(["npm install glowyx-ui", "npx shadcn@latest add x", "npm run dev"]);
   fireEvent.click(screen.getByRole("button", { name: "pnpm" }));
-  expect(text()).toEqual(["pnpm add glowyx-ui", "pnpm dlx shadcn@latest add x"]);
+  expect(text()).toEqual(["pnpm add glowyx-ui", "pnpm dlx shadcn@latest add x", "pnpm run dev"]);
   expect(screen.getByRole("button", { name: "Copy the pnpm command" })).toBeTruthy();
   expect(localStorage.getItem(MANAGER_KEY)).toBe("pnpm");
   // Pressed again, it stays.
