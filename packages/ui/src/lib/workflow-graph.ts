@@ -357,8 +357,8 @@ export interface NearestStepOptions<N> {
 /**
  * The step an arrow key goes to from the one with this id, or `null` when there is none that way. It
  * looks in a cone of 45 degrees to each side, where the distance across counts double: by the plain
- * distance a key would jump past a neighbour. Each step can be reached from any other place by one of
- * the four keys.
+ * distance a key would jump past a neighbour. The four cones cover the whole plane, so a step with
+ * others round it is never a dead end.
  */
 export function nearestStep<N extends WorkflowStep>(
   nodes: readonly N[],
