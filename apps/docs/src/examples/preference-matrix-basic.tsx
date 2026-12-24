@@ -4,7 +4,7 @@ export default function PreferenceMatrixBasic() {
   return (
     <PreferenceMatrix
       label="Reminders"
-      className="max-w-lg"
+      className="max-w-xl"
       columns={[
         { id: "email", label: "Email" },
         { id: "push", label: "Push" },
