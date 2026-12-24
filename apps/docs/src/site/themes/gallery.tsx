@@ -13,7 +13,7 @@ import { keptIn } from "../theme/apply";
 import { type Corner, corners, type Hue, hues } from "./hues";
 import { PresetScene } from "./preset-scene";
 import { Swatch } from "./swatch";
-import type { ClassCard, ThemeCard, ThemeCards } from "./theme-list.ts";
+import type { ClassCard, ThemeCards } from "./theme-list.ts";
 import { cardLink, ThemePlate } from "./theme-plate";
 import { wear } from "./use-theme";
 

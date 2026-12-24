@@ -3,16 +3,7 @@
 import { cn } from "cn";
 import { Button, buttonVariants, toast } from "glowyx-ui";
 import { useSearchParams } from "next/navigation";
-import {
-  type ReactNode,
-  Suspense,
-  useCallback,
-  useDeferredValue,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ThemeValues } from "../content/theme-css.ts";
 import { makerFonts } from "../generated/maker-fonts";
 import { PageHeader } from "../site/prose";
@@ -41,6 +32,7 @@ import {
 import { arrive, change, keep, leadsBack, reset, type Shown } from "./shown.ts";
 import { loadStart } from "./theme-from.ts";
 import { useRootHeight } from "./use-root-height.ts";
+import { useSettled } from "./use-settled.ts";
 
 const fontIds: ReadonlySet<string> = new Set(makerFonts.map(({ id }) => id));
 const CUSTOM = "custom:";
@@ -250,8 +242,8 @@ export function Customiser({ children }: { children: ReactNode }) {
     </Button>
   );
 
-  // The CSS is long, so while a colour is dragged it may follow a moment behind the page.
-  const copied = useDeferredValue(
+  // The CSS is long and stands below, so while a colour is dragged the page alone follows.
+  const copied = useSettled(
     useMemo(
       () => ({
         settings,
