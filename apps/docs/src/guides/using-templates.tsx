@@ -1,8 +1,10 @@
 import { itemHref } from "../content/kinds.ts";
 import { items } from "../lists/items.ts";
+import { BlockThumbnail } from "../site/block-thumbnail";
 import { CodeBlock } from "../site/code-block";
 import { Command } from "../site/command";
 import { A, GuideLink, List } from "../site/guide-parts";
+import { Picture } from "../site/picture";
 import { InlineCode, P, PartLink } from "../site/prose";
 import type { Guide } from "./types";
 
@@ -26,9 +28,15 @@ export const guide: Guide = {
       content: (
         <>
           <P>
-            Choose one in <A href="/docs/blocks/">Templates</A>. Each opens in a page of its own, so
-            you can try it at every width before you take it. With the CLI, one command brings its
-            files and the components they use. You need Tailwind CSS v4 and our registry in{" "}
+            This one is <A href={page}>{template.title}</A>, and the rest of this guide copies it:
+          </P>
+          <BlockThumbnail id={ID} screen="desktop">
+            <Picture id={ID} width={1280} />
+          </BlockThumbnail>
+          <P>
+            Choose yours in <A href="/docs/blocks/">Templates</A>. Each opens in a page of its own,
+            so you can try it at every width before you take it. With the CLI, one command brings
+            its files and the components they use. You need Tailwind CSS v4 and our registry in{" "}
             <InlineCode>components.json</InlineCode>:{" "}
             <GuideLink to="nextjs" hash="copy-the-source">
               Next.js
