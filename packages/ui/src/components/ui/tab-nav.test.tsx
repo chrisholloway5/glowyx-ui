@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentProps, createRef } from "react";
+import { type ComponentProps, createRef, forwardRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -27,7 +27,9 @@ const nav = (props: Partial<TabNavProps> = {}) => (
 const Entry = ({ href }: { href: string }) => <TabNavLink href={href}>{href}</TabNavLink>;
 /** Another one, which doesn't even call it an address. */
 const Page = ({ to }: { to: string }) => <TabNavLink href={to}>{to}</TabNavLink>;
-const Router = (props: ComponentProps<"a">) => <a data-router="" {...props} />;
+const Router = forwardRef<HTMLAnchorElement, ComponentProps<"a">>(function Router(props, ref) {
+  return <a data-router="" {...props} ref={ref} />;
+});
 
 const current = () => screen.getAllByRole("link", { current: "page" }).map((el) => el.textContent);
 const link = (name: string | RegExp) => screen.getByRole("link", { name });

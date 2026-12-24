@@ -13,7 +13,7 @@ export default defineConfig({
           root: "packages/ui",
           environment: "jsdom",
           // In this order: React looks for AnimationEvent once, when setup.ts imports it.
-          setupFiles: ["./test/animation-event.ts", "./test/setup.ts"],
+          setupFiles: ["./test/animation-event.ts", "./test/setup.ts", "./test/server-render.ts"],
           include: ["src/**/*.test.{ts,tsx}", "test/**/*.test.{ts,tsx}"],
         },
       },

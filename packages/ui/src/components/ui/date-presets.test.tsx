@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, type ReactElement } from "react";
+import { createRef, forwardRef, type ReactElement } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -27,9 +27,9 @@ function setTime(now = NOW) {
   vi.useFakeTimers({ now, toFake: ["Date"] });
 }
 
-function Presets(props: DatePresetsProps) {
-  return <DatePresets locale="en-GB" timeZone="Europe/Berlin" {...props} />;
-}
+const Presets = forwardRef<HTMLDivElement, DatePresetsProps>(function Presets(props, ref) {
+  return <DatePresets ref={ref} locale="en-GB" timeZone="Europe/Berlin" {...props} />;
+});
 
 /** What a press on each gives, as "first last". */
 async function rangesOf(names: string[], props: DatePresetsProps = {}) {

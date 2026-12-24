@@ -1,7 +1,13 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { Activity, useState } from "react";
+import * as React from "react";
+import { type ComponentType, type ReactNode, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type UseResizeHandleOptions, useResizeHandle } from "./use-resize-handle.js";
+
+/** Hides a tree and keeps its state. React 18 has none. */
+const Activity = (
+  React as { Activity?: ComponentType<{ mode: "visible" | "hidden"; children: ReactNode }> }
+).Activity;
 
 type Options = Partial<Omit<UseResizeHandleOptions, "size">>;
 
@@ -344,7 +350,8 @@ describe("useResizeHandle", () => {
       expect(now()).toBe(300);
     });
 
-    it("drags again after React took its effects away for a while", () => {
+    it.skipIf(!Activity)("drags again after React took its effects away for a while", () => {
+      if (!Activity) return;
       const view = (mode: "visible" | "hidden") => (
         <Activity mode={mode}>
           <Split onReset={() => {}} />

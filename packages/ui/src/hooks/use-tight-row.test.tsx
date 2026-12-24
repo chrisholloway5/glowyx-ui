@@ -11,7 +11,8 @@ function Row({ width, more = true }: { width: number; more?: boolean }) {
   return (
     <div ref={row} data-testid="row" style={{ width, columnGap: 10 }}>
       <i style={{ width: 50 }} />
-      <i style={{ width: 30 }} inert />
+      {/* By hand, because React 18 leaves out an `inert` of true. */}
+      <i style={{ width: 30 }} ref={(item) => void item?.setAttribute("inert", "")} />
       {more && <b data-slot="more" style={{ width: 40 }} />}
     </div>
   );
