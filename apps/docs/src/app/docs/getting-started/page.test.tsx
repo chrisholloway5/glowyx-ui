@@ -91,6 +91,21 @@ describe("Getting started", () => {
     expect(css).toMatch(/@layer utilities \{\s*\.tw\\:p-2 \{/);
   });
 
+  it("names only variables that the theme sets", () => {
+    const tokens = readFileSync(join(styles, "tokens.css"), "utf8");
+    const named = [...html.replace(/<[^>]*>/g, "").matchAll(/(?<![\w-])--[a-z][\w-]*/g)].map(
+      ([name]) => name,
+    );
+    expect(named).toContain("--popup-shadow");
+    expect(named.filter((name) => !tokens.includes(`${name}: `))).toEqual([]);
+  });
+
+  it("gives the example theme a dark value for each colour it sets", () => {
+    const names = (css = "") => [...css.matchAll(/(--[\w-]+):/g)].map(([, name]) => name);
+    const [light, dark] = snippetWith("--radius: 0.5rem").split(".dark");
+    expect(names(dark)).toEqual(names(light).filter((name) => name !== "--radius"));
+  });
+
   it("names paths that the package has", () => {
     const { exports } = JSON.parse(readFileSync(join(styles, "../../package.json"), "utf8"));
     const paths = [...html.matchAll(/glowyx-ui\/([a-z-]+(?:\.css)?)(?=[<"&])/g)].map(

@@ -20,6 +20,17 @@ const newAppStyles = `body {
   font-family: system-ui, sans-serif;
 }`;
 
+const ownTheme = `:root {
+  --primary: oklch(0.5 0.13 150);
+  --primary-foreground: white;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --primary: oklch(0.75 0.15 150);
+  --primary-foreground: black;
+}`;
+
 const followSystem = `<script>
   const saved =
     localStorage.getItem("theme");
@@ -111,6 +122,7 @@ const contents: [id: string, title: string][] = [
   ["install-the-package", "Install the package"],
   ["copy-with-the-shadcn-cli", "Copy with the shadcn CLI"],
   ["dark-mode", "Dark mode"],
+  ["change-the-theme", "Change the theme"],
   ["coming-from-shadcn-ui", "Coming from shadcn/ui"],
   ["two-rules", "Two rules worth knowing"],
   ["style-a-part", "Style a part of a component"],
@@ -292,6 +304,29 @@ export default function GettingStarted() {
         </P>
       </Section>
 
+      <Section id="change-the-theme" title="Change the theme">
+        <P>
+          The colours and corners are CSS variables. Set your own in your stylesheet, below the
+          import of ours:
+        </P>
+        <CodeBlock lang="css" code={ownTheme} />
+        <P>
+          Give a colour its dark value too: one you set in <InlineCode>:root</InlineCode> alone also
+          replaces ours in dark mode. If you copied the components, the variables are in your
+          stylesheet already, so change them there.
+        </P>
+        <P>
+          Cards, dialogs, buttons and inputs take their corners from{" "}
+          <InlineCode>--radius</InlineCode>: <InlineCode>0</InlineCode> makes them square. The names
+          are shadcn/ui&apos;s, and these are ours: <InlineCode>--success</InlineCode>,{" "}
+          <InlineCode>--warning</InlineCode> and <InlineCode>--info</InlineCode>, each with a{" "}
+          <InlineCode>-foreground</InlineCode>, for statuses; <InlineCode>--glow-1</InlineCode> to{" "}
+          <InlineCode>--glow-3</InlineCode> for the effects; <InlineCode>--overlay</InlineCode> for
+          what covers the page behind a dialog; and <InlineCode>--popup-shadow</InlineCode> for the
+          shadow of dialogs, menus and other popups.
+        </P>
+      </Section>
+
       <Section id="coming-from-shadcn-ui" title="Coming from shadcn/ui">
         <P>Most parts have the names you know. These names, props and values differ:</P>
         <ShadcnNames />
@@ -364,7 +399,7 @@ export default function GettingStarted() {
         <P>
           Every effect respects the system&apos;s reduced-motion setting and shows a still frame
           instead of moving. Effects also pause when they scroll off screen or the tab is hidden, so
-          they use no power while nobody is looking.
+          they do no work while nobody is looking.
         </P>
         <P>
           Your own components can do the same with the hooks the effects use:{" "}
