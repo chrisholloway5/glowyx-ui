@@ -139,7 +139,7 @@ export default {
       text: "People read a level well, but compare a row of bars better: take a Bar Chart for more than a few. For how far a task has got, take Progress.",
     },
     layoutNote(
-      "The vessel is 6, 10 or 14rem high with `size`. Set `--glowyx-liquid-gauge-size` for another height, such as `[--glowyx-liquid-gauge-size:20rem]` in `className`.",
+      "The vessel is 6, 10 or 14rem high with `size`, and shrinks in a narrower place. Set `--glowyx-liquid-gauge-size` for another height, such as `[--glowyx-liquid-gauge-size:20rem]` in `className`.",
       "In a right-to-left page the target's mark stands on the left.",
     ),
     chartColoursNote,

@@ -12,3 +12,20 @@ export function Wave() {
     </>
   );
 }
+
+/** Three that are wider than their place, two of them with a target beside the vessel. */
+export function Narrow() {
+  return (
+    <>
+      {[
+        { width: 90, target: 25 },
+        { width: 90, target: undefined },
+        { width: 250, target: 90 },
+      ].map(({ width, target }) => (
+        <div key={`${width} ${target}`} data-place="" style={{ width }}>
+          <LiquidGauge value={40} label="Tank" size="lg" target={target} locale="en-US" />
+        </div>
+      ))}
+    </>
+  );
+}

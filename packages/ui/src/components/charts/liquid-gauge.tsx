@@ -97,29 +97,28 @@ const vessels = {
 
 /** The height that a share of a circle's area reaches, as a share of its height. */
 function heightOfArea(share: number): number {
-  let [low, high] = [0, 1];
-  for (let i = 0; i < 30; i++) {
-    const at = (low + high) / 2;
-    const side = 1 - 2 * at;
+  let at = 0;
+  for (let step = 0.5; step > 1e-9; step /= 2) {
+    const side = 1 - 2 * (at + step);
     const area = (Math.acos(side) - side * Math.sqrt(1 - side * side)) / Math.PI;
-    if (area < share) low = at;
-    else high = at;
+    if (area < share) at += step;
   }
-  return (low + high) / 2;
+  return at;
 }
 
-/** One wave is so long, and a moving one goes on by two in five seconds. */
-const WAVE = 50;
-
-/** The liquid with its surface at 0, wide enough to move by two waves. `rise` is how far a crest stands out. */
+/**
+ * The liquid with its surface at 0. A wave is 50 long, and a moving one goes on by two in five seconds, for which this is
+ * wide enough. `rise` is how far a crest stands out.
+ */
 const liquid = (rise: number, from: number) =>
-  `M${from} 0q${WAVE / 4} ${-2 * rise} ${WAVE / 2} 0${`t${WAVE / 2} 0`.repeat(9)}V160H${from}z`;
+  `M${from} 0q12.5 ${-2 * rise} 25 0${"t25 0".repeat(9)}V160H${from}z`;
 
 /*
  * The text on the liquid is cut at the surface. A clip that moves is drawn wrongly by some browsers, so the clip stands
  * still within what moves, and the text in it goes the other way by as much.
  */
-const keyframes = `@keyframes glowyx-liquid-gauge-drift{to{transform:translateX(-${2 * WAVE}px)}}@keyframes glowyx-liquid-gauge-back{to{transform:translateX(${2 * WAVE}px)}}`;
+const keyframes =
+  "@keyframes glowyx-liquid-gauge-drift{to{transform:translateX(-100px)}}@keyframes glowyx-liquid-gauge-back{to{transform:translateX(100px)}}";
 
 /** Both ways at the same time and by the same curve, or the text would swim. The curve and the number of times are inline. */
 const drift = "motion-safe:animate-[glowyx-liquid-gauge-drift_5s]";
@@ -184,46 +183,50 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
       ? { width: 100, glass: path as string, inside: path as string, top: 0, bottom: 100 }
       : vessels[shape];
   const { width, glass, inside, top, bottom } = vessel;
+  const most = bottom - top;
 
   const scale = measureScale({ min, max, value, target, bands });
-  const known = scale.fraction !== null && value !== null;
+  const known = scale.fraction !== null;
   const heightOf = (share: number) =>
-    (shape === "circle" && fillBy === "area" ? heightOfArea(share) : share) * (bottom - top);
+    (shape === "circle" && fillBy === "area" ? heightOfArea(share) : share) * most;
   const share = scale.fraction ?? 0;
   const ends = share === 0 || share === 1;
   // A drop can be seen, and so can the little that is missing. An empty vessel has no film on its ground.
   const height = ends
-    ? share * (bottom - top) + (share ? 2 : -2)
-    : Math.min(bottom - top - 1.5, Math.max(1.5, heightOf(share)));
+    ? share * most + (share ? 2 : -2)
+    : Math.min(most - 1.5, Math.max(1.5, heightOf(share)));
   const level = round(bottom - height);
-  const room = Math.min(height, bottom - top - height);
+  const room = Math.min(height, most - height);
   // A crest never reaches the rim, nor a trough the ground.
   const crest = ends ? 0 : round(Math.min(wave === "moving" ? 2 : 1.1, room / 2));
-  const moving = wave === "moving" && !ends && known;
+  const moving = wave === "moving" && known && !ends;
   const running = useRunning(root, !moving || playing === false);
+  const once = playing === undefined;
   const moveStyle = moving
     ? {
         animationPlayState: running ? "running" : "paused",
-        animationIterationCount: playing === undefined ? 1 : "infinite",
-        animationTimingFunction: playing === undefined ? "cubic-bezier(0.2,0.5,0.3,1)" : "linear",
+        animationIterationCount: once ? 1 : "infinite",
+        animationTimingFunction: once ? "cubic-bezier(0.2,0.5,0.3,1)" : "linear",
       }
     : undefined;
 
+  const surface = liquid(crest, 0);
   const sunk = { transform: `translateY(${level}px)` };
 
   const { band } = scale;
-  const [fill, textOn, line] = tones[band ? band.tone : "brand"];
+  const [fill, textOn, line] = tones[band?.tone ?? "brand"];
   const number = exactFormat([value, min, max], locale, format);
-  const text = known ? number.format(value) : "";
+  const text = known ? number.format(value as number) : "";
   const targetText = known && scale.target !== null ? number.format(target as number) : null;
-  const fontSize = round(Math.min(26, (width * 0.76) / (Math.max(1, text.length) * 0.6)));
-  const targetAt = bottom - heightOf(scale.target ?? 0);
-  const wall =
-    shape === "circle" ? 50 + Math.sqrt(Math.max(0, 49 ** 2 - (targetAt - 50) ** 2)) : width - 1;
+  // A %, an M, a W and the signs of Chinese, Japanese or Korean take the room of nearly two digits.
+  const digits = text.replace(/[%MW\u2e80-\uffff]/g, "00").length;
+  const fontSize = round(Math.min(26, (width * 1.27) / digits));
+  const targetAt = round(bottom - heightOf(scale.target ?? 0));
+  const wall = shape === "circle" ? 50 + Math.sqrt(49 ** 2 - (targetAt - 50) ** 2) : width - 1;
 
-  const words = (color: string, name: string): ReactNode => (
+  const words = (slot: string, color: string): ReactNode => (
     <text
-      data-slot={`liquid-gauge-${name}`}
+      data-slot={slot}
       x={width / 2}
       y={(top + bottom) / 2}
       dy="0.36em"
@@ -247,15 +250,14 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
       ...props,
       children: (
         <>
-          <div
-            data-slot="liquid-gauge-vessel"
-            className="relative flex h-(--glowyx-liquid-gauge-size) max-w-full gap-2"
-          >
+          <div data-slot="liquid-gauge-vessel" className="relative flex max-w-full gap-2">
             <svg
               data-slot="liquid-gauge-drawing"
               aria-hidden="true"
               viewBox={`0 0 ${width} 100`}
-              className="block h-full w-auto shrink-0 overflow-visible"
+              // In a narrow place it shrinks, and keeps its shape.
+              className="block h-auto min-w-0 self-start overflow-visible"
+              style={{ width: `calc(var(--glowyx-liquid-gauge-size)*${width / 100})` }}
             >
               <clipPath id={`${id}-in`}>
                 <path d={inside} />
@@ -271,7 +273,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
                 )}
               />
               {known ? (
-                <g data-slot="liquid-gauge-inside" clipPath={`url(#${id}-in)`}>
+                <g clipPath={`url(#${id}-in)`}>
                   {ends ? null : (
                     <g data-slot="liquid-gauge-behind" className={rises} style={sunk}>
                       <path
@@ -283,7 +285,7 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
                     </g>
                   )}
                   {showValue
-                    ? words("fill-foreground forced-colors:fill-[CanvasText]", "value")
+                    ? words("liquid-gauge-value", "fill-foreground forced-colors:fill-[CanvasText]")
                     : null}
                   <g data-slot="liquid-gauge-liquid" className={rises} style={sunk}>
                     <g
@@ -292,18 +294,18 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
                       style={moveStyle}
                     >
                       <clipPath id={`${id}-under`}>
-                        <path d={liquid(crest, 0)} />
+                        <path d={surface} />
                       </clipPath>
                       <path
                         data-slot="liquid-gauge-surface"
-                        d={liquid(crest, 0)}
+                        d={surface}
                         className={cn(
                           fill,
                           "stroke-(--glowyx-tone) forced-colors:fill-[Highlight] forced-colors:stroke-[Highlight]",
                         )}
                       />
                       {showValue ? (
-                        <g data-slot="liquid-gauge-under" clipPath={`url(#${id}-under)`}>
+                        <g clipPath={`url(#${id}-under)`}>
                           <g
                             data-slot="liquid-gauge-held"
                             className={moving ? back : undefined}
@@ -315,8 +317,8 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
                               style={{ transform: `translateY(${-level}px)` }}
                             >
                               {words(
+                                "liquid-gauge-value-under",
                                 cn(textOn, "forced-colors:fill-[HighlightText]"),
-                                "value-under",
                               )}
                             </g>
                           </g>
@@ -326,33 +328,36 @@ export const LiquidGauge = forwardRef<HTMLElement, LiquidGaugeProps>(function Li
                   </g>
                 </g>
               ) : null}
-              {targetText === null ? null : (
+              {targetText && (
                 <path
                   data-slot="liquid-gauge-mark"
-                  d={`M${round(wall - 3.5)} ${round(targetAt)}H${width + 4}`}
+                  d={`M${round(wall - 3.5)} ${targetAt}H${width + 4}`}
                   className="origin-center stroke-2 stroke-foreground [vector-effect:non-scaling-stroke] rtl:-scale-x-100 forced-colors:stroke-[CanvasText]"
                 />
               )}
             </svg>
-            {targetText === null ? null : (
-              <span
-                data-slot="liquid-gauge-target"
-                className="relative flex h-fit max-w-24 shrink-0 -translate-y-1/2 flex-col text-start text-muted-foreground text-xs leading-tight"
-                style={{ top: `${round(targetAt)}%` }}
-              >
-                <span data-slot="liquid-gauge-target-label">{targetLabel}</span>
-                <bdi
-                  data-slot="liquid-gauge-target-value"
-                  className="whitespace-nowrap font-medium text-foreground tabular-nums"
+            {targetText && (
+              // As high as the vessel, which the place of the text is a part of.
+              <span data-slot="liquid-gauge-side" className="shrink-0">
+                <span
+                  data-slot="liquid-gauge-target"
+                  className="relative block max-w-24 -translate-y-1/2 text-start text-muted-foreground text-xs"
+                  style={{ top: `${targetAt}%` }}
                 >
-                  {targetText}
-                </bdi>
+                  {targetLabel}
+                  <bdi
+                    data-slot="liquid-gauge-target-value"
+                    className="block whitespace-nowrap font-medium text-foreground tabular-nums"
+                  >
+                    {targetText}
+                  </bdi>
+                </span>
               </span>
             )}
             {known ? null : (
               <span
                 data-slot="liquid-gauge-no-value"
-                className="absolute inset-0 flex items-center justify-center p-3 text-muted-foreground text-xs"
+                className="absolute inset-0 flex items-center justify-center p-2 text-muted-foreground text-xs"
               >
                 {noValueLabel}
               </span>

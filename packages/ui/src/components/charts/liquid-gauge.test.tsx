@@ -21,6 +21,8 @@ const bands = [
   { to: 100, label: "Charged", tone: "success" },
 ] as const;
 
+const yen = { style: "currency", currency: "JPY", currencyDisplay: "name" } as const;
+
 describe("LiquidGauge", () => {
   it("is a meter that says its value, its band and its target in words", () => {
     render(gauge({ value: 12, bands, target: 80 }));
@@ -111,7 +113,9 @@ describe("LiquidGauge", () => {
     }
     // What moves the liquid down is taken back for the text in it.
     expect(part("steady")?.style.transform).toBe(`translateY(${-level()}px)`);
-    expect(part("under")?.getAttribute("clip-path")).toMatch(/^url\(#[\w-]+-under\)$/);
+    expect(part("steady")?.closest("[clip-path]")?.getAttribute("clip-path")).toMatch(
+      /^url\(#[\w-]+-under\)$/,
+    );
   });
 
   it("leaves the value out when asked, and makes room for a long one", () => {
@@ -119,6 +123,17 @@ describe("LiquidGauge", () => {
     expect(part("value")).toBeNull();
     rerender(gauge({ value: 1_234_567, max: 2_000_000 }));
     expect(Number(part("value")?.getAttribute("font-size"))).toBeLessThan(15);
+  });
+
+  it("writes smaller where the signs are wide, or they would touch the glass", () => {
+    const size = () => Number(part("value")?.getAttribute("font-size"));
+    // A digit is about 0.6 of the size wide, a % 0.9 and a 円 1. The inside of a battery is 45 wide, that of a tank 61.
+    const { rerender } = render(
+      gauge({ value: 0.86, max: 1, format: { style: "percent" }, shape: "battery" }),
+    );
+    expect(size() * (0.6 * 2 + 0.9)).toBeLessThan(43);
+    rerender(gauge({ value: 888, max: 999, locale: "ja-JP", format: yen, shape: "tank" }));
+    expect(size() * (0.6 * 3 + 1)).toBeLessThan(57);
   });
 
   it("stands still by default, and comes to rest by itself otherwise", () => {
