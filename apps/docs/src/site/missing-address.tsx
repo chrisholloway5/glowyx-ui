@@ -5,7 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { addressWords } from "./address-words";
 import { pictureSizes, pictureSrc, type Width } from "./picture-src";
 import { TextLink } from "./prose";
-import { type ClosestPage, closestPage } from "./search/closest";
+import type { ClosestPage } from "./search/closest";
 import { openSearch } from "./search/open";
 import { SiteLink } from "./site-link";
 
@@ -71,11 +71,14 @@ export function MissingAddress() {
   useEffect(() => {
     if (!path) return;
     let left = false;
-    closestPage(path)
+    // Every page brings this file, for the address that Next.js can't find. What compares the names
+    // comes only where it is needed.
+    import("./search/closest")
+      .then(({ closestPage }) => closestPage(path))
       .then((page) => {
         if (!left) setClosest(page);
       })
-      // The names couldn't be fetched. The links beside this are enough.
+      // It or the names couldn't be fetched. The links beside this are enough.
       .catch(() => {});
     return () => {
       left = true;
