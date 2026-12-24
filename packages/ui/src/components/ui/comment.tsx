@@ -640,9 +640,7 @@ function Box({
   const [problem, setProblem] = useState("");
   const pending = outbox.waiting;
   const borrowed = useBorrowedFocus(Boolean(onCancel));
-  const setField = useMergedRefs<HTMLTextAreaElement>(borrowed, (element) => {
-    field.current = element;
-  });
+  const setField = useMergedRefs<HTMLTextAreaElement>(borrowed, field);
 
   const refuse = (message: string) => {
     setProblem(message);
