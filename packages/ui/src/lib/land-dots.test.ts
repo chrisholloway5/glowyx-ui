@@ -92,6 +92,20 @@ describe("dotsPath", () => {
     expect(large.gap).toBeCloseTo(dotsPath(world).gap * 2, 6);
   });
 
+  it("draws every dot of a small map too", () => {
+    for (const width of [45, 60, 77, 90, 130, 210]) {
+      const { land, count, gap } = dotsPath(projection().fit("world", { width }), {
+        density: "fine",
+      });
+      const dots = dotsOf(land);
+      expect(dots, `${width}`).toHaveLength(count);
+      // The last dot of a long row stands where the row ends, not a part of a dot before.
+      const long = Math.max(...[...land.d.matchAll(/h([^M]+)/g)].map(([, h]) => Number(h)));
+      const dash = Number(land.strokeDasharray?.split(" ")[1]);
+      expect(Math.abs((long - gap * 0.1) / dash - Math.round(long / gap))).toBeLessThan(0.02);
+    }
+  });
+
   it("keeps every dot inside the box, on every projection", () => {
     const areas = ["world", [-20, -36, 54, 38], [110, -50, -170, 5], [-12, 35, 40, 70]] as const;
     for (const name of ["equal-earth", "mercator", "equirectangular", "conic"] as const) {

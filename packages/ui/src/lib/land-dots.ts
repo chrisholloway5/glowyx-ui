@@ -149,7 +149,8 @@ function pen(dot: "circle" | "square" | "hexagon", gap: number) {
         stroke: "currentColor",
         strokeWidth: write(gap * (dot === "circle" ? 0.6 : 0.54)),
         strokeLinecap: dot === "circle" ? "round" : "square",
-        strokeDasharray: `0 ${write(gap)}`,
+        // With more digits: over a hundred dots, a thousandth each adds up to a dot.
+        strokeDasharray: `0 ${write(gap, 1e6)}`,
       };
     },
   };
