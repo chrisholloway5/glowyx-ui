@@ -4,8 +4,12 @@ import {
   bandPath,
   type ChartCurve,
   curvePath,
+  type Layer,
+  layerPaths,
+  layerPolygons,
   type StackOffset,
   type StackSpan,
+  smoothEdges,
   stackValues,
   stepPath,
 } from "./chart-shapes.js";
@@ -358,6 +362,116 @@ describe("bandPath", () => {
     expect(bandPath(a, b, "smooth")).toBe(
       "M0 0C33.333 33.333 66.667 66.667 100 100L100 0C66.667 33.333 33.333 66.667 0 100Z",
     );
+  });
+});
+
+/** The layers of random stacks, as a chart places them. */
+function randomLayers(random: () => number, count: number, rows: number, offset: StackOffset) {
+  const values = Array.from({ length: count }, (_, s) =>
+    Array.from({ length: rows }, () => {
+      const value = random() < 0.25 ? 0 : random() ** 2 * (random() < 0.2 ? 10 : 1);
+      return offset === "sign" && s % 2 ? -value : value;
+    }),
+  );
+  const stacked = stackValues(values, { offset });
+  const ends = stacked.flat().flatMap(({ from, to }) => [from, to]);
+  const low = Math.min(...ends);
+  const size = Math.max(...ends) - low || 1;
+  const edge = (layer: StackSpan[], end: "from" | "to") =>
+    layer.map((span, i) => ({
+      x: (i / (rows - 1)) * 100,
+      y: 100 - ((span[end] - low) / size) * 100,
+    }));
+  return stacked.map((layer): Layer => ({ upper: edge(layer, "to"), lower: edge(layer, "from") }));
+}
+
+describe("layerPaths", () => {
+  it("draws one layer as bandPath does, with its two edges", () => {
+    const lower = zigzag.map(({ x, y }) => ({ x, y: y + 10 }));
+    for (const curve of curves) {
+      const [layer] = layerPaths([{ upper: zigzag, lower }], curve);
+      expect(layer?.band).toBe(bandPath(zigzag, lower, curve));
+      expect(layer?.upper).toBe(curvePath(zigzag, curve));
+      expect(layer?.lower).toBe(curvePath(lower, curve));
+      expect(layerPaths([{ upper: [], lower }], curve)).toEqual([
+        { band: "", upper: "", lower: curvePath(lower, curve) },
+      ]);
+    }
+    expect(layerPaths([], "smooth")).toEqual([]);
+  });
+
+  it("leaves nothing open between the layers of a smooth stack", () => {
+    const random = seeded(31);
+    let parted = 0;
+    for (let run = 0; run < 60; run++) {
+      const layers = randomLayers(random, 5, 8, run % 2 ? "center" : "none");
+      const paths = layerPaths(layers, "smooth");
+      paths.forEach(({ band, upper }, s) => {
+        expect(band.startsWith(upper)).toBe(true);
+        if (s === 0) return;
+        expect(paths[s]?.lower).toBe(paths[s - 1]?.upper);
+      });
+      const alone = layers.map(({ upper, lower }) => trace(bandPath(upper, lower, "smooth")));
+      const steps = 7 * 20 + 1;
+      alone.slice(1).forEach((line, s) => {
+        const under = line.slice(steps).reverse();
+        const over = alone[s]?.slice(0, steps) ?? [];
+        if (under.some((point, i) => Math.abs(point.y - (over[i]?.y ?? 0)) > 0.5)) parted++;
+      });
+    }
+    // Drawn one by one they part, so the check above has something to find.
+    expect(parted).toBeGreaterThan(5);
+  });
+});
+
+describe("smoothEdges", () => {
+  it("keeps every pair of lines in the order of their values, and none overshoots", () => {
+    const random = seeded(37);
+    for (let run = 0; run < 100; run++) {
+      const edges = randomLayers(random, 6, 7, offsets[run % 5] as StackOffset).flatMap(
+        ({ upper, lower }) => [upper, lower],
+      );
+      const smooth = smoothEdges(edges);
+      for (let i = 0; i < 6; i++) {
+        const here = smooth.map((line) => line[i] as (typeof smooth)[number][number]);
+        for (const a of here) {
+          for (const { y } of [a.c1, a.c2]) {
+            expect(y).toBeGreaterThanOrEqual(Math.min(a.from.y, a.to.y) - 1e-9);
+            expect(y).toBeLessThanOrEqual(Math.max(a.from.y, a.to.y) + 1e-9);
+          }
+          for (const b of here) {
+            const same = a.from.y === b.from.y && a.to.y === b.to.y;
+            if (same) expect([a.c1.y, a.c2.y]).toEqual([b.c1.y, b.c2.y]);
+            else if (a.from.y <= b.from.y && a.to.y <= b.to.y) {
+              expect(a.c1.y).toBeLessThanOrEqual(b.c1.y);
+              expect(a.c2.y).toBeLessThanOrEqual(b.c2.y);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it("leaves lines alone whose points stand elsewhere, and changes nothing it was given", () => {
+    const other = zigzag.map(({ x, y }) => Object.freeze({ x: x / 2, y }));
+    const own = smoothEdges([zigzag]);
+    expect(smoothEdges([zigzag, other, []])).toEqual([...own, ...smoothEdges([other]), []]);
+  });
+});
+
+describe("layerPolygons", () => {
+  it.each(curves)("cuts neighbours along the same corners, also when thinned (%s)", (curve) => {
+    const random = seeded(41);
+    for (const rows of [2, 40, 1_000]) {
+      const polygons = layerPolygons(randomLayers(random, 6, rows, "none"), curve);
+      const corners = polygons.map((polygon) => polygon.slice(8, -1).split(","));
+      corners.forEach((all, s) => {
+        expect(all.length).toBeLessThanOrEqual(400);
+        if (s === 0) return;
+        const below = corners[s - 1] ?? [];
+        expect(all.slice(all.length / 2).reverse()).toEqual(below.slice(0, below.length / 2));
+      });
+    }
   });
 });
 

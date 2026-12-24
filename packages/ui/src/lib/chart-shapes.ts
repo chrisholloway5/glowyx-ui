@@ -1,4 +1,4 @@
-import { sampleLine } from "./chart-sampling.js";
+import { sampleLine, sampleLines } from "./chart-sampling.js";
 import { type CubicSegment, linePath, type Point, round, smoothSegments } from "./chart-utils.js";
 
 /**
@@ -194,90 +194,143 @@ export function curvePath(points: readonly Point[], curve: ChartCurve): string {
     : stepPath(points, curve);
 }
 
+/** Sets every one of `edges` to the same height at one control point. */
+function level(edges: readonly CubicSegment[], control: "c1" | "c2"): void {
+  const y = edges.reduce((sum, edge) => sum + edge[control].y / edges.length, 0);
+  for (const edge of edges) edge[control].y = y;
+}
+
 /**
- * Two smooth edges, held apart. Each never overshoots its own points, yet a thin band's edges can still cross between
- * them, where one drops earlier than the other. Two cubics whose control points stand in order don't cross, so those out
- * of order meet in the middle. Edges with points at different places are left as they are.
+ * Smooth lines that keep the order of their values. Each by itself never overshoots its own points, yet two that run
+ * close together can cross between them, where one drops earlier than the other. Cubics whose control points stand in
+ * order don't cross, so those out of order meet at their mean, which is still between the ends of each. Lines whose
+ * values are equal at both ends of a stretch are one line there.
+ *
+ * Give it all the edges of a stack at once: neighbours share an edge, and it has to bend alike for both. Lines with
+ * points at other places are left as they are, and so is a stretch in which values cross.
  */
-function heldApart(
-  upper: CubicSegment[],
-  lower: CubicSegment[],
-): [upper: CubicSegment[], lower: CubicSegment[]] {
-  const paired =
-    upper.length === lower.length &&
-    upper.every((a, i) => a.from.x === lower[i]?.from.x && a.to.x === lower[i]?.to.x);
-  if (!paired) return [upper, lower];
-  const tops: CubicSegment[] = [];
-  const bottoms: CubicSegment[] = [];
-  upper.forEach((a, i) => {
-    const b = lower[i] as CubicSegment;
-    const top = { ...a };
-    const bottom = { ...b };
-    const start = Math.sign(b.from.y - a.from.y);
-    const end = Math.sign(b.to.y - a.to.y);
-    // Where the values cross, the edges do.
-    if (start * end >= 0) {
+export function smoothEdges(edges: readonly (readonly Point[])[]): CubicSegment[][] {
+  const lines = edges.map((edge) => smoothSegments(placedPoints(edge)));
+  const groups: CubicSegment[][][] = [];
+  for (const line of lines) {
+    const group = groups.find(
+      ([known]) =>
+        known?.length === line.length &&
+        known.every((a, i) => a.from.x === line[i]?.from.x && a.to.x === line[i]?.to.x),
+    );
+    if (group) group.push(line);
+    else groups.push([line]);
+  }
+  for (const group of groups) {
+    for (let i = 0; i < (group[0]?.length ?? 0); i++) {
+      const down = group
+        .map((line) => line[i] as CubicSegment)
+        .sort((a, b) => a.from.y - b.from.y || a.to.y - b.to.y);
+      const before = (n: number) => down[n - 1] as CubicSegment;
+      if (down.some((edge, n) => n > 0 && edge.to.y < before(n).to.y)) continue;
       for (const control of ["c1", "c2"] as const) {
-        if ((start || end) * (b[control].y - a[control].y) > 0) continue;
-        const y = a[control].y + (b[control].y - a[control].y) / 2;
-        top[control] = { x: a[control].x, y };
-        bottom[control] = { x: b[control].x, y };
+        const blocks: CubicSegment[][] = [];
+        down.forEach((edge, n) => {
+          const same = n > 0 && edge.from.y === before(n).from.y && edge.to.y === before(n).to.y;
+          if (same) blocks[blocks.length - 1]?.push(edge);
+          else blocks.push([edge]);
+        });
+        for (const block of blocks) level(block, control);
+        // Each joins the one above it for as long as it stands higher than that.
+        const settled: CubicSegment[][] = [];
+        const top = (block: CubicSegment[]) => (block[0] as CubicSegment)[control].y;
+        for (let block of blocks) {
+          for (
+            let above = settled[settled.length - 1];
+            above && top(above) > top(block);
+            above = settled[settled.length - 1]
+          ) {
+            settled.pop();
+            block = [...above, ...block];
+            level(block, control);
+          }
+          settled.push(block);
+        }
       }
     }
-    tops.push(top);
-    bottoms.push(bottom);
-  });
-  return [tops, bottoms];
+  }
+  return lines;
 }
 
 const place = ({ x, y }: Point) => `${round(x)} ${round(y)}`;
 
+/** What lies between two lines that run in the same direction. A flat edge, such as a baseline, needs only two points. */
+export interface Layer {
+  upper: readonly Point[];
+  lower: readonly Point[];
+}
+
+export interface LayerPaths {
+  /** The closed shape: along `upper`, and back along `lower`. "" when either has no point. */
+  band: string;
+  /** The two edges by themselves, for the lines drawn on them. They lie exactly on the band's. */
+  upper: string;
+  lower: string;
+}
+
+const curveTo = (a: Point, b: Point, to: Point) => `C${place(a)} ${place(b)} ${place(to)}`;
+
 /**
- * The closed SVG path between two lines, such as the ends of a range or of a layer in a stack: along `upper`, and back
- * along `lower`, or "" when either has no point. Both run in the same direction. An area down to a baseline has a
- * `lower` of two points.
+ * SVG paths for layers that touch or lie within each other: a stack, a stream, a fan of ranges. Drawn one by one with
+ * `bandPath`, smooth neighbours can part between two rows, and the background shows through.
  */
+export function layerPaths(layers: readonly Layer[], curve: ChartCurve): LayerPaths[] {
+  const edges = layers.flatMap(({ upper, lower }) => [placedPoints(upper), placedPoints(lower)]);
+  const smooth = curve === "smooth" ? smoothEdges(edges) : [];
+  return layers.map((_, i) => {
+    const [upper, lower] = [2 * i, 2 * i + 1].map((e) => {
+      const points = edges[e] as Point[];
+      const start = points[0];
+      if (!start) return { there: "", back: "" };
+      if (curve !== "smooth") {
+        const line = corners(points, curve);
+        return { there: linePath(line, "linear"), back: line.reverse().map(place).join("L") };
+      }
+      const segments = smooth[e] as CubicSegment[];
+      const there = segments.map(({ c1, c2, to }) => curveTo(c1, c2, to)).join("");
+      const back = segments.map(({ from, c1, c2 }) => curveTo(c2, c1, from)).reverse();
+      return {
+        there: `M${place(start)}${there}`,
+        back: `${place(points[points.length - 1] as Point)}${back.join("")}`,
+      };
+    }) as [{ there: string; back: string }, { there: string; back: string }];
+    return {
+      band: upper.there && lower.there ? `${upper.there}L${lower.back}Z` : "",
+      upper: upper.there,
+      lower: lower.there,
+    };
+  });
+}
+
+/** The closed SVG path between two lines, such as the ends of a range: along `upper`, and back along `lower`. */
 export function bandPath(
   upper: readonly Point[],
   lower: readonly Point[],
   curve: ChartCurve,
 ): string {
-  const top = placedPoints(upper);
-  const bottom = placedPoints(lower);
-  const start = top[0];
-  const turn = bottom[bottom.length - 1];
-  if (!start || !turn) return "";
-  if (curve !== "smooth") {
-    const back = corners(bottom, curve).reverse().map(place).join("L");
-    return `${linePath(corners(top, curve), "linear")}L${back}Z`;
-  }
-  const [there, back] = heldApart(smoothSegments(top), smoothSegments(bottom));
-  let path = `M${place(start)}`;
-  for (const { c1, c2, to } of there) path += `C${place(c1)} ${place(c2)} ${place(to)}`;
-  path += `L${place(turn)}`;
-  for (const { from, c1, c2 } of back.reverse())
-    path += `C${place(c2)} ${place(c1)} ${place(from)}`;
-  return `${path}Z`;
+  return (layerPaths([{ upper, lower }], curve)[0] as LayerPaths).band;
 }
 
-/** Most corners of one edge of `areaPolygon`. */
+/** Most corners of one edge of a polygon. */
 const EDGE = 200;
 /** More pieces than this for one stretch of a curve can't be seen. */
 const PIECES = 16;
 
-/** Both edges with at most `max` points each, peaks kept, and at the same places if they had the same before. */
-function thinned(upper: Point[], lower: Point[], max: number): [upper: Point[], lower: Point[]] {
-  if (upper.length <= max && lower.length <= max) return [upper, lower];
-  if (upper.length !== lower.length) {
-    return [upper, lower].map((edge) => sampleLine(edge, max).map((i) => edge[i] as Point)) as [
-      Point[],
-      Point[],
-    ];
-  }
-  const kept = [...new Set([...sampleLine(upper, max / 2), ...sampleLine(lower, max / 2)])].sort(
-    (a, b) => a - b,
+/** Edges with at most `max` points each, peaks kept. Those with a point for each row keep the same rows. */
+function thinned(edges: Point[][], max: number): Point[][] {
+  const long = edges.filter((edge) => edge.length > max);
+  const paired = long.every((edge) => edge.length === long[0]?.length);
+  const rows = paired ? sampleLines(long, max) : [];
+  return edges.map((edge) =>
+    edge.length > max
+      ? (paired ? rows : sampleLine(edge, max)).map((row) => edge[row] as Point)
+      : edge,
   );
-  return [kept.map((i) => upper[i] as Point), kept.map((i) => lower[i] as Point)];
 }
 
 /** The curve as short straight lines, `pieces` for each segment. */
@@ -302,31 +355,36 @@ function flattened(segments: readonly CubicSegment[], pieces: number): Point[] {
 }
 
 /**
- * The same band as a CSS `polygon()`, for the `clipPath` of a box as large as the plot, with points in percent of it. A
- * pattern in a stretched SVG is stretched with it; a CSS fill in a box that is cut to shape isn't. It has at most 400
- * corners: curves become short lines, and longer data is thinned with its peaks kept. Without points it cuts everything
- * away, where no clip-path would show the whole box.
+ * The bands of `layerPaths` as CSS `polygon()`s, each for the `clipPath` of a box as large as the plot, with points in
+ * percent of it. A pattern in a stretched SVG is stretched with it; a CSS fill in a box that is cut to shape isn't.
+ * Each has at most 400 corners: curves become short lines, and longer data is thinned with its peaks kept. A layer
+ * without points is cut away whole, where no clip-path would show the whole box.
  */
+export function layerPolygons(layers: readonly Layer[], curve: ChartCurve): string[] {
+  const placed = layers.flatMap(({ upper, lower }) => [placedPoints(upper), placedPoints(lower)]);
+  // A step has two corners for each value.
+  const edges = thinned(placed, curve === "smooth" || curve === "linear" ? EDGE : EDGE / 2);
+  const smooth = curve === "smooth" ? smoothEdges(edges) : [];
+  const lines = edges.map((edge, e) => {
+    if (curve !== "smooth") return corners(edge, curve);
+    const segments = smooth[e] as CubicSegment[];
+    const pieces = Math.min(PIECES, Math.floor((EDGE - 1) / segments.length));
+    return segments.length > 0 ? flattened(segments, pieces) : edge;
+  });
+  return layers.map((_, i) => {
+    const top = lines[2 * i] as Point[];
+    const bottom = lines[2 * i + 1] as Point[];
+    if (top.length === 0 || bottom.length === 0) return "polygon(0 0,0 0,0 0)";
+    const all = [...top, ...bottom.reverse()];
+    return `polygon(${all.map(({ x, y }) => `${round(x)}% ${round(y)}%`).join(",")})`;
+  });
+}
+
+/** One band as a CSS `polygon()` in percent. Layers that touch belong in one call of `layerPolygons`. */
 export function areaPolygon(
   upper: readonly Point[],
   lower: readonly Point[],
   curve: ChartCurve,
 ): string {
-  let top = placedPoints(upper);
-  let bottom = placedPoints(lower);
-  if (top.length === 0 || bottom.length === 0) return "polygon(0 0,0 0,0 0)";
-  if (curve === "smooth") {
-    [top, bottom] = thinned(top, bottom, EDGE);
-    const edges = heldApart(smoothSegments(top), smoothSegments(bottom));
-    [top, bottom] = [top, bottom].map((edge, e) => {
-      const segments = edges[e] as CubicSegment[];
-      const pieces = Math.min(PIECES, Math.floor((EDGE - 1) / segments.length));
-      return segments.length > 0 ? flattened(segments, pieces) : edge;
-    }) as [Point[], Point[]];
-  } else {
-    // A step has two corners for each value.
-    [top, bottom] = thinned(top, bottom, curve === "linear" ? EDGE : EDGE / 2);
-    [top, bottom] = [corners(top, curve), corners(bottom, curve)];
-  }
-  return `polygon(${[...top, ...bottom.reverse()].map(({ x, y }) => `${round(x)}% ${round(y)}%`).join(",")})`;
+  return layerPolygons([{ upper, lower }], curve)[0] as string;
 }
