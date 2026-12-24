@@ -9,7 +9,7 @@ import {
   withDefaultAliases,
 } from "../content/copied-file.ts";
 import { type GuideSlug, guideHref } from "../content/guides.ts";
-import type { BlockItem, DrawnItem, HookItem } from "../content/item.ts";
+import type { DrawnItem, HookItem } from "../content/item.ts";
 import { hasPage } from "../content/kinds.ts";
 import { notOnNpm, onNpm } from "../content/on-npm.ts";
 import { readRepo, repoRoot } from "../content/repo.ts";
@@ -18,7 +18,6 @@ import { importStatement, usageSnippet } from "../content/snippets.ts";
 import { sourceLine } from "../content/source-line.ts";
 import { files as filesByPiece } from "../lists/files.ts";
 import { items } from "../lists/items.ts";
-import { BlockFiles, readBlockFiles } from "./block-files";
 import { codeFile } from "./code/code-file";
 import { CodeFiles } from "./code/code-files";
 import { CodeBlock } from "./code-block";
@@ -238,88 +237,6 @@ export function InstallTabs({ item }: { item: DrawnItem | HookItem }) {
                 </P>
               ) : null}
               {item.kind === "hook" ? null : <ThemeNote />}
-            </div>
-          ),
-        },
-      ]}
-    />
-  );
-}
-
-/** Package / CLI / Manual install instructions for a block: its files are yours to copy each way. */
-export function BlockInstallTabs({ block }: { block: BlockItem }) {
-  const { files, dependencies = [], registryDependencies = [] } = readItem(block.id);
-  const packages = dependencies.map(packageName).join(" ");
-  return (
-    <Tabs
-      label="Installation"
-      items={[
-        {
-          title: "Package",
-          content: (
-            <div className="flex flex-col gap-3">
-              <P>
-                The block&apos;s layout is Tailwind utilities, so add{" "}
-                <InlineCode>glowyx-ui/theme.css</InlineCode> to your Tailwind CSS, as{" "}
-                <TextLink href="/docs/getting-started/">Getting started</TextLink> shows.
-              </P>
-              <CodeBlock lang="bash" code={`npm install glowyx-ui ${packages}`} />
-              <P>Then copy these files into one folder of your project.</P>
-              <BlockFiles files={readBlockFiles(block.id)} />
-            </div>
-          ),
-        },
-        {
-          title: "CLI",
-          content: (
-            <div className="flex flex-col gap-3">
-              <CodeBlock
-                lang="bash"
-                code={`npx shadcn@latest add ${REGISTRY_URL}/${block.id}.json`}
-              />
-              <P>
-                Or, with the Glowyx registry in <InlineCode>components.json</InlineCode>, as{" "}
-                <TextLink href="/docs/getting-started/">Getting started</TextLink> shows:
-              </P>
-              <CodeBlock lang="bash" code={`npx shadcn@latest add @glowyx/${block.id}`} />
-              <P>
-                The CLI puts the block&apos;s files in{" "}
-                <InlineCode>components/{block.id}/</InlineCode> and the components they use in your{" "}
-                <InlineCode>ui</InlineCode> folder, and installs their packages.
-              </P>
-              <P>
-                If your project already has a file of the same name as one of those, such as
-                shadcn/ui&apos;s <InlineCode>card.tsx</InlineCode> or{" "}
-                <InlineCode>table.tsx</InlineCode>, the CLI asks before replacing it. The block
-                needs ours, and doesn&apos;t compile with yours. To keep yours, use the Package tab
-                instead.{" "}
-                <TextLink href="/docs/getting-started/#coming-from-shadcn-ui">
-                  Coming from shadcn/ui
-                </TextLink>{" "}
-                says what differs.
-              </P>
-            </div>
-          ),
-        },
-        {
-          title: "Manual",
-          content: (
-            <div className="flex flex-col gap-3">
-              <ThemeNote />
-              <CodeBlock lang="bash" code={`npm install ${packages}`} />
-              <P>
-                Install these first: <ComponentLinks slugs={registryDependencies.map(itemName)} />.
-              </P>
-              <P>
-                Then copy each file into your project. The imports assume shadcn&apos;s default{" "}
-                <InlineCode>@/</InlineCode> aliases.
-              </P>
-              <BlockFiles
-                files={files.map(({ path, content }) => ({
-                  name: targetPath(path),
-                  code: withDefaultAliases(content),
-                }))}
-              />
             </div>
           ),
         },

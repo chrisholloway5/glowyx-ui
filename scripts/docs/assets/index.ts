@@ -4,12 +4,14 @@ import { codeFiles } from "./code.ts";
 import { fontFiles } from "./fonts.ts";
 import { iconFiles } from "./icons.ts";
 import { searchFiles } from "./search.ts";
+import { templateRows } from "./templates.ts";
 import { textFiles } from "./texts.ts";
 import { themeFiles } from "./themes.ts";
 
 export const assetWriters = {
   code: codeFiles,
   search: searchFiles,
+  templates: templateRows,
   themes: themeFiles,
   icons: iconFiles,
   fonts: fontFiles,

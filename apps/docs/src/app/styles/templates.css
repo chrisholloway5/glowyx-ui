@@ -1,1 +1,28 @@
-/* Styles of the site's own that Tailwind's classes can't say. One file for each part of the site. */
+/* The gallery's own bar stands under the header from 1024 px, so what takes the focus keeps clear of both. */
+@media (min-width: 64rem) {
+  html:has([data-gallery-bar]) {
+    scroll-padding-top: calc(var(--head) + 5rem);
+  }
+}
+
+/* A picture has the colours of our theme for good. A template that runs has no colour of its own here. */
+.wireframe [data-template-screen] img {
+  filter: grayscale(1);
+}
+
+/*
+ * From one screen to another each card takes its new shape (site/block-morph.ts). The rest of the page
+ * only changes, without a fade that would make the text beside it flicker.
+ */
+html[data-cards]::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+html[data-cards]::view-transition-old(root) {
+  display: none;
+}
+
+html[data-cards]::view-transition-new(root) {
+  animation: none;
+}
