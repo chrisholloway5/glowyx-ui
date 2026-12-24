@@ -67,6 +67,10 @@ export default {
     "team card",
     "image zoom",
   ],
+  size: {
+    limit: 3800,
+    why: "Three parts that answer to a pointer, the keyboard and a finger: six ways in, a line that stays, a layout for paper, and text that scrolls by keyboard.",
+  },
   imports: ["HoverReveal", "HoverRevealContent", "HoverRevealMedia"],
   usage:
     'export function Project() {\n  return (\n    <HoverReveal>\n      <HoverRevealMedia>\n        <img src="/boathouse.jpg" alt="A red boathouse on a lake" />\n      </HoverRevealMedia>\n      <HoverRevealContent aside={<h3>Boathouse</h3>}>\n        <p>The old frame stayed. The glass is new.</p>\n      </HoverRevealContent>\n    </HoverReveal>\n  );\n}',
