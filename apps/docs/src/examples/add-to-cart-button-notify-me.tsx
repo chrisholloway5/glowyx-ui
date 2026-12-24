@@ -34,7 +34,7 @@ export default function AddToCartButtonNotifyMe() {
   }
   if (step === "done") {
     return (
-      <p ref={thanks} tabIndex={-1} className="text-sm outline-hidden">
+      <p ref={thanks} tabIndex={-1} className="text-sm focus-visible:outline-hidden">
         Thank you. We will write once, when the blanket is back.
       </p>
     );
