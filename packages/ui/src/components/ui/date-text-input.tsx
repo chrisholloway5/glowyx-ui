@@ -153,6 +153,13 @@ const isDate = (value: string | null | undefined): value is string => {
 // from right to left. Physical sides: text-right. There it stays where it was typed.
 const writtenClasses = "[&_input]:[unicode-bidi:plaintext] rtl:[&_input]:text-right";
 
+/** Only the input inside is the control, so the name and the hint are its own. */
+const notAGroup = {
+  role: undefined,
+  "aria-labelledby": undefined,
+  "aria-describedby": undefined,
+};
+
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
 /**
@@ -327,14 +334,8 @@ export const DateTextInput = forwardRef<HTMLInputElement, DateTextInputProps>(
     // One reading stands below the field already: a list of it would only cover what comes next.
     const offered = suggestions && rows.length > 1;
     const isOpen = open && offered;
-    const { role: _, "aria-labelledby": labelledBy, ...rootProps } = group.rootProps;
-    const {
-      disabled: isDisabled,
-      readOnly: _readOnly,
-      form: _form,
-      "aria-required": isRequired,
-      ...partProps
-    } = group.partProps;
+    const labelledBy = group.rootProps["aria-labelledby"];
+    const isDisabled = group.partProps.disabled;
     const isIdle = !typing && !value;
     const line = (() => {
       if (isMarked && problem) return explain(problem);
@@ -357,11 +358,11 @@ export const DateTextInput = forwardRef<HTMLInputElement, DateTextInputProps>(
 
     return (
       <div
-        {...rootProps}
+        {...group.rootProps}
+        {...notAGroup}
         ref={root}
         data-slot="date-text-input"
         data-size={size}
-        aria-describedby={undefined}
         className={cn("relative w-full min-w-0", className)}
       >
         {/* In a Field of its own: the input would take the label and send the text, and not the date. */}
@@ -399,7 +400,7 @@ export const DateTextInput = forwardRef<HTMLInputElement, DateTextInputProps>(
             <AutocompleteInput
               autoComplete="off"
               {...props}
-              {...partProps}
+              {...group.partProps}
               ref={ref}
               size={size}
               variant={variant}
@@ -409,7 +410,6 @@ export const DateTextInput = forwardRef<HTMLInputElement, DateTextInputProps>(
               clearLabel={settings.labels.clear}
               // Its readings are said, and not how many there are.
               statusLabel={() => ""}
-              aria-required={isRequired}
               {...(labelledBy && { "aria-labelledby": labelledBy })}
               aria-describedby={
                 [group.rootProps["aria-describedby"], describedBy, line && lineId]
