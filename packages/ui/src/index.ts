@@ -94,6 +94,15 @@ export {
 } from "./components/effects/tilt-card.js";
 export { Waves, type WavesOwnProps, type WavesProps } from "./components/effects/waves.js";
 export {
+  AnimatedIcon,
+  AnimatedIconDefaults,
+  type AnimatedIconDefaultsProps,
+  type AnimatedIconOwnProps,
+  type AnimatedIconProps,
+  type IconMotion,
+  type IconPart,
+} from "./components/icons/animated-icon.js";
+export {
   ChevronToggleIcon,
   type ChevronToggleIconOwnProps,
   type ChevronToggleIconProps,
@@ -394,6 +403,11 @@ export {
   ContextMenuTrigger,
   type ContextMenuTriggerProps,
 } from "./components/ui/context-menu.js";
+export {
+  CopyButton,
+  type CopyButtonOwnProps,
+  type CopyButtonProps,
+} from "./components/ui/copy-button.js";
 export {
   DatePresets,
   type DatePresetsOwnProps,
@@ -1059,6 +1073,11 @@ export {
 } from "./hooks/use-fullscreen.js";
 export { type UseHotkeyOptions, useHotkey } from "./hooks/use-hotkey.js";
 export { useHydrated } from "./hooks/use-hydrated.js";
+export {
+  type IconMotionActions,
+  type IconMotionOptions,
+  useIconMotion,
+} from "./hooks/use-icon-motion.js";
 export {
   type ImageStatus,
   type UseImageStatusOptions,

@@ -41,6 +41,10 @@
       "types": "./dist/components/ui/alert-dialog.d.ts",
       "default": "./dist/components/ui/alert-dialog.js"
     },
+    "./animated-icon": {
+      "types": "./dist/components/icons/animated-icon.d.ts",
+      "default": "./dist/components/icons/animated-icon.js"
+    },
     "./audio-peaks": {
       "types": "./dist/lib/audio-peaks.d.ts",
       "default": "./dist/lib/audio-peaks.js"
@@ -164,6 +168,10 @@
     "./context-menu": {
       "types": "./dist/components/ui/context-menu.d.ts",
       "default": "./dist/components/ui/context-menu.js"
+    },
+    "./copy-button": {
+      "types": "./dist/components/ui/copy-button.d.ts",
+      "default": "./dist/components/ui/copy-button.js"
     },
     "./copy-check-icon": {
       "types": "./dist/components/icons/copy-check-icon.d.ts",
@@ -824,6 +832,10 @@
     "./use-hydrated": {
       "types": "./dist/hooks/use-hydrated.d.ts",
       "default": "./dist/hooks/use-hydrated.js"
+    },
+    "./use-icon-motion": {
+      "types": "./dist/hooks/use-icon-motion.d.ts",
+      "default": "./dist/hooks/use-icon-motion.js"
     },
     "./use-image-status": {
       "types": "./dist/hooks/use-image-status.d.ts",

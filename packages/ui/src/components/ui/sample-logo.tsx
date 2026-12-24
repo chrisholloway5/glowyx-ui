@@ -14,7 +14,7 @@ type Typeface = "sans" | "serif" | "mono" | "wide";
 interface MarkDrawing {
   main: string;
   /** Stands apart from the rest, and has a colour of its own in the tone `color`. */
-  accent?: string;
+  accent?: string | undefined;
   /** Makes a full square and a slim shape look equally large in a row. */
   scale: number;
 }

@@ -39,7 +39,7 @@ export interface IconMotionOptions {
   /** `2` plays twice as fast. `0` plays nothing. Default `1`. */
   speed?: number | undefined;
   /** Plays the icon each time this value changes, such as a count of messages. Not when the page opens. */
-  playKey?: unknown;
+  playKey?: unknown | undefined;
   /** Receives `play()` and `stop()`, to play the icon from your own code. */
   actionsRef?: Ref<IconMotionActions> | undefined;
 }

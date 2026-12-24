@@ -52,6 +52,18 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copies text to the clipboard and says that it did.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "error-summary",
       "type": "registry:ui",
       "title": "Error Summary",
@@ -1178,6 +1190,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/tilt-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-icon",
+      "type": "registry:ui",
+      "title": "Animated Icon",
+      "description": "The base of every animated icon, and a way to bring your own drawing to life.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/icons/animated-icon.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5373,6 +5397,18 @@
       ]
     },
     {
+      "name": "sample-logo",
+      "type": "registry:component",
+      "title": "Sample Logo",
+      "description": "Neutral marks and names of invented companies for drafts and examples.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sample-logo.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sample-people",
       "type": "registry:component",
       "title": "Sample People",
@@ -5740,6 +5776,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-icon-motion",
+      "type": "registry:hook",
+      "title": "useIconMotion",
+      "description": "Plays the movement of an icon's parts when its button is hovered or focused.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-icon-motion.ts",
           "type": "registry:hook"
         }
       ]

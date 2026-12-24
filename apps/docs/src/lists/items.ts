@@ -7,6 +7,7 @@ import alertItem from "../content/items/alert.ts";
 import alertActionsItem from "../content/items/alert-actions.ts";
 import alertDialogItem from "../content/items/alert-dialog.ts";
 import analyticsDashboardItem from "../content/items/analytics-dashboard.ts";
+import animatedIconItem from "../content/items/animated-icon.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import auroraItem from "../content/items/aurora.ts";
@@ -46,6 +47,7 @@ import commandItem from "../content/items/command.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
+import copyButtonItem from "../content/items/copy-button.ts";
 import copyCheckIconItem from "../content/items/copy-check-icon.ts";
 import copyTextItem from "../content/items/copy-text.ts";
 import countTextItem from "../content/items/count-text.ts";
@@ -313,6 +315,7 @@ import runStatusItem from "../content/items/run-status.ts";
 import safeReturnPathItem from "../content/items/safe-return-path.ts";
 import safeUrlItem from "../content/items/safe-url.ts";
 import sampleArticlesItem from "../content/items/sample-articles.ts";
+import sampleLogoItem from "../content/items/sample-logo.ts";
 import samplePeopleItem from "../content/items/sample-people.ts";
 import samplePicturesItem from "../content/items/sample-pictures.ts";
 import sampleScenesItem from "../content/items/sample-scenes.ts";
@@ -400,6 +403,7 @@ import useFrameItem from "../content/items/use-frame.ts";
 import useFullscreenItem from "../content/items/use-fullscreen.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
+import useIconMotionItem from "../content/items/use-icon-motion.ts";
 import useImageStatusItem from "../content/items/use-image-status.ts";
 import useInViewItem from "../content/items/use-in-view.ts";
 import useIntervalItem from "../content/items/use-interval.ts";
@@ -456,6 +460,7 @@ export const items: readonly Item[] = [
   buttonGroupItem,
   checkboxItem,
   comboboxItem,
+  copyButtonItem,
   errorSummaryItem,
   fieldItem,
   formItem,
@@ -550,6 +555,7 @@ export const items: readonly Item[] = [
   magneticItem,
   spotlightCardItem,
   tiltCardItem,
+  animatedIconItem,
   chevronToggleIconItem,
   copyCheckIconItem,
   favoriteIconsItem,
@@ -858,6 +864,7 @@ export const items: readonly Item[] = [
   safeReturnPathItem,
   safeUrlItem,
   sampleArticlesItem,
+  sampleLogoItem,
   samplePeopleItem,
   samplePicturesItem,
   sampleScenesItem,
@@ -889,6 +896,7 @@ export const items: readonly Item[] = [
   useFormatLocaleItem,
   useFormResetItem,
   useFrameItem,
+  useIconMotionItem,
   useLoaderItem,
   usePartItem,
   usePointerFollowItem,

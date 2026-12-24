@@ -14,6 +14,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Button Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/button-group/) | Joins buttons, inputs and selects that act together into one shape. |
 | [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/) | A checkbox with an indeterminate state, and a group a parent checkbox can check all at once. |
 | [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/) | A select you can type in to filter the options. |
+| [Copy Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
 | [Error Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
 | [Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
 | [Form](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/) | A form that shows the error of every wrong field on submit and focuses the first. |
@@ -168,6 +169,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Animated Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/animated-icon/) | The base of every animated icon, and a way to bring your own drawing to life. |
 | [Chevron Toggle Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/chevron-toggle-icon/) | A chevron that shows whether something is open or closed. |
 | [Copy Check Icon](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-check-icon/) | A copy symbol that turns into a tick once something is copied. |
 | [Favourite Icons](https://chrisholloway5.github.io/glowyx-ui/docs/components/favorite-icons/) | Heart, star, bookmark, thumb and pin that fill when they are chosen. |

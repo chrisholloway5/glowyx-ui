@@ -26,13 +26,13 @@ export interface CopyButtonOwnProps {
   /** How long the tick or the cross stays, in milliseconds. Default `2000`. */
   resetAfter?: number | undefined;
   /** What the icon shows: two sheets, a link or a clipboard. Default `"sheets"`. */
-  shape?: CopyCheckIconOwnProps["shape"];
+  shape?: CopyCheckIconOwnProps["shape"] | undefined;
   /** How much the button stands out. Default `"ghost"`. */
   variant?: "ghost" | "outline" | "secondary" | undefined;
   /** The height: `xs` 24px, `sm` 32px, `md` 40px, `lg` 44px. Default `"md"`. */
   size?: "xs" | "sm" | "md" | "lg" | undefined;
   /** The side the tooltip shows on. Default `"top"`. */
-  tooltipSide?: IconButtonOwnProps["tooltipSide"];
+  tooltipSide?: IconButtonOwnProps["tooltipSide"] | undefined;
   /** Called with the text once it is on the clipboard. */
   onCopied?: ((text: string) => void) | undefined;
   /** Called with what `value` threw, or with an error that says that the browser refused. */
