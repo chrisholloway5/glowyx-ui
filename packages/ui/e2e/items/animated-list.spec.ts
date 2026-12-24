@@ -127,13 +127,9 @@ test("the others move over for an item put on top", { tag: "@engines" }, async (
   const { before, tops } = await follow(old, "Add", 10);
   expect(Math.min(...tops)).toBeGreaterThanOrEqual(before);
   expect(Math.min(...tops)).toBeLessThan(before + 72);
-  await atRest(page);
-  const [top, translate] = await old.evaluate((el) => [
-    el.getBoundingClientRect().top,
-    getComputedStyle(el).translate,
-  ]);
-  expect(top).toBeCloseTo(before + 72, 0);
-  expect(translate).toBe("none");
+  // WebKit says that nothing runs any more a frame before the last piece of the way is gone.
+  await expect.poll(() => old.evaluate((el) => getComputedStyle(el).translate)).toBe("none");
+  expect(await old.evaluate((el) => el.getBoundingClientRect().top)).toBeCloseTo(before + 72, 0);
 });
 
 test("a second item on top of a moving list makes nothing jump", { tag: "@engines" }, async ({
