@@ -741,6 +741,19 @@ export {
   type CalloutTitleProps,
 } from "./components/ui/callout.js";
 export {
+  CameraCapture,
+  type CameraCaptureLabels,
+  type CameraCaptureOwnProps,
+  type CameraCaptureProps,
+  type CameraError,
+  type CameraGuide,
+  type CameraPhotoOptions,
+  type CameraStatus,
+  type UseCameraOptions,
+  type UseCameraReturn,
+  useCamera,
+} from "./components/ui/camera-capture.js";
+export {
   Card,
   CardAction,
   type CardActionProps,
@@ -3427,6 +3440,13 @@ export {
   ImageExportError,
   loadBitmap,
 } from "./lib/image-export.js";
+export {
+  type ImageMark,
+  ImageMarks,
+  type ImageMarksProps,
+  markColors,
+  paintMarks,
+} from "./lib/image-marks.js";
 export { joinsLetters, needsLineRoom } from "./lib/language-styles.js";
 export {
   type LayeredBox,
@@ -3486,6 +3506,17 @@ export {
   paginationRange,
 } from "./lib/pagination-range.js";
 export { pathMask, pulseAxis, pulseCss } from "./lib/path-pulse.js";
+export {
+  createPdfSource,
+  type DocumentFailure,
+  type DocumentOutlineEntry,
+  type DocumentPageInfo,
+  type DocumentSource,
+  DocumentSourceError,
+  type DocumentText,
+  type PdfFile,
+  type PdfJs,
+} from "./lib/pdf-source.js";
 export {
   type FormatPhoneOptions,
   formatPhoneNumber,

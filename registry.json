@@ -977,6 +977,18 @@
       ]
     },
     {
+      "name": "camera-capture",
+      "type": "registry:ui",
+      "title": "Camera Capture",
+      "description": "Takes a photo with the device's camera, with a guide and a second try.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/camera-capture.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "device-frame",
       "type": "registry:ui",
       "title": "Device Frame",
@@ -7854,6 +7866,18 @@
       ]
     },
     {
+      "name": "image-marks",
+      "type": "registry:lib",
+      "title": "Image Marks",
+      "description": "Draws stored arrows, boxes, text and black bars over a picture or into its pixels.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/image-marks.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "input-group-context",
       "type": "registry:lib",
       "title": "Input Group Context",
@@ -8221,6 +8245,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/path-pulse.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "pdf-source",
+      "type": "registry:lib",
+      "title": "PDF Source",
+      "description": "Lets the document viewer draw PDF pages with the pdf.js an app already has.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/pdf-source.ts",
           "type": "registry:lib"
         }
       ]

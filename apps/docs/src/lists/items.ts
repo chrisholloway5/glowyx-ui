@@ -54,6 +54,7 @@ import calendarPartsItem from "../content/items/calendar-parts.ts";
 import callGridItem from "../content/items/call-grid.ts";
 import callGridSeatsItem from "../content/items/call-grid-seats.ts";
 import calloutItem from "../content/items/callout.ts";
+import cameraCaptureItem from "../content/items/camera-capture.ts";
 import candlestickChartItem from "../content/items/candlestick-chart.ts";
 import candlestickRowsItem from "../content/items/candlestick-rows.ts";
 import cardItem from "../content/items/card.ts";
@@ -363,6 +364,7 @@ import imageItem from "../content/items/image.ts";
 import imageColorsItem from "../content/items/image-colors.ts";
 import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
+import imageMarksItem from "../content/items/image-marks.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import indicatorItem from "../content/items/indicator.ts";
 import inlineListItem from "../content/items/inline-list.ts";
@@ -445,6 +447,7 @@ import pathPulseItem from "../content/items/path-pulse.ts";
 import payButtonItem from "../content/items/pay-button.ts";
 import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
 import paymentMarkItem from "../content/items/payment-mark.ts";
+import pdfSourceItem from "../content/items/pdf-source.ts";
 import permissionPromptItem from "../content/items/permission-prompt.ts";
 import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
@@ -813,6 +816,7 @@ export const items: readonly Item[] = [
   virtualListItem,
   avatarExtrasItem,
   callGridItem,
+  cameraCaptureItem,
   deviceFrameItem,
   imageItem,
   imageCropperItem,
@@ -1335,6 +1339,7 @@ export const items: readonly Item[] = [
   iconPartsItem,
   imageColorsItem,
   imageExportItem,
+  imageMarksItem,
   inputGroupContextItem,
   keepOpenOnToastPressItem,
   labelClassesItem,
@@ -1366,6 +1371,7 @@ export const items: readonly Item[] = [
   particleFieldItem,
   partitionLayoutItem,
   pathPulseItem,
+  pdfSourceItem,
   phoneEntryItem,
   phoneNumberItem,
   pickerPartsItem,

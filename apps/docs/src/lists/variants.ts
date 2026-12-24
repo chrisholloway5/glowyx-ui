@@ -33,6 +33,7 @@ export const drawings = {
   "calendar-parts": () => import("../variants/calendar-parts.tsx"),
   "call-grid": () => import("../variants/call-grid.tsx"),
   callout: () => import("../variants/callout.tsx"),
+  "camera-capture": () => import("../variants/camera-capture.tsx"),
   "candlestick-chart": () => import("../variants/candlestick-chart.tsx"),
   "cart-button": () => import("../variants/cart-button.tsx"),
   "cart-line": () => import("../variants/cart-line.tsx"),

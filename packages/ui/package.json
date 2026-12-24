@@ -185,6 +185,10 @@
       "types": "./dist/components/ui/callout.d.ts",
       "default": "./dist/components/ui/callout.js"
     },
+    "./camera-capture": {
+      "types": "./dist/components/ui/camera-capture.d.ts",
+      "default": "./dist/components/ui/camera-capture.js"
+    },
     "./candlestick-chart": {
       "types": "./dist/components/charts/candlestick-chart.d.ts",
       "default": "./dist/components/charts/candlestick-chart.js"
@@ -637,6 +641,10 @@
       "types": "./dist/lib/image-export.d.ts",
       "default": "./dist/lib/image-export.js"
     },
+    "./image-marks": {
+      "types": "./dist/lib/image-marks.d.ts",
+      "default": "./dist/lib/image-marks.js"
+    },
     "./image-placeholder": {
       "types": "./dist/components/ui/image-placeholder.d.ts",
       "default": "./dist/components/ui/image-placeholder.js"
@@ -888,6 +896,10 @@
     "./payment-mark": {
       "types": "./dist/components/ui/payment-mark.d.ts",
       "default": "./dist/components/ui/payment-mark.js"
+    },
+    "./pdf-source": {
+      "types": "./dist/lib/pdf-source.d.ts",
+      "default": "./dist/lib/pdf-source.js"
     },
     "./permission-prompt": {
       "types": "./dist/components/ui/permission-prompt.d.ts",

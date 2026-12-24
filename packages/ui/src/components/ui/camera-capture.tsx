@@ -697,10 +697,11 @@ export const CameraCapture = forwardRef<HTMLElement, CameraCaptureProps>(functio
   useEffect(() => {
     if (isOn && value && !hasDraft) stop();
   }, [isOn, value, hasDraft, stop]);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a reset of the form around it, not the first render
+  // A reset of the form around it, not the first render, and not another camera.
+  const stopReset = useStableCallback(stop);
   useEffect(() => {
-    if (key > 0) stop();
-  }, [key]);
+    if (key > 0) stopReset();
+  }, [key, stopReset]);
 
   // A dialog that keeps what is in it only hides it.
   const stopHidden = useStableCallback(() => {
@@ -753,14 +754,12 @@ export const CameraCapture = forwardRef<HTMLElement, CameraCaptureProps>(functio
   if (count !== null && !isLive) setCount(null);
   useEffect(() => {
     if (count === null) return;
-    if (count === 0) {
-      setCount(null);
-      take();
-      return;
-    }
     // The start is said in a sentence, below.
     if (count <= 3 && count < countdown) announce(String(count));
-    const timer = setTimeout(() => setCount(count - 1), 1000);
+    const timer = setTimeout(() => {
+      setCount(count > 1 ? count - 1 : null);
+      if (count === 1) take();
+    }, 1000);
     return () => clearTimeout(timer);
   }, [count, countdown, take, announce]);
   const onShutter = () => {
