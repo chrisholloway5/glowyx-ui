@@ -1,0 +1,23 @@
+{
+  "id": "arrow-to-bottom",
+  "title": "Arrow to bottom",
+  "category": "arrows",
+  "tags": ["to end", "scroll to latest", "move to bottom", "last"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 12, 17.25, 12],
+      "turn": 90
+    },
+    {
+      "role": "line",
+      "points": [[12, 6.75], [17.25, 12], [12, 17.25]],
+      "turn": 90
+    },
+    {
+      "role": "line",
+      "line": [21.75, 5.25, 21.75, 18.75],
+      "turn": 90
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "arrow-to-left",
+  "title": "Arrow to left edge",
+  "category": "arrows",
+  "tags": ["to start", "home key", "collapse", "dock left"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 12, 17.25, 12],
+      "flip": "x"
+    },
+    {
+      "role": "line",
+      "points": [[12, 6.75], [17.25, 12], [12, 17.25]],
+      "flip": "x"
+    },
+    {
+      "role": "line",
+      "line": [21.75, 5.25, 21.75, 18.75],
+      "flip": "x"
+    }
+  ]
+}

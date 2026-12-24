@@ -1,0 +1,19 @@
+{
+  "id": "chevron-left",
+  "title": "Chevron left",
+  "category": "arrows",
+  "tags": ["back", "previous", "caret", "pagination"],
+  "mirror": true,
+  "allow": {
+    "size": "as large as the head of the arrows, so that both sit together",
+    "weight": "one angle is all there is",
+    "lucide": "nothing but straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[5.25, 15.25], [12, 8.5], [18.75, 15.25]],
+      "turn": 270
+    }
+  ]
+}

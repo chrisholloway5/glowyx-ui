@@ -1,0 +1,27 @@
+{
+  "id": "arrows-left-right",
+  "title": "Arrows left and right",
+  "category": "arrows",
+  "tags": ["swap", "switch", "exchange", "horizontal", "transfer"],
+  "allow": {
+    "lucide": "nothing but straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "line": [20.25, 6.75, 3.75, 6.75]
+    },
+    {
+      "role": "line",
+      "points": [[7.5, 3], [3.75, 6.75], [7.5, 10.5]]
+    },
+    {
+      "role": "line",
+      "line": [3.75, 17.25, 20.25, 17.25]
+    },
+    {
+      "role": "line",
+      "points": [[16.5, 13.5], [20.25, 17.25], [16.5, 21]]
+    }
+  ]
+}

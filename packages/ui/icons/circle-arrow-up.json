@@ -1,0 +1,24 @@
+{
+  "id": "circle-arrow-up",
+  "title": "Arrow up in circle",
+  "category": "arrows",
+  "tags": ["send prompt", "back to top", "upgrade", "submit"],
+  "allow": {
+    "lucide": "a circle and straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "cut",
+      "line": [7.5, 12, 16.5, 12],
+      "turn": 270
+    },
+    {
+      "role": "cut",
+      "points": [[12, 7.5], [16.5, 12], [12, 16.5]],
+      "turn": 270
+    }
+  ]
+}

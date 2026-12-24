@@ -1,0 +1,19 @@
+{
+  "id": "corner-up-right",
+  "title": "Arrow up then right",
+  "category": "arrows",
+  "tags": ["turn right", "redirect", "leave", "forward"],
+  "mirror": true,
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[20.25, 3], [20.25, 15.75, 1.5], [3.75, 15.75]],
+      "turn": 180
+    },
+    {
+      "role": "line",
+      "points": [[9, 10.5], [3.75, 15.75], [9, 21]],
+      "turn": 180
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "rotate-left",
+  "title": "Rotate left",
+  "category": "arrows",
+  "tags": ["turn", "anticlockwise", "counterclockwise", "90 degrees"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 11.25, 10.5, 10.5, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[20.25, 17.25], [20.25, 5.25, 5.25], [8.25, 5.25]]
+    },
+    {
+      "role": "line",
+      "points": [[11.25, 2.25], [8.25, 5.25], [11.25, 8.25]]
+    }
+  ]
+}

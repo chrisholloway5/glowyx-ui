@@ -1,0 +1,17 @@
+{
+  "id": "chevron-up",
+  "title": "Chevron up",
+  "category": "arrows",
+  "tags": ["collapse", "caret", "less", "up", "accordion"],
+  "allow": {
+    "size": "as large as the head of the arrows, so that both sit together",
+    "weight": "one angle is all there is",
+    "lucide": "nothing but straight strokes at 45 and 90 degrees"
+  },
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[5.25, 15.25], [12, 8.5], [18.75, 15.25]]
+    }
+  ]
+}
