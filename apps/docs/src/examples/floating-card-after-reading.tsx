@@ -28,7 +28,7 @@ export default function FloatingCardAfterReading() {
         aria-label="Recipe"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls has to be reached by keyboard
         tabIndex={0}
-        className="h-72 overflow-y-auto p-6 focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring"
+        className="h-72 overflow-y-auto p-6 focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring forced-colors:focus-visible:-outline-offset-2"
       >
         <h3 className="font-semibold text-xl">A loaf for the weekend</h3>
         <ol className="mt-4 flex list-decimal flex-col gap-8 ps-5 pb-40 leading-7">

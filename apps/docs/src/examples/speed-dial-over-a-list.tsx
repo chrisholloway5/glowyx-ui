@@ -37,7 +37,7 @@ export default function SpeedDialOverAList() {
         // biome-ignore lint/a11y/noNoninteractiveTabindex: it scrolls, so the keys have to reach it
         tabIndex={0}
         // The room at the end is the button's height and twice its offset, so that no row stays covered.
-        className="h-full overflow-y-auto rounded-lg pb-24 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset"
+        className="h-full overflow-y-auto rounded-lg pb-24 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset forced-colors:focus-visible:-outline-offset-2"
       >
         <ul className="flex flex-col px-4">
           {days.map(([day, done], i) => (
