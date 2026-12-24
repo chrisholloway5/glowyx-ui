@@ -5,7 +5,10 @@ import { counts } from "../lists/counts.ts";
 import { Command } from "../site/command";
 import { FontsDoor, IconsDoor, iconsAreThere, TemplatesDoor } from "../site/home/doors";
 import { facts, inDigits, isThere, npm } from "../site/home/facts";
+import { HomeScript } from "../site/home/home-script";
 import { Footer, Install, npmCommand } from "../site/home/install";
+import { Lamp } from "../site/home/lamp";
+import { stripColors } from "../site/home/lamp-color";
 import { Later } from "../site/home/later";
 import { To } from "../site/home/links";
 import { MotionToggle } from "../site/home/motion-toggle";
@@ -97,7 +100,9 @@ export default function Home() {
     <>
       <SiteHeader tools={<MotionToggle />} />
       <main id="content" tabIndex={-1} className="home outline-none">
+        <HomeScript />
         <div className="home-top">
+          <Lamp strip={stripColors()} />
           <div className="home-first">
             <Words />
             <div className="home-show">

@@ -120,6 +120,114 @@
   color: var(--foreground);
 }
 
+/* The lamp. It hangs under the header, clear of the buttons in it, and leaves with the first view. */
+.home-lamp {
+  position: sticky;
+  top: var(--head);
+  z-index: 21;
+  height: 0;
+  --x: calc(22px + var(--t) * (100% - 44px));
+}
+.home-strip {
+  --mask: radial-gradient(ellipse var(--home-reach) 90px at var(--x) 50%, #000 25%, transparent);
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--strip));
+  mask-image: var(--mask);
+  transition: --home-reach 150ms ease-out;
+}
+.home-lamp:is(:hover, :focus-within, :has([data-dragging])) .home-strip {
+  --home-reach: 400vw;
+}
+.home-lamp > [data-slot="slider"] {
+  position: absolute;
+  top: -5px;
+  left: 22px;
+  width: calc(100% - 44px);
+}
+.home-lamp [data-slot="slider-control"] {
+  height: 36px;
+  margin-inline: -22px;
+  padding: 0 22px;
+  width: calc(100% + 44px);
+  cursor: grab;
+}
+.home-lamp [data-slot="slider-control"][data-dragging] {
+  cursor: grabbing;
+}
+.home-lamp [data-slot="slider-track"] {
+  height: 5px;
+  background: none;
+}
+.home-lamp [data-slot="slider-range"] {
+  background: none;
+}
+/* The ring is the page's button colour, the middle the colour that was chosen: they can differ. */
+.home-lamp [data-slot="slider-thumb"] {
+  /* biome-ignore lint/complexity/noImportantStyles: over the style attribute, whose place is a frame late */
+  left: calc(var(--t) * 100%) !important;
+  width: 26px;
+  height: 26px;
+  border: 6px solid var(--thumb, var(--primary));
+  background: var(--raw, var(--primary));
+  box-shadow:
+    inset 0 0 0 2px var(--background),
+    0 0 0 3px var(--background);
+  transition: scale 150ms ease-out;
+}
+.home-lamp [data-slot="slider-thumb"]:has(:focus-visible) {
+  box-shadow:
+    inset 0 0 0 2px var(--background),
+    0 0 0 3px var(--background),
+    0 0 0 6px var(--ring);
+}
+/*
+ * Once the page is scrolled, the thumb is a dot on the header's edge until it is pointed at: it may not
+ * cover what is read. The strip beside it then catches nothing. The dot itself can be caught over 25px,
+ * more than WCAG 2.5.8 asks: 54px, drawn at 0.46.
+ */
+.home-lamp[data-tucked]:not(:hover, :focus-within, :has([data-dragging])) {
+  pointer-events: none;
+  & [data-slot="slider-thumb"] {
+    pointer-events: auto;
+    scale: 0.46;
+  }
+  & [data-slot="slider-thumb"]::after {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+  }
+}
+.home-say {
+  position: absolute;
+  top: 1px;
+  right: calc(100% - var(--x) + 24px);
+  max-width: calc(var(--x) - 40px);
+  width: max-content;
+  padding: 2px 10px;
+  border-radius: calc(var(--radius) * 0.75);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.home-say[data-side="right"] {
+  right: auto;
+  left: calc(var(--x) + 24px);
+  max-width: calc(100% - var(--x) - 40px);
+}
+.home-say i {
+  font-style: normal;
+}
+.home-say[data-on] {
+  opacity: 1;
+}
+
 /* The light: one pool of the theme's three glows behind the cards. No text ever stands on it. */
 .home-show {
   position: relative;
@@ -129,9 +237,13 @@
 }
 .home-pool {
   position: absolute;
-  inset: -3.25rem -2.5rem -1.5rem -1.5rem;
+  inset: -3.25rem -3rem -1.75rem;
   z-index: -1;
   pointer-events: none;
+  /* Wherever the lamp stands, the light has gone out before the words begin. */
+  mask:
+    linear-gradient(90deg, transparent, #000 3.5rem calc(100% - 3.5rem), transparent) intersect,
+    linear-gradient(transparent, #000 2.5rem calc(100% - 2rem), transparent);
 }
 .home-pool i {
   position: absolute;
@@ -419,6 +531,12 @@
   .home-row ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .home-pool {
+    top: -1.75rem;
+  }
+  .home-say i {
+    display: none; /* it would lie over the headline: the thumb's two colours say it too */
+  }
   .home-facts > div {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -427,6 +545,43 @@
   }
   .home-screens li[data-width="1280"] {
     flex-basis: 100%;
+  }
+}
+
+/* A phone on its side, or 400% zoom: nothing may sit over the page. The header lets go there too. */
+@media (max-height: 26rem), (width < 17rem) {
+  .home-lamp {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* On paper: the words, the pictures and the commands. Nothing that needs a pointer or a window. */
+@media print {
+  .home-lamp,
+  .home-pool,
+  .home [data-needs-script] {
+    display: none;
+  }
+  .home-row,
+  .home-route,
+  .home-lines li,
+  .home [data-slot="card"] {
+    break-inside: avoid;
+  }
+}
+@media (forced-colors: active) {
+  .home-pool {
+    display: none;
+  }
+  .home-strip {
+    height: 1px;
+    background: CanvasText;
+    mask-image: none;
+  }
+  .home-lamp [data-slot="slider-thumb"] {
+    border-color: Highlight;
+    background: Canvas;
   }
 }
 
