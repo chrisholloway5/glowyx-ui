@@ -1,8 +1,14 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { ChartFrame, ChartPlot } from "./chart-frame.js";
-import { ChartAreas, ChartLines, type ChartLinesProps } from "./chart-lines.js";
+import { ChartFrame, type ChartFrameProps, ChartPlot } from "./chart-frame.js";
+import {
+  ChartAreas,
+  ChartEndLabels,
+  ChartLines,
+  type ChartLinesProps,
+  ChartPath,
+} from "./chart-lines.js";
 
 const rows = [
   { month: "Jan", a: 40, b: 5 },
@@ -80,5 +86,79 @@ describe("ChartAreas", () => {
     const [area] = slots("area");
     expect(area?.dataset.series).toBe("a");
     expect(area?.getAttribute("d")).toMatch(/ 100(?!\d)/);
+  });
+});
+
+describe("ChartPath", () => {
+  it("draws a way of its own, in pieces, with the look of a series", () => {
+    const points = [{ x: 0, y: 50 }, { x: 40, y: 20 }, null, { x: 60, y: 20 }, { x: 100, y: 0 }];
+    const { rerender } = render(frame(<ChartPath points={points} area={100} series="b" />));
+    const [line] = slots("path");
+    expect(line?.getAttribute("d")).toBe("M0 50L40 20M60 20L100 0");
+    expect(line).toHaveAttribute("stroke-dasharray", "6 4");
+    expect(runs(slots("path-area")[0])).toBe(2);
+    rerender(frame(<ChartPath d="M0 0L100 100" color="red" dash="1 1" />));
+    expect(slots("path")[0]).toHaveAttribute("d", "M0 0L100 100");
+    expect(slots("path-area")).toHaveLength(0);
+  });
+});
+
+describe("ChartEndLabels", () => {
+  const many = Array.from({ length: 24 }, (_, i) => ({ key: `s${i}`, label: `Name ${i}` }));
+  const named = (props: Partial<ChartFrameProps<object>>, count = 24, side?: "start") => (
+    <ChartFrame
+      data={[
+        { month: "Jan", ...Object.fromEntries(many.map(({ key }, i) => [key, i + 1])) },
+        {
+          month: "Feb",
+          ...Object.fromEntries(many.map(({ key }, i) => [key, i === 0 ? null : i])),
+        },
+      ]}
+      index={"month" as never}
+      series={many.slice(0, count) as never}
+      label="Shop"
+      locale="en-US"
+      legend={false}
+      gutters={{ end: many.map(({ label }) => label) }}
+      {...props}
+    >
+      <ChartPlot />
+      <ChartEndLabels side={side} />
+    </ChartFrame>
+  );
+  const tops = () => slots("end-label").map((label) => Number.parseFloat(label.style.top));
+
+  it("names each line where it ends, and leads back from where it had to move", () => {
+    render(named({}, 4));
+    // The first one ends in January, with the least.
+    expect(slots("end-label").map((label) => label.textContent)).toEqual([
+      "Name 0",
+      "Name 1",
+      "Name 2",
+      "Name 3",
+    ]);
+    const all = tops();
+    expect(all[3]).toBeLessThan(all[2] as number);
+    // 1 and 1 are at the same height, 16 of 200 pixels apart at least.
+    expect(Math.abs((all[0] as number) - (all[1] as number))).toBeGreaterThanOrEqual(7.9);
+    expect(slots("end-label-lead").length).toBeGreaterThan(0);
+  });
+
+  it("keeps the largest where there is no height for all, and none of a hidden series", () => {
+    render(named({ defaultHiddenSeries: ["s23"] }));
+    const names = slots("end-label").map((label) => label.textContent);
+    expect(names.length).toBeLessThan(23);
+    expect(names).toContain("Name 22");
+    expect(names).not.toContain("Name 23");
+    expect(names).not.toContain("Name 1");
+    expect(Math.max(...tops())).toBeLessThanOrEqual(100);
+  });
+
+  it("stands at the first values, too, where the chart is wide enough", () => {
+    render(named({ gutters: { start: 6, end: 6 } }, 2, "start"));
+    expect(slots("end-labels")[0]).toHaveClass("invisible", "@md:visible");
+    expect(slots("stage-grid")[0]?.style.getPropertyValue("--chart-names-start")).toContain(
+      "var(--chart-both)",
+    );
   });
 });

@@ -101,6 +101,55 @@ describe("ChartBars", () => {
     expect(document.querySelectorAll('[data-slot="chart-frame-group"].opacity-30')).toHaveLength(1);
   });
 
+  it("lays them over each other in one place", () => {
+    render(chart({ layout: "overlaid", fill: "soft", labels: "outside" }));
+    const [first] = document.querySelectorAll<HTMLElement>('[data-slot="chart-frame-group"]');
+    expect(first?.querySelectorAll(".col-start-1.row-start-1")).toHaveLength(2);
+    // Both from zero, and each with its own value.
+    expect(bars()[0]?.style.bottom).toBe("33.333%");
+    expect(labels()).toEqual(["1,000", "-200", "0.1", "0", "500"]);
+  });
+
+  it("fills them with their pattern, or with one look for all", () => {
+    const looks = () =>
+      new Set(bars().map((bar) => bar.className.match(/bg-\S+/g)?.join(" "))).size;
+    const above = { data: rows.slice(0, 1) };
+    const { rerender } = render(chart({}, above));
+    expect(looks()).toBe(2);
+    rerender(chart({ fill: "solid" }, above));
+    expect(looks()).toBe(1);
+  });
+
+  it("fills a stretch of its own, but for a seam", () => {
+    const uneven = {
+      index: "from" as never,
+      data: [
+        { from: 0, a: 1, b: 2 },
+        { from: 10, a: 3, b: 4 },
+      ] as never,
+      indexScale: "number",
+      extents: [
+        [0, 10],
+        [10, 40],
+      ],
+    } as const;
+    const { rerender } = render(chart({ barSize: "full" }, uneven));
+    const groups = () =>
+      Array.from(
+        document.querySelectorAll<HTMLElement>('[data-slot="chart-frame-group"]'),
+        ({ style }) => [style.left, style.width],
+      );
+    expect(groups()[1]).toEqual([
+      "calc(25% + (0.5 * min(1px, 18.75%)))",
+      "calc(75% - min(1px, 18.75%))",
+    ]);
+    rerender(chart({ barSize: "full", gap: 0 }, uneven));
+    expect(groups()).toEqual([
+      ["0%", "25%"],
+      ["25%", "75%"],
+    ]);
+  });
+
   it("lies in a horizontal chart", () => {
     render(chart({}, { orientation: "horizontal" }));
     expect(bars()[0]?.style.width).toBe("66.667%");

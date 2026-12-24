@@ -16,12 +16,19 @@ export type ChartBarLabels = "none" | "outside" | "inside" | "auto";
 export interface ChartBarsProps {
   /** The keys of the series to draw. Default all that show. */
   keys?: readonly string[] | undefined;
-  /** Beside each other, or on one another where the frame has `spans`. Default "grouped". */
-  layout?: "grouped" | "stacked" | undefined;
+  /**
+   * Beside each other; on one another ("stacked"), for which the frame or the bars need `spans`; or all from the baseline in
+   * the same place, the last in front ("overlaid"), such as two distributions with a "soft" fill. Default "grouped".
+   */
+  layout?: "grouped" | "stacked" | "overlaid" | undefined;
   /** For each of the drawn series one for each row of the data: bars that don't start at zero. Default the frame's. */
   spans?: readonly (readonly (StackSpan | null)[])[] | undefined;
   /** At most 3rem wide; 0.5rem; or the whole band. Default "auto". */
   barSize?: "auto" | "thin" | "full" | undefined;
+  /** The pattern of the series, its full colour, or a tint with an edge. Default "pattern". */
+  fill?: "pattern" | "solid" | "soft" | undefined;
+  /** Pixels between the bars of two rows with `barSize="full"`. A narrow bar keeps three quarters of itself. Default 1. */
+  gap?: number | undefined;
   /**
    * The value at a bar's end: beyond it, in it where it fits, or in it where it fits and else beyond. The parts of a stack
    * have room only within. Default "none".
@@ -42,6 +49,11 @@ const sizes = {
   thin: { column: "0.5rem", row: "0.5rem", share: 0.8 },
   full: { column: null, row: null, share: 1 },
 } as const;
+
+const plainFills: Partial<Record<NonNullable<ChartBarsProps["fill"]>, string>> = {
+  solid: "bg-(--chart-color)",
+  soft: "bg-[color-mix(in_oklab,var(--chart-color)_30%,transparent)] shadow-[inset_0_0_0_1.5px_var(--chart-color)]",
+};
 
 /** Rounded at the end that says the value, and at both where the bar floats. */
 const corner = "calc(var(--radius)/4)";
@@ -148,15 +160,19 @@ export function ChartBars({
   layout = "grouped",
   spans,
   barSize = "auto",
+  fill = "pattern",
+  gap = 1,
   labels = "none",
   labelText,
   toneAt,
   dim,
 }: ChartBarsProps) {
   const frame = useChartFrame("ChartBars");
-  const { slot, visible, band } = frame;
+  const { slot, visible } = frame;
   const upright = frame.orientation === "vertical";
   const stacked = layout === "stacked";
+  // All bars of a row have one place.
+  const shared = layout !== "grouped";
   const series = shownSeries(frame, keys, "ChartBars");
   const spanOf = (s: number, row: number) => {
     const item = series[s];
@@ -177,12 +193,15 @@ export function ChartBars({
   });
 
   const { [upright ? "column" : "row"]: most, share } = sizes[barSize];
-  const count = stacked ? 1 : Math.max(1, series.length);
-  const group = band * share;
+  const count = shared ? 1 : Math.max(1, series.length);
   const texts: (ChartBarLabelProps & { id: string })[] = [];
 
   const rows = visible.map((row, i) => {
-    const at = frame.x(row);
+    // Its own stretch, which on an axis of bins needn't be as wide as the next one's.
+    const { from: left, to: right } = frame.extent(row);
+    const at = (left + right) / 2;
+    const band = right - left;
+    const group = band * share;
     // In a stack only the two outermost ends are ends of anything.
     let highest = -1;
     let lowest = -1;
@@ -199,7 +218,7 @@ export function ChartBars({
       const start = values[s]?.[i] ?? null;
       const end = values[series.length + s]?.[i] ?? null;
       // A missing bar keeps its place, so the bars beside it keep their width and side.
-      if (!span || start === null || end === null) return stacked ? null : <span key={item.key} />;
+      if (!span || start === null || end === null) return shared ? null : <span key={item.key} />;
       const rest = frame.y(frame.base(item.axis), item.axis);
       const from = rest + (start - rest) * reveal;
       const to = rest + (end - rest) * reveal;
@@ -212,7 +231,7 @@ export function ChartBars({
         const text = labelText
           ? labelText(item.index, row)
           : frame.formatValue(frame.values[item.index]?.[row] ?? span.to - span.from, item.index);
-        const place = (s - (count - 1) / 2) * (stacked ? 0 : 1);
+        const place = (s - (count - 1) / 2) * (shared ? 0 : 1);
         const share = `${round(group / count)}%`;
         const slotWidth = most ? `min(${share}, ${most} + 2px)` : share;
         texts.push({
@@ -235,10 +254,10 @@ export function ChartBars({
           data-tone={tone ?? undefined}
           className={cn(
             "[print-color-adjust:exact] forced-colors:border forced-colors:border-[CanvasText]",
-            style.fill,
+            (tone ? undefined : plainFills[fill]) ?? style.fill,
             // Borders have a size of their own, and a zero draws nothing.
             zero && "border-0 bg-none forced-colors:border-0",
-            stacked && "col-start-1 row-start-1",
+            shared && "col-start-1 row-start-1",
             stacked && !zero && "ring-1 ring-card",
             // The edge at the baseline holds it, because borders can make a small bar longer than its value.
             "relative",
@@ -274,6 +293,13 @@ export function ChartBars({
         />
       );
     });
+    const [start, room] = [at - group / 2, group];
+    // Bars that fill their bands leave a seam, of which each gives half.
+    const seam = barSize === "full" && gap > 0 ? `min(${gap}px, ${percent(room / 4)})` : null;
+    const place = (side: "left" | "top", length: "width" | "height") => ({
+      [side]: seam ? `calc(${percent(start)} + ${seam} / 2)` : percent(start),
+      [length]: seam ? `calc(${percent(room)} - ${seam})` : percent(room),
+    });
     return (
       <div
         key={row}
@@ -291,13 +317,11 @@ export function ChartBars({
         style={
           upright
             ? {
-                left: percent(at - group / 2),
-                width: percent(group),
+                ...place("left", "width"),
                 gridAutoColumns: `minmax(0.125rem, ${most ?? "1fr"})`,
               }
             : {
-                top: percent(at - group / 2),
-                height: percent(group),
+                ...place("top", "height"),
                 gridAutoRows: `minmax(0.125rem, ${most ?? "1fr"})`,
               }
         }
