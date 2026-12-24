@@ -256,7 +256,7 @@ const picks: Readonly<Record<string, readonly string[]>> = {
 };
 
 export interface WallRow {
-  id: string;
+  id: DrawnItem["category"];
   title: string;
   count: number;
   href: string;
@@ -267,7 +267,9 @@ export interface WallRow {
 export const ACROSS = 6;
 
 /** Every category of drawn pieces, with the few that stand for it. */
-export const wall: readonly WallRow[] = Object.entries(categories).flatMap(([id, title]) => {
+export const wall: readonly WallRow[] = (
+  Object.entries(categories) as [DrawnItem["category"], string][]
+).flatMap(([id, title]) => {
   const all = drawn.filter(({ category }) => category === id);
   const wanted = picks[id];
   if (all.length === 0 || !wanted) return [];
