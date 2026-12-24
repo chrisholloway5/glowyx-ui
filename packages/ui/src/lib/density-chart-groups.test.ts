@@ -5,9 +5,11 @@ import {
   groupFacts,
   levelAt,
   measuredFormat,
+  measuredOptions,
   shapeOf,
   sharedBandwidth,
   shareWithin,
+  smoothCurve,
   tellGroups,
   valueGroups,
 } from "./density-chart-groups.js";
@@ -62,6 +64,21 @@ describe("sharedBandwidth", () => {
   });
 });
 
+describe("smoothCurve", () => {
+  const curveOf = (values: number[], from: number, to: number) =>
+    smoothCurve(group(values), { bandwidth: 4, from, to, points: 90 });
+  const peakOf = (curve: { y: number }[]) => Math.max(...curve.map(({ y }) => y));
+
+  it("keeps its peak when one value lies far out", () => {
+    const near = curveOf(upTo(99), -10, 110);
+    expect(near).toHaveLength(90);
+    const far = curveOf([...upTo(99), 100_000], -20, 100_020);
+    expect(peakOf(far) / peakOf(near)).toBeCloseTo(0.99, 2);
+    expect(far.every(({ x }, i) => i === 0 || x > (far[i - 1]?.x ?? 0))).toBe(true);
+    expect([far[0]?.x, far.at(-1)?.x]).toEqual([-20, 100_020]);
+  });
+});
+
 describe("shareWithin", () => {
   it("counts exactly, with the ends", () => {
     const values = group([1, 2, 2, 5]);
@@ -110,6 +127,15 @@ describe("words", () => {
     expect(measuredFormat([1.5, 2], "en-US").format(8 / 3)).toBe("2.67");
     const money = { style: "currency", currency: "USD" } as const;
     expect(measuredFormat([1, 2], "en-US", money).format(1.5)).toBe("$1.50");
+  });
+
+  it("writes very small values as themselves", () => {
+    expect(measuredFormat([1e-7, 9e-7], "en-US").format(4e-7)).toBe("0.0000004");
+  });
+
+  it("leaves a format alone that chooses its digits", () => {
+    const compact = { notation: "compact" } as const;
+    expect(measuredOptions([1234, 5678], "en-US", compact)).toBe(compact);
   });
 
   it("tells a group in a sentence", () => {

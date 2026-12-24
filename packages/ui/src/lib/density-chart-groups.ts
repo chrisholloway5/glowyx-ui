@@ -1,4 +1,4 @@
-import { densityBandwidth, percentile } from "./chart-stats.js";
+import { type DensityOptions, density, densityBandwidth, percentile } from "./chart-stats.js";
 import { fillTemplate } from "./chart-summary.js";
 import { exactFormat, labelOf, type Point, readValue } from "./chart-utils.js";
 
@@ -56,6 +56,34 @@ export function sharedBandwidth(groups: readonly ValueGroup[]): number | undefin
   );
   // The rule makes it narrower for more values. Here it goes by the size of a group, and not by that of all.
   return width && width * curved.length ** 0.2;
+}
+
+/**
+ * The curve of a group. Even points are enough until one value far out makes the axis hundreds of widths long: the peak
+ * would then fall between two of them. So where nearly all values lie they stand close together.
+ */
+export function smoothCurve(
+  { values }: ValueGroup,
+  options: DensityOptions & { bandwidth: number | undefined; points: number },
+): Point[] {
+  const { bandwidth: width, points } = options;
+  const even = density(values, options);
+  const [first, last] = [even[0]?.x, even[even.length - 1]?.x];
+  if (first === undefined || last === undefined || !width || last - first <= (points / 3) * width) {
+    return even;
+  }
+  const from = Math.max(first, (percentile(values, 1) as number) - 4 * width);
+  const to = Math.min(last, (percentile(values, 99) as number) + 4 * width);
+  return [
+    ...even.filter(({ x }) => x < from),
+    ...density(values, {
+      ...options,
+      from,
+      to,
+      points: Math.max(points, Math.ceil(((to - from) / width) * 3)),
+    }),
+    ...even.filter(({ x }) => x > to),
+  ];
 }
 
 /** How many of the values, which are in order, are below `at`, or with `including` at it or below. */
@@ -119,27 +147,37 @@ export function levelAt(curve: readonly Point[], x: number): number {
   return before ? before.y + ((after.y - before.y) * (x - before.x)) / (after.x - before.x) : 0;
 }
 
+/** The fraction digits a number is written with. A small one is text such as "1.5e-7". */
+function digitsOf(value: number): number {
+  const [figures = "", power = 0] = String(value).split("e");
+  return Math.max(0, (figures.split(".")[1]?.length ?? 0) - Number(power));
+}
+
 /**
- * Writes values and what is worked out from them: a median of 31.3333 has one digit more than the values it lies between,
- * and no four.
+ * How to write values and what is worked out from them: a median of 31.3333 has one digit more than the values it lies
+ * between, and no four. A format that chooses its digits stays as it is.
  */
-export function measuredFormat(
+export function measuredOptions(
   values: readonly number[],
   locale: Intl.LocalesArgument,
   format?: Intl.NumberFormatOptions,
-): Intl.NumberFormat {
-  const plain = exactFormat(values, locale, format);
-  const { maximumFractionDigits: most = 3, style } = plain.resolvedOptions();
+): Intl.NumberFormatOptions | undefined {
+  const { maximumFractionDigits: most = 3, style } = exactFormat(
+    values,
+    locale,
+    format,
+  ).resolvedOptions();
   const chosen = Object.keys(format ?? {}).some((key) => /digits$|notation/i.test(key));
-  if (chosen || style === "currency") return plain;
-  const own = values.reduce(
-    (digits, value) => Math.max(digits, String(value).split(".")[1]?.length ?? 0),
-    0,
-  );
-  return own + 1 < most
-    ? new Intl.NumberFormat(locale, { ...format, maximumFractionDigits: own + 1 })
-    : plain;
+  if (chosen || style === "currency") return format;
+  const own = values.reduce((digits, value) => Math.max(digits, digitsOf(value)), 0);
+  return { ...format, maximumFractionDigits: Math.min(own + 1, most) };
 }
+
+export const measuredFormat = (
+  values: readonly number[],
+  locale: Intl.LocalesArgument,
+  format?: Intl.NumberFormatOptions,
+): Intl.NumberFormat => exactFormat(values, locale, measuredOptions(values, locale, format));
 
 /** What is known of a group, as the chart writes it. */
 export interface GroupFacts {

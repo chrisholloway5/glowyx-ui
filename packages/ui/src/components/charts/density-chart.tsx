@@ -7,7 +7,7 @@ import type { PartProps } from "../../hooks/use-part.js";
 import { centredInside, longestText } from "../../lib/chart-axis-math.js";
 import { sampleLine } from "../../lib/chart-sampling.js";
 import { valueScale } from "../../lib/chart-scales.js";
-import { cumulativeShare, density, percentile } from "../../lib/chart-stats.js";
+import { cumulativeShare, percentile } from "../../lib/chart-stats.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import {
   type ChartSeries,
@@ -27,6 +27,7 @@ import {
   shapeOf,
   sharedBandwidth,
   shareWithin,
+  smoothCurve,
   tellGroups,
   type ValueGroup,
   valueGroups,
@@ -310,7 +311,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DensityChart(
     }
     if (shape !== "curve") return { group, shape, points: [] };
     const part = normalize === "count" ? values.length / largest : 1;
-    const points = density(values, { ...limits, bandwidth: width, from, to, points: 240 });
+    const points = smoothCurve(group, { ...limits, bandwidth: width, from, to, points: 240 });
     return { group, shape, points: points.map(({ x, y }) => ({ x, y: y * part })) };
   });
   // Equal values are one line, as high as the highest curve.

@@ -6,7 +6,7 @@ import { shownSeries, useChartActive, useChartFrame } from "../../hooks/chart-co
 import { useChartMotion } from "../../hooks/use-chart-motion.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import type { PartProps } from "../../hooks/use-part.js";
-import { density, percentile } from "../../lib/chart-stats.js";
+import { percentile } from "../../lib/chart-stats.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import {
   type ChartSeries,
@@ -23,8 +23,10 @@ import {
   groupFacts,
   levelAt,
   measuredFormat,
+  measuredOptions,
   shapeOf,
   sharedBandwidth,
+  smoothCurve,
   tellGroups,
   type ValueGroup,
   valueGroups,
@@ -63,7 +65,7 @@ export interface ViolinChartOwnProps<T extends object = object>
   half?: boolean | undefined;
   /** The colour of violins that aren't split. Any CSS colour. Default the first of the charts. */
   color?: string | undefined;
-  /** What the values are, in the hidden table and the legend. Default the field's name. */
+  /** What the values are, in a legend of violins that aren't split. Default the field's name. */
   valueLabel?: string | undefined;
   /** The name of the middle half of the values, from the lower to the upper quartile. Default "Middle half". */
   middleLabel?: string | undefined;
@@ -434,7 +436,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ViolinChart(
       const shape = shapeOf(group);
       const outline =
         shape === "curve"
-          ? density(values, {
+          ? smoothCurve(group, {
               ...limits,
               bandwidth: width,
               points: 96,
@@ -467,12 +469,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ViolinChart(
     }),
   );
 
-  const numbers = measuredFormat(
-    groups.flat().flatMap(({ values }) => values),
-    locale,
-    format,
-  );
-  const digits = numbers.resolvedOptions().maximumFractionDigits;
+  const all = groups.flat().flatMap(({ values }) => values);
+  const numbers = measuredFormat(all, locale, format);
   const write = (value: number) => numbers.format(value);
   const factsAt = (s: number, row: number) =>
     groupFacts(
@@ -519,7 +517,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ViolinChart(
       swatch="bar"
       activeDots={false}
       size={size}
-      format={digits === undefined ? format : { ...format, maximumFractionDigits: digits }}
+      format={measuredOptions(all, locale, format)}
       locale={givenLocale}
       text={text}
       noValueLabel={noValueLabel}

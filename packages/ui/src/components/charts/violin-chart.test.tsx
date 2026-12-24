@@ -94,6 +94,16 @@ describe("ViolinChart", () => {
     });
   });
 
+  it("keeps its shape when one value lies far out", () => {
+    const near = upTo(199).map((i) => 1000 + 40 * Math.log(i / (200 - i)));
+    render(chart({ data: rowsOf("Red", [...near, 90_000]) }));
+    const shape = corners(slots("shape")[0]);
+    const top = Math.min(...shape.map(([, y]) => y));
+    const across = shape.filter(([, y]) => y === top).map(([x]) => x);
+    // One of 200 values is a hair's breadth, and not a second violin.
+    expect(Math.max(...across) - Math.min(...across)).toBeLessThan(wide(0) / 10);
+  });
+
   it("gives each half its own median", () => {
     const data = [...rowsOf("Red", upTo(21), "old"), ...rowsOf("Red", upTo(21, 11), "new")];
     render(chart({ data, split }));
