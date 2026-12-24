@@ -52,7 +52,7 @@ export const layoutItemRows: PropDocs<LayoutItemOwnProps> = {
   place: {
     type: '"top-start" | "top" | "top-end" | "start" | "center" | "end" | "bottom-start" | "bottom" | "bottom-end"',
     description:
-      "Takes it out of the flow and pins it to this place in its parent. It takes no gap and moves nothing.",
+      "Takes it out of the flow and pins it to this place in its parent. It takes no gap and moves nothing, and a component such as a Button keeps its own size.",
   },
   inset: {
     type: "Responsive<number | string>",
@@ -72,6 +72,6 @@ export const layoutItemRows: PropDocs<LayoutItemOwnProps> = {
 export const valuesNote: Note = {
   id: "values",
   title: "Numbers and widths",
-  text: "A number counts quarter rems, as in Tailwind: `4` is 1rem, or 16px. A string is any CSS length, such as `24rem` or `50%`. Where the type says `Responsive`, one value holds everywhere, and an object has one for each width it changes at: `base`, `sm` (40rem), `md` (48rem), `lg` (64rem) and `xl` (80rem). Each holds from its width on. The change happens in CSS, so a server sends the same HTML to a phone and to a desktop.",
+  text: 'A number counts quarter rems, as in Tailwind: `4` is 1rem, or 16px, and so is `"4"`. Any other string is any CSS length, such as `24rem` or `50%`. Where the type says `Responsive`, one value holds everywhere, and an object has one for each width it changes at: `base`, `sm` (40rem), `md` (48rem), `lg` (64rem) and `xl` (80rem). Each holds from its width on. The change happens in CSS, so a server sends the same HTML to a phone and to a desktop.',
   code: '<Stack direction={{ base: "column", md: "row" }} gap={{ base: 4, md: "3vw" }}>\n  …\n</Stack>',
 };

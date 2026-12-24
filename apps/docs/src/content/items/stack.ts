@@ -125,7 +125,7 @@ export default {
     {
       id: "wrapped-lines",
       title: "Dividers in a row that wraps",
-      text: "In a row with `wrap`, the thin line stands between two children of the same line only, never at the end of one. For that the Stack cuts off what is drawn before its start edge, so put padding on an element around it, not on the Stack. The line is each child's `::before` there. A divider of your own, such as a dot, stays an element, and can end a line as a comma does.",
+      text: "In a row with `wrap`, the thin line stands between two children of the same line only, never at the end of one. For that the Stack cuts off what is drawn before its start edge, so put padding on an element around it, not on the Stack. The line is each child's `::before` there: a child that cuts off what sticks out of it, such as an Avatar, needs an element around it. It works for rows that begin at the start edge. With any other `justify`, or with `reverse`, a line can also stand at the edge of a row, where nothing is beside it. A divider of your own, such as a dot, stays an element, and can end a line as a comma does.",
     },
     {
       id: "dividers-and-components",
