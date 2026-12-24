@@ -633,6 +633,10 @@
       "types": "./dist/components/ui/media-player.d.ts",
       "default": "./dist/components/ui/media-player.js"
     },
+    "./media-player-options": {
+      "types": "./dist/components/ui/media-player-options.d.ts",
+      "default": "./dist/components/ui/media-player-options.js"
+    },
     "./media-time": {
       "types": "./dist/lib/media-time.d.ts",
       "default": "./dist/lib/media-time.js"
@@ -1100,6 +1104,10 @@
     "./trace-tree": {
       "types": "./dist/lib/trace-tree.d.ts",
       "default": "./dist/lib/trace-tree.js"
+    },
+    "./transcript": {
+      "types": "./dist/components/ui/transcript.d.ts",
+      "default": "./dist/components/ui/transcript.js"
     },
     "./tree-data": {
       "types": "./dist/lib/tree-data.d.ts",

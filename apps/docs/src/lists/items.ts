@@ -353,7 +353,9 @@ import markActionItem from "../content/items/mark-action.ts";
 import marqueeItem from "../content/items/marquee.ts";
 import matchScoreItem from "../content/items/match-score.ts";
 import measureScaleItem from "../content/items/measure-scale.ts";
+import mediaCaptionsItem from "../content/items/media-captions.ts";
 import mediaPlayerItem from "../content/items/media-player.ts";
+import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
 import menuItem from "../content/items/menu.ts";
@@ -510,6 +512,7 @@ import toneStylesItem from "../content/items/tone-styles.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import traceTreeItem from "../content/items/trace-tree.ts";
+import transcriptItem from "../content/items/transcript.ts";
 import treeDataItem from "../content/items/tree-data.ts";
 import treeLayoutItem from "../content/items/tree-layout.ts";
 import treemapLayoutItem from "../content/items/treemap-layout.ts";
@@ -693,6 +696,8 @@ export const items: readonly Item[] = [
   imageCropperItem,
   imagePlaceholderItem,
   mediaPlayerItem,
+  mediaPlayerOptionsItem,
+  transcriptItem,
   waveformItem,
   accordionItem,
   appShellItem,
@@ -1140,6 +1145,7 @@ export const items: readonly Item[] = [
   markActionItem,
   matchScoreItem,
   measureScaleItem,
+  mediaCaptionsItem,
   mediaStoreItem,
   mediaTimeItem,
   mergeClassNameItem,

@@ -172,6 +172,22 @@ describe("Transcript with a player", () => {
     expect(document.querySelector("b")).toHaveTextContent("Is the café");
   });
 
+  it("renders nothing again for a list that is written in the render", () => {
+    const drawn: string[] = [];
+    const renderCue: TranscriptProps["renderCue"] = (cue, { text }) => {
+      drawn.push(cue.id);
+      return text;
+    };
+    const copy = () => cues.map((cue) => ({ ...cue }));
+    const { rerender } = render(<Text cues={copy()} value={1} renderCue={renderCue} />);
+    drawn.length = 0;
+    rerender(<Text cues={copy()} value={2} renderCue={renderCue} />);
+    expect(drawn).toEqual([]);
+    const other = copy().map((cue) => (cue.id === "4" ? { ...cue, text: "At ten." } : cue));
+    rerender(<Text cues={other} value={2} renderCue={renderCue} />);
+    expect(words()[3]).toHaveTextContent("At ten.");
+  });
+
   it("goes to a line by its time and by its words, and leaves it paused", () => {
     const { store, seek, play } = player();
     render(<Text store={store} />);
@@ -226,6 +242,7 @@ describe("following", () => {
     ["a wheel", () => fireEvent.wheel(body())],
     ["a finger", () => fireEvent.touchMove(body())],
     ["a key", () => fireEvent.keyDown(button("Go to 4 seconds, 0:04"), { key: "PageDown" })],
+    ["Space in the box", () => fireEvent.keyDown(body(), { key: " " })],
     ["the scrollbar", () => fireEvent.pointerDown(body())],
     [
       "a selection",
@@ -293,6 +310,22 @@ describe("TranscriptSearch", () => {
     expect(count()).toHaveTextContent("1 of 2");
     fireEvent.keyDown(field(), { key: "Enter", shiftKey: true });
     expect(count()).toHaveTextContent("2 of 2");
+  });
+
+  it("doesn't say that there is nothing before it has looked", () => {
+    const html = renderToString(<Text actions={<TranscriptSearch defaultValue="nine" />} />);
+    expect(html).toContain('value="nine"');
+    expect(html).not.toContain("No matches");
+  });
+
+  it("leads back to the only match, too", () => {
+    const scrollTo = layOut();
+    render(<Text actions={<TranscriptSearch />} />);
+    type("nine");
+    expect(count()).toHaveTextContent("1 of 1");
+    scrollTo.mockClear();
+    fireEvent.keyDown(field(), { key: "Enter" });
+    expect(scrollTo).toHaveBeenCalled();
   });
 
   it("says when there is nothing, aloud too, and clears", async () => {

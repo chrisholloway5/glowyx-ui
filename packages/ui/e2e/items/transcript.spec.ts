@@ -32,6 +32,15 @@ test("the wheel takes over, and the button leads back", async ({ page }) => {
   await page.mouse.wheel(0, 900);
   await expect(back(page)).toBeVisible();
   await expect(line(page, 20)).not.toBeInViewport();
+  // At the end the button stands below the last line, not on it.
+  await body(page).evaluate((box) => box.scrollTo(0, box.scrollHeight));
+  await expect
+    .poll(async () => {
+      const last = await line(page, 299).boundingBox();
+      const button = await back(page).boundingBox();
+      return (button?.y ?? 0) - ((last?.y ?? 0) + (last?.height ?? 0));
+    })
+    .toBeGreaterThanOrEqual(0);
   await goTo(page, 43);
   await expect(line(page, 21)).not.toBeInViewport();
   await back(page).click();

@@ -857,6 +857,30 @@
       ]
     },
     {
+      "name": "media-player-options",
+      "type": "registry:ui",
+      "title": "Media Player Options",
+      "description": "Captions, settings, chapters, live, casting and picture in picture for a player.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/media-player-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "transcript",
+      "type": "registry:ui",
+      "title": "Transcript",
+      "description": "The words of a video or recording, marked as they are said and pressed to jump.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/transcript.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "waveform",
       "type": "registry:ui",
       "title": "Waveform",
@@ -6829,6 +6853,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/measure-scale.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "media-captions",
+      "type": "registry:lib",
+      "title": "Media Captions",
+      "description": "Says which captions of a player are on, how they look and who draws them.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/media-captions.ts",
           "type": "registry:lib"
         }
       ]

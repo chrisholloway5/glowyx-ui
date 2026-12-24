@@ -152,7 +152,7 @@ export default {
     {
       id: "following",
       title: "Following",
-      text: "While it plays, the text scrolls along in its own box and never moves the page. So it needs a height: `maxHeight`, or a class. It stops as soon as the reader scrolls, selects some text or moves into it with the keyboard, and a button leads back to now. A press on a line goes there and follows again. It doesn't start a recording that is paused.",
+      text: "While it plays, the text scrolls along in its own box and never moves the page. So it needs a height: `maxHeight`, or a class. It stops as soon as the reader scrolls, selects some text, goes to a match of the search or moves into it with the keyboard, and a button leads back to now. A press on a line goes there and follows again. It doesn't start a recording that is paused.",
     },
     {
       id: "another-player",
@@ -214,7 +214,7 @@ export default {
     { keys: "Escape in the search", action: "Clears it." },
   ],
   accessibility:
-    "It is a region with your label. Each time is a button, “Go to 1 minute 5 seconds, 1:05”, and the words stay text that can be read and selected. The line that is being said has `aria-current` and isn't announced, as that would talk over the recording. The number of matches is said once the typing rests. A press on the words is a shortcut for the pointer: the times do the same. For a podcast a transcript is what WCAG asks for; a video needs captions beside it.",
+    "It is a region with your label. Each time is a button, “Go to 1 minute 5 seconds, 1:05”, and the words stay text that can be read and selected. The line that is being said has `aria-current` and isn't announced, as that would talk over the recording. The number of matches is said once the typing rests. A press on the words is a shortcut for the pointer. With the keyboard one goes to the beginning of a line, so with `grouping` to the beginning of a paragraph. For a podcast a transcript is what WCAG asks for; a video needs captions beside it.",
   motion:
     "The text glides to the present line when that leaves the upper three quarters of the box. With reduced motion it is there at once.",
   size: {

@@ -96,6 +96,8 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Image Cropper](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-cropper/) | Lets people choose the part of a picture to keep, and gives back the file. |
 | [Image Placeholder](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
 | [Media Player](https://chrisholloway5.github.io/glowyx-ui/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
+| [Media Player Options](https://chrisholloway5.github.io/glowyx-ui/docs/components/media-player-options/) | Captions, settings, chapters, live, casting and picture in picture for a player. |
+| [Transcript](https://chrisholloway5.github.io/glowyx-ui/docs/components/transcript/) | The words of a video or recording, marked as they are said and pressed to jump. |
 | [Waveform](https://chrisholloway5.github.io/glowyx-ui/docs/components/waveform/) | Draws a recording's loudness to seek in, or a voice while somebody speaks. |
 
 ## Navigation

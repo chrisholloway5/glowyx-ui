@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { ArrowDownIcon, ChevronDownIcon, ChevronUpIcon, SearchIcon, XIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronUpIcon, LocateFixedIcon, SearchIcon, XIcon } from "lucide-react";
 import {
   type Context,
   createContext,
@@ -276,8 +276,8 @@ interface SearchValue {
   count: number;
   /** `-1` without a match. */
   index: number;
-  /** Whether the matches are those of what stands in the field. */
-  settled: boolean;
+  /** What the matches were found for. The field may be ahead of it. */
+  searched: string;
   setQuery: (query: string) => void;
   move: (by: 1 | -1) => void;
 }
@@ -529,7 +529,8 @@ function useFollow(box: RefObject<HTMLElement | null>, lines: Lines, follow: boo
       if (overflows(element)) setFollowing(false);
     };
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (scrollKeys.has(event.key)) stop();
+      // Space scrolls the box, but presses a time.
+      if (scrollKeys.has(event.key) || (event.key === " " && event.target === element)) stop();
     };
     // The box itself is hit only beside its lines: on the scrollbar.
     const onPointerDown = (event: PointerEvent) => {
@@ -613,13 +614,28 @@ export interface TranscriptOwnProps {
 export type TranscriptProps = TranscriptOwnProps &
   Omit<PartProps<"section">, keyof TranscriptOwnProps>;
 
+const sameCue = (a: MediaCue, b: MediaCue) => {
+  const keys = Object.keys(a) as (keyof MediaCue)[];
+  return keys.length === Object.keys(b).length && keys.every((key) => a[key] === b[key]);
+};
+
+/** The same list for as long as it says the same: many write it, or a `map`, in the render. */
+function useSameCues(cues: readonly MediaCue[]): readonly MediaCue[] {
+  const [held, setHeld] = useState(cues);
+  if (held === cues) return held;
+  if (held.length === cues.length && held.every((cue, i) => sameCue(cue, cues[i] as MediaCue)))
+    return held;
+  setHeld(cues);
+  return cues;
+}
+
 /** What answers a press by itself. */
 const interactive = "a,button,input,select,textarea,label,summary";
 
 /** The words of a recording. While it plays the present line is marked, and a press on one goes there. */
 export const Transcript = forwardRef<HTMLElement, TranscriptProps>(function Transcript(
   {
-    cues,
+    cues: givenCues,
     store,
     value,
     onSeek,
@@ -644,6 +660,7 @@ export const Transcript = forwardRef<HTMLElement, TranscriptProps>(function Tran
   const root = useRef<HTMLElement>(null);
   const box = useRef<HTMLElement>(null);
 
+  const cues = useSameCues(givenCues);
   const firstValue = useRef(value);
   const lines = useMemo(() => {
     const made = createLines(cues);
@@ -711,7 +728,7 @@ export const Transcript = forwardRef<HTMLElement, TranscriptProps>(function Tran
   const place = matches[at]?.start;
   /** Whether somebody asked for the next one, and may be shown it by the page too. */
   const asked = useRef(false);
-  useEffect(() => {
+  const show = useCallback(() => {
     if (place === undefined || !box.current) return;
     let cue = lines.starts.findIndex((start) => start > place) - 1;
     if (cue < 0) cue = lines.cues.length - 1;
@@ -722,18 +739,21 @@ export const Transcript = forwardRef<HTMLElement, TranscriptProps>(function Tran
     else if (asked.current) line.scrollIntoView?.({ block: "nearest" });
     asked.current = false;
   }, [lines, place, still, setFollowing]);
+  useEffect(show, [show]);
 
   const count = matches.length;
   const search: SearchValue = {
     labels,
     count,
     index: at,
-    settled: wanted === query,
+    searched: wanted,
     setQuery,
     move(by) {
       if (count === 0) return;
-      asked.current = count > 1;
+      asked.current = true;
       setIndex((at + by + count) % count);
+      // The next one is the same one, and the reader may have scrolled away from it.
+      if (count === 1) show();
     },
   };
 
@@ -793,7 +813,12 @@ export const Transcript = forwardRef<HTMLElement, TranscriptProps>(function Tran
                     axis="y"
                     label={label}
                     data-slot="transcript-body"
-                    className={cn("min-h-0 flex-1", outline && "p-2")}
+                    className={cn(
+                      "min-h-0 flex-1",
+                      outline && "p-2",
+                      // Room at the end, or the button would lie on the last line for good.
+                      stopped && "pb-14",
+                    )}
                     style={{ maxHeight }}
                   >
                     {children ?? <Blocks cues={lines.cues} grouping={grouping} />}
@@ -811,7 +836,8 @@ export const Transcript = forwardRef<HTMLElement, TranscriptProps>(function Tran
                       setFollowing(true);
                     }}
                   >
-                    <ArrowDownIcon aria-hidden="true" />
+                    {/* No arrow: the present line may be above or below. */}
+                    <LocateFixedIcon aria-hidden="true" />
                     {labels.backToNow}
                   </Button>
                 )}
@@ -845,7 +871,7 @@ export const TranscriptSearch = forwardRef<HTMLElement, TranscriptSearchProps>(
     { value: givenValue, defaultValue = "", onValueChange, placeholder, className, ...props },
     ref,
   ) {
-    const { labels, count, index, settled, setQuery, move } = useInside(
+    const { labels, count, index, searched, setQuery, move } = useInside(
       SearchContext,
       "TranscriptSearch",
     );
@@ -862,7 +888,7 @@ export const TranscriptSearch = forwardRef<HTMLElement, TranscriptSearchProps>(
     useEffect(() => () => setQuery(""), [setQuery]);
 
     const says = count > 0 ? labels.found(index + 1, count) : labels.notFound;
-    const shown = query && settled ? says : "";
+    const shown = query && query === searched ? says : "";
     useEffect(() => announce(shown), [announce, shown]);
 
     function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
