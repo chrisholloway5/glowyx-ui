@@ -20,39 +20,45 @@
     --glowyx-fields-line-area: initial;
   }
 
-  :host(.fields-filled.fields-filled),
-  .fields-filled.fields-filled {
-    --glowyx-fields-fill: color-mix(in oklab, currentColor 7%, transparent);
-    --glowyx-fields-line: transparent;
-    --glowyx-fields-line-below: color-mix(in oklab, currentColor 60%, transparent);
-    --glowyx-fields-line-hover: transparent;
-    --glowyx-fields-shadow: 0 0 #0000;
-    --glowyx-fields-pad: initial;
-    --glowyx-fields-corner: initial;
-    --glowyx-fields-line-area: initial;
+  @supports (color: color-mix(in lab, red, red)) {
+    :host(.fields-filled.fields-filled),
+    .fields-filled.fields-filled {
+      --glowyx-fields-fill: color-mix(in oklab, currentColor 7%, transparent);
+      --glowyx-fields-line: transparent;
+      --glowyx-fields-line-below: color-mix(in oklab, currentColor 60%, transparent);
+      --glowyx-fields-line-hover: transparent;
+      --glowyx-fields-shadow: 0 0 #0000;
+      --glowyx-fields-pad: initial;
+      --glowyx-fields-corner: initial;
+      --glowyx-fields-line-area: initial;
+    }
   }
 
-  :host(.fields-underline.fields-underline),
-  .fields-underline.fields-underline {
-    --glowyx-fields-fill: transparent;
-    --glowyx-fields-line: transparent;
-    --glowyx-fields-line-below: color-mix(in oklab, currentColor 60%, transparent);
-    --glowyx-fields-line-hover: transparent;
-    --glowyx-fields-shadow: 0 0 #0000;
-    --glowyx-fields-pad: 0px;
-    --glowyx-fields-corner: 0px;
-    --glowyx-fields-line-area: color-mix(in oklab, currentColor 60%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    :host(.fields-underline.fields-underline),
+    .fields-underline.fields-underline {
+      --glowyx-fields-fill: transparent;
+      --glowyx-fields-line: transparent;
+      --glowyx-fields-line-below: color-mix(in oklab, currentColor 60%, transparent);
+      --glowyx-fields-line-hover: transparent;
+      --glowyx-fields-shadow: 0 0 #0000;
+      --glowyx-fields-pad: 0px;
+      --glowyx-fields-corner: 0px;
+      --glowyx-fields-line-area: color-mix(in oklab, currentColor 60%, transparent);
+    }
   }
 
-  :host(.fields-plain.fields-plain),
-  .fields-plain.fields-plain {
-    --glowyx-fields-fill: transparent;
-    --glowyx-fields-line: transparent;
-    --glowyx-fields-line-below: color-mix(in oklab, currentColor 60%, transparent);
-    --glowyx-fields-line-hover: color-mix(in oklab, currentColor 60%, transparent);
-    --glowyx-fields-shadow: 0 0 #0000;
-    --glowyx-fields-pad: initial;
-    --glowyx-fields-corner: initial;
-    --glowyx-fields-line-area: initial;
+  @supports (color: color-mix(in lab, red, red)) {
+    :host(.fields-plain.fields-plain),
+    .fields-plain.fields-plain {
+      --glowyx-fields-fill: transparent;
+      --glowyx-fields-line: transparent;
+      --glowyx-fields-line-below: color-mix(in oklab, currentColor 60%, transparent);
+      --glowyx-fields-line-hover: color-mix(in oklab, currentColor 60%, transparent);
+      --glowyx-fields-shadow: 0 0 #0000;
+      --glowyx-fields-pad: initial;
+      --glowyx-fields-corner: initial;
+      --glowyx-fields-line-area: initial;
+    }
   }
 }
