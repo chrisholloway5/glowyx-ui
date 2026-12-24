@@ -188,10 +188,10 @@ function Parts() {
           </TableBody>
         </Table>
       ))}
-      <h2 data-testid="heading" className={textClasses({ size: "title-md" })}>
+      <h2 data-testid="heading" className={`glowyx ${textClasses({ size: "title-md" })}`}>
         A heading
       </h2>
-      <p data-testid="text" className={textClasses({ size: "body-sm" })}>
+      <p data-testid="text" className={`glowyx ${textClasses({ size: "body-sm" })}`}>
         A paragraph of ordinary length.
       </p>
     </div>
