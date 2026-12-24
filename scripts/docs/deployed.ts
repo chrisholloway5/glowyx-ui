@@ -26,9 +26,13 @@ export function siteSettings(env: Record<string, string | undefined>): SiteSetti
   return { basePath, registryBaseUrl };
 }
 
-/** One line per link or file outside the base path, and per registry item that points to localhost. */
-export async function siteProblems(out: string, basePath: string): Promise<string[]> {
-  if (!basePath) return [];
+/**
+ * One line per link or file outside the base path, and per registry item that points to localhost.
+ * A site built for this machine may do both.
+ */
+export async function siteProblems(out: string, settings: SiteSettings): Promise<string[]> {
+  const { basePath, registryBaseUrl } = settings;
+  if (new URL(registryBaseUrl).hostname === "localhost") return [];
   const paths = (await readdir(out, { recursive: true })).map((path) => path.replaceAll("\\", "/"));
   const problems = new Set<string>();
   for (const path of paths.sort()) {

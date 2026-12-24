@@ -1,7 +1,7 @@
 /**
  * Builds the docs site end to end: the package, the registry into apps/docs/public/r,
  * then the static Next.js export in apps/docs/out. Environment:
- *   DOCS_BASE_PATH     URL prefix of the site, e.g. "/glowyx-ui" on GitHub Pages (default "")
+ *   DOCS_BASE_PATH     URL prefix of the site, e.g. "/glowyx-ui" (default "": the site has an address of its own)
  *   REGISTRY_BASE_URL  absolute URL the registry items point at (default http://localhost:4320)
  * With a base path, the address must end in it, and the result is checked for links outside the
  * path and for localhost.
@@ -39,7 +39,7 @@ run("npm", ["run", "build", "-w", "docs"]);
 const flattened = await flattenSegmentDirs(out);
 if (flattened > 0) console.log(`\nflattened ${flattened} prefetch segment files`);
 
-const problems = await siteProblems(out, basePath);
+const problems = await siteProblems(out, { basePath, registryBaseUrl });
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);
   process.exit(1);
