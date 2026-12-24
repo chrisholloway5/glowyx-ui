@@ -43,6 +43,7 @@ export default {
       title: "Colours of your own",
       text: "It is worked out from the colours that a theme or a preset gives. A grey text that you wrote by hand stays grey, so use `text-muted-foreground`, `border-input` and the other colours of the theme. If you set `--primary` on `:root` yourself, set `--glowyx-light-primary` and `--glowyx-dark-primary` in `@layer theme` instead, and this mode follows.",
       code: "@layer theme {\n  :root {\n    --glowyx-light-primary: oklch(0.5 0.13 160);\n    --glowyx-dark-primary: oklch(0.78 0.14 160);\n  }\n}",
+      lang: "css",
     },
   ],
   examples: ["mode-contrast-switch", "mode-contrast-automatic"],
