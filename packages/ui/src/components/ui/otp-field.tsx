@@ -237,6 +237,9 @@ export const OTPField = forwardRef<HTMLDivElement, OTPFieldProps>(function OTPFi
         const box = event.currentTarget;
         // A phone's keyboard typed the character that the box holds. React calls that no change, so
         // onChange stays silent and the key would be lost.
+        const { inputType, isComposing } = event.nativeEvent as InputEvent;
+        // Firefox sends one more event after an input method is done, whose text is in the box by then.
+        if (inputType === "insertCompositionText" && !isComposing) return;
         if (!box.value || box.value !== box.defaultValue || retry(box, box.value)) return;
         const all = slots();
         all[all.indexOf(box) + 1]?.focus();

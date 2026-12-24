@@ -195,6 +195,17 @@ describe("OTPField", () => {
     expect(tries).toEqual(["234561"]);
   });
 
+  it("doesn't take the event that follows an input method's text for another try", async () => {
+    const tries: string[] = [];
+    render(<Checked tries={tries} />);
+    await userEvent.click(box(0));
+    await userEvent.keyboard("111111");
+    // As Firefox does after compositionend.
+    fireEvent.input(box(5), { target: { value: "1" }, inputType: "insertCompositionText" });
+    expect(code()).toBe("111111");
+    expect(tries).toEqual(["111111"]);
+  });
+
   it("goes on to the next box when a phone types the character that is there already", async () => {
     render(<OTPField aria-label="Code" defaultValue="123456" />);
     await userEvent.click(box(1));

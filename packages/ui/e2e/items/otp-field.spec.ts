@@ -24,11 +24,14 @@ test("text that arrives at once, as from a message, fills every box", { tag: "@e
   await boxes(page, "Checked").first().focus();
   await page.keyboard.insertText("482915");
   await expect(page.locator("output")).toHaveText("482915");
+  // The code is wrong from now on, and what typed it must not count as the next try.
+  await expect(boxes(page, "Checked").last()).toHaveValue("5");
+  await expect(boxes(page, "Checked").first()).toHaveValue("4");
 });
 
-test("a phone's keyboard, which names no keys, can type the last digit again after an error", {
-  tag: "@engines",
-}, async ({ page }) => {
+test("a phone's keyboard, which names no keys, can type the last digit again after an error", async ({
+  page,
+}) => {
   await open(page);
   await boxes(page, "Checked").first().click();
   for (const digit of "234561") await page.keyboard.insertText(digit);
