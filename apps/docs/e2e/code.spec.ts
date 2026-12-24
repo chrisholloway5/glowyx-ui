@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
 
 const source = (path: string) => readFileSync(join(import.meta.dirname, "..", "src", path), "utf8");
 
@@ -14,26 +15,26 @@ function fetchedCode(page: Page): string[] {
   return paths;
 }
 
-test("an example's code comes when somebody opens its tab, and Copy takes all of it", async ({
-  page,
-  context,
-}) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  const fetched = fetchedCode(page);
-  await page.goto("/docs/components/combobox/", { waitUntil: "networkidle" });
-  expect(fetched).toEqual([]);
+withClipboard(
+  "an example's code comes when somebody opens its tab, and Copy takes all of it",
+  async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    const fetched = fetchedCode(page);
+    await page.goto("/docs/components/combobox/", { waitUntil: "networkidle" });
+    expect(fetched).toEqual([]);
 
-  await page.getByRole("tab", { name: "Code" }).first().click();
-  const panel = page.getByRole("tabpanel", { name: "Code" }).first();
-  const code = source("examples/combobox-basic.tsx").trimEnd();
-  await expect(panel.locator("code")).toHaveText(code, { useInnerText: false });
-  expect(fetched).toEqual(["/code/examples/combobox-basic.tsx.html"]);
-  await panel.getByRole("button", { name: "Copy" }).click();
-  await expect(panel.getByRole("status")).toHaveText("Copied");
-  expect((await page.evaluate(() => navigator.clipboard.readText())).replaceAll("\r", "")).toBe(
-    code,
-  );
-});
+    await page.getByRole("tab", { name: "Code" }).first().click();
+    const panel = page.getByRole("tabpanel", { name: "Code" }).first();
+    const code = source("examples/combobox-basic.tsx").trimEnd();
+    await expect(panel.locator("code")).toHaveText(code, { useInnerText: false });
+    expect(fetched).toEqual(["/code/examples/combobox-basic.tsx.html"]);
+    await panel.getByRole("button", { name: "Copy" }).click();
+    await expect(panel.getByRole("status")).toHaveText("Copied");
+    expect((await page.evaluate(() => navigator.clipboard.readText())).replaceAll("\r", "")).toBe(
+      code,
+    );
+  },
+);
 
 test("the files to copy by hand come one by one, as far as somebody reads", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 600 });

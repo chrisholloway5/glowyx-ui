@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../clipboard.js";
 import { fixture } from "../support.js";
 
 const openPage = fixture("../items/variant-matrix.fixture");
@@ -45,30 +46,33 @@ test("the first column stays, and Tab brings the next cell clear of it", async (
   expect(input.x).toBeGreaterThanOrEqual((head?.x ?? 0) + (head?.width ?? 0) - 1);
 });
 
-test("cells from the clipboard fill a block, and one number is only typed", async ({ page }) => {
-  await openPage(page);
-  // As a spreadsheet does it, through the real clipboard: the page has no address that may write it.
-  const copy = (text: string) =>
-    page.evaluate((copied) => {
-      const fill = (event: ClipboardEvent) => {
-        event.clipboardData?.setData("text/plain", copied);
-        event.preventDefault();
-      };
-      document.addEventListener("copy", fill, { once: true });
-      document.execCommand("copy");
-    }, text);
-  await copy("1\t2\n3\t4\n");
-  await cell(page, "C2", "S2").click();
-  await page.keyboard.press("ControlOrMeta+V");
-  await expect(cell(page, "C2", "S3")).toHaveValue("2");
-  await expect(cell(page, "C3", "S2")).toHaveValue("3");
-  await expect(page.getByText("4 numbers pasted.").first()).toBeVisible();
-  await copy("25\n");
-  await cell(page, "C5", "S1").click();
-  await page.keyboard.press("ControlOrMeta+V");
-  await expect(cell(page, "C5", "S1")).toHaveValue("25");
-  await expect(cell(page, "C6", "S1")).toHaveValue("");
-});
+withClipboard(
+  "cells from the clipboard fill a block, and one number is only typed",
+  async ({ page }) => {
+    await openPage(page);
+    // As a spreadsheet does it, through the real clipboard: the page has no address that may write it.
+    const copy = (text: string) =>
+      page.evaluate((copied) => {
+        const fill = (event: ClipboardEvent) => {
+          event.clipboardData?.setData("text/plain", copied);
+          event.preventDefault();
+        };
+        document.addEventListener("copy", fill, { once: true });
+        document.execCommand("copy");
+      }, text);
+    await copy("1\t2\n3\t4\n");
+    await cell(page, "C2", "S2").click();
+    await page.keyboard.press("ControlOrMeta+V");
+    await expect(cell(page, "C2", "S3")).toHaveValue("2");
+    await expect(cell(page, "C3", "S2")).toHaveValue("3");
+    await expect(page.getByText("4 numbers pasted.").first()).toBeVisible();
+    await copy("25\n");
+    await cell(page, "C5", "S1").click();
+    await page.keyboard.press("ControlOrMeta+V");
+    await expect(cell(page, "C5", "S1")).toHaveValue("25");
+    await expect(cell(page, "C6", "S1")).toHaveValue("");
+  },
+);
 
 test("an order above the stock isn't sent, and the focus goes to that cell", async ({ page }) => {
   await openPage(page);
