@@ -328,28 +328,30 @@ const seenFrom: Readonly<Record<SampleGoodView, string>> = {
 interface Row {
   id: string;
   name: string;
-  maker?: string;
+  maker?: string | undefined;
   category: string;
   good: SampleGoodName;
   /** One is what the drawing has; more are an option to choose. */
   colors: readonly ColorName[];
   /** Another option beside the colour, with what it adds to the price. */
-  other?: readonly [name: string, values: readonly (string | readonly [string, string])[]];
+  other?:
+    | readonly [name: string, values: readonly (string | readonly [string, string])[]]
+    | undefined;
   price: string;
-  was?: string;
+  was?: string | undefined;
   description: string;
   facts: readonly (readonly [label: string, value: string])[];
-  care?: readonly string[];
+  care?: readonly string[] | undefined;
   /** Five stars first. */
   stars: readonly [number, number, number, number, number];
   /** Parts of a variant: "XS" is all of that size, "moss/XS" is one. */
-  soldOut?: readonly string[];
-  few?: readonly string[];
-  never?: readonly string[];
-  views?: readonly SampleGoodView[];
+  soldOut?: readonly string[] | undefined;
+  few?: readonly string[] | undefined;
+  never?: readonly string[] | undefined;
+  views?: readonly SampleGoodView[] | undefined;
   addedAt: PlainDate;
-  taxRate?: number;
-  unit?: Product["unit"];
+  taxRate?: number | undefined;
+  unit?: Product["unit"] | undefined;
 }
 
 const slugOf = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -1367,22 +1369,22 @@ const bank = { kind: "bank", label: "Bank transfer" } as const;
 
 interface OrderRow {
   number: string;
-  shop?: string;
+  shop?: string | undefined;
   placedAt: ShopMoment;
-  status?: OrderStatus;
+  status?: OrderStatus | undefined;
   choices: readonly Choice[];
-  shipping?: string;
-  discount?: OrderAmounts["discount"];
-  payment?: Order["payment"];
-  customer?: Order["customer"];
-  to?: Address;
+  shipping?: string | undefined;
+  discount?: OrderAmounts["discount"] | undefined;
+  payment?: Order["payment"] | undefined;
+  customer?: Order["customer"] | undefined;
+  to?: Address | undefined;
   /** The day it came, for an order in one parcel that has nothing else to tell. */
-  cameOn?: PlainDate;
+  cameOn?: PlainDate | undefined;
   /** What parts it is sent in, by the places of the lines. */
-  shipments?: readonly (Omit<Shipment, "id" | "lines"> & { of: readonly number[] })[];
-  returns?: Order["returns"];
-  pickup?: Order["pickup"];
-  arrives?: PlainDate;
+  shipments?: readonly (Omit<Shipment, "id" | "lines"> & { of: readonly number[] })[] | undefined;
+  returns?: Order["returns"] | undefined;
+  pickup?: Order["pickup"] | undefined;
+  arrives?: PlainDate | undefined;
 }
 
 function orderOf(row: OrderRow): Order {

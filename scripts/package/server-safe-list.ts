@@ -37,6 +37,7 @@ export const serverSafe: readonly string[] = [
   "dist/components/ui/layout-item.js",
   "dist/components/ui/link.js",
   "dist/components/ui/pagination.js",
+  "dist/components/ui/sample-goods.js",
   "dist/components/ui/sample-logo.js",
   "dist/components/ui/sample-people.js",
   "dist/components/ui/sample-pictures.js",

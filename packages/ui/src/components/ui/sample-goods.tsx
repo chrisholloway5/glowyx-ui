@@ -1248,16 +1248,14 @@ const seen: Readonly<Record<SampleGoodView, (good: Good) => string>> = {
 };
 
 /** A view of a Sample Good in a template's data, beside Sample Pictures' photograph and scene. */
-export interface GoodPicture {
+export type GoodPicture = {
   good: SampleGoodName;
   /** Default "front". */
   view?: SampleGoodView | undefined;
   /** Any CSS colour. Default `var(--chart-1)`. */
   color?: string | undefined;
   alt: string;
-  src?: undefined;
-  scene?: undefined;
-}
+} & { src?: undefined; scene?: undefined };
 
 export interface SampleGoodOwnProps {
   good: SampleGoodName;

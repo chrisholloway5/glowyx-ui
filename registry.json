@@ -6035,6 +6035,18 @@
       ]
     },
     {
+      "name": "sample-goods",
+      "type": "registry:component",
+      "title": "Sample Goods",
+      "description": "Original drawn products in several views and colours, in place of product photographs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sample-goods.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sample-logo",
       "type": "registry:component",
       "title": "Sample Logo",
@@ -6163,6 +6175,18 @@
         {
           "path": "packages/ui/src/hooks/use-seek-slider.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "shop-data",
+      "type": "registry:lib",
+      "title": "Shop Data",
+      "description": "The types and invented goods, orders and people that all shop templates share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/shop-data.ts",
+          "type": "registry:lib"
         }
       ]
     },

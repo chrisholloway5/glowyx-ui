@@ -350,6 +350,7 @@ import runStatusItem from "../content/items/run-status.ts";
 import safeReturnPathItem from "../content/items/safe-return-path.ts";
 import safeUrlItem from "../content/items/safe-url.ts";
 import sampleArticlesItem from "../content/items/sample-articles.ts";
+import sampleGoodsItem from "../content/items/sample-goods.ts";
 import sampleLogoItem from "../content/items/sample-logo.ts";
 import samplePeopleItem from "../content/items/sample-people.ts";
 import samplePicturesItem from "../content/items/sample-pictures.ts";
@@ -372,6 +373,7 @@ import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
+import shopDataItem from "../content/items/shop-data.ts";
 import sidebarItem from "../content/items/sidebar.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import skeletonItem from "../content/items/skeleton.ts";
@@ -976,6 +978,7 @@ export const items: readonly Item[] = [
   safeReturnPathItem,
   safeUrlItem,
   sampleArticlesItem,
+  sampleGoodsItem,
   sampleLogoItem,
   samplePeopleItem,
   samplePicturesItem,
@@ -987,6 +990,7 @@ export const items: readonly Item[] = [
   scrollToStartItem,
   seededRandomItem,
   useSeekSliderItem,
+  shopDataItem,
   sitePageItem,
   skipLinkTargetItem,
   statFigureItem,
