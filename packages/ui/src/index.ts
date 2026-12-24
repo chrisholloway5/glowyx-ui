@@ -38,6 +38,14 @@ export {
   type CandlestickChartProps,
 } from "./components/charts/candlestick-chart.js";
 export {
+  type Cause,
+  CauseDiagram,
+  type CauseDiagramOwnProps,
+  type CauseDiagramProps,
+  type CauseGroup,
+  type CauseMark,
+} from "./components/charts/cause-diagram.js";
+export {
   AnnotationList,
   annotationReach,
   annotationTexts,
@@ -198,6 +206,12 @@ export {
   type LinearGaugeValue,
 } from "./components/charts/linear-gauge.js";
 export {
+  LiquidGauge,
+  type LiquidGaugeOwnProps,
+  type LiquidGaugeProps,
+  type LiquidGaugeWords,
+} from "./components/charts/liquid-gauge.js";
+export {
   LiveChart,
   type LiveChartAnnotation,
   type LiveChartOwnProps,
@@ -251,6 +265,11 @@ export {
   type RangeBarChartProps,
   type RangeBarChartRange,
 } from "./components/charts/range-bar-chart.js";
+export {
+  SequenceDiagram,
+  type SequenceDiagramOwnProps,
+  type SequenceDiagramProps,
+} from "./components/charts/sequence-diagram.js";
 export {
   Sparkline,
   type SparklineOwnProps,
@@ -4087,6 +4106,15 @@ export {
 } from "./lib/safe-return-path.js";
 export { type SafeUrl, type SafeUrlOptions, safeUrl, sourceHost } from "./lib/safe-url.js";
 export { findScroller, rangeProgress, type ScrollEdge } from "./lib/scroll-range.js";
+export type {
+  SequenceActor,
+  SequenceDiagramText,
+  SequenceGroup,
+  SequenceMessage,
+  SequenceMessageKind,
+  SequenceNote,
+  SequenceStep,
+} from "./lib/sequence-diagram-rows.js";
 export {
   iconSizes,
   iconWeights,

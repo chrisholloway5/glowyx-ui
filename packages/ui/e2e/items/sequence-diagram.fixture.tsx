@@ -24,6 +24,7 @@ export function Long() {
   return (
     <SequenceDiagram
       label="Long"
+      onActiveChange={() => {}}
       actors={actors}
       steps={Array.from({ length: 40 }, (_, i) => ({
         from: i % 2 ? "Server" : "Browser",

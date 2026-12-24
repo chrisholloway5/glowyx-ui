@@ -67,6 +67,28 @@ test("the heads stay in view while the page scrolls", async ({ page }) => {
   expect(head?.top).toBeLessThan(10);
 });
 
+test("the focus never hides under the heads, below a bar of the page either", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 500 });
+  await open(page, "Long");
+  await page.evaluate(() =>
+    document.documentElement.style.setProperty("--glowyx-sticky-top", "80px"),
+  );
+  await page.getByRole("button").nth(30).focus();
+  const covered: number[] = [];
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press("Shift+Tab");
+    covered.push(
+      await page.evaluate(async () => {
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const head = document.querySelector("[data-slot=sequence-diagram-actor]");
+        const own = document.activeElement?.getBoundingClientRect().top ?? 0;
+        return (head?.getBoundingClientRect().bottom ?? 0) - own;
+      }),
+    );
+  }
+  expect(Math.max(...covered)).toBeLessThanOrEqual(0);
+});
+
 test("a narrow one is a list without the drawing", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await open(page, "Columns");

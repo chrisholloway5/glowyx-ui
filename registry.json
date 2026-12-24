@@ -2361,6 +2361,18 @@
       ]
     },
     {
+      "name": "cause-diagram",
+      "type": "registry:ui",
+      "title": "Cause Diagram",
+      "description": "A problem and its causes by group, along one spine.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/cause-diagram.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-annotations",
       "type": "registry:ui",
       "title": "Chart Annotations",
@@ -2565,6 +2577,18 @@
       ]
     },
     {
+      "name": "liquid-gauge",
+      "type": "registry:ui",
+      "title": "Liquid Gauge",
+      "description": "A vessel filled to its level: a tank, a battery, a glass of water.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/liquid-gauge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "live-chart",
       "type": "registry:ui",
       "title": "Live Chart",
@@ -2656,6 +2680,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/range-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sequence-diagram",
+      "type": "registry:ui",
+      "title": "Sequence Diagram",
+      "description": "Who sends what to whom, in order: a sign-in, a payment, an API call.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/sequence-diagram.tsx",
           "type": "registry:ui"
         }
       ]
@@ -9422,6 +9458,30 @@
         {
           "path": "packages/ui/src/hooks/use-seek-slider.ts",
           "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "sequence-diagram-lines",
+      "type": "registry:component",
+      "title": "Sequence Diagram Lines",
+      "description": "The life lines, bars and arrows of a sequence diagram.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/sequence-diagram-lines.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sequence-diagram-rows",
+      "type": "registry:lib",
+      "title": "Sequence Diagram Rows",
+      "description": "The words of a sequence diagram, and its rows, columns and bars from its steps.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sequence-diagram-rows.ts",
+          "type": "registry:lib"
         }
       ]
     },

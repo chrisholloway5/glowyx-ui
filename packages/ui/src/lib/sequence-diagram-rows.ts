@@ -22,7 +22,7 @@ export interface SequenceMessage {
   note?: string | undefined;
 }
 
-/** A remark on one actor, or on all from the first to the last of several. */
+/** A remark on one actor, or on all from the first to the last of several. An empty list is one on all. */
 export interface SequenceNote {
   note: string;
   over: string | readonly string[];
@@ -197,13 +197,15 @@ export function sequenceRows(
     const rows = list.map((step): SequenceRow => {
       const at = lines.length;
       if ("over" in step) {
-        const over = (typeof step.over === "string" ? [step.over] : step.over).map(placeOf);
+        const ids = typeof step.over === "string" ? [step.over] : step.over;
+        const over = ids.length > 0 ? ids.map(placeOf) : actors.map((_, i) => i);
+        const to = Math.max(0, ...over);
         return line({
           type: "note",
           step,
           depth,
-          from: Math.min(...over),
-          to: Math.max(...over),
+          from: Math.min(to, ...over),
+          to,
           names: over.map((place) => (actors[place] as SequenceActor).label),
         } as const);
       }
@@ -293,7 +295,10 @@ export function sequenceRows(
         widen(row.otherwise?.rows ?? []);
       } else if (row.type === "message" && Math.abs(row.from - row.to) < 2) {
         // Room for the number, or for the loop beside which the text stands.
-        const need = widthOf(row.step.text, code) + (row.from === row.to ? 4.5 : 4);
+        const { text, note = "" } = row.step;
+        const need =
+          Math.max(widthOf(text, code), widthOf(note, false) * 0.86) +
+          (row.from === row.to ? 4.5 : 4);
         const gap = Math.min(row.from, row.to);
         gaps[gap] = Math.max(gaps[gap] ?? 0, Math.min(row.from === row.to ? 13 : 19, need));
       }

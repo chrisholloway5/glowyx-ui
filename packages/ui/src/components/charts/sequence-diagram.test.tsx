@@ -120,6 +120,16 @@ describe("SequenceDiagram", () => {
     expect(lit()).toBeNull();
   });
 
+  it("fades nothing for a number that no message has, such as 0 before a walk begins", () => {
+    const look = () => document.querySelector("[data-slot=sequence-diagram-steps]")?.innerHTML;
+    const { rerender } = render(diagram());
+    const plain = look();
+    for (const active of [0, 4, -1, Number.NaN]) {
+      rerender(diagram({ active }));
+      expect(look()).toBe(plain);
+    }
+  });
+
   it("has a button for each message where they can be pressed", async () => {
     const onActiveChange = vi.fn();
     const { rerender } = render(diagram());

@@ -65,6 +65,7 @@ import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
 import cartLineItem from "../content/items/cart-line.ts";
+import causeDiagramItem from "../content/items/cause-diagram.ts";
 import characterCountItem from "../content/items/character-count.ts";
 import chartAnnotationsItem from "../content/items/chart-annotations.ts";
 import chartAxisItem from "../content/items/chart-axis.ts";
@@ -415,6 +416,7 @@ import linearGaugeLayoutItem from "../content/items/linear-gauge-layout.ts";
 import linearGaugeTextsItem from "../content/items/linear-gauge-texts.ts";
 import linkItem from "../content/items/link.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
+import liquidGaugeItem from "../content/items/liquid-gauge.ts";
 import listItem from "../content/items/list.ts";
 import listDetailItem from "../content/items/list-detail.ts";
 import listboxItem from "../content/items/listbox.ts";
@@ -579,6 +581,9 @@ import selectItem from "../content/items/select.ts";
 import selectionBarItem from "../content/items/selection-bar.ts";
 import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
+import sequenceDiagramItem from "../content/items/sequence-diagram.ts";
+import sequenceDiagramLinesItem from "../content/items/sequence-diagram-lines.ts";
+import sequenceDiagramRowsItem from "../content/items/sequence-diagram-rows.ts";
 import settingsListItem from "../content/items/settings-list.ts";
 import setupChecklistItem from "../content/items/setup-checklist.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
@@ -994,6 +999,7 @@ export const items: readonly Item[] = [
   boxPlotItem,
   bumpChartItem,
   candlestickChartItem,
+  causeDiagramItem,
   chartAnnotationsItem,
   chartAxisItem,
   chartFrameItem,
@@ -1011,6 +1017,7 @@ export const items: readonly Item[] = [
   funnelChartItem,
   lineChartItem,
   linearGaugeItem,
+  liquidGaugeItem,
   liveChartItem,
   lollipopChartItem,
   mirrorBarChartItem,
@@ -1019,6 +1026,7 @@ export const items: readonly Item[] = [
   progressRingItem,
   rangeAreaChartItem,
   rangeBarChartItem,
+  sequenceDiagramItem,
   sparklineItem,
   stackedBarChartItem,
   timelineChartItem,
@@ -1532,6 +1540,8 @@ export const items: readonly Item[] = [
   seatPlanItem,
   seededRandomItem,
   useSeekSliderItem,
+  sequenceDiagramLinesItem,
+  sequenceDiagramRowsItem,
   sheetHeightsItem,
   shopDataItem,
   sitePageItem,

@@ -217,6 +217,10 @@
       "types": "./dist/components/ui/cart-line.d.ts",
       "default": "./dist/components/ui/cart-line.js"
     },
+    "./cause-diagram": {
+      "types": "./dist/components/charts/cause-diagram.d.ts",
+      "default": "./dist/components/charts/cause-diagram.js"
+    },
     "./character-count": {
       "types": "./dist/components/ui/character-count.d.ts",
       "default": "./dist/components/ui/character-count.js"
@@ -789,6 +793,10 @@
       "types": "./dist/components/ui/link-overlay.d.ts",
       "default": "./dist/components/ui/link-overlay.js"
     },
+    "./liquid-gauge": {
+      "types": "./dist/components/charts/liquid-gauge.d.ts",
+      "default": "./dist/components/charts/liquid-gauge.js"
+    },
     "./list": {
       "types": "./dist/components/ui/list.d.ts",
       "default": "./dist/components/ui/list.js"
@@ -1280,6 +1288,10 @@
     "./separator": {
       "types": "./dist/components/ui/separator.d.ts",
       "default": "./dist/components/ui/separator.js"
+    },
+    "./sequence-diagram": {
+      "types": "./dist/components/charts/sequence-diagram.d.ts",
+      "default": "./dist/components/charts/sequence-diagram.js"
     },
     "./settings-list": {
       "types": "./dist/components/ui/settings-list.d.ts",

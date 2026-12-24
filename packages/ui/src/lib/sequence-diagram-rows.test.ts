@@ -118,6 +118,19 @@ describe("sequenceRows", () => {
     expect(reach([])).toEqual([0, 2]);
   });
 
+  it("takes a note on nobody for one on all, and one without any actor as it comes", () => {
+    const [note] = plan([{ note: "Hm", over: [] }]).rows;
+    expect(note).toMatchObject({ from: 0, to: 2, names: ["Ann", "Ben", "Cem"] });
+    expect(sequenceRows([], [{ note: "Hm", over: [] }]).rows[0]).toMatchObject({ from: 0, to: 0 });
+  });
+
+  it("makes room for the small line under a text too", () => {
+    const { columns } = plan([
+      { ...call("c", "c"), note: "A remark that is long enough for lines" },
+    ]);
+    expect(columns).toMatch(/minmax\([\d.]+rem,13fr\)$/);
+  });
+
   it("gives a gap the width of the text in it, and no more than a line is long", () => {
     const wide = plan([call("a", "b", "x ".repeat(200)), call("a", "c", "y ".repeat(200))]);
     expect(wide.columns).toBe("4rem minmax(8rem,19fr) minmax(8rem,8fr) minmax(4rem,4fr)");

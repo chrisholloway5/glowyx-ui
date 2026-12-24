@@ -44,7 +44,7 @@ export interface SequenceDiagramOwnProps
   code?: boolean | undefined;
   /** "auto" is a list where the figure is narrower than 32rem. "columns" scrolls sideways there. Default "auto". */
   layout?: "auto" | "columns" | "list" | undefined;
-  /** The number of the message that is lit, from 1, or null for none: for a walk through them. */
+  /** The number of the message that is lit, from 1: for a walk through them. Null, 0 or one too many is none. */
   active?: number | null | undefined;
   defaultActive?: number | null | undefined;
   /** Called with the number of a message that was pressed. With it each message is a button. */
@@ -70,6 +70,8 @@ interface Look {
 }
 
 const muted = "text-muted-foreground";
+/** What comes into view, by the focus or because it is lit, stays clear of the heads at the top. */
+const clear = "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+4.5rem)]";
 
 function Message({ row, look }: { row: Extract<SequenceRow, { type: "message" }>; look: Look }) {
   const { step, from, to, gap, number, bars } = row;
@@ -97,7 +99,8 @@ function Message({ row, look }: { row: Extract<SequenceRow, { type: "message" }>
       data-active={lit ? "" : undefined}
       aria-current={lit ? "step" : undefined}
       className={cn(
-        "relative min-w-0 scroll-mt-24 scroll-mb-4 @[32rem]/steps:grid-rows-[auto_0.75rem]",
+        "relative min-w-0 scroll-mb-4 @[32rem]/steps:grid-rows-[auto_0.75rem]",
+        clear,
         columns,
       )}
     >
@@ -134,7 +137,10 @@ function Message({ row, look }: { row: Extract<SequenceRow, { type: "message" }>
               type="button"
               data-slot="sequence-diagram-button"
               onClick={() => onPress(number)}
-              className="wrap-anywhere -my-0.5 min-h-6 cursor-pointer rounded-sm text-start underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring @[32rem]/steps:text-center"
+              className={cn(
+                "wrap-anywhere -my-0.5 min-h-6 cursor-pointer rounded-sm text-start underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring @[32rem]/steps:text-center",
+                clear,
+              )}
             >
               {content}
             </button>
@@ -326,13 +332,15 @@ export const SequenceDiagram = forwardRef<HTMLElement, SequenceDiagramProps>(
     },
     ref: ForwardedRef<HTMLElement>,
   ) {
-    const [active, setActive] = useOwnState<number | null>(
+    const [asked, setActive] = useOwnState<number | null>(
       givenActive,
       defaultActive,
       onActiveChange as (next: number | null) => void,
     );
     const { announce, region } = useAnnounce({ delay: 150 });
     const plan = sequenceRows(actors, steps, { code, activations });
+    // Before the first message and past the last one none is lit, and none fades.
+    const active = asked !== null && asked >= 1 && asked <= plan.count ? asked : null;
     const body = useRef<HTMLDivElement>(null);
 
     const before = useRef(active);

@@ -45,7 +45,7 @@ const rows = {
   active: {
     type: "number | null",
     description:
-      "The number of the message that is lit, from 1, when you hold it. The others fade, it comes into view, and a screen reader hears it.",
+      "The number of the message that is lit, from 1, when you hold it. The others fade, it comes into view, and a screen reader hears it. With 0, null or a number too high none is lit.",
   },
   defaultActive: {
     type: "number | null",
@@ -100,7 +100,8 @@ const noteRows = {
   note: { type: "string", description: "A remark between two messages." },
   over: {
     type: "string | string[]",
-    description: "The actor it is about, or several: it then reaches from the first to the last.",
+    description:
+      "The actor it is about, or several: it then reaches from the first to the last. An empty list means all.",
   },
 } satisfies PropDocs<SequenceNote>;
 
