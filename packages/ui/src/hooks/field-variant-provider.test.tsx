@@ -39,8 +39,13 @@ const controls: [string, string, (props: Look) => ReactElement][] = [
   ],
 ];
 
+/** Input alone has a variable of its own for it. */
+const outlineFill = (slot: string) =>
+  slot === "input"
+    ? "[--field-bg:var(--glowyx-input-bg,var(--background))]"
+    : "[--field-bg:var(--background)]";
+
 const fill = {
-  outline: "[--field-bg:var(--background)]",
   soft: "[--field-bg:var(--muted)]",
   plain: "[--field-bg:transparent]",
 };
@@ -56,7 +61,7 @@ function classesOf(slot: string, children: ReactNode) {
 describe.each(controls)("the look of %s", (_name, slot, control) => {
   it("is the outline by itself", () => {
     const classes = classesOf(slot, control({}));
-    expect(classes).toContain(fill.outline);
+    expect(classes).toContain(outlineFill(slot));
     expect(classes).toContain("border-input");
     expect(classes).toContain("shadow-xs");
     expect(classesOf(slot, control({ variant: "outline" }))).toEqual(classes);
@@ -73,7 +78,7 @@ describe.each(controls)("the look of %s", (_name, slot, control) => {
     expect(inSoft({})).toContain(fill.soft);
     expect(inSoft({ variant: undefined })).toContain(fill.soft);
     expect(inSoft({ variant: "plain" })).toContain(fill.plain);
-    expect(inSoft({ variant: "outline" })).toContain(fill.outline);
+    expect(inSoft({ variant: "outline" })).toContain(outlineFill(slot));
   });
 });
 

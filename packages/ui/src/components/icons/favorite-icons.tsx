@@ -92,7 +92,11 @@ const FavoriteIcon = forwardRef<SVGSVGElement, FavoriteIconOwnProps & SvgProps &
     );
     return (
       // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
-      <svg ref={ref} {...stateIconProps(slot, { on, size, weight, label }, className)} {...props}>
+      <svg
+        ref={ref}
+        {...stateIconProps(slot, { on, size, weight, label }, className, props)}
+        {...props}
+      >
         {flipped ? <g transform="matrix(1 0 0 -1 0 24)">{drawing}</g> : drawing}
       </svg>
     );

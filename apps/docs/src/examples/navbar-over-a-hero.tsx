@@ -25,7 +25,7 @@ export default function NavbarOverAHero() {
         aria-label="The page"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: it scrolls, and has nothing else for Tab.
         tabIndex={0}
-        className="h-full overflow-y-auto bg-background focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+        className="h-full overflow-y-auto bg-background focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring forced-colors:focus-visible:-outline-offset-2"
       >
         <div className="flex min-h-80 flex-col justify-end gap-2 bg-[linear-gradient(to_bottom,#141c33,#3c3a63_55%,#8a4f5d)] p-6 pt-20 text-white">
           <h3 className="font-semibold text-3xl">Twelve rooms above the lake</h3>

@@ -14,7 +14,8 @@ export default function HoverFillMenuRows() {
         <li key={href}>
           <a
             href={href}
-            className="relative isolate flex items-baseline gap-4 px-4 py-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset"
+            // An outline: the colour would cover a ring that is drawn inside.
+            className="relative isolate flex items-baseline gap-4 px-4 py-4 outline-ring focus-visible:outline-3 focus-visible:-outline-offset-3"
           >
             <HoverFill shape="edge" color="var(--muted)" textColor="var(--foreground)" />
             <span className="w-12 shrink-0 text-muted-foreground text-sm tabular-nums">{time}</span>

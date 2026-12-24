@@ -214,7 +214,9 @@ describe("HoldNotice", () => {
     const field = screen.getByRole("textbox", { name: "Name" });
     fireEvent.change(field, { target: { value: "Ada" } });
     button()?.focus();
-    await pass(MINUTE + 200);
+    // In two steps: React 18 renders at the end of one, and what is said then comes a moment later.
+    await pass(MINUTE);
+    await pass(200);
     expect(field).toHaveValue("Ada");
     expect(onExpire).toHaveBeenCalledTimes(1);
     expect(alert()).toBe(

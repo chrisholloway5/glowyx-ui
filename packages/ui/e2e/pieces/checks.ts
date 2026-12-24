@@ -104,7 +104,9 @@ function changed(
 /**
  * Everything drawn on the page, by its number, and whether hiding it changes the picture. With `only`
  * just these, each compared with a picture from a moment before: the buttons of a film that runs may go
- * in the meantime, and what changed then was not what was hidden.
+ * in the meantime, and what changed then was not what was hidden. A dot that lies under another one, or a
+ * line of an icon under a badge, shows by a few pixels at its edge: that is nothing to lose, so of these
+ * it has to be more. What lies below the largest picture is in neither.
  */
 async function drawn(
   page: Page,
@@ -128,7 +130,9 @@ async function drawn(
     await page.evaluate((ats) => window.probes.hide(ats), ats);
     const without = await pixels(page);
     for (const { at, name, box } of group) {
-      found.set(at, { name, seen: changed(all, without, { box }) !== undefined });
+      if (box.y + box.height > all.height) continue;
+      const seen = changed(all, without, { box, least: only ? 16 : 1 }) !== undefined;
+      found.set(at, { name, seen });
     }
   }
   return found;

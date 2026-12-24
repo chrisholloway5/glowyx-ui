@@ -16,7 +16,7 @@ const services = [
 export default function AnimatedHealthClinic() {
   return (
     <AnimatedIconDefaults look="duotone" size="lg">
-      <ul className="grid w-full max-w-2xl gap-3 sm:grid-cols-2">
+      <ul className="grid w-full max-w-2xl grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-3">
         {services.map(({ name, text, Icon }) => (
           <li key={name} className="min-w-0">
             {/* The link is the trigger: its icon plays for the pointer and for the keyboard. */}

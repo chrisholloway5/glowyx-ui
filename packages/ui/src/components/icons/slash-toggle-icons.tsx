@@ -78,6 +78,7 @@ const SlashIcon = forwardRef<SVGSVGElement, SlashToggleIconOwnProps & SvgProps &
               : "[--glowyx-slash-toggle-icons-off:calc(1_-_var(--glowyx-icon-on))]",
             className,
           ),
+          props,
         )}
         {...props}
       >

@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { test as withClipboard } from "../../../packages/ui/e2e/clipboard.js";
 
 /** Presses Tab until `target` has focus, the way a keyboard user reaches it. */
 async function tabTo(page: Page, target: Locator) {
@@ -204,7 +205,7 @@ test("the sortable Table example sorts by a column", async ({ page }) => {
   await expect(table.getByRole("row").nth(1)).toContainText("$35.00");
 });
 
-test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
+withClipboard("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/card/");
   const usage = page.locator("#usage").locator("..");

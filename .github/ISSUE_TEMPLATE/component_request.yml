@@ -16,6 +16,9 @@ body:
         - Text effect
         - Background effect
         - Interactive effect
+        - Icon or animated icon
+        - Hook
+        - Template or theme
         - Something else
     validations:
       required: true

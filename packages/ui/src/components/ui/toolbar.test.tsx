@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { BoldIcon, ItalicIcon, LinkIcon } from "lucide-react";
-import { createRef, type ReactNode, useState } from "react";
+import { createRef, forwardRef, type ReactNode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -19,9 +19,9 @@ import {
   ToolbarToggleGroup,
 } from "./toolbar.js";
 
-function Text(props: Partial<ToolbarProps>) {
+const Text = forwardRef<HTMLDivElement, Partial<ToolbarProps>>(function Text(props, ref) {
   return (
-    <Toolbar label="Text" {...props}>
+    <Toolbar ref={ref} label="Text" {...props}>
       <ToolbarToggle tooltip="Bold" shortcut="mod+b">
         <BoldIcon />
       </ToolbarToggle>
@@ -35,7 +35,7 @@ function Text(props: Partial<ToolbarProps>) {
       <ToolbarButton>Clear</ToolbarButton>
     </Toolbar>
   );
-}
+});
 
 const button = (name: string) => screen.getByRole("button", { name });
 const stops = () =>

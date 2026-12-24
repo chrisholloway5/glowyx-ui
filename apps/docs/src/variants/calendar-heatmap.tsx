@@ -23,7 +23,7 @@ export default function CalendarHeatmapVariant({
       scale={{ steps }}
       label="Activity"
       locale="en-GB"
-      className="w-full"
+      className="w-96 max-w-full"
     />
   );
 }

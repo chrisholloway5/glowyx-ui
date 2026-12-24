@@ -6,11 +6,21 @@ A piece is a component, a chart, an effect, an animated icon, a hook, a template
 
 ```bash
 npm run new -- component date-picker --category dates   # writes the files, and names what is left to do
-npm run item -- date-picker                             # checks this piece alone, in about a minute
+npm run item -- date-picker                             # checks this piece alone, in a minute or two
 npm run item -- date-picker --pictures                  # also takes pictures of it, to look at
 ```
 
-`npm run new` alone shows how to call it. Replace every `TODO:` it wrote: `item` fails while one is left. Commit the piece's own files, and nothing that `npm run sync` wrote.
+`item` tests in browsers: install them once with `npx playwright install chromium firefox webkit`.
+
+`npm run new` alone shows how to call it. A component, an effect and a template need `--category`: leave it out, and it names the categories. The id of a hook starts with `use-`, that of a theme with `theme-`.
+
+Replace every `TODO:` it wrote: `item` fails while one is left. It fails on a file that isn't formatted too: `npx biome check --write <files>` puts that right.
+
+`new` and `item` also run `npm run sync`, so `git status` shows lists that changed. Commit the piece's own files only. This puts the lists back:
+
+```bash
+git restore $(npm run -s sync -- --list)
+```
 
 ## The files
 
@@ -31,7 +41,7 @@ In `apps/docs/src`:
 | `variants/<id>.tsx` | Draws one combination of its variants, if it has some |
 | `blocks/<id>/` | A template: its component `<id>.tsx`, and what belongs to it |
 
-And `.changeset/<id>.md`: a line or two for the changelog. A template and a font have none, because the package doesn't hold them.
+And `.changeset/<id>.md`: a line or two for the changelog. A template and a font have none, because the package doesn't hold them, and shared code only when it is public.
 
 - **Everything a component's file exports is public**, and no two files export the same name.
 - **Code that several pieces share** is a piece too: `npm run new -- lib <id>` makes a file in `lib/` or `hooks/` with a short entry and no page. Its `exports` names what people may import from `glowyx-ui`. Without it, all of the file is our own business.
@@ -52,17 +62,18 @@ Good ones to read first: [Button](../packages/ui/src/components/ui/button.tsx) w
    npm run build && npm run registry:build && npm run docs:dev
    ```
 
-   Then open `http://localhost:4321/docs/components/<id>/`. Use it with the keyboard alone, with a finger, with nothing in it and with far too much in it.
+   Then open `http://localhost:4321/docs/components/<id>/`, or for another kind `/docs/hooks/<id>/`, `/docs/blocks/<id>/`, `/docs/themes/<id>/` or `/docs/fonts/<id>/`. Use it with the keyboard alone, with a finger, with nothing in it and with far too much in it.
 6. Open a pull request with the piece's own files. CI writes the lists for itself.
 
 ## What is checked by itself
 
 Every example, every template and every table of variants goes through the same checks, so you don't write tests for these:
 
-- nothing in the console, in React's strict mode
+- nothing in the console, in React's strict mode, and no request to another server
 - axe with the WCAG 2.2 AA rules, in light, dark and wireframe mode
 - no sideways scrolling on a screen of 320 px, with text twice as large, or from right to left. A template is also checked at 768 and 1280 px
 - everything that takes focus shows it and has a name
+- with the prebuilt stylesheet, every element of ours that has a class is marked as ours, as `usePart` and `data-slot` do
 - nothing keeps moving with reduced motion, and nothing vanishes in forced colours
 - it renders on a server and hydrates without a warning, with React 18 and 19
 - its item installs with the shadcn CLI, and its own code stays under the size limit of its kind
@@ -87,7 +98,7 @@ Every CSS variable stands in one list: a file for each group in `packages/ui/src
 
 ## The lists
 
-`npm run sync` writes the barrel (`packages/ui/src/index.ts`), the package's `exports`, `registry.json`, the docs' lists in `apps/docs/src/lists`, the theme's CSS and `src/lib/token-source.ts`, and the counts and lists on the front pages, between `<!-- sync:… -->` marks. It stops with a line for each mistake in a piece. `npm run sync -- --check` writes nothing, and fails when a list is out of date. So does `npm test`: run sync before it.
+`npm run sync` writes the barrel (`packages/ui/src/index.ts`), the package's `exports`, `registry.json`, the list of server-safe components (`scripts/package/server-safe-list.ts`), the docs' lists in `apps/docs/src/lists`, the theme's CSS and `src/lib/token-source.ts`, and the counts and lists on the front pages, between `<!-- sync:… -->` marks. It stops with a line for each mistake in a piece. `npm run sync -- --check` writes nothing, and fails when a list is out of date. So does `npm test`: run sync before it.
 
 **Whoever merges pieces** runs it once more and commits what it wrote:
 

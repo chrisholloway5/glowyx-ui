@@ -1,3 +1,5 @@
+"use client";
+
 import {
   dateRangePresets,
   Field,
