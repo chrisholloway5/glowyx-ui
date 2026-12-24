@@ -35,12 +35,26 @@ const shapes: Record<string, CSSProperties> = {
   strip: { width: 640, height: 44 },
   uneven: { width: 300, height: 120, borderWidth: "1px 6px 3px 12px" },
   clipped: { width: 300, height: 120, overflow: "hidden" },
+  framed: {
+    width: 300,
+    height: 160,
+    borderWidth: "6px 24px 12px 18px",
+    borderRadius: 40,
+    overflow: "hidden",
+  },
+};
+/** The shape inside that border. It has corners of its own, as WebKit finds an element in corners that its host cuts off. */
+const inside: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  borderRadius: "22px 16px 16px 22px / 34px 34px 28px 28px",
 };
 export function Shapes() {
   return (
     <main style={{ display: "flex", flexWrap: "wrap", gap: 40, padding: 40 }}>
       {Object.entries(shapes).map(([name, style]) => (
         <div key={name} data-testid={name} style={{ ...card, ...style }}>
+          {name === "framed" && <span data-testid="inside" style={inside} />}
           <BorderBeam />
         </div>
       ))}

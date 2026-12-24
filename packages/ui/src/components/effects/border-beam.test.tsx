@@ -228,6 +228,18 @@ describe("BorderBeam's way round", () => {
     expect(css(beam(), "ring-size")).toBe("40px");
   });
 
+  it("follows the inner side of a border that clips, and the element's own corners again without", () => {
+    const made = recordAnimate();
+    const clip = { border: "12px solid red", overflowX: "hidden" } as const;
+    const { beam, host } = show({}, clip);
+    expect(css(beam(), "corners")).toBe("8px 8px 8px 8px/8px 8px 8px 8px");
+    // The middle of a 2px line, on the middle of an 8px corner.
+    expect(path(made[0] as MockAnimation)[0]?.x).toBeCloseTo(8 - 7 * Math.SQRT1_2, 2);
+    host.style.overflowX = "visible";
+    triggerResize(host);
+    expect(css(beam(), "corners")).toBe("");
+  });
+
   it("starts in the middle of the top left corner and goes clockwise, along the middle of the line", () => {
     const made = recordAnimate();
     show();

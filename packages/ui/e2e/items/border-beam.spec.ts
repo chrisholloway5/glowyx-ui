@@ -36,7 +36,9 @@ const lap = (host: Locator) =>
       const { x, y, width, height } = light.getBoundingClientRect();
       return { x: x + width / 2, y: y + height / 2 };
     });
-    const inside = (x: number, y: number) => el.contains(document.elementFromPoint(x, y));
+    // Where the host clips, the light runs inside its border, and there the shape is another.
+    const shape = el.querySelector("[data-testid=inside]") ?? el;
+    const inside = (x: number, y: number) => shape.contains(document.elementFromPoint(x, y));
     const steps: number[] = [];
     const off: string[] = [];
     for (let i = 1; i < parts; i++) {
@@ -57,7 +59,7 @@ const lap = (host: Locator) =>
     return { pace: Math.max(...steps) / Math.min(...steps), off, measured: steps.length / parts };
   });
 
-for (const shape of ["card", "tall", "circle", "pill", "corners", "strip", "clipped"]) {
+for (const shape of ["card", "tall", "circle", "pill", "corners", "strip", "clipped", "framed"]) {
   test(`goes round at one pace, on the very edge: ${shape}`, async ({ page }) => {
     await open(page, "Shapes");
     const host = page.getByTestId(shape);
@@ -110,6 +112,13 @@ test("reaches the edge over borders of four widths", async ({ page }) => {
   const root = uneven.locator("[data-glowyx-border-beam]");
   await expect.poll(async () => (await animations(root)).length).toBe(13);
   expect(await root.boundingBox()).toEqual(await uneven.boundingBox());
+});
+
+test("is as round as the inner side of a thick border that clips", async ({ page }) => {
+  await open(page, "Shapes");
+  const ring = page.getByTestId("framed").locator("[data-border-beam-ring]");
+  await expect(ring).toHaveCSS("border-top-left-radius", "22px 34px");
+  await expect(ring).toHaveCSS("border-bottom-right-radius", "16px 28px");
 });
 
 test("comes on in a panel that was closed when the page loaded", async ({ page }) => {

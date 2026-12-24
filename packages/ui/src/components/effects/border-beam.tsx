@@ -24,11 +24,11 @@ const bold = 8;
 // the prefixed form alone.
 const styles = [
   `[data-border-beam-ring]{--glowyx-border-beam-size:var(--glowyx-border-beam-ring-size,max(${ringSize}px,var(--glowyx-border-beam-width) * ${bold}));`,
-  "position:absolute;inset:0;box-sizing:border-box;border-radius:inherit;padding:var(--glowyx-border-beam-width);",
+  "position:absolute;inset:0;box-sizing:border-box;border-radius:var(--glowyx-border-beam-corners,inherit);padding:var(--glowyx-border-beam-width);",
   "-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;",
   "mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}",
   `[data-border-beam-spill]{--glowyx-border-beam-size:var(--glowyx-border-beam-spill-size,${spillSize}px);`,
-  "position:absolute;inset:0;border-radius:inherit;overflow:hidden;",
+  "position:absolute;inset:0;border-radius:var(--glowyx-border-beam-corners,inherit);overflow:hidden;",
   "opacity:var(--glowyx-border-beam-spill-alpha,1)}",
   "[data-border-beam-light]{position:absolute;left:0;top:0;",
   "width:var(--glowyx-border-beam-size);height:var(--glowyx-border-beam-size);",
@@ -94,14 +94,17 @@ function colorAt(colors: readonly string[], t: number): string {
 
 type Corner = [x: number, y: number];
 
-/** A computed radius, such as "20px", "50%" or "50% 30%", in pixels of a box this large. */
-function cornerOf(radius: string, w: number, h: number): Corner {
+/**
+ * A computed radius, such as "20px", "50%" or "50% 30%", in pixels of a box this large, on the inner
+ * side of borders `dx` and `dy` thick.
+ */
+function cornerOf(radius: string, w: number, h: number, dx: number, dy: number): Corner {
   const [x = "", y = x] = radius.split(" ");
-  const pixels = (value: string, side: number) => {
+  const pixels = (value: string, side: number, border: number) => {
     const number = Number.parseFloat(value) || 0;
-    return value.endsWith("%") ? (number / 100) * side : number;
+    return Math.max(0, (value.endsWith("%") ? (number / 100) * side : number) - border);
   };
-  return [pixels(x, w), pixels(y, h)];
+  return [pixels(x, w, dx), pixels(y, h, dy)];
 }
 
 /** Points along the middle of the ring, clockwise from the middle of the top left corner, with the distance to each. */
@@ -202,24 +205,27 @@ export const BorderBeam = forwardRef<HTMLElement, BorderBeamProps>(function Bord
         if (!host) return;
         const edge = getComputedStyle(host);
         // On the border itself, unless the host would cut the light off there.
-        root.style.inset =
-          edge.overflowX === "visible" ? edge.borderWidth.replace(/[\d.]+/g, "-$&") : "0px";
+        const clips = edge.overflowX !== "visible";
+        root.style.inset = clips ? "0px" : edge.borderWidth.replace(/[\d.]+/g, "-$&");
         const [w, h] = [root.offsetWidth, root.offsetHeight];
         if (!w || !h) return;
         clear();
 
         const shape = getComputedStyle(root);
-        const { points, at, lap } = trace(
-          w,
-          h,
-          [
-            cornerOf(shape.borderTopLeftRadius, w, h),
-            cornerOf(shape.borderTopRightRadius, w, h),
-            cornerOf(shape.borderBottomRightRadius, w, h),
-            cornerOf(shape.borderBottomLeftRadius, w, h),
-          ],
-          Math.min(thick, w / 2, h / 2),
-        );
+        // Inside the border, the radius is smaller by its width than the one the root inherits.
+        const [t = 0, r = t, b = t, l = r] = clips
+          ? edge.borderWidth.split(" ").map((side) => Number.parseFloat(side) || 0)
+          : [];
+        const [W, H] = [w + l + r, h + t + b];
+        const corners = [
+          cornerOf(shape.borderTopLeftRadius, W, H, l, t),
+          cornerOf(shape.borderTopRightRadius, W, H, r, t),
+          cornerOf(shape.borderBottomRightRadius, W, H, r, b),
+          cornerOf(shape.borderBottomLeftRadius, W, H, l, b),
+        ] as const;
+        const all = (axis: 0 | 1) => corners.map((corner) => `${corner[axis]}px`).join(" ");
+        set("corners", clips ? `${all(0)}/${all(1)}` : "");
+        const { points, at, lap } = trace(w, h, corners, Math.min(thick, w / 2, h / 2));
         // No larger than the box is high, or a light on the top edge would light the bottom one too.
         const size = Math.min(Math.max(ringSize, bold * thick), w, h);
         // Half a light apart at most, or the tail falls into dots.
