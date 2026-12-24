@@ -383,8 +383,11 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
     const at = (rtl ? from.right - box.right : box.left - from.left) / scale;
     const least = at + box.width / scale + ROOM - width;
     const most = at - ROOM;
-    if (by >= least && by <= most) return;
-    moveTo(Math.max(0, Math.min(loop - 1, by < least ? least : most)));
+    // The pause comes a frame later. Not quite at a loop's end, which would take the item away in it.
+    const end = latest.current.still ? 0 : 0.1;
+    const to = by < least ? least : Math.min(by, most);
+    const next = Math.max(end, Math.min(loop - 1, to));
+    if (next !== by) moveTo(next);
   };
 
   const own: Record<string, unknown> = {
@@ -408,7 +411,10 @@ export const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
       }
       if (!group.contains(target)) return;
       // A link keeps the focus after a click with the mouse, and the row would never start again.
-      if (visible) pace.current = 0;
+      if (visible) {
+        pace.current = 0;
+        setRate();
+      }
       hold({ focus: visible });
       if (visible) show(target);
     },

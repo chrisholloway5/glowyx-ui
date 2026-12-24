@@ -330,6 +330,19 @@ for (const [dir, turned] of [
   });
 }
 
+test("keeps the item in view that gets the focus as a loop ends", async ({ page }) => {
+  const root = await open(page, "Buttons");
+  await press(page, "Turn");
+  await page.getByRole("button", { name: "Pause motion" }).focus();
+  await root.evaluate((el) => {
+    const [clock] = el.getAnimations({ subtree: true });
+    if (!clock) throw new Error("Nothing moves");
+    clock.currentTime = 59_999.99;
+    el.querySelector("button")?.focus();
+  });
+  expect(await focused(page)).toBe("Halden");
+});
+
 test("brings what has the focus into view in an item wider than the row", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, "Wide");
