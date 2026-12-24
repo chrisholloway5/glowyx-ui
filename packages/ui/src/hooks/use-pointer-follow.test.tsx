@@ -294,8 +294,8 @@ describe("usePointerFollow", () => {
         </>,
       );
       /** The presence of both, once a move to `x` has settled. */
-      const at = (x: number) => {
-        move(window, x, 150);
+      const at = (x: number, target: EventTarget = window) => {
+        move(target, x, 150);
         settle();
         return [first, second].map((apply) => apply.mock.lastCall?.[0].presence ?? 0);
       };
@@ -311,6 +311,19 @@ describe("usePointerFollow", () => {
       expect(at(900)).toEqual([0, 0]);
       unmount();
       expect(rivals.size).toBe(0);
+    });
+
+    it("one of them follows in a tie that nobody holds yet", () => {
+      expect(renderTwo().at(320)).toEqual([0, 1]);
+    });
+
+    it("the one under the pointer follows, not one that it covers", () => {
+      const { at } = renderTwo();
+      rect.mockReturnValue(box);
+      for (const name of ["first", "second", "first"]) {
+        const over = screen.getByTestId(name);
+        expect(at(150, over)).toEqual(name === "first" ? [1, 0] : [0, 1]);
+      }
     });
 
     // The first element hears the move before the second has been measured.

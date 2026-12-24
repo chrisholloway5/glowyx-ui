@@ -110,13 +110,29 @@ export function usePointerFollow(
         const dy = Math.max(box.top - py, 0, py - box.top - box.height);
         return dx > reach || dy > reach ? Infinity : Math.hypot(dx, dy);
       };
+      const distance = (px: number, py: number) => {
+        // A rival may ask before this element has heard the same move itself.
+        if (dirty || !box) measure();
+        return gap(px, py);
+      };
       const holds = (target: EventTarget | null | undefined) =>
         target instanceof Node && el.contains(target);
-      /** Another element that shares the light is nearer. In a tie, the one that has it keeps it. */
-      const beaten = (px: number, py: number, own: number) => {
+      /**
+       * Another element that shares the light is nearer. In a tie it goes to the one the pointer is
+       * really over, then to the last in the map: the one that has the light, or had it last.
+       */
+      const beaten = (px: number, py: number, own: number, over: EventTarget | null) => {
+        let after = false;
         for (const [other, its] of rivals ?? []) {
-          const far = other === el ? Infinity : its(px, py);
-          if (far < own || (far === own && far < Infinity && !tp)) return true;
+          if (other === el) {
+            after = true;
+            continue;
+          }
+          const far = its(px, py);
+          if (far < own) return true;
+          if (far > own || far === Infinity) continue;
+          const covers = over instanceof Node && other.contains(over);
+          if (covers === holds(over) ? after : covers) return true;
         }
         return false;
       };
@@ -229,7 +245,9 @@ export function usePointerFollow(
         // under the pointer is not a leave.
         const here = own < Infinity || holds(event.target);
         const reply =
-          here && !beaten(px, py, own) ? (latest.current.answer?.(event) ?? "follow") : "release";
+          here && !beaten(px, py, own, event.target)
+            ? (latest.current.answer?.(event) ?? "follow")
+            : "release";
         if (reply === "hold") return;
         if (reply === "release") {
           drop();
@@ -239,6 +257,10 @@ export function usePointerFollow(
         cx = px;
         cy = py;
         source = "pointer";
+        if (rivals) {
+          rivals.delete(el);
+          rivals.set(el, distance);
+        }
         aim(current, !direct);
         // Adding the same listener again changes nothing.
         if (!reach) window.addEventListener("pointermove", move, { passive: true });
@@ -265,11 +287,7 @@ export function usePointerFollow(
         if (tp) wake();
       };
 
-      rivals?.set(el, (px, py) => {
-        // A rival may ask before this element has heard the same move itself.
-        if (dirty || !box) measure();
-        return gap(px, py);
-      });
+      rivals?.set(el, distance);
       if (reach) window.addEventListener("pointermove", move, { passive: true });
       else {
         el.addEventListener("pointerenter", move);
