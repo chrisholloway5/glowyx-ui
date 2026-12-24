@@ -12,6 +12,7 @@ export default {
     import: "Cascadia_Code",
     variable: "--font-mono",
     fallback: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    selector: "code, kbd, pre, samp",
     dependency: "@fontsource-variable/cascadia-code",
     subsets: ["latin"],
     licence: "OFL-1.1",

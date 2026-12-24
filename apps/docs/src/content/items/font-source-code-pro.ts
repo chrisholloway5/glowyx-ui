@@ -12,6 +12,7 @@ export default {
     import: "Source_Code_Pro",
     variable: "--font-mono",
     fallback: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    selector: "code, kbd, pre, samp",
     dependency: "@fontsource-variable/source-code-pro",
     subsets: ["latin"],
     licence: "OFL-1.1",

@@ -12,6 +12,7 @@ export default {
     import: "Noto_Sans_Mono",
     variable: "--font-mono",
     fallback: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    selector: "code, kbd, pre, samp",
     dependency: "@fontsource-variable/noto-sans-mono",
     subsets: ["latin"],
     licence: "OFL-1.1",

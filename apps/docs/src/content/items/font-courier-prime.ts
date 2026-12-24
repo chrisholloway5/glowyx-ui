@@ -12,6 +12,7 @@ export default {
     import: "Courier_Prime",
     variable: "--font-mono",
     fallback: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    selector: "code, kbd, pre, samp",
     dependency: "@fontsource/courier-prime",
     weights: ["400", "700"],
     subsets: ["latin"],

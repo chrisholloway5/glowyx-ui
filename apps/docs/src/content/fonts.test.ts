@@ -37,14 +37,24 @@ it("takes a variable font from the package of variable fonts, and only that", ()
   expect(wrong.map(({ id }) => id)).toEqual([]);
 });
 
-// Without a selector the CLI sets the whole page in the font, or for these variables sets nothing.
+// Without a selector the CLI sets the whole page in the font, a font for code too: the html element
+// gets its class. For the other variables it then sets nothing.
 it("says what is set in a font that isn't the page's own", () => {
-  const own = ["--font-sans", "--font-serif", "--font-mono"];
+  const own = ["--font-sans", "--font-serif"];
   const wrong = fonts.filter(({ font }) => own.includes(font.variable) === Boolean(font.selector));
   expect(wrong.map(({ id }) => id)).toEqual([]);
 });
 
 describe("a font's facts", () => {
+  it("have the whole copyright notice, with the names it keeps for itself", () => {
+    const wrong = families.filter(
+      ({ about }) =>
+        /,$/.test(about?.copyright ?? ",") ||
+        /reserved font name/i.test(about?.copyright ?? "") !== (about?.reservedName ?? false),
+    );
+    expect(wrong.map(({ id }) => id)).toEqual([]);
+  });
+
   it("are on the page of every family, and lead to others that are there", () => {
     for (const { id, about, font } of families) {
       expect(about, id).toBeDefined();

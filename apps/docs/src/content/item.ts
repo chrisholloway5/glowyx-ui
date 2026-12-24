@@ -214,8 +214,8 @@ export interface FontItem extends WithPage {
     /** The variable that carries it. */
     variable: "--font-sans" | "--font-serif" | "--font-mono" | "--font-heading" | ScriptVariable;
     /**
-     * What is set in it, as a CSS selector: headings, or the text in one language. Without it, the
-     * CLI sets the whole page in the variable's font.
+     * What is set in it, as a CSS selector: headings, code, or the text in one language. Without it,
+     * the CLI sets the whole page in the font, a font for code too.
      */
     selector?: string;
     /** What stands in for it while it loads: "ui-sans-serif, system-ui, sans-serif". */
@@ -248,7 +248,10 @@ export interface FontFacts {
   scripts: Filled<string>;
   /** The languages that `font.selector` names, as `lang` has them: "ja". */
   languages?: Filled<string>;
-  /** What can be varied, for a variable font. */
+  /**
+   * What can be varied, for a variable font. The defaults are those of Google Fonts. A file may start
+   * elsewhere, as Fraunces does with WONK at 1, so an app sets each axis it loads.
+   */
   axes?: Filled<{ tag: string; min: number; max: number; default: number }>;
   /**
    * The package's stylesheet with more axes than the weight, which is all that its usual one and
@@ -268,7 +271,7 @@ export interface FontFacts {
   suits: string;
   /** The entries of fonts to set beside it, and what for: "headings", "code". */
   goesWith: Filled<{ font: string; for: string }>;
-  /** The line its licence asks to be kept with the files. */
+  /** The notice its licence asks to be kept with the files, whole: with its reserved names. */
   copyright: string;
   /** The licence's text, as its designers gave it. */
   licenceText: `https://${string}`;

@@ -12,6 +12,7 @@ export default {
     import: "JetBrains_Mono",
     variable: "--font-mono",
     fallback: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    selector: "code, kbd, pre, samp",
     dependency: "@fontsource-variable/jetbrains-mono",
     subsets: ["latin"],
     licence: "OFL-1.1",

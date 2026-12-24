@@ -12,6 +12,7 @@ export default {
     import: "Roboto_Mono",
     variable: "--font-mono",
     fallback: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    selector: "code, kbd, pre, samp",
     dependency: "@fontsource-variable/roboto-mono",
     subsets: ["latin"],
     licence: "OFL-1.1",

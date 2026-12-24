@@ -12,6 +12,7 @@ export default {
     import: "IBM_Plex_Mono",
     variable: "--font-mono",
     fallback: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    selector: "code, kbd, pre, samp",
     dependency: "@fontsource/ibm-plex-mono",
     weights: ["400", "500", "600", "700"],
     subsets: ["latin"],
