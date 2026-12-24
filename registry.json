@@ -6666,6 +6666,18 @@
       ]
     },
     {
+      "name": "use-document-title",
+      "type": "registry:hook",
+      "title": "useDocumentTitle",
+      "description": "Sets the tab's title, for a number that changes or a call that comes in.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-document-title.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-draft",
       "type": "registry:hook",
       "title": "useDraft",
@@ -6750,6 +6762,18 @@
       ]
     },
     {
+      "name": "use-favicon",
+      "type": "registry:hook",
+      "title": "useFavicon",
+      "description": "Puts a dot, a number or progress on the icon in the browser's tab.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-favicon.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-field-group",
       "type": "registry:hook",
       "title": "useFieldGroup",
@@ -6829,6 +6853,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-grid-cells.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-hash",
+      "type": "registry:hook",
+      "title": "useHash",
+      "description": "The part of the address after #, to open a tab or an answer from a link.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-hash.ts",
           "type": "registry:hook"
         }
       ]
@@ -8222,6 +8258,18 @@
         {
           "path": "packages/ui/src/lib/create-icon.tsx",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "part-context",
+      "type": "registry:hook",
+      "title": "createPartContext",
+      "description": "A context for a component made of parts, with a clear error when one stands alone.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/part-context.ts",
+          "type": "registry:hook"
         }
       ]
     },
@@ -9829,6 +9877,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/scroll-to-start.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scroll-to",
+      "type": "registry:lib",
+      "title": "scrollToElement",
+      "description": "Scrolls to an element, below sticky bars, and tells when it has arrived.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/scroll-to.ts",
           "type": "registry:lib"
         }
       ]

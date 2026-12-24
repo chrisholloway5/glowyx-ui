@@ -1065,6 +1065,10 @@
       "types": "./dist/components/charts/pareto-chart.d.ts",
       "default": "./dist/components/charts/pareto-chart.js"
     },
+    "./part-context": {
+      "types": "./dist/hooks/part-context.d.ts",
+      "default": "./dist/hooks/part-context.js"
+    },
     "./particles": {
       "types": "./dist/components/effects/particles.d.ts",
       "default": "./dist/components/effects/particles.js"
@@ -1336,6 +1340,10 @@
     "./scroll-row": {
       "types": "./dist/components/ui/scroll-row.d.ts",
       "default": "./dist/components/ui/scroll-row.js"
+    },
+    "./scroll-to": {
+      "types": "./dist/lib/scroll-to.d.ts",
+      "default": "./dist/lib/scroll-to.js"
     },
     "./search-close-icon": {
       "types": "./dist/components/icons/search-close-icon.d.ts",
@@ -1765,6 +1773,10 @@
       "types": "./dist/hooks/use-document-order.d.ts",
       "default": "./dist/hooks/use-document-order.js"
     },
+    "./use-document-title": {
+      "types": "./dist/hooks/use-document-title.d.ts",
+      "default": "./dist/hooks/use-document-title.js"
+    },
     "./use-draft": {
       "types": "./dist/hooks/use-draft.d.ts",
       "default": "./dist/hooks/use-draft.js"
@@ -1793,6 +1805,10 @@
       "types": "./dist/hooks/use-event-listener.d.ts",
       "default": "./dist/hooks/use-event-listener.js"
     },
+    "./use-favicon": {
+      "types": "./dist/hooks/use-favicon.d.ts",
+      "default": "./dist/hooks/use-favicon.js"
+    },
     "./use-field-group": {
       "types": "./dist/hooks/use-field-group.d.ts",
       "default": "./dist/hooks/use-field-group.js"
@@ -1820,6 +1836,10 @@
     "./use-grid-cells": {
       "types": "./dist/hooks/use-grid-cells.d.ts",
       "default": "./dist/hooks/use-grid-cells.js"
+    },
+    "./use-hash": {
+      "types": "./dist/hooks/use-hash.d.ts",
+      "default": "./dist/hooks/use-hash.js"
     },
     "./use-hotkey": {
       "types": "./dist/hooks/use-hotkey.d.ts",

@@ -503,6 +503,7 @@ import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
 import paretoChartItem from "../content/items/pareto-chart.ts";
+import partContextItem from "../content/items/part-context.ts";
 import particleFieldItem from "../content/items/particle-field.ts";
 import particlesItem from "../content/items/particles.ts";
 import partitionLayoutItem from "../content/items/partition-layout.ts";
@@ -594,6 +595,7 @@ import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollFadeItem from "../content/items/scroll-fade.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollRowItem from "../content/items/scroll-row.ts";
+import scrollToItem from "../content/items/scroll-to.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchCloseIconItem from "../content/items/search-close-icon.ts";
 import searchFieldItem from "../content/items/search-field.ts";
@@ -727,6 +729,7 @@ import useDebouncedValueItem from "../content/items/use-debounced-value.ts";
 import useDialogBodyItem from "../content/items/use-dialog-body.ts";
 import useDismissedItem from "../content/items/use-dismissed.ts";
 import useDocumentOrderItem from "../content/items/use-document-order.ts";
+import useDocumentTitleItem from "../content/items/use-document-title.ts";
 import useDraftItem from "../content/items/use-draft.ts";
 import useDragOrderItem from "../content/items/use-drag-order.ts";
 import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
@@ -734,6 +737,7 @@ import useElapsedItem from "../content/items/use-elapsed.ts";
 import useElementSizeItem from "../content/items/use-element-size.ts";
 import useEnterExitItem from "../content/items/use-enter-exit.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
+import useFaviconItem from "../content/items/use-favicon.ts";
 import useFieldGroupItem from "../content/items/use-field-group.ts";
 import useFileDropItem from "../content/items/use-file-drop.ts";
 import useFitScaleItem from "../content/items/use-fit-scale.ts";
@@ -745,6 +749,7 @@ import useFormatLocaleItem from "../content/items/use-format-locale.ts";
 import useFrameItem from "../content/items/use-frame.ts";
 import useFullscreenItem from "../content/items/use-fullscreen.ts";
 import useGridCellsItem from "../content/items/use-grid-cells.ts";
+import useHashItem from "../content/items/use-hash.ts";
 import useHierarchyViewItem from "../content/items/use-hierarchy-view.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
@@ -1341,6 +1346,7 @@ export const items: readonly Item[] = [
   useDebouncedValueItem,
   useDismissedItem,
   useDocumentOrderItem,
+  useDocumentTitleItem,
   useDraftItem,
   useDragOrderItem,
   useEdgeInsetItem,
@@ -1348,6 +1354,7 @@ export const items: readonly Item[] = [
   useElementSizeItem,
   useEnterExitItem,
   useEventListenerItem,
+  useFaviconItem,
   useFieldGroupItem,
   useFileDropItem,
   useFitScaleItem,
@@ -1355,6 +1362,7 @@ export const items: readonly Item[] = [
   useFormSubmitItem,
   useFullscreenItem,
   useGridCellsItem,
+  useHashItem,
   useHotkeyItem,
   useHydratedItem,
   useIdleItem,
@@ -1471,6 +1479,7 @@ export const items: readonly Item[] = [
   copyTextItem,
   countTextItem,
   createIconItem,
+  partContextItem,
   cronItem,
   cropGeometryItem,
   dashboardMathItem,
@@ -1606,6 +1615,7 @@ export const items: readonly Item[] = [
   scrollBoxItem,
   scrollRangeItem,
   scrollToStartItem,
+  scrollToItem,
   seatPlanItem,
   seededRandomItem,
   useSeekSliderItem,

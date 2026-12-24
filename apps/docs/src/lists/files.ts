@@ -4968,6 +4968,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "use-debounced-value": ["hooks/use-debounced-value", "hooks/use-isomorphic-layout-effect"],
   "use-dismissed": ["hooks/use-dismissed", "hooks/use-remembered", "lib/remembered"],
   "use-document-order": ["hooks/use-document-order", "hooks/use-isomorphic-layout-effect"],
+  "use-document-title": ["hooks/use-document-title", "hooks/use-isomorphic-layout-effect"],
   "use-draft": ["hooks/use-draft", "lib/remembered"],
   "use-drag-order": [
     "hooks/use-drag-order",
@@ -4998,6 +4999,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-attach",
     "hooks/use-stable-callback",
   ],
+  "use-favicon": ["hooks/use-favicon", "hooks/use-isomorphic-layout-effect"],
   "use-field-group": ["hooks/use-field-group", "hooks/use-form-reset"],
   "use-file-drop": [
     "hooks/use-file-drop",
@@ -5017,6 +5019,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/hotkey",
     "lib/tabbable",
   ],
+  "use-hash": ["hooks/use-hash", "hooks/use-isomorphic-layout-effect"],
   "use-hotkey": ["hooks/use-hotkey", "hooks/use-attach", "hooks/use-stable-callback", "lib/hotkey"],
   "use-hydrated": ["hooks/use-hydrated"],
   "use-idle": ["hooks/use-idle", "hooks/use-stable-callback"],

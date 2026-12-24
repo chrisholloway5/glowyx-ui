@@ -3501,6 +3501,7 @@ export {
   FieldVariantProvider,
   type FieldVariantProviderProps,
 } from "./hooks/field-variant-provider.js";
+export { createPartContext } from "./hooks/part-context.js";
 export {
   type AddressField,
   type AddressFields,
@@ -3627,6 +3628,7 @@ export {
   useDocumentOrder,
   useOrderLookup,
 } from "./hooks/use-document-order.js";
+export { type UseDocumentTitleOptions, useDocumentTitle } from "./hooks/use-document-title.js";
 export {
   clearDraft,
   type DraftInfo,
@@ -3659,6 +3661,7 @@ export {
   useEnterExit,
 } from "./hooks/use-enter-exit.js";
 export { type UseEventListenerOptions, useEventListener } from "./hooks/use-event-listener.js";
+export { type UseFaviconOptions, useFavicon } from "./hooks/use-favicon.js";
 export {
   FieldGroupInput,
   type FieldGroupInputProps,
@@ -3700,6 +3703,7 @@ export {
   type UseGridCellsReturn,
   useGridCells,
 } from "./hooks/use-grid-cells.js";
+export { type UseHashOptions, useHash } from "./hooks/use-hash.js";
 export { type UseHotkeyOptions, useHotkey } from "./hooks/use-hotkey.js";
 export { useHydrated } from "./hooks/use-hydrated.js";
 export {
@@ -4450,6 +4454,7 @@ export {
 } from "./lib/safe-return-path.js";
 export { type SafeUrl, type SafeUrlOptions, safeUrl, sourceHost } from "./lib/safe-url.js";
 export { findScroller, rangeProgress, type ScrollEdge } from "./lib/scroll-range.js";
+export { type ScrollToElementOptions, scrollToElement } from "./lib/scroll-to.js";
 export type {
   SequenceActor,
   SequenceDiagramText,

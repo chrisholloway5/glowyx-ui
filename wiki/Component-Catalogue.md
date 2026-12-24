@@ -603,6 +603,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useDebouncedValue](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-debounced-value/) | A value that follows another once it has been quiet for a while. |
 | [useDismissed](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-dismissed/) | Remembers that somebody closed a thing, and when it may come back. |
 | [useDocumentOrder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-document-order/) | Numbers things that stand anywhere in a page by their order in it. |
+| [useDocumentTitle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-document-title/) | Sets the tab's title, for a number that changes or a call that comes in. |
 | [useDraft](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-draft/) | Keeps a half-filled form on the device and offers it back after a reload. |
 | [useDragOrder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-drag-order/) | Lets people put things in another order by pointer, by touch and from the keyboard. |
 | [useEdgeInset](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-edge-inset/) | Lets bars fixed to an edge make room for each other and for what has focus. |
@@ -610,6 +611,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useElementSize](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-element-size/) | The width and height of an element, as they change. |
 | [useEnterExit](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-enter-exit/) | Keeps an element on the page until its way out has been drawn, then removes it. |
 | [useEventListener](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-event-listener/) | Adds an event listener to the window, the document or an element, and removes it. |
+| [useFavicon](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-favicon/) | Puts a dot, a number or progress on the icon in the browser's tab. |
 | [useFieldGroup](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-field-group/) | Lets a control made of several inputs act as one inside Field and Form. |
 | [useFileDrop](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-file-drop/) | Takes files that people drop on an element or paste, and nothing else. |
 | [useFitScale](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fit-scale/) | Gives the factor that fits a screen of a fixed width into the room it has. |
@@ -617,6 +619,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useFormSubmit](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-form-submit/) | Sends a form once, keeps its state and sorts the reply into field and form errors. |
 | [useFullscreen](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-fullscreen/) | Shows one element over the whole screen, and says when that begins and ends. |
 | [useGridCells](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-grid-cells/) | Moves the focus between the cells of a grid and marks a range of them. |
+| [useHash](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hash/) | The part of the address after #, to open a tab or an answer from a link. |
 | [useHotkey](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hotkey/) | Runs something on a shortcut such as mod+k, on every keyboard layout. |
 | [useHydrated](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-hydrated/) | Tells whether React has taken over the page, for what only a browser knows. |
 | [useIdle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-idle/) | Tells when nobody has touched the page for a while, in any of its tabs. |

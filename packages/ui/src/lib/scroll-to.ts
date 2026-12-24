@@ -176,8 +176,13 @@ export function scrollToElement(
   const boxes = boxesAround(element, within);
   if (within && boxes.length === 0) return Promise.resolve(false);
 
+  /** Boxes that still glide for the call before. */
+  const gliding = new Set<Element>();
   for (const ride of [...rides]) {
-    if (ride.boxes.some((box) => boxes.includes(box))) ride.end(boxes);
+    const shared = ride.boxes.filter((box) => boxes.includes(box));
+    if (shared.length === 0) continue;
+    for (const box of shared) gliding.add(box);
+    ride.end(boxes);
   }
 
   return new Promise((resolve) => {
@@ -206,6 +211,9 @@ export function scrollToElement(
     /** Goes there, and once more if pictures that came on the way have pushed it off. */
     const move = () => {
       const moves = element.isConnected ? plan(element, boxes, block, offset) : null;
+      // One that gets a new place goes there without a stop. The others would glide on to the old one.
+      for (const box of gliding) if (!moves?.some((each) => each.box === box)) halt(box);
+      gliding.clear();
       if (!moves) return finish(false);
       if (moves.length === 0 || turns === 2) return finish(true);
       turns++;

@@ -155,6 +155,17 @@ describe("scrollToElement", () => {
     expect(await inList).toBe(false);
   });
 
+  it("stops the first glide when the second has nowhere to go", async () => {
+    moves = false;
+    const first = go("prices");
+    expect(await go("buy", { block: "nearest" })).toBe(true);
+    expect(await first).toBe(false);
+    expect(calls.at(-1)).toEqual({ box: "page", top: 0, behavior: "instant" });
+    void go("prices");
+    expect(await go("gone", { within: document.documentElement })).toBe(false);
+    expect(calls.at(-1)?.behavior).toBe("instant");
+  });
+
   it("goes on once when the element was pushed off on the way", async () => {
     const way = go("prices");
     place(byId("prices"), 1800, 40);
