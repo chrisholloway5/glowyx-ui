@@ -3,11 +3,8 @@
 import { Slider, useIsomorphicLayoutEffect } from "glowyx-ui";
 import { useRef, useState } from "react";
 
-const prices = new Intl.NumberFormat("en-GB", {
-  style: "currency",
-  currency: "GBP",
-  maximumFractionDigits: 0,
-});
+const pounds = { style: "currency", currency: "GBP", maximumFractionDigits: 0 } as const;
+const prices = new Intl.NumberFormat("en-GB", pounds);
 
 export default function UseIsomorphicLayoutEffectBasic() {
   const [price, setPrice] = useState(900);
@@ -40,6 +37,8 @@ export default function UseIsomorphicLayoutEffectBasic() {
         min={0}
         max={2000}
         step={50}
+        locale="en-GB"
+        format={pounds}
         value={price}
         onValueChange={(value) => setPrice(value as number)}
       />
