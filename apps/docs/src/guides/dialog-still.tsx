@@ -18,11 +18,12 @@ import { useState } from "react";
 export function DialogStill() {
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
   return (
-    // The transform keeps what is `fixed` in here.
     <div
       inert
       aria-hidden="true"
-      className="relative isolate h-80 transform-gpu overflow-hidden rounded-lg border border-border bg-[radial-gradient(28rem_14rem_at_50%_55%,color-mix(in_oklab,var(--glow-1)_38%,transparent),transparent)] [&_[data-slot=dialog-backdrop]]:hidden"
+      // Keeps what is `fixed` in here. Not a class: without its stylesheet the dialog would cover the page.
+      style={{ transform: "translateZ(0)" }}
+      className="relative isolate h-80 overflow-hidden rounded-lg border border-border bg-[radial-gradient(28rem_14rem_at_50%_55%,color-mix(in_oklab,var(--glow-1)_38%,transparent),transparent)] [&_[data-slot=dialog-backdrop]]:hidden"
     >
       <div ref={setStage} className="absolute inset-0" />
       {stage ? (

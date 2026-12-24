@@ -27,7 +27,7 @@ function Pieces({ of }: { of: string }) {
 /** The same pieces in the theme of the page, and with the lines that stand below them. */
 export function BrandSample() {
   return (
-    <div className="grid gap-6 rounded-lg border border-border p-4 sm:grid-cols-2 sm:p-6">
+    <div className="grid gap-6 sm:grid-cols-2">
       <style href="brand-sample" precedence="medium">
         {sampleCss}
       </style>
