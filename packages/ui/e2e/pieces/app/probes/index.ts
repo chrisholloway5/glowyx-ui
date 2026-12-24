@@ -6,3 +6,4 @@ export { focusProblems } from "./focus.ts";
 export { strays } from "./marked.ts";
 export { endless } from "./motion.ts";
 export { type Graphic, graphics, hide } from "./paint.ts";
+export { type Box, type Drawn, drawn, opener } from "./picture.ts";
