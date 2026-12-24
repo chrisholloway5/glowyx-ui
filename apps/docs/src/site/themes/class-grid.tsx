@@ -36,7 +36,7 @@ export function ClassGrid({
       </p>
       {groups.map(({ title, classes }) => (
         <div key={title} className="flex flex-col gap-4">
-          {title ? <h3 className="font-semibold text-lg">{title}</h3> : null}
+          {title ? <h2 className="font-semibold text-lg">{title}</h2> : null}
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-x-3 gap-y-4">
             {classes.map(({ name, sample }) => {
               const mine = pressed.name === name;
