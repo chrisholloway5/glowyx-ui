@@ -140,6 +140,26 @@ test("says so when the lists can't be fetched, and tries again", async ({ page }
   await expect(chosen(page)).toHaveAttribute("href", "/docs/components/dialog/");
 });
 
+test("says so when its code can't be fetched, and offers to load the page again", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/button/");
+  await page.waitForLoadState("networkidle");
+  await page.route("**/_next/**", (route) => route.abort());
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("heading", { name: "Search couldn’t load" })).toBeVisible();
+  await expect(button(page)).toBeEnabled();
+  await page.unroute("**/_next/**");
+  await Promise.all([
+    page.waitForEvent("load"),
+    page.getByRole("button", { name: "Reload" }).click(),
+  ]);
+  await expect(async () => {
+    await page.keyboard.press("Control+k");
+    await expect(field(page)).toBeFocused({ timeout: 3000 });
+  }).toPass();
+});
+
 for (const [name, setUp] of Object.entries({
   "at 320 px": async () => {},
   "at 320 px with text at 200%": async (page: Page) => {

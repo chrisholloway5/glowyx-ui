@@ -32,10 +32,11 @@ import {
 import { GITHUB_URL } from "../../content/site";
 import { doors } from "../../generated/search";
 import { withBasePath } from "../base-path";
+import { focusPage } from "../focus-on-navigate";
 import { SiteLink } from "../site-link";
 import { IconDrawing, Outline } from "./drawing";
 import { BROWSE, type Entry, type EntryGroup, entriesOf, sayCount, start, TRY } from "./entries";
-import { focusPage } from "./focus-page";
+
 import { noteOn } from "./notes";
 import { Preview } from "./preview";
 import { rank } from "./rank";
