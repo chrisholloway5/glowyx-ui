@@ -68,7 +68,7 @@ export interface ScrollRowOwnProps {
    * the text. On a phone, give it the page's margin. Default 1.5, the room for a focus ring.
    */
   bleed?: Space | undefined;
-  /** Called when the last item is in sight, and again after more have come. */
+  /** Called when the last item is in sight, and again when another one is the last. */
   onEndReached?: (() => void) | undefined;
   /** The name of the arrow back, before that of the row. Default "Previous". */
   previousLabel?: string | undefined;
@@ -206,8 +206,8 @@ export const ScrollRow = forwardRef<HTMLElement, ScrollRowProps>(function Scroll
   const ride = useRef({ to: 0, until: 0 });
   /** The first item in sight, and its place among how many. */
   const anchor = useRef<(Spot & { index: number; count: number }) | undefined>(undefined);
-  /** With how many items the end was last told. */
-  const told = useRef(0);
+  /** The item that was last when the end was told. */
+  const told = useRef<Element | undefined>(undefined);
 
   const look = useStableCallback(() => {
     const element = viewport.current;
@@ -232,10 +232,10 @@ export const ScrollRow = forwardRef<HTMLElement, ScrollRowProps>(function Scroll
     const index = at > SLACK ? spots.findIndex(({ end }) => end > SLACK) : -1;
     const first = spots[index];
     anchor.current = first && { ...first, index, count: spots.length };
-    // After some have gone, the end may be told anew.
-    told.current = Math.min(told.current, spots.length);
-    if (max - at > SLACK || spots.length <= told.current) return;
-    told.current = spots.length;
+    // By the item and not by their number: another list may be as long as the one before.
+    const last = spots.at(-1)?.item;
+    if (max - at > SLACK || !last || last === told.current) return;
+    told.current = last;
     onEndReached?.();
   });
 
@@ -416,8 +416,10 @@ export const ScrollRowViewport = forwardRef<HTMLElement, ScrollRowViewportProps>
     const { viewport, overflowing, reveal, look, hasSides, snap, fade, scrollbar, nameId } = row;
     // Without a link or a button in it, the row itself is where the arrow keys scroll.
     const [isStop, setIsStop] = useState(false);
+    // eslint-disable-next-line -- what is in the items may change with any render
     useEffect(() => {
       const element = viewport.current;
+      // eslint-disable-next-line -- only the page knows, once it is drawn
       setIsStop(overflowing && !!element && tabbableIn(element).length === 0);
     });
 
@@ -535,8 +537,9 @@ const Arrow = forwardRef<HTMLElement, ArrowProps>(function Arrow(
           sideClasses.size[size],
           sideClasses.place[way],
           // At an end it goes, but not from under the pointer: the next press would hit the card below.
+          // Once the pointer has left it, the card has its edge back.
           isOff
-            ? "cursor-default opacity-0 hover:bg-popover hover:opacity-100 focus-visible:opacity-100"
+            ? "cursor-default opacity-0 hover:bg-popover hover:opacity-100 focus-visible:opacity-100 not-hover:pointer-events-none"
             : "opacity-0 focus-visible:opacity-100 group-hover/scroll-row:opacity-100 group-has-focus-visible/scroll-row:opacity-100",
         )
       : cn(

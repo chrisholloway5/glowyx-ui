@@ -145,6 +145,25 @@ describe("ScrollRow", () => {
     expect(onEndReached).toHaveBeenCalledTimes(2);
   });
 
+  it("says it of another list that is as long as the one before", () => {
+    layOut();
+    const onEndReached = vi.fn();
+    const row = (names: string[]) => (
+      <ScrollRow label="Days" onEndReached={onEndReached}>
+        <ScrollRowViewport style={{ padding: 0 }}>
+          {names.map((day) => (
+            <ScrollRowItem key={day}>{day}</ScrollRowItem>
+          ))}
+        </ScrollRowViewport>
+      </ScrollRow>
+    );
+    const { rerender } = render(row(["a", "b"]));
+    rerender(row(["a", "b"]));
+    expect(onEndReached).toHaveBeenCalledTimes(1);
+    rerender(row(["c", "d"]));
+    expect(onEndReached).toHaveBeenCalledTimes(2);
+  });
+
   it("asks for more at once when a row isn't full", () => {
     layOut();
     const onEndReached = vi.fn();

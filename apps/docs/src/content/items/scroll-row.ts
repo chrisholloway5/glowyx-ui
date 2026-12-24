@@ -69,7 +69,7 @@ const props: PropDocs<ScrollRowOwnProps> = {
   },
   onEndReached: {
     type: "() => void",
-    description: "Called when the last item is in sight, and again after more have come.",
+    description: "Called when the last item is in sight, and again when another one is the last.",
   },
   previousLabel: {
     type: "string",

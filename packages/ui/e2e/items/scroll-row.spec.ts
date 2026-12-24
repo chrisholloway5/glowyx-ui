@@ -89,3 +89,28 @@ test("from right to left it goes the other way", { tag: "@engines" }, async ({ p
   await next(page).click();
   await expect.poll(() => spot(page, 4)).toEqual([476, 676]);
 });
+
+test("an arrow with nowhere to go leaves the item below it to the pointer, once that has left it", async ({
+  page,
+}) => {
+  await open(page);
+  const under = (x: number, y: number) =>
+    page.evaluate(
+      ([x = 0, y = 0]) => document.elementFromPoint(x, y)?.closest("a, button")?.id,
+      [x, y],
+    );
+  const back = page.getByRole("button", { name: "Previous Pictures" });
+  const box = await next(page).boundingBox();
+  const [x, y] = [(box?.x ?? 0) + 14, (box?.y ?? 0) + 20];
+  await page.mouse.move(30, y);
+  expect(await under(30, y)).not.toBe(await back.getAttribute("id"));
+  await page.mouse.move(x, y);
+  while (!(await next(page).getAttribute("aria-disabled"))) {
+    await page.mouse.click(x, y);
+    await page.waitForTimeout(50);
+  }
+  const id = await next(page).getAttribute("id");
+  expect(await under(x, y)).toBe(id);
+  await page.mouse.move(300, 400);
+  await expect.poll(() => under(x, y)).not.toBe(id);
+});
