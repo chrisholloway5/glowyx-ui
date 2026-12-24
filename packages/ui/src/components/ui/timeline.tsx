@@ -217,7 +217,8 @@ const itemClasses = {
   vertical: cn(
     "[[data-orientation=vertical]>&]:gap-x-3 [[data-orientation=vertical]>&]:not-last:pb-6",
     // From this marker to the next one, which hangs as low as this one does.
-    "[[data-orientation=vertical]>&]:after:border-0 [[data-orientation=vertical]>&]:after:border-s-2",
+    // Only the widths: Tailwind's border-s-2 would set the style of the line too.
+    "[[data-orientation=vertical]>&]:after:[border-block-width:0] [[data-orientation=vertical]>&]:after:[border-inline-width:2px_0]",
     "[[data-orientation=vertical]>&]:after:top-[calc(var(--glowyx-timeline-drop)+var(--glowyx-timeline-marker)+0.25rem)]",
     "[[data-orientation=vertical]>&]:after:bottom-[calc(0.25rem-var(--glowyx-timeline-drop))]",
   ),
@@ -237,7 +238,7 @@ const itemClasses = {
   ),
   horizontal: cn(
     "[[data-orientation=horizontal]>&]:snap-start [[data-orientation=horizontal]>&]:grid-rows-[auto_1fr] [[data-orientation=horizontal]>&]:gap-y-2.5 [[data-orientation=horizontal]>&]:not-last:pe-6",
-    "[[data-orientation=horizontal]>&]:after:border-0 [[data-orientation=horizontal]>&]:after:border-t-2",
+    "[[data-orientation=horizontal]>&]:after:[border-block-width:2px_0] [[data-orientation=horizontal]>&]:after:[border-inline-width:0]",
     "[[data-orientation=horizontal]>&]:after:top-[calc(var(--glowyx-timeline-marker)/2-1px)]",
     "[[data-orientation=horizontal]>&]:after:start-[calc(var(--glowyx-timeline-marker)+0.25rem)] [[data-orientation=horizontal]>&]:after:end-1",
   ),
@@ -276,7 +277,8 @@ export type TimelineMarkerProps = PartProps<"span">;
 /** --…-edge is the marker's line, --…-fill what is in it and --…-ink the colour of an icon. */
 const markerClasses = {
   base: cn(
-    "relative flex size-(--glowyx-timeline-marker) shrink-0 items-center justify-center rounded-full border-2 border-(--glowyx-timeline-edge) bg-(--glowyx-timeline-fill) font-semibold text-(--glowyx-timeline-ink) text-[0.857em] leading-none tabular-nums [print-color-adjust:exact]",
+    // Without a line height of its own: --…-drop counts in the lines of the text beside it.
+    "relative flex size-(--glowyx-timeline-marker) shrink-0 items-center justify-center rounded-full border-2 border-(--glowyx-timeline-edge) bg-(--glowyx-timeline-fill) font-semibold text-(--glowyx-timeline-ink) text-[0.857em] tabular-nums [print-color-adjust:exact]",
     "[&_svg:not([class*='size-'])]:size-[55%]",
     // A person fills the marker, whatever size the Avatar has by itself.
     "has-[>[data-slot=avatar]]:border-0 [&>[data-slot=avatar]]:size-full [&>[data-slot=avatar]]:text-[0.75em]",

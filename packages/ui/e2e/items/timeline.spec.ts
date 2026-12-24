@@ -73,3 +73,43 @@ test("one that runs across scrolls in its own box, not the page", async ({ page 
   expect(await box.evaluate((node) => node.scrollWidth > node.clientWidth)).toBe(true);
   expect((await box.boundingBox())?.width).toBeLessThanOrEqual(280);
 });
+
+test("a marker stands in the middle of its title's first line", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  const off = await page.getByTestId("sizes").evaluateAll((lists) =>
+    lists.map((list) => {
+      const middle = (slot: string) => {
+        const box = list.querySelector(`[data-slot=${slot}]`)?.getBoundingClientRect();
+        return box ? box.top + box.height / 2 : Number.NaN;
+      };
+      return Math.abs(middle("timeline-marker") - middle("timeline-title"));
+    }),
+  );
+  expect(off).toHaveLength(6);
+  for (const each of off) expect(each).toBeLessThanOrEqual(0.5);
+});
+
+test("the line is dashed or not there when that is asked for", async ({ page }) => {
+  await open(page);
+  /** The style and the widths of the first two lines. */
+  const styles = (name: string) =>
+    page
+      .getByTestId(name)
+      .locator("[data-slot=timeline-item]")
+      .evaluateAll((items) =>
+        items.slice(0, 2).map((item) => {
+          const line = getComputedStyle(item, "::after");
+          const across = item.matches("[data-orientation=horizontal]>*");
+          return across
+            ? `${line.borderTopStyle} ${line.borderTopWidth} ${line.borderLeftWidth}`
+            : `${line.borderLeftStyle} ${line.borderLeftWidth} ${line.borderTopWidth}`;
+        }),
+      );
+  expect(await styles("start")).toEqual(["solid 2px 0px", "solid 2px 0px"]);
+  expect(await styles("dashed")).toEqual(["dashed 2px 0px", "dashed 2px 0px"]);
+  expect(await styles("none")).toEqual(["none 0px 0px", "none 0px 0px"]);
+  expect(await styles("mixed")).toEqual(["dashed 2px 0px", "solid 2px 0px"]);
+  expect(await styles("across")).toEqual(["dashed 2px 0px", "dashed 2px 0px"]);
+});
