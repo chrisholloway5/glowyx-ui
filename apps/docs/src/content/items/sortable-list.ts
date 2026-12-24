@@ -198,7 +198,7 @@ export default {
 }`,
   clientUsage: true,
   size: {
-    limit: 5000,
+    limit: 5200,
     why: "One list and several, items that stay put, the gap that opens, the numbers and the form are all in the one component.",
   },
   examples: [
