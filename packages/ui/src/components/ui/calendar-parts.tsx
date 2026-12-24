@@ -57,9 +57,9 @@ export type CalendarTone = Tone | "chart-1" | "chart-2" | "chart-3" | "chart-4" 
 /** Something that is on a day. */
 export interface CalendarMark {
   tone: CalendarTone;
-  /** What it is, for screen readers: "events". */
+  /** What it is, for screen readers: "Events". */
   label: string;
-  /** How many there are. Said in front of the label, and drawn as up to three dots. Default 1. */
+  /** How many there are. Said behind the label, as in "Events: 3", and drawn as up to three dots. Default 1. */
   count?: number | undefined;
 }
 
@@ -90,6 +90,8 @@ export interface CalendarDayState extends CalendarDayChoice {
   outside: boolean;
   /** It can't be chosen: it is ruled out, or beyond `min` or `max`. */
   unavailable: boolean;
+  /** It is before `min` or after `max`. */
+  beyond: boolean;
   /** It is a day off where the locale is spoken. */
   weekend: boolean;
 }
@@ -204,6 +206,8 @@ export interface UseCalendarMonthsReturn {
 }
 
 const gregorian: CalendarSystem = { id: "gregory", monthOf, daysOfMonth, addMonths, addYears };
+const activeIn = (frame: HTMLElement | null) =>
+  (frame?.getRootNode() as Document | ShadowRoot | undefined)?.activeElement ?? null;
 const yearOf = (month: PlainMonth) => month.slice(0, month.lastIndexOf("-"));
 
 /**
@@ -238,8 +242,8 @@ export function useCalendarMonths(options: UseCalendarMonthsOptions = {}): UseCa
   );
   const [focused, setFocused] = useState<PlainDate | null>(null);
   const [announced, setAnnounced] = useState(false);
-  /** The day that gets the focus as soon as it is drawn. */
-  const waiting = useRef<PlainDate | null>(null);
+  /** The day that gets the focus as soon as it is drawn, and what had it when that was asked for. */
+  const waiting = useRef<{ date: PlainDate; from: Element | null } | null>(null);
   /** Where the page keys started: two months after 31 January are 31 March, and not the 28th. */
   const pages = useRef({ from: "", months: 0, years: 0, at: "" });
 
@@ -282,33 +286,42 @@ export function useCalendarMonths(options: UseCalendarMonthsOptions = {}): UseCa
   };
   const show = (next: PlainMonth, reason: CalendarMonthDetails["reason"]) => {
     if (next === first) return;
+    const isOwnMove = reason === "keyboard" || reason === "day";
+    // A day that the app never showed would take the focus from the button much later.
+    if (!isOwnMove) waiting.current = null;
     setOwnMonth(next);
-    setAnnounced(reason !== "keyboard" && reason !== "day");
+    setAnnounced(!isOwnMove);
     onMonthChange?.(next, { reason });
+  };
+
+  const focusWaiting = () => {
+    const frame = ref.current;
+    const { date, from } = waiting.current ?? {};
+    const day = date
+      ? frame?.querySelector<HTMLElement>(`[data-date="${date}"]:not([data-outside])`)
+      : null;
+    // A calendar whose month is set from outside may draw the day later.
+    if (!frame || !day) return;
+    waiting.current = null;
+    const active = activeIn(frame);
+    // Somebody may have gone on to another field in the meantime.
+    const isElsewhere =
+      active && active !== from && active !== day.ownerDocument.body && !frame.contains(active);
+    if (!isElsewhere) day.focus();
   };
 
   const moveTo = (target: PlainDate, reason: "keyboard" | "day") => {
     const date = clamp(target);
     setFocused(date);
-    waiting.current = date;
+    waiting.current = { date, from: activeIn(ref.current) };
+    // At once when it is there: a press that changes nothing isn't followed by a render.
+    focusWaiting();
     if (!first || !last || isInView(date)) return;
     const month = system.monthOf(date);
     show(isAfter(month, last) ? later(month, 1 - count) : month, reason);
   };
 
-  useIsomorphicLayoutEffect(() => {
-    const frame = ref.current;
-    const day = waiting.current
-      ? frame?.querySelector<HTMLElement>(`[data-date="${waiting.current}"]:not([data-outside])`)
-      : null;
-    // A calendar whose month is set from outside may draw the day later.
-    if (!frame || !day) return;
-    waiting.current = null;
-    const { activeElement } = frame.getRootNode() as Document | ShadowRoot;
-    const isElsewhere =
-      activeElement && activeElement !== frame.ownerDocument.body && !frame.contains(activeElement);
-    if (!isElsewhere) day.focus();
-  });
+  useIsomorphicLayoutEffect(focusWaiting);
 
   const turnPage = (date: PlainDate, months: number, years: number) => {
     const page = pages.current;
@@ -360,6 +373,7 @@ export function useCalendarMonths(options: UseCalendarMonthsOptions = {}): UseCa
     today: date === today,
     outside: system.monthOf(date) !== month,
     unavailable: clamp(date) !== date || matchesDate(date, isDateDisabled),
+    beyond: clamp(date) !== date,
     weekend: settings.weekend.includes(new Date(`${date}T00:00Z`).getUTCDay() as Weekday),
   });
 
@@ -371,7 +385,8 @@ export function useCalendarMonths(options: UseCalendarMonthsOptions = {}): UseCa
       state.today && words.today,
       state.label ?? (chosen && !state.preview && words.selected),
       ...(state.marks ?? []).map(({ label, count }) =>
-        count === undefined ? label : `${numbers.format(count)} ${label}`,
+        // In this order no language needs another form of the word for another number.
+        count === undefined ? label : `${label}: ${numbers.format(count)}`,
       ),
       state.unavailable && !description && words.unavailable,
       description,
@@ -926,12 +941,14 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
   if (outside && !showOutsideDays) {
     return <td ref={ref} data-slot="calendar-day-cell" className="p-0" {...props} />;
   }
-  const isBand = rangeMiddle || rangeStart !== rangeEnd;
+  const isBand = rangeMiddle || Boolean(rangeStart) !== Boolean(rangeEnd);
   const flag = (value: boolean | undefined) => (value ? "" : undefined);
   const below = children ?? renderDay?.(date, state);
-  const dots = marks.flatMap(({ tone, count = 1 }) =>
-    Array.from({ length: Math.min(Math.max(count, 0), 3) }, () => tone),
-  );
+  // Three dots at most, and one of each kind before a second of any.
+  const dots = [0, 1, 2]
+    .flatMap((nth) => marks.filter(({ count = 1 }) => count > nth))
+    .slice(0, 3)
+    .sort((a, b) => marks.indexOf(a) - marks.indexOf(b));
   const number = new Intl.NumberFormat(calendar.settings.locale).format(state.day);
   return (
     // biome-ignore lint/a11y/useFocusableInteractive: the button in it has the focus
@@ -986,7 +1003,7 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
             // Days get narrower than their numbers where text is huge.
             "text-[length:min(1em,8cqi)]",
             // Ruled out by the app, unlike a day beyond the limits.
-            state.unavailable && "line-through",
+            state.unavailable && !state.beyond && "line-through",
             Boolean(below) && "mb-0.5",
           )}
         >
@@ -1010,7 +1027,7 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
             className="absolute inset-x-0 bottom-1 flex justify-center gap-0.5"
           >
             {dots.length > 0 ? (
-              dots.slice(0, 3).map((tone, index) => (
+              dots.map(({ tone }, index) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: dots of one tone are alike, and their places are all they have
                 <Mark key={index} tone={tone} on={selected ? "primary" : "page"} />
               ))

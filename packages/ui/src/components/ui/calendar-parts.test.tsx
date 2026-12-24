@@ -44,6 +44,18 @@ function Late(props: DemoProps) {
   );
 }
 
+function Outside() {
+  const calendar = useCalendarMonths({ locale: "en-GB", today: "2026-12-24" });
+  return (
+    <>
+      <button type="button" onClick={() => calendar.focusDay("2027-03-20")}>
+        Go to spring
+      </button>
+      <CalendarFrame aria-label="Calendar" calendar={calendar} />
+    </>
+  );
+}
+
 const day = (name: string | RegExp) => screen.getByRole("button", { name });
 const inTabOrder = () =>
   [...document.querySelectorAll<HTMLElement>("[data-slot=calendar-day][tabindex='0']")].map(
@@ -136,6 +148,32 @@ describe("the keys", () => {
     act(() => day(/31 December/).focus());
     await userEvent.keyboard("{ArrowRight}");
     await vi.waitFor(() => expect(focused()).toBe("2027-01-01"));
+  });
+});
+
+describe("the focus", () => {
+  it("stays on the buttons after a day was pressed that changed nothing", async () => {
+    render(<Picker defaultValue="2026-12-24" isDateDisabled={["2026-12-25"]} />);
+    await userEvent.click(day(/25 December/));
+    await userEvent.click(day(/25 December/));
+    await userEvent.click(day("Next month"));
+    await userEvent.click(day("Previous month"));
+    expect(day("Previous month")).toHaveFocus();
+  });
+
+  it("isn't taken later by a day that the app didn't show", async () => {
+    const { rerender } = render(<Demo month="2026-12" selected="2026-12-31" />);
+    act(() => day(/31 December/).focus());
+    await userEvent.keyboard("{ArrowRight}");
+    await userEvent.click(day("Next month"));
+    rerender(<Demo month="2027-01" selected="2026-12-31" />);
+    expect(day("Next month")).toHaveFocus();
+  });
+
+  it("goes to a day from a button outside", async () => {
+    render(<Outside />);
+    await userEvent.click(day("Go to spring"));
+    expect(focused()).toBe("2027-03-20");
   });
 });
 
@@ -277,9 +315,42 @@ describe("a day", () => {
     expect(today).toHaveAttribute("aria-current", "date");
     expect(today.parentElement).toHaveAttribute("aria-selected", "true");
     expect(day(/28 December 2026, start of range$/)).toBeInTheDocument();
-    const marked = day(/29 December 2026, 3 events$/);
+    const marked = day(/29 December 2026, events: 3$/);
     expect(marked.querySelectorAll("[data-slot=calendar-mark]")).toHaveLength(3);
     expect(screen.getAllByRole("gridcell", { selected: true })).toHaveLength(2);
+  });
+
+  it("shows each kind of mark before it counts one of them", () => {
+    const marks = [
+      { tone: "chart-1", label: "events", count: 4 },
+      { tone: "chart-2", label: "holiday" },
+      { tone: "chart-3", label: "notes", count: 0 },
+    ] as const;
+    render(<Demo dayState={(date) => (date === "2026-12-29" ? { marks } : undefined)} />);
+    const marked = day(/29 December 2026, events: 4, holiday, notes: 0$/);
+    const tones = [...marked.querySelectorAll("[data-slot=calendar-mark]")].map(
+      (mark) => /chart-\d/.exec(mark.className)?.[0],
+    );
+    expect(tones).toEqual(["chart-1", "chart-1", "chart-2"]);
+  });
+
+  it("has no band where a calendar only says that it is no end of a range", () => {
+    render(<Demo dayState={(date) => ({ rangeEnd: date === "2026-12-24" })} />);
+    const classes = (name: RegExp) => day(name).parentElement?.className;
+    expect(classes(/24 December/)).toContain("before:absolute");
+    expect(classes(/23 December/)).not.toContain("before:absolute");
+  });
+
+  it("is struck through when the app rules it out, and not beyond the limits", () => {
+    render(<Demo min="2026-12-08" isDateDisabled={["2026-12-25", "2026-12-03"]} />);
+    const isStruck = (name: RegExp) =>
+      day(name)
+        .querySelector("[data-slot=calendar-day-number]")
+        ?.classList.contains("line-through");
+    expect(isStruck(/25 December/)).toBe(true);
+    expect(isStruck(/ 4 December/)).toBe(false);
+    expect(isStruck(/ 3 December/)).toBe(false);
+    expect(day(/ 4 December/)).toHaveAttribute("aria-disabled", "true");
   });
 
   it("carries something under its number", () => {

@@ -12,7 +12,7 @@ export default function CalendarPartsVariant({ size, caption, state }: Combinati
       selected: date === "2026-12-24",
       ...(state === "marks" &&
         (date === "2026-12-15" || date === "2026-12-18") && {
-          marks: [{ tone: "chart-1", label: "events", count: Number(date.slice(9)) - 4 }],
+          marks: [{ tone: "chart-1", label: "Events", count: Number(date.slice(9)) - 4 }],
         }),
     }),
   });

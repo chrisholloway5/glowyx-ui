@@ -47,7 +47,7 @@ const options: PropDocs<UseCalendarMonthsOptions> = {
   dayState: {
     type: "(date: PlainDate) => CalendarDayChoice | undefined",
     description:
-      "What is chosen, and what is marked: selected, rangeStart, rangeMiddle, rangeEnd, preview, label and marks.",
+      "What is chosen, and what is marked: selected, rangeStart, rangeMiddle, rangeEnd, preview, label and marks. A mark is { tone, label, count? }, drawn as up to three dots and said as in “Events: 3”.",
   },
   onDayPress: {
     type: "(date: PlainDate, event: MouseEvent) => void",
@@ -241,7 +241,7 @@ export default {
     { keys: "Enter or Space", action: "Chooses the day." },
   ],
   accessibility:
-    "Each month is a table with the role grid, named by its month. Tab reaches one day, and the arrow keys the others; left and right follow the reading direction. Days are read in full, such as “Thursday 24 December 2026, Today, selected”. The keys also walk over days that can't be chosen, which say so, or why. The buttons for the months keep the focus at the last one, and the new month is said. Marks differ in shape as well as in colour. Name the frame with an aria-label.",
+    "Each month is a table with the role grid, named by its month. Tab reaches one day, and the arrow keys the others; left and right follow the reading direction. Days are read in full, such as “Thursday 24 December 2026, Today, selected”. The keys also walk over days that can't be chosen, which say so, or why. Days that you rule out are struck through, those beyond min and max only faint. The buttons for the months keep the focus at the last one, and the new month is said. Marks differ in shape as well as in colour. Name the frame with an aria-label.",
   motion: "Only the fill of a day fades, over 150 ms; with reduced motion it changes at once.",
   size: {
     limit: 6700,
