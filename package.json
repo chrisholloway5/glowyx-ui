@@ -20,6 +20,7 @@
     "icons:check": "node scripts/icons/check.ts",
     "registry:build": "node scripts/registry/build.ts",
     "registry:check": "node scripts/registry/check.ts",
+    "docs:pictures": "node scripts/docs/pictures.ts",
     "docs:build": "node scripts/docs/build.ts",
     "docs:dev": "npm run dev -w docs",
     "release:version": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",

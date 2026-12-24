@@ -1,13 +1,11 @@
 /** Takes the pictures of a piece in the pieces' app (packages/ui/e2e/pieces), where any example stands alone. */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { Browser, Page } from "@playwright/test";
 import sharp from "sharp";
 import type { BlockItem, DrawnItem, PictureNotes } from "../../../apps/docs/src/content/item.ts";
 import { pictureSizes } from "../../../apps/docs/src/site/picture-src.ts";
 import type { Box, Drawn } from "../../../packages/ui/e2e/pieces/app/probes/picture.ts";
 import { openPiece } from "../../../packages/ui/e2e/pieces/page.ts";
-import { repo } from "../../items/load.ts";
+import { fontFace } from "../../media/font.ts";
 import { cropInside, cropRound, farApart, SHAPE, widthFor } from "./crop.ts";
 import { exampleOf, type Mode, modes, pictureFile, type Shot } from "./shots.ts";
 
@@ -25,13 +23,10 @@ const BACKGROUNDS = [528, 640, 752, 880];
 const PAGES = [440, 520, 600, 720, 880].map((width) => ({ width, height: (width * 5) / 8 }));
 
 /** The site's font, which the pieces' app doesn't have. */
-const fontCss = () => {
-  const file = readFileSync(join(repo, "apps", "docs", "src", "fonts", "archivo.woff2"));
-  return `@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(data:font/woff2;base64,${file.toString("base64")})}
+const fontCss = () => `${fontFace()}
 :root{--font-sans:Archivo,ui-sans-serif,system-ui,sans-serif}
 html body{font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 main.piece-example{min-height:0;align-items:start;padding-block:200px 0}`;
-};
 let css: string | undefined;
 
 /** A page for one piece, in the site's font. What a page says when it fails is thrown. */
@@ -132,6 +127,10 @@ async function act(page: Page, id: string, notes: PictureNotes, wait: number): P
   await settle(page);
 }
 
+/** Where the words on a background begin. */
+const wordsOf = (page: Page) =>
+  page.evaluate(() => document.querySelector("main :is(h1,h2,h3,p)")?.getBoundingClientRect().y);
+
 /** The crop for what can be seen now. For what covers the page it changes the window first. */
 async function frame(page: Page, fills: boolean, end = false): Promise<Box> {
   const now = await drawn(page);
@@ -145,7 +144,7 @@ async function frame(page: Page, fills: boolean, end = false): Promise<Box> {
   const alone = now.piece && now.popup && farApart(now.piece, now.popup);
   const box = alone ? now.popup : round(now.piece, now.popup);
   if (!box) throw new Error("draws nothing");
-  return fills ? cropInside(box) : cropRound(box, end);
+  return fills ? cropInside(box, await wordsOf(page)) : cropRound(box, end);
 }
 
 /** Photographs a crop. Where it is larger than the window, the page's ground goes on. */

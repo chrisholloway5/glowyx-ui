@@ -36,13 +36,16 @@ export function farApart(a: Box, b: Box): boolean {
   return Math.max(gap(a.x, a.width, b.x, b.width), gap(a.y, a.height, b.y, b.height)) > 80;
 }
 
-/** The largest crop inside a box, for what fills the place it gets: a background. */
-export function cropInside(box: Box): Box {
+/**
+ * The largest crop inside a box, for what fills the place it gets: a background. Its middle, or higher
+ * up where the words on it begin above that.
+ */
+export function cropInside(box: Box, words = Number.POSITIVE_INFINITY): Box {
   const width = Math.min(box.width, box.height * SHAPE);
   const height = width / SHAPE;
   return {
     x: box.x + (box.width - width) / 2,
-    y: box.y + (box.height - height) / 2,
+    y: Math.max(box.y, Math.min(box.y + (box.height - height) / 2, words - ROOM)),
     width,
     height,
   };

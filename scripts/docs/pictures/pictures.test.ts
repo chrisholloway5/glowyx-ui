@@ -71,6 +71,13 @@ describe("the crop round a piece", () => {
     });
   });
 
+  it("doesn't cut the words on a background", () => {
+    const box = { x: 0, y: 10, width: 480, height: 500 };
+    expect(cropInside(box, 90).y).toBe(90 - ROOM);
+    expect(cropInside(box, 20).y).toBe(10);
+    expect(cropInside(box, 200).y).toBe(110);
+  });
+
   it("tells a message in the corner from a menu under its button", () => {
     const button = { x: 300, y: 200, width: 80, height: 36 };
     expect(farApart(button, { x: 280, y: 244, width: 160, height: 200 })).toBe(false);
