@@ -88,11 +88,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
 | [Meter](https://chrisholloway5.github.io/glowyx-ui/docs/components/meter/) | A thin bar for a level within known limits: disk space, a quota, a score. |
 | [Poll](https://chrisholloway5.github.io/glowyx-ui/docs/components/poll/) | A question with a few answers to choose from and what others chose. |
+| [Product Illustrations](https://chrisholloway5.github.io/glowyx-ui/docs/components/product-illustrations/) | Pictures that explain a feature: safety, teams, speed, reports and more. |
 | [Reactions](https://chrisholloway5.github.io/glowyx-ui/docs/components/reactions/) | Small reactions with counts below a message, a comment or a post. |
 | [Show More](https://chrisholloway5.github.io/glowyx-ui/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Sortable List](https://chrisholloway5.github.io/glowyx-ui/docs/components/sortable-list/) | A list people put in order by dragging, by a menu or with the keyboard. |
 | [Stat](https://chrisholloway5.github.io/glowyx-ui/docs/components/stat/) | One figure with its name, its change and room for a small chart. |
 | [Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/status/) | A dot or icon with a word: online, delayed, failed, or any state of your own. |
+| [Success Illustrations](https://chrisholloway5.github.io/glowyx-ui/docs/components/success-illustrations/) | Pictures for done, sent, paid, welcome and other good moments. |
 | [Table](https://chrisholloway5.github.io/glowyx-ui/docs/components/table/) | Rows and columns, with sorting, a header that stays and pinned columns. |
 | [Tag](https://chrisholloway5.github.io/glowyx-ui/docs/components/tag/) | A small label for a topic or a person that can be a link or be removed. |
 | [Timeline](https://chrisholloway5.github.io/glowyx-ui/docs/components/timeline/) | Events in order along a line: an order's journey, a history, a plan. |

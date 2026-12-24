@@ -17,7 +17,7 @@ export default function SuccessIllustrationsOrderPlaced() {
       </ResultIcon>
       <ResultTitle render={<h2 />}>Thank you, Ada</ResultTitle>
       <ResultDescription>
-        We are packing your order now. You get a mail as soon as it is on its way.
+        We are packing your order now and will email you as soon as it is on its way.
       </ResultDescription>
       <ResultDetails>
         <dl>

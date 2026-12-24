@@ -1944,6 +1944,19 @@ export {
   type ProcessStepTitleProps,
 } from "./components/ui/process-steps.js";
 export {
+  AutomationIllustration,
+  GlobalIllustration,
+  InsightsIllustration,
+  IntegrationsIllustration,
+  NotificationsIllustration,
+  type ProductIllustrationProps,
+  SecurityIllustration,
+  SpeedIllustration,
+  StorageIllustration,
+  TeamworkIllustration,
+  UpgradeIllustration,
+} from "./components/ui/product-illustrations.js";
+export {
   Progress,
   ProgressLabel,
   type ProgressLabelProps,
@@ -2389,6 +2402,18 @@ export {
   type StockStatusProps,
   type StockStatusValue,
 } from "./components/ui/stock-status.js";
+export {
+  AccountReadyIllustration,
+  AllDoneIllustration,
+  CheckInboxIllustration,
+  GoalReachedIllustration,
+  MessageSentIllustration,
+  OrderPlacedIllustration,
+  PaymentDoneIllustration,
+  PublishedIllustration,
+  type SuccessIllustrationProps,
+  WelcomeIllustration,
+} from "./components/ui/success-illustrations.js";
 export { Switch, type SwitchProps } from "./components/ui/switch.js";
 export {
   TabNav,

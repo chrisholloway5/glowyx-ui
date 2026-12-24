@@ -706,6 +706,12 @@ export const examples = {
   "process-steps-horizontal": () => import("../examples/process-steps-horizontal.tsx"),
   "process-steps-long": () => import("../examples/process-steps-long.tsx"),
   "process-steps-nested": () => import("../examples/process-steps-nested.tsx"),
+  "product-illustrations-basic": () => import("../examples/product-illustrations-basic.tsx"),
+  "product-illustrations-feature-row": () =>
+    import("../examples/product-illustrations-feature-row.tsx"),
+  "product-illustrations-first-steps": () =>
+    import("../examples/product-illustrations-first-steps.tsx"),
+  "product-illustrations-upgrade": () => import("../examples/product-illustrations-upgrade.tsx"),
   "progress-basic": () => import("../examples/progress-basic.tsx"),
   "progress-indeterminate": () => import("../examples/progress-indeterminate.tsx"),
   "prompt-input-basic": () => import("../examples/prompt-input-basic.tsx"),
@@ -925,6 +931,13 @@ export const examples = {
   "stock-status-in-a-table": () => import("../examples/stock-status-in-a-table.tsx"),
   "stock-status-with-a-date": () => import("../examples/stock-status-with-a-date.tsx"),
   "stock-status-your-language": () => import("../examples/stock-status-your-language.tsx"),
+  "success-illustrations-basic": () => import("../examples/success-illustrations-basic.tsx"),
+  "success-illustrations-check-inbox": () =>
+    import("../examples/success-illustrations-check-inbox.tsx"),
+  "success-illustrations-inbox-zero": () =>
+    import("../examples/success-illustrations-inbox-zero.tsx"),
+  "success-illustrations-order-placed": () =>
+    import("../examples/success-illustrations-order-placed.tsx"),
   "switch-basic": () => import("../examples/switch-basic.tsx"),
   "switch-description": () => import("../examples/switch-description.tsx"),
   "tab-nav-basic": () => import("../examples/tab-nav-basic.tsx"),

@@ -821,6 +821,18 @@
       ]
     },
     {
+      "name": "product-illustrations",
+      "type": "registry:ui",
+      "title": "Product Illustrations",
+      "description": "Pictures that explain a feature: safety, teams, speed, reports and more.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/product-illustrations.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "reactions",
       "type": "registry:ui",
       "title": "Reactions",
@@ -876,6 +888,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/status.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "success-illustrations",
+      "type": "registry:ui",
+      "title": "Success Illustrations",
+      "description": "Pictures for done, sent, paid, welcome and other good moments.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/success-illustrations.tsx",
           "type": "registry:ui"
         }
       ]

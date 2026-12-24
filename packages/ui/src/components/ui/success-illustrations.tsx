@@ -259,7 +259,7 @@ export const GoalReachedIllustration = /* @__PURE__ */ forwardRef<
   );
 });
 
-/** A letter with a glowing seal in an open tray: for a page that waits for a click in a mail. */
+/** A letter with a glowing seal in an open tray: for a page that waits for a click in an email. */
 export const CheckInboxIllustration = /* @__PURE__ */ forwardRef<
   SVGSVGElement,
   SuccessIllustrationProps

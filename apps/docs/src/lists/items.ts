@@ -458,6 +458,7 @@ import previewCardItem from "../content/items/preview-card.ts";
 import priceItem from "../content/items/price.ts";
 import pricingMathItem from "../content/items/pricing-math.ts";
 import processStepsItem from "../content/items/process-steps.ts";
+import productIllustrationsItem from "../content/items/product-illustrations.ts";
 import progressItem from "../content/items/progress.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
@@ -547,6 +548,7 @@ import stepperItem from "../content/items/stepper.ts";
 import stockStatusItem from "../content/items/stock-status.ts";
 import structuredDataItem from "../content/items/structured-data.ts";
 import submitKeyItem from "../content/items/submit-key.ts";
+import successIllustrationsItem from "../content/items/success-illustrations.ts";
 import switchItem from "../content/items/switch.ts";
 import systemFontsItem from "../content/items/system-fonts.ts";
 import tabNavItem from "../content/items/tab-nav.ts";
@@ -787,11 +789,13 @@ export const items: readonly Item[] = [
   kbdItem,
   meterItem,
   pollItem,
+  productIllustrationsItem,
   reactionsItem,
   showMoreItem,
   sortableListItem,
   statItem,
   statusItem,
+  successIllustrationsItem,
   tableItem,
   tagItem,
   timelineItem,

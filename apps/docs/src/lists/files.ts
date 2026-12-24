@@ -2301,6 +2301,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/time-zone",
     "lib/tone-styles",
   ],
+  "product-illustrations": ["components/ui/product-illustrations", "components/ui/illustration"],
   progress: ["components/ui/progress", "lib/label-classes", "lib/merge-class-name"],
   "prompt-input": [
     "components/ui/prompt-input",
@@ -2887,6 +2888,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/status-styles",
     "lib/tone-styles",
   ],
+  "success-illustrations": ["components/ui/success-illustrations", "components/ui/illustration"],
   switch: ["components/ui/switch", "hooks/use-form-reset", "lib/merge-class-name"],
   "tab-nav": [
     "components/ui/tab-nav",

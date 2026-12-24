@@ -34,3 +34,10 @@ export const pictureNote = {
   label: "MDN",
   href: "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg",
 };
+
+/** What happens to the pictures on a page that reads from right to left. */
+export const directionNote = {
+  id: "right-to-left",
+  title: "From right to left",
+  text: "The pictures stay as they are drawn, because a mirrored tick or gauge would be wrong.",
+} as const;

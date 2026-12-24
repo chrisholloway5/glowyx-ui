@@ -1,5 +1,5 @@
 import type { Item } from "../item.ts";
-import { illustrationRows, pictureNote } from "../shared/illustrations.ts";
+import { directionNote, illustrationRows, pictureNote } from "../shared/illustrations.ts";
 
 export default {
   kind: "component",
@@ -35,7 +35,7 @@ export default {
     {
       id: "in-a-row",
       title: "In a row",
-      text: "All ten stand on the same ground line and have the light in the same place. Give those beside each other one `size` and one `tone`, and align the columns at the top, so that the line runs through.",
+      text: "All ten stand on the same ground line and have the same weight. Give those beside each other one `size` and one `tone`, and align the columns at the top, so that the line runs through.",
     },
     {
       id: "instead-of",
@@ -53,6 +53,7 @@ export default {
       title: "No figures",
       text: "The curve in `InsightsIllustration` and the needle in `SpeedIllustration` are shapes and stand for no number. For real ones take a chart.",
     },
+    directionNote,
   ],
   props: [{ component: "Every picture", rows: illustrationRows, inherits: pictureNote }],
   variants: {

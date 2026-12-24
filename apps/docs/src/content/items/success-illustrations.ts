@@ -1,5 +1,5 @@
 import type { Item } from "../item.ts";
-import { illustrationRows, pictureNote } from "../shared/illustrations.ts";
+import { directionNote, illustrationRows, pictureNote } from "../shared/illustrations.ts";
 
 export default {
   kind: "component",
@@ -30,7 +30,7 @@ export default {
     {
       id: "which",
       title: "Which picture when",
-      text: "`AllDoneIllustration` for a list with nothing left to do. `MessageSentIllustration` for a message or a form. `PaymentDoneIllustration` for a payment, and `OrderPlacedIllustration` for what will be delivered. `WelcomeIllustration` for the first page after signing up, `AccountReadyIllustration` once an account or a profile is set up. `PublishedIllustration` for an article, a site or a version. `GoalReachedIllustration` for a target. `CheckInboxIllustration` isn't the end yet: people still have to open a link in a mail.",
+      text: "`AllDoneIllustration` for a list with nothing left to do. `MessageSentIllustration` for a message or a form. `PaymentDoneIllustration` for a payment, and `OrderPlacedIllustration` for what will be delivered. `WelcomeIllustration` for the first page after signing up, `AccountReadyIllustration` once an account or a profile is set up. `PublishedIllustration` for an article, a site or a version. `GoalReachedIllustration` for a target. `CheckInboxIllustration` isn't the end yet: people still have to open a link in an email.",
     },
     {
       id: "large-moments",
@@ -48,6 +48,7 @@ export default {
       title: "Moving parts",
       text: "With `animated` the tick draws itself and the main thing grows into place, once, when the picture appears. Leave it out where the picture comes and goes, as in a list that people filter.",
     },
+    directionNote,
     {
       id: "own",
       title: "A picture of your own",
