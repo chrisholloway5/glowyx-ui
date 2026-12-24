@@ -1,66 +1,6 @@
 import { frames } from "./calm.ts";
-import { describe, few } from "./describe.ts";
-import { clear } from "./sight.ts";
-
-const looks = [
-  "outline",
-  "box-shadow",
-  "border-top",
-  "border-right",
-  "border-bottom",
-  "border-left",
-  "background-color",
-  "background-image",
-  "color",
-  "fill",
-  "stroke",
-  "text-decoration",
-  "opacity",
-  "transform",
-  "translate",
-  "scale",
-  "clip-path",
-] as const;
-
-/** A style without what nobody sees: an outline that is transparent, the empty shadows of a utility. */
-function look(style: CSSStyleDeclaration): string {
-  return looks
-    .map((name) => {
-      const value = style.getPropertyValue(name);
-      if (name === "outline" || name.startsWith("border-")) {
-        const colour =
-          name === "outline" ? style.outlineColor : style.getPropertyValue(`${name}-color`);
-        const width = style.getPropertyValue(`${name}-width`);
-        const kind = style.getPropertyValue(`${name}-style`);
-        return kind === "none" || width === "0px" || clear(colour) ? "" : value;
-      }
-      if (name === "box-shadow") {
-        return value
-          .split(/,(?![^(]*\))/)
-          .filter((shadow) => !clear(shadow) && /[1-9]/.test(shadow.replace(/\w+\([^)]*\)/, "")))
-          .join();
-      }
-      return value;
-    })
-    .join("|");
-}
-
-/** The look of an element and of all that could show its focus for it: what is in, beside and around it. */
-function lookAround(el: Element): string {
-  const near = [el, ...Array.from(el.querySelectorAll("*")).slice(0, 40)];
-  for (let up = el.parentElement, i = 0; up && up !== document.body && i < 5; i++) {
-    near.push(...(i === 0 ? Array.from(up.children).slice(0, 12) : []), up);
-    up = up.parentElement;
-  }
-  return near
-    .flatMap((each) =>
-      [undefined, "::before", "::after"].flatMap((pseudo) => {
-        const style = getComputedStyle(each, pseudo);
-        return pseudo && style.content === "none" ? [] : [look(style)];
-      }),
-    )
-    .join("\n");
-}
+import { describe } from "./describe.ts";
+import type { Box } from "./motion.ts";
 
 const focusable =
   "a[href], area[href], button, input, select, textarea, summary, iframe, audio[controls], video[controls], [contenteditable], [tabindex]";
@@ -89,40 +29,80 @@ async function namesOf(els: readonly Element[]): Promise<Map<Element, string>> {
   }
 }
 
+/** Everything that may take focus, in the order of the page. */
+let stops: HTMLElement[] = [];
+
+/** The classes that decide how focus looks on something: not its size, its words or its place. */
+const telling = /focus|outline|ring|shadow|border|bg-|overflow|clip|forced/;
+
+const classes = (el: Element) => (el.getAttribute("class") ?? "").split(/\s+/);
+
 /**
- * Focuses everything that takes focus, as a keyboard would, and says what doesn't show it or has no
- * name. Press a key before: a browser shows focus only to those who use the keyboard.
+ * Stops of the same kind show their focus alike: the same element with the same telling classes, on it
+ * and in it, in boxes of the same classes. A table of variants has a hundred stops of a dozen kinds.
  */
-export async function focusProblems(): Promise<string[]> {
-  const problems: string[] = [];
-  const still = document.createElement("style");
-  still.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}";
-  document.head.append(still);
-  const blur = () => (document.activeElement as HTMLElement | null)?.blur();
-  const all = Array.from(document.querySelectorAll<HTMLElement>(focusable)).filter(
+function kindOf(el: Element): string {
+  const own = [el, ...el.querySelectorAll("*")].slice(0, 40);
+  const words = [el.localName, el.getAttribute("type"), el.getAttribute("style")];
+  words.push(...own.flatMap(classes).filter((name) => telling.test(name)));
+  for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {
+    words.push("in", ...classes(up));
+  }
+  return words.join(" ");
+}
+
+const blur = () => (document.activeElement as HTMLElement | null)?.blur();
+
+/** Focuses it, as a keyboard would. False when it is hidden or disabled and doesn't take it after all. */
+function focus(el: HTMLElement): boolean {
+  el.focus({ preventScroll: true });
+  if (document.activeElement !== el) return false;
+  if (!el.matches(":focus-visible")) throw new Error("The page takes this for a mouse");
+  return true;
+}
+
+/**
+ * Finds everything that takes focus: the number of one stop of each kind, and what has no name for a
+ * screen reader to say. From here on nothing on the page moves, so that what changes with the focus is
+ * what shows it.
+ */
+export async function focusStops(): Promise<{ kinds: number[]; nameless: string[] }> {
+  const quiet = document.createElement("style");
+  quiet.textContent = "*,*::before,*::after{transition:none!important;animation:none!important}";
+  document.head.append(quiet);
+  stops = Array.from(document.querySelectorAll<HTMLElement>(focusable)).filter(
     (el) => !guard(el) && !container(el),
   );
-  const names = await namesOf(all);
-  for (const el of all) {
-    blur();
-    await frames(1);
-    if (!el.isConnected) continue;
-    const before = lookAround(el);
-    el.focus();
-    // Hidden or disabled: it doesn't take focus after all.
-    if (document.activeElement !== el) continue;
-    if (!el.matches(":focus-visible")) throw new Error("The page takes this for a mouse");
-    await frames(1);
-    let shown = lookAround(el) !== before;
-    // What lights up through an effect of React's needs a moment more.
-    if (!shown) {
-      await frames(3);
-      shown = lookAround(el) !== before;
-    }
-    if (!shown) problems.push(`${describe(el)} doesn't show its focus`);
-    if (!names.get(el)) problems.push(`${describe(el)} takes focus and has no name`);
+  // All at first: a tab that takes the focus may take a panel away.
+  const names = await namesOf(stops);
+  const nameless: string[] = [];
+  const kinds = new Map<string, number>();
+  for (const [at, el] of stops.entries()) {
+    if (!focus(el)) continue;
+    if (!names.get(el)) nameless.push(describe(el));
+    const kind = kindOf(el);
+    if (!kinds.has(kind)) kinds.set(kind, at);
   }
   blur();
-  still.remove();
-  return few(problems);
+  return { kinds: [...kinds.values()], nameless };
+}
+
+/** Leaves whatever has the focus, and brings a stop into view. Says where it is, if it is still there. */
+export async function leave(at: number): Promise<Box | undefined> {
+  blur();
+  const el = stops[at];
+  if (!el?.isConnected) return undefined;
+  el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+  // What an effect of React's puts out again needs a moment more.
+  await frames(2);
+  const { x, y, width, height } = el.getBoundingClientRect();
+  return { x, y, width, height };
+}
+
+/** Focuses a stop, and says what it is, if it still takes the focus. */
+export async function enter(at: number): Promise<string | undefined> {
+  const el = stops[at];
+  if (!el || !focus(el)) return undefined;
+  await frames(2);
+  return describe(el);
 }

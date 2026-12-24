@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 import sharp from "sharp";
 import type { CheckName } from "../../../../apps/docs/src/content/item.ts";
+import { few } from "./app/probes/describe.ts";
 import type { Box } from "./app/probes/index.ts";
 import type { Shown } from "./list.ts";
 import { openPiece, type PieceOptions } from "./page.ts";
@@ -13,16 +14,16 @@ async function openCalm(page: Page, shown: Shown, options: PieceOptions = {}): P
 
 const calm = (page: Page) => page.emulateMedia({ reducedMotion: "reduce" });
 
-/** A picture of the window: where it is, and its pixels with four numbers each. */
+/** A picture of the window or of a part of it: where it is, and its pixels with four numbers each. */
 interface Picture extends Box {
   png: Buffer;
   data: Buffer;
 }
 
-async function pixels(page: Page): Promise<Picture> {
-  const png = await page.screenshot({ scale: "css" });
+async function pixels(page: Page, clip?: Box): Promise<Picture> {
+  const png = await page.screenshot({ scale: "css", ...(clip && { clip }) });
   const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  return { png, data, x: 0, y: 0, width: info.width, height: info.height };
+  return { png, data, x: clip?.x ?? 0, y: clip?.y ?? 0, width: info.width, height: info.height };
 }
 
 /** Makes the window as tall as the page, so that a picture holds all of it, at the places the page says. */
@@ -43,13 +44,15 @@ interface Compared {
   except?: readonly Box[];
   /** By how much a colour may differ, out of 255. */
   slack?: number;
+  /** How many pixels have to differ to count. */
+  least?: number;
 }
 
 /** The part in which two pictures of the same place differ, if they do. */
 function changed(
   a: Picture,
   b: Picture,
-  { box = a, except = [], slack = 12 }: Compared = {},
+  { box = a, except = [], slack = 12, least = 1 }: Compared = {},
 ): Box | undefined {
   if (a.width !== b.width || a.height !== b.height) return a;
   if (a.png.equals(b.png)) return undefined;
@@ -57,6 +60,7 @@ function changed(
   const top = Math.max(0, Math.floor(box.y - a.y));
   const right = Math.min(a.width, Math.ceil(box.x - a.x + box.width));
   const bottom = Math.min(a.height, Math.ceil(box.y - a.y + box.height));
+  let count = 0;
   let [x0, y0, x1, y1] = [right, bottom, left, top];
   for (let y = top; y < bottom; y++) {
     for (let x = left; x < right; x++) {
@@ -64,6 +68,7 @@ function changed(
       const off = (c: number) => Math.abs((a.data[i + c] ?? 0) - (b.data[i + c] ?? 0)) > slack;
       if (!off(0) && !off(1) && !off(2)) continue;
       if (except.some((place) => holds(place, x + a.x, y + a.y))) continue;
+      count++;
       [x0, y0, x1, y1] = [
         Math.min(x0, x),
         Math.min(y0, y),
@@ -72,7 +77,7 @@ function changed(
       ];
     }
   }
-  if (x0 >= x1) return undefined;
+  if (count < least) return undefined;
   return { x: x0 + a.x, y: y0 + a.y, width: x1 - x0, height: y1 - y0 };
 }
 
@@ -94,6 +99,45 @@ async function drawn(page: Page): Promise<Map<number, { name: string; seen: bool
     }
   }
   return found;
+}
+
+/** The box with some room around it, in whole pixels, as far as the window shows it. */
+function around(page: Page, { x, y, width, height }: Box, room: number): Box | undefined {
+  const { width: most, height: deep } = page.viewportSize() ?? { width: 0, height: 0 };
+  const [left, top] = [Math.max(0, Math.floor(x - room)), Math.max(0, Math.floor(y - room))];
+  const right = Math.min(most, Math.ceil(x + width + room));
+  const bottom = Math.min(deep, Math.ceil(y + height + room));
+  if (right <= left || bottom <= top) return undefined;
+  return { x: left, y: top, width: right - left, height: bottom - top };
+}
+
+/** A ring or a mark is more than a few pixels. */
+const visible = { least: 10 };
+
+/**
+ * Goes through what takes focus, one of each kind, and compares what people see before and after: next
+ * to it, and when nothing changes there, on the whole page, because a label or a thumb may show it
+ * instead. Gives those that don't show it, and those without a name.
+ */
+async function focusFaults(page: Page): Promise<{ unseen: string[]; nameless: string[] }> {
+  const unseen: string[] = [];
+  const { kinds, nameless } = await page.evaluate(() => window.probes.focusStops());
+  for (const at of kinds) {
+    const change = async (clip?: Box) => {
+      const before = await pixels(page, clip);
+      const is = await page.evaluate((at) => window.probes.enter(at), at);
+      return { is, seen: changed(before, await pixels(page, clip), visible) !== undefined };
+    };
+    const leave = () => page.evaluate((at) => window.probes.leave(at), at);
+    const box = await leave();
+    const near = box && around(page, box, 12);
+    if (near && (await change(near)).seen) continue;
+    await leave();
+    const { is, seen } = await change();
+    if (is && !seen) unseen.push(is);
+  }
+  await page.evaluate(() => window.probes.leave(-1));
+  return { unseen, nameless };
 }
 
 /**
@@ -162,10 +206,19 @@ export const checks: Readonly<
   },
 
   async focus(page, shown) {
+    await calm(page);
     await openCalm(page, shown);
     // Tells the browser that this is somebody with a keyboard.
     await page.keyboard.press("Shift");
-    return page.evaluate(() => window.probes.focusProblems());
+    const { unseen, nameless } = await focusFaults(page);
+    // Forced colours draw no shadows, and most rings are one.
+    await page.emulateMedia({ reducedMotion: "reduce", forcedColors: "active" });
+    const forced = (await focusFaults(page)).unseen.filter((is) => !unseen.includes(is));
+    return few([
+      ...unseen.map((is) => `${is} doesn't show its focus`),
+      ...forced.map((is) => `${is} doesn't show its focus in forced colours`),
+      ...nameless.map((is) => `${is} takes focus and has no name`),
+    ]);
   },
 
   /**
