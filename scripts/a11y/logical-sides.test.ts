@@ -66,13 +66,23 @@ const allowed: Record<string, { why: string; classes: string[] }[]> = {
   "components/ui/drawer.tsx": [
     {
       why: "the drawer's side prop says left or right",
-      classes: ["right-0", "rounded-l-xl", "left-0", "rounded-r-xl"],
+      classes: [
+        "right-0",
+        "rounded-l-(--glowyx-drawer-radius,--theme(--radius-xl))",
+        "left-0",
+        "rounded-r-(--glowyx-drawer-radius,--theme(--radius-xl))",
+      ],
     },
   ],
   "components/ui/toast.tsx": [
     {
       why: "the Toaster's position prop says left or right",
-      classes: ["left-4", "left-6", "right-4", "right-6"],
+      classes: [
+        "left-(--glowyx-toast-edge,--spacing(4))",
+        "left-(--glowyx-toast-edge,--spacing(6))",
+        "right-(--glowyx-toast-edge,--spacing(4))",
+        "right-(--glowyx-toast-edge,--spacing(6))",
+      ],
     },
     {
       why: "the room round the toasts reaches the edge of the screen on that side, and is wider on the other",

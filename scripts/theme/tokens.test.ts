@@ -185,14 +185,18 @@ const baseUi = new Set(
 const codeOf = (path: string) => library.read(path).replace(/\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm, "");
 
 /**
- * The names that our own code gives a value: every one that stands anywhere but behind `var(`. Of a name
+ * The names that our own code gives a value: every one that stands anywhere but behind
+ * `var(`, or behind the bracket of a class, `h-(--height)`. Of a name
  * that is put together, `--glowyx-text-${name}`, only the beginning is known.
  */
 const setByCode = library.sources.flatMap((path) =>
-  Array.from(codeOf(path).matchAll(/(?<!var\()(?<![\w-])(--[a-z][\w-]*)(?=(\$\{)?)/g), (found) => ({
-    name: found[1] ?? "",
-    beginning: found[2] !== undefined,
-  })),
+  Array.from(
+    codeOf(path).matchAll(/(?<!var\(|-\((?:[a-z]+:)?)(?<![\w-])(--[a-z][\w-]*)(?=(\$\{)?)/g),
+    (found) => ({
+      name: found[1] ?? "",
+      beginning: found[2] !== undefined,
+    }),
+  ),
 );
 const names = new Set(setByCode.map(({ name }) => name));
 const beginnings = [
@@ -209,7 +213,7 @@ const nobodys = new Set(["--glowyx-none"]);
 
 function unknownIn(path: string, known: ReadonlySet<string>): string[] {
   return Array.from(
-    codeOf(path).matchAll(/var\((--[\w-]+)(?![\w-]|\$\{)/g),
+    codeOf(path).matchAll(/(?:var\(|-\((?:[a-z]+:)?)(--[\w-]+)(?![\w-]|\$\{)/g),
     ([, name = ""]) => name,
   )
     .filter(
