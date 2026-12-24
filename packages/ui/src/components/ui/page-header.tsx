@@ -417,6 +417,9 @@ const barFolds = [
   "@max-[40rem]/page-header:has-[>[data-action=other]~[data-action=other]]:[&>[data-slot=page-header-more]]:inline-flex",
 ].join(" ");
 
+/** Whether an action has no room and is in the menu instead. */
+const isGone = (action: HTMLElement) => getComputedStyle(action).display === "none";
+
 export interface PageHeaderActionsOwnProps {
   /**
    * What happens to more actions than there is room for: `wrap` gives them another line, `menu` keeps
@@ -440,6 +443,7 @@ export const PageHeaderActions = forwardRef<HTMLElement, PageHeaderActionsProps>
   ) {
     const { size, bar } = useContext(HeaderContext);
     const row = useRef<HTMLDivElement>(null);
+    const more = useRef<HTMLButtonElement>(null);
     /** The places of those without room, as found when the menu opens. */
     const [hidden, setHidden] = useState<readonly number[]>([]);
     const isBar = bar !== null;
@@ -451,7 +455,15 @@ export const PageHeaderActions = forwardRef<HTMLElement, PageHeaderActionsProps>
         ...(box?.querySelectorAll<HTMLElement>(`[data-position="${entry.dataset.position}"]`) ??
           []),
       ];
-      same(row.current)[same(entry.closest("[role=menu]")).indexOf(entry)]?.click();
+      const button = same(row.current)[same(entry.closest("[role=menu]")).indexOf(entry)];
+      if (!button) return;
+      // A dialog that it opens gives the focus back to it, and out of sight it can't take it: the
+      // focus would be lost. It goes to the button of the menu then.
+      button.focus = (options) => {
+        const target = isGone(button) ? more.current : button;
+        if (target) HTMLElement.prototype.focus.call(target, options);
+      };
+      button.click();
     };
     const draw = (as: Place["as"], positions: readonly number[]) =>
       positions.map((position) => {
@@ -467,7 +479,7 @@ export const PageHeaderActions = forwardRef<HTMLElement, PageHeaderActionsProps>
     const findHidden = (open: boolean) => {
       if (!open || !row.current) return;
       const actions = [...row.current.querySelectorAll<HTMLElement>("[data-action]")];
-      const gone = actions.filter((action) => getComputedStyle(action).display === "none");
+      const gone = actions.filter(isGone);
       setHidden([...new Set(gone.map((action) => Number(action.dataset.position)))]);
     };
     const small = size === "sm";
@@ -510,6 +522,7 @@ export const PageHeaderActions = forwardRef<HTMLElement, PageHeaderActionsProps>
             {mayFold && (
               <Menu onOpenChange={findHidden}>
                 <MenuTrigger
+                  ref={more}
                   data-slot="page-header-more"
                   aria-label={moreLabel}
                   className={cn(
