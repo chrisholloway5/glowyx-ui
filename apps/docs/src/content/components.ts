@@ -2172,7 +2172,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "react-actions",
         title: "React 19 form actions",
-        text: "Give Form your action in its action prop, and what the action found wrong in its errors prop. After an action React puts the form back to its defaults, whether it saved or not. Return the values with the errors and pass them as the new defaultValue of each control (defaultChecked for a Checkbox or Switch), or what the person typed is gone. For a control other than Input and Textarea, Base UI then warns in development that a default changed. You can ignore that here.",
+        text: "Give Form your action in its action prop, and what the action found wrong in its errors prop. After an action React puts the form back to its defaults, whether it saved or not. Return the values with the errors and pass them as the new defaultValue of each control (defaultChecked for a Checkbox or Switch), or what the person typed is gone. For some controls, such as Checkbox and Select, Base UI then warns in development that a default changed. You can ignore that here: the control starts again from the new one.",
       },
       {
         id: "shadcn-form",
