@@ -18,7 +18,7 @@ const frameClasses = [
 ];
 
 const inputClasses = [
-  "h-full min-w-0 flex-1 border-0 bg-transparent py-1 text-foreground",
+  "h-full min-w-0 flex-1 text-ellipsis border-0 bg-transparent py-1 text-foreground",
   // The browser paints an autofilled input in a colour of its own, right into its corners.
   "rounded-s-[inherit]",
   "outline-none disabled:cursor-not-allowed forced-colors:disabled:text-[GrayText]",
@@ -241,7 +241,8 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
     {
       className,
       side,
-      sideOffset = 4,
+      // The field keeps the focus while the list is open: 4 would touch its ring.
+      sideOffset = 6,
       align,
       alignOffset,
       collisionPadding,
@@ -269,7 +270,8 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
             className={mergeClassName(
               cn(
                 popupClasses.surface,
-                "flex max-h-[min(var(--available-height),20rem)] w-(--anchor-width) flex-col",
+                // This height cuts a row through its text, which says that the list goes on.
+                "flex max-h-[min(var(--available-height),19.5rem)] w-(--anchor-width) flex-col",
               ),
               className,
             )}

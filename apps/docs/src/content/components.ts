@@ -985,7 +985,7 @@ const comboboxProps = {
 
 const comboboxContentProps = {
   side: sideRow("the list", "the input"),
-  sideOffset: sideOffsetRow("the list", "the input"),
+  sideOffset: { ...sideOffsetRow("the list", "the input"), default: "6" },
   collisionPadding: collisionPaddingRow("the list"),
   container: containerRow("the list"),
 } satisfies Partial<PropDocs<ComboboxContentProps>>;

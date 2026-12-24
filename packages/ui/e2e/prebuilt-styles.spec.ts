@@ -715,14 +715,26 @@ for (const [condition, host] of [
     });
 
     test("a long Combobox popup ends inside the viewport", async ({ page }) => {
-      // Short enough that the space below the input is under the popup's 20rem cap.
+      // Short enough that the space below the input is under the popup's 19.5rem cap.
       const box = await openLongPopup(page, 300, "combobox-long-input", "combobox-content");
       expect(box.bottom).toBeLessThanOrEqual(box.viewport);
     });
 
-    test("a long Combobox popup stops at 20rem on a tall screen", async ({ page }) => {
+    test("a long Combobox popup stops in the middle of a row's text on a tall screen", async ({
+      page,
+    }) => {
+      // Cut under its text, a row would look like the last one.
       const box = await openLongPopup(page, 900, "combobox-long-input", "combobox-content");
-      expect(box.height).toBeLessThanOrEqual(320);
+      expect(box.height).toBeLessThanOrEqual(312);
+      const shown = await page.locator("[data-slot=combobox-list]").evaluate((list) => {
+        const { bottom } = list.getBoundingClientRect();
+        const row = [...list.querySelectorAll("[data-slot=combobox-item]")]
+          .map((item) => item.getBoundingClientRect())
+          .find((item) => item.bottom > bottom + 1);
+        return row ? (bottom - row.top) / row.height : Number.NaN;
+      });
+      expect(shown).toBeGreaterThan(0.25);
+      expect(shown).toBeLessThan(0.6);
     });
 
     test("a long menu stays inside the viewport and scrolls", async ({ page }) => {

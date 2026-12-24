@@ -80,6 +80,11 @@ test("its icons sit in the middle, in an app without a reset", async ({ page }) 
   expect(await middle(tick)).toBeCloseTo(await middle(chosen), 1);
 });
 
+test("a value too long for the field ends in an ellipsis", async ({ page }) => {
+  await open(page);
+  expect(await css(page.getByTestId("default"), "text-overflow")).toEqual(["ellipsis"]);
+});
+
 test("a height and corners of the caller's own win", async ({ page }) => {
   await open(page, { host: ".h-9 { height: 36px } .rounded-none { border-radius: 0 }" });
   const frame = frameOf(page, "own-height");
@@ -157,6 +162,21 @@ for (const colorScheme of ["light", "dark"] as const) {
       const border = ["border-top-width", "border-top-style"];
       expect(await css(frameOf(page, "default"), ...border)).toEqual(["1px", "solid"]);
       expect(await css(frameOf(page, "invalid"), ...border)).toEqual(["2px", "dashed"]);
+    });
+
+    test("the open list stands clear of the focus outline", async ({ page }) => {
+      await open(page);
+      await part(page, "default", "trigger").click();
+      const list = page.locator("[data-slot=combobox-content]");
+      await expect(list).toHaveCSS("scale", "none");
+      const frame = frameOf(page, "default");
+      await expect(frame).toHaveCSS("outline-style", "solid");
+      const outline = await css(frame, "outline-width", "outline-offset");
+      const reach = outline.reduce((sum, length) => sum + Number.parseFloat(length), 0);
+      const top = await list.evaluate((el) => el.getBoundingClientRect().top);
+      const bottom = await frame.evaluate((el) => el.getBoundingClientRect().bottom);
+      expect(reach).toBeGreaterThan(0);
+      expect(top - bottom - reach).toBeGreaterThanOrEqual(2);
     });
 
     test("a disabled one is GrayText, edge, text and arrow", async ({ page }) => {
