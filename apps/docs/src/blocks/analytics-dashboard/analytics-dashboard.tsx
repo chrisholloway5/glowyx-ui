@@ -216,7 +216,6 @@ function RevenueCard({ period, monthly }: PeriodCardProps) {
         <CardAction className="@max-3xs:col-start-1 @max-3xs:row-span-1 @max-3xs:row-start-auto">
           <ToggleGroup
             aria-label="Revenue view"
-            className="flex-wrap"
             size="sm"
             value={[view]}
             onValueChange={([next]) => next && setView(next)}
@@ -474,9 +473,8 @@ export function AnalyticsDashboard({ className, ...props }: AnalyticsDashboardPr
           {/* Pressing the selected toggle again sends an empty value, which changes nothing. */}
           <ToggleGroup
             aria-label="Period"
-            className="flex-wrap"
             value={[periodKey]}
-            onValueChange={([next]) => next && setPeriodKey(next as PeriodKey)}
+            onValueChange={([next]) => next && setPeriodKey(next)}
           >
             <Toggle value="7d">7 days</Toggle>
             <Toggle value="30d">30 days</Toggle>

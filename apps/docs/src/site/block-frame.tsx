@@ -37,10 +37,10 @@ export function BlockFrame({
           aria-label="Preview width"
           size="sm"
           // Only the widths that fit: the frame is never wider than the page's column.
-          className="@max-sm:hidden flex-wrap"
+          className="@max-sm:hidden"
           value={[width]}
           // Pressing the chosen width again sends no value: the frame goes back to that width.
-          onValueChange={([next]) => choose((next as Width | undefined) ?? width)}
+          onValueChange={([next]) => choose(next ?? width)}
         >
           <Toggle value="full">Full</Toggle>
           {/* It stays while it is chosen or is the switch's one tab stop, or Tab would skip the switch. */}
