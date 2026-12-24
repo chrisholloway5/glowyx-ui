@@ -25,6 +25,10 @@ jobs:
       has_code: ${{ steps.check.outputs.has_code }}
       shards: ${{ steps.check.outputs.shards }}
       parts: ${{ steps.check.outputs.parts }}
+      browser_shards: ${{ steps.check.outputs.browser_shards }}
+      browser_parts: ${{ steps.check.outputs.browser_parts }}
+      test_shards: ${{ steps.check.outputs.test_shards }}
+      test_parts: ${{ steps.check.outputs.test_parts }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,7 +41,7 @@ jobs:
         run: |
           if [ -f package.json ]; then
             echo "has_code=true" >> "$GITHUB_OUTPUT"
-            # As many jobs for the shared checks as the pieces need: "parts" is [1,2,…], "shards" how many.
+            # As many jobs for the tests as the pieces need: "parts" is [1,2,…], "shards" how many.
             node packages/ui/e2e/pieces/shards.ts >> "$GITHUB_OUTPUT"
           else
             echo "has_code=false" >> "$GITHUB_OUTPUT"
@@ -66,7 +70,7 @@ jobs:
       - run: npm run typecheck
 
   test:
-    name: Tests (Node ${{ matrix.node }})
+    name: Tests (Node ${{ matrix.node }}, ${{ matrix.part }} of ${{ needs.detect.outputs.test_shards }})
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
@@ -74,6 +78,7 @@ jobs:
       fail-fast: false
       matrix:
         node: [22, 24]
+        part: ${{ fromJSON(needs.detect.outputs.test_parts) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -84,7 +89,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run sync
-      - run: npm test
+      - run: npm test -- --shard=${{ matrix.part }}/${{ needs.detect.outputs.test_shards }}
 
   icons:
     name: Icons
@@ -220,14 +225,14 @@ jobs:
       - run: npx playwright test --project=pieces --workers=2 --shard=${{ matrix.part }}/${{ needs.detect.outputs.shards }}
 
   browser:
-    name: Browser tests (${{ matrix.part }} of 3)
+    name: Browser tests (${{ matrix.part }} of ${{ needs.detect.outputs.browser_shards }})
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        part: ${{ fromJSON(needs.detect.outputs.browser_parts) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -240,7 +245,7 @@ jobs:
       - run: npm run sync
       - run: npm run build
       - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npx playwright test --project=package --project=items --project=items-firefox --project=items-webkit --shard=${{ matrix.part }}/3
+      - run: npx playwright test --project=package --project=items --project=items-firefox --project=items-webkit --shard=${{ matrix.part }}/${{ needs.detect.outputs.browser_shards }}
 
   docs:
     name: Docs site
