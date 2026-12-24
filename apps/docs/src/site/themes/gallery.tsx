@@ -32,7 +32,7 @@ function Scene() {
       aria-hidden="true"
       className="flex flex-1 flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-xs"
     >
-      <div className="flex items-baseline justify-between gap-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-semibold text-xl tabular-nums">1,284</span>
         <span className="rounded-[calc(var(--radius)*4)] bg-accent px-2 py-0.5 font-medium text-accent-foreground text-xs">
           +12%
@@ -66,7 +66,7 @@ function ThemePlate({ theme, onSay }: { theme: ThemeCard; onSay: (message: strin
   return (
     <li
       data-wears={id}
-      className="flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-background p-5 text-foreground only:max-w-xl [.wireframe_&]:grayscale"
+      className="flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-background p-5 text-foreground only:col-span-full only:max-w-xl [.wireframe_&]:grayscale"
     >
       <div className="flex min-h-20 flex-col gap-1">
         <h3 className="text-2xl leading-tight">
@@ -233,6 +233,13 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
     ["modes", "Modes", shownModes.length],
     ["styles", "Styles", shownStyles.length],
   ] as const;
+  const plates = (
+    <ul className={cn(grid, "xl:grid-cols-3")}>
+      {ofColour.map((theme) => (
+        <ThemePlate key={theme.id} theme={theme} onSay={setSaid} />
+      ))}
+    </ul>
+  );
   const clear = () => change({ q: "", values: { hue: "", corner: "", contrast: "" } });
 
   return (
@@ -344,17 +351,15 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
         </p>
       ) : null}
 
-      {ofColour.length > 0 ? (
+      {/* Alone on the page they have its own heading. */}
+      {total === themes.length ? plates : null}
+      {ofColour.length > 0 && total > themes.length ? (
         <Part
           id="themes"
           title="Themes"
           lead="Each card wears its own theme, in the mode of this page. Its button puts the theme on the whole site."
         >
-          <ul className={cn(grid, "xl:grid-cols-3")}>
-            {ofColour.map((theme) => (
-              <ThemePlate key={theme.id} theme={theme} onSay={setSaid} />
-            ))}
-          </ul>
+          {plates}
         </Part>
       ) : null}
       {shownPresets.length > 0 ? (

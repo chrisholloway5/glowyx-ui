@@ -34,14 +34,14 @@ export function PresetScene({
   const id = useId();
   return (
     <div
-      className={cn("bg-background text-foreground", darkOnly && "dark", name, className)}
+      className={cn("min-w-0 bg-background text-foreground", darkOnly && "dark", name, className)}
       {...(still
         ? { inert: true, "aria-hidden": true }
         : { role: "group", "aria-label": `A form with the class ${name}` })}
     >
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex flex-wrap items-center gap-2">
             Delivery <Badge variant="secondary">Draft</Badge>
           </CardTitle>
           {still ? null : <CardDescription>Goes out on Thursday.</CardDescription>}
