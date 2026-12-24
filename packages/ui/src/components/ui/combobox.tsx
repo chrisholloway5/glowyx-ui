@@ -92,14 +92,15 @@ const RestartedContext = createContext(false);
 function ComboboxRoot({
   autoHighlight = true,
   defaultOpen,
-  inputRef,
   items,
   onInputValueChange,
   onOpenChange,
   onOpenChangeComplete,
   ...props
 }: RootProps) {
-  const { key, ref } = useFormReset(inputRef, { part: "[data-slot=combobox-frame]" });
+  const { key, ref } = useFormReset<HTMLInputElement>(undefined, {
+    part: "[data-slot=combobox-frame]",
+  });
   const { itemToStringLabel, locale } = props;
   // What has been typed since the list opened. The value's own text, once chosen, isn't.
   const [typed, setTyped] = useState("");
@@ -119,7 +120,6 @@ function ComboboxRoot({
         defaultOpen={key === 0 && defaultOpen}
         {...props}
         items={ordered}
-        inputRef={ref}
         onInputValueChange={(text, details) => {
           const { inputType } = details.event as InputEvent;
           // Spaces alone don't open the list, so nothing would clear them, and they hide the placeholder.
@@ -140,6 +140,9 @@ function ComboboxRoot({
           if (!open) setTyped("");
         }}
       />
+      {/* Knows the form. Base UI's own input would turn into a text field if it were given this ref,
+          and a second text field stops Enter from submitting a form that has no submit button. */}
+      <input ref={ref} type="hidden" form={props.form} />
     </RestartedContext.Provider>
   );
 }

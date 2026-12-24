@@ -745,6 +745,25 @@ describe("Combobox in a form that resets", () => {
     expect(screen.getByTestId("new")).toHaveFocus();
   });
 
+  // One more would stop Enter from submitting a form that has no submit button.
+  it("adds no text input beside the one people type in while it has no name", () => {
+    const { container } = render(<Demo />);
+    const types = [...container.querySelectorAll("input")].map((input) => input.type);
+    expect(types.filter((type) => type !== "hidden")).toEqual(["text"]);
+  });
+
+  it("follows the form that its form prop names, without a name of its own", async () => {
+    render(
+      <>
+        <form id="elsewhere" aria-label="Order" />
+        <Demo form="elsewhere" />
+      </>,
+    );
+    await choose("Banana");
+    await act(async () => form().reset());
+    expect(fruitInput()).toHaveValue("");
+  });
+
   it("stays closed when it started open", async () => {
     render(
       <Resettable>
