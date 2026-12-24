@@ -46,3 +46,30 @@ test("Use goes to the empty gap, Tab to the next, and a choice is made with the 
   await expect(page.getByRole("combobox")).not.toHaveText("topic");
   await expect(page.getByText("is still empty")).toHaveCount(0);
 });
+
+test("a mark after a gap doesn't begin a line of its own", async ({ page }) => {
+  await open(page);
+  const sentence = page.locator("[data-slot=prompt-template-sentence]");
+  const gap = await size(page.getByRole("combobox"));
+  // Just too narrow for the gap and the full stop.
+  const { x } = await size(sentence);
+  await sentence.evaluate(
+    (el, width) => {
+      el.style.width = `${width}px`;
+    },
+    gap.x + gap.width + 4 - x,
+  );
+  const { bottom, top } = await sentence.evaluate((el) => {
+    const range = document.createRange();
+    const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let last: Node | null = null;
+    for (let node = texts.nextNode(); node; node = texts.nextNode())
+      if (node.textContent?.trim() === ".") last = node;
+    if (!last) throw new Error("no full stop");
+    range.selectNodeContents(last);
+    return range.getBoundingClientRect();
+  });
+  const after = await size(page.getByRole("combobox"));
+  expect((top + bottom) / 2).toBeGreaterThan(after.y);
+  expect((top + bottom) / 2).toBeLessThan(after.y + after.height);
+});

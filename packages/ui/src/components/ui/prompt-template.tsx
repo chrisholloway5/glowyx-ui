@@ -310,10 +310,33 @@ const textSizes: Record<Size, string> = {
 };
 
 const tileClasses = [
-  "mx-0.5 max-w-full rounded-md border text-start text-foreground",
+  "mx-0.5 max-w-[calc(100%-1em)] rounded-md border text-start text-foreground",
   "border-[color-mix(in_oklab,var(--primary)_55%,var(--background))] bg-[color-mix(in_oklab,var(--primary)_10%,var(--background))]",
   "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
 ].join(" ");
+
+/** Marks that belong to the word before them, and to the one after them. */
+const closing = /^[\p{Pe}\p{Pf}"'.,:;!?%…،؛؟।。、，．！？：；]+/u;
+const opening = /[\p{Ps}\p{Pi}"'¿¡#@]+$/u;
+
+/**
+ * Cuts the marks off the texts that stand right after a gap to fill in, and right before one. A browser
+ * breaks the line on both sides of a box, so a comma would begin a line. They stand in one piece with it.
+ */
+function cutTexts(parts: readonly PromptTemplatePart[]) {
+  const isBox = (index: number) => {
+    const part = parts[index];
+    if (part?.type !== "gap") return false;
+    return parts.findIndex((one) => one.type === "gap" && one.name === part.name) === index;
+  };
+  return parts.map((part, index) => {
+    if (part.type !== "text") return undefined;
+    const after = (isBox(index - 1) && closing.exec(part.text)?.[0]) || "";
+    const rest = part.text.slice(after.length);
+    const before = (isBox(index + 1) && opening.exec(rest)?.[0]) || "";
+    return { after, text: rest.slice(0, rest.length - before.length), before };
+  });
+}
 
 export type PromptTemplateTextProps = Omit<PartProps<"div">, "children">;
 
@@ -324,6 +347,7 @@ export const PromptTemplateText = forwardRef<HTMLElement, PromptTemplateTextProp
     const inline = layout === "inline";
     const wrong = [...gaps.values()].filter(({ message }) => message);
     const seen = new Set<string>();
+    const texts = inline ? cutTexts(parts) : [];
     return usePart(
       "div",
       "prompt-template-text",
@@ -345,16 +369,25 @@ export const PromptTemplateText = forwardRef<HTMLElement, PromptTemplateTextProp
                 const gap = part.type === "gap" ? gaps.get(part.name) : undefined;
                 const first = gap && !seen.has(gap.name);
                 if (gap) seen.add(gap.name);
-                // biome-ignore lint/suspicious/noArrayIndexKey: a part is known by its place.
-                if (part.type === "text") return <span key={index}>{part.text}</span>;
+                if (part.type === "text") {
+                  const { text } = texts[index] ?? part;
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a part is known by its place.
+                  return <span key={index}>{text}</span>;
+                }
                 if (!gap) return null;
                 // By its name, so that a gap keeps the focus when the text around it changes.
                 // biome-ignore lint/suspicious/noArrayIndexKey: see above.
                 if (!inline || !first) return <Echo key={`${gap.name} ${index}`} gap={gap} />;
-                return gap.options ? (
-                  <ChoiceGap key={gap.name} gap={gap} />
-                ) : (
-                  <TextGap key={gap.name} gap={gap} />
+                return (
+                  <span
+                    key={gap.name}
+                    data-slot="prompt-template-unit"
+                    className="whitespace-nowrap"
+                  >
+                    {texts[index - 1]?.before}
+                    {gap.options ? <ChoiceGap gap={gap} /> : <TextGap gap={gap} />}
+                    {texts[index + 1]?.after}
+                  </span>
                 );
               })}
             </div>

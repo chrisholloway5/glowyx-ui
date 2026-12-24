@@ -70,6 +70,22 @@ describe("PromptTemplate", () => {
     },
   );
 
+  it("keeps the marks round a gap in one piece with it, and loses none", () => {
+    setup({ template: 'Say "{word}", then {name}\'s (or {word}\'s) {a}"{b}" ({c}).' });
+    const units = [...document.querySelectorAll("[data-slot=prompt-template-unit]")];
+    const marks = units.map((unit) => [unit.firstChild, unit.lastChild].map((n) => n?.nodeValue));
+    expect(marks).toEqual([
+      ['"', '",'],
+      [null, "'"],
+      [null, '"'],
+      [null, '"'],
+      ["(", ")."],
+    ]);
+    expect(document.querySelector("[data-slot=prompt-template-sentence]")?.textContent).toBe(
+      'Say "word\u200b", then name\u200b\'s (or word\'s) a\u200b"b\u200b" (c\u200b).',
+    );
+  });
+
   it("has one value for the same gap twice, and shows it in the second place", async () => {
     const { onUse } = setup({ template: "Greet {name}. Then ask {name} why." });
     expect(screen.getAllByRole("textbox")).toHaveLength(1);
