@@ -134,6 +134,21 @@ function Picker() {
   );
 }
 
+/** A filled day and a button that opens a calendar, both parts. */
+function WithButton() {
+  const { rootProps, partProps, inputProps } = useFieldGroup({ defaultValue: "2026-12-24" });
+  const { readOnly: _, ...buttonProps } = partProps;
+  return (
+    <div {...rootProps}>
+      <input aria-label="Date" {...partProps} defaultValue="24" />
+      <button type="button" {...buttonProps}>
+        Open
+      </button>
+      <FieldGroupInput {...inputProps} />
+    </div>
+  );
+}
+
 const theForm = () => document.querySelector("form") as HTMLFormElement;
 const data = () => [...new FormData(theForm())];
 const hours = () => screen.getByRole("textbox", { name: "Hours" });
@@ -353,6 +368,55 @@ describe("useFieldGroup", () => {
     expect(field).toHaveAttribute("data-focused");
     await userEvent.click(document.body);
     await waitFor(() => expect(field).toHaveAttribute("data-touched"));
+  });
+
+  it("waits for the popup's focus, which a browser brings only after the microtasks", async () => {
+    render(
+      <Field>
+        <Picker />
+      </Field>,
+    );
+    const field = document.querySelector("[data-slot=field]");
+    const day = screen.getByRole("textbox", { name: "Day" });
+    const popup = screen.getByRole("button", { name: "25" });
+    fireEvent.focus(day);
+    fireEvent.blur(day, { relatedTarget: popup });
+    await act(async () => {});
+    fireEvent.focus(popup);
+    await act(() => new Promise((done) => setTimeout(done, 5)));
+    expect(field).toHaveAttribute("data-focused");
+    expect(field).not.toHaveAttribute("data-touched");
+  });
+
+  it("belongs to the form it names with every part, so Enter sends that one", async () => {
+    const onSubmit = vi.fn((event) => {
+      event.preventDefault();
+      return event.currentTarget.id;
+    });
+    render(
+      <>
+        <form id="far" onSubmit={onSubmit}>
+          <button type="submit">Send</button>
+        </form>
+        <form id="near" onSubmit={onSubmit}>
+          <Time name="start" value="14:30" form="far" />
+          <button type="submit">Send the other</button>
+        </form>
+      </>,
+    );
+    await userEvent.type(minutes(), "{Enter}");
+    expect(onSubmit.mock.results.map((result) => result.value)).toEqual(["far"]);
+  });
+
+  it("doesn't take a button among the parts for an empty one", async () => {
+    render(
+      <Field>
+        <FieldLabel>Day</FieldLabel>
+        <WithButton />
+      </Field>,
+    );
+    await userEvent.click(screen.getByText("Day"));
+    expect(screen.getByRole("textbox")).toHaveFocus();
   });
 
   it("follows a fieldset that is disabled, a native one too", async () => {

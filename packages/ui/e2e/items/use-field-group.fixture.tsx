@@ -1,6 +1,7 @@
 // A control of two inputs, in Form, in a plain form and far down in a box that scrolls.
 import { Field, FieldError, FieldGroupInput, FieldLabel, Form, useFieldGroup } from "glowyx-ui";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 
 function Time() {
@@ -22,6 +23,18 @@ function Time() {
         />
       ))}
       <FieldGroupInput {...inputProps} />
+    </div>
+  );
+}
+
+/** A day whose calendar stands elsewhere in the page. */
+function Picker() {
+  const { rootProps, partProps, inputProps } = useFieldGroup({ defaultValue: "2026-12-24" });
+  return (
+    <div {...rootProps} style={{ position: "relative" }}>
+      <input aria-label="Day" {...partProps} defaultValue="24" />
+      <FieldGroupInput {...inputProps} />
+      {createPortal(<input aria-label="In the popup" />, document.body)}
     </div>
   );
 }
@@ -51,6 +64,9 @@ function Page() {
         <Time />
       </form>
       <output>{sent.join(" ")}</output>
+      <Field data-testid="picker">
+        <Picker />
+      </Field>
       <div style={{ height: 100, overflow: "auto" }}>
         <div style={{ height: 3000 }} />
         <Time />

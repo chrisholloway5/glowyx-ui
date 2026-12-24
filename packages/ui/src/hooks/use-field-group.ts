@@ -110,7 +110,10 @@ export interface FieldGroupPartProps {
   "aria-invalid"?: true;
   "aria-required"?: true;
   "data-field-group-part": "";
+  /** The form of the group, so that Enter sends that one. */
+  form?: string;
   disabled: boolean;
+  /** Does nothing on a `<select>`, which HTML can't make read-only. */
   readOnly: boolean;
 }
 
@@ -227,8 +230,9 @@ export function useFieldGroup({
         if (currentTarget.contains(relatedTarget)) return;
         inside.current = false;
         // A popup of the group stands elsewhere in the page, but React still brings its focus here,
-        // in the same go. That is no departure.
-        queueMicrotask(() => {
+        // and that is no departure. A microtask is too early: after a click or Tab, browsers run it
+        // between the blur and the focus.
+        setTimeout(() => {
           if (!inside.current) setDepartures((count) => count + 1);
         });
       },
@@ -249,6 +253,7 @@ export function useFieldGroup({
       ...(invalid && { "aria-invalid": true }),
       ...(wanted && { "aria-required": true }),
       "data-field-group-part": "",
+      ...(form && { form }),
       disabled,
       readOnly,
     },
@@ -292,8 +297,10 @@ const unseen: CSSProperties = {
   whiteSpace: "nowrap",
 };
 
+// A button has a value too, always empty. One that shows a value says data-placeholder without one.
 const isEmpty = (part: Element) =>
-  (part as HTMLInputElement).value === "" || part.hasAttribute("data-placeholder");
+  part.hasAttribute("data-placeholder") ||
+  (!part.matches("button") && (part as HTMLInputElement).value === "");
 
 /** The part of the group around `input` that has to be mended first. */
 function partToMend(input: Element): HTMLElement | undefined {

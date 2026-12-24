@@ -51,6 +51,22 @@ test("the label focuses the first part, and only leaving the group is a blur", {
   await expect(field).toHaveAttribute("data-touched");
 });
 
+test("a click from a part into the group's own popup is no blur", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const field = page.getByTestId("picker");
+  await page.getByLabel("Day").click();
+  await page.getByLabel("In the popup").click();
+  await expect(page.getByLabel("In the popup")).toBeFocused();
+  // Long enough for a blur that is only late.
+  await page.waitForTimeout(100);
+  await expect(field).toHaveAttribute("data-focused");
+  await expect(field).not.toHaveAttribute("data-touched");
+  await page.getByLabel("In the popup").blur();
+  await expect(field).toHaveAttribute("data-touched");
+});
+
 test("the input nobody sees doesn't make the page grow", async ({ page }) => {
   await open(page);
   const grows = await page.evaluate(() => {

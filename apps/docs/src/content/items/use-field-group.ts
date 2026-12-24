@@ -74,7 +74,7 @@ const rows: PropDocs<UseFieldGroupReturn> = {
   },
   partProps: {
     type: "FieldGroupPartProps",
-    description: "For each part: aria-invalid, aria-required, disabled and readOnly.",
+    description: "For each part: aria-invalid, aria-required, form, disabled and readOnly.",
   },
   inputProps: {
     type: "FieldGroupInputProps",
@@ -108,7 +108,7 @@ export default {
     {
       id: "the-frame",
       title: "The frame and its parts",
-      text: "Draw one `FieldGroupInput` in the frame, and give the frame `relative`: the input is one pixel large and would otherwise make a scrolling page longer. The parts are plain inputs or native selects. An `Input` or a `Select` of this library would take the Field for itself. If the frame needs an `onBlur`, `onFocus` or `onKeyDown` of its own, call the one in `rootProps` from it.",
+      text: "Draw one `FieldGroupInput` in the frame, and give the frame `relative`: the input is one pixel large and would otherwise make a scrolling page longer. The parts are plain inputs or native selects. An `Input` or a `Select` of this library would take the Field for itself. HTML has no read-only select: with `readOnly`, show the value in a read-only input instead. If the frame needs an `onBlur`, `onFocus` or `onKeyDown` of its own, call the one in `rootProps` from it.",
     },
     {
       id: "half-filled",
