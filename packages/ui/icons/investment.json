@@ -1,0 +1,28 @@
+{
+  "id": "investment",
+  "title": "Investment",
+  "category": "business",
+  "tags": ["investment", "green finance", "seed funding", "startup"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [12, 7.5, 12, 11.25]
+    },
+    {
+      "role": "body",
+      "path": "M12 7.5c0-3.5 2.75-5.25 8.25-5.25c0 4-3 5.25-8.25 5.25z"
+    },
+    {
+      "role": "body",
+      "path": "M12 7.5c0-3.5-2.75-5.25-8.25-5.25c0 4 3 5.25 8.25 5.25z"
+    },
+    {
+      "role": "body",
+      "circle": [12, 16.5, 5.25]
+    },
+    {
+      "role": "cut",
+      "line": [12, 14.5, 12, 18.5]
+    }
+  ]
+}
