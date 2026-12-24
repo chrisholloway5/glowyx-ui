@@ -101,7 +101,7 @@ export default {
     {
       id: "server",
       title: "Errors from a server",
-      text: "`errors` is a list, unlike the `errors` of `Form`, which is an object by name. Pass the errors of fields to both if the message should stand beside the field too. An error without a `name` stays for as long as it is in the list; one with a `name` goes when somebody changes that field. The same errors again, in a new array, take the focus again.",
+      text: "`errors` is a list, unlike the `errors` of `Form`, which is an object by name. Pass the errors of fields to both if the message should stand beside the field too. An error without a `name` stays for as long as it is in the list; one with a `name` goes when somebody changes that field. Several with the same `name` become one entry. The same errors again, in a new array, take the focus again.",
       code: '<Form errors={{ email: "This address is taken" }}>\n  <ErrorSummary errors={[{ message: "Your session has ended. Sign in again." }]} />\n</Form>',
     },
     {

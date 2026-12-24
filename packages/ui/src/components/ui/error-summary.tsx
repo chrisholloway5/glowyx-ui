@@ -164,6 +164,19 @@ function goTo({ place, control }: Target) {
   control?.focus({ preventScroll: true });
 }
 
+/** What is kept between two submits. */
+const afterSubmit = (sent: boolean) => ({
+  /** Whether there was a submit at all. */
+  sent,
+  /** Whether nobody waits for the focus any more: it was given, or somebody goes on typing. */
+  taken: false,
+  /** While an answer is being taken in, with whatever it makes wrong. */
+  isAnswering: false,
+  /** The Fields that the submit found wrong, and those that somebody has changed. */
+  wrong: new Set<Element>(),
+  changed: new Set<Element>(),
+});
+
 const activeIn = (node: Element) => (node.getRootNode() as Document | ShadowRoot).activeElement;
 
 interface Summary {
@@ -273,15 +286,10 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
 
   const targets = useRef(new Map<string, Target>());
   const latest = useRef({ errors, live, focus });
-  /** Since the last submit: which Fields were wrong, which somebody has changed, and who has the focus. */
-  const since = useRef({
-    sent: false,
-    taken: false,
-    wrong: new Set<Element>(),
-    changed: new Set<Element>(),
-  });
+  const since = useRef(afterSubmit(false));
   /** What your own errors are about and somebody has changed since they came. */
   const dropped = useRef(new Set<Element>());
+  const watcher = useRef<MutationObserver | null>(null);
   const numbers = useRef({ next: 0, of: new WeakMap<Element, number>() });
 
   const findForm = useCallback(() => {
@@ -295,14 +303,18 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
   const read = useCallback(
     (isNews: boolean) => {
       const form = findForm();
-      const { sent, wrong, changed } = since.current;
+      const { sent, isAnswering, wrong, changed } = since.current;
       const { errors = [], live } = latest.current;
 
       const fields = Array.from(form?.querySelectorAll(fieldSelector) ?? []);
       const isWrong = (field: Element) => field.hasAttribute("data-invalid");
       if (sent) {
-        // A field that becomes wrong while somebody types says so itself, and only there.
-        for (const field of fields) if (isWrong(field) && !changed.has(field)) wrong.add(field);
+        // A field that becomes wrong while somebody types, there or in another one, says so itself,
+        // and only there.
+        for (const field of fields) {
+          if (!isWrong(field) || changed.has(field) || wrong.has(field)) continue;
+          (isAnswering ? changed : wrong).add(field);
+        }
         if (live && !fields.some((field) => wrong.has(field) && isWrong(field))) wrong.clear();
       }
 
@@ -332,13 +344,23 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
         });
       };
 
-      const given = new Set<Element>();
+      const given = new Map<Element, ErrorSummaryError>();
       errors.forEach((error, i) => {
         const place = placeOf(form, error.name);
-        if (!place) first.push({ ...error, id: `${id}-given-${i}` });
-        else if (!given.has(place) && !(live && dropped.current.has(place))) add(place, error);
-        if (place) given.add(place);
+        if (!place) {
+          first.push({ ...error, id: `${id}-given-${i}` });
+          return;
+        }
+        // Several about one control are one entry, as they are one FieldError.
+        const other = given.get(place);
+        given.set(
+          place,
+          other ? { ...other, message: `${other.message} ${error.message}` } : error,
+        );
       });
+      for (const [place, error] of given) {
+        if (!(live && dropped.current.has(place))) add(place, error);
+      }
       for (const field of fields) {
         if (wrong.has(field) && !given.has(field) && (!live || isWrong(field))) add(field);
       }
@@ -379,7 +401,11 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
       ? words !== before.words || (sent && !taken)
       : Boolean(active && findForm()?.contains(active));
     latest.current.errors = errors;
-    if (isNews) dropped.current.clear();
+    if (isNews) {
+      dropped.current.clear();
+      // A form that empties the password as the errors come hasn't been given another answer.
+      watcher.current?.takeRecords();
+    }
     read(isNews && Boolean(errors?.length));
   }, [errors, read, findForm]);
 
@@ -393,30 +419,46 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
       timer = setTimeout(() => read(false));
     };
     const onSubmit = () => {
-      since.current = { sent: true, taken: false, wrong: new Set(), changed: new Set() };
+      since.current = afterSubmit(true);
       readSoon();
     };
     const onReset = () => {
-      since.current = { sent: false, taken: false, wrong: new Set(), changed: new Set() };
+      since.current = afterSubmit(false);
       readSoon();
     };
     const onChange = ({ target }: Event) => {
       const control = target as Element;
       const place = control.closest(fieldSelector) ?? control;
-      since.current.changed.add(place);
+      const now = since.current;
+      now.changed.add(place);
       dropped.current.add(place);
+      // From here on, the focus stays where somebody types.
+      now.taken = true;
+      now.isAnswering = true;
+      setTimeout(() => {
+        now.isAnswering = false;
+      });
       if (latest.current.errors?.length) readSoon();
     };
     const observer = new MutationObserver((records) => {
-      if (!since.current.sent || records.every(({ target }) => ref.current?.contains(target)))
-        return;
-      read(false);
+      const others = records.filter(({ target }) => !ref.current?.contains(target));
+      let isAnswer = false;
+      for (const { attributeName, target } of others) {
+        if (attributeName !== "value") continue;
+        // A Select, a Slider or the buttons of a Number Field change their input without an event.
+        dropped.current.add((target as Element).closest(fieldSelector) ?? (target as Element));
+        isAnswer = true;
+      }
+      if (since.current.sent ? others.length > 0 : isAnswer && latest.current.errors?.length) {
+        read(false);
+      }
     });
+    watcher.current = observer;
     observer.observe(form, {
       subtree: true,
       childList: true,
       characterData: true,
-      attributeFilter: ["data-invalid"],
+      attributeFilter: ["data-invalid", "value"],
     });
     form.addEventListener("submit", onSubmit);
     form.addEventListener("reset", onReset);
@@ -438,8 +480,10 @@ export const ErrorSummary = forwardRef<HTMLElement, ErrorSummaryProps>(function 
     if (latest.current.focus === "none") return;
     if (latest.current.focus === "field") {
       const target = entriesRef.current.map((entry) => targets.current.get(entry.id)).find(Boolean);
-      if (target?.control && activeIn(own) !== target.control) goTo(target);
-      return;
+      if (!target?.control || activeIn(own) === target.control) return;
+      // What hides the field can't be drawn open before React is done with this effect.
+      const timer = setTimeout(() => goTo(target));
+      return () => clearTimeout(timer);
     }
     const take = () => {
       own.focus({ preventScroll: true });

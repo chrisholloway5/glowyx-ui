@@ -18,6 +18,7 @@ import { Field, FieldError, FieldItem, FieldLabel, Fieldset, FieldsetLegend } fr
 import { Form } from "./form.js";
 import { FieldMark } from "./form-layout.js";
 import { Input } from "./input.js";
+import { NumberField } from "./number-field.js";
 import { RadioGroup, RadioGroupItem } from "./radio-group.js";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs.js";
 
@@ -108,6 +109,56 @@ function Conditional() {
       </label>
       <button type="submit">Send</button>
     </form>
+  );
+}
+
+/** Empties its password as the errors come, and says two things about it. */
+function Refusing() {
+  const [errors, setErrors] = useState<ErrorSummaryError[]>([]);
+  const [password, setPassword] = useState("abc");
+  return (
+    <Form
+      onFormSubmit={async () => {
+        await Promise.resolve();
+        setPassword("");
+        setErrors([
+          { name: "seats", message: "Too many." },
+          { name: "password", message: "Too short." },
+          { name: "password", message: "Add a digit." },
+        ]);
+      }}
+    >
+      <ErrorSummary errors={errors} />
+      <Field name="seats">
+        <FieldLabel>Seats</FieldLabel>
+        <NumberField defaultValue={3} />
+      </Field>
+      <Field name="password">
+        <FieldLabel>Password</FieldLabel>
+        <Input value={password} onValueChange={setPassword} />
+      </Field>
+      <Button type="submit">Send</Button>
+    </Form>
+  );
+}
+
+/** What is typed into one field makes the other one wrong. */
+function Pair() {
+  const [first, setFirst] = useState("");
+  return (
+    <Form onFormSubmit={() => {}}>
+      <ErrorSummary data-testid="summary" />
+      <Field name="first">
+        <FieldLabel>First</FieldLabel>
+        <Input value={first} onValueChange={setFirst} />
+      </Field>
+      <Field name="second" invalid={first.length > 1}>
+        <FieldLabel>Second</FieldLabel>
+        <Input />
+        <FieldError>Has to match.</FieldError>
+      </Field>
+      <Button type="submit">Send</Button>
+    </Form>
   );
 }
 
@@ -207,6 +258,41 @@ describe("ErrorSummary in a Form", () => {
       expect(nameField()).toHaveFocus();
       unmount();
     }
+  });
+
+  it("leaves the focus where somebody types after a submit that was right", async () => {
+    render(<Pair />);
+    await send();
+    await userEvent.type(screen.getByRole("textbox", { name: "First" }), "abcd");
+    expect(screen.getByRole("textbox", { name: "First" })).toHaveValue("abcd");
+    expect(screen.getByRole("textbox", { name: "Second" })).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByTestId("summary")).not.toBeVisible();
+    await send();
+    expect(await summary()).toHaveTextContent("Second: Has to match.");
+  });
+
+  it("goes to a field in a closed tab when it is the first", async () => {
+    const complaints = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <Form>
+        <ErrorSummary focus="field" />
+        <Tabs defaultValue="one">
+          <TabsList aria-label="Parts">
+            <TabsTrigger value="one">One</TabsTrigger>
+            <TabsTrigger value="two">Two</TabsTrigger>
+          </TabsList>
+          <TabsContent value="one">Nothing to fill in</TabsContent>
+          <TabsContent value="two" keepMounted>
+            <TextField name="street" label="Street" error="Enter a street." />
+          </TabsContent>
+        </Tabs>
+        <Button type="submit">Send</Button>
+      </Form>,
+    );
+    await send();
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Street" })).toHaveFocus());
+    expect(complaints).not.toHaveBeenCalled();
+    complaints.mockRestore();
   });
 
   it("keeps the order of the page, whenever a field came", async () => {
@@ -328,6 +414,16 @@ describe("errors of your own", () => {
     await act(() => new Promise((done) => setTimeout(done, 250)));
     await send();
     await waitFor(() => expect(box).toHaveFocus());
+  });
+
+  it("joins what is said about one control, and drops it once it has another value", async () => {
+    render(<Refusing />);
+    await send();
+    const box = await summary();
+    expect(lines(box)).toEqual(["Seats: Too many.", "Password: Too short. Add a digit."]);
+    // These buttons change the value without an event of the input.
+    await userEvent.click(screen.getByRole("button", { name: /decrease/i }));
+    await waitFor(() => expect(box).toHaveTextContent(/answerPassword: Too short/));
   });
 
   it("shows them from the start without taking the focus, on a server too", () => {
