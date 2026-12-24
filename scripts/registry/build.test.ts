@@ -56,6 +56,7 @@ const withEither = [
   "command imports ui/kbd",
   "hover-card imports ui/button",
   "hover-card imports ui/skeleton",
+  "input-group imports ui/button",
 ];
 
 it("lets no component that shadcn has too import a file that a project may have of its own", () => {

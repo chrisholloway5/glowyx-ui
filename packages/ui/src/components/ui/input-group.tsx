@@ -22,9 +22,7 @@ import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { InputGroupContext, type InputGroupValue } from "../../lib/input-group-context.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { Button, type ButtonProps } from "./button.js";
-import type { InputProps } from "./input.js";
-import type { TextareaProps } from "./textarea.js";
+import { Button } from "./button.js";
 
 const frameClasses = [
   // relative holds hidden text, or it would escape a box that scrolls.
@@ -182,7 +180,7 @@ const Control = forwardRef<HTMLElement, ControlProps>(function Control(
 });
 
 /** Every prop of Input but `size` and `variant`, which are the group's. */
-export type InputGroupInputProps = Omit<InputProps, "size" | "variant">;
+export type InputGroupInputProps = Omit<BaseInput.Props, "size">;
 
 export const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps>(
   function InputGroupInput({ className, disabled, readOnly, render, ...props }, ref) {
@@ -206,8 +204,15 @@ export const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps
   },
 );
 
+interface InputGroupTextareaOwnProps {
+  /** Grows with its content instead of scrolling, where the browser supports CSS field-sizing. Default `false`. */
+  autoGrow?: boolean | undefined;
+}
+
 /** Every prop of Textarea but `variant`, which is the group's. */
-export type InputGroupTextareaProps = Omit<TextareaProps, "variant">;
+export type InputGroupTextareaProps = Omit<ComponentPropsWithoutRef<"textarea">, "className"> &
+  Pick<BaseInput.Props, "className" | "render" | "onValueChange"> &
+  InputGroupTextareaOwnProps;
 
 export const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupTextareaProps>(
   function InputGroupTextarea(
@@ -349,6 +354,9 @@ const buttonSizes: Record<FieldSize, { text: string; icon: string }> = {
   md: { text: "h-7 gap-1.5 px-2.5 text-[0.8125rem]", icon: "size-7" },
   lg: { text: "h-8 px-3 text-sm", icon: "size-8" },
 };
+
+// By the component, as shadcn's button.tsx, which may stand in for ours in a copy, has no type of the name.
+type ButtonProps = ComponentPropsWithoutRef<typeof Button>;
 
 export interface InputGroupButtonOwnProps {
   /** How much the button stands out. Default `"ghost"`. */
