@@ -2572,7 +2572,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "toggle",
         title: "The Toggle that goes with it",
-        text: "The group is made for our Toggle, which takes its `variant` and `size` from it. The shadcn command copies the group alone, so add Toggle from its own page too. If you keep a `toggle.tsx` of your own, one built on Base UI's Toggle still works in the group, but set its `variant` and `size` on each toggle. One built on another library, such as Radix, doesn't take part in the group.",
+        text: "The group is made for our Toggle, which takes its `variant` and `size` from it. The first shadcn command under Installation copies the group alone, and the second adds Toggle. If you keep a `toggle.tsx` of your own, one built on Base UI's Toggle still works in the group, but set its `variant` and `size` on each toggle. One built on another library, such as Radix, doesn't take part in the group.",
       },
     ],
     keyboard: [

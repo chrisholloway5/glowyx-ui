@@ -1,26 +1,15 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { importStatement } from "../content/snippets";
+import { componentDocs } from "../content/components";
+import { importStatement, usageSnippet } from "../content/snippets";
 import type { BlockDoc, ComponentDoc } from "../content/types";
 import { BlockFiles, readBlockFiles } from "./block-files";
 import { CodeBlock } from "./code-block";
 import { ComponentLinks } from "./component-links";
+import { readExample } from "./preview";
 import { InlineCode, P, TextLink } from "./prose";
+import { readItem } from "./registry-item";
 import { Tabs } from "./tabs";
 
 export const REGISTRY_URL = "https://chrisholloway5.github.io/glowyx-ui/r";
-
-interface RegistryItem {
-  name: string;
-  dependencies?: string[];
-  registryDependencies?: string[];
-  files: { path: string; content: string }[];
-}
-
-function readItem(name: string): RegistryItem {
-  // The docs build writes the registry into public/r before Next.js runs (scripts/docs/build.ts).
-  return JSON.parse(readFileSync(join(process.cwd(), "public", "r", `${name}.json`), "utf8"));
-}
 
 /** Where shadcn's default aliases put a registry file, e.g. registry/glowyx/ui/x.tsx → components/ui/x.tsx. */
 function targetPath(path: string): string {
@@ -50,8 +39,10 @@ function itemName(url: string): string {
 function collect(name: string) {
   const files = new Map<string, string>();
   const packages = new Set<string>();
+  const items = new Set<string>();
   const visit = (visited: string) => {
     const item = readItem(visited);
+    items.add(visited);
     for (const file of item.files) {
       const path = targetPath(file.path);
       if (!files.has(path)) files.set(path, withDefaultAliases(file.content));
@@ -60,7 +51,41 @@ function collect(name: string) {
     for (const url of item.registryDependencies ?? []) visit(itemName(url));
   };
   visit(name);
-  return { files: [...files], packages: [...packages] };
+  return { files: [...files], packages: [...packages], items };
+}
+
+const EXPORT = /^export (?:(?:function|const|type|interface) (\w+)|\{([^}]*)\})/gm;
+let exportedBy: Map<string, string> | undefined;
+
+/** The slug of the component that exports `name`, as the registry's own files say. */
+function componentWith(name: string): string {
+  if (!exportedBy) {
+    exportedBy = new Map();
+    for (const { slug, registryName } of componentDocs)
+      for (const { content } of readItem(registryName).files)
+        for (const [, declared, listed = ""] of content.matchAll(EXPORT))
+          for (const each of (declared ?? listed).split(",")) exportedBy.set(each.trim(), slug);
+  }
+  const slug = exportedBy.get(name);
+  if (!slug) throw new Error(`No component in the registry exports "${name}"`);
+  return slug;
+}
+
+/** What a page's own code, its usage and its examples, imports: our components, and npm packages. */
+function importedOn(doc: ComponentDoc) {
+  const components = new Set<string>();
+  const packages = new Set<string>();
+  for (const code of [usageSnippet(doc), ...doc.examples.map(readExample)]) {
+    for (const [, names = "", from = ""] of code.matchAll(/^import ([^"]*) from "([^"]+)";/gm)) {
+      if (from === "glowyx-ui") {
+        for (const name of names.replace(/^type |[{}]/g, "").split(",")) {
+          const exported = name.trim().replace(/^type | as .+$/g, "");
+          if (exported) components.add(componentWith(exported));
+        }
+      } else if (from !== "react") packages.add(from);
+    }
+  }
+  return { components: [...components], packages: [...packages] };
 }
 
 function ThemeNote() {
@@ -74,7 +99,17 @@ function ThemeNote() {
 
 /** Package / CLI / Manual install instructions for one component. */
 export function InstallTabs({ doc }: { doc: ComponentDoc }) {
-  const { files, packages } = collect(doc.registryName);
+  const { files, packages, items } = collect(doc.registryName);
+  const used = importedOn(doc);
+  // What the page's own code needs beside the component and what comes with it.
+  const others = used.components.filter((slug) => !items.has(slug)).sort();
+  const brought = new Set([doc.registryName, ...others].flatMap((name) => collect(name).packages));
+  const otherPackages = used.packages.filter((name) => !brought.has(name));
+  const otherCommands = [
+    others.length > 0 &&
+      `npx shadcn@latest add ${others.map((slug) => `${REGISTRY_URL}/${slug}.json`).join(" ")}`,
+    otherPackages.length > 0 && `npm install ${otherPackages.join(" ")}`,
+  ].filter(Boolean);
   return (
     <Tabs
       label="Installation"
@@ -84,7 +119,7 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
           content: (
             <div className="flex flex-col gap-3">
               <ThemeNote />
-              <CodeBlock lang="bash" code="npm install glowyx-ui" />
+              <CodeBlock lang="bash" code={["npm install glowyx-ui", ...used.packages].join(" ")} />
               <CodeBlock lang="tsx" code={importStatement(doc.imports, "glowyx-ui")} />
             </div>
           ),
@@ -102,6 +137,15 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
                 installs its packages. Import it from where the CLI put it, such as{" "}
                 <InlineCode>@/components/ui/{doc.registryName}</InlineCode>.
               </P>
+              {otherCommands.length > 0 ? (
+                <>
+                  <P>
+                    The usage and examples on this page also need{" "}
+                    <ComponentLinks slugs={[...others, ...otherPackages]} />:
+                  </P>
+                  <CodeBlock lang="bash" code={otherCommands.join("\n")} />
+                </>
+              ) : null}
             </div>
           ),
         },
@@ -114,7 +158,16 @@ export function InstallTabs({ doc }: { doc: ComponentDoc }) {
                 Install the packages, then copy each file into your project. The imports assume
                 shadcn&apos;s default <InlineCode>@/</InlineCode> aliases.
               </P>
-              <CodeBlock lang="bash" code={`npm install ${packages.join(" ")}`} />
+              <CodeBlock
+                lang="bash"
+                code={`npm install ${[...new Set([...packages, ...used.packages])].join(" ")}`}
+              />
+              {others.length > 0 ? (
+                <P>
+                  The usage and examples on this page also need <ComponentLinks slugs={others} />.
+                  Copy each from its own page.
+                </P>
+              ) : null}
               {files.map(([path, content]) => (
                 <CodeBlock key={path} title={path} lang="tsx" code={content} />
               ))}
