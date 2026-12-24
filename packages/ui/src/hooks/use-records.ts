@@ -96,6 +96,11 @@ interface Change<Row> {
   had: Map<string, Partial<Row>>;
   /** What the server returned for each row, over the patch. */
   saved: Map<string, Partial<Row>>;
+  /**
+   * Once it is saved: the rows, and for an update their fields, in which it is still the last word. What
+   * is saved later takes them away, or an older change would show again once the newer one is over.
+   */
+  rest: Map<string, Partial<Row>>;
   /** The server's rows when the change was saved: from what differs then, theirs is the last word. */
   base: Map<string, Row | undefined>;
   baseIds: readonly string[];
@@ -141,6 +146,7 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
   const first = new Map<string, string>();
 
   const idOf = (row: Row) => latest.getId(row);
+  const byId = (rows: readonly Row[]) => new Map(rows.map((row) => [idOf(row), row]));
   const currentId = (id: string) => given.get(id) ?? id;
   const listOf = (ids: string | readonly string[]) => [
     ...new Set((typeof ids === "string" ? [ids] : ids).map(currentId)),
@@ -167,18 +173,29 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
   /** Whether the server's rows have a saved change in them, or are newer than it. */
   function isOver(change: Change<Row>, base: Map<string, Row>, baseIds: readonly string[]) {
     if (change.status !== "saved") return false;
-    if (change.kind === "remove") return change.ids.every((id) => !base.has(id));
+    const rest = [...change.rest];
+    if (change.kind === "remove") return rest.every(([id]) => !base.has(id));
     if (change.kind === "add") {
-      if (change.ids.every((id) => base.has(id))) return true;
-      // Other rows than then, and ours isn't among them: a filter or another page leaves it out.
-      return latest.onSave !== undefined && !same(baseIds, change.baseIds);
+      const there = change.rows.every((row) => {
+        const id = idOf(row);
+        const [now, then] = [base.get(id), change.base.get(id)];
+        // One that was removed and came back can still be there as it was before all changes.
+        return !change.rest.has(id) || (now && (!then || same(now, row) || !same(now, then)));
+      });
+      if (there) return true;
+      if (!latest.onSave) return false;
+      // Other rows than then, and ours isn't among them: a filter or another page leaves it out. Rows
+      // that came or went by a change made here say nothing: that answer may be older than this one.
+      const ours = new Set(made.flatMap(({ kind, ids }) => (kind === "update" ? [] : ids)));
+      const others = (ids: readonly string[]) => ids.filter((id) => !ours.has(id));
+      return !same(others(baseIds), others(change.baseIds));
     }
-    return change.ids.every((id) => {
+    return rest.every(([id, wanted]) => {
+      const names = namesOf<Row>(wanted);
+      if (names.length === 0) return true;
       if (!base.has(id)) return false;
       const now = base.get(id) as Row;
-      const wanted = { ...change.patch, ...change.saved.get(id) } as Partial<Row>;
       const then = change.base.get(id);
-      const names = namesOf<Row>(wanted);
       return (
         names.every((name) => same(now[name], wanted[name])) ||
         !then ||
@@ -189,7 +206,7 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
 
   function unfinished(rows: readonly Row[]): Change<Row>[] {
     if (!changes.some(({ status }) => status === "saved")) return changes;
-    const base = new Map(rows.map((row) => [idOf(row), row]));
+    const base = byId(rows);
     const ids = [...base.keys()];
     return changes.filter((change) => !isOver(change, base, ids));
   }
@@ -199,18 +216,24 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
     let list = rows;
     for (const change of over) {
       if (change.undone || change.status === "failed") continue;
-      const ids = new Set(change.ids);
+      const saved = change.status === "saved";
+      const ids = new Set(saved ? change.rest.keys() : change.ids);
       if (change.kind === "remove") list = list.filter((row) => !ids.has(idOf(row)));
       else if (change.kind === "update") {
         list = list.map((row) => {
           const id = idOf(row);
-          return ids.has(id) ? { ...row, ...change.patch, ...change.saved.get(id) } : row;
+          return ids.has(id) ? { ...row, ...(saved ? change.rest.get(id) : change.patch) } : row;
         });
       } else {
         const next = [...list];
         change.rows.forEach((row, i) => {
-          if (next.some((each) => idOf(each) === idOf(row))) return;
+          if (!ids.has(idOf(row))) return;
           const places = new Map(next.map((each, at) => [idOf(each), at]));
+          const own = places.get(idOf(row));
+          if (own !== undefined) {
+            next[own] = row;
+            return;
+          }
           const before = change.before[i]?.find((id) => places.has(id));
           const at = before === undefined ? -1 : (places.get(before) ?? -1);
           next.splice(at < 0 ? next.length : at, 0, row);
@@ -240,6 +263,7 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
       status: "queued",
       undone: false,
       saved: new Map(),
+      rest: new Map(),
       base: new Map(),
       baseIds: [],
     };
@@ -290,6 +314,16 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
     const controller = new AbortController();
     change.signal = controller;
     const { id, kind, ids, patch } = change;
+    if (kind === "remove") {
+      // What was on its way for them has come by now, such as the id of a new one.
+      const now = byId(
+        draw(
+          latest.rows,
+          changes.filter((each) => each !== change),
+        ),
+      );
+      change.rows = change.rows.map((row, i) => now.get(ids[i] as string) ?? row);
+    }
     const has = new Set(ids);
     const rows = kind === "update" ? shown().filter((row) => has.has(idOf(row))) : change.rows;
     try {
@@ -323,8 +357,42 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
     }
   }
 
+  /** Later changes of the same fields go back to what was there before one that the server hasn't got. */
+  function forget({ ids, patch = {}, had }: Change<Row>, later: readonly Change<Row>[]) {
+    for (const id of ids) {
+      for (const name of namesOf<Row>(patch)) {
+        const next = later.find(
+          (each) => each.ids.includes(id) && name in (each.patch ?? {}) && each.had.has(id),
+        );
+        const before = had.get(id);
+        if (next && before) next.had.set(id, { ...next.had.get(id), ...pick(before, [name]) });
+      }
+    }
+  }
+
+  const after = (change: Change<Row>) => changes.slice(changes.indexOf(change) + 1);
+
+  /** Takes from what was saved before the rows and fields that are now this change's. */
+  function supersede(change: Change<Row>) {
+    for (const old of changes) {
+      if (old === change || old.status !== "saved") continue;
+      for (const [id, fields] of change.rest) {
+        const left = old.rest.get(id);
+        if (!left) continue;
+        if (change.kind === "update" && old.kind === "update") {
+          const names = namesOf<Row>(left).filter((name) => !(name in (fields as object)));
+          old.rest.set(id, pick(left, names));
+        } else if (change.kind === "update" && old.kind === "add") {
+          old.rows = old.rows.map((row) => (idOf(row) === id ? { ...row, ...fields } : row));
+        } else if (change.kind === "remove" || (change.kind === "add" && old.kind === "remove")) {
+          old.rest.delete(id);
+        }
+      }
+    }
+  }
+
   function finish(change: Change<Row>, answer?: readonly Row[]) {
-    const base = new Map(latest.rows.map((row) => [idOf(row), row]));
+    const base = byId(latest.rows);
     if (change.kind === "add" && answer) {
       change.rows = change.rows.map((row, i) => {
         const saved = answer[i];
@@ -342,25 +410,26 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
         );
         change.saved.set(id, pick(row, names));
       }
-    } else if (change.kind === "remove") {
-      // Nothing that was saved for these rows before may bring them back.
-      changes = changes.filter(
-        (old) => old.status !== "saved" || !old.ids.every((id) => change.ids.includes(id)),
-      );
     }
     change.status = "saved";
     change.baseIds = [...base.keys()];
-    for (const id of change.ids) change.base.set(id, base.get(id));
+    for (const id of change.ids) {
+      change.base.set(id, base.get(id));
+      change.rest.set(id, { ...change.patch, ...change.saved.get(id) } as Partial<Row>);
+    }
+    supersede(change);
     if (change.undone) {
-      changes = changes.filter((each) => each !== change);
       // The opposite of an update is waiting already.
       if (change.kind !== "update") reverse(change);
+      // The server has it until the opposite is saved, and shows it if that is refused.
+      change.undone = false;
       tell();
     } else report(change, "saved");
     send();
   }
 
   function fail(change: Change<Row>, error: unknown) {
+    forget(change, after(change));
     if (change.undone) {
       changes = changes.filter((each) => each !== change);
       tell();
@@ -373,9 +442,9 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
   }
 
   /** Sends the opposite of a change that the server has. `false` when there is nothing to reverse. */
-  function reverse(change: Change<Row>): boolean {
-    const { id: undoes, kind, patch = {} } = change;
-    const now = new Map(shown().map((row) => [idOf(row), row]));
+  function reverse(change: Change<Row>, later: readonly Change<Row>[] = []): boolean {
+    const { id: undoes, kind } = change;
+    const now = byId(shown());
     if (kind === "add") {
       const rows = change.ids.flatMap((id) => now.get(id) ?? []);
       if (rows.length === 0 && !change.undone) return false;
@@ -395,11 +464,15 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
       );
       return true;
     }
-    return reverseUpdate(change, now, namesOf(patch));
+    return reverseUpdate(change, now, later);
   }
 
-  function reverseUpdate(change: Change<Row>, now: Map<string, Row>, names: Names<Row>): boolean {
-    const later = changes.slice(changes.indexOf(change) + 1);
+  function reverseUpdate(
+    change: Change<Row>,
+    now: ReadonlyMap<string, Row>,
+    later: readonly Change<Row>[],
+  ): boolean {
+    const names = namesOf<Row>(change.patch ?? {});
     /** Rows that had the same go back in one change. */
     const groups: { ids: string[]; patch: Partial<Row> }[] = [];
     for (const id of change.ids) {
@@ -407,7 +480,7 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
       const had = change.had.get(id);
       if (!row || !had) continue;
       const wanted = { ...change.patch, ...change.saved.get(id) } as Partial<Row>;
-      // A field that has been set again since belongs to the later change.
+      // A field that has been set again since belongs to the later change, unless that was undone.
       const mine = names.filter(
         (name) =>
           same(row[name], wanted[name]) &&
@@ -415,7 +488,7 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
             (each) =>
               each.kind === "update" &&
               each.status !== "failed" &&
-              !each.undone &&
+              each.undoes === undefined &&
               each.ids.includes(id) &&
               name in (each.patch ?? {}),
           ),
@@ -444,7 +517,7 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
 
   /** What the rows have now in the fields of a patch. Without those that are gone. */
   function hadOf(ids: readonly string[], patch: Partial<Row>) {
-    const rows = new Map(shown().map((row) => [idOf(row), row]));
+    const rows = byId(shown());
     const had = new Map<string, Partial<Row>>();
     for (const id of ids) {
       const row = rows.get(id);
@@ -477,10 +550,12 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
   function undo(changeId: string): boolean {
     const change = made.find(({ id }) => id === changeId);
     if (!change) return false;
+    const later = made.slice(made.indexOf(change) + 1);
     made = made.filter((each) => each !== change);
     const { status, kind, ids } = change;
 
     if (status === "queued" || status === "failed") {
+      if (status === "queued") forget(change, after(change));
       changes = changes.filter(
         (each) =>
           each !== change &&
@@ -506,13 +581,13 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
     }
 
     // The opposite of an update can be sent in any case. Its place is behind the update's own.
-    const reversed = reverse(change);
+    const reversed = reverse(change, later);
     if (!reversed) return false;
     if (status === "sending") {
       change.undone = true;
       change.signal?.abort();
-    } else changes = changes.filter((each) => each !== change);
-    tell();
+      tell();
+    }
     return true;
   }
 
@@ -525,10 +600,11 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
     const again = refused(id);
     if (again.length === 0) return;
     for (const change of again) {
+      // Before it shows again, or it would be its own past.
+      if (change.patch) change.had = hadOf(change.ids, change.patch);
       change.status = "queued";
       change.error = undefined;
       if (change.kind === "add") continue;
-      if (change.patch) change.had = hadOf(change.ids, change.patch);
       // It is the last word now. An added row keeps its place, before what was changed in it.
       changes = [...changes.filter((each) => each !== change), change];
     }
@@ -541,7 +617,10 @@ function createRecords<Row>(options: UseRecordsOptions<Row>) {
     const gone = new Set<string>();
     for (const change of refused(id)) {
       if (change.kind === "add") for (const each of change.ids) gone.add(each);
-      change.ids = change.ids.filter((each) => each !== now);
+      const stays = change.ids.map((each) => each !== now);
+      change.ids = change.ids.filter((_, i) => stays[i]);
+      change.rows = change.rows.filter((_, i) => stays[i]);
+      change.before = change.before.filter((_, i) => stays[i]);
     }
     changes = changes.filter(
       ({ ids, status }) =>

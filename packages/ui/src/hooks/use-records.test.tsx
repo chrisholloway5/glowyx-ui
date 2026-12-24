@@ -110,6 +110,29 @@ describe("in memory", () => {
     expect(ids()).toBe("a b c");
   });
 
+  it("shows the last of two changes to one field, also when that is what the row had", () => {
+    const { row, run } = use();
+    run(({ update }) => update(["a", "b"], { done: true, title: "Same" }));
+    run(({ update }) => update("a", { done: false }));
+    expect(row("a")).toEqual({ id: "a", title: "Same", done: false });
+    expect(row("b")).toEqual({ id: "b", title: "Same", done: true });
+  });
+
+  it("undoes one change after the other, back to the start", () => {
+    const { row, ids, run } = use();
+    const made = ["One", "Two", "Three"].map((title) =>
+      run(({ update }) => update("a", { title })),
+    );
+    const removed = run(({ remove }) => remove("a"));
+    expect(run(({ undo }) => undo(removed))).toBe(true);
+    expect(ids()).toBe("a b c");
+    expect(row("a")?.title).toBe("Three");
+    for (const before of ["Two", "One", "Order the oak"]) {
+      expect(run(({ undo }) => undo(made.pop() ?? ""))).toBe(true);
+      expect(row("a")?.title).toBe(before);
+    }
+  });
+
   it("does nothing for a row that isn't there", () => {
     const { now, run } = use();
     const id = run(({ update }) => update("z", { done: true }));
@@ -257,6 +280,51 @@ describe("saving", () => {
     expect(ids()).toBe("a b c");
   });
 
+  it("shows what the server has when an undo is refused", async () => {
+    const { onSave, call } = server();
+    const { ids, row, now, run } = use({ onSave });
+    const changed = run(({ update }) => update("a", { title: "Oak" }));
+    const removed = run(({ remove }) => remove("b"));
+    await call(0).resolve();
+    await call(1).resolve();
+    run(({ undo }) => undo(changed));
+    run(({ undo }) => undo(removed));
+    expect(ids()).toBe("a b c");
+    await call(2).reject();
+    await call(3).reject();
+    expect(row("a")?.title).toBe("Oak");
+    expect(now().errorOf("a")).toBeInstanceOf(Error);
+    expect(ids()).toBe("a c");
+  });
+
+  it("goes back to what the row had before, not to what was refused", async () => {
+    const { onSave, call } = server();
+    const { row, run } = use({ onSave });
+    run(({ update }) => update("a", { title: "Refused" }));
+    const second = run(({ update }) => update("a", { title: "Oak" }));
+    await call(0).reject();
+    await call(1).resolve();
+    run(({ undo }) => undo(second));
+    expect(call(2).change.patch).toEqual({ title: "Order the oak" });
+
+    const third = run(({ update }) => update("b", { title: "Elm" }));
+    await call(3).reject();
+    run(({ retry }) => retry("b"));
+    await call(4).resolve();
+    expect(run(({ undo }) => undo(third))).toBe(true);
+    expect(row("b")?.title).toBe("Call Ada");
+  });
+
+  it("sends only the rows that are left once some of the refused ones are forgotten", async () => {
+    const { onSave, call } = server();
+    const { run } = use({ onSave });
+    run(({ remove }) => remove(["a", "b"]));
+    await call(0).reject();
+    run(({ dismiss }) => dismiss("a"));
+    run(({ retry }) => retry("b"));
+    expect(call(1).change).toMatchObject({ ids: ["b"], rows: [rows[1]] });
+  });
+
   it("goes on saving after the list has left the page", async () => {
     const { onSave, call, calls } = server();
     const { run, unmount } = use({ onSave });
@@ -300,6 +368,42 @@ describe("an added row", () => {
     refetch(rows);
     expect(ids()).toBe("a b c new");
     refetch([...rows, { id: "s-9", title: "Sweep" }]);
+    expect(ids()).toBe("a b c s-9");
+  });
+
+  it("stays while the rows only gain others that were added here", async () => {
+    const { onSave, call } = server();
+    const { ids, run, refetch } = use({ onSave });
+    run(({ add }) => add({ id: "x", title: "Sweep" }));
+    run(({ add }) => add({ id: "y", title: "Dust" }));
+    await call(0).resolve();
+    await call(1).resolve();
+    // Asked for between the two saves.
+    refetch([...rows, { id: "x", title: "Sweep" }]);
+    expect(ids()).toBe("a b c x y");
+  });
+
+  it("is there once when it was removed, came back and got another id", async () => {
+    const { onSave, call } = server();
+    const { ids, run, refetch } = use({ onSave });
+    const removed = run(({ remove }) => remove("b"));
+    await call(0).resolve();
+    run(({ undo }) => undo(removed));
+    await call(1).resolve([{ id: "s-2", title: "Call Ada" }]);
+    expect(ids()).toBe("a s-2 c");
+    refetch([rows[0] as Task, { id: "s-2", title: "Call Ada" }, rows[2] as Task]);
+    expect(ids()).toBe("a s-2 c");
+  });
+
+  it("is sent and brought back with the server's id when it was removed at once", async () => {
+    const { onSave, call } = server();
+    const { ids, run } = use({ onSave });
+    run(({ add }) => add({ id: "new", title: "Sweep" }));
+    const removed = run(({ remove }) => remove("new"));
+    await call(0).resolve([{ id: "s-9", title: "Sweep" }]);
+    expect(call(1).change).toMatchObject({ ids: ["s-9"], rows: [{ id: "s-9" }] });
+    await call(1).resolve();
+    run(({ undo }) => undo(removed));
     expect(ids()).toBe("a b c s-9");
   });
 
