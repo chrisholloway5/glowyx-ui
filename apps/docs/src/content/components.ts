@@ -1736,7 +1736,7 @@ const descriptionNote = (part: string) => ({
 export const chartColoursNote = {
   id: "chart-colours",
   title: "Chart colours",
-  text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
+  text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at a contrast of 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
 };
 
 /** The motion note Bar Chart and Donut Chart share, about the parts each draws. */
@@ -1762,7 +1762,7 @@ const chartRows = {
   label: {
     type: "string",
     description:
-      "Accessible name of the chart, and of its data cursor and table where it has them.",
+      "Accessible name of the chart, and of its keyboard slider and table where it has them.",
   },
   description: {
     type: "string",
@@ -1842,12 +1842,14 @@ const lineChartSeriesProps = {
   key: { type: "string", description: "The number field this series draws." },
   label: {
     type: "string",
-    description: "Its name in the legend, tooltip, data cursor and table.",
+    description:
+      "Its name in the legend, the tooltip and the table, and in what screen readers read for each value.",
   },
   color: {
     type: "string",
     default: "var(--chart-<n>)",
-    description: "Any CSS colour. Keep it at 3:1 against the surface the chart sits on.",
+    description:
+      "Any CSS colour. Keep it at a contrast of 3:1 against the surface the chart sits on.",
   },
   area: {
     type: "boolean",

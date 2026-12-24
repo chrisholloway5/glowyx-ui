@@ -122,7 +122,7 @@ describe("chart pages", () => {
     expect(chartColoursNote).toEqual({
       id: "chart-colours",
       title: "Chart colours",
-      text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
+      text: "Charts draw their series in five colour tokens, `--chart-1` to `--chart-5`. The Glowyx theme sets each one in light and dark mode at a contrast of 3:1 or more against the card, background and popover colours, and adding a chart brings them. If your app already defines shadcn's chart tokens, the CLI keeps yours: check each at 3:1 against the surface your charts sit on.",
     });
   });
 
@@ -134,6 +134,10 @@ describe("chart pages", () => {
     expect(text("donut-chart")).not.toMatch(/\b(lines|axes|arrow keys|tooltip|bars|columns)\b/i);
     expect(text("line-chart")).not.toMatch(/\b(bars|columns|segments)\b/i);
     expect(text("bar-chart")).not.toMatch(/\b(lines|segments)\b/i);
+  });
+
+  it("calls the plot's one tab stop what the accessibility text calls it", () => {
+    expect(JSON.stringify(charts)).not.toMatch(/data cursor/i);
   });
 
   it("says how to size a sparkline with and without Tailwind", () => {

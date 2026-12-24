@@ -265,9 +265,9 @@ export default function GettingStarted() {
         <P>
           Charts draw their series in five colour tokens, <InlineCode>--chart-1</InlineCode> to{" "}
           <InlineCode>--chart-5</InlineCode>. The Glowyx theme sets each one in light and dark mode
-          at 3:1 or more against the card, background and popover colours, and adding a chart brings
-          them. If your app already defines shadcn&apos;s chart tokens, the CLI keeps yours: check
-          each at 3:1 against the surface your charts sit on.
+          at a contrast of 3:1 or more against the card, background and popover colours, and adding
+          a chart brings them. If your app already defines shadcn&apos;s chart tokens, the CLI keeps
+          yours: check each at 3:1 against the surface your charts sit on.
         </P>
 
         <SubHeading>With an older components.json</SubHeading>

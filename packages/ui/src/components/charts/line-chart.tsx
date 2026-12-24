@@ -42,7 +42,7 @@ export interface LineChartOwnProps<T extends object> {
   index: keyof T & string;
   /** The number fields to draw, one line each, up to five. */
   series: readonly LineChartSeries<NumericKey<T>>[];
-  /** Accessible name of the chart, and of its data cursor and table. */
+  /** Accessible name of the chart, and of its keyboard slider and table. */
   label: string;
   /** What the chart shows, read after its name. */
   description?: string | undefined;

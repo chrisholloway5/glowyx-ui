@@ -38,7 +38,7 @@ export interface BarChartOwnProps<T extends object> {
   index: keyof T & string;
   /** The number fields to draw, one bar in each group, up to three. */
   series: readonly ChartSeries<NumericKey<T>>[];
-  /** Accessible name of the chart, and of its data cursor and table. */
+  /** Accessible name of the chart, and of its keyboard slider and table. */
   label: string;
   /** What the chart shows, read after its name. */
   description?: string | undefined;
