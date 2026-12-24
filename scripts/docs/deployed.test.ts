@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { siteProblems, siteSettings } from "./deployed.ts";
+import { missingCode, siteProblems, siteSettings } from "./deployed.ts";
 
 describe("siteSettings", () => {
   it("builds the plain site for this machine when nothing is set", () => {
@@ -64,6 +64,20 @@ describe("siteProblems", () => {
     expect(await siteProblems(out, "/glowyx-ui")).toEqual([
       "docs/a/index.html points to /blocks/, outside /glowyx-ui",
       "docs/a/index.html points to /glowyx-ui-2/b.png, outside /glowyx-ui",
+    ]);
+  });
+
+  it("leaves alone what reads like a link in the code of a file", async () => {
+    await put("code/examples/link.tsx.html", '<pre>const html = `<a href="/pricing">`</pre>');
+    expect(await siteProblems(out, "/glowyx-ui")).toEqual([]);
+  });
+
+  it.each(["", "/glowyx-ui"])("finds code that a page shows and nobody wrote, %j", async (base) => {
+    await put("code/examples/a.tsx.html", "<pre></pre>");
+    const link = (name: string) => `<a class="b" href="${base}/code/examples/${name}.tsx.html">`;
+    await put("docs/a/index.html", link("a") + link("b") + link("b"));
+    expect(await missingCode(out, base)).toEqual([
+      "docs/a/index.html shows code/examples/b.tsx.html, which isn't there",
     ]);
   });
 

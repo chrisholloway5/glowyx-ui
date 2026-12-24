@@ -32,7 +32,8 @@ export async function siteProblems(out: string, basePath: string): Promise<strin
   const paths = (await readdir(out, { recursive: true })).map((path) => path.replaceAll("\\", "/"));
   const problems = new Set<string>();
   for (const path of paths.sort()) {
-    if (path.endsWith(".html")) {
+    // What reads like a link in the code of a file is its own.
+    if (path.endsWith(".html") && !path.startsWith("code/")) {
       const html = await readFile(join(out, path), "utf8");
       // "/…" but not "//…", which is another site.
       for (const [, target = ""] of html.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
@@ -46,4 +47,19 @@ export async function siteProblems(out: string, basePath: string): Promise<strin
     }
   }
   return [...problems];
+}
+
+/** One line for each file whose code a docs page fetches, and that the site doesn't have. */
+export async function missingCode(out: string, basePath: string): Promise<string[]> {
+  const paths = (await readdir(out, { recursive: true })).map((path) => path.replaceAll("\\", "/"));
+  const there = new Set(paths);
+  const problems: string[] = [];
+  for (const path of paths.filter((each) => /^docs\/.*\.html$/.test(each)).sort()) {
+    const html = await readFile(join(out, path), "utf8");
+    const shown = html.split(` href="${basePath}/code/`).slice(1);
+    for (const file of new Set(shown.map((rest) => rest.slice(0, rest.indexOf('"')))))
+      if (!there.has(`code/${file}`))
+        problems.push(`${path} shows code/${file}, which isn't there`);
+  }
+  return problems;
 }
