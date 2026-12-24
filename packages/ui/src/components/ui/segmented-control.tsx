@@ -91,16 +91,17 @@ const Group = forwardRef<HTMLDivElement, SegmentedControlProps>(function Segment
   const reducedMotion = useReducedMotion();
   // Where the highlight was when somebody chose another segment. Nothing else makes it slide: not
   // the first paint, a form's reset or a value that its owner sets.
-  const start = useRef<DOMRect | null>(null);
+  const start = useRef<{ from: DOMRect; to: unknown } | null>(null);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: each time another segment is chosen
   useEffect(() => {
-    const from = start.current;
+    const slide = start.current;
     start.current = null;
     const group = root.current;
     const item = group?.querySelector(`${slotOf("item")}[data-checked]`);
     if (!group || !item) return;
-    if (from && !reducedMotion) slideFrom(from, item);
+    // Its owner may have refused that one, and set another later.
+    if (slide && slide.to === current && !reducedMotion) slideFrom(slide.from, item);
     // In a row that scrolls, the chosen one is in view. By hand, as scrollIntoView moves the page too.
     const view = group.getBoundingClientRect();
     const { left, right } = item.getBoundingClientRect();
@@ -140,7 +141,7 @@ const Group = forwardRef<HTMLDivElement, SegmentedControlProps>(function Segment
           onValueChange?.(next, details);
           if (details.isCanceled) return;
           const highlight = root.current?.querySelector(`[data-checked] > ${slotOf("highlight")}`);
-          start.current = highlight?.getBoundingClientRect() ?? null;
+          start.current = highlight ? { from: highlight.getBoundingClientRect(), to: next } : null;
           setCurrent(next);
         }}
       />
@@ -207,7 +208,7 @@ export const SegmentedControlItem = forwardRef<HTMLElement, SegmentedControlItem
               // The row cuts off what sticks out, so the ring is inside.
               variant === "line" && "rounded-md focus-visible:ring-inset",
               variant === "outline" &&
-                "border border-input focus-visible:ring-inset data-checked:z-10 aria-invalid:border-destructive",
+                "border border-input focus-visible:ring-inset data-checked:z-10 [[aria-invalid=true]>&]:border-destructive",
               variant === "outline" &&
                 (vertical
                   ? "not-first-of-type:-mt-px first-of-type:rounded-t-md last-of-type:rounded-b-md"

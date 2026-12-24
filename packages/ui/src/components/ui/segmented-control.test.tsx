@@ -191,6 +191,33 @@ describe("SegmentedControl", () => {
     expect(slides).toHaveLength(0);
   });
 
+  it("doesn't slide later on to a value that nobody chose, after a choice that was refused", async () => {
+    const slides = recordAnimate();
+    const { rerender } = render(<Views value="day" />);
+    await userEvent.click(radio("Month"));
+    rerender(<Views value="week" />);
+    expect(slides).toHaveLength(0);
+  });
+
+  it("slides to a choice that its owner takes over later", async () => {
+    const slides = recordAnimate();
+    const { rerender } = render(<Views value="day" />);
+    await userEvent.click(radio("Month"));
+    rerender(<Views value="month" />);
+    expect(slides).toHaveLength(1);
+  });
+
+  it("marks each cell of an outline when the answer is wrong", () => {
+    render(
+      <Field invalid>
+        <FieldLabel>View</FieldLabel>
+        <Views aria-label={undefined} variant="outline" />
+      </Field>,
+    );
+    expect(radio("Day").matches("[aria-invalid=true] > *")).toBe(true);
+    expect(radio("Day")).toHaveClass("[[aria-invalid=true]>&]:border-destructive");
+  });
+
   it("marks the chosen one in the server's markup", () => {
     const page = document.createElement("div");
     page.innerHTML = renderToString(<Views defaultValue="month" />);
