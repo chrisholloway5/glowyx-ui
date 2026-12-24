@@ -1431,6 +1431,19 @@ export {
   type FormSectionTitleProps,
 } from "./components/ui/form-layout.js";
 export { FormValue, type FormValueField, type FormValueProps } from "./components/ui/form-value.js";
+export {
+  GeneratedImage,
+  GeneratedImageActions,
+  type GeneratedImageActionsLabels,
+  type GeneratedImageActionsOwnProps,
+  type GeneratedImageActionsProps,
+  GeneratedImageGroup,
+  type GeneratedImageGroupOwnProps,
+  type GeneratedImageGroupProps,
+  type GeneratedImageLabels,
+  type GeneratedImageOwnProps,
+  type GeneratedImageProps,
+} from "./components/ui/generated-image.js";
 export { Grid, type GridOwnProps, type GridProps } from "./components/ui/grid.js";
 export {
   HoverCard,
@@ -1839,6 +1852,17 @@ export {
   type MeterValueOwnProps,
   type MeterValueProps,
 } from "./components/ui/meter.js";
+export {
+  type AudioDevice,
+  type AudioDeviceKind,
+  type AudioDevicesError,
+  MicrophonePicker,
+  type MicrophonePickerLabels,
+  type MicrophonePickerOwnProps,
+  type MicrophonePickerProps,
+  type UseAudioDevicesReturn,
+  useAudioDevices,
+} from "./components/ui/microphone-picker.js";
 export {
   MobileNav,
   type MobileNavChangeDetails,
@@ -3119,6 +3143,31 @@ export {
   type VirtualListRange,
   type VirtualListScrollOptions,
 } from "./components/ui/virtual-list.js";
+export {
+  VoiceOrb,
+  type VoiceOrbOwnProps,
+  type VoiceOrbProps,
+  type VoiceOrbState,
+} from "./components/ui/voice-orb.js";
+export {
+  type UseBrowserVoicesOptions,
+  type UseBrowserVoicesReturn,
+  useBrowserVoices,
+  VoicePicker,
+  VoicePickerContent,
+  type VoicePickerContentOwnProps,
+  type VoicePickerContentProps,
+  VoicePickerItem,
+  type VoicePickerItemOwnProps,
+  type VoicePickerItemProps,
+  type VoicePickerLabels,
+  type VoicePickerOwnProps,
+  type VoicePickerProps,
+  VoicePickerTrigger,
+  type VoicePickerTriggerOwnProps,
+  type VoicePickerTriggerProps,
+  type VoicePickerVoice,
+} from "./components/ui/voice-picker.js";
 export {
   LiveWaveform,
   type LiveWaveformOwnProps,

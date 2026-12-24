@@ -345,9 +345,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | Name | What it is |
 |---|---|
 | [Conversation Marker](https://chrisholloway5.github.io/glowyx-ui/docs/components/conversation-marker/) | A line between messages: a new day, unread, a change of model, or a point to return to. |
+| [Generated Image](https://chrisholloway5.github.io/glowyx-ui/docs/components/generated-image/) | Keeps the place of a picture that a model is making, then shows it sharp. |
 | [Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/message/) | One turn of a chat: who said it, what they said, and what can be done with it. |
+| [Microphone Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/microphone-picker/) | Lets people choose a microphone or a speaker by name, and test it. |
 | [Model Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/model-mark/) | A neutral mark for a model or its maker, drawn from its name: no logos needed. |
 | [Prompt Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/prompt-input/) | The box people write to an assistant in, with room for files, tools and Send. |
+| [Voice Orb](https://chrisholloway5.github.io/glowyx-ui/docs/components/voice-orb/) | Shows whether a voice assistant listens, thinks or speaks, and moves with the sound. |
+| [Voice Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/voice-picker/) | Lets people hear voices and choose one, in a popup or as cards on the page. |
 
 ## Commerce
 

@@ -361,6 +361,7 @@ import formValueItem from "../content/items/form-value.ts";
 import formatUsageItem from "../content/items/format-usage.ts";
 import funnelChartItem from "../content/items/funnel-chart.ts";
 import funnelChartStepsItem from "../content/items/funnel-chart-steps.ts";
+import generatedImageItem from "../content/items/generated-image.ts";
 import geoProjectionItem from "../content/items/geo-projection.ts";
 import globeLandItem from "../content/items/globe-land.ts";
 import glowItem from "../content/items/glow.ts";
@@ -443,6 +444,7 @@ import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import messageItem from "../content/items/message.ts";
 import meterItem from "../content/items/meter.ts";
+import microphonePickerItem from "../content/items/microphone-picker.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
 import mobileNavItem from "../content/items/mobile-nav.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
@@ -779,6 +781,8 @@ import variantOptionsItem from "../content/items/variant-options.ts";
 import videoEmbedItem from "../content/items/video-embed.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
+import voiceOrbItem from "../content/items/voice-orb.ts";
+import voicePickerItem from "../content/items/voice-picker.ts";
 import volumeIconItem from "../content/items/volume-icon.ts";
 import waffleCellsItem from "../content/items/waffle-cells.ts";
 import waffleChartItem from "../content/items/waffle-chart.ts";
@@ -1064,9 +1068,13 @@ export const items: readonly Item[] = [
   transferProgressIconItem,
   volumeIconItem,
   conversationMarkerItem,
+  generatedImageItem,
   messageItem,
+  microphonePickerItem,
   modelMarkItem,
   promptInputItem,
+  voiceOrbItem,
+  voicePickerItem,
   addToCartButtonItem,
   addOnPickerItem,
   addressDisplayItem,

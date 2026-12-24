@@ -629,6 +629,10 @@
       "types": "./dist/components/charts/funnel-chart.d.ts",
       "default": "./dist/components/charts/funnel-chart.js"
     },
+    "./generated-image": {
+      "types": "./dist/components/ui/generated-image.d.ts",
+      "default": "./dist/components/ui/generated-image.js"
+    },
     "./geo-projection": {
       "types": "./dist/lib/geo-projection.d.ts",
       "default": "./dist/lib/geo-projection.js"
@@ -868,6 +872,10 @@
     "./meter": {
       "types": "./dist/components/ui/meter.d.ts",
       "default": "./dist/components/ui/meter.js"
+    },
+    "./microphone-picker": {
+      "types": "./dist/components/ui/microphone-picker.d.ts",
+      "default": "./dist/components/ui/microphone-picker.js"
     },
     "./mirror-bar-chart": {
       "types": "./dist/components/charts/mirror-bar-chart.d.ts",
@@ -1940,6 +1948,14 @@
     "./virtual-list": {
       "types": "./dist/components/ui/virtual-list.d.ts",
       "default": "./dist/components/ui/virtual-list.js"
+    },
+    "./voice-orb": {
+      "types": "./dist/components/ui/voice-orb.d.ts",
+      "default": "./dist/components/ui/voice-orb.js"
+    },
+    "./voice-picker": {
+      "types": "./dist/components/ui/voice-picker.d.ts",
+      "default": "./dist/components/ui/voice-picker.js"
     },
     "./volume-icon": {
       "types": "./dist/components/icons/volume-icon.d.ts",

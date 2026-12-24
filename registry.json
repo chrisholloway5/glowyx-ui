@@ -3249,6 +3249,18 @@
       ]
     },
     {
+      "name": "generated-image",
+      "type": "registry:ui",
+      "title": "Generated Image",
+      "description": "Keeps the place of a picture that a model is making, then shows it sharp.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/generated-image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:ui",
       "title": "Message",
@@ -3256,6 +3268,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "microphone-picker",
+      "type": "registry:ui",
+      "title": "Microphone Picker",
+      "description": "Lets people choose a microphone or a speaker by name, and test it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/microphone-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3280,6 +3304,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:ui",
+      "title": "Voice Orb",
+      "description": "Shows whether a voice assistant listens, thinks or speaks, and moves with the sound.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/voice-orb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-picker",
+      "type": "registry:ui",
+      "title": "Voice Picker",
+      "description": "Lets people hear voices and choose one, in a popup or as cards on the page.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/voice-picker.tsx",
           "type": "registry:ui"
         }
       ]

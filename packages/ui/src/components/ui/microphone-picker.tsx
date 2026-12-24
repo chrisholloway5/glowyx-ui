@@ -501,6 +501,7 @@ export const MicrophonePicker = forwardRef<HTMLDivElement, MicrophonePickerProps
     const [value, setValue] = useResetValue(key, valueProp, defaultValue);
     const [open, setOpen] = useState(false);
     const [asked, setAsked] = useState(false);
+    const leadsOn = useRef(false);
     const chosenNow = useRef(false);
     const trigger = useRef<HTMLButtonElement>(null);
     const allow = useRef<HTMLButtonElement>(null);
@@ -541,12 +542,13 @@ export const MicrophonePicker = forwardRef<HTMLDivElement, MicrophonePickerProps
 
     const ready = error === null && permission !== "prompt";
     // The button goes when the names are known, and the focus would go with it.
+    if (ready && asked) setAsked(false);
     useEffect(() => {
-      if (!ready || !asked) return;
-      setAsked(false);
+      if (!ready || !leadsOn.current) return;
+      leadsOn.current = false;
       const active = trigger.current?.ownerDocument.activeElement;
       if (!active || active === active.ownerDocument.body) trigger.current?.focus();
-    }, [ready, asked]);
+    }, [ready]);
 
     const [Icon, OffIcon] = icons[kind];
     const hopeless = error === "no-device" || error === "insecure" || error === "unsupported";
@@ -666,6 +668,7 @@ export const MicrophonePicker = forwardRef<HTMLDivElement, MicrophonePickerProps
                   )}
                   onClick={() => {
                     setAsked(true);
+                    leadsOn.current = true;
                     request();
                   }}
                 >

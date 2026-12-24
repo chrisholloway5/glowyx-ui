@@ -193,13 +193,16 @@ function useShown(target: string | undefined) {
     now.current = shown;
   }, [shown]);
 
-  useEffect(() => {
+  const [wanted, setWanted] = useState(target);
+  if (wanted !== target) {
+    setWanted(target);
     // What couldn't be loaded may be there now: a second try can have the same address.
     setBroken(null);
-    if (!target) {
-      setShown(null);
-      return;
-    }
+    if (!target) setShown(null);
+  }
+
+  useEffect(() => {
+    if (!target) return;
     if (now.current?.src === target) return;
     let over = false;
     decoded(target).then(
