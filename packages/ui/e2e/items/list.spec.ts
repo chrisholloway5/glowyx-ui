@@ -9,6 +9,8 @@ const column = (list: Locator, number: string) =>
   list.evaluate((list, number) => {
     const probe = document.createElement("span");
     probe.style.fontVariantNumeric = "tabular-nums";
+    // Out of the text, or a narrow item would break it in two.
+    probe.style.position = "absolute";
     probe.textContent = `${number}.`;
     list.lastElementChild?.append(probe);
     const { width } = probe.getBoundingClientRect();
