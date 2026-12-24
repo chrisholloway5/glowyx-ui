@@ -10,7 +10,7 @@ export const SHARES = "share";
 /** The one that every other page shows, by its address on the site. */
 export const SITE_SHARE = "/glowyx-ui.jpg";
 
-/** How many drawn pieces get a share image of their own. Each costs the site about 40 kB. */
+/** How many drawn pieces get a share image of their own. Each costs the site about 50 kB. */
 const DRAWN = 200;
 
 /** How many other pieces are built with each. */
