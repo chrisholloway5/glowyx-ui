@@ -25,7 +25,10 @@ export interface ShapeSheet {
   endsAtThemes?: boolean;
   /** Rules in the same layer, after the classes. */
   layered?: string;
-  /** Rules in no layer, which win over a component's own classes. */
+  /**
+   * Rules in no layer, which win over a component's own classes. Each stands `inside` a class of the file: a
+   * page that imports the file and has none of its classes has to stay as it was.
+   */
   rules?: string;
 }
 
@@ -37,6 +40,30 @@ export const twice = (name: string) => `.${name}.${name}`;
 
 /** On an element of a page, and on the element that holds a shadow root. */
 export const on = (name: string) => `:host(${twice(name)}),\n${twice(name)}`;
+
+/** Any of these classes, without their dots. */
+const any = (names: readonly string[]) => {
+  const all = names.map((name) => `.${name}`).join(", ");
+  return names.length === 1 ? all : `:is(${all})`;
+};
+
+/**
+ * What has one of these classes, and all that is in it, in a shadow root too. It stands at the end of a
+ * selector and gives it no weight. A part inside that has another class of the file is in it as well: the
+ * rule reads a variable there, which that class has set or taken away.
+ */
+export const inside = (...names: readonly string[]) => {
+  const one = any(names);
+  return `:where(${one}, ${one} *, :host(${one}) *)`;
+};
+
+/** The same for the classes that give one of these variables. */
+export const insideThatSets = (classes: ShapeSheet["classes"], ...variables: readonly string[]) =>
+  inside(
+    ...Object.entries(classes)
+      .filter(([, values]) => variables.some((variable) => values[variable] !== undefined))
+      .map(([name]) => name),
+  );
 
 export const lines = (values: Values) =>
   Object.entries(values)

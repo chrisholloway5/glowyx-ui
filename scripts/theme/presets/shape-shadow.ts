@@ -1,5 +1,13 @@
 /** preset-shadow.css: six kinds of depth, from a flat sheet to cut card. */
-import { lines, type ShapeSheet, usage, type Values, variablesOf } from "./shape-sheet.ts";
+import {
+  inside,
+  insideThatSets,
+  lines,
+  type ShapeSheet,
+  usage,
+  type Values,
+  variablesOf,
+} from "./shape-sheet.ts";
 
 /** So much of the shadow's colour, and twice as much at night, where a shadow is hardly seen. */
 const dark = (percent: number) =>
@@ -79,10 +87,12 @@ const depths: Readonly<Record<string, Values>> = {
 };
 
 const names = variablesOf({ classes: depths });
-const others = Object.keys(depths)
-  .filter((name) => name !== "depth-hard")
+const but = (without: string) => Object.keys(depths).filter((name) => name !== without);
+const others = but("depth-hard")
   .map((name) => `.${name}`)
   .join(", ");
+const changed = inside(...but("depth-quiet"));
+const hard = inside("depth-hard");
 
 /** Tailwind's own shadows, for a part that says nothing: exactly what its class gives. */
 const own = (layers: readonly string[], opacity: number) =>
@@ -96,6 +106,8 @@ const steps = {
 /** What a class changes in some state, such as under the pointer, is left to it. */
 const unless = (kind: string) => `:not([class*=":${kind}-"])`;
 const free = unless("shadow");
+/** A line with a colour of its own on one side, as `border-l-primary` gives it, stays as it is. */
+const plain = `:not(${['[class*=":border-"]', ...[..."lrsetbxy"].map((side) => `[class*="border-${side}-"]`)].join(", ")})`;
 
 export const shadow: ShapeSheet = {
   id: "preset-shadow",
@@ -112,8 +124,10 @@ ${lines(depths["depth-hard"] ?? {})}
 }
 
 /* A wireframe is flat, whatever is around it or in it. */
-.wireframe.wireframe.wireframe,
-.wireframe.wireframe.wireframe [class*="depth-"] {
+.wireframe.wireframe.wireframe${changed},
+.wireframe.wireframe.wireframe :is(${but("")
+    .map((name) => `.${name}`)
+    .join(", ")}) {
 ${names.map((name) => `--${name}: initial;`).join("\n")}
 }`,
   // In no layer and after styles.css, so that they win over the component's own classes. What has no
@@ -121,32 +135,37 @@ ${names.map((name) => `--${name}: initial;`).join("\n")}
   rules: `${Object.entries(steps)
     .map(
       ([step, value]) =>
-        `[class~="shadow-${step}"]${free} {\n--tw-shadow: var(--glowyx-shadow-${{ xs: "control", sm: "card", md: "popup", lg: "popup" }[step]}, ${value});\n}`,
+        `[class~="shadow-${step}"]${free}${changed} {\n--tw-shadow: var(--glowyx-shadow-${{ xs: "control", sm: "card", md: "popup", lg: "popup" }[step]}, ${value});\n}`,
     )
     .join("\n\n")}
 
 /* A card has the smallest step in a colour of its own. */
-[class~="shadow-xs"][class~="bg-card"]${free} {
+[class~="shadow-xs"][class~="bg-card"]${free}${changed} {
 --tw-shadow: var(--glowyx-shadow-card, ${steps.xs});
 }
 
-[class~="bg-card"]${unless("bg")} {
+[class~="bg-card"]${unless("bg")}${insideThatSets(depths, "glowyx-depth-step", "glowyx-depth-lift")} {
 background-color: color-mix(in oklab, var(--card), var(--foreground) calc(var(--glowyx-depth-step, 0%) + var(--glowyx-depth-lift, 0%) * var(--glow-dark, 0)));
 }
 
-[class~="border-border"]${unless("border")} {
+[class~="border-border"]${plain}${insideThatSets(depths, "glowyx-depth-ink")} {
 border-color: color-mix(in oklab, var(--border), var(--foreground) var(--glowyx-depth-ink, 0%));
 }
 
 /* A button goes down into its shadow. */
-[data-slot="button"][class~="shadow-xs"]:active:not(:disabled, [data-disabled]) {
+[data-slot="button"][class~="shadow-xs"]:active:not(:disabled, [data-disabled], [class*="active:translate-"])${hard} {
 --tw-shadow: var(--glowyx-depth-pressed, var(--glowyx-shadow-control, ${steps.xs}));
 translate: var(--glowyx-depth-press, 0) var(--glowyx-depth-press, 0);
 }
 
-/* Room for a shadow like a shape, so that a box that scrolls doesn't cut it. A margin of yours wins. */
-:where([class~="bg-card"][class~="shadow-xs"]):not([class*=" m-"], [class*=" mx-"], [class*=" my-"], [class*=" me-"], [class*=" mr-"], [class*=" mb-"], [class*="-m"]) {
+/*
+ * Room for a shadow like a shape, so that a box that scrolls doesn't cut it. Under every class for a margin
+ * or a gap, which stand in Tailwind's next layer. Without Tailwind, styles.css has the same rule.
+ */
+@layer components {
+[class~="bg-card"][class~="shadow-xs"]${hard} {
 margin-inline-end: var(--glowyx-depth-room, 0);
 margin-block-end: var(--glowyx-depth-room, 0);
+}
 }`,
 };
