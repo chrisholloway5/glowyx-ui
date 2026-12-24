@@ -591,6 +591,7 @@ import passkeyJsonItem from "../content/items/passkey-json.ts";
 import passwordFieldItem from "../content/items/password-field.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
 import payButtonItem from "../content/items/pay-button.ts";
+import paymentCardItem from "../content/items/payment-card.ts";
 import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
 import paymentMarkItem from "../content/items/payment-mark.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
@@ -668,6 +669,7 @@ import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
 import returnsPickerItem from "../content/items/returns-picker.ts";
+import reviewCardItem from "../content/items/review-card.ts";
 import ridgelineChartItem from "../content/items/ridgeline-chart.ts";
 import rotatingTextItem from "../content/items/rotating-text.ts";
 import runStatusItem from "../content/items/run-status.ts";
@@ -967,6 +969,7 @@ import useWhyRenderItem from "../content/items/use-why-render.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantMatrixItem from "../content/items/variant-matrix.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
+import variantPickerItem from "../content/items/variant-picker.ts";
 import videoEmbedItem from "../content/items/video-embed.ts";
 import videoPlayerItem from "../content/items/video-player.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
@@ -1380,6 +1383,7 @@ export const items: readonly Item[] = [
   orderCardItem,
   orderSummaryItem,
   payButtonItem,
+  paymentCardItem,
   paymentFieldFrameItem,
   paymentMarkItem,
   pickupPickerItem,
@@ -1389,11 +1393,13 @@ export const items: readonly Item[] = [
   quantityStepperItem,
   ratingSummaryItem,
   returnsPickerItem,
+  reviewCardItem,
   seatPickerItem,
   stickyBuyBarItem,
   stockStatusItem,
   subscriptionOptionsItem,
   variantMatrixItem,
+  variantPickerItem,
   wishlistButtonItem,
   analyticsDashboardItem,
   effectGlassItem,

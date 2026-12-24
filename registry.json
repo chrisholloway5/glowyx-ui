@@ -4620,6 +4620,18 @@
       ]
     },
     {
+      "name": "payment-card",
+      "type": "registry:ui",
+      "title": "Payment Card",
+      "description": "Draws a saved bank card: name, last four digits and date. It takes no data.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/payment-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "payment-field-frame",
       "type": "registry:ui",
       "title": "Payment Field Frame",
@@ -4728,6 +4740,18 @@
       ]
     },
     {
+      "name": "review-card",
+      "type": "registry:ui",
+      "title": "Review Card",
+      "description": "One customer's review: stars, words, pictures, what they bought and a reply.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/review-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "seat-picker",
       "type": "registry:ui",
       "title": "Seat Picker",
@@ -4783,6 +4807,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/variant-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "variant-picker",
+      "type": "registry:ui",
+      "title": "Variant Picker",
+      "description": "Chooses colour, size and other options of a product, and shows what is left.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/variant-picker.tsx",
           "type": "registry:ui"
         }
       ]

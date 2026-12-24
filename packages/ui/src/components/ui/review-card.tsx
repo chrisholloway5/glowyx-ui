@@ -745,7 +745,7 @@ export interface ReviewListOwnProps
   /** What stands there without a review. Default `"No reviews yet."`. */
   emptyLabel?: ReactNode | undefined;
   /** The words of the button that loads more. */
-  loadMoreLabels?: LoadMoreOwnProps["labels"];
+  loadMoreLabels?: LoadMoreOwnProps["labels"] | undefined;
   /** A ReviewCard for each review, with a `key`. */
   children?: ReactNode | undefined;
 }

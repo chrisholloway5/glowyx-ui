@@ -464,6 +464,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Order Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/order-card/) | One past order in a list: its state, day, goods, total and what can be done. |
 | [Order Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/order-summary/) | What an order costs, row by row: goods, discount, delivery, tax and the total. |
 | [Pay Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/pay-button/) | The last button of a checkout: says the sum, pays once, and never leaves it unclear. |
+| [Payment Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-card/) | Draws a saved bank card: name, last four digits and date. It takes no data. |
 | [Payment Field Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-field-frame/) | Makes a payment provider's own card fields look and behave like your other fields. |
 | [Payment Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/payment-mark/) | A small neutral mark for a way to pay: card, bank, wallet, invoice or cash. |
 | [Pickup Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/pickup-picker/) | Finds a shop or a parcel station near by, with its hours, distance and stock. |
@@ -473,11 +474,13 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Quantity Stepper](https://chrisholloway5.github.io/glowyx-ui/docs/components/quantity-stepper/) | Changes how many of something are wanted, down to none, with a bin at one. |
 | [Rating Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating-summary/) | The average score, how the stars are spread, and a filter by stars. |
 | [Returns Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/returns-picker/) | Picks what to send back from an order: which, how many, why, and what comes back. |
+| [Review Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/review-card/) | One customer's review: stars, words, pictures, what they bought and a reply. |
 | [Seat Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/seat-picker/) | Chooses seats on a plan of a hall, a bus or a plane, by hand or the best ones free. |
 | [Sticky Buy Bar](https://chrisholloway5.github.io/glowyx-ui/docs/components/sticky-buy-bar/) | Keeps the buy button at hand once the main one has scrolled out of sight. |
 | [Stock Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/stock-status/) | Says whether something can be bought: in stock, a few left, to order or gone. |
 | [Subscription Options](https://chrisholloway5.github.io/glowyx-ui/docs/components/subscription-options/) | Chooses between buying once and getting it regularly, with how often and what it saves. |
 | [Variant Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/variant-matrix/) | Orders many variants at once: sizes across, colours down, a number in each cell. |
+| [Variant Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/variant-picker/) | Chooses colour, size and other options of a product, and shows what is left. |
 | [Wishlist Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
 
 ## App templates

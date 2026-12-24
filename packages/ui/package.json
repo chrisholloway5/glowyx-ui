@@ -1301,6 +1301,10 @@
       "types": "./dist/components/ui/pay-button.d.ts",
       "default": "./dist/components/ui/pay-button.js"
     },
+    "./payment-card": {
+      "types": "./dist/components/ui/payment-card.d.ts",
+      "default": "./dist/components/ui/payment-card.js"
+    },
     "./payment-field-frame": {
       "types": "./dist/components/ui/payment-field-frame.d.ts",
       "default": "./dist/components/ui/payment-field-frame.js"
@@ -1556,6 +1560,10 @@
     "./returns-picker": {
       "types": "./dist/components/ui/returns-picker.d.ts",
       "default": "./dist/components/ui/returns-picker.js"
+    },
+    "./review-card": {
+      "types": "./dist/components/ui/review-card.d.ts",
+      "default": "./dist/components/ui/review-card.js"
     },
     "./ridgeline-chart": {
       "types": "./dist/components/charts/ridgeline-chart.d.ts",
@@ -2476,6 +2484,10 @@
     "./variant-options": {
       "types": "./dist/lib/variant-options.d.ts",
       "default": "./dist/lib/variant-options.js"
+    },
+    "./variant-picker": {
+      "types": "./dist/components/ui/variant-picker.d.ts",
+      "default": "./dist/components/ui/variant-picker.js"
     },
     "./video-embed": {
       "types": "./dist/components/ui/video-embed.d.ts",

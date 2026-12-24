@@ -35,3 +35,11 @@ test("a refused form goes to the first option that nobody has chosen", async ({ 
   await send.click();
   await expect(page.getByText("Sent: Sea 250 ml")).toBeVisible();
 });
+
+test("long words wrap in the label and in the values", async ({ page }) => {
+  await openPage(page);
+  const wide = await page
+    .getByRole("group", { name: "Long words" })
+    .evaluate((root) => root.scrollWidth - root.clientWidth);
+  expect(wide).toBeLessThanOrEqual(8); // The tick stands out by 6px.
+});

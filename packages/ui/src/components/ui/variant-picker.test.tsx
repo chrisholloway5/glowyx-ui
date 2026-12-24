@@ -217,6 +217,37 @@ describe("VariantPicker", () => {
     expect(screen.getByRole("status")).toHaveTextContent(/^Red, M: sold out$/);
   });
 
+  it("says nothing about a press that its owner didn't take", () => {
+    vi.useFakeTimers();
+    render(
+      <VariantPicker
+        options={options}
+        variants={variants}
+        value={{ Colour: "Red", Size: "S" }}
+        onValueChange={() => {}}
+      />,
+    );
+    fireEvent.click(radio("Green"));
+    act(() => vi.advanceTimersByTime(600));
+    expect(checked()).toEqual(["Red", "S"]);
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("doesn't blame the only value for a pair that was never made", () => {
+    render(
+      <VariantPicker
+        options={[...options, { name: "Cloth", values: [{ value: "Linen" }] }]}
+        variants={variants.map((each) => ({
+          ...each,
+          options: { ...each.options, Cloth: "Linen" },
+        }))}
+        defaultValue={{ Colour: "Blue", Size: "XL" }}
+      />,
+    );
+    expect(screen.getByText("Linen")).toBeVisible();
+    expect(screen.queryByText(/^Linen,/)).toBeNull();
+  });
+
   it("writes an option with a single value as text, and counts it as chosen", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
@@ -251,6 +282,8 @@ describe("VariantPicker", () => {
     expect(names()).toEqual(["No 1", "No 2", "No 3", "No 9"]);
     await user.click(radio("No 1"));
     expect(names()).toEqual(["No 1", "No 2", "No 3", "No 9"]);
+    // Or a page from right to left writes "8+".
+    expect(screen.getByText("+8")).toHaveAttribute("dir", "auto");
     await user.click(screen.getByRole("button", { name: "+8 more, Colour" }));
     expect(names()).toHaveLength(12);
     expect(radio("No 4")).toHaveFocus();

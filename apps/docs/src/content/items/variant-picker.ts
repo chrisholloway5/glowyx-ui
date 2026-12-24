@@ -77,7 +77,8 @@ const pickerProps: PropDocs<VariantPickerOwnProps> = {
   required: {
     type: "boolean",
     default: "false",
-    description: "Holds the form back until a variant is chosen.",
+    description:
+      "Holds the form back until a variant is chosen. With an empty list of variants there is never one: then check the value yourself.",
   },
   disabled: { type: "boolean", default: "false", description: "Takes everything out of use." },
   labels: {

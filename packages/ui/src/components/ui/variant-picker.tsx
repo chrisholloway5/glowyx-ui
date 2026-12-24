@@ -123,7 +123,10 @@ export interface VariantPickerOwnProps<Variant extends ProductVariant = ProductV
   name?: string | undefined;
   /** The id of a form that isn't around it. */
   form?: string | undefined;
-  /** Holds the form back until a variant is chosen. Default `false`. */
+  /**
+   * Holds the form back until a variant is chosen. Default `false`. With an empty list there is never one:
+   * then check `value` yourself.
+   */
   required?: boolean | undefined;
   /** Takes everything out of use. Default `false`. */
   disabled?: boolean | undefined;
@@ -279,10 +282,19 @@ const Root = forwardRef<HTMLDivElement, VariantPickerProps>(function VariantPick
    * The option somebody goes through, what was chosen before that, and where they are now. Who looks at
    * one colour after another keeps their size, also when one of the colours isn't made in it.
    */
-  const [run, setRun] = useState<{ name: string; from: Chosen; to: Chosen; key: number } | null>(
-    null,
-  );
+  const [run, setRun] = useState<{
+    name: string;
+    from: Chosen;
+    to: Chosen;
+    key: number;
+    message: string;
+  } | null>(null);
   const goesOn = run?.key === key && sameChoice(run.to, chosen) ? run : null;
+
+  // Not in the press itself: an owner may not take it, and then nothing has changed.
+  useEffect(() => {
+    if (goesOn?.message) announce(goesOn.message);
+  }, [goesOn, announce]);
 
   const findValue = (option: ProductOption, value: string | undefined) =>
     option.values.find((each) => each.value === value);
@@ -295,7 +307,7 @@ const Root = forwardRef<HTMLDivElement, VariantPickerProps>(function VariantPick
   const choose: Picker["choose"] = (option, value, details) => {
     const from = goesOn?.name === option.name ? goesOn.from : chosen;
     let next: Chosen = { ...from, [option.name]: value };
-    if (optionStates([...options], variants, next)[option.name]?.[value] === "missing") {
+    if (optionStates(options, variants, next)[option.name]?.[value] === "missing") {
       const near = nearestVariant(variants, options, next, option.name);
       // Only what was chosen moves. An option that is still open stays open.
       if (near)
@@ -316,17 +328,18 @@ const Root = forwardRef<HTMLDivElement, VariantPickerProps>(function VariantPick
     );
     if (details.isCanceled) return;
     setCurrent(next);
-    setRun({ name: option.name, from, to: next, key });
-    if (!speaks || (!found && others.length === 0)) return;
-    announce(
-      words.message({
-        moved: others.map((each) => ({ option: titleOf(each), value: readable(each, next) })),
-        names: found ? options.map((each) => readable(each, next)) : [],
-        price: found?.price !== undefined && money.currency ? money.format(found.price) : undefined,
-        stock: found && stockText?.(found),
-        soldOut: found?.available === false,
-      }),
-    );
+    const message =
+      speaks && (found || others.length > 0)
+        ? words.message({
+            moved: others.map((each) => ({ option: titleOf(each), value: readable(each, next) })),
+            names: found ? options.map((each) => readable(each, next)) : [],
+            price:
+              found?.price !== undefined && money.currency ? money.format(found.price) : undefined,
+            stock: found && stockText?.(found),
+            soldOut: found?.available === false,
+          })
+        : "";
+    setRun({ name: option.name, from, to: next, key, message });
   };
 
   /** What a form gives the focus to: the first option that is still open. */
@@ -491,7 +504,8 @@ export const VariantOptionLabel = forwardRef<HTMLElement, VariantOptionLabelProp
     const { option, look, action, pointed } = context;
     const named = (value: string | null | undefined) => {
       const found = option.values.find((each) => each.value === value);
-      return found && picker.fullName(option, found);
+      // An only value is a fact about the product. What doesn't fit is the choice of another option.
+      return found && (option.values.length > 1 ? picker.fullName(option, found) : nameOf(found));
     };
     const chosen = picker.chosen[option.name];
     const before = picker.before[option.name];
@@ -504,7 +518,7 @@ export const VariantOptionLabel = forwardRef<HTMLElement, VariantOptionLabelProp
         ...props,
         children: (
           <>
-            <span data-slot="variant-option-name" className="font-medium">
+            <span data-slot="variant-option-name" className="min-w-0 font-medium wrap-anywhere">
               {children ?? titleOf(option)}
             </span>
             <span
@@ -518,7 +532,7 @@ export const VariantOptionLabel = forwardRef<HTMLElement, VariantOptionLabelProp
             {was && !pointed && (
               <span
                 data-slot="variant-option-before"
-                className="rounded-sm bg-muted px-1.5 text-xs/5 forced-colors:border"
+                className="min-w-0 rounded-sm bg-muted px-1.5 text-xs/5 wrap-anywhere forced-colors:border"
               >
                 {picker.words.changedFrom(nameOf(was))}
               </span>
@@ -857,7 +871,10 @@ export const VariantOptionValues = forwardRef<HTMLDivElement, VariantOptionValue
                 look === "swatch" ? "rounded-full" : chipCorners,
               )}
             >
-              {words.more(late.length)}
+              {/* Or a page from right to left writes "4+". */}
+              <span dir="auto" data-slot="variant-option-more-text">
+                {words.more(late.length)}
+              </span>
             </button>
           )}
         </BaseRadioGroup>

@@ -21,6 +21,8 @@ const variants = ["Sea", "Sand", "Night over sand"].flatMap((glaze) =>
   })),
 );
 
+const word = "Donaudampfschifffahrtsgesellschaftskapitänsmützenabzeichen";
+
 function App() {
   const [sent, setSent] = useState("");
   return (
@@ -37,6 +39,12 @@ function App() {
           <FieldError match="valueMissing">Choose a glaze and a volume.</FieldError>
         </Field>
         <Button type="submit">Send</Button>
+        <VariantPicker
+          aria-label="Long words"
+          options={[{ name: word, values: [{ value: `${word}-1` }, { value: `${word}-2` }] }]}
+          variants={[]}
+          defaultValue={{ [word]: `${word}-1` }}
+        />
         <output>{sent && `Sent: ${sent}`}</output>
       </Form>
     </div>
