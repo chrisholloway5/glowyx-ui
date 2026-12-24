@@ -198,6 +198,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Tab Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/tab-nav/) | Links that look like tabs, for the pages of one thing: overview, activity, settings. |
 | [Table of Contents](https://chrisholloway5.github.io/glowyx-ui/docs/components/table-of-contents/) | Lists a page's headings beside the text and marks the one being read. |
 | [Tabs](https://chrisholloway5.github.io/glowyx-ui/docs/components/tabs/) | Panels of content shown one at a time, chosen from a row of tabs. |
+| [Toolbar](https://chrisholloway5.github.io/glowyx-ui/docs/components/toolbar/) | A row of tools with one Tab stop, for editors, tables and canvases. |
 
 ## Layout
 

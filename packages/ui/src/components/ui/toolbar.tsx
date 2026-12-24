@@ -103,10 +103,10 @@ interface Entry {
   /** The icon and the words. Of a group only its name. */
   text: ReactNode;
   priority: number | undefined;
-  disabled?: boolean;
-  isPressed?: boolean;
+  disabled?: boolean | undefined;
+  isPressed?: boolean | undefined;
   shortcut?: string | undefined;
-  menuItem?: ReactNode;
+  menuItem?: ReactNode | undefined;
 }
 
 /** One child of a toolbar with a menu, with the tools that it turned out to hold. */
@@ -687,13 +687,13 @@ interface ToolProps {
    * With `overflow="menu"`: what stands for it in the menu, such as a MenuSub. Default: an item with its
    * icon and its words. A tool with a popup of its own has none, and stays in the row without this.
    */
-  menuItem?: ReactNode;
+  menuItem?: ReactNode | undefined;
 }
 
 interface ToolShellProps extends ToolProps {
   kind: "button" | "toggle" | "link";
   disabled: boolean;
-  isPressed?: boolean;
+  isPressed?: boolean | undefined;
   id: string | undefined;
   names: { "aria-label"?: string | undefined; "aria-labelledby"?: string | undefined };
   describedBy: string | undefined;
@@ -985,7 +985,7 @@ export interface ToolbarInputOwnProps {
    * With `overflow="menu"`: what stands for it in the menu, such as an item that opens a dialog.
    * Without this the field always stays in the row.
    */
-  menuItem?: ReactNode;
+  menuItem?: ReactNode | undefined;
 }
 export type ToolbarInputProps = ToolbarInputOwnProps &
   Omit<BaseToolbar.Input.Props, keyof ToolbarInputOwnProps | "size" | "aria-label">;

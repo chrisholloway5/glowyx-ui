@@ -1845,6 +1845,10 @@
       "types": "./dist/components/ui/tabs.d.ts",
       "default": "./dist/components/ui/tabs.js"
     },
+    "./tabs-variants": {
+      "types": "./dist/components/ui/tabs-variants.d.ts",
+      "default": "./dist/components/ui/tabs-variants.js"
+    },
     "./tag": {
       "types": "./dist/components/ui/tag.d.ts",
       "default": "./dist/components/ui/tag.js"
@@ -1976,6 +1980,10 @@
     "./tool-picker": {
       "types": "./dist/components/ui/tool-picker.d.ts",
       "default": "./dist/components/ui/tool-picker.js"
+    },
+    "./toolbar": {
+      "types": "./dist/components/ui/toolbar.d.ts",
+      "default": "./dist/components/ui/toolbar.js"
     },
     "./tooltip": {
       "types": "./dist/components/ui/tooltip.d.ts",

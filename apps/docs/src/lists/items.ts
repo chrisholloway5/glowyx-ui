@@ -769,6 +769,8 @@ import tableFileItem from "../content/items/table-file.ts";
 import tableModelItem from "../content/items/table-model.ts";
 import tableOfContentsItem from "../content/items/table-of-contents.ts";
 import tabsItem from "../content/items/tabs.ts";
+import tabsRowItem from "../content/items/tabs-row.ts";
+import tabsVariantsItem from "../content/items/tabs-variants.ts";
 import tagItem from "../content/items/tag.ts";
 import tagsInputItem from "../content/items/tags-input.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
@@ -812,6 +814,7 @@ import toneStylesItem from "../content/items/tone-styles.ts";
 import toolApprovalItem from "../content/items/tool-approval.ts";
 import toolApprovalTextItem from "../content/items/tool-approval-text.ts";
 import toolPickerItem from "../content/items/tool-picker.ts";
+import toolbarItem from "../content/items/toolbar.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import tornadoChartItem from "../content/items/tornado-chart.ts";
@@ -1161,6 +1164,7 @@ export const items: readonly Item[] = [
   tabNavItem,
   tableOfContentsItem,
   tabsItem,
+  toolbarItem,
   aspectRatioItem,
   containerItem,
   gridItem,
@@ -1917,6 +1921,8 @@ export const items: readonly Item[] = [
   tableAddressItem,
   tableFileItem,
   tableModelItem,
+  tabsRowItem,
+  tabsVariantsItem,
   taskPartsItem,
   textCopiesItem,
   textHueItem,

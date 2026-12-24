@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->409 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->410 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -135,7 +135,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Dates and times** (21): Calendar, Calendar Parts, Date Field, Date Picker, Date Presets, Date Range Field, Date Range Picker, Date Strip, Local Time, Month Picker, Opening Hours, Period Picker [and 9 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#dates)
 - **Data display** (33): Avatar, Badge, Card, Code Block, Command Snippet, Comment, Data Table Bulk Bar, Data Table Filters, Data Table Pagination, Data Table Toolbar, Data Table Views, Description List [and 21 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#data-display)
 - **Media** (24): Audio Player, Avatar Extras, Avatar Upload, Browser Frame, Call Grid, Camera Capture, Device Frame, Document Viewer, Figure, Image, Image Compare, Image Cropper [and 12 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#media)
-- **Navigation** (24): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Load More, Menubar, Mobile Nav, Nav Levels [and 12 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#navigation)
+- **Navigation** (25): Accordion, App Shell, Back to Top, Bottom Nav, Breadcrumbs, Breadcrumbs Menu, Collapsible, Command, Load More, Menubar, Mobile Nav, Nav Levels [and 13 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#navigation)
 - **Layout** (17): Aspect Ratio, Container, Grid, Labelled Separator, Layout Item, List and Detail, Overflow List, Resizable Panels, Scroll Area, Scroll Fade, Scroll Row, Separator [and 5 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#layout)
 - **Overlays** (19): Alert Dialog, Bottom Sheet, Confirm, Confirm Popover, Context Menu, Dialog, Dialog Host, Dialog Layout, Drawer, Drawer Layout, Hover Card, Menu [and 7 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#overlays)
 - **Feedback** (29): Alert, Alert Actions, Banner, Callout, Circular Progress, Connection Notice, Cookie Consent, Empty State, Error Boundary, Feedback Prompt, Floating Card, Inline Message [and 17 more](https://chrisholloway5.github.io/glowyx-ui/docs/components/#feedback)
@@ -153,7 +153,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->19,709 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->19,894 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

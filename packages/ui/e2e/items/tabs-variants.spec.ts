@@ -121,7 +121,8 @@ test("the row with a menu settles at every width, down to one tab", async ({ pag
         return (last?.x ?? 0) + (last?.width ?? 0) <= (box?.x ?? 0) + (box?.width ?? 0) + 0.5;
       }, `${width}`)
       .toBe(true);
-    expect(await isInView(section, "Staff"), `${width}`).toBe(true);
+    // The row is measured a frame after its width has changed.
+    await expect.poll(() => isInView(section, "Staff"), `${width}`).toBe(true);
   }
   await setWidth(section, 1000);
   await expect(section.getByRole("tab")).toHaveCount(7);

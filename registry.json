@@ -2023,6 +2023,19 @@
       ]
     },
     {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of tools with one Tab stop, for editors, tables and canvases.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["menu", "scroll-fade", "tooltip", "tooltip-extras"]
+    },
+    {
       "name": "aspect-ratio",
       "type": "registry:ui",
       "title": "Aspect Ratio",
@@ -11704,6 +11717,30 @@
         {
           "path": "packages/ui/src/lib/table-model.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tabs-row",
+      "type": "registry:lib",
+      "title": "Tabs Row",
+      "description": "The looks of a list of Tabs, and what it does with tabs that have no room.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tabs-row.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tabs-variants",
+      "type": "registry:component",
+      "title": "Tabs Variants",
+      "description": "The indicator that glides between Tabs, and the counts in them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tabs-variants.tsx",
+          "type": "registry:ui"
         }
       ]
     },

@@ -344,6 +344,7 @@ export const drawings = {
   "toggle-group": () => import("../variants/toggle-group.tsx"),
   "tool-approval": () => import("../variants/tool-approval.tsx"),
   "tool-picker": () => import("../variants/tool-picker.tsx"),
+  toolbar: () => import("../variants/toolbar.tsx"),
   "tooltip-extras": () => import("../variants/tooltip-extras.tsx"),
   "tornado-chart": () => import("../variants/tornado-chart.tsx"),
   "trace-chart": () => import("../variants/trace-chart.tsx"),

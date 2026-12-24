@@ -4075,11 +4075,19 @@ export {
   TabsContent,
   type TabsContentProps,
   TabsList,
+  type TabsListOwnProps,
   type TabsListProps,
   type TabsProps,
   TabsTrigger,
   type TabsTriggerProps,
 } from "./components/ui/tabs.js";
+export {
+  TabsCount,
+  type TabsCountOwnProps,
+  type TabsCountProps,
+  TabsIndicator,
+  type TabsIndicatorProps,
+} from "./components/ui/tabs-variants.js";
 export {
   Tag,
   TagGroup,
@@ -4261,6 +4269,33 @@ export {
   type ToolPickerTriggerOwnProps,
   type ToolPickerTriggerProps,
 } from "./components/ui/tool-picker.js";
+export {
+  Toolbar,
+  ToolbarButton,
+  type ToolbarButtonOwnProps,
+  type ToolbarButtonProps,
+  ToolbarGroup,
+  type ToolbarGroupOwnProps,
+  type ToolbarGroupProps,
+  ToolbarInput,
+  type ToolbarInputOwnProps,
+  type ToolbarInputProps,
+  ToolbarLink,
+  type ToolbarLinkOwnProps,
+  type ToolbarLinkProps,
+  type ToolbarOwnProps,
+  type ToolbarProps,
+  ToolbarSeparator,
+  type ToolbarSeparatorProps,
+  ToolbarSpacer,
+  type ToolbarSpacerProps,
+  ToolbarToggle,
+  ToolbarToggleGroup,
+  type ToolbarToggleGroupOwnProps,
+  type ToolbarToggleGroupProps,
+  type ToolbarToggleOwnProps,
+  type ToolbarToggleProps,
+} from "./components/ui/toolbar.js";
 export {
   Tooltip,
   TooltipContent,
@@ -5588,6 +5623,7 @@ export {
   type TableSnapshot,
   type TableTextOptions,
 } from "./lib/table-model.js";
+export type { TabsListLabels } from "./lib/tabs-row.js";
 export { textCopies } from "./lib/text-copies.js";
 export { type Hue, hueClasses, hueFor } from "./lib/text-hue.js";
 export {
