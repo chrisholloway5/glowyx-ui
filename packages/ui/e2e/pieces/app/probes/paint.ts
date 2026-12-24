@@ -1,5 +1,6 @@
 import { frames } from "./calm.ts";
 import { describe } from "./describe.ts";
+import { paints, shows } from "./sight.ts";
 
 export interface Graphic {
   /** Its number among all elements. */
@@ -18,14 +19,6 @@ const decorative = (el: Element) => {
   return hidden !== null && !hidden.closest(control);
 };
 
-/** Whether it shows, and is more than the pixel that text for screen readers only takes. */
-function shows(el: Element): boolean {
-  if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
-  const { width, height } = el.getBoundingClientRect();
-  if (width <= 1.5 && height <= 1.5) return false;
-  return getComputedStyle(el).clipPath !== "inset(50%)";
-}
-
 const overlap = (a: Graphic["box"], b: Graphic["box"]) =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
@@ -37,9 +30,8 @@ const everything = () => Array.from(document.body.querySelectorAll<HTMLElement>(
  * or the track that a thumb runs in. A box round words isn't: without its colour the words are left.
  */
 function isGraphic(el: Element): boolean {
-  if (el.matches("script, style, br, title, desc, defs *") || decorative(el) || !shows(el)) {
-    return false;
-  }
+  if (el.matches("script, style, br, title, desc, defs *") || decorative(el)) return false;
+  if (!shows(el) || !paints(el)) return false;
   if (!Array.from(el.children).some(shows)) return true;
   if (el.textContent?.trim() || el instanceof SVGElement) return false;
   return el.closest(control) !== null || !el.querySelector("svg, img, canvas, video");

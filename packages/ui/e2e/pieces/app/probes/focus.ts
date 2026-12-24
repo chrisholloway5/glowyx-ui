@@ -1,5 +1,6 @@
 import { frames } from "./calm.ts";
 import { describe, few } from "./describe.ts";
+import { clear } from "./sight.ts";
 
 const looks = [
   "outline",
@@ -43,9 +44,6 @@ function look(style: CSSStyleDeclaration): string {
     })
     .join("|");
 }
-
-/** Whether a colour, or what names one, is see-through. */
-const clear = (value: string) => /\btransparent\b|rgba\([^)]*, 0\)|\/ 0(\.0+)?%?\)/.test(value);
 
 /** The look of an element and of all that could show its focus for it: what is in, beside and around it. */
 function lookAround(el: Element): string {

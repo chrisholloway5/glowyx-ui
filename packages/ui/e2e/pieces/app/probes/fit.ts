@@ -1,12 +1,6 @@
 import { frames, settle } from "./calm.ts";
 import { describe, few } from "./describe.ts";
-
-/** Text for screen readers only, or in something that is closed. */
-const unseen = (box: DOMRect) => box.width <= 1 || box.height <= 1;
-
-/** Whether an element can be seen at all: not hidden, not transparent, in no closed part. */
-const visible = (el: Element) =>
-  el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+import { shows } from "./sight.ts";
 
 /** Every text the page shows, with its boxes. */
 function texts(): { node: Node; parent: Element; boxes: DOMRect[] }[] {
@@ -15,10 +9,12 @@ function texts(): { node: Node; parent: Element; boxes: DOMRect[] }[] {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement;
     if (!node.textContent?.trim() || !parent || parent.closest("script, style, option")) continue;
-    if (!visible(parent)) continue;
+    if (!shows(parent)) continue;
     const range = document.createRange();
     range.selectNodeContents(node);
-    const boxes = Array.from(range.getClientRects()).filter((box) => !unseen(box));
+    const boxes = Array.from(range.getClientRects()).filter(
+      (box) => box.width > 1 && box.height > 1,
+    );
     if (boxes.length > 0) found.push({ node, parent, boxes });
   }
   return found;
@@ -42,7 +38,6 @@ function cutOf(parent: Element, boxes: DOMRect[]): Cut | undefined {
   for (let el: Element | null = parent; el && el !== document.body; el = el.parentElement) {
     const style = getComputedStyle(el);
     const box = el.getBoundingClientRect();
-    if (el.clientWidth <= 1 && el.clientHeight <= 1 && style.overflow !== "visible") return;
     if (style.textOverflow === "ellipsis" || style.webkitLineClamp !== "none") return;
     if (style.display === "inline") continue;
     if (/auto|scroll/.test(style.overflowX)) checkX = false;
@@ -86,7 +81,7 @@ export function sideways(): string[] {
     return Math.max(box.right - width, -box.left);
   };
   const out = Array.from(document.body.querySelectorAll("*"))
-    .filter((el) => visible(el) && past(el) > 0)
+    .filter((el) => shows(el) && past(el) > 0)
     // The one that starts it: what holds it and fits, or is only as wide as it, says less.
     .filter((el) => !Array.from(el.children).some((child) => past(child) >= past(el)))
     .sort((a, b) => past(b) - past(a))

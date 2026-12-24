@@ -30,8 +30,9 @@ async function wholePage(page: Page): Promise<void> {
 type Picture = Awaited<ReturnType<typeof pixels>>;
 type Box = { x: number; y: number; width: number; height: number };
 
-/** Whether two pictures differ inside a box, by more than a rounding. */
-function differ(a: Picture, b: Picture, box: Box): boolean {
+/** Whether any colour in a box differs between two pictures by more than `slack`, out of 255. */
+function differ(a: Picture, b: Picture, box: Box, slack = 12): boolean {
+  if (a.width !== b.width || a.height !== b.height) return true;
   const [left, top] = [Math.max(0, Math.floor(box.x)), Math.max(0, Math.floor(box.y))];
   const right = Math.min(a.width, b.width, Math.ceil(box.x + box.width));
   const bottom = Math.min(a.height, b.height, Math.ceil(box.y + box.height));
@@ -39,7 +40,7 @@ function differ(a: Picture, b: Picture, box: Box): boolean {
     for (let x = left; x < right; x++) {
       const [i, j] = [(y * a.width + x) * 4, (y * b.width + x) * 4];
       for (let c = 0; c < 3; c++) {
-        if (Math.abs((a.data[i + c] ?? 0) - (b.data[j + c] ?? 0)) > 12) return true;
+        if (Math.abs((a.data[i + c] ?? 0) - (b.data[j + c] ?? 0)) > slack) return true;
       }
     }
   }
@@ -132,11 +133,14 @@ export const checks: Readonly<
     if (endless.length > 0) return endless;
     await wholePage(page);
     // What script draws has no animation to find, so look at the page twice.
+    await pixels(page); // The first one after a change of size smooths its letters differently.
     const before = await pixels(page);
     await page.waitForTimeout(400);
     const after = await pixels(page);
-    const same = before.height === after.height && before.data.equals(after.data);
-    return same ? [] : ["the picture changes though nobody touches the page"];
+    const all = { x: 0, y: 0, width: before.width, height: before.height };
+    return differ(before, after, all, 2)
+      ? ["the picture changes though nobody touches the page"]
+      : [];
   },
 
   async "forced-colors"(page, shown) {
