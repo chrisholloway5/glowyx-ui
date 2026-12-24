@@ -187,24 +187,34 @@ function Codes({ codes }: { codes: string[] }) {
   ));
 }
 
+/** On a phone two columns would break every name, so each cell is a line with its column's name before it. */
+const cell =
+  "align-top leading-7 max-sm:grid max-sm:grid-cols-[4.5rem_minmax(0,1fr)] max-sm:gap-x-3 max-sm:p-0 max-sm:before:text-muted-foreground max-sm:before:text-xs max-sm:before:leading-7";
+
 export function ShadcnNames() {
   return (
-    <Table aria-label="Names that differ from shadcn/ui" className="max-sm:table-fixed">
-      <TableHeader>
+    <Table aria-label="Names that differ from shadcn/ui" className="max-sm:block">
+      <TableHeader className="max-sm:sr-only">
         <TableRow>
           <TableHead scope="col">shadcn/ui</TableHead>
           <TableHead scope="col">Glowyx UI</TableHead>
         </TableRow>
       </TableHeader>
-      <TableBody>
+      <TableBody className="max-sm:block">
         {shadcnNames.map((row) => (
-          <TableRow key={row.shadcn.join()}>
-            <TableCell className="align-top leading-7">
-              <Codes codes={row.shadcn} />
+          <TableRow key={row.shadcn.join()} className="max-sm:block max-sm:py-3">
+            <TableCell className={`${cell} max-sm:before:content-['shadcn/ui'/'']`}>
+              <div className="col-start-2">
+                <Codes codes={row.shadcn} />
+              </div>
             </TableCell>
-            <TableCell className="align-top leading-7">
-              <Codes codes={row.glowyx} />
-              {row.note ? <p className="mt-1 text-muted-foreground leading-5">{row.note}</p> : null}
+            <TableCell className={`${cell} max-sm:before:content-['Glowyx_UI'/'']`}>
+              <div className="col-start-2">
+                <Codes codes={row.glowyx} />
+                {row.note ? (
+                  <p className="mt-1 text-pretty text-muted-foreground leading-5">{row.note}</p>
+                ) : null}
+              </div>
             </TableCell>
           </TableRow>
         ))}
