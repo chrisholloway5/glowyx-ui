@@ -155,6 +155,45 @@ describe("useOverflowItems", () => {
     },
   );
 
+  it("lets a long row go on in the next frame when each item that goes makes the button wider", () => {
+    // Each time the button has room for all but one of what it names. React gives up on fifty in a row.
+    const labels = Array.from({ length: 60 }, (_, index) => `Item ${index}`);
+    render(<Row labels={labels} width={3589} moreWidth={(hidden) => 61 * hidden} />);
+    act(() => vi.advanceTimersByTime(16 * 15));
+    expect(hidden()).toBe(labels.join());
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("comes to rest when it takes many answers to get back to the first", () => {
+    // It hides 21, 22, 23, 24 and 25, each time for a wider button. Then all seem to fit, as each is
+    // only 10px wide out of the row, and it starts again.
+    const style = document.head.appendChild(document.createElement("style"));
+    style.textContent = "button { width: 90px } button[inert] { width: 10px }";
+    onTestFinished(() => style.remove());
+    const labels = Array.from({ length: 40 }, (_, index) => `Item ${index}`);
+    const moreWidth = (hidden: number) => (hidden < 25 ? 100 * hidden - 1960 : 1);
+    render(<Row labels={labels} width={1990} itemStyle={{ width: "" }} moreWidth={moreWidth} />);
+    act(() => vi.advanceTimersByTime(16 * 5));
+    expect(hidden()).toBe(labels.slice(15).join());
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("follows an item that gets wider and narrower time after time", () => {
+    render(<Row width={270} />);
+    for (const [width, expected] of Array.from({ length: 4 }).flatMap(
+      () =>
+        [
+          [50, "Delete"],
+          [60, "Move,Delete"],
+        ] as const,
+    )) {
+      item("Reply").style.width = `${width}px`;
+      act(() => triggerResize(item("Reply")));
+      act(() => vi.advanceTimersByTime(16));
+      expect(hidden()).toBe(expected);
+    }
+  });
+
   it("measures an item whose size changes, once a frame", () => {
     render(<Row />);
     item("Reply").style.width = "60px";

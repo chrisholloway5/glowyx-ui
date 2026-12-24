@@ -147,6 +147,8 @@ function createRow(measureSoon: () => void) {
      * new answer.
      */
     stale: true,
+    /** How many new answers there were in a row. */
+    turns: 0,
     frame: 0,
     changed() {
       row.stale = true;
@@ -205,10 +207,8 @@ export function useOverflowItems({
   const moreWidth = useRef(0);
   /** The sizes of the last measure, and how often they were met in a row. */
   const met = useRef({ sizes: "", times: 0 });
-  /** The sizes when it came to rest. `undefined` while each answer is still a new one. */
-  const rest = useRef<string | undefined>("");
-  /** How many new answers there were since something else changed the sizes. */
-  const turns = useRef(0);
+  /** What it gave a new answer to, since something else changed the sizes. */
+  const past = useRef<string[]>([]);
   const focusMore = useRef(false);
 
   const ranks = Array.from({ length: count }, (_, index) => priority?.(index) ?? 0);
@@ -219,7 +219,8 @@ export function useOverflowItems({
     measure.current = (commit) => {
       cancelAnimationFrame(row.frame);
       row.frame = 0;
-      const { box, items, more } = row;
+      const { box, items, more, turns } = row;
+      row.turns = 0;
       if (!box) return;
 
       // All reading first, then all writing.
@@ -237,8 +238,8 @@ export function useOverflowItems({
         else if (getComputedStyle(item).display !== "none") return;
       }
       const sizes = [asked, room, gap, ...widths].join();
+      if (!turns && sizes !== met.current.sizes) past.current = [];
       met.current = { sizes, times: sizes === met.current.sizes ? met.current.times + 1 : 0 };
-      if (rest.current !== undefined && rest.current !== sizes) turns.current = 0;
       const now = (more && widthOf(more)) || moreWidth.current;
       // "+11" may be narrower than "+10", and each then asks for the other. When only the button goes
       // on changing, its widest holds.
@@ -260,15 +261,18 @@ export function useOverflowItems({
         }
       }
       // Some items are wider in the row than out of it: as wide as the row itself in a list that isn't
-      // laid out in a line. They would come and go for ever, so after a few turns none comes back.
-      if (turns.current > 9) {
-        for (const index of hidden) if (ranks[index] !== Infinity) leaving.add(index);
+      // laid out in a line. They would come and go for ever, so where it has been before, none comes.
+      const here = [asked, room, ...hidden].join();
+      if (past.current.includes(here)) {
+        for (const index of hidden) if ((ranks[index] ?? Infinity) !== Infinity) leaving.add(index);
       }
       const next = new Set([...leaving].sort((a, b) => a - b));
       // Hiding changes the sizes, so a new answer is looked at once more, before anybody sees it.
       row.stale = !isSame(hidden, next);
-      if (row.stale) turns.current++;
-      rest.current = row.stale ? undefined : sizes;
+      if (row.stale) {
+        past.current.push(here);
+        row.turns = turns + 1;
+      }
 
       const hadFocus = [...next].some((index) => holdsFocus(items.get(index)));
       const first = [...items].find(([index, item]) => row.isHidden(item) && !next.has(index))?.[1];
@@ -287,7 +291,11 @@ export function useOverflowItems({
     };
 
     moveToMore();
-    if (row.stale || answered.current !== asked) measure.current((update) => update());
+    if (!row.stale && answered.current === asked) return;
+    // A button that names what is hidden grows with each item, and may push out the next. React gives
+    // up on fifty of these in a row, so after each five it goes on in the next frame.
+    if (!row.turns || row.turns % 5) measure.current((update) => update());
+    else row.changed();
   });
 
   return {
