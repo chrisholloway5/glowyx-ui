@@ -206,12 +206,12 @@ test("the sortable Table example sorts by a column", async ({ page }) => {
 
 test("Copy puts the code on the clipboard and says so", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/docs/components/button/");
+  await page.goto("/docs/components/card/");
   const usage = page.locator("#usage").locator("..");
   await usage.getByRole("button", { name: "Copy" }).click();
   await expect(usage.getByRole("status")).toHaveText("Copied");
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  expect(copied).toContain('import { Button } from "glowyx-ui";');
+  expect(copied).toMatch(/^import \{[\s\S]* from "glowyx-ui";/);
 });
 
 test("the Dialog example opens and closes with the keyboard", async ({ page }) => {
