@@ -107,7 +107,7 @@ The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/
 
 | Workflow | What it does |
 |---|---|
-| Docs site | Builds and deploys the site on a push to `main` and once a day, then checks what is live |
+| Docs site | On a push to `main` and once a day: takes the pictures of new and changed pieces, builds and deploys the site, then checks what is live |
 | Guides | Follows each install guide in an empty folder, weekly and when a guide changes |
 | Release | Checks a version and stages it on npm, for the owner to approve |
 | CodeQL | Security scanning of code and workflows |

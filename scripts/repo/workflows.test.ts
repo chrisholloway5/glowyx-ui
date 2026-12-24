@@ -8,6 +8,35 @@ const repo = join(import.meta.dirname, "..", "..");
 const folder = join(repo, ".github", "workflows");
 const workflow = (name: string) => readFileSync(join(folder, name), "utf8");
 
+/** The text of each job, by its id. */
+function jobsOf(name: string): Map<string, string> {
+  const [, text = ""] = workflow(name).split(/^jobs:$/m);
+  const jobs = text.split(/^ {2}(?=[\w-]+:$)/m).slice(1);
+  return new Map(jobs.map((job) => [job.slice(0, job.indexOf(":")), job]));
+}
+
+const stepsOf = (job: string) => job.split(/^ {6}- /m).slice(1);
+const minutesOf = (text: string) => Number(/timeout-minutes: (\d+)/.exec(text)?.[1]);
+
+// Without one a job that hangs stops a merge, a deploy or a release for six hours.
+it.each(["ci.yml", "docs.yml", "guides.yml"])("%s gives every job a time to be done by", (name) => {
+  const jobs = jobsOf(name);
+  expect(jobs.size).toBeGreaterThan(0);
+  for (const [id, job] of jobs) expect(job, id).toMatch(/^ {4}timeout-minutes: \d\d$/m);
+});
+
+// A cache is found only under the very paths that it was kept with.
+it("every cache is found again: one key, one list of folders", () => {
+  const kept = new Map<string, Set<string>>();
+  for (const step of ["docs.yml", "ci.yml"].flatMap((name) => stepsOf(workflow(name)))) {
+    const [, key] = /^ +key: (glowyx-\w+)-/m.exec(step) ?? [];
+    const [, paths] = /^ +path: ((?:\|\n(?: {12}.+\n)+)|.+\n)/m.exec(step) ?? [];
+    if (key) kept.set(key, new Set([...(kept.get(key) ?? []), paths ?? ""]));
+  }
+  expect([...kept.keys()].sort()).toEqual(["glowyx-code", "glowyx-fonts", "glowyx-pictures"]);
+  for (const [key, paths] of kept) expect([...paths], key).toHaveLength(1);
+});
+
 describe("the docs site's address", () => {
   // docs.yml runs after a merge, so ci.yml has to try the same build before one.
   it.each(["docs.yml", "ci.yml"])("is the package's homepage in %s", (name) => {
@@ -89,10 +118,8 @@ describe("ci.yml", () => {
 
 describe("docs.yml", () => {
   const text = workflow("docs.yml");
-  const [, jobs = ""] = text.split(/^jobs:$/m);
-  const jobOf = (id: string) =>
-    jobs.split(/^ {2}(?=[\w-]+:$)/m).find((job) => job.startsWith(`${id}:`)) ?? "";
-  const build = jobOf("build");
+  const jobs = jobsOf("docs.yml");
+  const build = jobs.get("build") ?? "";
 
   it("runs once a day, because the site says what npm has", () => {
     expect(text).toContain('schedule:\n    - cron: "17 5 * * *"\n');
@@ -105,13 +132,22 @@ describe("docs.yml", () => {
     expect(build.indexOf(ask)).toBeLessThan(build.indexOf("npm run docs:build"));
   });
 
-  it("goes online without pictures when none are to be taken, or some failed", () => {
-    expect(jobOf("pictures")).toContain("if: needs.plan.outputs.jobs != '[]'\n");
-    expect(jobOf("pictures")).toContain("    continue-on-error: true\n");
-    // Without these words a job is skipped when one long before it was.
-    expect(build).toMatch(/^ {4}if: \$\{\{ !cancelled\(\) \}\}$/m);
-    expect(jobOf("deploy")).toMatch(/!cancelled\(\) && needs\.build\.result == 'success'/);
-    expect(jobOf("live")).toMatch(/!cancelled\(\) && needs\.deploy\.result == 'success'/);
+  it("takes the pictures that are missing before it builds, and goes online without them if it must", () => {
+    const [counting = -1, taking = -1, building = -1] = [
+      "pictures.ts --count",
+      "pictures.ts --minutes",
+      "npm run docs:build",
+    ].map((words) => stepsOf(build).findIndex((step) => step.includes(words)));
+    expect(counting).toBeGreaterThan(0);
+    expect(taking).toBe(counting + 1);
+    expect(building).toBeGreaterThan(taking);
+    const step = stepsOf(build)[taking] ?? "";
+    expect(step).toContain("if: steps.pictures.outputs.missing != '0'\n");
+    expect(step).toContain("continue-on-error: true\n");
+    // It stops by itself first. If it hangs it is stopped, and there is still time for the site.
+    const [, itself] = /--minutes (\d+)/.exec(step) ?? [];
+    expect(Number(itself)).toBeLessThan(minutesOf(step));
+    expect(minutesOf(step)).toBeLessThan(minutesOf(build) - 20);
   });
 
   it("deploys nothing that is over its limits", () => {
@@ -124,7 +160,9 @@ describe("docs.yml", () => {
   it("assigns the fingerprints on a line of their own before they are written", () => {
     expect(build).toMatch(/^ +expected=\$\(node scripts\/docs\/check-live\.ts --note\)$/m);
     expect(text).not.toMatch(/echo .*\$\(node/);
-    expect(jobOf("live")).toMatch(/- run: node scripts\/docs\/check-live\.ts\n +env:\n +EXPECTED:/);
+    expect(jobs.get("live")).toMatch(
+      /- run: node scripts\/docs\/check-live\.ts\n +env:\n +EXPECTED:/,
+    );
   });
 
   it("restores what is kept in node_modules after npm ci, which empties it", () => {
