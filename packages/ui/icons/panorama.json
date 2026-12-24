@@ -1,0 +1,21 @@
+{
+  "id": "panorama",
+  "title": "Panorama",
+  "category": "media",
+  "tags": ["wide photo", "landscape", "view", "horizon"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M2.25 6.25a1.5 1.5 0 0 1 2-1.5c5 1.75 10.5 1.75 15.5 0a1.5 1.5 0 0 1 2 1.5v11.5a1.5 1.5 0 0 1-2 1.5c-5-1.75-10.5-1.75-15.5 0a1.5 1.5 0 0 1-2-1.5z"
+    },
+    {
+      "role": "dot",
+      "circle": [7, 10.25, 1.25]
+    },
+    {
+      "role": "cut",
+      "points": [[8.5, 15.25], [13.5, 10.5], [18.25, 15.25]],
+      "r": 0.75
+    }
+  ]
+}

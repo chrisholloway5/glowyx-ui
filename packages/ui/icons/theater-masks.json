@@ -1,0 +1,37 @@
+{
+  "id": "theater-masks",
+  "title": "Theater masks",
+  "category": "media",
+  "tags": ["theatre", "drama", "comedy", "play", "performance"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M9.75 3.75c4 1.25 8 1.25 12 0v6a6 6 0 0 1-12 0z"
+    },
+    {
+      "role": "dot",
+      "circle": [17.75, 8, 1.25]
+    },
+    {
+      "role": "cut",
+      "path": "M16.5 12.25c.5-.75 1.25-1 2-1"
+    },
+    {
+      "role": "body",
+      "path": "M2.25 9.75c3.75 1.25 7.5 1.25 11.25 0v5.25c0 4-2.5 6.75-5.5 6.75s-5.75-2.75-5.75-6.75z",
+      "clear": 1.5
+    },
+    {
+      "role": "dot",
+      "circle": [5.75, 14.25, 1.25]
+    },
+    {
+      "role": "dot",
+      "circle": [10, 14.25, 1.25]
+    },
+    {
+      "role": "cut",
+      "path": "M5.75 17.5c1 1.25 3.25 1.25 4.25 0"
+    }
+  ]
+}

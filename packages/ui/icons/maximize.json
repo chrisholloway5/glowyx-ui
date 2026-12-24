@@ -1,0 +1,13 @@
+{
+  "id": "maximize",
+  "title": "Maximize",
+  "category": "media",
+  "tags": ["full screen", "fullscreen", "enlarge", "expand"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 9], [3.75, 3.75, 3], [9, 3.75]],
+      "repeat": [4, 12, 12]
+    }
+  ]
+}

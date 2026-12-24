@@ -1,0 +1,33 @@
+{
+  "id": "exposure",
+  "title": "Exposure",
+  "category": "media",
+  "tags": ["brightness", "light", "ev", "compensation"],
+  "shapes": [
+    {
+      "part": "square"
+    },
+    {
+      "role": "cut",
+      "line": [5, 19, 19, 5],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [3.75, 20.25, 20.25, 3.75],
+      "only": "solid"
+    },
+    {
+      "role": "cut",
+      "line": [6.75, 8.25, 9.75, 8.25]
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 6.75, 8.25, 9.75]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 15.75, 17.25, 15.75]
+    }
+  ]
+}

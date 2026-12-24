@@ -1,0 +1,32 @@
+{
+  "id": "image-user",
+  "title": "Portrait photo",
+  "category": "media",
+  "tags": ["portrait mode", "passport photo", "headshot", "profile photo"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 2.25, 16.5, 19.5, 3]
+    },
+    {
+      "role": "cut",
+      "circle": [12, 9, 3],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "path": "M6.75 21.75v-1.5a4.5 4.5 0 0 1 4.5-4.5h1.5a4.5 4.5 0 0 1 4.5 4.5v1.5",
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 9, 3.5],
+      "only": "solid"
+    },
+    {
+      "role": "dot",
+      "path": "M6.75 19.25a4.5 4.5 0 0 1 4.5-4.5h1.5a4.5 4.5 0 0 1 4.5 4.5 1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1z",
+      "only": "solid"
+    }
+  ]
+}

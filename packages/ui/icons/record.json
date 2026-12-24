@@ -1,0 +1,26 @@
+{
+  "id": "record",
+  "title": "Record",
+  "category": "media",
+  "tags": ["recording", "rec", "capture", "start recording"],
+  "shapes": [
+    {
+      "part": "disc"
+    },
+    {
+      "role": "dot",
+      "circle": [12, 12, 5.25],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "circle": [12, 12, 8.25],
+      "only": "solid"
+    },
+    {
+      "role": "body",
+      "circle": [12, 12, 5.25],
+      "only": "solid"
+    }
+  ]
+}

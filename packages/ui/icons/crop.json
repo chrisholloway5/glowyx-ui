@@ -1,0 +1,28 @@
+{
+  "id": "crop",
+  "title": "Crop",
+  "category": "media",
+  "tags": ["trim", "cut", "resize image", "frame"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[6.75, 6.75], [17.25, 6.75, 0.75], [17.25, 17.25], [6.75, 17.25, 0.75]],
+      "close": true
+    },
+    {
+      "role": "hole",
+      "rect": [7, 7, 10, 10, 0],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "points": [[6.75, 2.25], [6.75, 17.25], [21.75, 17.25]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "points": [[2.25, 6.75], [17.25, 6.75], [17.25, 21.75]],
+      "r": 0.75
+    }
+  ]
+}

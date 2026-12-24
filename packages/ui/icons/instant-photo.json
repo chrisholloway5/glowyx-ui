@@ -1,0 +1,16 @@
+{
+  "id": "instant-photo",
+  "title": "Instant photo",
+  "category": "media",
+  "tags": ["print", "snapshot", "memory", "retro photo"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [3.75, 2.25, 16.5, 19.5, 3]
+    },
+    {
+      "role": "hole",
+      "rect": [6.75, 5.25, 10.5, 10.5, 1]
+    }
+  ]
+}

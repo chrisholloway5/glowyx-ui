@@ -1,0 +1,15 @@
+{
+  "id": "stop",
+  "title": "Stop",
+  "category": "media",
+  "tags": ["end", "halt", "finish", "cancel run"],
+  "allow": {
+    "size": "smaller than the square icon on purpose, so that the two aren't confused"
+  },
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [5.25, 5.25, 13.5, 13.5, 3]
+    }
+  ]
+}

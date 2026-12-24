@@ -1,0 +1,30 @@
+{
+  "id": "playback-speed",
+  "title": "Playback speed",
+  "category": "media",
+  "tags": ["faster", "slower", "rate", "2x"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[9.75, 7.5], [17.25, 12], [9.75, 16.5]],
+      "r": 1.25,
+      "close": true
+    },
+    {
+      "role": "line",
+      "arc": [12, 12, 9.75, 270, 450]
+    },
+    {
+      "role": "line",
+      "arc": [12, 12, 9.75, 108, 144]
+    },
+    {
+      "role": "line",
+      "arc": [12, 12, 9.75, 162, 198]
+    },
+    {
+      "role": "line",
+      "arc": [12, 12, 9.75, 216, 252]
+    }
+  ]
+}

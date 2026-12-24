@@ -1,0 +1,16 @@
+{
+  "id": "saturation",
+  "title": "Saturation",
+  "category": "media",
+  "tags": ["color intensity", "vibrance", "colour strength", "tone"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M11 2.75a1.5 1.5 0 0 1 2 0c3 2.75 6.5 7 6.5 11.5a7.5 7.5 0 0 1-15 0c0-4.5 3.5-8.75 6.5-11.5z"
+    },
+    {
+      "role": "dot",
+      "path": "M7 12.75h10a5.25 5.25 0 1 1-10 0z"
+    }
+  ]
+}

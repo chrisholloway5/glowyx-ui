@@ -1,0 +1,32 @@
+{
+  "id": "director-chair",
+  "title": "Director's chair",
+  "category": "media",
+  "tags": ["filmmaker", "movie set", "producer", "studio"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [5.25, 2.25, 13.5, 4.5, 1.5]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 5.25, 5.25, 11.25]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 5.25, 18.75, 11.25]
+    },
+    {
+      "role": "body",
+      "rect": [3.75, 11.25, 16.5, 4.5, 1.5]
+    },
+    {
+      "role": "line",
+      "line": [5.25, 15.75, 18.75, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [18.75, 15.75, 5.25, 21.75]
+    }
+  ]
+}

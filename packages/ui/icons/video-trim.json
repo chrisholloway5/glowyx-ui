@@ -1,0 +1,24 @@
+{
+  "id": "video-trim",
+  "title": "Trim video",
+  "category": "media",
+  "tags": ["cut clip", "shorten", "handles", "start and end"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[8.25, 6.5], [18.25, 12], [8.25, 17.5]],
+      "r": 1.5,
+      "close": true
+    },
+    {
+      "role": "line",
+      "points": [[5.25, 3.75], [2.25, 3.75], [2.25, 20.25], [5.25, 20.25]],
+      "r": 1.5
+    },
+    {
+      "role": "line",
+      "points": [[18.75, 3.75], [21.75, 3.75], [21.75, 20.25], [18.75, 20.25]],
+      "r": 1.5
+    }
+  ]
+}
