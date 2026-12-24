@@ -16,16 +16,16 @@ export interface AvatarProps extends BaseAvatar.Root.Props {
 
 const sizeClasses: Record<NonNullable<AvatarProps["size"]>, string> = {
   xs: "size-6 text-[0.625rem]",
-  sm: "size-8 text-xs",
-  md: "size-10 text-sm",
-  lg: "size-12 text-base",
+  sm: "size-(--glowyx-avatar-size-sm,--spacing(8)) text-xs",
+  md: "size-(--glowyx-avatar-size-md,--spacing(10)) text-sm",
+  lg: "size-(--glowyx-avatar-size-lg,--spacing(12)) text-base",
   xl: "size-16 text-xl",
   "2xl": "size-24 text-3xl",
 };
 
 /** The corners of a square are a quarter of its size, so that it looks the same at every one. */
 const shapeClasses: Record<NonNullable<AvatarProps["shape"]>, string> = {
-  circle: "rounded-full",
+  circle: "rounded-(--glowyx-avatar-radius,calc(infinity*1px))",
   square: "rounded-[25%]",
 };
 
@@ -92,7 +92,7 @@ export const AvatarFallback = forwardRef<HTMLSpanElement, AvatarFallbackProps>(
         data-slot="avatar-fallback"
         className={mergeClassName(
           [
-            "flex size-full items-center justify-center rounded-full bg-muted font-medium text-muted-foreground [[data-shape=square]>&]:rounded-none",
+            "flex size-full items-center justify-center rounded-(--glowyx-avatar-radius,calc(infinity*1px)) bg-muted font-medium text-muted-foreground [[data-shape=square]>&]:rounded-none",
           ],
           className,
         )}
@@ -118,18 +118,18 @@ export const AvatarGroup = forwardRef<HTMLElement, AvatarGroupProps>(function Av
     "div",
     "avatar-group",
     cn(
-      "flex items-center [--glowyx-avatar-overlap:--spacing(2)] has-data-[size=2xl]:[--glowyx-avatar-overlap:--spacing(5)] has-data-[size=sm]:[--glowyx-avatar-overlap:--spacing(1.5)] has-data-[size=xl]:[--glowyx-avatar-overlap:--spacing(3)] has-data-[size=xs]:[--glowyx-avatar-overlap:--spacing(1)]",
+      "flex items-center [--glowyx-avatar-cover:var(--glowyx-avatar-overlap,--spacing(2))] has-data-[size=2xl]:[--glowyx-avatar-cover:var(--glowyx-avatar-overlap,--spacing(5))] has-data-[size=sm]:[--glowyx-avatar-cover:var(--glowyx-avatar-overlap,--spacing(1.5))] has-data-[size=xl]:[--glowyx-avatar-cover:var(--glowyx-avatar-overlap,--spacing(3))] has-data-[size=xs]:[--glowyx-avatar-cover:var(--glowyx-avatar-overlap,--spacing(1))]",
       // The children by place, not by data-slot: a trigger that renders an Avatar gives it its own.
       // `:not(br)` matches them all and weighs as much as one element: more than styles.css's reset
       // of a button, less than any class of the child's own.
-      "[:where(&>*):not(br)]:rounded-full [:where(&>*):not(br)]:no-underline",
+      "[:where(&>*):not(br)]:rounded-(--glowyx-avatar-radius,calc(infinity*1px)) [:where(&>*):not(br)]:no-underline",
       // An avatar is `relative`, so what is around one must be too, or the one before hides its ring.
-      "[:where(&>*):not(br)]:relative [:where(&>*):not(br)]:ring-2 [:where(&>*):not(br)]:ring-background",
+      "[:where(&>*):not(br)]:relative [:where(&>*):not(br)]:ring-(length:--glowyx-avatar-ring,2px) [:where(&>*):not(br)]:ring-background",
       "[:where(&>*):not(br):focus-visible]:z-1",
       // An open popover or menu puts hidden, fixed elements beside its trigger. They don't count.
-      "[:where(&>:not([style*=fixed])~:not([style*=fixed])):not(br)]:-ms-(--glowyx-avatar-overlap)",
+      "[:where(&>:not([style*=fixed])~:not([style*=fixed])):not(br)]:-ms-(--glowyx-avatar-cover)",
       // The next avatar and its ring cover the end of this one: the initials keep to the rest.
-      "[:where(&>:has(~[data-size],~*_[data-size])_[data-slot=avatar-fallback]):not(br)]:pe-[calc(var(--glowyx-avatar-overlap)+2px)]",
+      "[:where(&>:has(~[data-size],~*_[data-size])_[data-slot=avatar-fallback]):not(br)]:pe-[calc(var(--glowyx-avatar-cover)+var(--glowyx-avatar-ring,2px))]",
     ),
     props,
     ref,

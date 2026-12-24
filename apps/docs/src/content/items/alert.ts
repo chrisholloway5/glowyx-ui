@@ -58,4 +58,23 @@ export default {
   },
   accessibility:
     'An error or a warning has role alert: a screen reader reads it as soon as it appears, over what it was saying. The others have role status, which waits for a pause. Pass another role to change that, such as role="alert" for a calm message that must be heard at once. A message that is part of the page from the start needs neither: pass role="none", so it isn\'t announced when the page opens. The icon is decorative, so say what happened in AlertTitle.',
+  variables: [
+    {
+      name: "--glowyx-alert-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner.",
+    },
+    { name: "--glowyx-alert-pad", default: "1rem", description: "The space inside." },
+    {
+      name: "--glowyx-alert-gap",
+      default: "0.75rem",
+      description: "Between icon, text and buttons.",
+    },
+    {
+      name: "--glowyx-alert-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line around it.",
+    },
+  ],
 } as const satisfies Item;

@@ -34,7 +34,7 @@ const lookClasses = {
 
 /** What small text needs, in the title and the description too. */
 const smallClasses =
-  "gap-2.5 p-3 text-[0.8125rem] leading-5 [&_[data-slot=alert-title]]:leading-5 [&_[data-slot=alert-content]>[data-side=end]]:-my-1.5";
+  "gap-(--glowyx-alert-gap,--spacing(2.5)) p-(--glowyx-alert-pad,--spacing(3)) text-[0.8125rem] leading-5 [&_[data-slot=alert-title]]:leading-5 [&_[data-slot=alert-content]>[data-side=end]]:-my-1.5";
 
 /**
  * With AlertActions at the end of the line, the last text before them shares its line with them for as
@@ -101,7 +101,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
     cn(
       holdHiddenInputs,
       // A line is as high as the icon, so that text with no title stands beside its middle.
-      "flex min-w-0 items-start gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground text-sm leading-6",
+      "flex min-w-0 items-start gap-(--glowyx-alert-gap,--spacing(3)) rounded-(--glowyx-alert-radius,--theme(--radius-lg)) border-(length:--glowyx-alert-line,var(--glowyx-line,1px)) border-border bg-card p-(--glowyx-alert-pad,--spacing(4)) text-card-foreground text-sm leading-6",
       appearance !== "card" && [toneSurfaces[appearance][variant], lookClasses[appearance]],
       size === "sm" && smallClasses,
     ),

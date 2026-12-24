@@ -39,7 +39,7 @@ export const Badge = forwardRef<HTMLElement, BadgeProps>(function Badge(
     cn(
       // Holds hidden text, which would otherwise escape a scrolling container. Only then, as in Button.
       "[:where(&:has(.sr-only))]:relative",
-      "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-[calc(var(--radius)*4)] border border-transparent px-2 py-0.5 font-medium text-xs tabular-nums [print-color-adjust:exact] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
+      "inline-flex w-fit [:where(&)]:h-(--glowyx-badge-height,revert-layer) shrink-0 items-center gap-1 whitespace-nowrap rounded-(--glowyx-badge-radius,var(--glowyx-radius-chip,calc(var(--radius)*4))) border-(length:--glowyx-badge-line,var(--glowyx-line,1px)) border-transparent px-(--glowyx-badge-pad,--spacing(2)) py-0.5 font-(number:--glowyx-badge-weight,--theme(--font-weight-medium)) text-(length:--glowyx-badge-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))] tabular-nums [print-color-adjust:exact] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background [&>svg]:pointer-events-none [&>svg]:size-3 [&>svg]:shrink-0",
       variantClasses[variant],
     ),
     props,

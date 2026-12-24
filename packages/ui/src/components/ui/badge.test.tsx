@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { statusClasses } from "../../lib/status-styles.js";
 import { Badge } from "./badge.js";
 
@@ -52,12 +53,14 @@ describe("Badge", () => {
 
   it("is a pill that keeps its ring clear of its fill", () => {
     render(<Badge>New</Badge>);
-    expect(screen.getByText("New")).toHaveClass(
-      "rounded-[calc(var(--radius)*4)]",
-      "focus-visible:ring-[3px]",
-      "focus-visible:ring-ring",
-      "focus-visible:ring-offset-2",
-      "focus-visible:ring-offset-background",
+    expect(defaultClasses(screen.getByText("New"))).toEqual(
+      expect.arrayContaining([
+        "rounded-[calc(var(--radius)*4)]",
+        "focus-visible:ring-[3px]",
+        "focus-visible:ring-ring",
+        "focus-visible:ring-offset-2",
+        "focus-visible:ring-offset-background",
+      ]),
     );
   });
 

@@ -73,4 +73,37 @@ export default {
   variants: { axes: { size: ["sm", "md", "lg"], group: [false, true] } },
   accessibility:
     "Give AvatarImage an alt with the person's name. Until the picture loads, or if it fails, the fallback's initials show instead. When the name is written next to the avatar, pass alt=\"\" and aria-hidden on Avatar so the name isn't read twice.",
+  variables: [
+    {
+      name: "--glowyx-avatar-size-sm",
+      default: "2rem",
+      description: "The width and height of a small one.",
+    },
+    {
+      name: "--glowyx-avatar-size-md",
+      default: "2.5rem",
+      description: "The width and height of the middle one.",
+    },
+    {
+      name: "--glowyx-avatar-size-lg",
+      default: "3rem",
+      description: "The width and height of a large one.",
+    },
+    {
+      name: "--glowyx-avatar-radius",
+      type: "radius",
+      default: "calc(infinity * 1px)",
+      description: "The corner of a round one, for people as squares.",
+    },
+    {
+      name: "--glowyx-avatar-ring",
+      default: "2px",
+      description: "The ring that parts the pictures of a group.",
+    },
+    {
+      name: "--glowyx-avatar-overlap",
+      default: "0.5rem",
+      description: "How far a group's pictures lie over each other, at every size.",
+    },
+  ],
 } as const satisfies Item;

@@ -24,4 +24,12 @@ export default {
   accessibility:
     "Skeletons are hidden from screen readers. Mark the region that is loading with aria-busy, and say in text what is loading if it takes long.",
   motion: "It pulses; with reduced motion it holds still.",
+  variables: [
+    {
+      name: "--glowyx-skeleton-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a block; a line of text and a circle keep theirs.",
+    },
+  ],
 } as const satisfies Item;

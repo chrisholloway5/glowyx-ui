@@ -8,7 +8,7 @@ export const Skeleton = forwardRef<HTMLElement, SkeletonProps>(function Skeleton
   return usePart(
     "div",
     "skeleton",
-    "animate-pulse rounded-md bg-muted motion-reduce:animate-none forced-colors:border",
+    "animate-pulse rounded-(--glowyx-skeleton-radius,--theme(--radius-md)) bg-muted motion-reduce:animate-none forced-colors:border",
     props,
     ref,
     { "aria-hidden": "true" },

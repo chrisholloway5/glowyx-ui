@@ -32,4 +32,17 @@ export default {
   variants: { axes: { orientation: ["horizontal", "vertical"] } },
   accessibility:
     "It has role separator and its orientation. When it only decorates, aria-hidden takes it out of what screen readers read.",
+  variables: [
+    {
+      name: "--glowyx-separator-size",
+      default: "var(--glowyx-line, 1px)",
+      description: "How thick the line is.",
+    },
+    {
+      name: "--glowyx-separator-color",
+      type: "color",
+      default: "var(--border)",
+      description: "Its colour.",
+    },
+  ],
 } as const satisfies Item;

@@ -26,7 +26,13 @@ export interface SpinnerOwnProps {
 }
 export type SpinnerProps = SpinnerOwnProps & Omit<PartProps<"span">, "children">;
 
-const sizes = { xs: "size-3", sm: "size-4", md: "size-6", lg: "size-10", xl: "size-16" };
+const sizes = {
+  xs: "size-3",
+  sm: "size-(--glowyx-spinner-size,var(--glowyx-icon-md,--spacing(4)))",
+  md: "size-6",
+  lg: "size-10",
+  xl: "size-16",
+};
 
 /**
  * The width of the lines, in units of 24. It grows with the spinner up to `md`. Above that the lines
@@ -38,7 +44,8 @@ const lines = { xs: 2, sm: 2, md: 2, lg: 1.5, xl: 1.25 };
  * It is always the whole box that turns: parts inside an svg lose their centre in Safari when the page
  * is zoomed, and stutter while the page is busy.
  */
-const turns = "animate-spin motion-reduce:animate-none";
+const turns =
+  "animate-spin [:where(&)]:[stroke-width:var(--glowyx-spinner-stroke,revert-layer)] motion-reduce:animate-none";
 
 /** With a size in its own classes, or a Button around the spinner gives the drawing the size of its icons. */
 const fills = `${turns} size-full`;

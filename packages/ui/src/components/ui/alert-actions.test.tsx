@@ -4,6 +4,7 @@ import { createRef, type ReactNode, StrictMode, useState } from "react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { toneChipOnSolid, toneSurfaces } from "../../lib/tone-styles.js";
 import { Alert, AlertDescription, AlertTitle } from "./alert.js";
 import {
@@ -51,7 +52,9 @@ describe("Alert's looks", () => {
       "data-variant",
       "role",
     ]);
-    expect(alert).toHaveClass("border", "border-border", "bg-card", "p-4", "text-sm");
+    expect(defaultClasses(alert)).toEqual(
+      expect.arrayContaining(["border", "border-border", "bg-card", "p-4", "text-sm"]),
+    );
   });
 
   it.each(statuses)("soft and solid use the shared surfaces (%s)", (variant) => {

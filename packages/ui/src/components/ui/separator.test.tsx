@@ -1,8 +1,10 @@
 import { render, screen } from "@testing-library/react";
+import type { ReactElement } from "react";
 import { createRef } from "react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Separator } from "./separator.js";
 
 describe("Separator", () => {
@@ -58,16 +60,23 @@ describe("Separator", () => {
   });
 });
 
-/** What version 0.1.0 wrote, to the letter. */
+/** What version 0.1.0 wrote, but for the variables, which are at their defaults here. */
 const plain = (orientation: string) =>
   `<div data-orientation="${orientation}" role="separator" aria-orientation="${orientation}" data-slot="separator" class="[print-color-adjust:exact] forced-colors:bg-[CanvasText] shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch"></div>`;
+
+/** The markup of an element, with its classes by their short names. */
+const markup = (element: ReactElement) =>
+  renderToStaticMarkup(element).replace(
+    / class="([^"]*)"/g,
+    (_, classes: string) => ` class="${defaultClasses(classes).join(" ")}"`,
+  );
 
 const lines = () => [...document.querySelectorAll("[data-slot=separator-line]")];
 
 describe("Separator without words", () => {
   it("is the line of 0.1.0, markup included", () => {
-    expect(renderToStaticMarkup(<Separator />)).toBe(plain("horizontal"));
-    expect(renderToStaticMarkup(<Separator orientation="vertical" />)).toBe(plain("vertical"));
+    expect(markup(<Separator />)).toBe(plain("horizontal"));
+    expect(markup(<Separator orientation="vertical" />)).toBe(plain("vertical"));
   });
 
   it.each([
@@ -77,7 +86,7 @@ describe("Separator without words", () => {
     ["an empty list", []],
     ["a list of nothing", [null, "", false]],
   ])("takes %s for no words", (_, children) => {
-    expect(renderToStaticMarkup(<Separator>{children}</Separator>)).toBe(plain("horizontal"));
+    expect(markup(<Separator>{children}</Separator>)).toBe(plain("horizontal"));
   });
 
   it("stays a separator when it is dashed or fades", () => {

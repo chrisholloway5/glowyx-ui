@@ -88,4 +88,18 @@ export default {
     'It has role status and holds the hidden text "Loading", which screen readers read (set label to change it). Next to text that already says so, make it decorative. The faint ring of track is only an ornament: the arc on it has the full colour of the text.',
   motion:
     "It turns once a second, as one box, so it stays smooth while the page is busy. With reduced motion it holds still, in a shape that still reads as loading.",
+  variables: [
+    {
+      name: "--glowyx-spinner-size",
+      default: "var(--glowyx-icon-md, 1rem)",
+      description: "The width and height of one without a size, which is sm.",
+    },
+    {
+      name: "--glowyx-spinner-stroke",
+      type: "number",
+      default: "revert-layer",
+      description:
+        "How thick the line is, in units of 24 to its width; comet keeps its own. By itself it goes by the size.",
+    },
+  ],
 } as const satisfies Item;

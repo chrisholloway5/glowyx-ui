@@ -46,7 +46,7 @@ const halfFades = {
 };
 
 const bare =
-  "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch";
+  "shrink-0 bg-(--glowyx-separator-color,--theme(--color-border)) data-[orientation=horizontal]:h-(--glowyx-separator-size,var(--glowyx-line,1px)) data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-(--glowyx-separator-size,var(--glowyx-line,1px)) data-[orientation=vertical]:self-stretch";
 /**
  * The words' look is on the element around them, so that a class there reaches them, and bare text
  * wraps as a SeparatorLabel does.
@@ -59,7 +59,10 @@ const labelled = {
   vertical:
     "wrap-break-word flex min-w-min flex-col items-center gap-2 self-stretch text-center font-medium text-muted-foreground text-sm",
 };
-const lineSizes = { horizontal: "h-px min-w-4", vertical: "min-h-4 w-px" };
+const lineSizes = {
+  horizontal: "h-(--glowyx-separator-size,var(--glowyx-line,1px)) min-w-4",
+  vertical: "min-h-4 w-(--glowyx-separator-size,var(--glowyx-line,1px))",
+};
 
 /** Screen readers skip what is in a separator. So with words in it, it is none. */
 const noSeparator = { role: undefined, "aria-orientation": undefined };
@@ -87,7 +90,7 @@ export const Separator = forwardRef<HTMLDivElement, SeparatorProps>(function Sep
       data-slot="separator-line"
       className={cn(
         fill,
-        "bg-border",
+        "bg-(--glowyx-separator-color,--theme(--color-border))",
         lineSizes[orientation],
         labelPosition === (end ? "end" : "start") ? "flex-none" : "flex-1",
         variant === "dashed" && dashes[orientation],

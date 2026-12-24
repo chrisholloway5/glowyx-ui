@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Spinner } from "./spinner.js";
 
 describe("Spinner", () => {
@@ -50,11 +51,10 @@ describe("Spinner", () => {
   });
 
   it("draws what it always drew when nothing new is asked for", () => {
-    // As version 0.1.0 wrote it, but for the drawing, which is lucide's.
-    const html = renderToString(<Spinner />).replace(
-      /<svg.*class="[^"]*(animate-spin[^"]*)".*<\/svg>/,
-      "<$1>",
-    );
+    // As version 0.1.0 wrote it, but for the drawing, which is lucide's, and for the variables.
+    const html = renderToString(<Spinner />)
+      .replace(/(?<=class=")[^"]*/g, (classes) => defaultClasses(classes).join(" "))
+      .replace(/<svg.*class="[^"]*(animate-spin[^"]*)".*<\/svg>/, "<$1>");
     expect(html).toBe(
       '<span data-slot="spinner" role="status" class="[:where(&amp;)]:relative inline-flex size-4 shrink-0 [&amp;&gt;svg]:size-full"><animate-spin motion-reduce:animate-none><span data-slot="spinner-label" class="sr-only">Loading</span></span>',
     );

@@ -30,4 +30,30 @@ export default {
   },
   accessibility:
     "A badge is plain text. Its colour adds meaning but can't carry it alone, so say the status in its words.",
+  variables: [
+    {
+      name: "--glowyx-badge-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-chip, calc(var(--radius) * 4))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-badge-height",
+      default: "revert-layer",
+      description: "The height; by itself it goes by the text.",
+    },
+    { name: "--glowyx-badge-pad", default: "0.5rem", description: "The space at the sides." },
+    { name: "--glowyx-badge-text", default: "0.75rem", description: "The text." },
+    {
+      name: "--glowyx-badge-weight",
+      type: "number",
+      default: "500",
+      description: "How bold the text is.",
+    },
+    {
+      name: "--glowyx-badge-line",
+      default: "var(--glowyx-line, 1px)",
+      description: "The line around it.",
+    },
+  ],
 } as const satisfies Item;
