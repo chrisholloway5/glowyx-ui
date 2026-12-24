@@ -12,17 +12,15 @@ import { useEffect, useState } from "react";
 const photos = ["Harbour", "Lighthouse", "Old crane", "Fish stall", "Ferry", "Two gulls"];
 
 export default function LoadingOverlayWithCancel() {
-  /** How much has gone up, or null while nothing does. */
-  const [sent, setSent] = useState<number | null>(null);
-  const uploading = sent !== null;
+  const [uploading, setUploading] = useState(false);
+  /** How much has gone up, in percent. */
+  const [sent, setSent] = useState(0);
   useEffect(() => {
     if (!uploading) return;
-    const timer = setInterval(
-      () => setSent((now) => (now === null || now >= 100 ? null : now + 5)),
-      250,
-    );
-    return () => clearInterval(timer);
-  }, [uploading]);
+    // Your upload goes here.
+    const timer = setTimeout(() => (sent < 100 ? setSent(sent + 5) : setUploading(false)), 250);
+    return () => clearTimeout(timer);
+  }, [uploading, sent]);
   return (
     <LoadingOverlay
       loading={uploading}
@@ -31,10 +29,10 @@ export default function LoadingOverlayWithCancel() {
       className="w-full max-w-md"
       indicator={
         <LoadingOverlayIndicator>
-          <CircularProgress value={sent ?? 100} size="lg" aria-label="Upload">
+          <CircularProgress value={sent} size="lg" aria-label="Upload">
             <CircularProgressValue />
           </CircularProgress>
-          <Button size="sm" variant="outline" onClick={() => setSent(null)}>
+          <Button size="sm" variant="outline" onClick={() => setUploading(false)}>
             Cancel
           </Button>
         </LoadingOverlayIndicator>
@@ -48,7 +46,14 @@ export default function LoadingOverlayWithCancel() {
             </li>
           ))}
         </ul>
-        <Button onClick={() => setSent(0)}>Upload</Button>
+        <Button
+          onClick={() => {
+            setSent(0);
+            setUploading(true);
+          }}
+        >
+          Upload
+        </Button>
       </div>
     </LoadingOverlay>
   );

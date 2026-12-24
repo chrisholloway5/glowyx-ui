@@ -106,6 +106,12 @@ export default {
       code: '<LoadingOverlay loading={saving} doneLabel={error ? undefined : "Saved"}>\n  …\n</LoadingOverlay>',
     },
     {
+      id: "page",
+      title: "Over the whole page",
+      text: 'With `scope="page"` the veil covers the window, but only what is inside is out of use for the keyboard. So put it round the whole app, and not round the button that signs out.',
+      code: '<LoadingOverlay loading={leaving} scope="page" label="Signing out" showLabel>\n  <App />\n</LoadingOverlay>',
+    },
+    {
       id: "nested",
       title: "One inside another",
       text: "Only the outermost that works draws a veil.",
@@ -130,7 +136,7 @@ export default {
     },
   },
   accessibility:
-    "The content is inert and has aria-busy, so neither a pointer nor Tab nor a screen reader reaches it. What had the focus is remembered: the wrapper has it for the time, and then it goes back, unless people have moved on. If the element is gone, the wrapper keeps it. The label, slowLabel and doneLabel are each said once, politely. Something quicker than the delay is not mentioned. A button in the indicator can be used, and is the next stop of Tab.",
+    "The content is inert and has aria-busy, so neither a pointer nor Tab nor a screen reader reaches it. What had the focus is remembered: the wrapper has it for the time, and then it goes back, unless people have moved on. If the element is gone, the wrapper keeps it. The label, slowLabel and doneLabel are each said once, politely. Of something quicker than the delay only doneLabel is said. A button in the indicator can be used, and is the next stop of Tab.",
   motion:
     "The veil fades in over 150ms. With reduced motion it is there at once, the spinner stands still and the bar has stripes.",
 } as const satisfies Item;
