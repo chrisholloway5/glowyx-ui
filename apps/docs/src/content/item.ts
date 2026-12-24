@@ -351,7 +351,7 @@ export interface FontFacts {
   /** Set when it has italics of its own. An app loads them separately. */
   italic?: true;
   /**
-   * What its Latin letters weigh in KiB, as a woff2 file: all weights of a variable font, or the
+   * What its Latin letters weigh in kB, as a woff2 file: all weights of a variable font, or the
    * regular one. A font whose signs aren't cut into subsets weighs this much altogether.
    */
   latinKb?: number;

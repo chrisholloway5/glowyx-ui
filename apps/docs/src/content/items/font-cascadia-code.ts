@@ -30,7 +30,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 47,
+    latinKb: 49,
     suits: "terminals and code with comments in many scripts",
     goesWith: [
       {

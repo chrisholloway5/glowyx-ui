@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 33,
+    latinKb: 34,
     suits: "public services, health and any text that everyone must be able to read",
     goesWith: [
       {

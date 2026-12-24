@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 38,
+    latinKb: 39,
     suits: "learning, health and products for families",
     goesWith: [
       {

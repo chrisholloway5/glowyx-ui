@@ -1,3 +1,6 @@
+/** In thousands of bytes, as the site counts everywhere, and Vite when it builds. */
+export const inKb = (bytes: number) => Math.round(bytes / 1000);
+
 /** What the site knows of a font's files, from scripts/docs/font-files.json. */
 export interface FontFileFacts {
   /** The version of its npm package. */

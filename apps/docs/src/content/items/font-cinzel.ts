@@ -29,7 +29,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 25,
+    latinKb: 26,
     suits: "museums, wine, games and book covers",
     goesWith: [
       {

@@ -37,7 +37,7 @@ export default {
       },
     ],
     axesCss: "wdth.css",
-    latinKb: 30,
+    latinKb: 31,
     suits: "interfaces in Thai",
     goesWith: [
       {

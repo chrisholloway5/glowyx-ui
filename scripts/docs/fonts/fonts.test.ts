@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { brotliCompressSync } from "node:zlib";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import type { FontItem } from "../../../apps/docs/src/content/item.ts";
+import { inKb } from "../../../apps/docs/src/site/fonts/facts.ts";
 import {
   hasSign,
   missingSigns,
@@ -186,7 +187,7 @@ describe("font-files.json", () => {
         ).toBe(true);
       const latin = files.filter(([name]) => /-(?:latin|fallback)-(?!ext)/.test(name));
       const [, bytes = 0] = latin.find(([name]) => name.includes("-400-")) ?? latin[0] ?? [];
-      expect(Math.abs(bytes / 1024 - (item.about?.latinKb ?? 0)), item.id).toBeLessThan(1.5);
+      expect(item.about?.latinKb, item.id).toBe(inKb(bytes));
     }
   });
 

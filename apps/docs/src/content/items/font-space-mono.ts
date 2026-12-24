@@ -23,7 +23,7 @@ export default {
     class: "mono",
     scripts: ["Latin", "Vietnamese"],
     italic: true,
-    latinKb: 16,
+    latinKb: 17,
     suits: "labels, titles and retro technology",
     goesWith: [
       {

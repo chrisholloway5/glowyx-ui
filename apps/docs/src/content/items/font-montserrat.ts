@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 37,
+    latinKb: 38,
     suits: "headings, navigation and banners",
     goesWith: [
       {

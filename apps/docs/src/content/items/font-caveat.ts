@@ -29,7 +29,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 73,
+    latinKb: 75,
     suits: "notes, arrows and remarks on pictures",
     goesWith: [
       {

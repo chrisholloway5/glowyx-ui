@@ -306,6 +306,13 @@ describe("the front pages", () => {
     expect(copied.sort()).toEqual(imported.sort());
   });
 
+  it("the guide to adding a piece makes one that isn't there yet, so that its commands run", () => {
+    const [, id = ""] =
+      /npm run new -- component ([\w-]+)/.exec(read("docs/adding-a-piece.md")) ?? [];
+    expect(id).not.toBe("");
+    expect(items.map((item) => item.id)).not.toContain(id);
+  });
+
   it("the package README has absolute links only: npm shows it outside the repo", () => {
     const relative = targets(read("packages/ui/README.md")).filter((to) => !/^https:/.test(to));
     expect(relative).toEqual([]);

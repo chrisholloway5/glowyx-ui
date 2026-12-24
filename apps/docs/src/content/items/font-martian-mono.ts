@@ -36,7 +36,7 @@ export default {
       },
     ],
     axesCss: "wdth.css",
-    latinKb: 23,
+    latinKb: 24,
     suits: "small labels and code on dark grounds",
     goesWith: [
       {

@@ -49,7 +49,7 @@ export default {
     ],
     axesCss: "full.css",
     italic: true,
-    latinKb: 77,
+    latinKb: 79,
     suits: "comics, notes, learning and captions",
     goesWith: [
       {
