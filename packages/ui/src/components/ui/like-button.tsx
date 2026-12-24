@@ -103,6 +103,8 @@ const rollTime = 240;
 const burstTime = 500;
 /** Milliseconds between the beginnings of two bursts. */
 const burstGap = 300;
+/** Milliseconds that an owner who holds `pressed` has to take a like, if it is to burst. */
+const answerTime = 2000;
 
 const keyframes = [
   "@keyframes glowyx-like-button-in{from{transform:translateY(var(--glowyx-like-button-from));opacity:0}}",
@@ -130,13 +132,18 @@ function write(
   const options: Intl.NumberFormatOptions = { notation: "compact", ...format };
   const shown = new Intl.NumberFormat(locale, options).format(number);
   if (options.notation === "standard") return { shown, full: shown };
-  options.notation = "standard";
-  // The digits asked for are those of the short number, and a count has none after the point.
-  delete options.minimumFractionDigits;
-  delete options.maximumFractionDigits;
-  delete options.minimumSignificantDigits;
-  delete options.maximumSignificantDigits;
-  return { shown, full: new Intl.NumberFormat(locale, options).format(number) };
+  const full = new Intl.NumberFormat(locale, {
+    ...options,
+    notation: "standard",
+    // The rounding asked for is that of the short number, and a count has nothing after the point.
+    minimumFractionDigits: undefined,
+    maximumFractionDigits: undefined,
+    minimumSignificantDigits: undefined,
+    maximumSignificantDigits: undefined,
+    // Not in TypeScript's own types before ES2023.
+    ["roundingIncrement" as string]: undefined,
+  });
+  return { shown, full: full.format(number) };
 }
 
 /** The same characters, cut where one that changes meets one that doesn't. */
@@ -253,6 +260,13 @@ export const LikeButton = forwardRef<HTMLButtonElement, LikeButtonProps>(functio
   }
   const { roll, burst } = seen;
 
+  // One that the owner has refused, or what the page sets much later would seem to answer the press.
+  useEffect(() => {
+    if (!asked) return;
+    const timer = setTimeout(() => setAsked(false), answerTime);
+    return () => clearTimeout(timer);
+  }, [asked]);
+
   // Not animationend: in a hidden box it never comes, and the movement would play once it is shown.
   useEffect(() => {
     if (!roll) return;
@@ -275,7 +289,7 @@ export const LikeButton = forwardRef<HTMLButtonElement, LikeButtonProps>(functio
       data-slot="like-button"
       data-variant={variant}
       data-size={size}
-      aria-describedby={cn(describedBy, isShort && id) || undefined}
+      aria-describedby={[describedBy, isShort && id].filter(Boolean).join(" ") || undefined}
       className={mergeClassName(
         cn(
           // Holds hidden text, which would otherwise escape a box that scrolls.

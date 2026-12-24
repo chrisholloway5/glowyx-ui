@@ -110,6 +110,18 @@ describe("LikeButton", () => {
     expect(button()).toHaveAccessibleName("Gefällt mir 12.400");
   });
 
+  it("keeps every id it is described by, whatever the ids are called", () => {
+    render(<Like count={12_400} aria-describedby="block hidden" />);
+    expect(button().getAttribute("aria-describedby")).toMatch(/^block hidden ./);
+  });
+
+  it("writes the full number when the short one is rounded in steps", () => {
+    const format = { roundingIncrement: 5, minimumFractionDigits: 1, maximumFractionDigits: 1 };
+    render(<Like count={12_345} format={format as Intl.NumberFormatOptions} />);
+    expect(button()).toHaveAccessibleName("Like 12.5K");
+    expect(button()).toHaveAccessibleDescription("12,345");
+  });
+
   it.each([0, -1, Number.NaN, null, undefined])("shows no number for %s", (count) => {
     render(<Like count={count} />);
     expect(part("count")).toBeNull();
@@ -199,6 +211,21 @@ describe("the burst", () => {
     // One that the page doesn't take.
     render(<Held refuses />);
     press();
+    expect(part("burst")).toBeNull();
+  });
+
+  it("waits a while for the page's answer, but not for ever", () => {
+    vi.useFakeTimers();
+    render(<Held refuses />);
+    press();
+    act(() => vi.advanceTimersByTime(900));
+    fireEvent.click(screen.getByTestId("set"));
+    expect(part("burst")).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("unset"));
+    press();
+    act(() => vi.advanceTimersByTime(5_000));
+    fireEvent.click(screen.getByTestId("set"));
+    expect(button()).toHaveAttribute("aria-pressed", "true");
     expect(part("burst")).toBeNull();
   });
 
