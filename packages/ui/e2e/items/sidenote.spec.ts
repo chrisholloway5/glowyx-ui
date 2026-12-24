@@ -88,6 +88,15 @@ test.describe("in the margin", () => {
     await expect(buttons(page)).toHaveCount(0);
   });
 
+  test("a parent that shrinks to fit leaves room to read, on a phone too", async ({ page }) => {
+    await open(page, "Shrunk");
+    expect((await box(page.getByTestId("area"))).width).toBeCloseTo(320, 0);
+    await page.setViewportSize({ width: 320, height: 800 });
+    const area = await box(page.getByTestId("area"));
+    expect(area.width).toBeCloseTo(240, 0);
+    expect(area.right).toBeLessThanOrEqual(320);
+  });
+
   test("the line under a note takes the brand's colour with its mark", async ({ page }) => {
     await open(page, "End");
     const line = () =>

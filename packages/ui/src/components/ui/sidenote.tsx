@@ -59,7 +59,11 @@ export const SidenoteArea = forwardRef<HTMLElement, SidenoteAreaProps>(function 
   return (
     <div
       data-slot="sidenote-container"
-      className={cn("@container/sidenote w-full min-w-0", containerClassName)}
+      // A container has no width of its own: without this one, it is 0 wide in a parent that shrinks to fit.
+      className={cn(
+        "@container/sidenote w-full min-w-0 [contain-intrinsic-inline-size:min(20rem,75vw)]",
+        containerClassName,
+      )}
     >
       {usePart(
         "div",

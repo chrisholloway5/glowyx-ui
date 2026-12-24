@@ -36,6 +36,22 @@ export const Alternate = () => <Text side="alternate" />;
 export const Tight = () => <Text width={671} />;
 export const Enough = () => <Text width={672} />;
 
+/** In a box that is as wide as what is in it, which a container by itself makes nothing. */
+export function Shrunk() {
+  return (
+    <div style={{ display: "flex", justifyContent: "center" }}>
+      <div>
+        <SidenoteArea data-testid="area">
+          <p>
+            {text}
+            <Sidenote defaultOpen>Two people did, in June.</Sidenote>
+          </p>
+        </SidenoteArea>
+      </div>
+    </div>
+  );
+}
+
 /** The same words with and without a note, in every width a word can break at. */
 export function Lines() {
   return (
