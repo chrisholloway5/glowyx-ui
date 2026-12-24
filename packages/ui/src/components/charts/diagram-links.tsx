@@ -97,7 +97,10 @@ export function roundedRoute(points: readonly Point[], radius = 8, ends: LinkEnd
   return `${path}L${write(end)}`;
 }
 
-/** An SVG path from one point to another, or "" when they are the same or aren't numbers. */
+/**
+ * An SVG path from one point to another, or "" when they are the same or aren't numbers. Without a bend each line runs
+ * through the middle between the two, so `placeLabels` takes `[from, to]` as its route.
+ */
 export function linkPath(from: Point, to: Point, options: LinkPathOptions = {}): string {
   const { line = "curve", direction = "right", radius, bend = 0, start, end } = options;
   if (!finite(from) || !finite(to) || distance(from, to) === 0) return "";
