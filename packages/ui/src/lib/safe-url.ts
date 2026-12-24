@@ -36,10 +36,16 @@ export interface SafeUrl {
 }
 
 /** What a browser skips in front of an address and behind it. */
-// biome-ignore lint/suspicious/noControlCharactersInRegex: they are what a browser skips.
-const around = /^[\u0000-\u0020]+|[\u0000-\u0020]+$/g;
-// biome-ignore lint/suspicious/noControlCharactersInRegex: nothing honest has one within.
-const control = /[\u0000-\u001f\u007f]/;
+function trimmed(address: string): string {
+  let [start, end] = [0, address.length];
+  while (start < end && address.charAt(start) <= " ") start++;
+  while (end > start && address.charAt(end - 1) <= " ") end--;
+  return address.slice(start, end);
+}
+
+/** Whether it has a control character. Nothing honest has one within. */
+const hasControl = (address: string) =>
+  Array.from(address).some((sign) => sign < " " || sign === "\u007f");
 
 /** The origin a list names, or none for what isn't one: with a path it would let in more than it says. */
 function originOf(entry: string): string | undefined {
@@ -62,8 +68,8 @@ export function safeUrl(
 ): SafeUrl | null {
   if (typeof value !== "string") return null;
   // Browsers drop tabs and line breaks wherever they are, so "java\nscript:" runs.
-  let address = value.replace(/[\t\n\r]/g, "").replace(around, "");
-  if (!address || control.test(address)) return null;
+  let address = trimmed(value.replace(/[\t\n\r]/g, ""));
+  if (!address || hasControl(address)) return null;
 
   const allowed = schemes.map((scheme) => scheme.toLowerCase().replace(/:$/, ""));
   // "//evil.example" and, to a browser, "/\evil.example" as well. Written out, so that what is

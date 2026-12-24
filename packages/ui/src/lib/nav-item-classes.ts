@@ -86,7 +86,9 @@ function pageOf(address: string): string | undefined {
   const [page = ""] = address.split(/[?#]/, 1);
   // Only "?tab=2" or "#top": a place on whatever page this is, not a page.
   if (!page) return undefined;
-  const plain = page.replace(/\/+$/, "") || "/";
+  let end = page.length;
+  while (end > 1 && page[end - 1] === "/") end--;
+  const plain = page.slice(0, end);
   try {
     // A router gives "/caf%C3%A9" for a link that was written as "/café".
     return decodeURI(plain);

@@ -28,7 +28,11 @@ const capital = (letter: string) =>
  */
 export function initialsOf(name: string | null | undefined): string {
   const whole = name ?? "";
-  const outside = whole.replace(/\([^)]*\)|\[[^\]]*\]|（[^）]*）/gu, " ");
+  let outside = whole;
+  // From the inside out: there may be brackets in brackets.
+  for (let depth = 0; depth < 3; depth++) {
+    outside = outside.replace(/\([^()]*\)|\[[^[\]]*\]|（[^（）]*）/gu, " ");
+  }
   const words = (readable.test(outside) ? outside : whole).split(/\s+/u);
   const letters = words.flatMap((word) => {
     const letter = readable.test(word) && charactersOf(word).find((one) => readable.test(one));

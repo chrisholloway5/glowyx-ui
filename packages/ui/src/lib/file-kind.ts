@@ -54,10 +54,10 @@ const names: readonly (readonly [FileKind, RegExp])[] = [
 /** MIME types. The first that fits counts: a spreadsheet's type has the word "document" in it too. */
 const types: readonly (readonly [FileKind, RegExp])[] = [
   ["folder", /^inode\/directory$/],
-  ["image", /^image\/|\/postscript$/],
-  ["video", /^video\/|mpegurl$/],
+  ["image", /(?:^image\/|\/postscript$)/],
+  ["video", /(?:^video\/|mpegurl$)/],
   ["audio", /^audio\//],
-  ["font", /^font\/|\/(x-)?font-|fontobject$/],
+  ["font", /(?:^font\/|\/(x-)?font-|fontobject$)/],
   ["model", /^model\//],
   ["pdf", /\/(x-)?pdf$/],
   ["sheet", /ms-excel|spreadsheet|\/((x-)?csv|tab-separated-values)$|iwork-numbers|apple\.numbers/],
@@ -90,7 +90,8 @@ function kindOfName(name: string): FileKind | undefined {
     const known = endings.find(([, list]) => list.includes(` ${ending} `));
     if (known) return known[0];
   }
-  const whole = name.replace(/[?#].*$/, "").replace(/^.*[/\\]/, "");
+  const [path = ""] = name.split(/[?#]/, 1);
+  const whole = path.slice(Math.max(path.lastIndexOf("/"), path.lastIndexOf("\\")) + 1);
   return names.find(([, known]) => known.test(whole))?.[0];
 }
 
@@ -101,7 +102,8 @@ function kindOfName(name: string): FileKind | undefined {
  * may be a path or an address with a query. A folder is known by its type alone, `inode/directory`.
  */
 export function fileKind(name = "", type = ""): FileKind {
-  const mime = type.toLowerCase().replace(/;.*$/, "").trim();
+  const [plain = ""] = type.toLowerCase().split(";", 1);
+  const mime = plain.trim();
   const byType = types.find(([, known]) => known.test(mime))?.[0];
   if (byType && !vague.test(mime)) return byType;
   return kindOfName(name.toLowerCase()) ?? byType ?? "other";

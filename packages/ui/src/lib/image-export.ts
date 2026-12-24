@@ -268,7 +268,7 @@ const encode = (canvas: HTMLCanvasElement, type: string, quality: number) =>
 function isJpeg(source: Blob | HTMLImageElement | string): boolean {
   if (typeof source === "object" && "type" in source) return source.type === "image/jpeg";
   const src = typeof source === "string" ? source : source.currentSrc || source.src;
-  return /^data:image\/jpeg|\.jpe?g(?:[?#]|$)/i.test(src);
+  return /^data:image\/jpeg/i.test(src) || /\.jpe?g(?:[?#]|$)/i.test(src);
 }
 
 /** Flips, turns and cuts, then shrinks. What it returns is no larger than `width` by `height`. */

@@ -59,7 +59,8 @@ function readSteps(keys: string): readonly Hotkey[] {
   if (!steps) {
     steps = keys
       .trim()
-      .split(/\s+then\s+/i)
+      .replace(/\s+/g, " ")
+      .split(/ then /i)
       .map(parseHotkey);
     sequences.set(keys, steps);
     if (typeof window !== "undefined") warnIfTaken(keys, steps);

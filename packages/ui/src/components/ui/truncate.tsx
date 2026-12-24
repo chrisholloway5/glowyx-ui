@@ -202,7 +202,9 @@ export const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(function Trun
   }, [held]);
   useEffect(() => release, [release]);
 
-  const text = textOf(children).replace(/\s*[\r\n\u2028\u2029]\s*/g, " ");
+  const text = textOf(children).replace(/\s+/g, (space) =>
+    /[\r\n\u2028\u2029]/.test(space) ? " " : space,
+  );
   const dir = directionOf(text);
   const cutAt = at === "middle" ? halves(text, keepEnd) : null;
   const stops = focusable === "auto" ? tooltip && alone : focusable;

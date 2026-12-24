@@ -202,7 +202,7 @@ function warnOfValue(value: string) {
     return;
   }
   warned.add(value);
-  const hasZone = /T.*(Z|[+-]\d\d:?\d\d)$/i.test(value);
+  const hasZone = /T/i.test(value) && /(Z|[+-]\d\d:?\d\d)$/i.test(value);
   console.error(
     `Glowyx UI: a date or time field can't show ${JSON.stringify(value)}. ${
       hasZone

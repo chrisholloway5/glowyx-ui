@@ -43,7 +43,8 @@ const toneLabels: Partial<Record<Status | "loading", string>> = {
 /** Whether the text says the word itself: "Error 502" needs no "Error:" before it. */
 function beginsWith(children: ReactNode, word: string): boolean {
   const [first] = Children.toArray(children);
-  const bare = word.replace(/[\s:：.]+$/, "").toLowerCase();
+  let bare = word.toLowerCase();
+  while (/[\s:：.]$/.test(bare)) bare = bare.slice(0, -1);
   return typeof first === "string" && first.trimStart().toLowerCase().startsWith(bare);
 }
 

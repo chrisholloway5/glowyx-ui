@@ -135,7 +135,9 @@ function resolve(src: string, base: string | undefined): string | undefined {
     }
   }
   // The file's own address is a path. The browser takes it from the page, a server has no page.
-  return absolute.test(src) ? src : base.replace(/[?#].*$/s, "").replace(/[^/]*$/, "") + src;
+  if (absolute.test(src)) return src;
+  const [path = ""] = base.split(/[?#]/, 1);
+  return path.slice(0, path.lastIndexOf("/") + 1) + src;
 }
 
 /**
