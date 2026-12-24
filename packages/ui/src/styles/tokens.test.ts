@@ -6,6 +6,7 @@ import { buttonVariants } from "../lib/button-variants.js";
 
 // jsdom replaces the global URL, which node:fs rejects, so read by directory path.
 const css = readFileSync(join(import.meta.dirname, "tokens.css"), "utf8");
+const themeCss = readFileSync(join(import.meta.dirname, "theme.css"), "utf8");
 
 /** Read the `--name: value;` declarations inside the first `selector { … }` block. */
 function declarations(selector: string): Record<string, string> {
@@ -277,6 +278,15 @@ describe("theme tokens", () => {
     }
     expect(modes.light.radius).toBe("1rem");
     expect(modes.dark.radius).toBeUndefined();
+  });
+
+  // The pairs above are of tokens. The classes read theme.css: one wrong name there, and a label takes
+  // the colour of its button.
+  it("gives every colour utility the token of its own name", () => {
+    const mapped = [...themeCss.matchAll(/--color-([\w-]+):\s*([^;]+);/g)].map(
+      ([, name, value]) => [name, value],
+    );
+    expect(mapped).toEqual(colourTokens.map((name) => [name, `var(--${name})`]));
   });
 
   // The highlight is `muted` on `popover`, and for the keyboard it marks where you are. The contrast
