@@ -223,6 +223,7 @@ export const drawings = {
   "prompt-template": () => import("../variants/prompt-template.tsx"),
   "pull-quote": () => import("../variants/pull-quote.tsx"),
   "pulse-ring": () => import("../variants/pulse-ring.tsx"),
+  "qr-code": () => import("../variants/qr-code.tsx"),
   "quantity-stepper": () => import("../variants/quantity-stepper.tsx"),
   "question-flow": () => import("../variants/question-flow.tsx"),
   "radio-group": () => import("../variants/radio-group.tsx"),

@@ -380,9 +380,9 @@ export function useTree<Node>({
 
   /** Only while a node has no children here. A failed one may be tried again once it was closed. */
   const loads = useRef(new Map<string, "loading" | "done" | "failed">());
-  const [notes, setNotes] = useState<Readonly<Record<string, { error?: unknown }>>>({});
+  const [notes, setNotes] = useState<Readonly<Record<string, { error?: unknown } | undefined>>>({});
   const note = (id: string, next: { error?: unknown } | undefined) =>
-    setNotes(({ [id]: _, ...others }) => (next ? { ...others, [id]: next } : others));
+    setNotes((before) => ({ ...before, [id]: next }));
   const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;
@@ -398,8 +398,6 @@ export function useTree<Node>({
       if (state === "loading" || !hasChildren) continue;
       if (getChildren(node)?.length) {
         loads.current.delete(id);
-        // They came another way after all.
-        if (notes[id]) note(id, undefined);
       } else if (state === "failed" && !isOpen) loads.current.delete(id);
       else if (isOpen && !state) {
         loads.current.set(id, "loading");
@@ -615,7 +613,8 @@ export function useTree<Node>({
       checked: checkedOf(row.id),
       isDisabled: isOff(row.node),
       isLoading: loading !== undefined && loading.error === undefined,
-      error: loading?.error,
+      // Not when they came another way after all.
+      error: getChildren(row.node)?.length ? undefined : loading?.error,
       isTabStop: row.id === stop,
     };
   });

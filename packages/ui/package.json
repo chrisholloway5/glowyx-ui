@@ -1301,6 +1301,10 @@
       "types": "./dist/components/effects/pulse-ring.d.ts",
       "default": "./dist/components/effects/pulse-ring.js"
     },
+    "./qr-code": {
+      "types": "./dist/components/ui/qr-code.d.ts",
+      "default": "./dist/components/ui/qr-code.js"
+    },
     "./qr-encode": {
       "types": "./dist/lib/qr-encode.d.ts",
       "default": "./dist/lib/qr-encode.js"
@@ -2260,6 +2264,10 @@
     "./use-toggle": {
       "types": "./dist/hooks/use-toggle.d.ts",
       "default": "./dist/hooks/use-toggle.js"
+    },
+    "./use-tree": {
+      "types": "./dist/hooks/use-tree.d.ts",
+      "default": "./dist/hooks/use-tree.js"
     },
     "./use-undo": {
       "types": "./dist/hooks/use-undo.d.ts",

@@ -624,6 +624,16 @@ describe("children that are fetched", () => {
     expect(tree.rows[0]?.error).toBeUndefined();
   });
 
+  it("forgets the error when the children come another way", async () => {
+    const load = vi.fn(() => Promise.reject(new Error("Offline")));
+    const { rerender } = render(<Tree nodes={remote} loadChildren={load} />);
+    act(() => tree.toggle("disk"));
+    await waitFor(() => expect(tree.rows[0]?.error).toBeDefined());
+    const children = [{ id: "a", label: "A" }];
+    rerender(<Tree nodes={[{ id: "disk", label: "Disk", children }]} loadChildren={load} />);
+    expect(tree.rows[0]).toMatchObject({ error: undefined, isLoading: false });
+  });
+
   it("doesn't ask for ever when an owner keeps a failed one open, or when there is nothing", async () => {
     const load = vi.fn(() => Promise.reject(new Error("Offline")));
     const { unmount } = render(<Tree nodes={remote} expanded={["disk"]} loadChildren={load} />);

@@ -1253,6 +1253,18 @@
       ]
     },
     {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR Code",
+      "description": "A crisp QR code for a link, a ticket or a login, with room for a logo.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "reactions",
       "type": "registry:ui",
       "title": "Reactions",
@@ -8072,6 +8084,18 @@
       ]
     },
     {
+      "name": "use-tree",
+      "type": "registry:hook",
+      "title": "useTree",
+      "description": "The state and the keys of a tree: what is open, chosen, ticked and in focus.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-tree.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-undo",
       "type": "registry:hook",
       "title": "useUndo",
@@ -10288,6 +10312,18 @@
         {
           "path": "packages/ui/src/lib/prompt-template-parts.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "qr-code-refresh",
+      "type": "registry:component",
+      "title": "QR Code Refresh",
+      "description": "The button over an expired QR code, which hands the focus to the new one.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/qr-code-refresh.tsx",
+          "type": "registry:ui"
         }
       ]
     },

@@ -124,6 +124,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Meter](https://chrisholloway5.github.io/glowyx-ui/docs/components/meter/) | A thin bar for a level within known limits: disk space, a quota, a score. |
 | [Poll](https://chrisholloway5.github.io/glowyx-ui/docs/components/poll/) | A question with a few answers to choose from and what others chose. |
 | [Product Illustrations](https://chrisholloway5.github.io/glowyx-ui/docs/components/product-illustrations/) | Pictures that explain a feature: safety, teams, speed, reports and more. |
+| [QR Code](https://chrisholloway5.github.io/glowyx-ui/docs/components/qr-code/) | A crisp QR code for a link, a ticket or a login, with room for a logo. |
 | [Reactions](https://chrisholloway5.github.io/glowyx-ui/docs/components/reactions/) | Small reactions with counts below a message, a comment or a post. |
 | [Show More](https://chrisholloway5.github.io/glowyx-ui/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Sortable List](https://chrisholloway5.github.io/glowyx-ui/docs/components/sortable-list/) | A list people put in order by dragging, by a menu or with the keyboard. |
@@ -720,6 +721,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useThrottledCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-throttled-callback/) | Calls your function at most once in a while, or once a frame, however often it fires. |
 | [useTimeout](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-timeout/) | Runs something once after a while, unless the component goes away first. |
 | [useToggle](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-toggle/) | On and off, or the next of a few values, with functions safe to hand to onClick. |
+| [useTree](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-tree/) | The state and the keys of a tree: what is open, chosen, ticked and in focus. |
 | [useUndo](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-undo/) | State with undo and redo, in steps that a person would call one step. |
 | [useVirtualRows](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-virtual-rows/) | Works out which rows of a long list are on screen, with rows of any height. |
 | [useVoiceRecorder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-voice-recorder/) | Records the microphone and hands you the sound, with its permission and its errors. |

@@ -581,6 +581,8 @@ import promptTemplateItem from "../content/items/prompt-template.ts";
 import promptTemplatePartsItem from "../content/items/prompt-template-parts.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
 import pulseRingItem from "../content/items/pulse-ring.ts";
+import qrCodeItem from "../content/items/qr-code.ts";
+import qrCodeRefreshItem from "../content/items/qr-code-refresh.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
 import quantityStepperItem from "../content/items/quantity-stepper.ts";
 import queryConditionsItem from "../content/items/query-conditions.ts";
@@ -886,6 +888,7 @@ import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts
 import useTightRowItem from "../content/items/use-tight-row.ts";
 import useTimeoutItem from "../content/items/use-timeout.ts";
 import useToggleItem from "../content/items/use-toggle.ts";
+import useTreeItem from "../content/items/use-tree.ts";
 import useUndoItem from "../content/items/use-undo.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useVoiceRecorderItem from "../content/items/use-voice-recorder.ts";
@@ -1025,6 +1028,7 @@ export const items: readonly Item[] = [
   meterItem,
   pollItem,
   productIllustrationsItem,
+  qrCodeItem,
   reactionsItem,
   showMoreItem,
   sortableListItem,
@@ -1541,6 +1545,7 @@ export const items: readonly Item[] = [
   useThrottledCallbackItem,
   useTimeoutItem,
   useToggleItem,
+  useTreeItem,
   useUndoItem,
   useVirtualRowsItem,
   useVoiceRecorderItem,
@@ -1727,6 +1732,7 @@ export const items: readonly Item[] = [
   popupStylesItem,
   pricingMathItem,
   promptTemplatePartsItem,
+  qrCodeRefreshItem,
   qrEncodeItem,
   queryConditionsItem,
   rangeBarMathItem,

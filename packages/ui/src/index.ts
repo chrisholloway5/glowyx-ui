@@ -2931,6 +2931,13 @@ export {
   type PullQuoteProps,
 } from "./components/ui/pull-quote.js";
 export {
+  type DownloadQrCodeOptions,
+  downloadQrCode,
+  QrCode,
+  type QrCodeOwnProps,
+  type QrCodeProps,
+} from "./components/ui/qr-code.js";
+export {
   QuantityStepper,
   type QuantityStepperChangeDetails,
   type QuantityStepperLabels,
@@ -4432,6 +4439,14 @@ export {
 } from "./hooks/use-throttled-callback.js";
 export { type UseTimeoutReturn, useTimeout } from "./hooks/use-timeout.js";
 export { useToggle } from "./hooks/use-toggle.js";
+export {
+  type TreeRowProps,
+  type TreeSelectionMode,
+  type UseTreeOptions,
+  type UseTreeReturn,
+  type UseTreeRow,
+  useTree,
+} from "./hooks/use-tree.js";
 export {
   type UndoSetOptions,
   type UseUndoOptions,
