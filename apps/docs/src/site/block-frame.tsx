@@ -144,7 +144,7 @@ export function BlockFrame({
 
   return (
     <div className="@container flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <ToggleGroup
           aria-label="Preview width"
           size="sm"
@@ -183,9 +183,9 @@ export function BlockFrame({
         ref={column}
         className="overflow-hidden rounded-xl border border-border bg-muted @md:px-6 @md:py-5"
       >
-        {/* As high at every width, so nothing below moves. On a phone some of the page stays beside it. */}
+        {/* As high at every width of the window, so nothing below moves. */}
         <div
-          className="relative mx-auto h-[min(46rem,72svh)] max-w-full"
+          className="relative mx-auto h-[min(46rem,72svh)] max-w-full @md:h-[min(46rem,72svh,115cqw)]"
           style={measured ? { width: width * scale } : undefined}
         >
           <div className="absolute inset-0 overflow-hidden bg-background @md:rounded-lg @md:border @md:border-border @md:shadow-sm">

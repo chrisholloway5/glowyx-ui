@@ -11,8 +11,8 @@ import type { BlockItem } from "../../content/item.ts";
 import { categories } from "../../content/kinds.ts";
 import { pictures } from "../../generated/pictures";
 import { items } from "../../lists/items.ts";
-import { BlockGallery, PAGE } from "../block-gallery";
-import { countKinds, inGalleryOrder, rowOf } from "../block-rows.ts";
+import { BlockGallery } from "../block-gallery";
+import { countKinds, inGalleryOrder, PAGE, rowOf } from "../block-rows.ts";
 import { PageHeader } from "../prose";
 import { SiteLink } from "../site-link";
 
@@ -105,8 +105,7 @@ export function BlocksPage() {
   return (
     <div data-full-width="" className="flex flex-col gap-8">
       <PageHeader title="Templates">
-        Sections and whole pages made of the components, to copy and make your own. See them on a
-        desktop, a tablet or a phone.
+        Sections and whole pages, to copy and make your own.
       </PageHeader>
       <BlockGallery
         first={inGalleryOrder(templates)

@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import {
   Button,
   Input,
@@ -35,6 +36,7 @@ import {
   fits,
   type KindCounts,
   nameRow,
+  PAGE,
   ROWS,
   type TemplateRow,
 } from "./block-rows";
@@ -47,10 +49,11 @@ import { useStill } from "./motion";
 import { TextLink } from "./prose";
 import { useVisitTheme } from "./theme/apply";
 
-/** How many cards stand there at first, and how many each press adds. All of our columns divide it. */
-export const PAGE = 24;
 /** From this many templates on, choosing among them helps more than it is in the way. */
 const CHOOSE_FROM = 12;
+
+/** A kind or a family. Without an edge until it is chosen: there are too many for a box each. */
+const quietChip = cn(chipClass, "group/chip border-transparent px-2.5");
 
 const NAMES = ["kind", "trade", "size"] as const;
 const icons = { desktop: Monitor, tablet: Tablet, phone: Smartphone };
@@ -114,18 +117,19 @@ function Kinds({
     <ToggleGroup
       aria-label="Kind"
       size="sm"
+      data-needs-script=""
       value={kind ? [kind] : []}
       onValueChange={([next]) => onChoose(next ?? "")}
-      className="hidden w-full grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-1 md:grid"
+      className="hidden w-full grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-0.5 lg:grid"
     >
       {areas.map((area) => (
         <div key={area} className="contents">
           <span className="text-muted-foreground text-sm leading-8">{area}</span>
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-x-1 gap-y-0.5">
             {counts
               .filter(([id]) => areaOf(id) === area)
               .map(([id, count]) => (
-                <Toggle key={id} value={id} className={`group/chip px-2.5 ${chipClass}`}>
+                <Toggle key={id} value={id} className={quietChip}>
                   {kindTitle(id)}
                   <Count>{count}</Count>
                 </Toggle>
@@ -156,13 +160,13 @@ function Families({
       value={[value ?? kind]}
       // Pressing the chosen one again goes back to the whole kind.
       onValueChange={([next]) => onChoose(next ?? kind)}
-      className="-mx-4 gap-1 border-border px-4 max-md:flex-nowrap max-md:overflow-x-auto max-md:py-1 sm:-mx-6 sm:px-6 md:mx-0 md:border-t md:px-0 md:pt-3"
+      className="gap-1 border-border max-lg:-mx-4 max-lg:max-w-none max-lg:flex-nowrap max-lg:overflow-x-auto max-lg:px-4 max-lg:py-1 lg:border-t lg:pt-3"
     >
-      <Toggle value={kind} className={`group/chip px-2.5 ${chipClass}`}>
+      <Toggle value={kind} className={quietChip}>
         All <Count>{count}</Count>
       </Toggle>
       {families.map(([id, each]) => (
-        <Toggle key={id} value={id} className={`group/chip px-2.5 ${chipClass}`}>
+        <Toggle key={id} value={id} className={quietChip}>
           {familyTitle(id)}
           <Count>{each}</Count>
         </Toggle>
@@ -257,6 +261,7 @@ export function BlockGallery({
   const [{ q, values, shown }, change] = useListQuery(NAMES);
   const { rows, failed, load } = useRows();
   const wide = useMediaQuery("(min-width: 48rem)");
+  const large = useMediaQuery("(min-width: 64rem)");
   const still = useStill();
   const theme = useVisitTheme();
   const list = useRef<HTMLUListElement>(null);
@@ -314,15 +319,13 @@ export function BlockGallery({
 
   const others = rows && choosing && q.trim() && (kind || trade) ? matching(rows, q, {}) : [];
   const areas = [...new Set(counts.map(([id]) => areaOf(id)))];
+  // Under what chooses the kind: the row of kinds, or in a narrower window the field for it.
+  const families = <Families counts={counts} value={kind} onChoose={chooseKind} />;
 
   return (
-    <div className="@container flex flex-col gap-6">
-      {total >= CHOOSE_FROM ? (
-        <div data-needs-script="" className="flex flex-col gap-3">
-          <Kinds counts={counts} value={kind} onChoose={chooseKind} />
-          <Families counts={counts} value={kind} onChoose={chooseKind} />
-        </div>
-      ) : null}
+    <div className="@container flex flex-col gap-4">
+      {total >= CHOOSE_FROM ? <Kinds counts={counts} value={kind} onChoose={chooseKind} /> : null}
+      {large ? families : null}
       <div
         data-needs-script=""
         data-gallery-bar=""
@@ -333,7 +336,7 @@ export function BlockGallery({
           <div
             onFocus={load}
             onPointerEnter={load}
-            className="grid min-w-0 flex-1 basis-72 grid-cols-2 gap-2 md:flex"
+            className="grid min-w-0 flex-1 basis-72 grid-cols-2 gap-2 lg:flex"
           >
             <Input
               type="search"
@@ -343,14 +346,14 @@ export function BlockGallery({
               placeholder="A page or a job, such as booking"
               value={q}
               onValueChange={(next) => choose({ q: next })}
-              className="max-md:col-span-2 md:max-w-72 md:flex-1"
+              className="max-lg:col-span-2 lg:max-w-72 lg:flex-1"
             />
             <Choice
               label="Kind"
               every="Every kind"
               value={chosenKind(kind) ?? ""}
               onChoose={chooseKind}
-              className="md:hidden"
+              className="lg:hidden"
               groups={areas.map((title) => ({
                 title,
                 items: counts
@@ -363,13 +366,14 @@ export function BlockGallery({
               every="Every trade"
               value={trade ?? ""}
               onChoose={(next) => choose({ values: { trade: next } })}
-              className="md:w-48"
+              className="lg:w-48"
               groups={[{ items: trades.map((id) => ({ value: id, label: tradeTitle(id) })) }]}
             />
           </div>
         ) : null}
         <Screens value={screen} onChoose={chooseScreen} />
       </div>
+      {large ? null : families}
       <div className="flex min-h-8 flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground text-sm">
         <p role="status">
           {count === undefined
@@ -414,7 +418,7 @@ export function BlockGallery({
           onClick={showMore}
           onPointerEnter={load}
           onFocus={load}
-          className="self-center"
+          className="mt-4 self-center"
         >
           Show {more} more of {count}
         </Button>

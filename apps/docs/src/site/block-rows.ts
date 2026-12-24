@@ -30,6 +30,9 @@ export interface TemplateRow {
 /** Where scripts/docs/assets/templates.ts writes the rows of all templates, in the gallery's order. */
 export const ROWS = "templates.json";
 
+/** How many cards the gallery has at first, and how many each press adds. All of its columns divide it. */
+export const PAGE = 24;
+
 /**
  * Which kind comes when, while nothing is chosen: whole pages first, and what is a bar at the edge of
  * a page last. The first two dozen cards show one of each.
