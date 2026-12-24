@@ -18,3 +18,9 @@ for (const format of ["A4", "Letter"]) {
     expect(colors.map((color) => pagesWith(pdf, color).length)).toEqual(colors.map(() => 1));
   });
 }
+
+test("the hidden link to the content stays off paper", async ({ page }) => {
+  await page.goto("/blocks/analytics-dashboard/");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("a[href='#content']")).toBeHidden();
+});
