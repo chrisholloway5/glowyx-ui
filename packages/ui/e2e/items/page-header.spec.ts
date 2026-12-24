@@ -87,5 +87,7 @@ test("a long title wraps beside the actions, and nothing left out leaves a gap",
   const alone = page.getByTestId("alone");
   const height = (await box(alone.getByRole("heading"))).height;
   expect((await box(alone.locator("header"))).height).toBe(height);
-  expect((await box(page.getByTestId("loading").getByRole("heading"))).height).toBe(height);
+  // 1lh is rounded to a part of a pixel.
+  const loading = await box(page.getByTestId("loading").getByRole("heading"));
+  expect(Math.abs(loading.height - height)).toBeLessThan(0.1);
 });
