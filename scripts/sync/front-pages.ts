@@ -105,7 +105,9 @@ export function pageParts({
   const all = groups(items);
   const table = all.map((group) => {
     const { title, href, own } = group;
-    return `| [${title}&nbsp;(${own.length})](${href}) | ${named(group).map(link).join(", ")} |`;
+    // On one line, or it makes a row of one line higher.
+    const heading = `${title} (${own.length})`.replaceAll(" ", "&nbsp;");
+    return `| [${heading}](${href}) | ${named(group).map(link).join(", ")} |`;
   });
   const list = all.map((group) => {
     const { title, href, own } = group;

@@ -81,7 +81,7 @@ describe("pageParts", () => {
       groups: {
         lines: `| Group | For example |
 |:---|:---|
-| [Forms and inputs&nbsp;(1)](${site}/categories/forms/) | [Field](${site}/components/field/) |
+| [Forms&nbsp;and&nbsp;inputs&nbsp;(1)](${site}/categories/forms/) | [Field](${site}/components/field/) |
 | [Overlays&nbsp;(1)](${site}/categories/overlays/) | [Menu](${site}/components/menu/) |
 | [Hooks&nbsp;(1)](${site}/hooks/) | [useOpen](${site}/hooks/use-open/) |`,
       },
