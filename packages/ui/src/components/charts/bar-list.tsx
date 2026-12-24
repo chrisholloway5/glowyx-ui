@@ -101,14 +101,14 @@ const tones = { up: "up", down: "down", same: "neutral" } as const;
 /** Rows that change places glide there. A row that is new stands where it belongs at once. */
 function useGlide(ref: RefObject<HTMLElement | null>, keys: readonly string[], still: boolean) {
   const tops = useRef(new Map<string, number>());
-  const latest = useRef(keys);
-  latest.current = keys;
-  const order = keys.join("\u0000");
+  // As one text, which is the same as long as the rows are.
+  const order = JSON.stringify(keys);
   useBrowserLayoutEffect(() => {
     const before = tops.current;
+    const names: string[] = JSON.parse(order);
     tops.current = new Map();
     Array.from(ref.current?.children ?? []).forEach((row, i) => {
-      const key = latest.current[i] as string;
+      const key = names[i] as string;
       const { offsetTop: top } = row as HTMLElement;
       const from = before.get(key);
       tops.current.set(key, top);
