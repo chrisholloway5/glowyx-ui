@@ -36,11 +36,16 @@ export const AlertDialogTrigger = forwardRef<HTMLButtonElement, AlertDialogTrigg
 
 export interface AlertDialogContentProps
   extends BaseAlertDialog.Popup.Props,
-    Pick<BaseAlertDialog.Portal.Props, "container"> {}
+    Pick<BaseAlertDialog.Portal.Props, "container"> {
+  /** How wide it may get: 22 or 28rem. Default `"md"`. */
+  size?: "sm" | "md" | undefined;
+}
+
+const sizeClasses = { sm: "max-w-[22rem]", md: "max-w-md" };
 
 /** The alert dialog itself, with its backdrop, centred in a scrollable viewport. It has no close button. */
 export const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentProps>(
-  function AlertDialogContent({ className, container, ...props }, ref) {
+  function AlertDialogContent({ className, container, size = "md", ...props }, ref) {
     return (
       <BaseAlertDialog.Portal container={container}>
         {/* forceRender: inside another dialog or drawer, Base UI would leave the backdrop out. */}
@@ -56,7 +61,8 @@ export const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentP
           <BaseAlertDialog.Popup
             ref={ref}
             data-slot="alert-dialog-content"
-            className={mergeClassName(cn(dialogClasses.popup, "max-w-md"), className)}
+            data-size={size}
+            className={mergeClassName(cn(dialogClasses.popup, sizeClasses[size]), className)}
             {...props}
           />
         </BaseAlertDialog.Viewport>
