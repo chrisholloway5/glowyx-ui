@@ -117,6 +117,20 @@ describe("VoiceOrb", () => {
     expect(document.querySelector(".lucide-loader-circle")).not.toBeNull();
   });
 
+  it("goes on moving when it becomes a button", () => {
+    const { rerender } = render(<VoiceOrb state="speaking" level={1} variant="ring" />);
+    see();
+    run(60);
+    const loud = scale();
+    rerender(
+      <VoiceOrb state="speaking" level={1} variant="ring" render={<button type="button" />} />,
+    );
+    see();
+    run(3);
+    expect(orbs()[0]?.tagName).toBe("BUTTON");
+    expect(scale()).toBeCloseTo(loud, 1);
+  });
+
   it("moves twenty orbs with one loop", () => {
     render(
       <div>

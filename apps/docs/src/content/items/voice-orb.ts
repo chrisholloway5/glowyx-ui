@@ -61,7 +61,6 @@ export default {
   keywords: [
     "voice assistant",
     "ai orb",
-    "siri orb",
     "audio visualizer",
     "voice mode",
     "speaking indicator",

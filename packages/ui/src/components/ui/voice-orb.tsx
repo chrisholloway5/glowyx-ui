@@ -349,7 +349,9 @@ export const VoiceOrb = forwardRef<HTMLElement, VoiceOrbProps>(function VoiceOrb
   forwardedRef,
 ) {
   const root = useRef<HTMLElement>(null);
-  const ref = useMergedRefs(root, forwardedRef);
+  // As state too: another `render` puts another element in its place, which has to be drawn again.
+  const [element, setElement] = useState<HTMLElement | null>(null);
+  const ref = useMergedRefs(root, setElement, forwardedRef);
   const gradient = useId();
   const calm = useReducedMotion();
   const running = useRunning(root, paused || calm);
@@ -365,7 +367,6 @@ export const VoiceOrb = forwardRef<HTMLElement, VoiceOrbProps>(function VoiceOrb
   });
 
   useIsomorphicLayoutEffect(() => {
-    const element = root.current;
     if (!element) return;
     now.current ??= { at: { ...first.now }, state };
     const own = now.current;
@@ -397,7 +398,7 @@ export const VoiceOrb = forwardRef<HTMLElement, VoiceOrbProps>(function VoiceOrb
       paint();
     };
     return join(step);
-  }, [running, state, variant, size, first, meter]);
+  }, [element, running, state, variant, size, first, meter]);
 
   const plain = variant === "glow";
   // Yellow is lost as a fine line on a white page, so the lines go without it.
