@@ -172,7 +172,9 @@ function StylesInstallation({ item }: { item: StylesItem }) {
 /** What a class sets, as it stands in the file. A long list is told by its number. */
 const SAID = 4;
 
-function Sets({ sets }: Pick<ThemeClass, "sets">) {
+function Sets({ sets: all }: Pick<ThemeClass, "sets">) {
+  // `initial` only takes a variable away again, which a class outside may have set.
+  const sets = all.filter(([, value]) => value !== "initial");
   if (sets.length === 0) return null;
   const more = sets.length - SAID;
   return (

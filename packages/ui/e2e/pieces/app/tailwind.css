@@ -1,6 +1,8 @@
 /* As the docs site writes it: an app with Tailwind that has the whole library. */
 @import "tailwindcss" source(none);
 @import "glowyx-ui/theme.css";
+@import "glowyx-ui/themes/preset-density.css";
+@import "glowyx-ui/themes/preset-radius.css";
 @import "glowyx-ui/themes/effect-glass.css";
 @import "glowyx-ui/themes/effect-gradients.css";
 @import "glowyx-ui/themes/effect-lines.css";
