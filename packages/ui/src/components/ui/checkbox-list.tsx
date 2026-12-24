@@ -262,7 +262,13 @@ export const CheckboxList = forwardRef<HTMLDivElement, CheckboxListProps>(functi
   const { announce, region } = useAnnounce();
 
   // Every part says what it is, so that All and "none of these" know the others.
-  const [entries, setEntries] = useState<ReadonlyMap<string, Entry>>(new Map());
+  // The options are known before they do, for the page that a server sends.
+  const [entries, setEntries] = useState<ReadonlyMap<string, Entry>>(
+    () =>
+      new Map(
+        options?.map(({ value, disabled = false }) => [value, { kind: "item", id: "", disabled }]),
+      ),
+  );
   const [register] = useState(() => (value: string, entry: Entry) => {
     setEntries((last) => new Map(last).set(value, entry));
     return () =>
@@ -594,7 +600,7 @@ export const CheckboxListAll = forwardRef<HTMLDivElement, CheckboxListAllProps>(
           parent: true,
           checked: ticked > 0 && ticked === reach.length,
           indeterminate: ticked > 0 && ticked < reach.length,
-          "aria-controls": reach.map(([, { id }]) => id).join(" ") || undefined,
+          "aria-controls": reach.flatMap(([, { id }]) => id || []).join(" ") || undefined,
           onCheckedChange: (_, details) => setAll(!isDone, details),
         }}
         className={cn("mb-1 border-border border-b pb-1 font-medium", across, className)}

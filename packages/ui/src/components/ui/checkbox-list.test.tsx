@@ -331,5 +331,6 @@ describe("CheckboxList", () => {
       <CheckboxList aria-label="City" options={cities} all="All" defaultValue={["Oslo"]} />,
     );
     expect(html).toContain("Malmö");
+    expect(html).toContain('aria-checked="mixed"');
   });
 });
