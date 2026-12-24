@@ -3,6 +3,7 @@
  * the rule of a theme. How the modes and themes nest is said in the first comment of tokens.css.
  */
 import { withChartText } from "./chart-text.ts";
+import { FACTORS, scales } from "./presets/shape-text.ts";
 import {
   hasModes,
   isDeclared,
@@ -242,13 +243,40 @@ function utilityLines(groups: readonly TokenGroup[]): string[] {
   ];
 }
 
-/** Tailwind's steps of text. The first three stop at 12px, however small the factor. */
-const TEXT_STEPS = "xs sm base lg xl 2xl 3xl 4xl 5xl 6xl 7xl 8xl 9xl".split(" ");
+/** Tailwind's steps of text, in rem, for an app whose own theme has none of that name. */
+const TEXT_STEPS = {
+  xs: 0.75,
+  sm: 0.875,
+  base: 1,
+  lg: 1.125,
+  xl: 1.25,
+  "2xl": 1.5,
+  "3xl": 1.875,
+  "4xl": 2.25,
+  "5xl": 3,
+  "6xl": 3.75,
+  "7xl": 4.5,
+  "8xl": 6,
+  "9xl": 8,
+};
 
-const textLines = TEXT_STEPS.map((step, at) => {
-  const size = `calc(--theme(--text-${step} inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))`;
-  return `--text-${step}: ${at < 3 ? `max(0.75rem, ${size})` : size};`;
+/** Nothing over 12px goes under it, and what the app has made smaller stays as it is. */
+const textLines = Object.entries(TEXT_STEPS).map(([step, rem]) => {
+  const own = `--theme(--text-${step} inline, ${rem}rem)`;
+  const size = `calc(${own} * ${FACTORS})`;
+  return `--text-${step}: ${rem > 1 ? size : `max(min(0.75rem, ${own}), ${size})`};`;
 });
+
+/**
+ * Where they are worked out anew: at the four classes of preset-text.css, and at a theme inside one.
+ * Not at any theme: `theme-toggle` and `theme-container` are names in apps that never asked for it.
+ */
+const letters = Object.keys(scales).map((size) => `.letters-${size}`);
+const textParts = [
+  `:host(:is(${letters.join(", ")}))`,
+  ...letters,
+  `:where(${letters.join(", ")}) [class*="theme-"]`,
+];
 
 /** The linter's word for the two sheets below, in their first line. */
 const LINT =
@@ -267,11 +295,11 @@ ${utilityLines(groups).join("\n")}
 }
 
 /*
- * Tailwind works its text sizes out once, on the root. A part with a factor of its own, such as
- * \`letters-large\` or a theme, gets them anew: your sizes, times the reader's factor and the theme's.
+ * Tailwind works its text sizes out once, on the root. A part with one of the classes of
+ * themes/preset-text.css gets them anew: your sizes, times the reader's factor and the theme's.
  */
 ${LAYER} {
-${rule([':host([class*="letters-"])', '[class*="letters-"]', '[class*="theme-"]'], textLines)}
+${rule(textParts, textLines)}
 }`;
 }
 

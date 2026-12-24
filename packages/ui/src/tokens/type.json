@@ -239,7 +239,7 @@
     },
     "glowyx-type-base": {
       "type": "number",
-      "description": "A theme's own factor on all sizes, beside the person's.",
+      "description": "A theme's own factor on all sizes, beside the person's. With Tailwind it needs a letters- class on the same element.",
       "derives": "1"
     }
   }

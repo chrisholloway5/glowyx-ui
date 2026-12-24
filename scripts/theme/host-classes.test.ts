@@ -2,8 +2,11 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { compile } from "tailwindcss";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { parseCorners } from "../registry/lib.ts";
+import { loadGroups } from "./tokens.ts";
+import { themeCss } from "./write-css.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const src = join(repo, "packages", "ui", "src");
@@ -50,6 +53,42 @@ describe("an app's own dark: classes", () => {
     expect(darkRule(tailwind, theme, line)).toBe(alone);
     expect(darkRule(theme, tailwind, line)).toBe(alone);
   }, 30_000);
+});
+
+describe("an app's own text sizes", () => {
+  const ours = themeCss(loadGroups()).replace(/@(?:import|source)[^;]+;/g, "");
+  const theirs = readFileSync(join(repo, "node_modules", "tailwindcss", "index.css"), "utf8");
+
+  /** The rule that works the sizes out anew, in an app with these lines in its `@theme`. */
+  async function anew(lines: string): Promise<string> {
+    const { build } = await compile(`@import "tailwindcss"; @import "ours"; @theme { ${lines} }`, {
+      loadStylesheet: async (id, base) => ({
+        base,
+        path: id,
+        content: id === "ours" ? ours : theirs,
+      }),
+    });
+    const rule = /([^{}]*)\{([^{}]*--text-xs: max\([^{}]*)\}/.exec(build(["text-xs"]));
+    return (rule?.[0] ?? "").replace(/\s+/g, " ");
+  }
+
+  it("may all be missing", async () => {
+    expect(await anew("--text-*: initial; --text-body: 1rem;")).toContain("--text-9xl: calc(8rem");
+  });
+
+  it("stay as small as they are where a text gets no larger", async () => {
+    const rule = await anew("--text-xs: 0.6875rem; --text-sm: 13px;");
+    expect(rule).toContain("--text-xs: max(min(0.75rem, 0.6875rem), calc(0.6875rem *");
+    expect(rule).toContain("--text-sm: max(min(0.75rem, 13px), calc(13px *");
+  });
+
+  it("are left alone by a class of the app's own", async () => {
+    const [selectors = ""] = (await anew("")).split("{");
+    expect(selectors).toContain(".letters-large");
+    // `theme-toggle`, `theme-container` and `newsletters-list` are names that apps use.
+    expect(selectors).not.toMatch(/(?:^|,)\s*\[class/);
+    expect(selectors).not.toContain('letters-"]');
+  });
 });
 
 describe("the corner steps", () => {

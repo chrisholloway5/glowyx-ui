@@ -373,72 +373,87 @@
 }
 
 /*
- * Tailwind works its text sizes out once, on the root. A part with a factor of its own, such as
- * `letters-large` or a theme, gets them anew: your sizes, times the reader's factor and the theme's.
+ * Tailwind works its text sizes out once, on the root. A part with one of the classes of
+ * themes/preset-text.css gets them anew: your sizes, times the reader's factor and the theme's.
  */
 @layer theme {
-  :host([class*="letters-"]),
-  [class*="letters-"],
-  [class*="theme-"] {
+  :host(:is(.letters-small, .letters-normal, .letters-large, .letters-largest)),
+  .letters-small,
+  .letters-normal,
+  .letters-large,
+  .letters-largest,
+  :where(.letters-small, .letters-normal, .letters-large, .letters-largest) [class*="theme-"] {
     --text-xs: max(
-      0.75rem,
-      calc(--theme(--text-xs inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+      min(0.75rem, --theme(--text-xs inline, 0.75rem)),
+      calc(
+        --theme(--text-xs inline, 0.75rem) *
+        var(--glowyx-type-scale, 1) *
+        var(--glowyx-type-base, 1)
+      )
     );
     --text-sm: max(
-      0.75rem,
-      calc(--theme(--text-sm inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+      min(0.75rem, --theme(--text-sm inline, 0.875rem)),
+      calc(
+        --theme(--text-sm inline, 0.875rem) *
+        var(--glowyx-type-scale, 1) *
+        var(--glowyx-type-base, 1)
+      )
     );
     --text-base: max(
-      0.75rem,
-      calc(--theme(--text-base inline) * var(--glowyx-type-scale, 1) * var(--glowyx-type-base, 1))
+      min(0.75rem, --theme(--text-base inline, 1rem)),
+      calc(
+        --theme(--text-base inline, 1rem) *
+        var(--glowyx-type-scale, 1) *
+        var(--glowyx-type-base, 1)
+      )
     );
     --text-lg: calc(
-      --theme(--text-lg inline) *
+      --theme(--text-lg inline, 1.125rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
     --text-xl: calc(
-      --theme(--text-xl inline) *
+      --theme(--text-xl inline, 1.25rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
     --text-2xl: calc(
-      --theme(--text-2xl inline) *
+      --theme(--text-2xl inline, 1.5rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
     --text-3xl: calc(
-      --theme(--text-3xl inline) *
+      --theme(--text-3xl inline, 1.875rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
     --text-4xl: calc(
-      --theme(--text-4xl inline) *
+      --theme(--text-4xl inline, 2.25rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
     --text-5xl: calc(
-      --theme(--text-5xl inline) *
+      --theme(--text-5xl inline, 3rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
     --text-6xl: calc(
-      --theme(--text-6xl inline) *
+      --theme(--text-6xl inline, 3.75rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
     --text-7xl: calc(
-      --theme(--text-7xl inline) *
+      --theme(--text-7xl inline, 4.5rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
     --text-8xl: calc(
-      --theme(--text-8xl inline) *
+      --theme(--text-8xl inline, 6rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
     --text-9xl: calc(
-      --theme(--text-9xl inline) *
+      --theme(--text-9xl inline, 8rem) *
       var(--glowyx-type-scale, 1) *
       var(--glowyx-type-base, 1)
     );
