@@ -429,6 +429,10 @@
       "types": "./dist/components/ui/drawer-layout.d.ts",
       "default": "./dist/components/ui/drawer-layout.js"
     },
+    "./drop-cap": {
+      "types": "./dist/components/ui/drop-cap.d.ts",
+      "default": "./dist/components/ui/drop-cap.js"
+    },
     "./duration-format": {
       "types": "./dist/lib/duration-format.d.ts",
       "default": "./dist/lib/duration-format.js"
@@ -500,6 +504,10 @@
     "./find-text": {
       "types": "./dist/lib/find-text.d.ts",
       "default": "./dist/lib/find-text.js"
+    },
+    "./fit-text": {
+      "types": "./dist/components/ui/fit-text.d.ts",
+      "default": "./dist/components/ui/fit-text.js"
     },
     "./font-fallbacks": {
       "types": "./dist/lib/font-fallbacks.d.ts",
@@ -608,6 +616,10 @@
     "./indicator": {
       "types": "./dist/components/ui/indicator.d.ts",
       "default": "./dist/components/ui/indicator.js"
+    },
+    "./inline-list": {
+      "types": "./dist/components/ui/inline-list.d.ts",
+      "default": "./dist/components/ui/inline-list.js"
     },
     "./inline-message": {
       "types": "./dist/components/ui/inline-message.d.ts",
@@ -1397,6 +1409,10 @@
       "types": "./dist/hooks/use-dismissed.d.ts",
       "default": "./dist/hooks/use-dismissed.js"
     },
+    "./use-document-order": {
+      "types": "./dist/hooks/use-document-order.d.ts",
+      "default": "./dist/hooks/use-document-order.js"
+    },
     "./use-draft": {
       "types": "./dist/hooks/use-draft.d.ts",
       "default": "./dist/hooks/use-draft.js"
@@ -1632,6 +1648,10 @@
     "./use-target-rect": {
       "types": "./dist/hooks/use-target-rect.d.ts",
       "default": "./dist/hooks/use-target-rect.js"
+    },
+    "./use-text-fit": {
+      "types": "./dist/hooks/use-text-fit.d.ts",
+      "default": "./dist/hooks/use-text-fit.js"
     },
     "./use-text-format": {
       "types": "./dist/hooks/use-text-format.d.ts",

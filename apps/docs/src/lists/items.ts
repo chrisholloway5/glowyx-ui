@@ -144,6 +144,7 @@ import donutChartItem from "../content/items/donut-chart.ts";
 import downloadFileItem from "../content/items/download-file.ts";
 import drawerItem from "../content/items/drawer.ts";
 import drawerLayoutItem from "../content/items/drawer-layout.ts";
+import dropCapItem from "../content/items/drop-cap.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
 import edgeInsetItem from "../content/items/edge-inset.ts";
 import effectNumbersItem from "../content/items/effect-numbers.ts";
@@ -167,6 +168,7 @@ import fileRulesItem from "../content/items/file-rules.ts";
 import fileSizeItem from "../content/items/file-size.ts";
 import fileTypeIconItem from "../content/items/file-type-icon.ts";
 import findTextItem from "../content/items/find-text.ts";
+import fitTextItem from "../content/items/fit-text.ts";
 import fontAbrilFatfaceItem from "../content/items/font-abril-fatface.ts";
 import fontAlfaSlabOneItem from "../content/items/font-alfa-slab-one.ts";
 import fontAmiriItem from "../content/items/font-amiri.ts";
@@ -350,6 +352,7 @@ import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import indicatorItem from "../content/items/indicator.ts";
+import inlineListItem from "../content/items/inline-list.ts";
 import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
 import inputGroupItem from "../content/items/input-group.ts";
@@ -603,6 +606,7 @@ import useDebouncedCallbackItem from "../content/items/use-debounced-callback.ts
 import useDebouncedValueItem from "../content/items/use-debounced-value.ts";
 import useDialogBodyItem from "../content/items/use-dialog-body.ts";
 import useDismissedItem from "../content/items/use-dismissed.ts";
+import useDocumentOrderItem from "../content/items/use-document-order.ts";
 import useDraftItem from "../content/items/use-draft.ts";
 import useDragOrderItem from "../content/items/use-drag-order.ts";
 import useEdgeInsetItem from "../content/items/use-edge-inset.ts";
@@ -674,6 +678,7 @@ import useStepUpItem from "../content/items/use-step-up.ts";
 import useStepsItem from "../content/items/use-steps.ts";
 import useStickToBottomItem from "../content/items/use-stick-to-bottom.ts";
 import useTargetRectItem from "../content/items/use-target-rect.ts";
+import useTextFitItem from "../content/items/use-text-fit.ts";
 import useTextFormatItem from "../content/items/use-text-format.ts";
 import useThrottledCallbackItem from "../content/items/use-throttled-callback.ts";
 import useTightRowItem from "../content/items/use-tight-row.ts";
@@ -959,6 +964,7 @@ export const items: readonly Item[] = [
   fontDmSansItem,
   fontDmSerifDisplayItem,
   fontDotoItem,
+  dropCapItem,
   fontEbGaramondItem,
   fontPairingEditorialItem,
   fontPairingElegantItem,
@@ -966,6 +972,7 @@ export const items: readonly Item[] = [
   fontPairingEssayItem,
   fontFigtreeItem,
   fontFiraCodeItem,
+  fitTextItem,
   fontFrankRuhlLibreItem,
   fontFrauncesItem,
   fontFredokaItem,
@@ -980,6 +987,7 @@ export const items: readonly Item[] = [
   fontIbmPlexMonoItem,
   fontIbmPlexSansItem,
   fontIbmPlexSansArabicItem,
+  inlineListItem,
   fontInstrumentSansItem,
   fontInstrumentSerifItem,
   fontInterItem,
@@ -1107,6 +1115,7 @@ export const items: readonly Item[] = [
   useDebouncedCallbackItem,
   useDebouncedValueItem,
   useDismissedItem,
+  useDocumentOrderItem,
   useDraftItem,
   useDragOrderItem,
   useEdgeInsetItem,
@@ -1163,6 +1172,7 @@ export const items: readonly Item[] = [
   useStepUpItem,
   useStickToBottomItem,
   useTargetRectItem,
+  useTextFitItem,
   useTextFormatItem,
   useThrottledCallbackItem,
   useTimeoutItem,

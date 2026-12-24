@@ -357,6 +357,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [DM Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-dm-sans/) | A low-contrast geometric sans, drawn for small text as well as headings. |
 | [DM Serif Display](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-dm-serif-display/) | A confident, high-contrast serif in one weight, for headlines and menus. |
 | [Doto](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-doto/) | Letters made of dots, like a departure board, for clocks and big figures. |
+| [Drop Cap](https://chrisholloway5.github.io/glowyx-ui/docs/components/drop-cap/) | A large first letter over several lines at the start of an article. |
 | [EB Garamond](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-eb-garamond/) | A revival of Garamond's 16th-century book face, with rich small details. |
 | [Editorial Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-editorial/) | Elegant Playfair titles with warm Lato text, for magazines and travel. |
 | [Elegant Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-elegant/) | Fine Cormorant titles over light Raleway, for hotels and weddings. |
@@ -364,6 +365,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Essay Pairing](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-pairing-essay/) | Newsreader from title to footnote, for essays and newsletters. |
 | [Figtree](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-figtree/) | A simple, cheerful sans in a small file, for apps and start pages. |
 | [Fira Code](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-fira-code/) | A code font that joins arrows and comparisons into single signs. |
+| [Fit Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/fit-text/) | Sizes a headline, name or number so that it just fills its width or box. |
 | [Frank Ruhl Libre](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-frank-ruhl-libre/) | The classic face of Hebrew books and newspapers, now in many weights. |
 | [Fraunces](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-fraunces/) | A soft old-style serif whose quirks you can turn up or down. |
 | [Fredoka](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-fredoka/) | Big, round, cheerful letters for children's sites, with Hebrew too. |
@@ -378,6 +380,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [IBM Plex Mono](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-ibm-plex-mono/) | A code font with typewriter details and an italic of its own. |
 | [IBM Plex Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-ibm-plex-sans/) | An engineered sans with squared details, for enterprise tools and technical writing. |
 | [IBM Plex Sans Arabic](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-ibm-plex-sans-arabic/) | The Arabic companion to IBM Plex Sans, for tools in two languages. |
+| [Inline List](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-list/) | Names or facts in one line, joined as the language does: Ana, Ben and 3 more. |
 | [Instrument Sans](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-instrument-sans/) | A sharp, slightly playful sans that can also be set narrow. |
 | [Instrument Serif](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-instrument-serif/) | A narrow display serif in one weight, for large headlines on launch pages. |
 | [Inter](https://chrisholloway5.github.io/glowyx-ui/docs/fonts/font-inter/) | A neutral sans drawn for screens, clear in dense tables and small labels. |
@@ -510,6 +513,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useDebouncedCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-debounced-callback/) | Waits for a pause before it calls your function, and cleans up after itself. |
 | [useDebouncedValue](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-debounced-value/) | A value that follows another once it has been quiet for a while. |
 | [useDismissed](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-dismissed/) | Remembers that somebody closed a thing, and when it may come back. |
+| [useDocumentOrder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-document-order/) | Numbers things that stand anywhere in a page by their order in it. |
 | [useDraft](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-draft/) | Keeps a half-filled form on the device and offers it back after a reload. |
 | [useDragOrder](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-drag-order/) | Lets people put things in another order by pointer, by touch and from the keyboard. |
 | [useEdgeInset](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-edge-inset/) | Lets bars fixed to an edge make room for each other and for what has focus. |
@@ -566,6 +570,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useStepUp](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-step-up/) | Runs a sensitive action, asks who you are if the server wants it, then runs it again. |
 | [useStickToBottom](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-stick-to-bottom/) | Keeps a scrolling area at its end while it grows, until the reader scrolls away. |
 | [useTargetRect](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-target-rect/) | Follows where an element is on screen, also when it mounts late or moves. |
+| [useTextFit](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-text-fit/) | Finds the largest font size at which a text still fits its box. |
 | [useTextFormat](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-text-format/) | Formats a text while people type it, keeps the caret in its place, and gives you the plain value. |
 | [useThrottledCallback](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-throttled-callback/) | Calls your function at most once in a while, or once a frame, however often it fires. |
 | [useTimeout](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-timeout/) | Runs something once after a while, unless the component goes away first. |

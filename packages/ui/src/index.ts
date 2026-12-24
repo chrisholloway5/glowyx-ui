@@ -1045,6 +1045,7 @@ export {
   DrawerBody,
   type DrawerBodyProps,
 } from "./components/ui/drawer-layout.js";
+export { DropCap, type DropCapOwnProps, type DropCapProps } from "./components/ui/drop-cap.js";
 export {
   EmailField,
   type EmailFieldChangeDetails,
@@ -1117,6 +1118,7 @@ export {
   type FileTypeIconOwnProps,
   type FileTypeIconProps,
 } from "./components/ui/file-type-icon.js";
+export { FitText, type FitTextOwnProps, type FitTextProps } from "./components/ui/fit-text.js";
 export { Form, type FormProps } from "./components/ui/form.js";
 export {
   FieldMark,
@@ -1215,6 +1217,12 @@ export {
   type IndicatorOwnProps,
   type IndicatorProps,
 } from "./components/ui/indicator.js";
+export {
+  InlineList,
+  type InlineListChangeDetails,
+  type InlineListOwnProps,
+  type InlineListProps,
+} from "./components/ui/inline-list.js";
 export {
   InlineMessage,
   type InlineMessageOwnProps,
@@ -2610,6 +2618,16 @@ export {
   useDismissed,
 } from "./hooks/use-dismissed.js";
 export {
+  DocumentOrder,
+  type DocumentOrderProps,
+  type OrderedItem,
+  type OrderLookup,
+  type UseDocumentOrderOptions,
+  type UseDocumentOrderReturn,
+  useDocumentOrder,
+  useOrderLookup,
+} from "./hooks/use-document-order.js";
+export {
   clearDraft,
   type DraftInfo,
   type UseDraftOptions,
@@ -2835,6 +2853,12 @@ export {
   type UseTargetRectOptions,
   useTargetRect,
 } from "./hooks/use-target-rect.js";
+export {
+  type TextFit,
+  type UseTextFitOptions,
+  type UseTextFitReturn,
+  useTextFit,
+} from "./hooks/use-text-fit.js";
 export {
   type UseTextFormatOptions,
   type UseTextFormatReturn,

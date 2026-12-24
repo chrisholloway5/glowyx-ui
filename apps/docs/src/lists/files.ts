@@ -1198,6 +1198,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/tabbable",
     "lib/window-layout",
   ],
+  "drop-cap": ["components/ui/drop-cap", "hooks/use-part"],
   "email-field": [
     "components/ui/email-field",
     "components/ui/autocomplete",
@@ -1274,6 +1275,16 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/type-scale",
   ],
   "file-type-icon": ["components/ui/file-type-icon", "lib/file-kind"],
+  "fit-text": [
+    "components/ui/fit-text",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-part",
+    "hooks/use-stable-callback",
+    "hooks/use-text-fit",
+    "lib/observe-size",
+    "lib/type-classes",
+    "lib/type-scale",
+  ],
   form: ["components/ui/form", "lib/merge-class-name"],
   "form-layout": [
     "components/ui/form-layout",
@@ -1399,6 +1410,15 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/rate-limit",
     "lib/status-styles",
     "lib/tone-styles",
+  ],
+  "inline-list": [
+    "components/ui/inline-list",
+    "hooks/use-controllable-state",
+    "hooks/use-format-locale",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-part",
+    "hooks/use-stable-callback",
+    "lib/tabbable",
   ],
   "inline-message": [
     "components/ui/inline-message",
@@ -2998,6 +3018,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   ],
   "use-debounced-value": ["hooks/use-debounced-value", "hooks/use-isomorphic-layout-effect"],
   "use-dismissed": ["hooks/use-dismissed", "hooks/use-remembered", "lib/remembered"],
+  "use-document-order": ["hooks/use-document-order", "hooks/use-isomorphic-layout-effect"],
   "use-draft": ["hooks/use-draft", "lib/remembered"],
   "use-drag-order": [
     "hooks/use-drag-order",
@@ -3110,6 +3131,12 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "hooks/use-reduced-motion",
   ],
   "use-target-rect": ["hooks/use-target-rect"],
+  "use-text-fit": [
+    "hooks/use-text-fit",
+    "hooks/use-isomorphic-layout-effect",
+    "hooks/use-stable-callback",
+    "lib/observe-size",
+  ],
   "use-text-format": [
     "hooks/use-text-format",
     "hooks/use-form-reset",

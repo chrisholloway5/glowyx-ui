@@ -15,7 +15,11 @@ const lines = (page: Page, id: string) =>
         range.selectNodeContents(line);
         const text = range.getBoundingClientRect();
         const place = (line.parentElement as HTMLElement).getBoundingClientRect();
-        return { part: text.width / place.width, width: text.width, height: line.offsetHeight };
+        return {
+          part: text.width / place.width,
+          width: text.width,
+          height: (line as HTMLElement).offsetHeight,
+        };
       }),
     );
 
@@ -23,8 +27,8 @@ const lines = (page: Page, id: string) =>
 async function withoutTextFit(page: Page) {
   await page.addInitScript(() => {
     const { supports } = CSS;
-    CSS.supports = ((...args: [string, string]) =>
-      !args.join().includes("text-fit") && supports.apply(CSS, args)) as typeof CSS.supports;
+    CSS.supports = (...args: string[]) =>
+      !args.join().includes("text-fit") && supports.apply(CSS, args as [string]);
   });
   await page.goto("about:blank");
   await open(page, {

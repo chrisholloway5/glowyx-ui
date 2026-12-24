@@ -3270,6 +3270,18 @@
       }
     },
     {
+      "name": "drop-cap",
+      "type": "registry:ui",
+      "title": "Drop Cap",
+      "description": "A large first letter over several lines at the start of an article.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/drop-cap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-eb-garamond",
       "type": "registry:font",
       "title": "EB Garamond",
@@ -3387,6 +3399,18 @@
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/fira-code"
       }
+    },
+    {
+      "name": "fit-text",
+      "type": "registry:ui",
+      "title": "Fit Text",
+      "description": "Sizes a headline, name or number so that it just fills its width or box.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/fit-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "font-frank-ruhl-libre",
@@ -3612,6 +3636,18 @@
         "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/ibm-plex-sans-arabic"
       }
+    },
+    {
+      "name": "inline-list",
+      "type": "registry:ui",
+      "title": "Inline List",
+      "description": "Names or facts in one line, joined as the language does: Ana, Ben and 3 more.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/inline-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "font-instrument-sans",
@@ -5550,6 +5586,18 @@
       ]
     },
     {
+      "name": "use-document-order",
+      "type": "registry:hook",
+      "title": "useDocumentOrder",
+      "description": "Numbers things that stand anywhere in a page by their order in it.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-document-order.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-draft",
       "type": "registry:hook",
       "title": "useDraft",
@@ -6217,6 +6265,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-target-rect.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-text-fit",
+      "type": "registry:hook",
+      "title": "useTextFit",
+      "description": "Finds the largest font size at which a text still fits its box.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-text-fit.ts",
           "type": "registry:hook"
         }
       ]

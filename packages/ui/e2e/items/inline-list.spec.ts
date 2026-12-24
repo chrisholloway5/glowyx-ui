@@ -49,7 +49,7 @@ test("opens in the sentence, and goes on from the first new name", async ({ page
   await open(page);
   const text = page.locator("p");
   await expect(text).toHaveText("By Four minutes, Garden and 4 more.");
-  const before = await text.evaluate((p) => p.offsetHeight);
+  const before = await text.evaluate((p) => (p as HTMLElement).offsetHeight);
   const button = page.getByRole("button", { name: "Show 4 more" });
   // The button makes the line no higher than a line of words.
   expect(before).toBeLessThan(30);
