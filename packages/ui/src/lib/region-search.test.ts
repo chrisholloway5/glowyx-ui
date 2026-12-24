@@ -61,6 +61,12 @@ describe("regionSearch", () => {
     expect(found.indexOf("GF")).toBeGreaterThan(found.indexOf("GY"));
   });
 
+  it("finds St. Lucia from the first two letters on", () => {
+    for (const typed of ["st", "st.", "st. l", "sain"]) {
+      expect(countries().search(typed)).toContain("LC");
+    }
+  });
+
   it("looks inside words only when nothing begins with the text", () => {
     expect(countries().search("man")).toEqual(["IM"]);
     expect(countries().search("erland")).toContain("CH");

@@ -146,7 +146,12 @@ export function regionSearch<Code extends string>(
       return {
         code,
         own: fold(nameOf(code)),
-        others: [...new Set(names.map(fold))],
+        // "st" is on its way to "St. Lucia", which is folded to the longer word.
+        others: [
+          ...new Set(
+            names.map(fold).flatMap((name) => [name, name.replace(/(^| )saint(?= )/g, "$1st")]),
+          ),
+        ],
         users: paying
           .filter((country) => countryCurrency(country) === code)
           .map((country) => fold(countryName(country, "en"))),
