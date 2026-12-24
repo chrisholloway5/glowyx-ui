@@ -579,6 +579,44 @@ describe("CartesianChart", () => {
     expect(screen.getByText("No data")).toBeInTheDocument();
   });
 
+  describe("when the rows change while the focus is away", () => {
+    const rows = (...names: string[]) => ({
+      rows: names,
+      series: [{ key: "a", label: "A", color: "red" }],
+      values: [names.map((_, i) => i)],
+    });
+    const leaveOn = (row: string) => {
+      act(() => slider().focus());
+      fireEvent.change(slider(), { target: { value: row } });
+      act(() => slider().blur());
+    };
+
+    it("starts at the latest of rows that don't have the one left", () => {
+      const { rerender } = render(<Harness {...rows("Mon", "Tue", "Wed")} />);
+      leaveOn("1");
+      rerender(<Harness {...thirty} />);
+      expect(slider().getAttribute("aria-valuetext")).toMatch(/^Day 30:/);
+      act(() => slider().focus());
+      expect(tooltip()).toHaveTextContent("Day 30");
+    });
+
+    it("finds the row left by its label", () => {
+      const { rerender } = render(<Harness {...rows("Mon", "Tue", "Wed")} />);
+      leaveOn("1");
+      rerender(<Harness {...rows("Tue", "Wed", "Thu", "Fri")} />);
+      act(() => slider().focus());
+      expect(tooltip()).toHaveTextContent("Tue");
+    });
+
+    it("starts at the latest when several rows have the label left", () => {
+      const { rerender } = render(<Harness {...rows("Mon", "Tue", "Wed")} />);
+      leaveOn("2");
+      rerender(<Harness {...rows("Mon", "Tue", "Wed", "Mon", "Tue", "Wed")} />);
+      act(() => slider().focus());
+      expect(slider()).toHaveValue("5");
+    });
+  });
+
   it("shows no tooltip when rows return after an empty spell", () => {
     const { rerender } = render(<Harness />);
     act(() => slider().focus());

@@ -159,10 +159,12 @@ const LAYERS = "dialog, [role=dialog], [role=alertdialog], [role=menu]";
 
 /** The data cursor's state: which row shows, and the events that move it (design §5.1). */
 function useChartCursor(
-  count: number,
+  rows: readonly string[],
+  labelsKey: string,
   mode: "point" | "band",
   plotRef: RefObject<HTMLDivElement | null>,
 ) {
+  const count = rows.length;
   /** The row the slider is on. It outlasts the focus, so a keyboard reader comes back to their place. */
   const [selected, setSelected] = useState<number | null>(null);
   /** The row a pointer is on, until it leaves. It counts before the slider's. */
@@ -171,6 +173,8 @@ function useChartCursor(
   const [touch, setTouch] = useState(false);
   const mouseOver = useRef(false);
   const focused = useRef(false);
+  /** The label of the row that the focus last left. */
+  const left = useRef<string | null>(null);
   /** Whether it was the window that lost the focus. The page may have been scrolled since, and must stay there. */
   const windowLeft = useRef(false);
   /** Whether this visit to the chart has already kept an Escape. */
@@ -181,6 +185,15 @@ function useChartCursor(
   const index = chosen === null ? null : Math.min(chosen, count - 1);
   const active = shown ? index : null;
   const showing = active !== null;
+
+  // Other rows while the focus is away: the reader's row is the one with the label they left. Without it, or with
+  // several, they start at the latest again.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the key changes when a row's label does, the array more often
+  useEffect(() => {
+    if (focused.current || left.current === null) return;
+    const at = rows.indexOf(left.current);
+    setSelected(at < 0 || rows.lastIndexOf(left.current) !== at ? null : at);
+  }, [labelsKey]);
 
   // A pointer can show the tooltip while focus is anywhere, so Escape is heard on the window. That press only
   // hides the tooltip: stopped there while capturing, it never reaches a dialog around the chart, not even a
@@ -288,6 +301,7 @@ function useChartCursor(
       },
       onBlur: ({ currentTarget }: FocusEvent<HTMLInputElement>) => {
         focused.current = false;
+        left.current = rows[Math.min(selected ?? count, count - 1)] ?? null;
         const root = currentTarget.getRootNode() as Document | ShadowRoot;
         windowLeft.current = root.activeElement === currentTarget;
         // A tap on the plot takes the focus from the slider, and must not take its own tooltip with it.
@@ -368,10 +382,10 @@ function DrawnChart({
   const count = rows.length;
   const plotRef = useRef<HTMLDivElement>(null);
   const axisRef = useRef<HTMLDivElement>(null);
-  const cursor = useChartCursor(count, mode, plotRef);
-  const [measured, setMeasured] = useState<{ key: string; stride: number } | null>(null);
   // A stride counts only for the labels it was measured on: other rows start from the server's.
   const labelsKey = [mode, ...rows].join("\u0000");
+  const cursor = useChartCursor(rows, labelsKey, mode, plotRef);
+  const [measured, setMeasured] = useState<{ key: string; stride: number } | null>(null);
   const stride = measured?.key === labelsKey ? measured.stride : null;
 
   const valueAt = (seriesIndex: number, row: number) => values[seriesIndex]?.[row] ?? null;
