@@ -23,13 +23,7 @@ test("a click on Send counts, though the last word needs a new row", { tag: "@en
   expect(moved?.y).toBeGreaterThan(send.y + 4);
 });
 
-test("a real paste makes tags, and typing on a marked tag goes into the box", async ({
-  page,
-  context,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "only Chromium lets a test write to the clipboard");
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+test("a paste makes tags, and typing on a marked tag goes into the box", async ({ page }) => {
   await open(page, "Pasted");
   await box(page).evaluate((node, text) => {
     const data = new DataTransfer();
