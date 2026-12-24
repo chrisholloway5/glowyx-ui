@@ -254,6 +254,8 @@ export interface ThemeItem extends WithPage {
 export interface StylesItem extends WithPage {
   kind: "theme";
   category: "themes";
+  /** Of a preset: the class that its card wears in the gallery. Without it, the first that changes something. */
+  shown?: string;
   /** The usage code: TSX with the classes on it. */
   usage: string;
   /** Files in src/examples, without .tsx, each named "<id>-<name>". The page opens on all classes, and shows these below. */

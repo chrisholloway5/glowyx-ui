@@ -7,6 +7,7 @@ export default {
   description: "Six casts for the greys of a page: neutral, cool, violet, green, sand or clay.",
   category: "themes",
   keywords: ["gray", "neutral", "slate", "zinc", "stone", "warm grey", "cool grey", "base colour"],
+  shown: "grays-sand",
   usage:
     'import { ThemeScope } from "glowyx-ui";\nimport type { ReactNode } from "react";\n\nexport function Reader({ children }: { children: ReactNode }) {\n  return (\n    <ThemeScope gray="sand" className="rounded-lg p-6">\n      {children}\n    </ThemeScope>\n  );\n}',
   notes: [

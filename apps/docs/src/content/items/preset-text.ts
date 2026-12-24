@@ -7,6 +7,7 @@ export default {
   description: "Four text sizes for a page or a part of it, on top of what the browser is set to.",
   category: "themes",
   keywords: ["font size", "text size", "large text", "zoom", "type scale", "accessibility"],
+  shown: "letters-large",
   usage:
     'export function Help() {\n  return (\n    <article className="letters-large">\n      <h2>Opening times</h2>\n      <p>We are open from 9 to 17, and until 20 on Thursday.</p>\n    </article>\n  );\n}',
   notes: [

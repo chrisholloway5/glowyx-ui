@@ -82,6 +82,13 @@ describe("shownOn", () => {
     expect(shown.map(({ name }) => name)).toEqual(["density-compact"]);
   });
 
+  it("shows of a preset the class that its entry asks for", () => {
+    const names = (asked: string) =>
+      shownOn("preset", files["preset-density"] ?? "", asked).shown.map(({ name }) => name);
+    expect(names("density-touch")).toEqual(["density-touch"]);
+    expect(names("density-gone")).toEqual(["density-compact"]);
+  });
+
   it("shows six classes of a style that has more", () => {
     const { count, shown } = shownOn("style", files["effect-shadows"] ?? "");
     expect(count).toBe(9);

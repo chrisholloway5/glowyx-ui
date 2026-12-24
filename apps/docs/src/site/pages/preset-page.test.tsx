@@ -7,7 +7,7 @@ import type { StylesItem } from "../../content/item";
 import { themeSort } from "../../content/kinds";
 import { items } from "../../lists/items";
 import { classesOf } from "../themes/class-file";
-import { PresetPage, StylePage } from "./preset-page";
+import { ModePage, PresetPage, StylePage } from "./preset-page";
 
 vi.mock("../code-block", () => ({
   CodeBlock: ({ code }: { code: string }) => <pre>{code}</pre>,
@@ -15,7 +15,7 @@ vi.mock("../code-block", () => ({
 vi.mock("../code/late-code", () => ({ LateCode: () => null }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/docs/themes/" }));
 
-const ofSort = (sort: "style" | "preset") =>
+const ofSort = (sort: "style" | "preset" | "mode") =>
   items.filter(
     (item): item is StylesItem =>
       item.kind === "theme" && "examples" in item && themeSort(item.id) === sort,
@@ -90,6 +90,35 @@ describe.each(ofSort("preset").map((item) => [item.id, item] as const))(
     it("says how it reads, and what screen readers get", () => {
       expect(sectionOf(page, "usage")?.textContent).toContain(item.usage);
       expect(sectionOf(page, "accessibility")?.querySelector("li, p")).not.toBeNull();
+    });
+
+    it("shows on its card a class that the file has", () => {
+      const css = readFileSync(join(ui, "src/themes", `${id}.css`), "utf8");
+      const names = classesOf(css).map(({ name }) => name);
+      expect(names).toContain(item.shown ?? names[0]);
+    });
+
+    it("shows the focus where the classes are about it, and nowhere else", () => {
+      const focused = page.querySelectorAll("[role=group] [data-focused]");
+      const forms = page.querySelectorAll("[role=group][aria-label^='A form with']");
+      expect(focused).toHaveLength(id === "preset-focus" ? forms.length : 0);
+    });
+  },
+);
+
+describe.each(ofSort("mode").map((item) => [item.id, item] as const))(
+  "the page of %s",
+  (_, item) => {
+    const page = document.createElement("div");
+    page.innerHTML = renderToStaticMarkup(<ModePage item={item} />);
+
+    it("lists the variables of a theme that it changes, and none of Tailwind's own", () => {
+      const names = Array.from(
+        sectionOf(page, "changes")?.querySelectorAll("tbody tr > :first-child") ?? [],
+        ({ textContent }) => textContent,
+      );
+      expect(names).toContain("--success");
+      expect(names.filter((name) => name?.startsWith("--tw-"))).toEqual([]);
     });
   },
 );

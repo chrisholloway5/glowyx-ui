@@ -99,6 +99,14 @@ describe("variablesIn", () => {
   it("is what a class says it sets", () => {
     expect(classesOf(presets)[0]?.sets).toEqual([["--radius", "0rem"]]);
   });
+
+  it("gives by day what holds by day, and what holds by night only of a class for the night", () => {
+    const sets = (css: string) => classesOf(css)[0]?.sets;
+    expect(sets(".grays-sand { --border: tan; } .dark .grays-sand { --card: black; }")).toEqual([
+      ["--border", "tan"],
+    ]);
+    expect(sets(".dark .night-dim { --card: black; }")).toEqual([["--card", "black"]]);
+  });
 });
 
 describe("plainCss", () => {

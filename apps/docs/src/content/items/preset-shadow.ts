@@ -7,6 +7,7 @@ export default {
   description: "Six kinds of depth: flat, line, quiet, soft, deep and hard.",
   category: "themes",
   keywords: ["shadow", "elevation", "flat design", "neobrutalism", "border", "surface"],
+  shown: "depth-hard",
   usage:
     'export function Plans() {\n  return (\n    <section className="depth-soft">\n      <Card>\n        <CardTitle>For one</CardTitle>\n      </Card>\n    </section>\n  );\n}',
   notes: [

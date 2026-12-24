@@ -16,19 +16,26 @@ import {
 } from "glowyx-ui";
 import { useId } from "react";
 
+/** A field's own ring, but while it says `data-focused`: preset-focus.css knows it in this form too. */
+const ringClass =
+  "data-focused:border-ring data-focused:ring-(length:--glowyx-ring-width,3px) data-focused:ring-ring";
+
 /**
  * A small form that wears a preset's class. The same form for each class of a preset, so that what
- * differs is the class. `still`, on a card, it can only be looked at.
+ * differs is the class. `still`, on a card, it can only be looked at. With `focused` its field looks as
+ * if somebody were in it, for the classes that say how that looks.
  */
 export function PresetScene({
   name,
   darkOnly = false,
   still = false,
+  focused = false,
   className,
 }: {
   name: string;
   darkOnly?: boolean;
   still?: boolean;
+  focused?: boolean;
   className?: string;
 }) {
   const id = useId();
@@ -54,15 +61,21 @@ export function PresetScene({
         <CardContent className="flex flex-col gap-4">
           <Field>
             <FieldLabel>Street</FieldLabel>
-            <Input defaultValue="14 Quay Road" autoComplete="off" />
+            <Input
+              defaultValue="14 Quay Road"
+              autoComplete="off"
+              {...(focused && { "data-focused": "", className: ringClass })}
+            />
           </Field>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm">Save</Button>
-            <Button size="sm" variant="outline">
-              Cancel
-            </Button>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="flex items-center gap-2">
+              <Button size="sm">Save</Button>
+              <Button size="sm" variant="outline">
+                Cancel
+              </Button>
+            </span>
             {still ? null : (
-              <span className="ms-auto flex items-center gap-2 text-sm">
+              <span className="flex items-center gap-2 text-sm">
                 <Switch id={id} defaultChecked />
                 <label htmlFor={id}>Gift</label>
               </span>
