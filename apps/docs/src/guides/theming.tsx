@@ -1,0 +1,222 @@
+import { chartColoursCode } from "../content/shared/charts.ts";
+import { items } from "../lists/items.ts";
+import { CodeBlock } from "../site/code-block";
+import { A, GuideLink, List, Snippet, WhenThere } from "../site/guide-parts";
+import { InlineCode, P } from "../site/prose";
+import { TokenList } from "./token-list";
+import type { Guide } from "./types";
+
+/** Whether there are themes besides the one that the page is about. */
+const otherThemes = items.some(({ id, kind }) => kind === "theme" && id !== "theme");
+
+export const guide: Guide = {
+  lead: (
+    <>
+      Every colour and corner comes from a CSS variable. Change the variable and every component
+      follows, in light and in dark.
+    </>
+  ),
+  sections: [
+    {
+      id: "make-it-yours",
+      title: "Make it yours",
+      content: (
+        <>
+          <WhenThere path="/theme/">
+            <P>
+              If you have a brand colour, start with the <A href="/theme/">Theme maker</A>. It works
+              out the rest, checks the contrast and gives you the CSS.
+            </P>
+          </WhenThere>
+          {otherThemes ? (
+            <P>
+              Or start from one of our <A href="/docs/themes/">themes</A>. The page of each has the
+              line that brings it in.
+            </P>
+          ) : null}
+          <P>
+            To do it by hand, set the variables again in your own stylesheet, or edit them in place
+            if you copied the theme. This makes the primary colour green and the corners tighter:
+          </P>
+          <Snippet file="brand.css" title="Your stylesheet" />
+          <P>
+            Set each colour in both blocks: one you set in <InlineCode>:root</InlineCode> alone also
+            replaces ours in dark mode. <InlineCode>--ring</InlineCode> is the ring round what has
+            the keyboard's focus, and <InlineCode>--chart-1</InlineCode> the first colour of a
+            chart.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: "contrast",
+      title: "Keep it readable",
+      content: (
+        <>
+          <P>
+            Our own values pass these checks, and our tests hold them to it. When you change one,
+            check it again in both modes:
+          </P>
+          <List>
+            <li>
+              Text on its background is at 4.5:1 or more: every <InlineCode>-foreground</InlineCode>{" "}
+              on the colour it is named after, and <InlineCode>--primary</InlineCode> on the page,
+              since links use it.
+            </li>
+            <li>
+              <InlineCode>--input</InlineCode>, <InlineCode>--ring</InlineCode> and the five chart
+              colours are at 3:1 or more against the page, cards and popovers.
+            </li>
+          </List>
+        </>
+      ),
+    },
+    {
+      id: "chart-colours",
+      title: "Chart colours",
+      content: (
+        <>
+          <P>
+            A chart draws its series in <InlineCode>--chart-1</InlineCode> to{" "}
+            <InlineCode>--chart-5</InlineCode>. Our theme sets them, and adding a chart with the CLI
+            brings them, unless your app has its own.
+          </P>
+          <P>
+            shadcn/ui's default chart colours are greys, and some are too faint for charts. Put
+            these in their place, or check each of yours at 3:1 against the surface your charts sit
+            on:
+          </P>
+          <CodeBlock lang="css" code={chartColoursCode} />
+          <P>
+            Charts need whole colours, such as <InlineCode>hsl(12 76% 61%)</InlineCode>, in these
+            variables and in <InlineCode>--muted-foreground</InlineCode>. A theme that came from
+            Tailwind CSS v3 may hold bare numbers, such as <InlineCode>12 76% 61%</InlineCode>,
+            which leave the charts without colours: move <InlineCode>hsl()</InlineCode> from{" "}
+            <InlineCode>@theme</InlineCode> into the variables.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: "colours",
+      title: "The colours",
+      content: (
+        <>
+          <P>
+            The names are shadcn/ui's, plus <InlineCode>success</InlineCode>,{" "}
+            <InlineCode>warning</InlineCode>, <InlineCode>info</InlineCode>, three glows and the
+            veil behind a dialog. With Tailwind each is also a class, such as{" "}
+            <InlineCode>bg-primary</InlineCode> or <InlineCode>text-muted-foreground</InlineCode>.
+            The circles show the theme you are reading in now.
+            <WhenThere path="/docs/variables/">
+              {" "}
+              <A href="/docs/variables/">Variables</A> has the value of each in light, dark and
+              wireframe mode.
+            </WhenThere>
+          </P>
+          <TokenList />
+          <P>
+            A theme with tinted text sets two more by hand in light mode:{" "}
+            <InlineCode>--overlay</InlineCode> and <InlineCode>--popup-shadow</InlineCode> hold our
+            own dark blue and don't follow <InlineCode>--foreground</InlineCode>.
+            <WhenThere path="/theme/"> The Theme maker does this for you.</WhenThere>
+          </P>
+          <P>
+            Two tokens aren't colours. <InlineCode>--popup-shadow</InlineCode> is the shadow under
+            menus, dialogs and toasts, whole, so a class such as{" "}
+            <InlineCode>shadow-red-500</InlineCode> on a popup doesn't recolour it.{" "}
+            <InlineCode>--glow-dark</InlineCode> is 0 in light mode and 1 in dark, and tells the
+            effects which of the two they are in. Leave it as it is.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: "corners",
+      title: "Corners",
+      content: (
+        <>
+          <P>
+            One variable, <InlineCode>--radius</InlineCode>, sets them all. It is{" "}
+            <InlineCode>1rem</InlineCode>; smaller parts take three quarters of it, and cards a
+            quarter more. Set it to <InlineCode>0rem</InlineCode> for square corners.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: "fonts",
+      title: "Fonts",
+      content: (
+        <>
+          <P>
+            The components use your page's font. With Tailwind, name it once and the{" "}
+            <InlineCode>font-sans</InlineCode> class and the page follow:
+          </P>
+          <CodeBlock
+            lang="css"
+            code={`@theme inline {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+}`}
+          />
+          <P>
+            <A href="/docs/fonts/">Fonts</A> has typefaces that go with the components, and the
+            lines that load each one.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: "part-of-a-page",
+      title: "Part of a page",
+      content: (
+        <>
+          <P>
+            Set the variables on any element and everything inside takes them. For a dark section in
+            a light page, use the class:
+          </P>
+          <CodeBlock
+            lang="tsx"
+            code={`<section className="dark bg-background text-foreground">
+  <Button>Dark, whatever the page is</Button>
+</section>`}
+          />
+          <P>
+            Menus, dialogs, tooltips and toasts are drawn at the end of the page, outside your
+            section, so they keep the page's theme. Put the class on their content as well if you
+            want them to match. <GuideLink to="dark-mode">Dark mode</GuideLink> covers the whole
+            page.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: "wireframe-mode",
+      title: "Wireframe mode",
+      content: (
+        <>
+          <P>
+            Add the <InlineCode>wireframe</InlineCode> class to the <InlineCode>html</InlineCode>{" "}
+            element and every component turns grey, with square corners and no shadow under popups.
+            It helps to settle what goes where before anyone talks about colours. It works in light
+            and dark mode, over any theme, your own too:
+          </P>
+          <CodeBlock lang="html" code={'<html class="wireframe">'} />
+          <P>
+            On any other element, it changes what is inside. Dialogs, menus and other popups open at
+            the end of the page, outside that element, so they keep their colours.
+          </P>
+          <P>
+            It comes with <InlineCode>theme.css</InlineCode>,{" "}
+            <InlineCode>theme-only.css</InlineCode> and <InlineCode>styles.css</InlineCode>. If you
+            copied the components, it comes with{" "}
+            <GuideLink to="getting-started" hash="copy-with-the-shadcn-cli">
+              the theme
+            </GuideLink>
+            .
+          </P>
+        </>
+      ),
+    },
+  ],
+};
