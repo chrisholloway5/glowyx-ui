@@ -334,7 +334,7 @@ export const RangeFilterFields = forwardRef<HTMLDivElement, RangeFilterFieldsPro
     });
 
     /** Between the two fields they may cross: whoever types 300 to 400 over 100 to 200 isn't done yet. */
-    const settle = (reason: string, event: Event, hasLeft: boolean) => {
+    const settle = (reason: RangeFilterDetails["reason"], event: Event, hasLeft: boolean) => {
       if (drafts.current.every((one) => one === undefined)) return;
       const next = typed();
       const crossed = isCrossed(next);

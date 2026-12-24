@@ -4,6 +4,7 @@ import type {
   RangeFilterSliderOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { fieldVariantRow } from "../shared/field-variants.ts";
 import type { PropDocs } from "../types.ts";
 
 const rootProps: PropDocs<RangeFilterOwnProps> = {
@@ -73,11 +74,7 @@ const rootProps: PropDocs<RangeFilterOwnProps> = {
     default: '"md"',
     description: "The size of the fields and the slider.",
   },
-  variant: {
-    type: '"outline" | "soft" | "ghost"',
-    default: '"outline"',
-    description: "The look of the fields, as in Input.",
-  },
+  variant: fieldVariantRow,
   labels: {
     type: "Partial<RangeFilterLabels>",
     description:
