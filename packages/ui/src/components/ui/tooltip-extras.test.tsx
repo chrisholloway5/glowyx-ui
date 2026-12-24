@@ -4,6 +4,7 @@ import { createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Button } from "./button.js";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.js";
@@ -20,7 +21,7 @@ describe("TooltipContent", () => {
         <TooltipContent>Bold</TooltipContent>
       </Tooltip>,
     );
-    const classes = (shown()?.className ?? "").split(" ");
+    const classes = defaultClasses(shown()?.className ?? "");
     // As in 0.1.0. What came since only does something with a TooltipArrow.
     const before =
       "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out motion-reduce:transition-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-md bg-foreground px-2.5 py-1.5 text-background text-xs forced-colors:border max-h-(--available-height) overflow-y-auto [scrollbar-color:currentColor_transparent]";
@@ -38,7 +39,9 @@ describe("TooltipContent", () => {
         </TooltipContent>
       </Tooltip>,
     );
-    expect(shown()).toHaveClass("bg-popover", "border-border", "text-sm");
+    expect(defaultClasses(shown())).toEqual(
+      expect.arrayContaining(["bg-popover", "border-border", "text-sm"]),
+    );
     expect(shown()).not.toHaveClass("bg-foreground");
     expect(shown()).not.toHaveClass("text-xs");
     expect(shown()).toHaveAttribute("data-variant", "surface");

@@ -69,9 +69,15 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function
 });
 
 /** What an action item, a link item and a submenu trigger share. */
-const itemClasses = cn(
+/** What the variables of a menu change in a row. */
+const rowClasses = cn(
   popupClasses.item,
-  "pe-2 [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+  "rounded-(--glowyx-menu-item-radius,var(--glowyx-radius-item,max(0px,var(--glowyx-radius-popup,--theme(--radius-sm)_+_var(--glowyx-pad-popup,--spacing(1)))_-_var(--glowyx-pad-popup,--spacing(1))))) ps-(--glowyx-menu-item-pad,--spacing(2)) [:where(&)]:min-h-(--glowyx-menu-item-height,revert-layer)",
+);
+
+const itemClasses = cn(
+  rowClasses,
+  "pe-(--glowyx-menu-item-pad,--spacing(2)) [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
 );
 
 export interface MenuItemProps extends BaseMenu.Item.Props {
@@ -140,7 +146,7 @@ export const MenuCheckboxItem = forwardRef<HTMLDivElement, MenuCheckboxItemProps
       <BaseMenu.CheckboxItem
         ref={ref}
         data-slot="menu-checkbox-item"
-        className={mergeClassName(popupClasses.item, className)}
+        className={mergeClassName(rowClasses, className)}
         {...props}
       >
         {children}
@@ -183,7 +189,7 @@ export const MenuRadioItem = forwardRef<HTMLDivElement, MenuRadioItemProps>(func
     <BaseMenu.RadioItem
       ref={ref}
       data-slot="menu-radio-item"
-      className={mergeClassName(popupClasses.item, className)}
+      className={mergeClassName(rowClasses, className)}
       {...props}
     >
       {children}

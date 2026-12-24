@@ -105,4 +105,20 @@ export default {
   accessibility:
     "Read as a dialog named by PopoverTitle. With openOnHover it also opens on hover. Keyboard and touch users open it by pressing the trigger. PopoverDescription is a paragraph: to put a list or several paragraphs in it, pass render={<div />}. Focus moves to the first control, so a popover with a long text above its only button opens scrolled to the end. To open it at the beginning, give PopoverTitle a ref and tabIndex={-1}, and pass the ref to PopoverContent as initialFocus.",
   motion: "The popover fades and scales in over 150 ms; with reduced motion it appears at once.",
+  variables: [
+    {
+      name: "--glowyx-popover-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-popup, var(--radius))",
+      description: "The corner.",
+    },
+    { name: "--glowyx-popover-width", default: "18rem", description: "The width." },
+    { name: "--glowyx-popover-pad", default: "1rem", description: "The space inside." },
+    {
+      name: "--glowyx-popover-shadow",
+      type: "shadow",
+      default: "0 12px 32px oklch(0.18 0.02 265 / 0.2)",
+      description: "The shadow.",
+    },
+  ],
 } as const satisfies Item;

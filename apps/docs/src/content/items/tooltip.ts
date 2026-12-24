@@ -112,4 +112,26 @@ export default {
   accessibility:
     "A tooltip is a visual label only: screen readers don't read it, and touch screens never show it. Give an icon-only trigger an aria-label with the same words. Keep a tooltip to a few words, and never put the only copy of something in one. A disabled Button can't be reached with the keyboard, and its tooltip mostly doesn't show on hover either. With focusableWhenDisabled it stays in the tab order, and its tooltip shows on hover and on keyboard focus. Put the reason in visible text as well, and point the button's aria-describedby at it.",
   motion: "The tooltip fades and scales in over 150 ms; with reduced motion it appears at once.",
+  variables: [
+    {
+      name: "--glowyx-tooltip-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner.",
+    },
+    { name: "--glowyx-tooltip-pad", default: "0.625rem", description: "The space at the sides." },
+    { name: "--glowyx-tooltip-text", default: "0.75rem", description: "The text." },
+    {
+      name: "--glowyx-tooltip-bg",
+      type: "color",
+      default: "var(--foreground)",
+      description: "The fill.",
+    },
+    {
+      name: "--glowyx-tooltip-fg",
+      type: "color",
+      default: "var(--background)",
+      description: "The text's colour; keep it 4.5:1 from the fill.",
+    },
+  ],
 } as const satisfies Item;

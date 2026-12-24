@@ -20,7 +20,6 @@ import {
 import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { buttonVariants } from "../../lib/button-variants.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
-import { popupClasses } from "../../lib/popup-styles.js";
 import { type Status, statusChip, statusClasses, statusIcons } from "../../lib/status-styles.js";
 import {
   connectToaster,
@@ -44,12 +43,16 @@ type SwipeDirections = NonNullable<BaseToast.Root.Props["swipeDirection"]>;
 // margin and the padding cancel out: they widen the box, to the edges of a narrow screen and no further,
 // so that its scrollbar stays on screen.
 const positionClasses: Record<ToastPosition, string> = {
-  "top-left": "left-4 -ml-4 flex-col px-4 sm:left-6 sm:-ml-6 sm:pr-8 sm:pl-6",
+  "top-left":
+    "left-(--glowyx-toast-edge,--spacing(4)) -ml-4 flex-col px-4 sm:left-(--glowyx-toast-edge,--spacing(6)) sm:-ml-6 sm:pr-8 sm:pl-6",
   "top-center": "left-1/2 flex-col -translate-x-1/2 px-4 sm:px-8",
-  "top-right": "right-4 -mr-4 flex-col px-4 sm:right-6 sm:-mr-6 sm:pr-6 sm:pl-8",
-  "bottom-left": "left-4 -ml-4 flex-col-reverse px-4 sm:left-6 sm:-ml-6 sm:pr-8 sm:pl-6",
+  "top-right":
+    "right-(--glowyx-toast-edge,--spacing(4)) -mr-4 flex-col px-4 sm:right-(--glowyx-toast-edge,--spacing(6)) sm:-mr-6 sm:pr-6 sm:pl-8",
+  "bottom-left":
+    "left-(--glowyx-toast-edge,--spacing(4)) -ml-4 flex-col-reverse px-4 sm:left-(--glowyx-toast-edge,--spacing(6)) sm:-ml-6 sm:pr-8 sm:pl-6",
   "bottom-center": "left-1/2 flex-col-reverse -translate-x-1/2 px-4 sm:px-8",
-  "bottom-right": "right-4 -mr-4 flex-col-reverse px-4 sm:right-6 sm:-mr-6 sm:pr-6 sm:pl-8",
+  "bottom-right":
+    "right-(--glowyx-toast-edge,--spacing(4)) -mr-4 flex-col-reverse px-4 sm:right-(--glowyx-toast-edge,--spacing(6)) sm:-mr-6 sm:pr-6 sm:pl-8",
 };
 
 /**
@@ -81,18 +84,18 @@ const toastClasses = {
   viewport: [
     // As high as the screen, less its margins, wherever a caller moves its edges: a taller stack scrolls.
     // Presses go through it, so that the page beside the toasts stays in use.
-    "pointer-events-none fixed inset-y-4 z-60 flex w-[calc(100vw-2rem)] gap-2 overflow-y-auto overflow-x-hidden outline-none sm:inset-y-6 sm:w-90 sm:max-w-[calc(100vw-3rem)]",
+    "pointer-events-none fixed inset-y-(--glowyx-toast-edge,--spacing(4)) z-60 flex w-[calc(100vw-2*var(--glowyx-toast-edge,1rem))] gap-(--glowyx-toast-gap,--spacing(2)) overflow-y-auto overflow-x-hidden outline-none sm:inset-y-(--glowyx-toast-edge,--spacing(6)) sm:w-(--glowyx-toast-width,--spacing(90)) sm:max-w-[calc(100vw-2*var(--glowyx-toast-edge,1.5rem))]",
     // A box that scrolls clips on every side. This gives the shadow room outside the width and height
     // above, and keeps a toast that takes focus out of that room, part of which is off the screen.
     "-my-11 box-content scroll-py-11 py-11",
     // F6 puts focus on this box, which has no edge of its own to mark: its toasts show the ring.
-    "[&:focus-visible_[data-slot=toast]]:outline-hidden [&:focus-visible_[data-slot=toast]]:ring-[3px] [&:focus-visible_[data-slot=toast]]:ring-ring",
+    "[&:focus-visible_[data-slot=toast]]:outline-hidden [&:focus-visible_[data-slot=toast]]:ring-(length:--glowyx-ring-width,3px) [&:focus-visible_[data-slot=toast]]:ring-ring",
     thinScrollbar,
   ].join(" "),
   root: [
-    "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-lg border border-border bg-popover p-4 pe-12 text-popover-foreground",
-    popupClasses.shadow,
-    "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+    "pointer-events-auto relative flex w-full shrink-0 items-start gap-3 rounded-(--glowyx-toast-radius,var(--glowyx-radius-popup,--theme(--radius-lg))) border-(length:--glowyx-line,1px) border-border bg-popover p-(--glowyx-toast-pad,--spacing(4)) pe-12 text-popover-foreground",
+    "shadow-[shadow:var(--glowyx-toast-shadow,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]",
+    "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     "data-limited:hidden",
     // The slide uses the `translate` property and the swipe uses `transform`, so the
     // transition never animates a swipe that follows the finger.
@@ -104,7 +107,7 @@ const toastClasses = {
   // A long message scrolls here, so the buttons stay in view. The margin and the padding cancel out:
   // they leave room for the focus ring of a link at the edge.
   text: [
-    "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto rounded-sm p-1 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+    "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto rounded-sm p-1 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     thinScrollbar,
     // While it overflows it is a Tab stop, and its last line fades: a scrollbar may be hidden until it
     // is used. The padding ends the text above the fade. Not with focus: a mask cuts the ring off too.

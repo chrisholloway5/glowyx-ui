@@ -5,6 +5,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { defaultClasses } from "../../../test/default-classes.js";
 import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import {
   PreviewCard,
@@ -118,7 +119,7 @@ describe("PreviewCard", () => {
     );
     const card = await screen.findByText("Card");
     expect(ref.current).toBe(card);
-    expect(card).toHaveClass("extra", "p-2", "w-80");
+    expect(defaultClasses(card)).toEqual(expect.arrayContaining(["extra", "p-2", "w-80"]));
     expect(card).not.toHaveClass("p-4");
   });
 

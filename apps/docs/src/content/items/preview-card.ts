@@ -87,4 +87,14 @@ export default {
     "The preview is for sighted mouse and keyboard users. Screen readers and touch screens get only the link, so put nothing in the card that the linked page doesn't also have.",
   motion:
     "The preview card fades and scales in over 150 ms; with reduced motion it appears at once.",
+  variables: [
+    {
+      name: "--glowyx-preview-card-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-popup, var(--radius))",
+      description: "The corner.",
+    },
+    { name: "--glowyx-preview-card-width", default: "20rem", description: "The width." },
+    { name: "--glowyx-preview-card-pad", default: "1rem", description: "The space inside." },
+  ],
 } as const satisfies Item;

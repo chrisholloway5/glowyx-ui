@@ -225,4 +225,29 @@ export default {
   accessibility:
     "Read as a menu of menu items. Checkbox and radio items say whether they're checked. Name the trigger with its text or an aria-label. Use MenuLinkItem for an item that goes to another page.",
   motion: "The menu fades and scales in over 150 ms; with reduced motion it appears at once.",
+  variables: [
+    {
+      name: "--glowyx-menu-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-popup, var(--radius))",
+      description: "The corner.",
+    },
+    { name: "--glowyx-menu-width", default: "8rem", description: "The least width." },
+    {
+      name: "--glowyx-menu-item-height",
+      default: "revert-layer",
+      description: "The least height of a row; by itself a row is as high as its text.",
+    },
+    {
+      name: "--glowyx-menu-item-pad",
+      default: "0.5rem",
+      description: "The space at the sides of a row.",
+    },
+    {
+      name: "--glowyx-menu-item-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-item, calc(var(--radius) * 0.75))",
+      description: "The corner of a row.",
+    },
+  ],
 } as const satisfies Item;

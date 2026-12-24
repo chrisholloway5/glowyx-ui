@@ -21,7 +21,7 @@ export const PreviewCardTrigger = forwardRef<HTMLAnchorElement, PreviewCardTrigg
         ref={ref}
         data-slot="preview-card-trigger"
         className={mergeClassName(
-          "rounded-xs font-medium underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+          "rounded-xs font-medium underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           className,
         )}
         {...props}
@@ -76,7 +76,7 @@ export const PreviewCardContent = forwardRef<HTMLDivElement, PreviewCardContentP
                 popupClasses.surface,
                 // `relative` holds what is absolute inside it, such as `sr-only` text, which would
                 // escape the scrolling and make the page longer.
-                "relative max-h-(--available-height) w-80 overflow-y-auto p-4",
+                "relative max-h-(--available-height) w-(--glowyx-preview-card-width,--spacing(80)) overflow-y-auto p-(--glowyx-preview-card-pad,--spacing(4)) rounded-(--glowyx-preview-card-radius,var(--glowyx-radius-popup,--theme(--radius-lg)))",
                 // Browsers draw a scrollbar's track square, over the round corners.
                 "[scrollbar-color:var(--input)_transparent]",
               ),

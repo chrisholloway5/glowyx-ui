@@ -47,7 +47,7 @@ export interface TooltipContentProps
 const contentClasses = {
   base: [
     popupClasses.motion,
-    "group/tooltip wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-md",
+    "group/tooltip wrap-break-word max-w-[min(20rem,var(--available-width))] rounded-(--glowyx-tooltip-radius,--theme(--radius-md))",
     // Too many words scroll. Browsers draw a scrollbar's track square, over the corners.
     "max-h-(--available-height) overflow-y-auto [scrollbar-color:currentColor_transparent]",
     // A box that scrolls would cut off a TooltipArrow. It also takes 5px of the way to the trigger.
@@ -57,10 +57,14 @@ const contentClasses = {
     "[&:not([data-side=top],[data-side=bottom]):has(>[data-slot=tooltip-arrow])]:max-w-[min(20rem,calc(var(--available-width)-10px))]",
   ].join(" "),
   variant: {
-    inverted: "bg-foreground text-background forced-colors:border",
-    surface: `border border-border bg-popover text-popover-foreground ${popupClasses.shadow}`,
+    inverted:
+      "bg-(--glowyx-tooltip-bg,--theme(--color-foreground)) text-(color:--glowyx-tooltip-fg,--theme(--color-background)) forced-colors:border",
+    surface: `border-(length:--glowyx-line,1px) border-border bg-popover text-popover-foreground ${popupClasses.shadow}`,
   },
-  size: { sm: "px-2.5 py-1.5 text-xs", md: "px-3 py-2 text-sm" },
+  size: {
+    sm: "px-(--glowyx-tooltip-pad,--spacing(2.5)) py-1.5 text-(length:--glowyx-tooltip-text,--theme(--text-xs))/[var(--tw-leading,--theme(--text-xs--line-height))]",
+    md: "px-(--glowyx-tooltip-pad,--spacing(3)) py-2 text-(length:--glowyx-tooltip-text,--theme(--text-sm))/[var(--tw-leading,--theme(--text-sm--line-height))]",
+  },
 };
 
 /** A visual label: screen readers don't read it, so give an icon-only trigger an `aria-label` too. */
