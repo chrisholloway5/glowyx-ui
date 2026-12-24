@@ -110,6 +110,24 @@ function App() {
           <ProgressValue />
         </Progress>
       </div>
+      {/* Room for the word beside a value on two lines, and not beside one on one line. */}
+      <div style={{ display: "grid", gap: 24, gridTemplateColumns: "220px" }}>
+        <Slider
+          data-testid="word"
+          defaultValue={[1200, 3400]}
+          max={5000}
+          locale="en-US"
+          format={{ style: "currency", currency: "USD" }}
+          thumbLabels={range}
+        >
+          <SliderLabel>Accommodation</SliderLabel>
+          <SliderValue />
+        </Slider>
+        <Progress data-testid="progress-word" value={35}>
+          <ProgressLabel>Accommodation</ProgressLabel>
+          <ProgressValue>{() => "1,200 MB of 3,400 MB"}</ProgressValue>
+        </Progress>
+      </div>
       <Slider data-testid="icon" defaultValue={40}>
         <SliderLabel>
           <svg aria-hidden="true" width="16" height="16" />

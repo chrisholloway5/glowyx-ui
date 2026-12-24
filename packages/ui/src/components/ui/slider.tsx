@@ -17,6 +17,13 @@ export interface SliderOwnProps {
 export type SliderProps<Value extends number | readonly number[] = number | readonly number[]> =
   BaseSlider.Root.Props<Value> & SliderOwnProps;
 
+const headerClasses = [
+  "flex items-start justify-between gap-3",
+  // The value takes what the label leaves. Short of room it wraps first, down to 5rem or its longest
+  // word, so that a one-word label stays whole. Only then does the label wrap.
+  "*:data-[slot=slider-value]:max-w-max *:data-[slot=slider-value]:shrink-0 *:data-[slot=slider-value]:grow *:data-[slot=slider-value]:basis-20",
+].join(" ");
+
 const trackClasses = [
   "h-1.5 w-full rounded-[calc(var(--radius)*4)] bg-input select-none data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5",
   // The range and the thumbs are inside the track, and inherit this: their colours are the value.
@@ -91,7 +98,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       {...props}
     >
       {hasChildren ? (
-        <div data-slot="slider-header" className="flex items-start justify-between gap-3">
+        <div data-slot="slider-header" className={headerClasses}>
           {children}
         </div>
       ) : null}

@@ -9,6 +9,13 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 const keyframes =
   "@keyframes glowyx-progress-indeterminate{from{transform:translateX(calc(-100% * var(--glowyx-progress-dir, 1)))}to{transform:translateX(calc(250% * var(--glowyx-progress-dir, 1)))}}";
 
+const headerClasses = [
+  "flex items-start justify-between gap-3",
+  // The value takes what the label leaves. Short of room it wraps first, down to 5rem or its longest
+  // word, so that a one-word label stays whole. Only then does the label wrap.
+  "*:data-[slot=progress-value]:max-w-max *:data-[slot=progress-value]:shrink-0 *:data-[slot=progress-value]:grow *:data-[slot=progress-value]:basis-20",
+].join(" ");
+
 const trackClasses = [
   "relative h-2 w-full overflow-hidden rounded-[calc(var(--radius)*4)] bg-muted",
   // The fill is inside the track, and inherits this: the two colours are the value.
@@ -46,7 +53,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
       {...props}
     >
       {hasChildren ? (
-        <div data-slot="progress-header" className="flex items-start justify-between gap-3">
+        <div data-slot="progress-header" className={headerClasses}>
           {children}
         </div>
       ) : null}

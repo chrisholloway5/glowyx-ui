@@ -178,17 +178,18 @@ test("a label's first line and its value's stand on one baseline", async ({ page
   }
 });
 
+/** Each line of an element's text, and not its box. */
+const lines = (locator: Locator) =>
+  locator.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return [...range.getClientRects()].map(({ top, right }) => ({ top, right }));
+  });
+
 test("a value ends where its track ends, whatever the label or the value needs", async ({
   page,
 }) => {
   await open(page);
-  // Each line of the text, and not its box.
-  const lines = (locator: Locator) =>
-    locator.evaluate((el) => {
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      return [...range.getClientRects()].map(({ top, right }) => ({ top, right }));
-    });
   const price = await lines(part(page, "wrapped", "slider-value"));
   expect(
     new Set(price.map(({ top }) => top)).size,
@@ -205,6 +206,24 @@ test("a value ends where its track ends, whatever the label or the value needs",
       expect(Math.abs(right - (track.x + track.width)), testId).toBeLessThanOrEqual(1);
     }
   }
+});
+
+test("a value wraps before a label's word breaks, and stops at a readable width", async ({
+  page,
+}) => {
+  await open(page);
+  for (const [testId, component] of [
+    ["word", "slider"],
+    ["progress-word", "progress"],
+  ] as const) {
+    const count = async (slot: string) =>
+      new Set((await lines(part(page, testId, slot))).map(({ top }) => top)).size;
+    expect(await count(`${component}-value`), testId).toBeGreaterThan(1);
+    expect(await count(`${component}-label`), testId).toBe(1);
+  }
+  // A long label can wrap at its spaces, so the value isn't squeezed to a word a line.
+  const value = await part(page, "wrapped", "slider-value").boundingBox();
+  expect(value?.width).toBeGreaterThanOrEqual(80);
 });
 
 test("tracks, fills and thumbs are square at radius 0 and round by default", async ({ page }) => {
