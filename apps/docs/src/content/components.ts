@@ -2848,7 +2848,15 @@ export const componentDocs: ComponentDoc[] = [
     imports: ["Button", "Toaster", "toast"],
     clientUsage: true,
     usage:
-      '// Render <Toaster /> once, in your root layout, after {children}.\n// toast() also has info, warning, error, promise and dismiss.\nexport function SaveButton() {\n  return (\n    <Button onClick={() => toast.success("Changes saved")}>\n      Save changes\n    </Button>\n  );\n}',
+      '// toast() also has info, warning, error, promise and dismiss.\nexport function SaveButton() {\n  return (\n    <Button onClick={() => toast.success("Changes saved")}>\n      Save changes\n    </Button>\n  );\n}\n\nexport function App() {\n  return (\n    <>\n      <SaveButton />\n      {/* Once, in your root layout, after the page. Without it no toast appears. */}\n      <Toaster />\n    </>\n  );\n}',
+    notes: [
+      {
+        id: "closing-and-updating",
+        title: "Closing and updating a toast",
+        text: "`toast()` and its variants return the toast's id. `toast.dismiss(id)` closes that one, `toast.dismiss()` closes them all, and a new toast with the same `id` replaces it in place. `toast.promise` shows `loading`, then puts the outcome in its place: `success` and `error` are what to show, or functions that make it from the result or the reason. It returns the promise you gave it.",
+        code: 'const id = toast("Connection lost", { timeout: 0 });\n// Later: say so in the same toast, or close it.\ntoast.success("Connected again", { id });\ntoast.dismiss(id);\n\ntoast.promise(uploadFile(), {\n  loading: "Uploading…",\n  success: (file) => file.name + " is uploaded",\n  error: "Upload failed",\n});',
+      },
+    ],
     examples: ["toast-basic", "toast-status", "toast-action", "toast-promise"],
     props: [
       {

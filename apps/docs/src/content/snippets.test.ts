@@ -1,3 +1,7 @@
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { componentDocs } from "./components";
 import { importStatement, usageSnippet } from "./snippets";
@@ -61,4 +65,41 @@ describe("usageSnippet", () => {
       expect.arrayContaining(["combobox", "toast"]),
     );
   });
+
+  // Vite's template for React and TypeScript turns the two unused rules on, and its build runs tsc first.
+  it("compiles in a new Vite app, on every page", () => {
+    const root = join(import.meta.dirname, "..", "..", "..", "..");
+    const dir = mkdtempSync(join(tmpdir(), "glowyx-usages-"));
+    try {
+      for (const doc of componentDocs)
+        writeFileSync(join(dir, `${doc.slug}.tsx`), usageSnippet(doc));
+      const compilerOptions = {
+        strict: true,
+        noUnusedLocals: true,
+        noUnusedParameters: true,
+        verbatimModuleSyntax: true,
+        skipLibCheck: true,
+        noEmit: true,
+        target: "ES2022",
+        lib: ["ES2022", "DOM", "DOM.Iterable"],
+        module: "ESNext",
+        moduleResolution: "bundler",
+        jsx: "react-jsx",
+        types: [],
+        // The package's source, so no build is needed first.
+        paths: {
+          "glowyx-ui": [join(root, "packages/ui/src/index.ts")],
+          "*": [join(root, "node_modules/@types/*"), join(root, "node_modules/*")],
+        },
+      };
+      writeFileSync(join(dir, "tsconfig.json"), JSON.stringify({ compilerOptions }));
+      const tsc = join(root, "node_modules/typescript/bin/tsc");
+      const { stdout, stderr } = spawnSync(process.execPath, [tsc, "-p", dir], {
+        encoding: "utf8",
+      });
+      expect(stdout + stderr).toBe("");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60_000);
 });
