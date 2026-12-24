@@ -198,8 +198,8 @@ function useCard(
       !inCorner && firstLine[kind === "switch" ? "switch" : "small"],
       // Above a picture.
       inCorner && ["absolute z-1", cornerClasses[size], layout === "stack" && onPicture],
-      // Its ring goes around the card.
-      "[&:focus-visible]:outline-none [&:focus-visible]:ring-0 [&:focus-visible]:ring-offset-0",
+      // Its ring goes around the card, and so does its outline in forced colours.
+      "forced-colors:[&:focus-visible]:outline-none [&:focus-visible]:ring-0 [&:focus-visible]:ring-offset-0",
       // Still there for the keys and for screen readers. The tick stands in for it.
       indicator === "none" && "opacity-0!",
       // The group is wrong: its marks say so, without a red frame for each card.

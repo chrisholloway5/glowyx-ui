@@ -453,7 +453,9 @@ const Picker = forwardRef<HTMLDivElement, ColorSwatchPickerProps>(function Color
       "data-slot": "color-swatch-picker-item",
       disabled: cell.disabled,
       className: cn(
-        "group/swatch relative flex min-w-0 cursor-pointer flex-col items-center gap-1.5 focus-visible:z-20 focus-visible:outline-none data-checked:z-10",
+        "group/swatch relative flex min-w-0 cursor-pointer flex-col items-center gap-1.5 focus-visible:z-20 focus-visible:outline-hidden data-checked:z-10",
+        // Forced colours draw the outline round the colour instead.
+        "forced-colors:focus-visible:outline-none",
         columns || isBar ? "w-full" : showName ? namedWidths[size] : widths[size],
         "data-readonly:cursor-default data-disabled:cursor-not-allowed data-disabled:opacity-50",
       ),

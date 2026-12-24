@@ -57,7 +57,8 @@ export const choiceClasses = {
     "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-offset-2",
     "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-offset-background",
     "has-[:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:outline-hidden",
-    "[&_:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:outline-none",
+    // Forced colours would draw the control's outline too.
+    "forced-colors:[&_:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:outline-none",
     "[&_:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-0",
     "[&_:is([role=radio],[role=checkbox],[role=switch]):focus-visible]:ring-offset-0",
     "focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-hidden",
