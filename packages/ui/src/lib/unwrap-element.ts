@@ -16,10 +16,17 @@ const LAZY = Symbol.for("react.lazy");
 export function unwrapElement<Node>(node: Node): Node {
   if ((node as { $$typeof?: unknown } | null | undefined)?.$$typeof !== LAZY) return node;
   const inside: ReactNode[] = [];
-  // Unlike `toArray` it leaves the key alone: another key would draw the element anew.
-  Children.forEach(node as ReactNode, (child) => {
-    inside.push(child);
-  });
+  try {
+    // Unlike `toArray` it leaves the key alone: another key would draw the element anew.
+    Children.forEach(node as ReactNode, (child) => {
+      inside.push(child);
+    });
+  } catch (thrown) {
+    // React 19 throws what it waits for. React 18 has no such elements and complains, also about a
+    // component that the app loads late: what is wrong with that, React says itself when it draws it.
+    if (typeof (thrown as { then?: unknown } | null)?.then === "function") throw thrown;
+    return node;
+  }
   return inside.length === 1 ? (inside[0] as Node) : node;
 }
 
@@ -36,9 +43,10 @@ interface Reference {
  * would to draw the element. A component that the app loads late stays what it is.
  */
 export function typeOf(element: ReactElement): unknown {
-  const type = element.type as unknown as Reference;
+  // An import that went wrong leaves nothing here, which React tells about when it draws the element.
+  const type = element.type as unknown as Reference | null | undefined;
   const isReference =
-    type.$$typeof === LAZY &&
+    type?.$$typeof === LAZY &&
     typeof type._init === "function" &&
     typeof type._payload?.then === "function";
   return isReference ? type._init?.(type._payload) : type;
