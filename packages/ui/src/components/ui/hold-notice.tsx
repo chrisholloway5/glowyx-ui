@@ -218,16 +218,17 @@ export const HoldNotice = forwardRef<HTMLDivElement, HoldNoticeProps>(function H
       if (end !== null && next <= end) {
         throw new Error("Glowyx UI: HoldNotice's onExtend gave an end that is no later.");
       }
-      return next;
+      // Counted from what was known at the press: the page may have counted this one itself by now.
+      return { next, times: { extended, own: used - extended + 1 } };
     },
     {
       onSuccess: (answer) => {
-        if (typeof answer === "object") {
+        if ("error" in answer) {
           fail(answer.error);
           return;
         }
-        setMoved({ given, end: answer });
-        setTimes({ extended, own: used - extended + 1 });
+        setMoved({ given, end: answer.next });
+        setTimes(answer.times);
       },
       onError: (error) => fail(words.extendFailed(time, error), error),
     },
@@ -243,11 +244,15 @@ export const HoldNotice = forwardRef<HTMLDivElement, HoldNoticeProps>(function H
   const minutes = Math.ceil((remaining ?? 0) / MINUTE);
   const trouble = problem && problem.end === end ? problem.text : null;
 
+  /** The end whose passing has been said. */
+  const reported = useRef<number | null>(null);
+  // What comes after a hold that is over or given up is another one, with extensions of its own.
+  const countAnew = () => setTimes({ extended, own: 0 });
   const sayNewEnd = useStableCallback((before: number | null) => {
+    if (end === null) countAnew();
     if (end === null || isExpired) return;
-    polite.announce(
-      before !== null && end > before ? words.extended(time) : words.held(what, time),
-    );
+    const isLonger = before !== null && end > before && reported.current !== before;
+    polite.announce(isLonger ? words.extended(time) : words.held(what, time));
   });
   const lastEnd = useRef(end);
   useEffect(() => {
@@ -270,10 +275,10 @@ export const HoldNotice = forwardRef<HTMLDivElement, HoldNoticeProps>(function H
   const expire = useStableCallback((wasHeld: boolean) => {
     // What is over from the start is read with the page.
     if (wasHeld) urgent.announce(`${words.expired(what)}. ${words.expiredDetail(time)}`);
+    countAnew();
     onExpire?.();
   });
   const held = useRef<number | null>(null);
-  const reported = useRef<number | null>(null);
   useEffect(() => {
     if (end === null || remaining === null) return;
     if (!isExpired) held.current = end;

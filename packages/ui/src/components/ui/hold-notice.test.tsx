@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { StrictMode } from "react";
+import { StrictMode, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -26,6 +26,19 @@ const alert = () => screen.getByRole("alert").textContent;
 const status = () => screen.getByRole("status").textContent;
 const button = (name = "Give me more time") => screen.queryByRole("button", { name });
 const inMinutes = (minutes: number) => new Date(NOW + minutes * MINUTE);
+
+/** A page that keeps the end and the count itself. */
+function CountingPage() {
+  const [hold, setHold] = useState({ until: inMinutes(1), extended: 8 });
+  const onExtend = async () => {
+    const next = new Date(Date.now() + 2 * MINUTE);
+    setHold((last) => ({ until: next, extended: last.extended + 1 }));
+    // The page has drawn it before the answer is here.
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    return next;
+  };
+  return <Notice {...hold} onExtend={onExtend} />;
+}
 
 describe("HoldNotice", () => {
   beforeEach(() => {
@@ -114,6 +127,33 @@ describe("HoldNotice", () => {
     expect(onExtend).toHaveBeenCalledTimes(10);
     expect(button()).toBeNull();
     expect(notice()).toHaveTextContent("No more time can be added.");
+  });
+
+  it("counts an extension once when the page counts it too", async () => {
+    render(<CountingPage />);
+    fireEvent.click(button() as HTMLElement);
+    await pass(1000);
+    expect(button()).toBeVisible();
+    fireEvent.click(button() as HTMLElement);
+    await pass(1000);
+    expect(button()).toBeNull();
+  });
+
+  it.each([
+    ["after one that is over", inMinutes(1)],
+    ["after nothing was held", null],
+  ])("begins to count again for a new hold %s", async (_, between) => {
+    const props = { onExtend: async () => Date.now() + 2 * MINUTE, maxExtends: 1 };
+    const { rerender } = render(<Notice {...props} until={inMinutes(1)} />);
+    fireEvent.click(button() as HTMLElement);
+    await pass(0);
+    rerender(<Notice {...props} until={between} />);
+    await pass(3 * MINUTE);
+    rerender(<Notice {...props} until={inMinutes(5)} />);
+    await pass(600);
+    expect(button()).toBeVisible();
+    // Not "more time": these are other seats.
+    expect(status()).toBe("Your 2 seats: kept for you until 14:25");
   });
 
   it("keeps the old end and says why, when there is no more time", async () => {
