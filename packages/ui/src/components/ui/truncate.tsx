@@ -139,6 +139,7 @@ export const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(function Trun
     [measure],
   );
   const [open, setOpen] = useState(false);
+  /** Whether it is cut and in no control, or was when the focus came to it. */
   const [alone, setAlone] = useState(false);
   const [button, setButton] = useState<HTMLElement | null>(null);
   const [held, setHeld] = useState(false);
@@ -156,7 +157,13 @@ export const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(function Trun
     setAlone(!control);
     // Beside a button and not beside the text in it, where the tooltip would lie on the button's ring.
     setButton(control?.matches("button,[role=button]") ? control : null);
-    if (!control) return () => setAlone(false);
+    if (!control)
+      return () => {
+        if (!root.matches(":focus")) return setAlone(false);
+        // Without its tab stop it would lose the focus, and the reader the place in the page.
+        const left = () => root.hasAttribute("data-cut") || setAlone(false);
+        root.addEventListener("blur", left, { once: true });
+      };
     const show = () => {
       // One tooltip at a time: that of the first text that is cut.
       const first = control.querySelector("[data-slot=truncate][data-cut]");
@@ -169,6 +176,13 @@ export const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(function Trun
       control.removeEventListener("focus", show);
       control.removeEventListener("blur", hide);
     };
+  }, [cut]);
+
+  // Or it would open by itself when the text is cut the next time.
+  useEffect(() => {
+    if (cut) return;
+    setOpen(false);
+    setHeld(false);
   }, [cut]);
 
   // A tooltip that a finger has opened stays when it is lifted, until the next touch.
@@ -191,7 +205,7 @@ export const Truncate = forwardRef<HTMLSpanElement, TruncateProps>(function Trun
   const text = textOf(children).replace(/\s*[\r\n\u2028\u2029]\s*/g, " ");
   const dir = directionOf(text);
   const cutAt = at === "middle" ? halves(text, keepEnd) : null;
-  const stops = focusable === "auto" ? tooltip && cut && alone : focusable;
+  const stops = focusable === "auto" ? tooltip && alone : focusable;
 
   const root = {
     "data-slot": "truncate",

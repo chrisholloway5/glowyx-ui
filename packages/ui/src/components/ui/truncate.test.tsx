@@ -80,9 +80,37 @@ describe("Truncate", () => {
     expect(popup()).toHaveTextContent("report.pdf");
     await userEvent.keyboard("{Escape}");
     expect(popup()).toBeNull();
+  });
+
+  it("that is no longer cut keeps the focus until it goes, and then is no tab stop", async () => {
+    render(<Truncate>report.pdf</Truncate>);
+    cutIt();
+    await userEvent.tab();
     length = 100;
     measure();
+    expect(root()).toHaveFocus();
+    expect(root()).toHaveAttribute("tabindex", "0");
+    // Cut again and back, all with the focus on it.
+    cutIt();
+    length = 100;
+    measure();
+    await userEvent.tab();
+    expect(root()).not.toHaveFocus();
     expect(root()).not.toHaveAttribute("tabindex");
+    cutIt();
+    expect(root()).toHaveAttribute("tabindex", "0");
+  });
+
+  it("doesn't open by itself when it is cut again and nobody points at it any more", async () => {
+    render(<Truncate>report.pdf</Truncate>);
+    cutIt();
+    await userEvent.hover(root());
+    await waitFor(() => expect(popup()).toHaveAttribute("data-open"));
+    length = 100;
+    measure();
+    await userEvent.unhover(root());
+    cutIt();
+    expect(document.querySelector("[data-slot=tooltip-content][data-open]")).toBeNull();
   });
 
   it("in a control adds no tab stop, and opens with the control's focus", async () => {
