@@ -3,6 +3,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { triggerResize } from "../../../test/observers.js";
 import { ScrollArea } from "./scroll-area.js";
 import { ScrollFade, type ScrollFadeProps } from "./scroll-fade.js";
 
@@ -125,6 +126,18 @@ describe("ScrollFade", () => {
     expect(screen.getByRole("list", { name: "Stops" })).toBe(ref.current);
     expect(ref.current).toHaveClass("h-40");
     expect(ref.current?.children).toHaveLength(1);
+  });
+
+  it("goes on when another element takes its place", () => {
+    const { rerender } = render(<Example render={<div />} />);
+    rerender(<Example render={<section />} />);
+    expect(box().tagName).toBe("SECTION");
+    expect(left()).toEqual(["0px", "0px", "240px", "0px"]);
+    scrollTo({ scrollTop: 290 });
+    expect(left()).toEqual(["240px", "0px", "10px", "0px"]);
+    content = { width: 100, height: 100 };
+    act(() => triggerResize(box()));
+    expect(left()[2]).toBe("0px");
   });
 
   it("takes a size in quarter rems or any length", () => {

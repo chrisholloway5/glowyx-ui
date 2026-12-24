@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useCallback, useEffect, useRef, useState } from "react";
+import { useAttach } from "../../hooks/use-attach.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -170,12 +171,17 @@ export const ScrollFade = forwardRef<HTMLElement, ScrollFadeProps>(function Scro
   const y = useScrollState({ target: element, axis: "y" });
   const overflows = (axis !== "y" && x.overflowing) || (axis !== "x" && y.overflowing);
 
-  const written = useRef(new Map<string, string>());
+  /** What stands in the element's style. Another element, as a new `render` brings, has nothing there. */
+  const written = useRef<{ on: HTMLElement; values: Map<string, string> } | undefined>(undefined);
   const write = useCallback((values: Record<string, string>) => {
+    const on = element.current;
+    if (!on) return;
+    if (written.current?.on !== on) written.current = { on, values: new Map() };
+    const known = written.current.values;
     for (const [name, value] of Object.entries(values)) {
-      if (written.current.get(name) === value) continue;
-      written.current.set(name, value);
-      element.current?.style.setProperty(`--glowyx-scroll-fade-${name}`, value);
+      if (known.get(name) === value) continue;
+      known.set(name, value);
+      on.style.setProperty(`--glowyx-scroll-fade-${name}`, value);
     }
   }, []);
 
@@ -205,11 +211,12 @@ export const ScrollFade = forwardRef<HTMLElement, ScrollFadeProps>(function Scro
 
   // After every render, since that is when the content changes.
   useIsomorphicLayoutEffect(measure);
-  useEffect(() => {
-    if (!element.current) return;
+  const observe = useCallback(
     // The inside: it changes with the padding, and when a scrollbar comes.
-    return observeSize(element.current, measure, { box: "content-box" });
-  }, [measure]);
+    (on: HTMLElement) => observeSize(on, measure, { box: "content-box" }),
+    [measure],
+  );
+  useAttach(element, observe);
   const { subscribe: subscribeX } = x;
   const { subscribe: subscribeY } = y;
   useEffect(() => {
