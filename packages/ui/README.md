@@ -67,6 +67,8 @@ export default function App() {
 
 `glowyx-ui/styles.css` holds the theme and every component's styles. In your own app, import it once, above your own stylesheet in `src/main.tsx` or `app/layout.tsx`. Then a class you pass with `className` wins over ours. Its classes reach the components only, so the layout classes in the docs' examples, such as `flex` and `gap-4`, are yours to write if you don't use Tailwind.
 
+An app with Tailwind CSS v4 or shadcn/ui needs the theme above, not this file: it takes shadcn/ui's own components for ours and restyles them.
+
 **For dark mode**, add the class `dark` to `<html>`.
 
 ## Next.js with webpack
@@ -80,7 +82,7 @@ export default {
 };
 ```
 
-Without the setting, import each component from its own path instead, such as `glowyx-ui/button`. Turbopack needs neither.
+Without the setting, import everything from its own path instead, such as `glowyx-ui/button` and `glowyx-ui/button-variants`: a single import from `glowyx-ui` in a server component can bring the rest back. Turbopack needs neither.
 
 ## Or copy the source
 
