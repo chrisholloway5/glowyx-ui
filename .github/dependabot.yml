@@ -15,7 +15,7 @@ updates:
     schedule:
       interval: weekly
     ignore:
-      # The types follow the oldest Node the project supports (engines: >=22), so they offer no API it lacks.
+      # The types follow the oldest Node the project supports (engines: >=22.18), so they offer no API it lacks.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     groups:

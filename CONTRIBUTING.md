@@ -44,7 +44,7 @@ npm run media       # takes the README's pictures again, after a change to how t
 
 `npm run verify` also tests in a browser. Install it once with `npx playwright install chromium`.
 
-Requirements: Node.js 22 or newer and npm 10 or newer.
+Requirements: Node.js 22.18 or newer and npm 10 or newer.
 
 ## Making a change
 
