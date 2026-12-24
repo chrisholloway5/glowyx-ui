@@ -27,6 +27,13 @@ function colorsOf(el: HTMLElement): string {
   return el.style.getPropertyValue("--glowyx-gradient-text-colors");
 }
 
+const palette = ["#a00", "#0a0", "#00a"] as const;
+
+/** Checked by tsc, never rendered. */
+export function TypeChecks() {
+  return <GradientText colors={palette}>brilliant</GradientText>;
+}
+
 describe("GradientText", () => {
   afterEach(() => {
     Reflect.deleteProperty(document, "visibilityState");

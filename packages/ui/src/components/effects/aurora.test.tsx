@@ -14,6 +14,19 @@ function layers(root: HTMLElement): HTMLElement[] {
   return [...root.querySelectorAll<HTMLElement>("[data-aurora-layer]")];
 }
 
+const palette = ["#a00", "#0a0", "#00a"] as const;
+
+/** Checked by tsc, never rendered. */
+export function TypeChecks() {
+  return (
+    <>
+      <Aurora colors={palette} />
+      {/* @ts-expect-error one colour for each of the three layers */}
+      <Aurora colors={["#a00", "#0a0"]} />
+    </>
+  );
+}
+
 describe("Aurora", () => {
   afterEach(() => {
     Reflect.deleteProperty(document, "visibilityState");

@@ -7,6 +7,8 @@ import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Field, FieldDescription } from "./field.js";
 import { Slider, SliderLabel, type SliderProps, SliderValue } from "./slider.js";
 
+const thumbs = ["Minimum price", "Maximum price"] as const;
+
 /** Checked by tsc, never rendered. */
 export function TypeChecks() {
   const [volume, setVolume] = useState(40);
@@ -26,7 +28,7 @@ export function TypeChecks() {
       <Slider defaultValue={40} onValueChange={(value) => value.toFixed()} />
       <Slider value={price} onValueChange={setPrice} />
       <Slider value={price} onValueChange={(value) => setPrice(value)} />
-      <Slider value={fixed} onValueChange={setFixed} />
+      <Slider value={fixed} onValueChange={setFixed} thumbLabels={thumbs} />
       <Slider />
       <Slider {...props} />
       <Slider {...single} />

@@ -7,7 +7,7 @@ import { type CSSProperties, forwardRef, useRef, useState } from "react";
 import { useInView } from "../../hooks/use-in-view.js";
 import { usePageVisible } from "../../hooks/use-page-visible.js";
 
-const defaultColors: [string, string, string] = [
+const defaultColors: readonly [string, string, string] = [
   "var(--glow-1, oklch(0.58 0.22 265))",
   "var(--glow-2, oklch(0.7 0.19 30))",
   "var(--glow-3, oklch(0.87 0.16 95))",
@@ -32,7 +32,7 @@ const styles = [
 
 export interface AuroraOwnProps {
   /** One colour per layer. Default: the theme's three glow colours. */
-  colors?: [string, string, string] | undefined;
+  colors?: readonly [string, string, string] | undefined;
   /**
    * Drift speed multiplier: `2` is twice as fast, `0` or less holds the light where it is. Default
    * `1` (a 20-second cycle). Another speed while the light moves puts it in another place.

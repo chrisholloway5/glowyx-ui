@@ -8,7 +8,7 @@ import { mergeClassName } from "../../lib/merge-class-name.js";
 
 export interface SliderOwnProps {
   /** An accessible name for each thumb, in order. Needed for every thumb of a range. One thumb can take its name from SliderLabel or `aria-label` instead. */
-  thumbLabels?: string[] | undefined;
+  thumbLabels?: readonly string[] | undefined;
   /** A ref to the first thumb's input, for moving the focus to the slider from code. `ref` is the root element, which can't take the focus. */
   inputRef?: Ref<HTMLInputElement> | undefined;
 }

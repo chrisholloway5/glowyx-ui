@@ -751,7 +751,7 @@ const scrollAreaProps = {
 
 const sliderOwnProps: PropDocs<SliderOwnProps> = {
   thumbLabels: {
-    type: "string[]",
+    type: "readonly string[]",
     description:
       "An accessible name for each thumb, in order. Needed for every thumb of a range. One thumb can take its name from SliderLabel or aria-label instead.",
   },
@@ -1710,7 +1710,7 @@ const dialogContentProps: PropDocs<
 
 const gradientTextProps: PropDocs<GradientTextOwnProps> = {
   colors: {
-    type: "string[]",
+    type: "readonly string[]",
     default: "the theme's glows",
     description:
       "Colours of the gradient, in order; it loops back to the first. Check each keeps 4.5:1 on your background.",
@@ -1731,7 +1731,7 @@ const gradientTextProps: PropDocs<GradientTextOwnProps> = {
 
 const auroraProps: PropDocs<AuroraOwnProps> = {
   colors: {
-    type: "[string, string, string]",
+    type: "readonly [string, string, string]",
     default: "the theme's glows",
     description: "One colour per layer of light.",
   },
