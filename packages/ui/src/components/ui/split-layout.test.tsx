@@ -40,12 +40,14 @@ describe("SplitLayout", () => {
     expect(style()?.getPropertyValue("--glowyx-split-layout-aside")).toBe(
       "calc(var(--spacing, 0.25rem) * 60)",
     );
-    expect(style()?.getPropertyValue("--glowyx-split-layout-gap")).toBe(
+    expect(style()?.getPropertyValue("--glowyx-split-layout-gap-base")).toBe(
       "calc(var(--spacing, 0.25rem) * 4)",
     );
+    expect(style()?.getPropertyValue("--glowyx-split-layout-gap-lg")).toBe("");
     rerender(<SplitLayout />);
     expect(style()?.getPropertyValue("--glowyx-split-layout-aside")).toBe("20rem");
-    expect(style()?.getPropertyValue("--glowyx-split-layout-gap")).toBe("");
+    expect(style()?.getPropertyValue("--glowyx-split-layout-gap-base")).toBe("2rem");
+    expect(style()?.getPropertyValue("--glowyx-split-layout-gap-lg")).toBe("3rem");
   });
 
   it("is no landmark when the part belongs to the main one", () => {

@@ -16,7 +16,7 @@ function Scene() {
           <SplitLayoutAside aria-label="Narrow">Aside</SplitLayoutAside>
         </SplitLayout>
       </div>
-      <SplitLayout data-testid="wide" divided gap={10}>
+      <SplitLayout data-testid="wide" divided gap={{ base: 4, lg: 10 }}>
         <SplitLayoutMain>
           <Table />
           <div style={{ height: 1600 }} />
@@ -26,6 +26,14 @@ function Scene() {
           <button type="button">Last of the aside</button>
         </SplitLayoutAside>
       </SplitLayout>
+      <div style={{ width: 600, margin: "0 -24px" }}>
+        <SplitLayout data-testid="flush">
+          <SplitLayoutMain>Main</SplitLayoutMain>
+          <SplitLayoutAside aria-label="Flush" sticky>
+            Aside
+          </SplitLayoutAside>
+        </SplitLayout>
+      </div>
       <SplitLayout data-testid="alone" gap={10}>
         <SplitLayoutMain>Alone</SplitLayoutMain>
       </SplitLayout>

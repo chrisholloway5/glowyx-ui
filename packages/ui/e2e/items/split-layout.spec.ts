@@ -68,3 +68,9 @@ test("on paper everything stands below each other", async ({ page }) => {
     .poll(async () => (await boxOf(aside)).y - (await boxOf(main)).bottom)
     .toBeGreaterThan(0);
 });
+
+test("stacked, a sticky aside is no wider than the layout", async ({ page }) => {
+  await open(page);
+  const { x, right } = await boxOf(page.getByRole("group", { name: "Flush" }));
+  expect([x, right]).toEqual([0, 600]);
+});

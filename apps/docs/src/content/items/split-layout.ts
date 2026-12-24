@@ -94,7 +94,7 @@ export default {
     {
       id: "sticky",
       title: "An aside that stays",
-      text: "It stands below the header and all else that tells the page its height, as Sticky Bar and App Shell do. For a header of your own set `--glowyx-inset-top` on the page. An element around it with `overflow: hidden` keeps it from sticking: use `overflow: clip` there.",
+      text: "It stands below the header and all else that tells the page its height, as Sticky Bar and App Shell do. For a header of your own set `--glowyx-inset-top` on the page. An element around it with `overflow: hidden` keeps it from sticking: use `overflow: clip` there. It reaches 6px past its edges, as room for focus rings, so give the page a margin at that side.",
     },
     {
       id: "drag",

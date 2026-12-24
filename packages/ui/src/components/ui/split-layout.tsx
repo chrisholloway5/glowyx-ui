@@ -1,9 +1,15 @@
 "use client";
 
 import { cn } from "cn";
-import { type ForwardedRef, forwardRef } from "react";
+import { type CSSProperties, type ForwardedRef, forwardRef } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { layoutWriter, type Responsive, type Space, spaceSteps } from "../../lib/layout-props.js";
+import {
+  isGiven,
+  type Responsive,
+  type Space,
+  type Steps,
+  spaceSteps,
+} from "../../lib/layout-props.js";
 import { ScrollFade } from "./scroll-fade.js";
 
 export interface SplitLayoutOwnProps {
@@ -70,6 +76,15 @@ const divider = [
   "[--glowyx-split-layout-line-top:var(--glowyx-split-layout-on)_0px] before:top-(--glowyx-split-layout-line-top,calc(var(--glowyx-split-layout-gap)/-2))",
 ];
 
+/** One class for each width that has a gap of its own, and a variable that holds it. */
+const gapsAt: Record<keyof Steps<string>, string> = {
+  base: "[--glowyx-split-layout-gap:var(--glowyx-split-layout-gap-base)]",
+  sm: "@min-[40rem]:[--glowyx-split-layout-gap:var(--glowyx-split-layout-gap-sm)]",
+  md: "@min-[48rem]:[--glowyx-split-layout-gap:var(--glowyx-split-layout-gap-md)]",
+  lg: "@min-[64rem]:[--glowyx-split-layout-gap:var(--glowyx-split-layout-gap-lg)]",
+  xl: "@min-[80rem]:[--glowyx-split-layout-gap:var(--glowyx-split-layout-gap-xl)]",
+};
+
 const aligns = { start: "items-start", center: "items-center", stretch: "items-stretch" };
 
 /**
@@ -90,8 +105,11 @@ export const SplitLayout = forwardRef<HTMLElement, SplitLayoutProps>(function Sp
   },
   ref,
 ) {
-  const { classes, style, write } = layoutWriter("container");
-  const spaced = write("split-layout-gap", "", spaceSteps(gap), "2rem");
+  const given = spaceSteps(gap);
+  const gaps = Object.entries({
+    base: "2rem",
+    ...(isGiven(given) ? given : { lg: "3rem" }),
+  }) as [keyof typeof gapsAt, string][];
   return usePart(
     "div",
     "split-layout",
@@ -104,19 +122,19 @@ export const SplitLayout = forwardRef<HTMLElement, SplitLayoutProps>(function Sp
           className={cn(
             innerClasses,
             folds[stackBelow],
-            !spaced &&
-              "[--glowyx-split-layout-gap:2rem] @min-[64rem]:[--glowyx-split-layout-gap:3rem]",
+            gaps.map(([width]) => gapsAt[width]),
             sides[side],
             equal && halves,
             aligns[align],
             divided && divider,
-            classes,
           )}
           style={
             {
-              ...style,
+              ...Object.fromEntries(
+                gaps.map(([width, room]) => [`--glowyx-split-layout-gap-${width}`, room]),
+              ),
               "--glowyx-split-layout-aside": spaceSteps(asideWidth).base ?? "20rem",
-            } as typeof style
+            } as CSSProperties
           }
         >
           {children}
@@ -155,9 +173,12 @@ export type SplitLayoutAsideProps = SplitLayoutAsideOwnProps & PartProps<"aside"
 const stickyClasses =
   "[align-self:var(--glowyx-split-layout-self,auto)] [--glowyx-split-layout-self:var(--glowyx-split-layout-on)_start] [--glowyx-split-layout-position:var(--glowyx-split-layout-on)_sticky] [position:var(--glowyx-split-layout-position,static)] top-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_+_1rem)]";
 
-/** The room for a focus ring, which the box that scrolls would cut off. */
+/**
+ * The room for a focus ring, which the box that scrolls would cut off. Stacked it scrolls nothing and
+ * takes none: on a page without a margin that would make the page wider than a phone.
+ */
 const scrollClasses = cn(
-  "-m-1.5 p-1.5 [overflow:var(--glowyx-split-layout-overflow,visible)]! max-h-(--glowyx-split-layout-height,none)",
+  "[--glowyx-split-layout-bleed:var(--glowyx-split-layout-on)_0.375rem] m-[calc(-1*var(--glowyx-split-layout-bleed,0px))] p-(--glowyx-split-layout-bleed,0px) [overflow:var(--glowyx-split-layout-overflow,visible)]! max-h-(--glowyx-split-layout-height,none)",
   "[--glowyx-split-layout-overflow:var(--glowyx-split-layout-on)_auto] [--glowyx-split-layout-height:var(--glowyx-split-layout-on)_calc(100dvh_-_var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))_-_max(var(--glowyx-inset-bottom,0px),env(safe-area-inset-bottom,0px))_-_1.75rem)]",
 );
 
