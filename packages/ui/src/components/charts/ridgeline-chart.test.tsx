@@ -177,7 +177,6 @@ describe("RidgelineChart", () => {
           series={[{ key: "a", label: "North" }]}
           label="Degrees"
           summary={false}
-          table={false}
         />,
       ),
     ).toContain("ridgeline-chart-fill");

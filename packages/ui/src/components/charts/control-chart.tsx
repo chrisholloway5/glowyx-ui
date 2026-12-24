@@ -341,20 +341,17 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
   const counts = countKey === undefined ? undefined : data.map((row) => readValue(row, countKey));
 
   // What the tooltip calls the rows, for the table and the list.
-  const fields = data.map((row) => (row as Record<string, IndexScaleRow<IndexScaleKind>>)[index]);
   const axis =
-    indexScale === "label"
-      ? null
-      : placeRows(fields as IndexScaleRow<IndexScaleKind>[], {
-          kind: indexScale,
-          mode: "point",
-          timeZone,
-        });
+    indexScale !== "label" &&
+    placeRows(
+      data.map((row) => (row as Record<string, IndexScaleRow<IndexScaleKind>>)[index]),
+      { kind: indexScale as IndexScaleKind, mode: "point", timeZone },
+    );
   const rowNames = data.map((row, i) => {
-    const at = axis?.values[i] ?? null;
-    if (at === null) return labelOf(row, index);
+    const at = axis ? axis.values[i] : null;
+    if (!axis || at == null) return labelOf(row, index);
     return indexScale === "time"
-      ? formatTime(at, axis?.rowUnit ?? "day", locale, timeZone)
+      ? formatTime(at, axis.rowUnit ?? "day", locale, timeZone)
       : valueFormat(locale, { maximumFractionDigits: 6 }).format(at);
   });
 
@@ -380,8 +377,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
       const usable = own
         .slice(0, baselineRows)
         .filter(
-          (value, i) =>
-            value !== null && (kind === "individual" || !counts || (counts[from + i] ?? 0) > 0),
+          (value, i) => value !== null && (!counts || kind === "individual" || counts[from + i]),
         );
       few.push({ count: usable.length, label });
     }
@@ -395,10 +391,9 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ControlChart(
   const numeric = values.filter((value) => value !== null);
   const measured = measuredOptions(numeric, locale, base);
   // A share of 1.8% isn't one of 2%.
-  const format =
-    measured && !givenFormat
-      ? { ...measured, maximumFractionDigits: Math.max(1, measured.maximumFractionDigits ?? 1) }
-      : measured;
+  const format = givenFormat
+    ? measured
+    : { ...measured, maximumFractionDigits: Math.max(1, measured?.maximumFractionDigits ?? 1) };
   const numbers = measuredFormat(numeric, locale, format);
   const write = (value: number | null | undefined) =>
     typeof value === "number" ? numbers.format(value) : noValueLabel;

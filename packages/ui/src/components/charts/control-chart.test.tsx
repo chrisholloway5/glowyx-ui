@@ -110,7 +110,7 @@ describe("ControlChart", () => {
       count: 1,
     }));
     render(chart({ data, indexScale: "time", baselineRows: 12 }));
-    const [name] = (slider().getAttribute("aria-valuetext") ?? "").split(": ");
+    const [name = ""] = (slider().getAttribute("aria-valuetext") ?? "").split(": ");
     expect(name).toBe("Mar 13, 2026");
     expect(screen.getByRole("listitem")).toHaveTextContent(`${name}: 30`);
     expect(screen.getByRole("rowheader", { name })).toBeInTheDocument();
