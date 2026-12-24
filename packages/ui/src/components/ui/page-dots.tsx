@@ -1,7 +1,14 @@
 "use client";
 
 import { cn } from "cn";
-import { type CSSProperties, type FocusEvent, forwardRef, type ReactNode, useState } from "react";
+import {
+  type CSSProperties,
+  type FocusEvent,
+  forwardRef,
+  type KeyboardEvent,
+  type ReactNode,
+  useState,
+} from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 
