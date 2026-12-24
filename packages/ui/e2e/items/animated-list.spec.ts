@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, testEffectPage } from "./page.js";
+import { itemPage, testEffectPage } from "./page.js";
 
-const { open } = effectPage("animated-list");
+const { open } = itemPage("animated-list");
 testEffectPage("animated-list", open, { scene: "Feed" });
 
 /** What a list's first item looks like at `ms` of its own clock, which includes its delay. */
@@ -66,7 +66,9 @@ const add = (page: Page, button = "Add") =>
     });
   }, button);
 
-test("an item rises over its light, and keeps nothing of it", async ({ page }) => {
+test("an item rises over its light, and keeps nothing of it", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Slow");
   const light = /^drop-shadow\(.* 0\.45\) 0px 4px 16px\)$/;
   const start = await at(root, 0);
@@ -82,7 +84,7 @@ test("an item rises over its light, and keeps nothing of it", async ({ page }) =
 test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
 
-  test("has no light, and still arrives", async ({ page, browserName }) => {
+  test("has no light, and still arrives", { tag: "@engines" }, async ({ page, browserName }) => {
     test.skip(browserName === "webkit", "WebKit has no forced colours");
     const root = await open(page, "Slow");
     const start = await at(root, 0);
@@ -91,7 +93,9 @@ test.describe("in forced colours", () => {
   });
 });
 
-test("three hundred items have settled within 1.35 seconds", async ({ page }) => {
+test("three hundred items have settled within 1.35 seconds", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Hundreds", { hydrate: "never" });
   const ends = await root.evaluate((el) =>
     el
@@ -103,7 +107,9 @@ test("three hundred items have settled within 1.35 seconds", async ({ page }) =>
   expect(Math.max(...ends)).toBeLessThanOrEqual(11_350);
 });
 
-test("shows every item without script, and at once under reduced motion", async ({ page }) => {
+test("shows every item without script, and at once under reduced motion", {
+  tag: "@engines",
+}, async ({ page }) => {
   const feed = await open(page, "Feed", { hydrate: "never" });
   await page.waitForTimeout(2000);
   expect(await opacities(feed)).toEqual([1, 1, 1, 1]);
@@ -111,7 +117,7 @@ test("shows every item without script, and at once under reduced motion", async 
   expect(await opacities(await open(page, "Slow", { hydrate: "never" }))).toEqual([1, 1]);
 });
 
-test("the others move over for an item put on top", async ({ page }) => {
+test("the others move over for an item put on top", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Feed");
   await atRest(page);
   const old = root.locator("li", { hasText: "Row 1" });
@@ -127,7 +133,9 @@ test("the others move over for an item put on top", async ({ page }) => {
   expect(translate).toBe("none");
 });
 
-test("a second item on top of a moving list makes nothing jump", async ({ page }) => {
+test("a second item on top of a moving list makes nothing jump", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Feed");
   await atRest(page);
   const old = root.locator("li", { hasText: "Row 1" });
@@ -149,7 +157,9 @@ test("a second item on top of a moving list makes nothing jump", async ({ page }
   expect(await hold(1, 0)).toBeCloseTo(before, 0);
 });
 
-test("something above the list that grows doesn't count as a move", async ({ page }) => {
+test("something above the list that grows doesn't count as a move", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Feed");
   await atRest(page);
   await root.evaluate((el) => {
@@ -162,7 +172,9 @@ test("something above the list that grows doesn't count as a move", async ({ pag
   expect(await add(page)).toEqual([[], slide, slide, slide, slide]);
 });
 
-test("under reduced motion an item is simply there, and nothing slides", async ({ page }) => {
+test("under reduced motion an item is simply there, and nothing slides", {
+  tag: "@engines",
+}, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const root = await open(page, "Feed");
   const { before, tops } = await follow(root.locator("li", { hasText: "Row 1" }), "Add", 4);
@@ -171,7 +183,9 @@ test("under reduced motion an item is simply there, and nothing slides", async (
   expect(await opacities(root)).toEqual([1, 1, 1, 1, 1]);
 });
 
-test("is held below the fold, prints whole, plays when it is seen, and stays", async ({ page }) => {
+test("is held below the fold, prints whole, plays when it is seen, and stays", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Below");
   const all = (opacity: number) => Array.from({ length: 9 }, () => opacity);
   await expect(root).toHaveAttribute("data-reveal", "armed");
@@ -192,7 +206,7 @@ test("is held below the fold, prints whole, plays when it is seen, and stays", a
   expect(shown).toEqual(all(1));
 });
 
-test("a Tab into the eighth item of a held list shows it at once", async ({
+test("a Tab into the eighth item of a held list shows it at once", { tag: "@engines" }, async ({
   page,
   browserName,
 }) => {
@@ -219,7 +233,9 @@ for (const [scene, scroller, top] of [
   ["LongInItself", "[data-testid=rows]", 150],
   ["LongInPanel", "[data-testid=panel]", 250],
 ] as const) {
-  test(`${scene}: a row that people read stays put when one is added above`, async ({ page }) => {
+  test(`${scene}: a row that people read stays put when one is added above`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await open(page, scene);
     await page.locator(scroller).evaluate((el, y) => el.scrollTo(0, y), top);
     await atRest(page);
@@ -229,7 +245,9 @@ for (const [scene, scroller, top] of [
     expect(tops.filter((top) => Math.abs(top - before) > 1)).toEqual([]);
   });
 
-  test(`${scene}: the rows below stay put when the top one in view goes`, async ({ page }) => {
+  test(`${scene}: the rows below stay put when the top one in view goes`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await open(page, scene);
     await page.locator(scroller).evaluate((el, y) => el.scrollTo(0, y), top);
     await atRest(page);
@@ -239,7 +257,9 @@ for (const [scene, scroller, top] of [
     expect(tops.filter((top) => Math.abs(top - before) > 1)).toEqual([]);
   });
 
-  test(`${scene}: the rows below close the gap when one further down goes`, async ({ page }) => {
+  test(`${scene}: the rows below close the gap when one further down goes`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await open(page, scene);
     await page.locator(scroller).evaluate((el, y) => el.scrollTo(0, y), top);
     await atRest(page);
@@ -256,7 +276,9 @@ for (const [scene, scroller, top] of [
   });
 }
 
-test("a list that is shown with a new item in it has nothing to slide from", async ({ page }) => {
+test("a list that is shown with a new item in it has nothing to slide from", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Hidden");
   await atRest(page);
   await page.getByRole("button", { name: "Hide" }).click();
@@ -266,7 +288,9 @@ test("a list that is shown with a new item in it has nothing to slide from", asy
   expect(await add(page, "Show with news")).toEqual([[], [], [], []]);
 });
 
-test("a list that gets a new item just after it is shown slides by one row", async ({ page }) => {
+test("a list that gets a new item just after it is shown slides by one row", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Hidden");
   await atRest(page);
   await page.getByRole("button", { name: "Hide" }).click();
@@ -276,7 +300,9 @@ test("a list that gets a new item just after it is shown slides by one row", asy
   expect(await add(page, "Show, then get news")).toEqual([[], slide, slide, slide]);
 });
 
-test("an item that grew is where the next one starts from", async ({ page }) => {
+test("an item that grew is where the next one starts from", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "Fixed");
   await atRest(page);
   await page.getByRole("button", { name: "More" }).click();
