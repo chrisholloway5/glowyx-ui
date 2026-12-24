@@ -15,7 +15,8 @@ test("a step of a slider leaves the rest of its page as it is", async ({ page })
   const client = await page.context().newCDPSession(page);
   const looked: number[] = [];
   client.on("Tracing.dataCollected", ({ value }) => {
-    for (const { name, args } of value as { name: string; args: { elementCount?: number } }[])
+    const events = value as unknown as { name: string; args: { elementCount?: number } }[];
+    for (const { name, args } of events)
       if (name === "UpdateLayoutTree") looked.push(args.elementCount ?? 0);
   });
   const done = new Promise((resolve) => client.once("Tracing.tracingComplete", resolve));
