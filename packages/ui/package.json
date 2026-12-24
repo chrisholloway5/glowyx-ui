@@ -617,6 +617,10 @@
       "types": "./dist/lib/safe-url.d.ts",
       "default": "./dist/lib/safe-url.js"
     },
+    "./scramble-text": {
+      "types": "./dist/components/effects/scramble-text.d.ts",
+      "default": "./dist/components/effects/scramble-text.js"
+    },
     "./scroll-area": {
       "types": "./dist/components/ui/scroll-area.d.ts",
       "default": "./dist/components/ui/scroll-area.js"

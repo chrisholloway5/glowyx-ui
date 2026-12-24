@@ -341,6 +341,7 @@ import samplePicturesItem from "../content/items/sample-pictures.ts";
 import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
 import sampleTasksItem from "../content/items/sample-tasks.ts";
+import scrambleTextItem from "../content/items/scramble-text.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
@@ -594,6 +595,7 @@ export const items: readonly Item[] = [
   countUpItem,
   gradientTextItem,
   rotatingTextItem,
+  scrambleTextItem,
   shimmerTextItem,
   splitTextItem,
   typewriterItem,

@@ -716,6 +716,15 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/effect-numbers",
     "lib/glow",
   ],
+  "scramble-text": [
+    "components/effects/scramble-text",
+    "hooks/use-attach",
+    "hooks/use-reduced-motion",
+    "hooks/use-reveal",
+    "lib/effect-numbers",
+    "lib/glow",
+    "lib/text-pieces",
+  ],
   "scroll-area": ["components/ui/scroll-area", "lib/hold-hidden-inputs", "lib/merge-class-name"],
   "search-highlight": [
     "components/ui/search-highlight",

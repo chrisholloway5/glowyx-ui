@@ -1256,6 +1256,18 @@
       ]
     },
     {
+      "name": "scramble-text",
+      "type": "registry:ui",
+      "title": "Scramble Text",
+      "description": "Text that comes through as static and resolves into words.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/scramble-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:ui",
       "title": "Shimmer Text",

@@ -159,6 +159,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Count Up](https://chrisholloway5.github.io/glowyx-ui/docs/components/count-up/) | A number that counts up in light, each digit cooling to the text colour as it settles. |
 | [Gradient Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/gradient-text/) | Text painted with a slowly moving gradient. The words stay real, selectable text. |
 | [Rotating Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/rotating-text/) | One word at a time in the same place, for the end of a headline. |
+| [Scramble Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/scramble-text/) | Text that comes through as static and resolves into words. |
 | [Shimmer Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/shimmer-text/) | Muted text with a light that crosses it, rests, and crosses again. |
 | [Split Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/split-text/) | Text that arrives as light, letter by letter, and cools into its own colour. |
 | [Typewriter](https://chrisholloway5.github.io/glowyx-ui/docs/components/typewriter/) | Text that types itself, each letter still lit as it lands. |

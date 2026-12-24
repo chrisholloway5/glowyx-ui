@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { effectPage, picture, testEffectPage } from "./page.js";
+import { itemPage, picture, testEffectPage } from "./page.js";
 
-const { open } = effectPage("scramble-text");
+const { open } = itemPage("scramble-text");
 testEffectPage("scramble-text", open, { scene: "Headline" });
 
 const running = (root: Locator) =>
@@ -144,34 +144,42 @@ async function expectShown(root: Locator, states: string[], times?: number[]): P
   for (const place of places) expect(place).toEqual(states);
 }
 
-test("a place is never empty, and goes through five states and no more", async ({ page }) => {
+test("a place is never empty, and goes through five states and no more", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Headline", { hydrate: "never" });
   await rewind(root);
   const times = Array.from({ length: 384 }, (_, i) => (i * 1000) / 240);
   await expectShown(root, ["still", "mark 0", "mark 1", "mark 2", "letter"], times);
 });
 
-test("ends whole without script, and is copied once, without marks", async ({ page }) => {
+test("ends whole without script, and is copied once, without marks", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Headline", { hydrate: "never" });
   await expect.poll(() => running(root)).toBe(0);
   await expectShown(root, ["letter"]);
   expect(await copied(page.locator("h1"))).toBe(`${text} now`);
 });
 
-test("nothing beside it moves, from the first frame to the last", async ({ page }) => {
+test("nothing beside it moves, from the first frame to the last", { tag: "@engines" }, async ({
+  page,
+}) => {
   await watch(page, "[data-beside], [data-glowyx-scramble-text]");
   const root = await open(page, "Headline", { hydrate: 300 });
   await expect(root).toHaveAttribute("data-reveal", "done");
   expect(await places(page)).toBe(1);
 });
 
-test("is done at once when the script comes after it has ended", async ({ page }) => {
+test("is done at once when the script comes after it has ended", { tag: "@engines" }, async ({
+  page,
+}) => {
   // Otherwise it would play again whenever a tab panel that holds it is shown.
   const root = await open(page, "Headline", { hydrate: 2500 });
   await expect(root).toHaveAttribute("data-reveal", "done");
 });
 
-test("a new status comes out of the static as well", async ({ page }) => {
+test("a new status comes out of the static as well", { tag: "@engines" }, async ({ page }) => {
   const root = await open(page, "Status");
   await expect(root).toHaveAttribute("data-reveal", "done");
   await page.getByRole("button", { name: "Deploy" }).click();
@@ -181,7 +189,9 @@ test("a new status comes out of the static as well", async ({ page }) => {
   await expectShown(root, ["letter"]);
 });
 
-test("waits below the fold as still marks, and plays when it is seen", async ({ page }) => {
+test("waits below the fold as still marks, and plays when it is seen", { tag: "@engines" }, async ({
+  page,
+}) => {
   const root = await open(page, "Below");
   await expect(root).toHaveAttribute("data-reveal", "armed");
   expect(await running(root)).toBe(0);
@@ -194,7 +204,9 @@ test("waits below the fold as still marks, and plays when it is seen", async ({ 
   await expect(root).toHaveAttribute("data-reveal", "done");
 });
 
-test("the text is simply there under reduced motion and in print", async ({ page }) => {
+test("the text is simply there under reduced motion and in print", { tag: "@engines" }, async ({
+  page,
+}) => {
   for (const media of [
     { reducedMotion: "reduce" },
     { reducedMotion: null, media: "print" },
@@ -210,19 +222,23 @@ test.describe("in forced colours", () => {
   test.use({ forcedColors: "active" });
   test.skip(({ browserName }) => browserName === "webkit", "WebKit has no forced colours");
 
-  test("the text is simply there", async ({ page }) => {
+  test("the text is simply there", { tag: "@engines" }, async ({ page }) => {
     const root = await open(page, "Headline");
     expect(await running(root)).toBe(0);
     await expectShown(root, ["letter"]);
   });
 });
 
-test("Arabic words stay joined and in order, with a number between them", async ({ page }) => {
+test("Arabic words stay joined and in order, with a number between them", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Arabic", { hydrate: "never" });
   await expectPlainOrder(page, "[data-glowyx-scramble-text] [aria-hidden]");
 });
 
-test("every word has its marks over itself, whichever way it runs", async ({ page }) => {
+test("every word has its marks over itself, whichever way it runs", { tag: "@engines" }, async ({
+  page,
+}) => {
   await open(page, "BothWays", { hydrate: "never" });
   const found = await page.locator("[aria-hidden] > span").evaluateAll((words) =>
     words.map((word) => {
@@ -240,7 +256,9 @@ test("every word has its marks over itself, whichever way it runs", async ({ pag
   }
 });
 
-test("large type at a phone's margin makes no sideways scroll", async ({ page }) => {
+test("large type at a phone's margin makes no sideways scroll", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, "Edge");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
@@ -287,7 +305,9 @@ const widths = (page: Page) =>
   }));
 
 for (const scene of ["Unspaced", "Hyphens", "RightToLeft", "Thai"]) {
-  test(`breaks its lines where plain text does, on a phone too: ${scene}`, async ({ page }) => {
+  test(`breaks its lines where plain text does, on a phone too: ${scene}`, {
+    tag: "@engines",
+  }, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     const root = await open(page, scene, { hydrate: "never" });
     for (const when of ["at the start", "at the end"]) {
@@ -303,7 +323,10 @@ for (const scene of ["Unspaced", "Hyphens", "RightToLeft", "Thai"]) {
   });
 }
 
-test("keeps to where the page allows a line to break", async ({ page, browserName }) => {
+test("keeps to where the page allows a line to break", { tag: "@engines" }, async ({
+  page,
+  browserName,
+}) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await open(page, "Kept");
   const [keepAll, ...nowrap] = await lines(page);
@@ -316,7 +339,9 @@ test("keeps to where the page allows a line to break", async ({ page, browserNam
   }
 });
 
-test("shows its marks on every line of a run without spaces", async ({ page }) => {
+test("shows its marks on every line of a run without spaces", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 900 });
   const root = await open(page, "Thai", { hydrate: "never" });
   await rewind(root);
@@ -351,10 +376,9 @@ test("shows its marks on every line of a run without spaces", async ({ page }) =
   }
 });
 
-test("counts as painted from the start, though its letters still wait", async ({
-  page,
-  browserName,
-}) => {
+test("counts as painted from the start, though its letters still wait", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "Only Chromium reports the paint of text cut into letters");
   await noteFirstFrame(page);
   const root = await open(page, "Headline", { hydrate: "never" });

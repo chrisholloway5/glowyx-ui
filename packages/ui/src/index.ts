@@ -79,6 +79,11 @@ export {
   type RotatingTextProps,
 } from "./components/effects/rotating-text.js";
 export {
+  ScrambleText,
+  type ScrambleTextOwnProps,
+  type ScrambleTextProps,
+} from "./components/effects/scramble-text.js";
+export {
   ShimmerText,
   type ShimmerTextOwnProps,
   type ShimmerTextProps,
