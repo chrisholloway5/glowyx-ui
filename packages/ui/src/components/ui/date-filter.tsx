@@ -96,7 +96,7 @@ const english = {
 } satisfies OwnLabels;
 
 /** The container is what its lists, and the form of DateFilter, are rendered into. Default: the page's body. */
-interface SharedProps extends Pick<PopoverContentProps, "container"> {
+interface SharedProps extends Pick<BasePopover.Portal.Props, "container"> {
   /** The condition, when you keep it yourself. `null` is none. */
   value?: DateFilterValue | null | undefined;
   /** The condition at the start, when you don't. Default `null`. */
