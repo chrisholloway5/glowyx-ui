@@ -410,6 +410,8 @@ describe("Command with a server", () => {
     await user.type(field(), "s");
     rerender(search({ ...props, loading: true }));
     await user.type(field(), "{Enter}");
+    rerender(search({ ...props, error: "No connection" }));
+    await user.type(field(), "{Enter}");
     expect(chosen).not.toHaveBeenCalled();
     await user.type(field(), "{ArrowDown}{Enter}");
     expect(chosen.mock.calls).toEqual([["Invoices"]]);

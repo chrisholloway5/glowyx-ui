@@ -387,8 +387,8 @@ function CommandRoot(
     error: failed ? error : undefined,
     activeKey: (made) =>
       goneTo(made) ?? (highlight === "first" ? found.usable.keys().next().value : undefined),
-    // Until a server has answered, the first row belongs to the query before.
-    ready: () => !loading || filter !== null || goneTo(choice.get()) !== undefined,
+    // Until a server has answered, and when it fails, the first row belongs to the query before.
+    ready: () => filter !== null || (!loading && !failed) || goneTo(choice.get()) !== undefined,
     choice,
     click: (item, event) => onItemClick?.(item, event),
   };
