@@ -20,8 +20,7 @@ const typeOf = (name: string) => types.get(/\.([a-z]+)$/i.exec(name)?.[1]?.toLow
 
 /** What Windows refuses in a name, such as the colon of a time, and what would be a folder. */
 // biome-ignore lint/suspicious/noControlCharactersInRegex: Windows refuses these too
-// eslint-disable-next-line -- it looks for control characters
-const FORBIDDEN = /[<>:"/\\|?*\u0000-\u001f\u007f]/g;
+const FORBIDDEN = /[<>:"/\\|?*\u0000-\u001f\u007f]/g; // eslint-disable-line -- as said above
 
 function safeName(name: string): string {
   // Windows takes no dot and no space at the end.

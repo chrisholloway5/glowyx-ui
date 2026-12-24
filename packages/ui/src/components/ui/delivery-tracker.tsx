@@ -478,6 +478,7 @@ export const DeliveryTrackerSteps = forwardRef<HTMLOListElement, DeliveryTracker
 
     // A step that comes in later is news. Those of the first drawing aren't.
     const [drawn, setDrawn] = useState(false);
+    // eslint-disable-next-line -- only an effect knows it
     useEffect(() => setDrawn(true), []);
     const context = useMemo(() => ({ drawn, announce }), [drawn, announce]);
 
@@ -513,6 +514,7 @@ export const DeliveryTrackerSteps = forwardRef<HTMLOListElement, DeliveryTracker
           {...props}
         >
           {children ??
+            // eslint-disable-next-line -- it is only kept out of the rest
             steps.map(({ id, status: _, ...step }, i) => (
               <DeliveryTrackerStep
                 key={id}
@@ -814,7 +816,7 @@ export const DeliveryTrackerEvents = forwardRef<HTMLDivElement, DeliveryTrackerE
       });
     };
 
-    let content = children;
+    let content: ReactNode;
     if (children !== undefined) {
       content = (
         <ol data-slot="delivery-tracker-list" className="flex list-none flex-col gap-3">

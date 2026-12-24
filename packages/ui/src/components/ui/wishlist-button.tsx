@@ -464,6 +464,7 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
   useEffect(() => {
     if (!failed) return;
     // Lists that somebody has closed stay closed: they would take the focus.
+    // eslint-disable-next-line -- only an effect knows it
     if (!latestOpen.current) setView("note");
     setOpen(true);
     announce(words.changeError);
@@ -473,6 +474,7 @@ export const WishlistMenu = forwardRef<HTMLDivElement, WishlistMenuProps>(functi
   const untrue = !failed && inside.length > 0 === Boolean(note.undo);
   useEffect(() => {
     if (!untrue || view !== "note") return;
+    // eslint-disable-next-line -- only an effect knows it
     setOpen(false);
     announce("");
   }, [untrue, view, announce]);
