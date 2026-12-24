@@ -51,6 +51,12 @@ test("new colours show at once, in mid-flight", async ({ page }) => {
 
 for (const scene of ["Headline", "Long"]) {
   test(`every letter of ${scene} has arrived within 1.3 seconds`, async ({ page }) => {
+    // Held from the start, because on a busy machine they could be over before they are read.
+    await page.addInitScript(() => {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync("*{animation-play-state:paused!important}");
+      document.adoptedStyleSheets = [sheet];
+    });
     const root = await open(page, scene, { hydrate: "never" });
     const ends = await root.evaluate((el) =>
       el
