@@ -1,5 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
-import { effectPage, expectGoesOnFromPause, testEffectPage, worstContrast } from "./page.js";
+import {
+  effectPage,
+  expectGoesOnFromPause,
+  picture,
+  testEffectPage,
+  worstContrast,
+} from "./page.js";
 
 const { open } = effectPage("beams");
 testEffectPage("beams", open, { scene: "Hero", continuous: true });
@@ -80,6 +86,29 @@ test("shows its first frame when it stands still, and without script", async ({ 
   await hold(page, 0.33);
   expect(await difference(page, still, await page.screenshot())).toBeGreaterThan(8);
 });
+
+for (const dark of [false, true]) {
+  test(`its light has faded out where the section ends, ${dark ? "dark" : "light"}`, async ({
+    page,
+  }) => {
+    // The page goes on below this section in the same colour, so a cut would show as a line.
+    const root = await open(page, "Hero", { dark });
+    const box = await root.boundingBox();
+    if (!box) throw new Error("Beams has no box");
+    for (const share of [0, 0.25, 0.5]) {
+      await hold(page, share);
+      const seam = await picture(page, { x: 0, y: box.height - 1, width: box.width, height: 2 });
+      let step = 0;
+      for (let x = 0; x < seam.width; x++) {
+        const below = seam.at(x, 1);
+        seam.at(x, 0).forEach((value, i) => {
+          step = Math.max(step, Math.abs(value - (below[i] ?? Number.NaN)));
+        });
+      }
+      expect(step, `at ${share} of the swing`).toBeLessThanOrEqual(3);
+    }
+  });
+}
 
 test("pausing holds the frame it is on, and playing goes on from there", async ({ page }) => {
   await expectGoesOnFromPause(page, await open(page, "Hero"));

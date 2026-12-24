@@ -27,7 +27,11 @@ const light = (i: number, share = "") =>
 /** A share of the way across the beam. */
 const across = (share: number) => `calc(var(--glowyx-beams-width)*${share})`;
 
-const fade = "radial-gradient(farthest-side at 50% 0,#000 40%,transparent 96%)";
+/**
+ * A beam starts 24% above the section and its layer is 170% of it, so 73% of the way down the layer
+ * is where the section ends. Light that went on past it would be cut off in a straight line.
+ */
+const fade = "radial-gradient(farthest-side at 50% 0,#000 40%,transparent 73%)";
 
 const styles = [
   // `translate` applies before `rotate`, so each beam leans about its own source.
