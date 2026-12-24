@@ -14,7 +14,7 @@ const ways: { kind: PaymentMarkProps["kind"]; name: string }[] = [
 
 export default function PaymentMarkAll() {
   return (
-    <ul className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm sm:grid-cols-3">
+    <ul className="grid grid-cols-[repeat(auto-fit,minmax(9em,1fr))] gap-x-8 gap-y-3 text-sm">
       {ways.map(({ kind, name }) => (
         // The name is written beside it, so the mark needs no label.
         <li key={kind} className="flex items-center gap-2.5">
