@@ -248,12 +248,22 @@ describe("Typewriter", () => {
     rerender(<Typewriter text="مرحبا 12" />);
     expect(pieces()).toEqual(["مرحبا", " ", "12"]);
     expect(clock().firstElementChild).not.toHaveAttribute("dir");
-    // The caret stands on the side the word goes to, before the first letter too.
-    expect(letters().map((letter) => letter.hasAttribute("data-rtl"))).toEqual([
-      true,
-      true,
-      true,
-      false,
+  });
+
+  it("puts the caret on the side the text goes on from, right to left too", () => {
+    render(<Typewriter text="مرحبا 12,480.50! Glowyx 12" />);
+    // Whether each has its caret on the left. A number after an Arabic word goes on to the left.
+    expect(
+      letters().map((letter) => [letter.textContent, letter.hasAttribute("data-rtl")]),
+    ).toEqual([
+      ["", true],
+      ["مرحبا", true],
+      [" ", true],
+      ["12,480.50!", true],
+      [" ", true],
+      ["Glowyx", false],
+      [" ", false],
+      ["12", false],
     ]);
   });
 

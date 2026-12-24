@@ -63,6 +63,9 @@ const styles = [
   "}",
 ].join("");
 
+/** Nothing in it says which way it runs: digits, spaces, punctuation and currency. */
+const neutral = /^[\s!-@[-`{-~\u00a0-\u00bf\u2000-\u206f\u20a0-\u20bf]*$/;
+
 /** Ticks the caret stands alone before the first letter. */
 const lead = 8;
 
@@ -92,11 +95,12 @@ function plan(text: string): { ltr: boolean; pieces: Piece[]; ticks: number; let
   let letters = 0;
   let rtl = rightToLeft.test(parts[0] ?? "");
   parts.forEach((piece, i) => {
-    // Its letters without combining marks. A space keeps the direction of the word before it.
+    // Its letters without combining marks.
     const size = /^\s/.test(piece)
       ? 1
       : Array.from(piece.replace(/[\u0300-\u036f]|\u200d|\ufe0f/g, "")).length;
-    if (/\S/.test(piece)) rtl = rightToLeft.test(piece);
+    // A space or a number goes on the way the word before it went.
+    if (!neutral.test(piece)) rtl = rightToLeft.test(piece);
     // Only before a space: a version, a time or an address is typed without a stop.
     const slot = size + (/^\s/.test(parts[i + 1] ?? "") ? pauseAfter(piece) : 0);
     pieces.push({ text: piece, at: ticks, for: slot, size, off: 0, rtl });
