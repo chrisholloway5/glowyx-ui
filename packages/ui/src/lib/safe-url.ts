@@ -15,7 +15,8 @@ export interface SafeUrlOptions {
   /**
    * The only places an address with a host may lead to: a list of origins, such as
    * `["https://images.example.com"]`, or a function that says so for each. For pictures and frames.
-   * An address inside your own site isn't asked about. Default: every place.
+   * An address inside your own site isn't asked about, and a list lets no mail address through.
+   * Default: every place.
    */
   allow?: readonly string[] | ((url: URL) => boolean) | undefined;
 }
