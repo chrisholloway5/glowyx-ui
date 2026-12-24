@@ -13,6 +13,11 @@ import type { PropDocs } from "../types.ts";
 
 const barChartProps = {
   ...chartBaseRows,
+  summary: {
+    ...chartBaseRows.summary,
+    default: "true on a Chart Frame",
+    description: `${chartBaseRows.summary.description} A chart that is not on one has no such sentence: set summary to have it.`,
+  },
   data: {
     type: "readonly T[]",
     description:
