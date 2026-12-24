@@ -598,6 +598,11 @@ const accordionItemProps = {
 } satisfies Partial<PropDocs<AccordionItemProps>>;
 
 const accordionTriggerProps = {
+  className: {
+    type: "string | (state) => string",
+    description:
+      "Classes for the button. Its focus ring is an outline on ::before: change it with focus-visible:before:outline-*, such as focus-visible:before:outline-red-600. The usual focus-visible:ring-* adds a second ring.",
+  },
   headingLevel: {
     type: "2 | 3 | 4 | 5 | 6",
     default: "3",

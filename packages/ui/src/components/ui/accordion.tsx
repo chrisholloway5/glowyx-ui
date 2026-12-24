@@ -74,6 +74,7 @@ export interface AccordionTriggerProps extends BaseAccordion.Trigger.Props {
 /**
  * The button that opens and closes its section, inside a heading. Its text names the open section.
  * Its focus ring reaches 8px past the text at each side. With a `px-*` of your own it stays inside.
+ * The ring is an outline on `::before`, so `focus-visible:before:outline-*` changes it, not `ring-*`.
  */
 export const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
   function AccordionTrigger({ className, children, headingLevel = 3, ...props }, ref) {
