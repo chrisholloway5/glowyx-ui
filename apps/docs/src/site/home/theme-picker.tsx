@@ -34,14 +34,17 @@ export function ThemePicker({ tiles }: { tiles: readonly ThemeTile[] }) {
   const [said, setSaid] = useState("");
 
   function choose({ title, from, brand, radius }: ThemeTile, worn: boolean) {
+    if (worn) {
+      resetHomeSettings();
+      setSaid(BACK);
+      return;
+    }
     // A colour of ours keeps the corners that are chosen. A finished theme brings its own.
     const corner = from === defaultSettings.from ? settings.radius : radius;
-    const done = worn
-      ? resetHomeSettings().then(() => setSaid(BACK))
-      : setHomeSettings({ from, brand, radius: corner, font: defaultSettings.font }).then(() =>
-          setSaid(`This page now wears ${title}.`),
-        );
-    done.catch(() => setSaid(`${title} couldn't be loaded. Try again.`));
+    setHomeSettings({ from, brand, radius: corner, font: defaultSettings.font }).then(
+      () => setSaid(`This page now wears ${title}.`),
+      () => setSaid(`${title} couldn't be loaded. Try again.`),
+    );
   }
 
   return (

@@ -55,11 +55,13 @@ export function BackToStart({ onBack }: { onBack: () => void }) {
       variant="link"
       className="h-auto p-0 text-base text-foreground underline"
       onClick={() => {
-        // The button goes with what it undoes, so the focus moves on to the corners.
-        document
-          .querySelector<HTMLElement>("[aria-labelledby=corners] [data-pressed]")
-          ?.focus({ preventScroll: true });
-        resetHomeSettings().then(onBack, () => {});
+        // The button goes with what it undoes, so the focus moves on to the corners. A theme of the
+        // visitor's own may have others than these three.
+        const group = document.querySelector("[aria-labelledby=corners]");
+        const next = group?.querySelector<HTMLElement>("[data-pressed]");
+        (next ?? group?.querySelector("button"))?.focus({ preventScroll: true });
+        resetHomeSettings();
+        onBack();
       }}
     >
       {own ? "Back to your theme" : "Back to cobalt"}

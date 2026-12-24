@@ -40,7 +40,7 @@ describe("the colour of a visit", () => {
   it("leaves nothing behind once it is ours again", async () => {
     const { resetHomeSettings, setHomeSettings } = await import("./home-theme");
     await setHomeSettings({ ...teal, radius: 0 });
-    await resetHomeSettings();
+    resetHomeSettings();
     expect(styleText()).toBe("");
     expect(visit()).toBeNull();
   });
@@ -52,12 +52,26 @@ describe("the colour of a visit", () => {
     enterHome();
     await setHomeSettings(teal);
     expect(styleText()).not.toBe(own.css);
-    await resetHomeSettings();
+    resetHomeSettings();
     expect(styleText()).toBe(own.css);
     // Ours is something else than the site's own then, so it is worn and kept too.
     await setHomeSettings(defaultSettings);
     expect(styleText()).toBe("");
     expect(visit().css).toBe("");
+  });
+
+  it("goes with the theme of the whole site once that changes, and not before", async () => {
+    const { enterHome, followSite, setHomeSettings } = await import("./home-theme");
+    const { clearVisit, showTheme } = await import("../theme/apply");
+    showTheme({ id: "theme-a", title: "A", css: "html:root{--primary:red}" });
+    enterHome();
+    await setHomeSettings(teal);
+    followSite();
+    expect(visit()).not.toBeNull();
+    clearVisit();
+    followSite();
+    expect(styleText()).toBe("");
+    expect(visit()).toBeNull();
   });
 
   it("takes nothing from a storage that somebody has written in", async () => {

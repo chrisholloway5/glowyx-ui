@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { showTheme } from "../theme/apply";
 import { resetHomeSettings } from "./home-theme";
 import { ThemePicker } from "./theme-picker";
 import type { ThemeTile } from "./theme-tiles";
@@ -10,10 +11,10 @@ const styleText = () => document.getElementById("glowyx-custom-theme")?.textCont
 const press = (name: string) => act(async () => screen.getByRole("button", { name }).click());
 
 beforeEach(() => sessionStorage.clear());
-afterEach(async () => {
+afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  await resetHomeSettings();
+  resetHomeSettings();
 });
 
 it("shows eight themes, each in its own light and dark colours", () => {
@@ -59,6 +60,19 @@ it("offers the way back only while there is one", async () => {
   await press("Back to cobalt");
   expect(styleText()).toBe("");
   expect(screen.queryByRole("button", { name: "Back to cobalt" })).toBeNull();
+});
+
+it("goes back to a theme of the visitor's own, whose corners may be none of the three", async () => {
+  showTheme({ id: "custom:c=0f766e&r=0.125", title: "Your theme", css: "html:root{--ring:teal}" });
+  render(<ThemePicker tiles={themeTiles()} />);
+  const corners = () =>
+    within(screen.getByRole("group", { name: "Corners" })).getAllByRole("button");
+  expect(corners().map((corner) => corner.getAttribute("aria-pressed"))).not.toContain("true");
+  await press("Round");
+  await press("Back to your theme");
+  expect(styleText()).toContain("--ring:teal");
+  expect(corners()).toContain(document.activeElement);
+  showTheme(null);
 });
 
 it("says when a theme can't be had, and leaves the page as it is", async () => {

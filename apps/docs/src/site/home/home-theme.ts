@@ -100,6 +100,7 @@ let asked = 0;
  * start from a theme that has to be fetched first: it rejects when that can't be had.
  */
 export async function setHomeSettings(next: ThemeSettings): Promise<void> {
+  if (sameSettings(next, worn())) return resetHomeSettings();
   asked += 1;
   const mine = asked;
   if (next.from !== defaultSettings.from && !startNow(next.from)) {
@@ -108,21 +109,32 @@ export async function setHomeSettings(next: ThemeSettings): Promise<void> {
     if (mine !== asked) return;
     start = loaded;
   }
-  if (sameSettings(next, worn())) {
-    chosen = null;
-    previewTheme(null);
-    keep(null);
-  } else {
-    const theme = themeOf(next, startNow(next.from));
-    chosen = next;
-    previewTheme(theme);
-    keep({ query: toQuery(next), css: theme.css, t: placeOf(next.brand) });
-  }
+  const theme = themeOf(next, startNow(next.from));
+  chosen = next;
+  previewTheme(theme);
+  keep({ query: toQuery(next), css: theme.css, t: placeOf(next.brand) });
   tell();
 }
 
 /** Back to what the site wears. */
-export const resetHomeSettings = (): Promise<void> => setHomeSettings(worn());
+export function resetHomeSettings(): void {
+  asked += 1;
+  chosen = null;
+  previewTheme(null);
+  keep(null);
+  tell();
+}
+
+/** What the whole site wore when this was last looked at. */
+let siteWore: string | undefined;
+
+/** A theme that is put on the whole site, or taken off it, is what this page wears from then on too. */
+export function followSite(): void {
+  const id = keptIn("theme")?.id;
+  if (id === siteWore) return;
+  siteWore = id;
+  resetHomeSettings();
+}
 
 function read(): KeptVisit | null {
   try {
@@ -135,6 +147,7 @@ function read(): KeptVisit | null {
 
 /** On arrival, also by a link inside the site, when the inline script doesn't run. It gives what leaves again. */
 export function enterHome(): () => void {
+  siteWore = keptIn("theme")?.id;
   const visit = read();
   if (visit) {
     chosen = fromQuery(visit.query);

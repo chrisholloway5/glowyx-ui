@@ -5,8 +5,16 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { oklchCss } from "../../theme/color";
 import { makeTheme } from "../../theme/make-theme";
 import { defaultSettings } from "../../theme/settings";
+import { useVisitTheme } from "../theme/apply";
 import { useDark } from "../theme-toggle";
-import { enterHome, hueOfBrand, setHomeSettings, startNow, useHomeSettings } from "./home-theme";
+import {
+  enterHome,
+  followSite,
+  hueOfBrand,
+  setHomeSettings,
+  startNow,
+  useHomeSettings,
+} from "./home-theme";
 import { brandAt, hueName, LAST_HUE } from "./lamp-color";
 
 /** How long the thumb rests before the page takes the colour, and how long the label stays after it. */
@@ -31,6 +39,8 @@ export function Lamp({ strip }: { strip: readonly string[] }) {
   const hue = sliding ?? hueOfBrand(settings.brand);
   const brand = sliding === undefined ? settings.brand : brandAt(sliding);
   const [label, setLabel] = useState<"hint" | "colour" | "none">("hint");
+  // By ear the choice counts, and not every rest on the way to it.
+  const [released, setReleased] = useState(false);
   const [tucked, setTucked] = useState(false);
   const [arrived, setArrived] = useState(false);
   const rest = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -45,6 +55,10 @@ export function Lamp({ strip }: { strip: readonly string[] }) {
       leave();
     };
   }, []);
+
+  const site = useVisitTheme();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `site` says when to look
+  useEffect(followSite, [site]);
 
   const { [mode]: colors, use } = makeTheme(brand, startNow(settings.from)?.values);
   useLayoutEffect(() => {
@@ -82,6 +96,7 @@ export function Lamp({ strip }: { strip: readonly string[] }) {
   }
 
   function slide(next: number) {
+    setReleased(false);
     setSliding(next);
     setLabel("colour");
     clearTimeout(linger.current);
@@ -121,7 +136,10 @@ export function Lamp({ strip }: { strip: readonly string[] }) {
         inputRef={input}
         value={hue}
         onValueChange={slide}
-        onValueCommitted={take}
+        onValueCommitted={(next) => {
+          setReleased(true);
+          take(next);
+        }}
       />
       <span
         data-needs-script=""
@@ -135,7 +153,7 @@ export function Lamp({ strip }: { strip: readonly string[] }) {
       </span>
       {/* What the label says beyond the slider's own value, once the colour is chosen. */}
       <span role="status" className="sr-only">
-        {label === "colour" && sliding === undefined ? shade : ""}
+        {released && label === "colour" ? shade : ""}
       </span>
     </div>
   );
