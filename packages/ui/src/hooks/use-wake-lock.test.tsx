@@ -159,6 +159,27 @@ describe("useWakeLock", () => {
     expect(asked).toHaveLength(1);
   });
 
+  it("asks again for the next who wants it, after a refusal or a loss", async () => {
+    const first = use();
+    await question(0).refuse();
+    const second = use();
+    expect(asked).toHaveLength(2);
+    // The old refusal isn't the answer to the new question.
+    expect(second.result.current.error).toBeUndefined();
+    const lock = await question(1).give();
+    expect([first, second].map(({ result }) => result.current.active)).toEqual([true, true]);
+
+    act(() => lock.end());
+    const third = use();
+    await question(2).give();
+    expect(third.result.current.active).toBe(true);
+    first.unmount();
+    second.unmount();
+    expect(held()).toBe(1);
+    third.unmount();
+    expect(held()).toBe(0);
+  });
+
   it("holds one lock in StrictMode", async () => {
     const { result, unmount } = renderHook(() => useWakeLock(true), { wrapper: StrictMode });
     for (const { give } of asked) await give();

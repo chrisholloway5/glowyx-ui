@@ -19,6 +19,8 @@ type State = Pick<UseWakeLockReturn, "active" | "error">;
 const idle: State = { active: false, error: undefined };
 let state = idle;
 let holders = 0;
+/** Whether the lock is held, or the browser still has to answer. */
+let taken = false;
 /** Gives back the lock, or the one the browser hasn't answered about yet. */
 let letGo: (() => void) | undefined;
 const listeners = new Set<() => void>();
@@ -39,8 +41,10 @@ const getServerState = () => idle;
 /** Missing in older browsers, and on a page without https. */
 const wakeLock = () => (navigator as { wakeLock?: WakeLock }).wakeLock;
 
-/** Asks once. A refusal is final until somebody holds it anew. */
+/** Asks once. After a refusal or a loss it is asked again only when somebody holds it anew. */
 function ask(api: WakeLock): () => void {
+  taken = true;
+  setState(idle);
   let wanted = true;
   let lock: WakeLockSentinel | undefined;
   const release = () => {
@@ -54,17 +58,23 @@ function ask(api: WakeLock): () => void {
         release();
         return;
       }
-      setState({ active: !given.released, error: undefined });
+      taken = !given.released;
+      setState({ active: taken, error: undefined });
       given.addEventListener("release", () => {
-        if (wanted) setState(idle);
+        if (!wanted) return;
+        taken = false;
+        setState(idle);
       });
     },
     (error: Error) => {
-      if (wanted) setState({ active: false, error });
+      if (!wanted) return;
+      taken = false;
+      setState({ active: false, error });
     },
   );
   return () => {
     wanted = false;
+    taken = false;
     release();
     setState(idle);
   };
@@ -74,7 +84,7 @@ function hold(): (() => void) | undefined {
   const api = wakeLock();
   if (!api) return;
   holders += 1;
-  if (holders === 1) letGo = ask(api);
+  if (!taken) letGo = ask(api);
   return () => {
     holders -= 1;
     if (holders === 0) letGo?.();

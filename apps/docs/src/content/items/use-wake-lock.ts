@@ -47,7 +47,7 @@ export default {
     {
       id: "refused",
       title: "When it is refused",
-      text: "A phone that saves power may say no. Then `error` is set, `active` is `false`, and the next try comes when people return to the page or when `wanted` is turned on again. Safari may also say no before anybody has pressed something on the page, so start it from a press rather than from a setting you remembered.",
+      text: "A phone that saves power may say no. Then `error` is set, `active` is `false`, and the next try comes when people return to the page or when any component turns `wanted` on. Safari may also say no before anybody has pressed something on the page, so start it from a press rather than from a setting you remembered.",
     },
     {
       id: "limits",
