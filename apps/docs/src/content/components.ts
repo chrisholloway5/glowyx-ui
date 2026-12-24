@@ -3183,7 +3183,7 @@ export const componentDocs: ComponentDoc[] = [
       { keys: "Tab", action: "Moves to the next trigger, or into an open section." },
     ],
     accessibility:
-      "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. An open panel is a region named by its trigger; a closed one isn't, so screen readers don't list empty regions. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out. Form fields in a closed section are still part of the form: when it is sent and its first invalid field is in there, the section opens and the field takes the focus. Leave at least 8px free at each side of the accordion: a trigger's focus ring reaches that far past its text.",
+      "Each trigger is a button inside a heading, level 3 unless you set headingLevel to fit your page. An open panel is a region named by its trigger. Closed panels stay in the page, hidden until found, so the browser's find in page and search engines reach their text; pass hiddenUntilFound={false} to leave them out. Form fields in a closed section are still sent with their form. If the first invalid field is in one, the section opens and the field takes the focus. Leave at least 8px free at each side of the accordion, also in a box that scrolls: a trigger's focus ring reaches that far past its text.",
     motion:
       "A section opens and closes over 150 ms, and its arrow turns; with reduced motion both happen at once.",
   },
@@ -3207,7 +3207,7 @@ export const componentDocs: ComponentDoc[] = [
     ],
     keyboard: [{ keys: "Enter or Space", action: "Opens or closes the content." }],
     accessibility:
-      "The trigger is a button that tells screen readers whether the content is open. Name it after what it shows; its name needn't change when it opens. Closed content leaves the page, and its form fields leave the form with it. With keepMounted or hiddenUntilFound they stay in the form: when it is sent and its first invalid field is in there, the content opens and the field takes the focus.",
+      "The trigger is a button that tells screen readers whether the content is open. Name it after what it shows; its name needn't change when it opens. Closed content leaves the page, and its form fields leave the form with it. With keepMounted or hiddenUntilFound they are still sent with it. If the first invalid field is among them, the content opens and the field takes the focus.",
     motion:
       "The content opens and closes over 150 ms; with reduced motion it appears and goes at once.",
   },

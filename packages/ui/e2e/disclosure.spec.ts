@@ -33,12 +33,63 @@ test.describe("an invalid field in a closed section", () => {
     expect(await openSections(form)).toEqual([]);
   });
 
-  test("opens for a script's reportValidity()", async ({ page }) => {
-    await open(page);
+  test("opens for Enter, and for a script's reportValidity() and requestSubmit()", async ({
+    page,
+  }) => {
     const form = page.getByTestId("two");
-    await form.evaluate((el) => (el as HTMLFormElement).reportValidity());
-    await expect(form.getByLabel("Postcode")).toBeFocused();
+    for (const [name, send] of Object.entries({
+      Enter: () => form.getByLabel("Email").press("Enter"),
+      reportValidity: () => form.evaluate((el) => void (el as HTMLFormElement).reportValidity()),
+      requestSubmit: () => form.evaluate((el) => void (el as HTMLFormElement).requestSubmit()),
+    })) {
+      await open(page);
+      await send();
+      await expect(form.getByLabel("Postcode"), name).toBeFocused();
+      await expect(form.getByLabel("Postcode"), name).toBeVisible();
+      expect(await openSections(form), name).toEqual(["Shipping"]);
+    }
+  });
+
+  test("stays closed when a script only asks with checkValidity()", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    await open(page);
+    const form = page.getByTestId("asking");
+    // It has asked once as it appeared, and asks again at each key.
+    expect(await openSections(form)).toEqual(["You"]);
+    await form.getByLabel("Name").focus();
+    await page.keyboard.type("Ana Maria", { delay: 20 });
+    await expect(form.getByLabel("Name")).toHaveValue("Ana Maria");
+    await expect(form.getByLabel("Name")).toBeFocused();
+    expect(await openSections(form)).toEqual(["You"]);
+    const closed = form.locator("[data-slot=accordion-content][data-closed]");
+    await expect(closed).toHaveAttribute("hidden", "until-found");
+    expect(errors).toEqual([]);
+
+    const kept = page.getByTestId("own-messages");
+    expect(await kept.evaluate((el) => (el as HTMLFormElement).checkValidity())).toBe(false);
+    await expect(kept.locator("[data-slot=collapsible-content]")).toHaveAttribute("hidden", "");
+    expect(await openSections(kept)).toEqual([]);
+  });
+
+  test("opens when the form shows its own message in place of the browser's", async ({ page }) => {
+    await open(page);
+    const form = page.getByTestId("own-messages");
+    await order(form);
+    await expect(form.getByText("Where to?")).toBeVisible();
     expect(await openSections(form)).toEqual(["Shipping"]);
+  });
+
+  test("opens in a shadow root", async ({ page }) => {
+    await open(page);
+    for (const id of ["shadow", "shadow-marked"]) {
+      const form = page.getByTestId(id);
+      await order(form);
+      await expect(form.getByLabel("Postcode"), id).toBeFocused();
+      expect(await openSections(form), id).toEqual(["Shipping"]);
+    }
   });
 
   test("opens for a Checkbox and a Select, in a controlled accordion", async ({ page }) => {
@@ -109,23 +160,76 @@ test.describe("an invalid field in a closed section of a Form", () => {
     await expect(form.getByText("Wrong code.")).toBeVisible();
   });
 
-  test("opens when the server's answer marks it, unless the focus has moved on", async ({
-    page,
-  }) => {
+  test("opens when the server's answer marks it", async ({ page }) => {
     await open(page);
     const form = page.getByTestId("form-server");
     await order(form);
     await expect(form.getByLabel("Postcode")).toBeFocused();
     await expect(form.getByText("We don't deliver there.")).toBeVisible();
+  });
 
-    await open(page);
-    await order(form);
-    await form.getByLabel("Email").focus();
-    await expect(form.getByLabel("Postcode")).toHaveAttribute("aria-invalid", "true");
-    await expect(form.getByLabel("Email")).toBeFocused();
-    expect(await openSections(form)).toEqual([]);
+  for (const goesOn of ["types on", "goes to another field", "presses on the page"]) {
+    test(`leaves the focus with a person who ${goesOn}`, async ({ page }) => {
+      await open(page);
+      const form = page.getByTestId("late");
+      const [email, postcode] = [form.getByLabel("Email"), form.getByLabel("Postcode")];
+      await email.fill("ana");
+      if (goesOn === "types on") {
+        await email.press("Enter");
+        await page.keyboard.type("@example.com", { delay: 80 });
+      } else {
+        await order(form);
+        if (goesOn === "goes to another field") await email.focus();
+        else await form.getByText("Delivery").click();
+      }
+      await expect(postcode).toHaveAttribute("aria-invalid", "true");
+      // The section opens all the same, for its message to be seen.
+      await expect(postcode).toBeVisible();
+      await expect(postcode).not.toBeFocused();
+      if (goesOn !== "presses on the page") await expect(email).toBeFocused();
+      if (goesOn === "types on") await expect(email).toHaveValue("ana@example.com");
+    });
+  }
+
+  test("doesn't close the section the person is typing in", async ({ page }) => {
+    for (const [id, sections] of [
+      ["late", ["You"]],
+      ["late-multiple", ["You", "Shipping"]],
+    ] as const) {
+      await open(page);
+      const form = page.getByTestId(id);
+      await form.getByLabel("Name").focus();
+      await page.keyboard.type("Ana");
+      await page.keyboard.press("Enter");
+      await page.keyboard.type(" Maria Silva", { delay: 80 });
+      await expect(form.locator('[aria-invalid="true"]')).toHaveCount(1);
+      await expect(form.getByLabel("Name"), id).toHaveValue("Ana Maria Silva");
+      await expect(form.getByLabel("Name"), id).toBeFocused();
+      await expect(async () => {
+        expect(await openSections(form), id).toEqual(sections);
+      }).toPass({ timeout: 2000 });
+    }
   });
 });
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test.describe(`below a long section that closes, motion: ${reducedMotion}`, () => {
+    test.use({ viewport: { width: 375, height: 667 }, contextOptions: { reducedMotion } });
+
+    test("the field that takes the focus is on the screen", async ({ page }) => {
+      for (const id of ["tall", "tall-form"]) {
+        await open(page);
+        const form = page.getByTestId(id);
+        await order(form);
+        const field = form.getByLabel("Postcode");
+        await expect(field, id).toBeFocused();
+        await expect(form.getByText("Long"), id).toBeHidden();
+        await page.waitForTimeout(100);
+        await expect(field, id).toBeInViewport({ ratio: 1 });
+      }
+    });
+  });
+}
 
 /** The left edge of an element's text. */
 const textLeft = (el: Locator) =>

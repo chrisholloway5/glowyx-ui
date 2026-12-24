@@ -29,6 +29,8 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
     <BaseAccordion.Root
       ref={ref}
       data-slot="accordion"
+      // For useRevealInvalid: whether opening one section closes another.
+      data-multiple={props.multiple ? "" : undefined}
       hiddenUntilFound={hiddenUntilFound}
       className={mergeClassName("flex w-full flex-col", className)}
       {...props}

@@ -42,10 +42,10 @@ const form = () => screen.getByRole<HTMLFormElement>("form", { name: "Order" });
 
 // disclosure.spec.ts checks the focus and the browser's own validation, which jsdom doesn't have.
 describe("useRevealInvalid", () => {
-  it("opens the section of the form's first invalid field only", () => {
+  it("opens the section of the form's first invalid field only", async () => {
     const heard = vi.fn();
     render(<Sections onInvalidCapture={heard} />);
-    act(() => void form().reportValidity());
+    await userEvent.click(screen.getByRole("button", { name: "Send" }));
     expect(section("Postcode")).toHaveAttribute("aria-expanded", "true");
     expect(section("Card")).toHaveAttribute("aria-expanded", "false");
     expect(heard).toHaveBeenCalledTimes(2);
@@ -60,15 +60,23 @@ describe("useRevealInvalid", () => {
     expect(section("Card")).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("leaves a marked field alone when nothing was sent, or the person has moved on", async () => {
+  it("stays closed when a script asks with checkValidity()", async () => {
+    render(<Sections />);
+    const panel = screen.getByLabelText("Postcode").closest("[data-slot=accordion-content]");
+    expect(form().checkValidity()).toBe(false);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(panel).toHaveAttribute("hidden", "until-found");
+    expect(section("Postcode")).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("leaves a marked field alone when nothing was sent, and the focus with a person who moved on", async () => {
     const { rerender } = render(<Sections />);
     rerender(<Sections marked />);
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(section("Postcode")).toHaveAttribute("aria-expanded", "false");
     fireEvent.submit(form());
     act(() => screen.getByLabelText("Note").focus());
-    await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(section("Postcode")).toHaveAttribute("aria-expanded", "false");
+    await waitFor(() => expect(section("Postcode")).toHaveAttribute("aria-expanded", "true"));
     expect(screen.getByLabelText("Note")).toHaveFocus();
   });
 
@@ -77,7 +85,7 @@ describe("useRevealInvalid", () => {
     const { unmount } = render(<Sections />);
     unmount();
     expect(removed.mock.calls.map(([type]) => type)).toEqual(
-      expect.arrayContaining(["invalid", "submit", "focusin", "pointerdown"]),
+      expect.arrayContaining(["click", "invalid", "submit", "focusin", "pointerdown", "input"]),
     );
     removed.mockRestore();
   });

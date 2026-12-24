@@ -20,7 +20,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "glowyx-ui";
-import { type FormEvent, type ReactNode, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { createRoot } from "react-dom/client";
 
 const stay = (event: FormEvent) => event.preventDefault();
@@ -204,6 +205,127 @@ function BaseForms() {
   );
 }
 
+/** Asks whether it is valid as it appears and at each key, to enable its button. */
+function AskingForm() {
+  const form = useRef<HTMLFormElement>(null);
+  const [ok, setOk] = useState(false);
+  useEffect(() => setOk(form.current?.checkValidity() ?? false), []);
+  return (
+    <form
+      ref={form}
+      data-testid="asking"
+      onSubmit={stay}
+      onInput={(event) => setOk(event.currentTarget.checkValidity())}
+    >
+      <Accordion defaultValue={["You"]}>
+        <Section name="You">
+          <Input aria-label="Name" required />
+        </Section>
+        <Section name="Shipping">
+          <Input aria-label="Postcode" required />
+        </Section>
+      </Accordion>
+      <button type="submit" disabled={!ok}>
+        Order
+      </button>
+    </form>
+  );
+}
+
+/** Draws its own messages in place of the browser's, which then doesn't focus the field either. */
+function OwnMessages() {
+  const [message, setMessage] = useState("");
+  return (
+    <form data-testid="own-messages" onSubmit={stay}>
+      <Collapsible>
+        <CollapsibleTrigger>Shipping</CollapsibleTrigger>
+        <CollapsibleContent keepMounted>
+          <Input
+            aria-label="Postcode"
+            required
+            onInvalid={(event) => {
+              event.preventDefault();
+              setMessage("Where to?");
+            }}
+          />
+          {message}
+        </CollapsibleContent>
+      </Collapsible>
+      <button type="submit">Order</button>
+    </form>
+  );
+}
+
+/** A server that takes a moment to refuse a field, in a form that marks its fields itself. */
+function LateForm({ id, multiple = false }: { id: string; multiple?: boolean }) {
+  const [refused, setRefused] = useState(false);
+  return (
+    <form
+      noValidate
+      data-testid={id}
+      onSubmit={(event) => {
+        event.preventDefault();
+        setTimeout(() => setRefused(true), 600);
+      }}
+    >
+      <p>Delivery</p>
+      <Input aria-label="Email" />
+      <Accordion multiple={multiple} defaultValue={["You"]}>
+        <Section name="You">
+          <Input aria-label="Name" />
+        </Section>
+        <Section name="Shipping">
+          <Input aria-label="Postcode" aria-invalid={refused} />
+        </Section>
+      </Accordion>
+      <button type="submit">Order</button>
+    </form>
+  );
+}
+
+/** Sections in a shadow root, which the events of a form don't leave. */
+function InShadow() {
+  const host = useRef<HTMLDivElement>(null);
+  const [root, setRoot] = useState<ShadowRoot | null>(null);
+  useEffect(() => {
+    setRoot(host.current?.shadowRoot ?? host.current?.attachShadow({ mode: "open" }) ?? null);
+  }, []);
+  const form = (id: string, marks: boolean) => (
+    <form data-testid={id} noValidate={marks} onSubmit={stay}>
+      <Accordion>
+        <Section name="Shipping">
+          <Input aria-label="Postcode" required aria-invalid={marks} />
+        </Section>
+      </Accordion>
+      <button type="submit">Order</button>
+    </form>
+  );
+  return (
+    <div ref={host}>
+      {root && createPortal([form("shadow", false), form("shadow-marked", true)], root)}
+    </div>
+  );
+}
+
+/** A long section is open, and the one after it has the field to fill in. */
+function TallForm({ id, base }: { id: string; base?: boolean }) {
+  const Element = base ? Form : "form";
+  return (
+    <Element data-testid={id} onSubmit={stay}>
+      <Accordion defaultValue={["You"]}>
+        <Section name="You">
+          <div style={{ height: 1200 }}>Long</div>
+        </Section>
+        <Section name="Shipping">
+          <RequiredField name="Postcode" />
+        </Section>
+      </Accordion>
+      <button type="submit">Order</button>
+      <div style={{ height: 1200 }} />
+    </Element>
+  );
+}
+
 /** Controls at every edge of the panels, where a panel that clips could cut their focus rings. */
 function Edges() {
   return (
@@ -251,6 +373,57 @@ function Edges() {
   );
 }
 
+const spacing = ["ps-4", "pl-4", "px-4", "p-4", "mx-4", "mt-2", "my-2", "w-full", "md:px-6"];
+
+/** The caller's own spacing on each part. None of it meets padding or margins of ours. */
+function Spacing() {
+  return ["", ...spacing, "rounded-md border p-4"].map((className) => (
+    <div key={className} data-testid={`spacing ${className}`}>
+      <Accordion defaultValue={["a"]}>
+        <AccordionItem value="a">
+          <AccordionTrigger className={className}>Question</AccordionTrigger>
+          <AccordionContent className={className}>
+            <div>Answer</div>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+      <Collapsible defaultOpen>
+        <CollapsibleTrigger style={{ display: "block", width: "100%", height: 32 }}>
+          More
+        </CollapsibleTrigger>
+        <CollapsibleContent className={className}>
+          <div>Content</div>
+        </CollapsibleContent>
+      </Collapsible>
+      <hr style={{ margin: 0 }} />
+    </div>
+  ));
+}
+
+/** Boxes that scroll, with no padding of their own. */
+function Scrollers() {
+  return (
+    <>
+      <div data-testid="scroller-accordion" style={{ height: 120, overflowY: "auto" }}>
+        <Accordion defaultValue={["Fields"]}>
+          <Section name="Fields">
+            <Input aria-label="First" />
+          </Section>
+          <Section name="More">Text</Section>
+        </Accordion>
+      </div>
+      <div data-testid="scroller-collapsible" style={{ height: 60, overflowY: "auto" }}>
+        <Collapsible defaultOpen>
+          <CollapsibleTrigger>More</CollapsibleTrigger>
+          <CollapsibleContent>
+            <Input aria-label="First" />
+          </CollapsibleContent>
+        </Collapsible>
+      </div>
+    </>
+  );
+}
+
 function States() {
   return (
     <div data-testid="states">
@@ -274,8 +447,17 @@ function App() {
     <main style={{ display: "grid", gap: 24, width: 280, marginInline: "auto" }}>
       <PlainForms />
       <BaseForms />
+      <AskingForm />
+      <OwnMessages />
+      <LateForm id="late" />
+      <LateForm id="late-multiple" multiple />
+      <InShadow />
       <Edges />
+      <Spacing />
+      <Scrollers />
       <States />
+      <TallForm id="tall" />
+      <TallForm id="tall-form" base />
     </main>
   );
 }
