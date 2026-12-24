@@ -1,28 +1,16 @@
 /**
- * Verifies what an app bundles from the built package: Button brings no chart code, each chart
- * comes without the others, and the four together fit their budget. Exits non-zero with one line per
- * problem, or prints `size ok (charts <n> B gzipped of 15000)`. Run:
+ * Verifies what an app bundles from the built package: Button brings no chart or effect code, each
+ * chart and effect comes without the others, and the effects of size-budgets.ts fit their budgets
+ * with all that they bring. What a piece's own file weighs is size.ts's work. Exits non-zero with
+ * one line per problem, or prints `size ok (<n> charts and effects)`. Run:
  * `node scripts/package/check-size.ts [app]`, where `app` is a folder with glowyx-ui in its
  * node_modules (default: this repo).
  */
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build, createLogger, type Rolldown } from "vite";
-
-/**
- * The most our own code for all four charts may weigh, in gzipped bytes. The packages it imports
- * come on top.
- */
-const BUDGET = 15_000;
-
-/** Each chart, and its file in dist/components/charts. */
-const charts = {
-  BarChart: "bar-chart.js",
-  DonutChart: "donut-chart.js",
-  LineChart: "line-chart.js",
-  Sparkline: "sparkline.js",
-};
+import { effects } from "./size-budgets.ts";
 
 const app = process.argv[2] ?? join(import.meta.dirname, "..", "..");
 const modules = join(app, "node_modules");
@@ -47,8 +35,11 @@ interface Bundle {
   files: string[];
 }
 
-/** A production build, called `label` in problems, whose one module imports `names` from glowyx-ui. */
-async function bundle(label: string, names = [label]): Promise<Bundle> {
+/**
+ * A production build, called `label` in problems, whose one module imports `names` from glowyx-ui.
+ * Gives nothing for a build that fails, whose problems it adds.
+ */
+async function bundle(label: string, names: readonly string[]): Promise<Bundle | undefined> {
   const entry = "\0entry";
   const list = names.join(", ");
   const result = await build({
@@ -83,8 +74,9 @@ async function bundle(label: string, names = [label]): Promise<Bundle> {
     for (const { message } of error.errors ?? [error]) {
       problems.push(`the ${label} build failed: ${message.split("\n")[0]}`);
     }
-    return fail();
+    return undefined;
   });
+  if (!result) return undefined;
   // One output and no watch mode, so one result.
   const { output } = result as Rolldown.RolldownOutput;
   const chunks = output.filter((file) => file.type === "chunk");
@@ -94,30 +86,62 @@ async function bundle(label: string, names = [label]): Promise<Bundle> {
   };
 }
 
-const button = await bundle("Button");
-if (button.files.some((file) => /\/dist\/(components\/charts\/|lib\/chart-)/.test(file))) {
-  problems.push("the Button build contains chart code");
+/** The names that index.js takes from each file, by the file's path in dist. */
+const exported = new Map<string, string[]>();
+for (const [, names = "", path = ""] of readFileSync(join(dist, "index.js"), "utf8").matchAll(
+  /export \{([^}]*)\} from "\.\/([^"]+)"/g,
+)) {
+  const list = names.split(",").map((name) => name.replace(/^.* as /, "").trim());
+  exported.set(path, [...(exported.get(path) ?? []), ...list.filter(Boolean)]);
 }
 
-/** Whether a build has code from a file of dist/components/charts. */
-const holds = (made: Bundle, chart: string) =>
-  made.files.some((file) => file.endsWith(`/dist/components/charts/${chart}`));
+/** The charts and effects. A new one is in the barrel, so nobody has to add it here. */
+const pieces = [...exported.keys()].filter((path) => /^components\/(charts|effects)\//.test(path));
+if (pieces.length === 0) problems.push("index.js exports no chart and no effect");
 
-for (const [name, own] of Object.entries(charts)) {
-  const alone = await bundle(name);
-  const others = Object.values(charts).filter((file) => file !== own && holds(alone, file));
-  if (others.length > 0) problems.push(`the ${name} build contains ${others.join(", ")}`);
+const nameOf = (path: string) => path.replace(/^.*\/|\.js$/g, "");
+const isIn = ({ files }: Bundle, path: string) =>
+  files.some((file) => file.replaceAll("\\", "/").endsWith(`/dist/${path}`));
+
+async function checkButton(): Promise<string[]> {
+  const button = await bundle("Button", ["Button"]);
+  // What breaks this one is in the barrel, and breaks all the others too.
+  if (!button) return fail();
+  const holds = (code: RegExp) => button.files.some((file) => code.test(file));
+  return [
+    ...(holds(/\/dist\/(components\/charts\/|lib\/chart-)/) ? ["chart"] : []),
+    ...(holds(/\/dist\/components\/effects\//) ? ["effect"] : []),
+  ].map((kind) => `the Button build contains ${kind} code`);
 }
 
-const all = await bundle("chart", Object.keys(charts));
-// A new chart would go unmeasured, and an empty build would pass every check.
-for (const name of readdirSync(join(dist, "components", "charts"))) {
-  if (name.endsWith(".js") && !holds(all, name)) {
-    problems.push(`the chart build lacks ${name}`);
-  }
+async function checkPiece(path: string): Promise<string[]> {
+  const id = nameOf(path);
+  const alone = await bundle(id, exported.get(path) ?? []);
+  if (!alone) return [];
+  const others = pieces.filter((other) => other !== path && isIn(alone, other)).map(nameOf);
+  const found = others.length > 0 ? [`the ${id} build contains ${others.join(", ")}`] : [];
+  const budget = path.startsWith("components/effects/") ? effects[id] : undefined;
+  const size = gzipSync(alone.code).length;
+  if (budget !== undefined && size > budget)
+    found.push(`the ${id} build is ${size} B gzipped, over its budget of ${budget} B`);
+  return found;
 }
-const size = gzipSync(all.code).length;
-if (size > BUDGET) problems.push(`the charts are ${size} B gzipped, over the ${BUDGET} B budget`);
+
+for (const id of Object.keys(effects)) {
+  if (!pieces.includes(`components/effects/${id}.js`))
+    problems.push(`size-budgets.ts has a budget for ${id}, which is no effect`);
+}
+
+problems.push(...(await checkButton()));
+// A few builds at a time: there may be hundreds. Their problems keep the order of the pieces.
+const results: string[][] = [];
+const queue = pieces.entries();
+await Promise.all(
+  Array.from({ length: 8 }, async () => {
+    for (const [i, path] of queue) results[i] = await checkPiece(path);
+  }),
+);
+problems.push(...results.flat());
 
 if (problems.length > 0) fail();
-console.log(`size ok (charts ${size} B gzipped of ${BUDGET})`);
+console.log(`size ok (${pieces.length} charts and effects)`);
