@@ -410,6 +410,7 @@ import imageMarksItem from "../content/items/image-marks.ts";
 import imagePlaceholderItem from "../content/items/image-placeholder.ts";
 import indicatorItem from "../content/items/indicator.ts";
 import infoTipItem from "../content/items/info-tip.ts";
+import inlineEditItem from "../content/items/inline-edit.ts";
 import inlineListItem from "../content/items/inline-list.ts";
 import inlineMessageItem from "../content/items/inline-message.ts";
 import inputItem from "../content/items/input.ts";
@@ -568,6 +569,7 @@ import relativeTimeItem from "../content/items/relative-time.ts";
 import rememberedItem from "../content/items/remembered.ts";
 import repeatModeIconItem from "../content/items/repeat-mode-icon.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
+import resizableTextareaItem from "../content/items/resizable-textarea.ts";
 import responsiveDialogItem from "../content/items/responsive-dialog.ts";
 import resultItem from "../content/items/result.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
@@ -867,6 +869,7 @@ export const items: readonly Item[] = [
   formLayoutItem,
   iconButtonItem,
   infoTipItem,
+  inlineEditItem,
   inputItem,
   inputGroupItem,
   labelItem,
@@ -887,6 +890,7 @@ export const items: readonly Item[] = [
   radioGroupItem,
   rankingListItem,
   ratingItem,
+  resizableTextareaItem,
   saveStatusItem,
   searchFieldItem,
   searchableSelectItem,

@@ -34,6 +34,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Form Layout](https://chrisholloway5.github.io/glowyx-ui/docs/components/form-layout/) | Sections, columns and action rows that keep long forms easy to read. |
 | [Icon Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/icon-button/) | A button with only an icon, that always has a name and shows it in a tooltip. |
 | [Info Tip](https://chrisholloway5.github.io/glowyx-ui/docs/components/info-tip/) | A small button beside a label that explains a term, by mouse, finger and keys. |
+| [Inline Edit](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-edit/) | Text that turns into a field where it stands, and saves or takes back the change. |
 | [Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/input/) | A text field with a visible focus ring and an invalid state. |
 | [Input Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/input-group/) | One frame around an input with icons, text, buttons or a select at its sides. |
 | [Label](https://chrisholloway5.github.io/glowyx-ui/docs/components/label/) | A form label that dims when its control is disabled. |
@@ -54,6 +55,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/) | A set of options where only one can be chosen. |
 | [Ranking List](https://chrisholloway5.github.io/glowyx-ui/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
 | [Rating](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
+| [Resizable Textarea](https://chrisholloway5.github.io/glowyx-ui/docs/components/resizable-textarea/) | A text area with a handle that also works by finger and by keys, and row limits. |
 | [Save Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
 | [Search Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/search-field/) | A search input with a clear button, a loading state and a shortcut to reach it. |
 | [Searchable Select](https://chrisholloway5.github.io/glowyx-ui/docs/components/searchable-select/) | A select whose popup has a search field: looks like a button, finds like a combobox. |

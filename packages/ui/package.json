@@ -785,6 +785,10 @@
       "types": "./dist/components/ui/info-tip.d.ts",
       "default": "./dist/components/ui/info-tip.js"
     },
+    "./inline-edit": {
+      "types": "./dist/components/ui/inline-edit.d.ts",
+      "default": "./dist/components/ui/inline-edit.js"
+    },
     "./inline-list": {
       "types": "./dist/components/ui/inline-list.d.ts",
       "default": "./dist/components/ui/inline-list.js"
@@ -1272,6 +1276,10 @@
     "./resizable-panels": {
       "types": "./dist/components/ui/resizable-panels.d.ts",
       "default": "./dist/components/ui/resizable-panels.js"
+    },
+    "./resizable-textarea": {
+      "types": "./dist/components/ui/resizable-textarea.d.ts",
+      "default": "./dist/components/ui/resizable-textarea.js"
     },
     "./responsive-dialog": {
       "types": "./dist/components/ui/responsive-dialog.d.ts",

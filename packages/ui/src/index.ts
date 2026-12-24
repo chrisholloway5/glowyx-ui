@@ -1722,6 +1722,28 @@ export {
   type InfoTipProps,
 } from "./components/ui/info-tip.js";
 export {
+  InlineEdit,
+  InlineEditActions,
+  type InlineEditActionsProps,
+  InlineEditCancel,
+  type InlineEditCancelProps,
+  InlineEditControl,
+  type InlineEditControlOwnProps,
+  type InlineEditControlProps,
+  type InlineEditEditingDetails,
+  type InlineEditField,
+  InlineEditInput,
+  type InlineEditInputProps,
+  type InlineEditLabels,
+  type InlineEditOwnProps,
+  InlineEditPreview,
+  type InlineEditPreviewOwnProps,
+  type InlineEditPreviewProps,
+  type InlineEditProps,
+  InlineEditSubmit,
+  type InlineEditSubmitProps,
+} from "./components/ui/inline-edit.js";
+export {
   InlineList,
   type InlineListChangeDetails,
   type InlineListOwnProps,
@@ -2694,6 +2716,12 @@ export {
   type UseResizablePanelsReturn,
   useResizablePanels,
 } from "./components/ui/resizable-panels.js";
+export {
+  ResizableTextarea,
+  type ResizableTextareaOwnProps,
+  type ResizableTextareaProps,
+  type ResizableTextareaRowsDetails,
+} from "./components/ui/resizable-textarea.js";
 export {
   ResponsiveDialog,
   ResponsiveDialogBody,

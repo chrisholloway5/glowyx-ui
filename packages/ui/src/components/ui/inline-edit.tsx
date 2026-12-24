@@ -364,9 +364,7 @@ export const InlineEdit = forwardRef<HTMLElement, InlineEditProps>(function Inli
     live.current = editing;
   });
   // Closed by its owner: what was typed goes. Not while it is only out of use.
-  useEffect(() => {
-    if (!wanted && sending === null) setDraft(null);
-  }, [wanted, sending]);
+  if (!wanted && sending === null && draft !== null) setDraft(null);
 
   const was = useRef({ editing, wanted });
   useIsomorphicLayoutEffect(() => {
@@ -481,7 +479,7 @@ const interactive = "a,button,input,select,textarea,label,summary,[tabindex],[ro
 export const InlineEditPreview = forwardRef<HTMLElement, InlineEditPreviewProps>(
   function InlineEditPreview({ children, ...props }, ref) {
     const edit = useInlineEdit("InlineEditPreview");
-    const { shown, sending, disabled, readOnly, labels } = edit;
+    const { shown, sending, disabled, readOnly, label, labels, trigger, begin } = edit;
     const spins = useSteadyPending(sending);
     const still = disabled || readOnly || sending;
     const text = usePart(
@@ -510,7 +508,7 @@ export const InlineEditPreview = forwardRef<HTMLElement, InlineEditPreviewProps>
       // Somebody has marked a part of it, to copy it.
       const selection = preview.ownerDocument.getSelection();
       if (selection && !selection.isCollapsed && preview.contains(selection.anchorNode)) return;
-      edit.begin();
+      begin();
     };
 
     return (
@@ -531,10 +529,10 @@ export const InlineEditPreview = forwardRef<HTMLElement, InlineEditPreviewProps>
         {text}
         {!readOnly && (
           <button
-            ref={edit.trigger}
+            ref={trigger}
             type="button"
             data-slot="inline-edit-trigger"
-            aria-label={labels.edit(edit.label)}
+            aria-label={labels.edit(label)}
             disabled={disabled}
             // Not disabled while it saves: it would lose the focus that has just come back to it.
             aria-disabled={sending || undefined}
@@ -548,7 +546,7 @@ export const InlineEditPreview = forwardRef<HTMLElement, InlineEditPreviewProps>
                 "opacity-0 pointer-coarse:opacity-100 group-hover/inline-edit:opacity-100 forced-colors:opacity-100",
               "disabled:cursor-not-allowed aria-disabled:cursor-progress print:hidden",
             )}
-            onClick={edit.begin}
+            onClick={begin}
             onKeyDown={(event) => {
               // The Enter that saved and is still held down.
               if (event.key === "Enter" && event.repeat) event.preventDefault();

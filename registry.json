@@ -292,6 +292,18 @@
       ]
     },
     {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "description": "Text that turns into a field where it stands, and saves or takes back the change.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
@@ -527,6 +539,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resizable-textarea",
+      "type": "registry:ui",
+      "title": "Resizable Textarea",
+      "description": "A text area with a handle that also works by finger and by keys, and row limits.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/resizable-textarea.tsx",
           "type": "registry:ui"
         }
       ]
