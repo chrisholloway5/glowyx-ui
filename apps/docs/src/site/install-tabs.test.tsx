@@ -44,7 +44,7 @@ beforeAll(() => {
   const { items } = JSON.parse(readFileSync(join(repo, "registry.json"), "utf8"));
   const barrel = parseBarrel(readFileSync(join(repo, "packages/ui/src/index.ts"), "utf8"), items);
   itemOf = (name) => barrel.get(name)?.item ?? `no item exports ${name}`;
-  for (const { name } of items) for (const file of copiedFiles(readItem(name))) copied.set(...file);
+  for (const { name } of items) for (const file of copiedFiles(readItem(name))) fileAt.set(...file);
   vi.spyOn(process, "cwd").mockReturnValue(docsRoot); // where the docs are built from
 });
 
@@ -84,7 +84,7 @@ function withDependencies(name: string): RegistryItem[] {
 }
 
 /** Every file of the registry as the CLI writes it, by its path. */
-const copied = new Map<string, string>();
+const fileAt = new Map<string, string>();
 
 /** What the page shows for one way to install its component. */
 function readTab(item: DrawnItem | HookItem, title: "Package" | "CLI" | "Manual") {
@@ -96,7 +96,7 @@ function readTab(item: DrawnItem | HookItem, title: "Package" | "CLI" | "Manual"
   const panel = page.querySelectorAll("[role=tabpanel]")[titles.indexOf(title)] as Element;
   const files = [...panel.querySelectorAll("a")].flatMap((link) => {
     const title = link.textContent;
-    const code = copied.get(title);
+    const code = fileAt.get(title);
     return code && link.getAttribute("href") === codeHref(copiedCode(title)) ? { title, code } : [];
   });
   const commands = [...panel.querySelectorAll("pre")].flatMap((pre) => pre.textContent.split("\n"));

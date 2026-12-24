@@ -29,8 +29,11 @@ export function itemName(url: string): string {
   return url.slice(url.lastIndexOf("/") + 1).replace(/\.json$/, "");
 }
 
-/** The paths of an item's files and its npm packages, followed by those of every item it depends on. */
-export function collect(name: string) {
+/**
+ * The paths of these items' files and their npm packages, each followed by those of every item it
+ * depends on.
+ */
+export function collect(...names: string[]) {
   const files = new Set<string>();
   const packages = new Set<string>();
   const items = new Set<string>();
@@ -42,6 +45,6 @@ export function collect(name: string) {
     for (const dependency of item.dependencies ?? []) packages.add(packageName(dependency));
     for (const url of item.registryDependencies ?? []) visit(itemName(url));
   };
-  visit(name);
+  for (const name of names) visit(name);
   return { files: [...files], packages: [...packages], items };
 }
