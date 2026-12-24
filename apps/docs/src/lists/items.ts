@@ -105,6 +105,7 @@ import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
 import codeFrameItem from "../content/items/code-frame.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
 import colorMathItem from "../content/items/color-math.ts";
+import colorPickerItem from "../content/items/color-picker.ts";
 import colorSwatchPickerItem from "../content/items/color-swatch-picker.ts";
 import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
@@ -485,6 +486,7 @@ import queryConditionsItem from "../content/items/query-conditions.ts";
 import radioGroupItem from "../content/items/radio-group.ts";
 import rangeAreaChartItem from "../content/items/range-area-chart.ts";
 import rangeCalendarItem from "../content/items/range-calendar.ts";
+import rankingListItem from "../content/items/ranking-list.ts";
 import rateLimitItem from "../content/items/rate-limit.ts";
 import ratingItem from "../content/items/rating.ts";
 import ratingSummaryItem from "../content/items/rating-summary.ts";
@@ -754,6 +756,7 @@ export const items: readonly Item[] = [
   characterCountItem,
   checkboxItem,
   choiceCardItem,
+  colorPickerItem,
   colorSwatchPickerItem,
   comboboxItem,
   copyButtonItem,
@@ -777,6 +780,7 @@ export const items: readonly Item[] = [
   phoneInputItem,
   preferenceMatrixItem,
   radioGroupItem,
+  rankingListItem,
   ratingItem,
   saveStatusItem,
   searchFieldItem,

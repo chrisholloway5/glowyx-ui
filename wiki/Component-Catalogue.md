@@ -16,6 +16,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Character Count](https://chrisholloway5.github.io/glowyx-ui/docs/components/character-count/) | Says how many characters or words are left in a field, and when it is too many. |
 | [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/) | A checkbox with an indeterminate state, and a group a parent checkbox can check all at once. |
 | [Choice Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/choice-card/) | Radio buttons, checkboxes and switches as whole cards, with a title and a picture. |
+| [Color Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-picker/) | Chooses any colour by area, sliders, number, swatch or from the screen. |
 | [Color Swatch Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-swatch-picker/) | Picks one colour, or several, from a set of swatches with names. |
 | [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/) | A select you can type in to filter the options. |
 | [Copy Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
@@ -39,6 +40,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Phone Input](https://chrisholloway5.github.io/glowyx-ui/docs/components/phone-input/) | A phone number in any form people write it, stored as one international number. |
 | [Preference Matrix](https://chrisholloway5.github.io/glowyx-ui/docs/components/preference-matrix/) | A table of switches or ticks: what against where, or who against what. |
 | [Radio Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/radio-group/) | A set of options where only one can be chosen. |
+| [Ranking List](https://chrisholloway5.github.io/glowyx-ui/docs/components/ranking-list/) | Puts options in order of importance by dragging, buttons or typed numbers. |
 | [Rating](https://chrisholloway5.github.io/glowyx-ui/docs/components/rating/) | Gives or shows a rating with stars, or with any icon of your own. |
 | [Save Status](https://chrisholloway5.github.io/glowyx-ui/docs/components/save-status/) | Says that a field or page saves itself: saving, saved, or not saved with a retry. |
 | [Search Field](https://chrisholloway5.github.io/glowyx-ui/docs/components/search-field/) | A search input with a clear button, a loading state and a shortcut to reach it. |

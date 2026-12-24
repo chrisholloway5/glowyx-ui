@@ -621,16 +621,14 @@ export const ColorPickerArea = forwardRef<HTMLDivElement, ColorPickerAreaProps>(
   function ColorPickerArea({ className, style, ...props }, ref) {
     const picker = usePicker("ColorPickerArea");
     const { color, set, latest, commit, labels, field, readOnly } = picker;
-    const inputs = {
-      s: useRef<HTMLInputElement>(null),
-      v: useRef<HTMLInputElement>(null),
-    };
+    const saturation = useRef<HTMLInputElement>(null);
+    const brightness = useRef<HTMLInputElement>(null);
     // One stop of the Tab key, on the slider that was used last.
     const [axis, setAxis] = useState<"s" | "v">("s");
     const { style: dragStyle, ...drag } = useColorDrag(
       "both",
       ({ x, y }, color) => ({ ...color, s: x, v: 1 - y }),
-      inputs[axis],
+      axis === "s" ? saturation : brightness,
     );
 
     const move = (event: KeyboardEvent<HTMLInputElement>, own: "s" | "v") => {
@@ -643,7 +641,11 @@ export const ColorPickerArea = forwardRef<HTMLDivElement, ColorPickerAreaProps>(
       const next = end ?? clamp(Math.round(from[on] * 100) + (key?.x || key?.y || 0), 100) / 100;
       set({ ...from, [on]: next }, "keyboard", event.nativeEvent);
       // The slider that has the focus is the one that is read out.
-      if (on !== own) inputs[on].current?.focus();
+      if (on === own) return;
+      const other = event.currentTarget.parentElement?.querySelector<HTMLElement>(
+        `[data-slot=color-picker-${on === "s" ? "saturation" : "brightness"}]`,
+      );
+      other?.focus();
     };
 
     const slider = (own: "s" | "v"): InputHTMLAttributes<HTMLInputElement> => {
@@ -698,8 +700,8 @@ export const ColorPickerArea = forwardRef<HTMLDivElement, ColorPickerAreaProps>(
           ...style,
         }}
       >
-        <input ref={inputs.s} data-slot="color-picker-saturation" {...slider("s")} />
-        <input ref={inputs.v} data-slot="color-picker-brightness" {...slider("v")} />
+        <input ref={saturation} data-slot="color-picker-saturation" {...slider("s")} />
+        <input ref={brightness} data-slot="color-picker-brightness" {...slider("v")} />
         <span
           aria-hidden="true"
           data-slot="color-picker-thumb"

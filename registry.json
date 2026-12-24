@@ -76,6 +76,18 @@
       ]
     },
     {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Chooses any colour by area, sliders, number, swatch or from the screen.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "color-swatch-picker",
       "type": "registry:ui",
       "title": "Color Swatch Picker",
@@ -347,6 +359,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ranking-list",
+      "type": "registry:ui",
+      "title": "Ranking List",
+      "description": "Puts options in order of importance by dragging, buttons or typed numbers.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/ranking-list.tsx",
           "type": "registry:ui"
         }
       ]

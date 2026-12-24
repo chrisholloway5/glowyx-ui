@@ -17,6 +17,7 @@ import {
   type RefObject,
   useEffect,
   useId,
+  useImperativeHandle,
   useRef,
   useState,
 } from "react";
@@ -284,7 +285,7 @@ interface ListsProps extends Look {
   answer: readonly string[];
   onAnswer: (next: string[]) => void;
   /** Gets what takes the focus when the answer is wrong. */
-  first: { current: HTMLElement | null };
+  first: RefObject<HTMLElement | null>;
   field: FormValueField;
   name: HTMLAttributes<HTMLDivElement>;
   /** Whether people choose what they rank. */
@@ -570,12 +571,14 @@ function Lists({
 
   // ---- What it draws.
 
-  useIsomorphicLayoutEffect(() => {
-    first.current =
-      root.current?.querySelector<HTMLElement>(
+  // Without a list of what it depends on: after each move another one is the first.
+  useImperativeHandle(
+    first,
+    () =>
+      root.current?.querySelector(
         ":is(input,button):not(:disabled,[aria-disabled=true])",
-      ) ?? null;
-  });
+      ) as HTMLElement,
+  );
 
   const numberBox = cn(
     numberClasses,
