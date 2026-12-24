@@ -80,6 +80,11 @@ test("shows its first frame when it stands still, and without script", async ({ 
   await page.waitForTimeout(2000);
   expect(await difference(page, still, await page.screenshot())).toBeLessThanOrEqual(8);
   await open(page, "Bare");
+  // Chromium can paint a light about a pixel away when it is held just as it starts.
+  await page.waitForFunction(() => {
+    const all = document.getAnimations();
+    return all.length === 2 && all.every((animation) => Number(animation.currentTime) > 300);
+  });
   await hold(page, 0);
   expect(await difference(page, still, await page.screenshot())).toBeLessThanOrEqual(8);
   // And there is something to compare: a third of the way on, the light is elsewhere.
