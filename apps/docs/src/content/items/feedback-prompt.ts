@@ -146,7 +146,7 @@ const answer: PropDocs<FeedbackAnswer> = {
   id: {
     type: "string",
     description:
-      "The same for every answer of one reader to one prompt. Store by it, so that a later one takes the place of the first.",
+      "The same for every answer to one prompt, until it leaves the page. Store by it, so that a later one takes the place of the first.",
   },
   value: { type: '"up" | "down" | number', description: "What was chosen." },
   comment: {
@@ -235,7 +235,7 @@ export default {
     {
       id: "sending",
       title: "The first press counts",
-      text: "`onSubmit` runs with the first press, before anybody has written a word. If they change their mind or add a comment, it runs again with the same `id`: store by that `id`, and each reader is counted once. An answer made while the last one is on its way waits for it, and of several only the last is sent. With the arrow keys, which pass over other answers, it waits until they have rested for a second or the focus has moved on.",
+      text: "`onSubmit` runs with the first press, before anybody has written a word. If they change their mind or add a comment, it runs again with the same `id`: store by that `id`, and one vote is never counted twice. An answer made while the last one is on its way waits for it, and of several only the last is sent. With the arrow keys, which pass over other answers, it waits until they have rested for a second or the focus has moved on.",
       code: "async function store({ id, value, comment, tags }: FeedbackAnswer) {\n  await db.feedback.upsert({ id, value, comment, tags });\n}",
     },
     {

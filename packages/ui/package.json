@@ -645,6 +645,10 @@
       "types": "./dist/components/icons/favorite-icons.d.ts",
       "default": "./dist/components/icons/favorite-icons.js"
     },
+    "./feedback-prompt": {
+      "types": "./dist/components/ui/feedback-prompt.d.ts",
+      "default": "./dist/components/ui/feedback-prompt.js"
+    },
     "./field": {
       "types": "./dist/components/ui/field.d.ts",
       "default": "./dist/components/ui/field.js"

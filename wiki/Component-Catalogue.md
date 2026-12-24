@@ -245,6 +245,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Circular Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/circular-progress/) | How far something has got, as a ring, with the number or an icon in it. |
 | [Cookie Consent](https://chrisholloway5.github.io/glowyx-ui/docs/components/cookie-consent/) | Asks which cookies may be set, keeps the answer and lets people change it. |
 | [Empty State](https://chrisholloway5.github.io/glowyx-ui/docs/components/empty-state/) | What stands in a list, table or page with nothing in it yet, and what to do. |
+| [Feedback Prompt](https://chrisholloway5.github.io/glowyx-ui/docs/components/feedback-prompt/) | Asks how something was: thumbs, faces or 0 to 10, and why, if one wants to say. |
 | [Floating Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/floating-card/) | A small card in a corner for news or a question, that leaves the page in use. |
 | [Inline Message](https://chrisholloway5.github.io/glowyx-ui/docs/components/inline-message/) | One short line with a status icon, next to the thing it is about. |
 | [Load State](https://chrisholloway5.github.io/glowyx-ui/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |

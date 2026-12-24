@@ -1695,6 +1695,27 @@ export {
   type ExpandingButtonProps,
 } from "./components/ui/expanding-button.js";
 export {
+  type FeedbackAnswer,
+  FeedbackComment,
+  type FeedbackCommentProps,
+  type FeedbackFollowUp,
+  FeedbackPrompt,
+  type FeedbackPromptLabels,
+  type FeedbackPromptOpenDetails,
+  type FeedbackPromptOwnProps,
+  type FeedbackPromptProps,
+  FeedbackQuestion,
+  type FeedbackQuestionProps,
+  FeedbackScale,
+  type FeedbackScaleChangeDetails,
+  type FeedbackScaleLabels,
+  type FeedbackScaleOwnProps,
+  type FeedbackScaleProps,
+  FeedbackThanks,
+  type FeedbackThanksProps,
+  type FeedbackValue,
+} from "./components/ui/feedback-prompt.js";
+export {
   Field,
   FieldDescription,
   type FieldDescriptionProps,

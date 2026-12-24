@@ -112,7 +112,7 @@ export interface FeedbackFollowUp {
 
 /** What `onSubmit` is given. */
 export interface FeedbackAnswer {
-  /** The same for every answer of one reader to one prompt: a later one takes the place of the first. */
+  /** The same for every answer to one prompt, until it leaves the page: a later one replaces the first. */
   id: string;
   value: FeedbackValue;
   /** Empty with the first press, and when there is nothing to say. */
@@ -540,7 +540,7 @@ export const FeedbackPrompt = forwardRef<HTMLDivElement, FeedbackPromptProps>(
   },
 );
 
-export type FeedbackQuestionProps = PartProps<"div">;
+export type FeedbackQuestionProps = Omit<PartProps<"div">, "id">;
 
 /** The question, which names the scale. Pass `render={<h2 />}` to put it in the page's outline. */
 export const FeedbackQuestion = forwardRef<HTMLDivElement, FeedbackQuestionProps>(
@@ -773,7 +773,7 @@ export const FeedbackScale = forwardRef<HTMLDivElement, FeedbackScaleProps>(
   },
 );
 
-export type FeedbackCommentProps = PartProps<"div">;
+export type FeedbackCommentProps = Omit<PartProps<"div">, "children">;
 
 /** The second question, with tags and a text box. It is there once an answer asks for it. */
 export const FeedbackComment = forwardRef<HTMLDivElement, FeedbackCommentProps>(

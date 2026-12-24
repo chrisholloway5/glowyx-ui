@@ -216,6 +216,7 @@ import expandingButtonItem from "../content/items/expanding-button.ts";
 import expandingPanelsItem from "../content/items/expanding-panels.ts";
 import favoriteIconsItem from "../content/items/favorite-icons.ts";
 import feedXmlItem from "../content/items/feed-xml.ts";
+import feedbackPromptItem from "../content/items/feedback-prompt.ts";
 import fieldItem from "../content/items/field.ts";
 import fieldStylesItem from "../content/items/field-styles.ts";
 import fieldTriggerItem from "../content/items/field-trigger.ts";
@@ -1108,6 +1109,7 @@ export const items: readonly Item[] = [
   circularProgressItem,
   cookieConsentItem,
   emptyStateItem,
+  feedbackPromptItem,
   floatingCardItem,
   inlineMessageItem,
   loadStateItem,

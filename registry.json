@@ -2409,6 +2409,18 @@
       ]
     },
     {
+      "name": "feedback-prompt",
+      "type": "registry:ui",
+      "title": "Feedback Prompt",
+      "description": "Asks how something was: thumbs, faces or 0 to 10, and why, if one wants to say.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/feedback-prompt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "floating-card",
       "type": "registry:ui",
       "title": "Floating Card",
