@@ -38,7 +38,7 @@ const LONGEST = 64;
 
 /** For Firefox before 125: marks, skin tones, flags and what is joined to an emoji. */
 const character =
-  /\r\n|\p{RI}{2}|\P{M}[\p{M}\p{Emoji_Modifier}]*(?:\u200d\P{M}[\p{M}\p{Emoji_Modifier}]*)*|\p{M}+/gsu;
+  /\r\n|\p{RI}{2}|\P{M}[\p{M}\p{Emoji_Modifier}]*(?:\u200d\P{M}[\p{M}\p{Emoji_Modifier}]*)*|\p{M}+/gu;
 
 let segmenter: Intl.Segmenter | undefined;
 

@@ -93,7 +93,7 @@ const HELD = "\ue000";
 const TAG = "\ue001";
 const TAG_END = "\ue002";
 const anyHeld = /[\ue000-\ue002]/g;
-const isTag = /^<.*>$/s;
+const isTag = /^<[\s\S]*>$/;
 /** What a file, a mail address and a folder are made of, but for dots and slashes. */
 const inName = "\\p{L}\\p{N}_~@+-";
 /** An address goes on to the next space, without the signs of the sentence at its end. */

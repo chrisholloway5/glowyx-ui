@@ -393,7 +393,9 @@ function StandIn({ control, ...group }: StandInProps): ReactElement {
       },
       onFocus: ({ currentTarget }: FocusEvent<HTMLInputElement>) => {
         const passOn = () =>
-          (focusRef?.current ?? partToMend(currentTarget))?.focus({ focusVisible: true });
+          (focusRef?.current ?? partToMend(currentTarget))?.focus({
+            focusVisible: true,
+          } as FocusOptions);
         // The browser that refused the value shows its message once the focus is here, and takes it
         // away when the focus leaves. If the focus has left before, Firefox's message stays, over
         // the page, and swallows clicks.

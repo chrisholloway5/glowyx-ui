@@ -464,7 +464,8 @@ export const PlanFeatures = forwardRef<HTMLDivElement, PlanFeaturesProps>(functi
 function withQuery(href: string, query: Record<string, string>): string {
   // A mail address or a place on this page has no checkout behind it.
   if (/^\s*(#|(?!https?:)[a-z][a-z\d+.-]*:)/i.test(href)) return href;
-  const [, path = "", search = "", hash = ""] = /^([^?#]*)(?:\?([^#]*))?(#.*)?$/s.exec(href) ?? [];
+  const [, path = "", search = "", hash = ""] =
+    /^([^?#]*)(?:\?([^#]*))?(#[\s\S]*)?$/.exec(href) ?? [];
   const kept = search
     .split("&")
     .filter((pair) => pair && !Object.hasOwn(query, pair.split("=")[0] ?? ""));

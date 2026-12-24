@@ -64,10 +64,10 @@ export function phoneHref(phone: string | null | undefined): string | undefined 
     .replace(/[\u0660-\u0669\u06f0-\u06f9]/g, (digit) => String(digit.charCodeAt(0) & 15))
     .trim();
   const [, written = "", extension] =
-    /^(.*?)(?:[\s,;]*(?:extension|ext\.?|x|#)[\s:=.]*(\d+))?$/is.exec(plain) ?? [];
+    /^([\s\S]*?)(?:[\s,;]*(?:extension|ext\.?|x|#)[\s:=.]*(\d+))?$/i.exec(plain) ?? [];
   const isInDigits = /^[(\s]*[+*]?[\d\s().[\]/\-\u2010-\u2015\u2212\u30fc\u00b7]*$/.test(written);
   // "030 / 1234567" is one number. With seven digits or more on both sides of the slash it is two.
-  const isTwo = /^(?:\D*\d){7}.*\/(?:\D*\d){7}/s.test(written);
+  const isTwo = /^(?:\D*\d){7}[\s\S]*\/(?:\D*\d){7}/.test(written);
   // The 0 in brackets is dialled at home only, but in Italy and San Marino it is part of the number.
   const isAbroad = /^[(\s]*(?:\+|00)/.test(written);
   const kept =

@@ -522,7 +522,7 @@ function unquote(name: string): string {
   if (!/^".*"$/.test(name)) return name;
   const signs: Record<string, string> = { n: "\n", t: "\t", r: "\r" };
   const bytes: number[] = [];
-  for (const [part, octal, sign] of name.slice(1, -1).matchAll(/\\([0-7]{3})|\\(.)|[^\\]+/gs)) {
+  for (const [part, octal, sign] of name.slice(1, -1).matchAll(/\\([0-7]{3})|\\([\s\S])|[^\\]+/g)) {
     if (octal) bytes.push(Number.parseInt(octal, 8));
     else bytes.push(...new TextEncoder().encode(sign ? (signs[sign] ?? sign) : part));
   }

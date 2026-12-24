@@ -57,7 +57,7 @@ export function modelInitials(name: string | null | undefined): string {
 
 /** One whole character, as people see it: a flag, or an emoji with all that is joined to it. */
 const character =
-  /\p{RI}{2}|\P{M}[\p{M}\p{Emoji_Modifier}]*(?:\u200d\P{M}[\p{M}\p{Emoji_Modifier}]*)*/gsu;
+  /\p{RI}{2}|\P{M}[\p{M}\p{Emoji_Modifier}]*(?:\u200d\P{M}[\p{M}\p{Emoji_Modifier}]*)*/gu;
 
 /** Spelling makes no difference: "Nova 3" and "nova-3" look the same. */
 const keyOf = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "") || name;

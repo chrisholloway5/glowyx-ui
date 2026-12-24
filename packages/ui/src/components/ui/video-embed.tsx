@@ -108,7 +108,7 @@ function warnAboutAddress(src: string): void {
 function withParam(address: string, param: string): string {
   if (!param) return address;
   const [, path = "", query = "", hash = ""] =
-    /^([^?#]*)(?:\?([^#]*))?(#.*)?$/s.exec(address) ?? [];
+    /^([^?#]*)(?:\?([^#]*))?(#[\s\S]*)?$/.exec(address) ?? [];
   const nameOf = (pair: string) => pair.split("=")[0];
   const added = param.split("&");
   const names = new Set(added.map(nameOf));

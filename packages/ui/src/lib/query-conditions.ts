@@ -596,7 +596,7 @@ export function searchToConditions<Row>(
   const words = /(?:"(?:\\.|[^"\\])*(?:"|\\?$)|[^\s"])+/g;
   for (const [word] of text.replaceAll(mark, "").matchAll(words)) {
     const [, minus, name = "", value = ""] =
-      /^(-?)("(?:\\.|[^"\\])*"|[^":]+):(.+)$/s.exec(word) ?? [];
+      /^(-?)("(?:\\[\s\S]|[^"\\])*"|[^":]+):([\s\S]+)$/.exec(word) ?? [];
     const plain = name.startsWith('"') ? name.slice(1, -1).replace(/\\(.)/g, "$1") : name;
     const folded = fold(plain);
     const field =

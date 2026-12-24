@@ -79,8 +79,13 @@ function writePosition(visit: string, id: string, position: Position) {
   }
 }
 
+/** What is read of the Navigation API, which TypeScript 5 doesn't know. */
+interface PageHistory extends EventTarget {
+  currentEntry: { key: string } | null;
+}
+
 /** The browser's history, where it has the Navigation API. */
-const historyOf = () => (typeof navigation === "undefined" ? undefined : navigation);
+const historyOf = () => (globalThis as { navigation?: PageHistory }).navigation;
 
 const isNear = (a: number, b: number) => Math.abs(a - b) <= 1;
 

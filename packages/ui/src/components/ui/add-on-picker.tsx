@@ -415,7 +415,7 @@ const Picker = forwardRef<HTMLDivElement, Omit<AddOnPickerProps, "currency" | "l
       const groups = root.current?.querySelectorAll<HTMLElement>("[data-add-on-group]") ?? [];
       // By their place in the page, which isn't always the one in which they were mounted.
       const first = [...groups].find((group) => wrong.includes(group.dataset.addOnGroup ?? ""));
-      firstControl(first)?.focus({ focusVisible: true });
+      firstControl(first)?.focus({ focusVisible: true } as FocusOptions);
       return wrong.length === 0;
     });
     useImperativeHandle(actionsRef, () => ({ validate }), [validate]);

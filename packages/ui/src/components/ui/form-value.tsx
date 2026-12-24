@@ -152,7 +152,7 @@ export function FormValue({
             refused.current = true;
           }}
           onFocus={() => {
-            const passOn = () => focusRef.current?.focus({ focusVisible: true });
+            const passOn = () => focusRef.current?.focus({ focusVisible: true } as FocusOptions);
             // The browser that refused the value shows its message once the focus is here, and takes
             // it away when the focus leaves. If the focus has left before, Firefox's message stays,
             // over the page, and swallows clicks.

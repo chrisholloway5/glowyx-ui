@@ -71,7 +71,7 @@ function runsScript(href: string): boolean {
  */
 function leadsOutside(href: string, ownHosts: readonly string[]): boolean {
   // An address without a host, a mail address and a phone number lead to no other site.
-  const [, address] = /^\s*((?:https?:)?[\\/]{2}.*)$/is.exec(href) ?? [];
+  const [, address] = /^\s*((?:https?:)?[\\/]{2}[\s\S]*)$/i.exec(href) ?? [];
   if (address === undefined) return false;
   try {
     const { host } = new URL(address, "https://a.invalid");

@@ -75,11 +75,11 @@ export function roundDecimal(value: string, digits: number): string {
   }
   const { negative, integer, fraction } = partsOrThrow(value);
   let units = BigInt(integer + fraction.slice(0, digits).padEnd(digits, "0"));
-  if ((fraction[digits] ?? "0") >= "5") units += 1n;
+  if ((fraction[digits] ?? "0") >= "5") units += BigInt(1);
   const text = String(units).padStart(digits + 1, "0");
   const point = text.length - digits;
   return join({
-    negative: negative && units > 0n,
+    negative: negative && units > 0,
     integer: text.slice(0, point),
     fraction: text.slice(point),
   });

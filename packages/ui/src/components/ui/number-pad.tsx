@@ -218,7 +218,7 @@ function focusPressed({ target, detail }: MouseEvent<HTMLElement>) {
   const key = (target as Element).closest<HTMLElement>("button:enabled");
   const active = key?.ownerDocument.activeElement;
   if (!key || detail === 0 || active === key || !active?.contains(key)) return;
-  key.focus({ preventScroll: true, focusVisible: false });
+  key.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
 }
 
 /**
