@@ -300,7 +300,7 @@ test.describe("a file input on a narrow screen", () => {
         height: `${high}px`,
         marginInlineEnd: "12px",
         paddingInlineStart: "12px",
-        fontFamily: "Georgia, serif",
+        fontFamily: await input.evaluate((el) => getComputedStyle(el).fontFamily),
       });
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

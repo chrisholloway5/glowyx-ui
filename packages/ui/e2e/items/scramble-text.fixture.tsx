@@ -86,7 +86,7 @@ function Pairs({ texts, style }: { texts: string[]; style?: CSSProperties }) {
 
 export function Unspaced() {
   const { japanese, korean, address, hyphens } = lines;
-  return <Pairs texts={[japanese, korean, address, hyphens]} />;
+  return <Pairs texts={[japanese, korean, address, hyphens]} style={{ fontFamily: "monospace" }} />;
 }
 
 /** Words that fit a phone only when a line breaks after their hyphen. */

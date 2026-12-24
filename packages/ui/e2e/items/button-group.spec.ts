@@ -142,9 +142,10 @@ test("without the room for one line the parts come apart, and join again with it
 
 test("a separator goes when the filled buttons come apart", async ({ page }) => {
   await openPage(page);
+  // Two short words fit into 60 px in some fonts.
   const line = group(page, "Filled").locator("[data-slot=button-group-separator]");
   await expect(line).toHaveCount(1);
-  await setWidth(page, 60);
+  await setWidth(page, 40);
   await expect(line).toHaveCount(0);
   await setWidth(page, 600);
   await expect(line).toHaveCount(1);

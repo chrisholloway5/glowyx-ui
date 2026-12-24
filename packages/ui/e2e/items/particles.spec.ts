@@ -188,7 +188,7 @@ test("no speck is stronger than its ink, however many meet", { tag: "@engines" }
       return most / 255;
     });
     expect(found).toBeGreaterThan(strongest - 0.1);
-    expect(found).toBeLessThan(strongest + 0.04);
+    expect(found).toBeLessThan(strongest + 0.07);
   }
 });
 

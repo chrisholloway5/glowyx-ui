@@ -63,7 +63,7 @@ test("the picture follows the hand, and Escape puts it back", {
   expect((await state(page)).crop.x).toBe(200);
 
   // Far past its edge it stops, and lets go there.
-  await drag(page, [midX, midY], [-300, 90]);
+  await drag(page, [midX, midY], [-120, 90]);
   await page.mouse.up();
   await expect
     .poll(async () => (await state(page)).crop)

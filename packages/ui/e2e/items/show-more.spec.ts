@@ -25,7 +25,9 @@ test("counts lines over several paragraphs", everywhere, async ({ page }) => {
   await open(page);
   const paragraphs = page.getByTestId("paragraphs");
   // Two lines, the space between, and one line of the next.
-  expect(await heightOf(paragraphs)).toBe(3 * 24 + 12 + 4);
+  const height = 3 * 24 + 12 + 4;
+  // Firefox shows the space under the paragraph that it cuts off, too.
+  expect([height, height + 12]).toContain(await heightOf(paragraphs));
 });
 
 test("has a button only while something is hidden", async ({ page }) => {

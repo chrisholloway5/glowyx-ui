@@ -16,7 +16,12 @@ const start = async (page: Page) => {
 
 test("draws the browser's own cues, and runs nothing in them", { tag: "@engines" }, async ({
   page,
+  browserName,
 }) => {
+  test.skip(
+    browserName === "webkit" && process.platform === "linux",
+    "it plays films only with what the system has for that",
+  );
   await open(page);
   await start(page);
   await expect(cue(page)).toHaveText(/^Mara: Is that the bell\?\s*$/);
