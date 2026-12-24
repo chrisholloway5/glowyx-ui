@@ -6227,6 +6227,18 @@
       ]
     },
     {
+      "name": "place-facts",
+      "type": "registry:lib",
+      "title": "Place Facts",
+      "description": "One record for a place: address, phone, hours, way there; every page reads from it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/place-facts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "popup-styles",
       "type": "registry:lib",
       "title": "Popup styles",

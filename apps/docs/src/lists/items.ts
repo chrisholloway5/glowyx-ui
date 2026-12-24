@@ -338,6 +338,7 @@ import payButtonItem from "../content/items/pay-button.ts";
 import phoneEntryItem from "../content/items/phone-entry.ts";
 import phoneInputItem from "../content/items/phone-input.ts";
 import phoneNumberItem from "../content/items/phone-number.ts";
+import placeFactsItem from "../content/items/place-facts.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
 import pollItem from "../content/items/poll.ts";
@@ -1026,6 +1027,7 @@ export const items: readonly Item[] = [
   pathPulseItem,
   phoneEntryItem,
   phoneNumberItem,
+  placeFactsItem,
   popupStylesItem,
   pricingMathItem,
   qrEncodeItem,

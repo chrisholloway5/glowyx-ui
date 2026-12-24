@@ -65,16 +65,18 @@ export function phoneHref(phone: string | null | undefined): string | undefined 
     .trim();
   const [, written = "", extension] =
     /^(.*?)(?:[\s,;]*(?:extension|ext\.?|x|#)[\s:=.]*(\d+))?$/is.exec(plain) ?? [];
-  const isNumber = /^[(\s]*[+*]?[\d\s().[\]/\-\u2010-\u2015\u2212\u00b7]*$/.test(written);
+  const isInDigits = /^[(\s]*[+*]?[\d\s().[\]/\-\u2010-\u2015\u2212\u30fc\u00b7]*$/.test(written);
+  // "030 / 1234567" is one number. With seven digits or more on both sides of the slash it is two.
+  const isTwo = /^(?:\D*\d){7}.*\/(?:\D*\d){7}/s.test(written);
   // The 0 in brackets is dialled at home only, but in Italy and San Marino it is part of the number.
-  const isAbroad = /^[(\s]*\+/.test(written);
+  const isAbroad = /^[(\s]*(?:\+|00)/.test(written);
   const kept =
-    isAbroad && !/^\D*(?:39|378)(?!\d)/.test(written)
+    isAbroad && !/^\D*(?:00)?\s*(?:39|378)(?!\d)/.test(written)
       ? written.replace(/[([]\s*0\s*[)\]]/, "")
       : written;
   const digits = kept.replace(/\D/g, "");
   // No number in the world has more than 15 digits, without the zeros that lead out of a country.
-  if (!isNumber || !digits || digits.replace(/^0+/, "").length > 15) {
+  if (!isInDigits || isTwo || !digits || digits.replace(/^0+/, "").length > 15) {
     throw new RangeError(`${JSON.stringify(phone)} is not one phone number in digits`);
   }
   const sign = /[+*]/.exec(kept)?.[0] ?? "";

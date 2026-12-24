@@ -38,8 +38,12 @@ describe("phoneHref", () => {
     [" (0113) 496-0123 ", "tel:01134960123"],
     ["030/123.456", "tel:030123456"],
     ["+44 (0)20 7946 0958", "tel:+442079460958"],
+    ["0044 (0)20 7946 0958", "tel:00442079460958"],
     // Rome's numbers keep their 0 from abroad.
     ["+39 (0)6 1234 5678", "tel:+390612345678"],
+    ["0039 (0)6 1234 5678", "tel:00390612345678"],
+    ["030 / 1234567", "tel:0301234567"],
+    ["03ー1234ー5678", "tel:0312345678"],
     ["(+1) 555-010-0199", "tel:+15550100199"],
     ["112", "tel:112"],
     ["*2700", "tel:*2700"],
@@ -60,9 +64,12 @@ describe("phoneHref", () => {
     },
   );
 
-  it("throws on two numbers in one", () => {
-    expect(() => phoneHref("0113 496 0123 / 0113 496 0124")).toThrow(RangeError);
-  });
+  it.each(["0113 496 0123 / 0113 496 0124", "555 0199 / 555 0124"])(
+    "throws on two numbers in one: %s",
+    (phone) => {
+      expect(() => phoneHref(phone)).toThrow(RangeError);
+    },
+  );
 
   it("invents no link without a number", () => {
     expect(phoneHref(electrician.phone)).toBeUndefined();
