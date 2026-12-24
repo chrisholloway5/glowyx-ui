@@ -1,0 +1,4 @@
+{
+  "title": "Cross for a frame",
+  "shapes": [{ "role": "cut", "line": [9, 9, 15, 15] }, { "role": "cut", "line": [15, 9, 9, 15] }]
+}

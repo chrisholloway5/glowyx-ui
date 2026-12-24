@@ -1,0 +1,7 @@
+{
+  "title": "Arrow to the right: turn it for the other ways",
+  "shapes": [
+    { "role": "line", "line": [3.75, 12, 20.25, 12] },
+    { "role": "line", "points": [[13.5, 5.25], [20.25, 12], [13.5, 18.75]] }
+  ]
+}

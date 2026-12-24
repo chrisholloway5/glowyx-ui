@@ -1,0 +1,4 @@
+{
+  "title": "Badge: filled dot at the top right",
+  "shapes": [{ "role": "dot", "circle": [18.75, 5.25, 3], "clear": 1.5 }]
+}

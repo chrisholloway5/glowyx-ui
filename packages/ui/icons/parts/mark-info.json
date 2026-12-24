@@ -1,0 +1,7 @@
+{
+  "title": "Letter i for a frame",
+  "shapes": [
+    { "role": "cut", "line": [12, 11.25, 12, 16.5] },
+    { "role": "dot", "circle": [12, 7.75, 1] }
+  ]
+}

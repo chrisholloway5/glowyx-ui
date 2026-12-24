@@ -1,0 +1,12 @@
+{
+  "title": "Badge: exclamation mark in a disc",
+  "shapes": [
+    {
+      "role": "dot",
+      "circle": [18.75, 18.75, 3.75],
+      "clear": { "rect": [13.5, 13.5, 12, 12, 5.25] }
+    },
+    { "role": "dot", "rect": [18.25, 16.25, 1, 3, 0.5] },
+    { "role": "dot", "circle": [18.75, 20.5, 0.75] }
+  ]
+}
