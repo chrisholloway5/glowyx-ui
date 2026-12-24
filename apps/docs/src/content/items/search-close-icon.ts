@@ -50,6 +50,13 @@ export default {
       { when: { state: ["off"], to: ["back"] }, why: "The magnifier is the same for both." },
     ],
   },
+  exceptions: [
+    {
+      check: "forced-colors",
+      example: "search-close-icon-basic",
+      why: "The second line of the cross is out of sight on purpose until a search is open.",
+    },
+  ],
   accessibility:
     "Hidden from screen readers: the button's name says it. In right-to-left text the arrow points the other way, and the magnifier stays as it is.",
   motion:

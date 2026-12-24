@@ -18,7 +18,11 @@ export default function FlipCardQuestionCards() {
                 <p lang="pt" className="my-auto font-semibold text-2xl">
                   {word}
                 </p>
-                <FlipCardTrigger variant="ghost" size="sm">
+                <FlipCardTrigger
+                  variant="ghost"
+                  size="sm"
+                  className="h-auto min-h-8 max-w-full whitespace-normal py-1"
+                >
                   <RotateCcw aria-hidden="true" />
                   Show the meaning
                 </FlipCardTrigger>
@@ -32,7 +36,11 @@ export default function FlipCardQuestionCards() {
                     {sentence}
                   </p>
                 </div>
-                <FlipCardTrigger variant="ghost" size="sm">
+                <FlipCardTrigger
+                  variant="ghost"
+                  size="sm"
+                  className="h-auto min-h-8 max-w-full whitespace-normal py-1"
+                >
                   <RotateCcw aria-hidden="true" />
                   Show the word
                 </FlipCardTrigger>
