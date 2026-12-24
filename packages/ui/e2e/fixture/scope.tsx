@@ -49,6 +49,9 @@ function Core() {
       <a href="#docs" className={ui.buttonVariants({ variant: "outline" })}>
         Docs
       </a>
+      <button type="button" className={ui.toggleVariants({ variant: "outline" })}>
+        Italic
+      </button>
       <ui.Card>
         <ui.CardHeader>
           <ui.CardTitle>Plan</ui.CardTitle>

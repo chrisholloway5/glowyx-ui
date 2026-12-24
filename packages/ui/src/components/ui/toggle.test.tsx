@@ -88,6 +88,11 @@ describe("Toggle", () => {
     expect(toggleVariants({ size: "default" })).toBe(toggleVariants());
   });
 
+  // A toggle of the caller's own has no data-slot, so this is what styles.css knows it by.
+  it("starts with the class glowyx", () => {
+    expect(toggleVariants().split(" ")[0]).toBe("glowyx");
+  });
+
   it("draws its focus ring clear of its fill", () => {
     const classes = toggleVariants().split(" ");
     expect(classes).toContain("focus-visible:ring-offset-2");

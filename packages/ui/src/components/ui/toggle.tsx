@@ -18,6 +18,8 @@ const middleSize = "h-10 min-w-10 gap-2 px-4 text-sm";
  */
 export const toggleVariants = cva(
   [
+    // Marks a toggle of the caller's own, which has no data-slot, for styles.css, as in Button.
+    "glowyx",
     "inline-flex shrink-0 cursor-pointer select-none items-center justify-center whitespace-nowrap",
     // Holds hidden text, which would otherwise escape a scrolling container. Only then, as in Button.
     "[:where(&:has(.sr-only))]:relative",
