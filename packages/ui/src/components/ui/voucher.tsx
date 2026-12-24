@@ -9,6 +9,7 @@ import {
   Fragment,
   forwardRef,
   type ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useId,
@@ -278,6 +279,9 @@ export const Voucher = forwardRef<HTMLElement, VoucherProps>(function Voucher(
   }
 
   const hasTerms = useRef(false);
+  const noteTerms = useCallback(() => {
+    hasTerms.current = true;
+  }, []);
   useEffect(() => {
     if (kind === "coupon" && !hasTerms.current) warnOfNoTerms();
   }, [kind]);
@@ -292,6 +296,7 @@ export const Voucher = forwardRef<HTMLElement, VoucherProps>(function Voucher(
       ) ?? root.current,
   );
 
+  const isOver = status === "used" || status === "expired";
   const context: VoucherContextValue = {
     id,
     kind,
@@ -299,7 +304,7 @@ export const Voucher = forwardRef<HTMLElement, VoucherProps>(function Voucher(
     orientation,
     size,
     status,
-    isOver: status === "used" || status === "expired",
+    isOver,
     picture,
     words,
     code: collected?.code,
@@ -308,9 +313,7 @@ export const Voucher = forwardRef<HTMLElement, VoucherProps>(function Voucher(
       // Nobody reads the code of a gift card out to a whole room.
       announce(words.collectedMessage(kind === "coupon" ? code : undefined));
     },
-    noteTerms: () => {
-      hasTerms.current = true;
-    },
+    noteTerms,
   };
   const layout = layouts[orientation];
 
@@ -352,7 +355,7 @@ export const Voucher = forwardRef<HTMLElement, VoucherProps>(function Voucher(
                     data-slot="voucher-stub"
                     className={cn(
                       "absolute inset-0 -z-1 border border-border",
-                      context.isOver || kind === "gift-card"
+                      isOver || kind === "gift-card"
                         ? "bg-card"
                         : "bg-[color-mix(in_oklab,var(--primary)_calc(7%_+_5%_*_var(--glow-dark,0)),var(--card))]",
                       notches,
