@@ -1,0 +1,534 @@
+/*
+ * More contrast for any theme, by day and by night: words have 7:1 or more, and lines 4.5:1. The hues stay.
+ *
+ * It works by itself where somebody asks their system for more contrast. The class `contrast-more` turns
+ * it on for the page or for any part, and `contrast-normal` off, for an app that has a setting of its own.
+ * The colours of a chart stay. Windows' forced colours are something else, and nothing here touches them.
+ *
+ * Written by `node scripts/theme/presets/colour-files.ts` from contrast.ts. Don't edit it.
+ */
+@layer theme {
+  :host(.contrast-more.contrast-more.contrast-more.contrast-more),
+  .contrast-more.contrast-more.contrast-more.contrast-more,
+  :host(.contrast-more.contrast-more.contrast-more.contrast-more)
+    :where(
+      .dark,
+      .light,
+      [class*="theme-"],
+      [class*="brand-"],
+      [class*="grays-"],
+      [class*="night-"],
+      [class*="signals-"]
+    ):where(
+      :not(
+        .contrast-normal,
+        .contrast-more .contrast-normal *,
+        :host(.contrast-more) .contrast-normal *
+      )
+    ),
+  .contrast-more.contrast-more.contrast-more.contrast-more
+    :where(
+      .dark,
+      .light,
+      [class*="theme-"],
+      [class*="brand-"],
+      [class*="grays-"],
+      [class*="night-"],
+      [class*="signals-"]
+    ):where(
+      :not(
+        .contrast-normal,
+        .contrast-more .contrast-normal *,
+        :host(.contrast-more) .contrast-normal *
+      )
+    ) {
+    --card-foreground: var(--foreground);
+    --popover-foreground: var(--foreground);
+    --muted-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --muted: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-muted, oklch(0.955 0.006 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-muted, oklch(0.27 0.01 265))) 50%,
+      var(--background)
+    );
+    --secondary: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-secondary, oklch(0.95 0.01 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-secondary, oklch(0.28 0.012 265))) 50%,
+      var(--background)
+    );
+    --accent: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-accent, oklch(0.94 0.04 30)))
+        var(--glowyx-if-dark, var(--glowyx-dark-accent, oklch(0.3 0.06 30))) 50%,
+      var(--background)
+    );
+    --border: color-mix(in oklab, var(--foreground) 60%, var(--background));
+    --input: color-mix(in oklab, var(--foreground) 75%, var(--background));
+    --primary: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 50%,
+      var(--foreground)
+    );
+    --primary-foreground: var(--background);
+    --destructive: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
+        var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 50%,
+      var(--foreground)
+    );
+    --destructive-foreground: var(--background);
+    --success: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-success, oklch(0.5 0.13 150)))
+        var(--glowyx-if-dark, var(--glowyx-dark-success, oklch(0.75 0.15 150))) 50%,
+      var(--foreground)
+    );
+    --success-foreground: var(--background);
+    --warning: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-warning, oklch(0.84 0.16 85)) 30%)
+        var(--glowyx-if-dark, var(--glowyx-dark-warning, oklch(0.85 0.15 85)) 70%),
+      var(--foreground)
+    );
+    --warning-foreground: var(--background);
+    --info: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-info, oklch(0.5 0.14 230)))
+        var(--glowyx-if-dark, var(--glowyx-dark-info, oklch(0.73 0.12 230))) 50%,
+      var(--foreground)
+    );
+    --info-foreground: var(--background);
+    --primary-hover: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 35%,
+      var(--foreground)
+    );
+    --primary-active: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 20%,
+      var(--foreground)
+    );
+    --destructive-hover: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
+        var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 35%,
+      var(--foreground)
+    );
+    --destructive-active: color-mix(
+      in oklab,
+      var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
+        var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 20%,
+      var(--foreground)
+    );
+    --ring: var(--primary);
+    --overlay: oklch(0 0 0 / 0.7);
+    --popup-shadow: 0 0 0 1px var(--foreground);
+    --glowyx-base-primary: var(--primary);
+    --glowyx-base-primary-foreground: var(--primary-foreground);
+  }
+
+  :where(.contrast-more, :host(.contrast-more)) .contrast-normal {
+    --card-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-card-foreground, oklch(0.18 0.02 265))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-card-foreground, oklch(0.97 0.004 265)));
+    --popover-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-popover-foreground, oklch(0.18 0.02 265))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-popover-foreground, oklch(0.97 0.004 265)));
+    --muted-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-muted-foreground, oklch(0.47 0.02 265))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-muted-foreground, oklch(0.73 0.015 265)));
+    --secondary-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-secondary-foreground, oklch(0.18 0.02 265))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-secondary-foreground, oklch(0.97 0.004 265)));
+    --accent-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-accent-foreground, oklch(0.42 0.14 30))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-accent-foreground, oklch(0.91 0.05 30)));
+    --muted: var(--glowyx-if-light, var(--glowyx-light-muted, oklch(0.955 0.006 265)))
+      var(--glowyx-if-dark, var(--glowyx-dark-muted, oklch(0.27 0.01 265)));
+    --secondary: var(--glowyx-if-light, var(--glowyx-light-secondary, oklch(0.95 0.01 265)))
+      var(--glowyx-if-dark, var(--glowyx-dark-secondary, oklch(0.28 0.012 265)));
+    --accent: var(--glowyx-if-light, var(--glowyx-light-accent, oklch(0.94 0.04 30)))
+      var(--glowyx-if-dark, var(--glowyx-dark-accent, oklch(0.3 0.06 30)));
+    --border: var(--glowyx-if-light, var(--glowyx-light-border, oklch(0.9 0.008 265)))
+      var(--glowyx-if-dark, var(--glowyx-dark-border, oklch(0.32 0.012 265)));
+    --input: var(--glowyx-if-light, var(--glowyx-light-input, oklch(0.65 0.015 265)))
+      var(--glowyx-if-dark, var(--glowyx-dark-input, oklch(0.52 0.015 265)));
+    --primary: var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265)));
+    --primary-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-primary-foreground, oklch(0.99 0.004 265))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-primary-foreground, oklch(0.15 0.03 265)));
+    --destructive: var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27)));
+    --destructive-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-destructive-foreground, oklch(0.99 0.004 27))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-foreground, oklch(0.15 0.03 27)));
+    --success: var(--glowyx-if-light, var(--glowyx-light-success, oklch(0.5 0.13 150)))
+      var(--glowyx-if-dark, var(--glowyx-dark-success, oklch(0.75 0.15 150)));
+    --success-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-success-foreground, oklch(0.99 0.004 150))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-success-foreground, oklch(0.18 0.04 150)));
+    --warning: var(--glowyx-if-light, var(--glowyx-light-warning, oklch(0.84 0.16 85)))
+      var(--glowyx-if-dark, var(--glowyx-dark-warning, oklch(0.85 0.15 85)));
+    --warning-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-warning-foreground, oklch(0.26 0.05 70))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-warning-foreground, oklch(0.24 0.05 70)));
+    --info: var(--glowyx-if-light, var(--glowyx-light-info, oklch(0.5 0.14 230)))
+      var(--glowyx-if-dark, var(--glowyx-dark-info, oklch(0.73 0.12 230)));
+    --info-foreground: var(
+        --glowyx-if-light,
+        var(--glowyx-light-info-foreground, oklch(0.99 0.004 230))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-info-foreground, oklch(0.17 0.03 230)));
+    --primary-hover: var(--glowyx-if-light, var(--glowyx-light-primary-hover))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary-hover));
+    --primary-active: var(--glowyx-if-light, var(--glowyx-light-primary-active))
+      var(--glowyx-if-dark, var(--glowyx-dark-primary-active));
+    --destructive-hover: var(--glowyx-if-light, var(--glowyx-light-destructive-hover))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-hover));
+    --destructive-active: var(--glowyx-if-light, var(--glowyx-light-destructive-active))
+      var(--glowyx-if-dark, var(--glowyx-dark-destructive-active));
+    --ring: var(--glowyx-if-light, var(--glowyx-light-ring, oklch(0.55 0.22 265)))
+      var(--glowyx-if-dark, var(--glowyx-dark-ring, oklch(0.7 0.16 265)));
+    --overlay: var(--glowyx-if-light, var(--glowyx-light-overlay, oklch(0.18 0.02 265 / 0.22)))
+      var(--glowyx-if-dark, var(--glowyx-dark-overlay, oklch(0 0 0 / 0.6)));
+    --popup-shadow: var(
+        --glowyx-if-light,
+        var(--glowyx-light-popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2))
+      )
+      var(--glowyx-if-dark, var(--glowyx-dark-popup-shadow, 0 12px 32px oklch(0 0 0 / 0.5)));
+    --glowyx-base-primary: var(--primary);
+    --glowyx-base-primary-foreground: var(--primary-foreground);
+  }
+
+  :where(.bg-muted, .bg-secondary, .bg-accent):where(
+    .contrast-more,
+    .contrast-more *,
+    :host(.contrast-more) *
+  ):where(
+    :not(
+      .contrast-normal,
+      .contrast-more .contrast-normal *,
+      :host(.contrast-more) .contrast-normal *
+    )
+  ) {
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+
+  @media (prefers-contrast: more) {
+    :host(:not(.contrast-normal):not(.contrast-normal):not(.contrast-normal)),
+    :root:not(.contrast-normal):not(.contrast-normal):not(.contrast-normal),
+    :host(:not(.contrast-normal):not(.contrast-normal):not(.contrast-normal))
+      :where(
+        .dark,
+        .light,
+        [class*="theme-"],
+        [class*="brand-"],
+        [class*="grays-"],
+        [class*="night-"],
+        [class*="signals-"]
+      ):where(:not(.contrast-normal, .contrast-normal *)),
+    :root:not(.contrast-normal):not(.contrast-normal):not(.contrast-normal)
+      :where(
+        .dark,
+        .light,
+        [class*="theme-"],
+        [class*="brand-"],
+        [class*="grays-"],
+        [class*="night-"],
+        [class*="signals-"]
+      ):where(:not(.contrast-normal, .contrast-normal *)) {
+      --card-foreground: var(--foreground);
+      --popover-foreground: var(--foreground);
+      --muted-foreground: var(--foreground);
+      --secondary-foreground: var(--foreground);
+      --accent-foreground: var(--foreground);
+      --muted: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-muted, oklch(0.955 0.006 265)))
+          var(--glowyx-if-dark, var(--glowyx-dark-muted, oklch(0.27 0.01 265))) 50%,
+        var(--background)
+      );
+      --secondary: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-secondary, oklch(0.95 0.01 265)))
+          var(--glowyx-if-dark, var(--glowyx-dark-secondary, oklch(0.28 0.012 265))) 50%,
+        var(--background)
+      );
+      --accent: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-accent, oklch(0.94 0.04 30)))
+          var(--glowyx-if-dark, var(--glowyx-dark-accent, oklch(0.3 0.06 30))) 50%,
+        var(--background)
+      );
+      --border: color-mix(in oklab, var(--foreground) 60%, var(--background));
+      --input: color-mix(in oklab, var(--foreground) 75%, var(--background));
+      --primary: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
+          var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 50%,
+        var(--foreground)
+      );
+      --primary-foreground: var(--background);
+      --destructive: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
+          var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 50%,
+        var(--foreground)
+      );
+      --destructive-foreground: var(--background);
+      --success: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-success, oklch(0.5 0.13 150)))
+          var(--glowyx-if-dark, var(--glowyx-dark-success, oklch(0.75 0.15 150))) 50%,
+        var(--foreground)
+      );
+      --success-foreground: var(--background);
+      --warning: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-warning, oklch(0.84 0.16 85)) 30%)
+          var(--glowyx-if-dark, var(--glowyx-dark-warning, oklch(0.85 0.15 85)) 70%),
+        var(--foreground)
+      );
+      --warning-foreground: var(--background);
+      --info: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-info, oklch(0.5 0.14 230)))
+          var(--glowyx-if-dark, var(--glowyx-dark-info, oklch(0.73 0.12 230))) 50%,
+        var(--foreground)
+      );
+      --info-foreground: var(--background);
+      --primary-hover: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
+          var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 35%,
+        var(--foreground)
+      );
+      --primary-active: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
+          var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265))) 20%,
+        var(--foreground)
+      );
+      --destructive-hover: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
+          var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 35%,
+        var(--foreground)
+      );
+      --destructive-active: color-mix(
+        in oklab,
+        var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
+          var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27))) 20%,
+        var(--foreground)
+      );
+      --ring: var(--primary);
+      --overlay: oklch(0 0 0 / 0.7);
+      --popup-shadow: 0 0 0 1px var(--foreground);
+      --glowyx-base-primary: var(--primary);
+      --glowyx-base-primary-foreground: var(--primary-foreground);
+    }
+
+    :where(:host(:not(.contrast-normal)), :root:not(.contrast-normal)) .contrast-normal {
+      --card-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-card-foreground, oklch(0.18 0.02 265))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-card-foreground, oklch(0.97 0.004 265)));
+      --popover-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-popover-foreground, oklch(0.18 0.02 265))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-popover-foreground, oklch(0.97 0.004 265)));
+      --muted-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-muted-foreground, oklch(0.47 0.02 265))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-muted-foreground, oklch(0.73 0.015 265)));
+      --secondary-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-secondary-foreground, oklch(0.18 0.02 265))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-secondary-foreground, oklch(0.97 0.004 265)));
+      --accent-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-accent-foreground, oklch(0.42 0.14 30))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-accent-foreground, oklch(0.91 0.05 30)));
+      --muted: var(--glowyx-if-light, var(--glowyx-light-muted, oklch(0.955 0.006 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-muted, oklch(0.27 0.01 265)));
+      --secondary: var(--glowyx-if-light, var(--glowyx-light-secondary, oklch(0.95 0.01 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-secondary, oklch(0.28 0.012 265)));
+      --accent: var(--glowyx-if-light, var(--glowyx-light-accent, oklch(0.94 0.04 30)))
+        var(--glowyx-if-dark, var(--glowyx-dark-accent, oklch(0.3 0.06 30)));
+      --border: var(--glowyx-if-light, var(--glowyx-light-border, oklch(0.9 0.008 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-border, oklch(0.32 0.012 265)));
+      --input: var(--glowyx-if-light, var(--glowyx-light-input, oklch(0.65 0.015 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-input, oklch(0.52 0.015 265)));
+      --primary: var(--glowyx-if-light, var(--glowyx-light-primary, oklch(0.5 0.22 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-primary, oklch(0.7 0.16 265)));
+      --primary-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-primary-foreground, oklch(0.99 0.004 265))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-primary-foreground, oklch(0.15 0.03 265)));
+      --destructive: var(--glowyx-if-light, var(--glowyx-light-destructive, oklch(0.53 0.21 27)))
+        var(--glowyx-if-dark, var(--glowyx-dark-destructive, oklch(0.67 0.2 27)));
+      --destructive-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-destructive-foreground, oklch(0.99 0.004 27))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-destructive-foreground, oklch(0.15 0.03 27)));
+      --success: var(--glowyx-if-light, var(--glowyx-light-success, oklch(0.5 0.13 150)))
+        var(--glowyx-if-dark, var(--glowyx-dark-success, oklch(0.75 0.15 150)));
+      --success-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-success-foreground, oklch(0.99 0.004 150))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-success-foreground, oklch(0.18 0.04 150)));
+      --warning: var(--glowyx-if-light, var(--glowyx-light-warning, oklch(0.84 0.16 85)))
+        var(--glowyx-if-dark, var(--glowyx-dark-warning, oklch(0.85 0.15 85)));
+      --warning-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-warning-foreground, oklch(0.26 0.05 70))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-warning-foreground, oklch(0.24 0.05 70)));
+      --info: var(--glowyx-if-light, var(--glowyx-light-info, oklch(0.5 0.14 230)))
+        var(--glowyx-if-dark, var(--glowyx-dark-info, oklch(0.73 0.12 230)));
+      --info-foreground: var(
+          --glowyx-if-light,
+          var(--glowyx-light-info-foreground, oklch(0.99 0.004 230))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-info-foreground, oklch(0.17 0.03 230)));
+      --primary-hover: var(--glowyx-if-light, var(--glowyx-light-primary-hover))
+        var(--glowyx-if-dark, var(--glowyx-dark-primary-hover));
+      --primary-active: var(--glowyx-if-light, var(--glowyx-light-primary-active))
+        var(--glowyx-if-dark, var(--glowyx-dark-primary-active));
+      --destructive-hover: var(--glowyx-if-light, var(--glowyx-light-destructive-hover))
+        var(--glowyx-if-dark, var(--glowyx-dark-destructive-hover));
+      --destructive-active: var(--glowyx-if-light, var(--glowyx-light-destructive-active))
+        var(--glowyx-if-dark, var(--glowyx-dark-destructive-active));
+      --ring: var(--glowyx-if-light, var(--glowyx-light-ring, oklch(0.55 0.22 265)))
+        var(--glowyx-if-dark, var(--glowyx-dark-ring, oklch(0.7 0.16 265)));
+      --overlay: var(--glowyx-if-light, var(--glowyx-light-overlay, oklch(0.18 0.02 265 / 0.22)))
+        var(--glowyx-if-dark, var(--glowyx-dark-overlay, oklch(0 0 0 / 0.6)));
+      --popup-shadow: var(
+          --glowyx-if-light,
+          var(--glowyx-light-popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2))
+        )
+        var(--glowyx-if-dark, var(--glowyx-dark-popup-shadow, 0 12px 32px oklch(0 0 0 / 0.5)));
+      --glowyx-base-primary: var(--primary);
+      --glowyx-base-primary-foreground: var(--primary-foreground);
+    }
+
+    :where(.bg-muted, .bg-secondary, .bg-accent):where(
+      :root:not(.contrast-normal),
+      :root:not(.contrast-normal) *,
+      :host(:not(.contrast-normal)) *
+    ):where(:not(.contrast-normal, .contrast-normal *)) {
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+  }
+}
+
+@media (forced-colors: none) {
+  /* Links. */
+  :is(a, button)[class*="hover:underline"]:where(
+    .contrast-more,
+    .contrast-more *,
+    :host(.contrast-more) *
+  ):where(
+    :not(
+      .contrast-normal,
+      .contrast-more .contrast-normal *,
+      :host(.contrast-more) .contrast-normal *
+    )
+  ) {
+    text-decoration-line: underline;
+  }
+
+  /* What is out of use, which has half its colour otherwise. */
+  :is([class*="disabled:opacity-50"], [class*="disabled:not-aria-busy:opacity-50"]):is(
+    :disabled,
+    [data-disabled],
+    [aria-disabled="true"]
+  ):not([aria-busy="true"]):where(.contrast-more, .contrast-more *, :host(.contrast-more) *):where(
+    :not(
+      .contrast-normal,
+      .contrast-more .contrast-normal *,
+      :host(.contrast-more) .contrast-normal *
+    )
+  ) {
+    opacity: 70%;
+  }
+
+  /* Glass. */
+  [class*="glass-"]:where(.contrast-more, .contrast-more *, :host(.contrast-more) *):where(
+    :not(
+      .contrast-normal,
+      .contrast-more .contrast-normal *,
+      :host(.contrast-more) .contrast-normal *
+    )
+  ) {
+    --glowyx-glass-alpha: 200%;
+    --tw-inset-shadow: inset 0 0 0 1px var(--input);
+  }
+
+  @media (prefers-contrast: more) {
+    /* Links. */
+    :is(a, button)[class*="hover:underline"]:where(
+      :root:not(.contrast-normal),
+      :root:not(.contrast-normal) *,
+      :host(:not(.contrast-normal)) *
+    ):where(:not(.contrast-normal, .contrast-normal *)) {
+      text-decoration-line: underline;
+    }
+
+    /* What is out of use, which has half its colour otherwise. */
+    :is([class*="disabled:opacity-50"], [class*="disabled:not-aria-busy:opacity-50"]):is(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ):not([aria-busy="true"]):where(
+      :root:not(.contrast-normal),
+      :root:not(.contrast-normal) *,
+      :host(:not(.contrast-normal)) *
+    ):where(:not(.contrast-normal, .contrast-normal *)) {
+      opacity: 70%;
+    }
+
+    /* Glass. */
+    [class*="glass-"]:where(
+      :root:not(.contrast-normal),
+      :root:not(.contrast-normal) *,
+      :host(:not(.contrast-normal)) *
+    ):where(:not(.contrast-normal, .contrast-normal *)) {
+      --glowyx-glass-alpha: 200%;
+      --tw-inset-shadow: inset 0 0 0 1px var(--input);
+    }
+  }
+}

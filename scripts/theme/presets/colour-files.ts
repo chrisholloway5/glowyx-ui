@@ -1,6 +1,7 @@
 /** Writes the colour presets and modes in packages/ui/src/themes from the tables beside this file. */
 import { formatted, writeFiles } from "../../sync/files.ts";
 import { brandCss } from "./brand.ts";
+import { contrastCss } from "./contrast.ts";
 import { grayCss } from "./grays.ts";
 import { nightCss } from "./night.ts";
 import { signalsCss } from "./signals.ts";
@@ -9,6 +10,7 @@ const sheets: Readonly<Record<string, () => string>> = {
   "preset-brand": brandCss,
   "preset-gray": grayCss,
   "preset-night": nightCss,
+  "mode-contrast": contrastCss,
   "mode-signals": signalsCss,
 };
 

@@ -115,7 +115,7 @@ const names = Object.keys(nights).map((name) => `.night-${name}`);
 const any = `${'[class*="night-"]'.repeat(ladder.night - 1)}:is(${names.join(", ")})`;
 /** In the dark, and with no word of its own on the mode: `light` gives its colours itself. */
 const inDark = ":where(.dark, .dark *, :host(.dark) *):where(:not(.light))";
-const inside = `:where(.dark, ${["theme", "grays", "signals"]
+const inside = `:where(.dark, ${["theme", "grays", "signals", "contrast"]
   .map((kind) => `[class*="${kind}-"]`)
   .join(", ")})${inDark}`;
 
