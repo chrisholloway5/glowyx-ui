@@ -59,6 +59,20 @@ function Scene() {
           </ToolbarToggleGroup>
         </Toolbar>
       </section>
+      {/* The menu and the field both stay, and leave no room for the button of the rest. */}
+      <section data-testid="tight" style={{ width: 240 }}>
+        <Toolbar label="Tight" overflow="menu" variant="framed">
+          <ToolbarButton>Undo</ToolbarButton>
+          <ToolbarButton>Redo</ToolbarButton>
+          <Menu>
+            <ToolbarButton render={<MenuTrigger />}>Insert</ToolbarButton>
+            <MenuContent>
+              <MenuItem>Table</MenuItem>
+            </MenuContent>
+          </Menu>
+          <ToolbarInput label="Search" />
+        </Toolbar>
+      </section>
       <section data-testid="upright">
         <Toolbar label="Canvas" orientation="vertical">
           <Menu>

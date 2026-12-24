@@ -525,6 +525,60 @@ describe("a toolbar with a menu", () => {
     rerender(<Few names={["One", "Two", "Three"]} />);
     expect(inRow()).toEqual(["One", "Two", "Three"]);
   });
+
+  it("keeps the tool with the focus in a crowded row when others come before it", async () => {
+    stubWidths(130);
+    const { rerender } = render(<Few names={["One", "Two", "Three", "Four"]} />);
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowRight}");
+    const two = button("Two");
+    expect(two).toHaveFocus();
+    rerender(<Few names={["Zero", "Half", "One", "Two", "Three", "Four"]} />);
+    // The Tab stop is told about a moment later.
+    await Promise.resolve();
+    expect(two).toHaveFocus();
+    expect(inRow()).toContain("Two");
+    expect(stops()).toEqual(["Two"]);
+  });
+
+  it("keeps the tool with the Tab stop in the row when all tools are other ones", async () => {
+    stubWidths(130);
+    const { rerender } = render(<Few names={["One", "Two", "Three", "Four"]} />);
+    await userEvent.tab();
+    await userEvent.keyboard("{End}{ArrowLeft}");
+    expect(stops()).toEqual(["Two"]);
+    rerender(<Few names={["Five", "Six", "Seven", "Eight"]} />);
+    await waitFor(() => expect(stops()).toHaveLength(1));
+    expect(inRow()).toContain(stops()[0]);
+  });
+
+  it("leaves the other tools as they are when one before them comes or goes", async () => {
+    stubWidths(400);
+    const styles = (
+      <>
+        <ToolbarToggle>Bold</ToolbarToggle>
+        <ToolbarToggle>Italic</ToolbarToggle>
+      </>
+    );
+    const tools = (isChanged: boolean) => (
+      <Toolbar label="Text" overflow="menu">
+        {isChanged && <ToolbarButton>Save</ToolbarButton>}
+        {styles}
+        <ToolbarButton>Clear</ToolbarButton>
+      </Toolbar>
+    );
+    const { rerender } = render(tools(false));
+    await userEvent.click(button("Italic"));
+    const bold = button("Bold");
+    bold.focus();
+    rerender(tools(true));
+    expect(inRow()).toEqual(["Save", "Bold", "Italic", "Clear"]);
+    expect(button("Italic")).toHaveAttribute("aria-pressed", "true");
+    expect(bold).toHaveFocus();
+    rerender(tools(false));
+    expect(button("Italic")).toHaveAttribute("aria-pressed", "true");
+    expect(bold).toHaveFocus();
+  });
 });
 
 function LowTool() {

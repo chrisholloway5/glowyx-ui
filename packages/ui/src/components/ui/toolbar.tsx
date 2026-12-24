@@ -70,7 +70,7 @@ export interface ToolbarOwnProps {
   loopFocus?: boolean | undefined;
   /** For editors: pressing a tool with the pointer leaves the focus and the selection in the text. Default `false`. */
   keepSelection?: boolean | undefined;
-  /** Puts all tools out of use. They can still be reached and read. Default `false`. */
+  /** Puts all tools out of use but links. They can still be reached and read. Default `false`. */
   disabled?: boolean | undefined;
   /** The name of the button that opens the tools without room. Default `"More tools"`. */
   moreLabel?: string | undefined;
@@ -113,12 +113,10 @@ interface Entry {
 interface Unit {
   element: HTMLElement | null;
   entries: Map<string, Entry>;
-}
-interface UnitPlace {
   put: (id: string, entry: Entry) => void;
   drop: (id: string) => void;
 }
-const UnitContext = createContext<UnitPlace | null>(null);
+const UnitContext = createContext<Unit | null>(null);
 
 /** Tells the toolbar what this is, for its menu. After every render, as the words may be new ones. */
 function useEntry(element: RefObject<HTMLElement | null>, entry: Omit<Entry, "element">) {
@@ -132,48 +130,50 @@ const slotIn = (unit: Unit | undefined) =>
   (unit?.element?.firstElementChild as HTMLElement | undefined)?.dataset.slot;
 const isLine = (unit: Unit | undefined) => slotIn(unit) === "toolbar-separator";
 
-/** The children of a toolbar as they stand in the page, and how they leave the row. */
+/**
+ * The children of a toolbar as they stand in the page, and how they leave the row. By their keys: while
+ * rendering, the place of one may still be that of another.
+ */
 function createUnits() {
-  const units = new Map<number, Unit>();
-  const places = new Map<number, UnitPlace>();
+  const units = new Map<string, Unit>();
   const listeners = new Set<() => void>();
   const tell = () => {
     for (const listener of listeners) listener();
   };
-  const at = (index: number) => {
-    const unit = units.get(index) ?? { element: null, entries: new Map<string, Entry>() };
-    units.set(index, unit);
-    return unit;
-  };
   return {
-    at,
-    get: (index: number) => units.get(index),
+    get: (key: string) => units.get(key),
+    at(key: string) {
+      let unit = units.get(key);
+      if (!unit) {
+        const entries = new Map<string, Entry>();
+        unit = {
+          element: null,
+          entries,
+          put(id, entry) {
+            entries.set(id, entry);
+            tell();
+          },
+          drop(id) {
+            entries.delete(id);
+            tell();
+          },
+        };
+        units.set(key, unit);
+      }
+      return unit;
+    },
     listen(listener: () => void) {
       listeners.add(listener);
       return () => void listeners.delete(listener);
     },
-    place(index: number) {
-      let place = places.get(index);
-      if (!place) {
-        place = {
-          put(id, entry) {
-            at(index).entries.set(id, entry);
-            tell();
-          },
-          drop(id) {
-            at(index).entries.delete(id);
-            tell();
-          },
-        };
-        places.set(index, place);
-      }
-      return place;
-    },
+    /** The key of the child that holds a tool. */
+    keyOf: (tool: Element | null) =>
+      tool ? [...units].find(([, { element }]) => element?.contains(tool))?.[0] : undefined,
     /** The rank of each child for useOverflowItems: the lowest leaves first. `stop` holds the Tab stop. */
-    ranks(count: number, stop: number): number[] {
-      const all = Array.from({ length: count }, (_, index) => {
-        if (index === stop) return Infinity;
-        const entries = [...(units.get(index)?.entries.values() ?? [])];
+    ranks(keys: readonly string[], stop: string | undefined): Map<string, number> {
+      const all = keys.map((key) => {
+        if (key === stop) return Infinity;
+        const entries = [...(units.get(key)?.entries.values() ?? [])];
         const group = entries.find(({ kind }) => kind === "group");
         if (group?.priority !== undefined) return group.priority;
         const own = entries.map((entry) => {
@@ -185,13 +185,13 @@ function createUnits() {
         return Math.max(...own, own.length > 0 ? -Infinity : 0);
       });
       // A line leaves with the last tool on one of its sides.
-      const lines = all.flatMap((_, index) => (isLine(units.get(index)) ? [index] : []));
+      const lines = keys.flatMap((key, index) => (isLine(units.get(key)) ? [index] : []));
       lines.forEach((line, place) => {
         const before = all.slice((lines[place - 1] ?? -1) + 1, line);
-        const after = all.slice(line + 1, lines[place + 1] ?? count);
+        const after = all.slice(line + 1, lines[place + 1]);
         all[line] = Math.min(Math.max(0, ...before), Math.max(0, ...after));
       });
-      return all;
+      return new Map(keys.map((key, index) => [key, all[index] ?? 0]));
     },
   };
 }
@@ -244,13 +244,14 @@ const frames = {
   floating: `rounded-[calc(var(--radius)*0.75)] border border-border bg-popover p-1 text-popover-foreground ${popupClasses.shadow}`,
 };
 
-/** The children, also those in a fragment. */
-function flatten(children: ReactNode): ReactNode[] {
-  return Children.toArray(children).flatMap((child) =>
-    isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
-      ? flatten(child.props.children)
-      : [child],
-  );
+/** The children, out of their fragments. In each of those the keys begin anew, so theirs goes before. */
+function flatten(children: ReactNode, around = ""): { key: string; child: ReactNode }[] {
+  return Children.toArray(children).flatMap((child, at) => {
+    const key = `${around}${isValidElement(child) ? child.key : at}`;
+    return isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment
+      ? flatten(child.props.children, key)
+      : [{ key, child }];
+  });
 }
 
 /** Whether there are words in it. An icon has none, and what a component draws isn't known here. */
@@ -405,40 +406,40 @@ function MenuRow({
   const [units] = useState(createUnits);
   const row = useRef<HTMLDivElement>(null);
   /** Which child holds the Tab stop. It stays, or Tab would find no way in. */
-  const [stop, setStop] = useState(-1);
-  const [ranks, setRanks] = useState<readonly number[]>([]);
+  const [stop, setStop] = useState<string | undefined>(undefined);
+  const [ranks, setRanks] = useState<ReadonlyMap<string, number>>(() => new Map());
   const { ref, itemRef, moreRef, hidden } = useOverflowItems({
     count: all.length,
-    priority: (index) => ranks[index] ?? 0,
+    priority: (index) => ranks.get(all[index]?.key ?? "") ?? 0,
   });
 
   // What the children are is known only once they stand there.
   useIsomorphicLayoutEffect(() => {
-    const next = units.ranks(all.length, stop);
-    setRanks((now) => (now.join() === next.join() ? now : next));
+    const next = units.ranks(
+      all.map(({ key }) => key),
+      stop,
+    );
+    setRanks((now) => ([...now].join() === [...next].join() ? now : next));
   });
   // From the page itself, because Base UI tells nobody but its own parts which tool it is.
   useIsomorphicLayoutEffect(() => {
     const bar = row.current;
     if (!bar) return;
-    const find = () => {
-      const tool = bar.querySelector('[data-toolbar-item][tabindex="0"]');
-      setStop([...bar.children].findIndex((unit) => unit.contains(tool)));
-    };
+    const find = () => setStop(units.keyOf(bar.querySelector('[data-toolbar-item][tabindex="0"]')));
     find();
     if (typeof MutationObserver === "undefined") return;
     const observer = new MutationObserver(find);
     observer.observe(bar, { attributeFilter: ["tabindex"], subtree: true });
     return () => observer.disconnect();
-  }, []);
+  }, [units]);
 
   const useless = new Set<number>();
   if (hidden.size > 0) {
     // A line with nothing left on one of its sides.
     let last: number | undefined = -1;
-    all.forEach((_, index) => {
+    all.forEach(({ key }, index) => {
       if (hidden.has(index)) return;
-      if (!isLine(units.get(index))) {
+      if (!isLine(units.get(key))) {
         last = undefined;
       } else if (last === undefined) {
         last = index;
@@ -453,14 +454,15 @@ function MenuRow({
     <div
       ref={useMergedRefs<HTMLDivElement>(row, ref)}
       data-slot="toolbar-row"
-      // Before the script has run, all tools stand in the row, whatever its width.
-      className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-clip"
+      // It scrolls before the script has run, when all tools stand in it, and where those that stay need
+      // more than there is: the button of the menu would be out of reach.
+      className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none]"
     >
-      {all.map((child, index) => (
+      {all.map(({ key, child }, index) => (
         <UnitPlaceProvider
-          // biome-ignore lint/suspicious/noArrayIndexKey: toArray gave each child its own key, inside
-          key={index}
-          index={index}
+          // Its own, so that it keeps its state and the focus when a tool before it comes or goes.
+          key={key}
+          id={key}
           units={units}
           itemRef={itemRef(index)}
           isUseless={useless.has(index)}
@@ -474,8 +476,7 @@ function MenuRow({
             label={moreLabel}
             keepSelection={keepSelection}
             units={units}
-            count={all.length}
-            hidden={hidden}
+            places={all.map(({ key }, index) => ({ key, isHidden: hidden.has(index) }))}
           />
         </span>
       )}
@@ -484,13 +485,13 @@ function MenuRow({
 }
 
 function UnitPlaceProvider({
-  index,
+  id,
   units,
   itemRef,
   isUseless,
   children,
 }: {
-  index: number;
+  id: string;
   units: Units;
   itemRef: (element: HTMLElement | null) => void;
   isUseless: boolean;
@@ -499,12 +500,12 @@ function UnitPlaceProvider({
   // The same function each time, or the row would be measured again and again.
   const ref = useCallback(
     (element: HTMLElement | null) => {
-      const unit = units.at(index);
+      const unit = units.at(id);
       unit.element = element;
       // A spacer takes what is left over, so its width says nothing of the room that is needed.
       if (!element || slotIn(unit) !== "toolbar-spacer") itemRef(element);
     },
-    [index, units, itemRef],
+    [id, units, itemRef],
   );
   return (
     <span
@@ -520,9 +521,15 @@ function UnitPlaceProvider({
         "print:static! print:visible!",
       )}
     >
-      <UnitContext.Provider value={units.place(index)}>{children}</UnitContext.Provider>
+      <UnitContext.Provider value={units.at(id)}>{children}</UnitContext.Provider>
     </span>
   );
+}
+
+/** A child of the toolbar, by its key. */
+interface Place {
+  key: string;
+  isHidden: boolean;
 }
 
 function MoreMenu({
@@ -533,8 +540,7 @@ function MoreMenu({
   label: string;
   keepSelection: boolean;
   units: Units;
-  count: number;
-  hidden: ReadonlySet<number>;
+  places: readonly Place[];
 }) {
   const before = useRef<HTMLElement | null>(null);
   // In a toolbar out of use, too, people can open it and read what there is.
@@ -570,15 +576,7 @@ function MoreMenu({
 }
 
 /** Drawn while the menu is open, from what the tools in the row have told. */
-function MoreItems({
-  units,
-  count,
-  hidden,
-}: {
-  units: Units;
-  count: number;
-  hidden: ReadonlySet<number>;
-}) {
+function MoreItems({ units, places }: { units: Units; places: readonly Place[] }) {
   const [, redraw] = useReducer((times: number) => times + 1, 0);
   useEffect(() => {
     redraw();
@@ -588,10 +586,10 @@ function MoreItems({
   const rows: ReactNode[] = [];
   /** Whether something parts the next tools from those before them. */
   let parted = false;
-  for (let index = 0; index < count; index++) {
-    const unit = units.get(index);
+  for (const { key, isHidden } of places) {
+    const unit = units.get(key);
     if (isLine(unit)) parted = true;
-    if (!unit || !hidden.has(index)) continue;
+    if (!unit || !isHidden) continue;
     const entries = [...unit.entries].sort(([, a], [, b]) =>
       a.element && b.element && a.element.compareDocumentPosition(b.element) & 4 ? -1 : 1,
     );

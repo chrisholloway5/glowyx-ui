@@ -55,7 +55,7 @@ const toolbarProps = {
   disabled: {
     type: "boolean",
     default: "false",
-    description: "Puts all tools out of use. They can still be reached and read.",
+    description: "Puts all tools out of use but links. They can still be reached and read.",
   },
   moreLabel: {
     type: "string",
@@ -220,7 +220,7 @@ export default {
     {
       id: "menu",
       title: "Tools without room",
-      text: 'With `overflow="menu"` each child of the toolbar moves as a whole, so a group stays together. A toggle becomes an item with a check. An item presses the tool itself, which stays in the page unseen: its handlers and its state need nothing more. The tool that Tab leads to always stays in the row, and so do a field and a tool with a popup of its own, unless you give them a `menuItem`.',
+      text: 'With `overflow="menu"` each child of the toolbar moves as a whole, so a group stays together. A toggle becomes an item with a check. An item presses the tool itself, which stays in the page unseen: its handlers and its state need nothing more. The tool that Tab leads to always stays in the row, and so do a field and a tool with a popup of its own, unless you give them a `menuItem`. Where those that stay need more than there is, the row scrolls.',
     },
     {
       id: "popups",

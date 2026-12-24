@@ -100,6 +100,24 @@ test("a tool that has the focus isn't hidden", async ({ page }) => {
   await expect(page.getByTestId("narrow").getByRole("button", { name: "Undo" })).toBeFocused();
 });
 
+test("the button of the menu can be reached where the tools that stay fill the row", async ({
+  page,
+}) => {
+  await open(page);
+  const bar = page.getByTestId("tight").getByRole("toolbar");
+  await bar.hover();
+  await page.mouse.wheel(300, 0);
+  const button = bar.getByRole("button", { name: "More tools" });
+  await expect
+    .poll(async () => {
+      const [own, around] = [await button.boundingBox(), await bar.boundingBox()];
+      return (own?.x ?? 0) + (own?.width ?? 0) <= (around?.x ?? 0) + (around?.width ?? 0);
+    })
+    .toBe(true);
+  await button.click();
+  await expect(page.getByRole("menuitem", { name: "Redo" })).toBeVisible();
+});
+
 test("in an upright bar the arrows move on, past a tool with a menu too", async ({ page }) => {
   await open(page);
   const upright = page.getByTestId("upright");
