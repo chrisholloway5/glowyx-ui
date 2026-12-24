@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
-import { createRef } from "react";
-import { renderToString } from "react-dom/server";
+import { createRef, type ReactElement } from "react";
+import { renderToStaticMarkup, renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import { Sparkline } from "./sparkline.js";
@@ -286,6 +286,158 @@ describe("Sparkline", () => {
       "sparkline-point",
       "sparkline-dot",
     ]);
+  });
+
+  it("draws the same markup as ever without its newer props", () => {
+    // The id is React's own.
+    const html = (sparkline: ReactElement) =>
+      renderToStaticMarkup(sparkline).replace(/(id="|#)[^")]+/g, "$1id");
+    expect(html(<Sparkline data={[12, 18, 15]} />)).toMatchInlineSnapshot(
+      `"<span data-slot="sparkline" aria-hidden="true" class="relative inline-block h-8 w-24 shrink-0 align-middle"><span data-slot="sparkline-plot" class="absolute inset-0.75 [print-color-adjust:exact]"><svg data-slot="sparkline-svg" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible"><path data-slot="sparkline-line" d="M0 100C16.667 50 33.333 0 50 0C66.667 0 83.333 25 100 50" class="fill-none stroke-[1.5] stroke-(--chart-color) [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]" style="--chart-color:var(--chart-1, oklch(0.5 0.22 265))"></path></svg><span data-slot="sparkline-dot" class="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card forced-colors:bg-[CanvasText]" style="--chart-color:var(--chart-1, oklch(0.5 0.22 265));left:100%;top:50%"></span></span></span>"`,
+    );
+    expect(
+      html(<Sparkline data={[1, null, 3, 4]} area color="tomato" label="Visits" />),
+    ).toMatchInlineSnapshot(
+      `"<span data-slot="sparkline" role="img" aria-label="Visits" class="relative inline-block h-8 w-24 shrink-0 align-middle"><span data-slot="sparkline-plot" class="absolute inset-0.75 [print-color-adjust:exact]"><svg data-slot="sparkline-svg" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible"><linearGradient id="id" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:tomato;stop-opacity:0.24"></stop><stop offset="1" style="stop-color:tomato;stop-opacity:0"></stop></linearGradient><path data-slot="sparkline-area" d="M66.667 33.333C77.778 22.222 88.889 11.111 100 0L100 100L66.667 100Z" fill="url(#id)"></path><path data-slot="sparkline-line" d="M66.667 33.333C77.778 22.222 88.889 11.111 100 0" class="fill-none stroke-[1.5] stroke-(--chart-color) [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]" style="--chart-color:tomato"></path></svg><span data-slot="sparkline-point" class="absolute size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) forced-colors:bg-[CanvasText]" style="--chart-color:tomato;left:0%;top:100%"></span><span data-slot="sparkline-dot" class="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--chart-color) ring-2 ring-card forced-colors:bg-[CanvasText]" style="--chart-color:tomato;left:100%;top:0%"></span></span></span>"`,
+    );
+  });
+
+  /** The bars of a path, each as [left, right, top, bottom] in percent. */
+  const barsOf = (path: Element) =>
+    (path.getAttribute("d")?.match(/M[^Z]+/g) ?? []).map((bar) => {
+      const [x, y, width, to] = (bar.match(/-?[\d.]+/g) ?? []).map(Number) as [
+        number,
+        number,
+        number,
+        number,
+      ];
+      return [x, x + width, Math.min(y, to), Math.max(y, to)];
+    });
+  const bars = () => all("sparkline-bars").flatMap(barsOf);
+
+  it("stands its bars on zero, also when the scale is said to begin higher", () => {
+    const { rerender } = render(<Sparkline variant="bar" data={[50, 100, 75]} />);
+    const feet = () => new Set(bars().map(([, , , bottom]) => bottom));
+    expect(feet()).toEqual(new Set([100]));
+    expect(bars().map(([, , top]) => top)).toEqual([50, 0, 25]);
+    rerender(<Sparkline variant="bar" data={[50, 100, 75]} min={40} />);
+    expect(feet()).toEqual(new Set([100]));
+    expect(bars().map(([, , top]) => top)).toEqual([50, 0, 25]);
+    // Below zero they hang from it.
+    rerender(<Sparkline variant="bar" data={[50, -50]} mark="none" />);
+    expect(bars().map(([, , ...ends]) => ends)).toEqual([
+      [0, 50],
+      [50, 100],
+    ]);
+  });
+
+  it("singles out the last bar, the extremes or none", () => {
+    const counts = () => [
+      all("sparkline-bars")
+        .filter((path) => path.hasAttribute("data-marked"))
+        .flatMap(barsOf).length,
+      bars().length,
+    ];
+    const data = [3, 9, 1, 5];
+    const { rerender } = render(<Sparkline variant="bar" data={data} />);
+    expect(counts()).toEqual([1, 4]);
+    rerender(<Sparkline variant="bar" data={data} mark="extremes" />);
+    expect(counts()).toEqual([2, 4]);
+    rerender(<Sparkline variant="bar" data={data} mark="none" />);
+    expect(counts()).toEqual([4, 4]);
+  });
+
+  it("joins neighbours when there are too many bars for a word", () => {
+    const data = Array.from({ length: 100 }, (_, i) => (i < 50 ? 10 : 20));
+    const { rerender } = render(<Sparkline variant="bar" size="lg" data={data} />);
+    expect(bars()).toHaveLength(60);
+    // By their mean: none is higher than the highest value.
+    expect(new Set(bars().map(([, , top]) => top))).toEqual(new Set([50, 0]));
+    rerender(<Sparkline variant="bar" size="sm" data={data} />);
+    expect(bars()).toHaveLength(20);
+  });
+
+  it("draws wins and losses as long as each other, and a zero as a short line", () => {
+    render(
+      <Sparkline
+        variant="win-loss"
+        data={[3, -1, 0, null, 120]}
+        mark="none"
+        band={{ from: 0, to: 9 }}
+      />,
+    );
+    const heights = bars().map(([, , top = 0, bottom = 0]) => bottom - top);
+    // Losses are a path of their own, because they are hollow.
+    expect(heights).toEqual([45, 4, 45, 45]);
+    expect(all("sparkline-bars")[1]).toHaveClass("fill-none");
+    expect(all("sparkline-band")).toHaveLength(0);
+  });
+
+  it("holds each value until the next in steps", () => {
+    render(<Sparkline variant="step" data={[1, 3, 2]} />);
+    expect(pointsOf(part("sparkline-line"))).toHaveLength(5);
+    expect(part("sparkline-line").getAttribute("d")).toBe("M0 100L50 100L50 0L100 0L100 50");
+  });
+
+  it("keeps a target and a normal range in sight, wherever the data is", () => {
+    render(<Sparkline data={[4, 6]} target={10} band={{ from: 0, to: 5 }} />);
+    expect(part("sparkline-target").getAttribute("d")).toBe("M0 0H100");
+    expect(part("sparkline-band").getAttribute("d")).toBe("M0 50H100V100H0Z");
+    expect(part("sparkline-dot").style.top).toBe("40%");
+  });
+
+  it("cuts at the edge what lies outside a scale it is given", () => {
+    render(<Sparkline data={[0, 200]} min={0} max={100} />);
+    expect(part("sparkline-dot").style.top).toBe("0%");
+    expect(part("sparkline-svg")).toHaveClass("overflow-hidden");
+  });
+
+  it("marks the highest and the lowest value, or none", () => {
+    const places = () => all("sparkline-dot").map(({ style }) => style.top);
+    const { rerender } = render(<Sparkline data={[2, 5, 1, 3]} mark="extremes" />);
+    expect(places()).toEqual(["0%", "100%"]);
+    rerender(<Sparkline data={[4, 4]} mark="extremes" />);
+    expect(places()).toEqual(["50%"]);
+    rerender(<Sparkline data={[1, 2, null, 3]} mark="none" />);
+    expect(places()).toEqual([]);
+    // Nothing else would show the last one.
+    expect(all("sparkline-point")).toHaveLength(1);
+  });
+
+  it("takes the colour of the sign", () => {
+    const colours = (slot: string) =>
+      all(slot).map(({ style }) => style.getPropertyValue("--chart-color"));
+    const { rerender } = render(<Sparkline data={[1, 2]} tone="sign" />);
+    const [up] = colours("sparkline-line");
+    rerender(<Sparkline data={[2, 1]} tone="sign" />);
+    const [down] = colours("sparkline-line");
+    expect(up).not.toBe(down);
+    rerender(<Sparkline variant="bar" data={[2, -1]} tone="sign" mark="none" />);
+    expect(colours("sparkline-bars")).toEqual([up, down]);
+  });
+
+  it("names itself by its data when asked", () => {
+    const name = () => screen.getByRole("img").getAttribute("aria-label");
+    const { rerender } = render(<Sparkline data={[12, 40, null, 31]} summary />);
+    expect(name()).toBe("From 12 to 31, highest 40");
+    rerender(<Sparkline data={[1, -1, 0, 2]} variant="win-loss" summary />);
+    expect(name()).toBe("2 above zero, 1 below, 1 at zero");
+    rerender(<Sparkline data={[]} summary />);
+    expect(name()).toBe("No data");
+    rerender(<Sparkline data={[7, 7]} summary format={{ style: "currency", currency: "USD" }} />);
+    expect(name()).toBe("$7.00 throughout");
+    rerender(
+      <Sparkline
+        data={[1.5, 2.5]}
+        summary
+        locale="de-DE"
+        text={{ change: "Von {first} auf {last}" }}
+      />,
+    );
+    expect(name()).toBe("Von 1,5 auf 2,5");
+    // A name of one's own goes first.
+    rerender(<Sparkline data={[1, 2]} summary label="Orders" />);
+    expect(name()).toBe("Orders");
   });
 
   it("server-renders without touching window", () => {
