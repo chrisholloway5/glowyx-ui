@@ -11,6 +11,7 @@ import { panels } from "./panels.ts";
 import { pictureList } from "./pictures.ts";
 import { searchStart } from "./search.ts";
 import { themePages } from "./theme.ts";
+import { themeData } from "./theme-data.ts";
 import type { PageWriter } from "./types.ts";
 import { variablePages } from "./variables.ts";
 
@@ -23,6 +24,7 @@ export const pageWriters = {
   search: searchStart,
   block: blockPages,
   theme: themePages,
+  "theme-data": themeData,
   variables: variablePages,
   font: fontPages,
   icons: iconPages,

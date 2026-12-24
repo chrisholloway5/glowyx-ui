@@ -118,6 +118,12 @@ export function exactOklch(hex: string): Oklch {
   return written(4, 5, 2);
 }
 
+/** The hex of a colour that a theme's file writes: what a screen shows of it. */
+export function exactHex(text: string | undefined): string | undefined {
+  const color = readOklch(text);
+  return color && rgbToHex(oklchToRgb(color));
+}
+
 /** `top` at `alpha` over `under`, blended as the browser blends layers. */
 export function over(top: Rgb, alpha: number, under: Rgb): Rgb {
   return top.map((v, i) => v * alpha + (under[i] ?? 0) * (1 - alpha)) as unknown as Rgb;
