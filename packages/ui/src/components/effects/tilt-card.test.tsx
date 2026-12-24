@@ -162,25 +162,42 @@ describe("text on Tilt Card's light", () => {
   const token = (mode: string, name: string) =>
     new RegExp(`--${name}: ([^;]+);`).exec(mode)?.[1] ?? "";
 
-  it.each([
-    ["light", light],
-    ["dark", dark],
-  ])("keeps 4.5:1 in %s mode", (_, mode) => {
+  it.each(
+    [
+      ["light", light],
+      ["dark", dark],
+    ].flatMap(([name = "", mode = ""]) =>
+      [
+        ["muted-foreground", "card"],
+        ["muted-foreground", "muted"],
+        ["muted-foreground", "secondary"],
+        ["muted-foreground", "accent"],
+        ["primary", "card"],
+        ["destructive", "card"],
+      ].map(([ink = "", surface = ""]) => ({ name, mode, ink, surface })),
+    ),
+  )("keeps 4.5:1 for $ink on $surface in $name mode", ({ name, mode, ink, surface }) => {
     render(<TiltCard>Text</TiltCard>);
     // The strengths come from the effect's own CSS, so that a change there is judged here.
     const css = [...document.querySelectorAll("style")].map((el) => el.textContent).join("");
     const through = 1 - Number(/\[data-tilt-card-paper\]\{[^}]*opacity:([\d.]+)/.exec(css)?.[1]);
+    const edge = (n: number) => {
+      const less = new RegExp(`color-${n}\\) calc\\(100% - (\\d+)%\\*var\\(--glow-dark,0\\)\\)`);
+      const found = Number(less.exec(css)?.[1]);
+      expect(found).toBeGreaterThan(0);
+      return through * (name === "dark" ? 1 - found / 100 : 1);
+    };
     const field = Number(/color-1\) (\d+)%/.exec(css)?.[1]) / 100;
     for (const [glow, strength] of [
       ["glow-1", through * field],
-      ["glow-2", through],
-      ["glow-3", through],
+      ["glow-2", edge(2)],
+      ["glow-3", edge(3)],
     ] as const) {
       const lit = interpolate(
-        [token(mode, "card"), clampRgb(token(mode, glow)) ?? ""],
+        [token(mode, surface), clampRgb(token(mode, glow)) ?? ""],
         "rgb",
       )(strength);
-      const ratio = wcagContrast(token(mode, "muted-foreground"), lit);
+      const ratio = wcagContrast(token(mode, ink), lit);
       expect(ratio, glow).toBeGreaterThanOrEqual(4.5);
     }
   });

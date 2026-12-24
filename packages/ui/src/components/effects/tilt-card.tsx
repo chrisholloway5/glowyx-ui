@@ -11,8 +11,13 @@ import { cobalt, coral, pickColors, sun } from "../../lib/glow.js";
 
 const defaultColors = [cobalt, coral, sun] as const;
 
+// Half as strong in dark mode, where both colours are far lighter than the card.
+const edgeColour = (n: 2 | 3) =>
+  `color-mix(in oklab,var(--glowyx-tilt-card-color-${n}) calc(100% - 50%*var(--glow-dark,0)),transparent)`;
+
 // The light lies behind the words, and paper that lets a fifth of it through lies on the light. Only
-// the outermost pixel is bare. So the default colours keep 4.5:1 for muted text, in both modes.
+// the outermost pixel is bare. So the default colours keep 4.5:1 for muted text in both modes, on
+// `muted`, `secondary` and `accent` too.
 // Paper that stopped a pixel short instead would have a layer's edge there, and Chromium draws the
 // lit line in steps along it as the card turns.
 const styles = [
@@ -23,8 +28,8 @@ const styles = [
   "[data-tilt-card-glare]{--glowyx-tilt-card-edge:calc(78% + var(--glowyx-tilt-card-slide,0%));",
   "background:linear-gradient(108deg,transparent calc(var(--glowyx-tilt-card-edge) - 32%),",
   "color-mix(in oklab,var(--glowyx-tilt-card-color-1) 70%,transparent) calc(var(--glowyx-tilt-card-edge) - 3px),",
-  "var(--glowyx-tilt-card-color-2) calc(var(--glowyx-tilt-card-edge) - 2px),",
-  "var(--glowyx-tilt-card-color-3) calc(var(--glowyx-tilt-card-edge) - 1px),",
+  `${edgeColour(2)} calc(var(--glowyx-tilt-card-edge) - 2px),`,
+  `${edgeColour(3)} calc(var(--glowyx-tilt-card-edge) - 1px),`,
   "transparent var(--glowyx-tilt-card-edge))}",
   "[data-tilt-card-paper]{background:inherit;background-clip:padding-box;opacity:.8}",
   // Without script and with reduced motion, nothing follows the pointer: the light fades in on hover.
