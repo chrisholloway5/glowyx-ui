@@ -26,7 +26,6 @@ import {
 import {
   Combobox,
   ComboboxContent,
-  type ComboboxContentProps,
   ComboboxEmpty,
   ComboboxGroup,
   ComboboxGroupLabel,
@@ -378,7 +377,7 @@ function search(index: readonly Entry[], typed: string, locale: Intl.LocalesArgu
     .map(({ option }) => option);
 }
 
-export interface TimeZoneSelectOwnProps {
+export interface TimeZoneSelectOwnProps extends Pick<BaseCombobox.Portal.Props, "container"> {
   /** The id of the chosen zone, such as "Europe/London", or `null`. An old id is given back as it is. */
   value?: TimeZoneId | null | undefined;
   /** The zone at the start, and after a form's reset. */
@@ -426,8 +425,6 @@ export interface TimeZoneSelectOwnProps {
   onOpenChange?:
     | ((open: boolean, details: BaseCombobox.Root.ChangeEventDetails) => void)
     | undefined;
-  /** The element the list is rendered into. Default: the page's body. */
-  container?: ComboboxContentProps["container"] | undefined;
 }
 
 export type TimeZoneSelectProps = TimeZoneSelectOwnProps &

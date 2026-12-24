@@ -179,7 +179,9 @@ export default {
   keywords: ["calendar", "month grid", "custom calendar", "useCalendarMonths", "week numbers"],
   imports: ["CalendarFrame", "useCalendarMonths"],
   usage:
-    'const [day, setDay] = useState<string | null>(null);\nconst calendar = useCalendarMonths({\n  selected: day,\n  dayState: (date) => ({ selected: date === day }),\n  onDayPress: setDay,\n});\n\n<CalendarFrame aria-label="Day of arrival" calendar={calendar} />',
+    'export function ArrivalCalendar() {\n  const [day, setDay] = useState<string | null>(null);\n  const calendar = useCalendarMonths({\n    selected: day,\n    dayState: (date) => ({ selected: date === day }),\n    onDayPress: setDay,\n  });\n\n  return <CalendarFrame aria-label="Day of arrival" calendar={calendar} />;\n}',
+  usageImports: [{ from: "react", names: ["useState"] }],
+  clientUsage: true,
   examples: ["calendar-parts-own", "calendar-parts-week", "calendar-parts-legend"],
   exampleTitles: {
     "calendar-parts-own": "Something of your own on each day",
