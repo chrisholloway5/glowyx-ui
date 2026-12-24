@@ -74,7 +74,10 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function
 });
 
 /** What an action item, a link item and a submenu trigger share. */
-const itemClasses = cn(popupClasses.item, "pe-2 [&_svg]:size-4 [&_svg]:shrink-0");
+const itemClasses = cn(
+  popupClasses.item,
+  "pe-2 [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+);
 
 export interface MenuItemProps extends BaseMenu.Item.Props {
   /**

@@ -476,6 +476,22 @@ test("an icon is 16px in every kind of item, and the rows are as high as each ot
   expect((await measure(option)).icon).toEqual([16, 16]);
 });
 
+test("a Sparkline in a menu item fills its own box, not an icon's", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Marks" }).click();
+  await popup(page);
+  const plot = itemOf(page, "Visits").locator("[data-slot=sparkline-plot]");
+  const { line, box } = await plot.evaluate((el) => {
+    const size = (part: Element) => {
+      const { width, height } = part.getBoundingClientRect();
+      return [width, height];
+    };
+    return { line: size(el.querySelector("svg") as Element), box: size(el) };
+  });
+  expect(box[0]).toBeGreaterThan(30);
+  expect(line).toEqual(box);
+});
+
 for (const { name, show, item } of lists) {
   test(`${name}'s separator is as wide as its items`, async ({ page }) => {
     await open(page);

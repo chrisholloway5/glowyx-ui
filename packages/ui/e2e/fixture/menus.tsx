@@ -46,6 +46,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
+  Sparkline,
 } from "glowyx-ui";
 import { FileIcon, TrashIcon } from "lucide-react";
 import { useState } from "react";
@@ -325,6 +326,9 @@ function App() {
         <MenuContent>
           <MenuItem>
             <FileIcon aria-hidden="true" /> Plain
+          </MenuItem>
+          <MenuItem>
+            Visits <Sparkline data={[3, 5, 4, 8]} aria-label="Visits, going up" />
           </MenuItem>
           <MenuCheckboxItem>
             <FileIcon aria-hidden="true" /> Check
