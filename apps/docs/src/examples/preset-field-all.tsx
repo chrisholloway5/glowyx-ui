@@ -29,19 +29,21 @@ export default function PresetFieldAll() {
             <FieldLabel>Guest</FieldLabel>
             <Input defaultValue="Ana Silva" autoComplete="off" />
           </Field>
-          <Select items={rooms} defaultValue="garden">
-            <SelectFieldLabel>Room</SelectFieldLabel>
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {rooms.map(({ value, label }) => (
-                <SelectItem key={value} value={value}>
-                  {label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <Field>
+            <Select items={rooms} defaultValue="garden">
+              <SelectFieldLabel>Room</SelectFieldLabel>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {rooms.map(({ value, label }) => (
+                  <SelectItem key={value} value={value}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
           <Field name="nights">
             <FieldLabel>Nights</FieldLabel>
             <NumberField defaultValue={3} min={1} />
