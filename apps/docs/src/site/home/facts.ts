@@ -1,7 +1,7 @@
 /** What the front page says of the library, worked out from the lists. For server files and tests. */
 import type { DrawnItem } from "../../content/item.ts";
 import { categories, hasPage, isDrawn, themeSort } from "../../content/kinds.ts";
-import { onNpm } from "../../content/on-npm.ts";
+import { isReleased, onNpm } from "../../content/on-npm.ts";
 import { allPages } from "../../content/pages.ts";
 import { counts } from "../../lists/counts.ts";
 import { items } from "../../lists/items.ts";
@@ -69,8 +69,7 @@ export const facts: readonly Fact[] = [
 const drawn = items.filter(isDrawn);
 const published = drawn.filter(({ id }) => onNpm(id)).length;
 
-/** npm holds the package's name with an empty 0.0.0 until its first release. */
-const released = process.env.NPM_VERSION !== "0.0.0";
+const released = isReleased();
 
 /** How many of the components npm has today, and how many can only be copied yet. */
 export const npm = { released, published, newest: released ? drawn.length - published : 0 };
