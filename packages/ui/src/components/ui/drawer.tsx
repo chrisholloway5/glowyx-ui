@@ -3,7 +3,7 @@
 import { Drawer as BaseDrawer } from "@base-ui/react/drawer";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
-import { forwardRef, type ReactNode, type RefAttributes } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { dialogClasses, keepOpenOnToastPress } from "../../lib/dialog-frame.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -67,7 +67,7 @@ export const DrawerTrigger = forwardRef<HTMLButtonElement, DrawerTriggerProps>(
 ) as {
   <Payload = unknown>(
     props: DrawerTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
-  ): ReactNode;
+  ): ReactElement;
   displayName?: string | undefined;
 };
 

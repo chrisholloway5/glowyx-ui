@@ -1,7 +1,7 @@
 "use client";
 
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import { forwardRef, type ReactNode, type RefAttributes } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
@@ -25,7 +25,7 @@ export const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>
   },
 ) as <Payload = unknown>(
   props: TooltipTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
-) => ReactNode;
+) => ReactElement;
 
 export interface TooltipContentProps
   extends BaseTooltip.Popup.Props,

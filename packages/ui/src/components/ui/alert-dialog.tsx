@@ -2,7 +2,7 @@
 
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import { cn } from "cn";
-import { forwardRef, type ReactNode, type RefAttributes } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { dialogClasses } from "../../lib/dialog-frame.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
@@ -30,7 +30,7 @@ export const AlertDialogTrigger = forwardRef<HTMLButtonElement, AlertDialogTrigg
 ) as {
   <Payload = unknown>(
     props: AlertDialogTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
-  ): ReactNode;
+  ): ReactElement;
   displayName?: string | undefined;
 };
 

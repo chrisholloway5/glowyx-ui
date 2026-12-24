@@ -4,7 +4,7 @@ import { cn } from "cn";
 import {
   type ForwardedRef,
   forwardRef,
-  type ReactNode,
+  type ReactElement,
   type RefAttributes,
   useId,
   useMemo,
@@ -395,4 +395,4 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
 /** Parts of a whole as a ring, with a legend that lists each value and its share. */
 export const DonutChart = Chart as unknown as <T extends object>(
   props: DonutChartProps<T> & RefAttributes<HTMLElement>,
-) => ReactNode;
+) => ReactElement;

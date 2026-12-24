@@ -6,7 +6,7 @@ import {
   type ForwardedRef,
   Fragment,
   forwardRef,
-  type ReactNode,
+  type ReactElement,
   type RefAttributes,
   useId,
   useMemo,
@@ -398,4 +398,4 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function BarChart(
 /** Bars that compare categories or periods, as columns or as ranked rows, with up to three series in each group. */
 export const BarChart = Chart as unknown as <T extends object>(
   props: BarChartProps<T> & RefAttributes<HTMLElement>,
-) => ReactNode;
+) => ReactElement;

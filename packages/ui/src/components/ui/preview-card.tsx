@@ -2,7 +2,7 @@
 
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import { cn } from "cn";
-import { forwardRef, type ReactNode, type RefAttributes } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
@@ -29,7 +29,7 @@ export const PreviewCardTrigger = forwardRef<HTMLAnchorElement, PreviewCardTrigg
   },
 ) as <Payload = unknown>(
   props: PreviewCardTriggerProps<Payload> & RefAttributes<HTMLAnchorElement>,
-) => ReactNode;
+) => ReactElement;
 
 export interface PreviewCardContentProps
   extends BasePreviewCard.Popup.Props,

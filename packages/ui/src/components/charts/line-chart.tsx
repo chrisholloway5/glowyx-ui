@@ -3,7 +3,7 @@
 import {
   type ForwardedRef,
   forwardRef,
-  type ReactNode,
+  type ReactElement,
   type RefAttributes,
   useId,
   useMemo,
@@ -295,4 +295,4 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function LineChart(
 /** A trend over an ordered axis, with up to five series, any of which can fill the area beneath it. */
 export const LineChart = Chart as unknown as <T extends object>(
   props: LineChartProps<T> & RefAttributes<HTMLElement>,
-) => ReactNode;
+) => ReactElement;

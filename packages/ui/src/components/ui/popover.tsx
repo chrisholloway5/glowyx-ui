@@ -2,7 +2,7 @@
 
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { cn } from "cn";
-import { forwardRef, type ReactNode, type RefAttributes } from "react";
+import { forwardRef, type ReactElement, type RefAttributes } from "react";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 
@@ -18,7 +18,7 @@ export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>
   },
 ) as <Payload = unknown>(
   props: PopoverTriggerProps<Payload> & RefAttributes<HTMLButtonElement>,
-) => ReactNode;
+) => ReactElement;
 
 const popoverClasses = [
   "flex w-72 flex-col gap-3 p-4",
