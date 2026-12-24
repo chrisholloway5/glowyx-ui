@@ -10,7 +10,7 @@ import { type ControlProps, isOptional, Name, nameId, Row } from "./row";
 
 function SwitchControl({ control, value, onChange }: ControlProps) {
   return (
-    <label className="flex min-h-8 cursor-pointer items-center justify-between gap-3">
+    <label className="flex min-h-8 cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-1">
       <Name control={control} />
       <Switch
         id={controlId(control.part, control.prop)}

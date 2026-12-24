@@ -1,6 +1,7 @@
 "use client";
 
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { WithBreaks } from "../with-breaks";
 import { type Control, controlId, TEXT } from "./control.ts";
 
 /** What each kind of control is drawn from. */
@@ -27,14 +28,9 @@ export function Name({ control, id = nameId(control) }: { control: Control; id?:
     );
   }
   return (
-    <span id={id} className="wrap-anywhere font-mono text-code">
-      {/* A long name breaks before a capital. */}
-      {control.prop.split(/(?=[A-Z])/).map((part, index) => (
-        <Fragment key={part}>
-          {index > 0 ? <wbr /> : null}
-          {part}
-        </Fragment>
-      ))}
+    // Large text puts what stands beside a name under it, before the name breaks.
+    <span id={id} className="wrap-break-word max-w-full font-mono text-code">
+      <WithBreaks>{control.prop}</WithBreaks>
     </span>
   );
 }

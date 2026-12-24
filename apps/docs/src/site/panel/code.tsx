@@ -109,7 +109,7 @@ export function PanelCode({
             aria-expanded={open}
             aria-controls="usage"
             onClick={() => setOpen(!open)}
-            className="text-muted-foreground hover:bg-background hover:text-foreground"
+            className="h-auto min-h-8 whitespace-normal text-start text-muted-foreground hover:bg-background hover:text-foreground"
           >
             {open ? "Show fewer lines" : `Show all ${lines} lines`}
           </Button>
