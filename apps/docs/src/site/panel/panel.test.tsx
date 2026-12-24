@@ -175,8 +175,9 @@ describe("a panel's controls", () => {
     await go("control-Button-loading");
     const sought = await screen.findByRole("switch", { name: "loading" });
     await waitFor(() => expect(document.activeElement).toBe(sought));
+    press("outline");
     await go("control-Button-variant");
-    const chosen = screen.getByRole("button", { name: "default" });
+    const chosen = screen.getByRole("button", { name: "outline" });
     await waitFor(() => expect(document.activeElement).toBe(chosen));
     location.hash = "";
   });

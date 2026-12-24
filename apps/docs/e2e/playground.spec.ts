@@ -177,6 +177,8 @@ test("has no Pause where the system asks for less motion, and says why", async (
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "aurora");
   await expect(panelOf(page).getByText("Your system asks for less motion")).toBeVisible();
+  const how = panelOf(page).getByRole("link", { name: "How to see it move" });
+  await expect(how).toHaveAttribute("href", "/docs/motion/#reduced-motion");
   await expect(panelOf(page).getByRole("button", { name: /^(Pause|Play)/ })).toBeHidden();
 });
 

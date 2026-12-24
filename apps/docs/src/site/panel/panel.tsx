@@ -15,6 +15,7 @@ import { LoadFailed } from "../load-failed";
 import { MadeUpLinks } from "../made-up-links";
 import { useMotionPaused } from "../motion";
 import { MotionNote } from "../motion-note";
+import { SiteLink } from "../site-link";
 import { WithBreaks } from "../with-breaks";
 import { PanelCode } from "./code";
 import {
@@ -86,9 +87,10 @@ class Safe extends Component<{ given: Given; children: ReactNode }, { failed: bo
   }
 }
 
-/** What takes the focus in a control: the chosen one of its chips, or else its first field. */
+const PRESSED = '[aria-pressed="true"]';
+/** What takes the focus in a control. In a group of chips the pressed one goes before the first. */
 const FIELD =
-  '[aria-pressed="true"], [role="switch"], [role="combobox"], [type="range"], [aria-pressed], input:not([type="color"], [aria-hidden="true"])';
+  '[role="switch"], [role="combobox"], [type="range"], [aria-pressed], input:not([type="color"], [aria-hidden="true"])';
 /** Frames to wait for a control whose file is still on its way. */
 const PATIENCE = 120;
 
@@ -224,7 +226,8 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
       cancelAnimationFrame(frame);
       const lead = (tries: number) => {
         const row = document.querySelector(`[data-control="${id}"]`);
-        const field = row?.querySelector<HTMLElement>(FIELD);
+        const field =
+          row?.querySelector<HTMLElement>(PRESSED) ?? row?.querySelector<HTMLElement>(FIELD);
         if (row && field) show(row, field);
         else if (tries > 0) frame = requestAnimationFrame(() => lead(tries - 1));
       };
@@ -396,7 +399,13 @@ export function Panel({ title, stage, controls, template, moves, children }: Pan
         {moves ? (
           <p className="hidden border-border border-t px-4 py-3 text-muted-foreground text-sm motion-reduce:block">
             Your system asks for less motion, so this stays still, as it will for visitors who ask
-            the same.
+            the same.{" "}
+            <SiteLink
+              href="/docs/motion/#reduced-motion"
+              className="rounded-sm text-foreground underline decoration-border underline-offset-4 focus-visible:outline-hidden hover:decoration-current focus-visible:ring-[3px] focus-visible:ring-ring"
+            >
+              How to see it move
+            </SiteLink>
           </p>
         ) : null}
         <p role="status" className="sr-only">
