@@ -71,7 +71,7 @@ jobs:
           key: glowyx-pictures-${{ github.run_id }}
           restore-keys: glowyx-pictures-
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/repo/browsers.sh chromium
       - run: node scripts/docs/pictures.ts --shard ${{ matrix.part }}/${{ strategy.job-total }} --out pictures --minutes 12
       # Also when one of them failed: the others are there.
       - if: ${{ !cancelled() }}
@@ -130,7 +130,7 @@ jobs:
           merge-multiple: true
       - run: node scripts/docs/pictures.ts --tidy
       # The share images are drawn in it.
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/repo/browsers.sh chromium
       # Fails when npm doesn't answer: the site would tell people to copy what they can install.
       - shell: bash
         run: npm view glowyx-ui version exports --json | node scripts/docs/ask-npm.ts >> "$GITHUB_ENV"
