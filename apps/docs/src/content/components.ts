@@ -1971,7 +1971,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "colours",
         title: "Your own colours",
-        text: "To recolour one button, set its hover fill as well, such as bg-emerald-700 text-white not-data-disabled:hover:bg-emerald-800. Change only bg-, and it turns to the theme's colour under a pointer. not-data-disabled: keeps it still while it is disabled or loading. A press lays --foreground thinly over any fill, so it hardly shows on a fill of nearly that colour, such as the near-black primary of shadcn/ui's neutral theme: give that one an active:bg- of its own.",
+        text: "To recolour one button, set its hover fill as well, such as bg-emerald-700 text-white not-data-disabled:hover:bg-emerald-800. Change only bg-, and it turns to the theme's colour under a pointer. not-data-disabled: keeps it still while it is disabled or loading. A press lays --foreground thinly over any fill, so it hardly shows on a fill of nearly that colour, such as the near-black primary of shadcn/ui's neutral theme: give that one a pressed fill too, such as not-data-disabled:active:bg-primary/70.",
       },
     ],
     props: [
