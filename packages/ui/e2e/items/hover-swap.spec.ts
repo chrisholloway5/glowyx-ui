@@ -1,5 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { itemPage, testEffectPage } from "./page.js";
+import { itemPage, picture, testEffectPage } from "./page.js";
 
 const { open } = itemPage("hover-swap");
 testEffectPage("hover-swap", open, { scene: "Same" });
@@ -17,7 +17,9 @@ test("rolls from the edge of the button on, by one line and its room", async ({ 
   if (!box) throw new Error("No box");
   await page.mouse.move(box.x + 4, box.y + box.height / 2);
   const height = await piece.evaluate((el) => (el as HTMLElement).offsetHeight);
-  const room = await piece.evaluate((el) => 0.3 * Number.parseFloat(getComputedStyle(el).fontSize));
+  const room = await piece.evaluate(
+    (el) => 0.45 * Number.parseFloat(getComputedStyle(el).fontSize),
+  );
   await expect.poll(() => rolled(piece)).toBeCloseTo(-height - room, 0);
   await page.mouse.move(0, 0);
   await expect.poll(() => rolled(piece)).toBe(0);
@@ -98,6 +100,30 @@ test("letters on two lines each show their own twin", async ({ page }) => {
   expect(await words.first().evaluate((el) => getComputedStyle(el).maskImage !== "none")).toBe(
     true,
   );
+});
+
+test("the tails of the letters are whole in a tight line", async ({ page }) => {
+  await open(page, "Tails");
+  const ink: number[] = [];
+  for (const line of await page.locator("p").all()) {
+    const box = await line.boundingBox();
+    if (!box) throw new Error("No box");
+    // From above the feet of the letters to below the line.
+    const { at, width, height } = await picture(page, {
+      x: box.x,
+      y: box.y + box.height - 12,
+      width: 200,
+      height: 32,
+    });
+    let sum = 0;
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) sum += 255 - (at(x, y)[0] ?? 255);
+    ink.push(sum);
+  }
+  const [plain = 0, whole = 0, letters = 0] = ink;
+  expect(plain).toBeGreaterThan(0);
+  expect(whole / plain).toBeGreaterThan(0.98);
+  expect(letters / plain).toBeGreaterThan(0.98);
 });
 
 test.describe("on a touch screen", () => {

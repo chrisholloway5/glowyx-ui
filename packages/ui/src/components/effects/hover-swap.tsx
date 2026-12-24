@@ -27,8 +27,9 @@ const styles = [
   `${root},[data-hover-swap-clip],[data-hover-swap-piece],[data-hover-swap-next],[data-hover-swap-words]`,
   "{justify-content:inherit;gap:inherit;text-decoration:inherit}",
   // A box that cuts by a mask keeps its baseline, which one with overflow would lose. The fade lies
-  // in the padding, clear of the letters, and the margin takes that padding back.
-  "[data-hover-swap-clip]{box-sizing:border-box;position:relative;padding:.15em;margin:-.15em;",
+  // in the outer half of the padding, clear of the tails that hang out of a tight line, and the margin
+  // takes that padding back.
+  "[data-hover-swap-clip]{box-sizing:border-box;position:relative;padding:.3em .15em;margin:-.3em -.15em;",
   "--glowyx-hover-swap-edge:#000 .15em,#000 calc(100% - .15em),transparent;",
   "-webkit-mask-image:linear-gradient(transparent,var(--glowyx-hover-swap-edge));",
   "mask-image:linear-gradient(transparent,var(--glowyx-hover-swap-edge))}",
@@ -37,11 +38,11 @@ const styles = [
   "[data-hover-swap-piece],[data-hover-swap-next],[data-hover-swap-arrow],[data-hover-swap-words]",
   "{transition:transform var(--glowyx-hover-swap-time) cubic-bezier(.3,.7,.3,1) var(--glowyx-hover-swap-wait,0s),",
   "opacity var(--glowyx-hover-swap-time) ease-out}",
-  `[data-hover-swap-piece]{position:relative;${move("var(--glowyx-hover-swap-on)*(100% + .3em)")}}`,
-  `[data-hover-swap-next]{${move("(var(--glowyx-hover-swap-on) - 1)*(100% + .3em)")}}`,
+  `[data-hover-swap-piece]{position:relative;${move("var(--glowyx-hover-swap-on)*(100% + .45em)")}}`,
+  `[data-hover-swap-next]{${move("(var(--glowyx-hover-swap-on) - 1)*(100% + .45em)")}}`,
   // The same words once more, as CSS: nobody reads or copies them twice.
   "[data-hover-swap-piece][data-text]::after{content:attr(data-text);position:absolute;inset:0;",
-  `${move("-1*(100% + .3em)")}}`,
+  `${move("-1*(100% + .45em)")}}`,
   // At rest the words stand in the middle of the room that they share with the arrow.
   "[data-hover-swap-words]{transform:translateX(calc(var(--glowyx-hover-swap-side)*(1 - var(--glowyx-hover-swap-on))*.75em))}",
   "[data-hover-swap-arrow]{margin-inline-start:.5em;opacity:var(--glowyx-hover-swap-on);",

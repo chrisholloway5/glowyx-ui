@@ -36,3 +36,17 @@ export function Letters() {
     </main>
   );
 }
+
+export function Tails() {
+  return (
+    <main style={{ padding: 40, fontSize: 60, lineHeight: 1 }}>
+      <p style={{ margin: "0 0 40px" }}>gypjq</p>
+      <p style={{ margin: "0 0 40px" }}>
+        <HoverSwap>gypjq</HoverSwap>
+      </p>
+      <p style={{ margin: 0 }}>
+        <HoverSwap by="letter">gypjq</HoverSwap>
+      </p>
+    </main>
+  );
+}
