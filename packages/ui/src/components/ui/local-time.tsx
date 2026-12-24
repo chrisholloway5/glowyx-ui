@@ -359,7 +359,10 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
           <li
             key={timeZone}
             data-slot="local-time-row"
-            className={cn("relative flex flex-wrap items-center", rowClasses[size])}
+            className={cn(
+              "relative flex flex-wrap items-center border-border not-first:border-t forced-colors:border-[CanvasText]",
+              rowClasses[size],
+            )}
           >
             <Icon
               aria-hidden="true"
@@ -429,7 +432,7 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
     (isList ? "ul" : "time") as "time",
     "local-time",
     isList
-      ? "m-0 w-full min-w-0 list-none divide-y divide-border p-0 forced-colors:divide-[CanvasText]"
+      ? "m-0 w-full min-w-0 list-none p-0"
       : cn(
           "tabular-nums",
           sizeClasses[size],
