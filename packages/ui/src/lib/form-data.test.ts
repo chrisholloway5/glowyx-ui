@@ -236,6 +236,43 @@ describe("readFormData", () => {
     expect(read([], { arrays: ["days", "days[]"] })).toEqual({ days: [] });
   });
 
+  it.each(["tags", "tags[]"])("makes no list of each row that has a number: %s", (name) => {
+    const rows: [string, string][] = [
+      ["tags[0]", "a"],
+      ["tags[1]", "b"],
+    ];
+    expect(read(rows, { arrays: [name] })).toEqual({ tags: ["a", "b"] });
+  });
+
+  it("knows a field by either way to write its name", () => {
+    const entries: [string, string][] = [
+      ["owner[age]", "4"],
+      ["guests[0][age]", "5"],
+    ];
+    expect(
+      read(entries, {
+        numbers: ["owner.age", "guests[].age"],
+        booleans: ["guests[][vip]", "prices[example.com]"],
+      }),
+    ).toEqual({
+      owner: { age: 4 },
+      guests: [{ age: 5, vip: false }],
+      prices: { "example.com": false },
+    });
+  });
+
+  it("keeps a number too large to hold as a text", () => {
+    expect(read([["n", "1e999"]], { numbers: ["n"] })).toEqual({ n: "1e999" });
+  });
+
+  it("is quick with a long text that is almost a number", () => {
+    const text = `${"1".repeat(40_000)}x`;
+    const start = performance.now();
+    expect(read([["n", text]], { numbers: ["n"] })).toEqual({ n: text });
+    // Seconds, if the pattern tries every way to split the digits.
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
   it("keeps files, and leaves out an input that nobody used", () => {
     const photo = new File(["x"], "photo.png", { type: "image/png" });
     const none = new File([], "");
@@ -368,6 +405,34 @@ describe("errorsFromIssues", () => {
     expect(errorsFromIssues(issues, { fields })).toEqual({
       errors: { terms: "Tick it", "guests[3].email": "Taken" },
       rest: ["Sign in again", "Too many"],
+    });
+  });
+
+  it("gives the name as the form writes it, also when the field sent nothing", () => {
+    const issues = [
+      { message: "Pick one", path: ["tags"] },
+      { message: "Taken", path: ["guests", 1, "email"] },
+      { message: "Unknown", path: ["days", 2] },
+    ];
+    const fields = ["tags[]", "guests[][email]", "days"];
+    const errors = { "tags[]": "Pick one", "guests[1][email]": "Taken", days: "Unknown" };
+    expect(errorsFromIssues(issues, { fields })).toEqual({ errors, rest: [] });
+    expect(errorsFromIssues(issues, { fields, data: sent() })).toEqual({ errors, rest: [] });
+  });
+
+  it("tells the rows of a list from the list", () => {
+    const data = sent(["tags[0]", "a"], ["tags[2]", ""]);
+    const issues = [
+      { message: "Too few", path: ["tags"] },
+      { message: "Empty", path: ["tags", 1] },
+    ];
+    expect(errorsFromIssues(issues, { data, fields: ["tags[]"] })).toEqual({
+      errors: { "tags[2]": "Empty" },
+      rest: ["Too few"],
+    });
+    expect(errorsFromIssues(issues, { data, fields: ["tags", "tags[]"] }).errors).toEqual({
+      tags: "Too few",
+      "tags[2]": "Empty",
     });
   });
 });

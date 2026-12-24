@@ -15,8 +15,8 @@ export interface FormDataObject {
 }
 
 /**
- * Names of fields, as the form writes them. For the rows of a list leave the number out:
- * `"guests[].age"`.
+ * Names of fields: `"owner.age"` or `"owner[age]"`, whichever the form writes. For the rows of a
+ * list leave the number out: `"guests[].age"`.
  */
 export interface FormDataOptions {
   /** These are a list even when one value or none was sent. */
@@ -58,12 +58,14 @@ const unsafe = new Set(["__proto__", "constructor", "prototype"]);
 // Nobody nests a form this deep, and a crafted name could go on until the stack is full.
 const deepest = 32;
 
+type Path = (string | number)[];
+
 /**
  * "guests[0].email" as ["guests", 0, "email"]. A last `[]`, which some write for a list, is `list`.
  * A name that isn't written like that stays whole.
  */
-function parseName(name: string): { path: (string | number)[]; list: boolean } {
-  const path: (string | number)[] = [];
+function parseName(name: string): { path: Path; list: boolean } {
+  const path: Path = [];
   const part = /(?:^|\.)([^.[\]]+)|\[(\d{1,15})\]|\[([^[\]]+)\]|\[\]$/y;
   let list = false;
   while (part.lastIndex < name.length) {
@@ -115,10 +117,31 @@ const rowsOf = (list: Node) =>
     .sort(([a], [b]) => Number(a) - Number(b))
     .map(([index, row]) => ({ index, row }));
 
-/** A name without the numbers of its rows: "guests[0].age" and "guests[].age" are the same field. */
-const patternOf = (name: string) => name.replace(/\[\d+\]/g, "[]").replace(/\[\]$/, "");
+/** Where a name leads. The rows of a list have no number in "guests[].age", and any number here. */
+const pathOf = (name: string): Path => parseName(name.replace(/\[\](?=.)/g, "[0]")).path;
 
-const decimal = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+/** The same for every row, and for both ways to write a name: "guests[1].age" and "guests[][age]". */
+const keyOf = (path: Path) =>
+  JSON.stringify(path.map((step) => (typeof step === "number" ? 0 : step)));
+
+/** Where an option leads. A list and each of its rows are one field: "tags", "tags[]" and "tags[0]". */
+function fieldPathOf(name: string): Path {
+  const path = pathOf(name);
+  return typeof path.at(-1) === "number" ? path.slice(0, -1) : path;
+}
+
+const byKey = (names: readonly string[]) =>
+  new Map(names.map(fieldPathOf).map((path) => [keyOf(path), path]));
+
+// One way only to match each text: a crafted one could otherwise keep a server busy for seconds.
+const decimal = /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i;
+
+/** A text as the number it says. One that says none, or one too large to hold, stays a text. */
+function toNumber(text: string): string | number {
+  const number = decimal.test(text) ? Number(text) : Number.NaN;
+  return Number.isFinite(number) ? number : text;
+}
+
 const unticked = new Set(["", "false", "off", "0"]);
 
 /** An input for files that nobody used sends a file without a name and without content. */
@@ -126,10 +149,10 @@ const isNoFile = (value: string | File) =>
   typeof value !== "string" && value.size === 0 && value.name === "";
 
 /** Puts `value` where `path` leads and nothing was sent, in every row of the lists on the way. */
-function fillIn(target: FormDataValue | undefined, path: string[], value: () => FormDataValue) {
+function fillIn(target: FormDataValue | undefined, path: Path, value: () => FormDataValue) {
   const [key, ...rest] = path;
   if (key === undefined || typeof target !== "object") return;
-  if (key === "[]") {
+  if (typeof key === "number") {
     if (Array.isArray(target)) for (const row of target) fillIn(row, rest, value);
     return;
   }
@@ -137,7 +160,7 @@ function fillIn(target: FormDataValue | undefined, path: string[], value: () => 
   const group = target as FormDataObject;
   if (!Object.hasOwn(group, key)) {
     // A list without rows has nothing to fill in.
-    if (rest[0] === "[]" || unsafe.has(key)) return;
+    if (typeof rest[0] === "number" || unsafe.has(key)) return;
     group[key] = rest.length > 0 ? {} : value();
   }
   fillIn(group[key], rest, value);
@@ -155,24 +178,27 @@ export function readFormData(
   data: FormData | URLSearchParams,
   { arrays = [], numbers = [], booleans = [] }: FormDataOptions = {},
 ): FormDataObject {
-  const isArray = new Set(arrays.map(patternOf));
-  const isNumber = new Set(numbers.map(patternOf));
-  const isBoolean = new Set(booleans.map(patternOf));
+  const isArray = byKey(arrays);
+  const isNumber = byKey(numbers);
+  const isBoolean = byKey(booleans);
   const lists = new Set<Node>();
 
   const read = (node: Node): FormDataValue | undefined => {
     if (node.kind === "list") return rowsOf(node).map(({ row }) => read(row));
     if (node.kind === "group") return groupOf(node);
-    const pattern = patternOf(node.name);
-    if (isBoolean.has(pattern)) return node.values.some((value) => !unticked.has(String(value)));
+    const key = keyOf(fieldPathOf(node.name));
+    if (isBoolean.has(key)) return node.values.some((value) => !unticked.has(String(value)));
     let values: FormDataValues = node.values.filter((value) => !isNoFile(value));
-    if (isNumber.has(pattern)) {
+    if (isNumber.has(key)) {
       values = values
-        .map((value) => (typeof value === "string" ? value.trim() : value))
-        .filter((value) => value !== "")
-        .map((value) => (typeof value === "string" && decimal.test(value) ? Number(value) : value));
+        .map((value) => (typeof value === "string" ? toNumber(value.trim()) : value))
+        .filter((value) => value !== "");
     }
-    return isArray.has(pattern) || lists.has(node) || node.values.length > 1 ? values : values[0];
+    // In "tags[0]" the list is around the field, not in it.
+    const isRow = typeof pathOf(node.name).at(-1) === "number";
+    return (isArray.has(key) && !isRow) || lists.has(node) || node.values.length > 1
+      ? values
+      : values[0];
   };
   const groupOf = (node: Node) => {
     const group: FormDataObject = {};
@@ -184,9 +210,8 @@ export function readFormData(
   };
 
   const result = groupOf(readTree(data, lists));
-  const steps = (name: string) => name.match(/\[\]|[^.[\]]+/g) ?? [];
-  for (const name of isArray) fillIn(result, steps(name), () => []);
-  for (const name of isBoolean) fillIn(result, steps(name), () => false);
+  for (const path of isArray.values()) fillIn(result, path, () => []);
+  for (const path of isBoolean.values()) fillIn(result, path, () => false);
   return result;
 }
 
@@ -220,13 +245,24 @@ export function errorsFromIssues(
   } = {},
 ): { errors: Record<string, string>; rest: string[] } {
   const root = data && readTree(data);
-  const known = fields && new Set(fields.map(patternOf));
+  const known = fields?.map((name) => ({ name, key: keyOf(pathOf(name)) }));
   const errors = new Map<string, string>();
   const rest: string[] = [];
 
+  /** The name of the field at `path`, as `fields` writes it, with the numbers of its rows. */
+  const knownAt = (path: Path, node: Node | undefined): string | undefined => {
+    const key = keyOf(path);
+    const found = known?.find(
+      // Where rows were sent, "tags[]" stands for them and not for the list.
+      (field) => field.key === key && !(node?.kind === "list" && field.name.endsWith("[]")),
+    );
+    const numbers = path.filter((step) => typeof step === "number");
+    return found?.name.replace(/\[\d+\]|\[\](?=.)/g, () => `[${numbers.shift()}]`);
+  };
+
   /** The field that a path leads to or into: the last one on the way. */
-  const nameOf = (path: (string | number)[]): string | undefined => {
-    const written: (string | number)[] = [];
+  const nameOf = (path: Path): string | undefined => {
+    const written: Path = [];
     let node = root;
     let nearest: string | undefined;
     for (const key of path) {
@@ -238,9 +274,7 @@ export function errorsFromIssues(
         written.push(key);
         node = node?.children.get(String(key));
       }
-      const name = fieldName(written);
-      if (node?.kind === "field") nearest = node.name;
-      else if (known?.has(patternOf(name))) nearest = name;
+      nearest = (node?.kind === "field" ? node.name : knownAt(written, node)) ?? nearest;
     }
     return nearest ?? (known ? undefined : fieldName(written));
   };
