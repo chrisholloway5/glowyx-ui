@@ -15,6 +15,36 @@ const NEVER = new Set(
   href src target rel lang autoFocus autoComplete tabIndex as`.split(/\s+/),
 );
 
+/** What a control changes that the stage hardly shows. These come after the others. */
+const QUIET =
+  /.Label$|^(?:required|inputMode|largeStep|maxLength|hiddenUntilFound|keepMounted|focusableWhenDisabled|loopFocus|replay|respondTo)$/;
+/** What somebody looks at first, whichever part it belongs to. */
+const LOOKS =
+  /^(?:open|variant|loading|disabled|size|tone|shape|colors?|orientation|side|children)$/;
+
+/** Where a control stands among the others: 0 before 1 before 2. */
+export const rankOf = ({ prop }: Pick<Control, "prop">): 0 | 1 | 2 =>
+  LOOKS.test(prop) ? 0 : QUIET.test(prop) ? 2 : 1;
+
+/** What is in view. One or two more aren't worth a button. */
+const SHOWN = 8;
+
+/** Marks what stays behind "3 more": the ones that show the least, wherever they stand. */
+export function fold(controls: readonly Control[]): readonly Control[] {
+  if (controls.length <= SHOWN + 1) return controls;
+  const first = new Set([...controls].sort((a, b) => rankOf(a) - rankOf(b)).slice(0, SHOWN));
+  return controls.map((control) => (first.has(control) ? control : { ...control, folded: true }));
+}
+
+/**
+ * Whether a piece opens over the page by hover alone, as a tooltip does. It never takes the focus, so
+ * the panel can hold it open while its side and its distance change. A menu would take it, and so
+ * would a hover card, which a press keeps open.
+ */
+const opensByHover = ({ props }: DrawnItem) =>
+  !props.some(({ rows }) => "openOnHover" in rows) &&
+  props.some(({ component, rows }) => component.startsWith("Tooltip") || "delay" in rows);
+
 /** The names of our colours in a table's words. */
 const COLOURS = { cobalt: "var(--glow-1)", coral: "var(--glow-2)", sun: "var(--glow-3)" };
 
@@ -117,6 +147,10 @@ export function controlFor({ item, tag, prop, row, main }: Asked): Control | und
   ];
   if (note === false) return undefined;
   const written = tag.attributes.find((each) => each.prop === prop);
+  if (prop === "open" && !written && row.type === "boolean" && opensByHover(item)) {
+    // Switched off, it is the visitor's pointer again that opens it, and only a new start lets go.
+    return { part, prop, kind: "switch", start: false, default: false, remount: true };
+  }
   if (written && !written.literal && !(note && "presets" in note)) return undefined;
   if (!note && (NEVER.has(prop) || prop.startsWith("on") || !/^[a-z][\w-]*$/i.test(prop))) {
     // "on" is a prop of the icons that change; onSelect and the like are functions.

@@ -5,10 +5,11 @@ import { join } from "node:path";
 import type { DrawnItem, Item } from "../../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../../apps/docs/src/content/kinds.ts";
 import { usageSnippet } from "../../../apps/docs/src/content/snippets.ts";
+import { withoutNotes } from "../../../apps/docs/src/site/code/without-notes.ts";
 import { type Control, TEXT } from "../../../apps/docs/src/site/panel/control.ts";
 import { ENTRIES, repo, sourceOf } from "../../items/load.ts";
 import { readModule } from "../../items/modules.ts";
-import { controlFor, textControl } from "./choose.ts";
+import { controlFor, fold, rankOf, textControl } from "./choose.ts";
 import { readScene, type Scene } from "./tags.ts";
 
 export interface Panel {
@@ -41,10 +42,6 @@ const DOCS = join(repo, "apps", "docs", "src");
 const read = (path: string) => readFileSync(path, "utf8").replaceAll("\r\n", "\n");
 
 const readText = (path: string) => (existsSync(path) ? read(path) : undefined);
-
-/** Without the lines that are for this repository's linter. */
-export const withoutNotes = (code: string) =>
-  code.replaceAll(/^[ \t]*(?:\/\/ biome-ignore .*|\{\/\* biome-ignore .*\*\/\})\n/gm, "");
 
 /** The code of a scene, by its key. */
 function codeOf(item: DrawnItem, key: string): string | undefined {
@@ -86,7 +83,11 @@ function controlsIn(item: DrawnItem, scene: Scene, parts: ReadonlySet<string>): 
       prop === TEXT ? [] : (controlFor({ item, tag, prop, row, main: isMain }) ?? []),
     );
     const axes = isMain ? Object.keys(item.variants?.axes ?? {}) : [];
-    const place = ({ prop }: Control) => (axes.includes(prop) ? axes.indexOf(prop) : axes.length);
+    const place = (control: Control) => {
+      if (control.prop === "open") return -1;
+      const axis = axes.indexOf(control.prop);
+      return axis === -1 ? axes.length + Math.max(1, rankOf(control)) : axis;
+    };
     if (isMain && tag.text !== undefined) controls.push(textControl(part, tag.text));
     controls.push(...own.sort((a, b) => place(a) - place(b)));
   }
@@ -152,7 +153,8 @@ function find(item: DrawnItem): FoundPanel | undefined {
     item,
     scene: best.read.key,
     stage: stageOf(item, best.read),
-    ...best,
+    read: best.read,
+    controls: fold(best.controls),
     ...(moves && { moves }),
   };
 }

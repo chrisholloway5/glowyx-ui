@@ -12,9 +12,9 @@ import { findPanel } from "./panel/scene.ts";
 
 const shown = (value: unknown) => (value === undefined ? "–" : JSON.stringify(value));
 
-function lineOf({ prop, kind, start, options, range }: Control): string {
+function lineOf({ prop, kind, start, options, range, folded }: Control): string {
   const offers = options ? options.map(String).join(" ") : (range?.join(" ") ?? "");
-  return `  ${prop}: ${kind}${offers ? ` (${offers})` : ""}, starts at ${shown(start)}`;
+  return `  ${prop}: ${kind}${offers ? ` (${offers})` : ""}, starts at ${shown(start)}${folded ? ", folded" : ""}`;
 }
 
 /** What a piece's panel shows, line by line, or why it has none. */

@@ -17,6 +17,8 @@ export interface Control {
   presets?: Readonly<Record<string, readonly [value: unknown, code: string]>>;
   /** The component reads the prop once, so a new value starts the scene again. */
   remount?: true;
+  /** Behind "8 more": there are others that show more. */
+  folded?: true;
 }
 
 export type ControlOption = string | number | boolean;
