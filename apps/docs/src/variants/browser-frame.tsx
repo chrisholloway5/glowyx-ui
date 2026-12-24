@@ -13,9 +13,9 @@ export default function BrowserFrameVariant(props: CombinationOf<typeof browserF
     >
       <BrowserFrameScreen>
         <div className="flex flex-col gap-2 p-4">
-          <span className="h-3 w-1/2 rounded-full bg-primary" />
-          <span className="h-2 rounded-full bg-muted" />
-          <span className="h-2 w-4/5 rounded-full bg-muted" />
+          <span className="h-3 w-1/2 rounded-full bg-primary forced-colors:bg-[CanvasText]" />
+          <span className="h-2 rounded-full bg-muted forced-colors:bg-[GrayText]" />
+          <span className="h-2 w-4/5 rounded-full bg-muted forced-colors:bg-[GrayText]" />
         </div>
       </BrowserFrameScreen>
     </BrowserFrame>

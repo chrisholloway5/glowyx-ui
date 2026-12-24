@@ -320,7 +320,11 @@ function Play({ filled, large }: { filled: boolean; large?: boolean | undefined 
       label={label}
       shortcut={error ? undefined : "k"}
       aria-busy={waiting || undefined}
-      className={cn("rounded-full", !filled && "bg-muted", large && largePlay[size])}
+      className={cn(
+        "rounded-full",
+        !filled && "bg-muted forced-colors:border",
+        large && largePlay[size],
+      )}
       onClick={error ? store.actions.retry : store.actions.toggle}
     >
       {error ? (

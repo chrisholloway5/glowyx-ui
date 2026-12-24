@@ -37,7 +37,7 @@ export default function CookieConsentBasic() {
             Read more
           </a>
         </CookieConsent>
-        <div className="flex h-full flex-col justify-between p-6 text-sm">
+        <div className="flex flex-col gap-6 p-6 text-sm">
           <div className="flex max-w-prose flex-col gap-2">
             <h4 className="font-semibold text-lg">Bread that takes its time</h4>
             <p className="text-muted-foreground">

@@ -730,7 +730,7 @@ export const codeTokenClasses: Readonly<Record<CodeTokenKind, string>> = {
   comment: "glowyx text-[color:var(--code-comment,--theme(--color-muted-foreground))]",
   keyword: "glowyx text-[color:var(--code-keyword,--theme(--color-primary))]",
   string:
-    "glowyx text-[color:var(--code-string,color-mix(in_oklab,--theme(--color-chart-2)_85%,--theme(--color-foreground)))]",
+    "glowyx text-[color:var(--code-string,color-mix(in_oklab,--theme(--color-chart-2)_80%,--theme(--color-foreground)))]",
   number:
     "glowyx text-[color:var(--code-number,color-mix(in_oklab,--theme(--color-chart-3)_70%,--theme(--color-foreground)))]",
   function:

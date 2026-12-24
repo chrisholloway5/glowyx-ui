@@ -133,6 +133,13 @@ export default {
       state: ["page", "all-matching", "working", "some-failed"],
     },
   },
+  exceptions: [
+    {
+      check: "forced-colors",
+      example: "variants",
+      why: "Over the header the bar hides the names of the columns on purpose, until nothing is selected.",
+    },
+  ],
   keyboard: [
     { keys: "Tab", action: "Goes from the table to the bar, and leaves it again." },
     { keys: "Arrow Left and Right", action: "Move between its buttons." },
