@@ -16,6 +16,7 @@
 [Get started](#get-started) ·
 [Components](#whats-in-it) ·
 [Docs](https://glowyx-ui.com/) ·
+[Wiki](https://github.com/chrisholloway5/glowyx-ui/wiki) ·
 [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) ·
 [Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions)
 
