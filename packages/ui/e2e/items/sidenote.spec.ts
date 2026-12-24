@@ -126,6 +126,16 @@ test.describe("without a margin", () => {
     await expect(notes(page)).toHaveCount(0);
   });
 
+  test("in forced colours an open mark is filled", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await open(page, "End");
+    const chips = page.locator("[data-slot=sidenote-chip]");
+    const fill = (at: number) =>
+      chips.nth(at).evaluate((el) => getComputedStyle(el).backgroundColor);
+    await buttons(page).first().press("Enter");
+    await expect.poll(async () => (await fill(0)) !== (await fill(1))).toBe(true);
+  });
+
   test("a note stays open when the phone is turned and turned back", async ({ page }) => {
     await open(page, "End");
     await buttons(page).first().click();

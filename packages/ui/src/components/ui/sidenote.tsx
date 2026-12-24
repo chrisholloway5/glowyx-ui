@@ -158,7 +158,8 @@ export const Sidenote = forwardRef<HTMLElement, SidenoteProps>(function Sidenote
             <span
               data-slot="sidenote-number"
               aria-hidden="true"
-              className={cn(number, "me-1.5 font-medium text-primary")}
+              // A box of its own keeps it before the words where they run against the text around them.
+              className={cn(number, "me-1.5 inline-block font-medium text-primary")}
             />
           )}
           {children}
@@ -219,7 +220,7 @@ export const Sidenote = forwardRef<HTMLElement, SidenoteProps>(function Sidenote
                 className={cn(
                   "inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-medium text-[0.6875rem] leading-none transition-colors duration-150 motion-reduce:transition-none forced-colors:border",
                   open
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-primary text-primary-foreground forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none"
                     : "bg-primary/10 text-primary group-hover/sidenote:bg-primary/20",
                   numbered ? number : "px-0",
                 )}
