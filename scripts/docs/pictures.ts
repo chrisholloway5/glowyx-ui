@@ -150,8 +150,10 @@ async function main(): Promise<number> {
     taken.filter((id) => drawn.includes(id)),
     drawn,
   );
-  for (const line of little) console.log(`says little: ${line}`);
-  for (const line of failed) console.error(`no picture: ${line}`);
+  // On GitHub a warning stands on the run's page, not only in its log.
+  const warning = process.env.GITHUB_ACTIONS ? "::warning::" : "";
+  for (const line of little) console.log(`${warning}says little: ${line}`);
+  for (const line of failed) console.log(`${warning}no picture: ${line}`);
   if (values.sheet) {
     await sheet(
       folder,

@@ -3,6 +3,9 @@ name: Docs site
 on:
   push:
     branches: [main]
+  # Once a day, because the site says what npm has, and that changes without a push.
+  schedule:
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,29 +16,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  detect:
-    name: Detect docs site
+  plan:
+    name: Count the pictures to take
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
-      has_docs: ${{ steps.check.outputs.has_docs }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: check
-        run: |
-          if [ -f apps/docs/package.json ]; then
-            echo "has_docs=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_docs=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::No docs site yet, so nothing to deploy."
-          fi
-
-  build:
-    name: Build docs
-    needs: detect
-    if: needs.detect.outputs.has_docs == 'true'
-    runs-on: ubuntu-latest
+      jobs: ${{ steps.plan.outputs.jobs }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,12 +30,132 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - run: npm ci
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            apps/docs/public/pictures
+            apps/docs/public/share
+          key: glowyx-pictures-${{ github.run_id }}
+          restore-keys: glowyx-pictures-
+      # Those of pieces that are new or changed: jobs=[1,2,…], or jobs=[] when all are there.
+      - id: plan
+        run: node scripts/docs/pictures.ts --plan >> "$GITHUB_OUTPUT"
+
+  # Without a picture the site shows an empty plate, so nothing here holds the site back.
+  pictures:
+    name: Pictures (${{ matrix.part }})
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            apps/docs/public/pictures
+            apps/docs/public/share
+          key: glowyx-pictures-${{ github.run_id }}
+          restore-keys: glowyx-pictures-
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/docs/pictures.ts --shard ${{ matrix.part }}/${{ strategy.job-total }} --out pictures --minutes 12
+      # Also when one of them failed: the others are there.
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures-${{ matrix.part }}
+          path: pictures
+          if-no-files-found: ignore
+          retention-days: 1
+
+  build:
+    name: Build docs
+    needs: [plan, pictures]
+    # With no picture to take that job is skipped, and a job after a skipped one runs only when told to.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      expected: ${{ steps.live.outputs.expected }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The sitemap says when each page last changed, which only the whole history knows.
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - run: npm ci
+      # After npm ci, which empties node_modules.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/glowyx-fonts
+          key: glowyx-fonts-${{ hashFiles('scripts/docs/font-files.json') }}
+          restore-keys: glowyx-fonts-
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/glowyx-code
+          key: glowyx-code-${{ github.run_id }}
+          restore-keys: glowyx-code-
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            apps/docs/public/pictures
+            apps/docs/public/share
+          key: glowyx-pictures-${{ github.run_id }}
+          restore-keys: glowyx-pictures-
+      - if: needs.pictures.result != 'skipped'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: pictures-*
+          path: apps/docs/public/pictures
+          merge-multiple: true
+      - run: node scripts/docs/pictures.ts --tidy
+      # The share images are drawn in it.
+      - run: npx playwright install --with-deps chromium
+      # Fails when npm doesn't answer: the site would tell people to copy what they can install.
+      - shell: bash
+        run: npm view glowyx-ui version exports --json | node scripts/docs/ask-npm.ts >> "$GITHUB_ENV"
       - run: npm run docs:build
         env:
           DOCS_BASE_PATH: /glowyx-ui
           REGISTRY_BASE_URL: https://chrisholloway5.github.io/glowyx-ui
+      # Also when the build failed, so that the next one needn't begin again.
+      - if: ${{ !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/glowyx-code
+          key: glowyx-code-${{ github.run_id }}-${{ github.run_attempt }}
+      - if: ${{ !cancelled() }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            apps/docs/public/pictures
+            apps/docs/public/share
+          key: glowyx-pictures-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: node scripts/docs/limits.ts apps/docs/out
+      - id: live
+        run: |
+          expected=$(node scripts/docs/check-live.ts --note)
+          echo "expected=$expected" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: apps/docs/out
@@ -57,6 +163,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -67,3 +174,22 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  live:
+    name: Check the live site
+    needs: [build, deploy]
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # Whether it is the one just built. It needs nothing but Node.
+      - run: node scripts/docs/check-live.ts
+        env:
+          EXPECTED: ${{ needs.build.outputs.expected }}

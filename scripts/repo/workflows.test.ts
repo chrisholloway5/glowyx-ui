@@ -64,6 +64,56 @@ describe("ci.yml", () => {
   });
 });
 
+describe("docs.yml", () => {
+  const text = workflow("docs.yml");
+  const [, jobs = ""] = text.split(/^jobs:$/m);
+  const jobOf = (id: string) =>
+    jobs.split(/^ {2}(?=[\w-]+:$)/m).find((job) => job.startsWith(`${id}:`)) ?? "";
+  const build = jobOf("build");
+
+  it("runs once a day, because the site says what npm has", () => {
+    expect(text).toContain('schedule:\n    - cron: "17 5 * * *"\n');
+  });
+
+  it("asks npm before it builds, and stops when npm doesn't answer", () => {
+    const ask =
+      '- shell: bash\n        run: npm view glowyx-ui version exports --json | node scripts/docs/ask-npm.ts >> "$GITHUB_ENV"\n';
+    expect(build).toContain(ask);
+    expect(build.indexOf(ask)).toBeLessThan(build.indexOf("npm run docs:build"));
+  });
+
+  it("goes online without pictures when none are to be taken, or some failed", () => {
+    expect(jobOf("pictures")).toContain("if: needs.plan.outputs.jobs != '[]'\n");
+    expect(jobOf("pictures")).toContain("    continue-on-error: true\n");
+    // Without these words a job is skipped when one long before it was.
+    expect(build).toMatch(/^ {4}if: \$\{\{ !cancelled\(\) \}\}$/m);
+    expect(jobOf("deploy")).toMatch(/!cancelled\(\) && needs\.build\.result == 'success'/);
+    expect(jobOf("live")).toMatch(/!cancelled\(\) && needs\.deploy\.result == 'success'/);
+  });
+
+  it("deploys nothing that is over its limits", () => {
+    const [weighed, sent] = ["scripts/docs/limits.ts", "actions/upload-pages-artifact"];
+    expect(build).toContain(weighed);
+    expect(build.indexOf(weighed)).toBeLessThan(build.indexOf(sent));
+  });
+
+  // Inside an echo, a script that fails counts as a success.
+  it("assigns the fingerprints on a line of their own before they are written", () => {
+    expect(build).toMatch(/^ +expected=\$\(node scripts\/docs\/check-live\.ts --note\)$/m);
+    expect(text).not.toMatch(/echo .*\$\(node/);
+    expect(jobOf("live")).toMatch(/- run: node scripts\/docs\/check-live\.ts\n +env:\n +EXPECTED:/);
+  });
+
+  it("restores what is kept in node_modules after npm ci, which empties it", () => {
+    for (const name of ["docs.yml", "ci.yml"]) {
+      for (const job of workflow(name).split(/^ {2}(?=[\w-]+:$)/m)) {
+        const kept = job.indexOf("path: node_modules/.cache");
+        if (kept >= 0) expect(kept, name).toBeGreaterThan(job.indexOf("- run: npm ci\n"));
+      }
+    }
+  });
+});
+
 describe("the workflows' npm scripts", () => {
   const { scripts } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
   const runs = readdirSync(folder).flatMap((name) =>
