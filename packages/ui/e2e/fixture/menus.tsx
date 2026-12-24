@@ -22,6 +22,7 @@ import {
   ContextMenuContent,
   ContextMenuTrigger,
   Input,
+  Kbd,
   Label,
   Menu,
   MenuCheckboxItem,
@@ -145,6 +146,32 @@ const people = [
   </>,
 ];
 
+/** A label that takes two lines, with a mark of a set size and no text, or a key, beside it. */
+const status = "Waiting for an answer from the customer";
+const dot = (
+  <span data-testid="dot" style={{ width: 10, height: 10, borderRadius: 5, background: "teal" }} />
+);
+const statuses = [
+  <>
+    {dot} {status}
+  </>,
+  <>
+    {dot} <span>{status}</span>
+  </>,
+  <>
+    {status} {dot}
+  </>,
+  <>
+    <span>{status}</span> {dot}
+  </>,
+  <>
+    <FileIcon aria-hidden="true" /> {status} {dot}
+  </>,
+  <>
+    {status} <Kbd>Ctrl</Kbd>
+  </>,
+];
+
 /** A menu item that asks before it acts: the item's own onClick opens the dialog. */
 function DeleteMenu() {
   const [asking, setAsking] = useState(false);
@@ -263,6 +290,19 @@ function App() {
               // biome-ignore lint/suspicious/noArrayIndexKey: the list never changes
               <ComboboxItem key={index} value={String(index)}>
                 {person}
+              </ComboboxItem>
+            ))}
+          </ComboboxList>
+        </ComboboxContent>
+      </Combobox>
+      <Combobox>
+        <ComboboxInput aria-label="Status" />
+        <ComboboxContent>
+          <ComboboxList>
+            {statuses.map((label, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: the list never changes
+              <ComboboxItem key={index} value={String(index)}>
+                {label}
               </ComboboxItem>
             ))}
           </ComboboxList>

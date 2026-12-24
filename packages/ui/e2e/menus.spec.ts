@@ -296,6 +296,24 @@ test.describe("one long word on a 320px screen", () => {
     });
   }
 
+  test("a dot or a key keeps its size beside a label that wraps", async ({ page }) => {
+    await open(page);
+    await page.getByRole("combobox", { name: "Status" }).click();
+    await popup(page);
+    for (const option of await page.getByRole("option").all()) {
+      // One line is 32px high: the label has wrapped.
+      expect((await option.boundingBox())?.height).toBeGreaterThan(40);
+    }
+    const widths = await page
+      .getByTestId("dot")
+      .evaluateAll((dots) => dots.map((el) => el.getBoundingClientRect().width));
+    expect(widths).toEqual([10, 10, 10, 10, 10]);
+    const key = page.locator("[data-slot=combobox-list] [data-slot=kbd]");
+    expect(await key.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+    const list = page.locator("[data-slot=combobox-list]");
+    expect(await list.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+  });
+
   test("a list still lines up with the field it belongs to", async ({ page }) => {
     await open(page);
     const width = async (selector: string) =>
