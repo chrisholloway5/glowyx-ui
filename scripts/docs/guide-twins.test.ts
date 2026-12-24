@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { SITE_URL } from "../../apps/docs/src/content/site.ts";
 import { pageMarkdown } from "./guide-twins.ts";
 
@@ -12,6 +12,10 @@ const below = (html: string) =>
   )
     .split(`- Page: ${SITE_URL}/docs/vite/\n\n`)[1]
     ?.trimEnd();
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe("a guide's page as Markdown", () => {
   it("opens with its title, its sentence and its address, without the frame of the site", () => {
@@ -33,17 +37,17 @@ describe("a guide's page as Markdown", () => {
   });
 
   it("leads links to the Markdown of our pages, to their parts, and to other sites", () => {
-    const base = new URL(SITE_URL).pathname;
-    // As a build for the root of a host writes it.
-    expect(below('<p><a href="/docs/components/menu/">Menu</a></p>')).toBe(
-      `[Menu](${SITE_URL}/docs/components/menu/index.md)`,
-    );
     expect(
       below(
-        `<p>See <a href="${base}/docs/components/menu/">Menu</a>, <a href="#a">below</a><!-- --> and <a href="https://react.dev/">React</a>.</p>`,
+        '<p>See <a href="/docs/components/menu/">Menu</a>, <a href="#a">below</a><!-- --> and <a href="https://react.dev/">React</a>.</p>',
       ),
     ).toBe(
       `See [Menu](${SITE_URL}/docs/components/menu/index.md), [below](${SITE_URL}/docs/vite/#a) and [React](https://react.dev/).`,
+    );
+    // As a build for a path of some host writes it.
+    vi.stubEnv("DOCS_BASE_PATH", "/preview");
+    expect(below('<p><a href="/preview/docs/components/menu/">Menu</a></p>')).toBe(
+      `[Menu](${SITE_URL}/docs/components/menu/index.md)`,
     );
   });
 
