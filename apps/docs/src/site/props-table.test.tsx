@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { KeyboardTable } from "./props-table";
+import { KeyboardTable, PropsTable } from "./props-table";
 
 /** The text of each kbd in the first cell of a one-row keyboard table. */
 function keysOf(keys: string): string[] {
@@ -23,5 +23,29 @@ describe("KeyboardTable", () => {
       <KeyboardTable keys={[{ keys: "Page Up, Page Down", action: "Scrolls." }]} />,
     );
     expect(html.replace(/<[^>]*>/g, "|")).toContain("Page Up|, |Page Down");
+  });
+});
+
+describe("PropsTable", () => {
+  // Safari before 17 drops the roles of a table that CSS doesn't lay out as one, as on a phone.
+  it("says the role of every part of the table", () => {
+    const html = renderToStaticMarkup(
+      <PropsTable
+        table={{ component: "Card", rows: { size: { type: "string", description: "How big." } } }}
+      />,
+    );
+    const parts = [...html.matchAll(/<(table|thead|tbody|tr|th|td)\b([^>]*)>/g)].map(
+      ([, tag, attributes]) => `${tag} ${attributes?.match(/ role="(\w+)"/)?.[1]}`,
+    );
+    expect(parts).toEqual([
+      "table table",
+      "thead rowgroup",
+      "tr row",
+      ...Array(4).fill("th columnheader"),
+      "tbody rowgroup",
+      "tr row",
+      "th rowheader",
+      ...Array(3).fill("td cell"),
+    ]);
   });
 });
