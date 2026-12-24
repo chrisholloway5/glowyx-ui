@@ -130,7 +130,9 @@ describe("DateFilter", () => {
 
   it("gives the button its ref and props, and the element around it the class", () => {
     const ref = createRef<HTMLButtonElement>();
-    const { container } = render(<Created ref={ref} id="created" className="ms-4" />);
+    const { container } = render(
+      <DateFilter label="Created" ref={ref} id="created" className="ms-4" />,
+    );
     expect(ref.current).toBe(trigger());
     expect(trigger()).toHaveAttribute("id", "created");
     expect(container.querySelector("[data-slot=date-filter]")).toHaveClass("ms-4");

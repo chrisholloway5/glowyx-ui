@@ -95,7 +95,8 @@ const english = {
   incomplete: "Fill this in to filter.",
 } satisfies OwnLabels;
 
-interface SharedProps {
+/** `container` is the element its lists, and the form of DateFilter, are rendered into. Default: the page's body. */
+interface SharedProps extends Pick<PopoverContentProps, "container"> {
   /** The condition, when you keep it yourself. `null` is none. */
   value?: DateFilterValue | null | undefined;
   /** The condition at the start, when you don't. Default `null`. */
@@ -112,8 +113,6 @@ interface SharedProps {
   timeZone?: TimeZoneId | undefined;
   /** The time on the server, for what depends on today in its HTML. Default: the DateSettingsProvider's. */
   now?: InstantLike | undefined;
-  /** The element its lists are rendered into, and the form of DateFilter. Default: the page's body. */
-  container?: PopoverContentProps["container"];
   /** Your own words. Those you leave out are English, or a DateSettingsProvider's. */
   labels?: OwnLabels | undefined;
 }

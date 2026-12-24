@@ -150,7 +150,8 @@ const isDate = (value: string | null | undefined): value is string => {
 };
 
 // A date that we wrote reads in its own language's direction: "18. März" would lose its 18 on a page
-// from right to left. Physical sides: text-right. There it stays where it was typed.
+// from right to left.
+// Physical sides: text-right. On such a page it stays on the right, where it was typed.
 const writtenClasses = "[&_input]:[unicode-bidi:plaintext] rtl:[&_input]:text-right";
 
 /** Only the input inside is the control, so the name and the hint are its own. */
