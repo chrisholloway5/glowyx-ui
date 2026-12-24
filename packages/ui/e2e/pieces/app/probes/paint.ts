@@ -1,6 +1,6 @@
 import { frames } from "./calm.ts";
 import { describe } from "./describe.ts";
-import { paints, shows } from "./sight.ts";
+import { hasWords, paints, shows } from "./sight.ts";
 
 export interface Graphic {
   /** Its number among all elements. */
@@ -26,13 +26,14 @@ const overlap = (a: Graphic["box"], b: Graphic["box"]) =>
 const everything = () => Array.from(document.body.querySelectorAll<HTMLElement>("*"));
 
 /**
- * Whether an element is drawn for its own sake: a text, a line or a picture, which holds nothing else,
- * or the track that a thumb runs in. A box round words isn't: without its colour the words are left.
+ * Whether an element is drawn for its own sake: words, whatever stands among them, a line or a picture
+ * that holds nothing else, or the track that a thumb runs in. A box round words isn't: without its
+ * colour the words are left.
  */
 function isGraphic(el: Element): boolean {
   if (el.matches("script, style, br, title, desc, defs *") || decorative(el)) return false;
   if (!shows(el) || !paints(el)) return false;
-  if (!Array.from(el.children).some(shows)) return true;
+  if (!Array.from(el.children).some(shows) || hasWords(el)) return true;
   if (el.textContent?.trim() || el instanceof SVGElement) return false;
   return el.closest(control) !== null || !el.querySelector("svg, img, canvas, video");
 }
@@ -59,13 +60,19 @@ const hidden = document.createElement("style");
 hidden.textContent = `
 *, *::before, *::after { transition: none !important }
 [data-hide] { visibility: hidden !important }
-[data-hide] > * { visibility: visible }`;
+[data-hide] > [data-keep] { visibility: visible }`;
 
 /** Takes these out of sight, but not what they hold. With none, all are back. */
 export async function hide(ats: readonly number[]): Promise<void> {
   if (!hidden.isConnected) document.head.append(hidden);
-  for (const el of document.querySelectorAll("[data-hide]")) el.removeAttribute("data-hide");
+  for (const name of ["data-hide", "data-keep"]) {
+    for (const el of document.querySelectorAll(`[${name}]`)) el.removeAttribute(name);
+  }
   const all = everything();
+  const kept = ats
+    .flatMap((at) => Array.from(all[at]?.children ?? []))
+    .filter((child) => getComputedStyle(child).visibility === "visible");
+  for (const child of kept) child.setAttribute("data-keep", "");
   for (const at of ats) all[at]?.setAttribute("data-hide", "");
   await frames(1);
 }

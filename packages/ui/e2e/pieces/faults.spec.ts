@@ -22,6 +22,7 @@ const faults: Readonly<Record<string, RegExp>> = {
   "reduced-motion-script": /^the picture changes though nobody touches the page$/,
   "forced-colors-bar": /^div can't be seen in forced colours$/,
   "forced-colors-track": /^span can't be seen in forced colours$/,
+  "forced-colors-words": /^p "Words that go stay" can't be seen in forced colours$/,
   "wireframe-contrast": /^color-contrast: /,
   "marked-forgotten": /^i "unmarked" has inline-flex px-2, and neither/,
 };

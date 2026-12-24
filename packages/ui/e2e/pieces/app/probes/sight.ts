@@ -17,6 +17,12 @@ export function shows(el: Element): boolean {
 export const clear = (value: string): boolean =>
   /\btransparent\b|rgba\([^)]*, 0\)|\/ 0(\.0+)?%?\)/.test(value);
 
+/** Whether an element has words of its own, beside what its children say. */
+export const hasWords = (el: Element): boolean =>
+  Array.from(el.childNodes).some(
+    (node) => node.nodeType === 3 && Boolean(node.textContent?.trim()),
+  );
+
 /** Whether an element draws anything by itself: words, a picture, a fill, an edge or a shadow. */
 export function paints(el: Element): boolean {
   if (
@@ -25,9 +31,7 @@ export function paints(el: Element): boolean {
   ) {
     return true;
   }
-  if (Array.from(el.childNodes).some((node) => node.nodeType === 3 && node.textContent?.trim())) {
-    return true;
-  }
+  if (hasWords(el)) return true;
   return [undefined, "::before", "::after"].some((pseudo) => {
     const style = getComputedStyle(el, pseudo);
     if (pseudo && style.content === "none") return false;
