@@ -1,0 +1,118 @@
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { fixture } from "../support.js";
+
+const open = fixture("../items/selection-bar.fixture");
+
+const all = ["Share", "Move", "Copy", "Tag", "Download", "Archive", "Delete"];
+
+async function box(locator: Locator) {
+  const found = await locator.boundingBox();
+  if (!found) throw new Error("It has no box");
+  return { ...found, right: found.x + found.width, bottom: found.y + found.height };
+}
+
+const parts = (page: Page, id: string) => {
+  const list = page.getByTestId(id);
+  return {
+    list,
+    boxes: list.getByRole("checkbox"),
+    bar: list.getByRole("toolbar"),
+    more: list.getByRole("button", { name: "More actions" }),
+    shown: () =>
+      list
+        .locator("[data-slot=selection-bar-item]")
+        .evaluateAll((items) =>
+          items
+            .filter((item) => getComputedStyle(item).visibility !== "hidden")
+            .map((item) => item.textContent),
+        ),
+  };
+};
+
+/** Once it has stopped moving. */
+const settled = (bar: Locator) =>
+  bar.evaluate((el) => Promise.all(el.getAnimations().map(({ finished }) => finished)));
+
+test("what doesn't fit is in the menu, in order, and comes back when there is room", async ({
+  page,
+}) => {
+  await open(page);
+  const { boxes, bar, more, shown } = parts(page, "panel");
+  await boxes.first().check();
+  await expect(more).toBeVisible();
+  const inBar = await shown();
+  await more.click();
+  const items = page.getByRole("menuitem");
+  await expect(items.first()).toBeVisible();
+  expect(inBar.length).toBeLessThan(all.length);
+  expect([...inBar, ...(await items.allTextContents())]).toEqual(all);
+
+  // Escape closes the menu first, and only then clears.
+  await page.keyboard.press("Escape");
+  await expect(items).toHaveCount(0);
+  await expect(bar).toBeVisible();
+  await expect(more).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(bar).toHaveCount(0);
+  await expect(boxes.first()).toBeFocused();
+
+  await boxes.first().check();
+  await expect(more).toBeVisible();
+  await page.getByRole("button", { name: "Wider" }).click();
+  await expect(more).toHaveCount(0);
+  expect(await shown()).toEqual(all);
+});
+
+test("nothing sticks out of it on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page);
+  const { boxes, bar, list } = parts(page, "panel");
+  await boxes.first().check();
+  await settled(bar);
+  const pill = await box(bar);
+  const cross = await box(list.getByRole("button", { name: "Clear selection" }));
+  expect(cross.right).toBeLessThan(pill.right);
+  expect(cross.width).toBe(32);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+test("the rows hold still when it comes at the top or in place of the head", async ({ page }) => {
+  await open(page);
+  for (const id of ["top", "head"]) {
+    const { boxes, bar } = parts(page, id);
+    const before = await box(boxes.last());
+    await boxes.last().check();
+    await expect(bar).toBeVisible();
+    expect((await box(boxes.last())).y).toBe(before.y);
+  }
+});
+
+test("it sticks in view, and a focused row scrolls out from under it", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 600 });
+  await open(page);
+  const { boxes, bar } = parts(page, "long");
+  await boxes.first().focus();
+  await page.keyboard.press("Space");
+  await expect(bar).toBeVisible();
+  await settled(bar);
+  await expect(boxes.first()).toBeFocused();
+  for (let i = 0; i < 20; i += 1) await page.keyboard.press("Tab");
+  await expect(boxes.nth(20)).toBeFocused();
+  await expect
+    .poll(async () => (await box(boxes.nth(20))).bottom - (await box(bar)).y)
+    .toBeLessThanOrEqual(0);
+  expect((await box(bar)).bottom).toBeLessThanOrEqual(600);
+});
+
+test("after a question that empties the selection the focus is in the list", async ({ page }) => {
+  await open(page);
+  const { boxes, bar, more } = parts(page, "panel");
+  await boxes.nth(1).focus();
+  await page.keyboard.press("Space");
+  await more.click();
+  await page.getByRole("menuitem", { name: "Delete" }).click();
+  await page.getByRole("button", { name: "Yes" }).click();
+  await expect(bar).toHaveCount(0);
+  await expect(boxes).toHaveCount(2);
+  await expect(boxes.first()).toBeFocused();
+});
