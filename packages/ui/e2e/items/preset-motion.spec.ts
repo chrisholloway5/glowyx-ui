@@ -64,8 +64,12 @@ async function openingOf(page: Page, name: string, slot: string) {
   }, slot);
   await page.getByRole("button", { name, exact: true }).click();
   await expect(popup).toBeVisible();
-  await expect(popup).toHaveCSS("opacity", "1");
-  await expect.poll(() => popup.evaluate((el) => el.getAnimations().length)).toBe(0);
+  // It has arrived when it has left its start and nothing of it moves. Before that nothing moves either.
+  const there = () =>
+    popup.evaluate(
+      (el) => !el.hasAttribute("data-starting-style") && el.getAnimations().length === 0,
+    );
+  await expect.poll(there).toBe(true);
   const { time, travel } = await page.evaluate(
     () =>
       new Promise<{ time: number; travel: boolean }>((resolve) =>
