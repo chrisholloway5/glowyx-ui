@@ -8,10 +8,10 @@ import { colorOf } from "../../lib/chart-utils.js";
 const tiles: readonly {
   size: number;
   turn: number;
-  lines?: string;
-  width?: number;
-  dot?: number;
-  tint?: true;
+  lines?: string | undefined;
+  width?: number | undefined;
+  dot?: number | undefined;
+  tint?: true | undefined;
 }[] = [
   // Solid. A larger tile has fewer seams.
   { size: 60, turn: 0 },

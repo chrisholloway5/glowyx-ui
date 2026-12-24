@@ -33,9 +33,9 @@ export interface PolarGridProps {
   /** The index of the axis that the cursor is on. */
   active?: number | null | undefined;
   /** The chart's own marks: SVG around 0,0, over the grid. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
   /** HTML over the square around the circle, such as a tooltip or the slider of the cursor. */
-  overlay?: ReactNode;
+  overlay?: ReactNode | undefined;
   className?: string | undefined;
 }
 
