@@ -97,14 +97,17 @@ function partsOf(span: WorkSpan, options: WorkSumOptions): [PlainDate, number][]
   // Nobody knows when the break was, so each day bears its share. Rounded from the start of the span
   // and not day by day, or a minute would be lost between two of them.
   let before = 0;
-  for (let at = start; parts.length === 0 || at < end; date = addDays(date, 1)) {
-    const midnight = minuteOf(dayBounds(date, timeZone).end);
+  for (let at = start; parts.length === 0 || at < end; ) {
+    const next = addDays(date, 1);
+    // No day comes after 9999-12-31, so the last one takes the rest.
+    const midnight = next === date ? end : minuteOf(dayBounds(date, timeZone).end);
     // Before `at` when the clocks went back over midnight: the hour that comes again is the next day's.
     const until = Math.min(end, Math.max(at, midnight));
     const sum = until < end ? Math.round((worked * (until - start)) / (end - start)) : worked;
     if (until > at || parts.length === 0) parts.push([date, sum - before]);
     before = sum;
     at = until;
+    date = next;
   }
   return parts;
 }
@@ -326,6 +329,8 @@ function numberFormat(locale: Intl.LocalesArgument, digits: number | undefined):
   const made = new Intl.NumberFormat(locale, {
     minimumFractionDigits: digits ?? 0,
     maximumFractionDigits: digits ?? 2,
+    // No "-0.0" for two minutes in a column with one decimal. TypeScript's ES2022 list lacks the word.
+    signDisplay: "negative" as "auto",
   });
   formats.set(key, made);
   return made;
@@ -334,8 +339,7 @@ function numberFormat(locale: Intl.LocalesArgument, digits: number | undefined):
 /** Writes minutes as hours. Below 0, as for hours that are missing, it has the language's minus in front. */
 export function formatHours(minutes: number, options: FormatHoursOptions = {}): string {
   const { style = "clock", digits, locale } = options;
-  // Not -0, which Intl writes with its minus.
-  const whole = Math.round(minutes) + 0;
+  const whole = Math.round(minutes);
   // A sum that isn't known is written by nobody: formatDuration says so while developing.
   if (style === "decimal" && Number.isFinite(whole)) {
     return numberFormat(locale, digits).format(whole / 60);

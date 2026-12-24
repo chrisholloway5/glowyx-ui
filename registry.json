@@ -8094,6 +8094,18 @@
       ]
     },
     {
+      "name": "work-hours",
+      "type": "registry:lib",
+      "title": "Work Hours",
+      "description": "Adds up shifts, breaks and bookings, and finds overlaps and too short a rest.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/work-hours.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "world-outline",
       "type": "registry:lib",
       "title": "World Outline",

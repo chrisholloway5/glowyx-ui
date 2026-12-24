@@ -128,6 +128,12 @@ describe("sumByDay", () => {
     expect(Object.keys(sums)).toEqual(["2010-11-06", "2010-11-07"]);
     expect(Object.values(sums).reduce((sum, minutes) => sum + minutes)).toBe(180);
   });
+
+  it("comes to an end on the last day there is", () => {
+    // What databases write for "for ever".
+    const spans = [{ id: "a", start: "9999-12-31T10:00:00Z", end: "9999-12-31T23:59:59Z" }];
+    expect(minutesOf(sumByDay(spans, { timeZone: "UTC" }))).toEqual({ "9999-12-31": 839 });
+  });
 });
 
 describe("sumByWeek", () => {
@@ -339,5 +345,7 @@ describe("formatHours", () => {
     expect(formatHours(-90, { style: "decimal", locale })).toBe("-1.5");
     expect(formatHours(-90, { style: "words", locale })).toBe("-1 hour 30 minutes");
     expect(formatHours(-0.2, { style: "decimal", locale })).toBe("0");
+    // Two minutes short are none in a column with one decimal.
+    expect(formatHours(-2, { style: "decimal", digits: 1, locale })).toBe("0.0");
   });
 });
