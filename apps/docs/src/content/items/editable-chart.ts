@@ -144,6 +144,7 @@ export default {
     "what if",
   ],
   imports: ["EditableChart"],
+  clientUsage: true,
   usage:
     'export function Forecast() {\n  const months = [\n    { month: "Jan", orders: 120 },\n    { month: "Feb", orders: 135 },\n    { month: "Mar", orders: 160 },\n  ];\n\n  return (\n    <EditableChart\n      data={months}\n      index="month"\n      valueKey="orders"\n      valueLabel="Orders"\n      step={5}\n      onValueCommitted={(orders) => console.log(orders)}\n      label="Planned orders by month"\n    />\n  );\n}',
   examples: [
