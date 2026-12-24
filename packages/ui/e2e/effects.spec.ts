@@ -122,6 +122,78 @@ async function picture(page: Page, clip: { x: number; y: number; width: number; 
   };
 }
 
+/** The least contrast between `text`, a colour variable, and a line of it anywhere in the hero. */
+async function leastContrast(page: Page, text: string): Promise<number> {
+  const png = (await page.getByTestId("hero").screenshot({ scale: "css" })).toString("base64");
+  return page.evaluate(
+    async ([base64, name]) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${base64}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      if (!context) throw new Error("No canvas");
+      const linear = Array.from({ length: 256 }, (_, value) =>
+        value <= 10 ? value / 3294.6 : ((value / 255 + 0.055) / 1.055) ** 2.4,
+      );
+      const luminance = (pixels: Uint8ClampedArray, at: number) =>
+        0.2126 * (linear[pixels[at] ?? 0] ?? 0) +
+        0.7152 * (linear[pixels[at + 1] ?? 0] ?? 0) +
+        0.0722 * (linear[pixels[at + 2] ?? 0] ?? 0);
+      context.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name);
+      context.fillRect(0, 0, 1, 1);
+      const ink = luminance(context.getImageData(0, 0, 1, 1).data, 0);
+      context.drawImage(image, 0, 0);
+      // Where a hero has its text: clear of the edges, by the padding.
+      const [x, y] = [24, 144];
+      const { data } = context.getImageData(x, y, image.width - 2 * x, image.height - 2 * y);
+      let least = 21;
+      for (let at = 0; at < data.length; at += 4) {
+        const paper = luminance(data, at);
+        least = Math.min(least, (Math.max(ink, paper) + 0.05) / (Math.min(ink, paper) + 0.05));
+      }
+      return least;
+    },
+    [png, text] as const,
+  );
+}
+
+test.describe("on a desktop", () => {
+  test.use({ viewport: { width: 1440, height: 1000 } });
+
+  for (const mode of ["light", "dark"] as const) {
+    test(`muted text keeps 4.5:1 over Aurora as its layers meet, in ${mode} mode`, async ({
+      page,
+    }) => {
+      await open(page, {
+        dark: mode === "dark",
+        host:
+          "body{margin:0;background:var(--background)}" +
+          "[data-testid=hero]{height:900px}[data-testid=hero] h1{visibility:hidden}",
+      });
+      const aurora = page.getByTestId("aurora");
+      await expect.poll(() => states(page, "aurora")).toEqual(["running", "running", "running"]);
+      // Twice the longest drift, and three moments much later at which the layers lie closest.
+      const seconds = [...Array.from({ length: 18 }, (_, i) => i * 4), 1666, 9044, 9177];
+      for (const at of seconds) {
+        await aurora.evaluate(async (root, time) => {
+          for (const animation of root.getAnimations({ subtree: true })) {
+            animation.pause();
+            animation.currentTime = time;
+          }
+          await new Promise((resolve) => requestAnimationFrame(resolve));
+        }, at * 1000);
+        expect(
+          await leastContrast(page, "--muted-foreground"),
+          `${at} seconds in`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

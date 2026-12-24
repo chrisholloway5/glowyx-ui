@@ -16,10 +16,12 @@ const defaultColors: readonly [string, string, string] = [
 /** Seconds per drift cycle for each layer at speed 1. Unequal, so the layers never line up. */
 const baseDurations = [20, 27, 34] as const;
 
+// Opacity .35 is as strong as the light can be while the theme's muted text on it keeps 4.5:1, in
+// both modes and in a section as large as a desktop screen, when the layers meet.
 const styles = [
   "[data-glowyx-aurora] [data-aurora-layer]{position:absolute;width:70%;height:70%;border-radius:50%;",
   "background:radial-gradient(closest-side,var(--glowyx-aurora-color),transparent);",
-  "filter:blur(var(--glowyx-aurora-blur));opacity:.6;will-change:transform}",
+  "filter:blur(var(--glowyx-aurora-blur));opacity:.35;will-change:transform}",
   "[data-glowyx-aurora] [data-aurora-layer]:nth-child(1){left:-15%;top:-20%}",
   "[data-glowyx-aurora] [data-aurora-layer]:nth-child(2){right:-20%;top:5%;animation-direction:reverse}",
   "[data-glowyx-aurora] [data-aurora-layer]:nth-child(3){left:10%;bottom:-30%}",
