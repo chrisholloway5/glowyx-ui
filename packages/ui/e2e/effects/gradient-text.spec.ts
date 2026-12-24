@@ -1,7 +1,15 @@
 import { expect, test } from "@playwright/test";
-import { animations, effectPage, expectGoesOnFromPause, picture, states } from "./page.js";
+import {
+  animations,
+  effectPage,
+  expectGoesOnFromPause,
+  picture,
+  states,
+  testEffectPage,
+} from "./page.js";
 
 const { open } = effectPage("gradient-text");
+testEffectPage("gradient-text", open, { scene: "Headline", continuous: true });
 
 test("Gradient Text takes duration seconds for one pass", async ({ page }) => {
   const root = await open(page, "Headline");
