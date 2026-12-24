@@ -107,3 +107,24 @@ it("lets the row scroll when the file can't be loaded", async () => {
   expect(screen.queryByRole("button")).toBeNull();
   expect(screen.getByRole("tablist").parentElement).toHaveAttribute("data-slot", "tabs");
 });
+
+it("hands the focus on in a shadow root too, where the document knows only the host", async () => {
+  const arrive = held();
+  const host = document.body.appendChild(document.createElement("div"));
+  const root = host.attachShadow({ mode: "open" });
+  // jsdom takes the page's rules for what is in a shadow root as well, and none of the root's own.
+  const sheet = document.head.appendChild(document.createElement("style"));
+  sheet.textContent = css(200);
+  const container = root.appendChild(document.createElement("div"));
+  const { unmount } = render(<Shop />, { container, baseElement: container });
+  const more = () => root.querySelector<HTMLElement>("[data-slot=tabs-more]");
+  const early = more();
+  early?.focus();
+  expect(root.activeElement).toBe(early);
+  arrive();
+  await vi.waitFor(() => expect(early?.isConnected).toBe(false));
+  expect(root.activeElement).toBe(more());
+  unmount();
+  host.remove();
+  sheet.remove();
+});

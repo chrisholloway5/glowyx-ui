@@ -557,7 +557,9 @@ function MoreTabs({ name, text, className, finalFocus, onLost, children }: MoreT
         menuParts = loaded;
         if (!isHere) return;
         const { current } = button;
-        const hadFocus = current !== null && current === current.ownerDocument.activeElement;
+        // Asked of its own tree: in a shadow root, the document knows only the host.
+        const tree = current?.getRootNode() as Document | ShadowRoot | undefined;
+        const hadFocus = current !== null && current === tree?.activeElement;
         // Menu's own button takes the place of ours, and gets what was done to it before.
         flushSync(() => setParts(loaded));
         if (hadFocus) button.current?.focus({ preventScroll: true });
