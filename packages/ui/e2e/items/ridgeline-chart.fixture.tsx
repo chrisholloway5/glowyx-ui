@@ -33,6 +33,13 @@ function App() {
         label="Held"
         locale="en-US"
       />
+      <RidgelineChart
+        data={rowsOf(1).map((row) => ({ ...row, degrees: row.degrees - 60 }))}
+        index="month"
+        valueKey="degrees"
+        label="Frost"
+        locale="en-US"
+      />
     </>
   );
 }

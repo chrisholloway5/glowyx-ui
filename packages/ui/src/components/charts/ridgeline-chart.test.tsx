@@ -152,6 +152,37 @@ describe("RidgelineChart", () => {
     expect(screen.getAllByRole("row")).toHaveLength(5);
   });
 
+  it("draws a value alone between two gaps as an upright line", () => {
+    const weeks = [2, null, 6, null, 4].map((a, week) => ({ week, a }));
+    render(
+      <RidgelineChart
+        data={weeks}
+        index="week"
+        series={[{ key: "a", label: "North" }]}
+        label="Degrees"
+        locale="en-US"
+        animate="none"
+      />,
+    );
+    expect(slots("line")[0]?.getAttribute("d")).toMatch(/^(M[\d.]+ 100V[\d.]+){3}$/);
+  });
+
+  it("takes more numbers than a function has room for", () => {
+    const weeks = Array.from({ length: 130_000 }, (_, week) => ({ week, a: week % 50 }));
+    expect(
+      renderToString(
+        <RidgelineChart
+          data={weeks}
+          index="week"
+          series={[{ key: "a", label: "North" }]}
+          label="Degrees"
+          summary={false}
+          table={false}
+        />,
+      ),
+    ).toContain("ridgeline-chart-fill");
+  });
+
   it("marks medians, and lists percentiles in its table", () => {
     render(chart({ median: true, indexLabel: "Month" }));
     expect(slots("median")).toHaveLength(3);

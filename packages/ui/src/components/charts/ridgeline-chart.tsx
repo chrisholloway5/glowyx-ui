@@ -23,7 +23,7 @@ import { type ColorScale, colorSteps } from "../../lib/chart-color-scale.js";
 import { sampleLine, type TimeKey } from "../../lib/chart-sampling.js";
 import { type IndexScaleKind, valueScale } from "../../lib/chart-scales.js";
 import { curvePath } from "../../lib/chart-shapes.js";
-import { density, percentile } from "../../lib/chart-stats.js";
+import { percentile } from "../../lib/chart-stats.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import {
   type ChartSeries,
@@ -44,6 +44,7 @@ import {
   shapeOf,
   sharedBandwidth,
   shareWithin,
+  smoothCurve,
   tellGroups,
   type ValueGroup,
   valueGroups,
@@ -156,9 +157,19 @@ function runsOf(frame: ChartFrameView, { heights, curve }: Ridge, base: number):
   return runs.filter((run) => run.length > 0);
 }
 
-/** Measured curves have points enough to be drawn straight. */
-const lineOf = (runs: readonly Point[][], ridge: Ridge) =>
-  runs.map((run) => curvePath(run, ridge.curve ? "linear" : "smooth")).join("");
+/** Measured curves have points enough to be drawn straight. A value alone between two gaps is an upright line. */
+const lineOf = (runs: readonly Point[][], ridge: Ridge, level: number) =>
+  runs
+    .map((run) =>
+      run.length === 1
+        ? `M${round(run[0]?.x ?? 0)} ${level}V${round(run[0]?.y ?? 0)}`
+        : curvePath(run, ridge.curve ? "linear" : "smooth"),
+    )
+    .join("");
+
+/** Not `Math.max(…)`: that fails with more than about a hundred thousand numbers. */
+const highestOf = (values: readonly number[], least: number) =>
+  values.reduce((high, value) => Math.max(high, value), least);
 
 const thin = "fill-none [vector-effect:non-scaling-stroke] forced-colors:stroke-[CanvasText]";
 
@@ -219,7 +230,7 @@ function Ridges({ ridges, ramp }: { ridges: readonly Ridge[]; ramp: ColorScale |
               d={runs
                 .map(
                   (run) =>
-                    `${lineOf([run], ridge)}L${round(run.at(-1)?.x ?? 0)} ${level}L${round(run[0]?.x ?? 0)} ${level}Z`,
+                    `${lineOf([run], ridge, level)}L${round(run.at(-1)?.x ?? 0)} ${level}L${round(run[0]?.x ?? 0)} ${level}Z`,
                 )
                 .join("")}
               fill={ramp ? `url(#${id})` : undefined}
@@ -243,7 +254,7 @@ function Ridges({ ridges, ramp }: { ridges: readonly Ridge[]; ramp: ColorScale |
                 ridge.ticks
                   ? ridge.ticks.map((x) => mark(x, 0.35)).join("")
                   : ridge.line === undefined
-                    ? lineOf(runs, ridge)
+                    ? lineOf(runs, ridge, level)
                     : mark(ridge.line, 0.9)
               }
               strokeWidth={1.5}
@@ -266,6 +277,7 @@ function Active({ ridges }: { ridges: readonly Ridge[] }) {
   const ridge = s === undefined ? undefined : ridges[s];
   if (!mark || s === undefined || !ridge) return null;
   const base = ridges.length - 1 - s;
+  const level = round(frame.y(base));
   const top = frame.y(base + (ridge.heights[mark.row] ?? 0));
   const color = series[s]?.color ?? "";
   return (
@@ -280,14 +292,14 @@ function Active({ ridges }: { ridges: readonly Ridge[] }) {
       >
         <path
           data-slot={`${slot}-active-line`}
-          d={lineOf(runsOf(frame, ridge, base), ridge)}
+          d={lineOf(runsOf(frame, ridge, base), ridge, level)}
           strokeWidth={2.5}
           strokeLinejoin="round"
           className={cn(thin, "stroke-(--chart-color)")}
         />
         <path
           data-slot={`${slot}-active-place`}
-          d={`M${round(mark.x)} ${round(frame.y(base))}V${round(top)}`}
+          d={`M${round(mark.x)} ${level}V${round(top)}`}
           className={cn(thin, "stroke-foreground/50")}
         />
       </svg>
@@ -386,7 +398,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RidgelineChart(
 
   const curves = groups.map((group) =>
     shapeOf(group) === "curve"
-      ? density(group.values, { ...limits, bandwidth: width, from, to, points: 160 })
+      ? smoothCurve(group, { ...limits, bandwidth: width, from, to, points: 160 })
       : [],
   );
   const lines = (given ?? []).map(({ key }) => data.map((row) => readValue(row, key)));
@@ -395,10 +407,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RidgelineChart(
     ? curves.map((curve) => curve.map(({ y }) => y))
     : lines.map((line) => heightsOf(line));
   // Curves stand on zero, and those with values below it on the lowest one.
-  const least = Math.min(0, ...all.flat());
-  const highest = Math.max(...all.flat(), least) - least || 1;
+  const least = all.flat().reduce((low, value) => Math.min(low, value), 0);
+  const highest = highestOf(all.flat(), least) - least || 1;
   const rise = (s: number) => {
-    const own = scale === "own" ? Math.max(...(all[s] ?? []), least) - least || 1 : highest;
+    const own = scale === "own" ? highestOf(all[s] ?? [], least) - least || 1 : highest;
     return (value: number) => ((value - least) / own) * overlap;
   };
   const ridges = measured
@@ -544,7 +556,12 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RidgelineChart(
       ref={ref}
       slot="ridgeline-chart"
       // Its rows give it its height, unless the caller does.
-      className={cn("h-auto *:data-[slot=ridgeline-chart-stage]:basis-auto!", className)}
+      className={cn(
+        "h-auto *:data-[slot=ridgeline-chart-stage]:basis-auto!",
+        // A place such as "-6 to -4" keeps its order in a page that runs from right to left.
+        "**:data-[slot=chart-tooltip-label]:[unicode-bidi:plaintext]",
+        className,
+      )}
       data={measured ? places.map((at) => ({ at })) : data}
       index={(measured ? "at" : index) as never}
       indexScale={measured ? "number" : indexScale}
@@ -586,7 +603,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RidgelineChart(
           : undefined
       }
       marks={marksOf}
-      cursor={{ locate, step, start: firstHeights.indexOf(Math.max(...firstHeights)) }}
+      cursor={{ locate, step, start: firstHeights.indexOf(highestOf(firstHeights, 0)) }}
       details={(row, shown) =>
         shown.map((s) => {
           const [start, end] = measured ? around(row) : [0, 0];
