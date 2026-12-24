@@ -84,6 +84,37 @@ test("a paragraph can be selected where the area allows it", everywhere, async (
   for (const difference of covers) expect(Math.abs(difference)).toBeLessThan(1);
 });
 
+test("a title that is cut shows all of itself to a pointer, and opens the link", async ({
+  page,
+}) => {
+  await open(page);
+  const title = page.getByTestId("long").locator("[data-slot=truncate]");
+  await title.hover();
+  await expect(page.locator("[data-slot=tooltip-content]")).toHaveText(
+    /much too long for its card$/,
+  );
+  await title.click();
+  expect(page.url()).toContain("#long");
+});
+
+test.describe("on a phone", () => {
+  test.use({ hasTouch: true, isMobile: true });
+  test("a card isn't left lit after a tap on a button in it", async ({ page }) => {
+    await open(page);
+    const look = () =>
+      card(page).evaluate((card) => {
+        const { boxShadow, borderColor } = getComputedStyle(card);
+        return `${boxShadow} ${borderColor}`;
+      });
+    const before = await look();
+    await page.getByRole("button", { name: "Save" }).tap();
+    await expect(counts(page)).toHaveText("0 opened, 1 saved");
+    // Longer than the fade.
+    await page.waitForTimeout(300);
+    expect(await look()).toBe(before);
+  });
+});
+
 test("without an area it is a link with a size of its own", async ({ page }) => {
   await open(page);
   const alone = page.getByRole("link", { name: "Alone" });

@@ -1,5 +1,5 @@
 // Cards that open a link, as a page without Tailwind has them, for link-overlay.spec.ts.
-import { Card, CardContent, CardHeader, Link, LinkArea, LinkOverlay } from "glowyx-ui";
+import { Card, CardContent, CardHeader, Link, LinkArea, LinkOverlay, Truncate } from "glowyx-ui";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -31,6 +31,12 @@ function Page() {
           Invoice 2041
         </LinkOverlay>
         <p>NL91 ABNA 0417 1643 00</p>
+      </LinkArea>
+      <LinkArea data-testid="long" style={{ width: 160 }}>
+        <LinkOverlay href="#long">
+          <Truncate>A title that is much too long for its card</Truncate>
+        </LinkOverlay>
+        <p>Two minutes</p>
       </LinkArea>
       <p>
         <LinkOverlay href="#alone">Alone</LinkOverlay>
