@@ -285,10 +285,12 @@ export function useUndoable<Item>(options: UseUndoableOptions<Item>): UseUndoabl
     revert(item);
     // Several that fail together, as they do without a connection, share one toast.
     failed.current ??= { id: newToastId(), items: [] };
-    const { id, items } = failed.current;
+    const mine = failed.current;
+    const { id, items } = mine;
     items.push(item);
     const forget = () => {
-      failed.current = null;
+      // Another try may have failed already, and have a toast of its own by the time this one closes.
+      if (failed.current === mine) failed.current = null;
     };
     showToast(
       labels.failed(items.length),

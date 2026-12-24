@@ -303,6 +303,27 @@ describe("useUndoable", () => {
     expect(output()).toHaveTextContent(/^C waiting:$/);
   });
 
+  it("still shares one toast when a second try fails at once", async () => {
+    const save = vi.fn(() => {
+      throw new Error("No connection.");
+    });
+    render(
+      <>
+        <Mail save={save} />
+        <Toaster limit={5} />
+      </>,
+    );
+    archive("A");
+    pass(8100);
+    await screen.findByRole("alertdialog", { name: "The change couldn't be saved" });
+    act(() => screen.getByRole("button", { name: "Try again" }).click());
+    archive("B");
+    pass(8100);
+    expect(
+      await screen.findByRole("alertdialog", { name: "2 changes couldn't be saved" }),
+    ).toBeInTheDocument();
+  });
+
   it("goes on when the component has gone", async () => {
     const save = vi.fn();
     const { rerender } = render(
