@@ -80,6 +80,12 @@ describe("mapArcs", () => {
     }
   });
 
+  it("rounds the ends, which another browser works out a hair differently from the server", () => {
+    for (const { from, to } of mapArcs(view, tokyo, vancouver)) {
+      for (const n of [from.x, from.y, to.x, to.y]) expect(n).toBe(Math.round(n * 100) / 100);
+    }
+  });
+
   it("bends one that goes straight down to where there is room", () => {
     const [arc] = mapArcs(view, berlin, lagos);
     const middle = along(arc?.d ?? "")[10];

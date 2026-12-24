@@ -80,6 +80,8 @@ const between = (a: Point, b: Point, t: number): Point => ({
   x: a.x + (b.x - a.x) * t,
   y: a.y + (b.y - a.y) * t,
 });
+/** Browsers differ in the last digits of a sine, and what the server wrote has to be what they work out. */
+const tidy = ({ x, y }: Point): Point => ({ x: round(x), y: round(y) });
 const curve = (a: Point, c: Point, b: Point) =>
   `M${round(a.x)} ${round(a.y)}Q${round(c.x)} ${round(c.y)} ${round(b.x)} ${round(b.y)}`;
 
@@ -99,7 +101,7 @@ export function mapArcs(
   const b = ends.to ?? (second ?? first)[1];
   if (!second) {
     if (Math.hypot(a.x - b.x, a.y - b.y) < 1) return [];
-    return [{ d: curve(a, above(a, b, view), b), from: a, to: b }];
+    return [{ d: curve(a, above(a, b, view), b), from: tidy(a), to: tidy(b) }];
   }
   // As if the map went on: the end lies past the edge, by what is between the two sides of it.
   const edge = first[1].x;
@@ -116,7 +118,7 @@ export function mapArcs(
   const cut = at(low);
   const back = ({ x, y }: Point): Point => ({ x: x - across, y });
   return [
-    { d: curve(a, between(a, c, low), cut), from: a, to: past },
-    { d: curve(back(cut), back(between(c, past, low)), b), from: back(a), to: b },
+    { d: curve(a, between(a, c, low), cut), from: tidy(a), to: tidy(past) },
+    { d: curve(back(cut), back(between(c, past, low)), b), from: tidy(back(a)), to: tidy(b) },
   ];
 }
