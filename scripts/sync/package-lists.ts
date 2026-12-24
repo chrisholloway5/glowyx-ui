@@ -75,7 +75,8 @@ export function serverSafeList(library: Library): string {
     .map((path) => `dist/${moduleOf(path)}.js`);
   return `/**
  * The components and hooks with no state, no effects and no handlers: they have no "use client", so
- * a server component renders them and the page ships none of their code.
+ * a server component renders them and the page ships no code of theirs, only that of the components
+ * they draw.
  */
 export const serverSafe: readonly string[] = ${JSON.stringify(safe)};`;
 }

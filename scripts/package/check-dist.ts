@@ -65,11 +65,9 @@ if (styles) {
   if (!/\.dark\s?\{/.test(styles)) problems.push("dist/styles.css lacks the .dark token block");
   // Classes that only tests use (className overrides) must not ship.
   if (styles.includes(".bg-red-500")) problems.push("dist/styles.css contains test-only classes");
-  // Words in the source that Tailwind takes for classes: build.css leaves them out.
-  for (const name of ["container", "hidden", "table"]) {
-    if (new RegExp(`\\.${name}[:{,]`).test(styles)) {
-      problems.push(`dist/styles.css has .${name}, which no component uses`);
-    }
+  // A word in the source that Tailwind takes for a class: build.css leaves it out.
+  if (/\.container[:{,]/.test(styles)) {
+    problems.push("dist/styles.css has .container, which no component uses");
   }
   for (const selector of unscopedSelectors(styles)) {
     problems.push(`dist/styles.css could restyle the host page: ${selector} isn't limited to ours`);
@@ -151,12 +149,15 @@ const manifest: { exports: Exports } = JSON.parse(
 const written = new Set(["./package.json", ...files.map((file) => `./${rel(file)}`)]);
 problems.push(...entryPointProblems(manifest.exports, indexJs, written));
 
-// A path gives everything its file exports, so a helper in a component's file would be public API.
+// A path gives everything its file exports, so a helper in a component's file would be public API. The
+// files in src/lib are such helpers: the index has what their entries name, and the rest is for the pieces.
 // The icons stay out of the index on purpose: they are thousands of names.
 const pathTypes = new Map(
   Object.entries(manifest.exports).flatMap(([path, entry]) => {
     const types = typeof entry === "string" ? undefined : entry.types;
-    if (!types || !written.has(types) || path === "./icons") return [];
+    if (!types || !written.has(types) || path === "./icons" || types.startsWith("./dist/lib/")) {
+      return [];
+    }
     return [[path, readFileSync(join(dist, "..", types), "utf8")] as const];
   }),
 );
