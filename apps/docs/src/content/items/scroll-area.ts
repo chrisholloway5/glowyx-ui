@@ -4,6 +4,22 @@ import { everyPropOf } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
 const scrollAreaProps = {
+  fade: {
+    type: '"mask" | "shadow" | "line"',
+    description:
+      'Fades the edges with more behind them, softly, with a shade or with a hairline. Default: none, or "mask" with scrollbar="hidden". Scroll Fade shows them.',
+  },
+  scrollbar: {
+    type: '"always" | "hover" | "hidden"',
+    default: '"always"',
+    description:
+      "When the scrollbar shows: while there is overflow, only under the pointer and during scrolling, or never.",
+  },
+  size: {
+    type: '"sm" | "md"',
+    default: '"md"',
+    description: "How thick the scrollbar is: 4 or 6px.",
+  },
   "aria-label": {
     type: "string",
     description:
@@ -44,7 +60,7 @@ export default {
     {
       id: "pinned-and-hidden",
       title: "Pinned buttons and hidden text",
-      text: "To keep a button or a fade in place while the content scrolls, put it beside the Scroll Area, in a box with `position: relative`. Inside the Scroll Area, it scrolls away once the content has a form control with a `name`. If the content has visually hidden text of your own, wrap the content in a box with `position: relative`. Otherwise that text can add blank space at the end of the page.",
+      text: "For a fade at the edges, use `fade`. To keep a button in place while the content scrolls, put it beside the Scroll Area, in a box with `position: relative`. Inside the Scroll Area, it scrolls away once the content has a form control with a `name`. If the content has visually hidden text of your own, wrap the content in a box with `position: relative`. Otherwise that text can add blank space at the end of the page.",
     },
   ],
   keyboard: [
