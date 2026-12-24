@@ -2,6 +2,7 @@ import type { FontItem } from "../../content/item.ts";
 import { REGISTRY_URL } from "../../content/site.ts";
 import { CodeBlock } from "../code-block";
 import { DocsPage } from "../docs-page";
+import { stackOf } from "../fonts/family";
 import { PageFoot } from "../page-foot";
 import { InlineCode, P, TextLink } from "../prose";
 import { Tabs } from "../tabs";
@@ -15,8 +16,8 @@ const licences: Record<FontItem["font"]["licence"], string> = {
 
 const list = (values: readonly string[]) => values.map((value) => `"${value}"`).join(", ");
 
-/** The page of a font. `className` sets the family, which the page's route loads. */
-export function FontPage({ item, className }: { item: FontItem; className: string }) {
+/** The page of a font. */
+export function FontPage({ item }: { item: FontItem }) {
   const { font } = item;
   const weight = font.weights ? `\n  weight: [${list(font.weights)}],` : "";
   const package_ = font.dependency;
@@ -31,7 +32,8 @@ export function FontPage({ item, className }: { item: FontItem; className: strin
         <div
           role="group"
           aria-label={`${item.title} sample`}
-          className={`${className} flex flex-col gap-6 rounded-lg border border-border bg-background p-6 sm:p-10`}
+          style={{ fontFamily: stackOf(item.font) }}
+          className="flex flex-col gap-6 rounded-lg border border-border bg-background p-6 sm:p-10"
         >
           <p className="wrap-break-word font-semibold text-4xl leading-tight tracking-tight">
             Seven grey herons stood in the shallows
@@ -129,3 +131,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     />
   );
 }
+
+/** The page of a pairing. */
+export const PairingPage = FontPage;

@@ -87,16 +87,16 @@ describe("generatedFiles", () => {
     );
   });
 
-  it("loads a font by a call that Next.js can read", () => {
-    expect(generatedFiles([font]).get(page("fonts/jetbrains-mono"))).toContain(
-      'const font = JetBrains_Mono({ subsets: ["latin"], weight: ["400","700"], display: "swap" });',
-    );
+  it("gives a font a page that asks no other host for it", () => {
+    const text = generatedFiles([font]).get(page("fonts/jetbrains-mono"));
+    expect(text).toContain("<FontPage item={item} />");
+    expect(text).not.toContain("next/font/google");
   });
 
   it("lists the pieces of each folder on a page of their own, and all of them in the sidebar", () => {
     const files = generatedFiles([block, font]);
     expect(files.get(page("blocks"))).toContain('<Overview page="blocks" />');
-    expect(files.get(page("fonts"))).toContain('<Overview page="fonts" />');
+    expect(files.get(page("fonts"))).toContain("<FontsPage />");
     expect(files.has(page("hooks"))).toBe(false);
     expect(files.get(page("fonts"))).toContain('pageMetadata("/docs/fonts/")');
     const nav = files.get("generated/nav.ts") ?? "";

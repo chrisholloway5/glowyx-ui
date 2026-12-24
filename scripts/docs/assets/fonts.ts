@@ -1,4 +1,243 @@
+/**
+ * fonts/<id>.css and the files it names, for every font that has an entry, from their npm packages:
+ * a visitor's browser asks no other host for them. scripts/docs/font-files.json says which version of
+ * each package and has its checksum, and what the pages say of its files. A font that isn't in it yet
+ * is added in its newest version: commit that.
+ *   node scripts/docs/assets/fonts.ts --newest     takes the newest version of every package
+ */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import type { FontItem, Item } from "../../../apps/docs/src/content/item.ts";
+import { axesFamilyOf, familyOf, stackOf } from "../../../apps/docs/src/site/fonts/family.ts";
+import { hasSign, signsOf, writeSigns } from "../../../apps/docs/src/site/fonts/signs.ts";
+import { ownTexts } from "../../../apps/docs/src/site/fonts/specimens.ts";
+import { loadItems, repo } from "../../items/load.ts";
+import { type Face, faceRule, facesIn, isFor, withoutRange } from "../fonts/faces.ts";
+import { newest, openPackage, type Pinned } from "../fonts/package.ts";
+import { pointsIn } from "../fonts/woff2.ts";
 import type { AssetWriter } from "../pages/types.ts";
 
-/** fonts/<id>.css and the font files it names, copied from their npm packages. */
-export const fontFiles: AssetWriter = async () => new Map();
+/** What font-files.json keeps of a package. */
+export interface FontFiles extends Pinned {
+  /** The files that the site has, in bytes. */
+  files: Readonly<Record<string, number>>;
+  /** The one with every axis, for Latin letters. */
+  axes?: Readonly<Record<string, number>>;
+  /** What they can write, as site/fonts/signs.ts writes it. */
+  signs: string;
+}
+
+export const FONT_FILES = join(repo, "scripts", "docs", "font-files.json");
+
+export const readFontFiles = (): Readonly<Record<string, FontFiles>> =>
+  existsSync(FONT_FILES) ? JSON.parse(readFileSync(FONT_FILES, "utf8")) : {};
+
+const isFont = (item: Item): item is FontItem => item.kind === "font";
+
+/** The fonts that a pairing is made of, each once. */
+export const partsOf = ({ pairing }: FontItem): string[] => [
+  ...new Set(Object.values(pairing ?? {})),
+];
+
+/** These fonts, and those that their pages show beside them. */
+function withOthers(fonts: readonly FontItem[], only?: ReadonlySet<string>): FontItem[] {
+  if (!only) return [...fonts];
+  const wanted = new Set<string>();
+  for (const font of fonts.filter(({ id }) => only.has(id))) {
+    wanted.add(font.id);
+    for (const id of partsOf(font)) wanted.add(id);
+    for (const { font: id } of font.about?.goesWith ?? []) wanted.add(id);
+    for (const { id } of fonts.filter((other) => partsOf(other).includes(font.id))) wanted.add(id);
+  }
+  for (const id of [...wanted]) {
+    const font = fonts.find((each) => each.id === id);
+    for (const part of font ? partsOf(font) : []) wanted.add(part);
+  }
+  return fonts.filter(({ id }) => wanted.has(id));
+}
+
+/** The stylesheets that an app imports: one for a variable font, else one for each weight. */
+export const sheetsOf = ({ font }: FontItem): string[] =>
+  font.weights?.map((weight) => `${weight}.css`) ?? ["index.css"];
+
+const LATIN = /-latin-(?!ext)/;
+
+/**
+ * Of a font in a hundred files, only those that our own texts need. One that isn't cut at all has every
+ * sign in its one file, though its stylesheet names those of Latin letters alone.
+ */
+function shown({ about, font }: FontItem, faces: readonly Face[]): readonly Face[] {
+  if (about?.sliced) {
+    const text = ownTexts({ about });
+    return faces.filter((face) => LATIN.test(face.file) || isFor(face, text));
+  }
+  return font.subsets.length > 0 ? faces : faces.map(withoutRange);
+}
+
+interface Made {
+  row: FontFiles;
+  /** By name: the woff2 files and the licence. */
+  files: ReadonlyMap<string, Buffer>;
+  /** The @font-face rules. */
+  css: string;
+  /** Those of the file with every axis. */
+  axesCss?: string;
+}
+
+const bytesOf = (files: ReadonlyMap<string, Buffer>, faces: readonly Face[]) =>
+  Object.fromEntries(faces.map(({ file }) => [file, files.get(file)?.length ?? 0]));
+
+async function make(item: FontItem, kept: FontFiles | undefined, base: string): Promise<Made> {
+  const { font, about, id } = item;
+  const { version, integrity } = kept ?? (await newest(font.dependency));
+  const open = openPackage(font.dependency, { version, integrity });
+  const facesOf = async (sheet: string) => facesIn((await open(sheet)).toString("utf8"));
+
+  const all = (await Promise.all(sheetsOf(item).map(facesOf))).flat();
+  const faces = shown(item, all);
+  const axes = about?.axesCss
+    ? (await facesOf(about.axesCss)).filter(({ file }) => LATIN.test(file))
+    : [];
+
+  const files = new Map<string, Buffer>();
+  for (const { file } of [...faces, ...axes]) files.set(file, await open(`files/${file}`));
+
+  const sizes = bytesOf(files, faces);
+  const same = kept && Object.keys(kept.files).join() === Object.keys(sizes).join();
+  // A browser asks a file only for the signs in its range, whatever else it holds.
+  const signs = () =>
+    writeSigns(
+      signsOf(
+        faces.flatMap(({ file, range }) =>
+          [...pointsIn(files.get(file) as Buffer)].filter(
+            (point) => !range || hasSign(range, point),
+          ),
+        ),
+      ),
+    );
+  const folder = `${base}/fonts/${id}`;
+  return {
+    row: {
+      version,
+      integrity,
+      files: sizes,
+      ...(axes.length > 0 && { axes: bytesOf(files, axes) }),
+      signs: same ? kept.signs : signs(),
+    },
+    files: files.set("licence.txt", await open("LICENSE")),
+    css: faces.map((face) => faceRule(familyOf(font), folder, face)).join("\n"),
+    ...(axes.length > 0 && {
+      axesCss: axes.map((face) => faceRule(axesFamilyOf(font), folder, face)).join("\n"),
+    }),
+  };
+}
+
+/** What puts a pairing on the site: the variables of its fonts, and what is set in each. */
+export function pairingRules(item: FontItem, byId: ReadonlyMap<string, FontItem>): string {
+  const { pairing } = item;
+  const fontOf = (id = "") => {
+    const found = byId.get(id);
+    if (!found) throw new Error(`${item.id}: there is no font "${id}"`);
+    return found.font;
+  };
+  if (!pairing) return "";
+  const [heading, body, mono] = [pairing.heading, pairing.body, pairing.mono].map(fontOf) as [
+    FontItem["font"],
+    FontItem["font"],
+    FontItem["font"],
+  ];
+  // The site's own text is set in --font-archivo, wherever Tailwind's class is.
+  const text = pairing.arabic
+    ? `"${familyOf(fontOf(pairing.body))}", ${stackOf(fontOf(pairing.arabic))}`
+    : stackOf(body);
+  const headings = pairing.arabic
+    ? `"${familyOf(heading)}", ${stackOf(fontOf(pairing.arabic))}`
+    : stackOf(heading);
+  return [
+    `html:root{--font-heading:${headings};--font-sans:${text};--font-mono:${stackOf(mono)};--font-archivo:${text}}`,
+    "html:root body{font-family:var(--font-sans)}",
+    "html:root :is(h1,h2,h3,h4,h5,h6){font-family:var(--font-heading)}",
+    "html:root :is(code,kbd,pre,samp){font-family:var(--font-mono)}",
+  ].join("\n");
+}
+
+/** Runs a few at a time: the registry is asked for 130 packages when nothing is kept yet. */
+async function fewAtOnce<T, R>(all: readonly T[], run: (one: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = [];
+  let next = 0;
+  const worker = async () => {
+    while (next < all.length) {
+      const at = next++;
+      results[at] = await run(all[at] as T);
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  return results;
+}
+
+const inOrder = (rows: Readonly<Record<string, FontFiles>>) =>
+  Object.fromEntries(Object.entries(rows).sort(([a], [b]) => (a < b ? -1 : 1)));
+
+/** Everything under fonts/, and what font-files.json should say. */
+export async function makeFonts(
+  all: readonly Item[],
+  kept: Readonly<Record<string, FontFiles>>,
+  { only, base = "" }: { only?: ReadonlySet<string>; base?: string } = {},
+) {
+  const fonts = all.filter(isFont);
+  const byId = new Map(fonts.map((font) => [font.id, font]));
+  const wanted = withOthers(fonts, only);
+  const families = wanted.filter(({ pairing }) => !pairing);
+  const rows: Record<string, FontFiles> = {};
+  const files = new Map<string, string | Uint8Array>();
+  const css = new Map<string, string>();
+
+  const made = await fewAtOnce(families, (item) => make(item, kept[item.font.dependency], base));
+  for (const [i, item] of families.entries()) {
+    const { row, files: own, css: rules, axesCss } = made[i] as Made;
+    rows[item.font.dependency] = row;
+    css.set(item.id, rules);
+    files.set(`fonts/${item.id}.css`, `${rules}\n`);
+    if (axesCss) files.set(`fonts/${item.id}/axes.css`, `${axesCss}\n`);
+    for (const [name, content] of own) files.set(`fonts/${item.id}/${name}`, content);
+  }
+  for (const item of wanted.filter(({ pairing }) => pairing)) {
+    const rules = [...partsOf(item).map((id) => css.get(id)), pairingRules(item, byId)];
+    files.set(`fonts/${item.id}.css`, `${rules.join("\n")}\n`);
+  }
+
+  const known = { ...kept, ...rows };
+  const names = new Set<string>(fonts.map(({ font }) => font.dependency));
+  const next = inOrder(
+    Object.fromEntries(Object.entries(known).filter(([name]) => names.has(name))),
+  );
+  const signs = fonts.flatMap(({ id, font, pairing }) => {
+    const row = next[font.dependency];
+    return row && !pairing ? [[id, row.signs]] : [];
+  });
+  files.set("fonts/signs.json", JSON.stringify(Object.fromEntries(signs)));
+  return { files, rows: next };
+}
+
+function keep(rows: Readonly<Record<string, FontFiles>>) {
+  const text = `${JSON.stringify(rows, null, 2)}\n`;
+  if (existsSync(FONT_FILES) && readFileSync(FONT_FILES, "utf8") === text) return;
+  writeFileSync(FONT_FILES, text);
+  console.log("scripts/docs/font-files.json has changed: commit it");
+}
+
+export const fontFiles: AssetWriter = async (all, only) => {
+  const base = process.env.DOCS_BASE_PATH ?? "";
+  const { files, rows } = await makeFonts(all, readFontFiles(), { ...(only && { only }), base });
+  keep(rows);
+  return files;
+};
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const kept = process.argv.includes("--newest") ? {} : readFontFiles();
+  const { files, rows } = await makeFonts(await loadItems(), kept);
+  keep(rows);
+  const bytes = [...files.values()].reduce((sum, file) => sum + Buffer.byteLength(file), 0);
+  console.log(`${files.size} files, ${(bytes / 1e6).toFixed(1)} MB`);
+}

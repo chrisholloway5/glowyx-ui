@@ -1,35 +1,57 @@
 import type { FontItem } from "../../../apps/docs/src/content/item.ts";
-import { hasPage, itemHref } from "../../../apps/docs/src/content/kinds.ts";
-import { entryImport, overviewOf, pageFileOf, route, templateImport } from "./route.ts";
+import { itemHref } from "../../../apps/docs/src/content/kinds.ts";
+import type { FontFileFacts } from "../../../apps/docs/src/site/fonts/facts.ts";
+import { type FontFiles, readFontFiles } from "../assets/fonts.ts";
+import { docsPage, entryImport, HEAD, pageFileOf, quote, route, templateImport } from "./route.ts";
 import type { PageWriter } from "./types.ts";
 
-function pageOf(item: FontItem): [string, string] {
-  const { import: name, subsets, weights } = item.font;
-  const load = [
-    // Google doesn't cut every font into subsets, and Next.js takes no list for those.
-    ...(subsets.length > 0 ? [`subsets: ${JSON.stringify(subsets)}`] : []),
-    ...(weights ? [`weight: ${JSON.stringify(weights)}`] : []),
-    'display: "swap"',
-  ].join(", ");
+const pageOf = (item: FontItem): [string, string] => {
+  const name = item.pairing ? "PairingPage" : "FontPage";
   return [
     pageFileOf(item),
     route({
       path: itemHref(item),
-      imports: [
-        `import { ${name} } from "next/font/google";`,
-        entryImport(item),
-        templateImport("FontPage", "font-page"),
-      ],
-      // Next.js reads the call as it stands here, and serves the files itself.
-      before: `const font = ${name}({ ${load} });`,
-      page: "<FontPage item={item} className={font.className} />",
+      imports: [entryImport(item), templateImport(name, "font-page")],
+      page: `<${name} item={item} />`,
     }),
   ];
+};
+
+const sum = (sizes: Readonly<Record<string, number>>) =>
+  Object.values(sizes).reduce((all, size) => all + size, 0);
+
+const factsOf = ({ version, files, axes, signs }: FontFiles): FontFileFacts => ({
+  version,
+  files: Object.keys(files).length,
+  bytes: sum(files),
+  ...(axes && { axesBytes: sum(axes) }),
+  signs,
+});
+
+/** What the pages say of a font's files, from scripts/docs/font-files.json. */
+function listOf(fonts: readonly FontItem[]): string {
+  const known = readFontFiles();
+  const rows = fonts.flatMap(({ id, font, pairing }) => {
+    const row = known[font.dependency];
+    return row && !pairing ? [`  ${quote(id)}: ${JSON.stringify(factsOf(row))},`] : [];
+  });
+  return `${HEAD}import type { FontFileFacts } from "../site/fonts/facts";
+
+export const fontFiles: Readonly<Record<string, FontFileFacts>> = {
+${rows.join("\n")}
+};
+`;
 }
 
-/** The gallery of fonts and pairings, and the page of each. */
-export const fontPages: PageWriter = (all) =>
-  new Map([
-    ...overviewOf("fonts", all.filter(hasPage)),
-    ...all.flatMap((item) => (item.kind === "font" ? [pageOf(item)] : [])),
-  ]);
+/** The gallery of fonts and pairings, the page of each, and what they say of the files. */
+export const fontPages: PageWriter = (all) => {
+  const fonts = all.filter((item) => item.kind === "font");
+  const list: [string, string] = ["generated/font-files.ts", listOf(fonts)];
+  if (fonts.length === 0) return new Map([list]);
+  const gallery = route({
+    path: "/docs/fonts/",
+    imports: [templateImport("FontsPage", "fonts-page")],
+    page: "<FontsPage />",
+  });
+  return new Map([list, [docsPage("fonts"), gallery], ...fonts.map(pageOf)]);
+};
