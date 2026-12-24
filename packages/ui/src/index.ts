@@ -232,6 +232,31 @@ export {
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
 export {
+  Autocomplete,
+  AutocompleteContent,
+  type AutocompleteContentProps,
+  AutocompleteEmpty,
+  type AutocompleteEmptyProps,
+  AutocompleteGroup,
+  AutocompleteGroupLabel,
+  type AutocompleteGroupLabelProps,
+  type AutocompleteGroupProps,
+  AutocompleteInput,
+  type AutocompleteInputProps,
+  AutocompleteItem,
+  type AutocompleteItemOwnProps,
+  type AutocompleteItemProps,
+  AutocompleteList,
+  type AutocompleteListProps,
+  type AutocompleteOwnProps,
+  type AutocompleteProps,
+  AutocompleteSeparator,
+  type AutocompleteSeparatorProps,
+  AutocompleteStatus,
+  type AutocompleteStatusOwnProps,
+  type AutocompleteStatusProps,
+} from "./components/ui/autocomplete.js";
+export {
   Avatar,
   AvatarFallback,
   type AvatarFallbackProps,
@@ -366,6 +391,17 @@ export {
   CollapsibleTrigger,
   type CollapsibleTriggerProps,
 } from "./components/ui/collapsible.js";
+export {
+  ColorSwatch,
+  type ColorSwatchOwnProps,
+  ColorSwatchPicker,
+  type ColorSwatchPickerChoice,
+  type ColorSwatchPickerColor,
+  type ColorSwatchPickerGroup,
+  type ColorSwatchPickerLook,
+  type ColorSwatchPickerProps,
+  type ColorSwatchProps,
+} from "./components/ui/color-swatch-picker.js";
 export {
   Combobox,
   ComboboxContent,
@@ -1130,6 +1166,15 @@ export {
   useAsyncAction,
 } from "./hooks/use-async-action.js";
 export {
+  type AsyncOptions,
+  type AsyncOptionsLabels,
+  type AsyncOptionsPage,
+  type AsyncOptionsRequest,
+  type AsyncOptionsStatus,
+  type UseAsyncOptionsOptions,
+  useAsyncOptions,
+} from "./hooks/use-async-options.js";
+export {
   type AudioLevel,
   type AudioLevelSource,
   type UseAudioLevelOptions,
@@ -1631,6 +1676,13 @@ export {
   paginationRange,
 } from "./lib/pagination-range.js";
 export { pathMask, pulseAxis, pulseCss } from "./lib/path-pulse.js";
+export {
+  type FormatPhoneOptions,
+  formatPhoneNumber,
+  isPossiblePhone,
+  type PhoneNumber,
+  parsePhone,
+} from "./lib/phone-number.js";
 export { type EncodeQrOptions, encodeQr, type QrLevel, type QrMatrix } from "./lib/qr-encode.js";
 export {
   conditionsToSearch,

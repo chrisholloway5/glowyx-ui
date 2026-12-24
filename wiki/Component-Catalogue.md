@@ -10,10 +10,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Autocomplete](https://chrisholloway5.github.io/glowyx-ui/docs/components/autocomplete/) | A text input that suggests as you type, but accepts anything you write. |
 | [Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/button/) | A button in six variants, three heights and four icon sizes, with a loading state that keeps focus and its name. |
 | [Button Group](https://chrisholloway5.github.io/glowyx-ui/docs/components/button-group/) | Joins buttons, inputs and selects that act together into one shape. |
 | [Checkbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/checkbox/) | A checkbox with an indeterminate state, and a group a parent checkbox can check all at once. |
 | [Choice Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/choice-card/) | Radio buttons, checkboxes and switches as whole cards, with a title and a picture. |
+| [Color Swatch Picker](https://chrisholloway5.github.io/glowyx-ui/docs/components/color-swatch-picker/) | Picks one colour, or several, from a set of swatches with names. |
 | [Combobox](https://chrisholloway5.github.io/glowyx-ui/docs/components/combobox/) | A select you can type in to filter the options. |
 | [Copy Button](https://chrisholloway5.github.io/glowyx-ui/docs/components/copy-button/) | Copies text to the clipboard and says that it did. |
 | [Error Summary](https://chrisholloway5.github.io/glowyx-ui/docs/components/error-summary/) | Lists what is wrong with a form after a submit, with a link to each field. |
@@ -373,6 +375,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [useAddressState](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-address-state/) | Keeps filters, sorting, tab and page in the address, so Back and links work. |
 | [useAnnounce](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-announce/) | Says a short message to screen readers, politely and without repeating itself. |
 | [useAsyncAction](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-async-action/) | Runs something that takes time: with its state, its error, and no double sending. |
+| [useAsyncOptions](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-async-options/) | Loads options while a person types: waits, cancels, caches and pages. |
 | [useAudioLevel](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-audio-level/) | Measures how loud a microphone or a player is, from 0 to 1, for drawing a voice. |
 | [useBreakpoint](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-breakpoint/) | Tells which of Tailwind's widths the window has reached, or picks a value by width. |
 | [useClickOutside](https://chrisholloway5.github.io/glowyx-ui/docs/hooks/use-click-outside/) | Calls you when somebody presses outside an element, but not when they scroll. |

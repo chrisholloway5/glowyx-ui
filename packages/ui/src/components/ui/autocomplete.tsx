@@ -266,7 +266,7 @@ function AutocompleteRoot({
   );
 
   const query = search.trim();
-  const fits: BaseProps["filter"] = useMemo(() => {
+  const fits = useMemo((): typeof filter => {
     if (filter === null) return null;
     const isMatch = filter ?? contains;
     // By what was typed, not by what the field shows.

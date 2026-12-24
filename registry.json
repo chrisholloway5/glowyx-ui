@@ -4,6 +4,18 @@
   "homepage": "https://chrisholloway5.github.io/glowyx-ui",
   "items": [
     {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text input that suggests as you type, but accepts anything you write.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -47,6 +59,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/choice-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "color-swatch-picker",
+      "type": "registry:ui",
+      "title": "Color Swatch Picker",
+      "description": "Picks one colour, or several, from a set of swatches with names.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/color-swatch-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3910,6 +3934,18 @@
       ]
     },
     {
+      "name": "use-async-options",
+      "type": "registry:hook",
+      "title": "useAsyncOptions",
+      "description": "Loads options while a person types: waits, cancels, caches and pages.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-async-options.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-audio-level",
       "type": "registry:hook",
       "title": "useAudioLevel",
@@ -5453,6 +5489,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/path-pulse.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "phone-number",
+      "type": "registry:lib",
+      "title": "Phone Number",
+      "description": "Reads a phone number in any form people write it, and writes it in one.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/phone-number.ts",
           "type": "registry:lib"
         }
       ]

@@ -11,6 +11,7 @@ import animatedIconItem from "../content/items/animated-icon.ts";
 import articleDataItem from "../content/items/article-data.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import auroraItem from "../content/items/aurora.ts";
+import autocompleteItem from "../content/items/autocomplete.ts";
 import availabilityUtilsItem from "../content/items/availability-utils.ts";
 import avatarItem from "../content/items/avatar.ts";
 import avatarExtrasItem from "../content/items/avatar-extras.ts";
@@ -43,6 +44,7 @@ import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
 import colorMathItem from "../content/items/color-math.ts";
+import colorSwatchPickerItem from "../content/items/color-swatch-picker.ts";
 import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
@@ -298,6 +300,7 @@ import panelSizesItem from "../content/items/panel-sizes.ts";
 import particleFieldItem from "../content/items/particle-field.ts";
 import particlesItem from "../content/items/particles.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
+import phoneNumberItem from "../content/items/phone-number.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
 import popoverItem from "../content/items/popover.ts";
@@ -397,6 +400,7 @@ import typeScaleItem from "../content/items/type-scale.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
 import useAsyncActionItem from "../content/items/use-async-action.ts";
+import useAsyncOptionsItem from "../content/items/use-async-options.ts";
 import useAttachItem from "../content/items/use-attach.ts";
 import useAudioLevelItem from "../content/items/use-audio-level.ts";
 import useBreakpointItem from "../content/items/use-breakpoint.ts";
@@ -477,10 +481,12 @@ import webvttItem from "../content/items/webvtt.ts";
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
 export const items: readonly Item[] = [
+  autocompleteItem,
   buttonItem,
   buttonGroupItem,
   checkboxItem,
   choiceCardItem,
+  colorSwatchPickerItem,
   comboboxItem,
   copyButtonItem,
   errorSummaryItem,
@@ -760,6 +766,7 @@ export const items: readonly Item[] = [
   useAddressStateItem,
   useAnnounceItem,
   useAsyncActionItem,
+  useAsyncOptionsItem,
   useAudioLevelItem,
   useBreakpointItem,
   useClickOutsideItem,
@@ -890,6 +897,7 @@ export const items: readonly Item[] = [
   panelSizesItem,
   particleFieldItem,
   pathPulseItem,
+  phoneNumberItem,
   popupStylesItem,
   pricingMathItem,
   qrEncodeItem,

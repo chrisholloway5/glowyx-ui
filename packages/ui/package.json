@@ -53,6 +53,10 @@
       "types": "./dist/components/effects/aurora.d.ts",
       "default": "./dist/components/effects/aurora.js"
     },
+    "./autocomplete": {
+      "types": "./dist/components/ui/autocomplete.d.ts",
+      "default": "./dist/components/ui/autocomplete.js"
+    },
     "./availability-utils": {
       "types": "./dist/lib/availability-utils.d.ts",
       "default": "./dist/lib/availability-utils.js"
@@ -156,6 +160,10 @@
     "./color-math": {
       "types": "./dist/lib/color-math.d.ts",
       "default": "./dist/lib/color-math.js"
+    },
+    "./color-swatch-picker": {
+      "types": "./dist/components/ui/color-swatch-picker.d.ts",
+      "default": "./dist/components/ui/color-swatch-picker.js"
     },
     "./combobox": {
       "types": "./dist/components/ui/combobox.d.ts",
@@ -485,6 +493,10 @@
       "types": "./dist/lib/path-pulse.d.ts",
       "default": "./dist/lib/path-pulse.js"
     },
+    "./phone-number": {
+      "types": "./dist/lib/phone-number.d.ts",
+      "default": "./dist/lib/phone-number.js"
+    },
     "./play-pause-icon": {
       "types": "./dist/components/icons/play-pause-icon.d.ts",
       "default": "./dist/components/icons/play-pause-icon.js"
@@ -808,6 +820,10 @@
     "./use-async-action": {
       "types": "./dist/hooks/use-async-action.d.ts",
       "default": "./dist/hooks/use-async-action.js"
+    },
+    "./use-async-options": {
+      "types": "./dist/hooks/use-async-options.d.ts",
+      "default": "./dist/hooks/use-async-options.js"
     },
     "./use-audio-level": {
       "types": "./dist/hooks/use-audio-level.d.ts",
