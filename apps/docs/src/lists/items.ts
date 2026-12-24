@@ -109,6 +109,7 @@ import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
 import completeMarkdownItem from "../content/items/complete-markdown.ts";
 import confirmItem from "../content/items/confirm.ts";
+import confirmPopoverItem from "../content/items/confirm-popover.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
 import contrastCheckItem from "../content/items/contrast-check.ts";
@@ -332,6 +333,7 @@ import fontZenKakuGothicNewItem from "../content/items/font-zen-kaku-gothic-new.
 import fontZillaSlabItem from "../content/items/font-zilla-slab.ts";
 import forceLayoutItem from "../content/items/force-layout.ts";
 import formItem from "../content/items/form.ts";
+import formChangesItem from "../content/items/form-changes.ts";
 import formDataItem from "../content/items/form-data.ts";
 import formLayoutItem from "../content/items/form-layout.ts";
 import formValueItem from "../content/items/form-value.ts";
@@ -457,6 +459,8 @@ import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
 import polarGridItem from "../content/items/polar-grid.ts";
 import pollItem from "../content/items/poll.ts";
 import popoverItem from "../content/items/popover.ts";
+import popoverLayoutItem from "../content/items/popover-layout.ts";
+import popoverLayoutContextItem from "../content/items/popover-layout-context.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import previewCardItem from "../content/items/preview-card.ts";
@@ -502,6 +506,7 @@ import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
 import sampleTasksItem from "../content/items/sample-tasks.ts";
 import sankeyLayoutItem from "../content/items/sankey-layout.ts";
+import saveBarItem from "../content/items/save-bar.ts";
 import saveStatusItem from "../content/items/save-status.ts";
 import scrambleTextItem from "../content/items/scramble-text.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
@@ -854,6 +859,7 @@ export const items: readonly Item[] = [
   alertDialogItem,
   bottomSheetItem,
   confirmItem,
+  confirmPopoverItem,
   contextMenuItem,
   dialogItem,
   dialogHostItem,
@@ -863,6 +869,7 @@ export const items: readonly Item[] = [
   hoverCardItem,
   menuItem,
   popoverItem,
+  popoverLayoutItem,
   previewCardItem,
   speedDialItem,
   tooltipItem,
@@ -882,6 +889,7 @@ export const items: readonly Item[] = [
   progressItem,
   resultItem,
   resultMarkItem,
+  saveBarItem,
   selectionBarItem,
   setupChecklistItem,
   skeletonItem,
@@ -1309,6 +1317,7 @@ export const items: readonly Item[] = [
   fontFallbacksItem,
   fontListItem,
   forceLayoutItem,
+  formChangesItem,
   formDataItem,
   formValueItem,
   formatUsageItem,
@@ -1362,6 +1371,7 @@ export const items: readonly Item[] = [
   pieChartLayoutItem,
   placeFactsItem,
   polarGridItem,
+  popoverLayoutContextItem,
   popupStylesItem,
   pricingMathItem,
   qrEncodeItem,

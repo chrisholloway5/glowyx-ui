@@ -347,6 +347,7 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
   });
 
   // The forms may be others at any render: one with a new key is a new element.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- it ends by itself: it sets only other forms
   useEffect(() => {
     const near = anchor.current;
     if (!near) return;
@@ -644,13 +645,10 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
   const [last, setLast] = useState({ state: now, count });
   if (isShown && (last.state !== now || last.count !== count)) setLast({ state: now, count });
   if (isShown && phase !== "open") setPhase("open");
+  if (!isShown && phase === "open") setPhase("closing");
 
   useEffect(() => {
-    if (isShown || phase === "closed") return;
-    if (phase === "open") {
-      setPhase("closing");
-      return;
-    }
+    if (phase !== "closing") return;
     let current = true;
     const moving = bar.current?.getAnimations?.() ?? [];
     Promise.allSettled(moving.map(({ finished }) => finished)).then(() => {
@@ -659,13 +657,14 @@ export const SaveBar = forwardRef<HTMLElement, SaveBarProps>(function SaveBar(
     return () => {
       current = false;
     };
-  }, [isShown, phase]);
+  }, [phase]);
 
   const spoken = say.changes(count);
   const isOpen = phase !== "closed";
   // biome-ignore lint/correctness/useExhaustiveDependencies: said as it comes, not at each change
   useEffect(() => {
     if (isDirty) announce(spoken);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- said as it comes, not at each change
   }, [isDirty]);
 
   // Its buttons go, and the focus with them would be nowhere.

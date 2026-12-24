@@ -206,6 +206,7 @@ export const PopoverBody = forwardRef<HTMLDivElement, PopoverBodyProps>(function
   const setBody = useMergedRefs(ref, body);
 
   // Its title names the body too. The title may come or go, so this looks after every render.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- it ends by itself: the same name is no update
   useEffect(() => {
     const popup = body.current?.closest(CONTENT);
     setName(

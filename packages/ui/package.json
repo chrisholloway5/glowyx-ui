@@ -321,6 +321,10 @@
       "types": "./dist/components/ui/confirm.d.ts",
       "default": "./dist/components/ui/confirm.js"
     },
+    "./confirm-popover": {
+      "types": "./dist/components/ui/confirm-popover.d.ts",
+      "default": "./dist/components/ui/confirm-popover.js"
+    },
     "./container": {
       "types": "./dist/components/ui/container.d.ts",
       "default": "./dist/components/ui/container.js"
@@ -921,6 +925,10 @@
       "types": "./dist/components/ui/popover.d.ts",
       "default": "./dist/components/ui/popover.js"
     },
+    "./popover-layout": {
+      "types": "./dist/components/ui/popover-layout.d.ts",
+      "default": "./dist/components/ui/popover-layout.js"
+    },
     "./preference-matrix": {
       "types": "./dist/components/ui/preference-matrix.d.ts",
       "default": "./dist/components/ui/preference-matrix.js"
@@ -1048,6 +1056,10 @@
     "./safe-url": {
       "types": "./dist/lib/safe-url.d.ts",
       "default": "./dist/lib/safe-url.js"
+    },
+    "./save-bar": {
+      "types": "./dist/components/ui/save-bar.d.ts",
+      "default": "./dist/components/ui/save-bar.js"
     },
     "./save-status": {
       "types": "./dist/components/ui/save-status.d.ts",

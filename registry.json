@@ -1544,6 +1544,18 @@
       ]
     },
     {
+      "name": "confirm-popover",
+      "type": "registry:ui",
+      "title": "Confirm Popover",
+      "description": "A small question right beside the button that was pressed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/confirm-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
@@ -1648,6 +1660,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover-layout",
+      "type": "registry:ui",
+      "title": "Popover: arrow, sizes and scrolling",
+      "description": "An arrow, five widths, and a body that scrolls between a fixed head and foot.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/popover-layout.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1876,6 +1900,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/result-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "save-bar",
+      "type": "registry:ui",
+      "title": "Save Bar",
+      "description": "A bar that appears while a form has changes, with Save and Discard.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/save-bar.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7614,6 +7650,18 @@
       ]
     },
     {
+      "name": "form-changes",
+      "type": "registry:lib",
+      "title": "Form Changes",
+      "description": "Tells which fields of a form differ from an earlier moment, and puts them back.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/form-changes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "form-data",
       "type": "registry:lib",
       "title": "Form Data",
@@ -8246,6 +8294,18 @@
         {
           "path": "packages/ui/src/components/charts/polar-grid.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover-layout-context",
+      "type": "registry:lib",
+      "title": "Popover Layout Context",
+      "description": "What the arrow and the header of a Popover tell its content.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/popover-layout-context.ts",
+          "type": "registry:lib"
         }
       ]
     },

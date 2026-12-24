@@ -168,6 +168,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Alert Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/alert-dialog/) | Asks the user to confirm before an action happens. |
 | [Bottom Sheet](https://chrisholloway5.github.io/glowyx-ui/docs/components/bottom-sheet/) | A panel from the bottom that rests at several heights and follows the finger. |
 | [Confirm](https://chrisholloway5.github.io/glowyx-ui/docs/components/confirm/) | Asks before something happens, in one line of code or as a ready dialog. |
+| [Confirm Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/confirm-popover/) | A small question right beside the button that was pressed. |
 | [Context Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/context-menu/) | A menu of actions that opens at the pointer on right-click or long press. |
 | [Dialog](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog/) | A window over the page that traps focus and returns it when it closes. |
 | [Dialog Host](https://chrisholloway5.github.io/glowyx-ui/docs/components/dialog-host/) | Opens any dialog from code and waits for its answer. |
@@ -177,6 +178,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Hover Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/hover-card/) | Details of a person or thing, on hover, by keyboard and by touch. |
 | [Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/menu/) | A list of actions that opens from a button. |
 | [Popover](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover/) | Extra content or controls in a panel that opens from a button. |
+| [Popover: arrow, sizes and scrolling](https://chrisholloway5.github.io/glowyx-ui/docs/components/popover-layout/) | An arrow, five widths, and a body that scrolls between a fixed head and foot. |
 | [Preview Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/preview-card/) | A preview of a link's destination that appears on hover. |
 | [Speed Dial](https://chrisholloway5.github.io/glowyx-ui/docs/components/speed-dial/) | A floating button for the main action, or one that opens a few of them. |
 | [Tooltip](https://chrisholloway5.github.io/glowyx-ui/docs/components/tooltip/) | A short visual label that appears when a control is hovered or focused. |
@@ -201,6 +203,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Progress](https://chrisholloway5.github.io/glowyx-ui/docs/components/progress/) | A bar that shows how far a task has got, or that it is under way. |
 | [Result](https://chrisholloway5.github.io/glowyx-ui/docs/components/result/) | Says how something ended: paid, sent, failed, not found, no access. |
 | [Result Mark](https://chrisholloway5.github.io/glowyx-ui/docs/components/result-mark/) | A large tick, cross or sign that draws itself for the end of a task. |
+| [Save Bar](https://chrisholloway5.github.io/glowyx-ui/docs/components/save-bar/) | A bar that appears while a form has changes, with Save and Discard. |
 | [Selection Bar](https://chrisholloway5.github.io/glowyx-ui/docs/components/selection-bar/) | Appears when things are selected, says how many and offers what to do with them. |
 | [Setup Checklist](https://chrisholloway5.github.io/glowyx-ui/docs/components/setup-checklist/) | The first things to do in a new account, with how far one has got. |
 | [Skeleton](https://chrisholloway5.github.io/glowyx-ui/docs/components/skeleton/) | A placeholder in the shape of content that is still loading. |

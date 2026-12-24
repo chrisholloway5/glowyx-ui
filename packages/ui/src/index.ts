@@ -926,6 +926,17 @@ export {
   promptText,
 } from "./components/ui/confirm.js";
 export {
+  ConfirmPopover,
+  ConfirmPopoverContent,
+  type ConfirmPopoverContentOwnProps,
+  type ConfirmPopoverContentProps,
+  type ConfirmPopoverLabels,
+  type ConfirmPopoverOwnProps,
+  type ConfirmPopoverProps,
+  ConfirmPopoverTrigger,
+  type ConfirmPopoverTriggerProps,
+} from "./components/ui/confirm-popover.js";
+export {
   Container,
   ContainerBleed,
   type ContainerBleedOwnProps,
@@ -1883,6 +1894,7 @@ export {
   PopoverClose,
   type PopoverCloseProps,
   PopoverContent,
+  type PopoverContentOwnProps,
   type PopoverContentProps,
   PopoverDescription,
   type PopoverDescriptionProps,
@@ -1892,6 +1904,17 @@ export {
   PopoverTrigger,
   type PopoverTriggerProps,
 } from "./components/ui/popover.js";
+export {
+  PopoverArrow,
+  type PopoverArrowProps,
+  PopoverBody,
+  type PopoverBodyProps,
+  PopoverFooter,
+  type PopoverFooterProps,
+  PopoverHeader,
+  type PopoverHeaderOwnProps,
+  type PopoverHeaderProps,
+} from "./components/ui/popover-layout.js";
 export {
   PreferenceMatrix,
   type PreferenceMatrixCell,
@@ -2110,6 +2133,16 @@ export {
   type ResultMarkOwnProps,
   type ResultMarkProps,
 } from "./components/ui/result-mark.js";
+export {
+  SaveBar,
+  SaveBarActions,
+  type SaveBarActionsProps,
+  type SaveBarLabels,
+  SaveBarMessage,
+  type SaveBarMessageProps,
+  type SaveBarOwnProps,
+  type SaveBarProps,
+} from "./components/ui/save-bar.js";
 export {
   type AutosaveStatus,
   SaveStatus,
