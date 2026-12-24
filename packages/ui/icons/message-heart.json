@@ -1,0 +1,15 @@
+{
+  "id": "message-heart",
+  "title": "Message with heart",
+  "category": "communication",
+  "tags": ["kind words", "testimonial", "love", "thank you"],
+  "shapes": [
+    {
+      "part": "message"
+    },
+    {
+      "role": "dot",
+      "path": "M12.75 13.75a1.25 1.25 0 0 1-1.5 0C9 12 7.5 10.5 7.5 8.5a2.5 2.5 0 0 1 4.5-1.5 2.5 2.5 0 0 1 4.5 1.5c0 2-1.5 3.5-3.75 5.25z"
+    }
+  ]
+}

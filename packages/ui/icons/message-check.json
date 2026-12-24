@@ -1,0 +1,15 @@
+{
+  "id": "message-check",
+  "title": "Message with check",
+  "category": "communication",
+  "tags": ["resolved", "answered", "sent", "approved comment"],
+  "shapes": [
+    {
+      "part": "message"
+    },
+    {
+      "part": "mark-check",
+      "move": [0, -2.25]
+    }
+  ]
+}

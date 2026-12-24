@@ -1,0 +1,22 @@
+{
+  "id": "mails",
+  "title": "Mails",
+  "category": "communication",
+  "tags": ["bulk email", "campaign", "newsletters", "all mail"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [6.75, 3.75, 15, 12, 3]
+    },
+    {
+      "role": "body",
+      "rect": [2.25, 8.25, 15, 12, 3],
+      "clear": 1.5
+    },
+    {
+      "role": "cut",
+      "points": [[6, 12.25], [9.75, 15], [13.5, 12.25]],
+      "r": 1
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "phone-forwarded",
+  "title": "Forwarded call",
+  "category": "communication",
+  "tags": ["transfer call", "redirect", "divert", "pass on"],
+  "mirror": true,
+  "shapes": [
+    {
+      "part": "phone"
+    },
+    {
+      "role": "line",
+      "line": [14.25, 5.25, 21.75, 5.25]
+    },
+    {
+      "role": "line",
+      "points": [[18.75, 2.25], [21.75, 5.25], [18.75, 8.25]]
+    }
+  ]
+}

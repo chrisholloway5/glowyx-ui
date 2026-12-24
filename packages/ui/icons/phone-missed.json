@@ -1,0 +1,22 @@
+{
+  "id": "phone-missed",
+  "title": "Missed call",
+  "category": "communication",
+  "tags": ["unanswered", "not answered", "call back", "lost call"],
+  "shapes": [
+    {
+      "part": "phone",
+      "turn": 135,
+      "move": [0, 5.25]
+    },
+    {
+      "role": "line",
+      "points": [[6.75, 2.25], [12, 7.5], [17.25, 2.25]],
+      "r": 0.75
+    },
+    {
+      "role": "line",
+      "points": [[6.75, 6.75], [6.75, 2.25], [11.25, 2.25]]
+    }
+  ]
+}

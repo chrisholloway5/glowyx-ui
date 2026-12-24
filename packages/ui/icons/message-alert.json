@@ -1,0 +1,15 @@
+{
+  "id": "message-alert",
+  "title": "Message with alert",
+  "category": "communication",
+  "tags": ["report", "important message", "feedback", "warning"],
+  "shapes": [
+    {
+      "part": "message"
+    },
+    {
+      "part": "mark-alert",
+      "move": [0, -2.25]
+    }
+  ]
+}

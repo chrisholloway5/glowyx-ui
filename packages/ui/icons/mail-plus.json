@@ -1,0 +1,14 @@
+{
+  "id": "mail-plus",
+  "title": "Mail with plus",
+  "category": "communication",
+  "tags": ["new email", "compose", "invite", "subscribe"],
+  "shapes": [
+    {
+      "part": "mail"
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
+}

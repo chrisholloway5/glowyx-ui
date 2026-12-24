@@ -1,0 +1,19 @@
+{
+  "id": "phone-outgoing",
+  "title": "Outgoing call",
+  "category": "communication",
+  "tags": ["dialed call", "outbound", "made call", "dialled"],
+  "shapes": [
+    {
+      "part": "phone"
+    },
+    {
+      "role": "line",
+      "line": [15.75, 8.25, 21.75, 2.25]
+    },
+    {
+      "role": "line",
+      "points": [[17.25, 2.25], [21.75, 2.25], [21.75, 6.75]]
+    }
+  ]
+}
