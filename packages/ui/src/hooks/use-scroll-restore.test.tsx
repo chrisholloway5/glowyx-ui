@@ -213,6 +213,38 @@ describe("useScrollRestore", () => {
     expect(area().scrollTop).toBe(0);
   });
 
+  it("keeps a place for each id that one element takes on", () => {
+    const { rerender } = render(<Area id="open" />);
+    scroll(400);
+    rerender(<Area id="done" />);
+    expect(area().scrollTop).toBe(0);
+    scroll(150);
+    rerender(<Area id="open" />);
+    expect(area().scrollTop).toBe(400);
+    rerender(<Area id="done" />);
+    expect(area().scrollTop).toBe(150);
+  });
+
+  it("keeps a place it couldn't reach in time", () => {
+    vi.useFakeTimers();
+    const { rerender } = render(<Area key="1" />);
+    scroll(400);
+    total = 300;
+    rerender(<Area key="2" />);
+    expect(area().scrollTop).toBe(200);
+    act(() => vi.advanceTimersByTime(3000));
+    total = 1000;
+    rerender(<Area key="3" />);
+    expect(area().scrollTop).toBe(400);
+    // The reader's own place counts, also when it is the first thing that happens.
+    total = 300;
+    rerender(<Area key="4" />);
+    scroll(120);
+    total = 1000;
+    rerender(<Area key="5" />);
+    expect(area().scrollTop).toBe(120);
+  });
+
   it("stores the place when the page is hidden", () => {
     render(<Area />);
     scroll(400);

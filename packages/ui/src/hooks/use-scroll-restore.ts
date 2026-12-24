@@ -3,7 +3,7 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export interface UseScrollRestoreOptions {
-  /** Tells two areas of one page apart. Default `"main"`. */
+  /** Tells two areas of one page apart, or two contents of one area, such as tabs. Default `"main"`. */
   id?: string | undefined;
   /**
    * Names the visit, not the address: two visits to one page have two names, and Back has the first
@@ -27,10 +27,11 @@ interface Settings {
   ready: boolean;
 }
 
-/** The visit an element was last seen in. */
+/** What an element was last seen with. */
 interface Seen {
   element: HTMLElement;
   visit: string;
+  id: string;
 }
 
 const KEY = "glowyx-scroll";
@@ -85,9 +86,9 @@ const isNear = (a: number, b: number) => Math.abs(a - b) <= 1;
 
 /**
  * Brings the element to `want` and keeps it there while its content grows or is replaced, until time is
- * up or the reader scrolls. `finish` ends it early.
+ * up or the reader scrolls. `done` hears which of the two it was. The returned function ends it early.
  */
-function bringTo(element: HTMLElement, want: Position, done: () => void) {
+function bringTo(element: HTMLElement, want: Position, done: (byReader: boolean) => void) {
   let set: Position = [element.scrollLeft, element.scrollTop];
   // What loads above would else push the position on, and pass for the reader's own scrolling.
   const anchor = element.style.getPropertyValue("overflow-anchor");
@@ -104,7 +105,7 @@ function bringTo(element: HTMLElement, want: Position, done: () => void) {
     );
   };
   const apply = () => {
-    if (movedByReader()) return finish();
+    if (movedByReader()) return finish(true);
     if (isNear(element.scrollLeft, want[0]) && isNear(element.scrollTop, want[1])) return;
     set = want;
     // At once, also where the element's scroll-behavior is smooth.
@@ -122,25 +123,25 @@ function bringTo(element: HTMLElement, want: Position, done: () => void) {
     apply();
   });
   const onScroll = () => {
-    if (movedByReader()) finish();
+    if (movedByReader()) finish(true);
   };
   const timer = setTimeout(() => finish(), PATIENCE);
 
-  function finish() {
+  function finish(byReader = false) {
     clearTimeout(timer);
     sizes?.disconnect();
     changes.disconnect();
     element.removeEventListener("scroll", onScroll);
     if (anchor) element.style.setProperty("overflow-anchor", anchor);
     else element.style.removeProperty("overflow-anchor");
-    done();
+    done(byReader);
   }
 
   observe();
   changes.observe(element, { childList: true, subtree: true, characterData: true });
   element.addEventListener("scroll", onScroll, { passive: true });
   apply();
-  return finish;
+  return () => finish();
 }
 
 /** Looks after one element until the function it returns is called. */
@@ -161,24 +162,26 @@ function keep(element: HTMLElement, settings: Settings, seen: { current: Seen | 
   };
   const begin = () => {
     const before = seen.current;
-    seen.current = visit === null ? null : { element, visit };
+    seen.current = visit === null ? null : { element, visit, id };
     if (visit === null) return;
     const stored = readPosition(visit, id);
     if (stored) {
       if (ready) {
-        const end = bringTo(element, stored, () => {
+        // It stays the reader's place, also when the content never gets long enough for it.
+        position = stored;
+        finish = bringTo(element, stored, (byReader) => {
           finish = null;
-          note();
+          if (byReader) note();
         });
-        finish = end;
       }
-    } else if (before?.element === element && before.visit !== visit) {
-      // The same element with another page in it still stands where that one was left. An address with
-      // a hash has a place of its own; "#/" and "#!" are a router's.
-      if (!/^#[^/!]/.test(location.hash)) {
-        element.scrollTo({ left: 0, top: 0, behavior: "instant" });
-      }
+      return;
     }
+    // The same element with something else in it still stands where that was left. A new address with a
+    // hash has a place of its own; "#/" and "#!" are a router's.
+    const other =
+      before?.element === element &&
+      (before.id !== id || (before.visit !== visit && !/^#[^/!]/.test(location.hash)));
+    if (other) element.scrollTo({ left: 0, top: 0, behavior: "instant" });
     note();
   };
   const leave = () => {
