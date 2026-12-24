@@ -217,7 +217,7 @@ jobs:
       - run: npm run sync
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test --project=pieces --shard=${{ matrix.part }}/${{ needs.detect.outputs.shards }}
+      - run: npx playwright test --project=pieces --workers=2 --shard=${{ matrix.part }}/${{ needs.detect.outputs.shards }}
 
   browser:
     name: Browser tests (${{ matrix.part }} of 3)

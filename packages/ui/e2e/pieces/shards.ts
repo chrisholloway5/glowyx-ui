@@ -1,10 +1,21 @@
 /**
  * How many jobs CI splits the shared checks into, as outputs of a step: `shards=2` and `parts=[1,2]`.
- * A page takes about ten seconds of one browser, and a job runs four, so 150 pages take six minutes.
+ * All the checks of a page take about ten seconds of one browser. ci.yml runs two browsers in a job, as
+ * many as Playwright starts by itself on a runner with four cores, so 75 pages take six minutes.
  */
+import { pathToFileURL } from "node:url";
 import { loadPieces } from "./list.ts";
 
-const pages = (await loadPieces()).flatMap(({ pages }) => pages).length;
-const shards = Math.min(10, Math.max(2, Math.ceil(pages / 150)));
-console.log(`shards=${shards}`);
-console.log(`parts=${JSON.stringify(Array.from({ length: shards }, (_, at) => at + 1))}`);
+/** Browsers at once in one job: `--workers` in ci.yml. */
+export const browsers = 2;
+export const secondsForPage = 10;
+
+/** GitHub runs twenty jobs at a time for a free account, so more would only wait for each other. */
+export const shardsFor = (pages: number): number =>
+  Math.min(20, Math.max(2, Math.ceil(pages / 75)));
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const shards = shardsFor((await loadPieces()).flatMap(({ pages }) => pages).length);
+  console.log(`shards=${shards}`);
+  console.log(`parts=${JSON.stringify(Array.from({ length: shards }, (_, at) => at + 1))}`);
+}

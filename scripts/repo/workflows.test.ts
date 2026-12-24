@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { browsers, secondsForPage, shardsFor } from "../../packages/ui/e2e/pieces/shards.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const folder = join(repo, ".github", "workflows");
@@ -51,6 +52,15 @@ describe("ci.yml", () => {
         runs.find((run) => run !== "npm run sync -- --check"),
         id,
       ).toBe("npm run sync");
+    }
+  });
+
+  // 500 pieces have about 1,300 pages. Installing and building come on top, and CI is to take 15 minutes.
+  it("splits the pieces so that no job checks them for longer than seven minutes", () => {
+    expect(jobs.get("pieces")).toContain(`--project=pieces --workers=${browsers} --shard=`);
+    for (const pages of [1, 106, 400, 1300]) {
+      const minutes = ((pages / shardsFor(pages)) * secondsForPage) / browsers / 60;
+      expect(minutes, `${pages} pages`).toBeLessThan(7);
     }
   });
 
