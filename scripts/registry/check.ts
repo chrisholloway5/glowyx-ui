@@ -426,7 +426,7 @@ try {
     for (const name of ["--sidebar", "--overlay", "--popup-shadow", "color-scheme"]) {
       for (const block of [":root", "\\.dark"]) {
         if (!new RegExp(`${block}\\s*\\{[^}]*\\s${name}:`).test(text))
-          return `lacks ${name} in ${block.replace("\\", "")}`;
+          return `lacks ${name} in ${block.replaceAll("\\", "")}`;
       }
     }
     return undefined;
