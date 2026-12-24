@@ -39,6 +39,16 @@ function App() {
   return (
     <div style={{ height: 3000, paddingTop: 600 }}>
       <Try name="Heights" snapPoints={[0.25, 0.5, 1]} />
+      <Try name="Low" snapPoints={[0.25, 0.5]} />
+      <Try name="One" snapPoints={[0.5]} />
+      <BottomSheet snapPoints={[0.25, 1]}>
+        <BottomSheetTrigger>Bare</BottomSheetTrigger>
+        <BottomSheetContent>
+          <BottomSheetTitle>Bare</BottomSheetTitle>
+          <div style={{ height: 400 }} />
+          <button type="button">Deep</button>
+        </BottomSheetContent>
+      </BottomSheet>
       <Try name="Kept" dismissible={false} />
       <Try name="Map" snapPoints={["10rem", 1]} modal={false} />
       <button type="button" onClick={() => setPresses(presses + 1)}>

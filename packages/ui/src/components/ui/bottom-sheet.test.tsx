@@ -203,6 +203,34 @@ describe("BottomSheet", () => {
     expect(down()).toBe("576px");
   });
 
+  it("opens again at the first height when its owner closed it", async () => {
+    const { rerender } = render(<Places open snapPoints={heights} />);
+    await opened();
+    handle().focus();
+    await userEvent.keyboard("{Enter}{Enter}");
+    expect(down()).toBe("0px");
+    rerender(<Places open={false} snapPoints={heights} />);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    rerender(<Places open snapPoints={heights} />);
+    await opened();
+    expect(down()).toBe("576px");
+  });
+
+  it("says no height that its owner doesn't take", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      render(<Places defaultOpen snapPoints={heights} snapPoint={0.25} />);
+      await opened();
+      handle().focus();
+      await userEvent.keyboard("{ArrowUp}");
+      await act(() => vi.advanceTimersByTimeAsync(1000));
+      expect(down()).toBe("576px");
+      expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("has only the heights that its content fills", async () => {
     sheetHeight = 300;
     render(<Places defaultOpen snapPoints={heights} />);

@@ -52,7 +52,7 @@ const rootProps: PropDocs<
     type: 'boolean | "trap-focus"',
     default: "true",
     description:
-      "false leaves the page behind in use, as over a map. A press on the page doesn't close the sheet then.",
+      'false leaves the page behind in use, as over a map. A press on the page doesn\'t close the sheet then. "trap-focus" keeps the focus in the sheet, but lets the page scroll.',
   },
   open: {
     type: "boolean",
@@ -127,7 +127,7 @@ export default {
     {
       id: "heights",
       title: "The heights",
-      text: "A sheet is never higher than its content, so three heights over a short text become one or two. `1` means the whole height it can have, which leaves a strip of the page. Below the highest height the body doesn't scroll: the first pull makes the sheet higher.",
+      text: "A sheet is never higher than its content or its highest point, so three heights over a short text become one or two, and with `[0.25, 0.5]` a long text scrolls at half the screen. `1` means the whole height it can have, which leaves a strip of the page. Below the highest height the body doesn't scroll: the first pull makes the sheet higher.",
     },
     {
       id: "map",

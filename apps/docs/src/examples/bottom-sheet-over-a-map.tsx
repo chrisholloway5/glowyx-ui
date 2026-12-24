@@ -16,19 +16,19 @@ import { useState } from "react";
 const places = [
   {
     name: "Harbour baths",
-    at: "start-[18%] top-[30%]",
+    at: "start-[6%] top-[36%]",
     about: "Open until eight, 4 minutes on foot",
     text: "A wooden deck with two pools in the sea, one of them heated. Bring a towel, or borrow one at the door for a deposit. The sauna is for everybody on weekdays and by booking at weekends.",
   },
   {
     name: "Glass garden",
-    at: "start-[55%] top-[18%]",
+    at: "end-[6%] top-[12%]",
     about: "Open until five, 11 minutes on foot",
     text: "Three old greenhouses with ferns, cacti and a very large lemon tree. There is coffee in the smallest of them. On Thursdays the gardeners take you round and answer questions.",
   },
   {
     name: "Night market",
-    at: "start-[45%] top-[60%]",
+    at: "end-[14%] top-[64%]",
     about: "From six, 15 minutes on foot",
     text: "Forty stalls under the railway bridge, most of them with food. It is loud and smoky and closes when everything has been eaten, which is rarely after eleven.",
   },
@@ -56,7 +56,7 @@ export default function BottomSheetOverAMap() {
             size="sm"
             variant={open && each === place ? "default" : "outline"}
             aria-pressed={open && each === place}
-            className={`absolute ${each.at}`}
+            className={`absolute h-auto min-h-8 max-w-[88%] whitespace-normal py-1 ${each.at}`}
             onClick={() => {
               setPlace(each);
               setOpen(true);

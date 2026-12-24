@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { heightAt, heightOfPoint, sheetHeights, sortSnapPoints } from "./sheet-heights.js";
+import {
+  heightAt,
+  heightOfPoint,
+  highestPoint,
+  sheetHeights,
+  sortSnapPoints,
+} from "./sheet-heights.js";
 
 const box = { screen: 800, sheet: 776, rem: 16 };
 
@@ -19,6 +25,13 @@ describe("heightOfPoint", () => {
 
   it.each(["", "half", "50%", "20em", Number.NaN])("%j says nothing", (point) => {
     expect(heightOfPoint(point, box)).toBeNull();
+  });
+});
+
+describe("highestPoint", () => {
+  it("leaves it to CSS which one is the highest", () => {
+    expect(highestPoint(["20rem", 300, 0.5])).toBe("max(20rem, 300px, 50cqh)");
+    expect(highestPoint([1])).toBe("max(100cqh)");
   });
 });
 

@@ -32,6 +32,7 @@ import { overlayFrameClasses as frame } from "../../lib/overlay-frame.js";
 import { popupClasses } from "../../lib/popup-styles.js";
 import {
   heightAt,
+  highestPoint,
   type SheetHeight,
   type SnapPoint,
   sheetHeights,
@@ -76,7 +77,7 @@ export interface BottomSheetProps<Payload = unknown>
   snapPoint?: BottomSheetSnapPoint | undefined;
   /** The height it opens at. Default: the lowest. */
   defaultSnapPoint?: BottomSheetSnapPoint | undefined;
-  /** Called with the new height. On closing it goes back to the one it opens at. */
+  /** Called with the new height, also when somebody closes it: it then goes back to the one it opens at. */
   onSnapPointChange?:
     | ((snapPoint: BottomSheetSnapPoint, details: BottomSheetSnapPointChangeDetails) => void)
     | undefined;
@@ -136,6 +137,7 @@ export function BottomSheet<Payload = unknown>({
   dismissible = true,
   modal = true,
   onOpenChange,
+  onOpenChangeComplete,
   ...props
 }: BottomSheetProps<Payload>) {
   // By what is in it: written in the caller's JSX, the list is another one at every render.
@@ -199,6 +201,11 @@ export function BottomSheet<Payload = unknown>({
           }
           onOpenChange?.(open, details);
         })}
+        onOpenChangeComplete={(open) => {
+          // Base UI goes back to the first height only when somebody closes the sheet, not its owner.
+          if (!open) setOwn(undefined);
+          onOpenChangeComplete?.(open);
+        }}
         {...(point !== undefined && {
           snapPoints: points as BottomSheetSnapPoint[],
           snapPoint: point,
@@ -303,7 +310,7 @@ const sheetClasses = {
   // Its padding is what the keyboard covers, so that the sheet stands on the keyboard.
   viewport: `fixed inset-0 z-50 flex flex-col items-center justify-end pb-[var(--drawer-keyboard-inset,0px)] ${frame.room}`,
   popup: [
-    "relative flex max-h-[calc(100cqh-1.5rem)] min-h-0 w-full shrink-0 flex-col rounded-t-[1.25rem] border border-border border-b-0 bg-popover text-popover-foreground outline-none",
+    "relative flex max-h-[min(100cqh-1.5rem,var(--glowyx-bottom-sheet-most,100cqh))] min-h-0 w-full shrink-0 flex-col rounded-t-[1.25rem] border border-border border-b-0 bg-popover text-popover-foreground outline-none",
     popupClasses.shadow,
     // Pulled higher than it goes, it shows no gap below.
     "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-24 after:bg-popover after:content-['']",
@@ -318,7 +325,7 @@ const sheetClasses = {
 
 /**
  * The sheet itself, with its backdrop and its handle. It is as high as what is in it, up to the
- * screen's height less 1.5rem. Longer content goes into a BottomSheetBody, which scrolls.
+ * highest of its `snapPoints` and to the screen's height less 1.5rem. Longer content goes into a BottomSheetBody, which scrolls.
  */
 export const BottomSheetContent = forwardRef<HTMLDivElement, BottomSheetContentProps>(
   function BottomSheetContent(
@@ -344,13 +351,15 @@ export const BottomSheetContent = forwardRef<HTMLDivElement, BottomSheetContentP
     /** What takes the focus out of sight, below the screen or under the foot, comes into sight. */
     const reveal = (event: FocusEvent<HTMLElement>) => {
       const popup = sheet.current;
-      const body = event.target.closest("[data-slot=bottom-sheet-body]");
+      const foot = popup?.querySelector<HTMLElement>("[data-slot=bottom-sheet-footer]");
       const now = heights[at];
-      if (whole || !now || !popup?.contains(body)) return;
+      if (whole || !now || !popup) return;
+      // The sheet itself, its foot, and what is in another window that opened from it.
+      if (event.target === popup || foot?.contains(event.target)) return;
+      if (!popup.contains(event.target)) return;
       // A press on a button must not take it away from under the finger.
       if (!event.target.matches(":focus-visible")) return;
-      const foot = popup?.querySelector<HTMLElement>("[data-slot=bottom-sheet-footer]");
-      const top = popup?.getBoundingClientRect().top ?? 0;
+      const { top } = popup.getBoundingClientRect();
       const need =
         event.target.getBoundingClientRect().bottom - top + (foot?.offsetHeight ?? 0) + 8;
       if (need <= now.height) return;
@@ -377,6 +386,12 @@ export const BottomSheetContent = forwardRef<HTMLDivElement, BottomSheetContentP
           <BaseDrawer.Viewport
             data-slot="bottom-sheet-viewport"
             className={cn(sheetClasses.viewport, modal === false && "pointer-events-none")}
+            // No higher than it ever stands, or the end of what scrolls in it would stay below the screen.
+            style={
+              points.length > 0
+                ? ({ "--glowyx-bottom-sheet-most": highestPoint(points) } as object)
+                : undefined
+            }
           >
             <BaseDrawer.Popup
               ref={popupRef}
@@ -475,12 +490,21 @@ export const BottomSheetHandle = forwardRef<HTMLElement, BottomSheetHandleProps>
       const percent = Math.round(((heights[index]?.height ?? 0) / highest) * 100);
       return { index, count: heights.length, percent };
     };
+    /** The height that a press or a key has asked for. */
+    const asked = useRef<number | undefined>(undefined);
     const step = (index: number, event: Event) => {
       const next = heights[index];
       if (!next || index === at) return;
+      asked.current = index;
       move(next.point, "handle", event);
-      announce(words.height(heightOf(index)));
     };
+    // Said once it stands there: its owner may keep it where it is.
+    const say = useStableCallback(() => announce(words.height(heightOf(at))));
+    useEffect(() => {
+      if (asked.current !== at) return;
+      asked.current = undefined;
+      say();
+    }, [at, say]);
 
     // Before it is measured nobody can press it, but the button should be the one that stays.
     const several = points.length > 1 && heights.length !== 1;
@@ -648,7 +672,7 @@ export const BottomSheetFooter = forwardRef<HTMLElement, BottomSheetFooterProps>
       "bottom-sheet-footer",
       classes,
       props,
-      useMergedRefs<HTMLElement>(foot, ref) as never,
+      useMergedRefs<HTMLElement>(foot, ref),
     );
   },
 );

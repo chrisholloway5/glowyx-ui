@@ -132,6 +132,33 @@ test("a scrolled body scrolls back before the sheet moves", async ({ page }) => 
   expect(await height()).toBe(776);
 });
 
+for (const name of ["Low", "One"]) {
+  test(`the end of the text can be reached in a sheet that stops half way: ${name}`, async ({
+    page,
+  }) => {
+    const { handle, body, done, sheet, height } = await show(page, name);
+    if (name === "Low") {
+      await handle.focus();
+      await page.keyboard.press("ArrowUp");
+    }
+    await expect.poll(height).toBe(400);
+    await body.evaluate((el) => el.scrollTo(0, el.scrollHeight));
+    const end = await sheet.getByText("Line 60", { exact: true }).boundingBox();
+    const foot = await done.boundingBox();
+    expect((end?.y ?? 900) + (end?.height ?? 0)).toBeLessThanOrEqual(foot?.y ?? 0);
+  });
+}
+
+test("Tab brings up what is out of sight in a sheet without a body too", async ({ page }) => {
+  const { sheet, height } = await show(page, "Bare");
+  await expect.poll(height).toBe(200);
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const deep = sheet.getByRole("button", { name: "Deep" });
+  await expect(deep).toBeFocused();
+  await expect(deep).toBeInViewport({ ratio: 1 });
+});
+
 test("one that can't be dismissed stands a swipe, Escape and a press outside", async ({ page }) => {
   const { sheet, done, height } = await show(page, "Kept");
   await expect.poll(height).toBe(776);

@@ -35,6 +35,15 @@ export function heightOfPoint(point: SnapPoint, { screen, sheet, rem }: SheetBox
   return Number.isFinite(height) ? Math.min(Math.max(0, height), sheet, screen) : null;
 }
 
+/** The highest of the points as a CSS length, inside a size container as high as the screen. */
+export function highestPoint(points: readonly SnapPoint[]): string {
+  const lengths = points.map((point) => {
+    if (typeof point === "string") return point;
+    return point <= 1 ? `${point * 100}cqh` : `${point}px`;
+  });
+  return `max(${lengths.join(", ")})`;
+}
+
 /** The points from the lowest to the highest, without those that say nothing. */
 export function sortSnapPoints(points: readonly SnapPoint[]): SnapPoint[] {
   return points
