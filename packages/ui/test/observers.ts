@@ -1,7 +1,11 @@
+import { type Mock, vi } from "vitest";
+
 /**
- * Test doubles for browser APIs jsdom lacks: matchMedia, IntersectionObserver
- * and ResizeObserver. `setup.ts` installs them; tests drive them through
- * `setReducedMotion` and `triggerIntersection`.
+ * Test doubles for browser APIs jsdom lacks: matchMedia, IntersectionObserver,
+ * ResizeObserver, animations and canvases. `setup.ts` installs the first three
+ * and a `getAnimations` that answers with none; tests drive them through
+ * `setReducedMotion`, `triggerIntersection`, `triggerResize` and `setAnimations`.
+ * `recordAnimate` and `countCanvasCalls` are for the tests that ask for them.
  */
 
 const REDUCED_MOTION = /prefers-reduced-motion:\s*reduce/;
@@ -106,10 +110,120 @@ export function triggerIntersection(el: Element, isIntersecting: boolean): void 
   }
 }
 
-class MockResizeObserver implements ResizeObserver {
-  observe(): void {}
-  unobserve(): void {}
-  disconnect(): void {}
+/** Records what is observed, so a test can say that an element changed size. */
+export class MockResizeObserver implements ResizeObserver {
+  static readonly instances = new Set<MockResizeObserver>();
+
+  readonly elements = new Set<Element>();
+  readonly callback: ResizeObserverCallback;
+
+  constructor(callback: ResizeObserverCallback) {
+    this.callback = callback;
+    MockResizeObserver.instances.add(this);
+  }
+
+  observe(target: Element): void {
+    this.elements.add(target);
+  }
+
+  unobserve(target: Element): void {
+    this.elements.delete(target);
+  }
+
+  disconnect(): void {
+    this.elements.clear();
+    MockResizeObserver.instances.delete(this);
+  }
+}
+
+/** Tell every mocked ResizeObserver watching `el` that its size changed. Stub the size itself first. */
+export function triggerResize(el: Element, width = 0, height = 0): void {
+  for (const observer of [...MockResizeObserver.instances]) {
+    if (!observer.elements.has(el)) continue;
+    const contentRect = new DOMRect(0, 0, width, height);
+    const box = [{ inlineSize: width, blockSize: height }];
+    const entry: ResizeObserverEntry = {
+      target: el,
+      contentRect,
+      borderBoxSize: box,
+      contentBoxSize: box,
+      devicePixelContentBoxSize: box,
+    };
+    observer.callback([entry], observer);
+  }
+}
+
+let animations: ReadonlyArray<Partial<CSSAnimation>> = [];
+
+/**
+ * What `getAnimations()` answers, on every element, until the test ends. Call it before rendering:
+ * an effect that enters asks at mount whether its animation is still running. The default, none,
+ * means "it has ended", which is also what Base UI's popups need in order to close.
+ */
+export function setAnimations(list: ReadonlyArray<Partial<CSSAnimation>>): void {
+  animations = list;
+}
+
+export interface MockAnimation extends Partial<Animation> {
+  target: Element;
+  keyframes: Keyframe[] | PropertyIndexedKeyframes | null;
+  options: number | KeyframeAnimationOptions | undefined;
+  play: Mock<() => void>;
+  pause: Mock<() => void>;
+  cancel: Mock<() => void>;
+}
+
+/**
+ * Gives every element an `animate` that records its calls, until the test ends. Without it, `animate`
+ * stays missing.
+ */
+export function recordAnimate(): MockAnimation[] {
+  const made: MockAnimation[] = [];
+  Element.prototype.animate = function (this: Element, keyframes, options) {
+    const animation: MockAnimation = {
+      target: this,
+      keyframes,
+      options,
+      play: vi.fn(),
+      pause: vi.fn(),
+      cancel: vi.fn(),
+    };
+    made.push(animation);
+    return animation as unknown as Animation;
+  };
+  return made;
+}
+
+const { getContext } = HTMLCanvasElement.prototype;
+
+/**
+ * Gives every canvas a 2D context that counts its calls by name, until the test ends. Without it,
+ * `getContext` answers `null`.
+ */
+export function countCanvasCalls(): Map<string, number> {
+  const calls = new Map<string, number>();
+  const context = new Proxy({} as Record<string | symbol, unknown>, {
+    // What a test or an effect sets, such as fillStyle, is read back. Everything else is a method.
+    get: (held, name) =>
+      name in held
+        ? held[name]
+        : () => {
+            calls.set(String(name), (calls.get(String(name)) ?? 0) + 1);
+            return { addColorStop() {} };
+          },
+  });
+  HTMLCanvasElement.prototype.getContext = (() => context) as unknown as typeof getContext;
+  return calls;
+}
+
+export function installAnimationMocks(): void {
+  Element.prototype.getAnimations = () => animations as Animation[];
+}
+
+export function resetAnimationMocks(): void {
+  animations = [];
+  Reflect.deleteProperty(Element.prototype, "animate");
+  HTMLCanvasElement.prototype.getContext = getContext;
 }
 
 /** Install the doubles on the jsdom window. Called once per test file by `setup.ts`. */
@@ -119,6 +233,7 @@ export function installObserverMocks(): void {
   window.ResizeObserver = MockResizeObserver;
   globalThis.IntersectionObserver = MockIntersectionObserver;
   globalThis.ResizeObserver = MockResizeObserver;
+  installAnimationMocks();
 }
 
 /** Return every double to its starting state. Called after each test by `setup.ts`. */
@@ -126,4 +241,6 @@ export function resetObserverMocks(): void {
   reducedMotion = false;
   mediaQueryLists.clear();
   MockIntersectionObserver.instances.clear();
+  MockResizeObserver.instances.clear();
+  resetAnimationMocks();
 }

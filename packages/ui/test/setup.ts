@@ -13,9 +13,6 @@ expect.extend(matchers as Omit<typeof matchers, "default">);
 
 installObserverMocks();
 
-// jsdom has no Web Animations API; Base UI asks elements for their animations.
-Element.prototype.getAnimations ??= () => [];
-
 afterEach(() => {
   cleanup();
   resetObserverMocks();
