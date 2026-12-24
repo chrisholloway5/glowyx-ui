@@ -1,6 +1,6 @@
 import { darkClasses } from "../content/recipes.ts";
 import { CodeBlock } from "../site/code-block";
-import { GuideLink, List, Snippet } from "../site/guide-parts";
+import { GuideLink, List, Names, Snippet } from "../site/guide-parts";
 import { InlineCode, P } from "../site/prose";
 import { BothModes } from "./both-modes";
 import type { Guide } from "./types";
@@ -58,6 +58,11 @@ export const guide: Guide = {
             </GuideLink>
             .
           </P>
+          <P>
+            If you would rather not keep this code yourself, <Names ids={["theme-provider"]} />{" "}
+            comes with the script, remembers the choice and tells your own components which mode is
+            on.
+          </P>
         </>
       ),
     },
@@ -68,14 +73,14 @@ export const guide: Guide = {
         <>
           <Snippet file="theme-toggle.tsx" title="theme-toggle.tsx" />
           <P>
+            The icons come from lucide-react. If your app doesn't have it, run{" "}
+            <InlineCode>npm install lucide-react</InlineCode>.
+          </P>
+          <P>
             CSS picks the icon, so the button is right from the first paint too. Its name says what
             it does, whichever theme is on.
           </P>
         </>
-          <P>
-            The icons come from lucide-react. If your app doesn't have it, run{" "}
-            <InlineCode>npm install lucide-react</InlineCode>.
-          </P>
       ),
     },
     {
