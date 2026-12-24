@@ -53,6 +53,22 @@ const save = () => screen.getByRole("button", { name: "Save" });
 const settle = () => act(() => new Promise((resolve) => setTimeout(resolve, 80)));
 
 describe("useFocusWithin", () => {
+  it("bears an area that isn't in the page while something else has the focus", () => {
+    const other = document.body.appendChild(document.createElement("button"));
+    other.focus();
+    const container = document.createElement("div");
+    render(
+      <Group>
+        <button type="button" aria-controls="nowhere">
+          More
+        </button>
+      </Group>,
+      { container },
+    );
+    other.remove();
+    expect(container.querySelector("output")).toHaveTextContent("out");
+  });
+
   it("doesn't take a step inside for leaving", async () => {
     const user = userEvent.setup();
     draw();

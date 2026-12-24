@@ -38,13 +38,14 @@ function holds(area: Element, node: Node | null): boolean {
 function belongs(area: Element, node: Element): boolean {
   if (holds(area, node)) return true;
   const page = area.ownerDocument;
-  const root = area.getRootNode() as Document | ShadowRoot;
+  // Of an element that isn't in the page, the root is a plain one.
+  const root = area.getRootNode() as Partial<Document | ShadowRoot>;
   const areas = [area];
   // The list grows on the way: a Select in a Popover has a popup of its own.
   for (const from of areas) {
     for (const control of [from, ...from.querySelectorAll("[aria-controls]")]) {
       for (const id of control.getAttribute("aria-controls")?.split(/\s+/) ?? []) {
-        const popup = (id && (page.getElementById(id) ?? root.getElementById(id))) || null;
+        const popup = (id && (page.getElementById(id) ?? root.getElementById?.(id))) || null;
         if (!popup || areas.includes(popup)) continue;
         // The focus may be on the frame around a list. A frame around everything is none.
         if (holds(popup, node) || (holds(node, popup) && !holds(node, area))) return true;
