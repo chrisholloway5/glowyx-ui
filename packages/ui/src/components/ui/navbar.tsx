@@ -379,6 +379,8 @@ export const NavbarLink = forwardRef<HTMLElement, NavbarLinkProps>(function Navb
       "w-auto shrink-0 whitespace-nowrap font-medium [&[aria-current]:not([aria-current=false])]:font-medium",
     ),
     {
+      // In forced colours the current row has a ::before, and in the row it would push the name aside.
+      "forced-colors:before:absolute",
       ...props,
       children: (
         <>

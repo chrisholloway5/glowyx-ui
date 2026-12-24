@@ -75,6 +75,13 @@ const scenes = {
     />
   ),
   floating: () => <Site variant="floating" hideOnScroll />,
+  current: () => (
+    <Navbar path="/events">
+      <NavbarContent label="Main">
+        <NavbarLink href="/events">Events</NavbarLink>
+      </NavbarContent>
+    </Navbar>
+  ),
   clear: () => <Site variant="clear" tone="light" />,
 };
 

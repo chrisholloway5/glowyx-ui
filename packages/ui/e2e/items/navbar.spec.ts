@@ -125,6 +125,23 @@ test.describe("on a narrow phone", () => {
   test("a long name is cut, and the button stays on the screen", { tag: "@engines" }, async ({
     page,
   }) => {
+test.describe("in forced colours", () => {
+  test.use({ viewport: { width: 1000, height: 600 }, forcedColors: "active" });
+
+  test("the name of the current link stays in the middle of its fill", async ({ page }) => {
+    await open(page, "current");
+    const room = await nav(page)
+      .getByRole("link", { name: "Events" })
+      .evaluate((link) => {
+        const name = document.createRange();
+        name.selectNode(link.firstChild as Node);
+        const [outer, inner] = [link.getBoundingClientRect(), name.getBoundingClientRect()];
+        return { before: inner.left - outer.left, after: outer.right - inner.right };
+      });
+    expect(Math.abs(room.before - room.after)).toBeLessThan(1);
+  });
+});
+
     await open(page, "long");
     await expect(nav(page)).toBeHidden();
     const button = await boxOf(bar(page).getByRole("button"));
