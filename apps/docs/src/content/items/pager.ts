@@ -188,4 +188,8 @@ export default {
     'It is a navigation landmark named "Pagination". Give each a label of its own when a page has two. Its buttons are named "Page 3", and the current one has aria-current. After a change screen readers say "Page 3 of 12", once the list is there, and the focus stays on the pressed button. An arrow without a page to go to can still be focused, so the focus isn\'t lost on the last page. The row keeps its width, so the arrows stay under the pointer.',
   motion:
     "While loading, the line under the pressed page pulses. With reduced motion it stands still.",
+  size: {
+    limit: 4000,
+    why: "It is four parts, and most of it is what holds between them: a list that is still loading, one without a total, and a page that is gone.",
+  },
 } as const satisfies Item;
