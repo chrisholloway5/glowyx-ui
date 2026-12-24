@@ -53,7 +53,7 @@ export default {
   // Its props take any distance and colour, so there are no looks to list.
   variants: null,
   accessibility:
-    "Magnetic adds nothing for screen readers or the keyboard: the button inside keeps its name, its focus ring and its place in the Tab order. It never moves out from under the pointer, and it ignores touch. Around a disabled or loading button it stays still and dark.",
+    "Magnetic adds nothing for screen readers or the keyboard: the button inside keeps its name, its focus ring and its place in the Tab order. It stays under a moving pointer, and it ignores touch. Around a disabled or loading button it stays still and dark.",
   motion:
     "Only transforms, a shadow and opacity change, and only while the pointer is near. With reduced motion it stays still and lights up on hover.",
 } as const satisfies Item;

@@ -29,7 +29,10 @@ const styles = [
   "@media print{[data-magnetic-pull]{transform:none}}",
 ].join("");
 
-/** How far to move along one axis, in px. Never further than the pointer is off centre, so it can't be lost. */
+/**
+ * How far to move along one axis, in px. Never further than the pointer is off centre, so it stays
+ * under a moving pointer.
+ */
 function lean(at: number, size: number, reach: number, distance: number, presence: number): number {
   const off = at - size / 2;
   const pull = Math.max(-1, Math.min(1, off / (size / 2 + reach || 1))) * distance * presence;

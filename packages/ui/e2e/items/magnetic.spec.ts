@@ -62,6 +62,21 @@ test("a click lands wherever it was aimed, while the button moves", async ({ pag
   await expect(page.locator("output")).toHaveText(String(clicks));
 });
 
+test("stays under a pointer that crosses it, however far it may move", async ({ page }) => {
+  const root = await open(page, "Far");
+  const { x, y, width, height } = await boxOf(root);
+  for (let turn = 1; turn <= 6; turn++) {
+    const [from, to] = turn % 2 ? [y - 40, y + height - 4] : [y + height + 40, y + 4];
+    await page.mouse.move(x + width / 2, from);
+    await page.waitForTimeout(700);
+    await page.mouse.move(x + width / 2, to, { steps: 12 });
+    await page.waitForTimeout(150);
+    await page.mouse.down();
+    await page.mouse.up();
+    await expect(page.locator("output")).toHaveText(String(turn));
+  }
+});
+
 test("one light and one lean for two neighbours", async ({ page }) => {
   const first = await open(page, "Pair");
   const second = page.locator("[data-glowyx-magnetic]").nth(1);

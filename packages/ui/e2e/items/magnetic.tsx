@@ -99,6 +99,21 @@ export function Caption() {
   );
 }
 
+/** As far as it can go, and further than the button is high. */
+export function Far() {
+  const [pressed, setPressed] = useState(0);
+  return (
+    <main style={{ padding: 120 }}>
+      <Magnetic distance={64} reach={0}>
+        <button type="button" style={square} onClick={() => setPressed(pressed + 1)}>
+          Start
+        </button>
+      </Magnetic>
+      <output>{pressed}</output>
+    </main>
+  );
+}
+
 /** A press starts work, as in a form: the button loads under a pointer that hasn't moved. */
 export function Busy() {
   const [loading, setLoading] = useState(false);
