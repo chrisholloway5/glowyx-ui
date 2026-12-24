@@ -23,6 +23,17 @@ const toasterProps: PropDocs<ToasterOwnProps & Pick<ToasterProps, "className">> 
     description:
       "Milliseconds before a toast goes away. 0 keeps toasts until they are closed. A toast with an action stays until it is used or closed, unless it has a timeout of its own.",
   },
+  appearance: {
+    type: '"card" | "solid"',
+    default: '"card"',
+    description: "A card with a coloured icon, or one filled with the colour of its status.",
+  },
+  stack: {
+    type: '"list" | "pile"',
+    default: '"list"',
+    description:
+      "list shows every toast whole. In a pile the older ones lie behind the newest until somebody points at them, taps them or comes to them with the keyboard.",
+  },
   label: {
     type: "string",
     default: '"Notifications"',
@@ -51,10 +62,36 @@ const toastOptionsProps: PropDocs<ToastOptions> = {
     description:
       "A button that runs onClick once, then closes the toast. Without a timeout, the toast stays until it is used or closed. When more than the Toaster's limit are open, the oldest are out of sight until newer ones close.",
   },
+  secondaryAction: {
+    type: "{ label: ReactNode; onClick: () => void }",
+    description:
+      "A second, quieter button after action. It closes the toast too, and of the two only the first one pressed counts.",
+  },
+  icon: {
+    type: "ReactNode",
+    description:
+      "A picture before the text, such as an Avatar, or null for none. An icon given to toast.success and its like takes the place of the tick in the coloured disc.",
+  },
+  progress: {
+    type: "number | null",
+    description:
+      "How far a task has got, from 0 to 100, as a bar under the text, or null for a length nobody knows. For an upload from beginning to end take toastProgress of Toast Extras.",
+  },
+  dismissible: {
+    type: "boolean",
+    default: "true",
+    description:
+      "false takes away the close button and the swipe, for work that has to stay in sight. Escape still closes a toast that has the focus.",
+  },
+  showTimer: {
+    type: "boolean",
+    default: "false",
+    description: "Shows the time left as a thin line at the lower edge.",
+  },
   timeout: {
     type: "number",
     description:
-      "Milliseconds before this toast goes away. 0 keeps it until it is closed. Defaults to 0 with an action, and otherwise to the Toaster's.",
+      "Milliseconds before this toast goes away. 0 keeps it until it is closed. Defaults to 0 with a button or with progress, and otherwise to the Toaster's.",
   },
   priority: {
     type: '"low" | "high"',
@@ -105,7 +142,7 @@ export default {
   variants: null,
   size: {
     limit: 3500,
-    why: "One file holds the queue, the region and its keys, four looks, six positions and swiping: none of them is of use alone.",
+    why: "One file holds the queue, the region and its keys, two appearances, a list and a pile, six positions and swiping: none of them is of use alone.",
   },
   keyboard: [
     { keys: "F6", action: "Moves focus to the toasts, which all show the focus ring, and back." },
@@ -119,5 +156,5 @@ export default {
   accessibility:
     'Toasts sit in a landmark named by label ("Notifications") and are read politely. toast.error and priority "high" are read at once. A toast waits while the pointer or focus is on it, and one with an action stays until it is used or closed. A message taller than half the screen scrolls inside its toast, so that its buttons stay in view, and a stack taller than the screen scrolls too. A toast is easily missed or closed, so don\'t make it the only way to do something.',
   motion:
-    "Toasts fade and slide in from their edge over 150 ms, and can be swiped away toward it. With reduced motion they appear and go at once.",
+    "Toasts fade and slide in from their edge over 150 ms, and can be swiped away toward it. A pile spreads out over 150 ms. With reduced motion all of it happens at once.",
 } as const satisfies Item;
