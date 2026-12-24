@@ -54,7 +54,7 @@ export default function UseScrollSpyArea() {
             key={id}
             id={id}
             aria-labelledby={`${id}-title`}
-            className="pb-6 last:pb-0 focus-visible:outline-hidden"
+            className="-mx-2 mb-6 rounded-md px-2 last:mb-0 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             <h3 id={`${id}-title`} className="font-semibold">
               {title}

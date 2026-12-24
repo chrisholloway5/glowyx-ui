@@ -50,7 +50,7 @@ export default function UseScrollSpyBasic() {
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "location" : undefined}
-                  className="-ms-px block rounded-e-md border-transparent border-s-2 py-1.5 ps-4 pe-2 text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring aria-[current=location]:border-primary aria-[current=location]:text-foreground"
+                  className="-ms-px block rounded-e-md border-transparent border-s-2 py-1.5 ps-4 pe-2 text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring aria-[current=location]:border-primary aria-[current=location]:text-foreground forced-colors:border-[Canvas] forced-colors:aria-[current=location]:border-[Highlight]"
                 >
                   {title}
                 </a>
