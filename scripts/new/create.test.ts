@@ -107,6 +107,8 @@ describe("newPiece", () => {
     expect(make("widget", "a")).toThrow(/^no kind is called "widget"\. There are component, chart/);
     expect(make("chart", "Pie")).toThrow(/^"Pie" can't be an id/);
     expect(make("hook", "open")).toThrow('the id of a hook starts with "use-": "use-open"');
+    // Under another name no test would measure its contrast.
+    expect(make("theme", "ocean")).toThrow('the id of a theme starts with "theme-": "theme-ocean"');
     expect(make("font", "button")).toThrow('"button" is taken: it is a component, "Button"');
     expect(make("component", "date-picker")).toThrow(
       /^a component needs --category, one of forms, dates, /,
@@ -127,9 +129,9 @@ describe("newPiece", () => {
     expect(make("lib", "switch-case")).not.toThrow();
     expect(make("lib", "delete")).toThrow(/in code it is delete/);
     // A theme and a font have no name in code, and a browser's own names are free.
-    expect(make("theme", "date")).not.toThrow();
-    expect(make("component", "image", "media")).not.toThrow();
+    expect(make("font", "date")).not.toThrow();
     const made = await loadLibrary(folderOf(entry("lib", "grid-2")));
+    expect(() => newPiece(made, "component", "image", { category: "media" })).not.toThrow();
     expect(() => newPiece(made, "lib", "grid2")).toThrow(
       '"grid2" is too near to "grid-2": in code both are grid2',
     );
@@ -146,6 +148,7 @@ it("makes a title from an id, as each kind has them", () => {
   expect(titleOf("component", "date-picker")).toBe("Date Picker");
   expect(titleOf("hook", "use-in-view")).toBe("useInView");
   expect(titleOf("block", "price-list")).toBe("Price list");
+  expect(titleOf("theme", "theme-high-noon")).toBe("High Noon");
 });
 
 describe("a new piece of every kind", () => {

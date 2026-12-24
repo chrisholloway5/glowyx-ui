@@ -10,10 +10,13 @@ import { idProblem, Problems } from "../sync/problems.ts";
 import { loadGroups, startOfTheme } from "../theme/tokens.ts";
 import { choices, skeletons } from "./skeletons.ts";
 
-/** "Date Picker" for `date-picker`. A hook is called as it is in code, shared code and a template as a sentence. */
+/**
+ * "Date Picker" for `date-picker`, and "Forest" for `theme-forest`. A hook is called as it is in code, shared
+ * code and a template as a sentence.
+ */
 export function titleOf(kind: Kind, id: string): string {
   if (kind === "hook") return id.replace(/-([a-z0-9])/g, (_, letter) => letter.toUpperCase());
-  const text = id.replaceAll("-", " ");
+  const text = (kind === "theme" ? id.replace(/^theme-/, "") : id).replaceAll("-", " ");
   if (kind === "lib" || kind === "block") return text.charAt(0).toUpperCase() + text.slice(1);
   return text.replace(/(^| )[a-z]/g, (first) => first.toUpperCase());
 }
@@ -52,6 +55,9 @@ export function newPiece(
   if (wrong) throw new Problems(wrong);
   if (kind === "hook" && !id.startsWith("use-")) {
     throw new Problems(`the id of a hook starts with "use-": "use-${id}"`);
+  }
+  if (kind === "theme" && !id.startsWith("theme-")) {
+    throw new Problems(`the id of a theme starts with "theme-": "theme-${id}"`);
   }
   const taken = library.byId.get(id);
   if (taken) throw new Problems(`"${id}" is taken: it is a ${taken.kind}, "${taken.title}"`);
