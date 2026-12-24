@@ -130,8 +130,10 @@ export default {
     "ListDetailEmpty",
     "ListDetailList",
   ],
+  usageImports: [{ from: "react", names: ["useState"] }],
+  clientUsage: true,
   usage:
-    '<ListDetail open={id !== null} onOpenChange={(open) => !open && setId(null)}>\n  <ListDetailList label="Messages">{/* your list */}</ListDetailList>\n  <ListDetailContent label="Message" restoreKey={id ?? undefined}>\n    {message ? (\n      <>\n        <ListDetailBack label="Messages" />\n        <h2>{message.subject}</h2>\n      </>\n    ) : (\n      <ListDetailEmpty>Choose a message.</ListDetailEmpty>\n    )}\n  </ListDetailContent>\n</ListDetail>',
+    'const letters = [\n  { id: "berth", subject: "Your berth in June", text: "We have kept number 14 for you." },\n  { id: "sail", subject: "The sail is ready", text: "The new seam holds." },\n];\n\nexport function Mail() {\n  const [id, setId] = useState<string | null>(null);\n  const letter = letters.find((each) => each.id === id);\n  return (\n    <ListDetail\n      className="h-dvh"\n      open={letter !== undefined}\n      onOpenChange={(open) => !open && setId(null)}\n    >\n      <ListDetailList label="Letters">\n        {letters.map((each) => (\n          <button\n            key={each.id}\n            type="button"\n            aria-current={each.id === id}\n            onClick={() => setId(each.id)}\n            className="block w-full p-3 text-start aria-current:bg-muted"\n          >\n            {each.subject}\n          </button>\n        ))}\n      </ListDetailList>\n      <ListDetailContent label="Letter" restoreKey={id ?? undefined}>\n        {letter ? (\n          <article className="p-4">\n            <ListDetailBack label="Letters" />\n            <h2>{letter.subject}</h2>\n            <p>{letter.text}</p>\n          </article>\n        ) : (\n          <ListDetailEmpty>Choose a letter.</ListDetailEmpty>\n        )}\n      </ListDetailContent>\n    </ListDetail>\n  );\n}',
   examples: [
     "list-detail-messages",
     "list-detail-settings",
@@ -195,7 +197,7 @@ export default {
     {
       keys: "Escape",
       action:
-        "In a narrow box: goes back to the list. Not while the focus is in a field or a menu is open.",
+        "In a narrow box: goes back to the list, and a dialog around it stays open. Not while the focus is in a field or a menu is open.",
     },
     { keys: "Arrow keys", action: "On the line of a resizable one: move it." },
   ],

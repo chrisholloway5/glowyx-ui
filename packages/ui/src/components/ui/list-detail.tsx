@@ -97,7 +97,7 @@ interface Context {
   list: RefObject<HTMLElement | null>;
   content: RefObject<HTMLElement | null>;
   /** The entry that people came from. */
-  origin: RefObject<HTMLElement | null>;
+  origin: { current: HTMLElement | null };
 }
 const ListDetailContext = createContext<Context | null>(null);
 /** The one whose content is around a part, which with one inside another may not be the nearest. */
@@ -114,19 +114,22 @@ const activeIn = (element: Element) =>
 
 const headings = "h1, h2, h3, h4, h5, h6, [role=heading]";
 
-/** Without scrolling: what comes in is still beside the frame, and the browser would pull it over. */
+/**
+ * Without scrolling: what comes in is still beside the frame, and the browser would pull it over.
+ * False for what isn't drawn or is inert, which would leave the focus on nothing.
+ */
 function focusOn(element: HTMLElement) {
   if (!isFocusable(element)) element.tabIndex = -1;
+  if (!isFocusable(element)) return false;
   element.focus({ preventScroll: true });
+  return true;
 }
 
-/** The heading of the entry, or the whole region while there is none. */
+/** The first heading of the entry that can be seen, or the whole region while there is none. */
 function focusContent(region: HTMLElement) {
   const waits = region.getAttribute("aria-busy") === "true";
-  const heading = waits
-    ? undefined
-    : [...region.querySelectorAll<HTMLElement>(headings)].find((each) => !each.closest("[inert]"));
-  focusOn(heading ?? region);
+  if (!waits && [...region.querySelectorAll<HTMLElement>(headings)].some(focusOn)) return;
+  focusOn(region);
 }
 
 /** The entry one came from, else the one that is marked, else the list. */
@@ -187,7 +190,7 @@ export const ListDetail = forwardRef<HTMLElement, ListDetailProps>(function List
   const frame = useRef<HTMLElement>(null);
   const list = useRef<HTMLElement>(null);
   const content = useRef<HTMLElement>(null);
-  const origin = useRef<HTMLElement>(null);
+  const origin = useRef<HTMLElement | null>(null);
 
   const [narrow, setNarrow] = useState(false);
   useIsomorphicLayoutEffect(() => {
@@ -497,7 +500,12 @@ export const ListDetailContent = forwardRef<HTMLElement, ListDetailContentProps>
         restoreKey={loading ? undefined : restoreKey}
         aria-busy={loading || undefined}
         data-slot="list-detail-content"
-        className={cn("min-h-0 flex-1", className)}
+        className={cn(
+          "min-h-0 flex-1",
+          // The heading that takes the focus has our ring, clear of its letters, and not the browser's.
+          "[&_:is(h1,h2,h3,h4,h5,h6,[role=heading]):focus-visible]:rounded-sm [&_:is(h1,h2,h3,h4,h5,h6,[role=heading]):focus-visible]:outline-2 [&_:is(h1,h2,h3,h4,h5,h6,[role=heading]):focus-visible]:outline-ring [&_:is(h1,h2,h3,h4,h5,h6,[role=heading]):focus-visible]:outline-offset-4",
+          className,
+        )}
         onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
           onKeyDown?.(event);
           if (event.key !== "Escape" || event.defaultPrevented || !narrow || !open) return;
@@ -506,6 +514,8 @@ export const ListDetailContent = forwardRef<HTMLElement, ListDetailContentProps>
           if (event.nativeEvent.isComposing || !event.currentTarget.contains(target)) return;
           if (keepsEscape(target)) return;
           event.preventDefault();
+          // It closes the entry, not the dialog around it.
+          event.stopPropagation();
           setOpen(false, { reason: "escape-key", event: event.nativeEvent });
         }}
       >

@@ -5,6 +5,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { Dialog, DialogContent, DialogTitle } from "./dialog.js";
 import {
   ListDetail,
   ListDetailBack,
@@ -156,6 +157,39 @@ describe("ListDetail with room for one", () => {
       false,
       expect.objectContaining({ reason: "escape-key" }),
     );
+  });
+
+  it("keeps the dialog around it open on Escape, until it is back at the list", async () => {
+    render(
+      <Dialog defaultOpen>
+        <DialogContent>
+          <DialogTitle>Post</DialogTitle>
+          <Mail first="sail" />
+        </DialogContent>
+      </Dialog>,
+    );
+    entry("Delete").focus();
+    await userEvent.keyboard("{Escape}");
+    expect(screen.getByRole("dialog", { name: "Post" })).toBeInTheDocument();
+    expect(entry("Your berth in June").closest("[inert]")).toBeNull();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("passes by a heading that isn't drawn", async () => {
+    render(
+      <ListDetail>
+        <ListDetailList label="Letters">
+          <Opener />
+        </ListDetailList>
+        <ListDetailContent label="Letter">
+          <h2 style={{ display: "none" }}>For wide screens</h2>
+          <h3>The sail is ready</h3>
+        </ListDetailContent>
+      </ListDetail>,
+    );
+    await userEvent.click(entry("narrow, closed"));
+    expect(screen.getByRole("heading", { name: "The sail is ready" })).toHaveFocus();
   });
 
   it("opens a deep link at once, without a slide and without taking the focus", () => {
