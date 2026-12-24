@@ -1,0 +1,19 @@
+{
+  "id": "book-user",
+  "title": "Biography",
+  "category": "education",
+  "tags": ["author", "teacher guide", "student record", "biography"],
+  "shapes": [
+    {
+      "part": "book"
+    },
+    {
+      "role": "dot",
+      "circle": [14.25, 8.75, 2]
+    },
+    {
+      "role": "dot",
+      "path": "M10.5 15.75a3 3 0 0 1 3-3h1.5a3 3 0 0 1 3 3a1.25 1.25 0 0 1-1.25 1.25h-5a1.25 1.25 0 0 1-1.25-1.25z"
+    }
+  ]
+}

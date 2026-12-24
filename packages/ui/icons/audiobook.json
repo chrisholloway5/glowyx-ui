@@ -1,0 +1,35 @@
+{
+  "id": "audiobook",
+  "title": "Audiobook",
+  "category": "education",
+  "tags": ["listen", "spoken book", "audio", "story"],
+  "shapes": [
+    {
+      "part": "book"
+    },
+    {
+      "role": "cut",
+      "path": "M11.25 13.5V11.25a3 3 0 0 1 6 0V13.5"
+    },
+    {
+      "role": "dot",
+      "rect": [10.5, 12.75, 3, 4.5, 1],
+      "only": "lines"
+    },
+    {
+      "role": "dot",
+      "rect": [15, 12.75, 3, 4.5, 1],
+      "only": "lines"
+    },
+    {
+      "role": "hole",
+      "rect": [10.5, 12.75, 3, 4.5, 1],
+      "only": "solid"
+    },
+    {
+      "role": "hole",
+      "rect": [15, 12.75, 3, 4.5, 1],
+      "only": "solid"
+    }
+  ]
+}

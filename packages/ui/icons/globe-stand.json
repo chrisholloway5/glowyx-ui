@@ -1,0 +1,29 @@
+{
+  "id": "globe-stand",
+  "title": "Desk globe",
+  "category": "education",
+  "tags": ["geography", "world", "classroom", "countries"],
+  "shapes": [
+    {
+      "role": "body",
+      "circle": [11.25, 9.75, 6]
+    },
+    {
+      "role": "cut",
+      "ellipse": [11.25, 9.75, 2.5, 6],
+      "turn": [45, 11.25, 9.75]
+    },
+    {
+      "role": "line",
+      "arc": [11.25, 9.75, 9, 315, 495]
+    },
+    {
+      "role": "line",
+      "line": [11.25, 18.75, 11.25, 21.75]
+    },
+    {
+      "role": "line",
+      "line": [6.75, 21.75, 15.75, 21.75]
+    }
+  ]
+}
