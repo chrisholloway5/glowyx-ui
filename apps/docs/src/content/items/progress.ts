@@ -56,7 +56,7 @@ export default {
       inherits: everyPropOf("progress", "Base UI Progress"),
     },
   ],
-  variants: null,
+  variants: { axes: { state: ["running", "complete", "unknown"] } },
   accessibility:
     'Name every bar with a ProgressLabel, or with aria-label on Progress. Screen readers read the value as a percentage, unless you pass format, and a bar with no value as "indeterminate progress".',
   motion:

@@ -60,7 +60,7 @@ export default {
     },
     { component: "CollapsibleContent", rows: collapsibleContentProps },
   ],
-  variants: null,
+  variants: { axes: { open: ["closed", "open"], state: ["default", "disabled"] } },
   keyboard: [{ keys: "Enter or Space", action: "Opens or closes the content." }],
   accessibility:
     "The trigger is a button that tells screen readers whether the content is open. Name it after what it shows; its name needn't change when it opens. Closed content leaves the page, and its form fields leave the form with it. With keepMounted or hiddenUntilFound they are still sent with it. If the first invalid field is among them, the content opens and the field takes the focus.",

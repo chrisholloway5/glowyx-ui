@@ -75,6 +75,7 @@ export default {
     },
   ],
   props: [{ component: "Form", rows: formProps, inherits: everyPropOf("form", "Base UI Form") }],
+  // It lays out its fields and has no look of its own.
   variants: null,
   accessibility:
     "When a submit fails, a screen reader reads the first wrong control with its error, because the focus moves there. When the focus is there already, as after Enter in that field, a live region says the error. The other errors are read with their controls. The browser's own messages stay off.",

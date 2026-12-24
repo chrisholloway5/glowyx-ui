@@ -19,6 +19,7 @@ export default {
   usage: 'export function LoadingName() {\n  return <Skeleton className="h-4 w-32" />;\n}',
   examples: ["skeleton-basic"],
   props: [{ component: "Skeleton", rows: skeletonProps, inherits: renderNote("div") }],
+  // Its size and shape come from classes.
   variants: null,
   accessibility:
     "Skeletons are hidden from screen readers. Mark the region that is loading with aria-busy, and say in text what is loading if it takes long.",

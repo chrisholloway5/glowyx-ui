@@ -65,6 +65,7 @@ export default {
       },
     },
   ],
+  // Closed, only its trigger shows, and how it looks open is in the examples.
   variants: null,
   keyboard: [
     { keys: "Enter or Space", action: "On the trigger, opens the dialog." },

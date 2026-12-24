@@ -22,6 +22,7 @@ export default {
   usage: "export function Loading() {\n  return <Spinner />;\n}",
   examples: ["spinner-basic"],
   props: [{ component: "Spinner", rows: spinnerProps, inherits: renderNote("span") }],
+  // It has one look, in the size and colour of the text.
   variants: null,
   accessibility:
     'It has role status and holds the hidden text "Loading", which screen readers read (set label to change it). Next to text that already says so, pass aria-hidden.',

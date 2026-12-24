@@ -49,7 +49,14 @@ export default {
       inherits: everyPropOf("toggle-group", "Base UI Toggle Group"),
     },
   ],
-  variants: null,
+  // "default" is left out of the sizes: it is another name for "md".
+  variants: {
+    axes: {
+      variant: ["default", "outline"],
+      size: ["sm", "md", "lg", "icon-sm", "icon", "icon-lg"],
+      orientation: ["horizontal", "vertical"],
+    },
+  },
   notes: [
     {
       id: "layout",

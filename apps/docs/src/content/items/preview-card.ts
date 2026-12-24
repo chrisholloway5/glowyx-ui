@@ -77,6 +77,7 @@ export default {
     { component: "PreviewCardTrigger", rows: previewCardTriggerProps },
     { component: "PreviewCardContent", rows: previewCardContentProps },
   ],
+  // Closed, only its trigger shows, and how it looks open is in the examples.
   variants: null,
   keyboard: [
     { keys: "Tab", action: "To the link, shows the preview. Focus stays on the link." },

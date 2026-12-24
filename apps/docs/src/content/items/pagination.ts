@@ -88,7 +88,7 @@ export default {
     { component: "PaginationEllipsis", rows: paginationEllipsisOwnProps },
     { component: "paginationRange()", rows: paginationRangeProps },
   ],
-  variants: null,
+  variants: { axes: { page: ["first", "middle", "last"], pages: [5, 20] } },
   keyboard: [{ keys: "Tab", action: "Moves between the page links." }],
   accessibility:
     'Pagination is a navigation landmark named "Pagination" (set label to rename it). Mark the current page with current, which sets aria-current="page". On small screens Previous and Next show only their arrows and keep their names. A disabled link is announced as unavailable, is left out of the Tab order and does nothing when clicked, whatever you pass to render. If you change the page without a reload, a Next with a plain href keeps the focus when the last page disables it. A router\'s link in render is replaced and loses it, so move the focus yourself, for example to the heading of the results. paginationRange keeps the number of entries steady, so the control doesn\'t change width from page to page.',

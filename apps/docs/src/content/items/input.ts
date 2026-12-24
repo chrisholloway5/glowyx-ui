@@ -43,7 +43,12 @@ export default {
       inherits: everyPropOf("input", "Base UI Input"),
     },
   ],
-  variants: null,
+  variants: {
+    axes: {
+      size: ["sm", "md", "lg"],
+      state: ["default", "invalid", "disabled"],
+    },
+  },
   accessibility:
     "Give every input a visible label. Put it in a Field with a FieldLabel: the label names the input, and a FieldDescription or FieldError is read after it. See Field.",
   motion:

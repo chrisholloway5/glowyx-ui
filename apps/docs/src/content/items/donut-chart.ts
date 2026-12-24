@@ -80,7 +80,8 @@ export default {
     { component: "DonutChart", rows: donutChartProps, inherits: renderNote("figure") },
     { component: "DonutChart series", rows: donutChartSeriesProps },
   ],
-  variants: null,
+  // "rest": there are more rows than segments, and what is left over is drawn as one.
+  variants: { axes: { segments: [2, 3, 4, 5], rest: [false, true] } },
   notes: [
     layoutNote(
       `A Donut Chart's ring grows with its chart, up to 12rem, and the legend sits beside it from 24rem of the chart's own width, or below it when narrower. In a wider chart the two stand at its start, with the space left over after them. To centre them side by side, give the chart just 24rem: \`className="mx-auto w-full max-w-sm"\`, or without Tailwind \`style={{ width: "100%", maxWidth: "24rem", marginInline: "auto" }}\`. Under 24rem, as with \`w-72\`, the ring stands in the middle, above the legend.`,

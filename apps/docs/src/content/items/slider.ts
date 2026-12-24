@@ -79,7 +79,13 @@ export default {
       inherits: everyPropOf("slider", "Base UI Slider"),
     },
   ],
-  variants: null,
+  variants: {
+    axes: {
+      orientation: ["horizontal", "vertical"],
+      thumbs: [1, 2],
+      state: ["default", "disabled"],
+    },
+  },
   keyboard: [
     { keys: "Arrow keys", action: "Change the value by one step." },
     {

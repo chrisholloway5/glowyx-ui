@@ -212,6 +212,7 @@ export default {
     { component: "MenuCheckboxItem", rows: menuCheckboxItemProps },
     { component: "MenuRadioGroup", rows: menuRadioGroupProps },
   ],
+  // Closed, only its trigger shows, and how it looks open is in the examples.
   variants: null,
   keyboard: [
     { keys: "Enter, Space or Arrow Down", action: "On the trigger, opens the menu." },

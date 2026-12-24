@@ -70,7 +70,7 @@ export default {
       },
     },
   ],
-  variants: null,
+  variants: { axes: { size: ["sm", "md", "lg"], group: [false, true] } },
   accessibility:
     "Give AvatarImage an alt with the person's name. Until the picture loads, or if it fails, the fallback's initials show instead. When the name is written next to the avatar, pass alt=\"\" and aria-hidden on Avatar so the name isn't read twice.",
 } as const satisfies Item;

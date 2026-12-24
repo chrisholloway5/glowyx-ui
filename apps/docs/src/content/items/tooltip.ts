@@ -103,6 +103,7 @@ export default {
     { component: "TooltipTrigger", rows: tooltipTriggerProps },
     { component: "TooltipContent", rows: tooltipContentProps },
   ],
+  // Closed, only its trigger shows, and how it looks open is in the examples.
   variants: null,
   keyboard: [
     { keys: "Tab", action: "To the trigger, shows the tooltip." },

@@ -93,6 +93,7 @@ export default {
     { component: "PopoverTrigger", rows: popoverTriggerProps },
     { component: "PopoverContent", rows: popoverContentProps },
   ],
+  // Closed, only its trigger shows, and how it looks open is in the examples.
   variants: null,
   keyboard: [
     {

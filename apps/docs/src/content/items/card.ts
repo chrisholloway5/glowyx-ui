@@ -30,6 +30,7 @@ export default {
       },
     },
   ],
+  // What it holds makes its look: the examples show the parts.
   variants: null,
   accessibility:
     "Every part is a div. Render CardTitle as a heading at the level that fits your page, for example render={<h2 />}, so the card appears in the page outline.",

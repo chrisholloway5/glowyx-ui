@@ -38,7 +38,15 @@ export default {
       inherits: everyPropOf("toggle", "Base UI Toggle"),
     },
   ],
-  variants: null,
+  // "default" is left out of the sizes: it is another name for "md".
+  variants: {
+    axes: {
+      variant: ["default", "outline"],
+      size: ["sm", "md", "lg", "icon-sm", "icon", "icon-lg"],
+      pressed: ["off", "on"],
+      state: ["default", "disabled"],
+    },
+  },
   notes: [
     pressedColourNote,
     {

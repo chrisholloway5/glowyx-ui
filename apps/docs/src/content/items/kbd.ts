@@ -19,6 +19,7 @@ export default {
   usage: "export function CtrlKey() {\n  return <Kbd>Ctrl</Kbd>;\n}",
   examples: ["kbd-basic"],
   props: [{ component: "Kbd", rows: kbdProps, inherits: renderNote("kbd") }],
+  // It has one look.
   variants: null,
   notes: [
     {

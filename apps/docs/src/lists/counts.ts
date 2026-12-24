@@ -2,7 +2,7 @@
 
 export const counts = {
   components: 46,
-  looks: 182,
+  looks: 390,
   kinds: {
     component: 40,
     chart: 4,

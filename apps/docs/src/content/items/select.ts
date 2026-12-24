@@ -136,7 +136,13 @@ export default {
     { component: "SelectContent", rows: selectContentProps },
     { component: "SelectValue", rows: selectValueProps },
   ],
-  variants: null,
+  variants: {
+    axes: {
+      size: ["sm", "md", "lg"],
+      value: ["empty", "chosen"],
+      state: ["default", "invalid", "disabled"],
+    },
+  },
   keyboard: [
     { keys: "Enter, Space or Arrow Down", action: "Opens the list when the trigger has focus." },
     { keys: "Arrow keys", action: "Move between options." },

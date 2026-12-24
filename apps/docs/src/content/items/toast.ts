@@ -101,6 +101,7 @@ export default {
     },
     { component: "toast()", rows: toastOptionsProps },
   ],
+  // A toast shows once something happened: the examples send each kind.
   variants: null,
   size: {
     limit: 3500,

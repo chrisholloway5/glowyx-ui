@@ -179,7 +179,13 @@ export default {
       },
     },
   ],
-  variants: null,
+  variants: {
+    axes: {
+      size: ["sm", "md", "lg"],
+      value: ["empty", "chosen"],
+      state: ["default", "invalid", "disabled"],
+    },
+  },
   keyboard: [
     {
       keys: "Typing",

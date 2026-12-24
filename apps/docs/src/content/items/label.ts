@@ -26,6 +26,7 @@ export default {
       inherits: renderNote("label"),
     },
   ],
+  // Its look follows its control.
   variants: null,
   notes: [
     {

@@ -83,7 +83,7 @@ export default {
     { component: "TabsTrigger", rows: tabsTriggerProps },
     { component: "TabsContent", rows: tabsContentProps },
   ],
-  variants: null,
+  variants: { axes: { orientation: ["horizontal", "vertical"], state: ["default", "disabled"] } },
   keyboard: [
     { keys: "Arrow keys", action: "Move to the previous or next tab and show its panel." },
     { keys: "Home or End", action: "Moves to the first or last tab and shows its panel." },

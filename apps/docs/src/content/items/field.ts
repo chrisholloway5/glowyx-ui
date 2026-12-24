@@ -88,7 +88,7 @@ export default {
       inherits: everyPropOf("field", "Base UI Field"),
     },
   ],
-  variants: null,
+  variants: { axes: { description: [true, false], state: ["default", "invalid", "disabled"] } },
   accessibility:
     "FieldLabel names the control. FieldDescription and FieldError are read after its name. Only a Switch in a FieldItem needs help with that: give the FieldDescription an id and pass it to the Switch as aria-describedby. In a label that holds links, put the whole sentence in one span: see Label.",
 } as const satisfies Item;

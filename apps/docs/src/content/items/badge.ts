@@ -23,7 +23,11 @@ export default {
   usage: 'export function PaidBadge() {\n  return <Badge variant="success">Paid</Badge>;\n}',
   examples: ["badge-variants"],
   props: [{ component: "Badge", rows: badgeProps, inherits: renderNote("span") }],
-  variants: null,
+  variants: {
+    axes: {
+      variant: ["default", "secondary", "outline", "info", "success", "warning", "error"],
+    },
+  },
   accessibility:
     "A badge is plain text. Its colour adds meaning but can't carry it alone, so say the status in its words.",
 } as const satisfies Item;
