@@ -232,7 +232,9 @@ export function quartiles(
   if (kept.length === 0) return null;
   const q1 = valueAt(kept, 25);
   const q3 = valueAt(kept, 75);
-  const reach = whiskers === "range" ? Number.POSITIVE_INFINITY : 1.5 * (q3 - q1);
+  // A hair more, or the noise of 0.6 - 0.34 makes an outlier of a value that lies right on the limit.
+  const noise = 1e-14 * Math.max(Math.abs(q1), Math.abs(q3));
+  const reach = whiskers === "range" ? Number.POSITIVE_INFINITY : 1.5 * (q3 - q1) + noise;
   const within = kept.filter((value) => value >= q1 - reach && value <= q3 + reach);
   return {
     min: first(kept),

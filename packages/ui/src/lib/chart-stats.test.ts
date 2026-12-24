@@ -225,6 +225,13 @@ describe("quartiles", () => {
     });
   });
 
+  it("counts a value right on the limit as within, whatever the noise of its decimals", () => {
+    // 0.6 + 1.5 × (0.6 - 0.34) is 0.99, and 0.9899999999999999 in a computer.
+    const values = [0.09, 0.1, 0.29, 0.34, 0.41, 0.43, 0.5, 0.53, 0.6, 0.6, 0.96, 0.99, 0.99];
+    expect(quartiles(values)).toMatchObject({ high: 0.99, outliers: [] });
+    expect(quartiles([...values.slice(0, -2), 0.991, 0.991])?.outliers).toEqual([0.991, 0.991]);
+  });
+
   it("keeps its numbers in order, also when no value lies between box and limit", () => {
     // The box starts at 7.75 and the lowest value within reach is 10.
     expect(quartiles([1, 10, 10.1, 10.2])).toMatchObject({ q1: 7.75, low: 7.75, outliers: [1] });
