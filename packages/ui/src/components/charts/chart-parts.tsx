@@ -427,7 +427,7 @@ function DrawnChart({
       <div
         ref={plotRef}
         data-slot={`${chart}-plot`}
-        className="@container/plot relative mt-2 ml-(--chart-gutter) min-h-0 flex-1 touch-pan-y touch-pinch-zoom rounded-md has-[input:focus-visible]:outline-hidden has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring"
+        className="@container relative mt-2 ml-(--chart-gutter) min-h-0 flex-1 touch-pan-y touch-pinch-zoom rounded-md has-[input:focus-visible]:outline-hidden has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring"
         style={{ "--chart-gutter": gutter } as CSSProperties}
         {...cursor.plot}
       >
@@ -470,20 +470,18 @@ function DrawnChart({
             data-slot={`${chart}-tooltip`}
             data-side={tipSide}
             className={cn(
-              "pointer-events-none absolute top-0 left-(--chart-px) z-10 w-max max-w-[min(16rem,100%)] -translate-x-(--chart-x) rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground wrap-break-word",
+              "pointer-events-none absolute top-0 z-10 w-max max-w-[min(16rem,100%)] rounded-lg border border-border bg-popover px-3 py-2 text-popover-foreground wrap-break-word",
               popupClasses.shadow,
-              "@md/plot:max-w-[min(16rem,calc(100cqi-var(--chart-near)-0.75rem))]",
-              "@md/plot:data-[side=right]:left-(--chart-near) @md/plot:data-[side=right]:translate-x-(--chart-clear)",
-              "@md/plot:data-[side=left]:right-(--chart-near) @md/plot:data-[side=left]:left-auto @md/plot:data-[side=left]:translate-x-[calc(-1*var(--chart-clear))]",
+              "data-[side=right]:left-(--chart-near) data-[side=right]:translate-x-(--chart-clear)",
+              "data-[side=left]:right-(--chart-near) data-[side=left]:translate-x-[calc(-1*var(--chart-clear))]",
             )}
             style={
               {
-                "--chart-px": `${tipX}%`,
-                "--chart-x": `${tipX}%`,
-                // Beside the bars, from the plot's edge on the other side. `cqi` is of the plot's width.
+                // Beside the point or the bars, from the plot's edge on the other side. `cqi` is of the plot's width.
                 "--chart-near": `calc(${tipSide === "right" ? tipX : 100 - tipX}cqi + ${halfBars} + 0.75rem)`,
-                // And on to the edge of their band, as far as the tooltip, whose own width is 100%, has room.
-                "--chart-clear": `max(0px, min(${halfBand} - ${halfBars}, 100cqi - var(--chart-near) - 100%))`,
+                // And on to the edge of their band, but no further than 0.75rem, or it would stand by the next bars.
+                // Its own width is 100%: where it has no room, it comes back over the bars, up to the plot's edge.
+                "--chart-clear": `min(${halfBand} - ${halfBars}, 0.75rem, 100cqi - var(--chart-near) - 100%)`,
               } as CSSProperties
             }
           >

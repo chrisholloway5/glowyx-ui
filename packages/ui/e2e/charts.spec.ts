@@ -202,9 +202,13 @@ test.describe("the mouse", () => {
         const band = await boxOf(root.locator("[data-slot=bar-chart-band]"));
         const tip = await boxOf(tooltipOf(root));
         expect(band.x, `band ${month}`).toBeCloseTo(plot.x + (month / 6) * plot.width, 0);
-        // 12px beyond the band, on the side with more room.
-        const gap = month < 3 ? tip.x - band.right : band.x - tip.right;
-        expect(gap, `month ${month}`).toBeCloseTo(12, 0);
+        // On the side with more room: 12px beyond the band, or 24px beyond the bars where that is less.
+        const bars = root.locator("[data-slot=bar-chart-group]").nth(month);
+        const first = await boxOf(bars.locator("[data-slot=bar-chart-bar]").first());
+        const last = await boxOf(bars.locator("[data-slot=bar-chart-bar]").last());
+        const right = Math.min(band.right + 12, last.right + 24);
+        const left = Math.max(band.x - 12, first.x - 24);
+        expect(month < 3 ? tip.x - right : left - tip.right, `month ${month}`).toBeCloseTo(0, 0);
         expect(tip.x, `month ${month}`).toBeGreaterThanOrEqual(plot.x - 0.5);
         expect(tip.right, `month ${month}`).toBeLessThanOrEqual(plot.right + 0.5);
       }
@@ -234,6 +238,86 @@ test.describe("the mouse", () => {
       }
     });
   }
+
+  for (const width of [460, 500, 520]) {
+    for (const [chart, months] of [
+      ["three-months-sales", 3],
+      ["one-month-sales", 1],
+    ] as const) {
+      // Too narrow for the tooltip beside the bars: it slides over them before it breaks a name.
+      test(`keeps each name on one line in a ${width}px chart (${chart})`, async ({ page }) => {
+        await open(page, { host: `[data-testid]{width:${width}px}` });
+        const root = page.getByTestId(chart);
+        await root.scrollIntoViewIfNeeded();
+        const plot = await boxOf(plotOf(root));
+        for (let month = 0; month < months; month++) {
+          await page.mouse.move(plot.x + ((month + 0.5) / months) * plot.width, plot.y + 5);
+          await expect(tooltipOf(root)).toContainText(["Jan", "Feb", "Mar"][month] as string);
+          const lines = await root
+            .locator("[data-slot=bar-chart-tooltip-label]")
+            .evaluateAll((labels) =>
+              labels.map((label) => {
+                const range = document.createRange();
+                range.selectNodeContents(label);
+                return range.getClientRects().length;
+              }),
+            );
+          expect(lines, `month ${month}`).toEqual([1, 1, 1]);
+          const tip = await boxOf(tooltipOf(root));
+          expect(tip.x).toBeGreaterThanOrEqual(plot.x - 0.5);
+          expect(tip.right).toBeLessThanOrEqual(plot.right + 0.5);
+          expect(tip.bottom).toBeLessThanOrEqual(plot.bottom + 0.5);
+        }
+      });
+    }
+  }
+
+  test("stays near a month's bars where its band is wide", async ({ page }) => {
+    await open(page, { host: "[data-testid]{width:1200px}" });
+    for (const [chart, months] of [
+      ["three-months", 3],
+      ["one-month", 1],
+    ] as const) {
+      const root = page.getByTestId(chart);
+      await root.scrollIntoViewIfNeeded();
+      const plot = await boxOf(plotOf(root));
+      for (let month = 0; month < months; month++) {
+        await page.mouse.move(plot.x + ((month + 0.5) / months) * plot.width, plot.y + 5);
+        await expect(tooltipOf(root)).toContainText(["Jan", "Feb", "Mar"][month] as string);
+        const tip = await boxOf(tooltipOf(root));
+        const bars = root.locator("[data-slot=bar-chart-group]").nth(month);
+        const first = await boxOf(bars.locator("[data-slot=bar-chart-bar]").first());
+        const last = await boxOf(bars.locator("[data-slot=bar-chart-bar]").last());
+        const gap = Math.max(tip.x - last.right, first.x - tip.right);
+        expect(gap, `${chart}, month ${month}`).toBeCloseTo(24, 0);
+      }
+    }
+  });
+
+  test("reads the first and the last row beside their marks at 320px", async ({ page }) => {
+    await open(page, { host: "[data-testid]{width:320px}" });
+    const line = page.getByTestId("line");
+    const bars = page.getByTestId("bars");
+    const dots = line.locator("[data-slot=line-chart-dot]");
+    const months = bars.locator("[data-slot=bar-chart-group]");
+    const columns = (month: Locator) => month.locator("[data-slot=bar-chart-bar]");
+    for (const [root, title, end, marks] of [
+      [line, "Day 1", 0, dots],
+      [line, "Day 12", 1, dots],
+      [bars, "Jan", 0, columns(months.first())],
+      [bars, "Jun", 1, columns(months.last())],
+    ] as const) {
+      const plot = await boxOf(plotOf(root));
+      await page.mouse.move(end ? plot.right - 2 : plot.x + 2, plot.y + 5);
+      await expect(tooltipOf(root)).toContainText(title);
+      const tip = await boxOf(tooltipOf(root));
+      const boxes = await Promise.all((await marks.all()).map(boxOf));
+      expect(boxes.length, title).toBeGreaterThan(1);
+      for (const { x, right } of boxes) expect(tip.x >= right || tip.right <= x, title).toBe(true);
+      expect(tip.x, title).toBeGreaterThanOrEqual(plot.x - 0.5);
+      expect(tip.right, title).toBeLessThanOrEqual(plot.right + 0.5);
+    }
+  });
 });
 
 test.describe("forced colours", () => {

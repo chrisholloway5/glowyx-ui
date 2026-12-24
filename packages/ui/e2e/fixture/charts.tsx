@@ -25,6 +25,24 @@ const barSeries = [
   { key: "refunds", label: "Refunds" },
 ] as const;
 
+/** Names and amounts that fill a tooltip. */
+const sales = months.map(({ month }, i) => ({
+  month,
+  new: 1_930_000 - i * 45_000,
+  returning: 1_680_000 - i * 35_000,
+  refunds: 315_000 + i * 5_000,
+}));
+const salesProps = {
+  index: "month",
+  series: [
+    { key: "new", label: "New customers" },
+    { key: "returning", label: "Returning" },
+    { key: "refunds", label: "Refunds" },
+  ],
+  format: { style: "currency", currency: "USD", maximumFractionDigits: 0 },
+  locale: "en-US",
+} as const;
+
 function App() {
   return (
     <main>
@@ -68,6 +86,12 @@ function App() {
           label="Customers in January"
           locale="en-US"
         />
+      </div>
+      <div data-testid="three-months-sales">
+        <BarChart {...salesProps} data={sales.slice(0, 3)} label="Sales in three months" />
+      </div>
+      <div data-testid="one-month-sales">
+        <BarChart {...salesProps} data={sales.slice(0, 1)} label="Sales in January" />
       </div>
       <div data-testid="points">
         <LineChart
