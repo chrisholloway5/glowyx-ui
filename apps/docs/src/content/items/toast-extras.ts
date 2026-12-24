@@ -25,7 +25,7 @@ const handleRows: PropDocs<ToastProgressHandle> = {
   update: {
     type: "(percent: number | null, description?: ReactNode) => void",
     description:
-      "How far it is. Call it as often as you like: at most ten figures a second are drawn. After an end it begins again in the same toast.",
+      "How far it is. Call it as often as you like: at most ten figures a second are drawn. After error() it begins again in the same toast. After success() it does nothing, since a figure may come late.",
   },
   success: {
     type: "(title: ReactNode, options?: ToastOptions) => void",

@@ -131,6 +131,33 @@ describe("toastProgress", () => {
     expect(toasts()[0]).toHaveTextContent("Uploading");
   });
 
+  it("keeps the last line of detail, also one that waits to be drawn", async () => {
+    render(<Toaster />);
+    const upload = begin("Uploading");
+    await screen.findByText("Uploading");
+    act(() => {
+      upload.update(10, "1 of 10 MB");
+      upload.update(20, "2 of 10 MB");
+      upload.update(21);
+      vi.advanceTimersByTime(100);
+    });
+    expect(figure()).toHaveTextContent("21%");
+    expect(screen.getByText("2 of 10 MB")).toBeInTheDocument();
+  });
+
+  it("takes no figure that comes late, after it has ended well", async () => {
+    render(<Toaster />);
+    const upload = begin("Uploading");
+    await screen.findByText("Uploading");
+    act(() => {
+      upload.success("plan.pdf is uploaded");
+      upload.update(99);
+      vi.advanceTimersByTime(100);
+    });
+    expect(screen.getByText("plan.pdf is uploaded")).toBeInTheDocument();
+    expect(screen.queryByRole("progressbar")).toBeNull();
+  });
+
   it("stays closed while it goes on, and shows its end", async () => {
     render(<Toaster />);
     const upload = begin("Uploading");

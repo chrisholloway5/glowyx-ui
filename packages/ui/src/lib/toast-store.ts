@@ -22,8 +22,8 @@ export interface ToastProgressState {
 export interface ToastProgressCell {
   get: () => ToastProgressState;
   subscribe: (listener: () => void) => () => void;
-  /** Shows a new figure, at most every 100 ms. The last one always arrives. */
-  set: (state: ToastProgressState) => void;
+  /** Shows what is new, at most every 100 ms. The last of it always arrives. */
+  set: (change: Partial<ToastProgressState>) => void;
 }
 
 const PACE = 100;
@@ -46,8 +46,9 @@ function createProgressCell(first: ToastProgressState): ToastProgressCell {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    set: (state) => {
-      next = state;
+    set: (change) => {
+      // On top of what still waits to be shown, or a line of detail that came with it would be lost.
+      next = { ...next, ...change };
       if (timer !== undefined) return;
       const wait = last + PACE - Date.now();
       // A clock that was set back must not hold a figure for longer than a step.

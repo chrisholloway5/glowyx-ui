@@ -33,8 +33,8 @@ export interface ToastProgressHandle {
   id: string;
   /**
    * How far it is, from 0 to 100, or `null` for a length nobody knows, with another line of detail if
-   * you like. Call it as often as you want: the toast draws ten figures a second at most. After an end
-   * it begins again.
+   * you like. Call it as often as you want: the toast draws ten figures a second at most. After
+   * `error()` it begins again. After `success()` it does nothing, since a figure may come late.
    */
   update(percent: number | null, description?: ReactNode): void;
   /** Ends it well, in the same toast. It is read out, and goes away as other toasts do. */
@@ -53,6 +53,7 @@ export function toastProgress(
   { progress = 0, id = newToastId(), ...options }: ToastProgressOptions = {},
 ): ToastProgressHandle {
   let cell: ToastProgressCell | undefined;
+  let isDone = false;
   const begin = (percent: number | null, description: ToastOptions["description"]) => {
     showToast(title, { ...options, description, progress: percent, id }, "loading", {
       keep: true,
@@ -74,10 +75,14 @@ export function toastProgress(
   return {
     id,
     update(percent, description) {
-      if (cell) cell.set({ value: percent, description: description ?? cell.get().description });
+      if (isDone) return;
+      if (cell) cell.set({ value: percent, ...(description != null && { description }) });
       else begin(percent, description ?? options.description);
     },
-    success: (text, how) => end("success", text, how),
+    success(text, how) {
+      isDone = true;
+      end("success", text, how);
+    },
     error: (text, { retry, retryLabel = "Try again", ...how } = {}) =>
       end("error", text, retry ? { action: { label: retryLabel, onClick: retry }, ...how } : how),
     dismiss: () => dismissToast(id),
