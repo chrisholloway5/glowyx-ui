@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { FontItem, Item, ThemeItem } from "../../../apps/docs/src/content/item.ts";
 import { themeSort } from "../../../apps/docs/src/content/kinds.ts";
 import { readThemeCss } from "../../../apps/docs/src/content/theme-css.ts";
+import { familyOf, stackOf } from "../../../apps/docs/src/site/fonts/family.ts";
 import { exactHex } from "../../../apps/docs/src/theme/color.ts";
 import type { MakerFont, ThemeStart } from "../../../apps/docs/src/theme/starts.ts";
 import { repo, sourceOf } from "../../items/load.ts";
@@ -53,38 +54,43 @@ function startOf(item: ThemeItem): ThemeStart[] {
 /** The groups of the maker's list: fonts that a whole interface can be set in, and the pairings. */
 const groups = { sans: "Sans", serif: "Serif", slab: "Slab" } as const;
 
-const familyOf = ({ font }: FontItem) =>
-  `${font.family}${font.dependency.startsWith("@fontsource-variable/") ? " Variable" : ""}`;
+/** What an app imports: a variable font's package, or a file for each weight. */
+const packageOf = ({ font: { dependency, weights } }: FontItem) => ({
+  name: dependency,
+  sheets: weights?.map((weight) => `${dependency}/${weight}.css`) ?? [dependency],
+});
 
 function fontOf(item: FontItem, byId: ReadonlyMap<string, Item>): MakerFont[] {
   const { id, title, about, pairing, font } = item;
-  if (pairing) {
-    // "Bookish Pairing" stands under the heading "Pairings".
-    return [
-      { id, title: title.replace(/ pairing$/i, ""), group: "Pairings", ...pairingOf(pairing) },
-    ];
+  if (!pairing) {
+    const group = about && about.class in groups && groups[about.class as keyof typeof groups];
+    // A font for one script alone leaves the rest of an interface to another one.
+    if (!group || !/^--font-(?:sans|serif)$/.test(font.variable)) return [];
+    return [{ id, title, group, body: stackOf(font), from: [packageOf(item)] }];
   }
-  const group = about && about.class in groups && groups[about.class as keyof typeof groups];
-  // A font for one script alone leaves the rest of an interface to another one.
-  if (!group || !/^--font-(?:sans|serif)$/.test(font.variable)) return [];
-  return [{ id, title, group, body: faceOf(item) }];
-
-  function faceOf(each: FontItem) {
-    return {
-      family: familyOf(each),
-      fallback: each.font.fallback,
-      from: each.font.dependency,
-      ...(each.font.weights && { weights: each.font.weights }),
-    };
-  }
-  function pairingOf(jobs: NonNullable<FontItem["pairing"]>) {
-    const face = (job: "heading" | "body" | "mono") => {
-      const each = byId.get(jobs[job]);
-      if (each?.kind !== "font") throw new Error(`${id}: there is no font "${jobs[job]}"`);
-      return faceOf(each);
-    };
-    return { body: face("body"), heading: face("heading"), mono: face("mono") };
-  }
+  const parts = Object.fromEntries(
+    Object.entries(pairing).map(([job, part]) => {
+      const found = byId.get(part);
+      if (found?.kind !== "font") throw new Error(`${id}: there is no font "${part}"`);
+      return [job, found];
+    }),
+  ) as Record<keyof NonNullable<FontItem["pairing"]>, FontItem>;
+  /** The Arabic font has no Latin letters of its own, so the other one goes before it. */
+  const stack = (part: FontItem) =>
+    parts.arabic ? `"${familyOf(part.font)}", ${stackOf(parts.arabic.font)}` : stackOf(part.font);
+  const from = [...new Set(Object.values(parts))].map(packageOf);
+  return [
+    {
+      id,
+      // "Bookish Pairing" stands under the heading "Pairings".
+      title: title.replace(/ pairing$/i, ""),
+      group: "Pairings",
+      body: stack(parts.body),
+      heading: stack(parts.heading),
+      mono: stackOf(parts.mono.font),
+      from,
+    },
+  ];
 }
 
 const list = (rows: readonly object[]) =>

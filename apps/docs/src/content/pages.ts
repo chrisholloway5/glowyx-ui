@@ -128,7 +128,6 @@ export const ownPages: readonly SitePage[] = [
       "Choose a colour, corners and fonts, see them on real components, and copy the CSS for light and dark mode.",
     names: ["theme generator", "theme editor", "customize", "color picker", "make a theme"],
     group: "tools",
-    soon: true,
   },
 ];
 

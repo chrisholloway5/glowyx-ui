@@ -23,6 +23,16 @@ html[data-dressing]::view-transition-new(root) {
   }
 }
 
+/* The theme maker's bar at the foot of the window hides nothing that has the focus, and no toast lies over it. */
+@media (min-width: 17.01rem) and (max-width: 63.99rem) and (min-height: 26.01rem) {
+  html:has([data-foot-bar]) {
+    scroll-padding-bottom: calc(var(--foot, 4.5rem) + 1rem);
+  }
+  body:has([data-foot-bar]) [data-slot="toast-viewport"] {
+    bottom: calc(var(--foot, 4.5rem) + 15px);
+  }
+}
+
 /* Gallery */
 
 /* A table of variables. What a cell looks like is said here, once: two hundred rows weigh a third of

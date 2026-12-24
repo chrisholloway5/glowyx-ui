@@ -10,24 +10,15 @@ export interface ThemeStart {
   radius: number;
 }
 
-export interface MakerFace {
-  /** As its npm package names it: "Onest Variable". */
-  family: string;
-  /** What stands in for it while it loads. */
-  fallback: string;
-  /** Its npm package. */
-  from: string;
-  /** Left out for a variable font. */
-  weights?: readonly string[];
-}
-
-/** A font that a whole interface can be set in, or a pairing. */
+/** A font that a whole interface can be set in, or a pairing. Each stack is a value of `font-family`. */
 export interface MakerFont {
   /** The id of its entry. It stands in shared links. */
   id: string;
   title: string;
   group: "Pairings" | "Sans" | "Serif" | "Slab";
-  body: MakerFace;
-  heading?: MakerFace;
-  mono?: MakerFace;
+  body: string;
+  heading?: string;
+  mono?: string;
+  /** The npm packages it comes from, each with what an app imports of it. */
+  from: readonly { name: string; sheets: readonly string[] }[];
 }

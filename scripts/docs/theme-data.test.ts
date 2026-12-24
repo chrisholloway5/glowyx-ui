@@ -35,9 +35,10 @@ it("gives it the pairings, and fonts for a whole interface with where they come 
   const pairings = all.filter((item) => item.kind === "font" && item.pairing).map(({ id }) => id);
   expect(ids).toEqual(expect.arrayContaining([...pairings, "font-onest", "font-source-serif-4"]));
   expect(ids).not.toContain("font-jetbrains-mono");
-  for (const { id, group, body, heading, mono } of fonts) {
+  for (const { id, group, heading, mono, from } of fonts) {
     expect(Boolean(heading && mono), id).toBe(group === "Pairings");
-    expect(body.from, id).toMatch(/^@fontsource/);
+    expect(from.length, id).toBeGreaterThan(0);
+    for (const { name, sheets } of from) expect(sheets[0], id).toContain(name);
   }
 });
 

@@ -100,5 +100,17 @@ export const inMode = (
   mode: "light" | "dark",
 ) => (mode === "dark" ? { ...light, ...dark } : light);
 
+/** The words with the least contrast in a theme: what holds for them holds for all of its text. */
+export function closestPair(
+  values: Readonly<Record<"light" | "dark", Readonly<Record<string, string>>>>,
+): PairContrast & { mode: "light" | "dark" } {
+  const all = (["light", "dark"] as const).flatMap((mode) => {
+    const named = Object.entries(inMode(values, mode)).map(([name, value]) => [`--${name}`, value]);
+    return pairsOf(Object.fromEntries(named)).map((pair) => ({ ...pair, mode }));
+  });
+  const words = all.filter(({ least }) => least === 4.5);
+  return words.reduce((closest, pair) => (pair.ratio < closest.ratio ? pair : closest));
+}
+
 /** A ratio as it may be printed next to "or better": cut, never rounded up. */
 export const ratioText = (ratio: number) => (Math.floor(ratio * 100) / 100).toFixed(2);
