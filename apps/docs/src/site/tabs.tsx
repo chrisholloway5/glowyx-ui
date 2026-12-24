@@ -28,6 +28,8 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
         <TabsContent
           key={item.title}
           value={index}
+          // Names the panel where no script switches them (site/no-script-style.tsx).
+          data-tab={item.title}
           keepMounted
           inert={false}
           className="rounded-lg"
