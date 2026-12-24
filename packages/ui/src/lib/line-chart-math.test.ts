@@ -7,6 +7,7 @@ import {
   type LineChartZone,
   rebaseLines,
   rowPlaces,
+  summarizeLines,
   zoneAt,
   zoneBands,
 } from "./line-chart-math.js";
@@ -32,6 +33,26 @@ describe("rowPlaces and forecastRows", () => {
     expect([...forecastRows([5, 1, null, 3], 3)]).toEqual([0, 3]);
     expect(forecastRows([1, 2], null).size).toBe(0);
   });
+});
+
+it("sums up lines by the place of their rows, which it calls as the axis does", () => {
+  const say = (kind: "label" | "time" | "number") =>
+    summarizeLines(
+      [{ label: "A", values: [3, 9, 1] }],
+      ["b", "x", "a"],
+      [5, null, 0],
+      kind,
+      "UTC",
+      "en-US",
+      {
+        formatValue: String,
+        text: { change: "{series} {first} at {firstAt}, {last} at {lastAt}", missing: "" },
+      },
+    );
+  expect(say("label")).toBe("A 1 at a, 3 at b");
+  expect(say("number")).toBe("A 1 at 0, 3 at 5");
+  expect(say("time")).toMatch(/^A 1 at .*1970.*, 3 at .*1970/);
+  expect(summarizeLines([], ["a"], [0], "label", "UTC", "en-US", { formatValue: String })).toBe("");
 });
 
 describe("rebaseLines", () => {
@@ -112,10 +133,9 @@ describe("zones", () => {
     expect(zoneBands([], (value) => value)).toEqual([{ tone: null, top: null, bottom: null }]);
   });
 
-  it("lets a limit without a place on the axis lie beyond its end", () => {
+  it("leaves out what lies below a limit that has no place on the axis", () => {
     const log = (value: number) => (value > 0 ? 100 - Math.log10(value) * 50 : Number.NaN);
     expect(zoneBands([{ from: 0, to: 10, tone: "success", label: "" }], log)).toEqual([
-      { tone: null, top: null, bottom: null },
       { tone: "success", top: 50, bottom: null },
       { tone: null, top: null, bottom: 50 },
     ]);

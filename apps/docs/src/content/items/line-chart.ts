@@ -191,7 +191,7 @@ export default {
     {
       id: "many-lines",
       title: "Many lines",
-      text: "To show one line among many, set `muted` on the others. They get one grey, whatever their place, and lie behind it. The names at the ends and the tooltip leave them out, and only the table reads them: thirty values at each step would hide the one that counts. Put the line that matters first, and it has the first colour. With one such line there is no legend unless you ask for it.",
+      text: "To show one line among many, set `muted` on the others. They get one grey, whatever their place, and lie behind it. The names at the ends and the tooltip leave them out, and so does the summary for screen readers; only the table reads them: thirty values at each step would hide the one that counts. Put the line that matters first, and it has the first colour. With one such line there is no legend unless you ask for it.",
     },
     layoutNote(
       'A Line Chart is 16rem tall, or 10 and 24rem with `size`. Pass `className` to change that, such as `h-80`, or `@4xl:h-72` to size it by the width of an `@container` around it. Without Tailwind, those classes do nothing or leave the plot no height: write `style={{ height: "20rem" }}` instead.',

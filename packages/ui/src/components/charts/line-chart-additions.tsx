@@ -35,6 +35,7 @@ import {
   type LineChartZone,
   rebaseLines,
   rowPlaces,
+  summarizeLines,
   zoneAt,
   zoneBands,
 } from "../../lib/line-chart-math.js";
@@ -414,7 +415,31 @@ export const FramedLineChart = forwardRef<HTMLElement, ErasedLineChartProps>(fun
     return notes.filter(Boolean).join(", ") || undefined;
   };
 
+  const written: Intl.NumberFormatOptions | undefined = based
+    ? {
+        maximumFractionDigits: 1,
+        ...(rebase === "percent" ? { style: "percent", signDisplay: "exceptZero" } : {}),
+      }
+    : format;
   const named = given.filter(({ muted }) => !muted);
+  /** The frame's own summary would be about the highest of all lines, and those may all be muted. */
+  const summarize = (shown: readonly number[]) => {
+    const lines = shown.filter((s) => !given[s]?.muted);
+    const changes = based ? exactFormat(values.flat(), locale, written) : null;
+    return summarizeLines(
+      lines.map((s) => ({ label: given[s]?.label ?? "", values: values[s] ?? [] })),
+      data.map((row) => labelOf(row, index)),
+      places,
+      indexScale,
+      timeZone,
+      locale,
+      {
+        formatValue: (value, i) => changes?.format(value) ?? write(lines[i] ?? 0, value),
+        text: props.text,
+        reverse: props.valueAxis?.reverse,
+      },
+    );
+  };
   const atEnds = labels === "ends";
   const swaps = atEnds && legend === undefined && named.length > 1;
 
@@ -426,14 +451,14 @@ export const FramedLineChart = forwardRef<HTMLElement, ErasedLineChartProps>(fun
       className={cn(swaps && swapped, className)}
       data={data}
       index={index as never}
-      series={given.map(({ key, label, color, muted, axis, format: written }) => ({
+      series={given.map(({ key, label, color, muted, axis, format: own }) => ({
         key: key as never,
         label,
         // The legend shows what the line is.
-        color: color ?? (muted ? mutedColor : undefined),
+        color: muted ? mutedColor : color,
         muted,
         axis,
-        format: based ? undefined : written,
+        format: based ? undefined : own,
       }))}
       idKey={props.idKey as never}
       values={values}
@@ -443,14 +468,8 @@ export const FramedLineChart = forwardRef<HTMLElement, ErasedLineChartProps>(fun
       valueScale={rebase === "percent" ? "linear" : valueScale}
       baseline={baseline}
       reach={rebase === "index" ? [100] : undefined}
-      format={
-        rebase === "none"
-          ? format
-          : {
-              maximumFractionDigits: 1,
-              ...(rebase === "percent" ? { style: "percent", signDisplay: "exceptZero" } : {}),
-            }
-      }
+      format={written}
+      summaryText={named.length < given.length ? summarize : undefined}
       locale={givenLocale}
       timeZone={timeZone}
       group={group}

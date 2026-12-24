@@ -1,6 +1,7 @@
 import type { IndexScaleKind } from "./chart-scales.js";
-import { readTime, type TimeValue } from "./chart-time.js";
-import { round } from "./chart-utils.js";
+import { type SummarizeOptions, summarizeSeries } from "./chart-summary.js";
+import { formatTime, readTime, type TimeValue, timeUnit } from "./chart-time.js";
+import { round, valueFormat } from "./chart-utils.js";
 
 // What Line Chart works out before it draws. Places are in percent of the plot, from the left and from the top.
 
@@ -27,6 +28,37 @@ export function rowPlaces(
     const number = typeof row === "string" && row !== "" ? Number(row) : row;
     return typeof number === "number" && Number.isFinite(number) ? number : null;
   });
+}
+
+/**
+ * What a Chart Frame says about its lines, for only some of them. The rows go by their place, and are called as the axis
+ * does it: by `names`, or by their time or number.
+ */
+export function summarizeLines(
+  lines: readonly { label: string; values: Values }[],
+  names: readonly string[],
+  places: Values,
+  kind: IndexScaleKind,
+  timeZone: string,
+  locale: Intl.LocalesArgument,
+  options: SummarizeOptions,
+): string {
+  const rows = places.flatMap((at, row) => (at === null ? [] : [{ at, row }]));
+  rows.sort((a, b) => a.at - b.at);
+  const unit = timeUnit(places, timeZone);
+  const numbers = valueFormat(locale, { maximumFractionDigits: 6 });
+  return summarizeSeries(
+    rows.map(({ at, row }) =>
+      kind === "label"
+        ? (names[row] ?? "")
+        : kind === "time"
+          ? formatTime(at, unit, locale, timeZone)
+          : numbers.format(at),
+    ),
+    lines,
+    lines.map(({ values }) => rows.map(({ row }) => values[row] ?? null)),
+    options,
+  );
 }
 
 /** The rows at `from` and after it. */
@@ -95,14 +127,15 @@ export function zoneBands(
   // A limit without a place, such as zero on an axis of powers, lies beyond its end.
   const place = (limit: number | undefined) =>
     limit === undefined || !Number.isFinite(y(limit)) ? null : y(limit);
-  return [undefined, ...limits].map((low, i) => {
+  return [undefined, ...limits].flatMap((low, i) => {
     const high = limits[i];
+    if (high !== undefined && place(high) === null) return [];
     const inside =
       low === undefined ? (high ?? 0) - 1 : high === undefined ? low + 1 : (low + high) / 2;
     const [top, bottom] = [place(high), place(low)];
     const tone = zoneAt(zones, inside)?.tone ?? null;
     // An axis with small values on top.
-    return y(1) > y(0) ? { tone, top: bottom, bottom: top } : { tone, top, bottom };
+    return [y(1) > y(0) ? { tone, top: bottom, bottom: top } : { tone, top, bottom }];
   });
 }
 

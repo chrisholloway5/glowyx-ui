@@ -276,6 +276,45 @@ describe("series", () => {
     ]);
   });
 
+  it("shows a muted line's grey in the legend, whatever colour it was given", () => {
+    render(
+      <Chart
+        series={[
+          one[0] as (typeof one)[0],
+          { ...(two[1] as (typeof two)[0]), color: "red", muted: true },
+        ]}
+        legend
+      />,
+    );
+    const legend = document.querySelector<HTMLElement>("[data-slot=chart-legend]");
+    expect(legend).toHaveTextContent("Other");
+    expect(legend?.innerHTML).toContain("--muted-foreground");
+    expect(legend?.innerHTML).not.toContain("red");
+  });
+
+  it.each(["label", "time"] as const)("sums up the lines that matter, with rows by %s", (kind) => {
+    const others = ["c1", "c2", "c3", "c4", "c5"];
+    const data = rowsOf([1, 2]).map((row) => ({
+      ...row,
+      ...Object.fromEntries(others.map((key) => [key, 90])),
+    }));
+    render(
+      <Chart
+        data={data}
+        indexScale={kind}
+        series={[
+          ...one,
+          ...others.map((key) => ({ key: key as "value", label: `Country ${key}`, muted: true })),
+        ]}
+      />,
+    );
+    const id = screen.getByRole("figure").getAttribute("aria-describedby") ?? "";
+    const day = kind === "label" ? "2026-03-02" : "Mar 2, 2026";
+    expect(document.getElementById(id)?.textContent).toMatch(
+      new RegExp(`^Value: from 1 to 2, highest 2 at ${day}, lowest 1 at [^.]*\\.$`),
+    );
+  });
+
   it("gives each series its own name for the row", () => {
     render(
       <Chart
@@ -306,7 +345,7 @@ describe("series", () => {
         ]}
       />,
     );
-    expect(said()).toBe("2026-03-04: Value 2, Cost $400.00".replace("04", "02"));
+    expect(said()).toBe("2026-03-02: Value 2, Cost $400.00");
     expect(paths().every((d) => d.length > 0)).toBe(true);
   });
 });
