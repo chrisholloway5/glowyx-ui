@@ -2,6 +2,7 @@
 
 import { type RefObject, useCallback, useRef, useState } from "react";
 import { useAttach } from "./use-attach.js";
+import { useReducedMotion } from "./use-reduced-motion.js";
 
 /**
  * - `auto`: as the server sent it. The CSS animation runs from first paint, with no script.
@@ -20,6 +21,10 @@ export interface UseRevealOptions {
 
 /** What a focus ring is drawn round. `-1` is left out: dialogs and `<main>` take focus for their own reasons. */
 const control = "a[href],button,summary,[tabindex]:not([tabindex='-1'])";
+
+/** A reveal, or something of the caller's that will end: not a spinner, and not a transition. */
+const ends = (animation: Animation) =>
+  "animationName" in animation && animation.effect?.getComputedTiming().endTime !== Infinity;
 
 /**
  * Plays a CSS reveal once, when its element is first seen. Returns the state, for the root's
@@ -40,14 +45,19 @@ export function useReveal(
     setState((now) => (now === "armed" ? now : "auto"));
   }
 
+  // Under reduced motion nothing runs, so nobody would call settle, and everything that has been read
+  // would play as soon as the setting goes off.
+  const reduced = useReducedMotion();
+  if (reduced && (state === "auto" || state === "playing")) setState("done");
+
   const settle = useCallback(() => {
     setState((now) => (now === "armed" ? now : "done"));
   }, []);
 
   const attach = useCallback(
     (element: Element) => {
-      // It ended before hydration, or never ran (reduced motion): nobody will call settle.
-      if (element.getAnimations?.({ subtree: true }).length === 0) settle();
+      // It ended before hydration, or never ran: nobody will call settle.
+      if (element.getAnimations?.({ subtree: true }).some(ends) === false) settle();
 
       // Someone tabbing in must see where they are, so even a held reveal shows whole.
       const page = element.ownerDocument;

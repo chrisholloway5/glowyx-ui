@@ -1,10 +1,11 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { type ReactNode, StrictMode, useRef } from "react";
+import { createElement, type ReactNode, StrictMode, useRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   MockIntersectionObserver,
   setAnimations,
+  setReducedMotion,
   triggerIntersection,
 } from "../../test/observers.js";
 import { useReveal } from "./use-reveal.js";
@@ -79,6 +80,44 @@ describe("useReveal", () => {
     expect(state()).toBe("done");
   });
 
+  it("settles by itself when only something of the caller's goes on inside", () => {
+    // A spinner, and a change of colour.
+    setAnimations([
+      {
+        animationName: "spin",
+        effect: { getComputedTiming: () => ({ endTime: Infinity }) } as never,
+      },
+      { transitionProperty: "color" } as never,
+    ]);
+    render(<Reveal />);
+    expect(state()).toBe("done");
+  });
+
+  it.each(["auto", "playing"])("is over from %s when reduced motion is turned on", (before) => {
+    render(<Reveal />);
+    if (before === "playing") {
+      seen(false);
+      seen(true);
+    }
+    expect(state()).toBe(before);
+    act(() => setReducedMotion(true));
+    expect(state()).toBe("done");
+    act(() => setReducedMotion(false));
+    expect(state()).toBe("done");
+  });
+
+  // No animation runs, so none ends.
+  it("is over as soon as it is seen under reduced motion", () => {
+    setReducedMotion(true);
+    render(<Reveal />);
+    seen(false);
+    expect(state()).toBe("armed");
+    seen(true);
+    expect(state()).toBe("done");
+    act(() => setReducedMotion(false));
+    expect(state()).toBe("done");
+  });
+
   it("is held while it hasn't been seen, and plays when it is", () => {
     render(<Reveal />);
     seen(false);
@@ -141,6 +180,30 @@ describe("useReveal", () => {
     expect(state()).toBe("playing");
   });
 
+  it("is held again when replay is turned on after it has played", () => {
+    const { rerender } = render(<Reveal />);
+    end();
+    rerender(<Reveal replay />);
+    seen(false);
+    expect(state()).toBe("armed");
+  });
+
+  it("goes by the last of several reports", () => {
+    render(<Reveal />);
+    const [observer] = MockIntersectionObserver.instances;
+    const report = (...on: boolean[]) =>
+      act(() =>
+        observer?.callback(
+          on.map((isIntersecting) => ({ isIntersecting }) as IntersectionObserverEntry),
+          observer,
+        ),
+      );
+    report(true, false);
+    expect(state()).toBe("armed");
+    report(false, true);
+    expect(state()).toBe("playing");
+  });
+
   it("starts again with a new subject", () => {
     const { rerender } = render(<Reveal subject="one" />);
     end();
@@ -168,6 +231,20 @@ describe("useReveal", () => {
       fireEvent.focusIn(link);
       expect(state()).toBe("done");
       seen(false);
+      expect(state()).toBe("done");
+    },
+  );
+
+  // A section stands for a panel that is a Tab stop, wherever it stands in the order.
+  it.each(["button", "summary", "section"])(
+    "shows whole once the %s that holds it has the keyboard's focus",
+    (tag) => {
+      const { container } = render(createElement(tag, {}, <Reveal />));
+      seen(false);
+      const holder = container.firstElementChild as HTMLElement;
+      if (tag === "section") holder.tabIndex = 2;
+      stubFocusVisible(holder, true);
+      fireEvent.focusIn(holder);
       expect(state()).toBe("done");
     },
   );
