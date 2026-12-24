@@ -237,14 +237,24 @@ describe("AxisRange", () => {
     expect(slots("grip").map((grip) => grip.style.insetInlineStart)).toEqual(["20%", "70%"]);
   });
 
-  it("stands still on an axis with a single value, or none", () => {
+  it("brings back all of a range on Escape, also what lies outside the axis", () => {
+    render(<Price from={[30, 160]} />);
+    down(30);
+    move(50);
+    expect(last()).toEqual([50, 100]);
+    press(root(), "Escape");
+    expect(last()).toEqual([30, 160]);
+  });
+
+  it("stands still on an axis with a single value, and isn't there without any", () => {
+    const error = vi.spyOn(console, "error");
     const { rerender } = render(<Price max={0} from={[0, 0]} />);
     expect(low()).toBeDisabled();
     drag(30, 60);
-    rerender(<Price min={Number.NaN} max={Number.NaN} />);
-    drag(30, 60);
     expect(told).not.toHaveBeenCalled();
-    expect(document.body.innerHTML).not.toContain("NaN%");
+    rerender(<Price min={Number.NaN} max={Number.NaN} />);
+    expect(screen.queryByRole("group")).toBeNull();
+    expect(error).not.toHaveBeenCalled();
   });
 
   it("has no accessibility violations", async () => {

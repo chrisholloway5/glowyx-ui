@@ -83,6 +83,7 @@ export function AxisRange({
   /** Whether the lowest value is at the bottom or on the right. */
   const flipped = vertical !== reversed;
   const span = max - min;
+  /** A single value can't be narrowed. */
   const empty = !(span > 0 && Number.isFinite(span));
   const step = givenStep && givenStep > 0 ? givenStep : empty ? 1 : niceStep(span / 100);
 
@@ -165,8 +166,8 @@ export function AxisRange({
       );
       const place = min + share * span;
       const onBar = narrowed && place > low && place < high;
-      drag.current = { from, before: narrowed ? ends : null, low, high, share, near, onBar };
-      told.current = drag.current.before;
+      drag.current = { from, before: narrowed ? held : null, low, high, share, near, onBar };
+      told.current = narrowed ? ends : null;
       if (near.length > 0) focus(near[0] as Grip);
     },
     onMove: (point) => {
@@ -212,6 +213,8 @@ export function AxisRange({
   const last = Math.max(...places);
   const inOrder = flipped ? ([HIGH, LOW] as const) : ([LOW, HIGH] as const);
 
+  // An axis without any values.
+  if (!Number.isFinite(span)) return null;
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset is for a form, and this is a part of a chart
     <div
