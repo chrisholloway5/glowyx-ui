@@ -75,7 +75,7 @@ const options: PropDocs<UseTreeOptions> = {
   onAction: {
     type: "(node: Node) => void",
     description:
-      "What Enter does, and a press, or a double press where one press chooses. Without it, Enter does what a press does.",
+      "What Enter does, and a press, or a double press where one press chooses. In checkbox mode, Enter alone. Without it, Enter does what a press does.",
   },
 };
 
@@ -124,7 +124,7 @@ const returned: PropDocs<UseTreeReturn> = {
   toggleProps: {
     type: "(row: UseTreeRow) => { aria-hidden, onClick, … }",
     description:
-      "For the arrow in a row: a press on it opens and closes, and doesn't choose the row.",
+      "For the arrow in a row: a press on it opens and closes, and doesn't choose the row. In a row without children it does nothing.",
   },
   toggle: { type: "(id: string) => void", description: "Opens a node, or closes it." },
   expandAll: {
@@ -207,7 +207,7 @@ export default {
     {
       id: "long",
       title: "Very long trees",
-      text: "Pass the rows through `useVirtualRows`, with the index of the row that `isTabStop` in its `keep`. Its `measure` is the row's ref, since `rowProps` has none.",
+      text: "Pass the rows through `useVirtualRows`, with the index of the row that `isTabStop` in its `keep`. Its `measure` is the row's ref, since `rowProps` has none. Call `reveal` with `focus: true` there: without the focus, a row that isn't drawn yet can't be scrolled to.",
     },
   ],
   signature: "useTree<Node>(options: UseTreeOptions<Node>): UseTreeReturn<Node>",
@@ -257,7 +257,7 @@ export default {
     },
   },
   accessibility:
-    "The tree pattern of WAI-ARIA, with one stop for Tab: the chosen row, the first of several, or the closed row that holds it, else the first row. Up, Down, Home and End move. Right opens a row, then goes into it. Left closes it, then goes out to its parent; both are mirrored from right to left. Letters go to the next row that begins with them, and * opens all rows beside the current one. Space chooses or ticks, and Enter runs onAction. In multiple, Shift with Up, Down, Home, End or Space extends the choice, and Ctrl or Cmd with A chooses all. When the row that has the focus is closed away or deleted, the focus goes to its next sibling, else to the one before it, else to its parent. Chosen rows are said by aria-selected, ticked ones by aria-checked, and a tree without a choice has neither. Name the tree with aria-label or aria-labelledby. The hook doesn't say when children couldn't be loaded: show it in the row.",
+    "The tree pattern of WAI-ARIA, with one stop for Tab: the chosen row, the first of several, or the closed row that holds it, else the first row. Up, Down, Home and End move. Right opens a row, then goes into it. Left closes it, then goes out to its parent; both are mirrored from right to left. Letters go to the next row that begins with them, and * opens all rows beside the current one. Space chooses or ticks, and Enter runs onAction. In multiple, Shift with Up, Down, Home, End or Space extends the choice, and Ctrl or Cmd with A chooses all. When the row that has the focus is closed away or deleted, the focus goes to its next sibling, else to the one before it, else to its parent. Chosen rows are said by aria-selected, ticked ones by aria-checked, and a tree without a choice has neither. Name the tree with aria-label or aria-labelledby. The hook doesn't say when children couldn't be loaded: show it in the row, and say it with useAnnounce, as the example does.",
   size: {
     limit: 3900,
     why: "Opening, four ways to choose, ticks with their parents, all keys of a tree, children that load, and a focus that is never lost share the same list of rows.",

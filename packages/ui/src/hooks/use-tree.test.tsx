@@ -417,6 +417,24 @@ describe("choosing", () => {
     expect(onSelectedChange).not.toHaveBeenCalled();
   });
 
+  it("takes a press on the empty place of an arrow for the row", async () => {
+    const user = userEvent.setup();
+    const onExpandedChange = vi.fn();
+    const onAction = vi.fn();
+    render(
+      <Tree
+        selectionMode="single"
+        defaultExpanded
+        onExpandedChange={onExpandedChange}
+        onAction={onAction}
+      />,
+    );
+    await user.dblClick(screen.getByTestId("toggle-mint"));
+    expect(row("mint")).toHaveAttribute("aria-selected", "true");
+    expect(onAction).toHaveBeenCalledTimes(1);
+    expect(onExpandedChange).not.toHaveBeenCalled();
+  });
+
   it("opens by a press where nothing can be chosen, and by a double press where it can", async () => {
     const user = userEvent.setup();
     const { unmount } = render(<Tree />);

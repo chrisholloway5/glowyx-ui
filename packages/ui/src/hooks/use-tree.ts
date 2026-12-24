@@ -56,8 +56,8 @@ export interface UseTreeOptions<Node = TreeNode> {
    */
   loadChildren?: ((node: Node) => Promise<unknown>) | undefined;
   /**
-   * What Enter does, and a press, or a double press where one press chooses. Without it, Enter does
-   * what a press does.
+   * What Enter does, and a press, or a double press where one press chooses. In checkbox mode, Enter
+   * alone. Without it, Enter does what a press does.
    */
   onAction?: ((node: Node) => void) | undefined;
 }
@@ -112,7 +112,10 @@ export interface UseTreeReturn<Node = TreeNode> {
     onPointerDown: (event: ReactPointerEvent<HTMLElement>) => void;
   };
   rowProps: (row: UseTreeRow<Node>) => TreeRowProps;
-  /** For the arrow in a row: a press on it opens and closes, and doesn't choose the row. */
+  /**
+   * For the arrow in a row: a press on it opens and closes, and doesn't choose the row. In a row
+   * without children it does nothing, so that an empty place of the same width can have it too.
+   */
   toggleProps: (row: UseTreeRow<Node>) => {
     "aria-hidden": true;
     onClick: (event: ReactMouseEvent<HTMLElement>) => void;
@@ -123,7 +126,10 @@ export interface UseTreeReturn<Node = TreeNode> {
   /** Opens all nodes that are here. Those that still have to load do so. */
   expandAll: () => void;
   collapseAll: () => void;
-  /** Opens all that is above a node and scrolls to it. `focus` also puts the focus there. */
+  /**
+   * Opens all that is above a node and scrolls to it. `focus` also puts the focus there, which a
+   * virtual list needs: without it, a row that isn't drawn yet can't be scrolled to.
+   */
   reveal: (id: string, options?: { focus?: boolean | undefined }) => void;
 }
 
@@ -664,14 +670,18 @@ export function useTree<Node>({
         },
       };
     },
-    toggleProps: ({ id }) => ({
+    toggleProps: ({ id, hasChildren: opens }) => ({
       "aria-hidden": true,
+      // Without children there is only the empty place of an arrow, which belongs to the row.
       onClick(event) {
+        if (!opens) return;
         event.preventDefault();
         toggle(id);
       },
       // Two quick presses open and close. The row mustn't take them for its own.
-      onDoubleClick: (event) => event.preventDefault(),
+      onDoubleClick(event) {
+        if (opens) event.preventDefault();
+      },
     }),
     toggle,
     expandAll: useStableCallback(() => open(openable())),
