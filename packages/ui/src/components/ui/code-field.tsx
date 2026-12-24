@@ -10,6 +10,7 @@ import {
   memo,
   type ReactNode,
   type Ref,
+  useCallback,
   useContext,
   useEffect,
   useId,
@@ -416,12 +417,15 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
     const number = lineNumbers ? drawn.firstElementChild?.getBoundingClientRect().width : 0;
     reveal(frame, placeIn(drawn, at - lineStart(now, at)), number ?? 0);
   });
-  useIsomorphicLayoutEffect(() => {
+  const later = useRef(0);
+  const followTwice = useCallback(() => {
     follow();
     // Firefox may scroll after that, to where the caret was before.
-    const frame = requestAnimationFrame(follow);
-    return () => cancelAnimationFrame(frame);
-  }, [text, follow]);
+    cancelAnimationFrame(later.current);
+    later.current = requestAnimationFrame(follow);
+  }, [follow]);
+  useIsomorphicLayoutEffect(followTwice, [text, followTwice]);
+  useEffect(() => () => cancelAnimationFrame(later.current), []);
 
   const goTo = ({ line, column = 1 }: CodeFieldProblem) => {
     const row = Math.min(Math.max(line, 1), lines.length) - 1;
@@ -587,7 +591,7 @@ export const CodeField = forwardRef<HTMLTextAreaElement, CodeFieldProps>(functio
             onKeyDown={(event) => handleKey(event as unknown as KeyboardEvent<HTMLTextAreaElement>)}
             onSelect={(event) => {
               onSelect?.(event as never);
-              follow();
+              followTwice();
             }}
             onFocus={(event) => {
               onFocus?.(event as never);

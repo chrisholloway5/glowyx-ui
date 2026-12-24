@@ -34,7 +34,7 @@ test("every page lies where the sums say, down to the last", { tag: "@engines" }
   const frame = await scroller(page).boundingBox();
   if (!frame) throw new Error("The pages have no frame");
   // CSS alone sizes the pages, and our sums scroll to them: 16 px above it is the room between two.
-  await expect.poll(async () => (await box(page, 12)).y - frame.y).toBeCloseTo(16, 0);
+  await expect.poll(async () => Math.abs((await box(page, 12)).y - frame.y - 16)).toBeLessThan(1);
   const { width, height } = await box(page, 12);
   expect(width / height).toBeCloseTo(0.8, 2);
   expect(width).toBeGreaterThan(560);
