@@ -19,30 +19,33 @@ export type PlayPauseIconProps = PlayPauseIconOwnProps &
   Omit<ComponentPropsWithoutRef<"svg">, "children">;
 
 type Point = readonly [x: number, y: number];
-/** The side of a box, measured from the middle of the icon: negative towards the left and the top. */
-type Box = readonly [left: number, right: number, height: number];
+/** Both sides of a box, measured from the middle of the icon, and half its height. */
+type Box = readonly [left: number, right: number, half: number];
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
 
-/** Three points on a round corner: at the size of an icon nobody sees that straight lines join them. */
+/**
+ * Four points on a round corner. Straight lines join them, which nobody sees up to about 100px: with
+ * three, the triangle's corners look cut off from 48px on.
+ */
 function round(x: number, y: number, radius: number, from: number, to: number): Point[] {
-  return [from, (from + to) / 2, to].map((degrees) => {
-    const angle = (degrees * Math.PI) / 180;
+  return [0, 1, 2, 3].map((step) => {
+    const angle = ((from + ((to - from) * step) / 3) * Math.PI) / 180;
     return [12 + x + radius * Math.cos(angle), 12 + y + radius * Math.sin(angle)];
   });
 }
 
 /** The corners of a box, clockwise from its upper left one. */
-const corners = ([left, right, height]: Box, radius: number) =>
+const corners = ([left, right, half]: Box, radius: number) =>
   [
-    round(left + radius, radius - height, radius, 180, 270),
-    round(right - radius, radius - height, radius, 270, 360),
-    round(right - radius, height - radius, radius, 0, 90),
-    round(left + radius, height - radius, radius, 90, 180),
+    round(left + radius, radius - half, radius, 180, 270),
+    round(right - radius, radius - half, radius, 270, 360),
+    round(right - radius, half - radius, radius, 0, 90),
+    round(left + radius, half - radius, radius, 90, 180),
   ] as const;
 
-/** Three times the same point, where a drawing has no corner and the other one has. */
-const cut = (x: number, y: number): Point[] => Array(3).fill([12 + x, 12 + y]);
+/** Four times the same point, where a drawing has no corner and the other one has. */
+const cut = (x: number, y: number): Point[] => Array(4).fill([12 + x, 12 + y]);
 
 /*
  * Each drawing is one line round both halves, with as many points as the others and in the same order,

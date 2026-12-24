@@ -87,6 +87,25 @@ describe("PlayPauseIcon", () => {
     }
   });
 
+  it("has round corners, also where it is large on a film's picture", () => {
+    for (const look of ["solid", "line"] as const) {
+      const all = outline({ look }, 0);
+      const line = look === "line" ? all.slice(0, all.length / 2) : all;
+      // Without the bridges between the halves, which nobody sees.
+      const points = line.filter(([x], i) => x !== 12 && String(line.at(i - 1)) !== String(line[i]));
+      const turns = points.map(([x, y], i) => {
+        const [before, after] = [points.at(i - 1), points[(i + 1) % points.length]] as Point[];
+        const [from, to] = [before, after].map((other) =>
+          other ? Math.atan2(other[1] - y, other[0] - x) : 0,
+        ) as Point;
+        const between = Math.abs(from - to) % (2 * Math.PI);
+        return 180 - (Math.min(between, 2 * Math.PI - between) * 180) / Math.PI;
+      });
+      expect(turns.length).toBeGreaterThan(9);
+      expect(Math.max(...turns)).toBeLessThan(45);
+    }
+  });
+
   it("draws how much has been played, and is safe with numbers a player gives", () => {
     const { rerender } = render(<PlayPauseIcon progress={0.25} />);
     expect(arc()).toHaveAttribute("stroke-dasharray", "25 200");
