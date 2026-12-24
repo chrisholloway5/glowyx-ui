@@ -286,6 +286,33 @@ test("the Select example opens with the keyboard and closes with Escape", async 
   await expect(trigger).toBeFocused();
 });
 
+test("the Form's Reset example clears the errors and leaves the focus on its button", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/form/");
+  const form = page.getByRole("form", { name: "Invite" });
+  const name = form.getByRole("textbox", { name: "Name" });
+  const errors = form.locator("[data-slot=field-error]");
+  const invite = form.getByRole("button", { name: "Invite" });
+  await invite.click();
+  await expect(errors).toHaveCount(1);
+  await name.fill("Ada");
+  await invite.click();
+  await expect(errors).toHaveText("This person is in the team already.");
+
+  const reset = form.getByRole("button", { name: "Reset" });
+  await reset.press("Enter");
+  await expect(errors).toHaveCount(0);
+  await expect(name).toHaveValue("");
+  await expect(reset).toBeFocused();
+
+  // The server's error no longer holds the form back.
+  await name.fill("Bob");
+  await form.getByRole("textbox", { name: "Email" }).fill("bob@example.com");
+  await invite.click();
+  await expect(form.getByRole("status")).toHaveText("bob@example.com is invited.");
+});
+
 test("the Combobox example filters as you type and closes with Escape", async ({ page }) => {
   await page.goto("/docs/components/combobox/");
   const input = page.getByRole("combobox", { name: "Fruit" }).first();

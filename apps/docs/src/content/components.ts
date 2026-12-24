@@ -2153,7 +2153,7 @@ export const componentDocs: ComponentDoc[] = [
     clientUsage: true,
     usage:
       'export function SignUp() {\n  return (\n    <Form onFormSubmit={(values) => console.log(values.email)}>\n      <Field name="email">\n        <FieldLabel>Email</FieldLabel>\n        <Input type="email" required />\n        <FieldError>Enter your email address.</FieldError>\n      </Field>\n      <Button type="submit">Sign up</Button>\n    </Form>\n  );\n}',
-    examples: ["form-basic", "form-server-errors", "form-react-action"],
+    examples: ["form-basic", "form-server-errors", "form-reset", "form-react-action"],
     notes: [
       {
         id: "validation",
@@ -2178,7 +2178,7 @@ export const componentDocs: ComponentDoc[] = [
       {
         id: "reset",
         title: "Resetting the form",
-        text: "A reset button puts the values back but leaves the errors, and a server's error goes on blocking the form. In onReset, give the Form a new key and set errors to {}: it then starts clean. Don't do this in a form with a React action, which React resets after each action.",
+        text: "A reset button puts the values back but leaves the errors, and a server's error goes on blocking the form. To clear them as well, put the Fields in a `Fragment` with a `key`, and in `onReset` set `errors` to `{}` and change the `key`. The Reset example does that. Keep the button out of the `Fragment`, and don't put the `key` on the Form: the button would be replaced and lose the focus. Once the form has been submitted, its Fields go on being checked at each change, after a reset too. Don't do this in a form with a React action, which React resets after each action.",
       },
       {
         id: "react-actions",

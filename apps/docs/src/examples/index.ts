@@ -42,6 +42,7 @@ import FieldFieldset from "./field-fieldset";
 import FieldTerms from "./field-terms";
 import FormBasic from "./form-basic";
 import FormReactAction from "./form-react-action";
+import FormReset from "./form-reset";
 import FormServerErrors from "./form-server-errors";
 import GradientTextBasic from "./gradient-text-basic";
 import GradientTextCustom from "./gradient-text-custom";
@@ -144,6 +145,7 @@ export const examples: Record<string, ComponentType> = {
   "field-terms": FieldTerms,
   "form-basic": FormBasic,
   "form-react-action": FormReactAction,
+  "form-reset": FormReset,
   "form-server-errors": FormServerErrors,
   "gradient-text-basic": GradientTextBasic,
   "gradient-text-custom": GradientTextCustom,
