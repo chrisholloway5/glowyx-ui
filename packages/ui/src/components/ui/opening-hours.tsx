@@ -30,6 +30,7 @@ import {
   type HourCycle,
   weekdayNames,
 } from "../../lib/date-format.js";
+import { directionOf } from "../../lib/date-segments.js";
 import { addDays, daysBetween, type PlainDate, type Weekday } from "../../lib/date-utils.js";
 import {
   epochOf,
@@ -216,7 +217,8 @@ export const OpeningHoursStatus = forwardRef<HTMLSpanElement, OpeningHoursStatus
         const away = daysBetween(toWallTime(time, timeZone).slice(0, 10), day);
         const at = formatTimeOfDay(clock, { locale, hourCycle });
         // A night that ends at two is still today for whoever is out in it.
-        const isTonight = open && epochOf(changesAt) - time < 24 * 3_600_000;
+        const isTonight =
+          open && currentDay(hours, epochOf(changesAt) - 60_000) === currentDay(hours, time);
         const on =
           away === 0 || isTonight
             ? undefined
@@ -327,6 +329,7 @@ export const OpeningHoursTable = forwardRef<HTMLTableElement, OpeningHoursTableP
     };
 
     const at = (clock: string) => formatTimeOfDay(clock, { locale, hourCycle });
+    const dir = directionOf(locale);
     const row = (
       key: string,
       name: ReactNode,
@@ -370,17 +373,20 @@ export const OpeningHoursTable = forwardRef<HTMLTableElement, OpeningHoursTableP
                   data-slot="opening-hours-span"
                   className="block whitespace-nowrap"
                 >
-                  {start === "00:00" && end === "00:00" ? (
-                    words.allDay
-                  ) : (
-                    <>
-                      {at(start)} <span aria-hidden="true">–</span>
-                      <span data-slot="opening-hours-to" className="sr-only">
-                        {words.to}
-                      </span>{" "}
-                      {at(end)}
-                    </>
-                  )}
+                  {/* On a page that runs the other way, 09:00 to 18:00 would read 18:00 to 09:00. */}
+                  <bdi dir={dir}>
+                    {start === "00:00" && end === "00:00" ? (
+                      words.allDay
+                    ) : (
+                      <>
+                        {at(start)} <span aria-hidden="true">–</span>
+                        <span data-slot="opening-hours-to" className="sr-only">
+                          {words.to}
+                        </span>{" "}
+                        {at(end)}
+                      </>
+                    )}
+                  </bdi>
                 </span>
               ))}
         </td>

@@ -33,6 +33,12 @@ const always: WeeklyHours = {
   week: { 0: allDay, 1: allDay, 2: allDay, 3: allDay, 4: allDay, 5: allDay, 6: allDay },
 };
 
+/** Day and night, until Saturday evening. */
+const nearlyAlways: WeeklyHours = {
+  timeZone: "Europe/London",
+  week: { ...always.week, 6: [{ start: "00:00", end: "22:00" }], 0: [] },
+};
+
 const Hours = (props: OpeningHoursProps) => <OpeningHours locale="en-GB" {...props} />;
 const status = () => document.querySelector("[data-slot=status-label]") as HTMLElement;
 /** Each row as "day | hours", with a star before the current one. */
@@ -41,7 +47,7 @@ const rows = () =>
     const day = within(row).getByRole("rowheader");
     const spans = Array.from(row.querySelectorAll("[data-slot=opening-hours-span]"));
     const hours = spans.map((span) =>
-      Array.from(span.childNodes)
+      Array.from(span.firstElementChild?.childNodes ?? [])
         .filter((node) => !(node instanceof Element && node.hasAttribute("aria-hidden")))
         .map((node) => node.textContent)
         .join("")
@@ -64,6 +70,21 @@ describe("the sentence", () => {
     ["in the evening", shop, "2027-03-15T19:00Z", "Closed, opens tomorrow at 09:00", "closed"],
     ["before a day off", shop, "2027-03-20T19:00Z", "Closed, opens Monday at 09:00", "closed"],
     ["in a night of the day before", bar, "2027-03-20T01:00Z", "Open, closes at 02:00", "open"],
+    [
+      "before a night that ends tomorrow",
+      bar,
+      "2027-03-19T20:00Z",
+      "Open, closes at 02:00",
+      "open",
+    ],
+    // Less than a day away, but at 23:00 nobody takes 22:00 for tomorrow's.
+    [
+      "on the next day",
+      nearlyAlways,
+      "2027-03-19T23:00Z",
+      "Open, closes tomorrow at 22:00",
+      "open",
+    ],
     ["at every hour", always, "2027-03-15T03:00Z", "Open 24 hours a day", "open"],
     ["never", { ...shop, week: {} }, "2027-03-15T03:00Z", "Closed", "closed"],
   ] as const)("%s", (_, hours, at, text, state) => {
@@ -139,6 +160,14 @@ describe("the table", () => {
     expect(rows()).toHaveLength(7);
     expect(rows()[0]).toBe("Sunday | Closed");
     expect(rows()[3]).toBe("* Wednesday | 09:00 to 18:00");
+  });
+
+  it("writes times in the direction of their language, whichever way the page runs", () => {
+    const { rerender } = render(<Hours hours={shop} at="2027-03-17T10:00Z" />);
+    const times = () => document.querySelector("[data-slot=opening-hours-span] > *");
+    expect(times()).toHaveAttribute("dir", "ltr");
+    rerender(<Hours hours={shop} at="2027-03-17T10:00Z" locale="ar-EG" />);
+    expect(times()).toHaveAttribute("dir", "rtl");
   });
 
   it("stays with the day before until its night is over, and writes each span", () => {

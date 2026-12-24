@@ -78,7 +78,7 @@ export default {
   id: "opening-hours",
   title: "Opening Hours",
   description: "Whether a place is open now, when that changes, and its hours of the week.",
-  category: "data-display",
+  category: "dates",
   keywords: [
     "business hours",
     "store hours",
