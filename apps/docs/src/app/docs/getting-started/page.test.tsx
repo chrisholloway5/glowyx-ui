@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import { wcagContrast } from "culori";
 import * as glowyx from "glowyx-ui";
 import { prerender } from "react-dom/static";
 import { compile } from "tailwindcss";
@@ -103,6 +104,22 @@ describe("Getting started", () => {
     const names = (css = "") => [...css.matchAll(/(--[\w-]+):/g)].map(([, name]) => name);
     const [light, dark] = snippetWith("--radius: 0.5rem").split(".dark");
     expect(names(dark)).toEqual(names(light).filter((name) => name !== "--radius"));
+  });
+
+  // With only --primary changed, the focus ring and the first series of a chart stay cobalt.
+  it("carries the example's brand colour to the focus rings and the charts, at 3:1 or more", () => {
+    const tokens = readFileSync(join(styles, "tokens.css"), "utf8");
+    const values = (css = "") =>
+      Object.fromEntries([...css.matchAll(/--([\w-]+): ([^;]+);/g)].map(([, k, v]) => [k, v]));
+    const theirs = tokens.split(".dark {").map(values);
+    snippetWith("--radius: 0.5rem")
+      .split(".dark")
+      .map(values)
+      .forEach(({ primary = "", ring, "chart-1": chart }, mode) => {
+        expect([ring, chart]).toEqual(["var(--primary)", "var(--primary)"]);
+        for (const surface of ["background", "card", "popover"])
+          expect(wcagContrast(primary, theirs[mode]?.[surface] ?? "")).toBeGreaterThanOrEqual(3);
+      });
   });
 
   it("names paths that the package has", () => {

@@ -24,12 +24,16 @@ const newAppStyles = `body {
 const ownTheme = `:root {
   --primary: oklch(0.5 0.13 150);
   --primary-foreground: white;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
   --radius: 0.5rem;
 }
 
 .dark {
   --primary: oklch(0.75 0.15 150);
   --primary-foreground: black;
+  --ring: var(--primary);
+  --chart-1: var(--primary);
 }`;
 
 const followSystem = `<script>
@@ -342,6 +346,11 @@ export default function GettingStarted() {
       <Section id="change-the-theme" title="Change the theme">
         <P>The colours and corners are CSS variables. Set your own in your stylesheet:</P>
         <CodeBlock lang="css" code={ownTheme} />
+        <P>
+          <InlineCode>--ring</InlineCode> is the ring round what has the keyboard&apos;s focus, and{" "}
+          <InlineCode>--chart-1</InlineCode> the first colour of a chart. Both need 3:1 or more
+          against your background.
+        </P>
         <P>
           Give a colour its dark value too: one you set in <InlineCode>:root</InlineCode> alone also
           replaces ours in dark mode. If you copied the components, the variables are in your
