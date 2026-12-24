@@ -31,7 +31,7 @@ const inputClasses = [
 const iconButtonClasses = [
   "inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
   "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
+  "hover:bg-(--field-hover,--theme(--color-muted)) hover:text-foreground",
   "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
   // The frame dims them. `disabled:` is for a native disabled fieldset, which sets no data-disabled.
   "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) forced-colors:disabled:text-[GrayText]",

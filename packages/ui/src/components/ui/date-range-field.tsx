@@ -226,7 +226,7 @@ const slotClasses =
 const clearClasses = [
   "-me-1 inline-flex size-6 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-sm text-muted-foreground",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-  "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
+  "hover:bg-(--field-hover,--theme(--color-muted)) hover:text-foreground",
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
   "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
 ];

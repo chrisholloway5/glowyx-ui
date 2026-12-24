@@ -389,7 +389,7 @@ export const InputGroupButton = forwardRef<HTMLElement, InputGroupButtonProps>(
             buttonSizes[size][iconOnly ? "icon" : "text"],
             // On the soft fill, ghost's own hover could hardly be seen.
             variant === "ghost" &&
-              "[:where(&:not(:disabled,[data-disabled]))]:hover:bg-(--field-hover,var(--muted))",
+              "[:where(&:not(:disabled,[data-disabled]))]:hover:bg-(--field-hover,--theme(--color-muted))",
           ),
           className,
         )}

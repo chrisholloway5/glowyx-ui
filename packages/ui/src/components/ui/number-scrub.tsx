@@ -345,7 +345,7 @@ const compactSizes = {
 const stepperClasses = [
   "inline-flex size-6 max-h-full shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
   "transition-colors duration-150 focus-visible:outline-hidden motion-reduce:transition-none",
-  "hover:bg-(--field-hover,var(--muted)) hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+  "hover:bg-(--field-hover,--theme(--color-muted)) hover:text-foreground focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
   "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 data-readonly:invisible forced-colors:data-disabled:opacity-100",
   "[&_svg]:pointer-events-none [&_svg]:size-3.5 [&_svg]:shrink-0",
 ];

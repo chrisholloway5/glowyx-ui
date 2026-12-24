@@ -59,7 +59,7 @@ export const fieldTriggerClasses = {
   clear: [
     "absolute inset-y-0 my-auto inline-flex size-6 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-(--glowyx-radius-control,calc(var(--radius)*4)) bg-transparent text-muted-foreground",
     "focus-visible:outline-hidden transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-    "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
+    "hover:bg-(--field-hover,--theme(--color-muted)) hover:text-foreground",
     "focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [[data-readonly]>&]:invisible [[data-disabled]>&]:invisible",
   ].join(" "),

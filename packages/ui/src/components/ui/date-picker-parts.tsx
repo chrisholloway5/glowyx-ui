@@ -217,8 +217,8 @@ const buttonClasses = {
   base: [
     "-me-1 inline-flex shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-sm text-muted-foreground",
     "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
-    "hover:bg-(--field-hover,var(--muted)) hover:text-foreground",
-    "data-popup-open:bg-(--field-hover,var(--muted)) data-popup-open:text-foreground",
+    "hover:bg-(--field-hover,--theme(--color-muted)) hover:text-foreground",
+    "data-popup-open:bg-(--field-hover,--theme(--color-muted)) data-popup-open:text-foreground",
     "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
     "disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   ].join(" "),
