@@ -21,6 +21,16 @@ test("sending goes to the first group that lacks something, also to one that has
   await expect(page.getByRole("radio", { name: "Small" })).toBeFocused();
 });
 
+test("the last row keeps the corners of the frame, also with a closed group after it", async ({
+  page,
+}) => {
+  await openPage(page);
+  const latte = page.locator("[data-slot=add-on-option]", { hasText: "Latte" });
+  await expect(latte).not.toHaveCSS("border-bottom-left-radius", "0px");
+  await latte.click();
+  await expect(latte).toHaveCSS("border-bottom-left-radius", "0px");
+});
+
 test("a plain form refuses a group with less than it asks for", async ({ page }) => {
   await openPage(page);
   await page.getByText("Salad").click();

@@ -1,6 +1,6 @@
 import { act, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef, useState } from "react";
+import { createRef, type ReactNode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -55,7 +55,7 @@ const Drink = () => (
 
 const Mine = () => <AddOnOption value="mine" label="Mine" price={1} />;
 
-function Owner() {
+function Owner({ children = Extras({}) }: { children?: ReactNode }) {
   const [value, setValue] = useState({});
   return (
     <>
@@ -63,7 +63,7 @@ function Owner() {
         Clear
       </button>
       <AddOnPicker currency="EUR" value={value} onValueChange={setValue}>
-        {Extras({})}
+        {children}
       </AddOnPicker>
     </>
   );
@@ -383,4 +383,40 @@ it("passes axe", async () => {
 it("takes the words of the steppers", () => {
   draw({ type: "amounts", max: 2 }, { quantityLabels: { add: (name) => `${name} hinzufügen` } });
   expect(screen.getByRole("button", { name: "Olives hinzufügen" })).toBeInTheDocument();
+});
+
+it("shows no old refusal at an option that is chosen after all", async () => {
+  draw({ max: 1, type: "multiple" }, { defaultValue: { extras: { ham: 1 } } });
+  await userEvent.click(box("Olives"));
+  await userEvent.click(box("Ham"));
+  await userEvent.click(box("Olives"));
+  expect(box("Olives")).toBeChecked();
+  expect(slot("add-on-refusal")).toBeUndefined();
+});
+
+it("starts afresh when its owner puts in another value", async () => {
+  render(
+    <Owner>
+      <Drink />
+    </Owner>,
+  );
+  await userEvent.click(radio("Latte"));
+  await userEvent.click(radio("Large"));
+  await userEvent.click(screen.getByText("Clear"));
+  await userEvent.click(radio("Latte"));
+  expect(radio("Large")).not.toBeChecked();
+});
+
+it("marks nothing in a group that opens after all was well", async () => {
+  const actions = createRef<AddOnPickerActions>();
+  render(
+    <AddOnPicker currency="EUR" actionsRef={actions}>
+      <Drink />
+    </AddOnPicker>,
+  );
+  act(() => expect(actions.current?.validate()).toBe(true));
+  await userEvent.click(radio("Latte"));
+  expect(slot("add-on-group-error")).toBeUndefined();
+  act(() => expect(actions.current?.validate()).toBe(false));
+  expect(slot("add-on-group-error")).toBe("Error: Choose 1");
 });

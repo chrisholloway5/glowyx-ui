@@ -320,20 +320,22 @@ const Picker = forwardRef<HTMLDivElement, Omit<AddOnPickerProps, "currency" | "l
     const [rules, setRules] = useState<ReadonlyMap<string, Entry>>(() => readRules(children));
     const { currency } = useMoney();
     const { announce, region } = useAnnounce({ delay: 300 });
-    /** Counts the resets, since a form that starts again hasn't been checked. */
+    /** At which reset something was found missing, since a form that starts again hasn't been checked. */
     const [checkedAt, setCheckedAt] = useState<number | null>(null);
 
     const plate = useMemo(() => onThePlate(rules, choices), [rules, choices]);
-    /** All that was chosen, also in groups that have closed since. */
-    const kept = useRef<{ of: number; choices: AddOnChoices }>({ of: key, choices: nothing });
+    /** All that was chosen, also in groups that have closed since, and what was left of it to hand over. */
+    const kept = useRef({ of: key, all: nothing, open: nothing });
 
     const change = useStableCallback(
       (group: string, option: string, amount: number, event: Event) => {
         const type = rules.get(group)?.rule.type ?? "multiple";
-        const before = kept.current.of === key ? kept.current.choices : nothing;
+        // An owner who puts in something else starts afresh, as a reset does.
+        const { of, all: were, open } = kept.current;
+        const before = of === key && same(open, choices) ? were : nothing;
         const all = choose(withClosed(rules, choices, before), group, option, amount, type);
-        kept.current = { of: key, choices: all };
         const next = onThePlate(rules, all);
+        kept.current = { of: key, all, open: next };
         setChoices(next);
         onValueChange?.(next, {
           valid: wrongGroups(rules, next).length === 0,
@@ -406,7 +408,8 @@ const Picker = forwardRef<HTMLDivElement, Omit<AddOnPickerProps, "currency" | "l
 
     const validate = useStableCallback(() => {
       const wrong = wrongGroups(rules, plate);
-      setCheckedAt(key);
+      // When all is well, a group that opens later isn't marked before anybody could choose in it.
+      setCheckedAt(wrong.length > 0 ? key : null);
       const groups = root.current?.querySelectorAll<HTMLElement>("[data-add-on-group]") ?? [];
       // By their place in the page, which isn't always the one in which they were mounted.
       const first = [...groups].find((group) => wrong.includes(group.dataset.addOnGroup ?? ""));
@@ -556,7 +559,8 @@ export const AddOnGroup = forwardRef<HTMLElement, AddOnGroupProps>(function AddO
   if (off < 0) problem = words.missing({ missing: -off, count });
   else if (off > 0) problem = words.tooMany(off);
   const wrong = problem !== "" && (picker.checked || failed);
-  const refused = refusal?.at === count ? refusal : null;
+  // It is over once something has changed, also when there are as many again later.
+  if (refusal && refusal.at !== count) setRefusal(null);
   const limitText = words.limit(rule.max ?? count);
 
   const context: GroupContextValue = {
@@ -567,7 +571,7 @@ export const AddOnGroup = forwardRef<HTMLElement, AddOnGroupProps>(function AddO
     count,
     free: freeOf(picker.rules, plate, name),
     errorId: wrong ? `${id}-error` : undefined,
-    refused: refused?.option,
+    refused: refusal?.option,
     refuse: (option, text) => {
       setRefusal({ option, text, at: count });
       picker.say(text);
@@ -699,7 +703,7 @@ export const AddOnGroup = forwardRef<HTMLElement, AddOnGroupProps>(function AddO
             {single && rule.min === 0 && <NoneRow disabled={disabled} />}
             {children}
           </div>
-          {layout === "chips" && refused && <Refusal>{refused.text}</Refusal>}
+          {layout === "chips" && refusal && <Refusal>{refusal.text}</Refusal>}
         </Fieldset>
       </BaseField.Root>
     </GroupContext.Provider>
@@ -725,6 +729,8 @@ const rowClasses = {
   base: [
     "relative flex min-w-0 cursor-pointer items-start gap-x-3 text-start not-first:border-t border-border transition-colors duration-150 motion-reduce:transition-none",
     "first:rounded-t-[calc(var(--radius)-1px)] last:rounded-b-[calc(var(--radius)-1px)]",
+    // The last one, with a closed group after it.
+    "has-[+[hidden]:last-child]:rounded-b-[calc(var(--radius)-1px)]",
     "[@media(hover:hover)]:[&:where(:hover:not([data-disabled]))]:bg-[--theme(--color-foreground/4%)]",
     "data-selected:bg-[--theme(--color-primary/7%)]",
   ].join(" "),
@@ -811,7 +817,7 @@ export interface AddOnOptionOwnProps {
   detail?: ReactNode | undefined;
   /** The address of a picture, or a drawing of your own. Only cards show it. */
   image?: ReactNode | undefined;
-  /** It can't be chosen now. It keeps its place. Default `false`. */
+  /** It can't be chosen now, nor taken out. It keeps its place. Default `false`. */
   disabled?: boolean | undefined;
   /** Why it can't, such as "Sold out". */
   reason?: ReactNode | undefined;
@@ -919,7 +925,12 @@ export const AddOnOption = forwardRef<HTMLElement, AddOnOptionProps>(function Ad
     >
       {shownPrice && (
         // The name says it to screen readers.
-        <span aria-hidden="true" data-slot="add-on-price-text" dir="auto">
+        <span
+          aria-hidden="true"
+          data-slot="add-on-price-text"
+          dir="auto"
+          className="whitespace-nowrap"
+        >
           {isFree ? (
             <s data-slot="add-on-price-was" className="text-muted-foreground">
               {shownPrice}
