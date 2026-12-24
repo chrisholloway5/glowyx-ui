@@ -206,6 +206,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/area-chart/) | Shows how a total and its parts change over time, stacked, in shares or overlaid. |
 | [Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-chart/) | Bars that compare categories or periods, as columns or as ranked rows. |
 | [Bar List](https://chrisholloway5.github.io/glowyx-ui/docs/components/bar-list/) | A ranked list with a bar behind each name, for top pages, sources or countries. |
+| [Candlestick Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/candlestick-chart/) | Shows the open, high, low and close of each period, with volume and averages. |
 | [Chart Annotations](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-annotations/) | Targets, limits, shaded periods, events and notes drawn over a chart. |
 | [Chart Axis](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-axis/) | The axes, gridlines and cursor lines of every chart, with labels that never collide. |
 | [Chart Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/chart-frame/) | The base every x and y chart stands on, and the way to build one of your own. |
@@ -223,6 +224,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Range Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-area-chart/) | Shows a low and a high for each moment, such as temperatures or a forecast fan. |
 | [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
 | [Stacked Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/stacked-bar-chart/) | Bars built from parts: totals, shares, answers on a scale, stacks side by side. |
+| [Timeline Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/timeline-chart/) | Shows what each machine, person or place was doing when, as spans in lanes. |
 
 ## Text effects
 

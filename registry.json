@@ -1881,6 +1881,18 @@
       ]
     },
     {
+      "name": "candlestick-chart",
+      "type": "registry:ui",
+      "title": "Candlestick Chart",
+      "description": "Shows the open, high, low and close of each period, with volume and averages.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/candlestick-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chart-annotations",
       "type": "registry:ui",
       "title": "Chart Annotations",
@@ -2080,6 +2092,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/stacked-bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline-chart",
+      "type": "registry:ui",
+      "title": "Timeline Chart",
+      "description": "Shows what each machine, person or place was doing when, as spans in lanes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/timeline-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6462,6 +6486,18 @@
       ]
     },
     {
+      "name": "candlestick-rows",
+      "type": "registry:lib",
+      "title": "Candlestick Rows",
+      "description": "Gathers rows of prices into candles, and finds their names, digits and places.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/candlestick-rows.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "card-classes",
       "type": "registry:lib",
       "title": "Card classes",
@@ -8485,6 +8521,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/time-zone-select-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "timeline-spans",
+      "type": "registry:lib",
+      "title": "Timeline Spans",
+      "description": "Reads spans of time, finds rows for those that overlap and joins those too short to see.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/timeline-spans.ts",
           "type": "registry:lib"
         }
       ]

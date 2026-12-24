@@ -19,6 +19,11 @@ export {
   type BarListProps,
 } from "./components/charts/bar-list.js";
 export {
+  CandlestickChart,
+  type CandlestickChartOwnProps,
+  type CandlestickChartProps,
+} from "./components/charts/candlestick-chart.js";
+export {
   AnnotationList,
   annotationReach,
   annotationTexts,
@@ -173,6 +178,14 @@ export {
   type StackedBarChartProps,
   type StackedBarChartSeries,
 } from "./components/charts/stacked-bar-chart.js";
+export {
+  TimelineChart,
+  type TimelineChartEvent,
+  type TimelineChartOwnProps,
+  type TimelineChartProps,
+  type TimelineChartState,
+  type TimelineChartText,
+} from "./components/charts/timeline-chart.js";
 export {
   AnimatedList,
   type AnimatedListOwnProps,

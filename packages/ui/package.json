@@ -173,6 +173,10 @@
       "types": "./dist/components/ui/callout.d.ts",
       "default": "./dist/components/ui/callout.js"
     },
+    "./candlestick-chart": {
+      "types": "./dist/components/charts/candlestick-chart.d.ts",
+      "default": "./dist/components/charts/candlestick-chart.js"
+    },
     "./card": {
       "types": "./dist/components/ui/card.d.ts",
       "default": "./dist/components/ui/card.js"
@@ -1252,6 +1256,10 @@
     "./timeline": {
       "types": "./dist/components/ui/timeline.d.ts",
       "default": "./dist/components/ui/timeline.js"
+    },
+    "./timeline-chart": {
+      "types": "./dist/components/charts/timeline-chart.d.ts",
+      "default": "./dist/components/charts/timeline-chart.js"
     },
     "./timer": {
       "types": "./dist/components/ui/timer.d.ts",

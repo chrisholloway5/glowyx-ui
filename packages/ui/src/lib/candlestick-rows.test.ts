@@ -70,6 +70,8 @@ describe("priceDigits", () => {
   it("isn't led by a computed price without an end", () => {
     expect(priceDigits([0.1 + 0.2, 0.4], 40)).toBe(1);
     expect(priceDigits([100 / 3, 200 / 3], 40)).toBe(1);
+    // One in ten of them ends in a zero by chance, and looks as if it had seven digits.
+    expect(priceDigits([100 / 3, 200 / 3, 58.5339722], 40)).toBe(1);
   });
 });
 

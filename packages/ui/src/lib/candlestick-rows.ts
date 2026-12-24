@@ -86,15 +86,19 @@ export function gatherCandles(
  */
 export function priceDigits(prices: readonly (number | null)[], reach: number, ticks = 4): number {
   let digits = 0;
-  let endless = false;
+  let count = 0;
+  let endless = 0;
   for (const price of prices) {
     if (!price) continue;
+    count++;
     // To ten figures: 0.1 + 0.2 has seventeen digits, and none of the last means anything.
     const [figures = "", power] = price.toExponential(9).split("e");
     const written = figures.replace(/0+$/, "").replace(/\D/g, "").length;
-    if (written > 9) endless = true;
+    if (written > 9) endless++;
     else digits = Math.max(digits, written - 1 - Number(power));
   }
+  // Where most have no end, the others only seem to have one: each tenth of them ends in a zero by chance.
+  if (endless > count / 2) digits = 0;
   let steps = 0;
   if (reach > 0) {
     // Ticks are 1, 2, 2.5, 5 or 10 times a power of ten apart.

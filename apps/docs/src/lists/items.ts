@@ -48,6 +48,8 @@ import calendarPartsItem from "../content/items/calendar-parts.ts";
 import callGridItem from "../content/items/call-grid.ts";
 import callGridSeatsItem from "../content/items/call-grid-seats.ts";
 import calloutItem from "../content/items/callout.ts";
+import candlestickChartItem from "../content/items/candlestick-chart.ts";
+import candlestickRowsItem from "../content/items/candlestick-rows.ts";
 import cardItem from "../content/items/card.ts";
 import cardClassesItem from "../content/items/card-classes.ts";
 import cartButtonItem from "../content/items/cart-button.ts";
@@ -556,6 +558,8 @@ import timeZoneItem from "../content/items/time-zone.ts";
 import timeZoneSelectItem from "../content/items/time-zone-select.ts";
 import timeZoneSelectDataItem from "../content/items/time-zone-select-data.ts";
 import timelineItem from "../content/items/timeline.ts";
+import timelineChartItem from "../content/items/timeline-chart.ts";
+import timelineSpansItem from "../content/items/timeline-spans.ts";
 import timerItem from "../content/items/timer.ts";
 import toastItem from "../content/items/toast.ts";
 import toggleItem from "../content/items/toggle.ts";
@@ -849,6 +853,7 @@ export const items: readonly Item[] = [
   areaChartItem,
   barChartItem,
   barListItem,
+  candlestickChartItem,
   chartAnnotationsItem,
   chartAxisItem,
   chartFrameItem,
@@ -866,6 +871,7 @@ export const items: readonly Item[] = [
   rangeAreaChartItem,
   sparklineItem,
   stackedBarChartItem,
+  timelineChartItem,
   blurTextItem,
   countUpItem,
   gradientTextItem,
@@ -1179,6 +1185,7 @@ export const items: readonly Item[] = [
   buttonVariantsItem,
   calendarControlItem,
   callGridSeatsItem,
+  candlestickRowsItem,
   cardClassesItem,
   chartAxisMathItem,
   chartBarsItem,
@@ -1349,6 +1356,7 @@ export const items: readonly Item[] = [
   tidyTextItem,
   timeZoneItem,
   timeZoneSelectDataItem,
+  timelineSpansItem,
   toggleStyleItem,
   tokenSourceItem,
   toneStylesItem,
