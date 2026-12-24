@@ -94,6 +94,7 @@ for (const path of ["/docs/themes/", ...some]) {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-    expect(await axeProblems(page)).toEqual([]);
+    // On a busy computer the script that names our sliders runs after the last file has come.
+    await expect.poll(() => axeProblems(page)).toEqual([]);
   });
 }
