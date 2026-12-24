@@ -62,3 +62,47 @@ test("a narrow one is a list from top to bottom", async ({ page }) => {
   expect(problem[0]?.bottom).toBeLessThan(tops[0] ?? 0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+for (const scene of ["One", "Nine", "Thirteen"]) {
+  test(`every spine leads to the problem: ${scene}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 900 });
+    await open(page, scene);
+    const { above, problem, trunk } = await page.evaluate(() => {
+      const all = (name: string) => [
+        ...document.querySelectorAll(`[data-slot=cause-diagram-${name}]`),
+      ];
+      const boxes = (name: string, drawn = all(name)) =>
+        drawn.map((el) => {
+          const { left, right, top, bottom } = el.getBoundingClientRect();
+          return { left, right, top, bottom };
+        });
+      return {
+        // The spine is the lower edge of the groups above it.
+        above: boxes(
+          "group",
+          all("group").filter((el) => getComputedStyle(el).borderBottomWidth !== "0px"),
+        ),
+        problem: boxes("problem")[0],
+        trunk: boxes("trunk-line")[0],
+      };
+    });
+    if (!problem) throw new Error("Nothing is drawn.");
+    const start = scene === "Thirteen";
+    const goal = trunk ?? problem;
+    const levels = new Map<number, number>();
+    for (const { left, right, bottom } of above) {
+      const gap = start ? left - goal.right : goal.left - right;
+      const level = Math.round(bottom);
+      levels.set(level, Math.min(levels.get(level) ?? Number.POSITIVE_INFINITY, gap));
+    }
+    // One level for each spine: its nearest group touches what it leads to.
+    expect(levels.size).toBe({ One: 1, Nine: 2, Thirteen: 3 }[scene]);
+    for (const gap of levels.values()) expect(Math.abs(gap)).toBeLessThan(3);
+    const [first] = above;
+    if (trunk) expect(Math.abs(trunk.top - (first?.bottom ?? 0))).toBeLessThan(4);
+    else {
+      expect(first?.bottom).toBeGreaterThan(problem.top + 8);
+      expect(first?.bottom).toBeLessThan(problem.bottom - 8);
+    }
+  });
+}

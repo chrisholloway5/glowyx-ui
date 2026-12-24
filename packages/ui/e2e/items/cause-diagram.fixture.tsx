@@ -12,3 +12,16 @@ const causes: CauseGroup[] = [
 export function Spine() {
   return <CauseDiagram problem="The problem" causes={causes} />;
 }
+
+const groups = (count: number) =>
+  Array.from({ length: count }, (_, i) => ({ id: `${i}`, label: `Group ${i}`, items: ["One"] }));
+
+export function One() {
+  return <CauseDiagram problem="The problem" causes={groups(1)} />;
+}
+export function Nine() {
+  return <CauseDiagram problem="The problem" causes={groups(9)} />;
+}
+export function Thirteen() {
+  return <CauseDiagram problem="The problem" causes={groups(13)} side="start" />;
+}

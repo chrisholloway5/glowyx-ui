@@ -126,7 +126,7 @@ export default {
     {
       id: "how-many",
       title: "How many groups",
-      text: "Four to six read best. From seven on they are shared out evenly over two spines that lead to the same problem, so eight are four and four. With an odd number the last place stays free.",
+      text: "Four to six read best. From seven on they are shared out evenly over two spines or more that lead to the same problem, so eight are four and four. With an odd number a place stays free.",
     },
     {
       id: "marks",

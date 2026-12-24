@@ -61,6 +61,20 @@ describe("CauseDiagram", () => {
     expect(document.querySelector("[data-slot=cause-diagram-trunk]")).toBeInTheDocument();
   });
 
+  it("shares groups out evenly, and sets a short spine beside the problem, which it has to reach", () => {
+    const { rerender } = render(diagram({ causes: many(9) }));
+    const nine = places();
+    expect(nine.slice(0, 5)).toEqual(["1 / 1", "2 / 1", "1 / 2", "2 / 2", "1 / 3"]);
+    // Two columns under three: they are the second and the third.
+    expect(nine.slice(5)).toEqual(["3 / 2", "4 / 2", "3 / 3", "4 / 3"]);
+    rerender(diagram({ causes: many(9), side: "start" }));
+    expect(places().slice(5)).toEqual(["3 / 1", "4 / 1", "3 / 2", "4 / 2"]);
+    rerender(diagram({ causes: many(13) }));
+    expect(places().map((place) => Math.ceil(Number(place[0]) / 2))).toEqual([
+      1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3,
+    ]);
+  });
+
   it("leans less where a group is high, so that it doesn't reach far out", () => {
     const lean = () =>
       Number.parseFloat(body().style.getPropertyValue("--glowyx-cause-diagram-angle"));

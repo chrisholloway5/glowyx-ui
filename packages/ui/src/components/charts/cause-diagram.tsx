@@ -173,9 +173,10 @@ export const CauseDiagram = forwardRef<HTMLElement, CauseDiagramProps>(function 
     ...markLabels,
   };
 
-  const spines = Math.ceil(causes.length / MOST);
+  const spines = Math.max(1, Math.ceil(causes.length / MOST));
   // Shared out evenly, so that eight are four and four, and not six and two.
-  const columns = Math.max(1, Math.ceil(causes.length / Math.max(1, spines) / 2));
+  const each = Math.ceil(causes.length / spines);
+  const columns = Math.max(1, Math.ceil(each / 2));
   const highest = Math.max(1, ...causes.map((group) => heightOf(group, scales[size])));
   // High ones lean less, or they would reach far out.
   const slope = Math.min(0.32, 5 / highest);
@@ -195,6 +196,7 @@ export const CauseDiagram = forwardRef<HTMLElement, CauseDiagramProps>(function 
           "--glowyx-cause-diagram-angle": `${round((Math.atan(slope) * 180) / Math.PI)}deg`,
           "--glowyx-cause-diagram-reach": `${round(slope * highest)}rem`,
           "--glowyx-cause-diagram-columns": columns,
+          "--glowyx-cause-diagram-rows": spines * 2,
         } as CSSProperties
       }
     >
@@ -230,13 +232,19 @@ export const CauseDiagram = forwardRef<HTMLElement, CauseDiagramProps>(function 
         data-slot="cause-diagram-groups"
         className={cn(
           "grid min-w-0 flex-1 list-none grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-5 @lg:grid-cols-[repeat(2,minmax(0,1fr))]",
-          "@[44rem]/causes:auto-rows-fr @[44rem]/causes:grid-cols-[repeat(var(--glowyx-cause-diagram-columns),minmax(0,1fr))] @[44rem]/causes:gap-0",
+          "@[44rem]/causes:grid-rows-[repeat(var(--glowyx-cause-diagram-rows),minmax(0,1fr))] @[44rem]/causes:grid-cols-[repeat(var(--glowyx-cause-diagram-columns),minmax(0,1fr))] @[44rem]/causes:gap-0",
           ways.groups,
         )}
       >
         {causes.map((group, i) => {
-          const place = i % (columns * 2);
-          const row = Math.floor(i / (columns * 2)) * 2 + (place % 2) + 1;
+          const place = i % each;
+          const spine = Math.floor(i / each);
+          const row = spine * 2 + (place % 2) + 1;
+          // A shorter spine has its free columns at its far end, or it wouldn't reach the problem.
+          const free =
+            side === "end"
+              ? columns - Math.ceil(Math.min(each, causes.length - spine * each) / 2)
+              : 0;
           const half = halves[place % 2 ? "below" : "above"];
           return (
             <li
@@ -253,7 +261,7 @@ export const CauseDiagram = forwardRef<HTMLElement, CauseDiagramProps>(function 
                   ...colorOf(
                     colorBy === "group" ? seriesStyle(i).color : "var(--muted-foreground)",
                   ),
-                  "--glowyx-cause-diagram-place": `${row} / ${Math.floor(place / 2) + 1}`,
+                  "--glowyx-cause-diagram-place": `${row} / ${free + Math.floor(place / 2) + 1}`,
                 } as CSSProperties
               }
             >
