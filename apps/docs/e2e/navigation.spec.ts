@@ -440,7 +440,12 @@ test("without script every page is a link away, and nothing is there that would 
       await expect(sidebar.locator(`a[href="${path}"]`).first(), path).toBeVisible();
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
+    const main = page.getByRole("navigation", { name: "Main" });
+    await expect(main).toBeVisible();
+    // One line of links, and the site's name clear of the window's edge.
+    expect((await main.boundingBox())?.height).toBeLessThan(48);
+    const name = page.locator("body > header a").first();
+    expect((await name.boundingBox())?.y).toBeGreaterThanOrEqual(12);
     for (const name of ["Menu", "Wireframe"])
       await expect(page.getByRole("button", { name })).toHaveCount(0);
   });

@@ -15,6 +15,10 @@ body > header { position: static !important }
 [role=tabpanel][data-tab] { display: block !important }
 [data-tab]::before { content: attr(data-tab); display: block; font-weight: 600; margin-block: 1rem .5rem }
 [data-slot=tabs-list]:has(~ [data-tab]) { display: none !important }
+@media (width < 64rem) {
+  body > header > div { padding-block: .75rem .25rem !important }
+  [data-main-nav] { gap: 0 !important; margin-inline: -.625rem !important }
+}
 @media (min-width: 64rem) { [data-docs-aside] { order: 0 !important } }
 }`;
 
