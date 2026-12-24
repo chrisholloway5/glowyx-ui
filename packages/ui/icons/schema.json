@@ -1,0 +1,32 @@
+{
+  "id": "schema",
+  "title": "Database schema",
+  "category": "data",
+  "tags": ["entity relationship", "model", "er diagram", "relations"],
+  "allow": {
+    "pixels": "the relation leaves from the middle of the table"
+  },
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 7.5, 10.5, 1.5]
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 6.75, 9.75, 6.75]
+    },
+    {
+      "role": "body",
+      "rect": [14.25, 11.25, 7.5, 10.5, 1.5]
+    },
+    {
+      "role": "cut",
+      "line": [14.25, 15.75, 21.75, 15.75]
+    },
+    {
+      "role": "line",
+      "points": [[6, 12.75], [6, 18.75], [14.25, 18.75]],
+      "r": 1.5
+    }
+  ]
+}

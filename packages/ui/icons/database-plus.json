@@ -1,0 +1,14 @@
+{
+  "id": "database-plus",
+  "title": "Database with plus",
+  "category": "data",
+  "tags": ["new database", "add data", "create store", "insert record"],
+  "shapes": [
+    {
+      "part": "database"
+    },
+    {
+      "part": "badge-plus"
+    }
+  ]
+}

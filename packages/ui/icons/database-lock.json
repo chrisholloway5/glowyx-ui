@@ -1,0 +1,14 @@
+{
+  "id": "database-lock",
+  "title": "Locked database",
+  "category": "data",
+  "tags": ["encrypted data", "secured", "access control", "private"],
+  "shapes": [
+    {
+      "part": "database"
+    },
+    {
+      "part": "badge-lock"
+    }
+  ]
+}

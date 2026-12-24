@@ -1,0 +1,14 @@
+{
+  "id": "database-check",
+  "title": "Database with check",
+  "category": "data",
+  "tags": ["connected", "healthy", "migrated", "valid data"],
+  "shapes": [
+    {
+      "part": "database"
+    },
+    {
+      "part": "badge-check"
+    }
+  ]
+}

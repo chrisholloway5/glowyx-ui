@@ -1,0 +1,24 @@
+{
+  "id": "database-zap",
+  "title": "Fast database",
+  "category": "data",
+  "tags": ["cache", "in-memory", "quick query", "performance"],
+  "shapes": [
+    {
+      "part": "database"
+    },
+    {
+      "role": "dot",
+      "points": [
+        [19.75, 12, 0.25],
+        [14.25, 18.5, 0.5],
+        [17.5, 18.5],
+        [16.75, 22.75, 0.25],
+        [22.5, 16.25, 0.5],
+        [19.25, 16.25]
+      ],
+      "close": true,
+      "clear": 1.5
+    }
+  ]
+}
