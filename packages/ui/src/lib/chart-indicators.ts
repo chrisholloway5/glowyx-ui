@@ -106,7 +106,8 @@ export function relativeStrength(values: ChartValues, size = 14): (number | null
     }
     before = value;
     if (seen < length) return null;
-    return gain + loss > 0 ? (100 * gain) / (gain + loss) : 50;
+    // The share first: 100 × gain, divided, can come out a hair over 100.
+    return gain + loss > 0 ? 100 * (gain / (gain + loss)) : 50;
   });
 }
 

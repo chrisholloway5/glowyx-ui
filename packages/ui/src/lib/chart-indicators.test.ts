@@ -106,6 +106,10 @@ describe("relativeStrength", () => {
   it("is 50 for equal prices, 100 for rises alone and 0 for falls alone", () => {
     expect(relativeStrength([5, 5, 5, 5], 2)).toEqual([null, null, 50, 50]);
     expect(relativeStrength([1, 2, 3], 2)).toEqual([null, null, 100]);
+    // Not 100.00000000000001, which would lie outside an axis that ends at 100.
+    for (let rise = 1; rise < 200; rise++) {
+      expect(relativeStrength([0, rise / 7], 1)[1]).toBe(100);
+    }
     expect(relativeStrength([3, 2, 1], 2)).toEqual([null, null, 0]);
   });
 
