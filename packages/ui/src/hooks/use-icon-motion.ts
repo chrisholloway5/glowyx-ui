@@ -63,8 +63,9 @@ interface Run {
  * icon alone would never play it there, and elsewhere only on the few pixels of its lines.
  */
 const pressable =
-  "a,button,summary,label,[role=button],[role=link],[role=switch],[role=tab],[role=option],[role^=menuitem],[data-icon-trigger]";
+  "a,button,summary,label,[role=button],[role=link],[role=switch],[role=tab],[role=option],[role=radio],[role=checkbox],[role^=menuitem],[data-icon-trigger]";
 const disabled = ":disabled,[aria-disabled=true],[data-disabled]";
+const triggerOf = (icon: SVGSVGElement) => icon.closest(pressable) ?? icon;
 
 /**
  * Plays the movements of `parts` on the elements in the svg that are marked `data-part="0"`,
@@ -104,6 +105,10 @@ export function useIconMotion(
   const begin = useStableCallback((now: Run) => {
     // `repeat` may have become smaller on the way. One that was endless then has played enough.
     now.left = now.left > times && !Number.isFinite(now.left) ? 0 : Math.min(now.left, times);
+    // A button that is taken out of use hears of no blur, and in some browsers of no leave.
+    if (ref.current && triggerOf(ref.current).matches(disabled)) {
+      held.current = { pointer: false, focus: false };
+    }
     const letGo = endless && now.hovered && !held.current.pointer && !held.current.focus;
     if (now.left < 1 || letGo) {
       run.current = null;
@@ -164,7 +169,7 @@ export function useIconMotion(
   const listen = useCallback(
     (icon: SVGSVGElement) => {
       if (trigger !== "hover") return;
-      const target = icon.closest(pressable) ?? icon;
+      const target = triggerOf(icon);
       const hold = (by: "pointer" | "focus") => {
         if (target.matches(disabled)) return;
         held.current[by] = true;

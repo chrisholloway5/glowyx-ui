@@ -129,7 +129,7 @@ export default {
     {
       id: "what-plays-it",
       title: "What plays it",
-      text: "The icon listens to the nearest thing around it that can be pressed: a link, a button, a label, a menu item, an option or a tab. So it moves wherever the pointer is on that, and when the keyboard's focus gets there. For another box, such as a card, set `data-icon-trigger` on it. With nothing of the kind around it, the icon listens to itself.",
+      text: "The icon listens to the nearest thing around it that can be pressed: a link, a button, a label, a menu item, an option, a tab, a radio button or a checkbox. So it moves wherever the pointer is on that, and when the keyboard's focus gets there. For another box, such as a card, set `data-icon-trigger` on it. With nothing of the kind around it, the icon listens to itself.",
       code: "<article data-icon-trigger>\n  <AnimatedIcon parts={bell} />\n  <h3>Alerts</h3>\n</article>",
     },
     {

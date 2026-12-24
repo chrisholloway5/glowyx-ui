@@ -74,7 +74,7 @@ describe("useIconMotion", () => {
     ]);
   });
 
-  it.each(["menuitem", "option", "tab", "link", "menuitemcheckbox"])(
+  it.each(["menuitem", "option", "tab", "link", "menuitemcheckbox", "radio", "checkbox"])(
     "listens on a %s, and on the icon alone where nothing can be pressed",
     (role) => {
       render(
@@ -184,6 +184,27 @@ describe("useIconMotion", () => {
     expect(plays()).toBe(5);
     enter(button());
     expect(plays()).toBe(6);
+  });
+
+  it("without an end, stops when its button is taken out of use, which tells nobody of a leave", () => {
+    const { rerender } = render(inButton(<Icon repeat="infinite" />));
+    act(() => triggerIntersection(icon(), true));
+    enter(button());
+    rerender(
+      <button type="button" disabled>
+        <Icon repeat="infinite" />
+      </button>,
+    );
+    finish();
+    pass(9);
+    expect(plays()).toBe(1);
+    // The pointer that never left counts for nothing later on either.
+    rerender(inButton(<Icon repeat="infinite" />));
+    enter(button());
+    leave(button());
+    finish();
+    pass(9);
+    expect(plays()).toBe(2);
   });
 
   it("ends when repeat is no longer endless", () => {
