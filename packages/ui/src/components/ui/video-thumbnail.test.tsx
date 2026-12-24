@@ -151,6 +151,25 @@ it("goes back to the still when the clip fails", () => {
   expect(clip()).toBeNull();
 });
 
+it("goes back to the still when the browser refuses to play, but not when it only stops", async () => {
+  const play = vi.spyOn(HTMLMediaElement.prototype, "play");
+  const film = <VideoThumbnail href="/a" title="A film" preview={{ src: "/clip.mp4" }} />;
+  play.mockRejectedValue(new DOMException("", "AbortError"));
+  const { unmount } = render(film);
+  enter(root());
+  wait(300);
+  await act(async () => {});
+  expect(clip()).not.toBeNull();
+  unmount();
+  play.mockRejectedValue(new DOMException("", "NotAllowedError"));
+  render(film);
+  enter(root());
+  wait(300);
+  await act(async () => {});
+  expect(clip()).toBeNull();
+  expect(root()).not.toHaveAttribute("data-previewing");
+});
+
 it("runs only one preview on a page", () => {
   render(
     <>

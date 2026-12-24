@@ -6,7 +6,7 @@ const props: PropDocs<VideoThumbnailOwnProps> = {
   src: {
     type: "string | null",
     description:
-      "The still. Without one, or when it fails, a surface with a play sign stands there.",
+      "The still. Without one, or when it fails, a plain surface stands there, with a play sign if it can be played.",
   },
   alt: {
     type: "string",

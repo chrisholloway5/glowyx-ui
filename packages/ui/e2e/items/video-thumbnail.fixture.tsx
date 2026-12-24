@@ -1,5 +1,5 @@
 // Thumbnails whose marks and previews need a layout and a real pointer.
-import { VideoThumbnail } from "glowyx-ui";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger, VideoThumbnail } from "glowyx-ui";
 import { createRoot } from "react-dom/client";
 
 const thumbnails = [0, 1, 2].map((part) => ({
@@ -37,6 +37,17 @@ function Places() {
           actions={<button type="button">Later, small</button>}
           data-testid="small"
         />
+      </div>
+      <div style={{ width: 200 }} data-testid="trigger">
+        <Dialog>
+          <DialogTrigger render={<VideoThumbnail title="In a dialog" />} />
+          <DialogContent>
+            <DialogTitle>The film</DialogTitle>
+          </DialogContent>
+        </Dialog>
+      </div>
+      <div style={{ width: 200 }} data-testid="locked">
+        <VideoThumbnail title="Locked" href="#locked" status="locked" />
       </div>
     </>
   );

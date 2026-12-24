@@ -56,7 +56,7 @@ const defaultLabels: VideoThumbnailLabels = {
 };
 
 export interface VideoThumbnailOwnProps {
-  /** The still. Without one, or when it fails, a surface with a play sign stands there. */
+  /** The still. Without one, or when it fails, a plain surface stands there, with a play sign if it can be played. */
   src?: string | null | undefined;
   /** What the still shows, when that matters beside the title. Default `""`. */
   alt?: string | undefined;
@@ -150,7 +150,11 @@ function Clip({ src, onEnd }: { src: string; onEnd: () => void }) {
   const [shows, setShows] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const end = useRef(onEnd);
 
+  useEffect(() => {
+    end.current = onEnd;
+  });
   useEffect(() => {
     const element = video.current;
     if (!element) return;
@@ -158,7 +162,10 @@ function Clip({ src, onEnd }: { src: string; onEnd: () => void }) {
     element.src = src;
     // React writes no attribute for it, and with sound no browser would start by itself.
     element.muted = true;
-    element.play().catch(() => {});
+    element.play().catch((error: unknown) => {
+      // Refused, such as to save power. Only the clean-up below aborts it, and then it isn't over.
+      if ((error as Error | undefined)?.name !== "AbortError") end.current();
+    });
     return () => {
       clearTimeout(timer.current);
       // A film that is only taken out of the page goes on loading.
@@ -400,7 +407,8 @@ export const VideoThumbnail = forwardRef<HTMLElement, VideoThumbnailProps>(funct
       data-previewing={running ? "" : undefined}
       className={cn(
         "group/thumbnail @container/thumbnail relative isolate block w-full min-w-0 rounded-xl",
-        "has-[[data-slot=video-thumbnail-link]:focus-visible]:ring-[3px] has-[[data-slot=video-thumbnail-link]:focus-visible]:ring-ring has-[[data-slot=video-thumbnail-link]:focus-visible]:ring-offset-2 has-[[data-slot=video-thumbnail-link]:focus-visible]:ring-offset-background",
+        // The link by its place and not by its data-slot: the trigger of a dialog puts its own there.
+        "has-[>:focus-visible]:ring-[3px] has-[>:focus-visible]:ring-ring has-[>:focus-visible]:ring-offset-2 has-[>:focus-visible]:ring-offset-background",
         className,
       )}
       style={style}
@@ -419,8 +427,14 @@ export const VideoThumbnail = forwardRef<HTMLElement, VideoThumbnailProps>(funct
           <ImagePlaceholder
             render={<span />}
             kind="video"
-            // One play sign is enough.
-            className={cn("rounded-none", playable && playMark === "always" && "[&>svg]:hidden")}
+            className={cn(
+              "rounded-none @max-[120px]/thumbnail:[&>svg]:hidden",
+              // One play sign is enough, and none for what can't be played.
+              !playable || playMark === "always"
+                ? "[&>svg]:hidden"
+                : playMark === "hover" &&
+                    "group-hover/thumbnail:[&>svg]:invisible group-has-[>:focus-visible]/thumbnail:[&>svg]:invisible",
+            )}
           />
         }
       />
@@ -438,7 +452,7 @@ export const VideoThumbnail = forwardRef<HTMLElement, VideoThumbnailProps>(funct
               "absolute inset-0 m-auto flex items-center justify-center rounded-full bg-black/70 text-white transition-opacity duration-150 @max-[120px]/thumbnail:hidden motion-reduce:transition-none print:hidden forced-colors:border",
               mark,
               playMark === "hover" &&
-                "opacity-0 group-hover/thumbnail:opacity-100 group-has-[[data-slot=video-thumbnail-link]:focus-visible]/thumbnail:opacity-100",
+                "opacity-0 group-hover/thumbnail:opacity-100 group-has-[>:focus-visible]/thumbnail:opacity-100",
               // It would lie in the middle of what is shown.
               "group-data-previewing/thumbnail:opacity-0!",
             )}

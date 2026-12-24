@@ -60,6 +60,33 @@ test("a small one keeps its length and hides the rest", async ({ page }) => {
   }
 });
 
+test("as the trigger of a dialog it shows the focus and opens it", async ({ page }) => {
+  await open(page);
+  const trigger = page.getByRole("button", { name: "In a dialog" });
+  const box = page.getByTestId("trigger").locator("[data-slot=video-thumbnail]");
+  await expect(box).toHaveCSS("box-shadow", "none");
+  await page.getByRole("link", { name: "Small" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(trigger).toBeFocused();
+  await expect(box).not.toHaveCSS("box-shadow", "none");
+  await expect(box.locator("[data-slot=video-thumbnail-mark]")).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog", { name: "The film" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+});
+
+test("without a still there is one play sign at a time, and none on a locked one", async ({
+  page,
+}) => {
+  await open(page);
+  const sign = (id: string) => page.getByTestId(id).locator("[data-slot=image-placeholder] > svg");
+  await expect(sign("trigger")).toBeVisible();
+  await page.getByTestId("trigger").hover();
+  await expect(sign("trigger")).toBeHidden();
+  await expect(sign("locked")).toBeHidden();
+});
+
 test.describe("with a finger", () => {
   const { hasTouch, isMobile } = devices["Pixel 7"];
   test.use({ hasTouch, isMobile });
