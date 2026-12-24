@@ -1,0 +1,34 @@
+{
+  "id": "cable-car",
+  "title": "Cable car",
+  "category": "travel",
+  "tags": ["gondola", "ski lift", "mountain", "sightseeing"],
+  "shapes": [
+    {
+      "role": "line",
+      "line": [2.25, 6, 21.75, 2.25]
+    },
+    {
+      "role": "line",
+      "line": [12, 4.25, 12, 8.25]
+    },
+    {
+      "role": "body",
+      "rect": [3.75, 8.25, 16.5, 13.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "line": [3.75, 15.75, 20.25, 15.75]
+    },
+    {
+      "role": "cut",
+      "line": [12, 8.25, 12, 15.75],
+      "only": "lines"
+    },
+    {
+      "role": "cut",
+      "line": [12, 11.25, 12, 15.75],
+      "only": "solid"
+    }
+  ]
+}

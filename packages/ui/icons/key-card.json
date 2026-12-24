@@ -1,0 +1,24 @@
+{
+  "id": "key-card",
+  "title": "Key card",
+  "category": "travel",
+  "tags": ["hotel room", "room key", "access card", "check-in"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 3.75, 19.5, 16.5, 3.75]
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 15.75, 21.75, 15.75]
+    },
+    {
+      "role": "cut",
+      "circle": [7.75, 9.75, 2.25]
+    },
+    {
+      "role": "cut",
+      "points": [[10, 9.75], [17.25, 9.75], [17.25, 12]]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "elevator",
+  "title": "Elevator",
+  "category": "travel",
+  "tags": ["lift", "floors", "building", "accessibility"],
+  "shapes": [
+    {
+      "role": "body",
+      "rect": [2.25, 2.25, 12, 19.5, 2.25]
+    },
+    {
+      "role": "cut",
+      "line": [8.25, 2.25, 8.25, 21.75]
+    },
+    {
+      "role": "line",
+      "points": [[17.25, 9], [19.5, 6.75], [21.75, 9]]
+    },
+    {
+      "role": "line",
+      "points": [[17.25, 15], [19.5, 17.25], [21.75, 15]]
+    }
+  ]
+}
