@@ -27,7 +27,7 @@ describe.each(styles.map((item) => [item.id, item] as const))("the page of %s", 
   page.innerHTML = renderToStaticMarkup(<StylesPage item={item} examples={examples} />);
 
   it("shows every example, and imports only files that the package has", () => {
-    const shown = Array.from(page.querySelectorAll<HTMLElement>("[data-example]"));
+    const shown = Array.from(page.querySelectorAll<HTMLElement>("i[data-example]"));
     expect(shown.map(({ dataset }) => dataset.example)).toEqual([...item.examples]);
     const imported = Array.from(
       page.textContent?.matchAll(/glowyx-ui\/(themes\/[\w/-]+\.css)/g) ?? [],
