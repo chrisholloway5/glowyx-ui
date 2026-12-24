@@ -1,6 +1,7 @@
 "use client";
 
 import { Button, Toggle, ToggleGroup } from "glowyx-ui";
+import { flushSync } from "react-dom";
 import { chipClass } from "../chosen";
 import {
   resetHomeSettings,
@@ -55,12 +56,13 @@ export function BackToStart({ onBack }: { onBack: () => void }) {
       variant="link"
       className="h-auto p-0 text-base text-foreground underline"
       onClick={() => {
-        // The button goes with what it undoes, so the focus moves on to the corners. A theme of the
+        // At once, so that the pressed corner below is the one that is back.
+        flushSync(resetHomeSettings);
+        // The button went with what it undid, so the focus moves on to the corners. A theme of the
         // visitor's own may have others than these three.
         const group = document.querySelector("[aria-labelledby=corners]");
         const next = group?.querySelector<HTMLElement>("[data-pressed]");
         (next ?? group?.querySelector("button"))?.focus({ preventScroll: true });
-        resetHomeSettings();
         onBack();
       }}
     >
