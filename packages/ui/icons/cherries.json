@@ -1,0 +1,20 @@
+{
+  "id": "cherries",
+  "title": "Cherries",
+  "category": "food",
+  "tags": ["fruit", "sweet", "berry", "summer"],
+  "shapes": [
+    {
+      "role": "line",
+      "path": "M6.5 13.25c0-5 3.25-9.25 8.5-11 1.75 2 2.5 4.75 2.5 8"
+    },
+    {
+      "role": "body",
+      "circle": [6.5, 17.5, 4.25]
+    },
+    {
+      "role": "body",
+      "circle": [17.5, 14.5, 4.25]
+    }
+  ]
+}

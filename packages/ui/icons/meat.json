@@ -1,0 +1,20 @@
+{
+  "id": "meat",
+  "title": "Meat",
+  "category": "food",
+  "tags": ["beef", "steak", "barbecue", "protein", "butcher"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M8.25 3.75c5.5-1 13.5 2.25 13.5 9 0 4.5-3 7.5-6.75 7.5-3.5 0-4.25-3-7.25-3.75s-5.5-2.25-5.5-6c0-3.75 2.5-6 6-6.75z"
+    },
+    {
+      "role": "hole",
+      "circle": [8.25, 9.75, 2.25]
+    },
+    {
+      "role": "cut",
+      "path": "M12.75 7.5c3 .75 5 2.75 5 5.5"
+    }
+  ]
+}
