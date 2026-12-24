@@ -17,7 +17,7 @@ export interface EyeToggleIconOwnProps extends SlashToggleIconOwnProps {
 }
 
 export interface MicToggleIconOwnProps extends SlashToggleIconOwnProps {
-  /** How loud the voice is, from 0 to 1. The microphone fills with it while it is on. Default `0`. */
+  /** How loud the voice is, from 0 to 1. The microphone fills with it while it is on. Left out, it stays empty. */
   level?: number | undefined;
 }
 
@@ -155,14 +155,15 @@ export const EyeToggleIcon = forwardRef<SVGSVGElement, EyeToggleIconProps>(funct
 
 /** A microphone, which can fill with the voice. */
 export const MicToggleIcon = forwardRef<SVGSVGElement, MicToggleIconProps>(function MicToggleIcon(
-  { level = 0, ...props },
+  { level, ...props },
   ref,
 ) {
   // NaN, which a meter gives before it has heard anything, is no loudness either.
-  const loud = level > 0 ? Math.min(level, 1) : 0;
+  const loud = level && level > 0 ? Math.min(level, 1) : 0;
   return (
     <SlashIcon ref={ref} {...props} slot="mic-toggle-icon">
-      {loud > 0 && (
+      {/* There in a silence too, or the first sound would jump in and the last one vanish. */}
+      {level !== undefined && (
         <rect
           data-slot="mic-toggle-icon-level"
           x="9"

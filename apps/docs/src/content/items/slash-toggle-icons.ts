@@ -30,9 +30,8 @@ const eyeToggleIconProps: PropDocs<EyeToggleIconOwnProps> = {
 const micToggleIconProps: PropDocs<MicToggleIconOwnProps> = {
   level: {
     type: "number",
-    default: "0",
     description:
-      "How loud the voice is, from 0 to 1. The microphone fills with it while it is on. A value that is no number counts as 0.",
+      "How loud the voice is, from 0 to 1. The microphone fills with it while it is on. Left out, it stays empty. A value that is no number counts as 0.",
   },
   ...slashToggleIconProps,
 };

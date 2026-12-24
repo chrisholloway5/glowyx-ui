@@ -100,8 +100,21 @@ describe("MicToggleIcon", () => {
     expect(html).toContain(`clip-path:${clip}`);
   });
 
-  it.each([0, -1, Number.NaN, undefined])("is empty with a loudness of %s", (level) => {
-    render(<MicToggleIcon on level={level} />);
+  it.each([0, -1, Number.NaN])("is empty with a loudness of %s", (level) => {
+    const html = renderToString(<MicToggleIcon on level={level} />);
+    expect(html).toContain("clip-path:inset(100% 0 0)");
+  });
+
+  it("keeps its filling through a silence, so that it falls and rises instead of jumping", () => {
+    const { rerender } = render(<MicToggleIcon on level={0.6} />);
+    const filling = slot("mic-toggle-icon-level");
+    expect(filling).toBeInTheDocument();
+    rerender(<MicToggleIcon on level={0} />);
+    expect(slot("mic-toggle-icon-level")).toBe(filling);
+  });
+
+  it("has no filling without a loudness", () => {
+    render(<MicToggleIcon on />);
     expect(slot("mic-toggle-icon-level")).toBeNull();
   });
 });
