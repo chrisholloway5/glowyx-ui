@@ -1,0 +1,154 @@
+import { act, render, screen } from "@testing-library/react";
+import { type CSSProperties, StrictMode, useRef } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { triggerResize } from "../../test/observers.js";
+import type { Edge } from "../lib/edge-inset.js";
+import { type UseEdgeInsetOptions, useEdgeInset } from "./use-edge-inset.js";
+
+interface BarProps extends UseEdgeInsetOptions {
+  name: string;
+  height?: number;
+  edge?: Edge;
+  style?: CSSProperties;
+}
+
+function Bar({ name, height = 40, edge = "bottom", style, ...options }: BarProps) {
+  const ref = useEdgeInset(edge, options);
+  return <div ref={ref} data-testid={name} data-height={height} style={style} />;
+}
+
+function Pane() {
+  const pane = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={pane} data-testid="pane">
+      <Bar name="bar" container={pane} />
+    </div>
+  );
+}
+
+const html = document.documentElement;
+const inset = (edge: Edge = "bottom", root = html) =>
+  root.style.getPropertyValue(`--glowyx-inset-${edge}`);
+const before = (name: string) =>
+  screen.getByTestId(name).style.getPropertyValue("--glowyx-inset-before");
+
+beforeEach(() => {
+  // jsdom has no layout.
+  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (
+    this: HTMLElement,
+  ) {
+    return Number(this.dataset.height ?? 0);
+  });
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  html.removeAttribute("style");
+});
+
+describe("useEdgeInset", () => {
+  it("adds up the bars of an edge, and tells each what is before it", () => {
+    render(
+      <StrictMode>
+        <Bar name="cookies" height={60} />
+        <Bar name="save" height={40} />
+        <Bar name="banner" height={30} edge="top" />
+      </StrictMode>,
+    );
+    expect(inset()).toBe("100px");
+    expect(inset("top")).toBe("30px");
+    expect([before("cookies"), before("save"), before("banner")]).toEqual(["0px", "60px", "0px"]);
+  });
+
+  it("puts the lower order nearer the edge, whenever it comes", () => {
+    const { rerender } = render(<Bar key="save" name="save" order={1} />);
+    rerender(
+      <>
+        <Bar key="save" name="save" order={1} />
+        <Bar key="nav" name="nav" height={56} />
+      </>,
+    );
+    expect(before("nav")).toBe("0px");
+    expect(before("save")).toBe("56px");
+  });
+
+  it("counts the margins, and nothing for a bar that isn't displayed", () => {
+    render(
+      <>
+        <Bar name="hidden" style={{ display: "none", marginTop: 8 }} />
+        <Bar name="floating" style={{ marginTop: 8, marginBottom: 16 }} />
+      </>,
+    );
+    expect(before("floating")).toBe("0px");
+    expect(inset()).toBe("64px");
+  });
+
+  it("follows a bar that grows", () => {
+    render(
+      <>
+        <Bar name="cookies" />
+        <Bar name="save" />
+      </>,
+    );
+    triggerResize(screen.getByTestId("cookies"), 320, 72.5);
+    expect(before("save")).toBe("72.5px");
+    expect(inset()).toBe("112.5px");
+  });
+
+  it("measures once where there is no ResizeObserver", () => {
+    vi.stubGlobal("ResizeObserver", undefined);
+    render(<Bar name="save" />);
+    expect(inset()).toBe("40px");
+  });
+
+  it("gives the room back when a bar begins to leave, and the bar stays where it is", () => {
+    const bars = (active: boolean) => (
+      <>
+        <Bar name="cookies" />
+        <Bar name="save" active={active} />
+      </>
+    );
+    const { rerender } = render(bars(true));
+    rerender(bars(false));
+    expect(inset()).toBe("40px");
+    expect(before("save")).toBe("40px");
+  });
+
+  it("leaves nothing behind when the last bar goes", () => {
+    const { unmount } = render(<Bar name="save" />);
+    expect(html.style.getPropertyValue("scroll-padding-bottom")).toContain("--glowyx-inset-bottom");
+    unmount();
+    expect(html.style).toHaveLength(0);
+  });
+
+  it("adds to the scroll-padding of the app, and puts it back", () => {
+    html.style.setProperty("scroll-padding-top", "24px");
+    const { rerender, unmount } = render(<Bar name="a" edge="top" />);
+    rerender(<Bar name="a" edge="top" order={2} />);
+    expect(html.style.getPropertyValue("scroll-padding-top")).toBe(
+      "calc(24px + var(--glowyx-inset-top, 0px) + 0.5rem)",
+    );
+    unmount();
+    expect(html.style.getPropertyValue("scroll-padding-top")).toBe("24px");
+  });
+
+  it("writes on the element that scrolls when it is given one", () => {
+    render(<Pane />);
+    expect(inset("bottom", screen.getByTestId("pane"))).toBe("40px");
+    expect(inset()).toBe("");
+  });
+
+  it("writes nothing on a server, and hydrates without a word", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const box = document.body.appendChild(document.createElement("div"));
+    box.innerHTML = renderToString(<Bar name="save" />);
+    expect(box.innerHTML).not.toContain("glowyx-inset");
+    const root = await act(async () => hydrateRoot(box, <Bar name="save" />));
+    expect(inset()).toBe("40px");
+    expect(error).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    box.remove();
+  });
+});
