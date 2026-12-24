@@ -38,6 +38,16 @@ function settled(value: string): string {
 }
 
 describe("the variables of type, movement and layers", () => {
+  it("are never read without their default, for nobody declares them", () => {
+    // Without one the whole line falls away: a menu with no z-index, a title in the size around it.
+    const bare = library.sources.flatMap((path) =>
+      Array.from(library.read(path).matchAll(/var\(\s*--([\w-]+)\s*\)/g), ([, name = ""]) => name)
+        .filter((name) => defaults.has(name))
+        .map((name) => `${path}: --${name}`),
+    );
+    expect(bare).toEqual([]);
+  });
+
   it("have the same default in every piece that reads one", () => {
     // A title that nobody gave a weight has its own style's, and a hero a heavier one.
     // Page Look reads the heading font only where it has set --font-heading itself.
@@ -75,7 +85,7 @@ describe("the variables of type, movement and layers", () => {
     );
     for (const stops of springs) expect([stops[0], stops.at(-1)]).toEqual(["0", "1"]);
     const furthest = springs.map((stops) => Math.max(...stops.map(Number)));
-    expect(furthest).toEqual([...furthest].sort());
+    expect(furthest).toEqual([...furthest].sort((a, b) => a - b));
     expect(furthest[0]).toBeLessThan(1.02);
   });
 
