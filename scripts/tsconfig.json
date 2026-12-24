@@ -8,6 +8,6 @@
     // The package's source, so the picture's page type-checks without a build.
     "paths": { "glowyx-ui": ["../packages/ui/src/index.ts"] }
   },
-  "include": ["**/*.ts", "media/*.tsx"],
+  "include": ["**/*.ts", "media/*.tsx", "../packages/ui/e2e/pieces"],
   "exclude": ["registry/fixture"]
 }
