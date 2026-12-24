@@ -234,6 +234,31 @@ describe("ColumnFilterButton", () => {
     expect(loadOptions).toHaveBeenCalledTimes(2);
   });
 
+  it("loads the names of what is on already, and sends no form", async () => {
+    const bare: DataColumn<Order>[] = [{ id: "status", header: "Status", filter: "choice" }];
+    const options = Array.from({ length: 9 }, (_, i) => ({ value: `u${i}`, label: `User ${i}` }));
+    const loadOptions = vi.fn(async () => options);
+    const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+    const { unmount } = render(
+      one("status", { loadOptions }, { columns: bare, ...filtered("status", "is-not", ["u3"]) }),
+    );
+    expect(
+      await screen.findByRole("button", { name: "Filter by Status: is not User 3" }),
+    ).toBeVisible();
+    unmount();
+    render(
+      <form onSubmit={onSubmit}>
+        {all(
+          { layout: "panel", collapse: "never", loadOptions: { status: loadOptions } },
+          { columns: bare },
+        )}
+        <button type="submit">Save</button>
+      </form>,
+    );
+    await userEvent.type(await screen.findByRole("searchbox"), "3{Enter}");
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   describe("a range", () => {
     it("waits for a pause, and takes Enter at once", async () => {
       render(one("amount"));
@@ -261,6 +286,30 @@ describe("ColumnFilterButton", () => {
       expect(on()).toEqual([["amount", "between", [20, 90]]]);
     });
 
+    it("isn't put right while somebody goes on to its other end", async () => {
+      render(one("amount", {}, filtered("amount", "between", [10, 50])));
+      await openIt();
+      const from = screen.getByRole("spinbutton", { name: "From" });
+      fireEvent.change(from, { target: { value: "60" } });
+      act(() => from.focus());
+      await userEvent.tab();
+      const to = screen.getByRole("spinbutton", { name: "To" });
+      expect(to).toHaveFocus();
+      expect(from).toHaveValue(60);
+      fireEvent.change(to, { target: { value: "100" } });
+      await userEvent.keyboard("{Enter}");
+      expect(on()).toEqual([["amount", "between", [60, 100]]]);
+    });
+
+    it("is put right by Enter too", async () => {
+      render(one("amount"));
+      await openIt();
+      await userEvent.type(screen.getByRole("spinbutton", { name: "From" }), "90");
+      await userEvent.type(screen.getByRole("spinbutton", { name: "To" }), "20{Enter}");
+      expect(on()).toEqual([["amount", "between", [20, 90]]]);
+      expect(screen.getByRole("spinbutton", { name: "From" })).toHaveValue(20);
+    });
+
     it("follows a filter from elsewhere, and writes days as people do", async () => {
       render(one("day", {}, filtered("day", "from", "2026-03-05")));
       expect(button("Filter by Day: from 5 Mar 2026")).toBeInTheDocument();
@@ -281,6 +330,31 @@ describe("ColumnFilterButton", () => {
     await userEvent.selectOptions(screen.getByRole("combobox"), "Is exactly");
     expect(on()).toEqual([["customer", "is", "ad"]]);
     expect(model.rowCount).toBe(0);
+  });
+
+  it("leaves a condition of another control alone while nothing is typed", async () => {
+    for (const [column, operator, value, role] of [
+      ["amount", "more", 50, "spinbutton"],
+      ["amount", "is", 50, "spinbutton"],
+      ["customer", "starts", "a", "textbox"],
+    ] as const) {
+      const { unmount } = render(one(column, {}, filtered(column, operator, value)));
+      await openIt();
+      act(() => screen.getAllByRole(role)[0]?.focus());
+      await userEvent.keyboard("{Enter}");
+      await userEvent.click(screen.getByRole("heading"));
+      expect(on()).toEqual([[column, operator, value]]);
+      unmount();
+    }
+  });
+
+  it("shows a text again whose only comparison is another one", async () => {
+    const own: DataColumn<Order>[] = [
+      { id: "customer", header: "Customer", filter: { kind: "text", operators: ["starts"] } },
+    ];
+    render(one("customer", {}, { columns: own, ...filtered("customer", "starts", "Ad") }));
+    await openIt();
+    expect(screen.getByRole("textbox")).toHaveValue("Ad");
   });
 
   it("asks for yes, no or all", async () => {
@@ -354,6 +428,18 @@ describe("DataTableFilters", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(button(/^Filters/)).toHaveTextContent("Filters1");
     await expectNoA11yViolations(container);
+  });
+
+  it("loads options once, however often the drawer is opened", async () => {
+    const loadOptions = vi.fn(async () => [{ value: "paid", label: "Paid in full" }]);
+    render(all({ collapse: "always", columns: ["status"], loadOptions: { status: loadOptions } }));
+    for (let i = 0; i < 2; i++) {
+      await userEvent.click(button("Filters"));
+      expect(await screen.findByRole("checkbox", { name: /Paid in full/ })).toBeInTheDocument();
+      await userEvent.click(button(/^Show/));
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    }
+    expect(loadOptions).toHaveBeenCalledTimes(1);
   });
 
   it("clears one or all in a panel, and leaves other filters alone", async () => {

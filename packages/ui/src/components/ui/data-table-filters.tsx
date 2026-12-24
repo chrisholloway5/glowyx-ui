@@ -30,6 +30,7 @@ import {
   type FilterValue,
   filterOf,
   orderedRange,
+  type RangeText,
   rangeFilter,
   rangeText,
   withFilter,
@@ -223,8 +224,6 @@ interface Source {
   write: (column: string, filter: FilterValue | null) => void;
   /** Hands on what waits, with `applyOn="button"`. */
   apply: () => void;
-  /** Whether something waits. */
-  isDirty: boolean;
   /** Forgets what waits. */
   forget: () => void;
 }
@@ -262,7 +261,6 @@ function useSource<Row>(
       table.setFilters(next);
       put({});
     },
-    isDirty: Object.keys(drafts).length > 0,
     forget: () => put({}),
   };
 }
@@ -300,6 +298,26 @@ function useLoaded(load: LoadOptions | undefined): Loaded {
       });
   });
   return { ...state, start };
+}
+
+/**
+ * The loaders by column, each of which runs once until it fails: a drawer draws its controls anew each time
+ * it opens, and a row of buttons may have asked before it.
+ */
+function useKeptLoaders(loaders: Readonly<Record<string, LoadOptions>> | undefined) {
+  const kept = useRef(new Map<string, ReturnType<LoadOptions>>());
+  return (id: string): LoadOptions | undefined => {
+    const load = loaders && Object.hasOwn(loaders, id) ? loaders[id] : undefined;
+    if (!load) return undefined;
+    return () => {
+      const before = kept.current.get(id);
+      if (before) return before;
+      const answer = Promise.resolve().then(load);
+      kept.current.set(id, answer);
+      answer.catch(() => kept.current.delete(id));
+      return answer;
+    };
+  };
 }
 
 type Counts = "matching" | "none" | Readonly<Record<string, number>>;
@@ -477,8 +495,11 @@ function ChoiceControl<Row>({
   );
   /** Up and down go from box to box, so that a long list takes no hundred presses of Tab. */
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.nativeEvent.isComposing) return;
+    // In the search it would send a form around the table.
+    if (event.key === "Enter" && (event.target as Element).matches("input")) event.preventDefault();
     const step = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
-    if (!step || event.nativeEvent.isComposing) return;
+    if (!step) return;
     const boxes = [...(list.current?.querySelectorAll<HTMLElement>("[data-slot=checkbox]") ?? [])];
     event.preventDefault();
     boxes[boxes.indexOf(event.target as HTMLElement) + step]?.focus();
@@ -535,12 +556,14 @@ function ChoiceControl<Row>({
 
 /**
  * What stands in the fields while somebody types. It is handed on after a pause, and changes with the
- * table only when the table has changed by itself, or the last key would be lost.
+ * table only when the table has changed by itself, or the last key would be lost. `tidy` puts it right once
+ * somebody is done with it.
  */
 function useTyped<Text>(
   { filter, onFilter, onEnter }: Held & { onEnter: () => void },
   read: (filter: FilterValue | undefined) => Text,
   write: (text: Text) => FilterValue | null,
+  tidy: (text: Text) => Text = (text) => text,
 ) {
   const keyOf = (one: FilterValue | null | undefined) =>
     one ? JSON.stringify([one.operator, one.value]) : "";
@@ -557,32 +580,34 @@ function useTyped<Text>(
   }
   const send = useDebouncedCallback(
     (next: Text) => {
-      const filter = write(next);
-      if (keyOf(filter) === sent) return;
-      setSent(keyOf(filter));
-      onFilter(filter);
+      const wanted = write(next);
+      if (keyOf(wanted) === sent) return;
+      // A condition that these fields can't show, such as "is more than", isn't emptied by empty fields.
+      if (!wanted && !write(read(filter))) return;
+      setSent(keyOf(wanted));
+      onFilter(wanted);
     },
     PAUSE,
     { onUnmount: "flush" },
   );
+  const type = (next: Text) => {
+    setText(next);
+    send(next);
+  };
+  /** Hands on at once what waits. Who only looks into a field changes nothing. */
+  const settle = (next: Text = tidy(text)) => {
+    if (JSON.stringify(next) !== JSON.stringify(text)) type(next);
+    send.flush();
+  };
   return {
     text,
-    type(next: Text) {
-      setText(next);
-      send(next);
-    },
-    /** Hands it on at once. */
-    settle(next: Text = text) {
-      setText(next);
-      send(next);
-      send.flush();
-    },
+    type,
+    settle,
     onKeyDown(event: KeyboardEvent<HTMLElement>) {
       if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
       // The form around a table isn't what Enter is meant for here.
       event.preventDefault();
-      send(text);
-      send.flush();
+      settle();
       onEnter();
     },
   };
@@ -592,8 +617,13 @@ function RangeControl<Row>(props: ControlProps<Row>) {
   const { field, words, size, disabled } = props;
   const { kind } = field;
   const id = useId();
-  const { text, type, settle, onKeyDown } = useTyped(props, rangeText, (range) =>
-    rangeFilter(kind, range),
+  const tidy = (range: RangeText) => orderedRange(kind, range);
+  const { text, type, settle, onKeyDown } = useTyped(
+    props,
+    rangeText,
+    // Never the wrong way round, also while it stands so in the fields.
+    (range) => rangeFilter(kind, tidy(range)),
+    tidy,
   );
   const [from, to] = text;
   const input = (name: "from" | "to") => (
@@ -627,7 +657,10 @@ function RangeControl<Row>(props: ControlProps<Row>) {
       data-slot="data-table-filters-range"
       // Two days don't fit side by side into a popover.
       className={cn("flex gap-2", kind === "date" && "flex-col")}
-      onBlur={() => settle(orderedRange(kind, text))}
+      // Not on the way from one end to the other: whoever turns 10 to 50 into 60 to 100 has 60 to 50 there.
+      onBlur={({ currentTarget, relatedTarget }) => {
+        if (!currentTarget.contains(relatedTarget)) settle();
+      }}
     >
       {input("from")}
       {input("to")}
@@ -639,12 +672,13 @@ function TextControl<Row>(props: ControlProps<Row>) {
   const { field, words, size, disabled } = props;
   const offered = operatorsFor(field).map(({ value }) => value);
   const both = ["contains", "is"].filter((operator) => offered.includes(operator));
+  const usual = both[0] ?? offered[0] ?? "contains";
   const { text, type, settle, onKeyDown } = useTyped(
     props,
     (filter) => {
-      const isOurs = filter && both.includes(filter.operator);
+      const isOurs = filter && [...both, usual].includes(filter.operator);
       return {
-        operator: isOurs ? filter.operator : (both[0] ?? offered[0] ?? "contains"),
+        operator: isOurs ? filter.operator : usual,
         value: isOurs ? String(filter.value ?? "") : "",
       };
     },
@@ -739,14 +773,14 @@ function shortText(
 ): string {
   const { operator, value } = filter;
   const values = Array.isArray(value) ? value : [value];
-  const { describe: _, ...plain } = field;
+  const named = { ...field, options: options ?? field.options };
+  const { describe: _, ...plain } = named;
   /** One value as a sentence writes it, without the rest of the sentence. */
   const write = (one: unknown) =>
-    queryToText(
-      { id: "", field: field.id, operator: "is", value: one },
-      [{ ...plain, options: options ?? field.options }],
-      { locale, words: { yes: words.yes, no: words.no, sentence: ({ value }) => value } },
-    );
+    queryToText({ id: "", field: field.id, operator: "is", value: one }, [plain], {
+      locale,
+      words: { yes: words.yes, no: words.no, sentence: ({ value }) => value },
+    });
   if (operator === "empty") return words.noValue;
   if (field.kind === "choice" && chosenValues(filter).length > 0) {
     return values.length > 2
@@ -761,7 +795,7 @@ function shortText(
   }
   if (operator === "is" || operator === "contains") return write(value);
   // From another control, such as a saved view: the whole of what follows the name.
-  return queryToText({ id: "", field: field.id, ...filter }, [field], {
+  return queryToText({ id: "", field: field.id, ...filter }, [named], {
     locale,
     words: { sentence: ({ operator, value }) => `${operator} ${value}`.trim() },
   });
@@ -776,7 +810,10 @@ export interface ColumnFilterButtonOwnProps<Row> extends SharedProps<Row> {
    * whose rows aren't counted here. Default `"matching"`.
    */
   counts?: Counts | undefined;
-  /** Loads the options of a choice when it is first opened, for a column that doesn't name them. */
+  /**
+   * Loads the options of a choice, for a column that doesn't name them: when it is first opened, or at
+   * once while it has a filter, whose names the button says.
+   */
   loadOptions?: LoadOptions | undefined;
   /** Shows only an icon, for a table's header. Default `false`. */
   iconOnly?: boolean | undefined;
@@ -815,10 +852,15 @@ const FilterButton = forwardRef(function ColumnFilterButton<Row>(
   const { note, region } = useMatching(table, look);
   const source = useSource(table, applyOn, note);
   const loaded = useLoaded(loadOptions);
+  const { start } = loaded;
+  const applied = filterOf(table.state.filters, column);
+  const isOn = applied !== undefined;
+  useEffect(() => {
+    if (isOn) start();
+  }, [isOn, start]);
   const field = fieldsOf(table).find(({ id }) => id === column);
   if (!field) return null;
 
-  const applied = filterOf(table.state.filters, column);
   const text = applied && shortText(field, loaded.options, applied, look);
   const filter = source.read(column);
   const apply = () => {
@@ -961,7 +1003,10 @@ export interface DataTableFiltersOwnProps<Row> extends SharedProps<Row> {
     | "none"
     | Readonly<Record<string, Readonly<Record<string, number>>>>
     | undefined;
-  /** Loads the options of the choices named here, by column, when they are first looked at. */
+  /**
+   * Loads the options of the choices named here, by column: when they are first looked at, or at once
+   * while there is a filter on them.
+   */
   loadOptions?: Readonly<Record<string, LoadOptions>> | undefined;
   /** Names the group for screen readers. Default: the word for "Filters". */
   label?: string | undefined;
@@ -1046,6 +1091,7 @@ const Filters = forwardRef(function DataTableFilters<Row>(
   const { words } = look;
   const { note, region } = useMatching(table, look);
   const source = useSource(table, applyOn, note);
+  const loaderOf = useKeptLoaders(loadOptions);
   const [open, setOpen] = useState(false);
 
   const known = fieldsOf(table);
@@ -1077,7 +1123,7 @@ const Filters = forwardRef(function DataTableFilters<Row>(
         field={field}
         source={source}
         counts={countsOf(field.id)}
-        loadOptions={loadOptions?.[field.id]}
+        loadOptions={loaderOf(field.id)}
         close={close}
         onEnter={() => {
           if (applyOn === "button") source.apply();
@@ -1124,7 +1170,7 @@ const Filters = forwardRef(function DataTableFilters<Row>(
             table={table}
             column={id}
             counts={countsOf(id)}
-            loadOptions={loadOptions?.[id]}
+            loadOptions={loaderOf(id)}
             applyOn={applyOn}
             size={size}
             disabled={disabled}

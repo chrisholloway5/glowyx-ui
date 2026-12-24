@@ -59,7 +59,8 @@ const filtersProps: PropDocs<DataTableFiltersOwnProps<unknown>> = {
   },
   loadOptions: {
     type: "Record<string, () => Promise<QueryOption[]>>",
-    description: "Loads the options of a choice, by column, when they are first looked at.",
+    description:
+      "Loads the options of a choice, by column: when they are first looked at, or at once while there is a filter on them.",
   },
   label: {
     type: "string",
@@ -81,7 +82,8 @@ const buttonProps: PropDocs<ColumnFilterButtonOwnProps<unknown>> = {
   },
   loadOptions: {
     type: "() => Promise<QueryOption[]>",
-    description: "Loads the options of a choice when it is first opened.",
+    description:
+      "Loads the options of a choice: when it is first opened, or at once while there is a filter on it.",
   },
   iconOnly: {
     type: "boolean",
@@ -147,7 +149,7 @@ export default {
     {
       id: "options",
       title: "The options of a choice",
-      text: 'They come from the column\'s `options`, then from `loadOptions`, and else from the rows. 200 are drawn at most, and from eight on there is a search field. Rows with a gap get "No value" at the end.',
+      text: "They come from `loadOptions` if you give it, else from the column's `options`, and else from the rows. 200 are drawn at most, and from eight on there is a search field. Rows with a gap get \"No value\" at the end. `ActiveFilters` knows only the column's `options`: give it those when a value, such as an id, says nothing to people.",
     },
     {
       id: "counts",
