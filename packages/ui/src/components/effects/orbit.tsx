@@ -65,17 +65,37 @@ const clocks = (element: Element | null): CSSAnimation[] =>
     one.animationName?.startsWith("glowyx-orbit-"),
   );
 
-/** Keeps every item where it is when a round takes another time: by itself, a new duration makes it jump. */
-function useSteadyPlace(ref: RefObject<Element | null>, time: number) {
-  const last = useRef(time);
+/**
+ * Keeps every item where it is when a round takes another time or goes the other way: by itself, a new
+ * duration or direction makes it jump.
+ */
+function useSteadyPlace(ref: RefObject<Element | null>, time: number, reverse = false) {
+  const last = useRef({ time, reverse });
   useIsomorphicLayoutEffect(() => {
-    const factor = time / last.current;
-    last.current = time;
-    if (factor === 1) return;
+    const factor = time / last.current.time;
+    const turned = reverse !== last.current.reverse;
+    last.current = { time, reverse };
+    if (factor === 1 && !turned) return;
     for (const clock of clocks(ref.current)) {
-      clock.currentTime = Number(clock.currentTime) * factor;
+      const at = Number(clock.currentTime) * factor;
+      // There and back, after which a swing is where it was as well.
+      const whole = 2 * Number(clock.effect?.getComputedTiming().duration);
+      clock.currentTime = turned && whole ? whole - (at % whole) : at;
     }
-  }, [ref, time]);
+  }, [ref, time, reverse]);
+}
+
+/** Brings a ring's animations in step. One that begins later than the others would lag behind them for good. */
+function align(ring: Element | null) {
+  const [lead, ...others] = clocks(ring).sort(
+    (a, b) => Number(b.currentTime) - Number(a.currentTime),
+  );
+  if (!lead) return;
+  for (const clock of others) {
+    if (clock.currentTime === lead.currentTime) continue;
+    clock.currentTime = lead.currentTime;
+    clock.playbackRate = lead.playbackRate;
+  }
 }
 
 export interface OrbitOwnProps {
@@ -110,6 +130,10 @@ export const Orbit = forwardRef<HTMLElement, OrbitProps>(function Orbit(
   const running = useRunning(ref, stopped);
   const reduced = useReducedMotion();
   useSteadyPlace(ref, 1 / rate);
+  // Depth has animations of its own, and may come while the rings are on their way.
+  useIsomorphicLayoutEffect(() => {
+    for (const ring of ref.current?.querySelectorAll("[data-orbit-ring]") ?? []) align(ring);
+  }, [depth]);
 
   /** 0 at rest, 1 at full pace. */
   const pace = useRef(1);
@@ -274,23 +298,11 @@ export const OrbitRing = forwardRef<HTMLElement, OrbitRingProps>(function OrbitR
   const step = part / Math.max(1, count);
   // A swing goes as far as its items leave room, and slows down at both ends.
   const time = (whole ? ROUND : Math.max(3, step / 8)) / rate;
-  useSteadyPlace(ref, time);
+  useSteadyPlace(ref, time, reverse);
 
-  /** Which items there are. An animation that begins later than the others would lag behind them for good. */
+  /** Which items there are. */
   const keys = items.map((child) => (isValidElement(child) ? child.key : "")).join();
-  useIsomorphicLayoutEffect(() => {
-    const all = clocks(ref.current);
-    const lead = all.reduce<CSSAnimation | undefined>(
-      (first, one) => (Number(one.currentTime) > Number(first?.currentTime ?? -1) ? one : first),
-      undefined,
-    );
-    if (!lead) return;
-    for (const clock of all) {
-      if (clock.currentTime === lead.currentTime) continue;
-      clock.currentTime = lead.currentTime;
-      clock.playbackRate = lead.playbackRate;
-    }
-  }, [keys]);
+  useIsomorphicLayoutEffect(() => align(ref.current), [keys]);
 
   const way = whole ? ["normal", "reverse"] : ["alternate", "alternate-reverse"];
   if (reverse) way.reverse();

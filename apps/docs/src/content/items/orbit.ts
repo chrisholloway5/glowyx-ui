@@ -125,8 +125,8 @@ export default {
   ],
   variants: { axes: { line: ["solid", "dashed", "none"], depth: ["flat", "deep"] } },
   size: {
-    limit: 3_100,
-    why: "It is three parts in one file, with rings and fans, depth, items that spread anew without falling out of step, and a glide to rest that a moving link can't be hit without.",
+    limit: 3_200,
+    why: "It is three parts in one file, with rings and fans, depth, items that spread anew without falling out of step, a speed and a direction that change without a jump, and a glide to rest that a moving link can't be hit without.",
   },
   accessibility:
     'Each ring is a list, so a screen reader says how many items there are: name it with `aria-label`. Give icons and pictures a name, or hide the ring with `aria-hidden="true"` and say it in one sentence beside it. The orbit rests under the pointer and while the keyboard is in it, so that a link can be hit. That is not enough for people who can\'t hover: give the page a button that sets `paused`.',

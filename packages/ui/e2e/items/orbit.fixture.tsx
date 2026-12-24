@@ -11,6 +11,8 @@ function Page({
   const [paused, setPaused] = useState(false);
   const [more, setMore] = useState(false);
   const [fast, setFast] = useState(false);
+  const [turned, setTurned] = useState(false);
+  const [deep, setDeep] = useState(props.depth ?? false);
   return (
     <main>
       <button type="button" onClick={() => setPaused(!paused)}>
@@ -19,13 +21,19 @@ function Page({
       <button type="button" onClick={() => setMore(!more)}>
         {more ? "Fewer" : "More"}
       </button>
+      <button type="button" onClick={() => setTurned(!turned)}>
+        Turn round
+      </button>
+      <button type="button" onClick={() => setDeep(!deep)}>
+        {deep ? "Flat" : "Deep"}
+      </button>
       <button type="button" onClick={() => setFast(!fast)}>
         {fast ? "Slower" : "Faster"}
       </button>
       <div style={{ width: size, maxWidth: "100%" }}>
-        <Orbit {...props} speed={fast ? 3 : 1} paused={paused}>
+        <Orbit {...props} depth={deep} speed={fast ? 3 : 1} paused={paused}>
           <p style={{ margin: 0, color: "var(--muted-foreground)" }}>Glowyx</p>
-          <OrbitRing aria-label="Teams" {...ring}>
+          <OrbitRing aria-label="Teams" {...ring} reverse={turned !== (ring.reverse ?? false)}>
             {(more ? [...names, "Pikework"] : names).map((name) => (
               <OrbitItem key={name} render={<button type="button" />}>
                 {name.slice(0, 2)}

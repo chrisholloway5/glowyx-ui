@@ -121,17 +121,47 @@ test("leaves muted words readable on the glow in the middle", { tag }, async ({ 
   }
 });
 
-test("takes another speed without a jump", { tag }, async ({ page }) => {
+/** How far the first item goes, in pixels, in the moment in which a button is pressed. */
+const jump = (page: Page, name: string) =>
+  page.getByRole("button", { name }).evaluate(async (button) => {
+    const at = () => {
+      const { x, y, width, height } = (
+        document.querySelector("[data-orbit-item]") as Element
+      ).getBoundingClientRect();
+      return [x + width / 2, y + height / 2] as const;
+    };
+    // Of a new frame, or what the orbit went since the last one would count too.
+    await new Promise(requestAnimationFrame);
+    const [x, y] = at();
+    (button as HTMLElement).click();
+    await Promise.resolve();
+    const [nextX, nextY] = at();
+    return Math.hypot(nextX - x, nextY - y);
+  });
+
+test("takes another speed, and turns round, without a jump", { tag }, async ({ page }) => {
+  for (const scene of ["Round", "Fan"]) {
+    const root = await open(page, scene);
+    await page.waitForTimeout(1500);
+    for (const name of ["Faster", "Turn round", "Slower", "Turn round"]) {
+      expect(await jump(page, name), `${scene}: ${name}`).toBeLessThan(1);
+    }
+    await expect.poll(() => running(root)).toBe(8);
+  }
+});
+
+test("passes on the right side of the middle when depth comes later", { tag }, async ({ page }) => {
   const root = await open(page, "Round");
-  await page.waitForTimeout(1500);
-  const { before, after } = await page
-    .getByRole("button", { name: "Faster" })
-    .evaluate((button) => {
-      const item = document.querySelector("[data-orbit-item]") as Element;
-      const before = item.getBoundingClientRect().x;
-      (button as HTMLElement).click();
-      return Promise.resolve().then(() => ({ before, after: item.getBoundingClientRect().x }));
-    });
-  expect(Math.abs(after - before)).toBeLessThan(1);
-  await expect.poll(() => running(root)).toBe(8);
+  await page.waitForTimeout(300);
+  // As if it had run for eleven seconds.
+  await root.evaluate((el) => {
+    for (const one of el.getAnimations({ subtree: true })) one.currentTime = 11_000;
+  });
+  await press(page, "Deep");
+  await page.waitForTimeout(100);
+  const found = await items(root);
+  expect(found[0]?.angle).toBeGreaterThan(130);
+  for (const { angle, layer } of found) {
+    expect(layer, `at ${Math.round(angle)} degrees`).toBe(angle > 90 && angle < 270 ? 1 : -1);
+  }
 });
