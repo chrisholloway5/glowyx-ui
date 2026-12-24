@@ -1,1 +1,111 @@
 /* Styles of the site's own that Tailwind's classes can't say. One file for each part of the site. */
+
+/* Gallery */
+
+/* A table of variables. What a cell looks like is said here, once: two hundred rows weigh a third of
+   what they would with classes on each. */
+.values-box {
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  overflow: hidden;
+}
+
+.values {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.values thead th {
+  padding: 0.625rem 1rem;
+  text-align: start;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.values tbody :is(th, td) {
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  text-align: start;
+  vertical-align: top;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.values :is(code, button) {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+/* With less room, a variable's values go under its name, each with the head of its column. */
+@container (width < 44rem) {
+  .values,
+  .values tbody {
+    display: block;
+  }
+
+  .values thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .values tbody tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.5rem 1rem;
+    border-top: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+  }
+
+  .values tbody tr:first-child {
+    border-top: 0;
+  }
+
+  .values tbody :is(th, td) {
+    border: 0;
+    padding: 0;
+  }
+
+  .values tbody :is(th, .values-wide) {
+    grid-column: 1 / -1;
+  }
+
+  .values td[data-head]::before {
+    display: block;
+    margin-bottom: 0.125rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    content: attr(data-head);
+  }
+
+  /* A screen reader has the column's head already. */
+  @supports (content: "x" / "x") {
+    .values td[data-head]::before {
+      content: attr(data-head) / "";
+    }
+  }
+}
+
+/* On a phone the head stands beside its value, or a row would be six lines tall. */
+@container (width < 22rem) {
+  .values td[data-head] {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .values td[data-head]::before {
+    flex: none;
+    width: 4rem;
+    line-height: 1.25rem;
+  }
+
+  .values tbody tr {
+    gap: 0.25rem;
+  }
+}
