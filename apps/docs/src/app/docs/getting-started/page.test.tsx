@@ -4,8 +4,11 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { wcagContrast } from "culori";
 import * as glowyx from "glowyx-ui";
+import { createElement, type ReactElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { prerender } from "react-dom/static";
 import { compile } from "tailwindcss";
+import { transformWithOxc } from "vite";
 import { beforeAll, describe, expect, it } from "vitest";
 import GettingStarted from "./page";
 import { shadcnNames } from "./shadcn-names";
@@ -108,6 +111,42 @@ describe("Getting started", () => {
     expect(css).not.toContain("prefers-color-scheme");
     // "tw:bg-primary makes no CSS"
     expect(css).not.toContain("bg-primary");
+  });
+
+  // Vite's index.html takes the script as HTML, a Next.js layout as JSX. In JSX, the lint of new
+  // Next.js apps refuses > " ' and } (react/no-unescaped-entities), and Biome's refuses
+  // dangerouslySetInnerHTML. So its strings are in backticks.
+  it("gives a dark-mode script that runs as HTML and as JSX, and passes the lint there", async () => {
+    const snippet = snippetWith("prefers-color-scheme");
+    const script = /^<script>([^<]*)<\/script>$/.exec(snippet)?.[1] ?? "";
+    expect(script).toContain("matchMedia");
+    expect(script).not.toMatch(/[>"'{}]/);
+
+    const { code } = await transformWithOxc(`const element = ${snippet}`, "layout.jsx", {
+      jsx: { runtime: "classic" },
+    });
+    const element: ReactElement = new Function("React", `${code}\nreturn element;`)({
+      createElement,
+    });
+    const rendered = /^<script>([^<]*)<\/script>$/.exec(renderToStaticMarkup(element))?.[1] ?? "";
+
+    for (const source of [script, rendered]) {
+      const turnsDark = (saved: string | null, systemIsDark: boolean) => {
+        const root = document.createElement("html");
+        root.className = "font";
+        new Function("localStorage", "matchMedia", "document", source)(
+          { getItem: (key: string) => (key === "theme" ? saved : null) },
+          (query: string) => ({
+            matches: query === "(prefers-color-scheme: dark)" && systemIsDark,
+          }),
+          { documentElement: root },
+        );
+        expect(root.classList.contains("font")).toBe(true);
+        return root.classList.contains("dark");
+      };
+      expect([turnsDark(null, true), turnsDark(null, false)]).toEqual([true, false]);
+      expect([turnsDark("dark", false), turnsDark("light", true)]).toEqual([true, false]);
+    }
   });
 
   it("names only variables that the theme sets", () => {

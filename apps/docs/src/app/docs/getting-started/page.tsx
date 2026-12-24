@@ -36,17 +36,18 @@ const ownTheme = `:root {
   --chart-1: var(--primary);
 }`;
 
+// In backticks, because the lint of a new Next.js app refuses quotes in the text of an element.
 const followSystem = `<script>
   const saved =
-    localStorage.getItem("theme");
+    localStorage.getItem(\`theme\`);
   const system = matchMedia(
-    "(prefers-color-scheme: dark)",
+    \`(prefers-color-scheme: dark)\`,
   );
   const dark = saved
-    ? saved === "dark"
+    ? saved === \`dark\`
     : system.matches;
   document.documentElement
-    .classList.toggle("dark", dark);
+    .classList.toggle(\`dark\`, dark);
 </script>`;
 
 const scrollingLayout = `.main {
