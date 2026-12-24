@@ -6,7 +6,7 @@ import { useState } from "react";
 export default function WavesFromTheTop() {
   const [paused, setPaused] = useState(false);
   return (
-    <footer className="relative isolate flex min-h-96 w-full flex-col items-center justify-end gap-6 overflow-hidden rounded-lg px-6 pt-48 pb-8 text-center">
+    <footer className="relative isolate flex min-h-96 w-full flex-col items-center justify-end gap-6 overflow-hidden rounded-lg px-6 pt-60 pb-8 text-center">
       <Waves paused={paused} style={{ rotate: "180deg" }} />
       <p className="max-w-md font-extrabold font-stretch-expanded text-3xl tracking-tight">
         Ready when you are
