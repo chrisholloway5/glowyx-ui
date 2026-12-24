@@ -257,7 +257,7 @@ const looks = {
     ground: "border-transparent bg-primary",
     veil: "bg-primary/70",
   },
-  // White has 5.9:1 or more on all of it, by day and by night, measured in Chromium.
+  // White has 5.8:1 or more on it in light and in dark mode, measured in Chromium with the default colours.
   gradient: {
     text: "text-white",
     ground:
