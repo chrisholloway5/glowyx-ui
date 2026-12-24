@@ -62,3 +62,20 @@ test("a few weeks stand at the start, beside their names", async ({ page }) => {
   const middle = (box: typeof cell) => (box ? box.y + box.height / 2 : 0);
   expect(Math.abs(middle(cell) - middle(name))).toBeLessThan(1);
 });
+
+test("the number stays before its unit in a right-to-left page", async ({ page }) => {
+  await open(page, { dir: "rtl" });
+  await day(page, "Months", "2026-02-10").hover();
+  const label = page.locator('[data-slot="chart-tooltip-label"]');
+  await expect(label).toContainText("4 km");
+  const [number, unit] = await label.evaluate((el) => {
+    const text = el.firstChild as Text;
+    return ["4", "k"].map((letter) => {
+      const range = document.createRange();
+      range.setStart(text, text.data.indexOf(letter));
+      range.setEnd(text, text.data.indexOf(letter) + 1);
+      return range.getBoundingClientRect().left;
+    });
+  });
+  expect(number).toBeLessThan(unit ?? 0);
+});

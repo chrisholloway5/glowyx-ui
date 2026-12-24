@@ -31,7 +31,7 @@ import {
   slot,
 } from "./calendar-heatmap-grid.js";
 import { ChartFigure, ChartFigurePlot, type ChartFigureProps } from "./chart-figure.js";
-import { ChartScaleLegend } from "./chart-scale-legend.js";
+import { ChartScaleLegend, type ChartScaleLegendProps } from "./chart-scale-legend.js";
 import { ChartTooltip } from "./chart-tooltip.js";
 import { MarkAction } from "./mark-action.js";
 
@@ -83,6 +83,8 @@ export interface CalendarHeatmapOwnProps extends Omit<ChartFigureProps, "animate
   legend?: boolean | undefined;
   /** What stands at the ends of the steps. Default "Less" and "More". */
   legendWords?: readonly [string, string] | undefined;
+  /** What a screen reader says of a step in the legend. Default "0 to 40", and "80 and over" for one without an end. */
+  rangeLabel?: ChartScaleLegendProps["rangeLabel"] | undefined;
   /** What a row of the table for screen readers is. Default "months", with their sums and best days. */
   table?: "months" | "days" | undefined;
   /** Default "Total". */
@@ -112,8 +114,14 @@ export type CalendarHeatmapProps = CalendarHeatmapOwnProps &
 
 interface PlotProps
   extends Omit<CalendarHeatmapGridProps, "marks" | "gap" | "cell">,
-    Pick<CalendarHeatmapOwnProps, "today" | "value" | "defaultValue" | "onValueChange"> {
+    Pick<CalendarHeatmapOwnProps, "today"> {
   label: string;
+  /** The picked day. */
+  picked: string | null;
+  /** Left out where days can't be picked. */
+  onPick: ((value: string | null) => void) | undefined;
+  /** Where the cursor keeps its day while the data is away. */
+  keep: { current: string | null };
   actionText: (day: string, picked: boolean) => string;
   hintLabel: string;
   todayLabel: string;
@@ -129,9 +137,9 @@ function CalendarPlot({
   size,
   today,
   todayLabel,
-  value,
-  defaultValue,
-  onValueChange,
+  picked,
+  onPick,
+  keep,
   actionText,
   hintLabel,
   textOf,
@@ -144,10 +152,8 @@ function CalendarPlot({
   const nameOf = (day: number) => formatDate(dates[day] as string, { locale, dateStyle: "full" });
   const isToday = (day: number) => dates[day] === today;
 
-  const [picked, setPicked] = useOwnState(value, defaultValue ?? null, onValueChange);
-  const canPick = value !== undefined || defaultValue !== undefined || onValueChange !== undefined;
   const pickedAt = picked === null ? -1 : dates.indexOf(picked);
-  const pick = (day: number) => setPicked(day === pickedAt ? null : (dates[day] as string));
+  const pick = (day: number) => onPick?.(day === pickedAt ? null : (dates[day] as string));
 
   const plotRef = useRef<HTMLDivElement>(null);
   const isMirrored = () =>
@@ -173,7 +179,8 @@ function CalendarPlot({
     },
     step: (from, key) => dayStep(days, blocks, view, isMirrored())(from, key),
     textAt: (day) => `${nameOf(day)}: ${textOf(day)}${isToday(day) ? `, ${todayLabel}` : ""}`,
-    onPick: canPick ? pick : undefined,
+    onPick: onPick && pick,
+    place: keep,
   });
   const { active, index, show, hide, inUse, byPointer } = cursor;
   useEffect(() => {
@@ -222,7 +229,8 @@ function CalendarPlot({
             title={nameOf(active)}
             rows={[
               {
-                label: textOf(active),
+                // Set apart, or a right-to-left page writes "km 5".
+                label: `\u2068${textOf(active)}\u2069`,
                 value: "",
                 ...(kind >= 0
                   ? { swatch: "bar", index: kind, color: categories?.[kind]?.color }
@@ -235,7 +243,7 @@ function CalendarPlot({
           />
         ) : null}
       </ChartFigurePlot>
-      {canPick ? (
+      {onPick ? (
         <MarkAction
           slot={`${slot}-action`}
           text={index === null ? hintLabel : nameOf(index)}
@@ -304,6 +312,7 @@ export const CalendarHeatmap = forwardRef<HTMLElement, CalendarHeatmapProps>(
       showTotal = false,
       legend = true,
       legendWords,
+      rangeLabel,
       table = "months",
       totalLabel = "Total",
       highestLabel = "Highest day",
@@ -330,6 +339,11 @@ export const CalendarHeatmap = forwardRef<HTMLElement, CalendarHeatmapProps>(
     const values = useMemo(() => days.map((day) => day.value), [days]);
     const scale = useMemo(() => colorSteps(values, options), [values, options]);
     const pointer = useRef<Pick<ChartCursor, "show" | "hide"> | null>(null);
+    // Both here and not in the plot, which goes while the data is away.
+    const keep = useRef<string | null>(null);
+    const [picked, setPicked] = useOwnState(value, defaultValue ?? null, onValueChange);
+    const canPick =
+      value !== undefined || defaultValue !== undefined || onValueChange !== undefined;
     const connect = useCallback((cursor: Pick<ChartCursor, "show" | "hide">) => {
       pointer.current = cursor;
     }, []);
@@ -430,12 +444,13 @@ export const CalendarHeatmap = forwardRef<HTMLElement, CalendarHeatmapProps>(
       >
         {showTotal && !categories ? (
           <p data-slot={`${slot}-total`} className="font-medium text-sm">
-            {full(sum)}
+            <bdi>{full(sum)}</bdi>
           </p>
         ) : null}
         <CalendarPlot
           {...{ days, blocks, view, size, scale, categories, showDays, locale, today, todayLabel }}
-          {...{ value, defaultValue, onValueChange, actionText, hintLabel, connect }}
+          {...{ picked, keep, actionText, hintLabel, connect }}
+          onPick={canPick ? setPicked : undefined}
           label={props.label}
           weekStartsOn={firstDay}
           textOf={(day) => textOf(days[day] as HeatmapDay)}
@@ -452,6 +467,7 @@ export const CalendarHeatmap = forwardRef<HTMLElement, CalendarHeatmapProps>(
               words={legendWords}
               noValue={missing !== null}
               noValueLabel={noValueLabel}
+              rangeLabel={rangeLabel}
             />
           )
         ) : null}

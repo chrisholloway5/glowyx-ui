@@ -13,7 +13,13 @@ if (root) {
   createRoot(root).render(
     <div style={{ width: 340, display: "grid", gap: 24 }}>
       <CalendarHeatmap data={year} label="Weeks" locale="en-GB" />
-      <CalendarHeatmap data={year.slice(0, 90)} view="months" label="Months" locale="en-GB" />
+      <CalendarHeatmap
+        data={year.slice(0, 90)}
+        view="months"
+        valueLabel="{value} km"
+        label="Months"
+        locale="en-GB"
+      />
       <CalendarHeatmap data={year.slice(0, 40)} label="Few weeks" locale="en-GB" />
     </div>,
   );

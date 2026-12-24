@@ -136,6 +136,23 @@ describe("CalendarHeatmap", () => {
     expect(onValueChange).toHaveBeenLastCalledWith(null);
   });
 
+  it("keeps the picked day and the reader's place while the data is away", async () => {
+    const { rerender } = render(chart({ defaultValue: null }));
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowUp}{Enter}{ArrowUp}");
+    rerender(chart({ defaultValue: null, data: [], loading: true }));
+    rerender(chart({ defaultValue: null }));
+    expect(slots("picked")).toHaveLength(1);
+    expect(said()).toBe("Tuesday, 31 March 2026: Nothing");
+    await userEvent.keyboard("{ArrowDown}");
+    expect(screen.getByRole("button", { name: /^Deselect Wednesday, 1 April/ })).toBeVisible();
+  });
+
+  it("takes the words for the steps of its key", () => {
+    render(chart({ rangeLabel: (from, to) => `${from} bis ${to}` }));
+    expect(slots("legend-range")[0]).toHaveTextContent("0 commits bis 2 commits");
+  });
+
   it("finds the day under a pointer, and none in the free corner", () => {
     // Two weeks of seven days, from Friday to Thursday.
     vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 20, 70));

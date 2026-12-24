@@ -61,6 +61,7 @@ const calendarHeatmapProps = {
     default: '["Less", "More"]',
     description: "What stands at the two ends of the steps.",
   },
+  rangeLabel: heatmapRows.rangeLabel,
   table: {
     type: '"months" | "days"',
     default: '"months"',
