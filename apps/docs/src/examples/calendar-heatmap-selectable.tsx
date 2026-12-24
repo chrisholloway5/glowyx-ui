@@ -8,11 +8,11 @@ const people = ["Support", "Design", "Platform"];
 /** The reports of each day: none on many, up to three on some. */
 const reports = Array.from({ length: 120 }, (_, day) => ({
   date: addDays("2026-02-01", day),
-  value: [0, 2, 1, 0, 3, 1, 0, 0][(day * 3) % 8] ?? 0,
+  value: [0, 2, 1, 0, 3, 1, 0, 0][((day * day) % 31) % 8] ?? 0,
 }));
 
 export default function CalendarHeatmapSelectable() {
-  const [day, setDay] = useState<string | null>("2026-05-29");
+  const [day, setDay] = useState<string | null>("2026-05-25");
   const count = reports.find(({ date }) => date === day)?.value ?? 0;
 
   return (

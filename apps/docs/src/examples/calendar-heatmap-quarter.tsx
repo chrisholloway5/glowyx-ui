@@ -8,12 +8,17 @@ import {
   CardTitle,
 } from "glowyx-ui";
 
-const kilometres = [5, 0, 8, 0, 6, 14, 0, 5, 0, 9, 0, 7, 16, 0, 6, 0, 8, 3, 0, 18, 0];
-const runs = Array.from({ length: 92 }, (_, day) => ({
-  date: addDays("2026-10-01", day),
-  // The sensor was at the repair shop for three days.
-  value: day > 44 && day < 48 ? null : (kilometres[(day * 5) % kilometres.length] ?? 0),
-}));
+/** From Monday to Sunday: short runs on some days, the long one on Sunday. */
+const plan = [0, 6, 3, 8, 0, 4, 13];
+const runs = Array.from({ length: 92 }, (_, day) => {
+  const planned = plan[(day + 3) % 7] ?? 0;
+  const skipped = day % 11 === 4;
+  return {
+    date: addDays("2026-10-01", day),
+    // The watch was at the repair shop for three days.
+    value: day > 44 && day < 48 ? null : planned === 0 || skipped ? 0 : planned + (day % 5),
+  };
+});
 
 export default function CalendarHeatmapQuarter() {
   return (
