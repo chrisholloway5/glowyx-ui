@@ -274,7 +274,6 @@ export default {
     "week view",
     "planner",
     "booking calendar",
-    "timetable",
   ],
   imports: [
     "EventCalendar",
