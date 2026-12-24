@@ -89,7 +89,7 @@ function ownRatio({ width, height }: PhotoCollageItem): CSSProperties | undefine
 
 /** Drawn over the picture, since what lies outside a photo is cut off. Two lines show on any picture. */
 const pressClasses =
-  "absolute inset-0 block size-full cursor-pointer rounded-none border-0 bg-transparent p-0 outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-xl focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:after:border-[3px] focus-visible:after:border-ring focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-background";
+  "absolute inset-0 block size-full cursor-pointer rounded-none border-0 bg-transparent p-0 focus-visible:outline-hidden after:pointer-events-none after:absolute after:inset-0 after:rounded-xl focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:after:border-[3px] focus-visible:after:border-ring focus-visible:after:inset-ring-2 focus-visible:after:inset-ring-background";
 
 /** The photos of a post or a message, as one tidy block however many there are. */
 export const PhotoCollage = forwardRef<HTMLDivElement, PhotoCollageProps>(function PhotoCollage(

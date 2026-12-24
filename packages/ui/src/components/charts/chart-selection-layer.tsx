@@ -64,7 +64,7 @@ export function SelectionLayer({
           // biome-ignore lint/suspicious/noArrayIndexKey: boxes have no names, and only their places change
           key={i}
           data-slot={`${slot}-selection-box`}
-          className="absolute min-h-px min-w-px border border-primary bg-primary/10 [print-color-adjust:exact] forced-colors:border-[Highlight] forced-colors:bg-transparent dark:shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_35%,transparent)]"
+          className="absolute min-h-px min-w-px border border-primary bg-primary/10 [print-color-adjust:exact] forced-colors:border-[Highlight] forced-colors:bg-transparent shadow-[0_0_8px_color-mix(in_oklch,var(--primary)_calc(35%_*_var(--glow-dark,0)),transparent)]"
           style={{
             left: percent(box.left),
             top: percent(box.top),
