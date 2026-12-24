@@ -26,6 +26,8 @@ let written = "";
 /** What was there before somebody else wrote last. */
 let former: { ground: string; written: string } | undefined;
 let observer: MutationObserver | undefined;
+/** How often somebody else was answered without a pause. */
+let answers = 0;
 
 /** As the browser gives a title back. */
 const plain = (title: string) => title.replace(/[\t\n\f\r ]+/g, " ").replace(/^ | $/g, "");
@@ -55,12 +57,25 @@ function write() {
   written = document.title;
 }
 
+/**
+ * Answers somebody else's title. Another script that insists on its own, such as a second copy of this
+ * file, would answer back for ever, and the page would hang: after a few times it has its way.
+ */
+function answer() {
+  if (answers === 0) {
+    setTimeout(() => {
+      answers = 0;
+    });
+  }
+  if (++answers <= 5) write();
+}
+
 function add(layer: Layer) {
   if (layers.length === 0) {
     ground = document.title;
     written = ground;
     former = undefined;
-    observer = new MutationObserver(write);
+    observer = new MutationObserver(answer);
     observer.observe(document.head, { childList: true, subtree: true, characterData: true });
   }
   look();

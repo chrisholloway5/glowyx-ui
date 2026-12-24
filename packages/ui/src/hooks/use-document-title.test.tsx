@@ -95,6 +95,28 @@ describe("useDocumentTitle", () => {
     expect(document.title).toBe("Inbox");
   });
 
+  it("gives in to a script that insists on its own title, or the page would hang", async () => {
+    render(<Title title={count(3)} />);
+    let answers = 0;
+    // As a second copy of this hook would do it.
+    const other = new MutationObserver(() => {
+      if (answers < 200 && !document.title.startsWith("*")) {
+        answers++;
+        document.title = `* ${document.title}`;
+      }
+    });
+    other.observe(document.head, { childList: true, subtree: true, characterData: true });
+    document.title = "Settings";
+    await heard();
+    expect(answers).toBeGreaterThan(0);
+    expect(answers).toBeLessThan(20);
+    other.disconnect();
+    await heard();
+    document.title = "Profile";
+    await heard();
+    expect(document.title).toBe("(3) Profile");
+  });
+
   it("writes nothing for null or for the title that is there", async () => {
     const set = vi.spyOn(document, "title", "set");
     const { rerender } = render(<Title title={null} />);
