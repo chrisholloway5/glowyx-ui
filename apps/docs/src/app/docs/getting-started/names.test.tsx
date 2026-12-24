@@ -210,8 +210,7 @@ describe("the hooks for your own CSS", () => {
     );
     const count = (selector: string) => document.querySelectorAll(selector).length;
     expect(count('[data-slot="dialog-title"]')).toBe(1);
-    // The frames lane renames the slot: take the old name out once it is in.
-    expect(count('[data-slot="dialog-backdrop"], [data-slot="dialog-overlay"]')).toBe(1);
+    expect(count('[data-slot="dialog-backdrop"]')).toBe(1);
     expect(count("[data-glowyx-aurora]")).toBe(1);
     expect(count("[data-glowyx-gradient-text]")).toBe(1);
   });

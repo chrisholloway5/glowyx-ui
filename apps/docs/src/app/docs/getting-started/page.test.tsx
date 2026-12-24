@@ -10,10 +10,7 @@ import { shadcnNames } from "./shadcn-names";
 
 const styles = join(import.meta.dirname, "../../../../../../packages/ui/src/styles");
 
-// What the page names already and another lane of 0.1.0 brings. Delete this list, and the
-// places that read it, once the package exports them all.
-const landing = ["DirectionProvider", "SelectFieldLabel", "./button"];
-const exported = new Set([...Object.keys(glowyx), ...landing]);
+const exported = new Set(Object.keys(glowyx));
 
 let html: string;
 let snippets: string[];
@@ -98,7 +95,7 @@ describe("Getting started", () => {
       ([, path]) => `./${path}`,
     );
     expect(paths).toContain("./button");
-    expect(paths.filter((path) => !(path in exports) && !landing.includes(path))).toEqual([]);
+    expect(paths.filter((path) => !(path in exports))).toEqual([]);
   });
 
   // A code block is 356px wide on a 390px phone: 39 characters, less its padding. A URL can't break.
@@ -137,7 +134,6 @@ describe("Getting started", () => {
     );
     const theirs = parts(shadcnNames.flatMap((row) => row.shadcn));
     expect(theirs.length).toBeGreaterThan(0);
-    // SelectLabel is still here until its rename lands.
-    expect(theirs.filter((name) => name in glowyx && name !== "SelectLabel")).toEqual([]);
+    expect(theirs.filter((name) => name in glowyx)).toEqual([]);
   });
 });
