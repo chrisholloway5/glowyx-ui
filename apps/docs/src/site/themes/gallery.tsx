@@ -1,18 +1,21 @@
 "use client";
 
 import { cn } from "cn";
-import { Input, Label, Toggle } from "glowyx-ui";
+import { Button, buttonVariants, Input, Label, Toggle } from "glowyx-ui";
+import { Palette, Shuffle } from "lucide-react";
 import { type ReactNode, useDeferredValue, useId, useMemo, useState } from "react";
 import { chipClass, swatchClass, swatchRingClass, swatchToggleClass } from "../chosen";
 import { findPieces, type NameRow } from "../find-pieces";
 import { useListQuery } from "../list-query";
 import { PartLink } from "../prose";
 import { SiteLink } from "../site-link";
+import { keptIn } from "../theme/apply";
 import { type Corner, corners, type Hue, hues } from "./hues";
 import { PresetScene } from "./preset-scene";
 import { Swatch } from "./swatch";
 import type { ClassCard, ThemeCard, ThemeCards } from "./theme-list.ts";
-import { UseTheme } from "./use-theme";
+import { cardLink, ThemePlate } from "./theme-plate";
+import { wear } from "./use-theme";
 
 const NAMES = ["hue", "corner", "contrast"];
 
@@ -21,66 +24,6 @@ const FILTER_FROM = 12;
 
 const hrefOf = (id: string) => `/docs/themes/${id}/`;
 const count = (number: number, one: string) => `${number} ${one}${number === 1 ? "" : "es"}`;
-
-const cardLink =
-  "rounded-sm font-extrabold font-stretch-expanded tracking-tight underline-offset-4 focus-visible:outline-hidden hover:underline focus-visible:ring-[3px] focus-visible:ring-ring";
-
-/** The colours of a theme on what an app is made of, drawn once for each card, so without a component. */
-function Scene() {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex flex-1 flex-col gap-3 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-xs"
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-semibold text-xl tabular-nums">1,284</span>
-        <span className="rounded-[calc(var(--radius)*4)] bg-accent px-2 py-0.5 font-medium text-accent-foreground text-xs">
-          +12%
-        </span>
-      </div>
-      <div className="flex min-h-14 flex-1 items-end gap-1.5">
-        {["h-1/2", "h-4/5", "h-3/5", "h-full", "h-2/3"].map((height, at) => (
-          <span
-            key={height}
-            className={cn("flex-1 rounded-t-[calc(var(--radius)*0.3)]", height)}
-            style={{ background: `var(--chart-${at + 1})` }}
-          />
-        ))}
-      </div>
-      <div className="flex items-center gap-2">
-        <span className="flex h-5 w-9 justify-end rounded-full bg-primary p-0.5">
-          <span className="size-4 rounded-full bg-primary-foreground" />
-        </span>
-        <span className="h-5 flex-1 rounded-[calc(var(--radius)*0.5)] border border-input bg-background" />
-        <span className="size-5 rounded-full bg-success" />
-        <span className="size-5 rounded-full bg-warning" />
-        <span className="size-5 rounded-full bg-destructive" />
-      </div>
-    </div>
-  );
-}
-
-/** A theme that wears itself: its page, its words, and as its button the one that puts it on the site. */
-function ThemePlate({ theme, onSay }: { theme: ThemeCard; onSay: (message: string) => void }) {
-  const { id, title, description } = theme;
-  return (
-    <li
-      data-wears={id}
-      className="flex min-w-0 flex-col gap-4 rounded-xl border border-border bg-background p-5 text-foreground only:col-span-full only:max-w-xl [.wireframe_&]:grayscale"
-    >
-      <div className="flex min-h-20 flex-col gap-1">
-        <h3 className="text-2xl leading-tight">
-          <SiteLink href={hrefOf(id)} className={cardLink}>
-            {title}
-          </SiteLink>
-        </h3>
-        <p className="text-muted-foreground text-sm">{description}</p>
-      </div>
-      <Scene />
-      <UseTheme id={id} title={title} onSay={onSay} />
-    </li>
-  );
-}
 
 function CardWords({ id, title, description }: { id: string; title: string; description: string }) {
   return (
@@ -95,8 +38,12 @@ function CardWords({ id, title, description }: { id: string; title: string; desc
   );
 }
 
-/** As the label of a field beside it. */
-const legend = "mb-2 font-medium text-sm leading-5";
+/** One corner of a box, as a filter shows it. */
+const cornerDrawn: Record<Corner, string> = {
+  square: "",
+  soft: "rounded-ss-[4px]",
+  round: "rounded-ss-full",
+};
 
 const grid = "grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-5";
 
@@ -161,16 +108,17 @@ function Part({
 }: {
   id: string;
   title: string;
-  lead: string;
+  /** Without one, the title is for screen readers alone: the page has said it already. */
+  lead?: string;
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-6">
-      <div className="flex max-w-3xl flex-col gap-1">
+    <section aria-labelledby={id} className={cn("flex flex-col gap-6", lead && "not-first:mt-6")}>
+      <div className={lead ? "flex max-w-3xl flex-col gap-1" : "sr-only"}>
         <h2 id={id} className="font-bold font-stretch-expanded text-2xl tracking-tight">
           {title}
         </h2>
-        <p className="text-muted-foreground">{lead}</p>
+        {lead ? <p className="text-muted-foreground">{lead}</p> : null}
       </div>
       {children}
     </section>
@@ -242,41 +190,64 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
   );
   const clear = () => change({ q: "", values: { hue: "", corner: "", contrast: "" } });
 
+  const isPart = parts.filter(([, , number]) => number > 0).length > 1;
+
+  /** Another one than the site wears, from those on show if there are several. */
+  function surprise() {
+    const several = ofColour.length > 2 ? ofColour : themes;
+    const now = keptIn("theme")?.id ?? "theme";
+    const others = several.filter(({ id }) => id !== now);
+    const theme = others[Math.floor(Math.random() * others.length)];
+    if (theme) void wear(theme, setSaid);
+  }
+
   return (
-    <div className="flex flex-col gap-12">
-      {parts.filter(([, , number]) => number > 0).length > 1 ? (
-        <nav aria-label="On this page" className="-mt-6 print:hidden">
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {parts.map(([id, title, number]) =>
-              number > 0 ? (
-                <li key={id}>
-                  <PartLink to={id}>{title}</PartLink>{" "}
-                  <span className="text-muted-foreground tabular-nums">{number}</span>
-                </li>
-              ) : null,
-            )}
-          </ul>
-        </nav>
-      ) : null}
+    <div className="flex flex-col gap-5 sm:gap-8">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 print:hidden">
+        {isPart ? (
+          <nav aria-label="On this page">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {parts.map(([id, title, number]) =>
+                number > 0 ? (
+                  <li key={id}>
+                    <PartLink to={id}>{title}</PartLink>{" "}
+                    <span className="text-muted-foreground tabular-nums">{number}</span>
+                  </li>
+                ) : null,
+              )}
+            </ul>
+          </nav>
+        ) : null}
+        <div className="flex flex-wrap items-center gap-2">
+          <SiteLink href="/theme/" className={buttonVariants({ variant: "outline", size: "sm" })}>
+            <Palette aria-hidden="true" /> Make your own
+          </SiteLink>
+          {themes.length > 2 ? (
+            <Button variant="ghost" size="sm" onClick={surprise} data-needs-script="">
+              <Shuffle aria-hidden="true" /> Surprise me
+            </Button>
+          ) : null}
+        </div>
+      </div>
       {total >= FILTER_FROM ? (
-        <search className="flex flex-col gap-4 rounded-xl border border-border p-4 sm:p-5">
-          <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
-            <div className="flex min-w-0 grow basis-56 flex-col gap-2">
-              <Label htmlFor={inputId} className="leading-5">
+        <search className="flex flex-col gap-2 border-border border-y py-3" data-needs-script="">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="min-w-0 grow basis-44">
+              <Label htmlFor={inputId} className="sr-only">
                 Find a theme or a style
               </Label>
               <Input
                 id={inputId}
                 type="search"
                 autoComplete="off"
-                placeholder="forest, print, shadow"
+                placeholder="Forest, print, shadow"
                 value={q}
                 onValueChange={(next) => change({ q: next })}
               />
             </div>
             <fieldset className="min-w-0">
-              <legend className={legend}>Colour</legend>
-              <div className="flex min-h-10 flex-wrap items-center sm:gap-1">
+              <legend className="sr-only">Colour</legend>
+              <div className="-mx-1 flex min-h-10 flex-wrap items-center">
                 {(Object.keys(hues) as Hue[])
                   .filter((id) => there.hues.has(id))
                   .map((id) => (
@@ -287,7 +258,7 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
                       title={hues[id].title}
                       pressed={hue === id}
                       onPressedChange={(on) => change({ values: { hue: on ? id : "" } })}
-                      className={cn(swatchToggleClass, "max-sm:size-7")}
+                      className={cn(swatchToggleClass, "max-sm:size-8")}
                     >
                       <span
                         className={cn("size-6 rounded-full", swatchClass, swatchRingClass)}
@@ -297,37 +268,42 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
                   ))}
               </div>
             </fieldset>
-            <fieldset className="min-w-0">
-              <legend className={legend}>Corners</legend>
-              <div className="flex min-h-10 flex-wrap items-center gap-1">
-                {(Object.keys(corners) as Corner[])
-                  .filter((id) => there.corners.has(id))
-                  .map((id) => (
-                    <Toggle
-                      key={id}
-                      size="sm"
-                      pressed={corner === id}
-                      onPressedChange={(on) => change({ values: { corner: on ? id : "" } })}
-                      className={chipClass}
-                    >
-                      {corners[id]}
-                    </Toggle>
-                  ))}
-              </div>
-            </fieldset>
-            <fieldset className="min-w-0">
-              <legend className={legend}>Contrast</legend>
-              <div className="flex min-h-10 items-center">
-                <Toggle
-                  size="sm"
-                  pressed={strict}
-                  onPressedChange={(on) => change({ values: { contrast: on ? "high" : "" } })}
-                  className={chipClass}
-                >
-                  7:1 or more
-                </Toggle>
-              </div>
-            </fieldset>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 max-sm:gap-x-1">
+              <fieldset className="min-w-0">
+                <legend className="sr-only">Corners</legend>
+                <div className="flex flex-wrap items-center gap-1">
+                  {(Object.keys(corners) as Corner[])
+                    .filter((id) => there.corners.has(id))
+                    .map((id) => (
+                      <Toggle
+                        key={id}
+                        size="sm"
+                        pressed={corner === id}
+                        onPressedChange={(on) => change({ values: { corner: on ? id : "" } })}
+                        className={cn(chipClass, "gap-2")}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "size-3 border-current border-s-2 border-t-2 max-sm:hidden",
+                            cornerDrawn[id],
+                          )}
+                        />
+                        {corners[id]}
+                      </Toggle>
+                    ))}
+                </div>
+              </fieldset>
+              <Toggle
+                size="sm"
+                pressed={strict}
+                onPressedChange={(on) => change({ values: { contrast: on ? "high" : "" } })}
+                className={chipClass}
+                title="Every word at 7:1 or more, by day and by night"
+              >
+                7:1 <span className="max-sm:sr-only">contrast</span>
+              </Toggle>
+            </div>
           </div>
           <p role="status" className="text-muted-foreground text-sm empty:hidden">
             {words.trim() || narrowed ? `${shown} of ${total}` : ""}
@@ -354,11 +330,7 @@ export function ThemeGallery({ themes, presets, modes, styles }: ThemeCards) {
       {/* Alone on the page they have its own heading. */}
       {total === themes.length ? plates : null}
       {ofColour.length > 0 && total > themes.length ? (
-        <Part
-          id="themes"
-          title="Themes"
-          lead="Each card wears its own theme, in the mode of this page. Its button puts the theme on the whole site."
-        >
+        <Part id="themes" title="Themes">
           {plates}
         </Part>
       ) : null}

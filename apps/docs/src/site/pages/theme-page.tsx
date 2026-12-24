@@ -1,6 +1,7 @@
 import type { ThemeItem } from "../../content/item.ts";
 import { ownPages } from "../../content/pages.ts";
 import { REGISTRY_URL } from "../../content/site.ts";
+import { items } from "../../lists/items.ts";
 import { pairsOf } from "../../theme/pairs.ts";
 import { inMode } from "../../theme/theme-file.ts";
 import { CodeBlock } from "../code-block";
@@ -13,6 +14,8 @@ import { ContrastList } from "../themes/contrast-list";
 import { cut, type MeasuredMode, markRows } from "../themes/contrast-rows.ts";
 import { hardest } from "../themes/facts.ts";
 import { PlainTheme } from "../themes/plain-code";
+import { near, wheelOf } from "../themes/theme-list.ts";
+import { ThemePlate } from "../themes/theme-plate";
 import { ThemeShow, type ValueRow } from "../themes/theme-show";
 import { UseTheme } from "../themes/use-theme";
 import { ValueTable } from "../themes/value-table";
@@ -20,6 +23,8 @@ import { noteSections } from "./sections";
 
 /** Whether the maker has its page yet. */
 const maker = !ownPages.find(({ path }) => path === "/theme/")?.soon;
+
+const wheel = wheelOf(items, readTheme);
 
 /** Each variable once, with its values. The page draws, tables and prints them from this one list. */
 const rowsOf = ({ light, dark }: ThemeTokens): ValueRow[] =>
@@ -122,6 +127,7 @@ export function ThemePage({ item }: { item: ThemeItem }) {
   const [light, dark] = [measured("light"), measured("dark")];
   const [day, night] = [hardest(light.pairs), hardest(dark.pairs)];
   const radius = tokens.light["--radius"];
+  const others = near(wheel, item.id);
   return (
     <DocsPage
       title={item.title}
@@ -174,7 +180,28 @@ export function ThemePage({ item }: { item: ThemeItem }) {
           content: <ValueTable rows={rows} caption={`The variables of ${item.title}`} />,
         },
       ]}
-      foot={<PageFoot item={item} />}
+      foot={
+        <>
+          {others.length > 0 ? (
+            <section aria-labelledby="near" className="flex flex-col gap-5 print:hidden">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h2 id="near" className="font-bold text-2xl tracking-tight">
+                  Themes close to it
+                </h2>
+                <TextLink href="/docs/themes/" className="text-sm">
+                  All {wheel.length} themes
+                </TextLink>
+              </div>
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))] gap-5 xl:grid-cols-3">
+                {others.map(({ id, title, description }) => (
+                  <ThemePlate key={id} theme={{ id, title, description }} />
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          <PageFoot item={item} />
+        </>
+      }
     />
   );
 }

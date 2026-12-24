@@ -13,6 +13,23 @@ let latest = 0;
 export const wornMessage = (title: string) =>
   `The site now uses ${title}. Back to ours is at the top of the page.`;
 
+/** Puts a theme on the whole site, and says what happened. */
+export async function wear(
+  { id, title }: { id: string; title: string },
+  say: (message: string) => void,
+): Promise<void> {
+  latest += 1;
+  const mine = latest;
+  try {
+    const theme = await loadTheme(id);
+    if (mine !== latest) return;
+    showTheme(theme);
+    say(id === "theme" ? "The site is back in its own theme." : wornMessage(title));
+  } catch {
+    if (mine === latest) say(`${title} couldn't be loaded. Try again.`);
+  }
+}
+
 export interface UseThemeProps
   extends Omit<ComponentPropsWithoutRef<typeof Button>, "onClick" | "children"> {
   /** A colour theme's: "theme" is our own. */
@@ -31,21 +48,10 @@ export function UseTheme({ id, title, onSay, className, ...props }: UseThemeProp
   const say = onSay ?? setSaid;
 
   async function press() {
+    if (!on && !ours) return wear({ id, title }, say);
     latest += 1;
-    const mine = latest;
-    if (on || ours) {
-      showTheme(null);
-      say("The site is back in its own theme.");
-      return;
-    }
-    try {
-      const theme = await loadTheme(id);
-      if (mine !== latest) return;
-      showTheme(theme);
-      say(wornMessage(title));
-    } catch {
-      if (mine === latest) say(`${title} couldn't be loaded. Try again.`);
-    }
+    showTheme(null);
+    say("The site is back in its own theme.");
   }
 
   return (

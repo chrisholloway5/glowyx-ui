@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { showTheme } from "../theme/apply";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { keptIn, showTheme } from "../theme/apply";
 import { ThemeGallery } from "./gallery";
 import type { ThemeCard, ThemeCards } from "./theme-list.ts";
 
@@ -85,6 +85,23 @@ describe("ThemeGallery", () => {
   it("has no filter for a handful of pieces", () => {
     render(<ThemeGallery {...cards} themes={cards.themes.slice(0, 1)} />);
     expect(screen.queryByRole("search")).toBeNull();
+  });
+
+  it("leads to the maker, and picks another theme for whoever can't choose", async () => {
+    vi.stubGlobal("fetch", async () => new Response("/* Some */html:root{--primary:red}"));
+    render(<ThemeGallery {...cards} />);
+    expect(screen.getByRole("link", { name: "Make your own" }).getAttribute("href")).toMatch(
+      /\/theme\/?$/,
+    );
+    const seen = new Set<string | undefined>();
+    for (let press = 0; press < 5; press += 1) {
+      const before = keptIn("theme")?.id ?? "theme";
+      fireEvent.click(screen.getByRole("button", { name: "Surprise me" }));
+      await waitFor(() => expect(keptIn("theme")?.id ?? "theme").not.toBe(before));
+      seen.add(keptIn("theme")?.id);
+    }
+    expect(seen.size).toBeGreaterThan(1);
+    vi.unstubAllGlobals();
   });
 
   it("puts a theme on, and takes it off with a second press", async () => {

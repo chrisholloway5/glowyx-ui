@@ -46,6 +46,22 @@ export const shownOn = (sort: ThemeSort, css: string) => {
   };
 };
 
+/** The colour themes round the colour wheel, and then the greys. */
+export const wheelOf = (items: readonly Item[], read: (id: string) => string): ThemeItem[] =>
+  items
+    .filter((item): item is ThemeItem => item.kind === "theme" && themeSort(item.id) === "theme")
+    .map((item) => ({ item, place: factsOf(tokensOf(read(item.id))).place }))
+    .sort((a, b) => a.place - b.place)
+    .map(({ item }) => item);
+
+/** The themes that stand nearest to one, on both sides of it: what its page ends with. */
+export function near(wheel: readonly ThemeItem[], id: string, count = 3): ThemeItem[] {
+  const others = wheel.filter((item) => item.id !== id);
+  const at = wheel.findIndex((item) => item.id === id);
+  const from = Math.max(0, Math.min(at - (count >> 1), others.length - count));
+  return others.slice(from, from + count);
+}
+
 /** Our own theme first, then around the colour wheel. `read` gives the file of a theme. */
 export function themeCards(items: readonly Item[], read: (id: string) => string): ThemeCards {
   const all = items.filter((item): item is ThemeItem => item.kind === "theme");

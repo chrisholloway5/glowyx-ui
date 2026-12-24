@@ -39,6 +39,13 @@ describe("themePages", () => {
     expect(routes.has("generated/theme-css/mode-paper.css")).toBe(false);
   });
 
+  it("brings the colours of the themes that a theme's page ends with", () => {
+    // A made-up theme has no file, so only our own stands on the wheel.
+    const routes = themePages([...themes.filter(({ id }) => id === "theme"), made("theme-sea")]);
+    expect(routes.get("generated/theme-css/theme-sea.css")).toContain('[data-wears="theme"]');
+    expect(routes.has("generated/theme-css/theme.css")).toBe(false);
+  });
+
   it("writes nothing for a library without a theme", () => {
     expect(themePages(all.filter(({ kind }) => kind !== "theme")).size).toBe(0);
   });

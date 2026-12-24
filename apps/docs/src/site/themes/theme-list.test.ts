@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ThemeItem } from "../../content/item.ts";
-import { shownOn, themeCards } from "./theme-list.ts";
+import { near, shownOn, themeCards, wheelOf } from "./theme-list.ts";
 
 const item = (id: string, title = id): ThemeItem => ({
   kind: "theme",
@@ -53,6 +53,25 @@ describe("themeCards", () => {
   it("gives a piece whose file isn't there yet a card without classes", () => {
     const [card] = themeCards([item("preset-to-come")], () => "").presets;
     expect(card).toMatchObject({ count: 0, shown: [] });
+  });
+});
+
+describe("near", () => {
+  const wheel = wheelOf(
+    Object.keys(files).map((id) => item(id)),
+    (id) => files[id] ?? "",
+  );
+  const five = ["a", "b", "c", "d", "e"].map((id) => item(id));
+
+  it("goes round the colours and leaves out what is no theme of colours", () => {
+    expect(ids(wheel)).toEqual(["theme-lava", "theme-sea", "theme", "theme-ash"]);
+  });
+
+  it("gives those on both sides of a theme, and never the theme itself", () => {
+    expect(ids(near(five, "c"))).toEqual(["b", "d", "e"]);
+    expect(ids(near(five, "a"))).toEqual(["b", "c", "d"]);
+    expect(ids(near(five, "e"))).toEqual(["b", "c", "d"]);
+    expect(near(five.slice(0, 1), "a")).toEqual([]);
   });
 });
 

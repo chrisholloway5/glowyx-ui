@@ -1,7 +1,9 @@
 import type { ThemeItem } from "../../../apps/docs/src/content/item.ts";
 import { itemHref, type ThemeSort, themeSort } from "../../../apps/docs/src/content/kinds.ts";
+import { near, wheelOf } from "../../../apps/docs/src/site/themes/theme-list.ts";
+import { tokensOf } from "../../../apps/docs/src/theme/theme-file.ts";
 import { docsPage, entryImport, pageFileOf, route, templateImport } from "./route.ts";
-import { cardsCss, classCss, classFile } from "./theme-classes.ts";
+import { cardsCss, classCss, classFile, themeText, wornCss } from "./theme-classes.ts";
 import type { PageWriter } from "./types.ts";
 
 const CARDS = "generated/theme-cards.css";
@@ -14,29 +16,43 @@ const templates: Readonly<Record<ThemeSort, readonly [name: string, file: string
   style: ["StylePage", "preset-page"],
 };
 
-function pagesOf(item: ThemeItem): [string, string][] {
+/** The CSS that a page wears beside the site's: the classes of a preset or a style, and the themes close to a theme. */
+function cssOf({ id }: ThemeItem, wheel: readonly ThemeItem[]): string {
+  const sort = themeSort(id);
+  if (sort === "preset" || sort === "style") return classCss(id);
+  if (sort === "mode") return "";
+  return near(wheel, id)
+    .map((other) => wornCss(other.id, tokensOf(themeText(other.id))))
+    .join("");
+}
+
+function pagesOf(item: ThemeItem, wheel: readonly ThemeItem[]): [string, string][] {
   const sort = themeSort(item.id);
   const [name, file] = templates[sort];
-  const classes = sort === "preset" || sort === "style";
+  const css = cssOf(item, wheel);
   const page: [string, string] = [
     pageFileOf(item),
     route({
       path: itemHref(item),
       imports: [
-        ...(classes ? [`import "@/${classFile(item.id)}";`] : []),
+        ...(css ? [`import "@/${classFile(item.id)}";`] : []),
         entryImport(item),
         templateImport(name, file),
       ],
       page: `<${name} item={item} />`,
     }),
   ];
-  return classes ? [page, [classFile(item.id), classCss(item.id)]] : [page];
+  return css ? [page, [classFile(item.id), css]] : [page];
 }
 
 /** The gallery of themes, presets, modes and styles, and the page of each. */
 export const themePages: PageWriter = (all) => {
   const themes = all.filter((item): item is ThemeItem => item.kind === "theme");
   if (themes.length === 0) return new Map();
+  const wheel = wheelOf(
+    themes.filter(({ id }) => themeText(id)),
+    themeText,
+  );
   return new Map([
     [
       docsPage("themes"),
@@ -47,6 +63,6 @@ export const themePages: PageWriter = (all) => {
       }),
     ],
     [CARDS, cardsCss(themes)],
-    ...themes.flatMap(pagesOf),
+    ...themes.flatMap((item) => pagesOf(item, wheel)),
   ]);
 };
