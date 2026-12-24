@@ -46,12 +46,17 @@ const fit = "[data-slot=skeleton-fit][data-loading]";
 const kept = "[data-skeleton=keep]";
 /** All that has no kept element in it and isn't in one. */
 const covered = `${fit}:not(:has(${kept})),${fit} :not(:has(${kept}),${kept},${kept} *)`;
-/** The largest of these: a mask on each of them leaves the kept elements alone. */
-const outermost = `${fit}:not(:has(${kept})),${fit} :not(:has(${kept}),${kept},${kept} *,:not(:has(${kept}),${kept}) *)`;
-/** What becomes one block, with all that is in it. */
+/** WebKit draws nothing of these when they have a mask. So their cells get it. */
+const groups = "thead,tbody,tfoot,tr";
+/** The largest of the covered: a mask on each of them leaves the kept elements alone. */
+const outermost = `${fit}:not(:has(${kept})),${fit} :not(:has(${kept}),${kept},${kept} *,${groups},:not(:has(${kept}),${kept},${groups}) *)`;
+/**
+ * What becomes one block, with all that is in it, unless a kept element is. The link is one with
+ * `buttonVariants()`, which has no data-slot.
+ */
 const block =
-  ":is(button,input,select,textarea,img,svg,video,canvas,[role=button],[role=checkbox],[role=switch],[role=radio],[role=combobox],[data-slot=avatar],[data-slot=badge],[data-slot=kbd],[data-skeleton=block])";
-const blocks = `${fit} ${block}:not(${kept},${kept} *)`;
+  ":is(button,a.glowyx.inline-flex,input,select,textarea,img,svg,video,canvas,[role=button],[role=checkbox],[role=switch],[role=radio],[role=combobox],[data-slot=avatar],[data-slot=badge],[data-slot=kbd],[data-slot=number-field-group],[data-slot=combobox-frame],[data-slot=progress-track],[data-slot=slider-track],[data-skeleton=block])";
+const blocks = `${fit} ${block}:not(${kept},${kept} *,:has(${kept}))`;
 const within = (selector: string, state: string) =>
   selector.replaceAll(fit, `${fit}[data-animation=${state}]`);
 
@@ -73,6 +78,10 @@ const fitCss = [
   `@media (prefers-reduced-motion:reduce){${blocks}{background-color:var(--muted)!important}}`,
   `${blocks} *,${blocks}::before,${blocks}::after{visibility:hidden!important}`,
   `${blocks}::placeholder{color:transparent!important}`,
+  // Words painted by a background, as in GradientText, would still show round their bar.
+  `${fit} [class*=bg-clip-text]:not(${kept},${kept} *){background-image:none!important}`,
+  // The browser draws these in its accent colour, and without their appearance they have no size.
+  `${fit} :is([type=checkbox],[type=radio],[type=range]):not(${kept},${kept} *){filter:grayscale(1) opacity(0.3)}`,
   // The picture moves out of its box, which stays.
   `${fit} :is(img,video,canvas):not(${kept},${kept} *){object-position:-9999px 0!important}`,
   `${fit} svg:not(${kept},${kept} *){border-radius:0.25rem}`,
@@ -429,8 +438,9 @@ export const SkeletonFit = forwardRef<HTMLElement, SkeletonFitProps>(function Sk
       ...props,
       children: (
         <>
-          {children}
+          {/* First, or in React 18 the content wouldn't be the last child, and space-y-* moves it. */}
           {loading && <Css name="fit">{fitCss}</Css>}
+          {children}
         </>
       ),
     },

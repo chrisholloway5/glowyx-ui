@@ -2,19 +2,24 @@ import {
   Avatar,
   AvatarFallback,
   Button,
+  buttonVariants,
   Card,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
+  GradientText,
   Input,
   SkeletonCards,
   SkeletonFit,
   SkeletonRows,
   SkeletonText,
+  Slider,
   Table,
   TableBody,
   TableCell,
+  TableHead,
+  TableHeader,
   TableRow,
 } from "glowyx-ui";
 import { type ReactNode, useState } from "react";
@@ -148,5 +153,40 @@ createRoot(document.getElementById("root") as HTMLElement).render(
       </section>
     </SkeletonFit>
     <Red id="shown picture" />
+
+    <SkeletonFit loading animation="shimmer">
+      <Table aria-label="Kept head">
+        <TableHeader data-skeleton="keep">
+          <TableRow>
+            <TableHead>Order</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>
+              <span data-testid="words under a kept head">Words of an order</span>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </SkeletonFit>
+
+    <SkeletonFit loading animation="none" data-testid="colours">
+      <a href="#start" className={buttonVariants()} data-testid="link button">
+        Start
+      </a>
+      <h2 style={{ fontSize: 40 }}>
+        <GradientText data-testid="gradient">Glyphs</GradientText>
+      </h2>
+      <Slider defaultValue={40} aria-label="Volume" />
+      <input type="checkbox" defaultChecked aria-label="Native" data-testid="native" />
+      {/* biome-ignore lint/a11y/useSemanticElements: a button can't hold a card's heading. */}
+      <div role="button" tabIndex={0} data-testid="card to press">
+        <b data-testid="kept in a button" data-skeleton="keep">
+          Orders
+        </b>
+        <i data-testid="beside it">12</i>
+      </div>
+    </SkeletonFit>
   </main>,
 );

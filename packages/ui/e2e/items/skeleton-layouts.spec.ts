@@ -160,6 +160,44 @@ test("a shimmer in a table hides no row", { tag: "@engines" }, async ({ page }) 
   expect(Math.min(...data)).toBeLessThan(245);
 });
 
+test("a shimmer hides no row under a kept head", { tag: "@engines" }, async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    for (const animation of document.getAnimations()) {
+      animation.pause();
+      animation.currentTime = 0;
+    }
+  });
+  // Not the whole cell: the line of the row would do for a bar.
+  const words = page.getByTestId("words under a kept head");
+  const { data } = await sharp(await words.screenshot())
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  // The bar is a little darker than the page, which is over 250.
+  expect(Math.min(...data)).toBeLessThan(245);
+});
+
+test("no colour of the content shows through", { tag: "@engines" }, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page);
+  const muted = await computedColor(page, "var(--muted)");
+  const fit = page.getByTestId("colours");
+  expect(await css(page.getByTestId("link button"), "background-color")).toBe(muted);
+  // Its words are painted by its background.
+  expect(await css(page.getByTestId("gradient"), "background-image")).toBe("none");
+  expect(await css(fit.locator("[data-slot=slider-track]"), "background-color")).toBe(muted);
+  await expect(fit.locator("[data-slot=slider-range]")).toBeHidden();
+  expect(await css(page.getByTestId("native"), "filter")).toContain("grayscale(1)");
+});
+
+test("a kept element stays in something that would be one block", async ({ page }) => {
+  await open(page);
+  await expect(page.getByTestId("kept in a button")).toBeVisible();
+  expect(await css(page.getByTestId("beside it"), "text-decoration-line")).toBe("line-through");
+  expect(await css(page.getByTestId("card to press"), "background-color")).toBe("rgba(0, 0, 0, 0)");
+});
+
 test("nothing moves with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page);
