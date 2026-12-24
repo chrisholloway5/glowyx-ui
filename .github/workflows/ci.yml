@@ -21,6 +21,7 @@ jobs:
   detect:
     name: Detect code
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       has_code: ${{ steps.check.outputs.has_code }}
       shards: ${{ steps.check.outputs.shards }}
@@ -53,6 +54,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,6 +76,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -96,6 +99,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -114,6 +118,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -149,6 +154,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -171,6 +177,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -188,6 +195,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -206,6 +214,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -221,7 +230,7 @@ jobs:
       - run: npm ci
       - run: npm run sync
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/repo/browsers.sh chromium
       - run: npx playwright test --project=pieces --workers=2 --shard=${{ matrix.part }}/${{ needs.detect.outputs.shards }}
       # One of each sort of picture. docs.yml takes them all after the merge, where a mistake holds nothing back.
       - if: matrix.part == 1
@@ -232,6 +241,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -247,7 +257,7 @@ jobs:
       - run: npm ci
       - run: npm run sync
       - run: npm run build
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: bash scripts/repo/browsers.sh chromium firefox webkit
       - run: npx playwright test --project=package --project=items --project=items-firefox --project=items-webkit --shard=${{ matrix.part }}/${{ needs.detect.outputs.browser_shards }}
 
   docs:
@@ -255,6 +265,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -289,6 +300,7 @@ jobs:
     name: Docs site in a browser (${{ matrix.part }} of 2)
     needs: docs
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -310,7 +322,7 @@ jobs:
         with:
           name: docs-site
           path: apps/docs/out
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/repo/browsers.sh chromium
       - run: npx playwright test --project=docs --shard=${{ matrix.part }}/2
 
   pages:
@@ -318,6 +330,7 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_code == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -348,7 +361,7 @@ jobs:
           key: glowyx-pictures-${{ github.run_id }}
           restore-keys: glowyx-pictures-
       # Share images are drawn in it, from those pictures.
-      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/repo/browsers.sh chromium
       # As docs.yml builds it, which looks for dead links and for those that would leave the site.
       - run: npm run docs:build
         env:
@@ -377,6 +390,7 @@ jobs:
       ]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
