@@ -77,6 +77,14 @@ test("prints from inside a dialog", { tag }, async ({ page }) => {
   expect(await page.getByTestId("ticket").boundingBox()).toMatchObject({ x: 0, y: 0 });
 });
 
+/** The width and height of each sheet, in points. */
+const sheetsOf = async (page: Page) => {
+  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString("latin1");
+  return Array.from(pdf.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g), (match) =>
+    match.slice(1).map(Number),
+  );
+};
+
 test("an auto sheet is as long as the element, and the page stays where it was", async ({
   page,
 }) => {
@@ -85,13 +93,20 @@ test("an auto sheet is as long as the element, and the page stays where it was",
   await scroller.evaluate((element) => element.scrollTo(0, 150));
   await print(page, "label", { page: "80mm auto", margin: "3mm" });
   expect(await scroller.evaluate((element) => element.scrollTop)).toBe(150);
-  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString("latin1");
-  const sheets = Array.from(pdf.matchAll(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/g), (match) =>
-    match.slice(1).map(Number),
-  );
+  const sheets = await sheetsOf(page);
   expect(sheets).toHaveLength(1);
   // In points: 80mm, and 300px of text, a row with the canvas and two margins.
   expect(sheets[0]?.[0]).toBeCloseTo(226.8, 0);
   expect(sheets[0]?.[1]).toBeGreaterThan(285);
   expect(sheets[0]?.[1]).toBeLessThan(340);
+});
+
+test("an auto sheet fits what is hidden on the screen", async ({ page }) => {
+  await open(page);
+  await print(page, "paper", { page: "80mm auto" });
+  await expect(page.getByTestId("paper")).toBeHidden();
+  const sheets = await sheetsOf(page);
+  expect(sheets).toHaveLength(1);
+  // 300px are 225 points.
+  expect(sheets[0]?.[1]).toBeCloseTo(226, -1);
 });

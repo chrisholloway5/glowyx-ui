@@ -80,6 +80,18 @@ function Tag() {
   );
 }
 
+/** Only for paper: on the screen nobody sees it. */
+function PaperOnly() {
+  const ref = usePart<HTMLDivElement>("paper");
+  return (
+    <div style={{ display: "none" }}>
+      <div ref={ref} data-testid="paper" style={{ color: "#10a0a0" }}>
+        <p style={{ height: 300, margin: 0 }}>Shelf 7</p>
+      </div>
+    </div>
+  );
+}
+
 function InDialog() {
   const ref = usePart<HTMLDivElement>("ticket");
   return (
@@ -108,6 +120,7 @@ function App() {
           <p>Beside it</p>
         </div>
         <Tag />
+        <PaperOnly />
         <InDialog />
         <div style={{ height: 2000 }} />
       </main>

@@ -79,7 +79,7 @@ export default {
     {
       id: "print-classes",
       title: "Small changes for paper",
-      text: "Tailwind's `print:` classes work inside. Nobody can scroll on paper, so open boxes inside the element that do: `print:max-h-none print:overflow-visible`. Leave out what can only be pressed with `print:hidden`, and keep a row in one piece with `break-inside-avoid`.",
+      text: "Tailwind's `print:` classes work inside. Nobody can scroll on paper, so open boxes inside the element that do: `print:max-h-none print:overflow-visible`. Leave out what can only be pressed with `print:hidden`, and keep a row in one piece with `break-inside-avoid`. An element that is only for paper is `hidden print:block`. The length of an `auto` sheet is measured with the classes of the screen, so keep `print:` classes that make the element longer away from it.",
     },
     {
       id: "browser",

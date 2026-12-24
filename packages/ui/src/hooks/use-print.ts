@@ -108,9 +108,17 @@ function pageRule(element: HTMLElement, path: Element[], options: UsePrintOption
     sheet.remove();
     // As wide as on paper for a moment, which nobody sees. Boxes around it may scroll back by it.
     const before = element.style.cssText;
+    // What is only for paper has no height on the screen.
+    const hidden = [element, ...path].flatMap((el) =>
+      "style" in el && getComputedStyle(el).display === "none"
+        ? [{ style: (el as HTMLElement).style, css: (el as HTMLElement).style.cssText }]
+        : [],
+    );
+    for (const { style } of hidden) style.setProperty("display", "block", "important");
     const scrolled = path.map((el) => [el, el.scrollLeft, el.scrollTop] as const);
     element.style.cssText += `;position:absolute!important;width:${room}px!important;height:auto!important;max-height:none!important;transition:none!important`;
     const height = Math.max(element.offsetHeight, element.scrollHeight);
+    for (const { style, css } of hidden) style.cssText = css;
     element.style.cssText = before;
     for (const [el, left, top] of scrolled) {
       if (el.scrollLeft !== left) el.scrollLeft = left;
@@ -220,7 +228,6 @@ function openDialog(element: HTMLElement, options: UsePrintOptions, onEnd: () =>
     onEnd();
     return;
   }
-  endLast?.();
   const restore = prepare(element, options);
   const end = () => {
     if (endLast !== end) return;
@@ -298,6 +305,9 @@ export function usePrint(
       }
       await loaded(element);
       if (!element.isConnected) return;
+      // The print before may be this hook's own, and its end says that nothing prints.
+      endLast?.();
+      setPrinting(true);
       open = true;
       openDialog(element, newest(), () => setPrinting(false));
     } finally {

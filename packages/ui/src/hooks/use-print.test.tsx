@@ -141,6 +141,18 @@ describe("usePrint", () => {
     expect(hook.printing).toBe(false);
   });
 
+  it("is printing during a second print too, where the first has not ended yet", async () => {
+    vi.spyOn(navigator, "vendor", "get").mockReturnValue("Apple Computer, Inc.");
+    render(<Page />);
+    await print();
+    await print();
+    expect(printed).toHaveBeenCalledTimes(2);
+    expect(hook.printing).toBe(true);
+    expect(document.querySelectorAll("style")).toHaveLength(1);
+    fireEvent.keyDown(document.body);
+    expect(hook.printing).toBe(false);
+  });
+
   it("ends with the next press where no event tells of the end", async () => {
     dialog = () => {};
     render(<Page />);
