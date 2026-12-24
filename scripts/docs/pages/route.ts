@@ -1,7 +1,7 @@
 /** What the writers of pages share: the text of a route. */
 import type { DrawnItem, HookItem, PageItem } from "../../../apps/docs/src/content/item.ts";
 import { isDrawn, itemHref, kinds } from "../../../apps/docs/src/content/kinds.ts";
-import { controlId, TEXT } from "../../../apps/docs/src/site/panel/control.ts";
+import { controlId } from "../../../apps/docs/src/site/panel/control.ts";
 import { type Panel, panelOf } from "../panel/scene.ts";
 
 /** The first line of every written file. */
@@ -55,11 +55,13 @@ export default function Page() {
 }
 
 /** The live panel as a page's prop: its scene, and the id of each control by part and prop. */
-function panelProp({ scene, controls }: Panel): string {
+function panelProp({ scene, controls }: Panel, item: DrawnItem | HookItem): string {
+  const tables = "props" in item ? item.props : [];
   const ids: Record<string, Record<string, string>> = {};
   for (const { part, prop } of controls) {
-    // The words between two tags are no prop of its table.
-    if (prop !== TEXT) ids[part] = { ...ids[part], [prop]: controlId(part, prop) };
+    // The words between two tags have a control, but seldom a row that could lead to it.
+    if (!tables.some(({ component, rows }) => component === part && prop in rows)) continue;
+    ids[part] = { ...ids[part], [prop]: controlId(part, prop) };
   }
   return ` panel={{ Panel, scene: ${quote(scene)}, controls: ${JSON.stringify(ids)} }}`;
 }
@@ -93,7 +95,7 @@ export function withExamples(
         ...(panel ? [`import Panel from "@/generated/panels/${id}.tsx";`] : []),
         ...(variants ? [`import { Variants } from "./variants";`] : []),
       ],
-      page: `<${template.name} item={item} examples={{ ${drawn} }}${variants ? " variants={Variants}" : ""}${panel ? panelProp(panel) : ""} />`,
+      page: `<${template.name} item={item} examples={{ ${drawn} }}${variants ? " variants={Variants}" : ""}${panel ? panelProp(panel, item) : ""} />`,
     }),
   ];
   if (!variants) return [page];

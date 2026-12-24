@@ -74,6 +74,9 @@ describe("generatedFiles", () => {
     expect(button).toContain('import Panel from "@/generated/panels/button.tsx";');
     expect(button).toContain('"variant":"control-Button-variant"');
     expect(button).not.toContain("-children");
+    // Its table has a row for the words.
+    const skipLink = files.get(page("components/skip-link")) ?? "";
+    expect(skipLink).toContain('"children":"control-SkipLink-children"');
     for (const item of all) {
       if (!("examples" in item)) continue;
       const folder = item.kind === "hook" ? "hooks" : "components";
