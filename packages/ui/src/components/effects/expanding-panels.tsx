@@ -67,7 +67,7 @@ const styles = [
   `${panel}[data-open] ${part("shade")}{opacity:0}`,
   `${part("body")}{box-sizing:border-box;flex:none;width:var(--glowyx-expanding-panels-open);max-height:100%;`,
   "display:grid;overflow:hidden}",
-  `${part("words")}{box-sizing:border-box;grid-area:1/1;min-width:0;padding:1.25rem}`,
+  `${part("words")}{box-sizing:border-box;grid-area:1/1;min-width:0;padding:1.25rem;overflow-wrap:anywhere}`,
   `${panel}[data-open] ${part("body")}{overflow:hidden auto}`,
   `${pictured} ${part("words")}{padding-top:5rem}`,
   // Behind the words and as high as they are. Not positioned, so that the button can cover the panel.
@@ -207,7 +207,12 @@ export const ExpandingPanels = forwardRef<HTMLElement, ExpandingPanelsProps>(
       (next: string, details: ExpandingPanelsDetails) => {
         forget();
         if (details.reason === "press") setAsked(next, details);
-        else timer.current = window.setTimeout(() => setAsked(next, details), rest);
+        else
+          timer.current = window.setTimeout(() => {
+            // Somebody who types or tabs in the open panel would lose their place with it.
+            const row = (details.event.target as Element).closest(part("row"));
+            if (!row?.querySelector(`${part("content")} :focus-visible`)) setAsked(next, details);
+          }, rest);
       },
       [forget, setAsked],
     );

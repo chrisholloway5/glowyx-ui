@@ -130,6 +130,17 @@ test("keeps many of them 48px wide, and brings the open one into sight", async (
     .toBe(true);
 });
 
+test("a word that is longer than the panel wraps", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await open(page, "LongWord");
+  const [body, title] = [
+    await boxOf(page.locator("[data-expanding-panels-body]")),
+    await boxOf(page.locator("[data-expanding-panels-title]")),
+  ];
+  expect(title.x + title.width).toBeLessThanOrEqual(body.x + body.width);
+  expect(title.height).toBeGreaterThan(40);
+});
+
 test("one alone fills the row", async ({ page }) => {
   await open(page, "Alone");
   const [width] = await widths(page);

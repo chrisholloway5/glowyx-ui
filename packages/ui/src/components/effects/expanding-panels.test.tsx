@@ -108,6 +108,23 @@ describe("Expanding Panels", () => {
     expect(open()).toEqual(["Coast"]);
   });
 
+  it("doesn't take the panel away from under the keyboard", () => {
+    vi.useFakeTimers();
+    show();
+    const rests = () => {
+      fireEvent.pointerEnter(panelOf("Lake"), { pointerType: "mouse" });
+      act(() => void vi.advanceTimersByTime(200));
+      fireEvent.pointerLeave(panelOf("Lake"), { pointerType: "mouse" });
+    };
+    const link = screen.getByRole("link", { name: "Walks in the coast" });
+    act(() => link.focus());
+    rests();
+    expect(open()).toEqual(["Coast"]);
+    act(() => link.blur());
+    rests();
+    expect(open()).toEqual(["Lake"]);
+  });
+
   it("doesn't open for the focus alone", () => {
     show();
     act(() => button("Lake").focus());

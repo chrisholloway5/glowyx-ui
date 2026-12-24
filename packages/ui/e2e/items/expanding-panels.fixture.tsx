@@ -35,3 +35,11 @@ export function Many() {
 export function Alone() {
   return <ExpandingPanels>{draw(1)}</ExpandingPanels>;
 }
+
+export function LongWord() {
+  return (
+    <ExpandingPanels>
+      <ExpandingPanel value="a" title="Donaudampfschifffahrtsgesellschaft" />
+    </ExpandingPanels>
+  );
+}
