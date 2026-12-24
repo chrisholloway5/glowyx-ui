@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -108,7 +108,44 @@ describe("SplitButton", () => {
     expect(onClick).toHaveReturnedWith("squash");
   });
 
-  it("leaves the choice to an owner", async () => {
+  it("shows the first way when the chosen one is gone, so that it always has words", () => {
+    const draw = (items: Record<string, string>) => (
+      <SplitButton items={items} defaultValue="rebase">
+        <SplitButtonAction name="way" />
+        <SplitButtonMenu label="Ways to merge" />
+      </SplitButton>
+    );
+    const { rerender } = render(draw(ways));
+    expect(button("Rebase")).toHaveValue("rebase");
+    rerender(draw({ merge: ways.merge, squash: ways.squash }));
+    expect(button("Merge all changes")).toHaveValue("merge");
+    rerender(draw(ways));
+    expect(button("Rebase")).toHaveValue("rebase");
+  });
+
+  it("says the words of an item that is pressed on its icon", async () => {
+    render(
+      <SplitButton
+        items={{
+          merge: "Merge",
+          squash: (
+            <>
+              <svg data-testid="icon" aria-hidden="true" />
+              Squash
+            </>
+          ),
+        }}
+      >
+        <SplitButtonAction>Merge the changes</SplitButtonAction>
+        <SplitButtonMenu label="Ways to merge" />
+      </SplitButton>,
+    );
+    await userEvent.click(button("Ways to merge"));
+    await userEvent.click(await screen.findByTestId("icon"));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Squash"));
+  });
+
+  it("leaves the choice to an owner, and says nothing that isn't so", async () => {
     render(
       <SplitButton items={ways} value="rebase">
         <SplitButtonAction />
@@ -118,6 +155,9 @@ describe("SplitButton", () => {
     await userEvent.click(button("Ways to merge"));
     await userEvent.click(await screen.findByRole("menuitemradio", { name: "Squash and merge" }));
     expect(button("Rebase")).toBeInTheDocument();
+    // Longer than an announcement waits.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 700)));
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 
   it("blocks both parts while it loads, and keeps the focus", async () => {

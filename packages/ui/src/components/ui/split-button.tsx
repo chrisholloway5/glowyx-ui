@@ -9,6 +9,7 @@ import {
   type ReactNode,
   type RefObject,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -118,7 +119,12 @@ export const SplitButton = forwardRef<HTMLElement, SplitButtonProps>(function Sp
   const shape = useRef<HTMLElement>(null);
   const ref = useMergedRefs(shape, forwardedRef);
   const [ownValue, setOwnValue] = useState(defaultValue);
-  const value = valueProp ?? ownValue ?? (items && Object.keys(items)[0]);
+  const wanted = valueProp ?? ownValue;
+  // The first one in place of one that isn't there (any more), or the button would have no words.
+  const value =
+    items && (wanted === undefined || !Object.hasOwn(items, wanted))
+      ? Object.keys(items)[0]
+      : wanted;
 
   const context = useMemo(
     () => ({
@@ -165,7 +171,7 @@ export const SplitButton = forwardRef<HTMLElement, SplitButtonProps>(function Sp
 /** All labels in one place of a grid, so that the button is always as wide as the longest. */
 function Labels({ items, value }: Pick<SplitButtonState, "items" | "value">) {
   return (
-    <span data-slot="split-button-labels" className="grid items-center">
+    <span data-slot="split-button-labels" className="grid items-center gap-[inherit]">
       {Object.entries(items ?? {}).map(([each, label]) => (
         <span
           key={each}
@@ -293,6 +299,13 @@ export const SplitButtonMenu = forwardRef<HTMLDivElement, SplitButtonMenuProps>(
   ) {
     const { items, value, choose, shape } = useContext(SplitButtonContext);
     const { announce, region } = useAnnounce();
+    const chosen = useRef<{ value: string; words: string } | null>(null);
+    // The focus goes back to the arrow, so nothing else says what the main part does now. Only once
+    // it does: an owner may refuse the choice, or take it over later.
+    useEffect(() => {
+      if (chosen.current && chosen.current.value === value) announce(chosen.current.words);
+      chosen.current = null;
+    }, [value, announce]);
     return (
       <>
         {trigger ?? <SplitButtonTrigger aria-label={label} />}
@@ -308,13 +321,14 @@ export const SplitButtonMenu = forwardRef<HTMLDivElement, SplitButtonMenuProps>(
               value={value ?? ""}
               onValueChange={(next, details) => {
                 choose(next, details);
-                // The focus goes back to the arrow, so nothing else says what the main part does now.
-                const chosen = items[next];
-                const spoken =
-                  typeof chosen === "string"
-                    ? chosen
-                    : (details.event.target as Element).textContent;
-                if (!details.isCanceled) announce(spoken ?? "");
+                if (details.isCanceled) return;
+                const label = items[next];
+                // The press may have been on an icon in the item.
+                const item = (details.event.target as Element).closest("[role=menuitemradio]");
+                chosen.current = {
+                  value: next,
+                  words: typeof label === "string" ? label : (item?.textContent ?? ""),
+                };
               }}
             >
               {children ??

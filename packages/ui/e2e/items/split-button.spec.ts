@@ -39,6 +39,9 @@ test("another choice changes the label and no width", async ({ page }) => {
   const main = page.getByRole("group", { name: "Merge" }).getByRole("button").first();
   await expect(main).toHaveAccessibleName("Rebase");
   const before = await box(main);
+  // An icon in a label stands as far from its words as in any button.
+  const gap = await main.evaluate((element) => getComputedStyle(element).columnGap);
+  await expect(main.locator("[data-slot=split-button-label]").first()).toHaveCSS("column-gap", gap);
   await page.getByRole("button", { name: "Ways to merge" }).press("ArrowDown");
   await page.getByRole("menuitemradio", { name: "Squash all changes and merge" }).click();
   await expect(main).toHaveAccessibleName("Squash all changes and merge");
