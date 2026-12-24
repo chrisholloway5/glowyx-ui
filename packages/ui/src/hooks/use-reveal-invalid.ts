@@ -66,7 +66,9 @@ export function useRevealInvalid<E extends HTMLElement>() {
     // The form whose submit button is being pressed. Enter in a field presses it as well.
     let pressed: HTMLFormElement | null = null;
     const onClick = (event: Event) => {
-      const button = (event.target as Element).closest<HTMLButtonElement>("button, input");
+      // The target of a script's click can be the document, which has no `closest`.
+      const target = event.target as Partial<Element>;
+      const button = target.closest?.<HTMLButtonElement>("button, input");
       if (!button?.form || !["submit", "image"].includes(button.type)) return;
       pressed = button.form;
       // The browser checks the form before this runs.

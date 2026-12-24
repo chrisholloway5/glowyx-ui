@@ -80,6 +80,16 @@ describe("useRevealInvalid", () => {
     expect(screen.getByLabelText("Note")).toHaveFocus();
   });
 
+  // A usual way to test that a click outside closes something.
+  it("lets a click on the document itself pass", () => {
+    const failed = vi.fn((event: ErrorEvent) => event.preventDefault());
+    window.addEventListener("error", failed);
+    render(<Sections />);
+    fireEvent.click(document);
+    window.removeEventListener("error", failed);
+    expect(failed).not.toHaveBeenCalled();
+  });
+
   it("stops listening when the section goes", () => {
     const removed = vi.spyOn(document, "removeEventListener");
     const { unmount } = render(<Sections />);
