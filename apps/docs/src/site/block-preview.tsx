@@ -10,7 +10,7 @@ export function BlockPreview({
   label,
 }: {
   slug: string;
-  files: string[];
+  files: readonly string[];
   label: string;
 }) {
   const Block = blocks[slug];

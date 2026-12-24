@@ -3,7 +3,7 @@ import { componentDocs } from "../content/components";
 import { TextLink } from "./prose";
 
 /** Components by name, with commas between them, each linked to its page if it has one. */
-export function ComponentLinks({ slugs }: { slugs: string[] }) {
+export function ComponentLinks({ slugs }: { slugs: readonly string[] }) {
   return slugs.map((slug, i) => {
     const doc = componentDocs.find((entry) => entry.slug === slug);
     return (
