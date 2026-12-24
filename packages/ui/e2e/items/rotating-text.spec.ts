@@ -300,3 +300,33 @@ test("the old word is gone when the light has crossed", async ({ page }) => {
   // Not only out of its window: a slanted letter left a sliver on the edge.
   expect(await heldAt(root, 600)).toEqual(["hidden", "visible"]);
 });
+
+test("without a rest, a word has cooled when its turn ends", async ({ page }) => {
+  const root = await open(page, "NoRest");
+  await expect(root.locator("[data-state=in]")).toBeAttached();
+  const { lit, turn, colours } = await root.evaluate(async (el) => {
+    const find = (name: string) =>
+      el
+        .getAnimations({ subtree: true })
+        .find((a) => (a as CSSAnimation).animationName === `glowyx-rotating-text-${name}`);
+    // Not in the frame between two turns, which has neither.
+    while (!find("ink") || !find("clock")) await new Promise(requestAnimationFrame);
+    const [ink, clock] = [find("ink"), find("clock")];
+    ink?.pause();
+    clock?.pause();
+    const word = el.querySelector("[data-state=in] [data-rotating-text-ink]") as Element;
+    const colours = [0, 560].map((at) => {
+      if (ink) ink.currentTime = at;
+      return getComputedStyle(word).color;
+    });
+    return {
+      lit: ink?.effect?.getComputedTiming().endTime,
+      turn: clock?.effect?.getComputedTiming().endTime,
+      colours: [...colours, getComputedStyle(el).color],
+    };
+  });
+  expect(turn).toBeCloseTo(560);
+  expect(lit).toBeCloseTo(560);
+  expect(colours[0]).not.toBe(colours[2]);
+  expect(colours[1]).toBe(colours[2]);
+});

@@ -41,7 +41,8 @@ const styles = [
   `${root} [data-state=out] [data-rotating-text-hold]{animation:glowyx-rotating-text-close-hold ${wipe} forwards}`,
   `${root} [data-state=in]{animation:glowyx-rotating-text-open ${wipe}}`,
   `${root} [data-state=in] [data-rotating-text-hold]{animation:glowyx-rotating-text-open-hold ${wipe}}`,
-  `${root} [data-state=in] [data-rotating-text-ink]{animation:glowyx-rotating-text-ink ${cooling}s ease-out}`,
+  // Never longer than the word's turn: the next change draws it in plain ink.
+  `${root} [data-state=in] [data-rotating-text-ink]{animation:glowyx-rotating-text-ink min(${cooling}s,var(--glowyx-rotating-text-total)) ease-out}`,
   `${root} [data-rotating-text-beam]{animation:glowyx-rotating-text-beam ${wipe}}}`,
   // Asked to stop, it finishes the change it is in and stops the clock, so whole words are left. Out
   // of sight, everything holds where it is. Important, because the rules above are more specific.
