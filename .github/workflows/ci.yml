@@ -60,6 +60,11 @@ jobs:
       - run: npm run docs:build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # As docs.yml builds it for GitHub Pages. Last, because it replaces the site that the tests open.
+      - run: npm run docs:build
+        env:
+          DOCS_BASE_PATH: /glowyx-ui
+          REGISTRY_BASE_URL: https://chrisholloway5.github.io/glowyx-ui
 
   react18:
     name: Component tests (React 18)
