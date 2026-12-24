@@ -109,6 +109,10 @@
       "types": "./dist/components/ui/breadcrumbs.d.ts",
       "default": "./dist/components/ui/breadcrumbs.js"
     },
+    "./breadcrumbs-menu": {
+      "types": "./dist/components/ui/breadcrumbs-menu.d.ts",
+      "default": "./dist/components/ui/breadcrumbs-menu.js"
+    },
     "./button": {
       "types": "./dist/components/ui/button.d.ts",
       "default": "./dist/components/ui/button.js"
@@ -477,6 +481,10 @@
       "types": "./dist/components/icons/menu-close-icon.d.ts",
       "default": "./dist/components/icons/menu-close-icon.js"
     },
+    "./menubar": {
+      "types": "./dist/components/ui/menubar.d.ts",
+      "default": "./dist/components/ui/menubar.js"
+    },
     "./money": {
       "types": "./dist/lib/money.d.ts",
       "default": "./dist/lib/money.js"
@@ -516,6 +524,10 @@
     "./overflow-list": {
       "types": "./dist/components/ui/overflow-list.d.ts",
       "default": "./dist/components/ui/overflow-list.js"
+    },
+    "./pager": {
+      "types": "./dist/components/ui/pager.d.ts",
+      "default": "./dist/components/ui/pager.js"
     },
     "./pagination": {
       "types": "./dist/components/ui/pagination.d.ts",
@@ -660,6 +672,10 @@
     "./scroll-box": {
       "types": "./dist/components/ui/scroll-box.d.ts",
       "default": "./dist/components/ui/scroll-box.js"
+    },
+    "./scroll-fade": {
+      "types": "./dist/components/ui/scroll-fade.d.ts",
+      "default": "./dist/components/ui/scroll-fade.js"
     },
     "./scroll-range": {
       "types": "./dist/lib/scroll-range.d.ts",

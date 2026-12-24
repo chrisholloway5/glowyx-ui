@@ -134,9 +134,9 @@ export interface PagerOwnProps {
   /** The words it writes itself, for another language. */
   labels?: Partial<PagerLabels> | undefined;
   /** The language of its numbers. Default: the reader's own. */
-  locale?: Intl.LocalesArgument;
+  locale?: Intl.LocalesArgument | undefined;
   /** PagerRange, PagerSize, PagerJump or anything else. They stand before the buttons. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 export type PagerProps = PagerOwnProps & Omit<PartProps<"nav">, keyof PagerOwnProps>;
 

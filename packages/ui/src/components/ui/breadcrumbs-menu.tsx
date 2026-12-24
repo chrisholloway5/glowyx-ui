@@ -33,7 +33,7 @@ export interface BreadcrumbsEntry {
   /** Its address. Without one it is text, and greyed in a menu. */
   href?: string | undefined;
   /** Stands before the label. */
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
   /** In a menu of neighbours, marks the one people are in. The last entry of a trail needs no mark. */
   current?: boolean | undefined;
 }

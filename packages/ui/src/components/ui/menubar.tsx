@@ -36,7 +36,7 @@ export interface MenubarOwnProps {
    */
   overflow?: "menu" | "scroll" | undefined;
   /** The word for the menu that holds what has no room. Default "More". */
-  moreLabel?: ReactNode;
+  moreLabel?: ReactNode | undefined;
 }
 export type MenubarProps = MenubarOwnProps & BaseMenubar.Props;
 
@@ -184,7 +184,7 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(function Menubar
 
 export type MenubarMenuProps = Omit<BaseMenu.Root.Props, "children"> & {
   /** A `MenubarTrigger` and a `MenuContent`. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 };
 
 /** One menu of the bar, with the props of `Menu`: a `MenubarTrigger` and a `MenuContent` go inside. */

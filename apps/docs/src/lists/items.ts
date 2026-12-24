@@ -27,6 +27,7 @@ import borderBeamItem from "../content/items/border-beam.ts";
 import bottomNavItem from "../content/items/bottom-nav.ts";
 import boxGeometryItem from "../content/items/box-geometry.ts";
 import breadcrumbsItem from "../content/items/breadcrumbs.ts";
+import breadcrumbsMenuItem from "../content/items/breadcrumbs-menu.ts";
 import buttonItem from "../content/items/button.ts";
 import buttonGroupItem from "../content/items/button-group.ts";
 import buttonVariantsItem from "../content/items/button-variants.ts";
@@ -294,6 +295,7 @@ import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
 import menuItem from "../content/items/menu.ts";
 import menuCloseIconItem from "../content/items/menu-close-icon.ts";
+import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import moneyItem from "../content/items/money.ts";
 import nativeSelectItem from "../content/items/native-select.ts";
@@ -308,6 +310,7 @@ import otpFieldItem from "../content/items/otp-field.ts";
 import overflowListItem from "../content/items/overflow-list.ts";
 import overlayFrameItem from "../content/items/overlay-frame.ts";
 import pageLookItem from "../content/items/page-look.ts";
+import pagerItem from "../content/items/pager.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
@@ -355,6 +358,7 @@ import sampleTasksItem from "../content/items/sample-tasks.ts";
 import scrambleTextItem from "../content/items/scramble-text.ts";
 import scrollAreaItem from "../content/items/scroll-area.ts";
 import scrollBoxItem from "../content/items/scroll-box.ts";
+import scrollFadeItem from "../content/items/scroll-fade.ts";
 import scrollRangeItem from "../content/items/scroll-range.ts";
 import scrollToStartItem from "../content/items/scroll-to-start.ts";
 import searchHighlightItem from "../content/items/search-highlight.ts";
@@ -569,9 +573,12 @@ export const items: readonly Item[] = [
   backToTopItem,
   bottomNavItem,
   breadcrumbsItem,
+  breadcrumbsMenuItem,
   collapsibleItem,
   commandItem,
+  menubarItem,
   navListItem,
+  pagerItem,
   paginationItem,
   skipLinkItem,
   tabNavItem,
@@ -582,6 +589,7 @@ export const items: readonly Item[] = [
   overflowListItem,
   resizablePanelsItem,
   scrollAreaItem,
+  scrollFadeItem,
   separatorItem,
   stackItem,
   alertDialogItem,

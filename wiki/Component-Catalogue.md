@@ -90,9 +90,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Back to Top](https://chrisholloway5.github.io/glowyx-ui/docs/components/back-to-top/) | A button that shows up on long pages and brings people back to the start. |
 | [Bottom Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/bottom-nav/) | The three to five main places of an app, at the bottom of a phone's screen. |
 | [Breadcrumbs](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs/) | The trail of pages that leads to the current one. |
+| [Breadcrumbs Menu](https://chrisholloway5.github.io/glowyx-ui/docs/components/breadcrumbs-menu/) | A trail that folds its middle into a menu when there is no room, and fits a phone. |
 | [Collapsible](https://chrisholloway5.github.io/glowyx-ui/docs/components/collapsible/) | One section that opens and closes from a trigger. |
 | [Command](https://chrisholloway5.github.io/glowyx-ui/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
+| [Menubar](https://chrisholloway5.github.io/glowyx-ui/docs/components/menubar/) | File, Edit, View: a row of menus for apps that work like a desktop program. |
 | [Nav List](https://chrisholloway5.github.io/glowyx-ui/docs/components/nav-list/) | A vertical list of links with groups, icons, counts and nested levels. |
+| [Pager](https://chrisholloway5.github.io/glowyx-ui/docs/components/pager/) | Pages through a list from numbers alone: buttons, range, page size, phone form. |
 | [Pagination](https://chrisholloway5.github.io/glowyx-ui/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |
 | [Skip Link](https://chrisholloway5.github.io/glowyx-ui/docs/components/skip-link/) | Lets keyboard users jump past the navigation, straight to the page's content. |
 | [Tab Nav](https://chrisholloway5.github.io/glowyx-ui/docs/components/tab-nav/) | Links that look like tabs, for the pages of one thing: overview, activity, settings. |
@@ -108,6 +111,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Overflow List](https://chrisholloway5.github.io/glowyx-ui/docs/components/overflow-list/) | A row that shows what fits and gathers the rest under a "more" button. |
 | [Resizable Panels](https://chrisholloway5.github.io/glowyx-ui/docs/components/resizable-panels/) | Panes beside or above each other whose borders can be dragged or moved by keys. |
 | [Scroll Area](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-area/) | A scrolling region with a slim scrollbar drawn in the theme. |
+| [Scroll Fade](https://chrisholloway5.github.io/glowyx-ui/docs/components/scroll-fade/) | Fades the edge of a scrolling area where there is more to see. |
 | [Separator](https://chrisholloway5.github.io/glowyx-ui/docs/components/separator/) | A thin line between sections, across or down. |
 | [Stack](https://chrisholloway5.github.io/glowyx-ui/docs/components/stack/) | Lines things up in a row or a column, with a gap, padding, alignment and wrapping. |
 

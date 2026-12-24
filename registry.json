@@ -725,6 +725,18 @@
       ]
     },
     {
+      "name": "breadcrumbs-menu",
+      "type": "registry:ui",
+      "title": "Breadcrumbs Menu",
+      "description": "A trail that folds its middle into a menu when there is no room, and fits a phone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/breadcrumbs-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
@@ -749,6 +761,19 @@
       ]
     },
     {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "File, Edit, View: a row of menus for apps that work like a desktop program.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["menu"]
+    },
+    {
       "name": "nav-list",
       "type": "registry:ui",
       "title": "Nav List",
@@ -756,6 +781,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/nav-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pager",
+      "type": "registry:ui",
+      "title": "Pager",
+      "description": "Pages through a list from numbers alone: buttons, range, page size, phone form.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pager.tsx",
           "type": "registry:ui"
         }
       ]
@@ -878,6 +915,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-fade",
+      "type": "registry:ui",
+      "title": "Scroll Fade",
+      "description": "Fades the edge of a scrolling area where there is more to see.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scroll-fade.tsx",
           "type": "registry:ui"
         }
       ]

@@ -317,14 +317,25 @@ export {
   BreadcrumbsLink,
   type BreadcrumbsLinkProps,
   BreadcrumbsList,
+  type BreadcrumbsListOwnProps,
   type BreadcrumbsListProps,
   type BreadcrumbsOwnProps,
   BreadcrumbsPage,
   type BreadcrumbsPageProps,
   type BreadcrumbsProps,
   BreadcrumbsSeparator,
+  type BreadcrumbsSeparatorOwnProps,
   type BreadcrumbsSeparatorProps,
 } from "./components/ui/breadcrumbs.js";
+export {
+  type BreadcrumbsEntry,
+  BreadcrumbsMenu,
+  type BreadcrumbsMenuOwnProps,
+  type BreadcrumbsMenuProps,
+  BreadcrumbsTrail,
+  type BreadcrumbsTrailOwnProps,
+  type BreadcrumbsTrailProps,
+} from "./components/ui/breadcrumbs-menu.js";
 export { Button, type ButtonOwnProps, type ButtonProps } from "./components/ui/button.js";
 export {
   ButtonGroup,
@@ -831,6 +842,15 @@ export {
   type MenuTriggerProps,
 } from "./components/ui/menu.js";
 export {
+  Menubar,
+  MenubarMenu,
+  type MenubarMenuProps,
+  type MenubarOwnProps,
+  type MenubarProps,
+  MenubarTrigger,
+  type MenubarTriggerProps,
+} from "./components/ui/menubar.js";
+export {
   NativeSelect,
   NativeSelectGroup,
   type NativeSelectGroupProps,
@@ -901,6 +921,20 @@ export {
   type OverflowListOwnProps,
   type OverflowListProps,
 } from "./components/ui/overflow-list.js";
+export {
+  Pager,
+  type PagerChangeDetails,
+  PagerJump,
+  type PagerJumpProps,
+  type PagerLabels,
+  type PagerOwnProps,
+  type PagerProps,
+  PagerRange,
+  type PagerRangeProps,
+  PagerSize,
+  type PagerSizeOwnProps,
+  type PagerSizeProps,
+} from "./components/ui/pager.js";
 export {
   Pagination,
   PaginationEllipsis,
@@ -1068,6 +1102,11 @@ export {
 } from "./components/ui/result-mark.js";
 export { ScrollArea, type ScrollAreaProps } from "./components/ui/scroll-area.js";
 export { ScrollBox, type ScrollBoxProps } from "./components/ui/scroll-box.js";
+export {
+  ScrollFade,
+  type ScrollFadeOwnProps,
+  type ScrollFadeProps,
+} from "./components/ui/scroll-fade.js";
 export {
   Mark,
   type MarkOwnProps,
