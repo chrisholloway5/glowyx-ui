@@ -422,4 +422,15 @@ describe("Dock's lens", () => {
     fireEvent.keyDown(document.body, { key: "Escape" });
     expect(marked("dismissed")).toEqual(["Inbox", "Saved"]);
   });
+
+  it("moves the second label as far as it takes in a scaled parent", () => {
+    setReducedMotion(true);
+    // Drawn at 236 px, as the stub says, and laid out at half of it.
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(118);
+    show();
+    focus("Saved");
+    pointAt("Inbox");
+    // Drawn at 120 px, the labels need 124 between their middles, and the items are 44 apart.
+    expect(read("Saved", "nudge")).toBe(80 / 2);
+  });
 });
