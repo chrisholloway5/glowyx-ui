@@ -61,8 +61,7 @@ export default function DataTableViewsInTheAddress() {
     columns,
     getRowId: (trail) => trail.id,
     state: tableFromSearch(query, { columns }),
-    onStateChange: (next) =>
-      setQuery((search) => tableToSearch(next, { columns, search }).toString()),
+    onStateChange: (next) => setQuery((search) => tableToSearch(next, { columns, search })),
   });
   const sort = table.state.sort[0];
   const link = `https://example.com/trails?${query}`;

@@ -239,6 +239,39 @@ describe("DataTableViews, a view of one's own", () => {
     expect(screen.getByRole("textbox")).toHaveValue("Mine");
   });
 
+  it("leaves people on the view they picked while the new one was made", async () => {
+    let made = (_: string) => {};
+    const onCreate = vi.fn(() => new Promise<string>((resolve) => (made = resolve)));
+    render(<Orders onCreate={onCreate} />);
+    set({ filters: late });
+    await userEvent.click(button("Save as new"));
+    await userEvent.type(await screen.findByRole("textbox"), "Mine{Enter}");
+    fireEvent.click(screen.getByRole("radio", { name: /^Biggest/, hidden: true }));
+    await act(async () => made("mine"));
+    await waitFor(() => expect(view("Biggest")).toBeChecked());
+    expect(view("All")).not.toHaveAccessibleName(/changed/);
+  });
+
+  it("says why a view couldn't be moved or deleted", async () => {
+    const fail = () => Promise.reject(new Error(""));
+    render(
+      <Orders
+        defaultValue="late"
+        onReorder={fail}
+        onDelete={fail}
+        labels={{ failed: "Kaputt." }}
+      />,
+    );
+    await userEvent.click(button("Options for Late"));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Move later" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Kaputt.");
+    await userEvent.click(button("Options for Late"));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Delete" }));
+    const dialog = await screen.findByRole("alertdialog");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Delete" }));
+    expect(await within(dialog).findByText("Kaputt.")).toBeInTheDocument();
+  });
+
   it("renames, moves and deletes", async () => {
     render(<Saved />);
     await userEvent.click(view("Late"));
@@ -360,6 +393,18 @@ describe("useSavedViews", () => {
     await waitFor(() => expect(localStorage.getItem("made")).toContain("Overdue"));
     first.unmount();
     check(use("made").result.current.views);
+  });
+
+  it("loses no view that an order doesn't name", () => {
+    const { result } = use("partial");
+    act(() => void result.current.onCreate("Mine", { search: "x" }));
+    act(() => result.current.onReorder(["late", "all"]));
+    expect(result.current.views.map(({ name }) => name)).toEqual([
+      "Late",
+      "All",
+      "Biggest",
+      "Mine",
+    ]);
   });
 
   it("puts a view that a newer version brings in its place", () => {

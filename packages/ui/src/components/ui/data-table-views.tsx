@@ -20,6 +20,7 @@ import {
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type UseRememberedOptions, useRemembered } from "../../hooks/use-remembered.js";
+import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import type { DataTableState } from "../../lib/table-model.js";
 import { Button } from "./button.js";
 import { ConfirmDialog } from "./confirm.js";
@@ -318,7 +319,7 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
     const [nameProblem, setNameProblem] = useState<string | null>(null);
     const [doomed, setDoomed] = useState<TableView | null>(null);
     const [isAsking, setIsAsking] = useState(false);
-    const [pending, setPending] = useState<"save" | "name" | null>(null);
+    const [pending, setPending] = useState<"save" | "name" | "move" | null>(null);
     const [problem, setProblem] = useState<string | null>(null);
     const numbers = new Intl.NumberFormat(useFormatLocale(locale));
 
@@ -369,7 +370,7 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
 
     /** Runs a handler of the app's, and goes on when it is done, at once if it can. */
     function run(
-      what: "save" | "name",
+      what: "save" | "name" | "move",
       act: () => unknown,
       done: (result: unknown) => void,
       fail: (message: string) => void,
@@ -419,6 +420,11 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
       askName(home(), view);
     }
 
+    /** Goes to a view that was just made, unless somebody has picked another one meanwhile. */
+    const goOnTo = useStableCallback((id: string, from: TableView | undefined) => {
+      if (current?.id === from?.id) setChosen(id);
+    });
+
     function submitName(name: string) {
       if (!naming) return;
       if (!name) return setNameProblem(labels.nameMissing);
@@ -433,7 +439,7 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
             // What was changed is in the new view now, and the old one is as it was saved.
             if (current) dropDraft(current.id);
             setProblem(null);
-            setChosen(id);
+            goOnTo(id, current);
           }
           setIsNaming(false);
         },
@@ -462,7 +468,13 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
     const move = (by: number) => {
       const ids = views.map(({ id }) => id);
       ids.splice(at + by, 0, ...ids.splice(at, 1));
-      onReorder?.(ids);
+      setProblem(null);
+      run(
+        "move",
+        () => onReorder?.(ids),
+        () => {},
+        setProblem,
+      );
     };
     const entries: ReactNode[] = [];
     if (current && isTheirs && onRename) {
@@ -817,6 +829,7 @@ export const DataTableViews = forwardRef<HTMLDivElement, DataTableViewsProps>(
           description={labels.deleteText}
           action={labels.delete}
           cancel={labels.cancel}
+          labels={{ failed: labels.failed }}
           variant="destructive"
           finalFocus={home}
           onConfirm={() => doomed && remove(doomed)}
@@ -941,7 +954,11 @@ export function useSavedViews({
       })),
     onReorder: (ids) =>
       change((list, gone) => ({
-        views: ids.flatMap((id) => list.find((view) => view.id === id) ?? []),
+        // Another tab may have made one that this one hasn't heard of.
+        views: [
+          ...ids.flatMap((id) => list.find((view) => view.id === id) ?? []),
+          ...list.filter(({ id }) => !ids.includes(id)),
+        ],
         gone,
       })),
   };
