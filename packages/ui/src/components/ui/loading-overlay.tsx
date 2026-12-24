@@ -95,10 +95,11 @@ function useFocusKeeper(
   root: { readonly current: HTMLElement | null },
   content: { readonly current: HTMLElement | null },
   blocked: boolean,
+  visible: boolean,
 ) {
-  /** What has the focus in the content, or had it as it was blocked. */
+  /** What has the focus in the content, or had it as it was blocked or as the focus was held. */
   const inside = useRef<HTMLElement | null>(null);
-  /** Whether the focus went into our hands: to the wrapper, or to a button in the indicator. */
+  /** Whether the focus is in our hands: on the wrapper, on a button in the indicator, or in a dialog of the content. */
   const holds = useRef(false);
 
   // In the effect and not in its clean-up: React puts the focus back to where it was before the change.
@@ -115,7 +116,8 @@ function useFocusKeeper(
       }
       return;
     }
-    if (!holds.current) return;
+    // Without blocking, the focus can be on a button that goes with the indicator.
+    if (visible || !holds.current) return;
     const from = inside.current;
     inside.current = null;
     holds.current = false;
@@ -123,13 +125,17 @@ function useFocusKeeper(
     if (!isNowhere && !wrapper.contains(active)) return;
     if (from?.isConnected && isFocusable(from)) from.focus({ preventScroll: true });
     else focusTarget(wrapper);
-  }, [blocked, root]);
+  }, [blocked, visible, root]);
 
   return {
-    onFocus({ target }: FocusEvent<HTMLElement>) {
-      if (content.current?.contains(target)) inside.current = target;
-      // A button of the indicator goes away with it.
-      else if (blocked) holds.current = true;
+    onFocus({ target, relatedTarget }: FocusEvent<HTMLElement>) {
+      const isInside = content.current?.contains(target);
+      // A dialog opened from the content can start the work and close: it finds its trigger blocked then,
+      // and can't give the focus back. Its events come here, though it is elsewhere in the page.
+      const isFromInside = content.current?.contains(relatedTarget as Node | null);
+      if (isInside) inside.current = target;
+      else if (isFromInside) inside.current = relatedTarget as HTMLElement;
+      holds.current = !isInside;
     },
     onBlur({ target }: FocusEvent<HTMLElement>) {
       // Not when the focus goes because the content is blocked.
@@ -209,7 +215,7 @@ export const LoadingOverlay = forwardRef<HTMLElement, LoadingOverlayProps>(funct
   const content = useRef<HTMLDivElement>(null);
   const veil = useRef<HTMLDivElement>(null);
   const setRoot = useMergedRefs(ref, root);
-  const focus = useFocusKeeper(root, content, isBlocked);
+  const focus = useFocusKeeper(root, content, isBlocked, isVisible);
 
   const { announce, region } = useAnnounce({ delay: 100 });
   useEffect(() => {
@@ -311,8 +317,8 @@ export const LoadingOverlay = forwardRef<HTMLElement, LoadingOverlayProps>(funct
               ref={veil}
               data-slot="loading-overlay-veil"
               className={cn(
-                "inset-0 z-20 rounded-[inherit] transition-opacity duration-150 ease-out motion-reduce:transition-none starting:opacity-0 print:hidden",
-                scope === "page" ? "fixed z-50 rounded-none" : "absolute",
+                "inset-0 z-50 rounded-[inherit] transition-opacity duration-150 ease-out motion-reduce:transition-none starting:opacity-0 print:hidden",
+                scope === "page" ? "fixed rounded-none" : "absolute",
                 isBlocked ? "cursor-progress" : "pointer-events-none",
                 veils[variant],
               )}

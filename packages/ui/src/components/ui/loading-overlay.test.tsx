@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
+import { createPortal } from "react-dom";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -175,6 +176,35 @@ describe("LoadingOverlay", () => {
     expect(screen.getByLabelText("Name")).toHaveFocus();
     vi.useRealTimers();
     await expectNoA11yViolations(container);
+  });
+
+  it("takes the focus back from a button of its own, also with block false", () => {
+    const indicator = <button type="button">Cancel</button>;
+    const { rerender } = render(<Form block={false} loading delay={0} indicator={indicator} />);
+    act(() => screen.getByLabelText("Name").focus());
+    act(() => screen.getByRole("button", { name: "Cancel" }).focus());
+    rerender(<Form block={false} indicator={indicator} />);
+    wait(400);
+    expect(screen.getByLabelText("Name")).toHaveFocus();
+  });
+
+  it("gives the focus to what opened a dialog that started the work", () => {
+    const page = (open: boolean, loading: boolean) => (
+      <LoadingOverlay loading={loading} data-testid="overlay">
+        <button type="button">Delete</button>
+        {open && createPortal(<button type="button">Yes</button>, document.body)}
+      </LoadingOverlay>
+    );
+    const { rerender } = render(page(true, false));
+    const opener = screen.getByRole("button", { name: "Delete" });
+    act(() => opener.focus());
+    act(() => screen.getByRole("button", { name: "Yes" }).focus());
+    rerender(page(true, true));
+    expect(screen.getByRole("button", { name: "Yes" })).toHaveFocus();
+    rerender(page(false, true));
+    expect(document.body).toHaveFocus();
+    rerender(page(false, false));
+    expect(opener).toHaveFocus();
   });
 
   it("leaves the content in use with block false", () => {
