@@ -72,6 +72,10 @@ export const guide: Guide = {
             it does, whichever theme is on.
           </P>
         </>
+          <P>
+            The icons come from lucide-react. If your app doesn't have it, run{" "}
+            <InlineCode>npm install lucide-react</InlineCode>.
+          </P>
       ),
     },
     {
