@@ -26,8 +26,6 @@ import { useOverlayBody } from "../../hooks/use-overlay-body.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { within } from "../../lib/effect-numbers.js";
 
-// Physical sides: left right. A pointer comes in by the left or the right edge, whatever the text does.
-
 const content = "[data-hover-reveal-content]";
 const v = (name: string) => `--glowyx-hover-reveal-${name}`;
 /** 1 while the content is away and 0 while it is there. Everything that moves is a product of it. */
@@ -143,7 +141,10 @@ const HoverRevealContext = createContext<Look>({
 const onButton = ({ target }: { target: EventTarget }) =>
   (target as Element).closest("[data-hover-reveal-trigger]") !== null;
 
-/** The edge a point is nearest to, as a frame of any proportions has them. */
+/**
+ * The edge a point is nearest to, as a frame of any proportions has them. Left and right are meant: a
+ * pointer comes in by one of them, whatever the text does.
+ */
 function edgeOf({ clientX, clientY }: PointerEvent, frame: Element): string {
   const { left, top, width, height } = frame.getBoundingClientRect();
   const x = (clientX - left) / (width || 1) - 0.5;

@@ -17,7 +17,6 @@ const glows = [cobalt, coral, sun];
 /** How near the pointer has to come, in pixels. */
 const REACH = 80;
 
-// Physical sides: Left Right. The corners of the element's computed style, which is physical.
 const root = "[data-glowyx-glow-border]";
 const lights = "[data-glow-border-lights]";
 const ring = "[data-glow-border-ring]";
