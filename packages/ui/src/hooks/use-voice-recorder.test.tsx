@@ -1,5 +1,6 @@
-import { act, renderHook } from "@testing-library/react";
-import { StrictMode } from "react";
+import { act, render, renderHook } from "@testing-library/react";
+import * as React from "react";
+import { type ComponentType, type ReactNode, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type UseVoiceRecorderOptions, useVoiceRecorder } from "./use-voice-recorder.js";
@@ -106,7 +107,20 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+// React has it since version 19.2.
+const { Activity } = React as {
+  Activity?: ComponentType<{ mode: "visible" | "hidden"; children: ReactNode }>;
+};
+
 const Probe = () => <i>{useVoiceRecorder().state}</i>;
+function Button() {
+  const { state, start } = useVoiceRecorder();
+  return (
+    <button type="button" onClick={start}>
+      {state}
+    </button>
+  );
+}
 
 describe("useVoiceRecorder", () => {
   it("asks, records, and hands over the sound with its length and its type", async () => {
@@ -359,6 +373,44 @@ describe("useVoiceRecorder", () => {
     expect(onComplete).toHaveBeenCalledTimes(1);
     expect(now()).toMatchObject({ state: "recording", stream: streams[1] });
     await run("cancel");
+  });
+
+  it("doesn't count the last recording into one that ends before it has begun", async () => {
+    const { result, run, onComplete } = setup();
+    await run("start");
+    await wait(3000);
+    await run("stop");
+    vi.stubGlobal(
+      "MediaRecorder",
+      class extends FakeRecorder {
+        override start() {
+          this.state = "recording";
+          this.stream.tracks[0]?.end();
+        }
+      },
+    );
+    act(() => result.current.start());
+    await settle();
+    expect(onComplete).toHaveBeenCalledTimes(2);
+    expect(onComplete.mock.lastCall?.[1].duration).toBe(0);
+  });
+
+  it.runIf(Activity)("is idle when it comes back after it was hidden", async () => {
+    const Hides = Activity as NonNullable<typeof Activity>;
+    const page = (mode: "visible" | "hidden") => (
+      <Hides mode={mode}>
+        <Button />
+      </Hides>
+    );
+    const { container, rerender } = render(page("visible"));
+    act(() => container.querySelector("button")?.click());
+    await settle();
+    expect(container).toHaveTextContent("recording");
+    rerender(page("hidden"));
+    await settle();
+    expect(isOff()).toBe(true);
+    rerender(page("visible"));
+    expect(container).toHaveTextContent("idle");
   });
 
   it("works in StrictMode, and is idle on a server", async () => {

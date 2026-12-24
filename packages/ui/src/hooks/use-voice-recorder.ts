@@ -179,7 +179,6 @@ function createRecorder(publish: (answers: Answers) => void) {
     };
     recorder.onstart = () => {
       if (own.dropped || own.ending) return;
-      recorded = 0;
       since = performance.now();
       setTimer();
       say({ state: "recording", stream, startedAt: Date.now() });
@@ -242,6 +241,7 @@ function createRecorder(publish: (answers: Answers) => void) {
         return;
       }
       session = {};
+      recorded = 0;
       say({ ...idle, state: "asking" });
       ask(session);
     },
@@ -275,6 +275,9 @@ function createRecorder(publish: (answers: Answers) => void) {
     /** The component is there. Returns what ends everything without a word to anybody. */
     mount() {
       gone = false;
+      // React keeps the state of what it only hides (Activity), and of a file that is saved while one works
+      // on it. The recording is gone by then.
+      publish(answers);
       return () => {
         gone = true;
         // stop() and closing the panel in one press: that recording is still wanted.
