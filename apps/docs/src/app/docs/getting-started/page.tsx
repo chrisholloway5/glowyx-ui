@@ -351,13 +351,15 @@ export default function GettingStarted() {
       <Section id="nextjs-with-webpack" title="Next.js with webpack">
         <P>
           Turbopack, the default in Next.js 16, needs nothing. With webpack, a server component that
-          imports one interactive component sends all of them to the browser, unless you add this to{" "}
-          <InlineCode>next.config.ts</InlineCode>:
+          imports an interactive component, such as Button, sends every component to the browser,
+          unless you add this to <InlineCode>next.config.ts</InlineCode>:
         </P>
         <CodeBlock lang="tsx" code={nextConfig} />
         <P>
-          Or leave the config alone and import every component from a path of its own, such as{" "}
-          <InlineCode>glowyx-ui/button</InlineCode>.
+          Or leave the config alone and import everything from a path of its own, such as{" "}
+          <InlineCode>glowyx-ui/button</InlineCode> and{" "}
+          <InlineCode>glowyx-ui/button-variants</InlineCode>: a single import from{" "}
+          <InlineCode>glowyx-ui</InlineCode> in a server component can bring the rest back.
         </P>
       </Section>
 

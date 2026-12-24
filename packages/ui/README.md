@@ -79,7 +79,7 @@ If your Tailwind CSS v4 has no prefix, use the theme above, not this file. Never
 
 ## Next.js with webpack
 
-If you build with webpack, the default before Next.js 16, a server component that imports a `Button` from `glowyx-ui` sends every component to the browser. Name the package in your Next.js config to send only what the page uses:
+If you build with webpack, the default before Next.js 16, a server component that imports an interactive component, such as Button, sends every component to the browser. Name the package in your Next.js config to send only what the page uses:
 
 ```js
 // next.config.mjs

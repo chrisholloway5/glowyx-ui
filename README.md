@@ -127,7 +127,7 @@ export default function App() {
 
 If your Tailwind CSS v4 has no prefix, use the theme above, not this file. Never import it as it is beside shadcn/ui: it takes shadcn/ui's own components for ours and restyles them. With a Tailwind prefix, or on Tailwind CSS v3, [import it as the docs show](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#prefix-or-v3).
 
-If you build Next.js with webpack, add `glowyx-ui` to `experimental.optimizePackageImports`. Without it, a server component that imports one component sends all of them to the browser.
+If you build Next.js with webpack, add `glowyx-ui` to `experimental.optimizePackageImports`. Without it, a server component that imports an interactive component, such as Button, sends every component to the browser.
 
 ### Or copy the source
 

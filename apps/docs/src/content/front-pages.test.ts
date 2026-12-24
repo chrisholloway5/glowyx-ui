@@ -220,6 +220,17 @@ describe("the front pages", () => {
     expect(read(page).replace(/\s+/g, " ")).toContain("above your own stylesheet");
   });
 
+  it.each([
+    "README.md",
+    "packages/ui/README.md",
+    "apps/docs/src/app/docs/getting-started/page.tsx",
+    "wiki/FAQ.md",
+  ])("%s says the same of Next.js with webpack", (page) => {
+    expect(read(page).replace(/\s+/g, " ")).toContain(
+      "a server component that imports an interactive component, such as Button, sends every component to the browser",
+    );
+  });
+
   it.each(pages)("%s names npm scripts that exist", (page) => {
     const { scripts } = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
     const named = [...read(page).matchAll(/npm run ([\w:]+)/g)].map(([, script = ""]) => script);
