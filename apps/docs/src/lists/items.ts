@@ -380,8 +380,10 @@ import loadStateItem from "../content/items/load-state.ts";
 import loadingOverlayItem from "../content/items/loading-overlay.ts";
 import magneticItem from "../content/items/magnetic.ts";
 import markActionItem from "../content/items/mark-action.ts";
+import markStepsItem from "../content/items/mark-steps.ts";
 import marqueeItem from "../content/items/marquee.ts";
 import matchScoreItem from "../content/items/match-score.ts";
+import matrixCellsItem from "../content/items/matrix-cells.ts";
 import measureScaleItem from "../content/items/measure-scale.ts";
 import mediaCaptionsItem from "../content/items/media-captions.ts";
 import mediaPlayerItem from "../content/items/media-player.ts";
@@ -393,6 +395,7 @@ import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import messageItem from "../content/items/message.ts";
+import meterItem from "../content/items/meter.ts";
 import mirrorBarChartItem from "../content/items/mirror-bar-chart.ts";
 import mobileNavItem from "../content/items/mobile-nav.ts";
 import modelMarkItem from "../content/items/model-mark.ts";
@@ -624,6 +627,7 @@ import useFormSubmitItem from "../content/items/use-form-submit.ts";
 import useFormatLocaleItem from "../content/items/use-format-locale.ts";
 import useFrameItem from "../content/items/use-frame.ts";
 import useFullscreenItem from "../content/items/use-fullscreen.ts";
+import useHierarchyViewItem from "../content/items/use-hierarchy-view.ts";
 import useHotkeyItem from "../content/items/use-hotkey.ts";
 import useHydratedItem from "../content/items/use-hydrated.ts";
 import useIconMotionItem from "../content/items/use-icon-motion.ts";
@@ -766,6 +770,7 @@ export const items: readonly Item[] = [
   indicatorItem,
   itemListItem,
   kbdItem,
+  meterItem,
   pollItem,
   reactionsItem,
   showMoreItem,
@@ -1290,7 +1295,9 @@ export const items: readonly Item[] = [
   layeredLayoutItem,
   layoutPropsItem,
   markActionItem,
+  markStepsItem,
   matchScoreItem,
+  matrixCellsItem,
   measureScaleItem,
   mediaCaptionsItem,
   mediaStoreItem,
@@ -1385,6 +1392,7 @@ export const items: readonly Item[] = [
   useFormatLocaleItem,
   useFormResetItem,
   useFrameItem,
+  useHierarchyViewItem,
   useIconMotionItem,
   useLoaderItem,
   usePartItem,

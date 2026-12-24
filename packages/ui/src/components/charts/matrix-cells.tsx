@@ -99,7 +99,10 @@ export interface MatrixCellsProps {
   active?: MatrixPlace | null | undefined;
   /** The cell that is picked. */
   picked?: MatrixPlace | null | undefined;
-  /** Whether the active cell is brought into view: true while the keyboard moves the cursor, and not a pointer. Default false. */
+  /**
+   * Whether the active cell is brought into view, in the page too. True while the keyboard moves this chart's own cursor:
+   * `cursor.inUse && !cursor.byPointer`. Neither a pointer nor another chart of the group may scroll the page. Default false.
+   */
   follow?: boolean | undefined;
   /** Classes of the box that scrolls, such as a greatest height. */
   className?: string | undefined;
@@ -386,7 +389,7 @@ function useScrolls(ref: RefObject<HTMLElement | null>, size: string): boolean {
       setScrolls(box.scrollWidth > box.clientWidth + 1 || box.scrollHeight > box.clientHeight + 1);
     const observer = new ResizeObserver(measure);
     observer.observe(box);
-    // The first row is as wide as all cells and changes its height with every other one.
+    // What is in it grows and shrinks without it.
     if (box.firstElementChild) observer.observe(box.firstElementChild);
     measure();
     return () => observer.disconnect();
@@ -481,6 +484,7 @@ export function MatrixCells({
       ref={boxRef}
       data-slot={`${slot}-matrix`}
       data-matrix={n}
+      data-part={part}
       data-scrolls={scrolls ? "" : undefined}
       aria-hidden="true"
       // A browser makes a box that scrolls a stop of Tab. This one needs none: the cursor brings its cell into view.
@@ -488,7 +492,7 @@ export function MatrixCells({
       // And a press on it leaves the focus where it is, or it would go into what screen readers don't see.
       onMouseDown={(event) => event.preventDefault()}
       className={cn(
-        "group/matrix isolate grid max-h-full select-none data-scrolls:bg-card content-start overflow-auto p-0.5 text-xs outline-none [scrollbar-width:thin] print:overflow-visible",
+        "group/matrix isolate max-h-full select-none data-scrolls:bg-card overflow-auto p-0.5 text-xs outline-none [scrollbar-width:thin] print:overflow-visible",
         fill && "h-full",
         // Forced colours take the fills away and leave the values, for which the cells get wide enough.
         always || asShapes
@@ -503,6 +507,15 @@ export function MatrixCells({
           ...(always || asShapes
             ? { "--glowyx-matrix-cells-cell": always ? wide : `${least}px` }
             : {}),
+        } as CSSProperties
+      }
+    >
+      <div
+        data-slot={`${slot}-grid`}
+        // An element of its own, as large as all that scrolls: Safari holds names only within the size of the box where it
+        // is the grid itself, and lets them go in a right-to-left page.
+        className={cn("grid min-w-min content-start", fill && "min-h-full")}
+        style={{
           gap,
           gridTemplateColumns: full
             ? `max-content ${tracks}${sums?.rows ? " auto" : ""}`
@@ -510,225 +523,230 @@ export function MatrixCells({
               ? `${tracks} ${beside}`
               : `${beside} ${tracks}`,
           gridTemplateRows: `${full ? "auto " : ""}repeat(${m}, ${fill ? "minmax(1rem, 1fr)" : "auto"})`,
-        } as CSSProperties
-      }
-    >
-      {rows.map(({ id }, row) => (
-        // As wide as all cells, it gives the row its height, and tells `cellUnder` where the row is.
-        <span
-          key={id}
-          data-slot={`${slot}-row`}
-          data-matrix-row=""
-          className={cn("min-h-4", circle && !asShapes && (always ? "pb-4" : "forced-colors:pb-4"))}
-          style={{
-            gridRow: top + row,
-            gridColumn: `${start} / span ${n}`,
-            ...(fill
-              ? {}
-              : { paddingTop: `calc((100% - ${(n - 1) * gap}px) / ${round(n * ratio)})` }),
-          }}
-        />
-      ))}
+        }}
+      >
+        {rows.map(({ id }, row) => (
+          // As wide as all cells, it gives the row its height, and tells `cellUnder` where the row is.
+          <span
+            key={id}
+            data-slot={`${slot}-row`}
+            data-matrix-row=""
+            className={cn(
+              "min-h-4",
+              circle && !asShapes && (always ? "pb-4" : "forced-colors:pb-4"),
+            )}
+            style={{
+              gridRow: top + row,
+              gridColumn: `${start} / span ${n}`,
+              ...(fill
+                ? {}
+                : { paddingTop: `calc((100% - ${(n - 1) * gap}px) / ${round(n * ratio)})` }),
+            }}
+          />
+        ))}
 
-      {asShapes ? (
-        <Shapes {...{ slot, cellAt, mark, part, top, start, gap, ratio }} rows={m} columns={n} />
-      ) : (
-        <Cells
-          {...{ slot, cellAt, mark, showValues, part, top, start, letters }}
-          rows={m}
-          columns={n}
-        />
-      )}
+        {asShapes ? (
+          <Shapes {...{ slot, cellAt, mark, part, top, start, gap, ratio }} rows={m} columns={n} />
+        ) : (
+          <Cells
+            {...{ slot, cellAt, mark, showValues, part, top, start, letters }}
+            rows={m}
+            columns={n}
+          />
+        )}
 
-      {picked ? (
-        <span
-          data-slot={`${slot}-picked`}
-          className="pointer-events-none z-1 rounded-[calc(var(--radius)*0.3)] border-2 border-card outline-2 outline-primary forced-colors:outline-[Highlight]"
-          style={outline(picked)}
-        />
-      ) : null}
-      {active ? (
-        <span
-          ref={activeRef}
-          data-slot={`${slot}-active`}
-          className="pointer-events-none z-1 scroll-m-0.5 rounded-[calc(var(--radius)*0.3)] outline-2 outline-foreground"
-          style={outline(active)}
-        />
-      ) : null}
+        {picked ? (
+          <span
+            data-slot={`${slot}-picked`}
+            className="pointer-events-none z-1 rounded-[calc(var(--radius)*0.3)] border-2 border-card outline-2 outline-primary forced-colors:outline-[Highlight]"
+            style={outline(picked)}
+          />
+        ) : null}
+        {active ? (
+          <span
+            ref={activeRef}
+            data-slot={`${slot}-active`}
+            className="pointer-events-none z-1 scroll-m-0.5 rounded-[calc(var(--radius)*0.3)] outline-2 outline-foreground"
+            style={outline(active)}
+          />
+        ) : null}
 
-      {full
-        ? rows.map(({ id, label }, row) => (
-            <span
-              key={id}
-              data-slot={`${slot}-row-name`}
-              data-held=""
-              data-active={row === activeRow ? "" : undefined}
-              className={cn(
-                held,
-                // A track that shares the width would have none left where the cells scroll. The plot is the container.
-                "start-0 z-2 flex min-w-0 max-w-[33cqi] items-center justify-end pe-1.5 text-end text-muted-foreground leading-4 data-active:text-foreground",
-              )}
-              style={{ gridArea: `${top + row} / 1` }}
-            >
-              <bdi
-                data-slot={`${slot}-row-text`}
-                className={asShapes ? "truncate" : "wrap-anywhere line-clamp-3"}
-              >
-                {label}
-              </bdi>
-            </span>
-          ))
-        : rows.map(({ id, label }, row) => {
-            // Behind the diagonal's own cell where it has one.
-            const own = cellAt(row, row) ? 1 : 0;
-            return (
+        {full
+          ? rows.map(({ id, label }, row) => (
               <span
                 key={id}
                 data-slot={`${slot}-row-name`}
-                data-active={marked(row, row) ? "" : undefined}
+                data-held=""
+                data-active={row === activeRow ? "" : undefined}
                 className={cn(
-                  "z-1 flex min-w-0 items-center px-1 font-medium text-muted-foreground leading-4 data-active:text-foreground",
-                  part === "upper" && "justify-end text-end",
+                  held,
+                  // A track that shares the width would have none left where the cells scroll. The plot is the container.
+                  "start-0 z-2 flex min-w-0 max-w-[33cqi] items-center justify-end pe-1.5 text-end text-muted-foreground leading-4 data-active:text-foreground",
                 )}
-                style={{
-                  gridRow: top + row,
-                  gridColumn:
-                    part === "lower" ? `${start + row + own} / -1` : `1 / ${start + row + 1 - own}`,
-                }}
+                style={{ gridArea: `${top + row} / 1` }}
               >
-                <bdi data-slot={`${slot}-row-text`} className="wrap-anywhere line-clamp-2">
+                <bdi
+                  data-slot={`${slot}-row-text`}
+                  className={asShapes ? "truncate" : "wrap-anywhere line-clamp-3"}
+                >
                   {label}
                 </bdi>
               </span>
-            );
-          })}
-
-      {full ? (
-        <>
-          <div
-            ref={headRef}
-            data-slot={`${slot}-head`}
-            data-held=""
-            className={cn(held, "top-0 z-3 grid min-w-0 items-end pb-1 text-muted-foreground")}
-            style={{
-              gridRow: 1,
-              gridColumn: `2 / span ${n}`,
-              gridTemplateColumns: tracks,
-              columnGap: gap,
-            }}
-          >
-            {groups?.map(({ label, span }, i) => (
-              <span
-                // biome-ignore lint/suspicious/noArrayIndexKey: a group is its place, and two may have one name
-                key={i}
-                data-slot={`${slot}-group`}
-                className="mb-1 min-w-0 truncate border-border border-b pb-0.5 text-center font-medium"
-                style={{ gridRow: 1, gridColumn: `span ${span}` }}
-              >
-                <bdi>{label}</bdi>
-              </span>
-            ))}
-            {columns.map(({ id, label }, column) => {
-              const shows = column % stride === 0;
+            ))
+          : rows.map(({ id, label }, row) => {
+              // Behind the diagonal's own cell where it has one.
+              const own = cellAt(row, row) ? 1 : 0;
               return (
                 <span
                   key={id}
-                  data-slot={`${slot}-column-name`}
-                  data-hidden={shows ? undefined : ""}
-                  data-active={column === activeColumn ? "" : undefined}
+                  data-slot={`${slot}-row-name`}
+                  data-active={marked(row, row) ? "" : undefined}
                   className={cn(
-                    "min-w-0 overflow-hidden whitespace-nowrap leading-4 data-active:text-foreground",
-                    upright
-                      ? "max-h-32 rotate-180 justify-self-center text-ellipsis leading-none [writing-mode:vertical-rl]"
-                      : stride > 1
-                        ? "text-ellipsis text-start"
-                        : "text-ellipsis text-center",
-                    // Still measured, but it takes no room.
-                    !shows && "invisible h-0",
+                    "z-1 flex min-w-0 items-center px-1 font-medium text-muted-foreground leading-4 data-active:text-foreground",
+                    part === "upper" && "justify-end text-end",
                   )}
                   style={{
-                    gridRow: 2,
-                    gridColumn: `${column + 1} / span ${shows && !upright ? Math.min(stride, n - column) : 1}`,
+                    gridRow: top + row,
+                    gridColumn:
+                      part === "lower"
+                        ? `${start + row + own} / -1`
+                        : `1 / ${start + row + 1 - own}`,
                   }}
                 >
-                  <bdi data-name="">{label}</bdi>
+                  <bdi data-slot={`${slot}-row-text`} className="wrap-anywhere line-clamp-2">
+                    {label}
+                  </bdi>
                 </span>
               );
             })}
-          </div>
-          <span
-            ref={cornerRef}
-            data-slot={`${slot}-corner`}
-            data-held=""
-            className={cn(held, "start-0 top-0 z-4")}
-            style={{ gridArea: "1 / 1" }}
-          />
-        </>
-      ) : null}
 
-      {sums?.rows ? (
-        <span
-          data-slot={`${slot}-total-name`}
-          data-held=""
-          className={cn(
-            held,
-            "top-0 z-3 self-end ps-2 pb-1 font-medium text-muted-foreground leading-4",
-          )}
-          style={{ gridRow: 1, gridColumn: n + 2 }}
-        >
-          <bdi>{sums.label}</bdi>
-        </span>
-      ) : null}
-      {sums?.rows?.slice(0, m).map(({ text, share }, row) => (
-        <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: a sum is its row
-          key={row}
-          data-slot={`${slot}-row-total`}
-          data-held=""
-          className="flex items-center gap-1.5 ps-2"
-          style={{ gridRow: top + row, gridColumn: n + 2 }}
-        >
-          <span data-slot={`${slot}-total-room`} className="w-10 shrink-0">
-            <TotalBar slot={slot} style={{ width: shareOf(share) }} className="h-1" />
-          </span>
-          <span data-slot={`${slot}-total`} className="whitespace-nowrap tabular-nums">
-            {text}
-          </span>
-        </span>
-      ))}
-      {sums?.columns ? (
-        <span
-          data-slot={`${slot}-total-name`}
-          data-held=""
-          className={cn(
-            held,
-            "start-0 z-2 pe-1.5 pt-1 text-end font-medium text-muted-foreground leading-4",
-          )}
-          style={{ gridArea: `${m + 2} / 1` }}
-        >
-          <bdi>{sums.label}</bdi>
-        </span>
-      ) : null}
-      {sums?.columns?.slice(0, n).map(({ text, share }, column) => (
-        <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: a sum is its column
-          key={column}
-          data-slot={`${slot}-column-total`}
-          data-held=""
-          className="@container flex min-w-0 flex-col items-center gap-1 pt-1"
-          style={{ gridArea: `${m + 2} / ${column + 2}` }}
-        >
-          <span data-slot={`${slot}-total-room`} className="h-6">
-            <TotalBar slot={slot} style={{ height: shareOf(share) }} className="w-1" />
-          </span>
+        {full ? (
+          <>
+            <div
+              ref={headRef}
+              data-slot={`${slot}-head`}
+              data-held=""
+              className={cn(held, "top-0 z-3 grid min-w-0 items-end pb-1 text-muted-foreground")}
+              style={{
+                gridRow: 1,
+                gridColumn: `2 / span ${n}`,
+                gridTemplateColumns: tracks,
+                columnGap: gap,
+              }}
+            >
+              {groups?.map(({ label, span }, i) => (
+                <span
+                  // biome-ignore lint/suspicious/noArrayIndexKey: a group is its place, and two may have one name
+                  key={i}
+                  data-slot={`${slot}-group`}
+                  className="mb-1 min-w-0 truncate border-border border-b pb-0.5 text-center font-medium"
+                  style={{ gridRow: 1, gridColumn: `span ${span}` }}
+                >
+                  <bdi>{label}</bdi>
+                </span>
+              ))}
+              {columns.map(({ id, label }, column) => {
+                const shows = column % stride === 0;
+                return (
+                  <span
+                    key={id}
+                    data-slot={`${slot}-column-name`}
+                    data-hidden={shows ? undefined : ""}
+                    data-active={column === activeColumn ? "" : undefined}
+                    className={cn(
+                      "min-w-0 overflow-hidden whitespace-nowrap leading-4 data-active:text-foreground",
+                      upright
+                        ? "max-h-32 rotate-180 justify-self-center text-ellipsis leading-none [writing-mode:vertical-rl]"
+                        : stride > 1
+                          ? "text-ellipsis text-start"
+                          : "text-ellipsis text-center",
+                      // Still measured, but it takes no room.
+                      !shows && "invisible h-0",
+                    )}
+                    style={{
+                      gridRow: 2,
+                      gridColumn: `${column + 1} / span ${shows && !upright ? Math.min(stride, n - column) : 1}`,
+                    }}
+                  >
+                    <bdi data-name="">{label}</bdi>
+                  </span>
+                );
+              })}
+            </div>
+            <span
+              ref={cornerRef}
+              data-slot={`${slot}-corner`}
+              data-held=""
+              className={cn(held, "start-0 top-0 z-4")}
+              style={{ gridArea: "1 / 1" }}
+            />
+          </>
+        ) : null}
+
+        {sums?.rows ? (
           <span
-            data-slot={`${slot}-total`}
-            className={cn("hidden whitespace-nowrap leading-4 tabular-nums", sumRoom)}
+            data-slot={`${slot}-total-name`}
+            data-held=""
+            className={cn(
+              held,
+              "top-0 z-3 self-end ps-2 pb-1 font-medium text-muted-foreground leading-4",
+            )}
+            style={{ gridRow: 1, gridColumn: n + 2 }}
           >
-            {text}
+            <bdi>{sums.label}</bdi>
           </span>
-        </span>
-      ))}
+        ) : null}
+        {sums?.rows?.slice(0, m).map(({ text, share }, row) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: a sum is its row
+            key={row}
+            data-slot={`${slot}-row-total`}
+            data-held=""
+            className="flex items-center gap-1.5 ps-2"
+            style={{ gridRow: top + row, gridColumn: n + 2 }}
+          >
+            <span data-slot={`${slot}-total-room`} className="w-10 shrink-0">
+              <TotalBar slot={slot} style={{ width: shareOf(share) }} className="h-1" />
+            </span>
+            <span data-slot={`${slot}-total`} className="whitespace-nowrap tabular-nums">
+              {text}
+            </span>
+          </span>
+        ))}
+        {sums?.columns ? (
+          <span
+            data-slot={`${slot}-total-name`}
+            data-held=""
+            className={cn(
+              held,
+              "start-0 z-2 pe-1.5 pt-1 text-end font-medium text-muted-foreground leading-4",
+            )}
+            style={{ gridArea: `${m + 2} / 1` }}
+          >
+            <bdi>{sums.label}</bdi>
+          </span>
+        ) : null}
+        {sums?.columns?.slice(0, n).map(({ text, share }, column) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: a sum is its column
+            key={column}
+            data-slot={`${slot}-column-total`}
+            data-held=""
+            className="@container flex min-w-0 flex-col items-center gap-1 pt-1"
+            style={{ gridArea: `${m + 2} / ${column + 2}` }}
+          >
+            <span data-slot={`${slot}-total-room`} className="h-6">
+              <TotalBar slot={slot} style={{ height: shareOf(share) }} className="w-1" />
+            </span>
+            <span
+              data-slot={`${slot}-total`}
+              className={cn("hidden whitespace-nowrap leading-4 tabular-nums", sumRoom)}
+            >
+              {text}
+            </span>
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -758,8 +776,8 @@ function TotalBar({
 
 /**
  * The place under a pointer, for the `locate` of `useChartCursor`: `plot` is the element that the cursor has. Null over the
- * names, the sums and beside the matrix. A place in a gap is the nearest cell's, so that the tooltip doesn't flicker on the
- * way. Whether something stands there is the chart's to say.
+ * names, the sums, the half that isn't drawn and beside the matrix. A place in a gap is the nearest cell's, so that the
+ * tooltip doesn't flicker on the way. Whether something stands there is the chart's to say.
  */
 export function cellUnder(
   { x, y, element }: Pick<ChartPointer, "x" | "y" | "element">,
@@ -782,9 +800,7 @@ export function cellUnder(
   const share = (from.left + x - left) / width;
   if (!(share >= 0 && share <= 1)) return null;
   const count = Number(matrix.dataset.matrix);
-  const column = Math.min(count - 1, Math.floor(share * count));
-  return {
-    row,
-    column: getComputedStyle(matrix).direction === "rtl" ? count - 1 - column : column,
-  };
+  const across = Math.min(count - 1, Math.floor(share * count));
+  const column = getComputedStyle(matrix).direction === "rtl" ? count - 1 - across : across;
+  return isDrawn(matrix.dataset.part as MatrixPart, row, column) ? { row, column } : null;
 }

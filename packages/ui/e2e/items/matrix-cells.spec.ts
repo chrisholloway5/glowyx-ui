@@ -14,7 +14,9 @@ const part = (page: Page, name: string, slot: string) =>
 const slider = (page: Page, name: string) => page.getByRole("slider", { name });
 
 for (const dir of ["ltr", "rtl"] as const) {
-  test(`holds the names in view while the cells scroll, ${dir}`, async ({ page }) => {
+  test(`holds the names in view while the cells scroll, ${dir}`, { tag: "@engines" }, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 700, height: 700 });
     await open(page, { dir });
     const matrix = part(page, "Services", "matrix");
@@ -121,7 +123,7 @@ test("no matrix is a stop of its own or makes the page wider", async ({ page }) 
   await page.setViewportSize({ width: 320, height: 700 });
   await open(page);
   const stops: (string | null)[] = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 9; i++) {
     await page.keyboard.press("Tab");
     stops.push(
       await page.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? null),
@@ -129,8 +131,30 @@ test("no matrix is a stop of its own or makes the page wider", async ({ page }) 
   }
   expect(stops).toEqual([
     ...["Orders by hour", "Guesses", "Punch card", "Lower", "Upper", "Services", "Long names"],
+    ...["Few rows", "Many rows"],
   ]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("rows share the height, and scroll below the names where it is too low", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page);
+  const plot = await boxOf(part(page, "Few rows", "plot"));
+  const last = await boxOf(part(page, "Few rows", "cell").last());
+  // But for the two pixels of room for the outline.
+  expect(plot.bottom - last.bottom).toBeCloseTo(2, 0);
+  expect(last.height).toBeGreaterThan(30);
+
+  const matrix = part(page, "Many rows", "matrix");
+  const head = part(page, "Many rows", "head");
+  const before = await boxOf(head);
+  expect((await boxOf(part(page, "Many rows", "cell").first())).height).toBeCloseTo(16, 0);
+  await matrix.evaluate((box) => {
+    box.scrollTop = box.scrollHeight;
+  });
+  expect(await matrix.evaluate((box) => box.scrollTop)).toBeGreaterThan(100);
+  expect(Math.abs((await boxOf(head)).y - before.y)).toBeLessThanOrEqual(2);
 });
 
 test("gives names a third of the width at most, and never cells below their least", async ({

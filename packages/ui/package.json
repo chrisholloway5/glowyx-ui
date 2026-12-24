@@ -745,6 +745,10 @@
       "types": "./dist/components/ui/message.d.ts",
       "default": "./dist/components/ui/message.js"
     },
+    "./meter": {
+      "types": "./dist/components/ui/meter.d.ts",
+      "default": "./dist/components/ui/meter.js"
+    },
     "./mirror-bar-chart": {
       "types": "./dist/components/charts/mirror-bar-chart.d.ts",
       "default": "./dist/components/charts/mirror-bar-chart.js"

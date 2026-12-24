@@ -112,6 +112,7 @@ export const drawings = {
   "menu-close-icon": () => import("../variants/menu-close-icon.tsx"),
   menubar: () => import("../variants/menubar.tsx"),
   message: () => import("../variants/message.tsx"),
+  meter: () => import("../variants/meter.tsx"),
   "mirror-bar-chart": () => import("../variants/mirror-bar-chart.tsx"),
   "mobile-nav": () => import("../variants/mobile-nav.tsx"),
   "model-mark": () => import("../variants/model-mark.tsx"),

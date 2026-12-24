@@ -773,6 +773,18 @@
       ]
     },
     {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A thin bar for a level within known limits: disk space, a quota, a score.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "poll",
       "type": "registry:ui",
       "title": "Poll",
@@ -7674,6 +7686,18 @@
       ]
     },
     {
+      "name": "mark-steps",
+      "type": "registry:lib",
+      "title": "Mark Steps",
+      "description": "Where a key leads in a chart whose marks lie in a grid, a ring, a tree or on a map.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/mark-steps.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "match-score",
       "type": "registry:lib",
       "title": "Match Score",
@@ -7682,6 +7706,18 @@
         {
           "path": "packages/ui/src/lib/match-score.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "matrix-cells",
+      "type": "registry:component",
+      "title": "Matrix Cells",
+      "description": "The cells, held names and scrolling that heatmaps and matrices share.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/matrix-cells.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -8809,6 +8845,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-frame.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-hierarchy-view",
+      "type": "registry:hook",
+      "title": "useHierarchyView",
+      "description": "Drill-down for tree charts: the open branch, the way in and the way back.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-hierarchy-view.ts",
           "type": "registry:hook"
         }
       ]

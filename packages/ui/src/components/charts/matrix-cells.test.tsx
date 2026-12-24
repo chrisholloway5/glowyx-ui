@@ -201,8 +201,8 @@ describe("MatrixCells", () => {
 
 describe("cellUnder", () => {
   /** Two rows of 40 and 20 pixels, with a gap of 2, and three columns over 90 pixels, 100 pixels into the plot. */
-  function plot(dir: "ltr" | "rtl" = "ltr") {
-    const { container } = render(<div style={{ direction: dir }}>{draw()}</div>);
+  function plot(dir: "ltr" | "rtl" = "ltr", props: Partial<MatrixCellsProps> = {}) {
+    const { container } = render(<div style={{ direction: dir }}>{draw(props)}</div>);
     const at = (element: Element, x: number, y: number, width: number, height: number) =>
       vi.spyOn(element, "getBoundingClientRect").mockReturnValue(new DOMRect(x, y, width, height));
     at(container, 10, 10, 300, 100);
@@ -234,5 +234,12 @@ describe("cellUnder", () => {
 
   it("counts from the right in a right-to-left page", () => {
     expect(plot("rtl").under(105, 25)).toEqual({ row: 0, column: 2 });
+  });
+
+  it("finds none in the half that isn't drawn", () => {
+    const { under } = plot("ltr", { part: "lower" });
+    expect(under(105, 25)).toEqual({ row: 0, column: 0 });
+    expect(under(135, 25)).toBeNull();
+    expect(under(135, 70)).toEqual({ row: 1, column: 1 });
   });
 });

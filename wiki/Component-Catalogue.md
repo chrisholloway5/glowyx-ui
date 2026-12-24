@@ -84,6 +84,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Indicator](https://chrisholloway5.github.io/glowyx-ui/docs/components/indicator/) | A number or dot on the corner of an icon, a button or an avatar. |
 | [Item List](https://chrisholloway5.github.io/glowyx-ui/docs/components/item-list/) | Rows with a picture or icon, a title, a line of detail and actions. |
 | [Kbd](https://chrisholloway5.github.io/glowyx-ui/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
+| [Meter](https://chrisholloway5.github.io/glowyx-ui/docs/components/meter/) | A thin bar for a level within known limits: disk space, a quota, a score. |
 | [Poll](https://chrisholloway5.github.io/glowyx-ui/docs/components/poll/) | A question with a few answers to choose from and what others chose. |
 | [Reactions](https://chrisholloway5.github.io/glowyx-ui/docs/components/reactions/) | Small reactions with counts below a message, a comment or a post. |
 | [Show More](https://chrisholloway5.github.io/glowyx-ui/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |

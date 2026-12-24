@@ -1700,6 +1700,15 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/run-status",
     "lib/time-zone",
   ],
+  meter: [
+    "components/ui/meter",
+    "hooks/use-format-locale",
+    "lib/label-classes",
+    "lib/measure-scale",
+    "lib/merge-class-name",
+    "lib/status-styles",
+    "lib/tone-styles",
+  ],
   "mirror-bar-chart": [
     "components/charts/mirror-bar-chart",
     "components/charts/chart-annotations",

@@ -22,11 +22,21 @@ interface MatrixProps extends Look {
   /** null is missing, and undefined is a place with nothing in it. */
   valueAt: (row: number, column: number) => number | null | undefined;
   diverging?: boolean;
+  /** Of the whole figure. */
+  height?: number;
 }
 
 const named = (labels: readonly string[]) => labels.map((label, i) => ({ id: `${i}`, label }));
 
-function Matrix({ label, rows, columns, valueAt, diverging = false, ...look }: MatrixProps) {
+function Matrix({
+  label,
+  rows,
+  columns,
+  valueAt,
+  diverging = false,
+  height,
+  ...look
+}: MatrixProps) {
   const rtl = useDirection() === "rtl";
   const plotRef = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState<number | null>(null);
@@ -52,16 +62,31 @@ function Matrix({ label, rows, columns, valueAt, diverging = false, ...look }: M
     [valueAt, scale],
   );
   const n = columns.length;
-  const placeOf = (index: number) => ({ row: Math.floor(index / n), column: index % n });
+  const { part = "full" } = look;
+  /** Where the marks lie: everywhere, or in the cells of the half that is drawn. */
+  const places = useMemo(
+    () =>
+      Array.from({ length: rows.length * n }, (_, place) => place).filter((place) => {
+        const [row, column] = [Math.floor(place / n), place % n];
+        if (part === "full") return true;
+        return (part === "lower" ? column < row : column > row) && cellAt(row, column) !== null;
+      }),
+    [rows, n, part, cellAt],
+  );
+  const placeOf = (index: number) => {
+    const place = places[index] ?? 0;
+    return { row: Math.floor(place / n), column: place % n };
+  };
   const cursor = useChartCursor({
-    items: rows.flatMap((_, row) => columns.map((_, column) => `${row}:${column}`)),
+    items: places.map((place) => `${place}`),
     plotRef,
     start: 0,
     locate: (pointer) => {
       const place = cellUnder(pointer, plotRef.current);
-      return place && cellAt(place.row, place.column) ? place.row * n + place.column : null;
+      if (!place || !cellAt(place.row, place.column)) return null;
+      return places.indexOf(place.row * n + place.column);
     },
-    step: matrixStep({ rows: rows.length, columns: n, rtl }),
+    step: matrixStep({ rows: rows.length, columns: n, rtl, places }),
     textAt: (index) => {
       const { row, column } = placeOf(index);
       return `${rows[row]}, ${columns[column]}: ${valueAt(row, column) ?? "No data"}`;
@@ -69,7 +94,14 @@ function Matrix({ label, rows, columns, valueAt, diverging = false, ...look }: M
     onPick: (index) => setPicked(index === picked ? null : index),
   });
   return (
-    <ChartFigure slot="matrix" label={label} empty={false} data-testid={label} className="w-full">
+    <ChartFigure
+      slot="matrix"
+      label={label}
+      empty={false}
+      data-testid={label}
+      className="w-full"
+      style={{ height }}
+    >
       <ChartFigurePlot slot="matrix" label={label} cursor={cursor} plotRef={plotRef}>
         <MatrixCells
           {...look}
@@ -79,7 +111,7 @@ function Matrix({ label, rows, columns, valueAt, diverging = false, ...look }: M
           cellAt={cellAt}
           active={cursor.active === null ? null : placeOf(cursor.active)}
           picked={picked === null ? null : placeOf(picked)}
-          follow={!cursor.byPointer}
+          follow={cursor.inUse && !cursor.byPointer}
         />
       </ChartFigurePlot>
     </ChartFigure>
@@ -180,6 +212,16 @@ export function Services() {
   );
 }
 
+export function Filled() {
+  const look = { columns: animals, valueAt: orders, cellRatio: "fill", height: 200 } as const;
+  return (
+    <div style={{ display: "grid", gap: 32, width: "100%", maxWidth: 420 }}>
+      <Matrix label="Few rows" rows={animals} {...look} />
+      <Matrix label="Many rows" rows={parts.slice(0, 20)} {...look} />
+    </div>
+  );
+}
+
 export function Long() {
   return (
     <div style={{ width: "100%", maxWidth: 420 }}>
@@ -207,6 +249,7 @@ function App() {
         <Halves />
         <Services />
         <Long />
+        <Filled />
       </main>
     </DirectionProvider>
   );
