@@ -188,8 +188,9 @@ ${sourceLine(files.button ?? [])}`}
             restyles them. With Tailwind CSS v4 and no prefix, use the theme above, not this file.
           </P>
           <P>
-            The layout classes in our examples, such as <InlineCode>flex</InlineCode> and{" "}
-            <InlineCode>gap-4</InlineCode>, are yours to write in your own CSS.
+            On elements of your own, the layout classes of our examples, such as{" "}
+            <InlineCode>flex</InlineCode> and <InlineCode>gap-4</InlineCode>, are yours to write in
+            your own CSS.
           </P>
           <SubHeading>The page's own colours</SubHeading>
           <P>

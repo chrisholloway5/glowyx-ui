@@ -37,7 +37,7 @@ export default {
       },
     ],
     axesCss: "wdth.css",
-    latinKb: 27,
+    latinKb: 28,
     suits: "interfaces in Kannada",
     goesWith: [
       {

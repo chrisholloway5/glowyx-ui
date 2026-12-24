@@ -121,7 +121,9 @@ describe("newPiece", () => {
     expect(make("component", "made-up-picker")).toThrow(
       /^a component needs --category, one of forms, dates, /,
     );
-    expect(make("effect", "rain", { category: "forms" })).toThrow(/one of text-effects/);
+    expect(make("effect", "rain", { category: "forms" })).toThrow(
+      /^an effect needs --category, one of text-effects, /,
+    );
     expect(make("chart", "pie", { category: "charts" })).toThrow("a chart has one category");
     expect(make("chart", "pie", { title: 'The "pie"' })).toThrow("a title has no quotes");
   });

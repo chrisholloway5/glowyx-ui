@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 50,
+    latinKb: 51,
     suits: "dense tables, charts, sports and timetables",
     goesWith: [
       {

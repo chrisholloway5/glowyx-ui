@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "opsz.css",
     italic: true,
-    latinKb: 36,
+    latinKb: 37,
     suits: "product pages, cards and short texts",
     goesWith: [
       {

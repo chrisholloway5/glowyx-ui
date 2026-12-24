@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FontItem } from "../../content/item.ts";
+import { pieceMarkdown } from "../../content/markdown.ts";
 import { fontFiles } from "../../generated/font-files";
 import { items } from "../../lists/items.ts";
 import { FontsPage } from "../pages/fonts-page";
@@ -119,6 +120,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       ).toBe(true);
       for (const [, name] of rulesSnippet(uses).matchAll(/var\((\S+)\)/g))
         expect(variables, item.id).toContain(name);
+    }
+  });
+
+  it("is the same in the Markdown of every font and pairing", () => {
+    for (const item of fonts) {
+      const uses = fontUses(item, byId);
+      const text = pieceMarkdown(item);
+      for (const code of [nextSnippet, rulesSnippet, npmSnippet, cssSnippet])
+        expect(text, item.id).toContain(`\n${code(uses)}\n\`\`\``);
     }
   });
 
@@ -294,7 +304,7 @@ describe("the gallery", () => {
     await waitFor(() => expect(lines().length).toBeLessThan(families.length));
     const urdu = screen.getByRole("link", { name: "Noto Nastaliq Urdu", hidden: true });
     // Its Latin letters have 20 kB.
-    expect(urdu.closest("li")?.textContent).toContain("Arabic, 233 kB");
+    expect(urdu.closest("li")?.textContent).toContain("Arabic, 239 kB");
     expect(urdu.closest("li")?.hidden).toBe(true);
     const parts = screen.getByRole("link", { name: "Noto Sans JP", hidden: true }).closest("li");
     expect(parts?.textContent).toContain("Japanese, in parts");

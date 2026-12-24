@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 26,
+    latinKb: 27,
     suits: "forms, services and long instructions",
     goesWith: [
       {

@@ -30,7 +30,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 17,
+    latinKb: 18,
     suits: "serial numbers, one-time codes and code",
     goesWith: [
       {

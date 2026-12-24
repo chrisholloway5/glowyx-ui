@@ -31,6 +31,9 @@ const LONGEST = 160;
 /** Something is wrong with what somebody wrote: a line for each problem, and no more to say. */
 export class Problems extends Error {}
 
+/** "a chart", "an effect" */
+export const aKind = (kind: string) => `${/^[aeiou]/.test(kind) ? "an" : "a"} ${kind}`;
+
 /** What is wrong with an id, for whoever makes one up. */
 export function idProblem(id: string): string | undefined {
   if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(id)) {
@@ -122,13 +125,13 @@ function checkFiles(library: Library, item: Item, say: (what: string) => void, s
   const inSources = kind !== "block" && kind !== "theme" && kind !== "font";
   const wanted = sourceOf(item);
   if (!inSources) {
-    if (source) say(`${source} has the same name, and a ${kind} has no file there`);
+    if (source) say(`${source} has the same name, and ${aKind(kind)} has no file there`);
   } else if (found.length > 1) {
     say(`it has ${found.length} source files: ${found.join(" and ")}`);
   } else if (!source) {
     say(`it has no source file${wanted ? `: ${wanted}` : ` in ${SOURCES}`}`);
   } else if (wanted && source !== wanted) {
-    say(`it is ${source}, and the file of a ${kind} is ${wanted}`);
+    say(`it is ${source}, and the file of ${aKind(kind)} is ${wanted}`);
   }
   if (kind === "theme" && wanted && !there(wanted)) say(`it has no source file: ${wanted}`);
   if (kind === "block" && wanted) {

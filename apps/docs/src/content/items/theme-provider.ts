@@ -143,7 +143,7 @@ export default {
       id: "vite",
       title: "In Vite, or any static page",
       text: "`themeScript` gives the same script as text. Let the build write it into the head of `index.html`, before everything else, and put `ThemeProvider` round the app in `main.tsx`.",
-      code: 'import react from "@vitejs/plugin-react";\nimport { themeScript } from "glowyx-ui/theme-script";\nimport { defineConfig } from "vite";\nimport { theme } from "./src/theme-options";\n\nexport default defineConfig({\n  plugins: [\n    react(),\n    {\n      name: "theme-script",\n      transformIndexHtml: () => [\n        { tag: "script", children: themeScript(theme), injectTo: "head-prepend" },\n      ],\n    },\n  ],\n});',
+      code: 'import react from "@vitejs/plugin-react";\nimport { themeScript } from "glowyx-ui/theme-script";\nimport { defineConfig } from "vite";\nimport { theme } from "./src/theme-options.ts";\n\nexport default defineConfig({\n  plugins: [\n    react(),\n    {\n      name: "theme-script",\n      transformIndexHtml: () => [\n        { tag: "script", children: themeScript(theme), injectTo: "head-prepend" },\n      ],\n    },\n  ],\n});',
     },
     {
       id: "before-hydration",

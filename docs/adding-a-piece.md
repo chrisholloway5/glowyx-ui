@@ -5,9 +5,9 @@ A piece is a component, a chart, an effect, an animated icon, a hook, a template
 ## In short
 
 ```bash
-npm run new -- component date-picker --category dates   # writes the files, and names what is left to do
-npm run item -- date-picker                             # checks this piece alone, in a minute or two
-npm run item -- date-picker --pictures                  # also takes pictures of it, to look at
+npm run new -- component moon-phase --category dates   # writes the files, and names what is left to do
+npm run item -- moon-phase                             # checks this piece alone, in a minute or two
+npm run item -- moon-phase --pictures                  # also takes pictures of it, to look at
 ```
 
 `item` tests in browsers: install them once with `npx playwright install chromium firefox webkit`.

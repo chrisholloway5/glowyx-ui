@@ -30,7 +30,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 32,
+    latinKb: 33,
     suits: "code and tables of figures",
     goesWith: [
       {

@@ -37,7 +37,7 @@ export default {
       },
     ],
     axesCss: "slnt.css",
-    latinKb: 33,
+    latinKb: 34,
     suits: "headings and brands in Arabic",
     goesWith: [
       {

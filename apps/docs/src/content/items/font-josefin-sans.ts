@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 28,
+    latinKb: 29,
     suits: "menus, invitations and small shops",
     goesWith: [
       {

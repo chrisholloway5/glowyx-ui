@@ -362,7 +362,7 @@ export const Fields = () => (
     {Object.entries(fields).flatMap(([name, draw]) =>
       (["sm", "md", "lg"] as const).map((size) => (
         <div key={`${name} ${size}`} data-field={`${name} ${size}`}>
-          <Field>{draw(size)}</Field>
+          {draw(size)}
         </div>
       )),
     )}

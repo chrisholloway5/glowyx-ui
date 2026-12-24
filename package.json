@@ -23,7 +23,7 @@
     "docs:pictures": "node scripts/docs/pictures.ts",
     "docs:build": "node scripts/docs/build.ts",
     "guides:check": "node scripts/docs/check-guides.ts",
-    "docs:dev": "npm run dev -w docs",
+    "docs:dev": "npm run dev -w docs --",
     "release:version": "changeset version && node scripts/release/record.ts && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
     "media": "npm run build && node scripts/media/shoot.ts",
     "lint": "biome check .",

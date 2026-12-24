@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "wdth.css",
     italic: true,
-    latinKb: 39,
+    latinKb: 40,
     suits: "product launches and wide headlines",
     goesWith: [
       {

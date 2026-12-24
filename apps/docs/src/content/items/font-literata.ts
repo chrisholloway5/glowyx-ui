@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "opsz.css",
     italic: true,
-    latinKb: 51,
+    latinKb: 52,
     suits: "e-books and long articles, also in Greek and Cyrillic",
     goesWith: [
       {

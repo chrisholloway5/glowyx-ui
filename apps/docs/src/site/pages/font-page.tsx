@@ -8,6 +8,7 @@ import type { DocsSection } from "../docs-page";
 import { DocsPage } from "../docs-page";
 import { type CharacterGroup, charactersOf, countSigns } from "../fonts/characters";
 import { Faced } from "../fonts/faced";
+import { inKb } from "../fonts/facts";
 import { axesFamilyOf, stackOf } from "../fonts/family";
 import { FontInstall } from "../fonts/font-install";
 import { FontLicence, licences } from "../fonts/font-licence";
@@ -27,7 +28,6 @@ import { noteSections } from "./sections";
 const fonts = items.filter((item) => item.kind === "font") as readonly FontItem[];
 const byId = new Map(fonts.map((font) => [font.id, font]));
 
-const kB = (bytes: number) => Math.round(bytes / 1024);
 const number = new Intl.NumberFormat("en");
 
 function Path({ children, href }: { children: string; href: string }) {
@@ -44,10 +44,10 @@ function weightOf(item: Family): string[] {
   const { font, about, id } = item;
   const own = fontFiles[id]?.ownBytes;
   // Uncut, it has everything in one file.
-  if (own && font.subsets.length === 0) return [`${kB(own)} kB`];
+  if (own && font.subsets.length === 0) return [`${inKb(own)} kB`];
   return [
     ...(own
-      ? [`${kB(own)} kB for ${about.sliced ? "each part of its " : ""}${about.scripts[0]}`]
+      ? [`${inKb(own)} kB for ${about.sliced ? "each part of its " : ""}${about.scripts[0]}`]
       : []),
     ...(about.latinKb ? [`${about.latinKb} kB for Latin letters`] : []),
   ];
@@ -388,9 +388,9 @@ function FamilyPage({ item }: { item: Family }) {
             title={item.title}
             stack={stackOf(font)}
             variable={font.variable}
-            italicKb={files?.italicBytes && kB(files.italicBytes)}
+            italicKb={files?.italicBytes && inKb(files.italicBytes)}
             axesFamily={axesFamilyOf(font)}
-            axesKb={files?.axesBytes && kB(files.axesBytes)}
+            axesKb={files?.axesBytes && inKb(files.axesBytes)}
             weights={font.weights?.map(Number)}
             weight={weightRange(item)}
             axes={files?.axesBytes ? (about.axes?.filter(({ tag }) => tag !== "wght") ?? []) : []}

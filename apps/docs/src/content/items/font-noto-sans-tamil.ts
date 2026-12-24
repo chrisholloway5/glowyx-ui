@@ -37,7 +37,7 @@ export default {
       },
     ],
     axesCss: "wdth.css",
-    latinKb: 31,
+    latinKb: 32,
     suits: "interfaces in Tamil",
     goesWith: [
       {

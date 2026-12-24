@@ -28,7 +28,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 39,
+    latinKb: 40,
     suits: "learning, large labels and reading apps",
     goesWith: [
       {

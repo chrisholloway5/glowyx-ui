@@ -24,6 +24,7 @@ import { type DateLabels, useDateSettings } from "../../hooks/use-date-settings.
 import { FieldGroupInput, useFieldGroup } from "../../hooks/use-field-group.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { DateFieldDisabledContext } from "../../lib/date-field-context.js";
 import {
   type DateFieldPart,
   dateFieldOrder,
@@ -669,7 +670,9 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
         )}
         {suffix != null && (
           <span data-slot="date-range-field-suffix" className={slotClasses}>
-            {suffix}
+            <DateFieldDisabledContext.Provider value={group.disabled}>
+              {suffix}
+            </DateFieldDisabledContext.Provider>
           </span>
         )}
         <FieldGroupInput {...group.inputProps} />

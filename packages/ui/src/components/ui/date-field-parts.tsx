@@ -26,6 +26,7 @@ import {
 import { type DateLabels, useDateSettings } from "../../hooks/use-date-settings.js";
 import { FieldGroupInput, useFieldGroup } from "../../hooks/use-field-group.js";
 import { useNow } from "../../hooks/use-now.js";
+import { DateFieldDisabledContext } from "../../lib/date-field-context.js";
 import type { DateFieldPart, DateFieldToken, HourCycle } from "../../lib/date-format.js";
 import type { DateSegmentProblem } from "../../lib/date-segments.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
@@ -342,7 +343,9 @@ export const DatePartsFrame = forwardRef(function DatePartsFrame<Reason extends 
       )}
       {suffix != null && (
         <span data-slot={`${slot}-suffix`} className={slotClasses}>
-          {suffix}
+          <DateFieldDisabledContext.Provider value={group.disabled}>
+            {suffix}
+          </DateFieldDisabledContext.Provider>
         </span>
       )}
       <FieldGroupInput {...group.inputProps} />
