@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { recipes } from "../../apps/docs/src/content/recipes.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
 const folder = join(repo, ".github", "workflows");
@@ -111,6 +112,13 @@ describe("docs.yml", () => {
         if (kept >= 0) expect(kept, name).toBeGreaterThan(job.indexOf("- run: npm ci\n"));
       }
     }
+  });
+});
+
+describe("guides.yml", () => {
+  it("follows every recipe, in a job of its own", () => {
+    const [, asked = ""] = /recipe: \[([^\]]*)\]/.exec(workflow("guides.yml")) ?? [];
+    expect(asked.split(", ").sort()).toEqual(Object.keys(recipes).sort());
   });
 });
 
