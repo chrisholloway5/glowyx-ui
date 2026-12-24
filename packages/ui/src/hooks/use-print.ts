@@ -75,6 +75,9 @@ const paperRules = `@media print {
 /** While colours change to light and back: a print would catch them halfway. */
 const stillRules = "*, ::before, ::after { transition: none !important }";
 
+/** White paper, also where a theme switch has written the mode into a style of the html element. */
+const lightRules = "@media print { [data-glowyx-print] { color-scheme: light !important } }";
+
 /** The element round this one as the page is drawn, out of slots and shadow roots too. */
 function around(element: Element): Element | null {
   if (element.assignedSlot) return element.assignedSlot;
@@ -163,6 +166,7 @@ function prepare(element: HTMLElement, options: UsePrintOptions): () => void {
       restoreText,
       root === page ? sheetRule : "",
       dark.length > 0 ? stillRules : "",
+      options.light === false ? "" : lightRules,
     ].join("\n");
     (root === page ? page.head : root).appendChild(style);
     return style;

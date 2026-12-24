@@ -54,11 +54,15 @@ test("a dark page prints light, and is dark again", { tag }, async ({ page }) =>
   const color = () =>
     page.getByTestId("label").evaluate((element) => getComputedStyle(element).color);
   const dark = await color();
+  const scheme = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+  // As some theme switches do beside the class.
+  await page.evaluate(() => document.documentElement.style.setProperty("color-scheme", "dark"));
   await print(page, "label", { light: false });
   expect(await color()).toBe(dark);
   await print(page, "label");
   await page.emulateMedia({ media: "print" });
   expect(await color()).not.toBe(dark);
+  expect(await scheme()).toBe("light");
   await page.keyboard.press("Shift");
   expect(await color()).toBe(dark);
 });
