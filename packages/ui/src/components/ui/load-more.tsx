@@ -63,7 +63,7 @@ export interface LoadMoreOwnProps {
   /** For a request that something else has under way, such as the first page. Default `false`. */
   loading?: boolean | undefined;
   /** An error that is kept elsewhere, as by a data library whose promise doesn't reject. */
-  error?: unknown;
+  error?: unknown | undefined;
   /** A new value, such as the filter, starts over: the request under way is aborted and forgotten. */
   resetKey?: string | number | undefined;
   /** The next page's address. Until the page's script runs, the button is a link to it. */

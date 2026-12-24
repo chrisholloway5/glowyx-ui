@@ -97,8 +97,10 @@ export default {
     "older messages",
   ],
   imports: ["LoadMore"],
+  usageImports: [{ from: "react", names: ["useState"] }],
   usage:
     "export function Orders({ first, total }: { first: string[]; total: number }) {\n  const [orders, setOrders] = useState(first);\n  return (\n    <>\n      <ul>\n        {orders.map((order) => (\n          <li key={order}>{order}</li>\n        ))}\n      </ul>\n      <LoadMore\n        hasMore={orders.length < total}\n        onLoadMore={async ({ signal }) => {\n          const answer = await fetch('/api/orders?from=' + orders.length, { signal });\n          if (!answer.ok) throw new Error(answer.statusText);\n          const next: string[] = await answer.json();\n          setOrders((orders) => [...orders, ...next]);\n        }}\n      />\n    </>\n  );\n}",
+  clientUsage: true,
   examples: ["load-more-basic", "load-more-auto", "load-more-older", "load-more-error"],
   exampleTitles: {
     "load-more-auto": "By itself, then by a button",

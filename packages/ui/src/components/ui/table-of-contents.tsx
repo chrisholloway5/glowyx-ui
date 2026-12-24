@@ -568,7 +568,7 @@ function Entries({ entries }: { entries: readonly Entry[] }): ReactElement {
 
 export interface TableOfContentsListOwnProps {
   /** `li` elements with a `TableOfContentsLink` in each. Default: all items, nested by level. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 export type TableOfContentsListProps = TableOfContentsListOwnProps & PartProps<"div">;
 
