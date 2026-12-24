@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { dateFieldOrder, formatDateRange } from "./date-format.js";
 import { countRange, hasTakenDay, rangeLength, readDateRange } from "./date-range-text.js";
+import type { DateRange } from "./date-utils.js";
 
 const read = (text: string, locale = "en-GB", granularity: "day" | "month" | "minute" = "day") => {
   const range = readDateRange(text, {
@@ -24,6 +25,10 @@ describe("readDateRange", () => {
     ["24 December until 28 December 2026"],
     ["24 – 28 December 2026"],
     ["24–28 Dec 2026"],
+    ["24–28 December"],
+    ["from 24 December to 28 December 2026"],
+    ["between 24 and 28 December 2026"],
+    ["24-12-2026 t/m 28-12-2026"],
   ])("reads %j", (text) => {
     expect(read(text)).toBe("2026-12-24 2026-12-28");
   });
@@ -39,6 +44,12 @@ describe("readDateRange", () => {
         expect(read(text, locale), `${locale}: ${text}`).toBe(`${start} ${end}`);
       }
     }
+  });
+
+  it("passes over the word that begins it in other languages", () => {
+    expect(read("du 24 au 28 décembre 2026", "fr-FR")).toBe("2026-12-24 2026-12-28");
+    expect(read("vom 24. bis 28. Dezember 2026", "de-DE")).toBe("2026-12-24 2026-12-28");
+    expect(read("May 24 – 28, 2027", "en-US")).toBe("2027-05-24 2027-05-28");
   });
 
   it("begins the year before when only the end names its year", () => {
@@ -65,6 +76,8 @@ describe("readDateRange", () => {
     ["24-12-2026"],
     ["24 December 2026"],
     ["24 Dec 2026"],
+    ["24-Dec"],
+    ["from 24 December 2026"],
     ["2026-12-24"],
     ["24/12/26"],
     ["24"],
@@ -95,4 +108,28 @@ it("looks only at what is between the ends", () => {
   const range = { start: "2026-12-24", end: "2026-12-28" };
   expect(hasTakenDay(range, (day) => day === "2026-12-26")).toBe(true);
   expect(hasTakenDay(range, (day) => day === "2026-12-24" || day === "2026-12-28")).toBe(false);
+  expect(hasTakenDay({ start: "2026-10", end: "2027-02" }, (month) => month === "2027-01")).toBe(
+    true,
+  );
+});
+
+it.each<[string, DateRange | string, boolean]>([
+  ["a day between", "2026-12-25", true],
+  ["the start", "2026-12-24", false],
+  ["the end", "2026-12-28", false],
+  ["days up to the start", { start: "2026-12-20", end: "2026-12-24" }, false],
+  ["days from the end on", { start: "2026-12-28", end: null }, false],
+  ["days that reach in", { start: null, end: "2026-12-25" }, true],
+  ["days around all of it", { start: "2026-12-01", end: "2026-12-31" }, true],
+  ["days written the wrong way round", { start: "2026-12-26", end: "2026-12-25" }, true],
+  ["no day", { start: null, end: null }, false],
+])("compares a list with what is between the ends: %s", (_, entry, isTaken) => {
+  expect(hasTakenDay({ start: "2026-12-24", end: "2026-12-28" }, [entry])).toBe(isTaken);
+});
+
+it("doesn't count the days for a list, as a mistyped year is centuries away", () => {
+  const steps = vi.spyOn(Date.prototype, "getUTCDate");
+  expect(hasTakenDay({ start: "0226-12-24", end: "2026-12-28" }, ["2026-12-28"])).toBe(false);
+  expect(steps.mock.calls.length).toBeLessThan(10);
+  steps.mockRestore();
 });

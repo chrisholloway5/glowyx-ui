@@ -1,6 +1,12 @@
 import { type DateFieldToken, normalizeDigits } from "./date-format.js";
 import { type DateSegmentParts, dateRules } from "./date-segments.js";
-import { addDays, addMonths, addYears, daysBetween } from "./date-utils.js";
+import {
+  addMonths,
+  addYears,
+  type DateMatcher,
+  daysBetween,
+  orderDateRange,
+} from "./date-utils.js";
 import { formatDuration } from "./duration-format.js";
 
 /** What a field for two dates has to know beside each of them. Free of React. */
@@ -20,13 +26,13 @@ export interface ReadDateRangeOptions {
 }
 
 // Dashes, dots, tildes, a tab or a new line between two cells, a slash as in ISO 8601, and a short
-// word between spaces: "to", "bis", "au", "hasta". What isn't one gives halves that are no dates.
-const between = /\s*(?:[-‐-―~〜～→/\t\n]|\.{2,3}|…|\s\p{L}{1,5}\s)\s*/gu;
+// word between spaces: "to", "bis", "au", "hasta", "t/m". What isn't one gives halves that are no dates.
+const between = /\s*(?:[-‐-―~〜～→/\t\n]|\.{2,3}|…|\s[\p{L}/]{1,5}\s)\s*/gu;
 
 /**
  * Reads two dates out of one text, as they are copied from a mail, a sheet or a calendar:
- * "24/12/2026 – 28/12/2026", "24 – 28 December 2026", "2026-12-24/2026-12-28". `null` when it holds
- * no two of them.
+ * "24/12/2026 – 28/12/2026", "from 24 to 28 December 2026", "2026-12-24/2026-12-28". `null` when it
+ * holds no two of them.
  */
 export function readDateRange(text: string, options: ReadDateRangeOptions): WholeRange | null {
   const { tokens, locale, now } = options;
@@ -52,10 +58,11 @@ export function readDateRange(text: string, options: ReadDateRangeOptions): Whol
   for (const [first = "", second = ""] of cuts) {
     if (!first || !second) continue;
     // What both dates share is written once: "24 – 28 December 2026" and "Dec 24 – 28, 2026".
-    const year = hasYear.test(first) ? undefined : hasYear.exec(second)?.[0];
+    const isWhole = hasYear.test(first);
+    const year = isWhole ? undefined : hasYear.exec(second)?.[0];
     const start =
-      (year && (read(`${first} ${year}`) ?? read(`${first} ${second.replace(/^\d+\.?/, "")}`))) ||
-      read(first);
+      (year ? read(`${first} ${year}`) : read(first)) ??
+      (isWhole ? null : (read(`${first} ${second.replace(/^\d+\.?/, "")}`) ?? read(first)));
     if (!start) continue;
     const end = read(second, start.parts) ?? read(`${first.replace(/\d+/g, "")} ${second}`);
     if (!end) continue;
@@ -68,7 +75,9 @@ export function readDateRange(text: string, options: ReadDateRangeOptions): Whol
       end: end.value,
     };
   }
-  return null;
+  // "from", "du", "vom": in some languages a word begins it. Later, as it may also be the month.
+  const bare = typed.replace(/^\p{L}{1,8}\s+(?=\d)/u, "");
+  return bare === typed ? null : readDateRange(bare, options);
 }
 
 /** How many days or months a range has, both its ends counted. */
@@ -94,12 +103,23 @@ export function rangeLength(range: WholeRange, locale: Intl.LocalesArgument): st
   return formatDuration(minutes, { unit: "minute", style: "short", locale });
 }
 
-/** Whether a day between the two ends is taken. */
-export function hasTakenDay(range: WholeRange, isTaken: (date: string) => boolean): boolean {
-  const isMonth = range.start.length === 7;
-  const next = (date: string) => (isMonth ? addMonths(date, 1) : addDays(date, 1));
-  const last = isMonth ? range.end : range.end.slice(0, 10);
-  let date = next(isMonth ? range.start : range.start.slice(0, 10));
-  for (; date < last; date = next(date)) if (isTaken(date)) return true;
-  return false;
+// Not addDays, which reads and checks each date: with a slip in a year there are 60,000 of them.
+const dayAfter = (date: string) =>
+  new Date(Date.parse(`${date}T00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+
+/** Whether a day between the two ends is taken, or a month between two months. */
+export function hasTakenDay(range: WholeRange, taken: DateMatcher): boolean {
+  const first = range.start.slice(0, 10);
+  const last = range.end.slice(0, 10);
+  if (countRange(range) < 3) return false;
+  if (typeof taken === "function") {
+    const next = first.length === 7 ? (month: string) => addMonths(month, 1) : dayAfter;
+    for (let date = next(first); date < last; date = next(date)) if (taken(date)) return true;
+    return false;
+  }
+  return taken.some((entry) => {
+    const { start, end } =
+      typeof entry === "string" ? { start: entry, end: entry } : orderDateRange(entry);
+    return Boolean(start || end) && (!start || start < last) && (!end || end > first);
+  });
 }

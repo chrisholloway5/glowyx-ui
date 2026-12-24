@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type FormEvent, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -183,6 +183,16 @@ describe("what is wrong", () => {
       expect(onInvalid.mock.calls).toEqual([[reason, at]]);
     },
   );
+
+  it("isn't judged by the Enter that ends a word of an input method", () => {
+    const onInvalid = vi.fn();
+    render(<Stay defaultValue={{ start: "2026-12-24", end: null }} onInvalid={onInvalid} />);
+    const [input] = inputs() as [HTMLInputElement];
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    expect(onInvalid).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onInvalid.mock.calls).toEqual([["missing", "end"]]);
+  });
 
   it("takes a range over taken days where that is allowed, and a taken start by its anchor", async () => {
     const user = userEvent.setup();

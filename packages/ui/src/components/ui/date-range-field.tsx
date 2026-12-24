@@ -417,7 +417,11 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
         return both("too-short", say("tooShort")(days(minDays)));
       if (granularity !== "month" && maxDays && count > maxDays)
         return both("too-long", say("tooLong")(days(maxDays)));
-      if (isDateDisabled && !acrossDisabled && hasTakenDay(range, (date) => isTaken(date, null)))
+      const taken =
+        typeof isDateDisabled === "function"
+          ? (date: string) => isTaken(date, null)
+          : isDateDisabled;
+      if (taken && !acrossDisabled && hasTakenDay(range, taken))
         return both("crossed", say("crossed"));
       return null;
     };
@@ -514,8 +518,13 @@ export const DateRangeField = forwardRef<HTMLDivElement, DateRangeFieldProps>(
               const isEndNext = locked === "start" || (start.value !== null && locked !== "end");
               fields[pressed ?? (isEndNext ? "end" : "start")].groupProps.onMouseDown(event);
             },
-            onKeyDown: ({ key, target }: KeyboardEvent<HTMLDivElement>) => {
-              if (key === "Enter" && (target as Element).matches("input")) settle();
+            onKeyDown: ({ key, target, nativeEvent }: KeyboardEvent<HTMLDivElement>) => {
+              if (
+                key === "Enter" &&
+                !nativeEvent.isComposing &&
+                (target as Element).matches("input")
+              )
+                settle();
             },
             onPasteCapture,
           },
