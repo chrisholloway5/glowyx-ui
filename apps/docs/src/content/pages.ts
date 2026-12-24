@@ -4,6 +4,7 @@
  * the names of all pieces.
  */
 import { iconGroups, variableGroups } from "../lists/groups.ts";
+import { categoryHeading, categoryWords, hasWords } from "./category-words.ts";
 import { type GuideData, guideHref, guideList } from "./guides.ts";
 import { iconsTitle, iconWord } from "./icon-word.ts";
 import type { DrawnItem, FontItem, Item, PageItem } from "./item.ts";
@@ -237,19 +238,18 @@ function someOf(titles: readonly string[]): string {
 function categoryPages(items: readonly PageItem[]): SitePage[] {
   return Object.entries(categories).flatMap(([id, title]) => {
     const pieces = items.filter((item) => item.category === id && isDrawn(item));
-    if (pieces.length === 0) return [];
+    if (pieces.length === 0 || !hasWords(id)) return [];
     return [
       {
         path: `/docs/categories/${id}/` as const,
         title,
-        searchTitle: fitting([`${title}: React components`, title]),
+        searchTitle: fitting([categoryHeading(id, pieces.length), title]),
         description: described(`${title} for React: ${someOf(pieces.map((item) => item.title))}.`, [
           "Each with a live preview, its code and its props.",
           "Each with a live preview.",
         ]),
-        names: [title.toLowerCase()],
+        names: [title.toLowerCase(), categoryWords[id].several],
         group: id as ItemCategory,
-        soon: true as const,
       },
     ];
   });
