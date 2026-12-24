@@ -30,6 +30,7 @@ export default {
   imports: ["Toggle"],
   usage:
     'export function BoldToggle() {\n  return <Toggle size="icon" aria-label="Bold">B</Toggle>;\n}',
+  picture: { example: "toggle-outline", press: "Remind me" },
   examples: ["toggle-basic", "toggle-outline"],
   props: [
     {

@@ -37,6 +37,7 @@ export default {
   imports: ["Field", "FieldLabel", "Input"],
   usage:
     'export function EmailField() {\n  return (\n    <Field>\n      <FieldLabel>Email</FieldLabel>\n      <Input type="email" autoComplete="email" />\n    </Field>\n  );\n}',
+  picture: { example: "input-invalid" },
   examples: ["input-basic", "input-invalid"],
   props: [
     {

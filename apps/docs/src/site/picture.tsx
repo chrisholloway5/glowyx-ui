@@ -36,7 +36,8 @@ export function Picture({
       loading="lazy"
       decoding="async"
       className={cn(
-        "h-auto object-cover",
+        // The site as a wireframe is grey, and so is what stands on it.
+        "h-auto object-cover [.wireframe_&]:grayscale",
         plate,
         mode === "light" ? "block dark:hidden" : "hidden dark:block",
         className,
