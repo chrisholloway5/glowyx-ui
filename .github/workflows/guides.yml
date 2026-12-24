@@ -1,0 +1,55 @@
+name: Guides
+
+# Follows each install guide in an empty folder, with the package and the registry of this commit, and
+# builds the app that comes out. Weekly too: Vite, Next.js and shadcn's CLI change without us.
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "apps/docs/src/content/recipes.ts"
+      - "apps/docs/src/snippets/**"
+      - "packages/ui/package.json"
+      - "scripts/registry/**"
+      - "scripts/docs/check-guides.ts"
+      - ".github/workflows/guides.yml"
+  pull_request:
+    paths:
+      - "apps/docs/src/content/recipes.ts"
+      - "apps/docs/src/snippets/**"
+      - "packages/ui/package.json"
+      - "scripts/registry/**"
+      - "scripts/docs/check-guides.ts"
+      - ".github/workflows/guides.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guides-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  follow:
+    name: ${{ matrix.recipe }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        recipe: [vite-package, vite-plain, vite-copy, vite-existing, next-package, next-copy]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build
+      - run: npm run guides:check -- ${{ matrix.recipe }}

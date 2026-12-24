@@ -1,46 +1,46 @@
-/** A piece in the list of a page such as Components. */
-export interface Entry {
-  id: string;
-  title: string;
-  href: string;
-  description: string;
-  keywords: readonly string[];
-}
+import { askOf, NameList, namesOf } from "./search/fit.ts";
 
-export interface EntryGroup {
-  id: string;
-  title: string;
-  entries: readonly Entry[];
-}
+/** A piece as every gallery and the search know it. */
+export type NameRow = readonly [
+  id: string,
+  title: string,
+  /** What else people call it, each name after ", ", the most wanted first. */
+  words: string,
+  /** What stands beside its name in a list: "Forms and inputs". */
+  tag: string,
+  /** "p": it has a picture. "n": npm doesn't have it yet. "m": it moves by itself. */
+  flags: string,
+];
 
-/** Lower case, without accents, and "colour" as "color", in words. */
-const wordsOf = (text: string) =>
-  text
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase()
-    .replaceAll("colour", "color")
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean);
+/** Made ready once for each list. */
+const ready = new WeakMap<readonly NameRow[], NameList>();
+
+/** The names of a list, ready to be searched. Its first call takes some milliseconds. */
+export function readyList(rows: readonly NameRow[]): NameList {
+  let list = ready.get(rows);
+  if (!list) {
+    list = new NameList(
+      rows.map(([, title, words]) => namesOf(title, words ? words.split(", ") : [])),
+    );
+    ready.set(rows, list);
+  }
+  return list;
+}
 
 /**
- * The pieces that every word of `query` fits: it starts a word of the title, of another name for the
- * piece or of its description. "date pick" finds Date Picker. Groups with nothing left are gone.
+ * The pieces that every word of `query` fits, the best first: each word begins one in the title or in
+ * another name for the piece. "date pick" finds Date Picker, and "dailog" Dialog, because nothing is
+ * called that. Without a word it gives them all as they are. Search counts with it too, so a gallery
+ * that filters with it shows as many as search promised.
  */
-export function findPieces(groups: readonly EntryGroup[], query: string): readonly EntryGroup[] {
-  const wanted = wordsOf(query);
-  if (wanted.length === 0) return groups;
-  const fits = ({ title, description, keywords }: Entry) => {
-    const words = wordsOf([title, description, ...keywords].join(" "));
-    // Names people write as one word or as two: "checkbox", "check box".
-    const joined = [title, ...keywords].map((name) => wordsOf(name).join(""));
-    return (
-      wanted.every((part) => [...words, ...joined].some((word) => word.startsWith(part))) ||
-      joined.some((name) => name.startsWith(wanted.join("")))
-    );
-  };
-  return groups.flatMap((group) => {
-    const entries = group.entries.filter(fits);
-    return entries.length > 0 ? [{ ...group, entries }] : [];
-  });
+export function findPieces(rows: readonly NameRow[], query: string): readonly NameRow[] {
+  const ask = askOf(query);
+  if (!ask) return rows;
+  const list = readyList(rows);
+  const fitting = list.score(ask);
+  const found = fitting.size > 0 ? fitting : list.scoreWithSlip(ask);
+  // Equal ones keep the order of the list.
+  return [...found]
+    .sort(([a, { score: one }], [b, { score: other }]) => other - one || a - b)
+    .map(([at]) => rows[at] as NameRow);
 }

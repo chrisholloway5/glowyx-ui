@@ -151,7 +151,7 @@ const trigger: PropDocs<WeekPickerTriggerOwnProps> = {
     description: "What stands there while no week is chosen.",
   },
   variant: {
-    type: '"outline" | "filled" | "plain"',
+    type: '"outline" | "soft" | "plain"',
     default: '"outline"',
     description:
       "The look: a border, a soft fill, or neither until it has the focus. A FieldVariantProvider can set it for many.",

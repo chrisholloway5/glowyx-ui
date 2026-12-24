@@ -1,6 +1,8 @@
-import { redirect } from "next/navigation";
+import { Moved, movedMetadata } from "../../site/moved";
+
+export const metadata = movedMetadata("/docs/getting-started/");
 
 /** For whoever shortens a docs address. */
 export default function Docs() {
-  redirect("/docs/getting-started/");
+  return <Moved to="/docs/getting-started/" />;
 }

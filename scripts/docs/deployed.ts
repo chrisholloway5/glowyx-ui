@@ -2,13 +2,18 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-interface SiteSettings {
+export interface SiteSettings {
   basePath: string;
   registryBaseUrl: string;
+  /** A build to look at on this machine, which may point anywhere on it. */
+  local: boolean;
 }
 
-/** Reads the two settings, and throws when one of them is missing or doesn't fit the other. */
-export function siteSettings(env: Record<string, string | undefined>): SiteSettings {
+/**
+ * Reads the two settings, and throws when one of them is missing or doesn't fit the other, or the
+ * address that the pages say they are at: `site`, which is SITE_URL.
+ */
+export function siteSettings(env: Record<string, string | undefined>, site: string): SiteSettings {
   const basePath = env.DOCS_BASE_PATH || "";
   if (basePath && !env.REGISTRY_BASE_URL) {
     throw new Error(
@@ -16,80 +21,163 @@ export function siteSettings(env: Record<string, string | undefined>): SiteSetti
     );
   }
   const registryBaseUrl = env.REGISTRY_BASE_URL || "http://localhost:4320";
+  const { hostname, pathname } = new URL(registryBaseUrl);
   // The site serves its own registry, so both lie under the same path.
-  const registryPath = new URL(registryBaseUrl).pathname.replace(/\/$/, "");
-  if (registryPath !== basePath) {
+  if (pathname.replace(/\/$/, "") !== basePath) {
     throw new Error(
       `REGISTRY_BASE_URL is ${registryBaseUrl}, but DOCS_BASE_PATH is "${basePath}": the address must end in the base path`,
     );
   }
-  return { basePath, registryBaseUrl };
+  const local = hostname === "localhost" || hostname === "127.0.0.1";
+  if (!local && registryBaseUrl.replace(/\/$/, "") !== site) {
+    throw new Error(
+      `REGISTRY_BASE_URL is ${registryBaseUrl}, but SITE_URL in src/content/site.ts is ${site}`,
+    );
+  }
+  return { basePath, registryBaseUrl, local };
 }
 
-/** Tags whole, so that code which shows `href="/team"` as text is passed by. */
-const TAG = /<(\/?)([a-z][\w-]*)((?:[^>"]|"[^"]*")*)>/gi;
+/** What a page loads by itself, by tag: an address on another host tells that host who reads the page. */
+const LOADS: Readonly<Record<string, string>> = {
+  script: "src",
+  img: "src",
+  iframe: "src",
+  video: "src",
+  audio: "src",
+  source: "src",
+  embed: "src",
+  link: "href",
+};
+/** Links in a page's head that nothing is loaded for. */
+const SAYS_ONLY = /\srel="(?:canonical|alternate|author|license|me|next|prev|help|search)"/i;
 
-/** The addresses of the page's links and files. Those in a running example are of an app that isn't there. */
-function targetsIn(html: string): string[] {
-  const targets: string[] = [];
-  /** How many elements of the example's own kind are open, itself among them. */
-  let depth = 0;
-  let kind = "";
-  for (const [, end, name = "", attributes = ""] of html.matchAll(TAG)) {
-    if (depth > 0) {
-      if (name === kind) depth += end ? -1 : 1;
-      continue;
-    }
-    if (/\sdata-example=/.test(attributes)) {
-      kind = name;
-      depth = 1;
-      continue;
-    }
-    // "/…" but not "//…", which is another site.
-    for (const [, target = ""] of attributes.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
-      targets.push(target);
+const decoded = (text: string) => text.replaceAll("&amp;", "&").replaceAll("&#x27;", "'");
+
+function safely(address: string): string {
+  try {
+    return decodeURIComponent(address);
+  } catch {
+    return address;
+  }
+}
+
+/** What one page holds, as its tags say it: code on show may hold `src="/sea.mp3"` as its text. */
+function readPage(html: string) {
+  const targets = new Set<string>();
+  const others = new Set<string>();
+  const ids = new Set<string>();
+  // Code that is fetched when it first shows (site/code/late-code.tsx) stands in the router's copy.
+  const code = new Set(html.match(/\/code\/(?:ours|copied)\/[^"\\]+\.json(?=\\?")/g));
+  // The second copy of a page's content, for the router, holds nothing new and is half of its bytes.
+  const markup = html.replace(/(<script[^>]*>)[\s\S]*?<\/script>/gi, "$1");
+  for (const [tag, name = ""] of markup.matchAll(/<([a-z][\w-]*)[^<>]*>/gi)) {
+    for (const [, key, value = ""] of tag.matchAll(/\s(id|href|src)="([^"]*)"/g)) {
+      if (key === "id") {
+        ids.add(decoded(value));
+      } else if (/^(?:\/(?!\/)|#)/.test(value)) {
+        targets.add(decoded(value));
+      } else if (key === LOADS[name.toLowerCase()] && /^(?:https?:)?\/\//i.test(value)) {
+        if (!SAYS_ONLY.test(tag)) others.add(decoded(value));
+      }
     }
   }
-  return targets;
+  const [, title = ""] = /<title>([^<]*)<\/title>/i.exec(html) ?? [];
+  return {
+    targets,
+    others,
+    ids,
+    code,
+    title: decoded(title),
+    leadsOn: /http-equiv="refresh"/i.test(html),
+  };
+}
+
+/** The page that a missing address gets, under each name that Next.js gives it. */
+const isMissing = (path: string) => /^(?:404|_not-found)(?:\.html|\/)/.test(path);
+
+/** The file that GitHub Pages answers an address with, which starts after the base path. */
+function answerTo(address: string, files: ReadonlySet<string>): string | undefined {
+  const path = safely(address).replace(/^\//, "");
+  if (path === "" || path.endsWith("/"))
+    return [`${path}index.html`].find((file) => files.has(file));
+  return [path, `${path}.html`, `${path}/index.html`].find((file) => files.has(file));
 }
 
 /**
- * One line per link or file outside the base path, and per registry item that points to localhost.
- * A site built for this machine may do both.
+ * One line for each address outside the base path, each page or part of a page that something points
+ * to and that isn't there, each file of code that a page fetches and nobody wrote, each file from
+ * another host, each title that two pages have, and each registry item that points to localhost.
+ * `madeUp` gives the addresses that the examples on a page may hold (made-up-links.ts).
  */
-export async function siteProblems(out: string, settings: SiteSettings): Promise<string[]> {
-  const { basePath, registryBaseUrl } = settings;
-  if (new URL(registryBaseUrl).hostname === "localhost") return [];
-  const paths = (await readdir(out, { recursive: true })).map((path) => path.replaceAll("\\", "/"));
-  const problems = new Set<string>();
-  for (const path of paths.sort()) {
-    // What reads like a link in the code of a file is its own.
-    if (path.endsWith(".html") && !path.startsWith("code/")) {
-      const html = await readFile(join(out, path), "utf8");
-      for (const target of targetsIn(html)) {
-        if (!`${target.replace(/[?#].*/, "")}/`.startsWith(`${basePath}/`)) {
-          problems.add(`${path} points to ${target}, outside ${basePath}`);
-        }
+export async function siteProblems(
+  out: string,
+  { basePath, local }: Pick<SiteSettings, "basePath" | "local">,
+  madeUp: (page: string) => readonly RegExp[] = () => [],
+): Promise<string[]> {
+  const paths = (await readdir(out, { recursive: true }))
+    .map((path) => path.replaceAll("\\", "/"))
+    .sort();
+  const files = new Set(paths);
+  const problems: string[] = [];
+  /** By what is wrong, the pages where it is: a mistake in the sidebar is one, on every page. */
+  const wrong = new Map<string, string[]>();
+  const note = (path: string, what: string) => wrong.set(what, [...(wrong.get(what) ?? []), path]);
+  const ids = new Map<string, ReadonlySet<string>>();
+  const titles = new Map<string, string>();
+  /** Links to a part of a page, which are looked at when every page has been read. */
+  const parts: { path: string; target: string; page: string; part: string }[] = [];
+
+  /** The file that a link leads to, or `undefined` with a note of what is wrong. */
+  const follow = (path: string, target: string, allowed: boolean): string | undefined => {
+    const [address = ""] = target.split(/[?#]/);
+    if (!address) return path;
+    const inside = `${address}/`.startsWith(`${basePath}/`);
+    const answer = inside ? answerTo(address.slice(basePath.length), files) : undefined;
+    if (!answer && !allowed) {
+      note(path, `${target}, ${inside ? "which isn't there" : `outside ${basePath}`}`);
+    }
+    return answer;
+  };
+
+  for (const path of paths.filter((path) => path.endsWith(".html"))) {
+    const page = readPage(await readFile(join(out, path), "utf8"));
+    ids.set(path, page.ids);
+    for (const other of page.others) problems.push(`${path} loads ${other} from another host`);
+    for (const file of page.code)
+      if (!files.has(file.slice(1))) note(path, `${file}, which isn't there`);
+    if (!page.leadsOn && !isMissing(path)) {
+      const twin = titles.get(page.title);
+      if (!page.title) problems.push(`${path} has no title`);
+      else if (twin) problems.push(`${path} has the title of ${twin}: ${page.title}`);
+      else titles.set(page.title, path);
+    }
+    const patterns = madeUp(path);
+    for (const target of page.targets) {
+      // The top of the page, wherever it is.
+      if (target === "#" || target === "#top") continue;
+      const allowed = patterns.some((address) => address.test(target));
+      const answer = follow(path, target, allowed);
+      const [, part] = target.split("#");
+      if (part && !allowed && answer?.endsWith(".html")) {
+        parts.push({ path, target, page: answer, part });
       }
-    } else if (/^r\/.+\.json$/.test(path)) {
-      const item = await readFile(join(out, path), "utf8");
-      if (item.includes("localhost")) problems.add(`${path} points to localhost`);
     }
   }
-  return [...problems];
-}
+  for (const { path, target, page, part } of parts) {
+    const there = ids.get(page);
+    if (there?.has(part) || there?.has(safely(part))) continue;
+    note(path, `${target}, but that page has no such part`);
+  }
+  for (const [what, [first, ...more]] of wrong) {
+    const who = more.length > 0 ? `${first} and ${more.length} more point` : `${first} points`;
+    problems.push(`${who} to ${what}`);
+  }
 
-/** One line for each file whose code a docs page fetches, and that the site doesn't have. */
-export async function missingCode(out: string, basePath: string): Promise<string[]> {
-  const paths = (await readdir(out, { recursive: true })).map((path) => path.replaceAll("\\", "/"));
-  const there = new Set(paths);
-  const problems: string[] = [];
-  for (const path of paths.filter((each) => /^docs\/.*\.html$/.test(each)).sort()) {
-    const html = await readFile(join(out, path), "utf8");
-    const shown = html.split(` href="${basePath}/code/`).slice(1);
-    for (const file of new Set(shown.map((rest) => rest.slice(0, rest.indexOf('"')))))
-      if (!there.has(`code/${file}`))
-        problems.push(`${path} shows code/${file}, which isn't there`);
+  if (!local) {
+    for (const path of paths.filter((path) => /^r\/.+\.json$/.test(path))) {
+      const item = await readFile(join(out, path), "utf8");
+      if (item.includes("localhost")) problems.push(`${path} points to localhost`);
+    }
   }
   return problems;
 }

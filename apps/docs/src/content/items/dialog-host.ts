@@ -122,6 +122,7 @@ export default {
     { component: "What the dialog gets", rows: dialogRows },
   ],
   // It draws nothing: the dialogs are the caller's own.
+  picture: { press: "Rename" },
   variants: null,
   keyboard: [{ keys: "Escape", action: "Closes the dialog on top. The others stay." }],
   accessibility:

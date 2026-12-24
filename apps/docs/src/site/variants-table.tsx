@@ -103,7 +103,7 @@ export function VariantsTable({ variants, load }: VariantsTableProps) {
     <div className="flex flex-col gap-6">
       <Button
         variant="outline"
-        className="self-start"
+        className="h-auto min-h-10 max-w-full self-start whitespace-normal py-2"
         aria-expanded={state === "open"}
         aria-controls={state === "open" ? id : undefined}
         loading={state === "loading"}

@@ -57,7 +57,8 @@ const railProps: PropDocs<NavRailOwnProps> = {
     description: "Called when somebody folds the second column or brings it back.",
   },
   panelWidth: {
-    type: "string",
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: it is the type as TypeScript writes it
+    type: "`${number}rem`",
     default: '"15rem"',
     description: "How wide the second column is, in rem. All areas share it.",
   },

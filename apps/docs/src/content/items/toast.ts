@@ -139,6 +139,7 @@ export default {
     { component: "toast()", rows: toastOptionsProps },
   ],
   // A toast shows once something happened: the examples send each kind.
+  picture: { press: "Save changes" },
   variants: null,
   size: {
     limit: 4500,

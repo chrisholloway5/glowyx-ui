@@ -225,7 +225,9 @@ export type { Side } from "./lib/types.js";
       "--color-glowyx-tone: var( --glowyx-tone, color-mix(in oklab, var(--foreground) 10%, var(--background)) );",
     );
     expect(text(`${src}/styles/theme-only.css`)).toContain("--radius-sm: 0.5rem;");
-    expect(text("apps/docs/src/lists/tokens.ts")).toContain('name: "--glowyx-dial-size"');
+    expect(text("apps/docs/src/lists/groups.ts")).toContain(
+      'colors: { title: "Colours", count: 2 }, more: { title: "Sizes", count: 1 }, components: { title: "Components", count: 1 },',
+    );
     expect(text("apps/docs/src/lists/counts.ts")).toContain("variables: 4,");
 
     const wrong = folderOf({ ...madeUp, [`${src}/tokens/more.json`]: '{ "tokens": {} }' });
@@ -277,6 +279,41 @@ export type { Side } from "./lib/types.js";
     // Two colours, by day and by night, in the default theme and in the wireframe mode.
     expect(counts).toContain("variables: 2,");
     expect(counts).toContain("styles: 8,");
+  });
+
+  it("count what isn't a piece of its own: drawings, variables, pairings and sorts of themes", async () => {
+    const tree = folderOf({
+      ...shell,
+      ...entry("theme", "theme-ocean"),
+      ...entry("theme", "preset-density"),
+      ...entry("theme", "effect-shadows"),
+      ...entry("component", "dock", {
+        variables: [
+          { name: "--glowyx-dock-scale", default: "1.5", description: "How large it grows." },
+        ],
+      }),
+      ...example("dock-basic"),
+      [`${src}/components/ui/dock.tsx`]: "export const Dock = 1;",
+      [`${src}/themes/theme-ocean.css`]: "",
+      [`${src}/themes/preset-density.css`]: "",
+      [`${src}/themes/effect-shadows.css`]: "",
+      "packages/ui/icons/robot.json": '{ "category": "ai" }',
+      "packages/ui/icons/arrow-up.json": '{ "category": "arrows" }',
+      "packages/ui/icons/parts/badge.json": "{}",
+    });
+    const { outOfDate } = await lists(tree);
+    const counts = outOfDate.get("apps/docs/src/lists/counts.ts");
+    expect(counts).toContain("themes: { theme: 1, preset: 1, mode: 0, style: 1 },");
+    expect(counts).toContain("pairings: 0,");
+    expect(counts).toContain("drawings: 2,");
+    expect(counts).toContain("drawnIcons: 10,");
+    // The theme's two and the dock's.
+    expect(counts).toContain("variables: 3,");
+    const groups = outOfDate.get("apps/docs/src/lists/groups.ts");
+    expect(groups).toContain(
+      '  ai: { title: "AI", count: 1 },\n  arrows: { title: "Arrows", count: 1 },',
+    );
+    expect(groups).toContain('  components: { title: "Components", count: 1 },');
   });
 
   it("aren't made at all while a piece is wrong", async () => {

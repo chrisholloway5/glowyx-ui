@@ -43,5 +43,8 @@ test("the check of a page finds what is wrong with it", async ({ page }) => {
     "has no table of variants",
     expect.stringMatching(/^is 4\d\dpx wide in a window of 320px$/),
   ]);
+  expect(await pageProblems(page, { path: "/broken/", drawn: true, panel: true })).toContain(
+    "has no live panel",
+  );
   expect(await pageProblems(page, { path: "/nowhere/" })).toEqual(["answers 404"]);
 });

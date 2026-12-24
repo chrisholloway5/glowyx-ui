@@ -8,13 +8,14 @@ import { type Library, loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { componentGroups, loadGroups, tokenProblems } from "../theme/tokens.ts";
 import { themeOnlyCss, tokensCss } from "../theme/write-css.ts";
-import { tokenSource, tokensList } from "../theme/write-lists.ts";
+import { tokenSource } from "../theme/write-lists.ts";
 import {
   blocksList,
   countsList,
   countsOf,
   examplesList,
   filesList,
+  groupsList,
   itemsList,
   variantsList,
 } from "./docs-lists.ts";
@@ -39,7 +40,7 @@ const whole: Readonly<Record<string, (library: Library) => string>> = {
   "apps/docs/src/lists/blocks.ts": blocksList,
   "apps/docs/src/lists/files.ts": filesList,
   "apps/docs/src/lists/counts.ts": countsList,
-  "apps/docs/src/lists/tokens.ts": tokensList,
+  "apps/docs/src/lists/groups.ts": groupsList,
   "packages/ui/src/lib/token-source.ts": tokenSource,
 };
 

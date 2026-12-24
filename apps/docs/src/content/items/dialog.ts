@@ -45,7 +45,7 @@ export default {
     {
       id: "payload",
       title: "One dialog, several triggers",
-      text: "Give each DialogTrigger a `payload`, and pass Dialog a function as its children: it receives the payload of the trigger that opened it. The Several triggers example below shows it. `Dialog<Member>` gives that payload its type. In Next.js, do this in a client component: a server component cannot pass a function. Alert Dialog and Drawer work the same way.",
+      text: "Give each DialogTrigger a `payload`, and pass Dialog a function as its children: it receives the payload of the trigger that opened it. The Several triggers example above shows it. `Dialog<Member>` gives that payload its type. In Next.js, do this in a client component: a server component cannot pass a function. Alert Dialog and Drawer work the same way.",
     },
     {
       id: "payload-values",
