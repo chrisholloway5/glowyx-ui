@@ -515,6 +515,22 @@ describe("HoverCardGroup", () => {
     expect(await screen.findByRole("dialog")).toHaveAccessibleName("About Ben");
   });
 
+  it("leaves no timer behind when it goes with an open card", () => {
+    vi.useFakeTimers();
+    const group = (
+      <HoverCardGroup>
+        <Demo defaultOpen />
+      </HoverCardGroup>
+    );
+    for (const element of [group, <StrictMode key="strict">{group}</StrictMode>]) {
+      const { unmount } = render(element);
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+      vi.runOnlyPendingTimers();
+      unmount();
+      expect(vi.getTimerCount()).toBe(0);
+    }
+  });
+
   it("knows a card the app has opened", async () => {
     render(<Row start />);
     await screen.findByRole("dialog", { name: "About Ada" });

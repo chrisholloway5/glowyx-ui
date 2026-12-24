@@ -30,15 +30,12 @@ const blocks = items.flatMap((item) => (item.kind === "block" ? [item] : []));
 /** Addresses on a piece's page that stand outside its sections: the frame's, the panel's, the foot's. */
 const taken = ["content", "on-this-page", "playground", "built-with", "used-in", "more"];
 
-/** Every text of an entry in which backticks mark code. */
-function markedTexts(item: Item): string[] {
-  if (item.kind === "lib") return [];
-  return [
-    ...(item.notes ?? []).map(({ text }) => text),
-    ...("makeItYours" in item ? item.makeItYours.map(({ text }) => text) : []),
-    ...("accessibility" in item && item.accessibility ? [item.accessibility] : []),
-    ...("motion" in item && item.motion ? [item.motion] : []),
-  ];
+/** What an entry says in sentences, wherever it stands in it. Between backticks is code. */
+function textsIn(value: unknown, key = ""): string[] {
+  if (typeof value === "string")
+    return /^(?:text|description|action|accessibility|motion)$/.test(key) ? [value] : [];
+  if (typeof value !== "object" || value === null) return [];
+  return Object.entries(value).flatMap(([name, inner]) => textsIn(inner, name));
 }
 
 describe("every entry", () => {
@@ -54,9 +51,15 @@ describe("every entry", () => {
     expect(keywords.filter((word) => word !== word.trim() || word === title)).toEqual([]);
   });
 
-  it.each(items)("$id: closes every backtick that marks code", (item) => {
-    for (const text of markedTexts(item)) expect(text.split("`").length % 2, text).toBe(1);
-  });
+  it.each(items)(
+    "$id: closes every backtick that marks code, and writes no other Markdown",
+    (item) => {
+      for (const text of textsIn(item)) {
+        expect(text.split("`").length % 2, text).toBe(1);
+        expect(text).not.toMatch(/\]\((?:\/|#|https?:)|\*\*\w/);
+      }
+    },
+  );
 
   it.each(withUsage)(
     "$id: gives no note an address that its page has already",

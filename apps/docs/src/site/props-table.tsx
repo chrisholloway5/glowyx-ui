@@ -2,7 +2,7 @@ import { Kbd } from "glowyx-ui";
 import { Fragment } from "react";
 import type { Key } from "../content/item.ts";
 import type { PropRow, PropsTable as PropsTableDoc } from "../content/types.ts";
-import { TextLink } from "./prose";
+import { TextLink, TextWithCode } from "./prose";
 import { WithBreaks } from "./with-breaks";
 
 /** What the component can't do without stands first. */
@@ -71,7 +71,7 @@ export function PropsTable({
                   ) : null}
                 </td>
                 <td role="cell">
-                  {row.description}
+                  <TextWithCode>{row.description}</TextWithCode>
                   {tryIt[name] ? (
                     <a href={`#${tryIt[name]}`} data-needs-script="">
                       Try it<span className="sr-only">: {name}</span>
@@ -85,7 +85,7 @@ export function PropsTable({
       </div>
       {table.inherits ? (
         <p className="text-muted-foreground text-sm">
-          {table.inherits.text}{" "}
+          <TextWithCode>{table.inherits.text}</TextWithCode>{" "}
           <TextLink href={table.inherits.href} className="text-foreground">
             {table.inherits.label}
           </TextLink>
@@ -134,7 +134,9 @@ export function KeyboardTable({ keys }: { keys: readonly Key[] }) {
               <th scope="row">
                 <Keys keys={row.keys} />
               </th>
-              <td>{row.action}</td>
+              <td>
+                <TextWithCode>{row.action}</TextWithCode>
+              </td>
             </tr>
           ))}
         </tbody>
