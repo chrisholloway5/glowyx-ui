@@ -194,7 +194,7 @@ test("a save that resets the form and says so above it leaves the focus where it
   }
 });
 
-for (const next of ["Email", "Which plan"]) {
+for (const next of ["Email", "Which plan", "News", "Weekly", "Pro"]) {
   test(`a page that puts the focus on ${next} after a save keeps it there`, async ({ page }) => {
     await open(page);
     const form = page.getByTestId("next");

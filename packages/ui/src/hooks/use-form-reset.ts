@@ -65,6 +65,13 @@ function isInPopupOf(opener: Element, active: Element): boolean {
   return controlled.contains(active) || (active.contains(controlled) && !active.contains(opener));
 }
 
+/** What has the focus now, and the way to it if it is in `own`, or in the popup that a `part` opened. */
+function focusFrom(own: Element, part: string | undefined) {
+  const { activeElement: element } = own.getRootNode() as Document | ShadowRoot;
+  if (element && own.contains(element)) return { own, element, path: pathTo(own, element) };
+  return { own, element, path: part && element && isInPopupOf(own, element) ? "" : null };
+}
+
 /** Gives a control's element to the ref its user passed. Returns the ref's own clean-up, if it has one. */
 function attach<E>(ref: Ref<E> | undefined, node: E | null): (() => void) | null {
   if (typeof ref === "function") {
@@ -95,10 +102,15 @@ export function useFormReset<E extends Element>(
   const [key, startAgain] = useReducer((count: number) => count + 1, 0);
   const element = useRef<E | null>(null);
   const cleanUp = useRef<(() => void) | null>(null);
-  const focused = useRef<{ own: Element; element: Element; path: string | null } | null>(null);
+  // Empty but between a reset and the moment when the control has started again.
+  const focused = useRef<ReturnType<typeof focusFrom> | null>(null);
 
   const ref = useCallback(
     (node: E | null) => {
+      // The old control goes: the page may have moved the focus since the reset, into it even.
+      if (!node && element.current && focused.current) {
+        focused.current = focusFrom(element.current, undefined);
+      }
       element.current = node;
       // A ref function may return its own clean-up (React 19), and then expects no call with null.
       if (node === null && cleanUp.current) {
@@ -123,16 +135,7 @@ export function useFormReset<E extends Element>(
       }
       if (event.defaultPrevented || (busy && element.current?.matches(busy))) return;
       const own = focusableOf(element.current, part);
-      const active = root.activeElement;
-      focused.current = null;
-      if (own && active) {
-        const inPopup = part !== undefined && isInPopupOf(own, active);
-        focused.current = {
-          own,
-          element: active,
-          path: own.contains(active) ? pathTo(own, active) : inPopup ? "" : null,
-        };
-      }
+      focused.current = own ? focusFrom(own, part) : null;
       startAgain();
     };
     const onReset = (event: Event) => {
@@ -152,7 +155,7 @@ export function useFormReset<E extends Element>(
     focused.current = null;
     // A group stays, so it took nothing from anyone: the page has put the focus where it is now.
     if (!was || was.own === focusableOf(element.current, part)) return;
-    if (was.element.isConnected) {
+    if (was.element?.isConnected) {
       // Nothing to do, unless the new control has an autoFocus and took it.
       const own = focusableOf(element.current, part);
       const { activeElement } = was.element.getRootNode() as Document | ShadowRoot;
