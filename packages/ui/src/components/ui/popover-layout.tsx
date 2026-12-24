@@ -23,7 +23,8 @@ import { PopoverLayoutContext } from "../../lib/popover-layout-context.js";
 import { tabbableIn } from "../../lib/tabbable.js";
 import { PopoverClose } from "./popover.js";
 
-const CONTENT = "[data-slot=popover-content]";
+/** The popover around a part, also one with a name of its own, such as Confirm Popover's. */
+const CONTENT = "[data-slot$=popover-content]";
 
 /** The corner of the default theme, for a browser without styles. */
 const CORNER = 16;
@@ -177,8 +178,8 @@ const bodyClasses = [
   "-mx-(--glowyx-popover-padding,1rem) px-(--glowyx-popover-padding,1rem)",
   "-my-[5px] py-1 in-data-[padding=none]:my-0 in-data-[padding=none]:py-0",
   // With nothing over or under it, it takes the popover's own padding. A Form has a hidden line first.
-  "[:is([data-slot=popover-content],[data-slot=popover-content]>form:first-child)>&:is(:first-child,[data-slot=form-live-error]:first-child+*)]:-mt-(--glowyx-popover-padding,1rem) [:is([data-slot=popover-content],[data-slot=popover-content]>form:first-child)>&:is(:first-child,[data-slot=form-live-error]:first-child+*)]:pt-(--glowyx-popover-padding,1rem)",
-  "[:is([data-slot=popover-content],[data-slot=popover-content]>form:last-child)>&:last-child]:-mb-(--glowyx-popover-padding,1rem) [:is([data-slot=popover-content],[data-slot=popover-content]>form:last-child)>&:last-child]:pb-(--glowyx-popover-padding,1rem)",
+  "[:is([data-slot$=popover-content],[data-slot$=popover-content]>form:first-child)>&:is(:first-child,[data-slot=form-live-error]:first-child+*)]:-mt-(--glowyx-popover-padding,1rem) [:is([data-slot$=popover-content],[data-slot$=popover-content]>form:first-child)>&:is(:first-child,[data-slot=form-live-error]:first-child+*)]:pt-(--glowyx-popover-padding,1rem)",
+  "[:is([data-slot$=popover-content],[data-slot$=popover-content]>form:last-child)>&:last-child]:-mb-(--glowyx-popover-padding,1rem) [:is([data-slot$=popover-content],[data-slot$=popover-content]>form:last-child)>&:last-child]:pb-(--glowyx-popover-padding,1rem)",
   // A field that takes focus stops clear of the edges, with room above it for its label.
   "scroll-pt-8 scroll-pb-4",
   // Always there, so that nothing moves when they show.
