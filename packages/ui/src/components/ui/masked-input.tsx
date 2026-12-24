@@ -403,7 +403,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
               data-slot="masked-input-guide"
               dir="ltr"
               // Forced colours would put a plate behind this text, hidden or not, and so over the input's.
-              className="pointer-events-none col-start-2 select-none overflow-hidden whitespace-pre text-muted-foreground tabular-nums forced-color-adjust-none forced-colors:text-[GrayText]"
+              className="pointer-events-none col-start-2 select-none overflow-hidden text-ellipsis whitespace-pre text-muted-foreground tabular-nums forced-color-adjust-none forced-colors:text-[GrayText]"
             >
               <span className="glowyx invisible">{text}</span>
               {/* Lines without a gap would run into one, and nobody could count them. */}

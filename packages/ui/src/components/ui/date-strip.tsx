@@ -718,6 +718,8 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
                     aria-selected={selected || undefined}
                     className={cn(
                       "w-[calc(100%/var(--glowyx-date-strip-days))] flex-none px-0.5",
+                      // Nobody can bring it into view, and half of it would stand at the edge.
+                      disabled && !inPage.includes(date) && "invisible",
                       snaps && "snap-start",
                     )}
                   >
@@ -752,8 +754,9 @@ export const DateStrip = forwardRef<HTMLDivElement, DateStripProps>(function Dat
                           <span
                             data-slot="date-strip-content"
                             className={cn(
-                              "flex h-4 max-w-full items-center justify-center overflow-hidden whitespace-nowrap",
-                              small,
+                              // It may reach into the gap between two days.
+                              "flex h-4 max-w-[calc(100%+0.25rem)] flex-none items-center justify-center overflow-hidden whitespace-nowrap tracking-tight",
+                              "text-[length:min(0.75rem,calc(26cqi/var(--glowyx-date-strip-days)))]",
                               !selected && "text-muted-foreground",
                             )}
                           >
