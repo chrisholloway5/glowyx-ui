@@ -58,3 +58,21 @@ describe("loadItems", () => {
     );
   });
 });
+
+describe("sourceOf", () => {
+  it("names the file of a piece, for each kind that has one", () => {
+    expect(sourceOf({ kind: "icon", id: "bell" })).toBe(
+      "packages/ui/src/components/icons/bell.tsx",
+    );
+    expect(sourceOf({ kind: "hook", id: "use-in-view" })).toBe(
+      "packages/ui/src/hooks/use-in-view.ts",
+    );
+    expect(sourceOf({ kind: "block", id: "pricing" })).toBe(
+      "apps/docs/src/blocks/pricing/pricing.tsx",
+    );
+    expect(sourceOf({ kind: "theme", id: "ocean" })).toBe("packages/ui/src/themes/ocean.css");
+    expect(sourceOf({ kind: "theme", id: "theme" })).toBe("packages/ui/src/styles/tokens.css");
+    expect(sourceOf({ kind: "font", id: "inter" })).toBeUndefined();
+    expect(sourceOf({ kind: "lib", id: "glow" })).toBeUndefined();
+  });
+});

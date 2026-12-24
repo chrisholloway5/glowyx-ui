@@ -44,6 +44,8 @@ export async function loadItems(folder = join(repo, ENTRIES)): Promise<Item[]> {
  */
 export function sourceOf({ kind, id }: Pick<Item, "kind" | "id">): string | undefined {
   if (kind === "block") return `apps/docs/src/blocks/${id}/${id}.tsx`;
+  // The default theme is what the package starts from.
+  if (kind === "theme" && id === "theme") return "packages/ui/src/styles/tokens.css";
   const { source } = kinds[kind];
   return source && `packages/ui/src/${source.folder}/${id}${source.extension}`;
 }
