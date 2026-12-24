@@ -106,6 +106,8 @@ let calls: Map<string, number>;
 let circles: Circle[] = [];
 /** What it cleared before it drew there, and how many circles it had drawn by then. */
 let cleared: (Omit<Circle, "colour"> & { before: number })[] = [];
+/** The halos in it, by their middles. */
+let halos: { x: number; y: number; width: number; height: number; alpha: number }[] = [];
 let pictures = 0;
 let field: Field | null = null;
 
@@ -163,13 +165,19 @@ describe("the field", () => {
     calls = countCanvasCalls();
     circles = [];
     cleared = [];
+    halos = [];
     pictures = 0;
     // Every canvas shares this one context, and it keeps what is set on it.
     const context = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
     context.clearRect = () => {
       circles = [];
       cleared = [];
+      halos = [];
       pictures++;
+    };
+    context.drawImage = (_: CanvasImageSource, x: number, y: number, width = 0, height = 0) => {
+      const middle = { x: x + width / 2, y: y + height / 2 };
+      halos.push({ ...middle, width, height, alpha: context.globalAlpha });
     };
     let path: Pick<Circle, "x" | "y" | "r"> = { x: 0, y: 0, r: 0 };
     context.arc = (x, y, r) => {
@@ -214,7 +222,16 @@ describe("the field", () => {
     }
     const lit = circles.filter(({ colour }) => colour !== colours[0]);
     expect(lit.length).toBeGreaterThan(20);
-    expect(calls.get("drawImage")).toBe(lit.length);
+    expect(halos).toHaveLength(lit.length);
+    halos.forEach((halo, i) => {
+      const { x, y, r, alpha } = lit[i] as Circle;
+      expect(halo.x).toBeCloseTo(x, 10);
+      expect(halo.y).toBeCloseTo(y, 10);
+      // Five times the speck, which is itself drawn 1.2 times as large, and 0.28 of its opacity.
+      expect(halo.width).toBeCloseTo((r / 1.2) * 10, 10);
+      expect(halo.height).toBe(halo.width);
+      expect(halo.alpha).toBeCloseTo(alpha * 0.28, 10);
+    });
   });
 
   // Two that meet would add up, and the words over them would fall below 4.5:1.
@@ -349,6 +366,27 @@ describe("the field", () => {
     }
   });
 
+  it("lets each speck wander off its heading", () => {
+    build({ still: false });
+    play(5);
+    let inside = 0;
+    for (let i = 0; i < 36; i++) {
+      const { u, v, angle, phase, pace } = speck(i);
+      // In 5 s none of these reaches an edge.
+      if (Math.abs(u - 0.5) > 0.4 || Math.abs(v - 0.5) > 0.4) continue;
+      inside++;
+      let [x, y] = [u * 960, v * 480];
+      for (let step = 1; step <= 100; step++) {
+        const heading = angle + 0.5 * Math.sin(0.3 * step * 0.05 + phase);
+        x += Math.cos(heading) * pace * 0.05;
+        y += Math.sin(heading) * pace * 0.05;
+      }
+      const off = Math.min(...circles.map((circle) => Math.hypot(circle.x - x, circle.y - y)));
+      expect(off).toBeCloseTo(0, 6);
+    }
+    expect(inside).toBeGreaterThan(10);
+  });
+
   it("brings a speck back on the other side", () => {
     build({ still: false });
     // In long steps: only the way they have come matters here.
@@ -383,6 +421,25 @@ describe("the field", () => {
     expect(near()).toEqual([3]);
     play(2);
     expect(near()).toEqual([0]);
+  });
+
+  it("warms a cold speck by a third of the way in a twentieth of a second", () => {
+    const following = { still: false, interactive: true };
+    const { section } = build({ ...following, density: 0.5 });
+    move(section, 480, 240);
+    play(2);
+    // More specks, all of them cold and in full view.
+    field?.set({ ...still, interactive: true, density: 2 });
+    field?.set({ ...still, ...following, density: 2 });
+    field?.advance(0.05);
+    const near = circles.filter(({ x, y }) => Math.hypot(x - 480, y - 240) < 70);
+    const inks = shade(1 - Math.exp(-8 * 0.05));
+    // Between the second colour and the third. The first is for those that were there before.
+    for (const light of [1, 2]) {
+      const some = near.filter(({ colour }) => colour === colours[light + 1]);
+      expect(some.length).toBeGreaterThan(2);
+      for (const { alpha } of some) expect(alpha).toBeCloseTo((inks[light] ?? 0) * 0.5, 6);
+    }
   });
 
   it("fades new specks in", () => {
@@ -476,6 +533,19 @@ describe("the field", () => {
     expect(read).toHaveBeenCalledTimes(2);
   });
 
+  it("stays under a pointer that rests while the section changes its size", () => {
+    const { section, root, light } = build({ still: false, interactive: true });
+    move(section, 288, 240);
+    play(2);
+    box.left = 200;
+    resizeTo(root, 640, 480);
+    play(2);
+    const [x, y] = lamp(light);
+    // Its CSS puts it at 70% and 34% of the section. The rest is what it was moved by.
+    expect(Math.abs(200 + 0.7 * 640 + x - 288)).toBeLessThan(1);
+    expect(Math.abs(0.34 * 480 + y - 240)).toBeLessThan(1);
+  });
+
   it("goes back to its own way when the section is scrolled from under the pointer", () => {
     const { section, light } = build({ still: false, interactive: true });
     move(section, 96, 432);
@@ -557,6 +627,26 @@ describe("the field", () => {
     await vi.advanceTimersByTimeAsync(600);
     expect(pictures).toBe(drawn);
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it.each([
+    ["on the next frame", 0],
+    ["after a wait", 1],
+  ])("takes back the look at the theme that is due %s", async (_, looks) => {
+    vi.useFakeTimers();
+    const { section } = build();
+    const read = vi.spyOn(window, "getComputedStyle");
+    if (looks) {
+      section.className = "one";
+      await vi.advanceTimersByTimeAsync(17);
+    }
+    expect(read).toHaveBeenCalledTimes(4 * looks);
+    section.className = "two";
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vi.getTimerCount()).toBe(1);
+    field?.destroy();
+    await vi.advanceTimersByTimeAsync(600);
+    expect(read).toHaveBeenCalledTimes(4 * looks);
   });
 
   it("answers null without a 2D context", () => {
