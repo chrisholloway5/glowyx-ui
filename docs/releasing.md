@@ -87,7 +87,7 @@ Click **Publish release**. Under **Actions → Release** you should see four par
 
 Approve only a version whose GitHub Release you have just published yourself. Reject anything else you find there, then look for how it got there.
 
-1. Check that the docs site is up to date, because the npm page links to it: under **Actions → Docs site** the latest run is green, [the Form page](https://chrisholloway5.github.io/glowyx-ui/docs/components/form/), new in 0.1.0, opens, and the stylesheet under **With Tailwind CSS v4** in [Getting started](https://chrisholloway5.github.io/glowyx-ui/docs/getting-started/#install-the-package) has the line `@custom-variant dark {`. If the run failed, choose **Re-run failed jobs**.
+1. Check that the docs site is up to date, because the npm page links to it: under **Actions → Docs site** the latest run is green, [the Form page](https://glowyx-ui.com/docs/components/form/), new in 0.1.0, opens, and the stylesheet under **With Tailwind CSS v4** in [Getting started](https://glowyx-ui.com/docs/getting-started/#install-the-package) has the line `@custom-variant dark {`. If the run failed, choose **Re-run failed jobs**.
 2. Sign in to npmjs.com, open your account settings, then **Staged Packages**.
 3. Find `glowyx-ui` 0.1.0. Compare its SHASUM with the one on the run's page.
 4. Click **Approve** and confirm with your second factor. If anything looks wrong, click **Reject**: nothing was public, and you can stage the same version again. If the code needs a fix first, follow **A test fails** in the table below.

@@ -10,9 +10,9 @@ What each release holds, and what comes next. There are no fixed dates. The [cha
 - **4 charts:** Line Chart, Bar Chart, Donut Chart and Sparkline.
 - **2 animated effects:** Aurora and Gradient Text.
 
-With them come a theme in CSS variables, for light and dark mode, and [docs](https://chrisholloway5.github.io/glowyx-ui/) with a live preview, the props and accessibility notes for every component.
+With them come a theme in CSS variables, for light and dark mode, and [docs](https://glowyx-ui.com/) with a live preview, the props and accessibility notes for every component.
 
-The copy registry also has the [Analytics dashboard](https://chrisholloway5.github.io/glowyx-ui/docs/blocks/analytics-dashboard/), a whole page built from the components.
+The copy registry also has the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/), a whole page built from the components.
 
 ## 0.2.0: effects
 

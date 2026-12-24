@@ -13,9 +13,11 @@ describe("the docs site's address", () => {
     const { homepage } = JSON.parse(readFileSync(join(repo, "packages/ui/package.json"), "utf8"));
     const { origin, pathname } = new URL(homepage);
     const basePath = pathname.replace(/\/$/, "");
+    // Only a site below the root of its address has a base path.
+    const basePathLine = basePath && ` +DOCS_BASE_PATH: ${basePath}\\n`;
     expect(workflow(name)).toMatch(
       new RegExp(
-        `- run: npm run docs:build\\n +env:\\n +DOCS_BASE_PATH: ${basePath}\\n +REGISTRY_BASE_URL: ${origin}${basePath}\\n`,
+        `- run: npm run docs:build\\n +env:\\n${basePathLine} +REGISTRY_BASE_URL: ${origin}${basePath}\\n`,
       ),
     );
   });

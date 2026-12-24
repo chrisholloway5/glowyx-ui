@@ -1,7 +1,7 @@
 /**
  * Builds the docs site end to end: the package, the registry into apps/docs/public/r,
  * then the static Next.js export in apps/docs/out. Environment:
- *   DOCS_BASE_PATH     URL prefix of the site, e.g. "/glowyx-ui" on GitHub Pages (default "")
+ *   DOCS_BASE_PATH     URL prefix of the site, e.g. "/glowyx-ui" (default "": the site has an address of its own)
  *   REGISTRY_BASE_URL  absolute URL the registry items point at (default http://localhost:4320)
  * With a base path, the address must end in it, and the result is checked for links outside the
  * path and for localhost. Every build is checked for its weight, and for the code its pages link to.
@@ -44,7 +44,7 @@ const weight = await siteWeight(out);
 console.log(`\n${(weight.total / 1e6).toFixed(1)} MB for ${weight.pieces.size} pieces`);
 
 const problems = [
-  ...(await siteProblems(out, basePath)),
+  ...(await siteProblems(out, { basePath, registryBaseUrl })),
   ...(await missingCode(out, basePath)),
   ...weightProblems(weight),
 ];
