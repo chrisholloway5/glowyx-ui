@@ -39,7 +39,7 @@ export function AtTheEnd() {
       {(["sm", "md"] as const).map((size) => (
         <DismissibleAlert key={size} size={size} data-testid={`end-${size}`}>
           <AlertTitle>Version 2.4 is ready</AlertTitle>
-          <AlertActions placement="end">
+          <AlertActions side="end">
             <Button size="sm" variant="outline">
               Restart
             </Button>

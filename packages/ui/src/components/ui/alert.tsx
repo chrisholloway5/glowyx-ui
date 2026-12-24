@@ -34,19 +34,19 @@ const lookClasses = {
 
 /** What small text needs, in the title and the description too. */
 const smallClasses =
-  "gap-2.5 p-3 text-[0.8125rem] leading-5 [&_[data-slot=alert-title]]:leading-5 [&_[data-slot=alert-content]>[data-placement=end]]:-my-1.5";
+  "gap-2.5 p-3 text-[0.8125rem] leading-5 [&_[data-slot=alert-title]]:leading-5 [&_[data-slot=alert-content]>[data-side=end]]:-my-1.5";
 
 /**
  * With AlertActions at the end of the line, the last text before them shares its line with them for as
  * long as both have room. Any text above it has a line of its own.
  */
 const actionsAtEnd = [
-  "[&:has(>[data-placement=end])]:flex-row [&:has(>[data-placement=end])]:flex-wrap [&:has(>[data-placement=end])]:items-center [&:has(>[data-placement=end])]:gap-x-4 [&:has(>[data-placement=end])]:gap-y-3",
-  "[&:has(>[data-placement=end])>:not([data-placement=end],:has(+[data-placement=end]))]:basis-full [&:has(>[data-placement=end])>:not([data-placement=end],:has(+[data-placement=end]))]:-mb-2",
-  "[&>:has(+[data-placement=end])]:min-w-0 [&>:has(+[data-placement=end])]:grow [&>:has(+[data-placement=end])]:basis-32",
+  "[&:has(>[data-side=end])]:flex-row [&:has(>[data-side=end])]:flex-wrap [&:has(>[data-side=end])]:items-center [&:has(>[data-side=end])]:gap-x-4 [&:has(>[data-side=end])]:gap-y-3",
+  "[&:has(>[data-side=end])>:not([data-side=end],:has(+[data-side=end]))]:basis-full [&:has(>[data-side=end])>:not([data-side=end],:has(+[data-side=end]))]:-mb-2",
+  "[&>:has(+[data-side=end])]:min-w-0 [&>:has(+[data-side=end])]:grow [&>:has(+[data-side=end])]:basis-32",
   // The buttons reach over the line they stand in, so that it is as high as without them and stays level
   // with the icon. The gap between the rows is what they need where they wrap: the title takes it back.
-  "[&>[data-placement=end]]:-my-1",
+  "[&>[data-side=end]]:-my-1",
 ].join(" ");
 
 export type AlertProps = AlertOwnProps & PartProps<"div">;

@@ -6,7 +6,7 @@ export default function AlertActionsVariant({
   variant,
   appearance,
   size,
-  placement,
+  side,
 }: CombinationOf<typeof alertActions>) {
   return (
     <DismissibleAlert
@@ -18,7 +18,7 @@ export default function AlertActionsVariant({
       className="w-80 max-w-full"
     >
       <AlertTitle>Backup stopped</AlertTitle>
-      <AlertActions placement={placement}>
+      <AlertActions side={side}>
         <Button size="sm" variant="outline">
           Retry
         </Button>

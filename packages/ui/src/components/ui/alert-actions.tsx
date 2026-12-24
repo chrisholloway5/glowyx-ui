@@ -22,26 +22,26 @@ import { Button, type ButtonProps } from "./button.js";
 export interface AlertActionsOwnProps {
   /**
    * Where the buttons stand: under the text, or at the end of its last line for as long as both have
-   * room there. Default `"below"`.
+   * room there. Default `"bottom"`.
    */
-  placement?: "below" | "end" | undefined;
+  side?: "bottom" | "end" | undefined;
 }
 
 export type AlertActionsProps = AlertActionsOwnProps & PartProps<"div">;
 
 /** A row for the Buttons of an Alert, after its text. It takes no room while it is empty. */
 export const AlertActions = forwardRef<HTMLDivElement, AlertActionsProps>(function AlertActions(
-  { placement = "below", ...props },
+  { side = "bottom", ...props },
   ref,
 ) {
   return usePart(
     "div",
     "alert-actions",
-    cn("flex flex-wrap items-center gap-2 empty:hidden", placement === "below" && "mt-2"),
+    cn("flex flex-wrap items-center gap-2 empty:hidden", side === "bottom" && "mt-2"),
     props,
     ref as ForwardedRef<HTMLElement>,
     // Alert lays its text out by it.
-    { "data-placement": placement },
+    { "data-side": side },
   );
 });
 

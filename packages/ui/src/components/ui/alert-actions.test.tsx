@@ -78,9 +78,9 @@ describe("Alert's looks", () => {
 describe("AlertActions", () => {
   it("says where it stands, for the Alert to lay its text out", () => {
     const { rerender } = render(<AlertActions data-testid="row" />);
-    expect(screen.getByTestId("row")).toHaveAttribute("data-placement", "below");
-    rerender(<AlertActions data-testid="row" placement="end" className="gap-4" />);
-    expect(screen.getByTestId("row")).toHaveAttribute("data-placement", "end");
+    expect(screen.getByTestId("row")).toHaveAttribute("data-side", "bottom");
+    rerender(<AlertActions data-testid="row" side="end" className="gap-4" />);
+    expect(screen.getByTestId("row")).toHaveAttribute("data-side", "end");
     expect(screen.getByTestId("row")).toHaveClass("gap-4");
     expect(screen.getByTestId("row")).not.toHaveClass("gap-2");
   });
@@ -315,7 +315,7 @@ describe("DismissibleAlert", () => {
   it("has no axe violations", async () => {
     render(
       <Invoice variant="warning" appearance="solid">
-        <AlertActions placement="end">
+        <AlertActions side="end">
           <Button variant="outline">Pay now</Button>
         </AlertActions>
       </Invoice>,

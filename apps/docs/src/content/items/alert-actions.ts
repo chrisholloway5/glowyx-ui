@@ -23,9 +23,9 @@ const alertProps: PropDocs<Pick<AlertOwnProps, "appearance" | "size">> = {
 };
 
 const actionsProps: PropDocs<AlertActionsOwnProps> = {
-  placement: {
-    type: '"below" | "end"',
-    default: '"below"',
+  side: {
+    type: '"bottom" | "end"',
+    default: '"bottom"',
     description:
       "Where the buttons stand: under the text, or at the end of its last line. They move under the text by themselves when there is no room beside it.",
   },
@@ -125,7 +125,7 @@ export default {
       appearance: ["card", "soft", "solid"],
       variant: ["default", "info", "success", "warning", "error"],
       size: ["sm", "md"],
-      placement: ["below", "end"],
+      side: ["bottom", "end"],
     },
   },
   keyboard: [
