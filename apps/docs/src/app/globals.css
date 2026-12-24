@@ -4,6 +4,7 @@
 @import "glowyx-ui/themes/effect-gradients.css";
 @import "glowyx-ui/themes/effect-lines.css";
 @import "glowyx-ui/themes/effect-shadows.css";
+@import "glowyx-ui/themes/preset-brand.css";
 @import "./styles/page.css";
 @import "./styles/panel.css";
 @import "./styles/found.css";
