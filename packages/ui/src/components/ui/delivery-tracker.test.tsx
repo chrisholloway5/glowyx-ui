@@ -76,6 +76,24 @@ describe("DeliveryTrackerSteps", () => {
     expect(items()[3]).toHaveAttribute("aria-current", "step");
   });
 
+  it("marks a step as current whose own status says so", () => {
+    render(<Tracker steps={[{ id: "a", label: "Baked", status: "current" }]} />);
+    expect(items()[0]).toHaveAttribute("aria-current", "step");
+  });
+
+  it("gives a bar no segment for a step that is left out", () => {
+    render(
+      <Tracker variant="bar">
+        <DeliveryTrackerSteps>
+          <DeliveryTrackerStep status="done" label="Baked" />
+          {false}
+          <DeliveryTrackerStep label="At your door" />
+        </DeliveryTrackerSteps>
+      </Tracker>,
+    );
+    expect(screen.getByRole("list").style.gridTemplateColumns).toContain("repeat(2,");
+  });
+
   it("warns of an unknown current and marks nothing as done", () => {
     render(<Tracker current="lost" />);
     expect(new Set(said())).toEqual(new Set(["upcoming"]));
@@ -161,6 +179,8 @@ describe("DeliveryTrackerHeader", () => {
     expect(title()).toHaveTextContent("Arrives Tuesday 5 January");
     rerender(<Header arrives={["2027-01-05", "2027-01-07"]} />);
     expect(title()).toHaveTextContent(/^Arrives Tue,? 5 Jan – Thu,? 7 Jan$/);
+    // A line may end behind the dash, not within a day.
+    expect(title().textContent).toMatch(/5\u00a0Jan – Thu/);
     rerender(<Header headline="Out for delivery" arrives="2027-01-05" />);
     expect(title()).toHaveTextContent(/^Out for delivery$/);
     expect(text()).toContain("Arrives Tuesday 5 January");
@@ -223,6 +243,21 @@ describe("DeliveryTrackerEvents", () => {
       "true",
     );
     await expectNoA11yViolations(container);
+  });
+
+  it("gives each heading an id of its own when a day comes twice", () => {
+    // In Tokyo it was the 6th already, between two scans in Leipzig on the 5th.
+    const travelled = [
+      { at: "2027-01-05T18:00+01:00", label: "C" },
+      { at: "2027-01-06T01:00+09:00", label: "B" },
+      { at: "2027-01-05T14:00+01:00", label: "A" },
+    ];
+    render(<Events events={travelled} />);
+    const ids = [...document.querySelectorAll("[data-slot=delivery-tracker-date]")].map(
+      ({ id }) => id,
+    );
+    expect(ids).toHaveLength(3);
+    expect(new Set(ids).size).toBe(3);
   });
 
   it("says when there are none, and takes some written by hand", () => {

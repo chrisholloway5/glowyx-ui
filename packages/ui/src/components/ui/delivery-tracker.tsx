@@ -187,7 +187,7 @@ function useClock(): (at: InstantLike | null | undefined) => Moment | null {
         const offset = Number(`${sign}1`) * (Number(hours) * 60 + Number(minutes));
         const same = offset === timeZoneOffset(ms, reader);
         const short = `GMT${sign}${Number(hours)}${minutes === "00" ? "" : `:${minutes}`}`;
-        return { wall: String(at).slice(0, 16), ms, zone: same ? undefined : short };
+        return { wall: String(at).slice(0, 16).toUpperCase(), ms, zone: same ? undefined : short };
       }
       const zone = timeZone === "place" ? reader : timeZone;
       const same = timeZoneOffset(ms, zone) === timeZoneOffset(ms, reader);
@@ -339,7 +339,9 @@ export const DeliveryTrackerHeader = forwardRef<HTMLDivElement, DeliveryTrackerH
     );
     let arrival: string | undefined;
     if (start && end && start !== end) {
-      arrival = labels.arrives(formatDateRange({ start, end }, { locale, parts: shortDay }));
+      const days = formatDateRange({ start, end }, { locale, parts: shortDay });
+      // A line may end at the dash, but not within a day.
+      arrival = labels.arrives(days.replace(/([^–]) (?!–)/g, "$1\u00a0"));
     } else if (start ?? end) {
       arrival = labels.arrives(formatDate((start ?? end) as string, { locale, parts: longDay }));
     }
@@ -449,7 +451,7 @@ function fits(list: HTMLElement): boolean | null {
 }
 
 export interface DeliveryTrackerStepsProps extends ComponentPropsWithoutRef<"ol"> {
-  /** DeliveryTrackerSteps of your own. Without them it draws the tracker's `steps`. */
+  /** One DeliveryTrackerStep for each step. Without them it draws the tracker's `steps`. */
   children?: ReactNode | undefined;
 }
 
@@ -503,7 +505,7 @@ export const DeliveryTrackerSteps = forwardRef<HTMLOListElement, DeliveryTracker
           style={
             variant === "bar"
               ? {
-                  gridTemplateColumns: `repeat(${Children.count(children) || steps.length || 1}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `repeat(${Children.toArray(children).length || steps.length || 1}, minmax(0, 1fr))`,
                   ...style,
                 }
               : style
@@ -516,7 +518,8 @@ export const DeliveryTrackerSteps = forwardRef<HTMLOListElement, DeliveryTracker
                 key={id}
                 {...step}
                 status={statuses[i] ?? "upcoming"}
-                aria-current={id === current ? "step" : undefined}
+                // Also on one that has failed.
+                {...(id === current && { "aria-current": "step" })}
               />
             ))}
         </ol>
@@ -728,7 +731,7 @@ export interface DeliveryTrackerEventsOwnProps {
   events?: readonly DeliveryTrackerEventData[] | undefined;
   /** How many are shown before the rest folds. Default `3`. */
   maxVisible?: number | undefined;
-  /** DeliveryTrackerEvents of your own, in place of `events`: in your order, and none folds. */
+  /** One DeliveryTrackerEvent for each scan, in place of `events`: in your order, and none folds. */
   children?: ReactNode | undefined;
 }
 
@@ -736,7 +739,13 @@ export interface DeliveryTrackerEventsProps
   extends DeliveryTrackerEventsOwnProps,
     Omit<ComponentPropsWithoutRef<"div">, keyof DeliveryTrackerEventsOwnProps> {}
 
-type Dated = DeliveryTrackerEventData & { key: number; moment: Moment | null };
+interface Dated extends DeliveryTrackerEventData {
+  key: number;
+  moment: Moment | null;
+  day: string;
+  /** The key of the event that its day begins with here. By zones, one day can begin twice. */
+  first: number;
+}
 
 /** Whether the day stands above the events already. */
 const GroupedContext = createContext(false);
@@ -754,27 +763,33 @@ export const DeliveryTrackerEvents = forwardRef<HTMLDivElement, DeliveryTrackerE
 
     // Sorting keeps the order of what happened at the same time. What has no time stands last.
     const sorted = events
-      .map((event, key): Dated => ({ ...event, key, moment: clock(event.at) }))
+      .map((event, key): Dated => {
+        const moment = clock(event.at);
+        return { ...event, key, moment, day: moment?.wall.slice(0, 10) ?? "", first: key };
+      })
       .sort((a, b) => (b.moment?.ms ?? -1) - (a.moment?.ms ?? -1) || a.key - b.key);
+    sorted.forEach((event, i) => {
+      const last = sorted[i - 1];
+      if (last?.day === event.day) event.first = last.first;
+    });
     const limit = Math.max(0, maxVisible);
     const rest = sorted.slice(limit);
 
-    const dayOf = (event: Dated | undefined) => event?.moment?.wall.slice(0, 10) ?? "";
-    /** `last` is the event before these: its day has its heading there. */
-    const draw = (some: Dated[], last?: Dated) => {
+    const draw = (some: Dated[]) => {
       const days: Dated[][] = [];
       for (const event of some) {
         const group = days.at(-1);
-        if (group && dayOf(group[0]) === dayOf(event)) group.push(event);
+        if (group && group[0]?.first === event.first) group.push(event);
         else days.push([event]);
       }
-      return days.map((group, i) => {
-        const day = dayOf(group[0]);
-        const goesOn = i === 0 && last !== undefined && dayOf(last) === day;
-        const headingId = `${id}-${day}`;
+      return days.map((group) => {
+        const { key = 0, first = 0, day = "" } = group[0] ?? {};
+        // Its heading stands above the fold.
+        const goesOn = key !== first;
+        const headingId = `${id}-${first}`;
         return (
           <div
-            key={group[0]?.key}
+            key={key}
             data-slot="delivery-tracker-day"
             className={
               goesOn ? "mt-3" : "[&:not(:first-child)]:mt-5 [[data-slot=collapsible-body]>&]:mt-5"
@@ -790,8 +805,8 @@ export const DeliveryTrackerEvents = forwardRef<HTMLDivElement, DeliveryTrackerE
               data-slot="delivery-tracker-list"
               className="flex list-none flex-col gap-3"
             >
-              {group.map(({ key, moment: _, ...event }) => (
-                <DeliveryTrackerEvent key={key} {...event} />
+              {group.map(({ key, at, label, place }) => (
+                <DeliveryTrackerEvent key={key} {...{ at, label, place }} />
               ))}
             </ol>
           </div>
@@ -818,7 +833,7 @@ export const DeliveryTrackerEvents = forwardRef<HTMLDivElement, DeliveryTrackerE
           {draw(sorted.slice(0, limit))}
           {rest.length > 0 && (
             <Collapsible open={open} onOpenChange={setOpen}>
-              <CollapsibleContent>{draw(rest, sorted[limit - 1])}</CollapsibleContent>
+              <CollapsibleContent>{draw(rest)}</CollapsibleContent>
               <CollapsibleTrigger
                 render={<Button variant="link" size="sm" className="mt-3 h-6 px-0" />}
               >

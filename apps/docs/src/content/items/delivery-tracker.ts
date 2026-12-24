@@ -106,7 +106,7 @@ const eventsProps: PropDocs<DeliveryTrackerEventsOwnProps> = {
   children: {
     type: "ReactNode",
     description:
-      "DeliveryTrackerEvents of your own in place of events, each with at, label and place. They keep your order, and none folds.",
+      "One DeliveryTrackerEvent for each scan in place of events, with at, label and place. They keep your order, and none folds.",
   },
 };
 
@@ -210,7 +210,7 @@ export default {
       rows: {
         children: {
           type: "ReactNode",
-          description: "DeliveryTrackerSteps of your own, in place of the tracker's steps.",
+          description: "One DeliveryTrackerStep for each step, in place of the tracker's steps.",
         },
       },
     },
