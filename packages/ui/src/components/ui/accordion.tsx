@@ -144,8 +144,9 @@ const PanelElement = forwardRef<HTMLDivElement, PanelElementProps>(function Pane
 });
 
 /**
- * What a section shows while it is open. When its form is sent and the form's first invalid field is
- * in here, the section opens and that field takes the focus.
+ * What a section shows while it is open. Its children sit in one element of ours, so classes that lay
+ * them out, such as `flex` and `gap-4`, go on an element of your own inside it. When its form is sent
+ * and the form's first invalid field is in here, the section opens and that field takes the focus.
  */
 export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps>(
   function AccordionContent({ className, children, render, ...props }, ref) {

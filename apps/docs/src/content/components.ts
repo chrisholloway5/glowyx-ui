@@ -1,4 +1,5 @@
 import type {
+  AccordionContentProps,
   AccordionItemProps,
   AccordionProps,
   AccordionTriggerProps,
@@ -554,6 +555,13 @@ const tabsContentProps = {
   },
 } satisfies Partial<PropDocs<TabsContentProps>>;
 
+/** The className of AccordionContent and of CollapsibleContent. */
+const panelClassNameRow: PropRow = {
+  type: "string | (state) => string",
+  description:
+    "Classes for the panel. Its children sit in an element of ours inside it, so classes that lay them out, such as flex and gap-4, go on an element of your own around them.",
+};
+
 const accordionProps = {
   value: {
     type: "string[]",
@@ -612,6 +620,10 @@ const accordionTriggerProps = {
   },
 } satisfies Partial<PropDocs<AccordionTriggerProps>>;
 
+const accordionContentProps = {
+  className: panelClassNameRow,
+} satisfies Partial<PropDocs<AccordionContentProps>>;
+
 const collapsibleProps = {
   open: {
     type: "boolean",
@@ -634,11 +646,7 @@ const collapsibleProps = {
 } satisfies Partial<PropDocs<CollapsibleProps>>;
 
 const collapsibleContentProps = {
-  className: {
-    type: "string | (state) => string",
-    description:
-      "Classes for the panel. Its children sit in an element of ours inside it, so classes that lay them out, such as flex and gap-2, go on an element of your own around them.",
-  },
+  className: panelClassNameRow,
   keepMounted: {
     type: "boolean",
     default: "false",
@@ -3208,6 +3216,7 @@ export const componentDocs: ComponentDoc[] = [
       },
       { component: "AccordionItem", rows: accordionItemProps },
       { component: "AccordionTrigger", rows: accordionTriggerProps },
+      { component: "AccordionContent", rows: accordionContentProps },
     ],
     keyboard: [
       { keys: "Enter or Space", action: "Opens or closes the focused section." },

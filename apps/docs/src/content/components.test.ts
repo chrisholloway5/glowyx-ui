@@ -82,6 +82,23 @@ describe("componentDocs", () => {
   });
 });
 
+describe("props tables and keyboard tables", () => {
+  const page = (slug: string) => componentDocs.find((doc) => doc.slug === slug);
+
+  // flex and gap on these parts do nothing for the children, and in shadcn/ui they do.
+  it("says on both pages that a panel's className doesn't lay out its children", () => {
+    for (const [slug, part] of [
+      ["accordion", "AccordionContent"],
+      ["collapsible", "CollapsibleContent"],
+    ] as const) {
+      const table = page(slug)?.props.find(({ component }) => component === part);
+      expect(table?.rows.className?.description, part).toMatch(
+        /children sit in an element of ours.*such as flex and gap-\d/,
+      );
+    }
+  });
+});
+
 describe("effect pages", () => {
   const page = (slug: string) => componentDocs.find((doc) => doc.slug === slug);
 
