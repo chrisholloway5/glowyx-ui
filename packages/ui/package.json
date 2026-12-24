@@ -1,6 +1,6 @@
 {
   "name": "glowyx-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Accessible React components, charts and animated effects. Install the package or copy the source.",
   "license": "MIT",
   "type": "module",
