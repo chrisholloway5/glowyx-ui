@@ -197,6 +197,7 @@ export function DatePicker(props: DatePickerProps) {
         onOpenChange={onOpenChange}
         resetRef={resetRef}
         resets={resets}
+        disabled={disabled}
       >
         <DatePickerContext.Provider
           value={{
@@ -223,7 +224,10 @@ export type DatePickerFieldProps = Omit<
  * but for the value and what DatePicker says already.
  */
 export const DatePickerField = forwardRef<HTMLDivElement, DatePickerFieldProps>(
-  function DatePickerField({ className, onKeyDown, onBlur, ...props }, forwardedRef) {
+  function DatePickerField(
+    { className, onKeyDown, onFocusCapture, onBlur, ...props },
+    forwardedRef,
+  ) {
     const picker = useDatePicker("DatePickerField");
     const { days, commit, multiple, min, max, isDateDisabled } = picker;
     const { name, form, required, disabled, readOnly, invalid } = picker;
@@ -248,7 +252,10 @@ export const DatePickerField = forwardRef<HTMLDivElement, DatePickerFieldProps>(
           onKeyDown?.(event);
           frame.onKeyDown(event);
         }}
-        onFocusCapture={frame.onFocusCapture}
+        onFocusCapture={(event) => {
+          onFocusCapture?.(event);
+          frame.onFocusCapture(event);
+        }}
         onBlur={(event) => {
           onBlur?.(event);
           frame.onBlur(event);
@@ -476,7 +483,7 @@ export const DatePickerCalendar = forwardRef<HTMLDivElement, DatePickerCalendarP
 );
 
 export interface DatePickerFooterOwnProps {
-  /** Shows a button that chooses today. Default `true`, and `false` with `multiple`. */
+  /** Shows a button that chooses today, beside the others with `multiple`. Default `true`, and `false` with `multiple`. */
   showToday?: boolean | undefined;
   /** Shows a button that empties the picker. Default `true`, and `false` when it is `required`. */
   showClear?: boolean | undefined;
@@ -492,12 +499,16 @@ export const DatePickerFooter = forwardRef<HTMLDivElement, DatePickerFooterProps
   function DatePickerFooter({ showToday, showClear, className, children, ...props }, ref) {
     const picker = useDatePicker("DatePickerFooter");
     const { multiple, needsConfirm, required, disabled, readOnly, min, max } = picker;
+    const { maxSelected = Number.POSITIVE_INFINITY } = picker;
     const { shown, choose, apply, cancel } = usePanel("DatePickerFooter");
     const { settings, words } = usePickerWords();
     const today = useToday({ timeZone: settings.timeZone, now: settings.now });
     const isLocked = disabled || readOnly;
+    // Several days keep the others.
+    const withToday = today ? daysOf(multiple ? [...shown, today] : today) : shown;
     const isTodayOff =
       !today ||
+      withToday.length > maxSelected ||
       clampDate(today, min, max) !== today ||
       matchesDate(today, picker.isDateDisabled) ||
       isLocked;
@@ -514,12 +525,7 @@ export const DatePickerFooter = forwardRef<HTMLDivElement, DatePickerFooterProps
         {...props}
       >
         {(showToday ?? !multiple) && (
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={isTodayOff}
-            onClick={() => today && choose([today])}
-          >
+          <Button variant="ghost" size="sm" disabled={isTodayOff} onClick={() => choose(withToday)}>
             {words.today}
           </Button>
         )}

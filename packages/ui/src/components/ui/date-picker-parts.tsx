@@ -72,6 +72,8 @@ export interface DatePopupProps extends Pick<PopoverProps, "open" | "defaultOpen
   resetRef: Ref<HTMLElement>;
   /** Counts the resets. Each closes the popup. */
   resets: number;
+  /** Closes the popup, as there is nothing left to do in it. */
+  disabled?: boolean | undefined;
   children?: ReactNode | undefined;
 }
 
@@ -84,6 +86,7 @@ export function DatePopup({
   onOpenChange,
   resetRef,
   resets,
+  disabled = false,
   children,
 }: DatePopupProps) {
   const [kept, setKept] = useState(defaultOpen);
@@ -98,6 +101,9 @@ export function DatePopup({
   useEffect(() => {
     if (resets > 0) close();
   }, [resets, close]);
+  useEffect(() => {
+    if (disabled) close();
+  }, [disabled, close]);
 
   const context = useMemo(
     () => ({ open, close, frame, frameRef, popup, button, isByArrow }),
@@ -296,12 +302,14 @@ export const DatePopupTrigger = forwardRef<HTMLButtonElement, DatePopupTriggerPr
           disabled={group.disabled}
           render={({ color: _color, ...trigger }) => (
             <FieldTrigger
-              {...trigger}
-              {...props}
+              // Handlers of both run: somebody's own `onClick` doesn't keep the popup shut.
+              {...(mergeProps<"button">(
+                trigger as ComponentPropsWithoutRef<"button">,
+                readOnly ? { onClickCapture: trigger.onClick } : {},
+                props as ComponentPropsWithoutRef<"button">,
+              ) as FieldTriggerProps)}
               icon={icon}
               readOnly={readOnly}
-              // Read-only leaves its press out, but here there is a calendar to look at.
-              onClickCapture={readOnly ? trigger.onClick : undefined}
               invalid={group.invalid}
               showClear={clearable && !readOnly}
               aria-label={ownLabel ?? (labelledBy ? undefined : label)}
@@ -311,7 +319,11 @@ export const DatePopupTrigger = forwardRef<HTMLButtonElement, DatePopupTriggerPr
               {children ?? (
                 // On a page that runs the other way "24 Dec 2026" would begin with its month.
                 <FieldTriggerValue>
-                  {text ? <bdi data-slot="date-popup-text">{text}</bdi> : null}
+                  {text ? (
+                    <bdi data-slot="date-popup-text" className="min-w-0 truncate">
+                      {text}
+                    </bdi>
+                  ) : null}
                 </FieldTriggerValue>
               )}
             </FieldTrigger>

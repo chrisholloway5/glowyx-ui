@@ -166,7 +166,8 @@ const contentRows: PropDocs<
 const footerRows: PropDocs<DatePickerFooterOwnProps> = {
   showToday: {
     type: "boolean",
-    description: "Shows a button that chooses today. Default: true, and false with multiple.",
+    description:
+      "Shows a button that chooses today. Default: true, and false with multiple, where it adds today to the others.",
   },
   showClear: {
     type: "boolean",
@@ -293,6 +294,6 @@ export default {
     },
   ],
   accessibility:
-    "The field is a group of spinbuttons named by its FieldLabel. The button beside them says what it does: “Choose a date”, or “Change date, Thursday 24 December 2026”. The popup is a dialog, and the focus begins on the chosen day or on today. It isn't modal: the field stays in reach of a screen reader, and Tab goes round inside. The button version is a combobox with the FieldLabel's name and the day as its value. Without a Field, give either an `aria-label`.",
+    "The field is a group of spinbuttons named by its FieldLabel. The button beside them says what it does: “Choose a date”, or “Change date, Thursday, 24 December 2026”. The popup is a dialog, and the focus begins on the chosen day or on today. It isn't modal: the field stays in reach of a screen reader, and Tab goes round inside. The button version is a combobox with the FieldLabel's name and the day as its value. Without a Field, give either an `aria-label`.",
   motion: pickerMotion,
 } as const satisfies Item;

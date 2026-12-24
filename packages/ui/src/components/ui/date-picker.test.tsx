@@ -369,6 +369,27 @@ describe("with a button", () => {
   });
 });
 
+it("runs the page's own handlers beside its own", async () => {
+  const onClick = vi.fn();
+  const onFocusCapture = vi.fn();
+  const { unmount } = render(<Pressed button={{ onClick }} />);
+  await userEvent.click(screen.getByRole("combobox"));
+  await dialog();
+  expect(onClick).toHaveBeenCalledOnce();
+  unmount();
+  render(<Typed parts={{ onFocusCapture }} />);
+  await userEvent.click(screen.getByRole("spinbutton", { name: "day" }));
+  expect(onFocusCapture).toHaveBeenCalled();
+});
+
+it("closes when it is taken out of use", async () => {
+  const { rerender } = render(<Typed defaultValue="2026-12-24" />);
+  await userEvent.click(opener());
+  await dialog();
+  rerender(<Typed defaultValue="2026-12-24" disabled />);
+  await closed();
+});
+
 describe("what stands beside the calendar", () => {
   const presets: DatePresetOption[] = [
     { id: "today", label: "Today", date: (today) => today },
@@ -420,6 +441,31 @@ describe("what stands beside the calendar", () => {
     await closed();
     expect(texts()).toEqual(["-", "-", "-"]);
   });
+});
+
+it("adds today to several days, up to as many as are allowed", async () => {
+  const onValueChange = vi.fn();
+  const several = (maxSelected: number) => (
+    <DatePicker
+      {...settings}
+      multiple
+      defaultOpen
+      maxSelected={maxSelected}
+      defaultValue={["2026-12-04", "2026-12-24"]}
+      onValueChange={onValueChange}
+    >
+      <DatePickerTrigger />
+      <DatePickerContent>
+        <DatePickerFooter showToday />
+      </DatePickerContent>
+    </DatePicker>
+  );
+  const { rerender } = render(several(2));
+  await screen.findByRole("dialog");
+  expect(screen.getByRole("button", { name: "Today" })).toBeDisabled();
+  rerender(several(3));
+  await userEvent.click(screen.getByRole("button", { name: "Today" }));
+  expect(onValueChange).toHaveBeenCalledExactlyOnceWith(["2026-12-04", "2026-12-10", "2026-12-24"]);
 });
 
 it("asks its owner before it opens and before it changes", async () => {
