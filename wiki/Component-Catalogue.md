@@ -124,13 +124,33 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 
 | Name | What it is |
 |---|---|
+| [Blur Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/blur-text/) | Text that comes into focus word by word, as its colours of light draw together. |
+| [Count Up](https://chrisholloway5.github.io/glowyx-ui/docs/components/count-up/) | A number that counts up in light, each digit cooling to the text colour as it settles. |
 | [Gradient Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/gradient-text/) | Text painted with a slowly moving gradient. The words stay real, selectable text. |
+| [Rotating Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/rotating-text/) | One word at a time in the same place, for the end of a headline. |
+| [Shimmer Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/shimmer-text/) | Muted text with a light that crosses it, rests, and crosses again. |
+| [Split Text](https://chrisholloway5.github.io/glowyx-ui/docs/components/split-text/) | Text that arrives as light, letter by letter, and cools into its own colour. |
 
 ## Background effects
 
 | Name | What it is |
 |---|---|
 | [Aurora](https://chrisholloway5.github.io/glowyx-ui/docs/components/aurora/) | Soft, drifting light behind your content. |
+| [Beams](https://chrisholloway5.github.io/glowyx-ui/docs/components/beams/) | Three beams of light that hang above a section and swing slowly across it. |
+| [Grid Pattern](https://chrisholloway5.github.io/glowyx-ui/docs/components/grid-pattern/) | A sheet of dots or lines, lit from behind by a passing light. |
+| [Particles](https://chrisholloway5.github.io/glowyx-ui/docs/components/particles/) | Dust in a beam of light: specks glow as the light passes over them, then cool. |
+| [Waves](https://chrisholloway5.github.io/glowyx-ui/docs/components/waves/) | Slow swells of light along the bottom of a section. |
+
+## Interactive effects
+
+| Name | What it is |
+|---|---|
+| [Border Beam](https://chrisholloway5.github.io/glowyx-ui/docs/components/border-beam/) | A light that travels around the edge of a card or button. |
+| [Click Burst](https://chrisholloway5.github.io/glowyx-ui/docs/components/click-burst/) | A small burst of light from the point you click. |
+| [Dock](https://chrisholloway5.github.io/glowyx-ui/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
+| [Magnetic](https://chrisholloway5.github.io/glowyx-ui/docs/components/magnetic/) | Makes a button lean towards the pointer, with a little light on that side. |
+| [Spotlight Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/spotlight-card/) | A card with colour hidden in it, which the pointer lights up. |
+| [Tilt Card](https://chrisholloway5.github.io/glowyx-ui/docs/components/tilt-card/) | A card that turns towards the pointer while a blade of light slides through it. |
 
 ## Animated icons
 

@@ -16,6 +16,9 @@ import avatarInitialsItem from "../content/items/avatar-initials.ts";
 import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
 import barChartItem from "../content/items/bar-chart.ts";
+import beamsItem from "../content/items/beams.ts";
+import blurTextItem from "../content/items/blur-text.ts";
+import borderBeamItem from "../content/items/border-beam.ts";
 import boxGeometryItem from "../content/items/box-geometry.ts";
 import breadcrumbsItem from "../content/items/breadcrumbs.ts";
 import buttonItem from "../content/items/button.ts";
@@ -30,6 +33,7 @@ import checkboxItem from "../content/items/checkbox.ts";
 import chevronToggleIconItem from "../content/items/chevron-toggle-icon.ts";
 import chipStylesItem from "../content/items/chip-styles.ts";
 import choiceStylesItem from "../content/items/choice-styles.ts";
+import clickBurstItem from "../content/items/click-burst.ts";
 import clipWhileMovingItem from "../content/items/clip-while-moving.ts";
 import collapsibleItem from "../content/items/collapsible.ts";
 import colorMathItem from "../content/items/color-math.ts";
@@ -41,6 +45,7 @@ import contextMenuItem from "../content/items/context-menu.ts";
 import copyCheckIconItem from "../content/items/copy-check-icon.ts";
 import copyTextItem from "../content/items/copy-text.ts";
 import countTextItem from "../content/items/count-text.ts";
+import countUpItem from "../content/items/count-up.ts";
 import createIconItem from "../content/items/create-icon.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dateFormatItem from "../content/items/date-format.ts";
@@ -51,6 +56,8 @@ import dialogItem from "../content/items/dialog.ts";
 import dialogFrameItem from "../content/items/dialog-frame.ts";
 import dialogHostItem from "../content/items/dialog-host.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
+import dockItem from "../content/items/dock.ts";
+import dockLensItem from "../content/items/dock-lens.ts";
 import donutChartItem from "../content/items/donut-chart.ts";
 import drawerItem from "../content/items/drawer.ts";
 import durationFormatItem from "../content/items/duration-format.ts";
@@ -223,6 +230,7 @@ import formLayoutItem from "../content/items/form-layout.ts";
 import formValueItem from "../content/items/form-value.ts";
 import glowItem from "../content/items/glow.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
+import gridPatternItem from "../content/items/grid-pattern.ts";
 import heroPartsItem from "../content/items/hero-parts.ts";
 import highlightCodeItem from "../content/items/highlight-code.ts";
 import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
@@ -249,6 +257,7 @@ import lineChartItem from "../content/items/line-chart.ts";
 import linkItem from "../content/items/link.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
 import listItem from "../content/items/list.ts";
+import magneticItem from "../content/items/magnetic.ts";
 import matchScoreItem from "../content/items/match-score.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
@@ -268,6 +277,8 @@ import overlayFrameItem from "../content/items/overlay-frame.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
+import particleFieldItem from "../content/items/particle-field.ts";
+import particlesItem from "../content/items/particles.ts";
 import pathPulseItem from "../content/items/path-pulse.ts";
 import playPauseIconItem from "../content/items/play-pause-icon.ts";
 import plusToggleIconItem from "../content/items/plus-toggle-icon.ts";
@@ -287,6 +298,7 @@ import rememberedItem from "../content/items/remembered.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
 import resultMarkItem from "../content/items/result-mark.ts";
 import retryItem from "../content/items/retry.ts";
+import rotatingTextItem from "../content/items/rotating-text.ts";
 import runStatusItem from "../content/items/run-status.ts";
 import safeReturnPathItem from "../content/items/safe-return-path.ts";
 import safeUrlItem from "../content/items/safe-url.ts";
@@ -303,6 +315,7 @@ import selectItem from "../content/items/select.ts";
 import sendStopIconItem from "../content/items/send-stop-icon.ts";
 import separatorItem from "../content/items/separator.ts";
 import settingsListItem from "../content/items/settings-list.ts";
+import shimmerTextItem from "../content/items/shimmer-text.ts";
 import skeletonItem from "../content/items/skeleton.ts";
 import skeletonLayoutsItem from "../content/items/skeleton-layouts.ts";
 import skipLinkItem from "../content/items/skip-link.ts";
@@ -312,6 +325,8 @@ import sliderItem from "../content/items/slider.ts";
 import spamTrapItem from "../content/items/spam-trap.ts";
 import sparklineItem from "../content/items/sparkline.ts";
 import spinnerItem from "../content/items/spinner.ts";
+import splitTextItem from "../content/items/split-text.ts";
+import spotlightCardItem from "../content/items/spotlight-card.ts";
 import stackItem from "../content/items/stack.ts";
 import stateIconItem from "../content/items/state-icon.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
@@ -330,6 +345,7 @@ import textRectsItem from "../content/items/text-rects.ts";
 import textareaItem from "../content/items/textarea.ts";
 import themeItem from "../content/items/theme.ts";
 import themeIconItem from "../content/items/theme-icon.ts";
+import tiltCardItem from "../content/items/tilt-card.ts";
 import timeZoneItem from "../content/items/time-zone.ts";
 import toastItem from "../content/items/toast.ts";
 import toggleItem from "../content/items/toggle.ts";
@@ -414,6 +430,7 @@ import useToggleItem from "../content/items/use-toggle.ts";
 import useVirtualRowsItem from "../content/items/use-virtual-rows.ts";
 import useWindowSizeItem from "../content/items/use-window-size.ts";
 import variantOptionsItem from "../content/items/variant-options.ts";
+import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
 
 /** Every piece, in the order of every list. For server code and tests: a page that sends it to the browser sends everything. */
@@ -492,8 +509,23 @@ export const items: readonly Item[] = [
   donutChartItem,
   lineChartItem,
   sparklineItem,
+  blurTextItem,
+  countUpItem,
   gradientTextItem,
+  rotatingTextItem,
+  shimmerTextItem,
+  splitTextItem,
   auroraItem,
+  beamsItem,
+  gridPatternItem,
+  particlesItem,
+  wavesItem,
+  borderBeamItem,
+  clickBurstItem,
+  dockItem,
+  magneticItem,
+  spotlightCardItem,
+  tiltCardItem,
   chevronToggleIconItem,
   copyCheckIconItem,
   favoriteIconsItem,
@@ -749,6 +781,7 @@ export const items: readonly Item[] = [
   decimalTextItem,
   dialogFrameItem,
   directionProviderItem,
+  dockLensItem,
   durationFormatItem,
   edgeInsetItem,
   effectNumbersItem,
@@ -784,6 +817,7 @@ export const items: readonly Item[] = [
   overlayFrameItem,
   paginationRangeItem,
   panelSizesItem,
+  particleFieldItem,
   pathPulseItem,
   popupStylesItem,
   qrEncodeItem,

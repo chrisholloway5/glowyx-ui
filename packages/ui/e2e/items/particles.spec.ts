@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
-import { contrastNextToText, effectPage, testEffectPage, worstContrast } from "./page.js";
+import { contrastNextToText, itemPage, testEffectPage, worstContrast } from "./page.js";
 
-const { open } = effectPage("particles");
+const { open } = itemPage("particles");
 // Its checks of `paused` and of an effect out of view look for animations. Those below look at the canvas.
 testEffectPage("particles", open, { scene: "Hero" });
 
@@ -15,10 +15,9 @@ async function moves(page: Page): Promise<boolean> {
   return (await picture(page)) !== before;
 }
 
-test("fills its section, lets clicks through, and is gone on paper and in forced colours", async ({
-  page,
-  browserName,
-}) => {
+test("fills its section, lets clicks through, and is gone on paper and in forced colours", {
+  tag: "@engines",
+}, async ({ page, browserName }) => {
   const root = await open(page, "Hero");
   const section = page.locator("section");
   expect(await root.boundingBox()).toEqual(await section.boundingBox());
@@ -35,9 +34,9 @@ test("fills its section, lets clicks through, and is gone on paper and in forced
   await expect(root).toBeHidden();
 });
 
-test("paused holds the dust, after a resize too, and it goes on when it is played", async ({
-  page,
-}) => {
+test("paused holds the dust, after a resize too, and it goes on when it is played", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Hero");
   await expect.poll(() => moves(page)).toBe(true);
   await page.getByRole("button", { name: "Pause motion" }).click();
@@ -50,7 +49,7 @@ test("paused holds the dust, after a resize too, and it goes on when it is playe
   await expect.poll(() => moves(page)).toBe(true);
 });
 
-test("stands still while it is scrolled away", async ({ page }) => {
+test("stands still while it is scrolled away", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Hero");
   await expect.poll(() => moves(page)).toBe(true);
   await page.evaluate(() => {
@@ -60,7 +59,9 @@ test("stands still while it is scrolled away", async ({ page }) => {
   await expect.poll(() => moves(page)).toBe(false);
 });
 
-test("holds still under reduced motion, whatever the pointer does", async ({ page }) => {
+test("holds still under reduced motion, whatever the pointer does", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Follow");
   await page.evaluate(() => window.scrollTo(0, 300));
@@ -74,7 +75,7 @@ test("holds still under reduced motion, whatever the pointer does", async ({ pag
   expect(await picture(page)).toBe(before);
 });
 
-test("shows light and dust without script", async ({ page }) => {
+test("shows light and dust without script", { tag: "@engines" }, async ({ page }) => {
   for (const [dark, opacity] of [
     [false, 0.09],
     [true, 0.18],
@@ -97,7 +98,9 @@ test("shows light and dust without script", async ({ page }) => {
   }
 });
 
-test("the light is as large as its own section asks for, not the window", async ({ page }) => {
+test("the light is as large as its own section asks for, not the window", {
+  tag: "@engines",
+}, async ({ page }) => {
   const root = await open(page, "Hero", { hydrate: "never" });
   // 65% of the longer side, from 300 to 850 px. 65% of the window's would be 832.
   expect(page.viewportSize()?.width).toBe(1280);
@@ -119,7 +122,9 @@ test("the light is as large as its own section asks for, not the window", async 
   }
 });
 
-test("the canvas takes over with the same specks in the same places", async ({ page }) => {
+test("the canvas takes over with the same specks in the same places", { tag: "@engines" }, async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const root = await open(page, "Hero", { hydrate: "never" });
   const circles = await root.locator("svg g:first-of-type circle").evaluateAll((all) =>
@@ -146,7 +151,7 @@ test("the canvas takes over with the same specks in the same places", async ({ p
   expect(missing).toEqual([]);
 });
 
-test("takes on another theme while it stands still", async ({ page }) => {
+test("takes on another theme while it stands still", { tag: "@engines" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Hero");
   const before = await picture(page);
@@ -160,7 +165,9 @@ test("takes on another theme while it stands still", async ({ page }) => {
 });
 
 // Specks and halos that lie on one another would add up, and the words over them could no longer be read.
-test("no speck is stronger than its ink, however many meet", async ({ page }) => {
+test("no speck is stronger than its ink, however many meet", { tag: "@engines" }, async ({
+  page,
+}) => {
   for (const [dark, strongest] of [
     [false, 0.85],
     [true, 0.55],
@@ -210,7 +217,9 @@ const blueNear = (page: Page, x: number, y: number) =>
     { x, y },
   );
 
-test("the light comes to the mouse, over a button and in a scrolled page", async ({ page }) => {
+test("the light comes to the mouse, over a button and in a scrolled page", {
+  tag: "@engines",
+}, async ({ page }) => {
   await open(page, "Follow");
   await page.evaluate(() => window.scrollTo(0, 300));
   const box = await page.getByRole("button", { name: "Start" }).boundingBox();
@@ -247,7 +256,9 @@ for (const dark of [false, true]) {
   const mode = dark ? "dark" : "light";
 
   for (const width of [960, 320]) {
-    test(`text over the dust stays readable, ${mode}, ${width} px`, async ({ page }) => {
+    test(`text over the dust stays readable, ${mode}, ${width} px`, { tag: "@engines" }, async ({
+      page,
+    }) => {
       await page.setViewportSize({ width, height: 480 });
       await page.clock.install();
       await open(page, "Hero", { dark });
@@ -257,7 +268,7 @@ for (const dark of [false, true]) {
     });
   }
 
-  test(`the marks keep to their limits, ${mode}`, async ({ page }) => {
+  test(`the marks keep to their limits, ${mode}`, { tag: "@engines" }, async ({ page }) => {
     await page.setViewportSize({ width: 960, height: 480 });
     await page.clock.install();
     const worst = async (colour: string) => [

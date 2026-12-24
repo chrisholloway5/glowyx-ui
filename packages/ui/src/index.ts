@@ -22,11 +22,77 @@ export {
   type SparklineProps,
 } from "./components/charts/sparkline.js";
 export { Aurora, type AuroraOwnProps, type AuroraProps } from "./components/effects/aurora.js";
+export { Beams, type BeamsOwnProps, type BeamsProps } from "./components/effects/beams.js";
+export {
+  BlurText,
+  type BlurTextOwnProps,
+  type BlurTextProps,
+} from "./components/effects/blur-text.js";
+export {
+  BorderBeam,
+  type BorderBeamOwnProps,
+  type BorderBeamProps,
+} from "./components/effects/border-beam.js";
+export {
+  ClickBurst,
+  type ClickBurstOwnProps,
+  type ClickBurstProps,
+} from "./components/effects/click-burst.js";
+export { CountUp, type CountUpOwnProps, type CountUpProps } from "./components/effects/count-up.js";
+export {
+  Dock,
+  DockItem,
+  type DockItemOwnProps,
+  type DockItemProps,
+  type DockOwnProps,
+  type DockProps,
+} from "./components/effects/dock.js";
 export {
   GradientText,
   type GradientTextOwnProps,
   type GradientTextProps,
 } from "./components/effects/gradient-text.js";
+export {
+  GridPattern,
+  type GridPatternOwnProps,
+  type GridPatternProps,
+} from "./components/effects/grid-pattern.js";
+export {
+  Magnetic,
+  type MagneticOwnProps,
+  type MagneticProps,
+} from "./components/effects/magnetic.js";
+export {
+  Particles,
+  type ParticlesOwnProps,
+  type ParticlesProps,
+} from "./components/effects/particles.js";
+export {
+  RotatingText,
+  type RotatingTextOwnProps,
+  type RotatingTextProps,
+} from "./components/effects/rotating-text.js";
+export {
+  ShimmerText,
+  type ShimmerTextOwnProps,
+  type ShimmerTextProps,
+} from "./components/effects/shimmer-text.js";
+export {
+  SplitText,
+  type SplitTextOwnProps,
+  type SplitTextProps,
+} from "./components/effects/split-text.js";
+export {
+  SpotlightCard,
+  type SpotlightCardOwnProps,
+  type SpotlightCardProps,
+} from "./components/effects/spotlight-card.js";
+export {
+  TiltCard,
+  type TiltCardOwnProps,
+  type TiltCardProps,
+} from "./components/effects/tilt-card.js";
+export { Waves, type WavesOwnProps, type WavesProps } from "./components/effects/waves.js";
 export {
   ChevronToggleIcon,
   type ChevronToggleIconOwnProps,

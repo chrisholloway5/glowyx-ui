@@ -1,6 +1,6 @@
 # glowyx-ui
 
-Glowyx UI gives React <!-- sync:components -->93 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
+Glowyx UI gives React <!-- sync:components -->108 components<!-- /sync:components -->: buttons, form controls, dialogs, menus, tables, charts and animated effects. They are built on [Base UI](https://base-ui.com), tested against WCAG 2.2 AA, and have light and dark mode. Free under the MIT licence.
 
 Use them in one of two ways: install this package, with or without Tailwind CSS, or copy a component's source into your project with the shadcn CLI.
 
@@ -139,8 +139,9 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 - **Overlays** (11): Alert Dialog, Context Menu, Dialog, Dialog Host, Drawer, Hover Card, Menu, Popover, Preview Card, Tooltip, Tooltip: arrow, shortcut and reasons
 - **Feedback** (10): Alert, Alert Actions, Callout, Inline Message, Progress, Result Mark, Skeleton, Skeleton Layouts, Spinner, Toast
 - **Charts** (4): Bar Chart, Donut Chart, Line Chart, Sparkline
-- **Text effects** (1): Gradient Text
-- **Background effects** (1): Aurora
+- **Text effects** (6): Blur Text, Count Up, Gradient Text, Rotating Text, Shimmer Text, Split Text
+- **Background effects** (5): Aurora, Beams, Grid Pattern, Particles, Waves
+- **Interactive effects** (6): Border Beam, Click Burst, Dock, Magnetic, Spotlight Card, Tilt Card
 - **Animated icons** (11): Chevron Toggle Icon, Copy Check Icon, Favourite Icons, Icon Swap, Menu Close Icon, Play Pause Icon, Plus Toggle Icon, Send Stop Icon, Slash Toggle Icons, Task Status Icon, Theme Icon
 - **App templates** (1): Analytics dashboard
 - **Themes** (1): Glowyx theme
@@ -149,7 +150,7 @@ The files are then yours to edit, and they take the colours of the shadcn/ui the
 
 <!-- /sync:groups -->
 
-Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->3,739 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
+Counted in every variant, size and state you can ask for with props, the components make <!-- sync:looks -->3,773 components and variants<!-- /sync:looks -->. Templates aren't in this package: copy those with the shadcn CLI.
 
 Everything has a page in the [docs](https://chrisholloway5.github.io/glowyx-ui/). A component's page has a live preview, its props and accessibility notes.
 

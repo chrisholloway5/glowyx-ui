@@ -69,6 +69,18 @@
       "types": "./dist/components/charts/bar-chart.d.ts",
       "default": "./dist/components/charts/bar-chart.js"
     },
+    "./beams": {
+      "types": "./dist/components/effects/beams.d.ts",
+      "default": "./dist/components/effects/beams.js"
+    },
+    "./blur-text": {
+      "types": "./dist/components/effects/blur-text.d.ts",
+      "default": "./dist/components/effects/blur-text.js"
+    },
+    "./border-beam": {
+      "types": "./dist/components/effects/border-beam.d.ts",
+      "default": "./dist/components/effects/border-beam.js"
+    },
     "./breadcrumbs": {
       "types": "./dist/components/ui/breadcrumbs.d.ts",
       "default": "./dist/components/ui/breadcrumbs.js"
@@ -109,6 +121,10 @@
       "types": "./dist/lib/choice-styles.d.ts",
       "default": "./dist/lib/choice-styles.js"
     },
+    "./click-burst": {
+      "types": "./dist/components/effects/click-burst.d.ts",
+      "default": "./dist/components/effects/click-burst.js"
+    },
     "./collapsible": {
       "types": "./dist/components/ui/collapsible.d.ts",
       "default": "./dist/components/ui/collapsible.js"
@@ -145,6 +161,10 @@
       "types": "./dist/lib/count-text.d.ts",
       "default": "./dist/lib/count-text.js"
     },
+    "./count-up": {
+      "types": "./dist/components/effects/count-up.d.ts",
+      "default": "./dist/components/effects/count-up.js"
+    },
     "./date-format": {
       "types": "./dist/lib/date-format.d.ts",
       "default": "./dist/lib/date-format.js"
@@ -172,6 +192,10 @@
     "./direction-provider": {
       "types": "./dist/lib/direction-provider.d.ts",
       "default": "./dist/lib/direction-provider.js"
+    },
+    "./dock": {
+      "types": "./dist/components/effects/dock.d.ts",
+      "default": "./dist/components/effects/dock.js"
     },
     "./donut-chart": {
       "types": "./dist/components/charts/donut-chart.d.ts",
@@ -248,6 +272,10 @@
     "./gradient-text": {
       "types": "./dist/components/effects/gradient-text.d.ts",
       "default": "./dist/components/effects/gradient-text.js"
+    },
+    "./grid-pattern": {
+      "types": "./dist/components/effects/grid-pattern.d.ts",
+      "default": "./dist/components/effects/grid-pattern.js"
     },
     "./highlight-code": {
       "types": "./dist/lib/highlight-code.d.ts",
@@ -333,6 +361,10 @@
       "types": "./dist/components/ui/list.d.ts",
       "default": "./dist/components/ui/list.js"
     },
+    "./magnetic": {
+      "types": "./dist/components/effects/magnetic.d.ts",
+      "default": "./dist/components/effects/magnetic.js"
+    },
     "./match-score": {
       "types": "./dist/lib/match-score.d.ts",
       "default": "./dist/lib/match-score.js"
@@ -388,6 +420,10 @@
     "./pagination-range": {
       "types": "./dist/lib/pagination-range.d.ts",
       "default": "./dist/lib/pagination-range.js"
+    },
+    "./particles": {
+      "types": "./dist/components/effects/particles.d.ts",
+      "default": "./dist/components/effects/particles.js"
     },
     "./path-pulse": {
       "types": "./dist/lib/path-pulse.d.ts",
@@ -461,6 +497,10 @@
       "types": "./dist/lib/retry.d.ts",
       "default": "./dist/lib/retry.js"
     },
+    "./rotating-text": {
+      "types": "./dist/components/effects/rotating-text.d.ts",
+      "default": "./dist/components/effects/rotating-text.js"
+    },
     "./run-status": {
       "types": "./dist/lib/run-status.d.ts",
       "default": "./dist/lib/run-status.js"
@@ -505,6 +545,10 @@
       "types": "./dist/components/ui/settings-list.d.ts",
       "default": "./dist/components/ui/settings-list.js"
     },
+    "./shimmer-text": {
+      "types": "./dist/components/effects/shimmer-text.d.ts",
+      "default": "./dist/components/effects/shimmer-text.js"
+    },
     "./skeleton": {
       "types": "./dist/components/ui/skeleton.d.ts",
       "default": "./dist/components/ui/skeleton.js"
@@ -536,6 +580,14 @@
     "./spinner": {
       "types": "./dist/components/ui/spinner.d.ts",
       "default": "./dist/components/ui/spinner.js"
+    },
+    "./split-text": {
+      "types": "./dist/components/effects/split-text.d.ts",
+      "default": "./dist/components/effects/split-text.js"
+    },
+    "./spotlight-card": {
+      "types": "./dist/components/effects/spotlight-card.d.ts",
+      "default": "./dist/components/effects/spotlight-card.js"
     },
     "./stack": {
       "types": "./dist/components/ui/stack.d.ts",
@@ -596,6 +648,10 @@
     "./theme-icon": {
       "types": "./dist/components/icons/theme-icon.d.ts",
       "default": "./dist/components/icons/theme-icon.js"
+    },
+    "./tilt-card": {
+      "types": "./dist/components/effects/tilt-card.d.ts",
+      "default": "./dist/components/effects/tilt-card.js"
     },
     "./time-zone": {
       "types": "./dist/lib/time-zone.d.ts",
@@ -888,6 +944,10 @@
     "./variant-options": {
       "types": "./dist/lib/variant-options.d.ts",
       "default": "./dist/lib/variant-options.js"
+    },
+    "./waves": {
+      "types": "./dist/components/effects/waves.d.ts",
+      "default": "./dist/components/effects/waves.js"
     },
     "./webvtt": {
       "types": "./dist/lib/webvtt.d.ts",

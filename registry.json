@@ -895,6 +895,30 @@
       ]
     },
     {
+      "name": "blur-text",
+      "type": "registry:ui",
+      "title": "Blur Text",
+      "description": "Text that comes into focus word by word, as its colours of light draw together.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/blur-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "count-up",
+      "type": "registry:ui",
+      "title": "Count Up",
+      "description": "A number that counts up in light, each digit cooling to the text colour as it settles.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/count-up.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "gradient-text",
       "type": "registry:ui",
       "title": "Gradient Text",
@@ -907,6 +931,42 @@
       ]
     },
     {
+      "name": "rotating-text",
+      "type": "registry:ui",
+      "title": "Rotating Text",
+      "description": "One word at a time in the same place, for the end of a headline.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/rotating-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shimmer-text",
+      "type": "registry:ui",
+      "title": "Shimmer Text",
+      "description": "Muted text with a light that crosses it, rests, and crosses again.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/shimmer-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-text",
+      "type": "registry:ui",
+      "title": "Split Text",
+      "description": "Text that arrives as light, letter by letter, and cools into its own colour.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/split-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "aurora",
       "type": "registry:ui",
       "title": "Aurora",
@@ -914,6 +974,126 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/aurora.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "beams",
+      "type": "registry:ui",
+      "title": "Beams",
+      "description": "Three beams of light that hang above a section and swing slowly across it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/beams.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "grid-pattern",
+      "type": "registry:ui",
+      "title": "Grid Pattern",
+      "description": "A sheet of dots or lines, lit from behind by a passing light.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/grid-pattern.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "particles",
+      "type": "registry:ui",
+      "title": "Particles",
+      "description": "Dust in a beam of light: specks glow as the light passes over them, then cool.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/particles.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waves",
+      "type": "registry:ui",
+      "title": "Waves",
+      "description": "Slow swells of light along the bottom of a section.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/waves.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "border-beam",
+      "type": "registry:ui",
+      "title": "Border Beam",
+      "description": "A light that travels around the edge of a card or button.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/border-beam.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "click-burst",
+      "type": "registry:ui",
+      "title": "Click Burst",
+      "description": "A small burst of light from the point you click.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/click-burst.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "A bar of icon links or buttons that grow under the pointer, each over a small lamp.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "magnetic",
+      "type": "registry:ui",
+      "title": "Magnetic",
+      "description": "Makes a button lean towards the pointer, with a little light on that side.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/magnetic.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:ui",
+      "title": "Spotlight Card",
+      "description": "A card with colour hidden in it, which the pointer lights up.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/spotlight-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Tilt Card",
+      "description": "A card that turns towards the pointer while a blade of light slides through it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/tilt-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4473,6 +4653,18 @@
       ]
     },
     {
+      "name": "dock-lens",
+      "type": "registry:lib",
+      "title": "Dock lens",
+      "description": "Works out where Dock's icons and labels go as they grow under the pointer.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/dock-lens.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "duration-format",
       "type": "registry:lib",
       "title": "Duration Format",
@@ -4888,6 +5080,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/panel-sizes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "particle-field",
+      "type": "registry:lib",
+      "title": "Particle field",
+      "description": "Works out and draws the dust and the light of Particles.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/particle-field.ts",
           "type": "registry:lib"
         }
       ]
