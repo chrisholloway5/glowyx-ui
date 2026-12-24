@@ -86,7 +86,10 @@ describe("CommandSnippet", () => {
       </>,
     );
     await userEvent.click(tab("pnpm", 1));
-    expect([code(0), code(1), code(2)]).toEqual(["pnpm add a", "pnpm dlx b", "npm install c"]);
+    // The panel that leaves is gone a frame later.
+    await waitFor(() =>
+      expect([code(0), code(1), code(2)]).toEqual(["pnpm add a", "pnpm dlx b", "npm install c"]),
+    );
   });
 
   it("stays as it is when another has a tab that it lacks", async () => {
