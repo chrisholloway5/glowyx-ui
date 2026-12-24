@@ -36,6 +36,8 @@ export interface IndexScale extends ChartScale {
   band: number;
   /** What the ticks of a time axis count, for `timeTickTexts`. Null for the other kinds. */
   unit: TimeUnit | null;
+  /** How exactly `formatTime` has to write the rows of a time axis to tell them apart. Null for the other kinds. */
+  rowUnit: TimeUnit | null;
 }
 
 export interface ValueScaleOptions {
@@ -346,8 +348,10 @@ export function indexScale<K extends IndexScaleKind = "label">(
 
   let ticks: number[] = [];
   let unit: TimeUnit | null = null;
+  let rowUnit: TimeUnit | null = null;
   if (kind === "time" && known.length > 0) {
-    ({ ticks, unit } = timeTicks(from, to, count, timeZone, timeUnit(known, timeZone)));
+    rowUnit = timeUnit(known, timeZone);
+    ({ ticks, unit } = timeTicks(from, to, count, timeZone, rowUnit));
   } else if (kind === "label") {
     const first = Math.max(0, Math.ceil(low));
     const shown = Math.min(rows.length - 1, Math.floor(high)) - first + 1;
@@ -363,5 +367,6 @@ export function indexScale<K extends IndexScaleKind = "label">(
     values,
     band: mode === "band" ? (room / (high - low)) * 100 : 0,
     unit,
+    rowUnit,
   };
 }

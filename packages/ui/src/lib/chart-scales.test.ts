@@ -356,6 +356,14 @@ describe("indexScale by time", () => {
     expect(months).toMatchObject({ ticks: months.values, unit: "month" });
   });
 
+  it("says how exactly its rows have to be written, which its ticks don't", () => {
+    const rows = Array.from({ length: 200 }, (_, i) => Date.UTC(2026, 0, 1 + i));
+    const scale = indexScale(rows, { kind: "time", mode: "point" });
+    expect(scale).toMatchObject({ unit: "month", rowUnit: "day" });
+    expect(indexScale(["a", "b"], { mode: "point" }).rowUnit).toBeNull();
+    expect(indexScale([null], { kind: "time", mode: "point" }).rowUnit).toBeNull();
+  });
+
   it("keeps the first and the last bar whole, each as wide as the closest two rows allow", () => {
     const rows = ["2026-03-01", "2026-03-02", "2026-03-04"];
     const scale = indexScale(rows, { kind: "time", mode: "band" });
