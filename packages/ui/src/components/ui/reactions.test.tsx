@@ -167,6 +167,25 @@ describe("Reactions", () => {
     expect(reaction("Like")).not.toHaveAccessibleDescription();
   });
 
+  it("writes how many others there are as the visitor's language does", () => {
+    render(<Row items={[{ id: "love", count: 1204, people: ["Ana Silva"] }]} />);
+    expect(reaction("Love")).toHaveAccessibleDescription("Ana Silva and 1,203 others");
+  });
+
+  it("gives the words the number itself, for languages with several plurals", () => {
+    const summary = vi.fn((total: number, format: (value: number) => string) => {
+      return `${format(total)} (${new Intl.PluralRules("pl").select(total)})`;
+    });
+    render(<Row variant="summary" items={[{ id: "like", count: 1204 }]} labels={{ summary }} />);
+    expect(screen.getByRole("button", { name: "1.2K (few)" })).toBeInTheDocument();
+  });
+
+  it.each(["pill", "plain"] as const)("marks one's own with a line, too: %s", (variant) => {
+    render(<Row variant={variant} />);
+    expect(reaction("Love")).toHaveClass("border-primary");
+    expect(reaction("Like")).not.toHaveClass("border-primary");
+  });
+
   it("has no buttons without onToggle, and is not there when nobody has reacted", () => {
     const { rerender } = render(<Row onToggle={undefined} />);
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
@@ -227,6 +246,13 @@ describe("the picker", () => {
     await userEvent.click(screen.getByRole("button", { name: "Add a reaction" }));
     await userEvent.click(await screen.findByRole("button", { name: "Love" }));
     expect(onToggle.mock.calls).toEqual([["love", false]]);
+  });
+
+  it("shows what was chosen when it stood behind the button for the rest", async () => {
+    render(<Row max={1} />);
+    await userEvent.click(screen.getByRole("button", { name: "Add a reaction" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Love" }));
+    expect(names()).toContain("Love, 4");
   });
 
   it("shows the symbol of a picker of one's own, before the app knows it", async () => {

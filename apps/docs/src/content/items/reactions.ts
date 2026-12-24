@@ -174,12 +174,13 @@ const labels: PropDocs<ReactionsLabels> = {
   reaction: {
     type: "(reaction: { name; count }) => string",
     default: '"Love, 4"',
-    description: "Names a reaction. The count comes formatted.",
+    description: "Names a reaction. The count comes as it is shown, such as 1.2K.",
   },
   people: {
-    type: "(people: { mine; names; others }) => string",
+    type: "(people: { mine; names; others }, format) => string",
     default: '"You, Ana Silva and 4 others"',
-    description: "Says who chose a reaction.",
+    description:
+      "Says who chose a reaction. others is a number, and format writes it in the visitor's language.",
   },
   more: {
     type: "(count: number) => string",
@@ -187,9 +188,9 @@ const labels: PropDocs<ReactionsLabels> = {
     description: "Names the button that shows those beyond max.",
   },
   summary: {
-    type: "(total: string) => string",
+    type: "(total: number, format) => string",
     default: '"12 reactions"',
-    description: "Names the button of the summary.",
+    description: "Names the button of the summary. format writes the total as it is shown.",
   },
   failed: {
     type: "(name: string) => string",

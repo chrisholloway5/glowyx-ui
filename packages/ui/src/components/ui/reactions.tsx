@@ -56,17 +56,18 @@ export interface ReactionPeople {
   others: number;
 }
 
-/** All words that Reactions writes. Counts come formatted. */
+/** All words that Reactions writes. `format` writes a number in the language of the counts. */
 export interface ReactionsLabels {
   /** Names the button that opens the picker, and the picker. */
   add: string;
-  /** Names a reaction. */
+  /** Names a reaction. The count comes as it is shown, such as "1.2K". */
   reaction: (reaction: { name: string; count: string }) => string;
-  people: (people: ReactionPeople) => string;
+  /** Says who chose a reaction. */
+  people: (people: ReactionPeople, format: (value: number) => string) => string;
   /** Names the button that shows those beyond `max`. */
   more: (count: number) => string;
-  /** Names the button of the summary. */
-  summary: (total: string) => string;
+  /** Names the button of the summary. `format` writes the total as it is shown there. */
+  summary: (total: number, format: (value: number) => string) => string;
   /** What a screen reader says when a reaction wasn't saved. */
   failed: (name: string) => string;
 }
@@ -74,14 +75,14 @@ export interface ReactionsLabels {
 const defaultLabels: ReactionsLabels = {
   add: "Add a reaction",
   reaction: ({ name, count }) => `${name}, ${count}`,
-  people: ({ mine, names, others }) => {
+  people: ({ mine, names, others }, format) => {
     const all = [...(mine ? ["You"] : []), ...names];
-    if (others > 0) all.push(others === 1 ? "1 other" : `${others} others`);
+    if (others > 0) all.push(others === 1 ? "1 other" : `${format(others)} others`);
     const last = all.pop() ?? "";
     return all.length > 0 ? `${all.join(", ")} and ${last}` : last;
   },
   more: (count) => `Show ${count} more`,
-  summary: (total) => (total === "1" ? "1 reaction" : `${total} reactions`),
+  summary: (total, format) => (total === 1 ? "1 reaction" : `${format(total)} reactions`),
   failed: (name) => `${name} was not saved`,
 };
 
@@ -206,10 +207,8 @@ const pillClasses = {
   ].join(" "),
   variant: { pill: "bg-muted", plain: "bg-transparent" },
   hover: "not-data-disabled:hover:border-input not-data-disabled:hover:text-foreground",
-  mine: {
-    pill: "border-primary bg-primary/12 not-data-disabled:hover:border-primary",
-    plain: "bg-primary/12",
-  },
+  // A line as well, since the tint alone is too faint.
+  mine: "border-primary bg-primary/12 not-data-disabled:hover:border-primary",
   // A fill of the system's, since the tint is gone there.
   mineForced:
     "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
@@ -240,10 +239,12 @@ const NAMES = 10;
 function sentence(
   { count, mine = false, people = [] }: Pick<ReactionItem, "count" | "mine" | "people">,
   labels: ReactionsLabels,
+  format: (value: number) => string,
 ): string | undefined {
   const names = people.slice(0, NAMES);
   if (count < 1 || (!mine && names.length === 0)) return undefined;
-  return labels.people({ mine, names, others: Math.max(0, count - Number(mine) - names.length) });
+  const others = Math.max(0, count - Number(mine) - names.length);
+  return labels.people({ mine, names, others }, format);
 }
 
 export interface ReactionButtonOwnProps {
@@ -313,13 +314,13 @@ export const ReactionButton = forwardRef<HTMLButtonElement, ReactionButtonProps>
 
     // As it is written, since whoever speaks to the computer says what they see.
     const label = words.reaction({ name, count: counts.short(count) });
-    const who = sentence({ count, mine: pressed, people }, words);
+    const who = sentence({ count, mine: pressed, people }, words, counts.full);
     const classes = cn(
       pillClasses.base,
       pillClasses.variant[variant],
       pillClasses.size[size],
       !readOnly && [pillClasses.button, pillClasses.hover],
-      pressed && [pillClasses.mine[variant], pillClasses.mineForced],
+      pressed && [pillClasses.mine, pillClasses.mineForced],
       className,
     );
     const content = (
@@ -708,7 +709,8 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(
     const ref = useMergedRefs<HTMLElement>(forwardedRef as ForwardedRef<HTMLElement>, root);
 
     const toggle = (id: string) => {
-      if (!ids.includes(id) && ids.length >= max) setExpanded(true);
+      // Whoever chose it in the picker wants to see it.
+      if (!visible.includes(id) && ids.length >= max) setExpanded(true);
       mine.set((last) => {
         if (last.includes(id)) return last.filter((other) => other !== id);
         return single ? [id] : [...last, id];
@@ -845,7 +847,7 @@ function Summary({ label, words, size, locale, items }: SummaryProps) {
     <Popover>
       <PopoverTrigger
         data-slot="reactions-summary"
-        aria-label={words.summary(counts.short(total))}
+        aria-label={words.summary(total, counts.short)}
         className={cn(
           pillClasses.base,
           pillClasses.button,
@@ -874,7 +876,7 @@ function Summary({ label, words, size, locale, items }: SummaryProps) {
         <PopoverTitle>{label}</PopoverTitle>
         <ul data-slot="reactions-list" className="m-0 flex list-none flex-col gap-2 p-0">
           {most.map(({ id, symbol, name, ...item }) => {
-            const who = sentence(item, words);
+            const who = sentence(item, words, counts.full);
             return (
               <li key={id} data-slot="reactions-list-item" className="flex gap-2.5 text-sm">
                 <span
