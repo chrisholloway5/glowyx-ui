@@ -89,7 +89,18 @@ describe("ThemeGallery", () => {
 
   it("has no filter for a handful of pieces", () => {
     render(<ThemeGallery {...cards} themes={cards.themes.slice(0, 1)} />);
-    expect(screen.queryByRole("search")).toBeNull();
+    expect(screen.queryByRole("searchbox")).toBeNull();
+  });
+
+  it("filters by colour, corners and contrast only where there are themes to choose from", () => {
+    const styles = Array.from({ length: 12 }, (_, at) => ({
+      ...theme(`effect-${at}`, `Style ${at}`),
+      count: 0,
+      shown: [],
+    }));
+    render(<ThemeGallery {...cards} themes={cards.themes.slice(0, 1)} styles={styles} />);
+    const filter = screen.getByRole("searchbox").closest("search") as HTMLElement;
+    expect(within(filter).queryAllByRole("button")).toHaveLength(0);
   });
 
   it("leads to the maker, and picks another theme for whoever can't choose", async () => {

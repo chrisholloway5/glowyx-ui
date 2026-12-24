@@ -14,7 +14,7 @@ export function ThemesPage() {
       <PageHeader title="Themes">
         {themes > 1
           ? `${themes} sets of colours, corners and shadows, for light and dark. Put one on, and this whole site wears it.`
-          : "Colours, corners and shadows, for light and for dark mode. It comes with the package, and every colour in it is a variable that you can set."}
+          : "One theme comes with the package, for light and for dark mode, and every colour in it is a variable that you can set. Presets, modes and styles go over it, each as a class."}
       </PageHeader>
       <ThemeGallery {...themeCards(items, readTheme)} />
     </div>
