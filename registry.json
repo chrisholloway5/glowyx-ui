@@ -3021,6 +3021,18 @@
       ]
     },
     {
+      "name": "small-multiples",
+      "type": "registry:ui",
+      "title": "Small Multiples",
+      "description": "The same small chart once for each group, on shared axes, for honest comparison.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/small-multiples.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:ui",
       "title": "Sparkline",
@@ -3064,6 +3076,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/tornado-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trace-chart",
+      "type": "registry:ui",
+      "title": "Trace Chart",
+      "description": "Nested steps of a request or a run on one time axis, to find where the time went.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/trace-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -10434,6 +10458,18 @@
       ]
     },
     {
+      "name": "small-multiples-data",
+      "type": "registry:lib",
+      "title": "Small Multiples Data",
+      "description": "Splits rows into groups on one axis, sorts them, and says how many fit into a row.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/small-multiples-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "sphere",
       "type": "registry:lib",
       "title": "Sphere",
@@ -10777,6 +10813,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/tool-approval-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "trace-chart-rows",
+      "type": "registry:lib",
+      "title": "Trace Chart Rows",
+      "description": "The rows of a trace, a time axis whose long pauses may be folded, and its ticks and times.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/trace-chart-rows.ts",
           "type": "registry:lib"
         }
       ]

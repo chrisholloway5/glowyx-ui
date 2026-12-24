@@ -296,6 +296,12 @@ export {
   type SequenceDiagramProps,
 } from "./components/charts/sequence-diagram.js";
 export {
+  SmallMultiples,
+  type SmallMultiplesOwnProps,
+  type SmallMultiplesProps,
+  type SmallMultiplesSeries,
+} from "./components/charts/small-multiples.js";
+export {
   Sparkline,
   type SparklineOwnProps,
   type SparklineProps,
@@ -321,6 +327,20 @@ export {
   type TornadoChartProps,
   type TornadoChartText,
 } from "./components/charts/tornado-chart.js";
+export {
+  TraceChart,
+  TraceChartDetails,
+  type TraceChartDetailsOwnProps,
+  type TraceChartDetailsProps,
+  type TraceChartGroup,
+  type TraceChartLabels,
+  type TraceChartOwnProps,
+  type TraceChartProps,
+  type TraceChartStep,
+  TraceChartToolbar,
+  type TraceChartToolbarOwnProps,
+  type TraceChartToolbarProps,
+} from "./components/charts/trace-chart.js";
 export {
   WaffleChart,
   type WaffleChartOwnProps,

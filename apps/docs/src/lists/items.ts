@@ -652,6 +652,8 @@ import skipLinkItem from "../content/items/skip-link.ts";
 import skipLinkTargetItem from "../content/items/skip-link-target.ts";
 import slashToggleIconsItem from "../content/items/slash-toggle-icons.ts";
 import sliderItem from "../content/items/slider.ts";
+import smallMultiplesItem from "../content/items/small-multiples.ts";
+import smallMultiplesDataItem from "../content/items/small-multiples-data.ts";
 import sortableListItem from "../content/items/sortable-list.ts";
 import spamTrapItem from "../content/items/spam-trap.ts";
 import sparklineItem from "../content/items/sparkline.ts";
@@ -727,6 +729,8 @@ import toolPickerItem from "../content/items/tool-picker.ts";
 import tooltipItem from "../content/items/tooltip.ts";
 import tooltipExtrasItem from "../content/items/tooltip-extras.ts";
 import tornadoChartItem from "../content/items/tornado-chart.ts";
+import traceChartItem from "../content/items/trace-chart.ts";
+import traceChartRowsItem from "../content/items/trace-chart-rows.ts";
 import traceTreeItem from "../content/items/trace-tree.ts";
 import transcriptItem from "../content/items/transcript.ts";
 import transferProgressIconItem from "../content/items/transfer-progress-icon.ts";
@@ -1138,10 +1142,12 @@ export const items: readonly Item[] = [
   rangeAreaChartItem,
   rangeBarChartItem,
   sequenceDiagramItem,
+  smallMultiplesItem,
   sparklineItem,
   stackedBarChartItem,
   timelineChartItem,
   tornadoChartItem,
+  traceChartItem,
   waffleChartItem,
   waterfallChartItem,
   blurTextItem,
@@ -1705,6 +1711,7 @@ export const items: readonly Item[] = [
   shopDataItem,
   sitePageItem,
   skipLinkTargetItem,
+  smallMultiplesDataItem,
   sphereItem,
   springItem,
   statFigureItem,
@@ -1734,6 +1741,7 @@ export const items: readonly Item[] = [
   tokenSourceItem,
   toneStylesItem,
   toolApprovalTextItem,
+  traceChartRowsItem,
   traceTreeItem,
   treeDataItem,
   treeLayoutItem,

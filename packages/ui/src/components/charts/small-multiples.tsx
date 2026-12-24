@@ -303,7 +303,7 @@ function Stage({
   useEffect(() => {
     if (!walked) return;
     plotRef.current?.querySelector("[data-current]")?.scrollIntoView?.({ block: "nearest" });
-  }, [walked, current]);
+  }, [walked, current, plotRef]);
   return (
     <div
       ref={plotRef as RefObject<HTMLDivElement>}

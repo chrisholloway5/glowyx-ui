@@ -212,4 +212,8 @@ export default {
   accessibility:
     "The chart is a figure named by label. Its panels are a list of figures, each named by its group and described in a sentence. All of them are one stop in the Tab order, a slider that reads the value of a row, and names the group when it changes. One table with a column for each group follows for screen readers, also of the groups that don't show yet. On a touch screen the names of panels that can be picked are buttons.",
   motion: chartFrameMotion,
+  size: {
+    limit: 5_500,
+    why: "It draws the plot of a chart many times over, where others hand one to ChartPlot: a view of the scales for each panel, axes only at the edges, a cursor that walks rows and panels, the lines of the others and a reference.",
+  },
 } as const satisfies Item;

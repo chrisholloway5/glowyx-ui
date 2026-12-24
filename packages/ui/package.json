@@ -1525,6 +1525,10 @@
       "types": "./dist/components/ui/slider.d.ts",
       "default": "./dist/components/ui/slider.js"
     },
+    "./small-multiples": {
+      "types": "./dist/components/charts/small-multiples.d.ts",
+      "default": "./dist/components/charts/small-multiples.js"
+    },
     "./sortable-list": {
       "types": "./dist/components/ui/sortable-list.d.ts",
       "default": "./dist/components/ui/sortable-list.js"
@@ -1772,6 +1776,10 @@
     "./tornado-chart": {
       "types": "./dist/components/charts/tornado-chart.d.ts",
       "default": "./dist/components/charts/tornado-chart.js"
+    },
+    "./trace-chart": {
+      "types": "./dist/components/charts/trace-chart.d.ts",
+      "default": "./dist/components/charts/trace-chart.js"
     },
     "./trace-tree": {
       "types": "./dist/lib/trace-tree.d.ts",

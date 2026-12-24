@@ -301,10 +301,12 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Range Area Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-area-chart/) | Shows a low and a high for each moment, such as temperatures or a forecast fan. |
 | [Range Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/range-bar-chart/) | Bars that float between a start and an end, such as pay bands, shifts or the coldest and warmest of a month. |
 | [Sequence Diagram](https://chrisholloway5.github.io/glowyx-ui/docs/components/sequence-diagram/) | Who sends what to whom, in order: a sign-in, a payment, an API call. |
+| [Small Multiples](https://chrisholloway5.github.io/glowyx-ui/docs/components/small-multiples/) | The same small chart once for each group, on shared axes, for honest comparison. |
 | [Sparkline](https://chrisholloway5.github.io/glowyx-ui/docs/components/sparkline/) | The shape of a trend, small enough to sit beside a number. |
 | [Stacked Bar Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/stacked-bar-chart/) | Bars built from parts: totals, shares, answers on a scale, stacks side by side. |
 | [Timeline Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/timeline-chart/) | Shows what each machine, person or place was doing when, as spans in lanes. |
 | [Tornado Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/tornado-chart/) | Which assumption matters most: bars for low and high around one base result. |
+| [Trace Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/trace-chart/) | Nested steps of a request or a run on one time axis, to find where the time went. |
 | [Waffle Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/waffle-chart/) | A share as filled squares out of a hundred, easier to read than an angle. |
 | [Waterfall Chart](https://chrisholloway5.github.io/glowyx-ui/docs/components/waterfall-chart/) | Explains how a starting value becomes an end value, step by step. |
 
