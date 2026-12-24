@@ -188,8 +188,9 @@ export function colorSteps(
       ...away.map((distance) => tidy(middle - distance, reach)).reverse(),
       ...away.map((distance) => tidy(middle + distance, reach)),
     ];
-    start = Math.min(start, middle - reach);
-    end = Math.max(end, middle + reach);
+    // With the borders: one that is the furthest value itself may be a hair past it once it is tidy.
+    start = Math.min(start, middle - reach, ...borders);
+    end = Math.max(end, middle + reach, ...borders);
   } else if (measured && method === "quantile") {
     borders = quantiles(known, steps);
   } else if (lo < hi) {

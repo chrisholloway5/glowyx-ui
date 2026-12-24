@@ -209,6 +209,15 @@ describe("colorSteps", () => {
     });
   });
 
+  it("keeps its edges in order when the furthest value is a border itself", () => {
+    const { edges } = colorSteps([75.50990370751089, 4.364034460734615], {
+      type: "diverging",
+      method: "quantile",
+      steps: 3,
+    });
+    expect([...edges].sort((a, b) => a - b)).toEqual(edges);
+  });
+
   it("takes a domain in place of the values' own ends, and shows where values go past it", () => {
     expect(colorSteps([0.2], { type: "diverging", domain: [-1, 1] }).edges).toEqual([
       -1, -0.6, -0.2, 0.2, 0.6, 1,
