@@ -10,9 +10,15 @@ import type { PropDocs } from "../types.ts";
 
 const avatarProps = {
   size: {
-    type: '"sm" | "md" | "lg"',
+    type: '"xs" | "sm" | "md" | "lg" | "xl" | "2xl"',
     default: '"md"',
-    description: "The avatar's size: 32, 40 or 48 px.",
+    description: "24, 32, 40, 48, 64 or 96px.",
+  },
+  shape: {
+    type: '"circle" | "square"',
+    default: '"circle"',
+    description:
+      "A circle for people. A square, whose corners are a quarter of its size, for companies, teams and apps.",
   },
 } satisfies Partial<PropDocs<AvatarProps>>;
 

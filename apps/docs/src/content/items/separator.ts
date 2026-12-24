@@ -10,6 +10,17 @@ const separatorProps = {
     description:
       "The direction the line runs. Horizontal fills the width, and vertical fills the height of its flex row.",
   },
+  variant: {
+    type: '"solid" | "dashed" | "fade"',
+    default: '"solid"',
+    description:
+      "How the line is drawn. fade runs out towards the ends, and is solid in forced colours.",
+  },
+  labelPosition: {
+    type: '"start" | "center" | "end"',
+    default: '"center"',
+    description: "Where words stand, for a line with a SeparatorLabel. See Labelled Separator.",
+  },
 } satisfies Partial<PropDocs<SeparatorProps>>;
 
 export default {
