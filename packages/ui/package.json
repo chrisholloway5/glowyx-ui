@@ -129,6 +129,10 @@
       "types": "./dist/lib/avatar-initials.d.ts",
       "default": "./dist/lib/avatar-initials.js"
     },
+    "./avatar-upload": {
+      "types": "./dist/components/ui/avatar-upload.d.ts",
+      "default": "./dist/components/ui/avatar-upload.js"
+    },
     "./back-to-top": {
       "types": "./dist/components/ui/back-to-top.d.ts",
       "default": "./dist/components/ui/back-to-top.js"
@@ -921,6 +925,10 @@
       "types": "./dist/lib/image-colors.d.ts",
       "default": "./dist/lib/image-colors.js"
     },
+    "./image-compare": {
+      "types": "./dist/components/ui/image-compare.d.ts",
+      "default": "./dist/components/ui/image-compare.js"
+    },
     "./image-cropper": {
       "types": "./dist/components/ui/image-cropper.d.ts",
       "default": "./dist/components/ui/image-cropper.js"
@@ -928,6 +936,10 @@
     "./image-export": {
       "types": "./dist/lib/image-export.d.ts",
       "default": "./dist/lib/image-export.js"
+    },
+    "./image-magnifier": {
+      "types": "./dist/components/ui/image-magnifier.d.ts",
+      "default": "./dist/components/ui/image-magnifier.js"
     },
     "./image-marks": {
       "types": "./dist/lib/image-marks.d.ts",

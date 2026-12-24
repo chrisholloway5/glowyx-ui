@@ -1022,6 +1022,12 @@ export {
   type AvatarNameProps,
 } from "./components/ui/avatar-extras.js";
 export {
+  AvatarUpload,
+  type AvatarUploadLabels,
+  type AvatarUploadOwnProps,
+  type AvatarUploadProps,
+} from "./components/ui/avatar-upload.js";
+export {
   BackToTop,
   type BackToTopOwnProps,
   type BackToTopProps,
@@ -2184,6 +2190,17 @@ export {
 } from "./components/ui/illustration.js";
 export { Image, type ImageOwnProps, type ImageProps } from "./components/ui/image.js";
 export {
+  ImageCompare,
+  ImageCompareAfter,
+  type ImageCompareAfterProps,
+  ImageCompareBefore,
+  type ImageCompareBeforeProps,
+  ImageCompareHandle,
+  type ImageCompareHandleProps,
+  type ImageCompareOwnProps,
+  type ImageCompareProps,
+} from "./components/ui/image-compare.js";
+export {
   type ImageCrop,
   ImageCropper,
   type ImageCropperActions,
@@ -2206,6 +2223,11 @@ export {
   type UseImageCropperReturn,
   useImageCropper,
 } from "./components/ui/image-cropper.js";
+export {
+  ImageMagnifier,
+  type ImageMagnifierOwnProps,
+  type ImageMagnifierProps,
+} from "./components/ui/image-magnifier.js";
 export {
   ImageMarkup,
   type ImageMarkupActions,

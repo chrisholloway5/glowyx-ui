@@ -85,6 +85,22 @@ test("the panel stands beside the picture, and in it where there is no room", {
   expect(await isTooWide(page)).toBe(false);
 });
 
+test.describe("in forced colours", () => {
+  test.use({ contextOptions: { forcedColors: "active" } });
+
+  test("the button that is on keeps the system's colours under the mouse", async ({ page }) => {
+    await open(page);
+    const button = page.getByRole("button", { name: "Magnify" });
+    await button.click();
+    const highlight = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement("i"));
+      probe.style.cssText = "forced-color-adjust: none; background-color: Highlight";
+      return getComputedStyle(probe).backgroundColor;
+    });
+    await expect(button).toHaveCSS("background-color", highlight);
+  });
+});
+
 test.describe("with a finger", () => {
   test.use({ hasTouch: true });
 

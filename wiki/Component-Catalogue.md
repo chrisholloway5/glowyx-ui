@@ -147,6 +147,7 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 |---|---|
 | [Audio Player](https://chrisholloway5.github.io/glowyx-ui/docs/components/audio-player/) | Plays a song, an episode or a voice note, from one small row to a full card. |
 | [Avatar Extras](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar-extras/) | Avatars in more sizes and shapes, with a corner mark or a name beside them. |
+| [Avatar Upload](https://chrisholloway5.github.io/glowyx-ui/docs/components/avatar-upload/) | Shows a profile picture and lets its owner choose, crop, replace or remove it. |
 | [Browser Frame](https://chrisholloway5.github.io/glowyx-ui/docs/components/browser-frame/) | Puts a page of yours in a plain browser or app window, live or as a picture. |
 | [Call Grid](https://chrisholloway5.github.io/glowyx-ui/docs/components/call-grid/) | Tiles for the people in a video call: who speaks, who is muted, whose camera is off. |
 | [Camera Capture](https://chrisholloway5.github.io/glowyx-ui/docs/components/camera-capture/) | Takes a photo with the device's camera, with a guide and a second try. |
@@ -154,7 +155,9 @@ Templates aren't in the npm package. Copy one with the shadcn CLI, as in `npx sh
 | [Document Viewer](https://chrisholloway5.github.io/glowyx-ui/docs/components/document-viewer/) | Pages of a document to read, enlarge, turn and leaf through. |
 | [Figure](https://chrisholloway5.github.io/glowyx-ui/docs/components/figure/) | A picture, chart or video with its caption and the credit it needs. |
 | [Image](https://chrisholloway5.github.io/glowyx-ui/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
+| [Image Compare](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-compare/) | Two pictures of the same thing with a line to drag between before and after. |
 | [Image Cropper](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-cropper/) | Lets people choose the part of a picture to keep, and gives back the file. |
+| [Image Magnifier](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-magnifier/) | Shows the detail under the pointer larger, in a lens or in a panel beside it. |
 | [Image Markup](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-markup/) | Draws arrows, boxes, text and black bars on a screenshot before it is sent. |
 | [Image Placeholder](https://chrisholloway5.github.io/glowyx-ui/docs/components/image-placeholder/) | A calm stand-in where a picture is missing, still to come or not allowed. |
 | [Lightbox](https://chrisholloway5.github.io/glowyx-ui/docs/components/lightbox/) | Shows a page's pictures and videos large, one after the other. |

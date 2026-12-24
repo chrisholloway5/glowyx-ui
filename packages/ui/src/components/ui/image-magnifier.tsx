@@ -159,9 +159,12 @@ export const ImageMagnifier = forwardRef<HTMLElement, ImageMagnifierProps>(funct
   const [status, setStatus] = useState<ImageStatus>("loading");
   const isBroken = children === undefined && (!src || status === "error");
   const isShown = (active || isOver) && !disabled && !isBroken;
-  // Once drawn it stays, or the large file might be asked for again.
-  const [isUsed, setIsUsed] = useState(isShown);
-  if (isShown && !isUsed) setIsUsed(true);
+  // Once drawn it stays, or the large file might be asked for again. That of another picture, as in a
+  // shop's row of them, waits until somebody looks closer at that one.
+  const [used, setUsed] = useState(isShown ? { largeSrc } : null);
+  if (isShown && (!used || used.largeSrc !== largeSrc)) setUsed({ largeSrc });
+  const isUsed = !!used;
+  const isLargeUsed = isUsed && used.largeSrc === largeSrc;
 
   const at = useRef({ x: 0.5, y: 0.5 });
   const place = (x: number, y: number) => {
@@ -284,9 +287,9 @@ export const ImageMagnifier = forwardRef<HTMLElement, ImageMagnifierProps>(funct
   const view = viewProp === "beside" && room?.panel === null ? "inside" : viewProp;
 
   const [failed, setFailed] = useState<string>();
-  const large = largeSrc && failed !== largeSrc ? largeSrc : undefined;
+  const large = isLargeUsed && failed !== largeSrc ? largeSrc : undefined;
   const [isLargeThere, setIsLargeThere] = useState(false);
-  const isReady = isUsed && (large ? isLargeThere : status === "loaded");
+  const isReady = isLargeUsed && (large ? isLargeThere : status === "loaded");
   useEffect(() => {
     const element = root.current;
     const images = element?.querySelectorAll<HTMLImageElement>(
@@ -536,6 +539,6 @@ const buttonClasses = cn(
   "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   "data-pressed:bg-white data-pressed:text-black data-pressed:inset-ring-black/20 data-pressed:hover:bg-white/90",
   "disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-black/65",
-  "forced-colors:border forced-colors:border-[ButtonText] forced-colors:data-pressed:bg-[Highlight] forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
+  "forced-colors:border forced-colors:border-[ButtonText] forced-colors:data-pressed:bg-[Highlight]! forced-colors:data-pressed:text-[HighlightText] forced-colors:data-pressed:forced-color-adjust-none forced-colors:disabled:border-[GrayText] forced-colors:disabled:text-[GrayText] forced-colors:disabled:opacity-100",
   "[&_svg]:size-4",
 );

@@ -37,6 +37,7 @@ import availabilityUtilsItem from "../content/items/availability-utils.ts";
 import avatarItem from "../content/items/avatar.ts";
 import avatarExtrasItem from "../content/items/avatar-extras.ts";
 import avatarInitialsItem from "../content/items/avatar-initials.ts";
+import avatarUploadItem from "../content/items/avatar-upload.ts";
 import backToTopItem from "../content/items/back-to-top.ts";
 import backgroundFrameItem from "../content/items/background-frame.ts";
 import badgeItem from "../content/items/badge.ts";
@@ -465,8 +466,10 @@ import iconTileItem from "../content/items/icon-tile.ts";
 import illustrationItem from "../content/items/illustration.ts";
 import imageItem from "../content/items/image.ts";
 import imageColorsItem from "../content/items/image-colors.ts";
+import imageCompareItem from "../content/items/image-compare.ts";
 import imageCropperItem from "../content/items/image-cropper.ts";
 import imageExportItem from "../content/items/image-export.ts";
+import imageMagnifierItem from "../content/items/image-magnifier.ts";
 import imageMarksItem from "../content/items/image-marks.ts";
 import imageMarkupItem from "../content/items/image-markup.ts";
 import imageMarkupEditItem from "../content/items/image-markup-edit.ts";
@@ -1112,6 +1115,7 @@ export const items: readonly Item[] = [
   virtualListItem,
   audioPlayerItem,
   avatarExtrasItem,
+  avatarUploadItem,
   browserFrameItem,
   callGridItem,
   cameraCaptureItem,
@@ -1119,7 +1123,9 @@ export const items: readonly Item[] = [
   documentViewerItem,
   figureItem,
   imageItem,
+  imageCompareItem,
   imageCropperItem,
+  imageMagnifierItem,
   imageMarkupItem,
   imagePlaceholderItem,
   lightboxItem,

@@ -157,6 +157,18 @@ it("asks for the large file on first use, once, and keeps the small one when it 
   expect(isShown()).toBe(true);
 });
 
+it("asks for the large file of another picture only when somebody looks at that one", () => {
+  const { rerender } = render(<Fabric largeSrc="/fabric-large.jpg" />);
+  move(150, 125);
+  wait(90);
+  fireEvent.pointerLeave(root(), { pointerType: "mouse" });
+  rerender(<Fabric src="/silk.jpg" largeSrc="/silk-large.jpg" />);
+  expect(sources()).toEqual(["/silk.jpg"]);
+  move(150, 125);
+  wait(90);
+  expect(sources()).toEqual(["/silk.jpg", "/silk-large.jpg"]);
+});
+
 it("shows a panel beside it where there is room, and the detail inside where there is none", () => {
   const width = vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(1000);
   render(<Fabric view="beside" defaultActive zoom={4} />);

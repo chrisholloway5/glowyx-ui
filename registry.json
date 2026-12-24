@@ -1469,6 +1469,18 @@
       ]
     },
     {
+      "name": "avatar-upload",
+      "type": "registry:ui",
+      "title": "Avatar Upload",
+      "description": "Shows a profile picture and lets its owner choose, crop, replace or remove it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/avatar-upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "browser-frame",
       "type": "registry:ui",
       "title": "Browser Frame",
@@ -1553,6 +1565,18 @@
       ]
     },
     {
+      "name": "image-compare",
+      "type": "registry:ui",
+      "title": "Image Compare",
+      "description": "Two pictures of the same thing with a line to drag between before and after.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-compare.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "image-cropper",
       "type": "registry:ui",
       "title": "Image Cropper",
@@ -1560,6 +1584,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/image-cropper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-magnifier",
+      "type": "registry:ui",
+      "title": "Image Magnifier",
+      "description": "Shows the detail under the pointer larger, in a lens or in a panel beside it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image-magnifier.tsx",
           "type": "registry:ui"
         }
       ]
