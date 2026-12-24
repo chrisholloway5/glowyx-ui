@@ -1,0 +1,19 @@
+{
+  "id": "power",
+  "title": "Power",
+  "category": "home",
+  "tags": ["on off", "shut down", "switch off", "standby"],
+  "shapes": [
+    {
+      "role": "line",
+      "arc": [12, 12.75, 9, 310, 590]
+    },
+    {
+      "role": "line",
+      "line": [12, 2.25, 12, 11.25]
+    }
+  ],
+  "allow": {
+    "lucide": "the standby sign is a standard one: a broken ring and a stroke"
+  }
+}

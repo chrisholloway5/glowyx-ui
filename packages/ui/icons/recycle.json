@@ -1,0 +1,18 @@
+{
+  "id": "recycle",
+  "title": "Recycle",
+  "category": "home",
+  "tags": ["recycling", "reuse", "waste", "sustainability", "environment"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[8.5, 7.5], [12, 1.5, 2.5], [16.25, 9]],
+      "repeat": [3, 12, 13]
+    },
+    {
+      "role": "line",
+      "points": [[17, 6], [16.25, 9], [13.25, 8.25]],
+      "repeat": [3, 12, 13]
+    }
+  ]
+}

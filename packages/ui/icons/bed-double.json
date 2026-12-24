@@ -1,0 +1,39 @@
+{
+  "id": "bed-double",
+  "title": "Double bed",
+  "category": "home",
+  "tags": ["bedroom", "couple", "king size", "guests"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 12.75, 0], [2.25, 3.75, 3], [21.75, 3.75, 3], [21.75, 12.75, 0]],
+      "close": true
+    },
+    {
+      "role": "hole",
+      "rect": [5.25, 8.25, 4.5, 4.5, 1]
+    },
+    {
+      "role": "hole",
+      "rect": [14.25, 8.25, 4.5, 4.5, 1]
+    },
+    {
+      "role": "body",
+      "points": [[2.25, 12.75, 0], [21.75, 12.75, 0], [21.75, 17.25, 1.5], [2.25, 17.25, 1.5]],
+      "close": true
+    },
+    {
+      "role": "cut",
+      "line": [2.25, 12.75, 21.75, 12.75],
+      "only": "solid"
+    },
+    {
+      "role": "line",
+      "line": [3.75, 17.25, 3.75, 20.25]
+    },
+    {
+      "role": "line",
+      "line": [20.25, 17.25, 20.25, 20.25]
+    }
+  ]
+}
