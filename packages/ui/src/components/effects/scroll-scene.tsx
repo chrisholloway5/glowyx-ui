@@ -12,7 +12,9 @@ import {
   useContext,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
+import { flushSync } from "react-dom";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useFocusInSight } from "../../hooks/use-focus-in-sight.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
@@ -20,6 +22,7 @@ import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { within } from "../../lib/effect-numbers.js";
+import { mediaStore } from "../../lib/media-store.js";
 import { findScroller, placeInView } from "../../lib/scroll-range.js";
 
 const view = "var(--glowyx-scroll-scene-view,100svh)";
@@ -65,6 +68,11 @@ function isHeld(scene: Element, scroller: Element | null): boolean {
   return false;
 }
 
+/** At once, because the page is laid out for the paper before React would render by itself. */
+const onPaperChange = (onChange: () => void) =>
+  mediaStore("print").subscribe(() => flushSync(onChange));
+const isPaper = () => mediaStore("print").matches();
+
 export interface ScrollSceneOwnProps {
   /** How long the stage is held, in screen heights that people scroll. `0` is a plain section. Default `2`. */
   length?: number | undefined;
@@ -94,8 +102,8 @@ export type ScrollSceneProps = Omit<
  * it. How far they are is on the stage as `--scene`, from 0 to 1, for the CSS of what is on it. The
  * page scrolls by itself, at its own speed.
  *
- * With reduced motion, without a script, and when the content is higher than the screen, it is a plain
- * section that shows `rest`. It then has `data-flat`.
+ * With reduced motion, on paper, without a script, and when the content is higher than the screen, it
+ * is a plain section that shows `rest`. It then has `data-flat`, if there is a script to say so.
  */
 export const ScrollScene = forwardRef<HTMLElement, ScrollSceneProps>(function ScrollScene(
   {
@@ -121,9 +129,10 @@ export const ScrollScene = forwardRef<HTMLElement, ScrollSceneProps>(function Sc
   const resting = within(rest, 0, 1, 1);
 
   const reduced = useReducedMotion();
+  const paper = useSyncExternalStore(onPaperChange, isPaper, () => false);
   /** The content doesn't fit, or nothing sticks here. */
   const [unfit, setUnfit] = useState(false);
-  const flat = unfit || reduced || screens === 0;
+  const flat = unfit || reduced || paper || screens === 0;
 
   const scroller = useRef<Element | null>(null);
   const told = useRef<{ progress?: number; phase?: number }>({});
@@ -168,11 +177,16 @@ export const ScrollScene = forwardRef<HTMLElement, ScrollSceneProps>(function Sc
   const flattened = useRef<string | null>(null);
   const measure = useStableCallback(() => {
     const [scene, element] = [ref.current, stage.current];
-    if (!scene || !element) return;
-    const box = findScroller(scene, "y");
+    // Paper has no height to fit in.
+    if (!scene || !element || paper) return;
+    const last = scroller.current;
+    // A flat scene fills its panel exactly, which then has nothing to scroll, but is still its screen.
+    const kept = last && /auto|scroll/.test(getComputedStyle(last).overflowY) ? last : null;
+    const box = findScroller(scene, "y") ?? kept;
     scroller.current = box;
     // The screen of a panel is the panel.
     if (box) scene.style.setProperty("--glowyx-scroll-scene-view", `${box.clientHeight}px`);
+    else if (last) scene.style.removeProperty("--glowyx-scroll-scene-view");
     const room = Number.parseFloat(getComputedStyle(element).minHeight);
     const height = element.offsetHeight;
     const next = isHeld(scene, box) || height > room + 1;

@@ -88,8 +88,50 @@ test.describe("with reduced motion", () => {
   });
 });
 
+test("a panel that nothing else fills holds it again once things may move", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, { host });
+  const inner = page.getByTestId("inner");
+  await expect(inner).toHaveAttribute("data-flat", "");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(inner).not.toHaveAttribute("data-flat");
+  expect(await heightOf(page, "inner")).toBe(400);
+});
+
+test("fills the window once the panel around it no longer scrolls", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, { host });
+  await expect.poll(() => heightOf(page, "inner-stage")).toBe(200);
+  await page.getByTestId("panel").evaluate((el) => {
+    el.style.overflow = "visible";
+    el.style.height = "auto";
+  });
+  await expect.poll(() => heightOf(page, "inner-stage")).toBe(600);
+});
+
 test("doesn't stretch over the paper", async ({ page }) => {
   await open(page, { host });
   await page.emulateMedia({ media: "print" });
   expect(await heightOf(page, "scene")).toBeLessThan(200);
+});
+
+test("prints what stands there at rest, and goes on where it was", async ({ page }) => {
+  await open(page, { host });
+  await jump(page, 850);
+  await expect.poll(() => at(page)).toBe(0.5);
+  // What is there when the page is laid out for the paper: a render that comes later is too late.
+  await page.getByTestId("stage").evaluate((el) => {
+    matchMedia("print").addEventListener("change", ({ matches }) => {
+      if (!matches) return;
+      const { flat, phase } = el.dataset;
+      el.title = [el.style.getPropertyValue("--scene"), phase, flat === ""].join(" ");
+    });
+  });
+  await page.pdf();
+  await expect(page.getByTestId("stage")).toHaveAttribute("title", "1 3 true");
+  await expect(page.getByTestId("scene")).not.toHaveAttribute("data-flat");
+  await expect.poll(() => at(page)).toBe(0.5);
 });
