@@ -97,12 +97,10 @@ function expectBuiltCss(app: string, selector: string): void {
   if (!css.includes(selector)) throw new Error(`the built CSS lacks ${selector}`);
 }
 
-/** The React rules of shadcn's own templates, over every installed file. A warning fails too. */
+/** The ESLint rules of the apps shadcn makes, over every installed file. A warning fails too. */
 async function lintInstalled(app: string): Promise<void> {
-  const eslint = join(here, "../../node_modules/eslint/bin/eslint.js");
-  const config = join(here, "eslint.config.mjs");
   const options = ["--max-warnings", "0", "--ignore-pattern", "src/main.tsx"];
-  await runBeside(process.execPath, [eslint, "-c", config, ...options, "src"], app);
+  await runBeside("npx", ["eslint", ...options, "src"], app);
 }
 
 /** What is added to the app that has shadcn's button, dialog, label and toggle. */
