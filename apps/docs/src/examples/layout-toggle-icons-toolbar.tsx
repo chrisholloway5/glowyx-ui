@@ -28,7 +28,7 @@ export default function LayoutToggleIconsToolbar() {
         <Toggle size="icon" aria-label="Grid" pressed={grid} onPressedChange={setGrid}>
           <ViewToggleIcon />
         </Toggle>
-        <Toggle size="icon" aria-label="Compact" pressed={dense} onPressedChange={setDense}>
+        <Toggle size="icon" aria-label="Compact rows" pressed={dense} onPressedChange={setDense}>
           <DensityToggleIcon />
         </Toggle>
       </div>

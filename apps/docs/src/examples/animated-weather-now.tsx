@@ -30,7 +30,10 @@ export default function AnimatedWeatherNow() {
           className="text-info forced-colors:text-inherit"
         />
         <div className="min-w-0">
-          <p className="font-semibold text-3xl tabular-nums">9 °C</p>
+          <p className="font-semibold text-3xl tabular-nums">
+            {/* Kept together, or a page from right to left shows it as C° 9. */}
+            <bdi>9 °C</bdi>
+          </p>
           <p className="text-muted-foreground text-sm">Rain until the evening</p>
         </div>
       </div>

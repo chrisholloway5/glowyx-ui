@@ -128,12 +128,16 @@ describe("useThemeReveal", () => {
     button.addEventListener("click", pressed);
     document.elementFromPoint = (x, y) => (x === 24 && y === 18 ? button : null);
     const press = (at: Element) =>
-      at.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: 24, clientY: 18 }));
+      at.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, ctrlKey: true, clientX: 24, clientY: 18 }),
+      );
 
     reveal(() => {});
     press(document.documentElement);
     await runs[0]?.end();
     expect(pressed).toHaveBeenCalledTimes(1);
+    const again: MouseEvent | undefined = pressed.mock.calls[0]?.[0];
+    expect([again?.ctrlKey, again?.clientX, again?.clientY]).toEqual([true, 24, 18]);
     expect(styles()).toEqual([]);
     // Without a run it is the page's own business.
     press(document.documentElement);

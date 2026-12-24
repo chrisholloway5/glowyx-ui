@@ -98,8 +98,8 @@ export function useThemeReveal({
       const { clientX, clientY } = event;
       run.skipTransition();
       run.finished.then(() => {
-        const init = { bubbles: true, cancelable: true, composed: true, clientX, clientY };
-        document.elementFromPoint(clientX, clientY)?.dispatchEvent(new MouseEvent("click", init));
+        // From the event itself, so that the keys that were held count too, as Ctrl does on a link.
+        document.elementFromPoint(clientX, clientY)?.dispatchEvent(new MouseEvent("click", event));
       });
     };
     document.addEventListener("click", press);
