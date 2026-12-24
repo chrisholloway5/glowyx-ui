@@ -1,7 +1,7 @@
 // Pagination and Tabs in the states that navigation.spec.ts looks at.
-import { DirectionProvider } from "@base-ui/react/direction-provider";
 import {
   Badge,
+  DirectionProvider,
   Pagination,
   PaginationItem,
   PaginationLink,
