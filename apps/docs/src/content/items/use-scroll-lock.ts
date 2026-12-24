@@ -73,7 +73,7 @@ export default {
     {
       id: "styles",
       title: "What it changes",
-      text: "It sets an attribute on `html`, or on the box, and adds one small style sheet by script, which a strict security policy allows. It writes no inline styles, so there is no old value that could be put back wrongly. The page stays where it was scrolled to. `focus()`, a link to a place on the page and the browser's search can still move it.",
+      text: "It sets an attribute on `html`, on `body` too if that scrolls by itself, or on the box, and adds one small style sheet by script, which a strict security policy allows. It writes no inline styles, so there is no old value that could be put back wrongly. The page stays where it was scrolled to. `focus()`, a link to a place on the page and the browser's search can still move it.",
     },
   ],
   signature: "useScrollLock(active?: boolean, options?: UseScrollLockOptions): void",

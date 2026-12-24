@@ -64,6 +64,29 @@ for (const [first, second] of [
   });
 }
 
+test("holds a body that scrolls by itself inside html", async ({ page }) => {
+  await open(page);
+  await page.addStyleTag({ content: "html,body{height:100%;overflow:auto}" });
+  const place = () => page.evaluate(() => document.body.scrollTop);
+  const wheel = async () => {
+    await page.mouse.move(20, 300);
+    await page.mouse.wheel(0, 120);
+    await page.waitForTimeout(150);
+  };
+  await wheel();
+  const before = await place();
+  expect(before).toBeGreaterThan(0);
+  const edge = await end(page);
+  await set(page, { first: true });
+  await expect(page.getByTestId("panel")).toBeVisible();
+  await wheel();
+  expect(await place()).toBe(before);
+  expect(await end(page)).toBe(edge);
+  await set(page, { first: false });
+  await wheel();
+  expect(await place()).toBeGreaterThan(before);
+});
+
 test("gives a short page no strip", async ({ page }) => {
   await open(page);
   await set(page, { long: false });

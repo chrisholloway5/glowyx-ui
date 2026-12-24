@@ -82,6 +82,32 @@ describe("useScrollLock", () => {
     root.style.overflowY = "";
   });
 
+  it("locks body as well where html and body both have an overflow, and so body scrolls", () => {
+    root.style.overflowY = "auto";
+    document.body.style.overflowY = "auto";
+    const { rerender } = render([<Lock key="a" />, <Lock key="b" />]);
+    expect(getComputedStyle(root).overflow).toBe("hidden");
+    expect(isLocked()).toBe(true);
+    rerender([<Lock key="a" />]);
+    expect(isLocked()).toBe(true);
+    rerender([]);
+    expect(isLocked()).toBe(false);
+    expect(document.body.getAttributeNames().join()).not.toContain("glowyx");
+    root.style.overflowY = "";
+    document.body.style.overflowY = "";
+  });
+
+  it("leaves body alone where only a Dialog gave it an overflow", () => {
+    root.setAttribute("data-base-ui-scroll-locked", "");
+    root.style.overflowY = "hidden";
+    document.body.style.overflowY = "hidden";
+    render(<Lock />);
+    expect(document.body.getAttributeNames().join()).not.toContain("glowyx");
+    root.removeAttribute("data-base-ui-scroll-locked");
+    root.style.overflowY = "";
+    document.body.style.overflowY = "";
+  });
+
   it("locks one box and never the page, also when the box comes later", () => {
     const { rerender } = render(<Box shown={false} />);
     expect(isLocked()).toBe(false);

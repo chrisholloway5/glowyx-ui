@@ -107,6 +107,8 @@ interface Locks {
 
 const locked = new WeakMap<Element, Locks>();
 
+const hasOverflow = (element: Element) => !/^(visible)?$/.test(getComputedStyle(element).overflowY);
+
 function begin(element: HTMLElement): Locks {
   const root = document.documentElement;
   const isPage = element === root;
@@ -123,7 +125,7 @@ function begin(element: HTMLElement): Locks {
       (Number.parseFloat(style.borderRightWidth) || 0);
   // The window scrolls by the overflow of html, or by that of body where html has none. On the wrong
   // one it would turn body into a scrolling box, and what sticks in it would let go.
-  const onBody = isPage && /^(visible)?$/.test(style.overflowY);
+  const onBody = isPage && !hasOverflow(element);
   element.setAttribute(LOCKED, onBody ? "body" : "");
   const release =
     isPage && typeof CSS !== "undefined" && CSS.supports?.("-webkit-touch-callout", "none")
@@ -144,9 +146,7 @@ function begin(element: HTMLElement): Locks {
 const nothing: RefObject<HTMLElement | null> = { current: null };
 
 /** Holds the element still until the function it returns is called. Every lock on it counts. */
-function lock(given: HTMLElement, keepGutter: boolean): () => void {
-  // Body never scrolls the window by itself.
-  const element = given === document.body ? document.documentElement : given;
+function hold(element: HTMLElement, keepGutter: boolean): () => void {
   const locks = locked.get(element) ?? begin(element);
   locked.set(element, locks);
   locks.count += 1;
@@ -160,6 +160,22 @@ function lock(given: HTMLElement, keepGutter: boolean): () => void {
     if (locks.count > 0) return;
     locked.delete(element);
     locks.free();
+  };
+}
+
+/** Holds the page, for html as for body, or else the one box. */
+function lock(element: HTMLElement, keepGutter: boolean): () => void {
+  const { body, documentElement: root } = document;
+  if (element !== root && element !== body) return hold(element, keepGutter);
+  // Where both have an overflow, body is a box that scrolls inside the window. Not when a Dialog has
+  // just given them one, as it does in Safari before 18.2: that ends with the Dialog.
+  const both =
+    !root.hasAttribute("data-base-ui-scroll-locked") && hasOverflow(root) && hasOverflow(body);
+  const freeRoot = hold(root, keepGutter);
+  const freeBody = both ? hold(body, keepGutter) : undefined;
+  return () => {
+    freeBody?.();
+    freeRoot();
   };
 }
 
