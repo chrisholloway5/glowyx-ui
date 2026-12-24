@@ -74,6 +74,21 @@ for (const mode of ["light", "dark"] as const) {
   });
 }
 
+for (const width of [320, 340]) {
+  test(`the site's name stays on one line at ${width}px, and the page fits`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const lines = await page.getByRole("link", { name: "Glowyx UI" }).evaluate(async (link) => {
+      await document.fonts.ready;
+      return (
+        link.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(link).lineHeight)
+      );
+    });
+    expect(lines).toBeCloseTo(1, 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}
+
 test("Browse components leads to a list of every component, with what each one is", async ({
   page,
 }) => {
