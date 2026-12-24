@@ -40,7 +40,7 @@ const mirrorBarChartProps = {
     type: '"middle" | "start"',
     default: '"middle"',
     description:
-      "Where the names stand in a horizontal chart: between the two sides, or before both. A chart under 24rem has its middle names above their bars, unless they are joined.",
+      "Where the names stand in a horizontal chart: between the two sides, or before both. A chart under 24rem has its middle names above their bars, unless they are joined. With middle names the icons of indexAxis don't show.",
   },
   measure: {
     type: '"value" | "percent"',
@@ -126,7 +126,7 @@ export default {
     {
       id: "annotations-in-a-mirror",
       title: "Annotations",
-      text: 'Lines, bands and events on the index axis work as in every chart. Averages, medians and trends are left out, because such a line would stand on one side for both. Between middle names a value has two places, so there lines, bands and notes at a value are left out too. With `names="start"` or upright they are drawn, and a value below zero is one of the side to the left or down.',
+      text: 'Lines, bands and events on the index axis work as in every chart. Averages, medians and trends are left out, because such a line would stand on one side for both. Between middle names a value has two places, so there lines, bands and notes at a value are left out too. With `names="start"` or upright they are drawn, a value below zero is one of the side to the left or down, and both sides then reach as far as the furthest line.',
     },
     layoutNote(
       'A horizontal chart is as high as its rows need: 2, 2.5 or 3rem for each with `size`, a little less with `names="start"`, or 1 to 1.5rem when `joined`. An upright one is 10, 16 or 24rem tall.',

@@ -27,8 +27,9 @@ import {
   readValue,
   round,
 } from "../../lib/chart-utils.js";
+import { annotationReach } from "./chart-annotations.js";
 import { ChartGrid, type ChartGridProps, ChartValueAxis } from "./chart-axis.js";
-import { ChartBars } from "./chart-bars.js";
+import { ChartBarLabel, ChartBars } from "./chart-bars.js";
 import { type ChartBaseProps, ChartFrame, ChartPlot } from "./chart-frame.js";
 import { ChartSwatch } from "./chart-legend.js";
 
@@ -447,9 +448,15 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function MirrorBarChart(
       color: sides[s as 0 | 1].color ?? `var(--chart-${s + 1})`,
     })),
   ];
-  // One scale and one end for both, or the comparison is false.
-  const furthest = values.reduce(
-    (most, line) => line.reduce<number>((m, v) => Math.max(m, v ?? 0), most),
+  // An average of one side would stand on the other, and between the halves a value has no one place.
+  const kept = annotations?.filter(
+    (item) =>
+      !["average", "median", "trend"].includes(item.type) &&
+      !(middle && (item.type === "note" || ("axis" in item && item.axis === "value"))),
+  );
+  // One scale and one end for both, or the comparison is false: also with a target far out on one side.
+  const furthest = [...values, annotationReach(kept ?? [])].reduce(
+    (most, line) => line.reduce<number>((m, v) => Math.max(m, Math.abs(v ?? 0)), most),
     0,
   );
 
@@ -497,7 +504,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function MirrorBarChart(
       spans={(shown) =>
         shown.map((s) =>
           (values[s] ?? []).map((value) =>
-            value === null ? null : { from: 0, to: s % 2 === (upright ? 1 : 0) ? -value : value },
+            // Nothing is drawn for a zero: an outline would leave a stroke, and for a number see UprightBars.
+            value === null || (value === 0 && (s > 1 || (upright && s === 0)))
+              ? null
+              : { from: 0, to: s % 2 === (upright ? 1 : 0) ? -value : value },
           ),
         )
       }
@@ -540,12 +550,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function MirrorBarChart(
       // For two sides twice the stretches, or one long bar would leave half of the plot empty.
       valueAxis={{ ticks: { sm: 4, md: 6, lg: 8 }[size], ...valueAxis }}
       grid={grid}
-      // An average of one side would stand on the other, and between the halves a value has no one place.
-      annotations={annotations?.filter(
-        (item) =>
-          !["average", "median", "trend"].includes(item.type) &&
-          !(middle && (item.type === "note" || ("axis" in item && item.axis === "value"))),
-      )}
+      annotations={kept}
       className={cn(
         // Bars that touch are one shape, and round ends would tear it.
         joined && "**:data-[slot=mirror-bar-chart-bar]:rounded-none!",
@@ -568,7 +573,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function MirrorBarChart(
         <>
           <ChartPlot>
             {upright ? (
-              <PlainBars joined={joined} labels={hasLabels} />
+              <UprightBars joined={joined} labels={hasLabels} />
             ) : (
               <HalfBars joined={joined} labels={hasLabels} />
             )}
@@ -591,9 +596,30 @@ function HalfBars({ joined, labels }: { joined: boolean; labels: boolean }) {
   );
 }
 
-function PlainBars({ joined, labels }: { joined: boolean; labels: boolean }) {
-  const { series } = useChartFrame("MirrorBarChart");
-  return <Bars keys={series.filter(({ hidden }) => !hidden)} joined={joined} labels={labels} />;
+/** The bars of both sides. ChartBars writes a zero below the line, where it would be one of the lower side. */
+function UprightBars({ joined, labels }: { joined: boolean; labels: boolean }) {
+  const { series, visible, values, x, y, band, formatValue } = useChartFrame("MirrorBarChart");
+  const zero = y(0);
+  return (
+    <>
+      <Bars keys={series.filter(({ hidden }) => !hidden)} joined={joined} labels={labels} />
+      {labels && !series[0]?.hidden
+        ? visible.map((row) =>
+            values[0]?.[row] === 0 ? (
+              <ChartBarLabel
+                key={row}
+                at={`${round(x(row))}%`}
+                from={zero}
+                // Which side of the line the end is on says where the number goes.
+                to={zero - 1e-6}
+                text={formatValue(0, 0)}
+                room={`${round(band)}cqi`}
+              />
+            ) : null,
+          )
+        : null}
+    </>
+  );
 }
 
 /** Two sides that grow out from a shared middle, in one scale: age groups, or money in and out. */

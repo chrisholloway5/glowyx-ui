@@ -90,6 +90,40 @@ describe("MirrorBarChart", () => {
     );
   });
 
+  it("draws no outline for a comparison of zero", () => {
+    const data = [
+      { age: "Jan", women: 60, men: 80, womenThen: 0, menThen: 90 },
+      { age: "Feb", women: 40, men: 20, womenThen: 50, menThen: 0 },
+    ];
+    render(chart({ data, compare: { sides: ["womenThen", "menThen"], label: "1995" } }));
+    const outlines = slots("compare").flatMap((part) => slots("bar", part));
+    expect(outlines.map((bar) => bar.dataset.series)).toEqual(["compare 0", "compare 1"]);
+    fireEvent.change(slider(), { target: { value: "0" } });
+    expect(slider().getAttribute("aria-valuetext")).toContain("Women, 1995 0, Men, 1995 90");
+  });
+
+  it("writes a zero of the upper side above the line, not on the lower side's bar", () => {
+    const data = [{ age: "Jan", women: 0, men: 30, womenThen: 0, menThen: 0 }];
+    render(chart({ data, orientation: "vertical", labels: "values" }));
+    const labels = slots("bar-label").map((label) => [label.textContent, label.style.top]);
+    expect(labels).toHaveLength(2);
+    // Up by its own height, from the middle of the plot.
+    expect(labels.find(([text]) => text === "0")?.[1]).toMatch(/50% - 2px - 1rem/);
+  });
+
+  it("ends both sides at the same value, also with a target beyond the bars", () => {
+    render(
+      chart({
+        names: "start",
+        annotations: [{ type: "line", axis: "value", at: 250, label: "Target" }],
+      }),
+    );
+    const texts = slots("side-value-label").map((label) => label.textContent);
+    expect(texts.at(-1)).toBe("0");
+    expect(texts.slice(0, texts.length / 2)).toEqual(texts.slice(texts.length / 2));
+    expect(Number(texts[0])).toBeGreaterThanOrEqual(250);
+  });
+
   it("stands upright with the first side up and the names below the plot", () => {
     render(chart({ orientation: "vertical" }));
     expect(slots("name")).toHaveLength(0);
