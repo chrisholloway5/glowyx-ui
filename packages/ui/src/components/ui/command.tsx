@@ -773,7 +773,7 @@ export const CommandItem = forwardRef<HTMLElement, CommandItemProps>(
           "command-item",
           cn(
             popupClasses.item,
-            "px-2.5 py-1.5 pointer-coarse:min-h-11",
+            "px-2.5 pointer-coarse:min-h-11",
             // Keys that don't fit beside the name go below it, at the end.
             "has-[>[data-slot=command-shortcut]]:flex-wrap has-[>[data-slot=command-shortcut]]:gap-y-1",
             itemSizes[size],

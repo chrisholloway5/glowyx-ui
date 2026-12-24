@@ -550,7 +550,7 @@ const itemClasses = {
     // The hook moves the item itself, so what lifts it is only its look.
     "data-dragging:rounded-md data-dragging:border-transparent data-dragging:bg-popover data-dragging:text-popover-foreground data-dragging:ring-1 data-dragging:ring-primary/30",
     "forced-colors:data-dragging:border-[Highlight]",
-    "data-dragging:shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]",
+    "data-dragging:shadow-[shadow:var(--glowyx-shadow-drag,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]",
   ].join(" "),
   row: "wrap-anywhere flex items-center",
   rowSize: {

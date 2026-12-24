@@ -636,7 +636,7 @@ function Lists({
           readOnly && "bg-muted",
           field.invalid && "border-destructive forced-colors:border-dashed",
           "transition-shadow duration-150 motion-reduce:transition-none",
-          "data-dragging:border-ring data-dragging:shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]",
+          "data-dragging:border-ring data-dragging:shadow-[shadow:var(--glowyx-shadow-drag,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]",
         )}
       >
         {numbered &&
@@ -770,7 +770,7 @@ function Lists({
         {...itemProps(value)}
         data-slot="ranking-list-item"
         data-value={value}
-        className="rounded-md bg-background data-dragging:shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))]"
+        className="rounded-md bg-background data-dragging:shadow-[shadow:var(--glowyx-shadow-drag,var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2)))]"
       >
         {readOnly ? (
           // Nothing to press, so no stop for the Tab key either.

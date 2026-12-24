@@ -30,7 +30,7 @@ describe("Input", () => {
     const input = screen.getByLabelText("Name");
     expect(ref.current).toBe(input);
     expect(input.className).toContain("border-red-500");
-    expect(input.className).not.toMatch(/(^|\s)border-input(\s|$)/);
+    expect(input.className).not.toContain("--field-line)");
   });
 
   it("is as high as a button of the same size, and lets a height in className win", () => {

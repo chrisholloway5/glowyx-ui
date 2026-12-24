@@ -1,0 +1,114 @@
+/*
+ * Seven corner styles, on the page or on a part of it: `corners-square`, `corners-sharp`, `corners-small`,
+ * `corners-medium`, `corners-round`, which is the default and takes a part back to it, `corners-large` and
+ * `corners-pill`. Each sets --radius, which every corner is worked out from, and the corners that one number
+ * doesn't get right.
+ *
+ * In the package it is glowyx-ui/themes/preset-radius.css, for after theme.css or styles.css.
+ * Written by scripts/theme/presets/shape-write.ts from shape-radius.ts. Don't edit it.
+ */
+
+@layer theme {
+  :where(.corners-square, .corners-sharp, .corners-small, .corners-large, .corners-pill)
+    :where([class*="theme-"]) {
+    --glowyx-switch-radius: initial;
+    --glowyx-radius-control: initial;
+    --glowyx-radius-chip: initial;
+    --glowyx-radius-field: initial;
+    --glowyx-radius-card: initial;
+    --glowyx-radius-media: initial;
+    --glowyx-drawer-radius: initial;
+    --glowyx-textarea-radius: initial;
+  }
+
+  :host(.corners-square.corners-square),
+  .corners-square.corners-square {
+    --radius: 0rem;
+    --glowyx-switch-radius: calc(infinity * 1px);
+    --glowyx-radius-control: initial;
+    --glowyx-radius-chip: initial;
+    --glowyx-radius-field: initial;
+    --glowyx-radius-card: initial;
+    --glowyx-radius-media: initial;
+    --glowyx-drawer-radius: initial;
+    --glowyx-textarea-radius: initial;
+  }
+
+  :host(.corners-sharp.corners-sharp),
+  .corners-sharp.corners-sharp {
+    --radius: 0.125rem;
+    --glowyx-switch-radius: calc(infinity * 1px);
+    --glowyx-radius-control: calc(var(--radius) * 0.875);
+    --glowyx-radius-chip: calc(var(--radius) * 0.875);
+    --glowyx-radius-field: initial;
+    --glowyx-radius-card: initial;
+    --glowyx-radius-media: initial;
+    --glowyx-drawer-radius: initial;
+    --glowyx-textarea-radius: initial;
+  }
+
+  :host(.corners-small.corners-small),
+  .corners-small.corners-small {
+    --radius: 0.375rem;
+    --glowyx-switch-radius: initial;
+    --glowyx-radius-control: calc(var(--radius) * 0.875);
+    --glowyx-radius-chip: calc(var(--radius) * 0.875);
+    --glowyx-radius-field: initial;
+    --glowyx-radius-card: initial;
+    --glowyx-radius-media: initial;
+    --glowyx-drawer-radius: initial;
+    --glowyx-textarea-radius: initial;
+  }
+
+  :host(.corners-medium.corners-medium),
+  .corners-medium.corners-medium {
+    --radius: 0.625rem;
+    --glowyx-switch-radius: initial;
+    --glowyx-radius-control: initial;
+    --glowyx-radius-chip: initial;
+    --glowyx-radius-field: initial;
+    --glowyx-radius-card: initial;
+    --glowyx-radius-media: initial;
+    --glowyx-drawer-radius: initial;
+    --glowyx-textarea-radius: initial;
+  }
+
+  :host(.corners-round.corners-round),
+  .corners-round.corners-round {
+    --radius: 1rem;
+    --glowyx-switch-radius: initial;
+    --glowyx-radius-control: initial;
+    --glowyx-radius-chip: initial;
+    --glowyx-radius-field: initial;
+    --glowyx-radius-card: initial;
+    --glowyx-radius-media: initial;
+    --glowyx-drawer-radius: initial;
+    --glowyx-textarea-radius: initial;
+  }
+
+  :host(.corners-large.corners-large),
+  .corners-large.corners-large {
+    --radius: 1.5rem;
+    --glowyx-switch-radius: initial;
+    --glowyx-radius-control: initial;
+    --glowyx-radius-chip: initial;
+    --glowyx-radius-field: calc(var(--radius) * 0.75);
+    --glowyx-radius-card: min(var(--radius) * 1.25, 1.5rem);
+    --glowyx-radius-media: min(var(--radius) * 1.25, 1.5rem);
+    --glowyx-drawer-radius: min(var(--radius) * 1.25, 1.5rem);
+    --glowyx-textarea-radius: initial;
+  }
+
+  :host(.corners-pill.corners-pill),
+  .corners-pill.corners-pill {
+    --radius: 1.5rem;
+    --glowyx-switch-radius: initial;
+    --glowyx-radius-control: initial;
+    --glowyx-radius-chip: initial;
+    --glowyx-radius-field: min(var(--radius) * 4, 1.75rem);
+    --glowyx-radius-card: min(var(--radius) * 1.25, 1.5rem);
+    --glowyx-radius-media: min(var(--radius) * 1.25, 1.5rem);
+    --glowyx-drawer-radius: min(var(--radius) * 1.25, 1.5rem);
+    --glowyx-textarea-radius: min(var(--radius) * 0.875, 1.5rem);
+  }
+}
