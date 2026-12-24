@@ -274,10 +274,17 @@ export default function GettingStarted() {
         </P>
         <CodeBlock lang="html" code={followSystem} />
         <P>
+          In Next.js, put it in the head of <InlineCode>app/layout.tsx</InlineCode> and add{" "}
+          <InlineCode>suppressHydrationWarning</InlineCode> to the <InlineCode>html</InlineCode>{" "}
+          element, because the script changes its class before React starts.
+        </P>
+        <P>
           The theme sets <InlineCode>color-scheme</InlineCode> too, so scrollbars, date pickers and
-          everything else the browser draws turn dark across the whole page. If you copied
-          components and kept your own theme, add <InlineCode>color-scheme: dark</InlineCode> to
-          your <InlineCode>.dark</InlineCode> rule yourself.
+          everything else the browser draws turn dark across the whole page. If your own CSS sets{" "}
+          <InlineCode>color-scheme</InlineCode>, as Vite&apos;s starter does, yours can win: take
+          that line out. If you copied components and kept your own theme, add{" "}
+          <InlineCode>color-scheme: dark</InlineCode> to your <InlineCode>.dark</InlineCode> rule
+          yourself.
         </P>
       </Section>
 
@@ -336,14 +343,14 @@ export default function GettingStarted() {
 
       <Section id="nextjs-with-webpack" title="Next.js with webpack">
         <P>
-          Turbopack, the default in Next.js 16, needs nothing. With webpack, a page that imports one
-          component in a server component sends all of them to the browser, unless you add this to{" "}
+          Turbopack, the default in Next.js 16, needs nothing. With webpack, a server component that
+          imports one interactive component sends all of them to the browser, unless you add this to{" "}
           <InlineCode>next.config.ts</InlineCode>:
         </P>
         <CodeBlock lang="tsx" code={nextConfig} />
         <P>
-          Every module also has a path of its own, such as <InlineCode>glowyx-ui/button</InlineCode>
-          .
+          Or leave the config alone and import every component from a path of its own, such as{" "}
+          <InlineCode>glowyx-ui/button</InlineCode>.
         </P>
       </Section>
 
