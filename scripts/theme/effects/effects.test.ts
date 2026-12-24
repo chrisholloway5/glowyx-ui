@@ -228,6 +228,12 @@ describe("the frosted surfaces", () => {
         );
         const { ratio } = checkPair(ink, `rgb(${mixed.join(" ")})`, "text");
         expect(ratio, `${name} over ${below ? "white" : "black"}`).toBeGreaterThanOrEqual(4.5);
+        // As its docs promise.
+        if (name !== "glass-thick-card") continue;
+        const muted = resolveColor("var(--muted-foreground)", values);
+        expect(checkPair(muted, `rgb(${mixed.join(" ")})`, "text").ratio).toBeGreaterThanOrEqual(
+          4.5,
+        );
       }
     }
   });
