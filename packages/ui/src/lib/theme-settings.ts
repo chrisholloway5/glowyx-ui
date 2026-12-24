@@ -54,7 +54,7 @@ type Values = typeof themeSettings;
 
 /** What an app lets somebody choose about its look. What is left out stays as it is around the part. */
 export type ThemeSettings = {
-  /** A theme by the name of its file: `forest` for `glowyx-ui/themes/theme-forest.css`. */
+  /** The name of a theme of your own: `forest` gives the class `theme-forest`. */
   theme?: string | undefined;
 } & { [Key in keyof Values]?: Values[Key][number] | undefined };
 
