@@ -63,18 +63,26 @@
   :host([class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black))
     :where(
       .dark,
-      [class*="theme-"],
-      [class*="grays-"],
-      [class*="signals-"],
-      [class*="contrast-"]
+      [class^="theme-"],
+      [class*=" theme-"],
+      [class^="grays-"],
+      [class*=" grays-"],
+      [class^="signals-"],
+      [class*=" signals-"],
+      [class^="contrast-"],
+      [class*=" contrast-"]
     ):where(.dark, .dark *, :host(.dark) *):where(:not(.light)),
   [class*="night-"][class*="night-"]:is(.night-normal, .night-dim, .night-black)
     :where(
       .dark,
-      [class*="theme-"],
-      [class*="grays-"],
-      [class*="signals-"],
-      [class*="contrast-"]
+      [class^="theme-"],
+      [class*=" theme-"],
+      [class^="grays-"],
+      [class*=" grays-"],
+      [class^="signals-"],
+      [class*=" signals-"],
+      [class^="contrast-"],
+      [class*=" contrast-"]
     ):where(.dark, .dark *, :host(.dark) *):where(:not(.light)) {
     --background: var(--glowyx-if-light, var(--glowyx-light-background, inherit))
       var(

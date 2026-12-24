@@ -7,7 +7,7 @@
  */
 import { defaultValues, loadGroups, type Mode } from "../tokens.ts";
 import { eitherWay, ladder, themed } from "../write-css.ts";
-import { rule } from "./colour-css.ts";
+import { ofKind, rule } from "./colour-css.ts";
 
 /** Words of every kind take the text colour: anything paler misses 7:1 in a theme with coloured surfaces. */
 export const words = ["card", "popover", "muted", "secondary", "accent"].map(
@@ -116,9 +116,7 @@ const said = (given: Readonly<Record<string, string>>) => [
 ];
 
 /** Whatever gives a part inside other colours: there the mode has to be said again. */
-const changers = `:where(.dark, .light, ${["theme", "brand", "grays", "night", "signals"]
-  .map((kind) => `[class*="${kind}-"]`)
-  .join(", ")})`;
+const changers = `:where(.dark, .light, ${ofKind("theme", "brand", "grays", "night", "signals")})`;
 
 interface Way {
   /** The element that has the mode, on a page and in a shadow root. */
