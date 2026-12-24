@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { __unstable__loadDesignSystem } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import {
   type BarrelEntry,
@@ -479,6 +482,37 @@ export const title = cn("text-lg");
       success: "oklch(0.5 0.1 150)",
       "success-foreground": "oklch(1 0 0)",
     });
+  });
+
+  // A class it doesn't know draws nothing in a project that copies the item.
+  it("knows every Tailwind class that takes a colour", async () => {
+    const tailwind = createRequire(import.meta.url).resolve("tailwindcss/index.css");
+    const design = await __unstable__loadDesignSystem(
+      '@import "tailwindcss"; @theme { --color-success: green; }',
+      {
+        loadStylesheet: async (path, base) => ({
+          path,
+          base,
+          content: readFileSync(tailwind, "utf8"),
+        }),
+      },
+    );
+    const classes = design
+      .getClassList()
+      .map(([name]) => name)
+      .filter((name) => name.endsWith("-success"));
+    expect(classes).toContain("border-l-success");
+    expect(classes.filter((name) => !cssVarsFor(`"hover:${name}/50"`, tokens))).toEqual([]);
+    expect(cssVarsFor('"my-success data-success shadow-success-ish"', tokens)).toBeUndefined();
+  });
+
+  it("knows a colour by its variable, and a chart's or a glow's by its class", () => {
+    const brought = (source: string) => Object.keys(cssVarsFor(source, tokens)?.light ?? {});
+    const status = ["success", "success-foreground"];
+    expect(brought('style={{ color: "var(--success)" }}')).toEqual(status);
+    expect(brought('"bg-(--success-foreground)"')).toEqual(status);
+    expect(brought('"fill-chart-2"')).toHaveLength(5);
+    expect(brought('"bg-glow-2/20"')).toHaveLength(3);
   });
 
   // shadcn's Tailwind 4 theme defines destructive but no destructive-foreground.

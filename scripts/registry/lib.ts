@@ -413,40 +413,45 @@ function withSidebar(map: TokenMap): TokenMap {
 }
 
 /** The Tailwind utilities that take a colour, as in `bg-<colour>`. */
-const COLOUR_UTILITY =
-  "(?:bg|text|border|ring|outline|fill|stroke|from|via|to|decoration|shadow|caret|divide|accent|placeholder)";
-const STATUS_USE = new RegExp(
-  String.raw`\b${COLOUR_UTILITY}-(success|warning|info)(-foreground)?\b`,
-  "g",
-);
-/** shadcn's Tailwind 4 theme defines `destructive` but not `destructive-foreground`. */
-const DESTRUCTIVE_FOREGROUND_USE = new RegExp(
-  String.raw`\b${COLOUR_UTILITY}-destructive-foreground\b`,
-);
+const COLOURED = [
+  "bg|text|decoration|accent|caret|fill|stroke|outline|divide|placeholder|via|inset-ring",
+  "border(?:-[a-z]{1,2})?|ring(?:-offset)?|(?:inset-|drop-|text-)?shadow",
+  "(?:mask-(?:[a-z]+-)?)?(?:from|to)|scrollbar-(?:thumb|track)",
+].join("|");
+
+/** Whether a source names the token, as a variable or in a class that takes a colour. */
+export function usesToken(source: string, token: string): boolean {
+  return new RegExp(`(?<![\\w-])(?:--|(?:${COLOURED})-)${token}(?![\\w-])`).test(source);
+}
+
+/**
+ * The tokens that shadcn's Tailwind 4 theme doesn't define, or not in the colours we need, by what
+ * belongs together: a source that uses one gets its whole group. shadcn has `destructive`, but no
+ * `destructive-foreground`.
+ */
+const TOKEN_GROUPS = [
+  ["glow-1", "glow-2", "glow-3"],
+  ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"],
+  ["success", "success-foreground"],
+  ["warning", "warning-foreground"],
+  ["info", "info-foreground"],
+  ["destructive-foreground"],
+  ["overlay"],
+  ["popup-shadow"],
+  ["glow-dark"],
+];
 
 /** The tokens beyond shadcn's that a source needs, so installing it brings them along. */
 export function cssVarsFor(
   source: string,
   tokens: Tokens,
 ): { light: TokenMap; dark: TokenMap } | undefined {
-  const names = new Set<string>();
-  if (/(?:--)?glow-\d/.test(source)) for (const n of ["glow-1", "glow-2", "glow-3"]) names.add(n);
-  if (/--chart-[1-5]\b/.test(source)) {
-    for (const n of [1, 2, 3, 4, 5]) names.add(`chart-${n}`);
-  }
-  for (const [, status] of source.matchAll(STATUS_USE)) {
-    if (status) {
-      names.add(status);
-      names.add(`${status}-foreground`);
-    }
-  }
-  if (DESTRUCTIVE_FOREGROUND_USE.test(source)) names.add("destructive-foreground");
-  for (const [, name] of source.matchAll(/var\(--(overlay|popup-shadow|glow-dark)\b/g)) {
-    if (name) names.add(name);
-  }
-  if (names.size === 0) return undefined;
+  const names = TOKEN_GROUPS.filter((group) =>
+    group.some((name) => usesToken(source, name)),
+  ).flat();
+  if (names.length === 0) return undefined;
   const pick = (map: TokenMap) =>
-    Object.fromEntries([...names].filter((n) => n in map).map((n) => [n, map[n] as string]));
+    Object.fromEntries(names.filter((n) => n in map).map((n) => [n, map[n] as string]));
   return { light: pick(tokens.light), dark: pick(tokens.dark) };
 }
 
