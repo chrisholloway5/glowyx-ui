@@ -21,6 +21,8 @@ beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(function (
     this: HTMLCanvasElement,
   ) {
+    // Or a loop without an end would hang the whole run.
+    if (canvases.length > 99) throw new Error("It never stops drawing");
     canvases.push({ width: this.width, height: this.height });
     const context = { fillStyle: "", fillRect: () => fills.push(context.fillStyle) };
     for (const name of ["scale", "translate", "transform", "drawImage", "resetTransform"]) {
@@ -54,6 +56,18 @@ describe("exportImage", () => {
     expect(last()).toEqual({ width: 200, height: 150 });
     await exportImage(photo, { height: 30, crop: { x: 0, y: 0, width: 100, height: 100 } });
     expect(last()).toEqual({ width: 30, height: 30 });
+  });
+
+  it("takes a number that isn't one for none", async () => {
+    const none = [Number.NaN, 0, -5, Number.POSITIVE_INFINITY];
+    for (const width of none) {
+      await exportImage(photo, { width });
+      expect(last()).toEqual({ width: 400, height: 300 });
+      await exportImage(photo, { width, height: 30 });
+      expect(last()).toEqual({ width: 40, height: 30 });
+    }
+    await exportImage(photo, { rotation: Number.NaN, maxPixels: Number.NaN });
+    expect(last()).toEqual({ width: 400, height: 300 });
   });
 
   it("pulls a crop into the picture", async () => {

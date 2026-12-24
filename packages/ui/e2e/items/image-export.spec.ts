@@ -199,7 +199,7 @@ test("leaves no line at an edge, and nothing black in a JPEG", {
   tag: "@engines",
 }, async ({ page }) => {
   await open(page);
-  const { edges, clear, drawing } = await page.evaluate(async () => {
+  const { edges, clear, unknown, drawing } = await page.evaluate(async () => {
     const page = await window.paint(301, 201, [["#fff", 0, 0, 301, 201]]);
     const crop = { x: 0.4, y: 0.4, width: 300.9, height: 200.9 };
     const cut = await imageExport.exportImage(page, { crop, width: 90, type: "image/png" });
@@ -224,6 +224,10 @@ test("leaves no line at an edge, and nothing black in a JPEG", {
         }),
         [[5, 5]],
       ),
+      unknown: await window.look(
+        await imageExport.exportImage(empty, { type: "image/jpeg", background: "no-colour" }),
+        [[5, 5]],
+      ),
       drawing: await window.look(await imageExport.exportImage(drawing, { type: "image/png" }), [
         [29, 19],
       ]),
@@ -231,6 +235,7 @@ test("leaves no line at an edge, and nothing black in a JPEG", {
   });
   expect(edges).toEqual(Array(5).fill(white));
   expect(clear.at).toEqual([white]);
+  expect(unknown.at).toEqual([white]);
   expect(drawing).toEqual({ size: [30, 20], at: [blue] });
 });
 

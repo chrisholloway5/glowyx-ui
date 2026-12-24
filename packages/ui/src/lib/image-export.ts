@@ -248,6 +248,10 @@ function wholeCrop(crop: Box | undefined, width: number, height: number): Box {
   };
 }
 
+/** What an empty or half-written field gives, 0 or NaN, is no length. */
+const lengthOf = (value: number | undefined) =>
+  value && value > 0 && Number.isFinite(value) ? value : undefined;
+
 /** How much smaller it has to be. */
 const shrinkTo = (width: number, height: number, pixels: number) =>
   Math.min(1, Math.sqrt(pixels / (width * height)), LONGEST_SIDE / Math.max(width, height));
@@ -271,7 +275,8 @@ function isJpeg(source: Blob | HTMLImageElement | string): boolean {
 function draw(
   bitmap: ImageBitmap,
   crop: Box,
-  { rotation = 0, flip = {} }: ExportImageOptions,
+  rotation: number,
+  flip: ExportImageOptions["flip"],
   width: number,
   height: number,
 ) {
@@ -288,7 +293,7 @@ function draw(
   context.scale(w / crop.width, h / crop.height);
   context.translate(turned.width / 2 - crop.x, turned.height / 2 - crop.y);
   context.transform(cos, sin, -sin, cos, 0, 0);
-  context.scale(flip.x ? -1 : 1, flip.y ? -1 : 1);
+  context.scale(flip?.x ? -1 : 1, flip?.y ? -1 : 1);
   context.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
 
   // In halves: in one large step a browser skips pixels, and fine lines break up.
@@ -316,8 +321,9 @@ export async function exportImage(
   source: Blob | HTMLImageElement | string,
   options: ExportImageOptions = {},
 ): Promise<Blob> {
-  const { colors, maxPixels = MOST_PIXELS, type = "image/webp", quality = 0.9 } = options;
-  const { rotation = 0, background } = options;
+  const { colors, type = "image/webp", quality = 0.9, background } = options;
+  const rotation = Number.isFinite(options.rotation) ? (options.rotation as number) : 0;
+  const maxPixels = Number(options.maxPixels) > 0 ? (options.maxPixels as number) : MOST_PIXELS;
   const bitmap = await loadBitmap(source);
   let canvas: HTMLCanvasElement | undefined;
   try {
@@ -328,24 +334,27 @@ export async function exportImage(
       Math.max(1, Math.floor(turned.height)),
     );
     const shape = crop.width / crop.height;
-    let width = options.width ?? (options.height ? options.height * shape : crop.width);
-    let height = options.height ?? width / shape;
+    const wantedHeight = lengthOf(options.height);
+    let width = lengthOf(options.width) ?? (wantedHeight ? wantedHeight * shape : crop.width);
+    let height = wantedHeight ?? width / shape;
     const smaller = shrinkTo(width, height, maxPixels);
     const whole = smaller < 1 ? Math.floor : Math.round;
     width = Math.max(1, whole(width * smaller));
     height = Math.max(1, whole(height * smaller));
 
-    const drawn = draw(bitmap, crop, options, width, height);
+    const drawn = draw(bitmap, crop, rotation, options.flip, width, height);
     canvas = drawn.canvas;
     if (colors && colors.join() !== plain) await applyColors(drawn.context, width, height, colors);
 
     const fill = (color: string) => {
       // Behind the picture, so that the adjustments leave this colour alone.
       drawn.context.globalCompositeOperation = "destination-over";
+      // White first: a canvas ignores a colour it doesn't know, and would stay black.
+      drawn.context.fillStyle = "#fff";
       drawn.context.fillStyle = color;
       drawn.context.fillRect(0, 0, width, height);
     };
-    if (background || type === "image/jpeg") fill(background ?? "#fff");
+    if (background || type === "image/jpeg") fill(background || "#fff");
     const file = await encode(canvas, type, quality);
     if (file.type === type || !isJpeg(source)) return file;
     // A photo as PNG would be ten times as large.
