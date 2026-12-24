@@ -154,7 +154,7 @@ const button: PropDocs<MediaButtonOwnProps> = {
 const buttonProps = {
   text: "It takes children for another icon, tooltip={false}, and the props of",
   label: "Button",
-  href: "/components/button",
+  href: "/docs/components/button/",
 };
 
 export default {
