@@ -322,6 +322,25 @@ test("holding Enter on a toast's button presses nothing else", async ({ page }) 
   await expect(trigger).toHaveText("Pressed 1 times");
 });
 
+test("a held key repeats again once Enter on a toast's button is over", async ({ page }) => {
+  await open(page);
+  const field = page.getByRole("textbox");
+  await page.evaluate(() => document.body.append(document.createElement("input")));
+  await field.focus();
+  await showUndos(page, 1);
+  await page.keyboard.press("F6");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(toasts(page).getByRole("button", { name: "Undo" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(toasts(page)).toHaveCount(0);
+  await expect(field).toBeFocused();
+  // Playwright sends the presses after the first as repeats, as a held key does.
+  for (let n = 0; n < 5; n++) await page.keyboard.down("a");
+  await page.keyboard.up("a");
+  await expect(field).toHaveValue("aaaaa");
+});
+
 test("an action that throws runs once and still closes its toast", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
