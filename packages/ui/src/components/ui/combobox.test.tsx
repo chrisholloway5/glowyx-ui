@@ -136,6 +136,16 @@ describe("Combobox", () => {
     expect(screen.getByRole("option", { name: "Kansas" })).toHaveAttribute("aria-selected", "true");
   });
 
+  it("shows no more options than limit, and typing finds the others", async () => {
+    render(<Demo limit={2} items={["Apple", "Apricot", "Pineapple", "Banana", "Grape"]} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("combobox"));
+    const shown = () => screen.getAllByRole("option").map((option) => option.textContent);
+    expect(shown()).toEqual(["Apple", "Apricot"]);
+    await user.keyboard("grape");
+    expect(shown()).toEqual(["Grape"]);
+  });
+
   it("knows a whole name without its accents, but takes the one with them when they are typed", async () => {
     render(<Items items={["Curaçao Island", "Muller", "Müller", "Curaçao"]} />);
     const input = screen.getByRole("combobox", { name: "Place" });

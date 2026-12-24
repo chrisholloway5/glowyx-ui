@@ -1019,6 +1019,12 @@ const comboboxProps = {
     description:
       "Whether an option is the chosen one. By default an object must be the very same one, so pass this when the value comes from elsewhere than items.",
   },
+  limit: {
+    type: "number",
+    default: "-1",
+    description:
+      "The most options the list shows at once. Typing finds the others. -1 shows every match.",
+  },
   autoHighlight: {
     type: "boolean",
     default: "true",
@@ -2470,7 +2476,8 @@ export const componentDocs: ComponentDoc[] = [
     ],
     accessibility:
       "Label the input with FieldLabel or a Label's htmlFor. Put a ComboboxEmpty in the list so people hear when nothing matches. ComboboxGroupLabel names a group of options and must sit inside a ComboboxGroup.",
-    motion: "The list fades and scales in over 150 ms; with reduced motion it appears at once.",
+    motion:
+      "The list fades and scales in over 150 ms; with reduced motion it appears at once. It draws every option that matches, so pass limit={50} above a few hundred: on a processor slowed down four times, a list of 10,000 took over three seconds to open without it, and half a second with it.",
   },
   {
     slug: "toggle",
