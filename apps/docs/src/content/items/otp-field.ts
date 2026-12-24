@@ -156,9 +156,10 @@ export default {
     { keys: "Home or End", action: "Moves to the first box, or to the first empty one." },
     {
       keys: "Backspace",
-      action: "Clears the box. In an empty one, goes back a box and clears that.",
+      action:
+        "Takes out the character, and those after it move up. In an empty box, goes back one and takes out that.",
     },
-    { keys: "Delete", action: "Clears the box and moves the characters after it up." },
+    { keys: "Delete", action: "Takes out the character, and those after it move up." },
     { keys: "Ctrl or Cmd + Backspace", action: "Clears the whole code." },
   ],
   accessibility:

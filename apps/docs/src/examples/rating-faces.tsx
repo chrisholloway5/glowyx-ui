@@ -1,3 +1,5 @@
+"use client";
+
 import { Field, FieldLabel, Rating } from "glowyx-ui";
 import { Annoyed, Frown, Laugh, Meh, Smile } from "lucide-react";
 

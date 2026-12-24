@@ -1,3 +1,5 @@
+"use client";
+
 import { Rating } from "glowyx-ui";
 import { Heart } from "lucide-react";
 
