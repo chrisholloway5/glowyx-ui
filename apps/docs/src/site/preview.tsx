@@ -3,15 +3,16 @@ import { readRepo } from "../content/repo.ts";
 import { sourceUrl } from "../content/site.ts";
 import { codeFile } from "./code/code-file";
 import { LateCode } from "./code/late-code";
+import { withoutNotes } from "./code/without-notes";
 import { Held } from "./held";
 import { Tabs } from "./tabs";
 
 const pathOf = (key: string) => `apps/docs/src/examples/${key}.tsx`;
 
-/** An example's file, as it is. */
-export const readExample = (key: string): string => readRepo(pathOf(key));
+/** An example's file, as a visitor copies it. */
+export const readExample = (key: string): string => withoutNotes(readRepo(pathOf(key)));
 
-/** An example running live, with a Code tab that fetches its file, exactly as it is. */
+/** An example running live, with a Code tab that fetches its file. */
 export function Preview({
   exampleKey,
   label,

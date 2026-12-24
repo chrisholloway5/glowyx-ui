@@ -10,6 +10,7 @@ import { isDrawn } from "../../../apps/docs/src/content/kinds.ts";
 import { codeFile } from "../../../apps/docs/src/site/code/code-file.ts";
 import { colorCode, langOf } from "../../../apps/docs/src/site/code/color.ts";
 import { pack } from "../../../apps/docs/src/site/code/runs.ts";
+import { withoutNotes } from "../../../apps/docs/src/site/code/without-notes.ts";
 import { blockFiles, loadLibrary } from "../../items/library.ts";
 import { repo } from "../../items/load.ts";
 import { CACHE, keptIn } from "../kept.ts";
@@ -58,7 +59,7 @@ export async function codeOf(
         : isDrawn(item) || item.kind === "hook"
           ? item.examples.map((key) => `apps/docs/src/examples/${key}.tsx`)
           : [];
-    for (const path of ours) await add(path, "ours", library.read(path));
+    for (const path of ours) await add(path, "ours", withoutNotes(library.read(path)));
   }
 
   // The registry lists what has files to copy. A theme's and a font's page print their few lines.

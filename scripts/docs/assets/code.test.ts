@@ -14,7 +14,7 @@ let files: ReadonlyMap<string, string>;
 beforeAll(async () => {
   execFileSync(process.execPath, [join(repo, "scripts/registry/build.ts"), "--out", out]);
   const { items } = await loadLibrary();
-  files = await codeOf(items, new Set(["select", "analytics-dashboard"]), {
+  files = await codeOf(items, new Set(["select", "back-to-top", "analytics-dashboard"]), {
     registry: join(out, "r"),
     cache: join(out, "cache"),
   });
@@ -34,6 +34,14 @@ it("has the examples and a template's files as they stand, and nobody's tests", 
   expect([...files.keys()].filter((path) => path.includes(".test."))).toEqual([]);
 });
 
+it("leaves out of an example what is for our linter", async () => {
+  const path = "apps/docs/src/examples/back-to-top-basic.tsx";
+  expect((await loadLibrary()).read(path)).toContain("biome-ignore");
+  const code = read(`code/ours/${path}.json`);
+  expect(code).toContain("<BackToTop");
+  expect(code).not.toContain("biome-ignore");
+});
+
 it("has the copied files of a piece and of all it needs, with an app's own paths", () => {
   expect(read("code/copied/components/ui/select.tsx.json")).toContain('from "@/lib/popup-styles"');
   expect(files.has("code/copied/lib/popup-styles.ts.json")).toBe(true);
@@ -46,7 +54,7 @@ it("has the copied files of a piece and of all it needs, with an app's own paths
 
 it("says what a piece's own file weighs", () => {
   const sizes = JSON.parse(files.get("code/sizes.json") ?? "{}");
-  expect(Object.keys(sizes)).toEqual(["select"]);
+  expect(Object.keys(sizes).sort()).toEqual(["back-to-top", "select"]);
   expect(sizes.select).toBeGreaterThan(500);
   expect(sizes.select).toBeLessThan(10_000);
 });
