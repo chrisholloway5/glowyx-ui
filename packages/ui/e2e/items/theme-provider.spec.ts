@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
-import { settingsFromCookie, themeScript } from "../../dist/lib/theme-script.js";
-import { themeClasses } from "../../dist/lib/theme-settings.js";
+import { settingsFromCookie, themeScript } from "../../src/lib/theme-script.js";
+import { themeClasses } from "../../src/lib/theme-settings.js";
 import { itemPage, picture } from "./page.js";
 
 const { open } = itemPage("theme-provider");

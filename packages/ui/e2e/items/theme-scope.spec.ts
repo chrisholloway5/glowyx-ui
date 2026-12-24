@@ -8,7 +8,7 @@ const variable = (element: Locator, name: string) =>
 
 /** Opens each kind of popup, and gives the background and the colour scheme of each. */
 async function popups(page: Page) {
-  const looks = [];
+  const looks: string[] = [];
   const look = async (popup: Locator) => {
     await expect(popup).toBeVisible();
     looks.push(
