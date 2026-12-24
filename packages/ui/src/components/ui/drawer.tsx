@@ -115,7 +115,12 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(func
 ) {
   return (
     <BaseDrawer.Portal container={container}>
-      <BaseDrawer.Backdrop data-slot="drawer-backdrop" className={drawerClasses.backdrop} />
+      {/* forceRender: inside another dialog or drawer, Base UI would leave the backdrop out. */}
+      <BaseDrawer.Backdrop
+        forceRender
+        data-slot="drawer-backdrop"
+        className={drawerClasses.backdrop}
+      />
       <BaseDrawer.Viewport data-slot="drawer-viewport" className={drawerClasses.viewport}>
         <BaseDrawer.Popup
           ref={ref}

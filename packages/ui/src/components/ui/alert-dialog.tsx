@@ -43,7 +43,9 @@ export const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentP
   function AlertDialogContent({ className, container, ...props }, ref) {
     return (
       <BaseAlertDialog.Portal container={container}>
+        {/* forceRender: inside another dialog or drawer, Base UI would leave the backdrop out. */}
         <BaseAlertDialog.Backdrop
+          forceRender
           data-slot="alert-dialog-backdrop"
           className={dialogClasses.backdrop}
         />

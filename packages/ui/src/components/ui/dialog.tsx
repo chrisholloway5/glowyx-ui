@@ -62,7 +62,12 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
 ) {
   return (
     <BaseDialog.Portal container={container}>
-      <BaseDialog.Backdrop data-slot="dialog-backdrop" className={dialogClasses.backdrop} />
+      {/* forceRender: inside another dialog or drawer, Base UI would leave the backdrop out. */}
+      <BaseDialog.Backdrop
+        forceRender
+        data-slot="dialog-backdrop"
+        className={dialogClasses.backdrop}
+      />
       <BaseDialog.Viewport data-slot="dialog-viewport" className={dialogClasses.viewport}>
         <BaseDialog.Popup
           ref={ref}
