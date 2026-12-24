@@ -6,7 +6,7 @@ import { countLooks } from "../../apps/docs/src/content/variants.ts";
 import { categories as iconCategories } from "../icons/drawing.ts";
 import { styles as iconStyles } from "../icons/styles.ts";
 import { byPath, type Library, neededFiles } from "../items/library.ts";
-import { variableGroups, variableRows } from "../items/variables.ts";
+import { groupWords, variableRows } from "../items/variables.ts";
 import { themeCounts } from "../theme/write-lists.ts";
 
 /** "alert-dialog" as "AlertDialog". */
@@ -120,8 +120,8 @@ function iconsByCategory({ files, read }: Pick<Library, "files" | "read">) {
 
 const variablesByGroup = ({ items, root }: Pick<Library, "items" | "root">) => {
   const rows = variableRows(items, root);
-  return Object.entries(variableGroups)
-    .map(([id, title]) => [id, title, rows.filter(({ group }) => group === id).length] as const)
+  return Object.entries(groupWords(root))
+    .map(([id, { title }]) => [id, title, rows.filter(({ group }) => group === id).length] as const)
     .filter(([, , count]) => count > 0);
 };
 

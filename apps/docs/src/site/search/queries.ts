@@ -45,7 +45,7 @@ export const queries: readonly (readonly [
   ["placeholder", "skeleton", "a purpose, over the props of that name"],
   ["right click", "context-menu", "a purpose"],
   ["show more", ["show-more", "collapsible"], "a purpose"],
-  ["price range", "slider", "a purpose"],
+  ["price range", ["range-filter", "slider"], "a purpose"],
   ["wizard", ["wizard", "stepper", "use-steps"], "a component goes before a hook"],
   ["acordion", "accordion", "a letter missed"],
   ["dailog", "dialog", "two letters swapped"],
