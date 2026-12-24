@@ -165,6 +165,7 @@ const whenList = {
     heading: "",
     row: "",
     rowHead: "",
+    rowText: "min-w-32",
     cell: "",
     only: "hidden",
   },
@@ -178,6 +179,7 @@ const whenList = {
     heading: "block px-2 pt-3 pb-1",
     row: "block py-3 hover:bg-transparent",
     rowHead: "block w-auto py-0 pe-2 pb-1",
+    rowText: "min-w-0",
     cell: "block px-0 py-0",
     only: "block",
   },
@@ -194,6 +196,7 @@ const whenList = {
     row: "@max-xl/preference-matrix:block @max-xl/preference-matrix:py-3 @max-xl/preference-matrix:hover:bg-transparent",
     rowHead:
       "@max-xl/preference-matrix:block @max-xl/preference-matrix:w-auto @max-xl/preference-matrix:py-0 @max-xl/preference-matrix:pe-2 @max-xl/preference-matrix:pb-1",
+    rowText: "min-w-32 @max-xl/preference-matrix:min-w-0",
     cell: "@max-xl/preference-matrix:block @max-xl/preference-matrix:px-0 @max-xl/preference-matrix:py-0",
     only: "hidden @max-xl/preference-matrix:block",
   },
@@ -344,12 +347,12 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
 
     const isOn = (row: string, column: string) => value[row]?.[column] === true;
     const hasCell = (row: PreferenceMatrixRow, column: string) => !row.without?.includes(column);
-    const canChange = (row: PreferenceMatrixRow, column: PreferenceMatrixColumn) =>
+    const mayChange = (row: PreferenceMatrixRow, column: PreferenceMatrixColumn) =>
       !disabled &&
       !column.disabled &&
       hasCell(row, column.id) &&
-      locks?.[cellOf(row.id, column.id)] === undefined &&
-      !pending.includes(cellOf(row.id, column.id));
+      locks?.[cellOf(row.id, column.id)] === undefined;
+    const isSaving = (row: string, column: string) => pending.includes(cellOf(row, column));
 
     type Place = { row: string; column: string };
     const change = (places: readonly Place[], checked: boolean, from: Partial<Place>) => {
@@ -371,7 +374,10 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
       from: Partial<Place>,
     ) => {
       const there = cells.filter(({ row, column }) => hasCell(row, column.id));
-      const free = there.filter(({ row, column }) => canChange(row, column));
+      const open = there.filter(({ row, column }) => mayChange(row, column));
+      const free = open.filter(({ row, column }) => !isSaving(row.id, column.id));
+      // Not out of use: it was often this tick that set off the saving, and it has the focus.
+      const waiting = open.length > 0 && free.length === 0;
       const on = there.filter(({ row, column }) => isOn(row.id, column.id));
       const target = !free.every(({ row, column }) => isOn(row.id, column.id));
       const changed = free
@@ -390,7 +396,9 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
             aria-describedby={changed.length > 0 ? hint : undefined}
             checked={there.length > 0 && on.length === there.length}
             indeterminate={on.length > 0 && on.length < there.length}
-            disabled={free.length === 0}
+            aria-busy={waiting || undefined}
+            disabled={open.length === 0}
+            readOnly={waiting}
             onCheckedChange={() => change(changed, target, from)}
           />
           <span id={hint} hidden>
@@ -430,7 +438,8 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
       const errorId = errors?.[row.id] ? idOf(id, "error", row.id) : undefined;
       const name = words.cell(column.label, row.label);
       const line = cn(
-        "relative flex w-full items-center justify-center gap-4 px-3",
+        // The gap has room for the sign of a cell that is being saved.
+        "flex w-full items-center justify-center gap-7 px-3",
         lineHeight[size],
         css.line,
       );
@@ -445,7 +454,9 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
             className="wrap-break-word flex items-center gap-2 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground"
           >
             {column.icon}
-            {column.label}
+            <span data-slot="preference-matrix-cell-word" className="min-w-0">
+              {column.label}
+            </span>
           </span>
           {isLocked && (
             <span
@@ -507,15 +518,19 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
           </div>
         );
       }
-      const saving = pending.includes(cell);
+      const saving = isSaving(row.id, column.id);
       const Control = control === "switch" ? Switch : Checkbox;
       const off = disabled || column.disabled === true;
       return (
-        // The whole cell is the target, and in the list the whole line.
+        // The whole cell is the target, also beside a head of several lines, and in the list the line.
         // biome-ignore lint/a11y/noLabelWithoutControl: the control inside has a name of its own
         <label
           data-slot="preference-matrix-cell"
-          className={cn(line, !off && !saving && "cursor-pointer")}
+          className={cn(
+            line,
+            "before:absolute before:inset-0",
+            !off && !saving && "cursor-pointer",
+          )}
         >
           {title}
           <span data-slot="preference-matrix-control" className="relative inline-flex">
@@ -696,7 +711,8 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
                         )}
                         <div
                           data-slot="preference-matrix-row-text"
-                          className="wrap-break-word min-w-0"
+                          // Many columns would leave it one word wide.
+                          className={cn("wrap-break-word", css.rowText)}
                         >
                           <span
                             data-slot="preference-matrix-row-label"
@@ -726,7 +742,11 @@ export const PreferenceMatrix = forwardRef<HTMLDivElement, PreferenceMatrixProps
                       </div>
                     </TableHead>
                     {columns.map((column) => (
-                      <TableCell key={column.id} className={cn("px-0 py-0", css.cell)} {...plain}>
+                      <TableCell
+                        key={column.id}
+                        className={cn("relative px-0 py-0", css.cell)}
+                        {...plain}
+                      >
                         {renderCell(row, column)}
                       </TableCell>
                     ))}

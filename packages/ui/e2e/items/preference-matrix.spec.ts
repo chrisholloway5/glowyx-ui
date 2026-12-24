@@ -37,6 +37,32 @@ test("five columns need no sideways scrolling at 320 px", async ({ page }) => {
   expect(over).toEqual([0, 0]);
 });
 
+test("a long word wraps beside its control, clear of the sign that it is being saved", async ({
+  page,
+}) => {
+  // As with large text on a small phone.
+  await page.setViewportSize({ width: 240, height: 900 });
+  await open(page);
+  const cell = page.locator("label", {
+    has: page.getByRole("checkbox", { name: /^Benach.*: Comments/ }),
+  });
+  const word = await cell.locator("[data-slot=preference-matrix-cell-name]").evaluate((element) => {
+    const text = document.createRange();
+    text.selectNodeContents(element);
+    return text.getBoundingClientRect().right;
+  });
+  const sign = await cell.locator("[data-slot=preference-matrix-saving]").boundingBox();
+  expect(word).toBeLessThanOrEqual((sign?.x ?? 0) + 1);
+});
+
+test("many columns leave the rows' names room, and the table scrolls", async ({ page }) => {
+  await page.setViewportSize({ width: 620, height: 700 });
+  await open(page);
+  await expect(page.getByRole("table", { name: "Notifications" })).toBeVisible();
+  const text = page.locator("[data-slot=preference-matrix-row-text]").first();
+  expect((await text.boundingBox())?.width).toBeGreaterThanOrEqual(128);
+});
+
 test("a press anywhere in a cell changes it, once", async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 700 });
   await open(page);

@@ -204,6 +204,22 @@ describe("PreferenceMatrix", () => {
     expect(onValueChange).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps the tick for all in use while everything it changed is being saved", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    show({
+      toggleColumn: true,
+      pending: ["comments:email", "due:email", "tips:email"],
+      onValueChange,
+    });
+    const all = box("Email: all");
+    expect(all).not.toHaveAttribute("aria-disabled");
+    expect(all).toHaveAttribute("aria-busy", "true");
+    await user.click(all);
+    expect(onValueChange).not.toHaveBeenCalled();
+    expect(box("Push: all")).not.toHaveAttribute("aria-busy");
+  });
+
   it("puts one failed cell back beside its error, and leaves the others", async () => {
     const user = userEvent.setup();
     render(<Saved />);
