@@ -26,6 +26,27 @@ test("keeps names and sizes in view while its periods scroll", async ({ page }) 
   expect(await box.evaluate((element) => element.scrollHeight - element.clientHeight)).toBe(0);
 });
 
+test("writes a name that begins with a number in its own order in a right-to-left page", async ({
+  page,
+}) => {
+  await open(page);
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+  });
+  const [number, word] = await page
+    .getByRole("button", { name: "3 February", exact: true })
+    .evaluate((button) => {
+      const text = document.createTreeWalker(button, NodeFilter.SHOW_TEXT).nextNode() as Text;
+      return [0, 2].map((at) => {
+        const range = document.createRange();
+        range.setStart(text, at);
+        range.setEnd(text, at + 1);
+        return range.getBoundingClientRect().x;
+      });
+    });
+  expect(number).toBeLessThan(word as number);
+});
+
 test("fills its rows with cells of one height, and picks a cohort", async ({ page }) => {
   await open(page);
   await expect(page.getByRole("group", { name: "Retention" })).toHaveCount(0);

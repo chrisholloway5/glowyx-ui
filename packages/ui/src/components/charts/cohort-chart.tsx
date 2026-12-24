@@ -181,7 +181,7 @@ export const CohortChart = forwardRef<HTMLElement, CohortChartProps>(function Co
       className="wrap-anywhere block whitespace-normal"
       style={{ width: `min(${nameWidth}rem, 28cqi)` }}
     >
-      {text}
+      <bdi>{text}</bdi>
     </span>
   );
   const side = "py-px ps-1 pe-2";
