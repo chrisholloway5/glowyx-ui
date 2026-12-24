@@ -107,9 +107,9 @@ import Link from "next/link";
           </P>
           <Snippet file="next-layout.tsx" title="app/layout.tsx" />
           <P>
-            Keep your own fonts, metadata and stylesheet import. The script changes a class before
-            React starts, and <InlineCode>suppressHydrationWarning</InlineCode> tells React to
-            expect that. <GuideLink to="dark-mode">Dark mode</GuideLink> has a button to go with it.
+            Keep your own fonts and metadata. The script changes a class before React starts, and{" "}
+            <InlineCode>suppressHydrationWarning</InlineCode> tells React to expect that.{" "}
+            <GuideLink to="dark-mode">Dark mode</GuideLink> has a button to go with it.
           </P>
         </>
       ),

@@ -21,9 +21,9 @@ export const guide: Guide = {
           <P>In your app they stand in the layout, round everything:</P>
           <Snippet file="rtl-layout.tsx" title="app/layout.tsx" />
           <P>
-            The provider is Base UI's, and the package passes it on. If you copied the source,
-            import it from <InlineCode>@base-ui/react/direction-provider</InlineCode>, which the CLI
-            has installed.
+            Keep what your own layout has, such as fonts and metadata. The provider is Base UI's,
+            and the package passes it on. If you copied the source, import it from{" "}
+            <InlineCode>@base-ui/react/direction-provider</InlineCode>, which the CLI has installed.
           </P>
           <P>
             In a Vite app, put <InlineCode>lang</InlineCode> and <InlineCode>dir</InlineCode> on the{" "}
