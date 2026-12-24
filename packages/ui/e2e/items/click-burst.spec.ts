@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { effectPage, testEffectPage } from "./page.js";
+import { effectPage, picture, testEffectPage } from "./page.js";
 
 const { open } = effectPage("click-burst");
 testEffectPage("click-burst", open, { scene: "Save" });
@@ -18,6 +18,74 @@ async function finish(page: Page) {
   await page.clock.runFor(750);
   await expect(layers(page)).toHaveCount(0);
 }
+
+/** Holds the burst at `ms` of its own clock, and reads what it shows there. */
+const at = (page: Page, ms: number) =>
+  layers(page).evaluate((layer, ms) => {
+    const all = layer.getAnimations({ subtree: true });
+    for (const animation of all) {
+      animation.pause();
+      animation.currentTime = ms;
+    }
+    return {
+      lasts: Math.max(...all.map((one) => Number(one.effect?.getComputedTiming().endTime))),
+      opacity: Number(getComputedStyle(layer).opacity),
+      beads: [...layer.querySelectorAll("[data-click-burst-bead]")].map((bead) => {
+        const { x, y, width, height } = bead.getBoundingClientRect();
+        return {
+          x: x + width / 2,
+          y: y + height / 2,
+          size: Math.min(width, height),
+          image: getComputedStyle(bead).backgroundImage,
+        };
+      }),
+    };
+  }, ms);
+
+test("lights the beads over the button, sends them outwards, and fades them out", async ({
+  page,
+}) => {
+  await openStill(page, "Save");
+  const box = await page.getByRole("button").boundingBox();
+  if (!box) throw new Error("The button has no box");
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.click(x, y);
+  await expect(layers(page)).toHaveCount(1);
+  const start = await at(page, 0);
+  const end = await at(page, 700);
+  const lit = await at(page, 100);
+
+  expect([lit.lasts, start.opacity, lit.opacity, end.opacity]).toEqual([700, 0, 1, 0]);
+  expect(lit.beads).toHaveLength(18);
+  for (const bead of lit.beads) {
+    expect(bead.size).toBeGreaterThan(3);
+    expect(bead.image).toContain("radial-gradient");
+  }
+  const far = (bead?: { x: number; y: number }) =>
+    bead ? Math.hypot(bead.x - x, bead.y - y) : Number.NaN;
+  end.beads.forEach((bead, i) => {
+    expect(far(bead)).toBeGreaterThan(far(start.beads[i]) + 1);
+    // The default `distance`, and half a pixel for rounding.
+    expect(far(bead)).toBeLessThan(56.5);
+  });
+
+  // The same moment with the burst and without it: only the light differs, on the button too.
+  // Without the button's round ends, beside which a light behind it would show.
+  const clip = { x: x - 40, y: y - 16, width: 80, height: 32 };
+  const shown = await picture(page, clip);
+  await layers(page).evaluate((layer) => {
+    layer.style.display = "none";
+  });
+  const plain = await picture(page, clip);
+  let changed = 0;
+  for (let py = 0; py < shown.height; py++) {
+    for (let px = 0; px < shown.width; px++) {
+      const before = plain.at(px, py);
+      if (shown.at(px, py).some((value, i) => Math.abs(value - (before[i] ?? 0)) > 40)) changed++;
+    }
+  }
+  expect(changed, "pixels of the button that the light covers").toBeGreaterThan(20);
+});
 
 for (const [scene, what] of [
   ["NativeDialog", "a modal dialog"],
