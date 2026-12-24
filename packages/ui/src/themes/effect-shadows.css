@@ -1,0 +1,1407 @@
+/*
+ * Forty-eight shadows, `shadow-<character>-<1 to 6>`: soft, crisp, quiet, deep, tinted, long, hard, lifted.
+ * And the theme's own: `shadow-step-<xs to 2xl>`, `shadow-inset-<sm to lg>`, and by what they are for,
+ * `shadow-role-<control, card, popup, dialog, floating, drag>`.
+ *
+ * In the package it is glowyx-ui/themes/effect-shadows.css, for after theme.css, and without Tailwind
+ * glowyx-ui/themes/plain/effect-shadows.css.
+ *
+ * --shadow-color colours them all, --glowyx-shadow-strength makes them stronger, or 0 takes them away.
+ * Written by scripts/theme/effects/write.ts from shadows.ts. Don't edit it.
+ */
+
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+:host(.wireframe.wireframe.wireframe.wireframe.wireframe),
+.wireframe.wireframe.wireframe.wireframe.wireframe {
+  --glowyx-shadow-strength: 0;
+}
+
+@utility shadow-soft-1 {
+  && {
+    --tw-shadow:
+      0 1px 3px -0.25px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 1px 2px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-soft-2 {
+  && {
+    --tw-shadow:
+      0 2px 6px -0.5px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 1px 2px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-soft-3 {
+  && {
+    --tw-shadow:
+      0 6px 18px -1.5px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 2px 6px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-soft-4 {
+  && {
+    --tw-shadow:
+      0 12px 36px -3px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 4px 12px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-soft-5 {
+  && {
+    --tw-shadow:
+      0 24px 72px -6px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 8px 24px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-soft-6 {
+  && {
+    --tw-shadow:
+      0 40px 120px -10px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 13.33px 40px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-crisp-1 {
+  && {
+    --tw-shadow:
+      0 1px 1.5px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(14% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 0 0 1px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-crisp-2 {
+  && {
+    --tw-shadow:
+      0 2px 3px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(14% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 0 0 1px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-crisp-3 {
+  && {
+    --tw-shadow:
+      0 6px 9px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(14% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 0 0 1px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-crisp-4 {
+  && {
+    --tw-shadow:
+      0 12px 18px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(14% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 0 0 1px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-crisp-5 {
+  && {
+    --tw-shadow:
+      0 24px 36px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(14% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 0 0 1px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-crisp-6 {
+  && {
+    --tw-shadow:
+      0 40px 60px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(14% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 0 0 1px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-quiet-1 {
+  && {
+    --tw-shadow: 0 1px 2px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-quiet-2 {
+  && {
+    --tw-shadow: 0 2px 4px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-quiet-3 {
+  && {
+    --tw-shadow: 0 6px 12px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-quiet-4 {
+  && {
+    --tw-shadow: 0 12px 24px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-quiet-5 {
+  && {
+    --tw-shadow: 0 24px 48px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-quiet-6 {
+  && {
+    --tw-shadow: 0 40px 80px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-deep-1 {
+  && {
+    --tw-shadow:
+      0 0.25px 0.5px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 0.5px 1.5px -0.12px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 1px 4px -0.25px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(28% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-deep-2 {
+  && {
+    --tw-shadow:
+      0 0.5px 1px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 1px 3px -0.25px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 2px 8px -0.5px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(28% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-deep-3 {
+  && {
+    --tw-shadow:
+      0 1.5px 3px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 3px 9px -0.75px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 6px 24px -1.5px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(28% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-deep-4 {
+  && {
+    --tw-shadow:
+      0 3px 6px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 6px 18px -1.5px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 12px 48px -3px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(28% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-deep-5 {
+  && {
+    --tw-shadow:
+      0 6px 12px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 12px 36px -3px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 24px 96px -6px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(28% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-deep-6 {
+  && {
+    --tw-shadow:
+      0 10px 20px 0
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(8% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 20px 60px -5px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 40px 160px -10px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(28% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-tinted-1 {
+  && {
+    --tw-shadow:
+      0 1px 3px -0.25px
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 1px 2px 0
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-tinted-2 {
+  && {
+    --tw-shadow:
+      0 2px 6px -0.5px
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 1px 2px 0
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-tinted-3 {
+  && {
+    --tw-shadow:
+      0 6px 18px -1.5px
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 2px 6px 0
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-tinted-4 {
+  && {
+    --tw-shadow:
+      0 12px 36px -3px
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 4px 12px 0
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-tinted-5 {
+  && {
+    --tw-shadow:
+      0 24px 72px -6px
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 8px 24px 0
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-tinted-6 {
+  && {
+    --tw-shadow:
+      0 40px 120px -10px
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      ),
+      0 13.33px 40px 0
+      color-mix(
+        in oklab,
+        color-mix(
+            in oklab,
+            var(--primary),
+            var(--shadow-color, #000) calc(88% * var(--glow-dark, 0))
+          )
+          calc(12% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-long-1 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(1px * var(--glowyx-shadow-side)) 1px 2.5px -0.33px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(22% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-long-2 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(2px * var(--glowyx-shadow-side)) 2px 5px -0.67px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(22% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-long-3 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(6px * var(--glowyx-shadow-side)) 6px 15px -2px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(22% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-long-4 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(12px * var(--glowyx-shadow-side)) 12px 30px -4px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(22% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-long-5 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(24px * var(--glowyx-shadow-side)) 24px 60px -8px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(22% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-long-6 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(40px * var(--glowyx-shadow-side)) 40px 100px -13.33px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(22% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-hard-1 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(2px * var(--glowyx-shadow-side)) 2px 0 0
+      color-mix(
+        in oklab,
+        var(--glowyx-shadow-hard, var(--foreground)) calc(100% * var(--glowyx-shadow-strength, 1)),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-hard-2 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(3px * var(--glowyx-shadow-side)) 3px 0 0
+      color-mix(
+        in oklab,
+        var(--glowyx-shadow-hard, var(--foreground)) calc(100% * var(--glowyx-shadow-strength, 1)),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-hard-3 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(4px * var(--glowyx-shadow-side)) 4px 0 0
+      color-mix(
+        in oklab,
+        var(--glowyx-shadow-hard, var(--foreground)) calc(100% * var(--glowyx-shadow-strength, 1)),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-hard-4 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(6px * var(--glowyx-shadow-side)) 6px 0 0
+      color-mix(
+        in oklab,
+        var(--glowyx-shadow-hard, var(--foreground)) calc(100% * var(--glowyx-shadow-strength, 1)),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-hard-5 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(8px * var(--glowyx-shadow-side)) 8px 0 0
+      color-mix(
+        in oklab,
+        var(--glowyx-shadow-hard, var(--foreground)) calc(100% * var(--glowyx-shadow-strength, 1)),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-hard-6 {
+  && {
+    --glowyx-shadow-side: 1;
+    --tw-shadow: calc(12px * var(--glowyx-shadow-side)) 12px 0 0
+      color-mix(
+        in oklab,
+        var(--glowyx-shadow-hard, var(--foreground)) calc(100% * var(--glowyx-shadow-strength, 1)),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      --glowyx-shadow-side: -1;
+    }
+  }
+}
+
+@utility shadow-lifted-1 {
+  && {
+    --tw-shadow: 0 1px 2px -0.5px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-lifted-2 {
+  && {
+    --tw-shadow: 0 2px 4px -1px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-lifted-3 {
+  && {
+    --tw-shadow: 0 6px 12px -3px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-lifted-4 {
+  && {
+    --tw-shadow: 0 12px 24px -6px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-lifted-5 {
+  && {
+    --tw-shadow: 0 24px 48px -12px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-lifted-6 {
+  && {
+    --tw-shadow: 0 40px 80px -20px
+      color-mix(
+        in oklab,
+        var(--shadow-color, #000)
+          calc(30% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+        transparent
+      );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-step-xs {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-xs,
+      0 1px 2px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-step-sm {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-sm,
+      0 1px 3px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(9% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+      0 1px 2px -1px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(9% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-step-md {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-md,
+      0 4px 6px -1px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(9% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+      0 2px 4px -2px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(9% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-step-lg {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-lg,
+      0 10px 15px -3px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+      0 4px 6px -4px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-step-xl {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-xl,
+      0 20px 25px -5px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(11% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+      0 8px 10px -6px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(11% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-step-2xl {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-2xl,
+      0 25px 50px -12px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(26% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-inset-sm {
+  && {
+    --tw-inset-shadow: var(
+      --glowyx-shadow-inset-sm,
+      inset 0 1px 1px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(6% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-inset-md {
+  && {
+    --tw-inset-shadow: var(
+      --glowyx-shadow-inset-md,
+      inset 0 2px 4px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(7% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-inset-lg {
+  && {
+    --tw-inset-shadow: var(
+      --glowyx-shadow-inset-lg,
+      inset 0 4px 8px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(10% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-role-control {
+  && {
+    --tw-shadow: var(--glowyx-shadow-control, 0 1px 2px 0 rgb(0 0 0 / 0.05));
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-role-card {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-card,
+      0 1px 2px 0 color-mix(in oklab, var(--foreground) 6%, transparent)
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-role-popup {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-popup,
+      var(--popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2))
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-role-dialog {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-dialog,
+      var(--popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2))
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-role-floating {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-floating,
+      var(--popup-shadow, 0 12px 32px oklch(0.18 0.02 265 / 0.2))
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+@utility shadow-role-drag {
+  && {
+    --tw-shadow: var(
+      --glowyx-shadow-drag,
+      0 28px 56px -12px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(32% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        ),
+      0 10px 20px -8px
+        color-mix(
+          in oklab,
+          var(--shadow-color, #000)
+            calc(16% * var(--glowyx-shadow-strength, 1) * (1 + var(--glow-dark, 0))),
+          transparent
+        )
+    );
+    box-shadow:
+      var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+      var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+      var(--tw-shadow, 0 0 #0000);
+  }
+}

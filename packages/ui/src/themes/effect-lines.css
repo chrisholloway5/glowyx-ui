@@ -1,0 +1,1538 @@
+/*
+ * Fourteen edges for boxes, `edge-<name>`: gradient, gradient-soft, shine-top, double, inset, dashed, stitched, dotted, corners, brackets, thick-start, thick-top, notched, hatched.
+ * Six rules between things, `rule-<name>`, for an hr or a Separator: fade, fade-start, double, dots, wave, notch.
+ *
+ * In the package it is glowyx-ui/themes/effect-lines.css, for after theme.css, and without Tailwind
+ * glowyx-ui/themes/plain/effect-lines.css.
+ *
+ * --glowyx-edge-color, --glowyx-line (the width) and --glowyx-edge-radius (the corner) change them.
+ * An edge is drawn over the box in ::before and ::after, so the box keeps its size.
+ * Written by scripts/theme/effects/write.ts from lines.ts. Don't edit it.
+ */
+
+@utility edge-gradient {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: calc(var(--glowyx-line, 1px) * 2);
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+      background: var(
+        --glowyx-gradient-line,
+        linear-gradient(135deg in oklab, var(--glow-1), var(--glow-2), var(--glow-3))
+      );
+    }
+
+    &:where(:not(input, textarea, select, img, video, iframe)) {
+      border-color: transparent;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-gradient-soft {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: var(--glowyx-line, 1px);
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+      background: linear-gradient(
+        135deg in oklab,
+        color-mix(in oklab, var(--glow-1) 75%, var(--border)),
+        var(--border) 38% 62%,
+        color-mix(in oklab, var(--glow-2) 60%, var(--border))
+      );
+    }
+
+    &:where(:not(input, textarea, select, img, video, iframe)) {
+      border-color: transparent;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-shine-top {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: var(--glowyx-line, 1px);
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+      background: radial-gradient(
+        ellipse 55% 4rem at 50% 0,
+        var(--glowyx-edge-color, var(--glow-1)),
+        #0000
+      );
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-double {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      border: calc(var(--glowyx-line, 1px) * 3) double
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 24%));
+    }
+
+    &:where(:not(input, textarea, select, img, video, iframe)) {
+      border-color: transparent;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 3px double CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-inset {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: 0;
+      outline: var(--glowyx-line, 1px) solid
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 24%));
+      outline-offset: -6px;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-dashed {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 1.25));
+    &:where(.rounded-none) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, 0px);
+    }
+
+    &:where(.rounded-sm) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.75));
+    }
+
+    &:where(.rounded-md) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.875));
+    }
+
+    &:where(.rounded-lg) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius));
+    }
+
+    &:where(.rounded-2xl) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius-2xl, 1rem));
+    }
+
+    --glowyx-edge-turn: var(--glowyx-edge-corner);
+    &::before {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: var(--glowyx-edge-turn);
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: 0 var(--glowyx-edge-turn);
+      background:
+        linear-gradient(
+          90deg,
+          #0000 22%,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0 78%,
+          #0000 0
+        )
+        0 0 / 11px calc(var(--glowyx-line, 1px) * 2) round no-repeat content-box,
+        linear-gradient(
+          90deg,
+          #0000 22%,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0 78%,
+          #0000 0
+        )
+        0 100% / 11px calc(var(--glowyx-line, 1px) * 2) round no-repeat content-box,
+        repeating-conic-gradient(
+          from 0deg at 100% 100%,
+          #0000 6.6deg,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0
+            23.4deg,
+          #0000 0 30deg
+        )
+        0 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        repeating-conic-gradient(
+          from 0deg at 0 100%,
+          #0000 6.6deg,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0
+            23.4deg,
+          #0000 0 30deg
+        )
+        100% 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        repeating-conic-gradient(
+          from 0deg at 100% 0,
+          #0000 6.6deg,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0
+            23.4deg,
+          #0000 0 30deg
+        )
+        0 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        repeating-conic-gradient(
+          from 0deg at 0 0,
+          #0000 6.6deg,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0
+            23.4deg,
+          #0000 0 30deg
+        )
+        100% 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box;
+      mask:
+        radial-gradient(
+          circle at 100% 100%,
+          #0000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) - 0.25px),
+          #000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) + 0.25px)
+            calc(var(--glowyx-edge-turn) - 0.25px),
+          #0000 calc(var(--glowyx-edge-turn) + 0.25px)
+        )
+        0 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at 0 100%,
+          #0000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) - 0.25px),
+          #000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) + 0.25px)
+            calc(var(--glowyx-edge-turn) - 0.25px),
+          #0000 calc(var(--glowyx-edge-turn) + 0.25px)
+        )
+        100% 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at 100% 0,
+          #0000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) - 0.25px),
+          #000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) + 0.25px)
+            calc(var(--glowyx-edge-turn) - 0.25px),
+          #0000 calc(var(--glowyx-edge-turn) + 0.25px)
+        )
+        0 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at 0 0,
+          #0000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) - 0.25px),
+          #000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) + 0.25px)
+            calc(var(--glowyx-edge-turn) - 0.25px),
+          #0000 calc(var(--glowyx-edge-turn) + 0.25px)
+        )
+        100% 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        linear-gradient(#000 0 0) 0 0 / 100% calc(var(--glowyx-line, 1px) * 2) no-repeat content-box,
+        linear-gradient(#000 0 0) 0 100% / 100% calc(var(--glowyx-line, 1px) * 2) no-repeat
+        content-box;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: var(--glowyx-edge-turn);
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: var(--glowyx-edge-turn) 0;
+      background:
+        linear-gradient(
+          180deg,
+          #0000 22%,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0 78%,
+          #0000 0
+        )
+        0 0 / calc(var(--glowyx-line, 1px) * 2) 11px no-repeat round content-box,
+        linear-gradient(
+          180deg,
+          #0000 22%,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0 78%,
+          #0000 0
+        )
+        100% 0 / calc(var(--glowyx-line, 1px) * 2) 11px no-repeat round content-box;
+    }
+
+    &:where(:not(input, textarea, select, img, video, iframe)) {
+      border-color: transparent;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px dashed CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-stitched {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 1.25));
+    &:where(.rounded-none) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, 0px);
+    }
+
+    &:where(.rounded-sm) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.75));
+    }
+
+    &:where(.rounded-md) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.875));
+    }
+
+    &:where(.rounded-lg) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius));
+    }
+
+    &:where(.rounded-2xl) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius-2xl, 1rem));
+    }
+
+    --glowyx-edge-turn: max(0px, var(--glowyx-edge-corner) - 5px);
+    &::before {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: var(--glowyx-edge-turn);
+      pointer-events: none;
+      inset: calc(5px - var(--glowyx-edge-over));
+      padding: 0 var(--glowyx-edge-turn);
+      background:
+        linear-gradient(90deg, #0000 19%, var(--glowyx-edge-color, var(--glow-2)) 0 81%, #0000 0) 0
+        0 / 11px calc(var(--glowyx-line, 1px) * 2) round no-repeat content-box,
+        linear-gradient(90deg, #0000 19%, var(--glowyx-edge-color, var(--glow-2)) 0 81%, #0000 0) 0
+        100% / 11px calc(var(--glowyx-line, 1px) * 2) round no-repeat content-box,
+        repeating-conic-gradient(
+          from 0deg at 100% 100%,
+          #0000 5.7deg,
+          var(--glowyx-edge-color, var(--glow-2)) 0 24.3deg,
+          #0000 0 30deg
+        )
+        0 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        repeating-conic-gradient(
+          from 0deg at 0 100%,
+          #0000 5.7deg,
+          var(--glowyx-edge-color, var(--glow-2)) 0 24.3deg,
+          #0000 0 30deg
+        )
+        100% 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        repeating-conic-gradient(
+          from 0deg at 100% 0,
+          #0000 5.7deg,
+          var(--glowyx-edge-color, var(--glow-2)) 0 24.3deg,
+          #0000 0 30deg
+        )
+        0 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        repeating-conic-gradient(
+          from 0deg at 0 0,
+          #0000 5.7deg,
+          var(--glowyx-edge-color, var(--glow-2)) 0 24.3deg,
+          #0000 0 30deg
+        )
+        100% 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box;
+      mask:
+        radial-gradient(
+          circle at 100% 100%,
+          #0000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) - 0.25px),
+          #000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) + 0.25px)
+            calc(var(--glowyx-edge-turn) - 0.25px),
+          #0000 calc(var(--glowyx-edge-turn) + 0.25px)
+        )
+        0 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at 0 100%,
+          #0000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) - 0.25px),
+          #000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) + 0.25px)
+            calc(var(--glowyx-edge-turn) - 0.25px),
+          #0000 calc(var(--glowyx-edge-turn) + 0.25px)
+        )
+        100% 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at 100% 0,
+          #0000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) - 0.25px),
+          #000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) + 0.25px)
+            calc(var(--glowyx-edge-turn) - 0.25px),
+          #0000 calc(var(--glowyx-edge-turn) + 0.25px)
+        )
+        0 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at 0 0,
+          #0000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) - 0.25px),
+          #000 calc(var(--glowyx-edge-turn) - calc(var(--glowyx-line, 1px) * 2) + 0.25px)
+            calc(var(--glowyx-edge-turn) - 0.25px),
+          #0000 calc(var(--glowyx-edge-turn) + 0.25px)
+        )
+        100% 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        linear-gradient(#000 0 0) 0 0 / 100% calc(var(--glowyx-line, 1px) * 2) no-repeat content-box,
+        linear-gradient(#000 0 0) 0 100% / 100% calc(var(--glowyx-line, 1px) * 2) no-repeat
+        content-box;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: var(--glowyx-edge-turn);
+      pointer-events: none;
+      inset: calc(5px - var(--glowyx-edge-over));
+      padding: var(--glowyx-edge-turn) 0;
+      background:
+        linear-gradient(180deg, #0000 19%, var(--glowyx-edge-color, var(--glow-2)) 0 81%, #0000 0) 0
+        0 / calc(var(--glowyx-line, 1px) * 2) 11px no-repeat round content-box,
+        linear-gradient(180deg, #0000 19%, var(--glowyx-edge-color, var(--glow-2)) 0 81%, #0000 0)
+        100% 0 / calc(var(--glowyx-line, 1px) * 2) 11px no-repeat round content-box;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px dashed CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-dotted {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 1.25));
+    &:where(.rounded-none) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, 0px);
+    }
+
+    &:where(.rounded-sm) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.75));
+    }
+
+    &:where(.rounded-md) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.875));
+    }
+
+    &:where(.rounded-lg) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius));
+    }
+
+    &:where(.rounded-2xl) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius-2xl, 1rem));
+    }
+
+    --glowyx-edge-turn: var(--glowyx-edge-corner);
+    &::before {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: var(--glowyx-edge-turn);
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: 0 var(--glowyx-edge-turn);
+      background:
+        radial-gradient(
+          circle at 50% 50%,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        0 0 / 9px calc(var(--glowyx-line, 1px) * 3) round no-repeat content-box,
+        radial-gradient(
+          circle at 50% 50%,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        0 100% / 9px calc(var(--glowyx-line, 1px) * 3) round no-repeat content-box,
+        radial-gradient(
+          circle at
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.9659
+            )
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.2588
+            ),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        0 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.7071
+            )
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.7071
+            ),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        0 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.2588
+            )
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.9659
+            ),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        0 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.9659)
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.2588
+            ),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        100% 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.7071)
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.7071
+            ),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        100% 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.2588)
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.9659
+            ),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        100% 0 / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.9659
+            )
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.2588),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        0 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.7071
+            )
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.7071),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        0 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc(
+              var(--glowyx-edge-turn) -
+              (var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) *
+              0.2588
+            )
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.9659),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        0 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.9659)
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.2588),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        100% 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.7071)
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.7071),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        100% 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box,
+        radial-gradient(
+          circle at
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.2588)
+            calc((var(--glowyx-edge-turn) - calc(calc(var(--glowyx-line, 1px) * 3) / 2)) * 0.9659),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        100% 100% / var(--glowyx-edge-turn) var(--glowyx-edge-turn) no-repeat border-box;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: var(--glowyx-edge-turn);
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: var(--glowyx-edge-turn) 0;
+      background:
+        radial-gradient(
+          circle at 50% 50%,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        0 0 / calc(var(--glowyx-line, 1px) * 3) 9px no-repeat round content-box,
+        radial-gradient(
+          circle at 50% 50%,
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+            calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+          #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+        )
+        100% 0 / calc(var(--glowyx-line, 1px) * 3) 9px no-repeat round content-box;
+    }
+
+    &:where(:not(input, textarea, select, img, video, iframe)) {
+      border-color: transparent;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 2px dotted CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-corners {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 1.25));
+    &:where(.rounded-none) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, 0px);
+    }
+
+    &:where(.rounded-sm) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.75));
+    }
+
+    &:where(.rounded-md) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.875));
+    }
+
+    &:where(.rounded-lg) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius));
+    }
+
+    &:where(.rounded-2xl) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius-2xl, 1rem));
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: calc(var(--glowyx-line, 1px) * 2);
+      mask:
+        linear-gradient(
+          to right,
+          #000 calc(var(--glowyx-edge-corner) * 0.6 + 12px),
+          #0000 0 calc(100% - calc(var(--glowyx-edge-corner) * 0.6 + 12px)),
+          #000 0
+        )
+        intersect,
+        linear-gradient(
+          to bottom,
+          #000 calc(var(--glowyx-edge-corner) * 0.6 + 12px),
+          #0000 0 calc(100% - calc(var(--glowyx-edge-corner) * 0.6 + 12px)),
+          #000 0
+        )
+        intersect,
+        linear-gradient(#000 0 0) exclude,
+        linear-gradient(#000 0 0) content-box;
+      background: var(--glowyx-edge-color, color-mix(in oklab, var(--foreground) 72%, var(--card)));
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-brackets {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 1.25));
+    &:where(.rounded-none) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, 0px);
+    }
+
+    &:where(.rounded-sm) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.75));
+    }
+
+    &:where(.rounded-md) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, calc(var(--radius) * 0.875));
+    }
+
+    &:where(.rounded-lg) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius));
+    }
+
+    &:where(.rounded-2xl) {
+      --glowyx-edge-corner: var(--glowyx-edge-radius, var(--radius-2xl, 1rem));
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: calc(var(--glowyx-line, 1px) * 2);
+      mask:
+        linear-gradient(
+          to right,
+          #000 calc(var(--glowyx-edge-corner) * 0.5 + 10px),
+          #0000 0 calc(100% - calc(var(--glowyx-edge-corner) * 0.5 + 10px)),
+          #000 0
+        )
+        intersect,
+        linear-gradient(#000 0 0) exclude,
+        linear-gradient(#000 0 0) content-box;
+      background: var(--glowyx-edge-color, color-mix(in oklab, var(--foreground) 72%, var(--card)));
+    }
+
+    &:where(:not(input, textarea, select, img, video, iframe)) {
+      border-color: transparent;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-thick-start {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      background:
+        linear-gradient(var(--glowyx-edge-color, var(--primary)) 0 0) 0 0 /
+        calc(var(--glowyx-line, 1px) * 4) 100% no-repeat;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 0;
+        border-inline-start: calc(var(--glowyx-line, 1px) * 4) solid CanvasText;
+      }
+    }
+
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+      &::after {
+        background-position: 100% 0;
+      }
+    }
+  }
+}
+
+@utility edge-thick-top {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      background:
+        linear-gradient(var(--glowyx-edge-color, var(--primary)) 0 0) 0 0 / 100%
+        calc(var(--glowyx-line, 1px) * 4) no-repeat;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 0;
+        border-top: calc(var(--glowyx-line, 1px) * 4) solid CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-notched {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: 0;
+      pointer-events: none;
+      inset: 6px;
+      background:
+        radial-gradient(
+          circle at 0 0,
+          #0000 calc(10px - var(--glowyx-line, 1px) - 0.25px),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 30%))
+            calc(10px - var(--glowyx-line, 1px) + 0.25px) calc(10px - 0.25px),
+          #0000 calc(10px + 0.25px)
+        )
+        0 0 / 10px 10px no-repeat,
+        radial-gradient(
+          circle at 100% 0,
+          #0000 calc(10px - var(--glowyx-line, 1px) - 0.25px),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 30%))
+            calc(10px - var(--glowyx-line, 1px) + 0.25px) calc(10px - 0.25px),
+          #0000 calc(10px + 0.25px)
+        )
+        100% 0 / 10px 10px no-repeat,
+        radial-gradient(
+          circle at 0 100%,
+          #0000 calc(10px - var(--glowyx-line, 1px) - 0.25px),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 30%))
+            calc(10px - var(--glowyx-line, 1px) + 0.25px) calc(10px - 0.25px),
+          #0000 calc(10px + 0.25px)
+        )
+        0 100% / 10px 10px no-repeat,
+        radial-gradient(
+          circle at 100% 100%,
+          #0000 calc(10px - var(--glowyx-line, 1px) - 0.25px),
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 30%))
+            calc(10px - var(--glowyx-line, 1px) + 0.25px) calc(10px - 0.25px),
+          #0000 calc(10px + 0.25px)
+        )
+        100% 100% / 10px 10px no-repeat,
+        linear-gradient(
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 30%)) 0 0
+        )
+        50% 0 / calc(100% - 2 * 10px) var(--glowyx-line, 1px) no-repeat,
+        linear-gradient(
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 30%)) 0 0
+        )
+        50% 100% / calc(100% - 2 * 10px) var(--glowyx-line, 1px) no-repeat,
+        linear-gradient(
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 30%)) 0 0
+        )
+        0 50% / var(--glowyx-line, 1px) calc(100% - 2 * 10px) no-repeat,
+        linear-gradient(
+          var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 30%)) 0 0
+        )
+        100% 50% / var(--glowyx-line, 1px) calc(100% - 2 * 10px) no-repeat;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}
+
+@utility edge-hatched {
+  && {
+    :where(&) {
+      position: relative;
+    }
+
+    --glowyx-edge-over: var(--glowyx-edge-out, 0px);
+    &:where(
+      .border:not(
+        .overflow-hidden,
+        .overflow-clip,
+        .overflow-auto,
+        .overflow-x-auto,
+        .overflow-y-auto
+      )
+    ) {
+      --glowyx-edge-over: var(--glowyx-edge-out, 1px);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      box-sizing: border-box;
+      border-radius: inherit;
+      pointer-events: none;
+      inset: calc(-1 * var(--glowyx-edge-over));
+      padding: 7px;
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0
+          calc(var(--glowyx-line, 1px) * 1.5),
+        #0000 0 6px
+      );
+    }
+
+    &:where(:not(input, textarea, select, img, video, iframe)) {
+      border-color: transparent;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background: none;
+        mask: none;
+        padding: 0;
+        outline: none;
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}
+
+@utility rule-fade {
+  && {
+    border: 0;
+    background-color: transparent;
+    background-image: linear-gradient(
+      to right,
+      #0000,
+      var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 30% 70%,
+      #0000
+    );
+    &:not(:where([aria-orientation="vertical"], [data-orientation="vertical"])) {
+      height: var(--glowyx-line, 1px);
+    }
+
+    &:where([aria-orientation="vertical"], [data-orientation="vertical"]) {
+      width: var(--glowyx-line, 1px);
+      background-image: linear-gradient(
+        to bottom,
+        #0000,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 30% 70%,
+        #0000
+      );
+    }
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      &:not(:where([aria-orientation="vertical"], [data-orientation="vertical"])) {
+        height: 1px;
+      }
+
+      &:where([aria-orientation="vertical"], [data-orientation="vertical"]) {
+        width: 1px;
+      }
+    }
+  }
+}
+
+@utility rule-fade-start {
+  && {
+    border: 0;
+    background-color: transparent;
+    background-image: linear-gradient(
+      to right,
+      var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 20%,
+      #0000
+    );
+    &:not(:where([aria-orientation="vertical"], [data-orientation="vertical"])) {
+      height: var(--glowyx-line, 1px);
+    }
+
+    &:where([aria-orientation="vertical"], [data-orientation="vertical"]) {
+      width: var(--glowyx-line, 1px);
+      background-image: linear-gradient(
+        to bottom,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 20%,
+        #0000
+      );
+    }
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      &:not(:where([aria-orientation="vertical"], [data-orientation="vertical"])) {
+        height: 1px;
+      }
+
+      &:where([aria-orientation="vertical"], [data-orientation="vertical"]) {
+        width: 1px;
+      }
+    }
+
+    &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *):not(
+      :where([aria-orientation="vertical"], [data-orientation="vertical"])
+    ) {
+      background-image: linear-gradient(
+        to left,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 20%,
+        #0000
+      );
+    }
+  }
+}
+
+@utility rule-double {
+  && {
+    border: 0;
+    background-color: transparent;
+    background-image: linear-gradient(
+      to bottom,
+      var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%))
+        var(--glowyx-line, 1px),
+      #0000 0 calc(100% - var(--glowyx-line, 1px)),
+      var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0
+    );
+    &:not(:where([aria-orientation="vertical"], [data-orientation="vertical"])) {
+      height: calc(var(--glowyx-line, 1px) * 4);
+    }
+
+    &:where([aria-orientation="vertical"], [data-orientation="vertical"]) {
+      width: calc(var(--glowyx-line, 1px) * 4);
+      background-image: linear-gradient(
+        to right,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%))
+          var(--glowyx-line, 1px),
+        #0000 0 calc(100% - var(--glowyx-line, 1px)),
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0
+      );
+    }
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      &:not(:where([aria-orientation="vertical"], [data-orientation="vertical"])) {
+        height: 1px;
+      }
+
+      &:where([aria-orientation="vertical"], [data-orientation="vertical"]) {
+        width: 1px;
+      }
+    }
+  }
+}
+
+@utility rule-dots {
+  && {
+    border: 0;
+    background-color: transparent;
+    background-image: radial-gradient(
+      circle,
+      var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+        calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+      #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+    );
+    &:not(:where([aria-orientation="vertical"], [data-orientation="vertical"])) {
+      height: calc(var(--glowyx-line, 1px) * 3);
+    }
+
+    background-size: 10px calc(var(--glowyx-line, 1px) * 3);
+    background-repeat: round no-repeat;
+    &:where([aria-orientation="vertical"], [data-orientation="vertical"]) {
+      width: calc(var(--glowyx-line, 1px) * 3);
+      background-image: radial-gradient(
+        circle,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 46%))
+          calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) - 0.25px),
+        #0000 calc(calc(calc(var(--glowyx-line, 1px) * 3) / 2) + 0.25px)
+      );
+      background-size: calc(var(--glowyx-line, 1px) * 3) 10px;
+      background-repeat: no-repeat round;
+    }
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      &:not(:where([aria-orientation="vertical"], [data-orientation="vertical"])) {
+        height: 1px;
+      }
+
+      &:where([aria-orientation="vertical"], [data-orientation="vertical"]) {
+        width: 1px;
+      }
+    }
+  }
+}
+
+@utility rule-wave {
+  && {
+    border: 0;
+    background-color: transparent;
+    background-image:
+      radial-gradient(
+        circle at 25% 6.22px,
+        #0000 4.75px,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 5.25px,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 5.7px,
+        #0000 6.2px
+      ),
+      radial-gradient(
+        circle at 75% -2.22px,
+        #0000 4.75px,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 5.25px,
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 5.7px,
+        #0000 6.2px
+      );
+    & {
+      height: 8px;
+    }
+
+    background-position:
+      0 0,
+      0 100%;
+    background-size: 20px 4px;
+    background-repeat: round no-repeat;
+    @media (forced-colors: active) {
+      background: CanvasText;
+      & {
+        height: 1px;
+      }
+    }
+  }
+}
+
+@utility rule-notch {
+  && {
+    border: 0;
+    background-color: transparent;
+    background-image:
+      linear-gradient(
+        45deg,
+        #0000 calc(50% - 0.75px),
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%))
+          calc(50% - 0.25px) calc(50% + 0.25px),
+        #0000 calc(50% + 0.75px)
+      ),
+      linear-gradient(
+        -45deg,
+        #0000 calc(50% - 0.75px),
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%))
+          calc(50% - 0.25px) calc(50% + 0.25px),
+        #0000 calc(50% + 0.75px)
+      ),
+      linear-gradient(
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0 0
+      ),
+      linear-gradient(
+        var(--glowyx-edge-color, color-mix(in oklab, var(--border), var(--foreground) 26%)) 0 0
+      );
+    & {
+      height: 8px;
+    }
+
+    background-position:
+      calc(50% - 4px) 0,
+      calc(50% + 4px) 0,
+      0 0,
+      100% 0;
+    background-size:
+      8px 8px,
+      8px 8px,
+      calc(50% - 7.5px) var(--glowyx-line, 1px),
+      calc(50% - 7.5px) var(--glowyx-line, 1px);
+    background-repeat: no-repeat;
+    @media (forced-colors: active) {
+      background: CanvasText;
+      & {
+        height: 1px;
+      }
+    }
+  }
+}

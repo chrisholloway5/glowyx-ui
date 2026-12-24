@@ -1,0 +1,2126 @@
+/*
+ * Seventy-two fixed gradients, `gradient-<name>`, and the same colours from a point, `radial-<name>`.
+ *   day: first-light, noon, late-sun, blue-hour, afterglow, small-hours
+ *   water: shallows, deep-sea, spray, rock-pool, harbour-oil, ice
+ *   plants: new-leaf, undergrowth, olive-grove, moss, petal, thistle
+ *   fire: ember, coal, candle-flame, flare, brick-kiln, gas-flame
+ *   earth: dune, clay-pit, peat, ochre, slate-cliff, copper-ore
+ *   night: city-glow, polar, ultraviolet, moonlit, tunnel, signal-lamps
+ *   sugar: sherbet, bubblegum, mint-cream, blueberry, marzipan, sweet-pea
+ *   fruit: grapefruit, lime-zest, plum, mango, fig, watermelon
+ *   metal: steel, brass, rose-metal, gunmetal, bronze, mercury
+ *   glass: prism, soap-film, bottle, smoked, opal, cobalt-glass
+ *   paper: newsprint-fade, parchment, washed-blue, blotting, graph, envelope
+ *   bold: two-tone-pop, racing, club, acid, deckchair, loud
+ *
+ * In the package it is glowyx-ui/themes/effect-gradients.css, for after theme.css, and without Tailwind
+ * glowyx-ui/themes/plain/effect-gradients.css.
+ *
+ * --glowyx-angle turns a run, --glowyx-gradient-at moves the point. The colours are the same in every theme
+ * and mode. Which text reads on each stands in its docs.
+ * Written by scripts/theme/effects/write.ts from gradient-list.ts. Don't edit it.
+ */
+
+@utility gradient-first-light {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.93 0.05 85) 0%,
+      oklch(0.883 0.074 58.8) 27.5%,
+      oklch(0.83 0.1 45) 55%,
+      oklch(0.758 0.113 27.8) 77.5%,
+      oklch(0.68 0.13 10) 100%
+    );
+  }
+}
+
+@utility gradient-noon {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.96 0.027 220) 0%,
+      oklch(0.891 0.068 224.8) 27.5%,
+      oklch(0.856 0.086 226.4) 41.3%,
+      oklch(0.82 0.1 230) 55%,
+      oklch(0.741 0.12 238.6) 77.5%,
+      oklch(0.66 0.14 245) 100%
+    );
+  }
+}
+
+@utility gradient-late-sun {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.9 0.128 90) 0%,
+      oklch(0.822 0.142 65.6) 27.5%,
+      oklch(0.74 0.17 50) 55%,
+      oklch(0.695 0.176 44.7) 66.3%,
+      oklch(0.647 0.174 38.6) 77.5%,
+      oklch(0.55 0.17 25) 100%
+    );
+  }
+}
+
+@utility gradient-blue-hour {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.72 0.09 265) 0%,
+      oklch(0.598 0.121 271.2) 27.5%,
+      oklch(0.48 0.14 275) 55%,
+      oklch(0.373 0.125 279) 77.5%,
+      oklch(0.27 0.1 285) 100%
+    );
+  }
+}
+
+@utility gradient-afterglow {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.82 0.112 50) 0%,
+      oklch(0.721 0.156 20.9) 27.5%,
+      oklch(0.671 0.181 12.4) 41.3%,
+      oklch(0.62 0.19 5) 55%,
+      oklch(0.566 0.18 355.8) 66.3%,
+      oklch(0.511 0.164 342.8) 77.5%,
+      oklch(0.455 0.155 326.2) 88.8%,
+      oklch(0.4 0.16 310) 100%
+    );
+  }
+}
+
+@utility gradient-small-hours {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.36 0.09 285) 0%,
+      oklch(0.299 0.08 280.2) 27.5%,
+      oklch(0.24 0.07 275) 55%,
+      oklch(0.189 0.056 270.9) 77.5%,
+      oklch(0.14 0.04 265) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility gradient-shallows {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.94 0.05 180) 0%,
+      oklch(0.883 0.081 185.2) 27.5%,
+      oklch(0.854 0.094 187) 41.3%,
+      oklch(0.82 0.1 190) 55%,
+      oklch(0.738 0.099 201.3) 77.5%,
+      oklch(0.65 0.1 215) 100%
+    );
+  }
+}
+
+@utility gradient-deep-sea {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.55 0.1 220) 0%,
+      oklch(0.453 0.09 229.7) 27.5%,
+      oklch(0.36 0.082 240) 55%,
+      oklch(0.278 0.072 247.3) 77.5%,
+      oklch(0.2 0.06 255) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility gradient-spray {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.97 0.015 210) 0%,
+      oklch(0.927 0.033 203) 27.5%,
+      oklch(0.88 0.05 205) 55%,
+      oklch(0.822 0.064 215.7) 77.5%,
+      oklch(0.76 0.08 225) 100%
+    );
+  }
+}
+
+@utility gradient-rock-pool {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.7 0.1 175) 0%,
+      oklch(0.595 0.092 185.4) 27.5%,
+      oklch(0.544 0.089 191.6) 41.3%,
+      oklch(0.521 0.087 195.4) 48.1%,
+      oklch(0.5 0.084 200) 55%,
+      oklch(0.481 0.08 205.9) 60.6%,
+      oklch(0.464 0.075 214) 66.3%,
+      oklch(0.435 0.067 237.9) 77.5%,
+      oklch(0.408 0.072 265.9) 88.8%,
+      oklch(0.38 0.09 285) 100%
+    );
+  }
+}
+
+@utility gradient-harbour-oil {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.55 0.093 200) 0%,
+      oklch(0.543 0.088 206.4) 3.4%,
+      oklch(0.536 0.084 213.9) 6.9%,
+      oklch(0.52 0.082 231.1) 13.8%,
+      oklch(0.488 0.101 261.2) 27.5%,
+      oklch(0.461 0.13 278.6) 41.3%,
+      oklch(0.45 0.15 290) 55%,
+      oklch(0.455 0.153 300.9) 66.3%,
+      oklch(0.469 0.15 313.6) 77.5%,
+      oklch(0.5 0.16 340) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility gradient-ice {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.98 0.01 220) 0%,
+      oklch(0.941 0.026 210.4) 27.5%,
+      oklch(0.9 0.04 215) 55%,
+      oklch(0.851 0.053 229.8) 77.5%,
+      oklch(0.8 0.07 240) 100%
+    );
+  }
+}
+
+@utility gradient-new-leaf {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.95 0.09 118) 0%,
+      oklch(0.898 0.137 123.8) 27.5%,
+      oklch(0.871 0.158 125.7) 41.3%,
+      oklch(0.84 0.17 128) 55%,
+      oklch(0.804 0.172 131) 66.3%,
+      oklch(0.763 0.169 134.3) 77.5%,
+      oklch(0.68 0.16 142) 100%
+    );
+  }
+}
+
+@utility gradient-undergrowth {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.55 0.11 145) 0%,
+      oklch(0.463 0.095 149.5) 27.5%,
+      oklch(0.38 0.08 155) 55%,
+      oklch(0.308 0.063 160.9) 77.5%,
+      oklch(0.24 0.047 170) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility gradient-olive-grove {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.82 0.08 110) 0%,
+      oklch(0.72 0.081 114.5) 27.5%,
+      oklch(0.62 0.08 118) 55%,
+      oklch(0.52 0.071 122.4) 77.5%,
+      oklch(0.42 0.06 130) 100%
+    );
+  }
+}
+
+@utility gradient-moss {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.72 0.13 125) 0%,
+      oklch(0.617 0.114 131.6) 27.5%,
+      oklch(0.52 0.1 140) 55%,
+      oklch(0.438 0.081 148.4) 77.5%,
+      oklch(0.36 0.06 160) 100%
+    );
+  }
+}
+
+@utility gradient-petal {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.95 0.027 355) 0%,
+      oklch(0.902 0.059 355.7) 27.5%,
+      oklch(0.85 0.092 355) 55%,
+      oklch(0.787 0.126 352.3) 77.5%,
+      oklch(0.72 0.16 350) 100%
+    );
+  }
+}
+
+@utility gradient-thistle {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.8 0.08 310) 0%,
+      oklch(0.708 0.111 302.7) 27.5%,
+      oklch(0.62 0.13 300) 55%,
+      oklch(0.582 0.109 296.3) 66.3%,
+      oklch(0.547 0.062 277.4) 77.5%,
+      oklch(0.514 0.045 202.2) 88.8%,
+      oklch(0.48 0.09 165) 100%
+    );
+  }
+}
+
+@utility gradient-ember {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.8 0.149 65) 0%,
+      oklch(0.72 0.182 46.5) 27.5%,
+      oklch(0.678 0.2 40.6) 41.3%,
+      oklch(0.63 0.206 38) 55%,
+      oklch(0.573 0.197 36.5) 66.3%,
+      oklch(0.51 0.179 33.7) 77.5%,
+      oklch(0.444 0.158 29.7) 88.8%,
+      oklch(0.38 0.14 25) 100%
+    );
+  }
+}
+
+@utility gradient-coal {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.5 0.17 30) 0%,
+      oklch(0.385 0.124 28) 27.5%,
+      oklch(0.28 0.08 25) 55%,
+      oklch(0.205 0.044 24.3) 77.5%,
+      oklch(0.14 0.01 30) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility gradient-candle-flame {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.97 0.06 100) 0%,
+      oklch(0.926 0.111 91) 27.5%,
+      oklch(0.901 0.132 88.5) 41.3%,
+      oklch(0.87 0.142 85) 55%,
+      oklch(0.781 0.151 68) 77.5%,
+      oklch(0.73 0.163 57.9) 88.8%,
+      oklch(0.704 0.171 53.6) 94.4%,
+      oklch(0.68 0.179 50) 100%
+    );
+  }
+}
+
+@utility gradient-flare {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.9 0.158 95) 0%,
+      oklch(0.784 0.17 57.5) 27.5%,
+      oklch(0.729 0.194 44) 41.3%,
+      oklch(0.68 0.211 35) 55%,
+      oklch(0.641 0.216 27.7) 66.3%,
+      oklch(0.609 0.215 20.2) 77.5%,
+      oklch(0.58 0.215 12.4) 88.8%,
+      oklch(0.566 0.216 8.6) 94.4%,
+      oklch(0.55 0.22 5) 100%
+    );
+  }
+}
+
+@utility gradient-brick-kiln {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.7 0.12 45) 0%,
+      oklch(0.609 0.127 39.5) 27.5%,
+      oklch(0.52 0.13 35) 55%,
+      oklch(0.434 0.11 32.5) 77.5%,
+      oklch(0.35 0.08 30) 100%
+    );
+  }
+}
+
+@utility gradient-gas-flame {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.82 0.11 215) 0%,
+      oklch(0.695 0.145 244.5) 27.5%,
+      oklch(0.634 0.167 253.4) 41.3%,
+      oklch(0.58 0.18 260) 55%,
+      oklch(0.495 0.187 272.7) 77.5%,
+      oklch(0.42 0.2 285) 100%
+    );
+  }
+}
+
+@utility gradient-dune {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.93 0.05 80) 0%,
+      oklch(0.878 0.068 73.7) 27.5%,
+      oklch(0.82 0.08 68) 55%,
+      oklch(0.743 0.084 58.9) 77.5%,
+      oklch(0.66 0.09 50) 100%
+    );
+  }
+}
+
+@utility gradient-clay-pit {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.76 0.09 45) 0%,
+      oklch(0.681 0.096 40.7) 27.5%,
+      oklch(0.6 0.1 38) 55%,
+      oklch(0.516 0.088 36.8) 77.5%,
+      oklch(0.43 0.07 35) 100%
+    );
+  }
+}
+
+@utility gradient-peat {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.5 0.04 70) 0%,
+      oklch(0.412 0.035 65.6) 27.5%,
+      oklch(0.33 0.03 60) 55%,
+      oklch(0.263 0.023 56.8) 77.5%,
+      oklch(0.2 0.015 55) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility gradient-ochre {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.84 0.13 82) 0%,
+      oklch(0.755 0.125 75) 27.5%,
+      oklch(0.67 0.12 68) 55%,
+      oklch(0.585 0.11 61.9) 77.5%,
+      oklch(0.5 0.1 55) 100%
+    );
+  }
+}
+
+@utility gradient-slate-cliff {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.75 0.02 250) 0%,
+      oklch(0.633 0.026 253.5) 27.5%,
+      oklch(0.52 0.03 255) 55%,
+      oklch(0.418 0.03 256.9) 77.5%,
+      oklch(0.32 0.03 260) 100%
+    );
+  }
+}
+
+@utility gradient-copper-ore {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.7 0.12 50) 0%,
+      oklch(0.637 0.089 69.1) 27.5%,
+      oklch(0.611 0.078 83.1) 41.3%,
+      oklch(0.6 0.07 100) 55%,
+      oklch(0.6 0.064 144.2) 77.5%,
+      oklch(0.6 0.073 165.5) 88.8%,
+      oklch(0.6 0.09 180) 100%
+    );
+  }
+}
+
+@utility gradient-city-glow {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.22 0.05 280) 0%,
+      oklch(0.314 0.094 300.9) 27.5%,
+      oklch(0.42 0.13 310) 55%,
+      oklch(0.488 0.123 321.1) 66.3%,
+      oklch(0.564 0.108 347.3) 77.5%,
+      oklch(0.643 0.121 20.6) 88.8%,
+      oklch(0.72 0.16 40) 100%
+    );
+  }
+}
+
+@utility gradient-polar {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.2 0.039 230) 0%,
+      oklch(0.383 0.067 190.3) 27.5%,
+      oklch(0.55 0.103 175) 55%,
+      oklch(0.673 0.136 163.3) 77.5%,
+      oklch(0.78 0.17 155) 100%
+    );
+  }
+}
+
+@utility gradient-ultraviolet {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.3 0.15 285) 0%,
+      oklch(0.391 0.203 290.2) 27.5%,
+      oklch(0.436 0.226 292.2) 41.3%,
+      oklch(0.48 0.24 295) 55%,
+      oklch(0.523 0.24 299.4) 66.3%,
+      oklch(0.566 0.232 305.5) 77.5%,
+      oklch(0.65 0.22 320) 100%
+    );
+  }
+}
+
+@utility gradient-moonlit {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.92 0.03 250) 0%,
+      oklch(0.772 0.048 257.6) 27.5%,
+      oklch(0.62 0.06 260) 55%,
+      oklch(0.453 0.06 263.8) 77.5%,
+      oklch(0.28 0.06 270) 100%
+    );
+  }
+}
+
+@utility gradient-tunnel {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.7 0.18 330) 0%,
+      oklch(0.546 0.175 307.3) 27.5%,
+      oklch(0.471 0.18 297.2) 41.3%,
+      oklch(0.4 0.18 290) 55%,
+      oklch(0.336 0.163 285.9) 66.3%,
+      oklch(0.276 0.132 283.6) 77.5%,
+      oklch(0.16 0.06 275) 100%
+    );
+  }
+}
+
+@utility gradient-signal-lamps {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.65 0.22 25) 0%,
+      oklch(0.591 0.185 13.1) 13.8%,
+      oklch(0.525 0.163 355.8) 27.5%,
+      oklch(0.472 0.154 336.9) 41.3%,
+      oklch(0.45 0.15 320) 55%,
+      oklch(0.466 0.141 303.7) 66.3%,
+      oklch(0.506 0.135 285.2) 77.5%,
+      oklch(0.555 0.14 265.8) 88.8%,
+      oklch(0.579 0.148 257.1) 94.4%,
+      oklch(0.59 0.154 253.4) 97.2%,
+      oklch(0.6 0.16 250) 100%
+    );
+  }
+}
+
+@utility gradient-sherbet {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.93 0.07 95) 0%,
+      oklch(0.889 0.07 65.3) 27.5%,
+      oklch(0.85 0.085 40) 55%,
+      oklch(0.832 0.093 26.7) 66.3%,
+      oklch(0.814 0.104 11.8) 77.5%,
+      oklch(0.78 0.14 350) 100%
+    );
+  }
+}
+
+@utility gradient-bubblegum {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.88 0.08 345) 0%,
+      oklch(0.831 0.116 345.5) 27.5%,
+      oklch(0.78 0.15 345) 55%,
+      oklch(0.721 0.176 342.5) 77.5%,
+      oklch(0.66 0.2 340) 100%
+    );
+  }
+}
+
+@utility gradient-mint-cream {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.97 0.025 165) 0%,
+      oklch(0.937 0.054 166.3) 27.5%,
+      oklch(0.9 0.08 168) 55%,
+      oklch(0.852 0.096 173.8) 77.5%,
+      oklch(0.8 0.11 180) 100%
+    );
+  }
+}
+
+@utility gradient-blueberry {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.8 0.09 285) 0%,
+      oklch(0.699 0.127 281) 27.5%,
+      oklch(0.649 0.143 280) 41.3%,
+      oklch(0.6 0.15 280) 55%,
+      oklch(0.509 0.15 282.1) 77.5%,
+      oklch(0.42 0.15 285) 100%
+    );
+  }
+}
+
+@utility gradient-marzipan {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.95 0.03 75) 0%,
+      oklch(0.922 0.053 67) 27.5%,
+      oklch(0.89 0.07 60) 55%,
+      oklch(0.847 0.078 46.9) 77.5%,
+      oklch(0.8 0.09 35) 100%
+    );
+  }
+}
+
+@utility gradient-sweet-pea {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.88 0.08 330) 0%,
+      oklch(0.843 0.083 302.1) 27.5%,
+      oklch(0.82 0.09 280) 55%,
+      oklch(0.831 0.076 252.3) 77.5%,
+      oklch(0.85 0.08 215) 100%
+    );
+  }
+}
+
+@utility gradient-grapefruit {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.88 0.078 60) 0%,
+      oklch(0.815 0.112 38.4) 27.5%,
+      oklch(0.75 0.15 28) 55%,
+      oklch(0.685 0.176 19.8) 77.5%,
+      oklch(0.62 0.2 12) 100%
+    );
+  }
+}
+
+@utility gradient-lime-zest {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.95 0.14 112) 0%,
+      oklch(0.916 0.174 119.7) 27.5%,
+      oklch(0.896 0.19 122.5) 41.3%,
+      oklch(0.87 0.2 125) 55%,
+      oklch(0.834 0.201 127.9) 66.3%,
+      oklch(0.791 0.194 131.4) 77.5%,
+      oklch(0.7 0.18 140) 100%
+    );
+  }
+}
+
+@utility gradient-plum {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.6 0.14 345) 0%,
+      oklch(0.509 0.137 339.6) 27.5%,
+      oklch(0.42 0.13 335) 55%,
+      oklch(0.339 0.107 329.8) 77.5%,
+      oklch(0.26 0.08 320) 100%
+    );
+  }
+}
+
+@utility gradient-mango {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.9 0.119 88) 0%,
+      oklch(0.851 0.133 76) 27.5%,
+      oklch(0.8 0.149 65) 55%,
+      oklch(0.741 0.166 51.7) 77.5%,
+      oklch(0.68 0.19 40) 100%
+    );
+  }
+}
+
+@utility gradient-fig {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.55 0.1 330) 0%,
+      oklch(0.488 0.086 354.1) 27.5%,
+      oklch(0.45 0.09 20) 55%,
+      oklch(0.469 0.088 33.5) 66.3%,
+      oklch(0.514 0.082 53.3) 77.5%,
+      oklch(0.62 0.1 95) 100%
+    );
+  }
+}
+
+@utility gradient-watermelon {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.7 0.19 15) 0%,
+      oklch(0.794 0.123 26.4) 27.5%,
+      oklch(0.834 0.093 38.1) 41.3%,
+      oklch(0.85 0.07 60) 55%,
+      oklch(0.828 0.064 94.5) 66.3%,
+      oklch(0.775 0.082 124.5) 77.5%,
+      oklch(0.709 0.114 141.1) 88.8%,
+      oklch(0.678 0.131 146.2) 94.4%,
+      oklch(0.65 0.15 150) 100%
+    );
+  }
+}
+
+@utility gradient-steel {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.88 0.01 250) 0%,
+      oklch(0.718 0.016 253.8) 27.5%,
+      oklch(0.648 0.019 254.7) 41.3%,
+      oklch(0.62 0.02 255) 55%,
+      oklch(0.637 0.019 254.6) 66.3%,
+      oklch(0.68 0.018 253.4) 77.5%,
+      oklch(0.78 0.015 250) 100%
+    );
+  }
+}
+
+@utility gradient-brass {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.92 0.08 95) 0%,
+      oklch(0.818 0.098 87.3) 27.5%,
+      oklch(0.768 0.106 84.5) 41.3%,
+      oklch(0.72 0.11 82) 55%,
+      oklch(0.675 0.108 79.5) 66.3%,
+      oklch(0.633 0.103 76.8) 77.5%,
+      oklch(0.55 0.09 70) 100%
+    );
+  }
+}
+
+@utility gradient-rose-metal {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.92 0.03 35) 0%,
+      oklch(0.84 0.06 31.6) 27.5%,
+      oklch(0.76 0.08 30) 55%,
+      oklch(0.68 0.081 25.8) 77.5%,
+      oklch(0.6 0.08 20) 100%
+    );
+  }
+}
+
+@utility gradient-gunmetal {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.5 0.015 260) 0%,
+      oklch(0.387 0.015 263.1) 27.5%,
+      oklch(0.34 0.015 264.4) 41.3%,
+      oklch(0.32 0.015 265) 55%,
+      oklch(0.357 0.017 260.6) 77.5%,
+      oklch(0.42 0.02 255) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility gradient-bronze {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.78 0.09 70) 0%,
+      oklch(0.669 0.091 63.1) 27.5%,
+      oklch(0.56 0.09 58) 55%,
+      oklch(0.459 0.077 54.9) 77.5%,
+      oklch(0.36 0.06 50) 100%
+    );
+  }
+}
+
+@utility gradient-mercury {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.97 0.005 260) 0%,
+      oklch(0.864 0.011 276.7) 27.5%,
+      oklch(0.819 0.014 279.2) 41.3%,
+      oklch(0.8 0.015 280) 55%,
+      oklch(0.814 0.014 271.7) 66.3%,
+      oklch(0.849 0.014 249.4) 77.5%,
+      oklch(0.93 0.02 210) 100%
+    );
+  }
+}
+
+@utility gradient-prism {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.88 0.063 20) 0%,
+      oklch(0.905 0.067 86.7) 27.5%,
+      oklch(0.916 0.088 103.4) 41.3%,
+      oklch(0.92 0.1 110) 55%,
+      oklch(0.918 0.097 112.5) 60.6%,
+      oklch(0.913 0.086 117) 66.3%,
+      oklch(0.897 0.054 141) 77.5%,
+      oklch(0.878 0.048 203.1) 88.8%,
+      oklch(0.86 0.081 235) 100%
+    );
+  }
+}
+
+@utility gradient-soap-film {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.92 0.06 320) 0%,
+      oklch(0.926 0.025 216.8) 27.5%,
+      oklch(0.929 0.048 183.1) 41.3%,
+      oklch(0.93 0.06 170) 55%,
+      oklch(0.929 0.059 155.3) 66.3%,
+      oklch(0.926 0.056 134.8) 77.5%,
+      oklch(0.92 0.07 95) 100%
+    );
+  }
+}
+
+@utility gradient-bottle {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.75 0.11 155) 0%,
+      oklch(0.633 0.105 159.9) 27.5%,
+      oklch(0.52 0.1 165) 55%,
+      oklch(0.47 0.094 166.9) 66.3%,
+      oklch(0.422 0.085 168.4) 77.5%,
+      oklch(0.33 0.063 172) 100%
+    );
+  }
+}
+
+@utility gradient-smoked {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.6 0.01 70) 0%,
+      oklch(0.475 0.011 63.8) 27.5%,
+      oklch(0.36 0.012 60) 55%,
+      oklch(0.275 0.011 56.2) 77.5%,
+      oklch(0.2 0.01 50) 100%
+    );
+  }
+}
+
+@utility gradient-opal {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.96 0.02 200) 0%,
+      oklch(0.941 0.022 303) 27.5%,
+      oklch(0.93 0.04 320) 55%,
+      oklch(0.932 0.034 325.6) 66.3%,
+      oklch(0.938 0.022 351.7) 77.5%,
+      oklch(0.95 0.035 80) 100%
+    );
+  }
+}
+
+@utility gradient-cobalt-glass {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.68 0.15 255) 0%,
+      oklch(0.579 0.193 261.4) 27.5%,
+      oklch(0.529 0.212 263.5) 41.3%,
+      oklch(0.48 0.22 265) 55%,
+      oklch(0.389 0.197 267.2) 77.5%,
+      oklch(0.3 0.16 270) 100%
+    );
+  }
+}
+
+@utility gradient-newsprint-fade {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.95 0.008 95) 0%,
+      oklch(0.926 0.009 92.4) 27.5%,
+      oklch(0.9 0.01 90) 55%,
+      oklch(0.871 0.011 87.4) 77.5%,
+      oklch(0.84 0.012 85) 100%
+    );
+  }
+}
+
+@utility gradient-parchment {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.97 0.025 88) 0%,
+      oklch(0.951 0.033 84.8) 27.5%,
+      oklch(0.93 0.04 82) 55%,
+      oklch(0.901 0.047 78.3) 77.5%,
+      oklch(0.87 0.055 75) 100%
+    );
+  }
+}
+
+@utility gradient-washed-blue {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.97 0.012 240) 0%,
+      oklch(0.946 0.021 243.1) 27.5%,
+      oklch(0.92 0.03 245) 55%,
+      oklch(0.891 0.038 247.7) 77.5%,
+      oklch(0.86 0.045 250) 100%
+    );
+  }
+}
+
+@utility gradient-blotting {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.95 0.025 350) 0%,
+      oklch(0.926 0.032 355.6) 27.5%,
+      oklch(0.9 0.04 0) 55%,
+      oklch(0.871 0.047 5.4) 77.5%,
+      oklch(0.84 0.055 10) 100%
+    );
+  }
+}
+
+@utility gradient-graph {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.97 0.02 165) 0%,
+      oklch(0.951 0.027 162.2) 27.5%,
+      oklch(0.93 0.035 160) 55%,
+      oklch(0.901 0.042 157.3) 77.5%,
+      oklch(0.87 0.05 155) 100%
+    );
+  }
+}
+
+@utility gradient-envelope {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.94 0.035 65) 0%,
+      oklch(0.911 0.043 61.2) 27.5%,
+      oklch(0.88 0.05 58) 55%,
+      oklch(0.841 0.055 53.9) 77.5%,
+      oklch(0.8 0.06 50) 100%
+    );
+  }
+}
+
+@utility gradient-two-tone-pop {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.65 0.24 5) 0%,
+      oklch(0.636 0.216 357) 6.9%,
+      oklch(0.62 0.198 345.8) 13.8%,
+      oklch(0.588 0.19 318.9) 27.5%,
+      oklch(0.561 0.211 297.5) 41.3%,
+      oklch(0.55 0.22 285) 55%,
+      oklch(0.555 0.211 276.8) 66.3%,
+      oklch(0.569 0.202 269.8) 77.5%,
+      oklch(0.585 0.194 262.8) 88.8%,
+      oklch(0.593 0.191 259) 94.4%,
+      oklch(0.597 0.19 257) 97.2%,
+      oklch(0.6 0.19 255) 100%
+    );
+  }
+}
+
+@utility gradient-racing {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.62 0.24 27) 0%,
+      oklch(0.636 0.229 29) 6.9%,
+      oklch(0.652 0.219 31.1) 13.8%,
+      oklch(0.684 0.199 36.1) 27.5%,
+      oklch(0.75 0.166 50) 55%,
+      oklch(0.824 0.149 71.5) 77.5%,
+      oklch(0.9 0.158 95) 100%
+    );
+  }
+}
+
+@utility gradient-club {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.7 0.25 335) 0%,
+      oklch(0.655 0.244 324.6) 13.8%,
+      oklch(0.606 0.251 313.7) 27.5%,
+      oklch(0.566 0.257 304) 41.3%,
+      oklch(0.554 0.256 299.5) 48.1%,
+      oklch(0.55 0.25 295) 55%,
+      oklch(0.557 0.236 290.3) 60.6%,
+      oklch(0.577 0.214 284.9) 66.3%,
+      oklch(0.644 0.159 268.5) 77.5%,
+      oklch(0.726 0.12 236.3) 88.8%,
+      oklch(0.765 0.121 216.2) 94.4%,
+      oklch(0.783 0.127 207.3) 97.2%,
+      oklch(0.8 0.136 200) 100%
+    );
+  }
+}
+
+@utility gradient-acid {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.95 0.2 115) 0%,
+      oklch(0.928 0.199 123) 13.8%,
+      oklch(0.906 0.203 131.2) 27.5%,
+      oklch(0.884 0.207 138.5) 41.3%,
+      oklch(0.86 0.2 145) 55%,
+      oklch(0.834 0.18 152.3) 66.3%,
+      oklch(0.806 0.155 162.8) 77.5%,
+      oklch(0.778 0.135 177.5) 88.8%,
+      oklch(0.764 0.129 186.2) 94.4%,
+      oklch(0.757 0.128 190.6) 97.2%,
+      oklch(0.75 0.127 195) 100%
+    );
+  }
+}
+
+@utility gradient-deckchair {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.62 0.2 255) 0%,
+      oklch(0.643 0.184 250.9) 6.9%,
+      oklch(0.666 0.17 245.7) 13.8%,
+      oklch(0.713 0.147 232.3) 27.5%,
+      oklch(0.736 0.139 224.5) 34.4%,
+      oklch(0.759 0.132 216.4) 41.3%,
+      oklch(0.78 0.126 208.2) 48.1%,
+      oklch(0.8 0.12 200) 55%,
+      oklch(0.819 0.112 191.8) 60.6%,
+      oklch(0.836 0.102 183) 66.3%,
+      oklch(0.868 0.082 159) 77.5%,
+      oklch(0.899 0.079 125.6) 88.8%,
+      oklch(0.93 0.1 100) 100%
+    );
+  }
+}
+
+@utility gradient-loud {
+  && {
+    background-image: linear-gradient(
+      var(--glowyx-angle, 135deg),
+      oklch(0.88 0.18 95) 0%,
+      oklch(0.867 0.172 90.4) 3.4%,
+      oklch(0.855 0.165 84.9) 6.9%,
+      oklch(0.83 0.159 71.9) 13.8%,
+      oklch(0.779 0.175 45.9) 27.5%,
+      oklch(0.729 0.204 28) 41.3%,
+      oklch(0.704 0.212 21.3) 48.1%,
+      oklch(0.68 0.211 15) 55%,
+      oklch(0.634 0.195 359.6) 66.3%,
+      oklch(0.589 0.185 338.5) 77.5%,
+      oklch(0.545 0.201 316.2) 88.8%,
+      oklch(0.522 0.218 307.1) 94.4%,
+      oklch(0.5 0.24 300) 100%
+    );
+  }
+}
+
+@utility radial-first-light {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.93 0.05 85) 0%,
+      oklch(0.883 0.074 58.8) 27.5%,
+      oklch(0.83 0.1 45) 55%,
+      oklch(0.758 0.113 27.8) 77.5%,
+      oklch(0.68 0.13 10) 100%
+    );
+  }
+}
+
+@utility radial-noon {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.96 0.027 220) 0%,
+      oklch(0.891 0.068 224.8) 27.5%,
+      oklch(0.856 0.086 226.4) 41.3%,
+      oklch(0.82 0.1 230) 55%,
+      oklch(0.741 0.12 238.6) 77.5%,
+      oklch(0.66 0.14 245) 100%
+    );
+  }
+}
+
+@utility radial-late-sun {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.9 0.128 90) 0%,
+      oklch(0.822 0.142 65.6) 27.5%,
+      oklch(0.74 0.17 50) 55%,
+      oklch(0.695 0.176 44.7) 66.3%,
+      oklch(0.647 0.174 38.6) 77.5%,
+      oklch(0.55 0.17 25) 100%
+    );
+  }
+}
+
+@utility radial-blue-hour {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.72 0.09 265) 0%,
+      oklch(0.598 0.121 271.2) 27.5%,
+      oklch(0.48 0.14 275) 55%,
+      oklch(0.373 0.125 279) 77.5%,
+      oklch(0.27 0.1 285) 100%
+    );
+  }
+}
+
+@utility radial-afterglow {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.82 0.112 50) 0%,
+      oklch(0.721 0.156 20.9) 27.5%,
+      oklch(0.671 0.181 12.4) 41.3%,
+      oklch(0.62 0.19 5) 55%,
+      oklch(0.566 0.18 355.8) 66.3%,
+      oklch(0.511 0.164 342.8) 77.5%,
+      oklch(0.455 0.155 326.2) 88.8%,
+      oklch(0.4 0.16 310) 100%
+    );
+  }
+}
+
+@utility radial-small-hours {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.36 0.09 285) 0%,
+      oklch(0.299 0.08 280.2) 27.5%,
+      oklch(0.24 0.07 275) 55%,
+      oklch(0.189 0.056 270.9) 77.5%,
+      oklch(0.14 0.04 265) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility radial-shallows {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.94 0.05 180) 0%,
+      oklch(0.883 0.081 185.2) 27.5%,
+      oklch(0.854 0.094 187) 41.3%,
+      oklch(0.82 0.1 190) 55%,
+      oklch(0.738 0.099 201.3) 77.5%,
+      oklch(0.65 0.1 215) 100%
+    );
+  }
+}
+
+@utility radial-deep-sea {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.55 0.1 220) 0%,
+      oklch(0.453 0.09 229.7) 27.5%,
+      oklch(0.36 0.082 240) 55%,
+      oklch(0.278 0.072 247.3) 77.5%,
+      oklch(0.2 0.06 255) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility radial-spray {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.97 0.015 210) 0%,
+      oklch(0.927 0.033 203) 27.5%,
+      oklch(0.88 0.05 205) 55%,
+      oklch(0.822 0.064 215.7) 77.5%,
+      oklch(0.76 0.08 225) 100%
+    );
+  }
+}
+
+@utility radial-rock-pool {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.7 0.1 175) 0%,
+      oklch(0.595 0.092 185.4) 27.5%,
+      oklch(0.544 0.089 191.6) 41.3%,
+      oklch(0.521 0.087 195.4) 48.1%,
+      oklch(0.5 0.084 200) 55%,
+      oklch(0.481 0.08 205.9) 60.6%,
+      oklch(0.464 0.075 214) 66.3%,
+      oklch(0.435 0.067 237.9) 77.5%,
+      oklch(0.408 0.072 265.9) 88.8%,
+      oklch(0.38 0.09 285) 100%
+    );
+  }
+}
+
+@utility radial-harbour-oil {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.55 0.093 200) 0%,
+      oklch(0.543 0.088 206.4) 3.4%,
+      oklch(0.536 0.084 213.9) 6.9%,
+      oklch(0.52 0.082 231.1) 13.8%,
+      oklch(0.488 0.101 261.2) 27.5%,
+      oklch(0.461 0.13 278.6) 41.3%,
+      oklch(0.45 0.15 290) 55%,
+      oklch(0.455 0.153 300.9) 66.3%,
+      oklch(0.469 0.15 313.6) 77.5%,
+      oklch(0.5 0.16 340) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility radial-ice {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.98 0.01 220) 0%,
+      oklch(0.941 0.026 210.4) 27.5%,
+      oklch(0.9 0.04 215) 55%,
+      oklch(0.851 0.053 229.8) 77.5%,
+      oklch(0.8 0.07 240) 100%
+    );
+  }
+}
+
+@utility radial-new-leaf {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.95 0.09 118) 0%,
+      oklch(0.898 0.137 123.8) 27.5%,
+      oklch(0.871 0.158 125.7) 41.3%,
+      oklch(0.84 0.17 128) 55%,
+      oklch(0.804 0.172 131) 66.3%,
+      oklch(0.763 0.169 134.3) 77.5%,
+      oklch(0.68 0.16 142) 100%
+    );
+  }
+}
+
+@utility radial-undergrowth {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.55 0.11 145) 0%,
+      oklch(0.463 0.095 149.5) 27.5%,
+      oklch(0.38 0.08 155) 55%,
+      oklch(0.308 0.063 160.9) 77.5%,
+      oklch(0.24 0.047 170) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility radial-olive-grove {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.82 0.08 110) 0%,
+      oklch(0.72 0.081 114.5) 27.5%,
+      oklch(0.62 0.08 118) 55%,
+      oklch(0.52 0.071 122.4) 77.5%,
+      oklch(0.42 0.06 130) 100%
+    );
+  }
+}
+
+@utility radial-moss {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.72 0.13 125) 0%,
+      oklch(0.617 0.114 131.6) 27.5%,
+      oklch(0.52 0.1 140) 55%,
+      oklch(0.438 0.081 148.4) 77.5%,
+      oklch(0.36 0.06 160) 100%
+    );
+  }
+}
+
+@utility radial-petal {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.95 0.027 355) 0%,
+      oklch(0.902 0.059 355.7) 27.5%,
+      oklch(0.85 0.092 355) 55%,
+      oklch(0.787 0.126 352.3) 77.5%,
+      oklch(0.72 0.16 350) 100%
+    );
+  }
+}
+
+@utility radial-thistle {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.8 0.08 310) 0%,
+      oklch(0.708 0.111 302.7) 27.5%,
+      oklch(0.62 0.13 300) 55%,
+      oklch(0.582 0.109 296.3) 66.3%,
+      oklch(0.547 0.062 277.4) 77.5%,
+      oklch(0.514 0.045 202.2) 88.8%,
+      oklch(0.48 0.09 165) 100%
+    );
+  }
+}
+
+@utility radial-ember {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.8 0.149 65) 0%,
+      oklch(0.72 0.182 46.5) 27.5%,
+      oklch(0.678 0.2 40.6) 41.3%,
+      oklch(0.63 0.206 38) 55%,
+      oklch(0.573 0.197 36.5) 66.3%,
+      oklch(0.51 0.179 33.7) 77.5%,
+      oklch(0.444 0.158 29.7) 88.8%,
+      oklch(0.38 0.14 25) 100%
+    );
+  }
+}
+
+@utility radial-coal {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.5 0.17 30) 0%,
+      oklch(0.385 0.124 28) 27.5%,
+      oklch(0.28 0.08 25) 55%,
+      oklch(0.205 0.044 24.3) 77.5%,
+      oklch(0.14 0.01 30) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility radial-candle-flame {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.97 0.06 100) 0%,
+      oklch(0.926 0.111 91) 27.5%,
+      oklch(0.901 0.132 88.5) 41.3%,
+      oklch(0.87 0.142 85) 55%,
+      oklch(0.781 0.151 68) 77.5%,
+      oklch(0.73 0.163 57.9) 88.8%,
+      oklch(0.704 0.171 53.6) 94.4%,
+      oklch(0.68 0.179 50) 100%
+    );
+  }
+}
+
+@utility radial-flare {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.9 0.158 95) 0%,
+      oklch(0.784 0.17 57.5) 27.5%,
+      oklch(0.729 0.194 44) 41.3%,
+      oklch(0.68 0.211 35) 55%,
+      oklch(0.641 0.216 27.7) 66.3%,
+      oklch(0.609 0.215 20.2) 77.5%,
+      oklch(0.58 0.215 12.4) 88.8%,
+      oklch(0.566 0.216 8.6) 94.4%,
+      oklch(0.55 0.22 5) 100%
+    );
+  }
+}
+
+@utility radial-brick-kiln {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.7 0.12 45) 0%,
+      oklch(0.609 0.127 39.5) 27.5%,
+      oklch(0.52 0.13 35) 55%,
+      oklch(0.434 0.11 32.5) 77.5%,
+      oklch(0.35 0.08 30) 100%
+    );
+  }
+}
+
+@utility radial-gas-flame {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.82 0.11 215) 0%,
+      oklch(0.695 0.145 244.5) 27.5%,
+      oklch(0.634 0.167 253.4) 41.3%,
+      oklch(0.58 0.18 260) 55%,
+      oklch(0.495 0.187 272.7) 77.5%,
+      oklch(0.42 0.2 285) 100%
+    );
+  }
+}
+
+@utility radial-dune {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.93 0.05 80) 0%,
+      oklch(0.878 0.068 73.7) 27.5%,
+      oklch(0.82 0.08 68) 55%,
+      oklch(0.743 0.084 58.9) 77.5%,
+      oklch(0.66 0.09 50) 100%
+    );
+  }
+}
+
+@utility radial-clay-pit {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.76 0.09 45) 0%,
+      oklch(0.681 0.096 40.7) 27.5%,
+      oklch(0.6 0.1 38) 55%,
+      oklch(0.516 0.088 36.8) 77.5%,
+      oklch(0.43 0.07 35) 100%
+    );
+  }
+}
+
+@utility radial-peat {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.5 0.04 70) 0%,
+      oklch(0.412 0.035 65.6) 27.5%,
+      oklch(0.33 0.03 60) 55%,
+      oklch(0.263 0.023 56.8) 77.5%,
+      oklch(0.2 0.015 55) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility radial-ochre {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.84 0.13 82) 0%,
+      oklch(0.755 0.125 75) 27.5%,
+      oklch(0.67 0.12 68) 55%,
+      oklch(0.585 0.11 61.9) 77.5%,
+      oklch(0.5 0.1 55) 100%
+    );
+  }
+}
+
+@utility radial-slate-cliff {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.75 0.02 250) 0%,
+      oklch(0.633 0.026 253.5) 27.5%,
+      oklch(0.52 0.03 255) 55%,
+      oklch(0.418 0.03 256.9) 77.5%,
+      oklch(0.32 0.03 260) 100%
+    );
+  }
+}
+
+@utility radial-copper-ore {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.7 0.12 50) 0%,
+      oklch(0.637 0.089 69.1) 27.5%,
+      oklch(0.611 0.078 83.1) 41.3%,
+      oklch(0.6 0.07 100) 55%,
+      oklch(0.6 0.064 144.2) 77.5%,
+      oklch(0.6 0.073 165.5) 88.8%,
+      oklch(0.6 0.09 180) 100%
+    );
+  }
+}
+
+@utility radial-city-glow {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.22 0.05 280) 0%,
+      oklch(0.314 0.094 300.9) 27.5%,
+      oklch(0.42 0.13 310) 55%,
+      oklch(0.488 0.123 321.1) 66.3%,
+      oklch(0.564 0.108 347.3) 77.5%,
+      oklch(0.643 0.121 20.6) 88.8%,
+      oklch(0.72 0.16 40) 100%
+    );
+  }
+}
+
+@utility radial-polar {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.2 0.039 230) 0%,
+      oklch(0.383 0.067 190.3) 27.5%,
+      oklch(0.55 0.103 175) 55%,
+      oklch(0.673 0.136 163.3) 77.5%,
+      oklch(0.78 0.17 155) 100%
+    );
+  }
+}
+
+@utility radial-ultraviolet {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.3 0.15 285) 0%,
+      oklch(0.391 0.203 290.2) 27.5%,
+      oklch(0.436 0.226 292.2) 41.3%,
+      oklch(0.48 0.24 295) 55%,
+      oklch(0.523 0.24 299.4) 66.3%,
+      oklch(0.566 0.232 305.5) 77.5%,
+      oklch(0.65 0.22 320) 100%
+    );
+  }
+}
+
+@utility radial-moonlit {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.92 0.03 250) 0%,
+      oklch(0.772 0.048 257.6) 27.5%,
+      oklch(0.62 0.06 260) 55%,
+      oklch(0.453 0.06 263.8) 77.5%,
+      oklch(0.28 0.06 270) 100%
+    );
+  }
+}
+
+@utility radial-tunnel {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.7 0.18 330) 0%,
+      oklch(0.546 0.175 307.3) 27.5%,
+      oklch(0.471 0.18 297.2) 41.3%,
+      oklch(0.4 0.18 290) 55%,
+      oklch(0.336 0.163 285.9) 66.3%,
+      oklch(0.276 0.132 283.6) 77.5%,
+      oklch(0.16 0.06 275) 100%
+    );
+  }
+}
+
+@utility radial-signal-lamps {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.65 0.22 25) 0%,
+      oklch(0.591 0.185 13.1) 13.8%,
+      oklch(0.525 0.163 355.8) 27.5%,
+      oklch(0.472 0.154 336.9) 41.3%,
+      oklch(0.45 0.15 320) 55%,
+      oklch(0.466 0.141 303.7) 66.3%,
+      oklch(0.506 0.135 285.2) 77.5%,
+      oklch(0.555 0.14 265.8) 88.8%,
+      oklch(0.579 0.148 257.1) 94.4%,
+      oklch(0.59 0.154 253.4) 97.2%,
+      oklch(0.6 0.16 250) 100%
+    );
+  }
+}
+
+@utility radial-sherbet {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.93 0.07 95) 0%,
+      oklch(0.889 0.07 65.3) 27.5%,
+      oklch(0.85 0.085 40) 55%,
+      oklch(0.832 0.093 26.7) 66.3%,
+      oklch(0.814 0.104 11.8) 77.5%,
+      oklch(0.78 0.14 350) 100%
+    );
+  }
+}
+
+@utility radial-bubblegum {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.88 0.08 345) 0%,
+      oklch(0.831 0.116 345.5) 27.5%,
+      oklch(0.78 0.15 345) 55%,
+      oklch(0.721 0.176 342.5) 77.5%,
+      oklch(0.66 0.2 340) 100%
+    );
+  }
+}
+
+@utility radial-mint-cream {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.97 0.025 165) 0%,
+      oklch(0.937 0.054 166.3) 27.5%,
+      oklch(0.9 0.08 168) 55%,
+      oklch(0.852 0.096 173.8) 77.5%,
+      oklch(0.8 0.11 180) 100%
+    );
+  }
+}
+
+@utility radial-blueberry {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.8 0.09 285) 0%,
+      oklch(0.699 0.127 281) 27.5%,
+      oklch(0.649 0.143 280) 41.3%,
+      oklch(0.6 0.15 280) 55%,
+      oklch(0.509 0.15 282.1) 77.5%,
+      oklch(0.42 0.15 285) 100%
+    );
+  }
+}
+
+@utility radial-marzipan {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.95 0.03 75) 0%,
+      oklch(0.922 0.053 67) 27.5%,
+      oklch(0.89 0.07 60) 55%,
+      oklch(0.847 0.078 46.9) 77.5%,
+      oklch(0.8 0.09 35) 100%
+    );
+  }
+}
+
+@utility radial-sweet-pea {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.88 0.08 330) 0%,
+      oklch(0.843 0.083 302.1) 27.5%,
+      oklch(0.82 0.09 280) 55%,
+      oklch(0.831 0.076 252.3) 77.5%,
+      oklch(0.85 0.08 215) 100%
+    );
+  }
+}
+
+@utility radial-grapefruit {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.88 0.078 60) 0%,
+      oklch(0.815 0.112 38.4) 27.5%,
+      oklch(0.75 0.15 28) 55%,
+      oklch(0.685 0.176 19.8) 77.5%,
+      oklch(0.62 0.2 12) 100%
+    );
+  }
+}
+
+@utility radial-lime-zest {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.95 0.14 112) 0%,
+      oklch(0.916 0.174 119.7) 27.5%,
+      oklch(0.896 0.19 122.5) 41.3%,
+      oklch(0.87 0.2 125) 55%,
+      oklch(0.834 0.201 127.9) 66.3%,
+      oklch(0.791 0.194 131.4) 77.5%,
+      oklch(0.7 0.18 140) 100%
+    );
+  }
+}
+
+@utility radial-plum {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.6 0.14 345) 0%,
+      oklch(0.509 0.137 339.6) 27.5%,
+      oklch(0.42 0.13 335) 55%,
+      oklch(0.339 0.107 329.8) 77.5%,
+      oklch(0.26 0.08 320) 100%
+    );
+  }
+}
+
+@utility radial-mango {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.9 0.119 88) 0%,
+      oklch(0.851 0.133 76) 27.5%,
+      oklch(0.8 0.149 65) 55%,
+      oklch(0.741 0.166 51.7) 77.5%,
+      oklch(0.68 0.19 40) 100%
+    );
+  }
+}
+
+@utility radial-fig {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.55 0.1 330) 0%,
+      oklch(0.488 0.086 354.1) 27.5%,
+      oklch(0.45 0.09 20) 55%,
+      oklch(0.469 0.088 33.5) 66.3%,
+      oklch(0.514 0.082 53.3) 77.5%,
+      oklch(0.62 0.1 95) 100%
+    );
+  }
+}
+
+@utility radial-watermelon {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.7 0.19 15) 0%,
+      oklch(0.794 0.123 26.4) 27.5%,
+      oklch(0.834 0.093 38.1) 41.3%,
+      oklch(0.85 0.07 60) 55%,
+      oklch(0.828 0.064 94.5) 66.3%,
+      oklch(0.775 0.082 124.5) 77.5%,
+      oklch(0.709 0.114 141.1) 88.8%,
+      oklch(0.678 0.131 146.2) 94.4%,
+      oklch(0.65 0.15 150) 100%
+    );
+  }
+}
+
+@utility radial-steel {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.88 0.01 250) 0%,
+      oklch(0.718 0.016 253.8) 27.5%,
+      oklch(0.648 0.019 254.7) 41.3%,
+      oklch(0.62 0.02 255) 55%,
+      oklch(0.637 0.019 254.6) 66.3%,
+      oklch(0.68 0.018 253.4) 77.5%,
+      oklch(0.78 0.015 250) 100%
+    );
+  }
+}
+
+@utility radial-brass {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.92 0.08 95) 0%,
+      oklch(0.818 0.098 87.3) 27.5%,
+      oklch(0.768 0.106 84.5) 41.3%,
+      oklch(0.72 0.11 82) 55%,
+      oklch(0.675 0.108 79.5) 66.3%,
+      oklch(0.633 0.103 76.8) 77.5%,
+      oklch(0.55 0.09 70) 100%
+    );
+  }
+}
+
+@utility radial-rose-metal {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.92 0.03 35) 0%,
+      oklch(0.84 0.06 31.6) 27.5%,
+      oklch(0.76 0.08 30) 55%,
+      oklch(0.68 0.081 25.8) 77.5%,
+      oklch(0.6 0.08 20) 100%
+    );
+  }
+}
+
+@utility radial-gunmetal {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.5 0.015 260) 0%,
+      oklch(0.387 0.015 263.1) 27.5%,
+      oklch(0.34 0.015 264.4) 41.3%,
+      oklch(0.32 0.015 265) 55%,
+      oklch(0.357 0.017 260.6) 77.5%,
+      oklch(0.42 0.02 255) 100%
+    );
+    print-color-adjust: exact;
+  }
+}
+
+@utility radial-bronze {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.78 0.09 70) 0%,
+      oklch(0.669 0.091 63.1) 27.5%,
+      oklch(0.56 0.09 58) 55%,
+      oklch(0.459 0.077 54.9) 77.5%,
+      oklch(0.36 0.06 50) 100%
+    );
+  }
+}
+
+@utility radial-mercury {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.97 0.005 260) 0%,
+      oklch(0.864 0.011 276.7) 27.5%,
+      oklch(0.819 0.014 279.2) 41.3%,
+      oklch(0.8 0.015 280) 55%,
+      oklch(0.814 0.014 271.7) 66.3%,
+      oklch(0.849 0.014 249.4) 77.5%,
+      oklch(0.93 0.02 210) 100%
+    );
+  }
+}
+
+@utility radial-prism {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.88 0.063 20) 0%,
+      oklch(0.905 0.067 86.7) 27.5%,
+      oklch(0.916 0.088 103.4) 41.3%,
+      oklch(0.92 0.1 110) 55%,
+      oklch(0.918 0.097 112.5) 60.6%,
+      oklch(0.913 0.086 117) 66.3%,
+      oklch(0.897 0.054 141) 77.5%,
+      oklch(0.878 0.048 203.1) 88.8%,
+      oklch(0.86 0.081 235) 100%
+    );
+  }
+}
+
+@utility radial-soap-film {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.92 0.06 320) 0%,
+      oklch(0.926 0.025 216.8) 27.5%,
+      oklch(0.929 0.048 183.1) 41.3%,
+      oklch(0.93 0.06 170) 55%,
+      oklch(0.929 0.059 155.3) 66.3%,
+      oklch(0.926 0.056 134.8) 77.5%,
+      oklch(0.92 0.07 95) 100%
+    );
+  }
+}
+
+@utility radial-bottle {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.75 0.11 155) 0%,
+      oklch(0.633 0.105 159.9) 27.5%,
+      oklch(0.52 0.1 165) 55%,
+      oklch(0.47 0.094 166.9) 66.3%,
+      oklch(0.422 0.085 168.4) 77.5%,
+      oklch(0.33 0.063 172) 100%
+    );
+  }
+}
+
+@utility radial-smoked {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.6 0.01 70) 0%,
+      oklch(0.475 0.011 63.8) 27.5%,
+      oklch(0.36 0.012 60) 55%,
+      oklch(0.275 0.011 56.2) 77.5%,
+      oklch(0.2 0.01 50) 100%
+    );
+  }
+}
+
+@utility radial-opal {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.96 0.02 200) 0%,
+      oklch(0.941 0.022 303) 27.5%,
+      oklch(0.93 0.04 320) 55%,
+      oklch(0.932 0.034 325.6) 66.3%,
+      oklch(0.938 0.022 351.7) 77.5%,
+      oklch(0.95 0.035 80) 100%
+    );
+  }
+}
+
+@utility radial-cobalt-glass {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.68 0.15 255) 0%,
+      oklch(0.579 0.193 261.4) 27.5%,
+      oklch(0.529 0.212 263.5) 41.3%,
+      oklch(0.48 0.22 265) 55%,
+      oklch(0.389 0.197 267.2) 77.5%,
+      oklch(0.3 0.16 270) 100%
+    );
+  }
+}
+
+@utility radial-newsprint-fade {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.95 0.008 95) 0%,
+      oklch(0.926 0.009 92.4) 27.5%,
+      oklch(0.9 0.01 90) 55%,
+      oklch(0.871 0.011 87.4) 77.5%,
+      oklch(0.84 0.012 85) 100%
+    );
+  }
+}
+
+@utility radial-parchment {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.97 0.025 88) 0%,
+      oklch(0.951 0.033 84.8) 27.5%,
+      oklch(0.93 0.04 82) 55%,
+      oklch(0.901 0.047 78.3) 77.5%,
+      oklch(0.87 0.055 75) 100%
+    );
+  }
+}
+
+@utility radial-washed-blue {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.97 0.012 240) 0%,
+      oklch(0.946 0.021 243.1) 27.5%,
+      oklch(0.92 0.03 245) 55%,
+      oklch(0.891 0.038 247.7) 77.5%,
+      oklch(0.86 0.045 250) 100%
+    );
+  }
+}
+
+@utility radial-blotting {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.95 0.025 350) 0%,
+      oklch(0.926 0.032 355.6) 27.5%,
+      oklch(0.9 0.04 0) 55%,
+      oklch(0.871 0.047 5.4) 77.5%,
+      oklch(0.84 0.055 10) 100%
+    );
+  }
+}
+
+@utility radial-graph {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.97 0.02 165) 0%,
+      oklch(0.951 0.027 162.2) 27.5%,
+      oklch(0.93 0.035 160) 55%,
+      oklch(0.901 0.042 157.3) 77.5%,
+      oklch(0.87 0.05 155) 100%
+    );
+  }
+}
+
+@utility radial-envelope {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.94 0.035 65) 0%,
+      oklch(0.911 0.043 61.2) 27.5%,
+      oklch(0.88 0.05 58) 55%,
+      oklch(0.841 0.055 53.9) 77.5%,
+      oklch(0.8 0.06 50) 100%
+    );
+  }
+}
+
+@utility radial-two-tone-pop {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.65 0.24 5) 0%,
+      oklch(0.636 0.216 357) 6.9%,
+      oklch(0.62 0.198 345.8) 13.8%,
+      oklch(0.588 0.19 318.9) 27.5%,
+      oklch(0.561 0.211 297.5) 41.3%,
+      oklch(0.55 0.22 285) 55%,
+      oklch(0.555 0.211 276.8) 66.3%,
+      oklch(0.569 0.202 269.8) 77.5%,
+      oklch(0.585 0.194 262.8) 88.8%,
+      oklch(0.593 0.191 259) 94.4%,
+      oklch(0.597 0.19 257) 97.2%,
+      oklch(0.6 0.19 255) 100%
+    );
+  }
+}
+
+@utility radial-racing {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.62 0.24 27) 0%,
+      oklch(0.636 0.229 29) 6.9%,
+      oklch(0.652 0.219 31.1) 13.8%,
+      oklch(0.684 0.199 36.1) 27.5%,
+      oklch(0.75 0.166 50) 55%,
+      oklch(0.824 0.149 71.5) 77.5%,
+      oklch(0.9 0.158 95) 100%
+    );
+  }
+}
+
+@utility radial-club {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.7 0.25 335) 0%,
+      oklch(0.655 0.244 324.6) 13.8%,
+      oklch(0.606 0.251 313.7) 27.5%,
+      oklch(0.566 0.257 304) 41.3%,
+      oklch(0.554 0.256 299.5) 48.1%,
+      oklch(0.55 0.25 295) 55%,
+      oklch(0.557 0.236 290.3) 60.6%,
+      oklch(0.577 0.214 284.9) 66.3%,
+      oklch(0.644 0.159 268.5) 77.5%,
+      oklch(0.726 0.12 236.3) 88.8%,
+      oklch(0.765 0.121 216.2) 94.4%,
+      oklch(0.783 0.127 207.3) 97.2%,
+      oklch(0.8 0.136 200) 100%
+    );
+  }
+}
+
+@utility radial-acid {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.95 0.2 115) 0%,
+      oklch(0.928 0.199 123) 13.8%,
+      oklch(0.906 0.203 131.2) 27.5%,
+      oklch(0.884 0.207 138.5) 41.3%,
+      oklch(0.86 0.2 145) 55%,
+      oklch(0.834 0.18 152.3) 66.3%,
+      oklch(0.806 0.155 162.8) 77.5%,
+      oklch(0.778 0.135 177.5) 88.8%,
+      oklch(0.764 0.129 186.2) 94.4%,
+      oklch(0.757 0.128 190.6) 97.2%,
+      oklch(0.75 0.127 195) 100%
+    );
+  }
+}
+
+@utility radial-deckchair {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.62 0.2 255) 0%,
+      oklch(0.643 0.184 250.9) 6.9%,
+      oklch(0.666 0.17 245.7) 13.8%,
+      oklch(0.713 0.147 232.3) 27.5%,
+      oklch(0.736 0.139 224.5) 34.4%,
+      oklch(0.759 0.132 216.4) 41.3%,
+      oklch(0.78 0.126 208.2) 48.1%,
+      oklch(0.8 0.12 200) 55%,
+      oklch(0.819 0.112 191.8) 60.6%,
+      oklch(0.836 0.102 183) 66.3%,
+      oklch(0.868 0.082 159) 77.5%,
+      oklch(0.899 0.079 125.6) 88.8%,
+      oklch(0.93 0.1 100) 100%
+    );
+  }
+}
+
+@utility radial-loud {
+  && {
+    background-image: radial-gradient(
+      circle farthest-corner at var(--glowyx-gradient-at, 30% 20%),
+      oklch(0.88 0.18 95) 0%,
+      oklch(0.867 0.172 90.4) 3.4%,
+      oklch(0.855 0.165 84.9) 6.9%,
+      oklch(0.83 0.159 71.9) 13.8%,
+      oklch(0.779 0.175 45.9) 27.5%,
+      oklch(0.729 0.204 28) 41.3%,
+      oklch(0.704 0.212 21.3) 48.1%,
+      oklch(0.68 0.211 15) 55%,
+      oklch(0.634 0.195 359.6) 66.3%,
+      oklch(0.589 0.185 338.5) 77.5%,
+      oklch(0.545 0.201 316.2) 88.8%,
+      oklch(0.522 0.218 307.1) 94.4%,
+      oklch(0.5 0.24 300) 100%
+    );
+  }
+}
