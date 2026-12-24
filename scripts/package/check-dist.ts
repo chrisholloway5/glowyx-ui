@@ -7,7 +7,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, relative, sep } from "node:path";
 import { startsWithUseClient } from "../registry/lib.ts";
-import { type Exports, entryPointProblems } from "./entry-points.ts";
+import { type Exports, entryPointProblems, exportedNames, extraNames } from "./entry-points.ts";
 import { unscopedSelectors } from "./scope-css.ts";
 import { serverSafeProblems } from "./server-safe.ts";
 
@@ -144,13 +144,10 @@ if (existsSync(join(dist, "theme.css"))) {
 }
 
 // Public API: everything the docs' props tables and users import.
-const declared = new Set<string>();
 const indexTypes = existsSync(join(dist, "index.d.ts"))
   ? readFileSync(join(dist, "index.d.ts"), "utf8")
   : "";
-for (const [, names] of indexTypes.matchAll(/export\s*(?:type\s*)?\{([^}]*)\}/g)) {
-  for (const name of (names ?? "").split(",")) declared.add(name.replace(/^\s*type\s+/, "").trim());
-}
+const declared = new Set(exportedNames(indexTypes));
 const api = [
   "Button",
   "buttonVariants",
@@ -531,11 +528,37 @@ for (const name of declared) {
   if (name && !listed.has(name)) problems.push(`api lacks ${name}`);
 }
 
-const manifest: { exports: Exports } = JSON.parse(
+const manifest: { version: string; exports: Exports } = JSON.parse(
   readFileSync(join(dist, "..", "package.json"), "utf8"),
 );
 const written = new Set(["./package.json", ...files.map((file) => `./${rel(file)}`)]);
 problems.push(...entryPointProblems(manifest.exports, indexJs, written));
+
+// A path gives everything its file exports, so a helper in a component's file would be public API.
+const pathTypes = new Map(
+  Object.entries(manifest.exports).flatMap(([path, entry]) => {
+    const types = typeof entry === "string" ? undefined : entry.types;
+    if (!types || !written.has(types)) return [];
+    return [[path, readFileSync(join(dist, "..", types), "utf8")] as const];
+  }),
+);
+const extras = new Set(extraNames(pathTypes, indexTypes));
+// Two are still to be settled, one way or the other. They are excused only until the version is a
+// real one.
+const unsettled = new Set(
+  manifest.version === "0.0.0" ? ["./menu menuContentClasses", "./toggle toggleVariants"] : [],
+);
+for (const extra of extras) {
+  if (!unsettled.has(extra)) {
+    const [path, name] = extra.split(" ");
+    problems.push(
+      `package.json's "${path}" makes ${name} public: export it from the index, or move it to src/lib`,
+    );
+  }
+}
+for (const extra of unsettled) {
+  if (!extras.has(extra)) problems.push(`check-dist.ts no longer needs to excuse "${extra}"`);
+}
 
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);

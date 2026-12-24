@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entryPointProblems } from "./entry-points.ts";
+import { entryPointProblems, exportedNames, extraNames } from "./entry-points.ts";
 
 const index =
   'export { Button } from "./components/ui/button.js";\nexport { Card, CardTitle, } from "./components/ui/card.js";\n';
@@ -88,5 +88,54 @@ describe("entryPointProblems", () => {
     expect(entryPointProblems(good, twice, files)).toContain(
       'dist/index.js takes from two modules called "button"',
     );
+  });
+});
+
+describe("exportedNames", () => {
+  it("reads every way a .d.ts names an export", () => {
+    const types = `import { type VariantProps } from "x";
+export { Button, type ButtonProps, } from "./button.js";
+export type { ToggleOwnProps };
+export { a as b };
+export declare const Menu: typeof Base.Root;
+export declare function useInView(): boolean;
+export interface MenuProps extends Base.Props {
+    export?: string;
+}
+export type Side = "left" | "right";
+declare const own: number;
+export {};
+`;
+    expect(exportedNames(types)).toEqual([
+      "Button",
+      "ButtonProps",
+      "ToggleOwnProps",
+      "b",
+      "Menu",
+      "useInView",
+      "MenuProps",
+      "Side",
+    ]);
+  });
+
+  it("takes an export that it can't read the names of for a name of its own", () => {
+    expect(exportedNames('export * from "./a.js";\nexport default Button;\n')).toEqual([
+      "*",
+      "default",
+    ]);
+  });
+});
+
+describe("extraNames", () => {
+  const barrel = 'export { Menu, type MenuProps } from "./components/ui/menu.js";\n';
+
+  it("passes a path that gives nothing the barrel lacks", () => {
+    const menu = "export declare const Menu: 1;\nexport type MenuProps = {};\n";
+    expect(extraNames(new Map([["./menu", menu]]), barrel)).toEqual([]);
+  });
+
+  it("names what a path gives and the barrel doesn't", () => {
+    const menu = "export declare const Menu: 1;\nexport declare const menuClasses: string;\n";
+    expect(extraNames(new Map([["./menu", menu]]), barrel)).toEqual(["./menu menuClasses"]);
   });
 });

@@ -52,3 +52,30 @@ export function entryPointProblems(
   }
   return problems;
 }
+
+/** The names a .d.ts file exports, as tsc writes it. */
+export function exportedNames(types: string): string[] {
+  const statement =
+    /^export (?:(?:type )?\{([^}]*)\}|(\*|default\b)|(?:declare )?(?:abstract )?[a-z]+ ([\w$]+))/gm;
+  return Array.from(types.matchAll(statement), ([, list, whole, name]) =>
+    list === undefined
+      ? [whole ?? name ?? ""]
+      : list.split(",").map((each) => each.replace(/^\s*type\s|^.*\sas\s/g, "").trim()),
+  )
+    .flat()
+    .filter((name) => name !== "");
+}
+
+/**
+ * What a path gives and the barrel doesn't, as "./menu menuClasses". Whatever a path gives is public,
+ * so a helper that two components share belongs in a file of its own in lib/, which has no path.
+ * `entries` holds the types of each path.
+ */
+export function extraNames(entries: ReadonlyMap<string, string>, index: string): string[] {
+  const barrel = new Set(exportedNames(index));
+  return Array.from(entries, ([path, types]) =>
+    exportedNames(types)
+      .filter((name) => !barrel.has(name))
+      .map((name) => `${path} ${name}`),
+  ).flat();
+}
