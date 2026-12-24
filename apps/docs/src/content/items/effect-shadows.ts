@@ -31,7 +31,7 @@ export default {
     {
       id: "theme-shadows",
       title: "The theme's own shadows",
-      text: "The file also has the shadow variables of the theme as classes: `shadow-step-xs` to `shadow-step-2xl`, `shadow-inset-sm` to `shadow-inset-lg`, and by what they are for, `shadow-role-control`, `shadow-role-card`, `shadow-role-popup`, `shadow-role-dialog`, `shadow-role-floating` and `shadow-role-drag`. A theme that changes `--glowyx-shadow-popup` changes `shadow-role-popup` with it.",
+      text: "The file also has the shadow variables of the theme as classes: `shadow-step-xs` to `shadow-step-2xl`, `shadow-inset-sm` to `shadow-inset-lg`, and by what they are for, `shadow-role-control`, `shadow-role-card`, `shadow-role-popup`, `shadow-role-dialog`, `shadow-role-floating` and `shadow-role-drag`. A theme that changes `--glowyx-shadow-popup` changes `shadow-role-popup` with it. The roles look like the components do, so but for `drag` they don't follow `--shadow-color` and `--glowyx-shadow-strength` until a theme gives them a shadow that does.",
     },
   ],
   examples: [

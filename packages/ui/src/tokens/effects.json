@@ -12,7 +12,7 @@
     },
     "glowyx-shadow-strength": {
       "type": "number",
-      "description": "How strong all shadows are: 0 for none, 2 for twice as strong. At night they are doubled anyway.",
+      "description": "How strong the shadow steps and the ready shadows are: 0 for none, 2 for twice as strong. At night they are doubled anyway.",
       "derives": "1"
     },
     "glowyx-shadow-hard": {

@@ -23,7 +23,7 @@ export default {
     {
       id: "variables",
       title: "Colour and width",
-      text: "The lines have the theme's colours: `--border`, `--primary` and the glow colours. `--glowyx-edge-color` gives one line another, `--glowyx-line` another width.",
+      text: "The lines have the theme's colours: `--border`, `--primary` and the glow colours. `--glowyx-edge-color` gives one line another, `--glowyx-line` another width. `dashed`, `stitched`, `dotted`, `corners` and `brackets` know the corners from `rounded-none` to `rounded-2xl`: for any other, say it in `--glowyx-edge-radius` too. On a border wider than 1px, `--glowyx-edge-out` is its width.",
       code: '<div className="edge-dashed rounded-xl p-6 [--glowyx-edge-color:var(--primary)] [--glowyx-line:2px]" />',
     },
   ],

@@ -29,5 +29,5 @@ export default {
   ],
   examples: ["effect-gradients-all", "effect-gradients-cover", "effect-gradients-radial"],
   accessibility:
-    "Forced colours and most printers leave a background picture out, and the words on it then have the page's own colours. Never let a gradient alone say that something is chosen.",
+    "In forced colours the picture is gone, and the words have the system's colours. On paper a browser leaves it out too, but for the seven with white text, which ask to be printed. Never let a gradient alone say that something is chosen.",
 } as const satisfies Item;

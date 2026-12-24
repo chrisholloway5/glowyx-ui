@@ -19,7 +19,7 @@ export default {
     {
       id: "text",
       title: "What may stand on it",
-      text: "Text in the colour that the class brings has a contrast of 4.5:1 over pure black and pure white, and so over every photo. Muted text has it on `glass-thick-card` only, and coloured text needs a solid surface. On `dark` in a light page, add the class `dark` beside it, so that what is inside takes its colours for the night.",
+      text: "Text in the colour that the class brings has a contrast of 4.5:1 over pure black and pure white, and so over every photo. Muted text has it on `glass-thick-card` only, and coloured text needs a solid surface. `dark` on a light page wants the class `dark` beside it, and `light` on a dark page the class `light`, so that buttons and links inside take the colours of that mode.",
       code: '<div className="glass-medium-dark dark rounded-lg p-4" />',
     },
     {
