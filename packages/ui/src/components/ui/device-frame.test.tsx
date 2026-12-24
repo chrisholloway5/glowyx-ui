@@ -70,6 +70,12 @@ it("scrolls by keyboard while what is in it stays out of reach", () => {
     </DeviceFrame>,
   );
   expect(part("scroller")).not.toHaveAttribute("tabindex");
+  rerender(
+    <DeviceFrame interactive>
+      <DeviceFrameScreen scroll>Text</DeviceFrameScreen>
+    </DeviceFrame>,
+  );
+  expect(part("scroller")).not.toHaveAttribute("tabindex");
 });
 
 it("knows the scale of its content on the server", () => {

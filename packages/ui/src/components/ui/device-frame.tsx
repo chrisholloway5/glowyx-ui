@@ -484,7 +484,8 @@ export const DeviceFrameScreen = forwardRef<HTMLElement, DeviceFrameScreenProps>
         <div
           data-slot="device-frame-scroller"
           {...named}
-          tabIndex={label || !isPicture ? 0 : undefined}
+          // Without a name, a stop of Tab would say nothing.
+          tabIndex={label ? 0 : undefined}
           className="size-full overflow-y-auto overscroll-contain focus-visible:outline-hidden focus-visible:inset-ring-[3px] focus-visible:inset-ring-ring"
         >
           {content}

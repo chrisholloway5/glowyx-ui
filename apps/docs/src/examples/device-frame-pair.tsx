@@ -17,7 +17,10 @@ function Week() {
         <div className="flex min-h-72 items-end gap-3 rounded-3xl bg-muted p-6 @3xl:gap-8 @3xl:p-10">
           {days.map(({ day, hours }) => (
             <div key={day} className="flex h-full flex-1 flex-col justify-end gap-3 text-center">
-              <div className="rounded-xl bg-primary" style={{ height: `${hours * 10}%` }} />
+              <div
+                className="rounded-xl bg-primary forced-colors:bg-[CanvasText]"
+                style={{ height: `${hours * 10}%` }}
+              />
               <span className="text-muted-foreground @3xl:text-2xl">{day}</span>
             </div>
           ))}
