@@ -74,6 +74,37 @@ for (const mode of ["light", "dark"] as const) {
   });
 }
 
+for (const [setting, css] of [
+  ["twice the text size", "html { font-size: 200% }"],
+  [
+    "wide text spacing",
+    "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important }",
+  ],
+] as const) {
+  for (const width of [320, 360]) {
+    test(`the home page's hero shows all its text at ${width}px with ${setting}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      await page.addStyleTag({ content: css });
+      const hero = page.locator("section", { has: page.locator("h1") });
+      // The hero cuts off what reaches past it, so nothing scrolls into view.
+      const ends = await hero.evaluate(async (section) => {
+        await document.fonts.ready;
+        return [...section.querySelectorAll("h1, p, a")].map((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const right = Math.max(...[...range.getClientRects()].map((rect) => rect.right));
+          return { text: el.textContent, right: Math.max(right, el.getBoundingClientRect().right) };
+        });
+      });
+      expect(ends).toHaveLength(4);
+      for (const { text, right } of ends) expect(right, `${text}`).toBeLessThanOrEqual(width);
+    });
+  }
+}
+
 test("the home page's moving light and heading stop and go on with a button", async ({ page }) => {
   await page.goto("/");
   const states = () =>

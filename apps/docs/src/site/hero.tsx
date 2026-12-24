@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { Aurora, Button, buttonVariants, GradientText } from "glowyx-ui";
 import { Pause, Play } from "lucide-react";
 import Link from "next/link";
@@ -12,7 +13,8 @@ export function Hero() {
     <section className="relative isolate overflow-hidden border-border border-b">
       <Aurora paused={paused} />
       <div className="mx-auto flex max-w-5xl flex-col items-start gap-8 px-4 py-24 sm:px-6 sm:py-36">
-        <h1 className="max-w-4xl font-extrabold font-stretch-expanded text-5xl leading-none tracking-tight sm:text-7xl">
+        {/* The section cuts off what is too wide for it, so the size also follows the window's. */}
+        <h1 className="wrap-break-word max-w-4xl font-extrabold font-stretch-expanded text-[min(3rem,11vw)] leading-none tracking-tight sm:text-[min(4.5rem,11vw)]">
           Build something <GradientText paused={paused}>brilliant</GradientText>
         </h1>
         <p className="max-w-2xl text-foreground text-lg sm:text-xl">
@@ -25,7 +27,11 @@ export function Hero() {
           </Link>
           <Link
             href="/docs/components/"
-            className={buttonVariants({ variant: "outline", size: "lg" })}
+            // With large text on a phone the label is wider than the window: then it wraps.
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "h-auto min-h-11 shrink whitespace-normal py-2 text-center",
+            )}
           >
             Browse components
           </Link>
