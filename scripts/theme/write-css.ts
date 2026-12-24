@@ -1,6 +1,6 @@
 /**
- * The CSS that is written from the list of variables: tokens.css and theme-only.css whole, and the rule
- * of a theme. How the modes and themes nest is said in the first comment of tokens.css.
+ * The CSS that is written from the list of variables: tokens.css, theme.css and theme-only.css whole, and
+ * the rule of a theme. How the modes and themes nest is said in the first comment of tokens.css.
  */
 import { withChartText } from "./chart-text.ts";
 import {
@@ -242,6 +242,43 @@ function utilityLines(groups: readonly TokenGroup[]): string[] {
   ];
 }
 
+/** What both ways into Tailwind have: the tokens, and the names that its classes are made from. */
+function themeLines(groups: readonly TokenGroup[]): string {
+  return `@import "./tokens.css";
+
+/* Default: a colour or corner that the app gives in a @theme of its own wins, before or after this. */
+@theme default inline {
+${utilityLines(groups).join("\n")}
+}`;
+}
+
+/** packages/ui/src/styles/theme.css. */
+export function themeCss(groups: readonly TokenGroup[]): string {
+  return `/*
+ * Tailwind v4 route: \`@import "tailwindcss"; @import "glowyx-ui/theme.css";\`
+ * Adds the tokens and the token utilities (bg-primary, rounded-lg …), and tells
+ * Tailwind to scan this package for class names. The app's own \`dark:\` classes
+ * keep following whatever they followed: ours read the tokens instead.
+ *
+ * Written by \`npm run sync\` from packages/ui/src/tokens. Don't edit it.
+ */
+${themeLines(groups)}
+
+/*
+ * The classes of every component. Not in one line for the whole folder: that one counts in node_modules
+ * alone, and the package may be a folder of the app. The icons are path data and nothing else: their one
+ * class is in lib. theme-only.css has the same theme, and isn't imported here for its last line, which
+ * stops Tailwind 4.0.
+ */
+@source "./components/charts/*.js";
+@source "./components/effects/*.js";
+@source "./components/icons/*.js";
+@source "./components/ui/*.js";
+@source "./hooks/*.js";
+@source "./lib/*.js";
+`;
+}
+
 /** packages/ui/src/styles/theme-only.css. */
 export function themeOnlyCss(groups: readonly TokenGroup[]): string {
   return `/*
@@ -251,12 +288,7 @@ export function themeOnlyCss(groups: readonly TokenGroup[]): string {
  *
  * Written by \`npm run sync\` from packages/ui/src/tokens. Don't edit it.
  */
-@import "./tokens.css";
-
-/* Default: a colour or corner that the app gives in a @theme of its own wins, before or after this. */
-@theme default inline {
-${utilityLines(groups).join("\n")}
-}
+${themeLines(groups)}
 
 /*
  * A line for one file makes Tailwind read every other file in the same folder too, unless the app

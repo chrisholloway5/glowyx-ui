@@ -3,13 +3,379 @@
  * Adds the tokens and the token utilities (bg-primary, rounded-lg …), and tells
  * Tailwind to scan this package for class names. The app's own `dark:` classes
  * keep following whatever they followed: ours read the tokens instead.
+ *
+ * Written by `npm run sync` from packages/ui/src/tokens. Don't edit it.
  */
-@import "./theme-only.css";
+@import "./tokens.css";
+
+/* Default: a colour or corner that the app gives in a @theme of its own wins, before or after this. */
+@theme default inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-glow-1: var(--glow-1);
+  --color-glow-2: var(--glow-2);
+  --color-glow-3: var(--glow-3);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-9: var(--chart-9);
+  --color-chart-10: var(--chart-10);
+  --color-chart-11: var(--chart-11);
+  --color-chart-12: var(--chart-12);
+  --color-chart-scale-1: var(--chart-scale-1);
+  --color-chart-scale-2: var(--chart-scale-2);
+  --color-chart-scale-3: var(--chart-scale-3);
+  --color-chart-scale-4: var(--chart-scale-4);
+  --color-chart-scale-5: var(--chart-scale-5);
+  --color-chart-scale-6: var(--chart-scale-6);
+  --color-chart-scale-7: var(--chart-scale-7);
+  --color-chart-diverging-1: var(--chart-diverging-1);
+  --color-chart-diverging-2: var(--chart-diverging-2);
+  --color-chart-diverging-3: var(--chart-diverging-3);
+  --color-chart-diverging-4: var(--chart-diverging-4);
+  --color-chart-diverging-5: var(--chart-diverging-5);
+  --color-chart-diverging-6: var(--chart-diverging-6);
+  --color-chart-diverging-7: var(--chart-diverging-7);
+  --color-chart-on-1: var(--chart-on-1);
+  --color-chart-on-2: var(--chart-on-2);
+  --color-chart-on-3: var(--chart-on-3);
+  --color-chart-on-4: var(--chart-on-4);
+  --color-chart-on-5: var(--chart-on-5);
+  --color-chart-on-6: var(--chart-on-6);
+  --color-chart-on-7: var(--chart-on-7);
+  --color-chart-on-8: var(--chart-on-8);
+  --color-chart-on-9: var(--chart-on-9);
+  --color-chart-on-10: var(--chart-on-10);
+  --color-chart-on-11: var(--chart-on-11);
+  --color-chart-on-12: var(--chart-on-12);
+  --color-chart-scale-on-1: var(--chart-scale-on-1);
+  --color-chart-scale-on-2: var(--chart-scale-on-2);
+  --color-chart-scale-on-3: var(--chart-scale-on-3);
+  --color-chart-scale-on-4: var(--chart-scale-on-4);
+  --color-chart-scale-on-5: var(--chart-scale-on-5);
+  --color-chart-scale-on-6: var(--chart-scale-on-6);
+  --color-chart-scale-on-7: var(--chart-scale-on-7);
+  --color-chart-diverging-on-1: var(--chart-diverging-on-1);
+  --color-chart-diverging-on-2: var(--chart-diverging-on-2);
+  --color-chart-diverging-on-3: var(--chart-diverging-on-3);
+  --color-chart-diverging-on-4: var(--chart-diverging-on-4);
+  --color-chart-diverging-on-5: var(--chart-diverging-on-5);
+  --color-chart-diverging-on-6: var(--chart-diverging-on-6);
+  --color-chart-diverging-on-7: var(--chart-diverging-on-7);
+  --color-chart-up: var(--chart-up, var(--success));
+  --color-chart-down: var(--chart-down, var(--destructive));
+  --color-chart-neutral: var(--chart-neutral, var(--muted-foreground));
+  --color-chart-target: var(--chart-target, var(--foreground));
+  --color-chart-other: var(--chart-other, var(--muted-foreground));
+  --color-chart-grid: var(--chart-grid, var(--border));
+  --color-chart-axis: var(--chart-axis, var(--muted-foreground));
+  --color-chart-cursor: var(--chart-cursor, var(--foreground));
+  --color-chart-band: var(--chart-band, color-mix(in oklab, var(--foreground) 6%, transparent));
+  --color-code-foreground: var(--code-foreground, var(--foreground));
+  --color-code-line: var(--code-line, var(--border));
+  --color-code-line-number: var(--code-line-number, var(--muted-foreground));
+  --color-code-mark: var(--code-mark, color-mix(in oklab, var(--primary) 8%, var(--card)));
+  --color-code-comment: var(--code-comment, var(--muted-foreground));
+  --color-code-punctuation: var(--code-punctuation, var(--muted-foreground));
+  --color-code-keyword: var(
+    --code-keyword,
+    color-mix(in oklab, var(--primary) 70%, var(--foreground))
+  );
+  --color-code-string: var(
+    --code-string,
+    color-mix(in oklab, var(--chart-2) 50%, var(--foreground))
+  );
+  --color-code-number: var(
+    --code-number,
+    color-mix(in oklab, var(--chart-3) 50%, var(--foreground))
+  );
+  --color-code-type: var(--code-type, color-mix(in oklab, var(--chart-4) 50%, var(--foreground)));
+  --color-code-property: var(
+    --code-property,
+    color-mix(in oklab, var(--chart-5) 50%, var(--foreground))
+  );
+  --color-code-function: var(
+    --code-function,
+    color-mix(in oklab, var(--info) 50%, var(--foreground))
+  );
+  --color-code-tag: var(
+    --code-tag,
+    var(--code-keyword, color-mix(in oklab, var(--primary) 70%, var(--foreground)))
+  );
+  --color-code-variable: var(--code-variable, var(--foreground));
+  --color-code-inserted: var(
+    --code-inserted,
+    var(--success-text, color-mix(in oklab, var(--success) 60%, var(--foreground)))
+  );
+  --color-code-deleted: var(
+    --code-deleted,
+    var(--destructive-text, color-mix(in oklab, var(--destructive) 70%, var(--foreground)))
+  );
+  --color-surface-sunken: var(
+    --surface-sunken,
+    color-mix(in oklab, var(--muted) 60%, var(--background))
+  );
+  --color-surface-raised: var(--surface-raised, var(--card));
+  --color-surface-inverse: var(--surface-inverse, var(--foreground));
+  --color-surface-inverse-foreground: var(--surface-inverse-foreground, var(--background));
+  --color-surface-hover: var(
+    --surface-hover,
+    color-mix(in oklab, var(--foreground) 5%, var(--card))
+  );
+  --color-surface-selected: var(
+    --surface-selected,
+    color-mix(in oklab, var(--primary) 12%, var(--card))
+  );
+  --color-surface-selected-foreground: var(--surface-selected-foreground, var(--foreground));
+  --color-surface-disabled: var(--surface-disabled, var(--muted));
+  --color-link-hover: var(
+    --link-hover,
+    var(--primary-text, color-mix(in oklab, var(--primary) 70%, var(--foreground)))
+  );
+  --color-link-visited: var(
+    --link-visited,
+    color-mix(
+      in oklab,
+      color-mix(in oklab, var(--primary) 60%, var(--destructive)) 70%,
+      var(--foreground)
+    )
+  );
+  --color-selection-foreground: var(--selection-foreground, var(--primary-foreground));
+  --color-highlight-foreground: var(--highlight-foreground, var(--foreground));
+  --color-subtle-foreground: var(--subtle-foreground, var(--muted-foreground));
+  --color-disabled-foreground: var(
+    --disabled-foreground,
+    color-mix(in oklab, var(--muted-foreground) 75%, var(--background))
+  );
+  --color-icon-muted: var(--icon-muted, var(--muted-foreground));
+  --color-border-strong: var(--border-strong, var(--input));
+  --color-border-subtle: var(
+    --border-subtle,
+    color-mix(in oklab, var(--border) 60%, var(--background))
+  );
+  --color-border-hover: var(--border-hover, var(--input));
+  --color-field-fill-hover: var(--field-fill-hover, var(--background));
+  --color-field-line-hover: var(--field-line-hover, var(--ring));
+  --color-field-disabled: var(--field-disabled, var(--muted));
+  --color-focus-gap: var(--focus-gap, var(--background));
+  --color-track-fill: var(--track-fill, var(--primary));
+  --color-skeleton-shine: var(--skeleton-shine, var(--background));
+  --color-scrollbar-track: var(--scrollbar-track, transparent);
+  --color-scrollbar-thumb: var(--scrollbar-thumb, var(--input));
+  --color-scrollbar-thumb-hover: var(--scrollbar-thumb-hover, var(--muted-foreground));
+  --color-chip-foreground: var(--chip-foreground, var(--secondary-foreground));
+  --color-popup-line: var(--popup-line, var(--border));
+  --color-sidebar: var(--sidebar, var(--card));
+  --color-sidebar-foreground: var(--sidebar-foreground, var(--card-foreground));
+  --color-sidebar-primary: var(--sidebar-primary, var(--primary));
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground, var(--primary-foreground));
+  --color-sidebar-accent: var(--sidebar-accent, var(--accent));
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground, var(--accent-foreground));
+  --color-sidebar-border: var(--sidebar-border, var(--border));
+  --color-sidebar-ring: var(--sidebar-ring, var(--ring));
+  --color-primary-hover: var(--primary-hover, color-mix(in oklab, var(--primary) 90%, transparent));
+  --color-primary-active: var(
+    --primary-active,
+    color-mix(in oklab, var(--primary) 78%, var(--foreground))
+  );
+  --color-primary-soft: var(
+    --primary-soft,
+    color-mix(in oklab, var(--primary) 12%, var(--background))
+  );
+  --color-primary-soft-hover: var(
+    --primary-soft-hover,
+    color-mix(in oklab, var(--primary) 18%, var(--background))
+  );
+  --color-primary-soft-foreground: var(
+    --primary-soft-foreground,
+    color-mix(in oklab, var(--primary) 50%, var(--foreground))
+  );
+  --color-primary-line: var(
+    --primary-line,
+    color-mix(in oklab, var(--primary) 35%, var(--background))
+  );
+  --color-primary-text: var(
+    --primary-text,
+    color-mix(in oklab, var(--primary) 70%, var(--foreground))
+  );
+  --color-accent-hover: var(
+    --accent-hover,
+    color-mix(in oklab, var(--accent) 92%, var(--foreground))
+  );
+  --color-accent-active: var(
+    --accent-active,
+    color-mix(in oklab, var(--accent) 84%, var(--foreground))
+  );
+  --color-accent-soft: var(
+    --accent-soft,
+    color-mix(in oklab, var(--accent-foreground) 12%, var(--background))
+  );
+  --color-accent-soft-hover: var(
+    --accent-soft-hover,
+    color-mix(in oklab, var(--accent-foreground) 18%, var(--background))
+  );
+  --color-accent-soft-foreground: var(
+    --accent-soft-foreground,
+    color-mix(in oklab, var(--accent-foreground) 70%, var(--foreground))
+  );
+  --color-accent-line: var(
+    --accent-line,
+    color-mix(in oklab, var(--accent-foreground) 35%, var(--background))
+  );
+  --color-accent-text: var(
+    --accent-text,
+    color-mix(in oklab, var(--accent-foreground) 70%, var(--foreground))
+  );
+  --color-success-hover: var(
+    --success-hover,
+    color-mix(in oklab, var(--success) 90%, var(--foreground))
+  );
+  --color-success-active: var(
+    --success-active,
+    color-mix(in oklab, var(--success) 78%, var(--foreground))
+  );
+  --color-success-soft: var(
+    --success-soft,
+    color-mix(in oklab, var(--success) 12%, var(--background))
+  );
+  --color-success-soft-hover: var(
+    --success-soft-hover,
+    color-mix(in oklab, var(--success) 18%, var(--background))
+  );
+  --color-success-soft-foreground: var(
+    --success-soft-foreground,
+    color-mix(in oklab, var(--success) 50%, var(--foreground))
+  );
+  --color-success-line: var(
+    --success-line,
+    color-mix(in oklab, var(--success) 35%, var(--background))
+  );
+  --color-success-text: var(
+    --success-text,
+    color-mix(in oklab, var(--success) 60%, var(--foreground))
+  );
+  --color-warning-hover: var(
+    --warning-hover,
+    color-mix(in oklab, var(--warning) 94%, var(--warning-foreground))
+  );
+  --color-warning-active: var(
+    --warning-active,
+    color-mix(in oklab, var(--warning) 88%, var(--warning-foreground))
+  );
+  --color-warning-soft: var(
+    --warning-soft,
+    color-mix(in oklab, var(--warning) 12%, var(--background))
+  );
+  --color-warning-soft-hover: var(
+    --warning-soft-hover,
+    color-mix(in oklab, var(--warning) 18%, var(--background))
+  );
+  --color-warning-soft-foreground: var(
+    --warning-soft-foreground,
+    color-mix(in oklab, var(--warning) 35%, var(--foreground))
+  );
+  --color-warning-line: var(
+    --warning-line,
+    color-mix(in oklab, var(--warning) 35%, var(--background))
+  );
+  --color-warning-text: var(
+    --warning-text,
+    color-mix(in oklab, var(--warning) 35%, var(--foreground))
+  );
+  --color-info-hover: var(--info-hover, color-mix(in oklab, var(--info) 90%, var(--foreground)));
+  --color-info-active: var(--info-active, color-mix(in oklab, var(--info) 78%, var(--foreground)));
+  --color-info-soft: var(--info-soft, color-mix(in oklab, var(--info) 12%, var(--background)));
+  --color-info-soft-hover: var(
+    --info-soft-hover,
+    color-mix(in oklab, var(--info) 18%, var(--background))
+  );
+  --color-info-soft-foreground: var(
+    --info-soft-foreground,
+    color-mix(in oklab, var(--info) 50%, var(--foreground))
+  );
+  --color-info-line: var(--info-line, color-mix(in oklab, var(--info) 35%, var(--background)));
+  --color-info-text: var(--info-text, color-mix(in oklab, var(--info) 60%, var(--foreground)));
+  --color-destructive-hover: var(
+    --destructive-hover,
+    color-mix(in oklab, var(--destructive) 90%, transparent)
+  );
+  --color-destructive-active: var(
+    --destructive-active,
+    color-mix(in oklab, var(--destructive) 78%, var(--foreground))
+  );
+  --color-destructive-soft: var(
+    --destructive-soft,
+    color-mix(in oklab, var(--destructive) 12%, var(--background))
+  );
+  --color-destructive-soft-hover: var(
+    --destructive-soft-hover,
+    color-mix(in oklab, var(--destructive) 18%, var(--background))
+  );
+  --color-destructive-soft-foreground: var(
+    --destructive-soft-foreground,
+    color-mix(in oklab, var(--destructive) 50%, var(--foreground))
+  );
+  --color-destructive-line: var(
+    --destructive-line,
+    color-mix(in oklab, var(--destructive) 35%, var(--background))
+  );
+  --color-destructive-text: var(
+    --destructive-text,
+    color-mix(in oklab, var(--destructive) 70%, var(--foreground))
+  );
+  --color-secondary-hover: var(
+    --secondary-hover,
+    color-mix(in oklab, var(--secondary) 90%, var(--foreground))
+  );
+  --color-secondary-active: var(
+    --secondary-active,
+    color-mix(in oklab, var(--secondary) 84%, var(--foreground))
+  );
+  --color-muted-hover: var(--muted-hover, color-mix(in oklab, var(--muted) 90%, var(--foreground)));
+  --color-muted-active: var(
+    --muted-active,
+    color-mix(in oklab, var(--muted) 84%, var(--foreground))
+  );
+  /* Multiples, so that a --radius of 0 makes all four steps square. */
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: calc(var(--radius) * 0.875);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+}
 
 /*
- * The classes of every component. theme-only.css leaves this folder out, and the later lines bring the
- * scripts back. Not in one line for the whole folder: that one counts in node_modules alone, and the
- * package may be a folder of the app. The icons are path data and nothing else: their one class is in lib.
+ * The classes of every component. Not in one line for the whole folder: that one counts in node_modules
+ * alone, and the package may be a folder of the app. The icons are path data and nothing else: their one
+ * class is in lib. theme-only.css has the same theme, and isn't imported here for its last line, which
+ * stops Tailwind 4.0.
  */
 @source "./components/charts/*.js";
 @source "./components/effects/*.js";

@@ -84,7 +84,7 @@ If a piece can't pass a check for a good reason, its entry says so under `except
 
 ## Variables and themes
 
-Every CSS variable stands in one list: a file for each group in `packages/ui/src/tokens/`, and the `variables` of a component's entry for its own. `npm run sync` writes `tokens.css`, `theme-only.css`, `tokenNames`, the docs' table and the counts from them, and a mistake stops it. The comment in [scripts/theme/tokens.ts](../scripts/theme/tokens.ts) says what each field means.
+Every CSS variable stands in one list: a file for each group in `packages/ui/src/tokens/`, and the `variables` of a component's entry for its own. `npm run sync` writes `tokens.css`, `theme.css`, `theme-only.css`, `tokenNames`, the docs' table and the counts from them, and a mistake stops it. The comment in [scripts/theme/tokens.ts](../scripts/theme/tokens.ts) says what each field means.
 
 - **A group** is `src/tokens/<group>.json` with a `title`, a `description` and `tokens`. Each token has a `type`, a sentence that says what it is for, and one of three: `light` and `dark`, a `value` that is the same in both, or `derives`.
 - **`derives` is the usual one.** It is a default, such as `color-mix(in oklab, var(--primary) 12%, transparent)`, that stands behind the comma where the variable is read: `var(--primary-soft, color-mix(…))`. Declare it nowhere. At the root it would be worked out there, and stay light in a dark part of the page.
