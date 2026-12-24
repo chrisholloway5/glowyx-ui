@@ -12,7 +12,7 @@
       "!**/dist",
       "!**/out",
       "!**/.next",
-      "!apps/docs/public/r",
+      "!apps/docs/public",
       "!.github/assets",
       "!.superpowers"
     ]

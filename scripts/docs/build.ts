@@ -1,6 +1,6 @@
 /**
- * Builds the docs site end to end: the package, the registry into apps/docs/public/r,
- * then the static Next.js export in apps/docs/out. Environment:
+ * Builds the docs site end to end: the package, the registry into apps/docs/public/r, the other
+ * files beside it, then the static Next.js export in apps/docs/out. Environment:
  *   DOCS_BASE_PATH     URL prefix of the site, e.g. "/glowyx-ui" on GitHub Pages (default "")
  *   REGISTRY_BASE_URL  absolute URL the registry items point at (default http://localhost:4320)
  * With a base path, the address must end in it, and the result is checked for links outside the
@@ -34,6 +34,7 @@ run(process.execPath, [
   "--out",
   "apps/docs/public",
 ]);
+run(process.execPath, [join(repo, "scripts", "docs", "write-assets.ts")]);
 run("npm", ["run", "build", "-w", "docs"]);
 
 const flattened = await flattenSegmentDirs(out);

@@ -98,10 +98,21 @@ describe("generatedFiles", () => {
     expect(files.get(page("blocks"))).toContain('<Overview page="blocks" />');
     expect(files.get(page("fonts"))).toContain('<Overview page="fonts" />');
     expect(files.has(page("hooks"))).toBe(false);
+    expect(files.get(page("fonts"))).toContain('pageMetadata("/docs/fonts/")');
     const nav = files.get("generated/nav.ts") ?? "";
     expect(nav).toContain('"title":"Website templates","pages":[["blocks/pricing-3/","Pricing"]]');
     expect(nav).toContain('[["blocks/","Templates"], ["fonts/","Fonts"]]');
+    expect(nav).toContain('[["getting-started/","Getting started"]]');
     expect(nav).not.toContain("Three plans");
+  });
+
+  it("stops when two writers give the same file, and when one writes what Git would take in", () => {
+    const one = () => new Map([["generated/a.ts", ""]]);
+    expect(() => generatedFiles([], { one, two: one })).toThrow(
+      "pages/one.ts and pages/two.ts both write generated/a.ts",
+    );
+    for (const path of ["generated/nav.d.ts", "site/nav.ts", "app/docs/page.tsx"])
+      expect(() => generatedFiles([], { one: () => new Map([[path, ""]]) }), path).toThrow(path);
   });
 
   it("gives shared code no page", () => {
@@ -129,6 +140,15 @@ describe("writePages", () => {
     expect(existsSync(join(pages, "blocks", "pricing-3", "old.tsx"))).toBe(false);
     expect(existsSync(join(pages, "fonts", "jetbrains-mono"))).toBe(false);
     expect(writePages([block], src)).toMatchObject({ written: 0, removed: 0 });
+  });
+
+  it("removes a list that nobody writes any more, and leaves what stands in for one", () => {
+    mkdirSync(join(src, "generated", "panels"), { recursive: true });
+    writeFileSync(join(src, "generated", "panels", "old.tsx"), "");
+    writeFileSync(join(src, "generated", "nav.d.ts"), "");
+    writePages([block], src);
+    expect(existsSync(join(src, "generated", "panels"))).toBe(false);
+    expect(existsSync(join(src, "generated", "nav.d.ts"))).toBe(true);
   });
 
   it("leaves the site's own pages alone", () => {
