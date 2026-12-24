@@ -95,7 +95,8 @@ const between = (before: string, after: string) =>
 /** A caption is broken into lines for a screen, which mean nothing in a running text. */
 const flat = (text: string) =>
   text
-    .split(/\s*\n\s*/)
+    .split("\n")
+    .map((line) => line.trim())
     .filter(Boolean)
     .reduce((all, line) => (all ? all + between(all, line) + line : line), "");
 

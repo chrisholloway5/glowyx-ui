@@ -100,7 +100,13 @@ function readFilter<Row>(isNot: boolean, text: string, field: QueryField<Row>) {
   const whole = readCondition(isNot, text, field);
   if (whole) return whole;
   // An option that is gone takes only itself away.
-  const parts = text.match(/(?:"(?:\\.|[^"\\])*"|[^",])+/gs) ?? [];
+  const parts = [""];
+  let isQuoted = false;
+  for (const [sign] of text.matchAll(/\\.|./gs)) {
+    if (sign === '"') isQuoted = !isQuoted;
+    if (sign === "," && !isQuoted) parts.push("");
+    else parts[parts.length - 1] += sign;
+  }
   const good = parts.filter((part) => readCondition(isNot, part, field));
   return parts.length > 1 && good.length > 0
     ? readCondition(isNot, good.join(","), field)

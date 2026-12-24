@@ -7,7 +7,7 @@ type IconProps = StateIconOwnProps & { className?: string };
 /** An icon, in the page's HTML where the star is. */
 function draw({ className, ...own }: IconProps = {}, around = "*"): Element {
   const html = renderToStaticMarkup(<svg {...stateIconProps("test-icon", own, className)} />);
-  document.body.innerHTML = around.replace("*", html);
+  document.body.innerHTML = around.split("*").join(html);
   const icon = document.querySelector("svg");
   if (!icon) throw new Error("no icon");
   return icon;

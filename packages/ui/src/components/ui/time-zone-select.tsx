@@ -305,7 +305,7 @@ export function timeZoneGroups(options: TimeZoneGroupsOptions = {}): TimeZoneGro
 /** The offsets that "-5", "GMT+1" or "5:30" mean, from the first up to, but not with, the last. */
 function offsetsOf(query: string): [from: number, to: number] | undefined {
   const [, prefix, sign, hours, minutes] =
-    /^(utc|gmt)?\s*([+\-−–]?)\s*(\d{1,2})(?:[:.]?(\d\d))?$/i.exec(query) ?? [];
+    /^(utc|gmt)?\s*(?:([+\-−–])\s*)?(\d{1,2})(?:[:.]?(\d\d))?$/i.exec(query) ?? [];
   if (!hours || !(prefix || sign || minutes)) return undefined;
   const from = (Number(hours) * 60 + Number(minutes ?? 0)) * (sign && sign !== "+" ? -1 : 1);
   return minutes ? [from, from + 1] : from < 0 ? [from - 59, from + 1] : [from, from + 60];
@@ -353,7 +353,7 @@ function indexOf(
 /** What fits best comes first, and of two that fit alike the one that more people mean. */
 function search(index: readonly Entry[], typed: string, locale: Intl.LocalesArgument) {
   // Of "Tokyo (GMT+9)" with its end deleted, the city counts.
-  const query = typed.replace(/(\S)\s*\(.*$/, "$1");
+  const query = typed.split("(")[0]?.trimEnd() || typed;
   const range = offsetsOf(query);
   if (range) {
     const [from, to] = range;

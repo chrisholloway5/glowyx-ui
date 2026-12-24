@@ -24,10 +24,8 @@ const FORBIDDEN = /[<>:"/\\|?*\u0000-\u001f\u007f]/g; // eslint-disable-line -- 
 
 function safeName(name: string): string {
   // Windows takes no dot and no space at the end.
-  const safe = name
-    .replace(FORBIDDEN, "-")
-    .trim()
-    .replace(/[. ]+$/, "");
+  let safe = name.replace(FORBIDDEN, "-").trim();
+  while (/[. ]$/.test(safe)) safe = safe.slice(0, -1);
   // An empty title in `${title}.csv` leaves only the ending.
   return !safe || (safe.lastIndexOf(".") === 0 && typeOf(safe)) ? `file${safe}` : safe;
 }

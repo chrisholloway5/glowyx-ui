@@ -186,7 +186,7 @@ export const CopyField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Copy
     const isHidden = secret && (!revealed || isLoading);
     const cut = endsOf(value, ends);
     const shown = isHidden ? (loadSecret ? value : cut.short) : (loaded ?? value);
-    const last = loadSecret ? (/[^.…•*]*$/.exec(value)?.[0] ?? "") : cut.last;
+    const last = loadSecret ? (value.split(/[.…•*]/).at(-1) ?? "") : cut.last;
 
     // Another text: whatever was said about the last one isn't true of this one.
     const [seen, setSeen] = useState(value);

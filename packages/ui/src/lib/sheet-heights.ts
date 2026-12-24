@@ -28,7 +28,7 @@ export function heightOfPoint(point: SnapPoint, { screen, sheet, rem }: SheetBox
   let height: number;
   if (typeof point === "number") height = point <= 1 ? point * screen : point;
   else {
-    const [, amount, unit] = /^\s*(\d*\.?\d+)(px|rem)\s*$/.exec(point) ?? [];
+    const [, amount, unit] = /^(\d+(?:\.\d+)?|\.\d+)(px|rem)$/.exec(point.trim()) ?? [];
     if (!amount) return null;
     height = Number(amount) * (unit === "rem" ? rem : 1);
   }

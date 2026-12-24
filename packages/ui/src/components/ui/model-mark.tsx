@@ -43,7 +43,8 @@ export type ModelMarkProps = ModelMarkOwnProps & Omit<PartProps<"span">, "childr
 export function modelInitials(name: string | null | undefined): string {
   const whole = name ?? "";
   // The maker in front of an id, and what stands in brackets, say less than the model itself.
-  const own = whole.replace(/\([^)]*\)|\[[^\]]*\]/g, " ").replace(/^.*\/(?=.*[\p{L}\p{N}])/su, "");
+  const parts = whole.replace(/\([^()]*\)|\[[^[\]]*\]/g, " ").split("/");
+  const own = parts.filter((part) => /[\p{L}\p{N}]/u.test(part)).at(-1) ?? "";
   const [first, second] = own
     .replace(/['’]/g, "")
     .replace(/(\p{L}\p{M}*)(?=\p{N})/gu, "$1 ")

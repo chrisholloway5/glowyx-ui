@@ -152,8 +152,8 @@ function stepsOf(tiers: readonly PriceTier[], first: number): Step[] {
 
 /** Wholesale has prices of a fraction of a cent. They keep their digits, up to six. */
 function digitsOf(amount: MoneyAmount, currency: string): number {
-  const fraction = decimalParts(String(amount).trim())?.fraction.replace(/0+$/, "") ?? "";
-  return Math.max(minorDigits(currency), Math.min(6, fraction.length));
+  const fraction = decimalParts(String(amount).trim())?.fraction.slice(0, 6) ?? "";
+  return Math.max(minorDigits(currency), fraction.replace(/0{1,6}$/, "").length);
 }
 
 const isCharged = (amount: MoneyAmount | undefined) => amount !== undefined && Number(amount) !== 0;
