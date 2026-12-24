@@ -1,6 +1,6 @@
 // Slider and Progress in each state that ranges.spec.ts looks at.
-import { DirectionProvider } from "@base-ui/react/direction-provider";
 import {
+  DirectionProvider,
   Field,
   FieldError,
   Progress,
