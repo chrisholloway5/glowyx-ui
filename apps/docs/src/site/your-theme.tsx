@@ -32,7 +32,7 @@ export function YourTheme({ className = "" }: { className?: string }) {
     <div
       ref={place}
       tabIndex={-1}
-      className={`outline-hidden ${names ? `flex min-w-0 items-center rounded-lg border border-border ps-3 ${className}` : "absolute"}`}
+      className={`focus-visible:outline-hidden ${names ? `flex min-w-0 items-center rounded-lg border border-border ps-3 ${className}` : "absolute"}`}
     >
       <span role="status" className="sr-only">
         {names ? "" : said}

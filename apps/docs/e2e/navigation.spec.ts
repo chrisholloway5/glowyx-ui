@@ -361,6 +361,37 @@ for (const path of ["/docs/components/", "/docs/categories/forms/", "/docs/hooks
   });
 }
 
+test("a title keeps its words whole on a phone, with text of twice the size too", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/docs/components/");
+  await page.addStyleTag({ content: "html { font-size: 200% }" });
+  const lines = await heading(page).evaluate((title) => {
+    const text = title.firstChild as Text;
+    const range = document.createRange();
+    range.setStart(text, text.data.indexOf("components"));
+    range.setEnd(text, text.length);
+    return range.getClientRects().length;
+  });
+  expect(lines).toBe(1);
+});
+
+test("the list of components has a landmark for each category, and none for each letter", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/");
+  await expect(page.locator("main").getByRole("region")).toHaveCount(
+    groups.filter(({ id }) => id !== "hooks").length + 1,
+  );
+});
+
+test("the links to a page's sections take one line from a tablet on", async ({ page }) => {
+  await page.goto("/docs/components/slider/");
+  const nav = page.getByRole("navigation", { name: "On this page" });
+  expect((await nav.boundingBox())?.height).toBeLessThan(40);
+});
+
 test("without script every page is a link away, and nothing is there that would do nothing", async ({
   browser,
 }) => {
@@ -392,6 +423,11 @@ test("forced colours still show where you are", async ({ page }) => {
   await expect(sidebarOf(page).getByRole("link", { name: "Dialog", exact: true })).toHaveCSS(
     "text-decoration-line",
     "underline",
+  );
+  // What waits for a theme of the visitor's draws nothing meanwhile.
+  await expect(page.locator("body > header div[tabindex='-1']").first()).toHaveCSS(
+    "outline-style",
+    "none",
   );
 });
 

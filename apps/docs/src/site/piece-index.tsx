@@ -23,7 +23,7 @@ export function PieceIndex() {
   return (
     <div className="piece-index">
       {byLetter().map(([letter, pages]) => (
-        <section key={letter} aria-label={letter}>
+        <div key={letter}>
           <h3>{letter}</h3>
           <ul>
             {pages.map(([path, title]) => (
@@ -32,7 +32,7 @@ export function PieceIndex() {
               </li>
             ))}
           </ul>
-        </section>
+        </div>
       ))}
     </div>
   );
