@@ -1227,8 +1227,6 @@ function Photo({
   );
 }
 
-export interface ReturnsPickerSummaryLabels extends OrderSummaryLabels {}
-
 const summaryLabels: Partial<OrderSummaryLabels> = {
   title: "Your refund",
   total: "Refund",
