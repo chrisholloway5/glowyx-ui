@@ -48,7 +48,15 @@ export default {
   title: "Password Field",
   description: "A password input with a button that shows or hides what was typed.",
   category: "forms",
-  keywords: ["show password", "hide password", "reveal", "sign in", "caps lock", "eye"],
+  keywords: [
+    "password input",
+    "sign in",
+    "show password",
+    "hide password",
+    "reveal",
+    "caps lock",
+    "eye",
+  ],
   imports: ["Field", "FieldLabel", "PasswordField"],
   usage:
     'export function SignInPassword() {\n  return (\n    <Field name="password">\n      <FieldLabel>Password</FieldLabel>\n      <PasswordField required />\n    </Field>\n  );\n}',

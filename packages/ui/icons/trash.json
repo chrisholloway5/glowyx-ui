@@ -2,7 +2,7 @@
   "id": "trash",
   "title": "Trash",
   "category": "interface",
-  "tags": ["delete", "remove", "bin", "rubbish", "garbage", "waste"],
+  "tags": ["delete", "bin", "remove", "rubbish", "garbage", "waste"],
   "shapes": [
     {
       "role": "body",
