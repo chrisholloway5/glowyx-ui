@@ -142,6 +142,9 @@ export function useDraft<Values extends object>(
   const form = useRef<{ save: () => void; clear: () => void; discard: () => void } | null>(null);
 
   useEffect(() => {
+    // An offer for another record must not stay while this one is loading.
+    setStored(null);
+    setSavedAt(null);
     if (key === undefined) return;
     const now = () => textOf(latest.current.values, latest.current.omit);
     /** The form as it was opened, and as it was when it was last sent: neither is worth a draft. */
@@ -216,7 +219,6 @@ export function useDraft<Values extends object>(
       },
     };
     setStored(read());
-    setSavedAt(null);
 
     const onHide = () => {
       if (document.visibilityState === "hidden") write();

@@ -196,6 +196,15 @@ describe("the offer", () => {
     expect(open().result.current.found?.values.name).toBe("Ada");
   });
 
+  it("takes an offer back while the next record is loading", () => {
+    leave({ name: "Ada" });
+    const { result, type } = open();
+    expect(result.current.found).not.toBeNull();
+    type(empty, { key: undefined });
+    expect(result.current).toMatchObject({ found: null, savedAt: null });
+    expect(result.current.restore()).toBe(empty);
+  });
+
   it("throws away an old draft, one of another version, one that says nothing new, and rubbish", () => {
     leave({ name: "Ada" });
     expect(open(empty, { version: 2 }).result.current.found).toBeNull();
