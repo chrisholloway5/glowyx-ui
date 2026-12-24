@@ -7,7 +7,8 @@ const tiltCardProps: PropDocs<TiltCardOwnProps> = {
   tilt: {
     type: "number",
     default: "6",
-    description: "The furthest it turns, in degrees, from 0 to 20.",
+    description:
+      "The furthest it turns, in degrees, from 0 to 20. A card larger than about 340 by 220 pixels turns less.",
   },
   glare: {
     type: "boolean",
@@ -41,12 +42,12 @@ export default {
     {
       id: "how-far-to-tilt",
       title: "How far to tilt",
-      text: "Keep `tilt` at 12 or less, and at 2 on a card wider than about 600 pixels: its ends travel further.",
+      text: "Keep `tilt` at 12 or less. A wide or a tall card turns less by itself, so that its ends move no further than a small one's. In a panel that scrolls, leave 8 pixels of padding around the card, and 16 at a `tilt` of 12: its raised edge brings scrollbars where there is no room.",
     },
     {
       id: "background-and-pictures",
       title: "Background and pictures",
-      text: "Any solid background works: the light shows through it. Without Tailwind, set it in `style`. A picture that fills the card hides the light except at the edge. To round it, round the picture itself, because `overflow-hidden` on the card cuts off the bright edge and the shadow.",
+      text: "Any solid background works: the light shows through it. Without Tailwind, set it in `style`. On `--muted`, `--secondary` or `--accent`, put no link or error text: it can fall below 4.5:1 where the light crosses it. A picture that fills the card hides the light except at the edge. To round it, round the picture itself, because `overflow-hidden` on the card cuts off the bright edge and the shadow.",
     },
     {
       id: "whole-card-link",
@@ -59,7 +60,7 @@ export default {
   // At rest every combination of its props looks like a Card, so there are no looks to list.
   variants: null,
   accessibility:
-    "Tilt Card is a Card, and screen readers and the keyboard use it as one. The light stays behind the words: the default colours keep 4.5:1 in light and dark mode. Touch leaves it flat.",
+    "Tilt Card is a Card, and screen readers and the keyboard use it as one. The light stays behind the words: on the card's own background, the default colours leave muted, link and error text at 4.5:1 or more, in light and dark mode. Touch leaves it flat.",
   motion:
     "One transform turns the card and one gradient slides the light, only while the pointer is over it. With reduced motion the card stays flat and the light fades in.",
 } as const satisfies Item;
