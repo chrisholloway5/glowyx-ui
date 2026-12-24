@@ -8,6 +8,7 @@ import {
   useEffect,
   useRef,
   useState,
+  version,
 } from "react";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vitest";
@@ -211,14 +212,18 @@ describe("useFormReset", () => {
     expect(onDelete).not.toHaveBeenCalled();
   });
 
-  it("leaves the focus where the page has moved it after a form action", async () => {
-    render(<Saving />);
-    await userEvent.click(control());
-    const before = control();
-    await act(async () => screen.getByTestId<HTMLFormElement>("form").requestSubmit());
-    expect(control()).not.toBe(before);
-    expect(screen.getByText("Saved")).toHaveFocus();
-  });
+  // Only React 19 runs a function given as a form's action.
+  it.skipIf(Number(version.split(".")[0]) < 19)(
+    "leaves the focus where the page has moved it after a form action",
+    async () => {
+      render(<Saving />);
+      await userEvent.click(control());
+      const before = control();
+      await act(async () => screen.getByTestId<HTMLFormElement>("form").requestSubmit());
+      expect(control()).not.toBe(before);
+      expect(screen.getByText("Saved")).toHaveFocus();
+    },
+  );
 
   it("hands the element to an object ref and to a function ref, and runs the clean-up a function returns", () => {
     const object = createRef<HTMLElement>();

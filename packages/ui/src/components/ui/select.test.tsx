@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentPropsWithoutRef, createRef, useRef, useState } from "react";
+import { type ComponentPropsWithoutRef, createRef, useRef, useState, version } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -312,22 +312,26 @@ describe("Select", () => {
     expect(submitted()).toEqual(["pear"]);
   });
 
-  it("starts again after a form action, and the focus stays on it", async () => {
-    const saved: unknown[] = [];
-    render(
-      <Form action={(data: FormData) => void saved.push(data.get("fruit"))}>
-        <Demo name="fruit" defaultValue="apple" />
-      </Form>,
-    );
-    await choose("Pear");
-    await waitFor(() => expect(fruitTrigger()).toHaveFocus());
-    const form = screen.getByRole<HTMLFormElement>("form", { name: "Order" });
-    await act(async () => form.requestSubmit());
-    await waitFor(() => expect(fruitTrigger()).toHaveTextContent("Apple"));
-    expect(fruitTrigger()).toHaveFocus();
-    await act(async () => form.requestSubmit());
-    expect(saved).toEqual(["pear", "apple"]);
-  });
+  // Only React 19 runs a function given as a form's action.
+  it.skipIf(Number(version.split(".")[0]) < 19)(
+    "starts again after a form action, and the focus stays on it",
+    async () => {
+      const saved: unknown[] = [];
+      render(
+        <Form action={(data: FormData) => void saved.push(data.get("fruit"))}>
+          <Demo name="fruit" defaultValue="apple" />
+        </Form>,
+      );
+      await choose("Pear");
+      await waitFor(() => expect(fruitTrigger()).toHaveFocus());
+      const form = screen.getByRole<HTMLFormElement>("form", { name: "Order" });
+      await act(async () => form.requestSubmit());
+      await waitFor(() => expect(fruitTrigger()).toHaveTextContent("Apple"));
+      expect(fruitTrigger()).toHaveFocus();
+      await act(async () => form.requestSubmit());
+      expect(saved).toEqual(["pear", "apple"]);
+    },
+  );
 
   it("doesn't take the focus on a reset, though its trigger has autoFocus", async () => {
     render(

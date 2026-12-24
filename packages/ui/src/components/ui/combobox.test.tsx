@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { type ComponentPropsWithoutRef, createRef, type ReactNode, useState } from "react";
+import { type ComponentPropsWithoutRef, createRef, type ReactNode, useState, version } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -634,21 +634,25 @@ describe("Combobox in a form that resets", () => {
     expect(submitted()).toEqual(["Banana"]);
   });
 
-  it("starts again after a form action, and the focus stays on it", async () => {
-    const saved: unknown[] = [];
-    render(
-      <Resettable action={(data: FormData) => void saved.push(data.get("fruit"))}>
-        <Demo name="fruit" defaultValue="Apple" />
-      </Resettable>,
-    );
-    await choose("Banana");
-    expect(fruitInput()).toHaveFocus();
-    await act(async () => form().requestSubmit());
-    await waitFor(() => expect(fruitInput()).toHaveValue("Apple"));
-    expect(fruitInput()).toHaveFocus();
-    await act(async () => form().requestSubmit());
-    expect(saved).toEqual(["Banana", "Apple"]);
-  });
+  // Only React 19 runs a function given as a form's action.
+  it.skipIf(Number(version.split(".")[0]) < 19)(
+    "starts again after a form action, and the focus stays on it",
+    async () => {
+      const saved: unknown[] = [];
+      render(
+        <Resettable action={(data: FormData) => void saved.push(data.get("fruit"))}>
+          <Demo name="fruit" defaultValue="Apple" />
+        </Resettable>,
+      );
+      await choose("Banana");
+      expect(fruitInput()).toHaveFocus();
+      await act(async () => form().requestSubmit());
+      await waitFor(() => expect(fruitInput()).toHaveValue("Apple"));
+      expect(fruitInput()).toHaveFocus();
+      await act(async () => form().requestSubmit());
+      expect(saved).toEqual(["Banana", "Apple"]);
+    },
+  );
 
   it("leaves the focus in the field after it, though fewer values are submitted", async () => {
     render(
