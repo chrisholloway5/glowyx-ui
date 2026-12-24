@@ -23,6 +23,10 @@ const pieces = ":is([data-split-text-word],[data-split-text-letter],[data-split-
 // inline and only their word moves, which keeps the kerning. At opacity 0 browsers wouldn't count
 // the headline as painted until it has finished. On paper and with reduced motion the text is simply there.
 const styles = [
+  // Hands the line of a link around it on to the words, which are boxes that no line reaches into. In
+  // the base layer, so that a class such as underline wins with Tailwind and without it. A root that
+  // brings a line of its own, as a link does, keeps it.
+  "@layer base{[data-glowyx-split-text]:not(:any-link,del,ins,s,u){text-decoration:inherit}}",
   "@keyframes glowyx-split-text-rise{from{transform:translateY(.4em)}}",
   // Coral turns to cobalt in one short step, because between the two lies a mauve.
   "@keyframes glowyx-split-text-cool{from{opacity:.003;color:var(--glowyx-split-text-edge)}22%{opacity:1;color:var(--glowyx-split-text-edge)}25%{color:var(--glowyx-split-text-body)}45%{color:var(--glowyx-split-text-body)}}",
@@ -111,7 +115,7 @@ export const SplitText = forwardRef<HTMLElement, SplitTextProps>(function SplitT
   const own: Record<string, unknown> = {
     "data-glowyx-split-text": "",
     "data-reveal": state === "auto" ? undefined : state,
-    className: cn("glowyx relative [text-decoration:inherit]", className),
+    className: cn("glowyx relative", className),
     style: {
       "--glowyx-split-text-edge": edge,
       "--glowyx-split-text-body": body,

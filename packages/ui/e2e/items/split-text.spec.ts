@@ -185,6 +185,29 @@ test("breaks a word that is wider than the screen, and keeps a link's line", asy
   expect(lines).toEqual(["underline", "underline", "underline"]);
 });
 
+test("draws the caller's line, on the text itself or on the link around it", async ({ page }) => {
+  await open(page, "Lines");
+  const lines = (id: string) =>
+    page
+      .getByTestId(id)
+      .locator("[data-split-text-word]")
+      .evaluateAll((all) => all.map((word) => getComputedStyle(word).textDecorationLine));
+  const thrice = (line: string) => [line, line, line];
+  expect(await lines("class")).toEqual(thrice("underline"));
+  expect(await lines("layered")).toEqual(thrice("line-through"));
+  expect(await lines("link")).toEqual(thrice("underline"));
+  expect(await lines("deleted")).toEqual(thrice("line-through"));
+  expect(await lines("parent")).toEqual(thrice("underline"));
+  const word = page.getByTestId("parent").locator("[data-split-text-word]").first();
+  expect(
+    await word.evaluate((el) => {
+      const { textDecorationColor, textDecorationStyle, textDecorationThickness } =
+        getComputedStyle(el);
+      return [textDecorationColor, textDecorationStyle, textDecorationThickness];
+    }),
+  ).toEqual(["rgb(255, 0, 0)", "wavy", "3px"]);
+});
+
 test("the copy for screen readers doesn't make the page taller from inside a panel", async ({
   page,
 }) => {

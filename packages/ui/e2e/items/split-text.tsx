@@ -82,6 +82,34 @@ export function Narrow() {
   );
 }
 
+/** The caller's own line, wherever it is put. `mine` stands for a class of the app's own Tailwind. */
+export function Lines() {
+  return (
+    <main style={{ fontSize: 40 }}>
+      <style>
+        {"@layer base,utilities;@layer utilities{.mine{text-decoration-line:line-through}}"}
+      </style>
+      <p data-testid="class">
+        <SplitText className="underline">Light that moves</SplitText>
+      </p>
+      <p data-testid="layered">
+        <SplitText className="mine">Light that moves</SplitText>
+      </p>
+      <p data-testid="link">
+        <SplitText render={<a href="#story" />}>Read the story</SplitText>
+      </p>
+      <p data-testid="deleted">
+        <SplitText render={<del />}>Light that moves</SplitText>
+      </p>
+      <p data-testid="parent">
+        <a href="#story" style={{ textDecoration: "underline wavy 3px rgb(255, 0, 0)" }}>
+          <SplitText delay={10}>Read the story</SplitText>
+        </a>
+      </p>
+    </main>
+  );
+}
+
 export function Panel() {
   return (
     <div style={{ height: 100, overflow: "auto" }}>
