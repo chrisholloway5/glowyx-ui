@@ -723,12 +723,14 @@ export function highlightCode(code: string, language?: CodeLanguage): CodeToken[
 /**
  * The class for each kind of piece. `glowyx` lets styles.css reach a span that has no data-slot.
  * `--code-keyword` and its siblings set the colours. Without them they are mixed from the theme's, with
- * as much of the text's colour as 4.5:1 on the page, a card and a muted surface takes.
+ * as much of the text's colour as 4.5:1 on the page, a card and a muted surface takes, and in the main
+ * colour on a line marked as removed as well, whichever brand preset there is.
  */
 export const codeTokenClasses: Readonly<Record<CodeTokenKind, string>> = {
   plain: "",
   comment: "glowyx text-[color:var(--code-comment,--theme(--color-muted-foreground))]",
-  keyword: "glowyx text-[color:var(--code-keyword,--theme(--color-primary))]",
+  keyword:
+    "glowyx text-[color:var(--code-keyword,color-mix(in_oklab,--theme(--color-primary)_70%,--theme(--color-foreground)))]",
   string:
     "glowyx text-[color:var(--code-string,color-mix(in_oklab,--theme(--color-chart-2)_70%,--theme(--color-foreground)))]",
   number:
@@ -738,7 +740,7 @@ export const codeTokenClasses: Readonly<Record<CodeTokenKind, string>> = {
   type: "glowyx text-[color:var(--code-type,color-mix(in_oklab,--theme(--color-chart-4)_75%,--theme(--color-foreground)))]",
   property:
     "glowyx text-[color:var(--code-property,color-mix(in_oklab,--theme(--color-chart-5)_80%,--theme(--color-foreground)))]",
-  tag: "glowyx text-[color:var(--code-tag,--theme(--color-primary))]",
+  tag: "glowyx text-[color:var(--code-tag,color-mix(in_oklab,--theme(--color-primary)_70%,--theme(--color-foreground)))]",
   punctuation: "glowyx text-[color:var(--code-punctuation,--theme(--color-muted-foreground))]",
   inserted:
     "glowyx text-[color:var(--code-inserted,color-mix(in_oklab,--theme(--color-success)_90%,--theme(--color-foreground)))]",

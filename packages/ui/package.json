@@ -2633,6 +2633,54 @@
       "types": "./dist/themes/plain/effect-shadows.css.d.ts",
       "default": "./dist/themes/plain/effect-shadows.css"
     },
+    "./themes/mode-contrast.css": {
+      "types": "./dist/themes/mode-contrast.css.d.ts",
+      "default": "./dist/themes/mode-contrast.css"
+    },
+    "./themes/mode-signals.css": {
+      "types": "./dist/themes/mode-signals.css.d.ts",
+      "default": "./dist/themes/mode-signals.css"
+    },
+    "./themes/preset-brand.css": {
+      "types": "./dist/themes/preset-brand.css.d.ts",
+      "default": "./dist/themes/preset-brand.css"
+    },
+    "./themes/preset-density.css": {
+      "types": "./dist/themes/preset-density.css.d.ts",
+      "default": "./dist/themes/preset-density.css"
+    },
+    "./themes/preset-field.css": {
+      "types": "./dist/themes/preset-field.css.d.ts",
+      "default": "./dist/themes/preset-field.css"
+    },
+    "./themes/preset-focus.css": {
+      "types": "./dist/themes/preset-focus.css.d.ts",
+      "default": "./dist/themes/preset-focus.css"
+    },
+    "./themes/preset-gray.css": {
+      "types": "./dist/themes/preset-gray.css.d.ts",
+      "default": "./dist/themes/preset-gray.css"
+    },
+    "./themes/preset-motion.css": {
+      "types": "./dist/themes/preset-motion.css.d.ts",
+      "default": "./dist/themes/preset-motion.css"
+    },
+    "./themes/preset-night.css": {
+      "types": "./dist/themes/preset-night.css.d.ts",
+      "default": "./dist/themes/preset-night.css"
+    },
+    "./themes/preset-radius.css": {
+      "types": "./dist/themes/preset-radius.css.d.ts",
+      "default": "./dist/themes/preset-radius.css"
+    },
+    "./themes/preset-shadow.css": {
+      "types": "./dist/themes/preset-shadow.css.d.ts",
+      "default": "./dist/themes/preset-shadow.css"
+    },
+    "./themes/preset-text.css": {
+      "types": "./dist/themes/preset-text.css.d.ts",
+      "default": "./dist/themes/preset-text.css"
+    },
     "./colors.css": {
       "types": "./dist/colors.css.d.ts",
       "default": "./dist/colors.css"

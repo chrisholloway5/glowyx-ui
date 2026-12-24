@@ -133,7 +133,16 @@ export const picks: Readonly<Record<string, readonly string[]>> = {
     "seat-picker",
     "review-card",
   ],
-  themes: ["theme"],
+  themes: [
+    "theme",
+    "preset-brand",
+    "preset-density",
+    "preset-radius",
+    "mode-contrast",
+    "effect-gradients",
+    "effect-shadows",
+    "effect-glass",
+  ],
   typography: [
     "link",
     "list",

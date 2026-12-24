@@ -1,0 +1,195 @@
+/*
+ * Five temperaments for the page or for a part of it: `motion-none`, `motion-calm`, `motion-normal`, which
+ * is the default and takes a part back to it, `motion-quick` and `motion-springy`. Who has asked the system
+ * for less motion gets none, whichever of them is set.
+ *
+ * In the package it is glowyx-ui/themes/preset-motion.css, for after theme.css or styles.css.
+ * Written by scripts/theme/presets/shape-write.ts from shape-motion.ts. Don't edit it.
+ */
+
+@layer theme {
+  :host(.motion-none.motion-none),
+  .motion-none.motion-none {
+    --glowyx-motion: 0;
+    --glowyx-pop-scale: 1;
+    --glowyx-travel-md: 0px;
+    --glowyx-press-scale: initial;
+    --glowyx-motion-swing: initial;
+    --glowyx-motion-spring: initial;
+  }
+
+  :host(.motion-calm.motion-calm),
+  .motion-calm.motion-calm {
+    --glowyx-motion: 1.3;
+    --glowyx-pop-scale: 1;
+    --glowyx-travel-md: 0px;
+    --glowyx-press-scale: initial;
+    --glowyx-motion-swing: initial;
+    --glowyx-motion-spring: initial;
+  }
+
+  :host(.motion-normal.motion-normal),
+  .motion-normal.motion-normal {
+    --glowyx-motion: initial;
+    --glowyx-pop-scale: initial;
+    --glowyx-travel-md: initial;
+    --glowyx-press-scale: initial;
+    --glowyx-motion-swing: initial;
+    --glowyx-motion-spring: initial;
+  }
+
+  :host(.motion-quick.motion-quick),
+  .motion-quick.motion-quick {
+    --glowyx-motion: 0.6;
+    --glowyx-pop-scale: initial;
+    --glowyx-travel-md: initial;
+    --glowyx-press-scale: initial;
+    --glowyx-motion-swing: initial;
+    --glowyx-motion-spring: initial;
+  }
+
+  :host(.motion-springy.motion-springy),
+  .motion-springy.motion-springy {
+    --glowyx-motion: initial;
+    --glowyx-pop-scale: initial;
+    --glowyx-travel-md: initial;
+    --glowyx-press-scale: 0.97;
+    --glowyx-motion-swing: 2;
+    --glowyx-motion-spring: linear(
+      0,
+      0.13,
+      0.397,
+      0.672,
+      0.886,
+      1.02,
+      1.082,
+      1.094,
+      1.078,
+      1.052,
+      1.027,
+      1.008,
+      0.997,
+      0.992,
+      0.991,
+      0.993,
+      0.996,
+      0.998,
+      0.999,
+      1,
+      1
+    );
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    [class*="transition-["],
+    [class*="transition-colors"],
+    [class*="transition-opacity"],
+    [class*="transition-transform"],
+    [class*="transition-shadow"],
+    [class*="transition-all"],
+    [class~="transition"]
+  )[class][class],
+  [class*="before:transition"][class][class]::before,
+  [class*="after:transition"][class][class]::after {
+    transition-duration: calc(
+      var(--tw-duration, var(--default-transition-duration, 150ms)) *
+      var(--glowyx-motion, 1)
+    );
+  }
+
+  :is(
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="popover-content"],
+    [data-slot="toast"],
+    [data-slot="switch-thumb"]
+  ):is(
+    [class*="transition-["],
+    [class*="transition-colors"],
+    [class*="transition-opacity"],
+    [class*="transition-transform"],
+    [class*="transition-shadow"],
+    [class*="transition-all"],
+    [class~="transition"]
+  )[class][class] {
+    transition-duration: calc(
+      var(--tw-duration, var(--default-transition-duration, 150ms)) *
+      var(--glowyx-motion-swing, var(--glowyx-motion, 1))
+    );
+    transition-timing-function: var(
+      --glowyx-motion-spring,
+      var(--tw-ease, var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1)))
+    );
+  }
+
+  [data-slot="button"]:active:not(:disabled, [data-disabled]) {
+    scale: var(--glowyx-press-scale, 1);
+  }
+
+  /* What slides in from an edge fades in where it stands. */
+  :is(.motion-calm, .motion-calm *):is(
+    [data-slot="drawer-content"],
+    [data-slot="bottom-sheet-content"]
+  ):not(
+    .motion-calm :is(.motion-none, .motion-normal, .motion-quick, .motion-springy),
+    .motion-calm :is(.motion-none, .motion-normal, .motion-quick, .motion-springy) *
+  ) {
+    transition-property: opacity;
+  }
+
+  :is(.motion-calm, .motion-calm *):is(
+    [data-slot="drawer-content"],
+    [data-slot="bottom-sheet-content"]
+  ):is([data-starting-style], [data-ending-style]):not(
+    .motion-calm :is(.motion-none, .motion-normal, .motion-quick, .motion-springy),
+    .motion-calm :is(.motion-none, .motion-normal, .motion-quick, .motion-springy) *
+  ) {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+:is(.motion-none, .motion-none *)[class*="animate-"]:not([class*="page-dots"]):not(
+  .motion-none :is(.motion-calm, .motion-normal, .motion-quick, .motion-springy),
+  .motion-none :is(.motion-calm, .motion-normal, .motion-quick, .motion-springy) *
+) {
+  animation-duration: 0s;
+  animation-delay: 0s;
+}
+
+:is(.motion-none, .motion-none *):is(
+  [class*="animate-spin"],
+  [class*="indeterminate"],
+  [class*="loading"],
+  [class*="load-state"],
+  [class*="circular-progress"],
+  [class*="panel-bar"]
+)[class*="animate-"]:not(
+  .motion-none :is(.motion-calm, .motion-normal, .motion-quick, .motion-springy),
+  .motion-none :is(.motion-calm, .motion-normal, .motion-quick, .motion-springy) *
+) {
+  animation: glowyx-motion-work 2.4s ease-in-out infinite;
+}
+
+:is(.motion-none, .motion-none *)[class*="animate-pulse"]:not(
+  .motion-none :is(.motion-calm, .motion-normal, .motion-quick, .motion-springy),
+  .motion-none :is(.motion-calm, .motion-normal, .motion-quick, .motion-springy) *
+) {
+  animation-duration: 2.4s;
+}
+
+:is(.motion-none, .motion-none *)[class*="[transition"]:not(
+  .motion-none :is(.motion-calm, .motion-normal, .motion-quick, .motion-springy),
+  .motion-none :is(.motion-calm, .motion-normal, .motion-quick, .motion-springy) *
+) {
+  transition-duration: 0s;
+  transition-delay: 0s;
+}
+
+@keyframes glowyx-motion-work {
+  50% {
+    opacity: 0.4;
+  }
+}

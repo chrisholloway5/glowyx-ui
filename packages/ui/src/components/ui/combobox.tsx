@@ -16,7 +16,7 @@ const frameClasses = [
   "relative flex items-center",
   fieldClasses.box,
   fieldClasses.frameStates,
-  "rounded-(--glowyx-combobox-radius,var(--glowyx-radius-field,--theme(--radius-md)))",
+  "rounded-(--glowyx-combobox-radius,var(--glowyx-fields-corner,var(--glowyx-radius-field,--theme(--radius-md))))",
 ];
 
 const inputClasses = [

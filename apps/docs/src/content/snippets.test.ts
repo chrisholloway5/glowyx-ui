@@ -115,5 +115,6 @@ describe("usageSnippet", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
-  }, 60_000);
+    // TypeScript reads the whole library for it, which takes a busy computer more than a minute.
+  }, 180_000);
 });

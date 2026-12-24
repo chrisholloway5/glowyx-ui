@@ -10,7 +10,7 @@ for (const width of [320, 1280]) {
     for (const [link, heading] of [
       [contents.getByRole("link", { name: "Coming from shadcn/ui" }), "Coming from shadcn/ui"],
       [
-        page.getByRole("link", { name: "use the prebuilt stylesheet" }),
+        page.getByRole("link", { name: "with a prefix or v3" }),
         "With a Tailwind prefix, or Tailwind CSS v3",
       ],
     ] as const) {

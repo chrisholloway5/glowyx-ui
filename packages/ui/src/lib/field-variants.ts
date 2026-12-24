@@ -8,6 +8,9 @@
 /** `outline` has a border, `soft` a quiet fill, and `plain` neither until it has the focus. */
 export type FieldVariant = "soft" | "outline" | "plain";
 
+/** `page` is for where nobody asked for a look: an outline, or what a `fields-…` class of the page says. */
+export type FieldLook = FieldVariant | "page";
+
 // The edge is a variable, so that the border of a state (focus, invalid, disabled) wins without a
 // rule of its own. Forced colours draw a transparent border in full, so all three have one there.
 const quietEdge = [
@@ -16,10 +19,19 @@ const quietEdge = [
   "data-popup-open:[--field-edge:var(--input)]",
 ];
 
+// A look that somebody asked for wins over a `fields-…` class of the page, so it takes back what that says.
+const ownShape = "[--glowyx-fields-corner:initial] [--glowyx-fields-pad:initial]";
+
 /** Add these after `fieldClasses.box`, `states` or `frameStates`: they take the place of its border and shadow. */
-export const fieldVariants: Record<FieldVariant, string> = {
-  outline: "",
+export const fieldVariants: Record<FieldLook, string> = {
+  page: "",
+  outline: [
+    ownShape,
+    "[--glowyx-fields-line:initial] [--glowyx-fields-line-hover:initial] [--glowyx-fields-line-below:initial] [--glowyx-fields-line-area:initial]",
+    "[--glowyx-fields-fill:initial] [--glowyx-fields-shadow:initial]",
+  ].join(" "),
   soft: [
+    ownShape,
     ...quietEdge,
     // WCAG 1.4.11 asks for 3:1 on what marks a control. The fill has far less, so a line below it
     // does that, a little stronger than --input, which has 3:1 on the page but not on the fill.
@@ -35,6 +47,7 @@ export const fieldVariants: Record<FieldVariant, string> = {
     "[--field-hover:color-mix(in_oklab,var(--muted)_90%,var(--foreground))]",
   ].join(" "),
   plain: [
+    ownShape,
     ...quietEdge,
     "[--field-bg:transparent]",
     "focus-within:[--field-bg:var(--background)]",

@@ -52,6 +52,12 @@ describe("scopeStyles", () => {
     );
   });
 
+  it("leaves out Tailwind's text sizes for a part, since a page may have a --text-sm of its own", () => {
+    const sizes = "--text-sm:calc(.875rem*var(--glowyx-type-scale,1))";
+    expect(scoped(`[class*=letters-]{${sizes};--text-lg:2rem}`)).toBe("");
+    expect(scoped(`:root{${sizes};--radius:1rem}`)).toBe(`:root{${sizes};--radius:1rem}`);
+  });
+
   it("reaches the rules inside media, container and feature queries", () => {
     expect(scoped("@media print{@supports (gap:1px){.flex{display:flex}}}")).toBe(
       `@media print{@supports (gap:1px){.flex${ours}{display:flex}}}`,

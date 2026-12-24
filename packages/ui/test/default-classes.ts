@@ -28,11 +28,16 @@ function settled(name: string): string {
 }
 
 function shortName(name: string): string {
-  const [, utility, value, slash = ""] =
+  const [, utility, read, slash = ""] =
     /^(.*-)\((?:[a-z]+:)?--glowyx-[\w-]+,(.*)\)(\/(?:\[.*\]|\d+))?$/.exec(name) ??
     /^(.*ring-offset-)\[length:(.*)\]$/.exec(name) ??
     [];
-  if (!utility || value === undefined) return name;
+  if (!utility || read === undefined) return name;
+  // Of two steps the one that counts, as in a small table's `min(--spacing(3),--spacing(2))`.
+  const value = read.replace(
+    /^(min|max)\(--spacing\(([\d.]+)\),--spacing\(([\d.]+)\)\)$/,
+    (_, which: "min" | "max", one, two) => `--spacing(${Math[which](Number(one), Number(two))})`,
+  );
   const scale =
     /^--spacing\((.*)\)$/.exec(value) ??
     /^--theme\(--(?:radius|text|container|font-weight|color)-([\w-]+)\)$/.exec(value);
@@ -44,5 +49,6 @@ function shortName(name: string): string {
     return /border(?:-\w)?-$/.test(utility) ? utility.slice(0, -1) : `${utility}px`;
   if (value === "2px" && /(?:stroke|border|ring|offset)-$/.test(utility)) return `${utility}2`;
   if (/cursor-$/.test(utility)) return utility + value;
+  if (/scale-$/.test(utility)) return `${utility}${Math.round(Number(value) * 100)}`;
   return `${utility}[${value}]${end}`;
 }

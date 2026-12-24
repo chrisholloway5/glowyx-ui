@@ -466,15 +466,16 @@ export type TableHeadProps = TableHeadOwnProps & PartProps<"th">;
 const checkboxInLine =
   "[&>[data-slot=checkbox]]:my-[calc((1lh-1rem)/2)] [&>[data-slot=checkbox]]:align-top";
 
+/** A small table never has more space in its cells than a middle one, and a large one never less. */
 const headSizes: Record<Size, string> = {
-  sm: "h-8 px-(--glowyx-table-cell-x,--spacing(2))",
-  md: "h-10 px-(--glowyx-table-cell-x,var(--glowyx-pad-cell,--spacing(3)))",
-  lg: "h-13 px-(--glowyx-table-cell-x,--spacing(4))",
+  sm: "h-8 px-(--glowyx-table-cell-x,min(var(--glowyx-pad-cell,--spacing(3)),--spacing(2)))",
+  md: "h-(--glowyx-control-md,--spacing(10)) px-(--glowyx-table-cell-x,var(--glowyx-pad-cell,--spacing(3)))",
+  lg: "h-13 px-(--glowyx-table-cell-x,max(var(--glowyx-pad-cell,--spacing(3)),--spacing(4)))",
 };
 const cellSizes: Record<Size, string> = {
-  sm: "px-(--glowyx-table-cell-x,--spacing(2)) py-(--glowyx-table-cell-y,--spacing(1.5))",
-  md: "px-(--glowyx-table-cell-x,var(--glowyx-pad-cell,--spacing(3))) py-(--glowyx-table-cell-y,--spacing(2.5))",
-  lg: "px-(--glowyx-table-cell-x,--spacing(4)) py-(--glowyx-table-cell-y,--spacing(4))",
+  sm: "px-(--glowyx-table-cell-x,min(var(--glowyx-pad-cell,--spacing(3)),--spacing(2))) py-(--glowyx-table-cell-y,min(var(--glowyx-pad-cell-y,--spacing(2.5)),--spacing(1.5)))",
+  md: "px-(--glowyx-table-cell-x,var(--glowyx-pad-cell,--spacing(3))) py-(--glowyx-table-cell-y,var(--glowyx-pad-cell-y,--spacing(2.5)))",
+  lg: "px-(--glowyx-table-cell-x,max(var(--glowyx-pad-cell,--spacing(3)),--spacing(4))) py-(--glowyx-table-cell-y,max(var(--glowyx-pad-cell-y,--spacing(2.5)),--spacing(4)))",
 };
 
 /**
