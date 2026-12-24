@@ -222,6 +222,24 @@ test("Arabic words stay joined and in order, with a number between them", async 
   await expectPlainOrder(page, "[data-glowyx-scramble-text] [aria-hidden]");
 });
 
+test("every word has its marks over itself, whichever way it runs", async ({ page }) => {
+  await open(page, "BothWays", { hydrate: "never" });
+  const found = await page.locator("[aria-hidden] > span").evaluateAll((words) =>
+    words.map((word) => {
+      const letters = document.createRange();
+      letters.selectNodeContents(word.firstChild as Node);
+      // A run has no strip: its marks are its own background.
+      const marks = word.querySelector("[data-scramble-text-noise]") ?? word;
+      const [a, b] = [letters.getBoundingClientRect(), marks.getBoundingClientRect()];
+      return { word: word.textContent, off: [b.left - a.left, b.right - a.right] };
+    }),
+  );
+  expect(found).toHaveLength(15);
+  for (const { word, off } of found) {
+    for (const by of off) expect(Math.abs(by), word ?? "").toBeLessThanOrEqual(2);
+  }
+});
+
 test("large type at a phone's margin makes no sideways scroll", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await open(page, "Edge");

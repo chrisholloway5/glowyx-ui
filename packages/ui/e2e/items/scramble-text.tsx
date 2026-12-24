@@ -109,6 +109,17 @@ export function Kept() {
   );
 }
 
+/** Two directions on a page that runs left to right, and both of them in one line. */
+export function BothWays() {
+  const texts = [
+    "אות ברור מתוך הרעש 2026",
+    "وصلنا 12,480.50 طلبا",
+    "Glowyx מגיע עכשיו",
+    "אות ברור clear signal",
+  ];
+  return <Pairs texts={texts} />;
+}
+
 export function Thai() {
   return <Pairs texts={[lines.thai]} />;
 }

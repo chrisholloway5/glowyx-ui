@@ -41,6 +41,9 @@ const mayBreak = new RegExp(
 /** WebKit needs it here as well: it breaks after a hyphen by itself only before the letters of Latin-1. */
 const afterHyphen = /^(?:-[\u0100-\u1fff]|‐.)$/;
 
+/** A letter that runs left to right. Digits, signs and « » have no direction of their own. */
+const leftToRight = /[A-Za-z\u00c0-\u0589\u0900-\u1fff\u3040-\ud7ff]/;
+
 /** The same number for the same place, on the server and in every browser. */
 function scatter(i: number, k: number): number {
   let x = Math.imul(i + 1, 374761393) + Math.imul(k + 1, 668265263);
@@ -61,7 +64,10 @@ function marks(letter: string, i: number, characters: string | undefined): strin
 
 interface Cell {
   letter: string;
-  /** Unset in a run that may wrap: one strip of marks would lie across its lines as a single row. */
+  /**
+   * Unset in a run that may wrap, where one strip of marks would lie across its lines as a single row,
+   * and in a text of both directions, where the strip would stretch from its word to the next turn.
+   */
   still?: string | undefined;
   noise?: string | undefined;
   /** It has a row of marks, not one. */
@@ -77,6 +83,7 @@ interface Cell {
 /** The visible copy: a cell for each letter, and the spaces between them as they are. */
 function cellsOf(text: string, characters: string | undefined) {
   const { ltr, pieces } = cutInOrder(text);
+  const mixed = !ltr && leftToRight.test(text);
   let count = 0;
   const parts = pieces.map((letter, k): string | Cell => {
     if (!letter.trim()) return letter;
@@ -89,11 +96,11 @@ function cellsOf(text: string, characters: string | undefined) {
       hyphen: afterHyphen.test(pair) && !!pieces[k - 2]?.trim(),
       jitter: (scatter(i, 9) % 160) / 1000,
     };
-    if (letter.length > (hasUnspaced.test(letter) ? 2 : 24)) return cell;
+    if (mixed || letter.length > (hasUnspaced.test(letter) ? 2 : 24)) return cell;
     const [still, ...noise] = marks(letter, i, characters);
     return { ...cell, still, noise: noise.join("\n"), word: letter.length > 2 };
   });
-  return { ltr, parts, count };
+  return { dir: ltr ? "ltr" : mixed ? undefined : "rtl", parts, count };
 }
 
 const waits = "color:color-mix(in srgb,currentColor .2%,transparent)";
@@ -147,7 +154,8 @@ export interface ScrambleTextOwnProps {
   children?: TextChildren | undefined;
   /**
    * Characters to draw the noise from. Default: `+ × −`, and `· :` for narrow letters. A run that can't be
-   * cut into letters and may wrap, such as a line of Thai, shows rows of `+` and `−` instead.
+   * cut into letters and may wrap, such as a line of Thai, shows rows of `+` and `−` instead, and so does
+   * every word of a text that runs both ways, such as Hebrew with an English name.
    */
   characters?: string | undefined;
   /**
@@ -188,7 +196,7 @@ export const ScrambleText = forwardRef<HTMLElement, ScrambleTextProps>(function 
   const ref = useRef<HTMLElement>(null);
   const text = textOf(children);
   const [state, settle] = useReveal(ref, { replay, subject: text });
-  const { ltr, parts, count } = useMemo(() => cellsOf(text, characters), [text, characters]);
+  const { dir, parts, count } = useMemo(() => cellsOf(text, characters), [text, characters]);
   const [front, light] = pickColors(colors, [coral, deepen(cobalt, 90)]);
 
   const gap =
@@ -220,7 +228,7 @@ export const ScrambleText = forwardRef<HTMLElement, ScrambleTextProps>(function 
         {/* `start-px`: where it falls by itself, Firefox makes a page wider that runs the other way. */}
         <span className="glowyx sr-only start-px select-none">{text}</span>
         {/* The key: new text is a new copy, so its letters come out of the static as well. */}
-        <span key={text} aria-hidden="true" dir={ltr ? "ltr" : undefined}>
+        <span key={text} aria-hidden="true" dir={dir}>
           {parts.map((part, k) =>
             typeof part === "string" ? (
               part

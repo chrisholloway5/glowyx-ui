@@ -146,7 +146,22 @@ describe("ScrambleText", () => {
       [3, 3, 3, 3],
       [5, 5, 5, 5],
     ]);
+  });
+
+  it.each([
+    ["Hi, il", "ltr"],
+    ["وصلنا 12,480.50", "rtl"],
+  ])("reads a text of one direction in its own order on any page: %s", (text, dir) => {
+    render(<ScrambleText>{text}</ScrambleText>);
+    expect(visible()).toHaveAttribute("dir", dir);
+  });
+
+  it("leaves a text of both directions in the page's order, and has its marks behind the words", () => {
+    render(<ScrambleText>Glowyx מגיע עכשיו</ScrambleText>);
     expect(visible()).not.toHaveAttribute("dir");
+    expect(cells()).toHaveLength(0);
+    const runs = [...root().querySelectorAll("[data-scramble-text-run]")];
+    expect(runs.map((run) => run.innerHTML)).toEqual(["Glowyx", "מגיע", "עכשיו"]);
   });
 
   it("marks a break after a hyphen that WebKit misses, and no other", () => {
@@ -172,7 +187,6 @@ describe("ScrambleText", () => {
   it.each([
     ["Thai", "สัญญาณที่ชัดเจน"],
     ["Japanese with an emoji", "信号が届く✨"],
-    ["a long address in Arabic", "https://example.com/a/very/long/path وصلنا"],
   ])("lays no strip of marks over a run that may wrap: %s", (_, text) => {
     render(<ScrambleText>{text}</ScrambleText>);
     const runs = [...root().querySelectorAll<HTMLElement>("[data-scramble-text-run]")];
@@ -196,11 +210,6 @@ describe("ScrambleText", () => {
       [1, 1, 1, 1],
       [1, 1, 1, 1],
     ]);
-  });
-
-  it("reads a left-to-right text from the left on any page", () => {
-    render(<ScrambleText>Hi, il</ScrambleText>);
-    expect(visible()).toHaveAttribute("dir", "ltr");
   });
 
   it("leaves every kind of space empty", () => {
