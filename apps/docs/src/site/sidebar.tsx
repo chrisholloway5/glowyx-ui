@@ -25,8 +25,9 @@ export function Sidebar(lists: NavLists) {
     <nav
       ref={navRef}
       aria-label="Docs"
-      // The padding, and the margin that makes up for it, keep the focus rings whole.
-      className="-m-1 p-1 [scrollbar-color:var(--input)_transparent] [scrollbar-width:thin] lg:sticky lg:top-[calc(var(--head)+1.75rem)] lg:max-h-[calc(100dvh-var(--head)-2.25rem)] lg:scroll-py-1 lg:overflow-y-auto lg:overscroll-contain"
+      // From the header to the window's end, so that what scrolls is cut by their edges alone. The
+      // padding, and the margin that makes up for it, keep the focus rings whole.
+      className="-mx-1 px-1 [scrollbar-color:var(--input)_transparent] [scrollbar-width:thin] lg:sticky lg:top-(--head) lg:max-h-[calc(100dvh-var(--head))] lg:scroll-py-8 lg:overflow-y-auto lg:overscroll-contain lg:py-8"
     >
       <NavGroups {...lists} pathname={pathname} />
     </nav>
