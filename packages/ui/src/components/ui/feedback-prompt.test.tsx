@@ -449,6 +449,22 @@ describe("FeedbackPrompt, floating", () => {
     expect(card()).toBeNull();
   });
 
+  it("goes without a click, which would close what else is open", async () => {
+    const onClick = vi.fn();
+    const onOpenChange = vi.fn();
+    render(<FeedbackPrompt layout="floating" defaultOpen onOpenChange={onOpenChange} />);
+    await press(radio("Yes"));
+    document.addEventListener("click", onClick, true);
+    await pass(5500);
+    document.removeEventListener("click", onClick, true);
+    expect(card("Was this helpful?")).toBeNull();
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false, {
+      reason: "answered",
+      event: undefined,
+    });
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it("takes closing for an answer", async () => {
     const onSubmit = vi.fn();
     const props = { layout: "floating", scale: "faces", rememberAs: "visit", onSubmit } as const;

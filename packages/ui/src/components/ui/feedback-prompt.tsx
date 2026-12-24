@@ -6,12 +6,15 @@ import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { cn } from "cn";
 import { ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
 import {
+  type ComponentPropsWithoutRef,
   createContext,
   type FocusEvent,
   type ForwardedRef,
   forwardRef,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
+  type RefObject,
   useContext,
   useId,
   useImperativeHandle,
@@ -246,6 +249,17 @@ const newId = () =>
   globalThis.crypto?.randomUUID?.() ??
   `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
+type CrossProps = ComponentPropsWithoutRef<"button"> & { press: RefObject<(() => void) | null> };
+
+/** Hands out what its press does: a click made by a script would close every popover on the page. */
+const Cross = forwardRef<HTMLButtonElement, CrossProps>(function Cross(
+  { press, onClick, ...props },
+  ref,
+) {
+  useImperativeHandle(press, () => () => onClick?.({} as MouseEvent<HTMLButtonElement>));
+  return <button type="button" {...props} onClick={onClick} ref={ref} />;
+});
+
 const valueOfTag = (tag: string | { value: string }) => (typeof tag === "string" ? tag : tag.value);
 
 /**
@@ -409,12 +423,12 @@ export const FeedbackPrompt = forwardRef<HTMLDivElement, FeedbackPromptProps>(
       else announce(line.textContent ?? "");
     }, [said, announce]);
 
-    const cross = useRef<HTMLElement>(null);
+    const pressCross = useRef<() => void>(null);
     const isLeaving = useRef(false);
     useTimeout(
       () => {
         isLeaving.current = true;
-        cross.current?.click();
+        pressCross.current?.();
         isLeaving.current = false;
       },
       isFloating && said ? THANKS : null,
@@ -520,7 +534,7 @@ export const FeedbackPrompt = forwardRef<HTMLDivElement, FeedbackPromptProps>(
         {...(rest as Omit<FloatingCardProps, keyof FloatingCardOwnProps>)}
       >
         {body}
-        <FloatingCardClose ref={cross} label={labels.close} />
+        <FloatingCardClose label={labels.close} render={<Cross press={pressCross} />} />
       </FloatingCard>
     );
   },
