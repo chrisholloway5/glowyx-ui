@@ -1,5 +1,6 @@
 "use client";
 
+import { Field as BaseField } from "@base-ui/react/field";
 import { cn } from "cn";
 import { CameraIcon, CropIcon, ImageUpIcon, Trash2Icon, Undo2Icon, XIcon } from "lucide-react";
 import {
@@ -112,7 +113,7 @@ const english: AvatarUploadLabels = {
   uploaded: "Picture uploaded",
   wrongType: (types) =>
     types.length > 0
-      ? `This isn’t a picture we can take. Choose a ${new Intl.ListFormat("en-GB", { type: "disjunction" }).format(types)} file.`
+      ? `This isn’t a picture we can take. Choose a file of type ${new Intl.ListFormat("en-GB", { type: "disjunction" }).format(types)}.`
       : "This isn’t a picture we can take.",
   tooLarge: (limit) => `This file is too large. Choose one of up to ${limit}.`,
   empty: "This file is empty. Choose another one.",
@@ -193,13 +194,15 @@ export interface AvatarUploadOwnProps {
 export type AvatarUploadProps = AvatarUploadOwnProps &
   Omit<PartProps<"div">, "children" | keyof AvatarUploadOwnProps>;
 
-/** `image/svg+xml` and `.svg` give `SVG`. A pattern such as `image/*` has no name. */
-const typeNames = (accept: string) =>
-  accept.split(",").flatMap((part) => {
+/** `image/svg+xml` and `.svg` both give `SVG`, once. A pattern such as `image/*` has no name. */
+const typeNames = (accept: string) => {
+  const names = accept.split(",").flatMap((part) => {
     const name = /^\s*(?:image\/|\.)([a-z0-9]+)/i.exec(part)?.[1];
     if (!name) return [];
     return /^webp$/i.test(name) ? "WebP" : name.toUpperCase().replace(/^JPG$/, "JPEG");
   });
+  return [...new Set(names)];
+};
 
 /** Whether a script may read the picture. One of another site can be shown, but mostly not be cut. */
 function isReadable(src: string): boolean {
@@ -225,6 +228,8 @@ const badges = {
   xl: "-end-0.5 -bottom-0.5 size-6.5 [&_svg]:size-3.5",
   "2xl": "end-0 bottom-0 size-8 [&_svg]:size-4",
 } as const;
+
+const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
 /**
  * Shows a profile picture and lets its owner choose, crop, replace or remove it. In a form it is a
@@ -308,23 +313,14 @@ export const AvatarUpload = forwardRef<HTMLElement, AvatarUploadProps>(function 
   const upload = useRef<AbortController | null>(null);
   /** Counts the choices, so that a slow one doesn't come after a quick one. */
   const turn = useRef(0);
-  const stop = () => {
+  const stop = useStableCallback(() => {
     turn.current++;
     upload.current?.abort();
     upload.current = null;
-  };
-  useEffect(
-    () => () => {
-      turn.current++;
-      upload.current?.abort();
-    },
-    [],
-  );
-  // A reset of the form around it, and not the first render.
-  const stopReset = useStableCallback(stop);
-  useEffect(() => {
-    if (key > 0) stopReset();
-  }, [key, stopReset]);
+  });
+  // With a reset of the form around it, and when it goes.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: key says that the form was reset
+  useEffect(() => stop, [key, stop]);
 
   const refuse = (text: string, file?: File) => {
     setProblem({ text, file });
@@ -341,23 +337,32 @@ export const AvatarUpload = forwardRef<HTMLElement, AvatarUploadProps>(function 
       return;
     }
     const controller = new AbortController();
-    const { signal } = controller;
     upload.current = controller;
+    const isOn = () => upload.current === controller;
     setJob({ file, progress: null });
     announce(labels.uploading);
+    let address: string | undefined;
+    let failure: { error: unknown } | undefined;
     try {
       const onProgress = (progress: number) => {
-        if (!signal.aborted) setJob({ file, progress });
+        if (isOn()) setJob({ file, progress });
       };
-      const answer = await onUpload(file, { signal, onProgress });
-      if (signal.aborted) return;
-      setSent({ file, src: answer?.src });
-      setValue(file);
-      announce(labels.uploaded);
+      const answer = await onUpload(file, { signal: controller.signal, onProgress });
+      address = answer?.src;
     } catch (error) {
-      if (!signal.aborted) refuse(labels.failed(error), file);
+      failure = { error };
     }
-    if (!signal.aborted) setJob(null);
+    if (!isOn()) return;
+    upload.current = null;
+    setJob(null);
+    if (failure) {
+      refuse(labels.failed(failure.error), file);
+      return;
+    }
+    setSent({ file, src: address });
+    announce(labels.uploaded);
+    // Last, and not within the try: what goes wrong in the page's own code is no failed upload.
+    setValue(file);
   };
 
   const startCrop = (from: File | string) => {
@@ -366,10 +371,9 @@ export const AvatarUpload = forwardRef<HTMLElement, AvatarUploadProps>(function 
   };
   const take = useStableCallback(async (file: File) => {
     if (chooser.current?.matches(":disabled")) return;
-    stop();
-    setJob(null);
+    // An upload goes on until this file is known to be a better one.
+    const mine = ++turn.current;
     setProblem(null);
-    const mine = turn.current;
     const wrong = checkFiles([file], { accept, maxSize }).refused[0]?.problem;
     if (wrong === "too-large") refuse(labels.tooLarge(formatBytes(maxSize, { locale })));
     else if (wrong === "too-small") refuse(labels.empty);
@@ -635,42 +639,46 @@ export const AvatarUpload = forwardRef<HTMLElement, AvatarUploadProps>(function 
       >
         {draw}
       </FormValue>
-      <Dialog
-        open={isOpen}
-        onOpenChange={(next, details) => {
-          // The file is nearly there. Closed now, it would come to nothing.
-          if (!next && isSaving) details.cancel();
-          else setIsOpen(next);
-        }}
-      >
-        <DialogContent size="sm" closeLabel={labels.close} initialFocus={save} finalFocus={main}>
-          <ImageCropper
-            src={cropping}
-            shape={shape === "circle" ? "circle" : "rectangle"}
-            defaultRatio={1}
-            labels={labels.cropper}
-          >
-            <DialogHeader>
-              <DialogTitle>{labels.cropTitle}</DialogTitle>
-              <DialogDescription>{labels.cropDescription}</DialogDescription>
-            </DialogHeader>
-            <ImageCropperArea className="aspect-square" />
-            <ImageCropperZoom />
-            <Save
-              button={save}
-              labels={labels}
-              output={output}
-              isBusy={isSaving}
-              onBusyChange={setIsSaving}
-              onSave={(file) => {
-                setCut({ file, from: cropping });
-                setIsOpen(false);
-                send(file);
-              }}
-            />
-          </ImageCropper>
-        </DialogContent>
-      </Dialog>
+      {/* In a field of its own, or the zoom would take the name of the Field around it, and answer for
+          the picture when the form is checked. */}
+      <BaseField.Root render={contentsOnly}>
+        <Dialog
+          open={isOpen}
+          onOpenChange={(next, details) => {
+            // The file is nearly there. Closed now, it would come to nothing.
+            if (!next && isSaving) details.cancel();
+            else setIsOpen(next);
+          }}
+        >
+          <DialogContent size="sm" closeLabel={labels.close} initialFocus={save} finalFocus={main}>
+            <ImageCropper
+              src={cropping}
+              shape={shape === "circle" ? "circle" : "rectangle"}
+              defaultRatio={1}
+              labels={labels.cropper}
+            >
+              <DialogHeader>
+                <DialogTitle>{labels.cropTitle}</DialogTitle>
+                <DialogDescription>{labels.cropDescription}</DialogDescription>
+              </DialogHeader>
+              <ImageCropperArea className="aspect-square" />
+              <ImageCropperZoom />
+              <Save
+                button={save}
+                labels={labels}
+                output={output}
+                isBusy={isSaving}
+                onBusyChange={setIsSaving}
+                onSave={(file) => {
+                  setCut({ file, from: cropping });
+                  setIsOpen(false);
+                  send(file);
+                }}
+              />
+            </ImageCropper>
+          </DialogContent>
+        </Dialog>
+      </BaseField.Root>
     </>
   );
 });

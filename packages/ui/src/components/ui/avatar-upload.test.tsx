@@ -4,6 +4,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { AvatarUpload, type AvatarUploadProps } from "./avatar-upload.js";
 import { Field, FieldDescription, FieldError, FieldLabel } from "./field.js";
+import { Form } from "./form.js";
 
 vi.mock("../../lib/image-export.js", async (load) => ({
   ...(await load<typeof import("../../lib/image-export.js")>()),
@@ -166,7 +167,9 @@ it("says what is wrong with a file and keeps the picture", async () => {
   const onValueChange = vi.fn();
   render(<Beside src="/ada.jpg" maxSize={20_000} locale="en" onValueChange={onValueChange} />);
   await choose(new File(["words"], "notes.txt", { type: "text/plain" }));
-  expect(error()).toBe("This isn’t a picture we can take. Choose a PNG, JPEG or WebP file.");
+  expect(error()).toBe(
+    "This isn’t a picture we can take. Choose a file of type PNG, JPEG or WebP.",
+  );
   expect(button("Choose a picture")).toHaveAccessibleDescription(error() as string);
   await choose(png("large.png", "x".repeat(20_001)));
   expect(error()).toBe("This file is too large. Choose one of up to 20 kB.");
@@ -180,6 +183,12 @@ it("says what is wrong with a file and keeps the picture", async () => {
   await choose(png());
   expect(error()).toBeUndefined();
   expect(onValueChange).toHaveBeenCalledOnce();
+});
+
+it("names each type once", async () => {
+  render(<Beside accept=".jpg, .jpeg, image/avif, image/*" />);
+  await choose(new File(["words"], "notes.txt", { type: "text/plain" }));
+  expect(error()).toBe("This isn’t a picture we can take. Choose a file of type JPEG or AVIF.");
 });
 
 it("tells a removed picture from one that hasn't changed, and undoes it", async () => {
@@ -279,6 +288,20 @@ it("stops an upload that is called off, replaced or left behind", async () => {
   expect(onValueChange).not.toHaveBeenCalled();
 });
 
+it("goes on with an upload when the next file is refused, and hears no progress after its end", async () => {
+  const { calls, onUpload } = server();
+  const onValueChange = vi.fn();
+  render(<Beside onUpload={onUpload} onValueChange={onValueChange} />);
+  await choose(png());
+  await choose(png("empty.png", ""));
+  expect(error()).toBe("This file is empty. Choose another one.");
+  expect(calls[0]?.signal.aborted).toBe(false);
+  await act(async () => calls[0]?.done());
+  expect(onValueChange).toHaveBeenCalledWith(calls[0]?.file);
+  act(() => calls[0]?.onProgress(1));
+  expect(screen.queryByRole("progressbar")).toBeNull();
+});
+
 it("takes a file that is dropped on it, and none beside it", async () => {
   const onValueChange = vi.fn();
   render(
@@ -331,6 +354,33 @@ it("belongs to its Field", () => {
   expect(root()).toHaveAccessibleName("Your picture");
   expect(root()).toHaveAttribute("data-invalid");
   expect(main()).toHaveAccessibleDescription("Others see it. Add one.");
+});
+
+it("keeps the crop's own controls out of its Field", async () => {
+  const onFormSubmit = vi.fn();
+  render(
+    <Form onFormSubmit={onFormSubmit}>
+      <Field name="picture">
+        <FieldLabel>Your picture</FieldLabel>
+        <Upload required />
+        <FieldError match="valueMissing">Choose one.</FieldError>
+      </Field>
+      <button type="submit">Join</button>
+    </Form>,
+  );
+  await choose(png());
+  fireEvent.load(screen.getByRole("dialog").querySelector("img") as Element);
+  // jsdom measures nothing, so the slider keeps its thumb hidden.
+  const zoom = document.querySelector("[data-slot=image-cropper-zoom] input") as HTMLInputElement;
+  expect(zoom).toHaveAttribute("aria-label", "Zoom");
+  expect(zoom).not.toHaveAttribute("name");
+  fireEvent.change(zoom, { target: { value: "2" } });
+  await press(button("Cancel"));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  // Nothing was chosen, however far it was zoomed.
+  await press(button("Join"));
+  expect(screen.getByText("Choose one.")).toBeInTheDocument();
+  expect(onFormSubmit).not.toHaveBeenCalled();
 });
 
 it("can't be changed while it is disabled or only for reading", async () => {
