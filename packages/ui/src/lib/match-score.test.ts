@@ -66,6 +66,12 @@ describe("matchScore", () => {
     expect(matchScore("Team", "  ")).toEqual({ score: 0, ranges: [] });
   });
 
+  it("doesn't take a vowel sign for the end of a word", () => {
+    // Both hold "न": one inside its only word, one at the start of the second.
+    const inside = matchScore("किनारा", "न")?.score as number;
+    expect(inside).toBeLessThan(matchScore("मेरा नाम", "न")?.score as number);
+  });
+
   it("takes signs that mean something elsewhere as they are", () => {
     expect(marked("C++ (new)", "c++ (")).toBe("[C++ (]new)");
     expect(matchScore("Team", ".*")).toBeNull();

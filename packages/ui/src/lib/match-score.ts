@@ -52,8 +52,9 @@ function fold(original: string): Folded {
   return folded;
 }
 
+/** A letter, a digit, or a sign that belongs to the letter before it, such as a vowel in Hindi. */
 const isLetter = (letter: string | undefined) =>
-  letter !== undefined && /[\p{L}\p{N}]/u.test(letter);
+  letter !== undefined && /[\p{L}\p{N}\p{M}]/u.test(letter);
 
 const startsWord = (text: string, at: number) => isLetter(text[at]) && !isLetter(text[at - 1]);
 
@@ -162,10 +163,10 @@ function score(text: string, query: string, keywords: readonly string[]): Match 
 
 /**
  * How well a text fits what somebody typed, and which of its letters matched. `null` when it doesn't.
- * From best to worst: the whole text, its start, the start of a word, the first letters of
- * words, inside a word, and three letters or more in their order. Case and accents make no difference, and words
- * may come in any order. `keywords` are other names for the same thing: they count a little less, and
- * no letters are marked for them.
+ * From best to worst: the whole text, its start, the start of a word, the first letters of words,
+ * inside a word, and three letters or more in their order. Case and accents make no difference, and
+ * words may come in any order. `keywords` are other names for the same thing: they count a little
+ * less, and no letters are marked for them.
  */
 export function matchScore(
   text: string,
