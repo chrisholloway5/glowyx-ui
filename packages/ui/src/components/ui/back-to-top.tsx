@@ -109,10 +109,10 @@ export const BackToTop = forwardRef<HTMLElement, BackToTopProps>(function BackTo
     "button",
     "back-to-top",
     cn(
-      "pointer-events-auto relative box-border inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[calc(var(--radius)*4)] border border-border bg-popover font-medium text-muted-foreground no-underline",
+      "pointer-events-auto relative box-border inline-flex cursor-pointer items-center justify-center gap-2 rounded-[calc(var(--radius)*4)] border border-border bg-popover font-medium text-muted-foreground no-underline",
       popupClasses.shadow,
       variant === "label"
-        ? cn(pills[size], "pointer-coarse:min-h-11")
+        ? cn("min-w-0 py-1 wrap-anywhere", pills[size], "pointer-coarse:min-h-11")
         : cn(squares[size], "pointer-coarse:size-11"),
       // Hidden, it is out of the Tab order too. With the focus on it, it stays.
       "invisible translate-y-2 opacity-0 transition-[opacity,translate,visibility,color,box-shadow] duration-150 data-open:visible data-open:translate-y-0 data-open:opacity-100 focus-visible:visible focus-visible:translate-y-0 focus-visible:opacity-100 motion-reduce:transition-none",
