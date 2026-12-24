@@ -164,7 +164,10 @@ describe("nav", () => {
   it("lists the guides first, each named like its page", () => {
     expect(nav[0]).toEqual({
       title: "Guides",
-      items: [{ title: "Getting started", href: "/docs/getting-started/" }],
+      items: [
+        { title: "Getting started", href: "/docs/getting-started/" },
+        { title: "Components", href: "/docs/components/" },
+      ],
     });
   });
 
