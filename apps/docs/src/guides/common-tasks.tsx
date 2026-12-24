@@ -75,7 +75,7 @@ export const guide: Guide = {
 }`}
           />
           <P>
-            An effect has an attribute named after it instead, such as{" "}
+            Most effects have an attribute named after them instead, such as{" "}
             <InlineCode>[data-glowyx-aurora]</InlineCode>. To change one use of a part, give it a{" "}
             <InlineCode>className</InlineCode>: your classes win over ours.
           </P>

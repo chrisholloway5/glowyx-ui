@@ -424,6 +424,14 @@ ${sourceLine(files.button ?? [])}`}
           </P>
           <SubHeading>Look something up</SubHeading>
           <List>
+            <li>
+              <GuideLink to="using-icons">Using icons</GuideLink>: import one, give it a size, and
+              say when it needs a name.
+            </li>
+            <li>
+              <GuideLink to="using-templates">Using templates</GuideLink>: copy a whole section or
+              page and put your own words in.
+            </li>
             <Moved id="dark-mode" to="Dark mode">
               : put the class <InlineCode>dark</InlineCode> on the <InlineCode>html</InlineCode>{" "}
               element, follow the system, remember a choice.

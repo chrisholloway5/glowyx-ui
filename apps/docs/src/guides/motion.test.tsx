@@ -44,10 +44,27 @@ describe("The effects of the guide", () => {
     expect(lists.flat().sort()).toEqual(effects.map(({ id }) => id).sort());
     for (const list of lists) expect(list).not.toEqual([]);
     const { page } = await drawnGuide("motion");
-    const links = [...page.querySelectorAll('a[href^="/docs/components/"]')].map(
-      (a) => a.textContent,
-    );
+    const list = page
+      .querySelector("#which-effects-pause")
+      ?.closest("section")
+      ?.querySelector("ul");
+    const links = [...(list?.querySelectorAll("a") ?? [])].map((a) => a.textContent);
     expect(links.sort()).toEqual(effects.map(({ title }) => title).sort());
+  });
+});
+
+describe("The other pieces that go on moving", () => {
+  it.each([
+    ["voice-orb", "paused"],
+    ["status", "pulse"],
+    ["indicator", "pulse"],
+    ["liquid-gauge", "playing"],
+    ["live-chart", "paused"],
+    ["bar-race-chart", "playing"],
+  ])("%s takes %s", (id, prop) => {
+    const item = items.find((one) => one.id === id);
+    const props = item && "props" in item ? item.props : [];
+    expect(props.flatMap(({ rows }) => Object.keys(rows))).toContain(prop);
   });
 });
 
