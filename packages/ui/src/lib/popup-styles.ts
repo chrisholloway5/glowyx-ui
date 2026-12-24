@@ -57,7 +57,8 @@ export const popupClasses = {
     "forced-colors:data-disabled:data-highlighted:-outline-offset-2 forced-colors:data-disabled:data-highlighted:outline-2 forced-colors:data-disabled:data-highlighted:outline-[Highlight] forced-colors:data-disabled:data-highlighted:outline-solid",
   ].join(" "),
   itemIndicator: "absolute end-2 flex size-4 items-center justify-center [&>svg]:size-4",
-  groupLabel: "px-2 py-1.5 font-medium text-muted-foreground text-xs",
+  groupLabel:
+    "[:where(&:has(.sr-only))]:relative px-2 py-1.5 font-medium text-muted-foreground text-xs",
   separator: "my-1 h-px bg-border forced-colors:bg-[CanvasText]",
 };
 

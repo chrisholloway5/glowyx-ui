@@ -7,9 +7,22 @@ import {
   Badge,
   BreadcrumbsLink,
   Button,
+  Combobox,
+  ComboboxContent,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
   Field,
   FieldLabel,
   Label,
+  Menu,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuTrigger,
   PaginationLink,
   PaginationPrevious,
   Toggle,
@@ -41,6 +54,42 @@ const parts: Record<string, ReactNode> = {
   toggle: <Toggle>Bold{word}</Toggle>,
 };
 
+const items = Array.from({ length: 60 }, (_, i) => `Item ${i + 1}`);
+
+/** Popups that scroll: hidden-text.spec.ts opens each with its button. */
+const lists = (
+  <>
+    <Menu modal={false}>
+      <MenuTrigger>menu</MenuTrigger>
+      <MenuContent>
+        {items.map((item) => (
+          <MenuItem key={item}>{item}</MenuItem>
+        ))}
+        <MenuGroup>
+          <MenuGroupLabel>More{word}</MenuGroupLabel>
+          <MenuItem>Last</MenuItem>
+        </MenuGroup>
+      </MenuContent>
+    </Menu>
+    <Combobox>
+      <ComboboxInput aria-label="combobox" />
+      <ComboboxContent>
+        <ComboboxList>
+          {items.map((item) => (
+            <ComboboxItem key={item} value={item}>
+              {item}
+            </ComboboxItem>
+          ))}
+          <ComboboxGroup>
+            <ComboboxGroupLabel>More{word}</ComboboxGroupLabel>
+            <ComboboxItem value="Last">Last</ComboboxItem>
+          </ComboboxGroup>
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  </>
+);
+
 createRoot(document.getElementById("root") as HTMLElement).render(
   <main>
     {Object.entries(parts).map(([name, part]) => (
@@ -49,5 +98,6 @@ createRoot(document.getElementById("root") as HTMLElement).render(
         {part}
       </div>
     ))}
+    {lists}
   </main>,
 );

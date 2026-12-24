@@ -29,3 +29,23 @@ for (const name of [
     expect(height).toBeLessThan(1000);
   });
 }
+
+for (const [name, role] of [
+  ["menu", "button"],
+  ["combobox", "combobox"],
+] as const) {
+  test(`a hidden word in a group label of a long ${name} stays in its list`, async ({ page }) => {
+    await open(page);
+    const opener = page.getByRole(role, { name });
+    await opener.focus();
+    await page.keyboard.press("ArrowDown");
+    const word = page.locator(`[data-slot=${name}-group-label] .sr-only`);
+    // While the popup scales up, it holds the word whatever its classes say.
+    await expect
+      .poll(() => word.evaluate((el) => el.closest("[data-open]")?.getAnimations().length))
+      .toBe(0);
+    expect((await word.boundingBox())?.width).toBe(1);
+    // 60 items take about 1900px. Escaped, the word would make the page that tall.
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(1000);
+  });
+}
