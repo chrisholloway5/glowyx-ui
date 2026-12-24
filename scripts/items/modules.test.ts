@@ -34,6 +34,25 @@ const own = 1;
     ]);
   });
 
+  it("names once what several declarations share, as a value when one of them is", () => {
+    const { exports } = readModule(
+      "a.ts",
+      `export function pick(from: string): string;
+export function pick(from: number): number;
+export function pick(from: unknown) { return from; }
+export type Side = (typeof Side)[number];
+export const Side = ["start", "end"] as const;
+export interface Box { width: number }
+export interface Box { height: number }
+`,
+    );
+    expect(exports).toEqual([
+      { name: "pick", type: false },
+      { name: "Side", type: false },
+      { name: "Box", type: true },
+    ]);
+  });
+
   it("names every module it takes from, with the names", () => {
     const { imports } = readModule(
       "a.tsx",

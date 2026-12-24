@@ -21,13 +21,14 @@ const madeUp = {
   ...example("switch-basic"),
   "apps/docs/src/variants/switch.tsx": "",
   [`${src}/components/ui/switch.tsx`]:
-    '"use client";\nimport { look } from "../../lib/look.js";\nexport { look };\nexport interface SwitchProps {}\nexport const Switch = look;',
+    '"use client";\nimport { look } from "../../lib/look.js";\nexport { look };\nexport interface SwitchProps {}\nexport const Switch = look;\nexport type Switch = typeof Switch;',
   ...entry("chart", "bar-chart", { title: "Bar Chart", needs: ["switch"] }),
   ...example("bar-chart-basic"),
   [`${src}/components/charts/bar-chart.tsx`]: "// No state.\nexport const BarChart = 1;",
   ...entry("hook", "use-open"),
   ...example("use-open-basic"),
-  [`${src}/hooks/use-open.ts`]: '"use client";\nexport function useOpen() {}',
+  [`${src}/hooks/use-open.ts`]:
+    '"use client";\nexport function useOpen(): 1;\nexport function useOpen(open: 2): 2;\nexport function useOpen(open = 1) { return open; }',
   ...entry("lib", "look", { exports: ["look"] }),
   [`${src}/lib/look.ts`]: "export const look = 1;\nexport const inner = 1;",
   ...entry("lib", "types", { exports: ["Side"] }),

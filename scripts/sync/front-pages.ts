@@ -35,11 +35,24 @@ function named(
   say: (item: PageItem) => string,
 ): string {
   const line = own.slice(0, NAMED).map(say).join(", ");
-  const [next] = own.slice(NAMED);
-  if (!next) return line;
+  if (own.length <= NAMED) return line;
   // Each folder of the docs has a page that lists its pieces, by category.
-  const { page } = kinds[next.kind];
-  return `${line} [and ${own.length - NAMED} more](${site}/docs/${page}/#${category})`;
+  const pages = new Map<string, { title: string; more: number }>();
+  for (const { kind } of own.slice(NAMED)) {
+    const { page = "", title } = kinds[kind];
+    const known = pages.get(page) ?? { title, more: 0 };
+    pages.set(page, { ...known, more: known.more + 1 });
+  }
+  const rest = Array.from(pages, ([page, { title, more }]) => {
+    const address = `${site}/docs/${page}/#${category}`;
+    return {
+      alone: `[and ${more} more](${address})`,
+      among: `${more} under [${title}](${address})`,
+    };
+  });
+  const [only] = rest;
+  if (only && rest.length === 1) return `${line} ${only.alone}`;
+  return `${line}, and more: ${rest.map(({ among }) => among).join(", ")}`;
 }
 
 /** Keeps a sentence inside its cell of a table, and what looks like a tag in sight. */

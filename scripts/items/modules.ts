@@ -15,6 +15,7 @@ export interface Imported {
 }
 
 export interface ModuleFacts {
+  /** Each name once: overloads are several declarations of one, and so are a value and its type. */
   exports: readonly Exported[];
   imports: readonly Imported[];
   /** What the source holds that nobody can make a list from. */
@@ -26,7 +27,8 @@ export function readModule(path: string, source: string): ModuleFacts {
   const [error] = errors;
   if (error) return { exports: [], imports: [], problems: [`can't be read: ${error.message}`] };
   const problems: string[] = [];
-  const exports: Exported[] = [];
+  // By name, with whether it is a type only.
+  const exports = new Map<string, boolean>();
   const imports: Imported[] = module.staticImports.map(({ moduleRequest, entries }) => ({
     from: moduleRequest.value,
     names: entries.flatMap(({ importName }) => importName.name ?? []),
@@ -37,7 +39,8 @@ export function readModule(path: string, source: string): ModuleFacts {
         const names = importName.name ? [importName.name] : [];
         imports.push({ from: moduleRequest.value, names });
       }
-      if (exportName.name) exports.push({ name: exportName.name, type: isType });
+      const { name } = exportName;
+      if (name) exports.set(name, isType && exports.get(name) !== false);
       else if (exportName.kind === "Default") problems.push("has a default export: give it a name");
       // `export {}` has no entry, so this is `export *`.
       else problems.push("exports all of another file: name what it passes on");
@@ -49,5 +52,5 @@ export function readModule(path: string, source: string): ModuleFacts {
       source.slice(moduleRequest.start, moduleRequest.end).match(/^["'](.+)["']$/) ?? [];
     if (from) imports.push({ from, names: [] });
   }
-  return { exports, imports, problems };
+  return { exports: Array.from(exports, ([name, type]) => ({ name, type })), imports, problems };
 }

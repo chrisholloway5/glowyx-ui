@@ -118,6 +118,26 @@ describe("pageParts", () => {
     });
   });
 
+  it("leads to each page that lists some of the rest", async () => {
+    const made = (kind: "component" | "font" | "hook", count: number) =>
+      Array.from({ length: count }, (_, at) =>
+        entry(kind, `${kind}-${at + 10}`, { category: "typography" }),
+      );
+    const library = await loadLibrary(
+      folderOf(Object.assign({}, ...made("component", 14), ...made("font", 3), ...made("hook", 1))),
+    );
+    const site = "https://chrisholloway5.github.io/glowyx-ui/docs";
+    const { groups } = pageParts(library)["packages/ui/README.md"] ?? {};
+    expect(groups).toEqual({
+      lines: expect.stringMatching(
+        /^- \*\*Typography\*\* \(18\): component-10, .*, component-21, and more: /,
+      ),
+    });
+    expect(JSON.stringify(groups)).toContain(
+      `component-21, and more: 2 under [Components](${site}/components/#typography), 3 under [Fonts](${site}/fonts/#typography), 1 under [Hooks](${site}/hooks/#typography)"`,
+    );
+  });
+
   it("lead to the rest on the page that lists their kind", async () => {
     const more = Array.from({ length: 13 }, (_, at) => `page-${at + 10}`);
     const library = await loadLibrary(

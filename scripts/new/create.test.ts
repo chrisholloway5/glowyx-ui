@@ -1,12 +1,13 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, rmdirSync, rmSync, symlinkSync } from "node:fs";
+import { cpSync, rmdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import type { Kind } from "../../apps/docs/src/content/item.ts";
 import { kinds } from "../../apps/docs/src/content/kinds.ts";
-import { type Library, loadLibrary } from "../items/library.ts";
+import { type Library, loadLibrary, moduleOf } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { entry, folderOf } from "../items/made-up.ts";
+import { serverSafeProblems } from "../package/server-safe.ts";
 import { parseTokens } from "../registry/lib.ts";
 import { newPiece, titleOf, toDos } from "./create.ts";
 
@@ -69,6 +70,8 @@ describe("newPiece", () => {
       const all = toDos(files);
       expect(all.length).toBeGreaterThan(0);
       expect(all).toHaveLength(files.flatMap(([, text]) => text.match(/TODO:/g) ?? []).length);
+      // Nothing of the code around the words.
+      expect(all.filter((line) => /["'`,;(){}[\]]$/.test(line))).toEqual([]);
     }
     const files: [string, string][] = [
       [
@@ -106,6 +109,25 @@ describe("newPiece", () => {
     expect(make("effect", "rain", { category: "forms" })).toThrow(/one of text-effects/);
     expect(make("chart", "pie", { category: "charts" })).toThrow("a chart has one category");
     expect(make("chart", "pie", { title: 'The "pie"' })).toThrow("a title has no quotes");
+  });
+
+  it("refuses an id whose name in code is taken", async () => {
+    const make = (kind: string, id: string, category?: string) => () =>
+      newPiece(library, kind, id, { category });
+    expect(make("component", "map", "media")).toThrow(
+      '"map" can\'t be the id of a component: in code it is Map, and JavaScript has that already',
+    );
+    expect(make("block", "error", "app-templates")).toThrow(/in code it is Error/);
+    expect(make("lib", "parse-int")).toThrow(/in code it is parseInt/);
+    expect(make("lib", "switch-case")).not.toThrow();
+    expect(make("lib", "delete")).toThrow(/in code it is delete/);
+    // A theme and a font have no name in code, and a browser's own names are free.
+    expect(make("theme", "date")).not.toThrow();
+    expect(make("component", "image", "media")).not.toThrow();
+    const made = await loadLibrary(folderOf(entry("lib", "grid-2")));
+    expect(() => newPiece(made, "lib", "grid2")).toThrow(
+      '"grid2" is too near to "grid-2": in code both are grid2',
+    );
   });
 
   it("never writes over a file", async () => {
@@ -170,20 +192,39 @@ describe("a new piece of every kind", () => {
   const isUnstarted = (said: string) =>
     said.includes("Failed to start threads worker") && !said.includes(" FAIL ");
 
-  it("passes sync, the linter, the types and its tests as it is", { timeout: 1_200_000 }, () => {
+  const name = "passes sync, the linter, the types, the build's rules and all tests as it is";
+  it(name, { timeout: 1_200_000 }, async () => {
     expect(run("scripts/sync/run.ts")).toBe("");
+    const loaded = await loadLibrary(tree);
     const files = written.flat().map(([path]) => path);
     const code = files.filter((path) => !path.endsWith(".md"));
     expect(run("node_modules/@biomejs/biome/bin/biome", "check", ...code)).toBe("");
     const tsc = "node_modules/typescript/bin/tsc";
     expect(run(tsc, "--noEmit", "-p", "packages/ui")).toBe("");
     expect(run(tsc, "--noEmit", "-p", "apps/docs/tsconfig.typecheck.json")).toBe("");
+    // What npm run build asks of the files that a server renders. The build keeps their imports as they are.
+    const { sources, read: readNew } = loaded;
+    const scripts = sources.map((path) => [`dist/${moduleOf(path)}.js`, readNew(path)] as const);
+    const safe = readNew("scripts/package/server-safe-list.ts").matchAll(/"(dist\/.+?)"/g);
+    expect(
+      serverSafeProblems(
+        new Map(scripts),
+        Array.from(safe, ([, path = ""]) => path),
+      ),
+    ).toEqual([]);
+    // One to-do is done here, because the docs' tests count the keywords.
+    for (const [path, text] of written.flat()) {
+      const done = text.replace(/keywords: \[[^\]]*\]/, 'keywords: ["one", "two", "three"]');
+      if (done !== text) writeFileSync(join(tree, path), done);
+    }
     const tests = files.filter((path) => path.includes(".test."));
     // One worker for all: this runs beside the other tests, which have theirs. On a machine that is
     // full, Vitest can give up on a worker before it has started, which says nothing about a piece.
     const options = ["--pool=threads", "--maxWorkers=1", "--no-isolate"];
+    // These hold for every entry and every drawing.
+    const rules = ["apps/docs/src/content/items.test.ts", "apps/docs/src/variants"];
     const vitest = () =>
-      run("node_modules/vitest/vitest.mjs", "run", ...options, ...tests, "apps/docs/src/variants");
+      run("node_modules/vitest/vitest.mjs", "run", ...options, ...tests, ...rules);
     let said = vitest();
     for (let again = 0; again < 2 && isUnstarted(said); again++) said = vitest();
     expect(said).toBe("");

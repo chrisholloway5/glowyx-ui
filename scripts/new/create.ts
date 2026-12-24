@@ -1,9 +1,10 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { runInNewContext, Script } from "node:vm";
 import type { Kind } from "../../apps/docs/src/content/item.ts";
 import { kinds } from "../../apps/docs/src/content/kinds.ts";
 import { type Library, sourcesOf } from "../items/library.ts";
-
+import { camel, pascal } from "../sync/docs-lists.ts";
 import { formatted } from "../sync/files.ts";
 import { idProblem, Problems } from "../sync/problems.ts";
 import { choices, skeletons } from "./skeletons.ts";
@@ -14,6 +15,23 @@ export function titleOf(kind: Kind, id: string): string {
   const text = id.replaceAll("-", " ");
   if (kind === "lib" || kind === "block") return text.charAt(0).toUpperCase() + text.slice(1);
   return text.replace(/(^| )[a-z]/g, (first) => first.toUpperCase());
+}
+
+/** What the piece is called in its own source. A theme and a font have none. */
+function nameInCode(kind: Kind, id: string): string | undefined {
+  if (kind === "theme" || kind === "font") return undefined;
+  return kind === "hook" || kind === "lib" ? camel(id) : pascal(id);
+}
+
+/** Whether JavaScript has a name already: as a global, such as `Map`, or as a word, such as `delete`. */
+function isOfTheLanguage(name: string): boolean {
+  if (runInNewContext("Object.getOwnPropertyNames(globalThis)").includes(name)) return true;
+  try {
+    new Script(`"use strict"; async () => { const ${name} = 1; };`);
+    return false;
+  } catch {
+    return true;
+  }
 }
 
 /**
@@ -36,6 +54,16 @@ export function newPiece(
   }
   const taken = library.byId.get(id);
   if (taken) throw new Problems(`"${id}" is taken: it is a ${taken.kind}, "${taken.title}"`);
+  const near = library.items.find((item) => camel(item.id) === camel(id));
+  if (near) {
+    throw new Problems(`"${id}" is too near to "${near.id}": in code both are ${camel(id)}`);
+  }
+  const name = nameInCode(kind, id);
+  if (name && isOfTheLanguage(name)) {
+    throw new Problems(
+      `"${id}" can't be the id of a ${kind}: in code it is ${name}, and JavaScript has that already`,
+    );
+  }
   const [source] = sourcesOf(library, id);
   if (source) throw new Problems(`"${id}" is taken: ${source}`);
 
@@ -70,7 +98,8 @@ export function toDos(files: readonly (readonly [string, string])[]): string[] {
   return files.flatMap(([path, text]) =>
     text.split("\n").flatMap((line, index) => {
       const [, what] = line.match(/TODO: (.+?)(?: \*\/)?$/) ?? [];
-      return what ? [`${path}:${index + 1} ${what.replace(/",?$|"\],?$|" \}\],?$/, "")}`] : [];
+      // In a text, what follows the last quote is code.
+      return what ? [`${path}:${index + 1} ${what.replace(/"[\s,)}\]]*$/, "")}`] : [];
     }),
   );
 }

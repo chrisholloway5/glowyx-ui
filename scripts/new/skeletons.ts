@@ -243,6 +243,7 @@ export const ${name} = forwardRef<HTMLElement, ${name}Props>(function ${name}(
     ),
     [`${ENTRIES}/${id}.ts`]: `import type { ${name}OwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { chartColoursNote, layoutNote } from "../shared/charts.ts";
 import { renderNote } from "../shared/parts.ts";
 import type { PropDocs } from "../types.ts";
 
@@ -268,6 +269,13 @@ export default {
   props: [{ component: "${name}", rows: ownProps, inherits: renderNote("figure") }],
   // TODO: name what its props can make of it, as line-chart.ts does, and draw it in src/variants/${id}.tsx.
   variants: null,
+  notes: [
+    layoutNote(
+      "TODO: say how tall it is, and how to change that with Tailwind and without.",
+      "TODO: say what of it follows the page in a right-to-left one, and what follows the screen.",
+    ),
+    chartColoursNote,
+  ],
   ${words.accessibility}
 } as const satisfies Item;
 `,
@@ -651,9 +659,11 @@ export default {
 
 function lib({ id, title }: NewPiece): Files {
   const name = camel(id);
-  const folder = `${SOURCES}/${id.startsWith("use-") ? "hooks" : "lib"}`;
+  const isHook = id.startsWith("use-");
+  const folder = `${SOURCES}/${isHook ? "hooks" : "lib"}`;
+  const [first, remark] = isHook ? ['"use client";\n\n', ""] : ["", ' Never "use client" in lib/.'];
   return {
-    [`${folder}/${id}.ts`]: `/** TODO: say what it does for the pieces that share it, and make it. Never "use client" in lib/. */
+    [`${folder}/${id}.ts`]: `${first}/** TODO: say what it does for the pieces that share it, and make it.${remark} */
 export function ${name}(value: string): string {
   return value;
 }

@@ -16,7 +16,7 @@ import {
   stemOf,
 } from "../items/library.ts";
 import { ENTRIES, sourceOf } from "../items/load.ts";
-import { pascal } from "./docs-lists.ts";
+import { camel, pascal } from "./docs-lists.ts";
 
 const EXAMPLES = "apps/docs/src/examples";
 const DRAWINGS = "apps/docs/src/variants";
@@ -51,9 +51,26 @@ export function problemsOf(library: Library): string[] {
     checkNames(library, item, (what) => say(itsEntry, what));
     checkFiles(library, item, (what) => say(itsEntry, what), say);
   }
+  checkNamesInCode(library, say);
   checkEveryFileHasItsPiece(library, say);
   checkExports(library, say);
   return [...problems].sort(byPath);
+}
+
+/** Two ids such as grid-2 and grid2: a list imports each entry by its name in code. */
+function checkNamesInCode({ items }: Library, say: Say) {
+  const ids = new Map<string, string>();
+  for (const { id } of items) {
+    const name = camel(id);
+    const other = ids.get(name);
+    ids.set(name, id);
+    if (!other) continue;
+    const [first, second] = [id, other].sort(byPath);
+    say(
+      `${ENTRIES}/${first}.ts`,
+      `in code it is ${name}, and so is "${second}": one of them needs another id`,
+    );
+  }
 }
 
 /** What an entry says by itself. */
