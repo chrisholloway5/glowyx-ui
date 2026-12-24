@@ -45,7 +45,13 @@ export function packageExports(library: Library): Exports {
       .filter((path) => path.endsWith(".css"))
       .map((path) => `${name}/${posix.basename(path)}`);
   const scales = named(`${SOURCES}/styles/colors`, "colors");
+  // Hand-written sheets that an app imports beside theme.css or styles.css.
+  const extras = library
+    .files(`${SOURCES}/styles`)
+    .map((path) => posix.basename(path))
+    .filter((name) => ["language-styles.css", "system-fonts.css", "type-scale.css"].includes(name));
   const sheets = [
+    ...extras,
     // Ready styles have a second file, for an app without Tailwind.
     ...named(`${SOURCES}/themes`, "themes").flatMap((name) => {
       const file = posix.basename(name);

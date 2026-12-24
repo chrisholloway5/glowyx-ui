@@ -10,7 +10,8 @@ export type Exports = Record<string, string | Record<string, string>>;
  * such import undoes the rest, so none may be missing. A module that gives the barrel only types needs
  * none: types add nothing to a page. Each stylesheet that is for an app to import has a path too, with
  * types beside it, because TypeScript 7 rejects an import it knows nothing about: the first two always,
- * the theme without the scan, the other themes and the colour scales when they were built. The icons have an index of
+ * the theme without the scan, the other themes, the colour scales and the sheets for type, fonts and
+ * languages when they were built. The icons have an index of
  * their own and a path for each drawing, so that none of them is in the barrel. The two files of tokens
  * are for design tools. `files` holds the
  * package's files, each starting with "./".
@@ -31,7 +32,7 @@ export function entryPointProblems(
     files,
     (file) =>
       file.match(
-        /^\.\/dist\/(theme-only|colors|(?:themes\/(?:plain\/)?|colors\/)[^/]+)\.css$/,
+        /^\.\/dist\/(theme-only|colors|language-styles|system-fonts|type-scale|(?:themes\/(?:plain\/)?|colors\/)[^/]+)\.css$/,
       )?.[1],
   )
     .filter((name) => name !== undefined)
