@@ -37,6 +37,8 @@ describe("the foot of a piece's page", () => {
     vi.stubEnv("NPM_VERSION", "0.2.0");
     vi.stubEnv("NPM_EXPORTS", ". ./dialog");
     expect(Object.keys(linksOf("menu"))).toContain("Not on npm yet: newer than 0.2.0");
+    vi.stubEnv("NPM_VERSION", "0.0.0");
+    expect(Object.keys(linksOf("menu"))).toContain("Not on npm yet");
   });
 
   it.each(["analytics-dashboard", "font-geist", "theme"])("says nothing of npm for %s", (id) => {

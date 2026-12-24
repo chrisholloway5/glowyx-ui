@@ -106,7 +106,15 @@ describe("a piece's page as Markdown", () => {
   });
 
   it("keeps the order of the page", () => {
-    const order = ["Installation", "Usage", "Examples", "Props", "Keyboard and accessibility"];
+    const order = [
+      "Installation",
+      "Usage",
+      "Examples",
+      "Props",
+      // It speaks of "the Several triggers example above".
+      "One dialog, several triggers",
+      "Keyboard and accessibility",
+    ];
     const there = headingsOf(textOf("dialog")).map(([, , title = ""]) => title);
     expect(there.filter((title) => order.includes(title))).toEqual(order);
   });
@@ -127,6 +135,16 @@ describe("a piece's page as Markdown", () => {
     );
     expect(list).toMatch(/^- \[Button\].+ Not in the version on npm yet\.$/m);
     expect(list).not.toMatch(/^- \[Dialog\].+ Not in the version on npm yet\.$/m);
+  });
+
+  it("says it once, and of the whole package, before the first release", () => {
+    vi.stubEnv("NPM_VERSION", "0.0.0");
+    vi.stubEnv("NPM_EXPORTS", ".");
+    const dialog = pieces.find(({ id }) => id === "dialog") as PageItem;
+    expect(pieceMarkdown(dialog)).toContain("The package isn't on npm yet.");
+    expect(llmsText([], () => 0)).toContain("The package isn't on npm yet");
+    const page = pages.find(({ path }) => path === "/docs/components/") as (typeof pages)[number];
+    expect(listMarkdown(page, [dialog])).not.toContain("on npm yet");
   });
 });
 

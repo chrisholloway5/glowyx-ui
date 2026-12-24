@@ -10,7 +10,7 @@ import {
   kinds,
   themeSort,
 } from "../../../apps/docs/src/content/kinds.ts";
-import { onNpm } from "../../../apps/docs/src/content/on-npm.ts";
+import { isNew } from "../../../apps/docs/src/content/on-npm.ts";
 import { otherNames } from "../../../apps/docs/src/content/other-names.ts";
 import { allPages, type SitePage } from "../../../apps/docs/src/content/pages.ts";
 import { sectionsOf } from "../../../apps/docs/src/content/sections.ts";
@@ -57,8 +57,8 @@ const wordsOf = (item: PageItem): string =>
 
 function rowOf(item: PageItem, pictures: string): NameRow {
   const shot = item.kind === "block" ? `${item.id}-1280-light.webp` : `${item.id}-light.webp`;
-  const isNew = (isDrawn(item) || item.kind === "hook") && !onNpm(item.id);
-  const flags = `${existsSync(join(pictures, shot)) ? "p" : ""}${isNew ? "n" : ""}`;
+  const fresh = (isDrawn(item) || item.kind === "hook") && isNew(item.id);
+  const flags = `${existsSync(join(pictures, shot)) ? "p" : ""}${fresh ? "n" : ""}`;
   return [item.id, item.title, wordsOf(item), tagOf(item), flags];
 }
 

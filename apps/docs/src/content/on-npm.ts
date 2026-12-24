@@ -10,13 +10,24 @@ export function onNpm(id: string): boolean {
   return !paths || paths.split(" ").includes(`./${id}`);
 }
 
+/** The version that keeps the package's name on npm until the first release. There is nothing in it. */
+export const RESERVED = "0.0.0";
+
+/** Whether the package is on npm at all. */
+export const isReleased = () => process.env.NPM_VERSION !== RESERVED;
+
+/** Whether a piece came after the version on npm. Before the first release that would be all of them. */
+export const isNew = (id: string) => isReleased() && !onNpm(id);
+
 /** The sentence on the page of a piece that npm doesn't have. */
 export const notOnNpm = (title: string) =>
-  `${title} isn't in the version on npm yet. It comes with the next one. Until then, copy the source.`;
+  isReleased()
+    ? `${title} isn't in the version on npm yet. It comes with the next one. Until then, copy the source.`
+    : "The package isn't on npm yet. It will be with its first release. Until then, copy the source.";
 
-/** The version of the package that people get from npm today. */
+/** The version of the package that people get from npm today. Before the first release, that release's. */
 export function npmVersion(): string {
-  if (process.env.NPM_VERSION) return process.env.NPM_VERSION;
+  if (process.env.NPM_VERSION && isReleased()) return process.env.NPM_VERSION;
   const { version } = JSON.parse(readRepo("packages/ui/package.json")) as { version: string };
   return version;
 }

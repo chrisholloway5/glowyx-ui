@@ -20,7 +20,7 @@ import type {
   ThemeItem,
 } from "./item.ts";
 import { categories, hasPage, isDrawn, itemHref } from "./kinds.ts";
-import { notOnNpm, onNpm } from "./on-npm.ts";
+import { isNew, isReleased, notOnNpm, onNpm } from "./on-npm.ts";
 import type { SitePage } from "./pages.ts";
 import { readRepo, repoRoot } from "./repo.ts";
 import { GITHUB_URL, REGISTRY_URL, SITE_URL, sourceUrl } from "./site.ts";
@@ -193,10 +193,11 @@ const snippetsOf = (item: DrawnItem | HookItem): Parts => [
 const drawn = (item: DrawnItem): Parts => [
   ...installation(item, snippetsOf(item)),
   ...usage(item),
-  ...notes(item.notes),
   ...examples(item),
   "## Props",
   ...item.props.flatMap((each) => propsTable(each, itemHref(item))),
+  // They speak of "the example above".
+  ...notes(item.notes),
   ...accessibility(item.accessibility, item.keyboard),
   ...motion(item.motion),
 ];
@@ -204,14 +205,14 @@ const drawn = (item: DrawnItem): Parts => [
 const hook = (item: HookItem): Parts => [
   ...installation(item, snippetsOf(item)),
   ...usage(item),
-  ...notes(item.notes),
-  ...examples(item),
   "## Reference",
   fence("ts", item.signature),
   ...(Object.keys(item.parameters).length > 0 ? [rowsTable("Parameter", item.parameters)] : []),
   "### What it returns",
   `${code(item.returns.type)}: ${item.returns.description}`,
   ...(item.returns.rows ? [rowsTable("Name", item.returns.rows)] : []),
+  ...examples(item),
+  ...notes(item.notes),
   ...accessibility(item.accessibility),
   ...motion(item.motion),
 ];
@@ -393,7 +394,7 @@ export function pieceMarkdown(item: PageItem): string {
 /** One line for a piece in a list: its name, which leads to its Markdown, and what it is for. */
 function pieceLine(item: PageItem): string {
   const inPackage = isDrawn(item) || item.kind === "hook";
-  const missing = inPackage && !onNpm(item.id) ? " Not in the version on npm yet." : "";
+  const missing = inPackage && isNew(item.id) ? " Not in the version on npm yet." : "";
   return `[${item.title}](${twinUrl(itemHref(item))}): ${item.description}${missing}`;
 }
 
@@ -493,7 +494,7 @@ export function llmsText(
   return textOf([
     "# Glowyx UI",
     "> Free, MIT-licensed React components, charts, animated effects and page templates, built on Base UI and Tailwind CSS v4.",
-    `Install all components with \`npm install glowyx-ui\`, or copy the source of the ones you want. Import from \`glowyx-ui\`; each component also has a path of its own, such as \`glowyx-ui/button\`.`,
+    `${isReleased() ? "" : "The package isn't on npm yet: until it is, copy the source. "}Install all components with \`npm install glowyx-ui\`, or copy the source of the ones you want. Import from \`glowyx-ui\`; each component also has a path of its own, such as \`glowyx-ui/button\`.`,
     `Every piece is a shadcn registry item too. Add one with \`${add(["button"])}\`. The full list: ${REGISTRY_URL}/registry.json`,
     "Every page of the docs has a Markdown copy at `index.md`, with all that is needed to install and use the piece: its code, its props, its keys.",
     ...sections.flatMap(([title, text]) => (text ? [`## ${title}`, text] : [])),

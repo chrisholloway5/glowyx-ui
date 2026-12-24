@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { PageItem } from "../content/item.ts";
 import { isDrawn, itemHref } from "../content/kinds.ts";
-import { npmVersion, onNpm } from "../content/on-npm.ts";
+import { isReleased, npmVersion, onNpm } from "../content/on-npm.ts";
 import { GITHUB_URL, sourceUrl } from "../content/site.ts";
 import { sourceOf } from "../content/source-file.ts";
 import { withBasePath } from "./base-path";
@@ -28,6 +28,7 @@ export function PageFoot({ item }: { item: PageItem }) {
   const source = sourceOf(item) ?? `apps/docs/src/content/items/${item.id}.ts`;
   const inPackage = isDrawn(item) || item.kind === "hook";
   const version = npmVersion();
+  const newer = isReleased() ? `Not on npm yet: newer than ${version}` : "Not on npm yet";
   return (
     <ul
       aria-label="About this page"
@@ -45,7 +46,7 @@ export function PageFoot({ item }: { item: PageItem }) {
       {inPackage ? (
         <li className="sm:ms-auto">
           <FootLink href={sourceUrl("packages/ui/CHANGELOG.md")}>
-            {onNpm(item.id) ? `On npm: ${version}` : `Not on npm yet: newer than ${version}`}
+            {onNpm(item.id) ? `On npm: ${version}` : newer}
           </FootLink>
         </li>
       ) : null}

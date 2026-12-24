@@ -1,7 +1,7 @@
 import { allOf, hasWords, inDigits, type ListedCategory } from "../../content/category-words.ts";
 import type { DrawnItem } from "../../content/item.ts";
 import { categories, isDrawn } from "../../content/kinds.ts";
-import { onNpm } from "../../content/on-npm.ts";
+import { isNew } from "../../content/on-npm.ts";
 import { items } from "../../lists/items.ts";
 import { PieceCard } from "../piece-card";
 import { PieceFinder } from "../piece-finder";
@@ -33,7 +33,7 @@ export function AllComponents() {
       </PageHeader>
       <PieceFinder
         total={drawn.length}
-        fresh={drawn.filter(({ id }) => !onNpm(id)).length}
+        fresh={drawn.filter(({ id }) => isNew(id)).length}
         sections={groups.map(({ id, title, pieces }) => ({
           id,
           title,
