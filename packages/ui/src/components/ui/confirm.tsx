@@ -367,7 +367,8 @@ function QuestionForm({
             </span>
           </FieldLabel>
           <Input
-            ref={input}
+            // The types of React 18 know no ref that says that it may be empty.
+            ref={input as RefObject<HTMLInputElement>}
             defaultValue={field.defaultValue}
             placeholder={field.placeholder}
             readOnly={pending}
@@ -403,14 +404,19 @@ function QuestionForm({
       )}
       <AlertDialogFooter>
         <AlertDialogClose
-          ref={cancelButton}
+          ref={cancelButton as RefObject<HTMLButtonElement>}
           render={
             <Button variant="outline" disabled={pending && !abortable} focusableWhenDisabled />
           }
         >
           {cancel}
         </AlertDialogClose>
-        <Button ref={actionButton} type="submit" variant={variant} loading={pending}>
+        <Button
+          ref={actionButton as RefObject<HTMLElement>}
+          type="submit"
+          variant={variant}
+          loading={pending}
+        >
           {action}
         </Button>
       </AlertDialogFooter>

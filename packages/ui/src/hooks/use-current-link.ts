@@ -5,7 +5,7 @@ import {
   Fragment,
   isValidElement,
   type ReactNode,
-  type RefObject,
+  type Ref,
   useCallback,
   useId,
   useMemo,
@@ -113,7 +113,7 @@ export function useCurrentLinks(
 export function useCurrentLink(
   links: CurrentLinks,
   place: LinkPlace,
-): { isCurrent: boolean; mark: RefObject<HTMLSpanElement | null> } {
+): { isCurrent: boolean; mark: Ref<HTMLSpanElement> } {
   const id = useId();
   const mark = useRef<HTMLSpanElement | null>(null);
   const still = useReducedMotion();
