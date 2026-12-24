@@ -67,7 +67,7 @@ export default function VoicePickerGrid() {
       <p className="mb-4 text-muted-foreground text-sm">It reads your articles aloud.</p>
       <VoicePicker
         layout="grid"
-        aria-labelledby="reading-voice"
+        label="Reading voice"
         voices={voices}
         defaultValue="dara"
         onValueChange={(_, { name }) => setSaved(`Saved. ${name} reads from now on.`)}

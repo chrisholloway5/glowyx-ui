@@ -1,5 +1,6 @@
 "use client";
 
+import { useDirection } from "@base-ui/react/direction-provider";
 import { Field as BaseField } from "@base-ui/react/field";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { cn } from "cn";
@@ -8,9 +9,11 @@ import {
   type ComponentPropsWithoutRef,
   createContext,
   type ForwardedRef,
+  Fragment,
   forwardRef,
   type KeyboardEvent,
   type ReactNode,
+  type RefObject,
   useCallback,
   useContext,
   useEffect,
@@ -581,16 +584,19 @@ export const VoicePickerContent = forwardRef<HTMLDivElement, VoicePickerContentP
                 }}
                 disabled={field.disabled}
                 readOnly={picker.readOnly}
-                required={picker.required}
+                // Not `required`: each radio button would be checked by itself, though FormValue does it.
+                aria-required={picker.required || undefined}
                 className={
                   popup
                     ? "gap-0"
                     : "grid grid-cols-[repeat(auto-fill,minmax(min(14rem,100%),1fr))] gap-3"
                 }
               >
-                {found.map((voice) =>
-                  children ? children(voice) : <VoicePickerItem key={voice.id} voice={voice} />,
-                )}
+                {found.map((voice) => (
+                  <Fragment key={voice.id}>
+                    {children ? children(voice) : <VoicePickerItem voice={voice} />}
+                  </Fragment>
+                ))}
               </RadioGroup>
             </Apart>
           ) : loading ? (
@@ -660,8 +666,17 @@ export const VoicePickerContent = forwardRef<HTMLDivElement, VoicePickerContentP
   },
 );
 
+/** How loud the sample is, for the mark in its button. */
+const LEVEL = "--glowyx-voice-picker-level";
+
 /** Shows how far the sample is, and moves with its voice. It never renders for that. */
-function Sounding({ source, button }: { source: Sample["source"]; button: () => Element | null }) {
+function Sounding({
+  source,
+  button,
+}: {
+  source: Sample["source"];
+  button: RefObject<HTMLButtonElement | null>;
+}) {
   const ring = useRef<SVGCircleElement>(null);
   const calm = useReducedMotion();
   const level = useAudioLevel(source as AudioLevelSource | undefined, { active: !calm });
@@ -670,12 +685,16 @@ function Sounding({ source, button }: { source: Sample["source"]; button: () => 
     if (!player || !ring.current) return;
     const share = player.duration > 0 ? player.currentTime / player.duration : 0;
     ring.current.style.strokeDashoffset = `${1 - Math.min(1, share || 0)}`;
-    (button() as HTMLElement | null)?.style.setProperty(
-      "--glowyx-voice-picker-level",
-      level.get().toFixed(3),
-    );
+    button.current?.style.setProperty(LEVEL, level.get().toFixed(3));
   };
   useFrame(paint, !calm && source !== undefined);
+  // Or the mark stays as large as the last sound made it.
+  useEffect(() => {
+    const element = button.current;
+    return () => {
+      element?.style.removeProperty(LEVEL);
+    };
+  }, [button]);
   const latest = useStableCallback(paint);
   useEffect(() => {
     if (!calm || !source) return;
@@ -722,6 +741,7 @@ function Sounding({ source, button }: { source: Sample["source"]; button: () => 
 function PlayButton({ voice, className }: { voice: VoicePickerVoice; className: string }) {
   const { sample, play, stop, labels } = usePicker("VoicePickerItem");
   const button = useRef<HTMLButtonElement>(null);
+  const forward = useDirection() === "rtl" ? "ArrowLeft" : "ArrowRight";
   const own = sample?.id === voice.id ? sample : undefined;
   /** To the button of the voice above or below: the arrows of the group would choose. */
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -730,7 +750,7 @@ function PlayButton({ voice, className }: { voice: VoicePickerVoice; className: 
     event.preventDefault();
     const group = event.currentTarget.closest("[role=radiogroup]");
     const all = [...(group?.querySelectorAll<HTMLElement>("[data-slot=voice-picker-play]") ?? [])];
-    const step = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
+    const step = event.key === "ArrowDown" || event.key === forward ? 1 : -1;
     all[all.indexOf(event.currentTarget) + step]?.focus();
   };
   return (
@@ -749,7 +769,7 @@ function PlayButton({ voice, className }: { voice: VoicePickerVoice; className: 
       onClick={() => (own ? stop() : play(voice))}
       onKeyDown={onKeyDown}
     >
-      {own?.sounds && <Sounding source={own.source} button={() => button.current} />}
+      {own?.sounds && <Sounding source={own.source} button={button} />}
       <ModelMark
         name={voice.name}
         tone="auto"

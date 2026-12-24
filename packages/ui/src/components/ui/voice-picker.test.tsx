@@ -1,9 +1,16 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { act, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Field, FieldLabel } from "./field.js";
-import { useBrowserVoices, VoicePicker, type VoicePickerVoice } from "./voice-picker.js";
+import {
+  useBrowserVoices,
+  VoicePicker,
+  VoicePickerContent,
+  VoicePickerItem,
+  type VoicePickerVoice,
+} from "./voice-picker.js";
 
 const voices: VoicePickerVoice[] = [
   { id: "aria", name: "Aria", lang: "en-GB", description: "Warm", sampleUrl: "/aria.mp3" },
@@ -152,6 +159,67 @@ describe("VoicePicker", () => {
     await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(screen.queryByRole("radio")).toBeNull());
     expect(screen.getByRole("combobox")).toHaveTextContent("Bruno");
+  });
+
+  it("leaves the play button as it was once the sample is over", async () => {
+    render(<VoicePicker layout="grid" voices={voices} locale="en" />);
+    const level = () => hear("Aria").style.getPropertyValue("--glowyx-voice-picker-level");
+    const button = hear("Aria");
+    await userEvent.click(button);
+    await waitFor(() =>
+      expect(button.style.getPropertyValue("--glowyx-voice-picker-level")).not.toBe(""),
+    );
+    await userEvent.click(button);
+    expect(level()).toBe("");
+  });
+
+  it("goes from sample to sample in the reading direction", async () => {
+    render(
+      <DirectionProvider direction="rtl">
+        <VoicePicker layout="grid" voices={voices} locale="en" />
+      </DirectionProvider>,
+    );
+    act(() => hear("Aria").focus());
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(hear("Bruno")).toHaveFocus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(hear("Aria")).toHaveFocus();
+  });
+
+  it("needs no key from those who draw a voice themselves", () => {
+    const complain = vi.spyOn(console, "error").mockImplementation(() => {});
+    render(
+      <VoicePicker layout="grid" voices={voices} locale="en">
+        <VoicePickerContent>{(voice) => <VoicePickerItem voice={voice} />}</VoicePickerContent>
+      </VoicePicker>,
+    );
+    expect(screen.getAllByRole("radio")).toHaveLength(4);
+    expect(complain).not.toHaveBeenCalled();
+    complain.mockRestore();
+  });
+
+  it("lets a form go once a required one is chosen, also while the search hides it", async () => {
+    const form = (value: string | null) => (
+      <form data-testid="form">
+        <VoicePicker
+          layout="grid"
+          showSearch
+          required
+          name="voice"
+          voices={voices}
+          value={value}
+          locale="en"
+        />
+      </form>
+    );
+    const { rerender } = render(form(null));
+    const valid = () => (screen.getByTestId("form") as HTMLFormElement).checkValidity();
+    expect(valid()).toBe(false);
+    rerender(form("aria"));
+    expect(valid()).toBe(true);
+    await userEvent.type(screen.getByRole("searchbox"), "bruno");
+    expect(screen.getAllByRole("radio")).toHaveLength(1);
+    expect(valid()).toBe(true);
   });
 
   it("finds a voice by its language in the reader's words and in its own", async () => {
