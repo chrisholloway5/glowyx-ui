@@ -113,7 +113,7 @@ const donutChartProps = {
   onValueChange: {
     type: "(value) => void",
     description:
-      'Called with the segment that was picked, and with null when it is pressed again. With it the names in the legend are buttons, so legend="none" and onValueChange together don\'t compile.',
+      'Called with the segment that was picked, and with null when it is pressed again. With it the names in the legend are buttons, so with legend="none" nothing can be picked.',
   },
   idKey: {
     type: "LabelKey<T>",

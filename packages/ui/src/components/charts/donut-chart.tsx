@@ -17,7 +17,13 @@ import { useChartMotion } from "../../hooks/use-chart-motion.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { arcPath, shareAngles } from "../../lib/arc-path.js";
-import { isPart, mergeShares, type ShareRow, shareColors } from "../../lib/chart-shares.js";
+import {
+  isPart,
+  mergeShares,
+  OTHER_SHARE,
+  type ShareRow,
+  shareColors,
+} from "../../lib/chart-shares.js";
 import {
   type ChartSeries,
   chartColors,
@@ -77,19 +83,13 @@ export interface DonutChartOwnProps<T extends object> {
   value?: string | null | undefined;
   /** The segment that is picked to begin with. */
   defaultValue?: string | null | undefined;
-  /** The segment that was picked, and null when it is pressed again. With it the legend's names are buttons. */
+  /** The segment that was picked, and null when it is pressed again. With it the legend's names are buttons, so with `legend="none"` nothing can be picked. */
   onValueChange?: ((value: string | null) => void) | undefined;
   /** The field that holds a row's id, where two rows may have the same name. Default the index field. */
   idKey?: LabelKey<T> | undefined;
 }
 
-/** Picking needs names that one can see and press. */
-type LegendAndPick =
-  | { legend?: "end" | "bottom" | undefined }
-  | { legend: "none"; defaultValue?: undefined; onValueChange?: undefined };
-
 export type DonutChartProps<T extends object> = DonutChartOwnProps<T> &
-  LegendAndPick &
   Omit<PartProps<"figure">, "children" | "defaultValue">;
 
 /** The props with the row type erased, which `forwardRef` needs: the exported chart is cast back to its generic form. */
@@ -232,6 +232,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
     animate: paths ? "change" : "none",
     duration: 150,
   });
+  const handOver = (id: number) => canPick && id !== OTHER_SHARE && "cursor-pointer";
   const markOf = (id: number) => ({
     "data-slot": "donut-chart-segment",
     "data-dimmed": active && active.id !== id ? "" : undefined,
@@ -263,7 +264,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
             gap: segments.length > 1 ? (patterns ? 1.75 : GAP) : 0,
             corner: corner === "round" ? Math.min(CORNER, stroke / 2) : 0,
           })}
-          className={cn(segmentClasses, look.className)}
+          className={cn(segmentClasses, handOver(id), look.className)}
           style={look.style}
         />
       );
@@ -286,7 +287,10 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
           strokeWidth={stroke}
           // A circle's dashes begin at 3 o'clock.
           transform={half ? "rotate(180 50 50)" : undefined}
-          className="fill-none stroke-(--chart-color) transition-[stroke-dasharray,stroke-dashoffset,opacity] duration-150 data-dimmed:opacity-35 motion-reduce:transition-none forced-colors:stroke-[CanvasText]"
+          className={cn(
+            "fill-none stroke-(--chart-color) transition-[stroke-dasharray,stroke-dashoffset,opacity] duration-150 data-dimmed:opacity-35 motion-reduce:transition-none forced-colors:stroke-[CanvasText]",
+            handOver(id),
+          )}
           style={{
             ...colorOf(color),
             strokeDasharray: `${round(length)} ${round(circumference - length)}`,
@@ -303,6 +307,11 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
   const headline = shown ? shown.share : total;
   // The texts in the middle go with the hole. A half ring is narrower where the number stands.
   const hole = (50 - stroke) / HOLE;
+  const tight = thickness === "thick";
+  // In percent of the ring's width. In a thick ring two lines are nearly as high as the hole.
+  const textSize = half
+    ? Math.min((70 * hole) / headline.length, 13.5 * hole)
+    : Math.min((88 * hole) / headline.length, tight ? 14 : 100);
   const own = children !== undefined && children !== null && typeof children !== "boolean";
 
   const table = (
@@ -392,7 +401,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                           half && "leading-none",
                         )}
                         style={{
-                          fontSize: `min(var(--text-2xl, 1.5rem), ${round(half ? Math.min((70 * hole) / headline.length, 13.5 * hole) : (88 * hole) / headline.length)}cqi)`,
+                          fontSize: `min(var(--text-2xl, 1.5rem), ${round(textSize)}cqi)`,
                         }}
                       >
                         {headline}
@@ -403,7 +412,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function DonutChart(
                         className={cn(
                           "wrap-break-word text-muted-foreground text-xs",
                           labelWidths[thickness],
-                          shown && (half ? "line-clamp-1" : "line-clamp-2"),
+                          shown && (half || tight ? "line-clamp-1" : "line-clamp-2"),
                           // Too small to be read in a ring under 6rem, which has no legend beside it.
                           legend === "none" && "@max-[6rem]:hidden",
                         )}

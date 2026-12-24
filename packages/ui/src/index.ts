@@ -163,6 +163,12 @@ export {
   type LineChartSeries,
 } from "./components/charts/line-chart.js";
 export {
+  LinearGauge,
+  type LinearGaugeOwnProps,
+  type LinearGaugeProps,
+  type LinearGaugeValue,
+} from "./components/charts/linear-gauge.js";
+export {
   MirrorBarChart,
   type MirrorBarChartOwnProps,
   type MirrorBarChartProps,
@@ -173,6 +179,12 @@ export {
   type PieChartOwnProps,
   type PieChartProps,
 } from "./components/charts/pie-chart.js";
+export {
+  ProgressRing,
+  type ProgressRingGoal,
+  type ProgressRingOwnProps,
+  type ProgressRingProps,
+} from "./components/charts/progress-ring.js";
 export {
   RangeAreaChart,
   type RangeAreaChartOwnProps,
@@ -198,6 +210,11 @@ export {
   type TimelineChartState,
   type TimelineChartText,
 } from "./components/charts/timeline-chart.js";
+export {
+  WaffleChart,
+  type WaffleChartOwnProps,
+  type WaffleChartProps,
+} from "./components/charts/waffle-chart.js";
 export {
   AnimatedList,
   type AnimatedListOwnProps,

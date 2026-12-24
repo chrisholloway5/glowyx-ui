@@ -646,6 +646,21 @@ describe("DonutChart's shapes and picking", () => {
     }
   });
 
+  it("keeps the texts inside the small hole of a thick ring", () => {
+    const sizeOf = () => {
+      const value = document.querySelector("[data-slot=donut-chart-center-value]") as HTMLElement;
+      return Number(/([\d.]+)cqi/.exec(value.style.fontSize)?.[1]);
+    };
+    const label = () => document.querySelector("[data-slot=donut-chart-center-label]");
+    const { rerender } = render(<Sources value="Social" />);
+    expect(sizeOf()).toBeGreaterThan(25);
+    expect(label()).toHaveClass("line-clamp-2");
+    rerender(<Sources value="Social" thickness="thick" />);
+    // The hole is 44% of the ring, and two lines have to stand in it.
+    expect(sizeOf()).toBeLessThanOrEqual(14);
+    expect(label()).toHaveClass("line-clamp-1");
+  });
+
   it("draws round ends and patterns as paths, one for each part", () => {
     const { rerender } = render(<Sources corner="round" />);
     const paths = () => all("donut-chart-segment").map((mark) => mark.getAttribute("d"));
@@ -760,15 +775,38 @@ describe("DonutChart's shapes and picking", () => {
   });
 
   it("doesn't let people pick from a legend that isn't there", () => {
-    const props = {
-      data: sources,
-      index: "source",
-      series: { key: "visits", label: "Visits" },
-      label: "x",
-    } as const;
-    // @ts-expect-error without a legend there is no name to press
-    render(<DonutChart {...props} legend="none" onValueChange={() => {}} />);
+    const onValueChange = vi.fn();
+    render(<Sources legend="none" onValueChange={onValueChange} />);
     expect(screen.queryAllByRole("button")).toHaveLength(0);
+    fireEvent.click(all("donut-chart-segment")[0] as HTMLElement);
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it("shows a hand over the segments that can be picked", () => {
+    const hands = () =>
+      all("donut-chart-segment").map((mark) => mark.classList.contains("cursor-pointer"));
+    const { rerender } = render(<Sources data={eight} />);
+    expect(hands()).toEqual([false, false, false, false, false, false]);
+    rerender(<Sources data={eight} onValueChange={() => {}} />);
+    expect(hands()).toEqual([true, true, true, true, true, false]);
+  });
+
+  it("has props that people can wrap and extend", () => {
+    interface Mine extends DonutChartProps<Source> {
+      heading: string;
+    }
+    const wrap = ({ heading, ...props }: Omit<Mine, "label">) => (
+      <DonutChart {...props} label={heading} />
+    );
+    render(
+      wrap({
+        heading: "Mine",
+        data: sources,
+        index: "source",
+        series: { key: "visits", label: "Visits" },
+      }),
+    );
+    expect(screen.getByRole("figure", { name: "Mine" })).toBeInTheDocument();
   });
 
   it("has no axe violations with names to press", async () => {

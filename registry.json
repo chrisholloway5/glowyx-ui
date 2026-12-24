@@ -2421,6 +2421,18 @@
       ]
     },
     {
+      "name": "linear-gauge",
+      "type": "registry:ui",
+      "title": "Linear Gauge",
+      "description": "One reading on a straight scale with ticks, zones and a pointer.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/linear-gauge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mirror-bar-chart",
       "type": "registry:ui",
       "title": "Mirror Bar Chart",
@@ -2440,6 +2452,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/pie-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-ring",
+      "type": "registry:ui",
+      "title": "Progress Ring",
+      "description": "One to four goals as rings that close, and go on past 100%.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/progress-ring.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2488,6 +2512,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/charts/timeline-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waffle-chart",
+      "type": "registry:ui",
+      "title": "Waffle Chart",
+      "description": "A share as filled squares out of a hundred, easier to read than an angle.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/waffle-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7290,6 +7326,30 @@
       ]
     },
     {
+      "name": "chart-share-table",
+      "type": "registry:component",
+      "title": "Chart Share Table",
+      "description": "The legend of a ring or a waffle: each part's name, value and share, to pick from.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/chart-share-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart-shares",
+      "type": "registry:lib",
+      "title": "Chart Shares",
+      "description": "Which parts of a whole a chart draws, which merge into Other, and their colours.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/chart-shares.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "chart-stats",
       "type": "registry:lib",
       "title": "Chart Statistics",
@@ -8222,6 +8282,30 @@
         {
           "path": "packages/ui/src/lib/layout-props.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "linear-gauge-layout",
+      "type": "registry:lib",
+      "title": "Linear Gauge Layout",
+      "description": "Which numbers of a scale have room, and where the labels of close pointers go.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/linear-gauge-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "linear-gauge-texts",
+      "type": "registry:component",
+      "title": "Linear Gauge Texts",
+      "description": "The marks and numbers of a straight scale, and the labels of its pointers.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/charts/linear-gauge-texts.tsx",
+          "type": "registry:ui"
         }
       ]
     },
@@ -9613,6 +9697,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/variant-options.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "waffle-cells",
+      "type": "registry:lib",
+      "title": "Waffle Cells",
+      "description": "How the parts of a whole share out a number of squares, and where each stands.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/waffle-cells.ts",
           "type": "registry:lib"
         }
       ]

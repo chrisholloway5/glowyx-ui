@@ -87,6 +87,8 @@ import chartSamplingItem from "../content/items/chart-sampling.ts";
 import chartScaleLegendItem from "../content/items/chart-scale-legend.ts";
 import chartScalesItem from "../content/items/chart-scales.ts";
 import chartShapesItem from "../content/items/chart-shapes.ts";
+import chartShareTableItem from "../content/items/chart-share-table.ts";
+import chartSharesItem from "../content/items/chart-shares.ts";
 import chartStatsItem from "../content/items/chart-stats.ts";
 import chartSummaryItem from "../content/items/chart-summary.ts";
 import chartTableItem from "../content/items/chart-table.ts";
@@ -394,6 +396,9 @@ import layoutPropsItem from "../content/items/layout-props.ts";
 import lightboxItem from "../content/items/lightbox.ts";
 import likeButtonItem from "../content/items/like-button.ts";
 import lineChartItem from "../content/items/line-chart.ts";
+import linearGaugeItem from "../content/items/linear-gauge.ts";
+import linearGaugeLayoutItem from "../content/items/linear-gauge-layout.ts";
+import linearGaugeTextsItem from "../content/items/linear-gauge-texts.ts";
 import linkItem from "../content/items/link.ts";
 import linkOverlayItem from "../content/items/link-overlay.ts";
 import listItem from "../content/items/list.ts";
@@ -485,6 +490,7 @@ import pricingMathItem from "../content/items/pricing-math.ts";
 import processStepsItem from "../content/items/process-steps.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
 import progressItem from "../content/items/progress.ts";
+import progressRingItem from "../content/items/progress-ring.ts";
 import promptInputItem from "../content/items/prompt-input.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
 import qrEncodeItem from "../content/items/qr-encode.ts";
@@ -748,6 +754,8 @@ import videoEmbedItem from "../content/items/video-embed.ts";
 import videoThumbnailItem from "../content/items/video-thumbnail.ts";
 import virtualListItem from "../content/items/virtual-list.ts";
 import volumeIconItem from "../content/items/volume-icon.ts";
+import waffleCellsItem from "../content/items/waffle-cells.ts";
+import waffleChartItem from "../content/items/waffle-chart.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
@@ -959,12 +967,15 @@ export const items: readonly Item[] = [
   editableChartItem,
   funnelChartItem,
   lineChartItem,
+  linearGaugeItem,
   mirrorBarChartItem,
   pieChartItem,
+  progressRingItem,
   rangeAreaChartItem,
   sparklineItem,
   stackedBarChartItem,
   timelineChartItem,
+  waffleChartItem,
   blurTextItem,
   countUpItem,
   gradientTextItem,
@@ -1313,6 +1324,8 @@ export const items: readonly Item[] = [
   chartScaleLegendItem,
   chartScalesItem,
   chartShapesItem,
+  chartShareTableItem,
+  chartSharesItem,
   chartStatsItem,
   chartSummaryItem,
   chartTimeItem,
@@ -1392,6 +1405,8 @@ export const items: readonly Item[] = [
   languageStylesItem,
   layeredLayoutItem,
   layoutPropsItem,
+  linearGaugeLayoutItem,
+  linearGaugeTextsItem,
   markActionItem,
   markStepsItem,
   matchScoreItem,
@@ -1508,6 +1523,7 @@ export const items: readonly Item[] = [
   useSectionPointerItem,
   useTightRowItem,
   variantOptionsItem,
+  waffleCellsItem,
   webvttItem,
   windowLayoutItem,
   workHoursItem,

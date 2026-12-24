@@ -741,6 +741,10 @@
       "types": "./dist/components/charts/line-chart.d.ts",
       "default": "./dist/components/charts/line-chart.js"
     },
+    "./linear-gauge": {
+      "types": "./dist/components/charts/linear-gauge.d.ts",
+      "default": "./dist/components/charts/linear-gauge.js"
+    },
     "./link": {
       "types": "./dist/components/ui/link.d.ts",
       "default": "./dist/components/ui/link.js"
@@ -1012,6 +1016,10 @@
     "./progress": {
       "types": "./dist/components/ui/progress.d.ts",
       "default": "./dist/components/ui/progress.js"
+    },
+    "./progress-ring": {
+      "types": "./dist/components/charts/progress-ring.d.ts",
+      "default": "./dist/components/charts/progress-ring.js"
     },
     "./prompt-input": {
       "types": "./dist/components/ui/prompt-input.d.ts",
@@ -1864,6 +1872,10 @@
     "./volume-icon": {
       "types": "./dist/components/icons/volume-icon.d.ts",
       "default": "./dist/components/icons/volume-icon.js"
+    },
+    "./waffle-chart": {
+      "types": "./dist/components/charts/waffle-chart.d.ts",
+      "default": "./dist/components/charts/waffle-chart.js"
     },
     "./waveform": {
       "types": "./dist/components/ui/waveform.d.ts",
