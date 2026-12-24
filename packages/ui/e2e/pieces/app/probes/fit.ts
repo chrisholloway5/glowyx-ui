@@ -1,7 +1,16 @@
 import { frames, settle } from "./calm.ts";
 import { describe, few } from "./describe.ts";
 import { movement } from "./motion.ts";
-import { shows } from "./sight.ts";
+import { clear, shows } from "./sight.ts";
+
+/** Written in no colour, under something that draws it: there to be found, copied and read out. */
+function unseen(el: Element): boolean {
+  if (!clear(getComputedStyle(el).color)) return false;
+  // Such letters may also be cut out of a gradient behind them.
+  for (let up: Element | null = el; up; up = up.parentElement)
+    if (getComputedStyle(up).backgroundClip.includes("text")) return false;
+  return true;
+}
 
 /** Every text the page shows, with its boxes. */
 function texts(): { node: Node; parent: Element; boxes: DOMRect[] }[] {
@@ -10,7 +19,7 @@ function texts(): { node: Node; parent: Element; boxes: DOMRect[] }[] {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement;
     if (!node.textContent?.trim() || !parent || parent.closest("script, style, option")) continue;
-    if (!shows(parent)) continue;
+    if (!shows(parent) || unseen(parent)) continue;
     const range = document.createRange();
     range.selectNodeContents(node);
     const boxes = Array.from(range.getClientRects()).filter(
