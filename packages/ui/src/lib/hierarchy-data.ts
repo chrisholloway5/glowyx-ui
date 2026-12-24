@@ -243,7 +243,7 @@ export interface HierarchyKeys<T extends object> {
 }
 
 interface Branch extends HierarchyNode {
-  children?: Branch[];
+  children?: Branch[] | undefined;
 }
 
 /**
