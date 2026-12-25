@@ -242,15 +242,9 @@ function listen(latest: { current: Latest }, show: Show): () => void {
 
   /**
    * Keeps the tooltip on its row while the rows move under a resting pointer: the cursor counts the rows in sight, and
-   * would go on with the same number.
+   * would go on with the same number. Drawn at once, as the steps are, or React 18 may draw the step first.
    */
-  const hold = () => {
-    const now = show.active.current;
-    const at = now?.cursor.active;
-    if (now?.own && now.cursor.byPointer && at !== null && at !== undefined) {
-      flushSync(() => now.cursor.show(at));
-    }
-  };
+  const hold = () => flushSync(() => show.active.current?.cursor.hold());
 
   // Steps wait for the next frame, however many events come before it. They are then drawn at once, so that the next one
   // goes on from what is on the screen.

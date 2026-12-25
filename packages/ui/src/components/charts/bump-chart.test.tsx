@@ -1,8 +1,9 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BumpChart, type BumpChartProps } from "./bump-chart.js";
+import { ChartZoom } from "./chart-zoom.js";
 
 const rows = [
   { month: "Jan", oak: 30, birch: 20, cedar: 10, elm: 5 },
@@ -37,6 +38,11 @@ const slots = (name: string, key?: string) =>
 /** Each dot of a series: its number and how far down it is, in percent. */
 const dots = (key: string) =>
   slots("dot", key).map((dot) => [dot.textContent, Number.parseFloat(dot.style.top)]);
+/** The lines that aren't faded, or none when all are clear. */
+const forward = () => {
+  const clear = series.filter(({ key }) => !slots("dot", key)[0]?.classList.contains("opacity-20"));
+  return clear.length === series.length ? [] : clear.map(({ key }) => key);
+};
 const slider = () => screen.getByRole("slider", { name: "League" });
 const says = () => slider().getAttribute("aria-valuetext");
 const names = (side: string) =>
@@ -52,7 +58,10 @@ const names = (side: string) =>
     .sort((a, b) => a.top - b.top)
     .map(({ text }) => text);
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 describe("BumpChart", () => {
   it("has the first place on top, whichever value is first", () => {
@@ -178,6 +187,27 @@ describe("BumpChart", () => {
     fireEvent.pointerOut(plot, { pointerType: "mouse" });
     fireEvent.pointerLeave(plot, { pointerType: "mouse" });
     expect(slots("dot").some((dot) => dot.classList.contains("opacity-20"))).toBe(false);
+  });
+
+  it("keeps the line under a pointer forward while a ChartZoom zooms and is dragged", () => {
+    vi.useFakeTimers();
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 400, 200),
+    );
+    const data = Array.from({ length: 21 }, (_, i) => ({ ...rows[0], month: `M${i}` }) as Row);
+    render(chart({ data, children: <ChartZoom /> }));
+    const plot = slots("view")[0] as HTMLElement;
+    const mouse = { clientX: 200, clientY: 25, pointerType: "mouse", pointerId: 1, button: 0 };
+    const frame = () => act(() => vi.advanceTimersByTime(20));
+    fireEvent.pointerMove(plot, { ...mouse, buttons: 0 });
+    expect(forward()).toEqual(["oak"]);
+    fireEvent.wheel(plot, { ...mouse, deltaY: -100, ctrlKey: true });
+    frame();
+    expect(forward()).toEqual(["oak"]);
+    fireEvent.pointerDown(plot, { ...mouse, buttons: 1 });
+    fireEvent.pointerMove(plot, { ...mouse, buttons: 1, clientX: 190 });
+    frame();
+    expect(forward()).toEqual(["oak"]);
   });
 
   it("picks the line that is followed, by keyboard and by its button", async () => {

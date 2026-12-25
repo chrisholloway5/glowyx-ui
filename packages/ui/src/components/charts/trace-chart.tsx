@@ -474,7 +474,7 @@ function Bar({
 /** What a ChartZoom asks of the reader's place. A trace has none on its axis. */
 const nowhere = {
   own: false,
-  cursor: { active: null, byPointer: false, show: () => {} },
+  cursor: { hold: () => {} },
   hide: () => {},
 } as unknown as ChartActiveView;
 

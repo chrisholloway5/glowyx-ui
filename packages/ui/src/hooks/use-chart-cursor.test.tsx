@@ -713,6 +713,34 @@ describe("useChartCursor", () => {
       expect(tooltip()).toHaveTextContent("Thu");
     });
 
+    it("stays on its mark when it is told to hold it, until it moves again", () => {
+      let cursor: ChartCursor | undefined;
+      const onCursor = (next: ChartCursor) => {
+        cursor = next;
+      };
+      const { rerender } = render(<Plot onCursor={onCursor} />);
+      layOut();
+      act(() => cursor?.hold());
+      expect(tooltip()).toBeNull();
+      move(100);
+      act(() => cursor?.hold());
+      rerender(<Plot onCursor={onCursor} items={later} />);
+      expect(tooltip()).toHaveTextContent("Tue");
+      expect(cursor?.byPointer).toBe(true);
+      // From here on it is at its place among the marks again.
+      move(101);
+      expect(tooltip()).toHaveTextContent("Wed");
+      rerender(<Plot onCursor={onCursor} />);
+      expect(tooltip()).toHaveTextContent("Tue");
+      // Also on the mark of a move that isn't drawn yet.
+      act(() => {
+        move(300);
+        cursor?.hold();
+        rerender(<Plot onCursor={onCursor} items={later} />);
+      });
+      expect(tooltip()).toHaveTextContent("Thu");
+    });
+
     it("takes with holds one of several that stand side by side, and none that stand apart", () => {
       const { rerender } = render(<Plot holds items={["a", "b", "c", "c"]} />);
       layOut();
@@ -802,6 +830,7 @@ describe("useChartCursor", () => {
       expect(tooltip()).toBeNull();
       expect(new Set(seen.map(({ show }) => show)).size).toBe(1);
       expect(new Set(seen.map(({ hide }) => hide)).size).toBe(1);
+      expect(new Set(seen.map(({ hold }) => hold)).size).toBe(1);
     });
 
     it("takes a mark past the last for the last, and what is no mark for nothing", () => {

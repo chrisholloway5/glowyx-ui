@@ -231,7 +231,7 @@ export default {
     {
       id: "marks",
       title: "Draw your own marks",
-      text: "What stands inside `ChartPlot` is drawn over the gridlines. A component there calls `useChartFrame()` and gets places in percent of the plot: `x(row)` along the names, `y(value)` along the values, `point(row, value)` for both, `band` for the width of a row, and `visible` for the rows to draw. The frame adds the axes, the legend, the tooltip, the keyboard, the table and the states. `useChartActive()` answers the row one is on; a component that calls it renders with every step of the pointer, so keep it small.",
+      text: "What stands inside `ChartPlot` is drawn over the gridlines. A component there calls `useChartFrame()` and gets places in percent of the plot: `x(row)` along the names, `y(value)` along the values, `point(row, value)` for both, `band` for the width of a row, and `visible` for the rows to draw. The frame adds the axes, the legend, the tooltip, the keyboard, the table and the states. `useChartActive()` answers the row one is on; a component that calls it renders with every step of the pointer, so keep it small. One that moves the chart's `range`, as ChartZoom does, calls `cursor.hold()` of that answer right before: the tooltip then stays on the row under a mouse that rests.",
     },
     {
       id: "ready-marks",

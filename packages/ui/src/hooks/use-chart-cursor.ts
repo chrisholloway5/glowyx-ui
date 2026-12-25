@@ -112,6 +112,12 @@ export interface ChartCursor {
    * In `step`, answer `null` after it. The function never changes.
    */
   goTo: (id: string) => void;
+  /**
+   * Keeps a pointer that rests on its mark while the marks move on, until it moves again: call it right before a zoom, for
+   * one. Without it the pointer stays at its place among the marks. When the mark goes, nothing shows until the pointer
+   * moves. It does nothing while no pointer is on a mark. The function never changes.
+   */
+  hold: () => void;
   /** Spread onto the element in `plotRef`. */
   plot: {
     onPointerDown: (event: PointerEvent<Element>) => void;
@@ -138,12 +144,12 @@ export interface ChartCursor {
   };
 }
 
-/** What a pointer is on, as it was among the marks that it met. */
+/** What a pointer is on. */
 interface Pointed {
+  /** The number that its mark had when it came there. */
   at: number;
-  id: string;
-  /** Whether it stays on this mark, or at this place among the marks, while other marks come. */
-  held: boolean;
+  /** The mark's id, if the pointer stays on it while other marks come. `null` if it stays at its place among them. */
+  id: string | null;
 }
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
@@ -180,8 +186,8 @@ function stepKey({ key, altKey, ctrlKey, metaKey }: KeyboardEvent): ChartCursorK
  * The number that the mark under a pointer has among `items`. Null when it is held and gone, or when nobody knows any more
  * which it was: of several with the same id only those that stand side by side are as good as one.
  */
-function numberOf({ at, id, held }: Pointed, items: readonly string[]): number | null {
-  if (!held || items[at] === id) return at;
+function numberOf({ at, id }: Pointed, items: readonly string[]): number | null {
+  if (id === null || items[at] === id) return at;
   const first = items.indexOf(id);
   const others = items.slice(first, items.lastIndexOf(id));
   return first >= 0 && others.every((item) => item === id) ? first : null;
@@ -458,6 +464,14 @@ export function useChartCursor({
     },
     [select, point],
   );
+  const hold = useCallback(() => {
+    const now = newest.current;
+    if (!now || now.id !== null) return;
+    const { items: marks } = latest.current;
+    const at = Math.min(now.at, marks.length - 1);
+    const id = marks[at];
+    if (id !== undefined) point({ at, id });
+  }, [point]);
 
   /** The mark under a pointer, `null` for none, and `undefined` while the plot has no size. */
   const markAt = ({ clientX, clientY, target }: PointerEvent | MouseEvent) => {
@@ -482,10 +496,10 @@ export function useChartCursor({
   };
 
   const pointAt = (at: number) => {
-    const id = items[at] as string;
+    const id = holds ? (items[at] as string) : null;
     const now = newest.current;
     // Most moves stay on their mark, and draw nothing.
-    if (now?.at !== at || now.id !== id || now.held !== holds) point({ at, id, held: holds });
+    if (now?.at !== at || now.id !== id) point({ at, id });
   };
 
   const track = (event: PointerEvent) => {
@@ -519,6 +533,7 @@ export function useChartCursor({
     show,
     hide,
     goTo,
+    hold,
     plot: {
       onPointerDown: (event) => {
         const isTouch = event.pointerType === "touch";
