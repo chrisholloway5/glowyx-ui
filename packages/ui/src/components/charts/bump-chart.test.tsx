@@ -189,7 +189,7 @@ describe("BumpChart", () => {
     expect(slots("dot").some((dot) => dot.classList.contains("opacity-20"))).toBe(false);
   });
 
-  describe("under a mouse that is quicker than the drawing", () => {
+  describe("with a legend", () => {
     const at = (clientY: number) => ({ clientX: 2, clientY, pointerType: "mouse" });
     const [oak, cedar] = [at(25), at(125)];
     const plot = () => slots("view")[0] as HTMLElement;
@@ -201,7 +201,33 @@ describe("BumpChart", () => {
       render(chart({ legend: "toggle" }));
     });
 
-    it("goes with it straight from a line to a name in the legend", () => {
+    it.each([
+      ["another line", oak, "oak"],
+      ["the same line", cedar, "cedar"],
+    ])("goes from the arrow keys to a mouse on %s with its first move", (_, line, key) => {
+      act(() => slider().focus());
+      fireEvent.keyDown(slider(), { key: "ArrowDown" });
+      expect(forward()).toEqual(["cedar"]);
+      fireEvent.pointerMove(plot(), line);
+      expect(forward()).toEqual([key]);
+    });
+
+    it("goes by the arrow keys or by the name under the mouse, whichever came last", () => {
+      act(() => slider().focus());
+      fireEvent.keyDown(slider(), { key: "ArrowDown" });
+      fireEvent.pointerOver(name("Oak"), { pointerType: "mouse" });
+      expect(forward()).toEqual(["oak"]);
+      fireEvent.keyDown(slider(), { key: "ArrowDown" });
+      expect(forward()).toEqual(["birch"]);
+      fireEvent.pointerOut(name("Oak"), { pointerType: "mouse" });
+      expect(forward()).toEqual(["birch"]);
+      // The keys let go of their own line only.
+      fireEvent.pointerOver(name("Oak"), { pointerType: "mouse" });
+      act(() => slider().blur());
+      expect(forward()).toEqual(["oak"]);
+    });
+
+    it("goes with a quick mouse from a line to a name in the legend", () => {
       fireEvent.pointerMove(plot(), oak);
       expect(forward()).toEqual(["oak"]);
       // One event, which React turns into leaving the plot and entering the name.
@@ -211,7 +237,7 @@ describe("BumpChart", () => {
       expect(forward()).toEqual([]);
     });
 
-    it("goes with it straight from a name in the legend to its own line", () => {
+    it("goes with a quick mouse from a name in the legend to its own line", () => {
       fireEvent.pointerOver(name("Oak"), { pointerType: "mouse" });
       expect(forward()).toEqual(["oak"]);
       act(() => {
@@ -221,7 +247,7 @@ describe("BumpChart", () => {
       expect(forward()).toEqual(["oak"]);
     });
 
-    it("goes with it to another line and back", () => {
+    it("goes with a quick mouse to another line and back", () => {
       fireEvent.pointerMove(plot(), oak);
       act(() => {
         fireEvent.pointerMove(plot(), cedar);

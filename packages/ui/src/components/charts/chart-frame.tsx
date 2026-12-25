@@ -408,6 +408,8 @@ interface Look {
   startsAtEnd: boolean;
   /** The id of the mark the reader is on, which outlasts a spell without rows. */
   place: RefObject<string | null>;
+  /** Names the series that the arrow keys are on, or null. */
+  setLit(key: string | null): void;
   /** Refs that the plot sets, and the cursor reads. */
   innerRef: RefObject<HTMLDivElement | null>;
   scrollRef: RefObject<HTMLDivElement | null>;
@@ -525,6 +527,8 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
   const [picked, setPicked] = useOwnState(value, defaultValue ?? null, onValueChange);
   const picks = value !== undefined || defaultValue !== undefined || onValueChange !== undefined;
   const [pointedKey, setEmphasis] = useState<string | null>(null);
+  /** The series that the arrow keys are on, apart from that of a pointer: each lets go of its own only. */
+  const [litKey, setLit] = useState<string | null>(null);
   const [added, setAdded] = useState<ReadonlyMap<string, ChartContribution>>(() => new Map());
   // eslint-disable-next-line -- it wants what an earlier render or an event left there
   const contribute = useRef((part: string, contribution: ChartContribution | null) => {
@@ -661,7 +665,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     );
   // One that is switched off or gone can't stand out, and must not leave the others faded.
   const emphasis =
-    [pointedKey, givenEmphasis].find(
+    [pointedKey, litKey, givenEmphasis].find(
       (key) => key !== null && !hidden.includes(key) && given.some((item) => item.key === key),
     ) ?? null;
   const series = given.map(
@@ -1057,6 +1061,7 @@ const Frame = forwardRef<HTMLElement, ErasedProps>(function ChartFrame(
     cursor,
     startsAtEnd: indexKind === "time",
     place: placeRef,
+    setLit,
     innerRef,
     scrollRef,
   };
@@ -1447,14 +1452,12 @@ function Cursor({
   // The others fade while the keyboard is on one of them.
   const lit = own.series && cursor.inUse && !cursor.byPointer ? (walkedSeries?.key ?? null) : null;
   const { setEmphasis } = frame;
-  const wasLit = useRef<string | null>(null);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new function at each render, which does the same
+  const { setLit } = look;
   useEffect(() => {
-    if (lit === wasLit.current) return;
-    wasLit.current = lit;
-    setEmphasis(lit);
-    // eslint-disable-next-line -- what it depends on is chosen on purpose
-  }, [lit]);
+    setLit(lit);
+    // A mouse may still rest on a name in the legend. What came last counts.
+    if (lit !== null) setEmphasis(null);
+  }, [lit, setLit, setEmphasis]);
 
   const inView = (place: number) => {
     const box = scrollRef.current;
