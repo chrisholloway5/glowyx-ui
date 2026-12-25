@@ -7,7 +7,15 @@ import { inKb } from "../fonts/facts";
 import { stackOf } from "../fonts/family";
 import { FontLine } from "../fonts/font-line";
 import { FontsGallery } from "../fonts/fonts-gallery";
-import { classTitles, type Family, isFamily, isLatin, mixed, scriptsOf } from "../fonts/order";
+import {
+  byScript,
+  classTitles,
+  type Family,
+  isFamily,
+  isLatin,
+  mixed,
+  scriptsOf,
+} from "../fonts/order";
 import { PairingItem, PairingLink, UseFonts, YourWords } from "../fonts/pairing-card";
 import { PairingSpecimen } from "../fonts/pairing-specimen";
 import { LINE, ownSpecimen } from "../fonts/specimens";
@@ -68,7 +76,7 @@ function Group({
 /** Every font in the visitor's own words, and the pairings. */
 export function FontsPage() {
   const latin = mixed(families.filter(isLatin));
-  const others = families.filter((item) => !isLatin(item));
+  const others = byScript(families.filter((item) => !isLatin(item)));
   return (
     <DocsPage
       title="Fonts"
