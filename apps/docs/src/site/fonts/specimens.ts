@@ -255,6 +255,14 @@ export const specimens: Readonly<Record<string, Specimen>> = {
   },
 };
 
+/** The scripts with thousands of signs, whose fonts come in about a hundred files. */
+export const inManyFiles: ReadonlySet<string> = new Set([
+  "Japanese",
+  "Korean",
+  "Simplified Chinese",
+  "Traditional Chinese",
+]);
+
 /** The text in the script that a font is made for, when that isn't Latin. */
 export function ownSpecimen({ about }: Pick<FontItem, "about">): Specimen | undefined {
   if (!about) return undefined;

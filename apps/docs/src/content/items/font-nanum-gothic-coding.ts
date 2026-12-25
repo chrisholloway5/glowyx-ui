@@ -21,7 +21,7 @@ export default {
   },
   about: {
     class: "mono",
-    scripts: ["Latin"],
+    scripts: ["Latin", "Korean"],
     latinKb: 14,
     sliced: true,
     suits: "code with Korean comments, and terminals",

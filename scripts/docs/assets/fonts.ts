@@ -12,7 +12,7 @@ import type { FontItem, Item } from "../../../apps/docs/src/content/item.ts";
 import { axesFamilyOf, familyOf, stackOf } from "../../../apps/docs/src/site/fonts/family.ts";
 import { italicFile } from "../../../apps/docs/src/site/fonts/install.ts";
 import { hasSign, signsOf, writeSigns } from "../../../apps/docs/src/site/fonts/signs.ts";
-import { ownTexts } from "../../../apps/docs/src/site/fonts/specimens.ts";
+import { inManyFiles, ownTexts, specimens } from "../../../apps/docs/src/site/fonts/specimens.ts";
 import { titled } from "../../../apps/docs/src/theme/wear.ts";
 import { loadItems, repo } from "../../items/load.ts";
 import { type Face, faceRule, facesIn, isFor, withoutRange } from "../fonts/faces.ts";
@@ -85,7 +85,11 @@ export function shown(
   faces: readonly Face[],
 ): readonly Face[] {
   if (about?.sliced) {
-    const text = ownTexts({ about });
+    // A font for code may have Japanese signs beside the Latin letters that it is made for.
+    const text = about.scripts
+      .filter((script) => inManyFiles.has(script))
+      .map((script) => `${specimens[script]?.line}${specimens[script]?.text}`)
+      .join("");
     return faces.filter((face) => LATIN.test(face.file) || isFor(face, text));
   }
   const extra = faces.filter(({ file }) => EXTRA.test(file));

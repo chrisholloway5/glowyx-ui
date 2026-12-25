@@ -20,7 +20,7 @@ export default {
   },
   about: {
     class: "mono",
-    scripts: ["Latin", "Vietnamese"],
+    scripts: ["Latin", "Japanese", "Vietnamese"],
     axes: [
       {
         tag: "wght",
