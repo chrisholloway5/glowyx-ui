@@ -5217,6 +5217,22 @@
       }
     },
     {
+      "name": "font-alumni-sans",
+      "type": "registry:font",
+      "title": "Alumni Sans",
+      "description": "A narrow family that began as Impact and thinned out to a hairline.",
+      "files": [],
+      "font": {
+        "family": "'Alumni Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Alumni_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/alumni-sans"
+      }
+    },
+    {
       "name": "font-amiri",
       "type": "registry:font",
       "title": "Amiri",
@@ -5297,6 +5313,38 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/anton"
+      }
+    },
+    {
+      "name": "font-antonio",
+      "type": "registry:font",
+      "title": "Antonio",
+      "description": "Anton refined, with thin and regular weights as well as bold.",
+      "files": [],
+      "font": {
+        "family": "'Antonio Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Antonio",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/antonio"
+      }
+    },
+    {
+      "name": "font-anybody",
+      "type": "registry:font",
+      "title": "Anybody",
+      "description": "A 1990s square sans that stretches from ultra-narrow to extra-wide.",
+      "files": [],
+      "font": {
+        "family": "'Anybody Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Anybody",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/anybody"
       }
     },
     {
@@ -5730,6 +5778,23 @@
         "subsets": ["arabic", "latin"],
         "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/cairo"
+      }
+    },
+    {
+      "name": "font-cal-sans",
+      "type": "registry:font",
+      "title": "Cal Sans",
+      "description": "A tight geometric headline sans, drawn for a scheduling app.",
+      "files": [],
+      "font": {
+        "family": "'Cal Sans', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Cal_Sans",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/cal-sans"
       }
     },
     {
@@ -6410,6 +6475,40 @@
       ]
     },
     {
+      "name": "font-fjalla-one",
+      "type": "registry:font",
+      "title": "Fjalla One",
+      "description": "A narrow gothic with a little contrast, adjusted for the grid of a screen.",
+      "files": [],
+      "font": {
+        "family": "'Fjalla One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Fjalla_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/fjalla-one"
+      }
+    },
+    {
+      "name": "font-forum",
+      "type": "registry:font",
+      "title": "Forum",
+      "description": "Roman capitals and light small letters, in the proportions of inscriptions.",
+      "files": [],
+      "font": {
+        "family": "'Forum', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Forum",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/forum"
+      }
+    },
+    {
       "name": "font-frank-ruhl-libre",
       "type": "registry:font",
       "title": "Frank Ruhl Libre",
@@ -6487,6 +6586,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/funnel-sans"
+      }
+    },
+    {
+      "name": "font-gabarito",
+      "type": "registry:font",
+      "title": "Gabarito",
+      "description": "A cheerful geometric sans made for a Brazilian exam-training site.",
+      "files": [],
+      "font": {
+        "family": "'Gabarito Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Gabarito",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/gabarito"
       }
     },
     {
@@ -6600,6 +6715,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource/gfs-didot"
+      }
+    },
+    {
+      "name": "font-gloock",
+      "type": "registry:font",
+      "title": "Gloock",
+      "description": "A newspaper headline serif with heavy stems and thin joints.",
+      "files": [],
+      "font": {
+        "family": "'Gloock', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Gloock",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/gloock"
       }
     },
     {
@@ -7012,6 +7144,23 @@
       }
     },
     {
+      "name": "font-julius-sans-one",
+      "type": "registry:font",
+      "title": "Julius Sans One",
+      "description": "Thin, wide capitals with flared ends and a sweeping Q.",
+      "files": [],
+      "font": {
+        "family": "'Julius Sans One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Julius_Sans_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/julius-sans-one"
+      }
+    },
+    {
       "name": "font-kalam",
       "type": "registry:font",
       "title": "Kalam",
@@ -7126,6 +7275,23 @@
       }
     },
     {
+      "name": "font-league-gothic",
+      "type": "registry:font",
+      "title": "League Gothic",
+      "description": "A revival of Alternate Gothic of 1903, narrow, dark and tightly set.",
+      "files": [],
+      "font": {
+        "family": "'League Gothic', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "League_Gothic",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/league-gothic"
+      }
+    },
+    {
       "name": "font-league-spartan",
       "type": "registry:font",
       "title": "League Spartan",
@@ -7202,6 +7368,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/libre-bodoni"
+      }
+    },
+    {
+      "name": "font-libre-caslon-display",
+      "type": "registry:font",
+      "title": "Libre Caslon Display",
+      "description": "Caslon cut fine for headlines, too thin for text below 40 px.",
+      "files": [],
+      "font": {
+        "family": "'Libre Caslon Display', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Libre_Caslon_Display",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/libre-caslon-display"
       }
     },
     {
@@ -7417,6 +7600,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/noto-sans"
+      }
+    },
+    {
+      "name": "font-marcellus",
+      "type": "registry:font",
+      "title": "Marcellus",
+      "description": "A flared roman after stone inscriptions, less formal than plain capitals.",
+      "files": [],
+      "font": {
+        "family": "'Marcellus', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Marcellus",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/marcellus"
       }
     },
     {
@@ -8104,6 +8304,22 @@
       }
     },
     {
+      "name": "font-noto-serif-display",
+      "type": "registry:font",
+      "title": "Noto Serif Display",
+      "description": "A high-contrast Noto for big titles in Latin, Greek and Cyrillic.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Display Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Display",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/noto-serif-display"
+      }
+    },
+    {
       "name": "font-noto-serif-jp",
       "type": "registry:font",
       "title": "Noto Serif JP",
@@ -8433,6 +8649,23 @@
       }
     },
     {
+      "name": "font-philosopher",
+      "type": "registry:font",
+      "title": "Philosopher",
+      "description": "A half-serif between Rotis and calligraphy, for titles with a gentle voice.",
+      "files": [],
+      "font": {
+        "family": "'Philosopher', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Philosopher",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/philosopher"
+      }
+    },
+    {
       "name": "font-piazzolla",
       "type": "registry:font",
       "title": "Piazzolla",
@@ -8591,6 +8824,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/bebas-neue"
+      }
+    },
+    {
+      "name": "font-prata",
+      "type": "registry:font",
+      "title": "Prata",
+      "description": "A sharp didone with drop-shaped endings, for large elegant titles.",
+      "files": [],
+      "font": {
+        "family": "'Prata', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Prata",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/prata"
       }
     },
     {
@@ -8785,6 +9035,23 @@
       }
     },
     {
+      "name": "font-rajdhani",
+      "type": "registry:font",
+      "title": "Rajdhani",
+      "description": "A squared, narrow sans for technical titles in Latin and Devanagari.",
+      "files": [],
+      "font": {
+        "family": "'Rajdhani', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Rajdhani",
+        "variable": "--font-heading",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/rajdhani"
+      }
+    },
+    {
       "name": "font-raleway",
       "type": "registry:font",
       "title": "Raleway",
@@ -8812,6 +9079,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/recursive"
+      }
+    },
+    {
+      "name": "font-red-hat-display",
+      "type": "registry:font",
+      "title": "Red Hat Display",
+      "description": "The headline cut of Red Hat's sans, wide and round with tight spacing.",
+      "files": [],
+      "font": {
+        "family": "'Red Hat Display Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Red_Hat_Display",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/red-hat-display"
       }
     },
     {
@@ -8998,6 +9281,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/rubik"
+      }
+    },
+    {
+      "name": "font-rufina",
+      "type": "registry:font",
+      "title": "Rufina",
+      "description": "A serif with the thick and thin of a flexible pen, somewhere near Bodoni.",
+      "files": [],
+      "font": {
+        "family": "'Rufina', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Rufina",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/rufina"
       }
     },
     {
@@ -9423,6 +9723,39 @@
       }
     },
     {
+      "name": "font-teko",
+      "type": "registry:font",
+      "title": "Teko",
+      "description": "A low, square headline face for Hindi and English, tight on the line.",
+      "files": [],
+      "font": {
+        "family": "'Teko Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Teko",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/teko"
+      }
+    },
+    {
+      "name": "font-tenor-sans",
+      "type": "registry:font",
+      "title": "Tenor Sans",
+      "description": "A thin humanist sans with slightly flared strokes, for quiet elegant titles.",
+      "files": [],
+      "font": {
+        "family": "'Tenor Sans', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Tenor_Sans",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/tenor-sans"
+      }
+    },
+    {
       "name": "font-tiktok-sans",
       "type": "registry:font",
       "title": "TikTok Sans",
@@ -9673,6 +10006,39 @@
       }
     },
     {
+      "name": "font-yanone-kaffeesatz",
+      "type": "registry:font",
+      "title": "Yanone Kaffeesatz",
+      "description": "A narrow coffee-house sans, bold as the 1920s and thin as today.",
+      "files": [],
+      "font": {
+        "family": "'Yanone Kaffeesatz Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Yanone_Kaffeesatz",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/yanone-kaffeesatz"
+      }
+    },
+    {
+      "name": "font-yeseva-one",
+      "type": "registry:font",
+      "title": "Yeseva One",
+      "description": "A dark, curvy display serif for Latin and Cyrillic titles.",
+      "files": [],
+      "font": {
+        "family": "'Yeseva One', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Yeseva_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/yeseva-one"
+      }
+    },
+    {
       "name": "font-pairing-young",
       "type": "registry:font",
       "title": "Young Pairing",
@@ -9687,6 +10053,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/plus-jakarta-sans"
+      }
+    },
+    {
+      "name": "font-young-serif",
+      "type": "registry:font",
+      "title": "Young Serif",
+      "description": "A heavy old-style serif with soft, round b and f, in one weight.",
+      "files": [],
+      "font": {
+        "family": "'Young Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Young_Serif",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/young-serif"
       }
     },
     {
