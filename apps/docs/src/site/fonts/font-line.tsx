@@ -58,6 +58,8 @@ export function FontLine({ row, href, stack, facts, own }: FontLineProps) {
   const sample = useRef<HTMLSpanElement>(null);
   const { here, near } = useNear(line);
   const words = text || own.text;
+  // The page comes without them: no font is there before there is script, and five hundred names weigh a lot.
+  const family = here || near ? { fontFamily: stack } : undefined;
   const { state, weight: drawn } = useFace(row.id, words, near, weight);
   const missing = lacking?.get(row.id) ?? [];
 
@@ -92,7 +94,7 @@ export function FontLine({ row, href, stack, facts, own }: FontLineProps) {
         data-wraps={rows > 1 ? "" : undefined}
         lang={text ? undefined : own.lang}
         dir={text ? "auto" : own.rtl ? "rtl" : undefined}
-        style={{ fontFamily: stack, ...(drawn !== 400 && { fontWeight: drawn }) }}
+        style={drawn === 400 ? family : { ...family, fontWeight: drawn }}
       >
         <Marked text={words} missing={missing} />
       </span>
