@@ -41,20 +41,22 @@ Most drawings have a body. One made of lines alone (an arrow, a tick) gets a hea
 
 **Geometry**, one per shape: `circle [cx, cy, r]`, `ellipse [cx, cy, rx, ry]`, `rect [x, y, width, height, r]`, `line [x1, y1, x2, y2]`, `arc [cx, cy, r, from, to]` (degrees clockwise, 0 right, 270 top), `points [[x, y], [x, y, r], …]` with `r` for the other corners and `"close": true`, `polygon [cx, cy, radius, sides]`, `star [cx, cy, outer, inner, points]`, `cog [cx, cy, outer, inner, teeth]`, each with `r`, and `path` for free curves. Prefer `points`: it makes true corners. End a line on the middle of the line it meets.
 
-**Placing**: `flip` (`"x"` swaps left and right), then `turn` (degrees, or `[degrees, cx, cy]`), then `move [dx, dy]`; `repeat [count, cx, cy]` for rays and petals. `clear` is a gap, or a shape to keep free. `only` (`"lines"` or `"solid"`) is for a solid style that needs a solution of its own: `home` has a door line in the line styles and an open door in solid.
+**Placing**: `flip` (`"x"` swaps left and right), then `turn` (degrees, or `[degrees, cx, cy]`), then `move [dx, dy]`; `repeat [count, cx, cy]` for rays and petals. `clear` is a gap, or a shape to keep free. `inside` lays a badge on a body, in the middle of a circle for instance: `{ "part": "badge-heart", "inside": true, "move": [-6.75, -6.75] }` has no gap, and its lines are cut out. `only` (`"lines"` or `"solid"`) is for a solid style that needs a solution of its own: `home` has a door line in the line styles and an open door in solid.
 
 ## Parts and families
 The same thing is always the same shape, so take it from `packages/ui/icons/parts/`: `{ "part": "file" }`.
 
 - **Things:** arrow, battery, bead, bell, book, bookmark, calendar, card, cart, clipboard, cloud, database, dial (a clock), disc and square (frames for a mark), face, file, folder, globe, hand, heart, home, image, lens, lock, mail, map-pin, message, monitor, package, phone, play, shield, smartphone, star, tag, user, user-beside, window.
 - **Inside a frame,** around 12,12, moved to where there is room: mark-alert, mark-check, mark-cross, mark-info, mark-minus, mark-plus, mark-question, arrow-mini, user-mini.
-- **Badges,** bottom right with their own gap, always the last shape and never moved: badge-alert, -arrow-down, -arrow-up, -bolt, -check, -clock, -cross, -gear, -heart, -lock, -minus, -pencil, -plus, -search, -shield, -star, -user; badge-dot is at the top right. A badge is 7.5 wide, from 15 to 22.5.
+- **Badges,** `badge-…`, bottom right with their own gap, always the last shape and never moved, or `inside` a thing. A badge is 7.5 wide, from 15 to 22.5. badge-dot is at the top right. What stands in a badge is mostly a `dot`: a `line` gets heavier in the solid style, and at 5 pixels its openings close.
 - **slash,** the last shape, for "off".
 
 ```json
 "shapes": [{ "part": "user-beside", "move": [6, 0] }, { "part": "user-beside", "clear": 1.5 }]
 ```
-is `users`: one person, and the same person in front of them. Turn a part instead of drawing it again: `arrow-up` is `{ "part": "arrow", "turn": 270 }`. If three drawings of yours share a thing that has no part, add one, `parts/<thing>.json` with a `title` and `shapes`. Don't change a part that is there: every family uses it.
+is `users`: one person, and the same person in front of them. Turn a part instead of drawing it again: `arrow-up` is `{ "part": "arrow", "turn": 270 }`. `node scripts/icons/family.ts <thing>` writes a whole family from its table, `scripts/icons/families/<thing>.json`: what the thing is and called, and the badges that make sense for it. Leave out what no app has a use for. The files are drawings like all others: change one by hand where it needs a solution of its own, and the script leaves it alone from then on.
+
+If three drawings of yours share a thing that has no part, add one, `parts/<thing>.json` with a `title` and `shapes`. Don't change a part that is there: every family uses it.
 
 ## Original
 Draw from the thing itself and these rules. Don't open, copy or trace another icon set, and don't rebuild its particular solution. No brands, logos or flags; people stay neutral. `check.ts` compares every drawing with lucide's: "mend" means draw it again.
