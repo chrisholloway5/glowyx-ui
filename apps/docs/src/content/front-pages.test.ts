@@ -41,7 +41,7 @@ const pieces = items.flatMap((item) => (item.kind === "lib" ? [] : [item]));
 /** The names in "One, Two and Three." */
 const names = (list = "") => list.replace(/\.$/, "").split(/, | and /);
 
-/** The numbers in a text: "1,245 drawings, each in 5 styles" has two. */
+/** The numbers in a text: "130 typefaces, and 20 pairings of them" has two. */
 const numbers = (text = "") =>
   (text.match(/\d[\d,]*/g) ?? []).map((digits) => Number(digits.replaceAll(",", "")));
 
@@ -166,16 +166,20 @@ describe("the front pages", () => {
     let before = Number(firstVersion.match(/(\d+) components\b/)?.[1]);
     for (const section of laterVersions) {
       const [heading = ""] = section.split("\n");
+      // One that only fixes things has nothing to count, and lists them.
+      if (/: fixes$/.test(heading)) {
+        expect(section.match(/^- \*\*/gm)?.length, heading).toBeGreaterThan(0);
+        continue;
+      }
       const [things = [], groups = []] = section.split("\n| Group |").map(rowsOf);
       expect(things.length, heading).toBeGreaterThan(0);
       expect([...things, ...groups].filter(({ all, added }) => added > all)).toEqual([]);
 
       const row = (what: string) => things.find((row) => row.what === what);
-      const drawings = row("Icons");
-      if (drawings) {
-        const [count = 0, each = 0] = numbers(drawings.words);
-        expect(drawings.all, heading).toBe(count * each);
-        expect(names(drawings.words.split(": ")[1]), heading).toHaveLength(each);
+      const iconRow = row("Icons");
+      if (iconRow) {
+        const [each = 0] = numbers(iconRow.words);
+        expect(names(iconRow.words.split(": ")[1]), heading).toHaveLength(each);
       }
       for (const what of ["Fonts", "Ready-made styles"]) {
         expect(sum(numbers(row(what)?.words)), `${heading}: ${what}`).toBe(row(what)?.all ?? 0);

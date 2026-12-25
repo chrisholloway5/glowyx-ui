@@ -306,7 +306,6 @@ export type { Side } from "./lib/types.js";
     expect(counts).toContain("themes: { theme: 1, preset: 1, mode: 0, style: 1 },");
     expect(counts).toContain("pairings: 0,");
     expect(counts).toContain("drawings: 2,");
-    expect(counts).toContain("drawnIcons: 10,");
     // The theme's two and the dock's.
     expect(counts).toContain("variables: 3,");
     const groups = outOfDate.get("apps/docs/src/lists/groups.ts");

@@ -8,7 +8,7 @@ import { hasPage, isDrawn, type ThemeSort, themeSort } from "../../apps/docs/src
 import { styles as iconStyles } from "../icons/styles.ts";
 import type { Library } from "../items/library.ts";
 import { contentsOf, lastRelease, RELEASED, stylesOf } from "../release/contents.ts";
-import { countsOf, drawingFiles } from "./docs-lists.ts";
+import { countsOf } from "./docs-lists.ts";
 import { formatted } from "./files.ts";
 import { groups, link, type Part, site } from "./front-pages.ts";
 import { picks } from "./front-picks.ts";
@@ -101,7 +101,7 @@ export function roadmapSection(
       title: "Icons",
       to: `${docs}/icons/`,
       ...grown("icons"),
-      words: `${number(drawingFiles(library).length)} drawings, each in ${iconStyles.length} styles: ${listed(iconStyles)}`,
+      words: `Each in ${iconStyles.length} styles: ${listed(iconStyles)}`,
     },
     {
       title: "Hooks",
