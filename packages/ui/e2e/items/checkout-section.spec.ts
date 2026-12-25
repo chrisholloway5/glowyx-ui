@@ -29,6 +29,34 @@ test("the first step is open from the first frame, and nothing below it moves", 
   expect(Math.max(...seen) - Math.min(...seen)).toBeLessThan(1);
 });
 
+test("a step that comes late throws nothing below it further down than it ends", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.evaluate(() => Object.assign(window, { late: true }));
+  await openPage(page);
+  await expect(title(page, /Delivery/)).toBeVisible();
+  await expect(title(page, /Contact/)).toHaveCount(0);
+  // Where the last step stands in each frame, from the press on.
+  const places = await page.evaluate(async () => {
+    const places: number[] = [];
+    const frame = () => new Promise((done) => requestAnimationFrame(done));
+    const place = () =>
+      (document.querySelector("[data-step=payment]")?.getBoundingClientRect().top ?? 0) + scrollY;
+    await frame();
+    document.querySelector<HTMLElement>("main button")?.click();
+    const start = performance.now();
+    while (performance.now() - start < 600) {
+      await frame();
+      places.push(place());
+    }
+    return places;
+  });
+  await expect(title(page, /Contact/)).toBeVisible();
+  expect(places.length).toBeGreaterThan(5);
+  // While one step folds and the other opens, their heights are no whole numbers.
+  expect(Math.max(...places) - (places.at(-1) ?? 0)).toBeLessThan(2);
+});
+
 test("the next title takes the focus and stands below the header", { tag: "@engines" }, async ({
   page,
 }) => {
