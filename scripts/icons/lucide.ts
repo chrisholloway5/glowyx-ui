@@ -41,15 +41,23 @@ export function nodeSubpaths(nodes: readonly Node[]): Subpath[] {
 
 let traces: Map<string, Trace> | undefined;
 
-/** The traces of all of lucide's icons, kept in node_modules/.cache after the first time. */
-export async function lucideTraces(): Promise<Map<string, Trace>> {
-  if (traces) return traces;
+/** Where lucide's package is installed. */
+function lucideFolder(): string {
   const require = createRequire(import.meta.url);
   const entry = require.resolve("lucide-react", {
     paths: [join(import.meta.dirname, "..", "..", "packages", "ui")],
   });
-  const folder = entry.slice(0, entry.replaceAll("\\", "/").lastIndexOf("/dist/"));
-  const { version } = JSON.parse(readFileSync(join(folder, "package.json"), "utf8"));
+  return entry.slice(0, entry.replaceAll("\\", "/").lastIndexOf("/dist/"));
+}
+export function lucideVersion(folder = lucideFolder()): string {
+  return JSON.parse(readFileSync(join(folder, "package.json"), "utf8")).version;
+}
+
+/** The traces of all of lucide's icons, kept in node_modules/.cache after the first time. */
+export async function lucideTraces(): Promise<Map<string, Trace>> {
+  if (traces) return traces;
+  const folder = lucideFolder();
+  const version = lucideVersion(folder);
   const cache = join(folder, "..", ".cache", "glowyx-icons", `lucide-${version}.json`);
   if (existsSync(cache)) {
     traces = new Map(JSON.parse(readFileSync(cache, "utf8")) as [string, Trace][]);
@@ -70,13 +78,15 @@ export async function lucideTraces(): Promise<Map<string, Trace>> {
   );
   const found = read.filter((one) => one !== undefined);
   if (found.length < 1000) throw new Error("lucide's icons couldn't be read: has it changed?");
-  traces = new Map(found);
+  const rounded = (_: string, value: unknown) =>
+    typeof value === "number" ? Math.round(value * 100) / 100 : value;
+  const text = JSON.stringify(found, rounded);
+  // Read from the text, so that the first run comes to the same results as all others.
+  traces = new Map(JSON.parse(text) as [string, Trace][]);
   // Written aside and renamed, because others may be starting at the same moment.
   mkdirSync(dirname(cache), { recursive: true });
   const aside = `${cache}.${process.pid}`;
-  const rounded = (_: string, value: unknown) =>
-    typeof value === "number" ? Math.round(value * 100) / 100 : value;
-  writeFileSync(aside, JSON.stringify(found, rounded));
+  writeFileSync(aside, text);
   renameSync(aside, cache);
   return traces;
 }

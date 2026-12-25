@@ -1,22 +1,29 @@
 /**
  * Checks drawings against docs/icons.md and says what to do about each complaint. Run:
- * `node scripts/icons/check.ts [ids]`, without ids for the whole set. "mend" has to be put right and
- * makes the script fail; "look" asks for a second look. Given ids, it reads those drawings alone and
- * compares them with one another; add `--set` to look for doubles in the whole set too.
+ * `node scripts/icons/check.ts [ids or categories]`, without any for the whole set. "mend" has to be
+ * put right and makes the script fail; "look" asks for a second look.
+ *
+ * It looks only at drawings that have changed since they were last checked, but it always compares
+ * every drawing with all others. It lists the "look" remarks of those it has looked at; `--all` looks
+ * at every drawing again and lists everything.
  */
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { type Drawing, drawingIds, readDrawing, type Shape } from "./drawing.ts";
+import { type Drawing, drawingIds, iconsFolder, readDrawing, type Shape } from "./drawing.ts";
 import { distanceToPoints, flatten, isInside, lengthOf, type Point, sample } from "./geometry.ts";
-import { lucideTraces, nearest, trace } from "./lucide.ts";
+import { hasher, hashOfScript, Kept } from "./kept.ts";
+import { lucideTraces, lucideVersion, nearest, trace } from "./lucide.ts";
 import {
-  blurred,
+  alike,
   coverage,
-  difference,
   type Picture,
   patches,
   pictureOf,
+  printFrom,
+  printOf,
   slivers,
 } from "./pictures.ts";
+import { forEach } from "./pool.ts";
 import { art, isLinesOnly, pens, visibleShapes } from "./styles.ts";
 
 export interface Complaint {
@@ -274,11 +281,8 @@ async function checkOriginal(one: Drawing, shapes: readonly Shape[], report: Rep
   }
 }
 
-/**
- * Everything there is to say about one drawing. `twins` are the drawings it can hardly be told apart
- * from; without them, nothing is said about doubles.
- */
-export async function inspect(one: Drawing, twins?: readonly string[]): Promise<Complaint[]> {
+/** Everything there is to say about a drawing by itself, with what its file allows. */
+export async function examine(one: Drawing): Promise<Complaint[]> {
   if (one.problems.length > 0) {
     return one.problems.map((text) => ({ name: "file", level: "mend", text }));
   }
@@ -298,16 +302,40 @@ export async function inspect(one: Drawing, twins?: readonly string[]): Promise<
   if (!isLinesOnly(one.shapes)) checkRoles(one.shapes, report);
   await checkPictures(one, report);
   await checkOriginal(one, shapes, report);
-  if (twins && twins.length > 0) {
-    report(
-      "double",
-      "mend",
-      `looks like ${twins.join(", ")}: make the difference larger, or drop one`,
-    );
-  }
+  return complaints;
+}
 
-  const allowed = one.allow ?? {};
-  for (const name of Object.keys(allowed)) {
+/** What others have to do with a drawing. Left out where nobody has looked. */
+export interface Neighbours {
+  /** The drawings it can hardly be told apart from. */
+  twins?: readonly string[] | undefined;
+  /** The drawings with the same title. */
+  namesakes?: readonly string[] | undefined;
+}
+
+/** Adds what the others give reason for, and takes out what the drawing's file allows. */
+export function judge(
+  { allow = {} }: Pick<Drawing, "allow">,
+  examined: readonly Complaint[],
+  { twins, namesakes = [] }: Neighbours = {},
+): Complaint[] {
+  if (examined.some(({ name }) => name === "file")) return [...examined];
+  const complaints = [...examined];
+  if (twins && twins.length > 0) {
+    complaints.push({
+      name: "double",
+      level: "mend",
+      text: `looks like ${twins.join(", ")}: make the difference larger, or drop one`,
+    });
+  }
+  if (namesakes.length > 0) {
+    complaints.push({
+      name: "title",
+      level: "mend",
+      text: `has the same title as ${namesakes.join(", ")}: say what sets it apart`,
+    });
+  }
+  for (const name of Object.keys(allow)) {
     if (name === "double" && !twins) continue;
     if (!complaints.some((complaint) => complaint.name === name)) {
       complaints.push({
@@ -317,56 +345,151 @@ export async function inspect(one: Drawing, twins?: readonly string[]): Promise<
       });
     }
   }
-  return complaints.filter(({ name }) => !(name in allowed));
+  return complaints.filter(({ name }) => !(name in allow));
+}
+
+/** What the check knows of a drawing, and keeps until it changes. */
+export interface Checked {
+  title: string;
+  category: string;
+  allow: Record<string, string>;
+  complaints: Complaint[];
+  /** Its picture, unless the file is wrong. */
+  ink?: Uint16Array;
+}
+
+/** Works out everything about one drawing. pool.ts calls it by its name. */
+export async function check(id: string, folder = iconsFolder): Promise<Checked> {
+  const one = readDrawing(id, folder);
+  return {
+    title: one.title,
+    category: one.category,
+    allow: one.allow ?? {},
+    complaints: await examine(one),
+    ...(one.problems.length === 0 && { ink: (await printOf(art(one, "outline"))).ink }),
+  };
 }
 
 /** Drawings that can hardly be told apart, by id. */
-export async function doubles(
-  drawings: readonly Drawing[],
-  others: readonly Drawing[] = drawings,
-): Promise<Map<string, string[]>> {
-  const pictures = new Map<string, Picture>();
-  for (const one of new Set([...drawings, ...others])) {
-    if (one.problems.length > 0) continue;
-    pictures.set(one.id, blurred(await pictureOf(art(one, "outline"), 24)));
-  }
-  const found = new Map<string, string[]>();
-  for (const { id } of drawings) {
-    const own = pictures.get(id);
-    if (!own) continue;
-    const same = others.filter((other) => {
-      const theirs = other.id === id ? undefined : pictures.get(other.id);
-      return theirs && difference(own, theirs) < limits.double;
-    });
-    if (same.length > 0)
-      found.set(
-        id,
-        same.map((other) => other.id),
-      );
-  }
-  return found;
+export function doubles(all: ReadonlyMap<string, Checked>): Map<string, string[]> {
+  const prints = [...all].flatMap(([id, { ink }]) => (ink ? [[id, printFrom(ink)] as const] : []));
+  return alike(new Map(prints), limits.double);
 }
 
-async function run(args: string[]): Promise<void> {
-  const ids = args.filter((arg) => !arg.startsWith("--"));
-  const drawings = (ids.length > 0 ? ids : drawingIds()).map((id) => readDrawing(id));
-  const others = args.includes("--set") ? drawingIds().map((id) => readDrawing(id)) : drawings;
-  const same = await doubles(drawings, others);
-  // Only beside the whole set is it known that a drawing has no double.
-  const isWhole = others.length === drawingIds().length;
-  let bad = 0;
-  for (const one of drawings) {
-    const complaints = await inspect(one, same.get(one.id) ?? (isWhole ? [] : undefined));
-    for (const { name, level, text } of complaints) {
-      console.log(`${one.id}: ${level} [${name}] ${text}`);
-    }
-    if (complaints.some(({ level }) => level === "mend")) bad++;
+/** Drawings with the same title, by id. */
+export function sameTitles(all: ReadonlyMap<string, Checked>): Map<string, string[]> {
+  const byTitle = new Map<string, string[]>();
+  for (const [id, { title }] of all) {
+    const name = title.toLowerCase();
+    byTitle.set(name, [...(byTitle.get(name) ?? []), id]);
   }
-  const count = `${drawings.length} drawing${drawings.length === 1 ? "" : "s"}`;
-  console.log(bad > 0 ? `${count}, ${bad} to mend` : `${count} ok`);
+  return new Map(
+    [...byTitle.values()]
+      .filter((ids) => ids.length > 1)
+      .flatMap((ids) => ids.map((id) => [id, ids.filter((other) => other !== id)] as const)),
+  );
+}
+
+export interface CheckOptions {
+  folder?: string;
+  /** Looks at every drawing again. */
+  again?: boolean;
+  /** Where results are kept. Default: node_modules/.cache. */
+  kept?: string;
+  threads?: number;
+  onProgress?: (done: number, of: number) => void;
+}
+
+/** Checks the whole set. `fresh` are the drawings it has looked at, the others hadn't changed. */
+export async function checkSet({
+  folder = iconsFolder,
+  again = false,
+  kept: keptIn,
+  threads,
+  onProgress,
+}: CheckOptions = {}): Promise<{
+  all: Map<string, Checked>;
+  complaints: Map<string, Complaint[]>;
+  fresh: Set<string>;
+}> {
+  const ids = drawingIds(folder);
+  const hashOf = hasher(folder);
+  const script = hashOfScript(join(import.meta.dirname, "check.ts"), [
+    `lucide-react ${lucideVersion()}`,
+  ]);
+  const kept = new Kept<Checked>("icons-check", script, keptIn);
+  const hashes = new Map(ids.map((id) => [id, hashOf(id)]));
+  const known = (id: string) => kept.get(id, hashes.get(id) as string);
+  const fresh = ids.filter((id) => again || !known(id));
+  const found = await forEach(new URL(import.meta.url), check, fresh, folder, {
+    ...(threads && { threads }),
+    onDone: (done) => onProgress?.(done, fresh.length),
+  });
+  fresh.forEach((id, at) => {
+    kept.set(id, hashes.get(id) as string, found[at] as Checked);
+  });
+  kept.save();
+  const all = new Map(ids.map((id) => [id, known(id) as Checked]));
+  const twins = doubles(all);
+  const namesakes = sameTitles(all);
+  const complaints = new Map(
+    Array.from(all, ([id, one]) => {
+      const others = { twins: twins.get(id) ?? [], namesakes: namesakes.get(id) };
+      return [id, judge(one, one.complaints, others)] as const;
+    }),
+  );
+  return { all, complaints, fresh: new Set(fresh) };
+}
+
+const count = (number: number) => `${number} drawing${number === 1 ? "" : "s"}`;
+
+async function run(args: string[]): Promise<void> {
+  const names = args.filter((arg) => !arg.startsWith("--"));
+  const again = args.includes("--all");
+  const unknown = args.find((arg) => arg.startsWith("--") && arg !== "--all");
+  if (unknown) throw new Error(`${unknown} isn't an option: there is --all`);
+  let shown = 0;
+  const { all, complaints, fresh } = await checkSet({
+    again,
+    onProgress: (done, of) => {
+      if (done - shown < 1000) return;
+      shown = done;
+      console.error(`${done} of ${of}`);
+    },
+  });
+  const picked = names.flatMap((name) => {
+    if (all.has(name)) return [name];
+    const members = [...all].filter(([, { category }]) => category === name).map(([id]) => id);
+    if (members.length === 0) throw new Error(`"${name}" is neither a drawing nor a category`);
+    return members;
+  });
+  const shownIds = names.length > 0 ? [...new Set(picked)] : [...all.keys()];
+  let bad = 0;
+  let quiet = 0;
+  for (const id of shownIds) {
+    const own = complaints.get(id) ?? [];
+    for (const { name, level, text } of own) {
+      if (level === "mend" || names.length > 0 || fresh.has(id)) {
+        console.log(`${id}: ${level} [${name}] ${text}`);
+      } else quiet++;
+    }
+    if (own.some(({ level }) => level === "mend")) bad++;
+  }
+  console.log(
+    bad > 0 ? `${count(shownIds.length)}, ${bad} to mend` : `${count(shownIds.length)} ok`,
+  );
+  if (names.length === 0 && fresh.size < all.size) {
+    const looks = quiet > 0 ? `, with ${quiet} for a second look: --all lists them` : "";
+    console.log(`${fresh.size} looked at, the others hadn't changed${looks}`);
+  }
   if (bad > 0) process.exitCode = 1;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  await run(process.argv.slice(2));
+  try {
+    await run(process.argv.slice(2));
+  } catch (error) {
+    console.error((error as Error).message);
+    process.exitCode = 1;
+  }
 }

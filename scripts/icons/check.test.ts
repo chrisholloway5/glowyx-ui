@@ -1,14 +1,20 @@
-import { describe, expect, it } from "vitest";
-import { doubles, inspect } from "./check.ts";
-import { type Drawing, drawing, readDrawing } from "./drawing.ts";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { check, checkSet, doubles, examine, judge, type Neighbours } from "./check.ts";
+import { type Drawing, drawing, drawingIds, iconsFolder } from "./drawing.ts";
 import { parsePath } from "./geometry.ts";
 import { nearest, nodeSubpaths, trace } from "./lucide.ts";
+import { alike, difference, type Print, printFrom } from "./pictures.ts";
 
 const make = (shapes: unknown[], more: object = {}, id = "x"): Drawing =>
   drawing(
     { id, title: "X", category: "files", tags: ["one", "two", "three", "four"], shapes, ...more },
     id,
   );
+const inspect = async (one: Drawing, neighbours?: Neighbours) =>
+  judge(one, await examine(one), neighbours);
 const names = async (shapes: unknown[], more?: object) =>
   (await inspect(make(shapes, more)))
     .filter(({ level }) => level === "mend")
@@ -80,7 +86,7 @@ describe("inspect", () => {
 
   it("takes a reason for a double, and asks to drop it once the double is gone", async () => {
     const complaints = async (one: Drawing, twins?: string[]) =>
-      (await inspect(one, twins)).map(({ name }) => name);
+      (await inspect(one, { twins })).map(({ name }) => name);
     expect(await complaints(make([square]), ["y"])).toContain("double");
     const reason = make([square], { allow: { double: "the badges set them apart" } });
     const others = async (twins?: string[]) =>
@@ -112,14 +118,84 @@ describe("nearest", () => {
   });
 });
 
-it("finds drawings that can hardly be told apart, but not the members of a family", async () => {
-  const twins = [make([square, level(8.25)], {}, "one"), make([square, level(8.5)], {}, "two")];
-  expect(await doubles(twins)).toEqual(
-    new Map([
-      ["one", ["two"]],
-      ["two", ["one"]],
-    ]),
+describe("the whole set", () => {
+  let folder = "";
+  const kept = () => join(folder, "kept");
+  beforeEach(() => {
+    folder = mkdtempSync(join(tmpdir(), "glowyx-check-"));
+    cpSync(join(iconsFolder, "parts"), join(folder, "parts"), { recursive: true });
+    for (const id of ["file", "file-plus", "file-check", "file-text"]) copy(id);
+  });
+  afterEach(() => rmSync(folder, { recursive: true }));
+
+  const copy = (id: string, more: object = {}) => {
+    const own = JSON.parse(readFileSync(join(iconsFolder, `${id}.json`), "utf8"));
+    const made = { ...own, ...more };
+    writeFileSync(join(folder, `${made.id}.json`), JSON.stringify(made));
+  };
+  const look = async (again = false) => {
+    const { complaints, fresh } = await checkSet({ folder, kept: kept(), again });
+    const mends = [...complaints].flatMap(([id, own]) =>
+      own.filter(({ level }) => level === "mend").map(({ name }) => `${id}: ${name}`),
+    );
+    return { mends, fresh: [...fresh] };
+  };
+
+  it("has nothing against the members of a family", async () => {
+    expect((await look()).mends).toEqual([]);
+  });
+
+  it("finds drawings that can hardly be told apart, and titles that are there twice", async () => {
+    copy("file-plus", { id: "file-add", title: "File to add" });
+    copy("folder", { title: "FILE" });
+    expect((await look()).mends).toEqual([
+      "file: title",
+      "file-add: double",
+      "file-plus: double",
+      "folder: title",
+    ]);
+  });
+
+  it("looks again at what has changed alone, and compares it with all others", async () => {
+    expect((await look()).fresh).toHaveLength(4);
+    expect((await look()).fresh).toEqual([]);
+    copy("file-plus", { id: "file-add", title: "File to add" });
+    expect(await look()).toEqual({
+      mends: ["file-add: double", "file-plus: double"],
+      fresh: ["file-add"],
+    });
+    copy("file-check", { tags: ["one"] });
+    expect(await look()).toMatchObject({
+      mends: ["file-add: double", "file-check: file", "file-plus: double"],
+      fresh: ["file-check"],
+    });
+    expect((await look(true)).fresh).toHaveLength(5);
+  });
+
+  it("looks again at every drawing with a part that has changed", async () => {
+    await look();
+    const part = join(folder, "parts", "badge-plus.json");
+    writeFileSync(part, `${readFileSync(part, "utf8")}\n`);
+    expect((await look()).fresh).toEqual(["file-plus"]);
+  });
+});
+
+it("compares only pictures with as much ink, and still finds every pair", async () => {
+  const ids = drawingIds().filter((_, index) => index % 10 === 0);
+  const all = new Map(await Promise.all(ids.map(async (id) => [id, await check(id)] as const)));
+  const prints = new Map([...all].map(([id, { ink }]) => [id, printFrom(ink as Uint16Array)]));
+  // A limit far above the set's own, so that there are many.
+  const slow = ids.flatMap((id) =>
+    ids
+      .filter((other) => other !== id)
+      .filter((other) => difference(print(id), print(other)) < 0.3)
+      .map((other) => `${id} ${other}`),
   );
-  const family = ["file", "file-plus", "file-check", "file-text"].map((id) => readDrawing(id));
-  expect((await doubles(family)).size).toBe(0);
+  function print(id: string) {
+    return prints.get(id) as Print;
+  }
+  const quick = [...alike(prints, 0.3)].flatMap(([id, others]) => others.map((o) => `${id} ${o}`));
+  expect(slow.length).toBeGreaterThan(20);
+  expect(quick.sort()).toEqual(slow.sort());
+  expect(doubles(all).size).toBe(0);
 });
