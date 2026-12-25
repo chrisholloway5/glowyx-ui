@@ -20,7 +20,7 @@ export default {
   },
   about: {
     class: "handwriting",
-    scripts: ["Latin"],
+    scripts: ["Latin", "Vietnamese"],
     axes: [
       {
         tag: "wght",
