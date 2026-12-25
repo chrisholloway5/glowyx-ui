@@ -88,7 +88,21 @@ Two more are being finished:
 
 ## What is planned
 
-The first of these come with 0.3.0, the version after 0.2.1.
+The library is going to grow a lot. It comes in steps, a version at a time, from 0.3.0 on:
+
+| | In 0.2.0 | The goal |
+|:---|---:|---:|
+| React components, with ready-made sections and pages to copy | 416 | 2,000 or more |
+| Whole templates, such as a shop, a dashboard and a website for a product | 1 | 10 or more |
+| Icons, counted in each style | 6,225 | 4,000 or more: there already, and more to come |
+| Fonts | 130 | 500 or more |
+| CSS variables to set | 636 | 2,000 or more |
+| Hooks | 102 | 200 or more |
+| Themes to choose from | 1 | 60 or more |
+
+Only what somebody can use counts: a component in another size or colour isn't a new one.
+
+First come:
 
 - **Page templates to copy:** sections for websites, such as heroes and pricing; screens for apps, such as sign-in, settings and dashboards; and pages for shops, such as product, cart and checkout. The first one is there: the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/).
 - **More themes** to choose from, beside the default one.
