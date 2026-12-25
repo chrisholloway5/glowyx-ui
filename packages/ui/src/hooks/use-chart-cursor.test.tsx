@@ -1,5 +1,14 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { StrictMode, useRef, useState } from "react";
+import {
+  type ReactNode,
+  StrictMode,
+  startTransition,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { flushSync } from "react-dom";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
@@ -17,10 +26,11 @@ const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 interface PlotProps extends Partial<Omit<UseChartCursorOptions, "plotRef">> {
   name?: string;
   onCursor?: (cursor: ChartCursor) => void;
+  children?: (cursor: ChartCursor) => ReactNode;
 }
 
 /** The least that a chart draws around the hook. */
-function Plot({ name = "Sales", items = days, onCursor, ...options }: PlotProps) {
+function Plot({ name = "Sales", items = days, onCursor, children, ...options }: PlotProps) {
   const plotRef = useRef<HTMLDivElement>(null);
   const cursor = useChartCursor({
     items,
@@ -45,8 +55,39 @@ function Plot({ name = "Sales", items = days, onCursor, ...options }: PlotProps)
           {cursor.pinned ? <button type="button">Open {items[cursor.active]}</button> : null}
         </div>
       )}
+      {children?.(cursor)}
     </div>
   );
+}
+
+/** A part of a chart that goes to the last mark as soon as others are there, before the chart's own effects. */
+function ToLast({ show, items }: { show: ChartCursor["show"]; items: string[] }) {
+  useLayoutEffect(() => show(items.length - 1), [show, items]);
+  return null;
+}
+
+/** Shows the last three marks. New ones are first drawn where the old ones were, so they change twice at once. */
+function LastThree({ items = days, ...props }: PlotProps) {
+  const [from, setFrom] = useState(0);
+  useLayoutEffect(() => setFrom(items.length - 3), [items]);
+  return <Plot {...props} items={items.slice(from, from + 3)} />;
+}
+
+/** Marks that are kept outside of React, as many apps keep their rows. New ones are drawn together with a key or a click. */
+const store = {
+  items: days,
+  tell: () => {},
+  listen: (listener: () => void) => {
+    store.tell = listener;
+    return () => {};
+  },
+  set: (items: string[]) => {
+    store.items = items;
+    store.tell();
+  },
+};
+function StoredPlot(props: PlotProps) {
+  return <Plot {...props} items={useSyncExternalStore(store.listen, () => store.items)} />;
 }
 
 /** Two charts that share their cursor, as those of a group do. */
@@ -541,6 +582,84 @@ describe("useChartCursor", () => {
     });
   });
 
+  describe("when the marks change together with what the reader does", () => {
+    const later = ["Tue", "Wed", "Thu", "Fri", "Sat"];
+    const step = (to: string) => fireEvent.change(slider(), { target: { value: to } });
+
+    it("goes on with an arrow key from the mark that it was on", () => {
+      store.items = days;
+      render(<StoredPlot />);
+      act(() => slider().focus());
+      step("1");
+      act(() => {
+        store.set(later);
+        step("2");
+      });
+      expect(tooltip()).toHaveTextContent("Wed");
+      expect(slider()).toHaveValue("1");
+    });
+
+    it("pins what a click is on, and not what was pinned before", () => {
+      store.items = days;
+      render(<StoredPlot pinnable />);
+      layOut();
+      click(100);
+      expect(tooltip()).toHaveTextContent("Tue");
+      act(() => {
+        store.set(later);
+        click(300);
+      });
+      expect(tooltip()).toHaveTextContent("Thu");
+      expect(tooltip()).toHaveAttribute("data-pinned", "true");
+    });
+
+    it("goes where a list beside the chart or an id sends it", () => {
+      store.items = days;
+      let cursor: ChartCursor | undefined;
+      const onCursor = (next: ChartCursor) => {
+        cursor = next;
+      };
+      render(<StoredPlot onCursor={onCursor} />);
+      act(() => cursor?.show(1));
+      act(() => {
+        store.set(later);
+        cursor?.show(3);
+      });
+      expect(tooltip()).toHaveTextContent("Thu");
+      act(() => {
+        store.set(days);
+        cursor?.goTo("Fri");
+      });
+      expect(tooltip()).toHaveTextContent("Fri");
+    });
+
+    it("goes there also when something else is drawn first", () => {
+      store.items = days;
+      let cursor: ChartCursor | undefined;
+      const onCursor = (next: ChartCursor) => {
+        cursor = next;
+      };
+      render(<StoredPlot onCursor={onCursor} />);
+      act(() => cursor?.show(1));
+      act(() => {
+        startTransition(() => cursor?.show(3));
+        flushSync(() => store.set([...days]));
+        store.set(later);
+      });
+      expect(tooltip()).toHaveTextContent("Thu");
+    });
+
+    it("goes to the one of the new marks that a part of the chart asks for right then", () => {
+      const toLast = (items: string[]) => (
+        <Plot items={items}>{({ show }) => <ToLast show={show} items={items} />}</Plot>
+      );
+      const { rerender } = render(toLast(days));
+      expect(tooltip()).toHaveTextContent("Fri");
+      rerender(toLast(later));
+      expect(tooltip()).toHaveTextContent("Sat");
+    });
+  });
+
   describe("with a pointer at rest while the marks change", () => {
     const later = ["Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -644,6 +763,18 @@ describe("useChartCursor", () => {
       rerender(<Plot items={[...days, "Sat", "Sun"]} onCursor={onCursor} />);
       expect(tooltip()).toHaveTextContent("Thu");
     });
+  });
+
+  it("goes to a mark by its id also when the marks change twice at once", () => {
+    let cursor: ChartCursor | undefined;
+    const onCursor = (next: ChartCursor) => {
+      cursor = next;
+    };
+    const { rerender } = render(<LastThree onCursor={onCursor} />);
+    act(() => slider().focus());
+    act(() => cursor?.goTo("Sat"));
+    rerender(<LastThree onCursor={onCursor} items={["Wed", "Thu", "Fri", "Sat", "Sun", "Mon"]} />);
+    expect(tooltip()).toHaveTextContent("Sat");
   });
 
   it("goes on from the mark whose id was kept while the plot was away", () => {

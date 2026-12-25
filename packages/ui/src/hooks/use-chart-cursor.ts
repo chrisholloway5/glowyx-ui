@@ -9,6 +9,7 @@ import {
   type RefObject,
   useCallback,
   useEffect,
+  useInsertionEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -258,7 +259,8 @@ export function useChartCursor({
   const found = useRef(false);
   /** The id that `goTo` asked for and `items` don't hold yet. */
   const wanted = useRef<string | null>(null);
-  const latest = useRef(items);
+  /** What is drawn, for functions that never change. */
+  const latest = useRef({ items, place });
   /** Whether it was the window that lost the focus. The page may have been scrolled since, and must stay there. */
   const windowLeft = useRef(false);
   /** Whether this visit to the chart has already kept an Escape. */
@@ -287,6 +289,18 @@ export function useChartCursor({
 
   const clamp = (at: number) => Math.min(count - 1, Math.max(0, Math.round(at)));
 
+  // Not in a layout effect: those of the children run first, and may already ask for one of the new marks.
+  useInsertionEffect(() => {
+    latest.current = { items, place };
+  });
+
+  /** Puts the slider on a mark. Its id is noted at once, for React may draw the step together with other marks. */
+  const select = useCallback((at: number) => {
+    const { items: marks, place: noted } = latest.current;
+    noted.current = marks[Math.min(at, marks.length - 1)] ?? noted.current;
+    setSelected(at);
+  }, []);
+
   // The server's slider works before React is there. Somebody who is on it by then keeps their mark, and sees it.
   useBrowserLayoutEffect(() => {
     const input = inputRef.current;
@@ -303,10 +317,9 @@ export function useChartCursor({
     const ids = itemsKey.split("\u0000").slice(1);
     const next = wanted.current === null ? -1 : ids.indexOf(wanted.current);
     if (next >= 0) {
-      place.current = wanted.current;
       wanted.current = null;
       found.current = true;
-      setSelected(next);
+      select(next);
       // Among other marks a pointer that rests is on none until it moves.
       point(null);
       return;
@@ -323,19 +336,19 @@ export function useChartCursor({
       // On the one they see, or longer rows would later take them to where they were before these got shorter.
       setSelected((now) => (now === null ? null : Math.min(now, ids.length - 1)));
     }
-  }, [itemsKey]);
+  }, [itemsKey, select]);
 
   // After the effect above, which needs the id from before the marks changed. What it has found stays noted: the marks can
-  // change once more before React has drawn its number, and the old number means another mark by now.
+  // change once more before React has drawn its number, and the old number means another mark by now. So does the id of a
+  // step that isn't drawn yet, which is why this waits for something new.
   // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   useBrowserLayoutEffect(() => {
-    latest.current = items;
     const isNoted = found.current;
     found.current = false;
     if (count === 0 || isNoted) return;
     // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     place.current = selected === null ? null : (items[Math.min(selected, count - 1)] ?? null);
-  });
+  }, [selected, itemsKey, place]);
 
   const report = useRef(onActiveChange);
   const reported = useRef(false);
@@ -425,11 +438,11 @@ export function useChartCursor({
     (next: number) => {
       if (!Number.isInteger(next) || next < 0) return;
       wanted.current = null;
-      setSelected(next);
+      select(next);
       point(null);
       setShown(true);
     },
-    [point],
+    [select, point],
   );
   const hide = useCallback(() => {
     escaped.current = false;
@@ -437,13 +450,13 @@ export function useChartCursor({
   }, [leave]);
   const goTo = useCallback(
     (id: string) => {
-      const at = latest.current.indexOf(id);
+      const at = latest.current.items.indexOf(id);
       wanted.current = at < 0 ? id : null;
       if (at < 0) return;
-      setSelected(at);
+      select(at);
       point(null);
     },
-    [point],
+    [select, point],
   );
 
   /** The mark under a pointer, `null` for none, and `undefined` while the plot has no size. */
@@ -543,7 +556,7 @@ export function useChartCursor({
           return;
         }
         // The keyboard goes on from the mark that was picked.
-        setSelected(at);
+        select(at);
         if (pinnable) {
           const again = pinned && at === own;
           if (again) pointAt(at);
