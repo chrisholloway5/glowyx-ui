@@ -23,7 +23,7 @@ export default {
     class: "display",
     scripts: ["Latin"],
     latinKb: 8,
-    suits: "tiny labels, retro buttons and pixel art",
+    suits: "retro buttons, pixel art and game scores",
     goesWith: [
       {
         font: "font-space-mono",

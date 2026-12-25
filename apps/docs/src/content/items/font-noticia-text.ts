@@ -23,7 +23,7 @@ export default {
     scripts: ["Latin", "Vietnamese"],
     italic: true,
     latinKb: 22,
-    suits: "news apps and articles on phones",
+    suits: "news apps, blogs and long articles",
     goesWith: [
       {
         font: "font-libre-franklin",

@@ -25,7 +25,7 @@ export default {
     scripts: ["Devanagari", "Latin"],
     languages: ["hi", "mr", "ne"],
     latinKb: 18,
-    suits: "books and long articles in Hindi",
+    suits: "literature, essays and magazines in Hindi",
     goesWith: [
       {
         font: "font-hind",

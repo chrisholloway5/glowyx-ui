@@ -25,7 +25,7 @@ export default {
     class: "mono",
     scripts: ["Latin", "Cyrillic"],
     latinKb: 27,
-    suits: "forms and tables in Cyrillic languages",
+    suits: "receipts, lists and code in Cyrillic languages",
     goesWith: [
       {
         font: "font-pt-sans",

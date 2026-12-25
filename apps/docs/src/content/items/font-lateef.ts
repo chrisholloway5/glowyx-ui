@@ -25,7 +25,7 @@ export default {
     scripts: ["Arabic", "Latin"],
     languages: ["sd", "ar"],
     latinKb: 12,
-    suits: "texts in Sindhi and other South Asian languages",
+    suits: "news, letters and long texts in Sindhi",
     goesWith: [
       {
         font: "font-gentium-plus",

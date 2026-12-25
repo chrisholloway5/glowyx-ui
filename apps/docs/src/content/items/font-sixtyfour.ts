@@ -25,7 +25,7 @@ export default {
     class: "display",
     scripts: ["Latin"],
     latinKb: 3,
-    suits: "home-computer nostalgia and demo scenes",
+    suits: "retro games, demo scenes and start screens",
     goesWith: [
       {
         font: "font-vt323",

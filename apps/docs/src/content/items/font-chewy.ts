@@ -25,7 +25,7 @@ export default {
     class: "display",
     scripts: ["Latin"],
     latinKb: 19,
-    suits: "sweets, toys and cartoons",
+    suits: "sweets, children's parties and stickers",
     goesWith: [
       {
         font: "font-nunito",

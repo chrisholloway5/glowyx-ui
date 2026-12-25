@@ -25,7 +25,7 @@ export default {
     class: "mono",
     scripts: ["Latin"],
     latinKb: 13,
-    suits: "readouts, game menus and small labels",
+    suits: "game menus, meters and part numbers",
     goesWith: [
       {
         font: "font-exo-2",

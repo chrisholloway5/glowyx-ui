@@ -27,7 +27,7 @@ export default {
     languages: ["ko"],
     latinKb: 16,
     sliced: true,
-    suits: "snacks, children and shop signs in Korean",
+    suits: "snacks, children and cheerful menus in Korean",
     goesWith: [
       {
         font: "font-nanum-gothic",

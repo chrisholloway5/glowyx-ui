@@ -25,7 +25,7 @@ export default {
     languages: ["th"],
     italic: true,
     latinKb: 13,
-    suits: "apps, schools and short articles in Thai",
+    suits: "schools, services and forms in Thai",
     goesWith: [
       {
         font: "font-taviraj",

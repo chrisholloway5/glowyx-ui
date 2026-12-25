@@ -25,7 +25,7 @@ export default {
     class: "display",
     scripts: ["Latin"],
     latinKb: 23,
-    suits: "old German texts, inns and certificates",
+    suits: "inns, certificates and quotations from old prints",
     goesWith: [
       {
         font: "font-old-standard-tt",

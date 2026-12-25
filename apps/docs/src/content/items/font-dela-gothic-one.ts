@@ -27,7 +27,7 @@ export default {
     languages: ["ja"],
     latinKb: 14,
     sliced: true,
-    suits: "posters, packages and sales in Japanese",
+    suits: "sales, film titles and shop windows in Japanese",
     goesWith: [
       {
         font: "font-noto-sans-jp",

@@ -25,7 +25,7 @@ export default {
     languages: ["th"],
     italic: true,
     latinKb: 17,
-    suits: "brands, shops and headings in Thai",
+    suits: "shops, adverts and landing pages in Thai",
     goesWith: [
       {
         font: "font-sarabun",

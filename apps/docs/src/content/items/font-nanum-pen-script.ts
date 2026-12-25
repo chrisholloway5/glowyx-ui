@@ -27,7 +27,7 @@ export default {
     languages: ["ko"],
     latinKb: 15,
     sliced: true,
-    suits: "notes, captions and menus in Korean",
+    suits: "menus, diaries and photo albums in Korean",
     goesWith: [
       {
         font: "font-nanum-gothic",

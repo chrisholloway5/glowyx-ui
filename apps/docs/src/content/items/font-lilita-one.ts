@@ -25,7 +25,7 @@ export default {
     class: "display",
     scripts: ["Latin"],
     latinKb: 10,
-    suits: "mobile games, stickers and big buttons",
+    suits: "stickers, scores and big buttons",
     goesWith: [
       {
         font: "font-nunito",

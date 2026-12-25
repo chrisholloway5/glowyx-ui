@@ -31,7 +31,7 @@ export default {
       },
     ],
     latinKb: 36,
-    suits: "articles and headings in Gujarati",
+    suits: "news, books and invitations in Gujarati",
     goesWith: [
       {
         font: "font-noto-serif",

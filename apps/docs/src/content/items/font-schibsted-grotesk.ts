@@ -30,7 +30,7 @@ export default {
     ],
     italic: true,
     latinKb: 46,
-    suits: "news apps, media sites and controls",
+    suits: "news sites, newsletters and media players",
     goesWith: [
       {
         font: "font-newsreader",

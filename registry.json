@@ -10822,7 +10822,7 @@
       "name": "font-noto-sans-canadian-aboriginal",
       "type": "registry:font",
       "title": "Noto Sans Canadian Aboriginal",
-      "description": "A sans for the syllabics of Inuktitut, Cree and Ojibwe, in nine weights.",
+      "description": "A sans for the syllabics of Canada's first languages, in nine weights.",
       "files": [],
       "font": {
         "family": "'Noto Sans Canadian Aboriginal Variable', ui-sans-serif, system-ui, sans-serif",

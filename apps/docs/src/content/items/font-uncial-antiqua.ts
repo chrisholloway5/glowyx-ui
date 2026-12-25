@@ -25,7 +25,7 @@ export default {
     class: "display",
     scripts: ["Latin"],
     latinKb: 20,
-    suits: "Celtic themes, fantasy games and pubs",
+    suits: "folk music, legends and pubs",
     goesWith: [
       {
         font: "font-eb-garamond",

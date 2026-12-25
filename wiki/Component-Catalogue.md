@@ -906,7 +906,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Noto Sans Arabic](https://glowyx-ui.com/docs/fonts/font-noto-sans-arabic/) | A sans for interfaces in Arabic, Persian, Urdu, Pashto and Kurdish. |
 | [Noto Sans Armenian](https://glowyx-ui.com/docs/fonts/font-noto-sans-armenian/) | A sans for Armenian, large and small letters, in nine weights. |
 | [Noto Sans Bengali](https://glowyx-ui.com/docs/fonts/font-noto-sans-bengali/) | A sans that serves both Bengali and Assamese, for apps and forms. |
-| [Noto Sans Canadian Aboriginal](https://glowyx-ui.com/docs/fonts/font-noto-sans-canadian-aboriginal/) | A sans for the syllabics of Inuktitut, Cree and Ojibwe, in nine weights. |
+| [Noto Sans Canadian Aboriginal](https://glowyx-ui.com/docs/fonts/font-noto-sans-canadian-aboriginal/) | A sans for the syllabics of Canada's first languages, in nine weights. |
 | [Noto Sans Cherokee](https://glowyx-ui.com/docs/fonts/font-noto-sans-cherokee/) | A sans for Sequoyah's Cherokee syllabary, large and small letters. |
 | [Noto Sans Devanagari](https://glowyx-ui.com/docs/fonts/font-noto-sans-devanagari/) | A sans for interfaces in Hindi, Marathi, Nepali and Sanskrit. |
 | [Noto Sans Ethiopic](https://glowyx-ui.com/docs/fonts/font-noto-sans-ethiopic/) | A sans for the Ethiopic script, as Amharic and Tigrinya use it. |

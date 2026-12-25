@@ -25,7 +25,7 @@ export default {
     class: "handwriting",
     scripts: ["Latin"],
     latinKb: 22,
-    suits: "beauty salons, names and short lines",
+    suits: "beauty salons, labels and greetings",
     goesWith: [
       {
         font: "font-lato",

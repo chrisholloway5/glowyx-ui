@@ -31,7 +31,7 @@ export default {
     ],
     italic: true,
     latinKb: 15,
-    suits: "code, tables and data columns",
+    suits: "terminals, price lists and documentation",
     goesWith: [
       {
         font: "font-work-sans",

@@ -23,7 +23,7 @@ export default {
     class: "display",
     scripts: ["Latin"],
     latinKb: 14,
-    suits: "packages, coffee and old army looks",
+    suits: "coffee, spices and adventure books",
     goesWith: [
       {
         font: "font-courier-prime",

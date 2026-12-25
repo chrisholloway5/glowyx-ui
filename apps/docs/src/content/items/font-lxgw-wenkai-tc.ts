@@ -26,7 +26,7 @@ export default {
     languages: ["zh-Hant", "zh-TW", "zh-HK", "zh-MO"],
     latinKb: 18,
     sliced: true,
-    suits: "poems, learning and quiet long texts",
+    suits: "textbooks, letters and quiet long texts",
     goesWith: [
       {
         font: "font-eb-garamond",

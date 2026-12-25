@@ -4,7 +4,7 @@ export default {
   kind: "font",
   id: "font-noto-sans-canadian-aboriginal",
   title: "Noto Sans Canadian Aboriginal",
-  description: "A sans for the syllabics of Inuktitut, Cree and Ojibwe, in nine weights.",
+  description: "A sans for the syllabics of Canada's first languages, in nine weights.",
   category: "typography",
   keywords: ["inuktitut font", "cree", "ojibwe", "syllabics", "canada"],
   font: {

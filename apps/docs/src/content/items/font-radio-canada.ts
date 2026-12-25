@@ -37,7 +37,7 @@ export default {
     axesCss: "wdth.css",
     italic: true,
     latinKb: 25,
-    suits: "news, broadcasting and sites with Canada's Indigenous languages",
+    suits: "news, broadcasting and public services in Canada",
     goesWith: [
       {
         font: "font-newsreader",

@@ -29,7 +29,7 @@ export default {
       },
     ],
     latinKb: 78,
-    suits: "headings in very thin or very heavy weights",
+    suits: "large numbers, magazine covers and brands",
     goesWith: [
       {
         font: "font-karla",

@@ -31,7 +31,7 @@ export default {
       },
     ],
     latinKb: 18,
-    suits: "articles and books in Odia",
+    suits: "news, poems and long texts in Odia",
     goesWith: [
       {
         font: "font-noto-serif",

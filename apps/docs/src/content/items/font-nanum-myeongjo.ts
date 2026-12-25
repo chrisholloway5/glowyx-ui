@@ -25,7 +25,7 @@ export default {
     languages: ["ko"],
     latinKb: 21,
     sliced: true,
-    suits: "articles, books and poems in Korean",
+    suits: "news, poems and long reading in Korean",
     goesWith: [
       {
         font: "font-nanum-gothic",

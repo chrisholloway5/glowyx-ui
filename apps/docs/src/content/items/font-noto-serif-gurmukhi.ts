@@ -31,7 +31,7 @@ export default {
       },
     ],
     latinKb: 29,
-    suits: "articles and titles in Punjabi",
+    suits: "news, poems and books in Punjabi",
     goesWith: [
       {
         font: "font-noto-serif",

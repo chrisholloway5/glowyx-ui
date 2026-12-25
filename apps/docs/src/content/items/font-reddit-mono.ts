@@ -30,7 +30,7 @@ export default {
       },
     ],
     latinKb: 32,
-    suits: "code in threads, comments and notes",
+    suits: "forums, chats and documentation with code",
     goesWith: [
       {
         font: "font-reddit-sans",

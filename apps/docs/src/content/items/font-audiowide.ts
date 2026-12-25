@@ -25,7 +25,7 @@ export default {
     class: "display",
     scripts: ["Latin"],
     latinKb: 14,
-    suits: "audio, racing and electronic music",
+    suits: "electronic music, game menus and sports",
     goesWith: [
       {
         font: "font-titillium-web",

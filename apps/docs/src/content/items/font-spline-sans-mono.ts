@@ -31,7 +31,7 @@ export default {
     ],
     italic: true,
     latinKb: 36,
-    suits: "receipts, order numbers and code",
+    suits: "tickets, invoices and dashboards",
     goesWith: [
       {
         font: "font-spline-sans",

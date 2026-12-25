@@ -25,7 +25,7 @@ export default {
     class: "handwriting",
     scripts: ["Latin"],
     latinKb: 16,
-    suits: "captions, thank-you notes and photo albums",
+    suits: "diaries, recipes and photo albums",
     goesWith: [
       {
         font: "font-open-sans",
