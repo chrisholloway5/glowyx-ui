@@ -52,7 +52,8 @@ test("a dark reload has no light frame, before React runs and while it takes ove
     };
     look();
   });
-  await open(page, "WithScript", { hydrate: "never" });
+  // In the head, as in an app: on its way to a script in the body a slow machine paints a light frame.
+  await open(page, "WithScript", { hydrate: "never", head: "Script" });
   expect(await looksDark(page)).toBe(true);
   await expect(says(page)).toHaveText("undefined undefined plain");
   // React comes only now: a picture can take a slow machine longer than any wait set beforehand.
