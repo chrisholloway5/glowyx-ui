@@ -69,11 +69,13 @@ test("a wrapped line goes on behind its own indent", async ({ page }) => {
 test("each file is found where it was left", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   const block = page.getByRole("figure", { name: "Tabs" });
+  // Of all that show: the file before goes in the frame after the press, before anything is painted.
+  const places = () => boxOf(block).evaluateAll((nodes) => nodes.map((node) => node.scrollLeft));
   await boxOf(block).evaluate((node) => node.scrollTo({ left: 120 }));
   await block.getByRole("tab", { name: "two.ts" }).click();
-  await expect.poll(() => boxOf(block).evaluate((node) => node.scrollLeft)).toBe(0);
+  await expect.poll(places).toEqual([0]);
   await block.getByRole("tab", { name: "one.ts" }).click();
-  await expect.poll(() => boxOf(block).evaluate((node) => node.scrollLeft)).toBe(120);
+  await expect.poll(places).toEqual([120]);
 });
 
 test("the buttons stand in the header, on the line of the title", async ({ page }) => {
