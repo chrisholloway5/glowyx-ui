@@ -47,6 +47,7 @@ export const passages: Readonly<Record<FontFacts["class"], { title: string; text
 /**
  * A text for each script that an entry names in `about.scripts`: the first article of the Universal
  * Declaration of Human Rights, as the translations at unicode.org have it, and its opening for a line.
+ * From Adlam to Yi they are other sentences of the Declaration, those of Google Fonts for its samples.
  * A script without one here is shown in Latin letters.
  */
 export const specimens: Readonly<Record<string, Specimen>> = {
@@ -167,6 +168,59 @@ export const specimens: Readonly<Record<string, Specimen>> = {
     lang: "am",
     line: "የሰው ልጅ ሁሉ ሲወለድ ነጻ ነው",
     text: "የሰው፡ልጅ፡ሁሉ፡ሲወለድ፡ነጻና፡በክብርና፡በመብትም፡እኩልነት፡ያለው፡ነው።",
+  },
+  Adlam: {
+    lang: "ff-Adlm",
+    rtl: true,
+    line: "𞤐𞤫𞤯𞥆𞤮 𞤳𞤢𞤤𞤢 𞤭𞤲𞤢 𞤶𞤮𞤺𞤭𞥅 𞤸𞤢𞤳𞥆𞤫",
+    text: "𞤑𞤢𞤤𞤢 𞤲𞤫𞤯𞥆𞤮 𞤭𞤲𞤢 𞤶𞤮𞤺𞤭𞥅 𞤸𞤢𞤳𞥆𞤫 𞤲'𞤣𞤭𞤥𞤢𞥄𞤺𞤵 𞤥𞤭𞥅𞤶𞤮، 𞤸𞤢𞤳𞥆𞤭𞤤𞤢𞤲𞤼𞤢𞥄𞤺𞤢𞤤 𞤳𞤢𞤥 𞤫 𞤣𞤭𞥅𞤲𞤫.",
+  },
+  "Canadian syllabics": {
+    lang: "iu",
+    line: "ᐃᓅᔪᓄᑦ ᐱᔪᓐᓇᐅᖅᑎᖕᒋᑦ",
+    text: "ᑭᓇᑐᐃᓐᓇᑦᑎᐊᖅᒥᒃ ᐋᓐᓂᐊᑎᑕᐅᕐᔪᐊᕌᓗᒃᑐᖃᖅᑐᒃᓴᐅᙱᓚᖅ ᑎᒥᖓᒍᑦ ᐅᕝᕙᓘᓐᓃᑦ ᐃᒃᐱᖕᓂᐊᓂᖃᙱᑦᑐᑎᑐᑦ.",
+  },
+  Cherokee: {
+    lang: "chr",
+    line: "ᏂᎦᏛ ᎠᏂᏴᏫ ᎤᏂᎲ ᎾᏍᎩ ᏚᏳᎪᏛ",
+    text: "ᏂᎦᏛ ᎠᏂᏴᏫ ᎤᏂᎲ ᎾᏍᎩ ᏚᏳᎪᏛ ᎾᎢ ᏙᎯᏉ ᎤᎾᏕᏗᎢ, ᏧᏄᎪᏙᏗᏱ ᎠᎴ ᏧᎾᏁᎵᏗ.",
+  },
+  Javanese: {
+    lang: "jv-Java",
+    line: "꧋ꦱꦧꦼꦤ꧀ꦲꦸꦮꦺꦴꦁꦢꦂꦧꦺꦲꦏ꧀",
+    text: "꧋ꦱꦧꦼꦤ꧀ꦲꦸꦮꦺꦴꦁꦢꦂꦧꦺꦲꦏ꧀ꦲꦶꦁꦔꦠꦱ꧀ꦱꦺꦲꦏ꧀ꦧꦺꦧꦱ꧀ꦩꦿꦠꦺꦭꦏ꧀ꦏꦏꦺꦥꦤꦼꦩꦸꦤꦺ꧈\u200bꦏꦊꦧꦸꦢꦸꦮꦺꦲꦏ꧀ꦧꦺꦧꦱ꧀ꦢꦂꦧꦺꦥꦤꦼꦩꦸꦠꦤ꧀ꦥꦢꦶꦒꦁꦒꦸ꧉",
+  },
+  "Meetei Mayek": {
+    lang: "mni-Mtei",
+    line: "ꯃꯤꯑꯣꯏꯕ ꯈꯨꯗꯤꯡꯃꯛ ꯄꯣꯛꯄ ꯃꯇꯝꯗ ꯅꯤꯡꯇꯝꯃ",
+    text: "ꯃꯤꯑꯣꯏꯕ ꯈꯨꯗꯤꯡꯃꯛ ꯄꯣꯛꯄ ꯃꯇꯝꯗ ꯅꯤꯡꯇꯝꯃ, ꯑꯃꯗꯤ ꯏꯖꯖꯠꯑꯃꯁꯨꯡ ꯍꯛ ꯃꯥꯟꯅꯅ ꯂꯩꯖꯩ꯫ ꯃꯈꯣꯏ ꯄꯨꯝꯅꯃꯛ ꯋꯥꯈꯜ ꯂꯧꯁꯤꯡ ꯁꯦꯡꯏ, ꯑꯐ ꯐꯠꯇ ꯈꯡꯏ, ꯑꯗꯨꯅꯑꯃꯅ ꯑꯃꯒ ꯂꯣꯌꯅꯕꯗ ꯃꯆꯤꯟ ꯃꯅꯥꯑꯣꯒꯨꯝꯅ ꯂꯣꯌꯅꯒꯗꯕꯅꯤ꯫",
+  },
+  Syriac: {
+    lang: "aii",
+    rtl: true,
+    line: "ܟܠ ܒܪܢܫܐ ܒܪܝܠܗ ܚܐܪܐ",
+    text: "ܟܠ ܒܪܢܫܐ ܒܪܝܠܗ ܚܐܪܐ ܘܒܪܒܪ ܓܘ ܐܝܩܪܐ ܘܙܕܩܐ. ܘܦܝܫܝܠܗ ܝܗܒܐ ܗܘܢܐ ܘܐܢܝܬ. ܒܘܕ ܕܐܗܐ ܓܫܩܬܝ ܥܠ ܐܚܪܢܐ ܓܪܓ ܗܘܝܐ ܒܚܕ ܪܘܚܐ ܕܐܚܢܘܬܐ.",
+  },
+  Thaana: {
+    lang: "dv",
+    rtl: true,
+    line: "އެއްވެސް މީހަކު، އަޅުވެތިކަމުގައި",
+    text: "އެއްވެސް މީހަކު، އަޅުވެތިކަމުގައި، ނުވަތަ މަޖުބޫރުން ޚިދުމަތް ކުރުވުމުގައި، ގެންގުޅެވިގެން ނުވާނެއެވެ.",
+  },
+  Tibetan: {
+    lang: "bo",
+    line: "འགྲོ་བ་མིའི་ཐོབ་ཐང༌།",
+    text: "༈ འགྲོ་བ་མིའི་ཁྱིམ་ཚང་ཁག་གི་ནང་མི་ཡོངས་ལ་རང་བཞིན་ཉིད་ནས་ཡོད་པའི་ཆེ་མཐོངས་དང་འདྲ་མཉམ།",
+  },
+  Tifinagh: {
+    lang: "zgh",
+    line: "ⴽⵓ ⵢⴰⵏ ⵉⵍⵍⴰ ⴷⴰⵔⵙ ⵓⵣⵔⴼ",
+    text: "ⴽⵓ ⵢⴰⵏ ⵉⵍⵍⴰ ⴷⴰⵔⵙ ⵓⵣⵔⴼ ⴰⴷ ⵉⴼⵜⵓ ⵙ ⵜⵉⵏⴼⴳⴰⵔⵉⵏ ⵜⵉⵏⴰⵎⵓⵔⵉⵏ ⵉⵖ ⵉⵍⵍⴰ ⴽⵔⴰ ⵓⵣⴳⴳⴰⵍ ⵖ ⵉⵣⵔⴼⴰⵏ ⵏⵏⵙ ⵍⵍⵉ ⵢⴰⵙ ⵉⴼⴽⴰ ⵓⵍⵓⴳⵏ.",
+  },
+  Yi: {
+    lang: "ii",
+    line: "ꊿꂷꈀꐥꌠꋌꐧꋦꇬꊿꂷꉬꆏ",
+    text: "ꊿꂷꈀꐥꌠꋌꐧꋦꇬꊿꂷꉬꆏ，ꐧꋦꀧꏢꃅꐥꋭꌠꌅꅍꐥ。",
   },
   // The four below also say which files of these large fonts the site has: those with their signs.
   Japanese: {
