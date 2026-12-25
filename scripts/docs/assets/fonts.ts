@@ -77,17 +77,20 @@ const EXTRA = /-extra-/;
 
 /**
  * Of a font in a hundred files, only those that our own texts need. One that isn't cut at all has every
- * sign in its one file, though its stylesheet names those of Latin letters alone. Of the others, all
- * that Google serves too.
+ * sign in its one file, though its stylesheet names those of Latin letters alone. A newer package has it
+ * in two files, each for its own signs. Of the others, all that Google serves too.
  */
-function shown({ about, font }: FontItem, faces: readonly Face[]): readonly Face[] {
+export function shown(
+  { about, font }: Pick<FontItem, "about" | "font">,
+  faces: readonly Face[],
+): readonly Face[] {
   if (about?.sliced) {
     const text = ownTexts({ about });
     return faces.filter((face) => LATIN.test(face.file) || isFor(face, text));
   }
-  return font.subsets.length > 0
-    ? faces.filter(({ file }) => !EXTRA.test(file))
-    : faces.map(withoutRange);
+  const extra = faces.filter(({ file }) => EXTRA.test(file));
+  if (font.subsets.length > 0) return faces.filter((face) => !extra.includes(face));
+  return extra.length > 0 ? faces : faces.map(withoutRange);
 }
 
 /** What a browser loads for a text in the script that the font is made for. */

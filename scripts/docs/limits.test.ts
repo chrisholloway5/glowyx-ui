@@ -199,17 +199,17 @@ describe("judge", () => {
 
   it("holds the whole site against what GitHub Pages takes", () => {
     const files = new Map([
-      ["docs/a.html", 750_000_000],
-      ["fonts/a/a.woff2", 81_000_000],
+      ["docs/a.html", 740_000_000],
+      ["fonts/a/a.woff2", 91_000_000],
       ["index.html", 20_000_000],
     ]);
     const { rows, problems } = judge(weights({ files }));
     expect(problems).toEqual([
-      "Fonts to look at: 81 MB together, over 80 MB",
+      "Fonts to look at: 91 MB together, over 90 MB",
       "The whole site: 851 MB altogether, over 850 MB",
     ]);
     const all = rows.find(({ title }) => title === "Whole site, by folder");
-    expect(all?.largest[0]).toEqual({ name: "/docs/", size: 750_000_000 });
+    expect(all?.largest[0]).toEqual({ name: "/docs/", size: 740_000_000 });
     expect(rows.at(-1)).toMatchObject({ unit: "files", count: 3 });
   });
 
