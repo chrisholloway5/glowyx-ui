@@ -244,20 +244,24 @@ describe("FloatingCard, closing", () => {
   });
 
   it("closes alone on Escape, and not the dialog around it", async () => {
-    vi.useRealTimers();
-    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
     render(
-      <Dialog defaultOpen>
+      <Dialog defaultOpen onOpenChange={onOpenChange}>
         <DialogContent>
           <DialogTitle>Boards</DialogTitle>
           <News defaultOpen strategy="absolute" />
         </DialogContent>
       </Dialog>,
     );
+    // The dialog takes the focus in its first frame.
+    await pass(100);
     act(() => screen.getByRole("link").focus());
-    await user.keyboard("{Escape}");
-    await vi.waitFor(() => expect(card()).toBeNull());
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole("link"), { key: "Escape" });
+    await pass(1000);
+    expect(card()).toBeNull();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(onOpenChange).toHaveBeenCalledOnce();
   });
 
   it("follows open, and asks before it closes", async () => {

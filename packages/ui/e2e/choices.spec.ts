@@ -525,6 +525,22 @@ for (const colorScheme of ["light", "dark"] as const) {
   });
 }
 
+test("a choice in a line of text moves nothing in it when it is made", async ({ page }) => {
+  await open(page);
+  const lines = page.getByTestId("lines");
+  const tops = () =>
+    lines
+      .locator("[aria-checked], b")
+      .evaluateAll((parts) => parts.map((part) => part.getBoundingClientRect().top));
+  const before = await tops();
+  expect(before).toHaveLength(6);
+  for (const control of await lines.locator("[aria-checked]").all()) {
+    await control.click();
+    await expect(control).toHaveAttribute("aria-checked", "true");
+  }
+  expect(await tops()).toEqual(before);
+});
+
 test("what is on prints without background graphics too", async ({ page }) => {
   await open(page);
   for (const kind of kinds) {

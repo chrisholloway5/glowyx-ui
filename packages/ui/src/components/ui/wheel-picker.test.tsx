@@ -185,6 +185,29 @@ describe("WheelPickerColumn", () => {
     expect(onValueChange.mock.calls).toEqual([[7]]);
   });
 
+  it("rolls on when the next key comes just before the browser says that the last roll is over", () => {
+    const onValueChange = vi.fn();
+    render(<Feet defaultValue={4} onValueChange={onValueChange} />);
+    const box = column("Feet");
+    // In a browser it glides there.
+    const scrollTo = vi.fn();
+    box.scrollTo = scrollTo;
+    const glide = (row: number) => {
+      box.scrollTop = row * ROW;
+      fireEvent.scroll(box);
+    };
+    fireEvent.keyDown(box, { key: "ArrowDown" });
+    glide(1);
+    fireEvent.keyDown(box, { key: "ArrowDown" });
+    fireEvent(box, new Event("scrollend"));
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: 2 * ROW, behavior: "smooth" });
+    expect(box.scrollTop).toBe(ROW);
+    expect(onValueChange).not.toHaveBeenCalled();
+    glide(2);
+    fireEvent(box, new Event("scrollend"));
+    expect(onValueChange.mock.calls).toEqual([[6]]);
+  });
+
   it("rests when a finger is taken from it by the browser", () => {
     const onValueChange = vi.fn();
     render(<Feet defaultValue={4} onValueChange={onValueChange} />);

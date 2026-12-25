@@ -369,6 +369,11 @@ function Column<Value extends WheelPickerValue>(
     if (roll.asked && open >= 0 && items[at]) setValue(items[at].value);
   });
 
+  /** Browsers say it a moment later. By then the next key may have sent it on to another row. */
+  const onScrollEnd = useStableCallback(() => {
+    if (roll.target === null || roll.target === placeNow()) settle();
+  });
+
   /**
    * A roll that hasn't moved for a while is over. Older browsers don't say so, and Safari doesn't after
    * each turn of a mouse wheel. Where one does, it has the time to speak first.
@@ -449,15 +454,15 @@ function Column<Value extends WheelPickerValue>(
   useEffect(() => {
     const element = box.current;
     if (!element) return;
-    element.addEventListener("scrollend", settle);
+    element.addEventListener("scrollend", onScrollEnd);
     // A wheel in a closed popover has no height, and can't be put into its place before it opens.
     const stop = observeSize(element, onSize);
     return () => {
-      element.removeEventListener("scrollend", settle);
+      element.removeEventListener("scrollend", onScrollEnd);
       stop();
       clearTimeout(roll.timer);
     };
-  }, [settle, onSize, roll]);
+  }, [onScrollEnd, onSize, roll]);
 
   const byHand = () => {
     roll.target = null;
