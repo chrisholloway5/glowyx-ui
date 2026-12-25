@@ -1185,6 +1185,16 @@
     },
     "signs": "0 d j-2m y-66 h 3 b 3-1 e-1 k-g i-1 3-1 7 2-1 5-x b-1 3-3 3-3 4 y p 2c-1 2 h 2-1 z-1 2-1 4-1 q 5b9-1 5-1 5-3 5-5 9-1 3-1 7-1 3-1 7-7 3-7 b-b 3-3 9-3 5-5 9-1 8 7 2-2h 7u-1 4-2 2-2 2 2 4 j-1 a 2l 2-1 2-1 2 2-2 4-1 3 4-1 2-1 2t 6o 3"
   },
+  "@fontsource-variable/merienda": {
+    "version": "6.0.0",
+    "integrity": "sha512-BzVDNaSUEvNATpf4G+VH3gwQh/dUQ/fQCVsFIkdVdMTVQr1T1GhRUw+ROSjwo2Lkc6dMVFO2k/avTqjH8djHAQ==",
+    "files": {
+      "merienda-latin-ext-wght-normal.woff2": 41628,
+      "merienda-vietnamese-wght-normal.woff2": 10732,
+      "merienda-latin-wght-normal.woff2": 50908
+    },
+    "signs": "w-2m y-c 2-4a 2-1g h 3 e-1 e-1 k-a o-1 3-1 f-x f-3 3-3 4 y 2o-1 2 a-1 j 2-1 z-1 2-1 4-1 q 5el-5 p 2-2h 7u-1 4-2 2-2 2 2 4 c-1 6-1 a 2l 2-1 2-1 2 2-2 4-1 3 4-1 2-1 2t 6o"
+  },
   "@fontsource-variable/merriweather": {
     "version": "5.3.1",
     "integrity": "sha512-XC98fyLAd0UrK31H0DTDO4pjp6uW0kjcDF45kNsZZeOWXiBB/gZvPmomtdzzEPcUZM++x2tRUWfc/GcWBNC87Q==",
@@ -2864,6 +2874,16 @@
     },
     "signs": "d j-2m y-4o 2-1g h 3 e-1 e-1 k-o a-1 3-1 f-x f-3 3-3 4 y 2f 2 5-2 2-1 2-1 7-6 e 2-1 4-2 t-1 2-1 4-1 q 29-1 5 4 6-6 2 2-j 2-18 2 4-2 p g-2n 3-1 7-1 7-3 r-d 3-5 5-1 3-5 3-5 5-2 9-1 3-a 3-3 3-7 5-b x-3 7-1 4wz-1 3-3 5-3 5-1 3-1 3-1 5-1 3-1 7-1 3-1 7-7 3-7 7-1 3-b 3-3 9-3 5-5 9-1 3-1 4 7 2-2h 7-l 3-5 3-11 3-5 3-7 2 2 2 2-u 3-1g 2-e 2-d 3-5 2-i 3-2 2-8 b 2 8-1 4-2 2-2 2 2 4 c-1 6-1 a 2l 2-1 2-1 2 2-3 3-1 2-1 3-2 2-1 2e 3 c 33 2 3j 3 qd2-1"
   },
+  "@fontsource/alex-brush": {
+    "version": "6.0.0",
+    "integrity": "sha512-3nmGjY9Zad+0HUezHx2YW3mnn8e/1hwJZFLd+LMEUErk6Hv8DKCb6rn+ucUIeRC3jOffS/tYHg+5W6TzjB6bPg==",
+    "files": {
+      "alex-brush-latin-ext-400-normal.woff2": 26112,
+      "alex-brush-vietnamese-400-normal.woff2": 9156,
+      "alex-brush-latin-400-normal.woff2": 32648
+    },
+    "signs": "d j-2m y-4o 2-1g h 3 e-1 e-1 l-2 2-1 2-2 o-1 3-1 f-x f-3 3-3 4 y 2o-1 2 a-1 j 2-1 z-1 2-1 4-1 q 5el-5 p 2-2h 7u-1 4-2 2-2 2 2 4 c-1 6-1 a 2l 2-1 2-1 2 2-2 4-1 3 4-1 2-1 2e f 6o 3"
+  },
   "@fontsource/alfa-slab-one": {
     "version": "5.3.1",
     "integrity": "sha512-AlL+zOtjrykuaWlHPSFcyS3ULHhqc4FzoQCCfz/DqJ7gM9VzgGK16jt3jT8aG48nggLgyg+Ve71jXeQjWxdkdg==",
@@ -2873,6 +2893,16 @@
       "alfa-slab-one-latin-400-normal.woff2": 19052
     },
     "signs": "0 d j-2m y-66 h 3 e-1 e-1 k-8 q-1 3-1 f-x f-3 3-3 4 y 2q-1 2-1 7-6 e 2-1 z-1 2-1 4-1 q 5b9-1 3-3 5-3 5-1 3-1 3-1 5-1 3-1 7-1 3-1 7-7 3-7 7-1 3-b 3-3 9-3 5-5 9-1 3-1 4 7 2-2h 7k 2 8-1 4-2 2-2 2 2 4 c-1 6-1 a 2l 2-1 2-1 2 2-2 4-1 3 4-1 2-1 2e f 6o 3"
+  },
+  "@fontsource/allura": {
+    "version": "6.0.0",
+    "integrity": "sha512-gsp06dLKueX2rxd7+QLe7qSp3QT8W/M9gN74mqy5d+LIhCyVN8/+C/XZAh7vTHI49CP7jqIgjPWY+Emd0xNAUQ==",
+    "files": {
+      "allura-latin-ext-400-normal.woff2": 20084,
+      "allura-vietnamese-400-normal.woff2": 6168,
+      "allura-latin-400-normal.woff2": 26736
+    },
+    "signs": "d j-2m y-67 g 3 e-1 e-1 k-a o-1 3-1 f-x f-3 3-3 4 y 2o-1 2 a-1 j 2-1 z-1 2-1 4-1 q 5el-5 p 2-2h 7u-1 4-2 2-2 2 2 4 c-1 6-1 a 2l 2-1 2-1 2 2-2 4-1 3 4-1 2-1 2t 6o 3"
   },
   "@fontsource/amatic-sc": {
     "version": "6.0.0",
@@ -3019,6 +3049,28 @@
       "b612-mono-latin-400-italic.woff2": 15476
     },
     "signs": "0 w-2m y-2n 2b-1 ab k 2 5rr-1 4-2 2-2 4 4 c-1 6-1 36 3a 33 2 3j"
+  },
+  "@fontsource/bad-script": {
+    "version": "6.0.0",
+    "integrity": "sha512-gNPsjUcUDgwybXkuDnxww0YL6W4i2ekh26fGyvJJ7y7KS99BzJ38pNsDMj9xssPOPMJm9HwPQUB4hpmwcTFkdQ==",
+    "files": {
+      "bad-script-cyrillic-400-normal.woff2": 24676,
+      "bad-script-cyrillic-ext-400-normal.woff2": 21264,
+      "bad-script-latin-ext-400-normal.woff2": 23964,
+      "bad-script-vietnamese-400-normal.woff2": 9432,
+      "bad-script-latin-400-normal.woff2": 33576
+    },
+    "signs": "w-2m y-c 2-3n 3-k 2-1g h 3 e-1 e-1 k-8 q-1 3-1 6-2 7-x f-3 3-3 4 y 2r a-1 2 h 2-1 z-1 2-1 4-1 q 65-2n 3-1 7-1 7-3 r-19 3-2 9-1 3-a 3-d 5-b x-3 7-1 50b-5 p 2-2h 7u-1 4-2 2-2 2 2 4 j-1 a 2l 2-1 2-1 2 2-3 3-1 2-1 3-2 2-1 2h c 6o 3"
+  },
+  "@fontsource/ballet": {
+    "version": "6.0.0",
+    "integrity": "sha512-7GZXkqZbne2hI66oKAPW2P4Co0qa72J2gh7Biitug+ljmzfmklMzM/pU1udyQdE46KekAD5DUK1rob59E/dvkQ==",
+    "files": {
+      "ballet-latin-ext-400-normal.woff2": 16460,
+      "ballet-vietnamese-400-normal.woff2": 5152,
+      "ballet-latin-400-normal.woff2": 20400
+    },
+    "signs": "d j-2m y-41 3-k 2-1g h 3 e-1 e-1 k-8 q-1 3-1 f-x f-3 3-3 4 y 2o-3 2-1 7-6 e 2-1 z-1 2-1 4-1 q 5b9-1 3-3 5-3 5-1 3-1 3-1 5-1 3-1 7-1 3-1 7-7 3-7 7-1 3-b 3-3 9-3 5-5 9-1 3-1 4 7 2-2h 7d 7 2 8-1 4-2 2-2 2 2 4 c-1 6-1 a 2l 2-1 2-1 2 2-2 4-1 3 4-1 2-1 2e f 6o 3"
   },
   "@fontsource/balsamiq-sans": {
     "version": "6.0.0",
@@ -3231,6 +3283,24 @@
       "comic-neue-latin-400-italic.woff2": 19088
     },
     "signs": "d j-2m y-2n 1e x-1 ab k 2 10-1 2-1 4 5qj-1 4-2 2-2 4 4 j-1 a 2w 3a 6o 3"
+  },
+  "@fontsource/cookie": {
+    "version": "6.0.0",
+    "integrity": "sha512-D27cI+rLOp1VdrJQgIY5btcJLerWBID/A6hhdxLID9wA3qqGl+ESBB9gnQnFCtLXm5C4KYLTEPucUkxipGIRDQ==",
+    "files": {
+      "cookie-latin-ext-400-normal.woff2": 3644,
+      "cookie-latin-400-normal.woff2": 14104
+    },
+    "signs": "w-2m z-b 2-9 2-1y 5-3 h-1 e-2 8-4 2-1 7-5 e-9 t-4 96-1 j 2 5rr-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o"
+  },
+  "@fontsource/courgette": {
+    "version": "6.0.0",
+    "integrity": "sha512-tTsi7NQbpTs85PJaMWWEvdUgmSRAO3NkGRBO8bn+SbAp+HnzjFHWhKVtPqs3gwXKt9l6USLZBaeGUFNuYV9UlQ==",
+    "files": {
+      "courgette-latin-ext-400-normal.woff2": 17312,
+      "courgette-latin-400-normal.woff2": 24468
+    },
+    "signs": "0 d j-2m y-4o 2-1g k 2y-1 r-1 u 3z-1 j 2-1 5d1-1 7-1 j-1 x-1 l-1 9-1 9-1 l-5 31-1 80-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o"
   },
   "@fontsource/courier-prime": {
     "version": "5.3.1",
@@ -3694,6 +3764,15 @@
     "own": 13452,
     "signs": "0 d j-2m y-66 h 3 e-1 e-1 t-f a-1 j-5 p-3 s q 8 2q-1 2-1 7-6 e 2-1 z-1 2-1 4-1 q e 24w-1l 5-s 33l-3 h-1 3-1 5-1 b-5 7-7 h-9 9-3 h-5 9-1 3-1 4 7 2-2h 7u-1 4-2 2-2 2 2 4 c-1 6-1 a 2l 3 2-1 4-1 5-1 3 4-1 3 2e f 33 2 3j 3"
   },
+  "@fontsource/kaushan-script": {
+    "version": "6.0.0",
+    "integrity": "sha512-QvvGrLYs8+UB0D/UY/+LMQyWioTYi3LhiP794yYtyeemCvqWgdAqzhOgFmfZjI6wOr2A4vBBRIJGdzPhMDE9dw==",
+    "files": {
+      "kaushan-script-latin-ext-400-normal.woff2": 20972,
+      "kaushan-script-latin-400-normal.woff2": 34236
+    },
+    "signs": "0 d j-2m y-66 h 3 2g-1 f-5 p-3 s y 2r a-1 j 2-1 5ev-1 1n-5 31-1 5-1 7u-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o 3"
+  },
   "@fontsource/lato": {
     "version": "5.3.1",
     "integrity": "sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg==",
@@ -3784,6 +3863,18 @@
     },
     "signs": "1 v-2m y-4o 2-1g k 2y-1 r-1 u 3z-1 j 2-1 5d1-1 7-1 j-1 x-1 l-1 9-1 9-1 l-5 31-1 80-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o"
   },
+  "@fontsource/lobster": {
+    "version": "6.0.0",
+    "integrity": "sha512-1a7vpYp3zWjYY5ObbZPI4EksMa4XvMaXzwfT9Iu58UGRSHfWnOzKTauXsVH5FRBma33UuN2qlBy41KfyIckSvw==",
+    "files": {
+      "lobster-cyrillic-400-normal.woff2": 38752,
+      "lobster-cyrillic-ext-400-normal.woff2": 13836,
+      "lobster-latin-ext-400-normal.woff2": 26552,
+      "lobster-vietnamese-400-normal.woff2": 13128,
+      "lobster-latin-400-normal.woff2": 32828
+    },
+    "signs": "0 d j-2m y-67 g 3 e-1 e-1 7 m-f 8-7 3-1 5-1 5-x 3-1 o y 1l 15-1 a-1 2-2 f 2-1 z-1 2-1 4-1 q 65-2n 3-1 7-1 7-3 r-d 3-5 5-1 3-3 5-5 5-2 9-1 3-a 3-3 3-7 5-b x-3 7-1 4x3-1 j-1 3-1 5-1 b-1 b-5 j-1 5-3 9-1 j-5 9-1 3-1 4 7 2-2h 7u-1 4-2 2-2 2 2 4 c-1 6-1 a 2l 2-1 2 3 3 2 5-1 4-2 3 2h c 6o 3"
+  },
   "@fontsource/lxgw-wenkai-tc": {
     "version": "5.3.2",
     "integrity": "sha512-pw2+iCz07MZ2cTu3PCxu9JsQEePlSYbggf4VG7akZHfu/SW9ohWnym+mqFrVqHgfXxs5hxZ4OBOIRNtK4WLZjQ==",
@@ -3824,6 +3915,25 @@
       "marcellus-latin-400-normal.woff2": 14220
     },
     "signs": "w-2m y-66 k 2y-3 1k 3z-1 j 2-1 5gj-5 31-1 80-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o 3"
+  },
+  "@fontsource/marck-script": {
+    "version": "6.0.0",
+    "integrity": "sha512-gqSYwGLe3MAaw0qf4jaIN2jBRsPE7yHJqyBYsOSctYnbG7ksxOk5MAzlcETpcFB1+Bij7WxU1swHtVSNc07nKA==",
+    "files": {
+      "marck-script-cyrillic-400-normal.woff2": 10224,
+      "marck-script-latin-ext-400-normal.woff2": 8092,
+      "marck-script-latin-400-normal.woff2": 13116
+    },
+    "signs": "0 d j-2m z-2 2-4 2 3-3 3-1 2-1 3 4-36 2-m 3-1e k 2y-3 p-1 4t-1 j 2-1 84-b 2-1t 2-b 2-1 1d-1 54f-5 31-1 80-1 4-2 2-2 2 2 4 j-1 a 2w 2y"
+  },
+  "@fontsource/mr-dafoe": {
+    "version": "6.0.0",
+    "integrity": "sha512-eqV9+ejdMkwMMQYqqT5pBaGC0ozjGUwL8UUrsl9/aquDZ7pAwov3AnrFuM3j8kVERmQSeL2QkoPmP5Spghw4LA==",
+    "files": {
+      "mr-dafoe-latin-ext-400-normal.woff2": 1872,
+      "mr-dafoe-latin-400-normal.woff2": 17064
+    },
+    "signs": "w-2m z-b 2-29 1e g-1 g-1 d-1 n 5-1 94-1 j 2-1 5rq-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o"
   },
   "@fontsource/mukta": {
     "version": "5.3.1",
@@ -3899,6 +4009,17 @@
     },
     "signs": "0 d j-2m y-41 3-k 2-1g h 3 e-1 e-1 k-8 u-1 6-2 7-x n-1 4 y 2q-1 2-1 7-1 j 2-1 z-1 2-1 4-1 q 65-3t 7-d 3-5 5-1 3-3 5-5 5-2 9-1 3-a 3-3 3-7 5-b n-1 9-3 7-1 4wz-1 3-3 5-3 5-1 3-1 3-1 5-1 3-1 7-1 3-1 7-7 3-7 7-1 3-b 3-3 9-3 5-5 9-1 3-1 4 7 2-2h 7k 2 8-1 4-2 2-2 2 2 4 c-1 6-1 a 2w 2 6 4 5 2h c 33 2 3j 3 q47-1"
   },
+  "@fontsource/oleo-script": {
+    "version": "6.0.0",
+    "integrity": "sha512-IlFj2YXBCyvdI/blD62Ug8rGUYKC3YkF3nirim7qfZv+D3Lb/kPypCeDHeUCIZEXtcNFnS+m+1K2YmhnzsCqzA==",
+    "files": {
+      "oleo-script-latin-ext-400-normal.woff2": 2188,
+      "oleo-script-latin-400-normal.woff2": 12204,
+      "oleo-script-latin-ext-700-normal.woff2": 2220,
+      "oleo-script-latin-700-normal.woff2": 12624
+    },
+    "signs": "w-2m y-2n 14-2 8-4 2-1 7-5 e-2 2-3 66 3z-1 j 2 5rr-1 4-2 2-2 4 n-1 36"
+  },
   "@fontsource/oxygen": {
     "version": "6.0.0",
     "integrity": "sha512-30nq+rOoFJYtDtq5mTdzHavaM4Kti47Htj4mzg/V2rwDjaMB4LmRSkJcHpGTHtIG09XPOZx+VIBUrdFL7TDwEA==",
@@ -3921,6 +4042,15 @@
       "pacifico-latin-400-normal.woff2": 32280
     },
     "signs": "0 d j-2m y-41 3-22 h 3 e-1 e-1 k-8 q-1 3-1 f-x f-3 3-3 4 y 2r a-1 2 h 2-1 z-1 2-1 4-1 q 65-2n 3-1 7-1 7-3 l-r 3-2f h-3 7-3 7-5 5-1 501-5 p 2-2h 7u-1 4-2 2-2 2 2 4 j-1 a 2l 2-1 2-1 2 2-3 3-1 2-1 3-2 2-1 2h c 6o 3"
+  },
+  "@fontsource/parisienne": {
+    "version": "6.0.0",
+    "integrity": "sha512-1uxiXxwqSz4LfgSggmVanakcId2m5g+srcK+gh3L66u7a2NDVkp5Y2pS0ODqJW+C4B+l1mjRaErqbfb/knY2LQ==",
+    "files": {
+      "parisienne-latin-ext-400-normal.woff2": 13568,
+      "parisienne-latin-400-normal.woff2": 22264
+    },
+    "signs": "w-2m y-66 k 2y-3 1k 3z-1 j 2-1 5gj-5 31-1 80-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o 3"
   },
   "@fontsource/patrick-hand": {
     "version": "6.0.0",
@@ -3968,6 +4098,26 @@
       "philosopher-latin-400-italic.woff2": 22764
     },
     "signs": "0 d j-2m y-2n 3-1 d-1 d-1 9-1 7-1 x-1 b-3 7-1 f 5-1 k e-1 e-1 7g a-1 j 2 10-1 2-1 4-1 q 65-2n 3-1 7-1 7-3 r-d 3-5 5-1 3-3 5-5 5-2 9-1 3-a 3-3 3-7 5-b x-3 7-1 517-2h 7u-1 4-2 2-2 2 2 4 j-1 a 2w 2 6 4 5 2h c 6r"
+  },
+  "@fontsource/pinyon-script": {
+    "version": "6.0.0",
+    "integrity": "sha512-A1+bmmI30IMa3DLpoo5lQM8o7IrYGoZFKPkl/J8jpcHwaNSu0QLRX4RB7ekdIQLbo7VotqRIxTNocnx4YWbcGw==",
+    "files": {
+      "pinyon-script-latin-ext-400-normal.woff2": 34096,
+      "pinyon-script-vietnamese-400-normal.woff2": 9912,
+      "pinyon-script-latin-400-normal.woff2": 38792
+    },
+    "signs": "d j-2m y-c 2-4a 2-1h 2 8-1 4-1 3 6-1 7-1 e-1 3-3 e-v 3-5 6-4 3-z 3-1 7-d 4 e e 3-1 2 1f 1m-1 j 2-1 z-1 2-1 4-1 q 5b1-1j 3-2j 2 7 2-2h 7d 7 2 8-1 4-2 2-2 2 2 4 c-1 6-1 a 2w 3a 6o qd5-1"
+  },
+  "@fontsource/playball": {
+    "version": "6.0.0",
+    "integrity": "sha512-OV3r/uJF6c3cShnGmrbUAHAwMdSRVeT+Dq4FIcNMBKw1OyE/Wkyg5dXUywcLSf/7DKr6MNtzC5NQm5G7VRayMw==",
+    "files": {
+      "playball-latin-ext-400-normal.woff2": 10892,
+      "playball-vietnamese-400-normal.woff2": 5872,
+      "playball-latin-400-normal.woff2": 32588
+    },
+    "signs": "w-2m y-2v 5-7 3-5 3-1 3-1 4-4 3-3 5-8 3-7 2-3 3-b 3-d 3-g k e-1 e-1 7q-1 j 2-1 z-1 2-1 4-1 q 5el-5 p 2-2h 7u-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o 3"
   },
   "@fontsource/poppins": {
     "version": "5.3.1",
@@ -4130,6 +4280,15 @@
     },
     "signs": "w-2m z-b 2-29 1e x-1 d-1 n 5-1 k 8k-1 j 2-1 5rq-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o"
   },
+  "@fontsource/sacramento": {
+    "version": "6.0.0",
+    "integrity": "sha512-UWkcLnf1fdN3rH2wB5AxwDMgxn/pYLhQDOgMQvSkH2vf1crflYpo2m0JH21ELHsSg7FcTcob6W0TKzh+jGCa5Q==",
+    "files": {
+      "sacramento-latin-ext-400-normal.woff2": 13644,
+      "sacramento-latin-400-normal.woff2": 23408
+    },
+    "signs": "w-2m y-3t 2-2b k 2y-3 1k 3z-1 j 2-1 5gj-5 31-1 80-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o 3"
+  },
   "@fontsource/sarabun": {
     "version": "5.3.1",
     "integrity": "sha512-ckTg4Lu47e91Dl7LjjlELm+4CwwCK41Ldq0tR/bX+Bsu3ElNaC0+lqV6SM+2/doY4f78exh1vWU35De4J25CfQ==",
@@ -4156,6 +4315,14 @@
     },
     "own": 9868,
     "signs": "0 d j-2m y-66 h 3 e-1 e-1 t-f a-1 j-5 p-3 s q 8 2q-1 2-1 7-6 e 2-1 z-1 2-1 4-1 q e 24w-1l 5-s 33l-3 h-1 3-1 5-1 b-5 7-7 h-9 9-3 h-5 9-1 3-1 4 7 2-2h 7u-1 4-2 2-2 2 2 4 c-1 6-1 a 2l 3 2-1 4-1 5-1 3 4-1 3 2e f 33 2 3j 3"
+  },
+  "@fontsource/satisfy": {
+    "version": "6.0.0",
+    "integrity": "sha512-y/oyaCyZ/K/Pk0YpzfkRBMXk8ehPS8daom1u2Okbx7nlTFrE0TJltqeI4N0AcA9Y0JyihOV3bQGDb0FpCOwTfg==",
+    "files": {
+      "satisfy-latin-400-normal.woff2": 21612
+    },
+    "signs": "w-2m y-g 2-25 1e x-1 ab k 2 5rr-1 4-2 2-2 4 4 j-1 a 2w 9y"
   },
   "@fontsource/shadows-into-light": {
     "version": "6.0.0",
@@ -4240,6 +4407,15 @@
     "own": 403344,
     "signs": "w-2m y-68 8 8 2 3 4-2 3 2-1 4 5-1 2 2-1 5 5-1 3 2-3 r-1 h a-5 p-3 6 7-1 b-3 p-49 3-1 a 9-1r 7-1 5-1 c 3 4-2 s 6-6 2 2-j 2-17 2-2 3-1 2-9 f-1 3-2 a-2n 3-1 7-1 7-3 r-1 4tr 7 l 2t 3-1 5 3-1 a 3 8 2l-6x 7b-d 3-i 3-1 9-d 2 2 3-1 3 4-7 5 8 2-3 c-1 3-q l-1 3 4-1 d-1 3 j-f 2 3-c g-27 4-b 1e-2i a-ej z-1 1p-4g 2 4 2 2 2 4 4 4 4 8 8 8 8 k-s 5-1 e 4 4 4 4-3 d-9r 3 7 a d a c 7 1h-1 3-t 8 11-9 2-2 3-1b 75-e7 j-1m 4-4 xq u 1q ng9 2z b5a-5 5-1 3-3 5 2 6 5 2-6 4 6 2-6 3-6 5-c 2-5 2-8 3-5 5-2 5-d 9-9 4-3 2-l 2-1g 2-p 2-1 3-z 7 5 d-33 3-1k 46-7 2x 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1m 4 4 4 2a-2 3-1 4l4-4 zd 15vn-2c 2-1y 2-1 3 3-1 3-3 2-b 2 2-6 2-1s 2-3 3-7 2-6 2-r 2-3 2-4 2 4-6 2-9f 3-83 3-1d 4j5-1"
   },
+  "@fontsource/tangerine": {
+    "version": "6.0.0",
+    "integrity": "sha512-M3VlNorsZ8gJ4IEqwhGfL6n3kQZo1cJwxW1pxnKi8deQmcq0x2HydDp/Bchrn7kjWj4/IqlcBYdFzhSgqTT2Rg==",
+    "files": {
+      "tangerine-latin-400-normal.woff2": 23000,
+      "tangerine-latin-700-normal.woff2": 24596
+    },
+    "signs": "w-2m y-c 2 2-27 1e x-1 ab k 2 5rr-1 4-2 2-2 4 4 j-1 a 2w 3a 6o"
+  },
   "@fontsource/tenor-sans": {
     "version": "6.0.0",
     "integrity": "sha512-z9gBBr0q1TneH/2wiiV9AHK1p7/Ir+3xzOFLnFI7HpnwroN385ULiSbxnavFcwDB0e3ZOn9LNoud5xkfHG4Jog==",
@@ -4297,6 +4473,14 @@
       "xanh-mono-latin-400-italic.woff2": 19740
     },
     "signs": "d j-2m y-2v 3-9 3-5 3-5 3-5 3-3 5-1 2-5 3-7 2-3 3-b 3-d 3-g y-1 e-1 2w-3 4r k 2 10-1 2-1 4-1 q 5el-5 p 2-2h 7u-1 4-2 2-2 2 2 4 j-1 a 2w 3a 6o 3"
+  },
+  "@fontsource/yellowtail": {
+    "version": "6.0.0",
+    "integrity": "sha512-Pg0g10NYBpreaogFYZW3iOiWSlqcN1LanW0ZtTDqKhBiOdsvL+RjFUZBcvJFb0GgJkzcp37OS5gZrre/kpunFw==",
+    "files": {
+      "yellowtail-latin-400-normal.woff2": 18040
+    },
+    "signs": "0 w-2m y-2n 1e x-1 ab k 2 5rr-1 4-2 2-2 4 4 j-1 a 2w 3a 6o 3"
   },
   "@fontsource/yeseva-one": {
     "version": "6.0.0",

@@ -5200,6 +5200,23 @@
       }
     },
     {
+      "name": "font-alex-brush",
+      "type": "registry:font",
+      "title": "Alex Brush",
+      "description": "A flowing brush script with short stems, so its lines can stand close.",
+      "files": [],
+      "font": {
+        "family": "'Alex Brush', cursive",
+        "provider": "google",
+        "import": "Alex_Brush",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/alex-brush"
+      }
+    },
+    {
       "name": "font-alfa-slab-one",
       "type": "registry:font",
       "title": "Alfa Slab One",
@@ -5214,6 +5231,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/alfa-slab-one"
+      }
+    },
+    {
+      "name": "font-allura",
+      "type": "registry:font",
+      "title": "Allura",
+      "description": "A clean formal script with plain capitals, legible for its kind.",
+      "files": [],
+      "font": {
+        "family": "'Allura', cursive",
+        "provider": "google",
+        "import": "Allura",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/allura"
       }
     },
     {
@@ -5537,6 +5571,40 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource/b612-mono"
+      }
+    },
+    {
+      "name": "font-bad-script",
+      "type": "registry:font",
+      "title": "Bad Script",
+      "description": "A light, neat everyday hand for Latin and Cyrillic, drawn on a tablet.",
+      "files": [],
+      "font": {
+        "family": "'Bad Script', cursive",
+        "provider": "google",
+        "import": "Bad_Script",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/bad-script"
+      }
+    },
+    {
+      "name": "font-ballet",
+      "type": "registry:font",
+      "title": "Ballet",
+      "description": "Spencerian handwriting with huge looping capitals, for initials and names.",
+      "files": [],
+      "font": {
+        "family": "'Ballet', cursive",
+        "provider": "google",
+        "import": "Ballet",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/ballet"
       }
     },
     {
@@ -6079,6 +6147,23 @@
       }
     },
     {
+      "name": "font-cookie",
+      "type": "registry:font",
+      "title": "Cookie",
+      "description": "A sweet, round brush script with the look of 1950s advertising.",
+      "files": [],
+      "font": {
+        "family": "'Cookie', cursive",
+        "provider": "google",
+        "import": "Cookie",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/cookie"
+      }
+    },
+    {
       "name": "font-cormorant-garamond",
       "type": "registry:font",
       "title": "Cormorant Garamond",
@@ -6092,6 +6177,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/cormorant-garamond"
+      }
+    },
+    {
+      "name": "font-courgette",
+      "type": "registry:font",
+      "title": "Courgette",
+      "description": "A brushy italic with little contrast, readable even in small headings.",
+      "files": [],
+      "font": {
+        "family": "'Courgette', cursive",
+        "provider": "google",
+        "import": "Courgette",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/courgette"
       }
     },
     {
@@ -7380,6 +7482,23 @@
       }
     },
     {
+      "name": "font-kaushan-script",
+      "type": "registry:font",
+      "title": "Kaushan Script",
+      "description": "An energetic brush script with rough edges left as they were.",
+      "files": [],
+      "font": {
+        "family": "'Kaushan Script', cursive",
+        "provider": "google",
+        "import": "Kaushan_Script",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/kaushan-script"
+      }
+    },
+    {
       "name": "font-kode-mono",
       "type": "registry:font",
       "title": "Kode Mono",
@@ -7675,6 +7794,23 @@
       }
     },
     {
+      "name": "font-lobster",
+      "type": "registry:font",
+      "title": "Lobster",
+      "description": "A bold brush script whose letters change shape to join their neighbours.",
+      "files": [],
+      "font": {
+        "family": "'Lobster', cursive",
+        "provider": "google",
+        "import": "Lobster",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/lobster"
+      }
+    },
+    {
       "name": "font-lora",
       "type": "registry:font",
       "title": "Lora",
@@ -7790,6 +7926,23 @@
       }
     },
     {
+      "name": "font-marck-script",
+      "type": "registry:font",
+      "title": "Marck Script",
+      "description": "A felt-pen script with unjoined letters, in Latin and Cyrillic.",
+      "files": [],
+      "font": {
+        "family": "'Marck Script', cursive",
+        "provider": "google",
+        "import": "Marck_Script",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/marck-script"
+      }
+    },
+    {
       "name": "font-martian-mono",
       "type": "registry:font",
       "title": "Martian Mono",
@@ -7818,6 +7971,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/maven-pro"
+      }
+    },
+    {
+      "name": "font-merienda",
+      "type": "registry:font",
+      "title": "Merienda",
+      "description": "A soft, slightly narrow brush script in seven weights.",
+      "files": [],
+      "font": {
+        "family": "'Merienda Variable', cursive",
+        "provider": "google",
+        "import": "Merienda",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/merienda"
       }
     },
     {
@@ -7910,6 +8079,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/mozilla-text"
+      }
+    },
+    {
+      "name": "font-mr-dafoe",
+      "type": "registry:font",
+      "title": "Mr Dafoe",
+      "description": "A fast, heavy brush signature that leans hard to the right.",
+      "files": [],
+      "font": {
+        "family": "'Mr Dafoe', cursive",
+        "provider": "google",
+        "import": "Mr_Dafoe",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/mr-dafoe"
       }
     },
     {
@@ -8630,6 +8816,23 @@
       }
     },
     {
+      "name": "font-oleo-script",
+      "type": "registry:font",
+      "title": "Oleo Script",
+      "description": "A bold unconnected script that stays readable on a package.",
+      "files": [],
+      "font": {
+        "family": "'Oleo Script', cursive",
+        "provider": "google",
+        "import": "Oleo_Script",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/oleo-script"
+      }
+    },
+    {
       "name": "font-onest",
       "type": "registry:font",
       "title": "Onest",
@@ -8771,6 +8974,23 @@
       }
     },
     {
+      "name": "font-parisienne",
+      "type": "registry:font",
+      "title": "Parisienne",
+      "description": "A bouncing connected script after an American advert of the 1960s.",
+      "files": [],
+      "font": {
+        "family": "'Parisienne', cursive",
+        "provider": "google",
+        "import": "Parisienne",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/parisienne"
+      }
+    },
+    {
       "name": "font-parkinsans",
       "type": "registry:font",
       "title": "Parkinsans",
@@ -8886,6 +9106,23 @@
       }
     },
     {
+      "name": "font-pinyon-script",
+      "type": "registry:font",
+      "title": "Pinyon Script",
+      "description": "A formal English roundhand with showy swashes, for one elegant line.",
+      "files": [],
+      "font": {
+        "family": "'Pinyon Script', cursive",
+        "provider": "google",
+        "import": "Pinyon_Script",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/pinyon-script"
+      }
+    },
+    {
       "name": "font-pixelify-sans",
       "type": "registry:font",
       "title": "Pixelify Sans",
@@ -8915,6 +9152,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/platypi"
+      }
+    },
+    {
+      "name": "font-playball",
+      "type": "registry:font",
+      "title": "Playball",
+      "description": "An athletic script with sweeping capitals, as on a baseball shirt.",
+      "files": [],
+      "font": {
+        "family": "'Playball', cursive",
+        "provider": "google",
+        "import": "Playball",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/playball"
       }
     },
     {
@@ -9603,6 +9857,23 @@
       }
     },
     {
+      "name": "font-sacramento",
+      "type": "registry:font",
+      "title": "Sacramento",
+      "description": "A thin, even line that joins most letters, after 1950s brochures.",
+      "files": [],
+      "font": {
+        "family": "'Sacramento', cursive",
+        "provider": "google",
+        "import": "Sacramento",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/sacramento"
+      }
+    },
+    {
       "name": "font-saira",
       "type": "registry:font",
       "title": "Saira",
@@ -9632,6 +9903,23 @@
         "subsets": ["thai", "latin"],
         "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/sarabun"
+      }
+    },
+    {
+      "name": "font-satisfy",
+      "type": "registry:font",
+      "title": "Satisfy",
+      "description": "A round brush script with loose joints, for names and short lines.",
+      "files": [],
+      "font": {
+        "family": "'Satisfy', cursive",
+        "provider": "google",
+        "import": "Satisfy",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/satisfy"
       }
     },
     {
@@ -10025,6 +10313,23 @@
       }
     },
     {
+      "name": "font-tangerine",
+      "type": "registry:font",
+      "title": "Tangerine",
+      "description": "A tiny chancery italic with tall stems; set it at 40 px and above.",
+      "files": [],
+      "font": {
+        "family": "'Tangerine', cursive",
+        "provider": "google",
+        "import": "Tangerine",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/tangerine"
+      }
+    },
+    {
       "name": "font-pairing-technical",
       "type": "registry:font",
       "title": "Technical Pairing",
@@ -10338,6 +10643,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/yanone-kaffeesatz"
+      }
+    },
+    {
+      "name": "font-yellowtail",
+      "type": "registry:font",
+      "title": "Yellowtail",
+      "description": "A flat-brush sign script of the 1930s, half joined and half not.",
+      "files": [],
+      "font": {
+        "family": "'Yellowtail', cursive",
+        "provider": "google",
+        "import": "Yellowtail",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/yellowtail"
       }
     },
     {
