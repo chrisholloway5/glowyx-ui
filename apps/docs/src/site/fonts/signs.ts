@@ -1,6 +1,6 @@
 /**
  * Which signs a font has, as runs of code points: [first, last], in order. As text it is two numbers a
- * run in base 36, the gap since the run before and its length less one, so that 130 fonts fit in one
+ * run in base 36, the gap since the run before and its length less one, so that 500 fonts fit in one
  * small file.
  */
 export type Signs = readonly (readonly [first: number, last: number])[];

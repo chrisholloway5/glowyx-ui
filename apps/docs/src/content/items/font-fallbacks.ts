@@ -15,7 +15,7 @@ export default {
     "LocalFont",
   ],
   size: {
-    limit: 5500,
-    why: "It holds the measures of 130 fonts, which no browser tells before a font is loaded.",
+    limit: 15_000,
+    why: "It holds the measures of more than 500 fonts, which no browser tells before a font is loaded.",
   },
 } as const satisfies Item;
