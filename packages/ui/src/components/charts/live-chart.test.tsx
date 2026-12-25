@@ -279,12 +279,16 @@ describe("LiveChart", () => {
     const point = (clientX: number) =>
       fireEvent.pointerMove(view(), { clientX, pointerType: "mouse" });
     beforeEach(() => {
+      // React 18 leaves the first event it handled there while developing, such as a click of an earlier test, and would
+      // take the window's next step for a part of it.
+      vi.stubGlobal("event", undefined);
       vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
         new DOMRect(0, 0, 400, 200),
       );
       render(chart({ data: rowsTo(20, -80), window: 20_000 }));
     });
     afterEach(() => {
+      vi.unstubAllGlobals();
       vi.restoreAllMocks();
     });
 
