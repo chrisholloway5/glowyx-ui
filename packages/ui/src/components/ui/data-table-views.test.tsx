@@ -72,6 +72,8 @@ const view = (name: string) => screen.getByRole("radio", { name: new RegExp(`^${
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const noButton = (name: string) => expect(screen.queryByRole("button", { name })).toBeNull();
 const set = (state: Partial<DataTableState>) => act(() => table.setState(state));
+/** A menu goes away in a later frame. Until then its items can still be found. */
+const menuGone = () => waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
 
 beforeEach(() => localStorage.clear());
 afterEach(() => vi.restoreAllMocks());
@@ -265,6 +267,7 @@ describe("DataTableViews, a view of one's own", () => {
     await userEvent.click(button("Options for Late"));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Move later" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Kaputt.");
+    await menuGone();
     await userEvent.click(button("Options for Late"));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Delete" }));
     const dialog = await screen.findByRole("alertdialog");
@@ -282,12 +285,14 @@ describe("DataTableViews, a view of one's own", () => {
     await userEvent.clear(field);
     await userEvent.type(field, "Overdue{Enter}");
     await waitFor(() => expect(view("Overdue")).toBeChecked());
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 
     await userEvent.click(button("Options for Overdue"));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Move later" }));
     const names = () => screen.getAllByRole("radio").map((radio) => radio.textContent);
     await waitFor(() => expect(names().at(-1)).toMatch(/Overdue/));
 
+    await menuGone();
     await userEvent.click(await screen.findByRole("button", { name: "Options for Overdue" }));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Delete" }));
     const dialog = await screen.findByRole("alertdialog", { name: "Delete “Overdue”?" });
@@ -305,7 +310,7 @@ describe("DataTableViews, a view of one's own", () => {
     expect(fireEvent.contextMenu(view("Late"))).toBe(false);
     expect(await screen.findByRole("menuitem", { name: "Rename" })).toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    await menuGone();
     act(() => view("Late").focus());
     await userEvent.keyboard("{Shift>}{F10}{/Shift}");
     expect(await screen.findByRole("menuitem", { name: "Rename" })).toBeInTheDocument();
@@ -327,6 +332,7 @@ describe("DataTableViews as a menu", () => {
     expect(table.state.filters).toEqual(late);
     set({ filters: [] });
     expect(button(/^View:\s*Late.*, changed$/)).toBeInTheDocument();
+    await menuGone();
     await userEvent.click(button(/^View:\s*Late/));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Undo changes" }));
     expect(table.state.filters).toEqual(late);

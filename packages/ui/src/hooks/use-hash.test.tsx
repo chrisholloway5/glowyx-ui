@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { hydrateRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -114,8 +114,7 @@ describe("useHash", () => {
       </>,
     );
     fireEvent.click(screen.getByText("Prices"));
-    await act(() => new Promise((resolve) => setTimeout(resolve, 40)));
-    expect(shown()).toEqual(["prices"]);
+    await waitFor(() => expect(shown()).toEqual(["prices"]));
   });
 
   it("still changes what is shown when the browser refuses to write", () => {

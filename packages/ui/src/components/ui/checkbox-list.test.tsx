@@ -239,7 +239,7 @@ describe("CheckboxList", () => {
     const error = () => document.querySelector("[data-slot=field-error]");
     expect(error()).toHaveTextContent("Choose at least 2.");
     await userEvent.click(box("Other"));
-    expect(error()).toBeNull();
+    await waitFor(() => expect(error()).toBeNull());
     await send();
     expect(onFormSubmit).not.toHaveBeenCalled();
     await userEvent.type(screen.getByRole("textbox"), "Rome");

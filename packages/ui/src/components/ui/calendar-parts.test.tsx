@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type RefAttributes, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -268,6 +268,8 @@ describe("the months", () => {
     ]);
     await userEvent.click(screen.getByRole("option", { name: "2024" }));
     expect(grids()).toEqual(["December 2024"]);
+    // The years go before the months come, or they would be counted too.
+    await waitFor(() => expect(screen.queryByRole("option")).toBeNull());
     await userEvent.click(screen.getByRole("combobox", { name: "Choose a month" }));
     const months = (await screen.findAllByRole("option")).map((option) => option.textContent);
     expect(months).toHaveLength(8);
