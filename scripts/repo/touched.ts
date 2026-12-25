@@ -35,6 +35,8 @@ export const SHARED: readonly string[] = [
   "apps/docs/src/content/types.ts",
   "apps/docs/src/content/variants.ts",
   "apps/docs/src/examples/",
+  // A browser test draws letters with one of them.
+  "apps/docs/src/fonts/",
   "apps/docs/src/variants/",
   // Vite follows it for each example.
   "apps/docs/tsconfig.json",
