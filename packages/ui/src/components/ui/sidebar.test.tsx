@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { createPortal } from "react-dom";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -538,6 +539,48 @@ describe("peek", () => {
     expect(aside()).toHaveAttribute("data-peek");
     act(() => search.blur());
     wait(400);
+    expect(aside()).not.toHaveAttribute("data-peek");
+  });
+
+  /** The browser says it to the sidebar itself. What the pointer was on says pointerout, if it is still there. */
+  const leave = () =>
+    act(
+      () => void aside().dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" })),
+    );
+
+  it("goes when the pointer leaves as the rows take the place of the icon under it", () => {
+    vi.useFakeTimers();
+    render(<App defaultOpen={false} sidebar={{ peek: true, folds: "icons" }} />);
+    const icon = screen.getByRole("link", { name: "Inbox" });
+    fireEvent.pointerEnter(icon, { pointerType: "mouse" });
+    act(() => void vi.advanceTimersByTime(150));
+    expect(aside()).toHaveAttribute("data-peek");
+    expect(icon).not.toBeInTheDocument();
+    leave();
+    act(() => void vi.advanceTimersByTime(300));
+    expect(aside()).not.toHaveAttribute("data-peek");
+  });
+
+  it("stays while the pointer is in a dialog of its, which is drawn elsewhere", () => {
+    vi.useFakeTimers();
+    render(
+      <SidebarProvider defaultOpen={false}>
+        <Sidebar peek>
+          <button type="button">Rename</button>
+          {createPortal(<button type="button">Save</button>, document.body)}
+        </Sidebar>
+      </SidebarProvider>,
+    );
+    const rename = screen.getByRole("button", { name: "Rename", hidden: true });
+    const save = screen.getByRole("button", { name: "Save" });
+    fireEvent.pointerEnter(rename, { pointerType: "mouse" });
+    act(() => void vi.advanceTimersByTime(150));
+    fireEvent.pointerOut(rename, { pointerType: "mouse", relatedTarget: save });
+    leave();
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(aside()).toHaveAttribute("data-peek");
+    fireEvent.pointerOut(save, { pointerType: "mouse", relatedTarget: document.body });
+    act(() => void vi.advanceTimersByTime(300));
     expect(aside()).not.toHaveAttribute("data-peek");
   });
 });

@@ -331,6 +331,24 @@ describe("FlipCard", () => {
       ]);
     });
 
+    // React draws what a timer asks for a little later, and the mouse may be back by then.
+    it("turns again for a mouse that is back just as it turns to its front", () => {
+      show({ flipOn: "hover" });
+      fireEvent.pointerEnter(card(), mouse);
+      pass(120);
+      pass(700);
+      expect(up()).toBe("back");
+      fireEvent.pointerLeave(card(), mouse);
+      act(() => {
+        vi.advanceTimersByTime(120);
+        fireEvent.pointerEnter(card(), mouse);
+      });
+      pass(120);
+      pass(700);
+      expect(onFlippedChange.mock.calls.map(([flipped]) => flipped)).toEqual([true, false, true]);
+      expect(up()).toBe("back");
+    });
+
     it("doesn't turn for a finger, or without being asked to", () => {
       const { unmount } = show({ flipOn: "hover" });
       fireEvent.pointerEnter(card(), { pointerType: "touch" });

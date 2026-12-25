@@ -198,3 +198,24 @@ test("a pointer at the edge brings a closed one up over the page", async ({ page
   await page.mouse.move(700, 300);
   await expect(panel(page)).toBeHidden();
 });
+
+test("goes again when the pointer leaves just as the rows take the place of the icons", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "PeekingIcons");
+  const sidebar = page.locator("[data-slot=sidebar]");
+  // The page is busy as it comes up, so that the next move always comes before the browser has looked
+  // what is under the pointer now.
+  await sidebar.evaluate((el) =>
+    new MutationObserver((_, observer) => {
+      observer.disconnect();
+      const start = performance.now();
+      while (performance.now() - start < 400);
+    }).observe(el, { attributeFilter: ["data-peek"] }),
+  );
+  const icon = await boxOf(page, "[data-slot=sidebar] li:first-child a");
+  await page.mouse.move(icon.x + icon.width / 2, icon.y + icon.height / 2);
+  await page.waitForTimeout(300);
+  await page.mouse.move(700, 300);
+  await expect(sidebar).not.toHaveAttribute("data-peek");
+});

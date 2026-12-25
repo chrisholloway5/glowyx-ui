@@ -17,6 +17,7 @@ import {
   useState,
   version,
 } from "react";
+import { flushSync } from "react-dom";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { useFrame } from "../../hooks/use-frame.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
@@ -245,7 +246,9 @@ export const FlipCard = forwardRef<HTMLElement, FlipCardProps>(function FlipCard
       if (!over && root.current?.querySelector(":focus-visible")) return;
       hovered.current = over;
       hover.current.at = performance.now();
-      setFlipped(over, { reason: "hover", event: nativeEvent });
+      // Drawn at once. Until then `flipped` is still the last side, and a pointer that comes back to a
+      // card that turns to its front would ask for nothing.
+      flushSync(() => setFlipped(over, { reason: "hover", event: nativeEvent }));
     }, rest);
   };
 

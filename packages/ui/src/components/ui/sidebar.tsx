@@ -410,7 +410,11 @@ const PEEK_AFTER = 150;
 const PEEK_UNTIL = 300;
 
 /** Whether the pointer has rested at a folded sidebar. It stays while something in it is in use. */
-function usePeek(enabled: boolean, panel: RefObject<HTMLElement | null>) {
+function usePeek(
+  enabled: boolean,
+  aside: RefObject<HTMLElement | null>,
+  panel: RefObject<HTMLElement | null>,
+) {
   const [peeking, setPeeking] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => {
@@ -430,6 +434,24 @@ function usePeek(enabled: boolean, panel: RefObject<HTMLElement | null>) {
       next ? PEEK_AFTER : PEEK_UNTIL,
     );
   };
+  const leave = useStableCallback(() => later(false));
+  // Rows take the place of the icons, also of the one under the pointer. For what has gone a browser may
+  // send no pointerout, and React calls onPointerLeave only after one. The sidebar itself is still told.
+  // After a pointerout React knows better: a menu of the sidebar's is drawn elsewhere in the page.
+  useEffect(() => {
+    const sidebar = aside.current;
+    if (!enabled || !sidebar) return;
+    const types = ["pointerover", "pointerout", "pointerleave"] as const;
+    let isOut = true;
+    const hear = ({ type }: Event) => {
+      if (type === "pointerleave" && !isOut) leave();
+      isOut = type !== "pointerover";
+    };
+    for (const type of types) sidebar.addEventListener(type, hear);
+    return () => {
+      for (const type of types) sidebar.removeEventListener(type, hear);
+    };
+  }, [enabled, aside, leave]);
   const now = enabled && peeking;
   // What a pointer brings up has to go without moving it.
   useHotkey("escape", () => setPeeking(false), { enabled: now });
@@ -607,6 +629,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   const sidebars = useSidebars("A Sidebar");
   const { register, setDrawer, opener } = sidebars;
   const panelId = sidebars.panelId(name);
+  const aside = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement | null>(null);
   useIsomorphicLayoutEffect(
     () => register(name, { side, folds, drawerBelow }),
@@ -616,7 +639,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   const open = folds === "never" || sidebars.isOpen(name);
   const drawer = useMediaQuery(narrow[drawerBelow]);
   const drawerOpen = drawer && sidebars.drawer === name;
-  const { peeking, over } = usePeek(peek && !open && !drawer, panel);
+  const { peeking, over } = usePeek(peek && !open && !drawer, aside, panel);
   const icons = !open && !drawer && folds === "icons";
 
   // The drawer
@@ -816,7 +839,7 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
         </InsideContext.Provider>
       ),
     },
-    ref,
+    useMergedRefs<HTMLElement>(aside, ref),
     {
       // The drawer says itself what it is, and a landmark with nothing to be found in it leads nowhere.
       ...(!drawer && shownAsColumn(open, folds, peeking)

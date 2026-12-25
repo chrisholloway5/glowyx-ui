@@ -103,3 +103,12 @@ export function Peeking() {
     </SidebarProvider>
   );
 }
+
+export function PeekingIcons() {
+  return (
+    <SidebarProvider defaultOpen={false}>
+      <Column peek folds="icons" />
+      <Page />
+    </SidebarProvider>
+  );
+}
