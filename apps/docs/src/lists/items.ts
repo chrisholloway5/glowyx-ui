@@ -277,6 +277,8 @@ import focusAfterMenuItem from "../content/items/focus-after-menu.ts";
 import fontAbeezeeItem from "../content/items/font-abeezee.ts";
 import fontAbhayaLibreItem from "../content/items/font-abhaya-libre.ts";
 import fontAbrilFatfaceItem from "../content/items/font-abril-fatface.ts";
+import fontAbyssinicaSilItem from "../content/items/font-abyssinica-sil.ts";
+import fontAdlamDisplayItem from "../content/items/font-adlam-display.ts";
 import fontAlbertSansItem from "../content/items/font-albert-sans.ts";
 import fontAlefItem from "../content/items/font-alef.ts";
 import fontAlegreyaItem from "../content/items/font-alegreya.ts";
@@ -515,6 +517,7 @@ import fontMarkaziTextItem from "../content/items/font-markazi-text.ts";
 import fontMartelItem from "../content/items/font-martel.ts";
 import fontMartianMonoItem from "../content/items/font-martian-mono.ts";
 import fontMavenProItem from "../content/items/font-maven-pro.ts";
+import fontMenbereItem from "../content/items/font-menbere.ts";
 import fontMeriendaItem from "../content/items/font-merienda.ts";
 import fontMerriweatherItem from "../content/items/font-merriweather.ts";
 import fontMerriweatherSansItem from "../content/items/font-merriweather-sans.ts";
@@ -548,34 +551,45 @@ import fontNotoNaskhArabicItem from "../content/items/font-noto-naskh-arabic.ts"
 import fontNotoNastaliqUrduItem from "../content/items/font-noto-nastaliq-urdu.ts";
 import fontNotoRashiHebrewItem from "../content/items/font-noto-rashi-hebrew.ts";
 import fontNotoSansItem from "../content/items/font-noto-sans.ts";
+import fontNotoSansAdlamItem from "../content/items/font-noto-sans-adlam.ts";
 import fontNotoSansArabicItem from "../content/items/font-noto-sans-arabic.ts";
 import fontNotoSansArmenianItem from "../content/items/font-noto-sans-armenian.ts";
 import fontNotoSansBengaliItem from "../content/items/font-noto-sans-bengali.ts";
+import fontNotoSansCanadianAboriginalItem from "../content/items/font-noto-sans-canadian-aboriginal.ts";
+import fontNotoSansCherokeeItem from "../content/items/font-noto-sans-cherokee.ts";
 import fontNotoSansDevanagariItem from "../content/items/font-noto-sans-devanagari.ts";
 import fontNotoSansEthiopicItem from "../content/items/font-noto-sans-ethiopic.ts";
 import fontNotoSansGeorgianItem from "../content/items/font-noto-sans-georgian.ts";
 import fontNotoSansGujaratiItem from "../content/items/font-noto-sans-gujarati.ts";
 import fontNotoSansGurmukhiItem from "../content/items/font-noto-sans-gurmukhi.ts";
 import fontNotoSansHebrewItem from "../content/items/font-noto-sans-hebrew.ts";
+import fontNotoSansJavaneseItem from "../content/items/font-noto-sans-javanese.ts";
 import fontNotoSansJpItem from "../content/items/font-noto-sans-jp.ts";
 import fontNotoSansKannadaItem from "../content/items/font-noto-sans-kannada.ts";
 import fontNotoSansKhmerItem from "../content/items/font-noto-sans-khmer.ts";
 import fontNotoSansKrItem from "../content/items/font-noto-sans-kr.ts";
 import fontNotoSansLaoItem from "../content/items/font-noto-sans-lao.ts";
 import fontNotoSansMalayalamItem from "../content/items/font-noto-sans-malayalam.ts";
+import fontNotoSansMeeteiMayekItem from "../content/items/font-noto-sans-meetei-mayek.ts";
 import fontNotoSansMonoItem from "../content/items/font-noto-sans-mono.ts";
 import fontNotoSansMyanmarItem from "../content/items/font-noto-sans-myanmar.ts";
 import fontNotoSansOriyaItem from "../content/items/font-noto-sans-oriya.ts";
 import fontNotoSansScItem from "../content/items/font-noto-sans-sc.ts";
 import fontNotoSansSinhalaItem from "../content/items/font-noto-sans-sinhala.ts";
+import fontNotoSansSyriacItem from "../content/items/font-noto-sans-syriac.ts";
 import fontNotoSansTamilItem from "../content/items/font-noto-sans-tamil.ts";
 import fontNotoSansTcItem from "../content/items/font-noto-sans-tc.ts";
 import fontNotoSansTeluguItem from "../content/items/font-noto-sans-telugu.ts";
+import fontNotoSansThaanaItem from "../content/items/font-noto-sans-thaana.ts";
 import fontNotoSansThaiItem from "../content/items/font-noto-sans-thai.ts";
+import fontNotoSansTifinaghItem from "../content/items/font-noto-sans-tifinagh.ts";
 import fontNotoSerifItem from "../content/items/font-noto-serif.ts";
+import fontNotoSerifArmenianItem from "../content/items/font-noto-serif-armenian.ts";
 import fontNotoSerifBengaliItem from "../content/items/font-noto-serif-bengali.ts";
 import fontNotoSerifDevanagariItem from "../content/items/font-noto-serif-devanagari.ts";
 import fontNotoSerifDisplayItem from "../content/items/font-noto-serif-display.ts";
+import fontNotoSerifEthiopicItem from "../content/items/font-noto-serif-ethiopic.ts";
+import fontNotoSerifGeorgianItem from "../content/items/font-noto-serif-georgian.ts";
 import fontNotoSerifGujaratiItem from "../content/items/font-noto-serif-gujarati.ts";
 import fontNotoSerifGurmukhiItem from "../content/items/font-noto-serif-gurmukhi.ts";
 import fontNotoSerifHebrewItem from "../content/items/font-noto-serif-hebrew.ts";
@@ -592,8 +606,10 @@ import fontNotoSerifTamilItem from "../content/items/font-noto-serif-tamil.ts";
 import fontNotoSerifTcItem from "../content/items/font-noto-serif-tc.ts";
 import fontNotoSerifTeluguItem from "../content/items/font-noto-serif-telugu.ts";
 import fontNotoSerifThaiItem from "../content/items/font-noto-serif-thai.ts";
+import fontNotoSerifTibetanItem from "../content/items/font-noto-serif-tibetan.ts";
 import fontNunitoItem from "../content/items/font-nunito.ts";
 import fontNunitoSansItem from "../content/items/font-nunito-sans.ts";
+import fontNuosuSilItem from "../content/items/font-nuosu-sil.ts";
 import fontOldStandardTtItem from "../content/items/font-old-standard-tt.ts";
 import fontOleoScriptItem from "../content/items/font-oleo-script.ts";
 import fontOnestItem from "../content/items/font-onest.ts";
@@ -1793,7 +1809,9 @@ export const items = listOf(
   fontAbeezeeItem,
   fontAbhayaLibreItem,
   fontAbrilFatfaceItem,
+  fontAbyssinicaSilItem,
   fontPairingAcademicItem,
+  fontAdlamDisplayItem,
   fontAlbertSansItem,
   fontAlefItem,
   fontAlegreyaItem,
@@ -2047,6 +2065,7 @@ export const items = listOf(
   fontMartelItem,
   fontMartianMonoItem,
   fontMavenProItem,
+  fontMenbereItem,
   fontMeriendaItem,
   fontMerriweatherItem,
   fontMerriweatherSansItem,
@@ -2081,34 +2100,45 @@ export const items = listOf(
   fontNotoNastaliqUrduItem,
   fontNotoRashiHebrewItem,
   fontNotoSansItem,
+  fontNotoSansAdlamItem,
   fontNotoSansArabicItem,
   fontNotoSansArmenianItem,
   fontNotoSansBengaliItem,
+  fontNotoSansCanadianAboriginalItem,
+  fontNotoSansCherokeeItem,
   fontNotoSansDevanagariItem,
   fontNotoSansEthiopicItem,
   fontNotoSansGeorgianItem,
   fontNotoSansGujaratiItem,
   fontNotoSansGurmukhiItem,
   fontNotoSansHebrewItem,
+  fontNotoSansJavaneseItem,
   fontNotoSansJpItem,
   fontNotoSansKannadaItem,
   fontNotoSansKhmerItem,
   fontNotoSansKrItem,
   fontNotoSansLaoItem,
   fontNotoSansMalayalamItem,
+  fontNotoSansMeeteiMayekItem,
   fontNotoSansMonoItem,
   fontNotoSansMyanmarItem,
   fontNotoSansOriyaItem,
   fontNotoSansScItem,
   fontNotoSansSinhalaItem,
+  fontNotoSansSyriacItem,
   fontNotoSansTamilItem,
   fontNotoSansTcItem,
   fontNotoSansTeluguItem,
+  fontNotoSansThaanaItem,
   fontNotoSansThaiItem,
+  fontNotoSansTifinaghItem,
   fontNotoSerifItem,
+  fontNotoSerifArmenianItem,
   fontNotoSerifBengaliItem,
   fontNotoSerifDevanagariItem,
   fontNotoSerifDisplayItem,
+  fontNotoSerifEthiopicItem,
+  fontNotoSerifGeorgianItem,
   fontNotoSerifGujaratiItem,
   fontNotoSerifGurmukhiItem,
   fontNotoSerifHebrewItem,
@@ -2125,9 +2155,11 @@ export const items = listOf(
   fontNotoSerifTcItem,
   fontNotoSerifTeluguItem,
   fontNotoSerifThaiItem,
+  fontNotoSerifTibetanItem,
   numberTextItem,
   fontNunitoItem,
   fontNunitoSansItem,
+  fontNuosuSilItem,
   fontOldStandardTtItem,
   fontOleoScriptItem,
   fontOnestItem,

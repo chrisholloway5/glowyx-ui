@@ -5137,6 +5137,23 @@
       }
     },
     {
+      "name": "font-abyssinica-sil",
+      "type": "registry:font",
+      "title": "Abyssinica SIL",
+      "description": "A calligraphic Ethiopic, after the broad pen of the scribes.",
+      "files": [],
+      "font": {
+        "family": "'Abyssinica SIL', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Abyssinica_SIL",
+        "variable": "--font-ethiopic",
+        "weight": ["400"],
+        "subsets": ["ethiopic", "latin"],
+        "selector": "[lang|=\"am\"], [lang|=\"ti\"], [lang|=\"am\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ti\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/abyssinica-sil"
+      }
+    },
+    {
       "name": "font-pairing-academic",
       "type": "registry:font",
       "title": "Academic Pairing",
@@ -5151,6 +5168,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/stix-two-text"
+      }
+    },
+    {
+      "name": "font-adlam-display",
+      "type": "registry:font",
+      "title": "ADLaM Display",
+      "description": "A heavy display face for Fulani headlines, with an Adlam and a Latin half.",
+      "files": [],
+      "font": {
+        "family": "'ADLaM Display', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "ADLaM_Display",
+        "variable": "--font-adlam",
+        "weight": ["400"],
+        "subsets": ["adlam", "latin"],
+        "selector": "[lang|=\"ff-Adlm\"], [lang|=\"ff-Adlm\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/adlam-display"
       }
     },
     {
@@ -9277,6 +9311,22 @@
       }
     },
     {
+      "name": "font-menbere",
+      "type": "registry:font",
+      "title": "Menbere",
+      "description": "A lively Ethiopic sans by an Ethiopian designer, with a matching Latin.",
+      "files": [],
+      "font": {
+        "family": "'Menbere Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Menbere",
+        "variable": "--font-ethiopic",
+        "subsets": ["ethiopic", "latin"],
+        "selector": "[lang|=\"am\"], [lang|=\"ti\"], [lang|=\"am\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ti\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/menbere"
+      }
+    },
+    {
       "name": "font-merienda",
       "type": "registry:font",
       "title": "Merienda",
@@ -9831,6 +9881,22 @@
       }
     },
     {
+      "name": "font-noto-sans-adlam",
+      "type": "registry:font",
+      "title": "Noto Sans Adlam",
+      "description": "Joined letters for Adlam, the young alphabet of the Fulani.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Adlam Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Adlam",
+        "variable": "--font-adlam",
+        "subsets": ["adlam", "latin"],
+        "selector": "[lang|=\"ff-Adlm\"], [lang|=\"ff-Adlm\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-sans-adlam"
+      }
+    },
+    {
       "name": "font-noto-sans-arabic",
       "type": "registry:font",
       "title": "Noto Sans Arabic",
@@ -9876,6 +9942,38 @@
         "subsets": ["bengali", "latin"],
         "selector": "[lang|=\"bn\"], [lang|=\"as\"], [lang|=\"bn\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"as\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/noto-sans-bengali"
+      }
+    },
+    {
+      "name": "font-noto-sans-canadian-aboriginal",
+      "type": "registry:font",
+      "title": "Noto Sans Canadian Aboriginal",
+      "description": "A sans for the syllabics of Inuktitut, Cree and Ojibwe, in nine weights.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Canadian Aboriginal Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Canadian_Aboriginal",
+        "variable": "--font-canadian-syllabics",
+        "subsets": ["canadian-aboriginal", "latin"],
+        "selector": "[lang|=\"iu\"], [lang|=\"cr\"], [lang|=\"oj\"], [lang|=\"iu\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"cr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"oj\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-sans-canadian-aboriginal"
+      }
+    },
+    {
+      "name": "font-noto-sans-cherokee",
+      "type": "registry:font",
+      "title": "Noto Sans Cherokee",
+      "description": "A sans for Sequoyah's Cherokee syllabary, large and small letters.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Cherokee Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Cherokee",
+        "variable": "--font-cherokee",
+        "subsets": ["cherokee", "latin"],
+        "selector": "[lang|=\"chr\"], [lang|=\"chr\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-sans-cherokee"
       }
     },
     {
@@ -9975,6 +10073,22 @@
       }
     },
     {
+      "name": "font-noto-sans-javanese",
+      "type": "registry:font",
+      "title": "Noto Sans Javanese",
+      "description": "A plain cut of the Javanese script, whose letters stack above and below.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Javanese Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Javanese",
+        "variable": "--font-javanese",
+        "subsets": ["javanese", "latin"],
+        "selector": "[lang|=\"jv-Java\"], [lang|=\"jv-Java\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-sans-javanese"
+      }
+    },
+    {
       "name": "font-noto-sans-jp",
       "type": "registry:font",
       "title": "Noto Sans JP",
@@ -10071,6 +10185,22 @@
       }
     },
     {
+      "name": "font-noto-sans-meetei-mayek",
+      "type": "registry:font",
+      "title": "Noto Sans Meetei Mayek",
+      "description": "A sans for the script of Manipuri, revived in India's schools.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Meetei Mayek Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Meetei_Mayek",
+        "variable": "--font-meetei-mayek",
+        "subsets": ["meetei-mayek", "latin"],
+        "selector": "[lang|=\"mni-Mtei\"], [lang|=\"mni-Mtei\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-sans-meetei-mayek"
+      }
+    },
+    {
       "name": "font-noto-sans-mono",
       "type": "registry:font",
       "title": "Noto Sans Mono",
@@ -10151,6 +10281,22 @@
       }
     },
     {
+      "name": "font-noto-sans-syriac",
+      "type": "registry:font",
+      "title": "Noto Sans Syriac",
+      "description": "The old Estrangela form of Syriac, without contrast, in nine weights.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Syriac Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Syriac",
+        "variable": "--font-syriac",
+        "subsets": ["syriac", "latin"],
+        "selector": "[lang|=\"syr\"], [lang|=\"aii\"], [lang|=\"syr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"aii\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-sans-syriac"
+      }
+    },
+    {
       "name": "font-noto-sans-tamil",
       "type": "registry:font",
       "title": "Noto Sans Tamil",
@@ -10199,6 +10345,22 @@
       }
     },
     {
+      "name": "font-noto-sans-thaana",
+      "type": "registry:font",
+      "title": "Noto Sans Thaana",
+      "description": "A sans for Dhivehi, the language of the Maldives, written from the right.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Thaana Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Thaana",
+        "variable": "--font-thaana",
+        "subsets": ["thaana", "latin"],
+        "selector": "[lang|=\"dv\"], [lang|=\"dv\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-sans-thaana"
+      }
+    },
+    {
       "name": "font-noto-sans-thai",
       "type": "registry:font",
       "title": "Noto Sans Thai",
@@ -10215,6 +10377,23 @@
       }
     },
     {
+      "name": "font-noto-sans-tifinagh",
+      "type": "registry:font",
+      "title": "Noto Sans Tifinagh",
+      "description": "A sans for Tifinagh, the letters of Amazigh in Morocco and the Sahara.",
+      "files": [],
+      "font": {
+        "family": "'Noto Sans Tifinagh', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans_Tifinagh",
+        "variable": "--font-tifinagh",
+        "weight": ["400"],
+        "subsets": ["tifinagh", "latin"],
+        "selector": "[lang|=\"zgh\"], [lang|=\"zgh\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/noto-sans-tifinagh"
+      }
+    },
+    {
       "name": "font-noto-serif",
       "type": "registry:font",
       "title": "Noto Serif",
@@ -10228,6 +10407,22 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/noto-serif"
+      }
+    },
+    {
+      "name": "font-noto-serif-armenian",
+      "type": "registry:font",
+      "title": "Noto Serif Armenian",
+      "description": "An Armenian serif for reading, in nine weights, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Armenian Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Armenian",
+        "variable": "--font-armenian",
+        "subsets": ["armenian", "latin"],
+        "selector": "[lang|=\"hy\"], [lang|=\"hy\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-armenian"
       }
     },
     {
@@ -10276,6 +10471,38 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/noto-serif-display"
+      }
+    },
+    {
+      "name": "font-noto-serif-ethiopic",
+      "type": "registry:font",
+      "title": "Noto Serif Ethiopic",
+      "description": "An Ethiopic serif in nine weights, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Ethiopic Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Ethiopic",
+        "variable": "--font-ethiopic",
+        "subsets": ["ethiopic", "latin"],
+        "selector": "[lang|=\"am\"], [lang|=\"ti\"], [lang|=\"am\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ti\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-ethiopic"
+      }
+    },
+    {
+      "name": "font-noto-serif-georgian",
+      "type": "registry:font",
+      "title": "Noto Serif Georgian",
+      "description": "A Georgian serif with contrast, in nine weights, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Georgian Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Georgian",
+        "variable": "--font-georgian",
+        "subsets": ["georgian", "latin"],
+        "selector": "[lang|=\"ka\"], [lang|=\"ka\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-georgian"
       }
     },
     {
@@ -10535,6 +10762,22 @@
       }
     },
     {
+      "name": "font-noto-serif-tibetan",
+      "type": "registry:font",
+      "title": "Noto Serif Tibetan",
+      "description": "The headed Tibetan of printed books, in nine weights.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Tibetan Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Tibetan",
+        "variable": "--font-tibetan",
+        "subsets": ["tibetan", "latin"],
+        "selector": "[lang|=\"bo\"], [lang|=\"dz\"], [lang|=\"bo\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"dz\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-tibetan"
+      }
+    },
+    {
       "name": "number-text",
       "type": "registry:ui",
       "title": "Number Text",
@@ -10574,6 +10817,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/nunito-sans"
+      }
+    },
+    {
+      "name": "font-nuosu-sil",
+      "type": "registry:font",
+      "title": "Nuosu SIL",
+      "description": "The Yi syllabary of Sichuan, over a thousand signs of even line.",
+      "files": [],
+      "font": {
+        "family": "'Nuosu SIL', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Nuosu_SIL",
+        "variable": "--font-yi",
+        "weight": ["400"],
+        "subsets": ["yi", "latin"],
+        "selector": "[lang|=\"ii\"], [lang|=\"ii\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/nuosu-sil"
       }
     },
     {

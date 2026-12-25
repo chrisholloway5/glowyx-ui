@@ -28,7 +28,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (11) ·
-[Fonts and pairings](#fonts-and-pairings) (500) ·
+[Fonts and pairings](#fonts-and-pairings) (516) ·
 [Hooks](#hooks) (102)
 
 <!-- /sync:contents -->
@@ -566,7 +566,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [ABeeZee](https://glowyx-ui.com/docs/fonts/font-abeezee/) | A sans for children who learn to read, with an italic that leads to handwriting. |
 | [Abhaya Libre](https://glowyx-ui.com/docs/fonts/font-abhaya-libre/) | The open version of Sri Lanka's best-known Sinhala book face. |
 | [Abril Fatface](https://glowyx-ui.com/docs/fonts/font-abril-fatface/) | A fat poster serif with fine hairlines, for magazine titles and big numbers. |
+| [Abyssinica SIL](https://glowyx-ui.com/docs/fonts/font-abyssinica-sil/) | A calligraphic Ethiopic, after the broad pen of the scribes. |
 | [Academic Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-academic/) | A science serif for titles and text, for papers, theses and teaching. |
+| [ADLaM Display](https://glowyx-ui.com/docs/fonts/font-adlam-display/) | A heavy display face for Fulani headlines, with an Adlam and a Latin half. |
 | [Albert Sans](https://glowyx-ui.com/docs/fonts/font-albert-sans/) | A geometric sans after Scandinavian architects of the early 20th century. |
 | [Alef](https://glowyx-ui.com/docs/fonts/font-alef/) | A Hebrew sans drawn pixel by pixel for screens, to replace Arial there. |
 | [Alegreya](https://glowyx-ui.com/docs/fonts/font-alegreya/) | A lively serif made for novels, with a calligrapher's rhythm. |
@@ -814,6 +816,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Martel](https://glowyx-ui.com/docs/fonts/font-martel/) | A Devanagari text serif with strong contrast, for books and long articles. |
 | [Martian Mono](https://glowyx-ui.com/docs/fonts/font-martian-mono/) | A wide, sturdy code font that you can also set narrower. |
 | [Maven Pro](https://glowyx-ui.com/docs/fonts/font-maven-pro/) | A sans with softly bent strokes and generous space between its letters. |
+| [Menbere](https://glowyx-ui.com/docs/fonts/font-menbere/) | A lively Ethiopic sans by an Ethiopian designer, with a matching Latin. |
 | [Merienda](https://glowyx-ui.com/docs/fonts/font-merienda/) | A soft, slightly narrow brush script in seven weights. |
 | [Merriweather](https://glowyx-ui.com/docs/fonts/font-merriweather/) | A sturdy serif with open letters, for long articles on screens. |
 | [Merriweather Sans](https://glowyx-ui.com/docs/fonts/font-merriweather-sans/) | The low-contrast partner of Merriweather, slightly narrow and strong in small text. |
@@ -848,34 +851,45 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Noto Nastaliq Urdu](https://glowyx-ui.com/docs/fonts/font-noto-nastaliq-urdu/) | Urdu in its hanging, sloping nastaliq hand; give its lines plenty of height. |
 | [Noto Rashi Hebrew](https://glowyx-ui.com/docs/fonts/font-noto-rashi-hebrew/) | The half-cursive Hebrew in which commentaries are printed round a text. |
 | [Noto Sans](https://glowyx-ui.com/docs/fonts/font-noto-sans/) | An even sans for sites in many languages, with a sister font for most scripts. |
+| [Noto Sans Adlam](https://glowyx-ui.com/docs/fonts/font-noto-sans-adlam/) | Joined letters for Adlam, the young alphabet of the Fulani. |
 | [Noto Sans Arabic](https://glowyx-ui.com/docs/fonts/font-noto-sans-arabic/) | A sans for interfaces in Arabic, Persian, Urdu, Pashto and Kurdish. |
 | [Noto Sans Armenian](https://glowyx-ui.com/docs/fonts/font-noto-sans-armenian/) | A sans for Armenian, large and small letters, in nine weights. |
 | [Noto Sans Bengali](https://glowyx-ui.com/docs/fonts/font-noto-sans-bengali/) | A sans that serves both Bengali and Assamese, for apps and forms. |
+| [Noto Sans Canadian Aboriginal](https://glowyx-ui.com/docs/fonts/font-noto-sans-canadian-aboriginal/) | A sans for the syllabics of Inuktitut, Cree and Ojibwe, in nine weights. |
+| [Noto Sans Cherokee](https://glowyx-ui.com/docs/fonts/font-noto-sans-cherokee/) | A sans for Sequoyah's Cherokee syllabary, large and small letters. |
 | [Noto Sans Devanagari](https://glowyx-ui.com/docs/fonts/font-noto-sans-devanagari/) | A sans for interfaces in Hindi, Marathi, Nepali and Sanskrit. |
 | [Noto Sans Ethiopic](https://glowyx-ui.com/docs/fonts/font-noto-sans-ethiopic/) | A sans for the Ethiopic script, as Amharic and Tigrinya use it. |
 | [Noto Sans Georgian](https://glowyx-ui.com/docs/fonts/font-noto-sans-georgian/) | A sans for Georgian, from body text to heavy titles. |
 | [Noto Sans Gujarati](https://glowyx-ui.com/docs/fonts/font-noto-sans-gujarati/) | An even sans for Gujarati, in apps, shops and forms. |
 | [Noto Sans Gurmukhi](https://glowyx-ui.com/docs/fonts/font-noto-sans-gurmukhi/) | A sans for Punjabi as India writes it, in Gurmukhi letters. |
 | [Noto Sans Hebrew](https://glowyx-ui.com/docs/fonts/font-noto-sans-hebrew/) | A plain Hebrew sans for apps, in every weight from thin to black. |
+| [Noto Sans Javanese](https://glowyx-ui.com/docs/fonts/font-noto-sans-javanese/) | A plain cut of the Javanese script, whose letters stack above and below. |
 | [Noto Sans JP](https://glowyx-ui.com/docs/fonts/font-noto-sans-jp/) | A plain Japanese gothic for interfaces, from thin to black. |
 | [Noto Sans Kannada](https://glowyx-ui.com/docs/fonts/font-noto-sans-kannada/) | A sans for Kannada text and controls, normal or narrow. |
 | [Noto Sans Khmer](https://glowyx-ui.com/docs/fonts/font-noto-sans-khmer/) | A sans for Khmer, the script of Cambodia, for controls and running text. |
 | [Noto Sans KR](https://glowyx-ui.com/docs/fonts/font-noto-sans-kr/) | An even Korean gothic for apps, forms and labels. |
 | [Noto Sans Lao](https://glowyx-ui.com/docs/fonts/font-noto-sans-lao/) | A sans for Lao interfaces that matches the Noto one for Thai. |
 | [Noto Sans Malayalam](https://glowyx-ui.com/docs/fonts/font-noto-sans-malayalam/) | A sans for the rounded letters of Malayalam, for interfaces and labels. |
+| [Noto Sans Meetei Mayek](https://glowyx-ui.com/docs/fonts/font-noto-sans-meetei-mayek/) | A sans for the script of Manipuri, revived in India's schools. |
 | [Noto Sans Mono](https://glowyx-ui.com/docs/fonts/font-noto-sans-mono/) | A plain code font that also covers Greek, Cyrillic and Vietnamese. |
 | [Noto Sans Myanmar](https://glowyx-ui.com/docs/fonts/font-noto-sans-myanmar/) | A Unicode sans for Burmese, for apps and sites in Myanmar. |
 | [Noto Sans Oriya](https://glowyx-ui.com/docs/fonts/font-noto-sans-oriya/) | A sans for Odia, the script that Unicode calls Oriya. |
 | [Noto Sans SC](https://glowyx-ui.com/docs/fonts/font-noto-sans-sc/) | A plain sans for interfaces in simplified Chinese. |
 | [Noto Sans Sinhala](https://glowyx-ui.com/docs/fonts/font-noto-sans-sinhala/) | A sans for Sinhala, to stand beside Tamil and English in Sri Lanka. |
+| [Noto Sans Syriac](https://glowyx-ui.com/docs/fonts/font-noto-sans-syriac/) | The old Estrangela form of Syriac, without contrast, in nine weights. |
 | [Noto Sans Tamil](https://glowyx-ui.com/docs/fonts/font-noto-sans-tamil/) | An even sans for Tamil, for apps in India, Sri Lanka and Singapore. |
 | [Noto Sans TC](https://glowyx-ui.com/docs/fonts/font-noto-sans-tc/) | A plain sans for interfaces in traditional Chinese, in the forms used in Taiwan. |
 | [Noto Sans Telugu](https://glowyx-ui.com/docs/fonts/font-noto-sans-telugu/) | A sans for Telugu interfaces, from light labels to black headlines. |
+| [Noto Sans Thaana](https://glowyx-ui.com/docs/fonts/font-noto-sans-thaana/) | A sans for Dhivehi, the language of the Maldives, written from the right. |
 | [Noto Sans Thai](https://glowyx-ui.com/docs/fonts/font-noto-sans-thai/) | A Thai sans without loops, for menus, buttons and forms. |
+| [Noto Sans Tifinagh](https://glowyx-ui.com/docs/fonts/font-noto-sans-tifinagh/) | A sans for Tifinagh, the letters of Amazigh in Morocco and the Sahara. |
 | [Noto Serif](https://glowyx-ui.com/docs/fonts/font-noto-serif/) | The serif beside Noto Sans, for reading in Latin, Greek and Cyrillic. |
+| [Noto Serif Armenian](https://glowyx-ui.com/docs/fonts/font-noto-serif-armenian/) | An Armenian serif for reading, in nine weights, normal or condensed. |
 | [Noto Serif Bengali](https://glowyx-ui.com/docs/fonts/font-noto-serif-bengali/) | A Bengali text serif from thin to black, normal or condensed. |
 | [Noto Serif Devanagari](https://glowyx-ui.com/docs/fonts/font-noto-serif-devanagari/) | A Devanagari serif in nine weights, normal or condensed. |
 | [Noto Serif Display](https://glowyx-ui.com/docs/fonts/font-noto-serif-display/) | A high-contrast Noto for big titles in Latin, Greek and Cyrillic. |
+| [Noto Serif Ethiopic](https://glowyx-ui.com/docs/fonts/font-noto-serif-ethiopic/) | An Ethiopic serif in nine weights, normal or condensed. |
+| [Noto Serif Georgian](https://glowyx-ui.com/docs/fonts/font-noto-serif-georgian/) | A Georgian serif with contrast, in nine weights, normal or condensed. |
 | [Noto Serif Gujarati](https://glowyx-ui.com/docs/fonts/font-noto-serif-gujarati/) | A Gujarati text serif in nine weights, for articles and headings. |
 | [Noto Serif Gurmukhi](https://glowyx-ui.com/docs/fonts/font-noto-serif-gurmukhi/) | A Gurmukhi serif in nine weights, for Punjabi articles and titles. |
 | [Noto Serif Hebrew](https://glowyx-ui.com/docs/fonts/font-noto-serif-hebrew/) | A Hebrew text serif in nine weights, normal or condensed. |
@@ -892,8 +906,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Noto Serif TC](https://glowyx-ui.com/docs/fonts/font-noto-serif-tc/) | A Mingti serif for books and articles in traditional Chinese. |
 | [Noto Serif Telugu](https://glowyx-ui.com/docs/fonts/font-noto-serif-telugu/) | A Telugu text serif in nine weights, for articles and headings. |
 | [Noto Serif Thai](https://glowyx-ui.com/docs/fonts/font-noto-serif-thai/) | A Thai serif in nine weights, normal or condensed. |
+| [Noto Serif Tibetan](https://glowyx-ui.com/docs/fonts/font-noto-serif-tibetan/) | The headed Tibetan of printed books, in nine weights. |
 | [Nunito](https://glowyx-ui.com/docs/fonts/font-nunito/) | A soft sans with rounded ends, for learning, health and families. |
 | [Nunito Sans](https://glowyx-ui.com/docs/fonts/font-nunito-sans/) | The plain-ended sister of Nunito, for longer texts under its rounded titles. |
+| [Nuosu SIL](https://glowyx-ui.com/docs/fonts/font-nuosu-sil/) | The Yi syllabary of Sichuan, over a thousand signs of even line. |
 | [Old Standard TT](https://glowyx-ui.com/docs/fonts/font-old-standard-tt/) | The modern serif of textbooks from around 1900, thin strokes and all. |
 | [Oleo Script](https://glowyx-ui.com/docs/fonts/font-oleo-script/) | A bold unconnected script that stays readable on a package. |
 | [Onest](https://glowyx-ui.com/docs/fonts/font-onest/) | A sans that treats Latin and Cyrillic as equals, for interfaces and texts. |
