@@ -5525,6 +5525,23 @@
       }
     },
     {
+      "name": "font-audiowide",
+      "type": "registry:font",
+      "title": "Audiowide",
+      "description": "Tube-like letters with soft corners, for audio gear and racing.",
+      "files": [],
+      "font": {
+        "family": "'Audiowide', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Audiowide",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/audiowide"
+      }
+    },
+    {
       "name": "font-azeret-mono",
       "type": "registry:font",
       "title": "Azeret Mono",
@@ -5625,6 +5642,23 @@
       }
     },
     {
+      "name": "font-bangers",
+      "type": "registry:font",
+      "title": "Bangers",
+      "description": "Slanted capitals from the covers of superhero comics, for a shout.",
+      "files": [],
+      "font": {
+        "family": "'Bangers', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Bangers",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/bangers"
+      }
+    },
+    {
       "name": "font-barlow",
       "type": "registry:font",
       "title": "Barlow",
@@ -5687,6 +5721,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/bebas-neue"
+      }
+    },
+    {
+      "name": "font-berkshire-swash",
+      "type": "registry:font",
+      "title": "Berkshire Swash",
+      "description": "Bold letters with curled capitals, between a serif and a script.",
+      "files": [],
+      "font": {
+        "family": "'Berkshire Swash', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Berkshire_Swash",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/berkshire-swash"
       }
     },
     {
@@ -5768,6 +5819,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/bitter"
+      }
+    },
+    {
+      "name": "font-black-ops-one",
+      "type": "registry:font",
+      "title": "Black Ops One",
+      "description": "A heavy military stencil in one weight, for games and warning signs.",
+      "files": [],
+      "font": {
+        "family": "'Black Ops One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Black_Ops_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/black-ops-one"
       }
     },
     {
@@ -5869,6 +5937,23 @@
       }
     },
     {
+      "name": "font-bungee",
+      "type": "registry:font",
+      "title": "Bungee",
+      "description": "City-sign capitals that can also be stacked one above the other.",
+      "files": [],
+      "font": {
+        "family": "'Bungee', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Bungee",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/bungee"
+      }
+    },
+    {
       "name": "font-cabin",
       "type": "registry:font",
       "title": "Cabin",
@@ -5934,6 +6019,23 @@
       }
     },
     {
+      "name": "font-calistoga",
+      "type": "registry:font",
+      "title": "Calistoga",
+      "description": "A railway-poster face from the American West, dark, narrow and cheerful.",
+      "files": [],
+      "font": {
+        "family": "'Calistoga', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Calistoga",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/calistoga"
+      }
+    },
+    {
       "name": "font-cantarell",
       "type": "registry:font",
       "title": "Cantarell",
@@ -5947,6 +6049,23 @@
         "weight": ["400", "700"],
         "subsets": ["latin"],
         "dependency": "@fontsource/cantarell"
+      }
+    },
+    {
+      "name": "font-caprasimo",
+      "type": "registry:font",
+      "title": "Caprasimo",
+      "description": "A soft, fat serif that stands in for Cooper Black at the same widths.",
+      "files": [],
+      "font": {
+        "family": "'Caprasimo', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Caprasimo",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/caprasimo"
       }
     },
     {
@@ -6078,6 +6197,23 @@
       }
     },
     {
+      "name": "font-cinzel-decorative",
+      "type": "registry:font",
+      "title": "Cinzel Decorative",
+      "description": "Cinzel's Roman capitals with swashes, for the first letters of a title.",
+      "files": [],
+      "font": {
+        "family": "'Cinzel Decorative', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Cinzel_Decorative",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/cinzel-decorative"
+      }
+    },
+    {
       "name": "font-pairing-classic",
       "type": "registry:font",
       "title": "Classic Pairing",
@@ -6112,6 +6248,39 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/atkinson-hyperlegible-next"
+      }
+    },
+    {
+      "name": "font-climate-crisis",
+      "type": "registry:font",
+      "title": "Climate Crisis",
+      "description": "A Finnish newspaper's heavy letters, made to melt with the Arctic ice.",
+      "files": [],
+      "font": {
+        "family": "'Climate Crisis', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Climate_Crisis",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/climate-crisis"
+      }
+    },
+    {
+      "name": "font-comfortaa",
+      "type": "registry:font",
+      "title": "Comfortaa",
+      "description": "Round, thin-lined geometric letters, for logos and large friendly words.",
+      "files": [],
+      "font": {
+        "family": "'Comfortaa Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Comfortaa",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/comfortaa"
       }
     },
     {
@@ -6778,6 +6947,22 @@
       }
     },
     {
+      "name": "font-funnel-display",
+      "type": "registry:font",
+      "title": "Funnel Display",
+      "description": "Funnel Sans with parts of its stems shifted aside, for restless headlines.",
+      "files": [],
+      "font": {
+        "family": "'Funnel Display Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Funnel_Display",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/funnel-display"
+      }
+    },
+    {
       "name": "font-funnel-sans",
       "type": "registry:font",
       "title": "Funnel Sans",
@@ -7036,6 +7221,22 @@
       }
     },
     {
+      "name": "font-grenze-gotisch",
+      "type": "registry:font",
+      "title": "Grenze Gotisch",
+      "description": "A blackletter crossed with a roman, readable and in nine weights.",
+      "files": [],
+      "font": {
+        "family": "'Grenze Gotisch Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Grenze_Gotisch",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/grenze-gotisch"
+      }
+    },
+    {
       "name": "font-hanken-grotesk",
       "type": "registry:font",
       "title": "Hanken Grotesk",
@@ -7214,6 +7415,22 @@
       }
     },
     {
+      "name": "font-imbue",
+      "type": "registry:font",
+      "title": "Imbue",
+      "description": "A tall, condensed didone whose hairlines thin out as it grows.",
+      "files": [],
+      "font": {
+        "family": "'Imbue Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Imbue",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/imbue"
+      }
+    },
+    {
       "name": "font-inclusive-sans",
       "type": "registry:font",
       "title": "Inclusive Sans",
@@ -7354,6 +7571,23 @@
       }
     },
     {
+      "name": "font-italiana",
+      "type": "registry:font",
+      "title": "Italiana",
+      "description": "A thin, calligraphic roman with drawn-out joints, for magazine titles.",
+      "files": [],
+      "font": {
+        "family": "'Italiana', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Italiana",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/italiana"
+      }
+    },
+    {
       "name": "font-jetbrains-mono",
       "type": "registry:font",
       "title": "JetBrains Mono",
@@ -7447,6 +7681,22 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/kalam"
+      }
+    },
+    {
+      "name": "font-kalnia",
+      "type": "registry:font",
+      "title": "Kalnia",
+      "description": "A wide Victorian serif with thin joints and ball-shaped endings.",
+      "files": [],
+      "font": {
+        "family": "'Kalnia Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Kalnia",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/kalnia"
       }
     },
     {
@@ -7725,6 +7975,23 @@
       }
     },
     {
+      "name": "font-lilita-one",
+      "type": "registry:font",
+      "title": "Lilita One",
+      "description": "A fat, slightly narrow face with soft edges, known from mobile games.",
+      "files": [],
+      "font": {
+        "family": "'Lilita One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Lilita_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/lilita-one"
+      }
+    },
+    {
       "name": "font-limelight",
       "type": "registry:font",
       "title": "Limelight",
@@ -7824,6 +8091,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/lora"
+      }
+    },
+    {
+      "name": "font-luckiest-guy",
+      "type": "registry:font",
+      "title": "Luckiest Guy",
+      "description": "Heavy, bouncing capitals after hand-lettered adverts of the 1950s.",
+      "files": [],
+      "font": {
+        "family": "'Luckiest Guy', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Luckiest_Guy",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/luckiest-guy"
       }
     },
     {
@@ -8021,6 +8305,23 @@
       }
     },
     {
+      "name": "font-michroma",
+      "type": "registry:font",
+      "title": "Michroma",
+      "description": "The rounded square of 1960s science fiction, very wide and light.",
+      "files": [],
+      "font": {
+        "family": "'Michroma', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Michroma",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/michroma"
+      }
+    },
+    {
       "name": "font-mona-sans",
       "type": "registry:font",
       "title": "Mona Sans",
@@ -8033,6 +8334,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/mona-sans"
+      }
+    },
+    {
+      "name": "font-monoton",
+      "type": "registry:font",
+      "title": "Monoton",
+      "description": "Three parallel lines for each stroke, like metal type of the 1930s.",
+      "files": [],
+      "font": {
+        "family": "'Monoton', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Monoton",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/monoton"
       }
     },
     {
@@ -8128,6 +8446,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/mulish"
+      }
+    },
+    {
+      "name": "font-museomoderno",
+      "type": "registry:font",
+      "title": "MuseoModerno",
+      "description": "The Buenos Aires museum of modern art's face, with looping G and J.",
+      "files": [],
+      "font": {
+        "family": "'MuseoModerno Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "MuseoModerno",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/museomoderno"
       }
     },
     {
@@ -8941,6 +9275,22 @@
       }
     },
     {
+      "name": "font-oxanium",
+      "type": "registry:font",
+      "title": "Oxanium",
+      "description": "A square face with cut corners, for scoreboards and head-up displays.",
+      "files": [],
+      "font": {
+        "family": "'Oxanium Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Oxanium",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/oxanium"
+      }
+    },
+    {
       "name": "font-oxygen",
       "type": "registry:font",
       "title": "Oxygen",
@@ -9120,6 +9470,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/pinyon-script"
+      }
+    },
+    {
+      "name": "font-pirata-one",
+      "type": "registry:font",
+      "title": "Pirata One",
+      "description": "A narrow gothic blackletter, simplified so that it stays clean on screens.",
+      "files": [],
+      "font": {
+        "family": "'Pirata One', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Pirata_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/pirata-one"
       }
     },
     {
@@ -9312,6 +9679,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/podkova"
+      }
+    },
+    {
+      "name": "font-poiret-one",
+      "type": "registry:font",
+      "title": "Poiret One",
+      "description": "Hairline circles with a touch of Art Deco, for titles of 40 px and more.",
+      "files": [],
+      "font": {
+        "family": "'Poiret One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Poiret_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/poiret-one"
       }
     },
     {
@@ -9699,6 +10083,23 @@
       }
     },
     {
+      "name": "font-righteous",
+      "type": "registry:font",
+      "title": "Righteous",
+      "description": "Rounded Art Deco letters after a Hungarian poster, with a full lower case.",
+      "files": [],
+      "font": {
+        "family": "'Righteous', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Righteous",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/righteous"
+      }
+    },
+    {
       "name": "font-roboto",
       "type": "registry:font",
       "title": "Roboto",
@@ -9854,6 +10255,40 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/rufina"
+      }
+    },
+    {
+      "name": "font-russo-one",
+      "type": "registry:font",
+      "title": "Russo One",
+      "description": "A wide, blunt sans for Latin and Cyrillic headlines and logos.",
+      "files": [],
+      "font": {
+        "family": "'Russo One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Russo_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/russo-one"
+      }
+    },
+    {
+      "name": "font-rye",
+      "type": "registry:font",
+      "title": "Rye",
+      "description": "Wood type of the American West, spurs and all, in one weight.",
+      "files": [],
+      "font": {
+        "family": "'Rye', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Rye",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/rye"
       }
     },
     {
@@ -10024,6 +10459,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/signika"
+      }
+    },
+    {
+      "name": "font-six-caps",
+      "type": "registry:font",
+      "title": "Six Caps",
+      "description": "Extremely narrow capitals, many times taller than wide, for a few words.",
+      "files": [],
+      "font": {
+        "family": "'Six Caps', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Six_Caps",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/six-caps"
       }
     },
     {
@@ -10201,6 +10653,23 @@
       }
     },
     {
+      "name": "font-special-gothic-expanded-one",
+      "type": "registry:font",
+      "title": "Special Gothic Expanded One",
+      "description": "A very wide, very heavy gothic in one weight, for a single strong line.",
+      "files": [],
+      "font": {
+        "family": "'Special Gothic Expanded One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Special_Gothic_Expanded_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/special-gothic-expanded-one"
+      }
+    },
+    {
       "name": "font-spectral",
       "type": "registry:font",
       "title": "Spectral",
@@ -10249,6 +10718,23 @@
       }
     },
     {
+      "name": "font-staatliches",
+      "type": "registry:font",
+      "title": "Staatliches",
+      "description": "Tight capitals after Herbert Bayer's lettering for the 1923 Bauhaus catalogue.",
+      "files": [],
+      "font": {
+        "family": "'Staatliches', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Staatliches",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/staatliches"
+      }
+    },
+    {
       "name": "font-stix-two-math",
       "type": "registry:font",
       "title": "STIX Two Math",
@@ -10294,6 +10780,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/suse"
+      }
+    },
+    {
+      "name": "font-syncopate",
+      "type": "registry:font",
+      "title": "Syncopate",
+      "description": "Wide, thin letters in which small and capital share one height.",
+      "files": [],
+      "font": {
+        "family": "'Syncopate', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Syncopate",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/syncopate"
       }
     },
     {
@@ -10363,6 +10866,22 @@
       }
     },
     {
+      "name": "font-tektur",
+      "type": "registry:font",
+      "title": "Tektur",
+      "description": "An eight-cornered face with rectangular counters, in three alphabets.",
+      "files": [],
+      "font": {
+        "family": "'Tektur Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Tektur",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/tektur"
+      }
+    },
+    {
       "name": "font-tenor-sans",
       "type": "registry:font",
       "title": "Tenor Sans",
@@ -10392,6 +10911,57 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/tiktok-sans"
+      }
+    },
+    {
+      "name": "font-tilt-neon",
+      "type": "registry:font",
+      "title": "Tilt Neon",
+      "description": "Letters bent like the glass tubes of a neon sign, in one line weight.",
+      "files": [],
+      "font": {
+        "family": "'Tilt Neon', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Tilt_Neon",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/tilt-neon"
+      }
+    },
+    {
+      "name": "font-tilt-warp",
+      "type": "registry:font",
+      "title": "Tilt Warp",
+      "description": "Fat shop-window letters with rounded ends, after a sign painter's geometry.",
+      "files": [],
+      "font": {
+        "family": "'Tilt Warp', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Tilt_Warp",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/tilt-warp"
+      }
+    },
+    {
+      "name": "font-titan-one",
+      "type": "registry:font",
+      "title": "Titan One",
+      "description": "Very fat, brush-like letters with a cheerful swing.",
+      "files": [],
+      "font": {
+        "family": "'Titan One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Titan_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/titan-one"
       }
     },
     {
@@ -10501,6 +11071,40 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/unbounded"
+      }
+    },
+    {
+      "name": "font-uncial-antiqua",
+      "type": "registry:font",
+      "title": "Uncial Antiqua",
+      "description": "The rounded hand of early medieval monks, for Celtic and fantasy titles.",
+      "files": [],
+      "font": {
+        "family": "'Uncial Antiqua', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Uncial_Antiqua",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/uncial-antiqua"
+      }
+    },
+    {
+      "name": "font-unifrakturmaguntia",
+      "type": "registry:font",
+      "title": "UnifrakturMaguntia",
+      "description": "A German Fraktur of 1901, with the ligatures that old texts need.",
+      "files": [],
+      "font": {
+        "family": "'UnifrakturMaguntia', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "UnifrakturMaguntia",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/unifrakturmaguntia"
       }
     },
     {
