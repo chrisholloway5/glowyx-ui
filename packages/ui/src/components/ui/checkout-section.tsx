@@ -515,12 +515,25 @@ export type CheckoutSectionContentProps = Omit<
  * nor what a payment provider's frame holds.
  */
 export const CheckoutSectionContent = forwardRef<HTMLDivElement, CheckoutSectionContentProps>(
-  function CheckoutSectionContent({ children, ...props }, ref) {
+  function CheckoutSectionContent({ className, children, ...props }, ref) {
     const { numbered } = useCheckout("CheckoutSectionContent");
     const { isOpen, go } = useSection("CheckoutSectionContent");
+    // Steps in components of the page's own are found once they are in the document. The one that
+    // opens then is what the page came with: nothing moves.
+    const [settled, setSettled] = useState(false);
+    useEffect(() => {
+      const frame = requestAnimationFrame(() => setSettled(true));
+      return () => cancelAnimationFrame(frame);
+    }, []);
     return (
       <CollapsibleContent
         ref={ref}
+        className={(state) =>
+          cn(
+            typeof className === "function" ? className(state) : className,
+            !settled && "duration-0",
+          )
+        }
         {...(isOpen ? undefined : inert)}
         {...mergeProps<"div">(
           {
