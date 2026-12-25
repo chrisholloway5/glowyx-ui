@@ -5087,6 +5087,22 @@
       ]
     },
     {
+      "name": "font-abeezee",
+      "type": "registry:font",
+      "title": "ABeeZee",
+      "description": "A sans for children who learn to read, with an italic that leads to handwriting.",
+      "files": [],
+      "font": {
+        "family": "'ABeeZee', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "ABeeZee",
+        "variable": "--font-sans",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/abeezee"
+      }
+    },
+    {
       "name": "font-abril-fatface",
       "type": "registry:font",
       "title": "Abril Fatface",
@@ -5118,6 +5134,37 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/stix-two-text"
+      }
+    },
+    {
+      "name": "font-albert-sans",
+      "type": "registry:font",
+      "title": "Albert Sans",
+      "description": "A geometric sans after Scandinavian architects of the early 20th century.",
+      "files": [],
+      "font": {
+        "family": "'Albert Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Albert_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/albert-sans"
+      }
+    },
+    {
+      "name": "font-alegreya-sans",
+      "type": "registry:font",
+      "title": "Alegreya Sans",
+      "description": "A calligraphic sans with a lively rhythm, made for long literary texts.",
+      "files": [],
+      "font": {
+        "family": "'Alegreya Sans', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Alegreya_Sans",
+        "variable": "--font-sans",
+        "weight": ["400", "500", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/alegreya-sans"
       }
     },
     {
@@ -5155,6 +5202,22 @@
       }
     },
     {
+      "name": "font-andika",
+      "type": "registry:font",
+      "title": "Andika",
+      "description": "A sans for people who learn to read, whose b, d, p and q each have their own shape.",
+      "files": [],
+      "font": {
+        "family": "'Andika', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Andika",
+        "variable": "--font-sans",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/andika"
+      }
+    },
+    {
       "name": "font-anton",
       "type": "registry:font",
       "title": "Anton",
@@ -5187,6 +5250,52 @@
       }
     },
     {
+      "name": "font-arimo",
+      "type": "registry:font",
+      "title": "Arimo",
+      "description": "A sans with the exact widths of Arial, for documents that must not reflow.",
+      "files": [],
+      "font": {
+        "family": "'Arimo Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Arimo",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/arimo"
+      }
+    },
+    {
+      "name": "font-arsenal",
+      "type": "registry:font",
+      "title": "Arsenal",
+      "description": "A Ukrainian text sans with a little contrast, winner of a 2011 contest in Kyiv.",
+      "files": [],
+      "font": {
+        "family": "'Arsenal', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Arsenal",
+        "variable": "--font-sans",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/arsenal"
+      }
+    },
+    {
+      "name": "font-asap",
+      "type": "registry:font",
+      "title": "Asap",
+      "description": "A sans with softened corners that keeps the same line length in every weight.",
+      "files": [],
+      "font": {
+        "family": "'Asap Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Asap",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/asap"
+      }
+    },
+    {
       "name": "font-atkinson-hyperlegible-mono",
       "type": "registry:font",
       "title": "Atkinson Hyperlegible Mono",
@@ -5215,6 +5324,38 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/atkinson-hyperlegible-next"
+      }
+    },
+    {
+      "name": "font-b612",
+      "type": "registry:font",
+      "title": "B612",
+      "description": "Airbus's cockpit sans, drawn to be read at a glance on poor screens.",
+      "files": [],
+      "font": {
+        "family": "'B612', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "B612",
+        "variable": "--font-sans",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/b612"
+      }
+    },
+    {
+      "name": "font-barlow",
+      "type": "registry:font",
+      "title": "Barlow",
+      "description": "A slightly rounded grotesque that takes after California's car plates and road signs.",
+      "files": [],
+      "font": {
+        "family": "'Barlow', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Barlow",
+        "variable": "--font-sans",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/barlow"
       }
     },
     {
@@ -5331,6 +5472,21 @@
       }
     },
     {
+      "name": "font-cabin",
+      "type": "registry:font",
+      "title": "Cabin",
+      "description": "A humanist sans in the English line of Edward Johnston and Eric Gill.",
+      "files": [],
+      "font": {
+        "family": "'Cabin Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Cabin",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/cabin"
+      }
+    },
+    {
       "name": "font-cairo",
       "type": "registry:font",
       "title": "Cairo",
@@ -5344,6 +5500,38 @@
         "subsets": ["arabic", "latin"],
         "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/cairo"
+      }
+    },
+    {
+      "name": "font-cantarell",
+      "type": "registry:font",
+      "title": "Cantarell",
+      "description": "A wide humanist sans that long served as the face of the GNOME desktop.",
+      "files": [],
+      "font": {
+        "family": "'Cantarell', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Cantarell",
+        "variable": "--font-sans",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/cantarell"
+      }
+    },
+    {
+      "name": "font-carlito",
+      "type": "registry:font",
+      "title": "Carlito",
+      "description": "Lato cut to the widths of Calibri, so that documents keep their lines.",
+      "files": [],
+      "font": {
+        "family": "'Carlito', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Carlito",
+        "variable": "--font-sans",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/carlito"
       }
     },
     {
@@ -5376,6 +5564,21 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/caveat"
+      }
+    },
+    {
+      "name": "font-chivo",
+      "type": "registry:font",
+      "title": "Chivo",
+      "description": "A firm grotesque with short tails, elegant in text and hard-hitting in black.",
+      "files": [],
+      "font": {
+        "family": "'Chivo Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Chivo",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/chivo"
       }
     },
     {
@@ -5432,6 +5635,21 @@
       }
     },
     {
+      "name": "font-commissioner",
+      "type": "registry:font",
+      "title": "Commissioner",
+      "description": "A low-contrast sans whose straight strokes can flare out along an axis.",
+      "files": [],
+      "font": {
+        "family": "'Commissioner Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Commissioner",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/commissioner"
+      }
+    },
+    {
       "name": "font-cormorant-garamond",
       "type": "registry:font",
       "title": "Cormorant Garamond",
@@ -5481,6 +5699,22 @@
       }
     },
     {
+      "name": "font-didact-gothic",
+      "type": "registry:font",
+      "title": "Didact Gothic",
+      "description": "Letters in the shapes that primary schools teach, with a one-storey a.",
+      "files": [],
+      "font": {
+        "family": "'Didact Gothic', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Didact_Gothic",
+        "variable": "--font-sans",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/didact-gothic"
+      }
+    },
+    {
       "name": "font-dm-sans",
       "type": "registry:font",
       "title": "DM Sans",
@@ -5510,6 +5744,21 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/dm-serif-display"
+      }
+    },
+    {
+      "name": "font-dosis",
+      "type": "registry:font",
+      "title": "Dosis",
+      "description": "A narrow, round-ended sans, slim in its light weights.",
+      "files": [],
+      "font": {
+        "family": "'Dosis Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Dosis",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/dosis"
       }
     },
     {
@@ -5612,6 +5861,21 @@
       }
     },
     {
+      "name": "font-epilogue",
+      "type": "registry:font",
+      "title": "Epilogue",
+      "description": "A sturdy grotesque that gets loud in its black weights.",
+      "files": [],
+      "font": {
+        "family": "'Epilogue Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Epilogue",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/epilogue"
+      }
+    },
+    {
       "name": "font-pairing-essay",
       "type": "registry:font",
       "title": "Essay Pairing",
@@ -5626,6 +5890,36 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/newsreader"
+      }
+    },
+    {
+      "name": "font-exo-2",
+      "type": "registry:font",
+      "title": "Exo 2",
+      "description": "A technical, slightly squared sans with an italic drawn for each weight.",
+      "files": [],
+      "font": {
+        "family": "'Exo 2 Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Exo_2",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/exo-2"
+      }
+    },
+    {
+      "name": "font-familjen-grotesk",
+      "type": "registry:font",
+      "title": "Familjen Grotesk",
+      "description": "A Stockholm grotesque with notches that keep small text clear.",
+      "files": [],
+      "font": {
+        "family": "'Familjen Grotesk Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Familjen_Grotesk",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/familjen-grotesk"
       }
     },
     {
@@ -5657,6 +5951,22 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/fira-code"
+      }
+    },
+    {
+      "name": "font-fira-sans",
+      "type": "registry:font",
+      "title": "Fira Sans",
+      "description": "A humanist sans first drawn for Mozilla's phones, legible on weak screens.",
+      "files": [],
+      "font": {
+        "family": "'Fira Sans', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Fira_Sans",
+        "variable": "--font-sans",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/fira-sans"
       }
     },
     {
@@ -5737,6 +6047,21 @@
       }
     },
     {
+      "name": "font-funnel-sans",
+      "type": "registry:font",
+      "title": "Funnel Sans",
+      "description": "A text sans whose corners alternate between square and round.",
+      "files": [],
+      "font": {
+        "family": "'Funnel Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Funnel_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/funnel-sans"
+      }
+    },
+    {
       "name": "font-pairing-gallery",
       "type": "registry:font",
       "title": "Gallery Pairing",
@@ -5782,6 +6107,36 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/geist-mono"
+      }
+    },
+    {
+      "name": "font-geologica",
+      "type": "registry:font",
+      "title": "Geologica",
+      "description": "A wide, open sans whose terminals can be set sharper or slanted by axes.",
+      "files": [],
+      "font": {
+        "family": "'Geologica Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Geologica",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/geologica"
+      }
+    },
+    {
+      "name": "font-golos-text",
+      "type": "registry:font",
+      "title": "Golos Text",
+      "description": "A closed, even sans commissioned for Russian state and social services.",
+      "files": [],
+      "font": {
+        "family": "'Golos Text Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Golos_Text",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/golos-text"
       }
     },
     {
@@ -5848,6 +6203,21 @@
       }
     },
     {
+      "name": "font-host-grotesk",
+      "type": "registry:font",
+      "title": "Host Grotesk",
+      "description": "A sans whose words keep their width when they turn bold.",
+      "files": [],
+      "font": {
+        "family": "'Host Grotesk Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Host_Grotesk",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/host-grotesk"
+      }
+    },
+    {
       "name": "font-ibm-plex-mono",
       "type": "registry:font",
       "title": "IBM Plex Mono",
@@ -5894,6 +6264,21 @@
         "subsets": ["arabic", "latin"],
         "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/ibm-plex-sans-arabic"
+      }
+    },
+    {
+      "name": "font-inclusive-sans",
+      "type": "registry:font",
+      "title": "Inclusive Sans",
+      "description": "A sans with a slashed zero and distinct letter pairs, for readable text.",
+      "files": [],
+      "font": {
+        "family": "'Inclusive Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Inclusive_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/inclusive-sans"
       }
     },
     {
@@ -5987,6 +6372,21 @@
       }
     },
     {
+      "name": "font-jost",
+      "type": "registry:font",
+      "title": "Jost",
+      "description": "A geometric sans after the German ones of the 1920s, close to Futura.",
+      "files": [],
+      "font": {
+        "family": "'Jost Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Jost",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/jost"
+      }
+    },
+    {
       "name": "font-kalam",
       "type": "registry:font",
       "title": "Kalam",
@@ -6018,6 +6418,36 @@
         "subsets": ["thai", "latin"],
         "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/kanit"
+      }
+    },
+    {
+      "name": "font-karla",
+      "type": "registry:font",
+      "title": "Karla",
+      "description": "A grotesque with a few odd corners, plain in text and lively in headings.",
+      "files": [],
+      "font": {
+        "family": "'Karla Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Karla",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/karla"
+      }
+    },
+    {
+      "name": "font-kumbh-sans",
+      "type": "registry:font",
+      "title": "Kumbh Sans",
+      "description": "A geometric sans whose small letters stand two thirds as high as its capitals.",
+      "files": [],
+      "font": {
+        "family": "'Kumbh Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Kumbh_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/kumbh-sans"
       }
     },
     {
@@ -6055,6 +6485,21 @@
       }
     },
     {
+      "name": "font-league-spartan",
+      "type": "registry:font",
+      "title": "League Spartan",
+      "description": "A bold, tightly set geometric sans after American type of the early 20th century.",
+      "files": [],
+      "font": {
+        "family": "'League Spartan Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "League_Spartan",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/league-spartan"
+      }
+    },
+    {
       "name": "font-lexend",
       "type": "registry:font",
       "title": "Lexend",
@@ -6083,6 +6528,21 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/libre-baskerville"
+      }
+    },
+    {
+      "name": "font-libre-franklin",
+      "type": "registry:font",
+      "title": "Libre Franklin",
+      "description": "A free reading of Franklin Gothic, the American news sans of 1912.",
+      "files": [],
+      "font": {
+        "family": "'Libre Franklin Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Libre_Franklin",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/libre-franklin"
       }
     },
     {
@@ -6236,6 +6696,21 @@
       }
     },
     {
+      "name": "font-maven-pro",
+      "type": "registry:font",
+      "title": "Maven Pro",
+      "description": "A sans with softly bent strokes and generous space between its letters.",
+      "files": [],
+      "font": {
+        "family": "'Maven Pro Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Maven_Pro",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/maven-pro"
+      }
+    },
+    {
       "name": "font-merriweather",
       "type": "registry:font",
       "title": "Merriweather",
@@ -6249,6 +6724,21 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/merriweather"
+      }
+    },
+    {
+      "name": "font-merriweather-sans",
+      "type": "registry:font",
+      "title": "Merriweather Sans",
+      "description": "The low-contrast partner of Merriweather, slightly narrow and strong in small text.",
+      "files": [],
+      "font": {
+        "family": "'Merriweather Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Merriweather_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/merriweather-sans"
       }
     },
     {
@@ -6282,6 +6772,21 @@
       }
     },
     {
+      "name": "font-mozilla-text",
+      "type": "registry:font",
+      "title": "Mozilla Text",
+      "description": "Mozilla's text sans, whose letters take the same room in every weight.",
+      "files": [],
+      "font": {
+        "family": "'Mozilla Text Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Mozilla_Text",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/mozilla-text"
+      }
+    },
+    {
       "name": "font-mukta",
       "type": "registry:font",
       "title": "Mukta",
@@ -6296,6 +6801,36 @@
         "subsets": ["devanagari", "latin"],
         "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/mukta"
+      }
+    },
+    {
+      "name": "font-mulish",
+      "type": "registry:font",
+      "title": "Mulish",
+      "description": "A spare sans whose a has one storey and whose curves are nearly round.",
+      "files": [],
+      "font": {
+        "family": "'Mulish Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Mulish",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/mulish"
+      }
+    },
+    {
+      "name": "font-national-park",
+      "type": "registry:font",
+      "title": "National Park",
+      "description": "Letters after the routed wooden signs of America's national parks.",
+      "files": [],
+      "font": {
+        "family": "'National Park Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "National_Park",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/national-park"
       }
     },
     {
@@ -6870,6 +7405,21 @@
       }
     },
     {
+      "name": "font-nunito-sans",
+      "type": "registry:font",
+      "title": "Nunito Sans",
+      "description": "The plain-ended sister of Nunito, for longer texts under its rounded titles.",
+      "files": [],
+      "font": {
+        "family": "'Nunito Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Nunito_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/nunito-sans"
+      }
+    },
+    {
       "name": "font-onest",
       "type": "registry:font",
       "title": "Onest",
@@ -6947,6 +7497,37 @@
       }
     },
     {
+      "name": "font-overpass",
+      "type": "registry:font",
+      "title": "Overpass",
+      "description": "A sans after the Highway Gothic of American road signs.",
+      "files": [],
+      "font": {
+        "family": "'Overpass Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Overpass",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/overpass"
+      }
+    },
+    {
+      "name": "font-oxygen",
+      "type": "registry:font",
+      "title": "Oxygen",
+      "description": "A light-stroked sans made for the KDE desktop and its small labels.",
+      "files": [],
+      "font": {
+        "family": "'Oxygen', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Oxygen",
+        "variable": "--font-sans",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/oxygen"
+      }
+    },
+    {
       "name": "font-pacifico",
       "type": "registry:font",
       "title": "Pacifico",
@@ -6961,6 +7542,21 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/pacifico"
+      }
+    },
+    {
+      "name": "font-parkinsans",
+      "type": "registry:font",
+      "title": "Parkinsans",
+      "description": "A geometric sans with quirks, drawn for a British charity.",
+      "files": [],
+      "font": {
+        "family": "'Parkinsans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Parkinsans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/parkinsans"
       }
     },
     {
@@ -7078,6 +7674,22 @@
       }
     },
     {
+      "name": "font-pt-sans",
+      "type": "registry:font",
+      "title": "PT Sans",
+      "description": "A sans made for the languages of Russia, clear on signs, forms and screens.",
+      "files": [],
+      "font": {
+        "family": "'PT Sans', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "PT_Sans",
+        "variable": "--font-sans",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/pt-sans"
+      }
+    },
+    {
       "name": "font-pairing-public",
       "type": "registry:font",
       "title": "Public Pairing",
@@ -7123,6 +7735,38 @@
       ]
     },
     {
+      "name": "font-quattrocento-sans",
+      "type": "registry:font",
+      "title": "Quattrocento Sans",
+      "description": "A light, classical sans with wide letters and delicate details.",
+      "files": [],
+      "font": {
+        "family": "'Quattrocento Sans', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Quattrocento_Sans",
+        "variable": "--font-sans",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/quattrocento-sans"
+      }
+    },
+    {
+      "name": "font-questrial",
+      "type": "registry:font",
+      "title": "Questrial",
+      "description": "A light, circular sans in one weight, with a one-storey a.",
+      "files": [],
+      "font": {
+        "family": "'Questrial', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Questrial",
+        "variable": "--font-sans",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/questrial"
+      }
+    },
+    {
       "name": "font-quicksand",
       "type": "registry:font",
       "title": "Quicksand",
@@ -7152,6 +7796,21 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/inter"
+      }
+    },
+    {
+      "name": "font-radio-canada",
+      "type": "registry:font",
+      "title": "Radio Canada",
+      "description": "A humanist sans of a public broadcaster, with signs for Indigenous languages.",
+      "files": [],
+      "font": {
+        "family": "'Radio Canada Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Radio_Canada",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/radio-canada"
       }
     },
     {
@@ -7185,6 +7844,36 @@
       }
     },
     {
+      "name": "font-red-hat-text",
+      "type": "registry:font",
+      "title": "Red Hat Text",
+      "description": "The text cut of Red Hat's brand sans, with open shapes for small sizes.",
+      "files": [],
+      "font": {
+        "family": "'Red Hat Text Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Red_Hat_Text",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/red-hat-text"
+      }
+    },
+    {
+      "name": "font-reddit-sans",
+      "type": "registry:font",
+      "title": "Reddit Sans",
+      "description": "A humanist sans for threads and comments, with open, sturdy letters.",
+      "files": [],
+      "font": {
+        "family": "'Reddit Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Reddit_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/reddit-sans"
+      }
+    },
+    {
       "name": "font-roboto",
       "type": "registry:font",
       "title": "Roboto",
@@ -7212,6 +7901,21 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/roboto-condensed"
+      }
+    },
+    {
+      "name": "font-roboto-flex",
+      "type": "registry:font",
+      "title": "Roboto Flex",
+      "description": "Roboto with thirteen axes, down to the height of single parts of its letters.",
+      "files": [],
+      "font": {
+        "family": "'Roboto Flex Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Roboto_Flex",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/roboto-flex"
       }
     },
     {
@@ -7262,6 +7966,21 @@
       }
     },
     {
+      "name": "font-saira",
+      "type": "registry:font",
+      "title": "Saira",
+      "description": "A squared sans that sets from half its normal width to a quarter more.",
+      "files": [],
+      "font": {
+        "family": "'Saira Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Saira",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/saira"
+      }
+    },
+    {
       "name": "font-sarabun",
       "type": "registry:font",
       "title": "Sarabun",
@@ -7276,6 +7995,21 @@
         "subsets": ["thai", "latin"],
         "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/sarabun"
+      }
+    },
+    {
+      "name": "font-schibsted-grotesk",
+      "type": "registry:font",
+      "title": "Schibsted Grotesk",
+      "description": "A Norwegian media group's sans, drawn for news apps and their controls.",
+      "files": [],
+      "font": {
+        "family": "'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Schibsted_Grotesk",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/schibsted-grotesk"
       }
     },
     {
@@ -7317,6 +8051,51 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "font-signika",
+      "type": "registry:font",
+      "title": "Signika",
+      "description": "A soft sans made for wayfinding, still clear from far away.",
+      "files": [],
+      "font": {
+        "family": "'Signika Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Signika",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/signika"
+      }
+    },
+    {
+      "name": "font-sofia-sans",
+      "type": "registry:font",
+      "title": "Sofia Sans",
+      "description": "The city of Sofia's sans, with squared curves and three alphabets.",
+      "files": [],
+      "font": {
+        "family": "'Sofia Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Sofia_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/sofia-sans"
+      }
+    },
+    {
+      "name": "font-sora",
+      "type": "registry:font",
+      "title": "Sora",
+      "description": "A wide sans with a high x-height, drawn for a Japanese technology project.",
+      "files": [],
+      "font": {
+        "family": "'Sora Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Sora",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/sora"
+      }
     },
     {
       "name": "font-source-code-pro",
@@ -7415,6 +8194,21 @@
       }
     },
     {
+      "name": "font-special-gothic",
+      "type": "registry:font",
+      "title": "Special Gothic",
+      "description": "A raw American gothic that runs from condensed to expanded.",
+      "files": [],
+      "font": {
+        "family": "'Special Gothic Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Special_Gothic",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/special-gothic"
+      }
+    },
+    {
       "name": "font-spectral",
       "type": "registry:font",
       "title": "Spectral",
@@ -7429,6 +8223,21 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource/spectral"
+      }
+    },
+    {
+      "name": "font-spline-sans",
+      "type": "registry:font",
+      "title": "Spline Sans",
+      "description": "A slightly narrow grotesque made for controls, checkouts and short paragraphs.",
+      "files": [],
+      "font": {
+        "family": "'Spline Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Spline_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/spline-sans"
       }
     },
     {
@@ -7465,6 +8274,21 @@
       }
     },
     {
+      "name": "font-suse",
+      "type": "registry:font",
+      "title": "SUSE",
+      "description": "A sans with a hint of code: its I, l and J carry small bars.",
+      "files": [],
+      "font": {
+        "family": "'SUSE Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "SUSE",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/suse"
+      }
+    },
+    {
       "name": "font-syne",
       "type": "registry:font",
       "title": "Syne",
@@ -7498,6 +8322,37 @@
       }
     },
     {
+      "name": "font-tiktok-sans",
+      "type": "registry:font",
+      "title": "TikTok Sans",
+      "description": "A lively sans drawn for captions over video, with axes for width and slant.",
+      "files": [],
+      "font": {
+        "family": "'TikTok Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "TikTok_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/tiktok-sans"
+      }
+    },
+    {
+      "name": "font-titillium-web",
+      "type": "registry:font",
+      "title": "Titillium Web",
+      "description": "A squared, technical sans that students in Urbino drew as a course project.",
+      "files": [],
+      "font": {
+        "family": "'Titillium Web', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Titillium_Web",
+        "variable": "--font-sans",
+        "weight": ["400", "600", "700"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/titillium-web"
+      }
+    },
+    {
       "name": "truncate",
       "type": "registry:ui",
       "title": "Truncate",
@@ -7527,6 +8382,21 @@
       }
     },
     {
+      "name": "font-ubuntu-sans",
+      "type": "registry:font",
+      "title": "Ubuntu Sans",
+      "description": "The Ubuntu desktop's own sans, whose n, m and u have no spurs.",
+      "files": [],
+      "font": {
+        "family": "'Ubuntu Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Ubuntu_Sans",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/ubuntu-sans"
+      }
+    },
+    {
       "name": "font-unbounded",
       "type": "registry:font",
       "title": "Unbounded",
@@ -7540,6 +8410,37 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/unbounded"
+      }
+    },
+    {
+      "name": "font-urbanist",
+      "type": "registry:font",
+      "title": "Urbanist",
+      "description": "A geometric sans built from simple shapes, light and open at large sizes.",
+      "files": [],
+      "font": {
+        "family": "'Urbanist Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Urbanist",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/urbanist"
+      }
+    },
+    {
+      "name": "font-varela-round",
+      "type": "registry:font",
+      "title": "Varela Round",
+      "description": "A round-ended sans in one weight, for soft labels and friendly headings.",
+      "files": [],
+      "font": {
+        "family": "'Varela Round', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Varela_Round",
+        "variable": "--font-sans",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "dependency": "@fontsource/varela-round"
       }
     },
     {
@@ -7575,6 +8476,21 @@
       }
     },
     {
+      "name": "font-wix-madefor-text",
+      "type": "registry:font",
+      "title": "Wix Madefor Text",
+      "description": "A sans drawn for the controls of a website builder, with cursive italics.",
+      "files": [],
+      "font": {
+        "family": "'Wix Madefor Text Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Wix_Madefor_Text",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/wix-madefor-text"
+      }
+    },
+    {
       "name": "font-work-sans",
       "type": "registry:font",
       "title": "Work Sans",
@@ -7604,6 +8520,21 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/plus-jakarta-sans"
+      }
+    },
+    {
+      "name": "font-ysabeau",
+      "type": "registry:font",
+      "title": "Ysabeau",
+      "description": "Garamond without its serifs, light and wide, with old-style figures.",
+      "files": [],
+      "font": {
+        "family": "'Ysabeau Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Ysabeau",
+        "variable": "--font-sans",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/ysabeau"
       }
     },
     {
