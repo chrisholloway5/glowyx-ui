@@ -386,11 +386,15 @@ const font = (item: FontItem): Parts => {
       ? [
           "## Its fonts",
           list(
-            (["heading", "body", "mono", "arabic"] as const).flatMap((job) => {
+            (["heading", "body", "mono", "arabic", "script"] as const).flatMap((job) => {
               const id = pairing[job];
-              const name = { heading: "Headings", body: "Text", mono: "Code", arabic: "Arabic" }[
-                job
-              ];
+              const name = {
+                heading: "Headings",
+                body: "Text",
+                mono: "Code",
+                arabic: "Arabic",
+                script: fontsById.get(id ?? "")?.about?.scripts[0],
+              }[job];
               return id ? [`${name}: ${links([id])[0]}`] : [];
             }),
           ),

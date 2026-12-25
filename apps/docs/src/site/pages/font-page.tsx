@@ -415,7 +415,7 @@ export function FontPage({ item }: { item: FontItem }) {
   return <FamilyPage item={item} />;
 }
 
-const jobs = { heading: "Headings", body: "Text", mono: "Code", arabic: "Text in Arabic" } as const;
+const jobs = { heading: "Headings", body: "Text", mono: "Code" } as const;
 
 /** The page of a pairing: its fonts at work together, what each is for, and how to load them all. */
 export function PairingPage({ item }: { item: FontItem }) {
@@ -423,7 +423,7 @@ export function PairingPage({ item }: { item: FontItem }) {
   if (!pairing) throw new Error(`${item.id} is no pairing`);
   const roles = Object.entries(pairing).flatMap(([job, id]) => {
     const font = byId.get(id);
-    return font ? [{ job: job as keyof typeof jobs, font }] : [];
+    return font ? [{ job, font }] : [];
   });
   const parts = [...new Set(roles.map(({ font }) => font))];
   const at = fonts.indexOf(item);
@@ -453,7 +453,11 @@ export function PairingPage({ item }: { item: FontItem }) {
                   key={job}
                   className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-1 border-border border-b py-4 @md:grid-cols-[9rem_minmax(0,1fr)]"
                 >
-                  <span className="text-muted-foreground text-sm">{jobs[job]}</span>
+                  <span className="text-muted-foreground text-sm">
+                    {job in jobs
+                      ? jobs[job as keyof typeof jobs]
+                      : `Text in ${font.about?.scripts[0]}`}
+                  </span>
                   <div className="flex min-w-0 flex-col gap-1">
                     <TextLink
                       href={itemHref(font)}

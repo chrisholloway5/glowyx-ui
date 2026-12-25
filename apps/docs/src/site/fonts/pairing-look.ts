@@ -41,7 +41,7 @@ export function lookOf(
     return found;
   };
   const stack = (part?: string) => stackOf(fontOf(part).font);
-  const other = pairing?.arabic;
+  const other = pairing?.arabic ?? pairing?.script;
   const own = other ? ownSpecimen(fontOf(other)) : undefined;
   return {
     page: pageAt(at),

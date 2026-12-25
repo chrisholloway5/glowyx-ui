@@ -191,12 +191,11 @@ export function pairingRules(item: FontItem, byId: ReadonlyMap<string, FontItem>
     FontItem["font"],
   ];
   // The site's own text is set in --font-archivo, wherever Tailwind's class is.
-  const text = pairing.arabic
-    ? `"${familyOf(fontOf(pairing.body))}", ${stackOf(fontOf(pairing.arabic))}`
+  const other = pairing.arabic ?? pairing.script;
+  const text = other
+    ? `"${familyOf(fontOf(pairing.body))}", ${stackOf(fontOf(other))}`
     : stackOf(body);
-  const headings = pairing.arabic
-    ? `"${familyOf(heading)}", ${stackOf(fontOf(pairing.arabic))}`
-    : stackOf(heading);
+  const headings = other ? `"${familyOf(heading)}", ${stackOf(fontOf(other))}` : stackOf(heading);
   return [
     `html:root{--font-heading:${headings};--font-sans:${text};--font-mono:${stackOf(mono)};--font-archivo:${text}}`,
     "html:root body{font-family:var(--font-sans)}",

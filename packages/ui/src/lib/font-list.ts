@@ -31,7 +31,7 @@ export interface FontEntry {
   italic: boolean;
   /** What can be varied, for a variable font. */
   axes?: readonly FontAxis[] | undefined;
-  licence?: "OFL-1.1" | "Apache-2.0" | undefined;
+  licence?: "OFL-1.1" | "Apache-2.0" | "UFL-1.0" | undefined;
   /** The npm package with its files. */
   package?: string | undefined;
   /** Goes on after "It suits": `"dashboards, forms and tables"`. */
@@ -53,6 +53,8 @@ export interface FontPairing {
   mono: string;
   /** For text in Arabic. */
   arabic?: string | undefined;
+  /** For text in one other script, the first of that font's `scripts`: Devanagari, Thai, Japanese. */
+  script?: string | undefined;
   /** Goes on after "It suits": `"blogs, food and crafts"`. */
   suits: string;
 }

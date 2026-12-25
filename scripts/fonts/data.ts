@@ -35,7 +35,6 @@ function families(items: readonly Item[]): Family[] {
 export function fontEntries(items: readonly Item[]): FontEntry[] {
   return families(items).map((item) => {
     const { font, about } = item;
-    if (font.licence === "UFL-1.0") throw new Error(`${item.id}: Font List has no ${font.licence}`);
     return {
       id: item.id,
       family: font.family,
@@ -56,11 +55,12 @@ export function fontEntries(items: readonly Item[]): FontEntry[] {
 export function pairingEntries(items: readonly Item[]): FontPairing[] {
   return items.flatMap((item): FontPairing[] => {
     if (item.kind !== "font" || !item.pairing) return [];
-    const { heading, body, mono, arabic } = item.pairing;
+    const { heading, body, mono, arabic, script } = item.pairing;
     const suits = item.notes?.map(({ text }) => / It suits (.+)\.$/.exec(text)?.[1]).find(Boolean);
     if (!suits) throw new Error(`${item.id}: none of its notes ends in "It suits …."`);
     const title = item.title.replace(/ Pairing$/, "");
-    return [{ id: item.id, title, heading, body, mono, ...(arabic && { arabic }), suits }];
+    const others = { ...(arabic && { arabic }), ...(script && { script }) };
+    return [{ id: item.id, title, heading, body, mono, ...others, suits }];
   });
 }
 
