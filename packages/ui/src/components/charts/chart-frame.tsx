@@ -349,6 +349,8 @@ export interface ChartFrameOwnProps<T extends object = object> extends ChartBase
    * The cursor's own ways, in row numbers, or with `marks` in places of that list. `locate` gets the pointer in pixels of
    * the plot. `series` lets Up and Down go through the series of a row, by where they lie on the screen, and from the last
    * back to all of them; in a horizontal chart Left and Right do. The slider then says the one, and the others fade.
+   * `holds` keeps a pointer that rests on its row while others come and go, for a chart that moves by itself: when the row
+   * goes, nothing shows until the pointer moves. Without it the pointer stays at its place among the rows.
    */
   cursor?:
     | {
@@ -360,6 +362,7 @@ export interface ChartFrameOwnProps<T extends object = object> extends ChartBase
         start?: number | null | undefined;
         onPick?: ((row: number, series: number | null) => void) | undefined;
         series?: boolean | undefined;
+        holds?: boolean | undefined;
       }
     | undefined;
 }
@@ -1422,6 +1425,7 @@ function Cursor({
         ? (i) => pick(idAt(i))
         : undefined,
     pinnable: look.tooltip?.pinnable,
+    holds: own.holds,
     followed: followedRow < 0 ? null : followedRow,
     onActiveChange: group
       ? (i) => group.store.set(groupId, i === null ? null : placeIn(stops[i] as number))

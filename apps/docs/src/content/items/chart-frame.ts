@@ -149,9 +149,9 @@ const ownRows = {
       "Which row a pointer means: the nearest along the index axis, or the one whose mark is nearest, within 24px. useChartActive then has its series.",
   },
   cursor: {
-    type: "{ locate?, step?, textAt?, start?, onPick?, series? }",
+    type: "{ locate?, step?, textAt?, start?, onPick?, series?, holds? }",
     description:
-      "The cursor's own ways, in row numbers. With series: true the arrow keys across the rows go from one series to the next, and the others fade.",
+      "The cursor's own ways, in row numbers. With series: true the arrow keys across the rows go from one series to the next, and the others fade. With holds: true the tooltip stays on the row under a pointer that rests while others come and go; else it shows the row that is at the same place then.",
   },
   slot: {
     type: "string",

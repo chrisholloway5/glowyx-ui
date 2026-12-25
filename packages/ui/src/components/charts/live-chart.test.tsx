@@ -1,5 +1,5 @@
-import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
-import { Profiler, StrictMode } from "react";
+import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
+import { Profiler, StrictMode, useSyncExternalStore } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setReducedMotion, triggerIntersection } from "../../../test/observers.js";
@@ -29,6 +29,19 @@ const chart = (props: Partial<LiveChartProps<Row>> = {}) => (
     {...props}
   />
 );
+/** Rows that are kept outside of React, as many apps do. */
+const store = {
+  rows: [] as Row[],
+  tell: () => {},
+  listen: (listener: () => void) => {
+    store.tell = listener;
+    return () => {};
+  },
+};
+function FromStore() {
+  const data = useSyncExternalStore(store.listen, () => store.rows);
+  return chart({ data, window: 20_000, animate: "none" });
+}
 const slot = (name: string) =>
   document.querySelector<HTMLElement>(`[data-slot="live-chart-${name}"]`);
 const texts = (name: string) =>
@@ -312,6 +325,46 @@ describe("LiveChart", () => {
       expect(title()).toBe(wanted);
       await pass(1100);
       expect(title()).toBe(wanted);
+    });
+
+    it.each([
+      ["moved there", 200],
+      ["only just arrived", null],
+    ])("shows the newest row when an older one leaves as it has %s", async (_, before) => {
+      const rows = () => Number(screen.getByRole("slider").getAttribute("max")) + 1;
+      // Until the last of them is in the window. None come after it.
+      await pass(3000);
+      point(400);
+      const newest = title();
+      expect(newest).toMatch(/2:00:20 PM$/);
+      if (before === null) fireEvent.pointerLeave(view(), { pointerType: "mouse" });
+      else point(before);
+      const inSight = rows();
+      await act(async () => {
+        point(400);
+        await vi.advanceTimersByTimeAsync(1100);
+      });
+      expect(rows()).toBeLessThan(inSight);
+      expect(title()).toBe(newest);
+    });
+
+    it("is on the row of a move that comes right before a new row from a store", () => {
+      cleanup();
+      store.rows = rowsTo(20, -80);
+      render(<FromStore />);
+      point(300);
+      expect(title()).toMatch(/2:00:15 PM$/);
+      point(100);
+      expect(title()).toMatch(/2:00:05 PM$/);
+      const drawn = path();
+      // React 18 draws a store's rows first, and the move that has waited since before them only then.
+      act(() => {
+        point(300);
+        store.rows = rowsTo(21, -80);
+        store.tell();
+      });
+      expect(path()).not.toBe(drawn);
+      expect(title()).toMatch(/2:00:15 PM$/);
     });
 
     it("holds on to the newest row while older ones leave and none come", async () => {

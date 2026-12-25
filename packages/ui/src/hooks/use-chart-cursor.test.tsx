@@ -541,6 +541,82 @@ describe("useChartCursor", () => {
     });
   });
 
+  describe("with a pointer at rest while the marks change", () => {
+    const later = ["Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    it("stays at its place among the marks, whichever stands there", () => {
+      const { rerender } = render(<Plot />);
+      layOut();
+      move(100);
+      expect(tooltip()).toHaveTextContent("Tue");
+      rerender(<Plot items={later} />);
+      expect(tooltip()).toHaveTextContent("Wed");
+    });
+
+    it("stays on its mark with holds, until that is gone for good", () => {
+      let cursor: ChartCursor | undefined;
+      const holding = (items: string[]) => (
+        <Plot
+          holds
+          items={items}
+          onCursor={(next) => {
+            cursor = next;
+          }}
+        />
+      );
+      const { rerender } = render(holding(days));
+      layOut();
+      move(100);
+      rerender(holding(later));
+      expect(tooltip()).toHaveTextContent("Tue");
+      expect(cursor?.byPointer).toBe(true);
+      rerender(holding(later.slice(1)));
+      expect(tooltip()).toBeNull();
+      expect(cursor?.byPointer).toBe(false);
+      // It would come back where the pointer has long been elsewhere.
+      rerender(holding(days));
+      expect(tooltip()).toBeNull();
+      move(101);
+      expect(tooltip()).toHaveTextContent("Tue");
+    });
+
+    it("is with holds on the mark of a move that is drawn together with other marks", () => {
+      const { rerender } = render(<Plot holds />);
+      layOut();
+      move(0);
+      act(() => {
+        move(400);
+        rerender(<Plot holds items={["Thu", "Fri"]} />);
+      });
+      expect(tooltip()).toHaveTextContent("Fri");
+      // The marks it moves over are the new ones.
+      move(0);
+      expect(tooltip()).toHaveTextContent("Thu");
+    });
+
+    it("takes with holds one of several that stand side by side, and none that stand apart", () => {
+      const { rerender } = render(<Plot holds items={["a", "b", "c", "c"]} />);
+      layOut();
+      move(267);
+      rerender(<Plot holds items={["c", "c", "d", "e"]} />);
+      expect(tooltip()).toHaveTextContent("c");
+      // Nobody knows which of these it was.
+      rerender(<Plot holds items={["c", "d", "e", "c"]} />);
+      expect(tooltip()).toBeNull();
+    });
+
+    it("draws nothing while it moves about on one mark", () => {
+      const drawn = vi.fn();
+      render(<Plot onCursor={drawn} />);
+      layOut();
+      // React draws once more after a change before it lets equal ones go by.
+      for (const x of [100, 101]) move(x);
+      drawn.mockClear();
+      for (const x of [102, 103, 104]) move(x);
+      expect(drawn).not.toHaveBeenCalled();
+    });
+  });
+
   describe("sent to a mark by its id", () => {
     it("goes there when the marks have it, and back", () => {
       render(<Branch />);

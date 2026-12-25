@@ -2,4 +2,4 @@
 "glowyx-ui": patch
 ---
 
-Show the row under the pointer in Live Chart, also when the pointer moves in the very moment the window moves on. Until now the tooltip could stay on the row from before until the next move.
+Keep Live Chart's tooltip on the row under the pointer for as long as that row is in the window, also when the pointer moves or taps in the very moment the window moves on. Until now the tooltip could stay on the row from before, or show the one beside it, until the next move.
