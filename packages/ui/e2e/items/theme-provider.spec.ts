@@ -52,9 +52,11 @@ test("a dark reload has no light frame, before React runs and while it takes ove
     };
     look();
   });
-  await open(page, "WithScript", { hydrate: 300 });
+  await open(page, "WithScript", { hydrate: "never" });
   expect(await looksDark(page)).toBe(true);
   await expect(says(page)).toHaveText("undefined undefined plain");
+  // React comes only now: a picture can take a slow machine longer than any wait set beforehand.
+  await page.addScriptTag({ url: `${page.url()}.js` });
   await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
   await expect(says(page)).toHaveText("dark dark wireframe");
   expect(await looksDark(page)).toBe(true);
