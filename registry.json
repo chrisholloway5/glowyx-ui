@@ -5234,6 +5234,23 @@
       }
     },
     {
+      "name": "font-allerta-stencil",
+      "type": "registry:font",
+      "title": "Allerta Stencil",
+      "description": "A clear sign sans with stencil cuts, still easy to read from afar.",
+      "files": [],
+      "font": {
+        "family": "'Allerta Stencil', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Allerta_Stencil",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/allerta-stencil"
+      }
+    },
+    {
       "name": "font-allura",
       "type": "registry:font",
       "title": "Allura",
@@ -5937,6 +5954,23 @@
       }
     },
     {
+      "name": "font-bubblegum-sans",
+      "type": "registry:font",
+      "title": "Bubblegum Sans",
+      "description": "Bouncing brush letters with a 1930s swing, for bright short words.",
+      "files": [],
+      "font": {
+        "family": "'Bubblegum Sans', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Bubblegum_Sans",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/bubblegum-sans"
+      }
+    },
+    {
       "name": "font-bungee",
       "type": "registry:font",
       "title": "Bungee",
@@ -6150,6 +6184,23 @@
       }
     },
     {
+      "name": "font-chewy",
+      "type": "registry:font",
+      "title": "Chewy",
+      "description": "Thick, soft letters like chewing gum, for toys and cartoons.",
+      "files": [],
+      "font": {
+        "family": "'Chewy', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Chewy",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/chewy"
+      }
+    },
+    {
       "name": "font-chivo",
       "type": "registry:font",
       "title": "Chivo",
@@ -6265,6 +6316,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/climate-crisis"
+      }
+    },
+    {
+      "name": "font-codystar",
+      "type": "registry:font",
+      "title": "Codystar",
+      "description": "Capitals made of small dots, like bulbs round a theatre sign.",
+      "files": [],
+      "font": {
+        "family": "'Codystar', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Codystar",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/codystar"
       }
     },
     {
@@ -6414,6 +6482,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/covered-by-your-grace"
+      }
+    },
+    {
+      "name": "font-creepster",
+      "type": "registry:font",
+      "title": "Creepster",
+      "description": "Ragged horror-film capitals, for one night of the year.",
+      "files": [],
+      "font": {
+        "family": "'Creepster', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Creepster",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/creepster"
       }
     },
     {
@@ -6605,6 +6690,22 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "font-dynapuff",
+      "type": "registry:font",
+      "title": "DynaPuff",
+      "description": "Puffy balloon letters that jump up and down by themselves.",
+      "files": [],
+      "font": {
+        "family": "'DynaPuff Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "DynaPuff",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/dynapuff"
+      }
     },
     {
       "name": "font-eb-garamond",
@@ -6862,6 +6963,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/fjalla-one"
+      }
+    },
+    {
+      "name": "font-flow-circular",
+      "type": "registry:font",
+      "title": "Flow Circular",
+      "description": "Every word becomes a rounded bar, for sketches of a page without its text.",
+      "files": [],
+      "font": {
+        "family": "'Flow Circular', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Flow_Circular",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/flow-circular"
       }
     },
     {
@@ -7141,6 +7259,22 @@
       }
     },
     {
+      "name": "font-gluten",
+      "type": "registry:font",
+      "title": "Gluten",
+      "description": "Round dough-like letters that lean left or right along an axis.",
+      "files": [],
+      "font": {
+        "family": "'Gluten Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Gluten",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/gluten"
+      }
+    },
+    {
       "name": "font-gochi-hand",
       "type": "registry:font",
       "title": "Gochi Hand",
@@ -7237,6 +7371,22 @@
       }
     },
     {
+      "name": "font-handjet",
+      "type": "registry:font",
+      "title": "Handjet",
+      "description": "Letters printed dot by dot, in any of 23 dot shapes and six alphabets.",
+      "files": [],
+      "font": {
+        "family": "'Handjet Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Handjet",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/handjet"
+      }
+    },
+    {
       "name": "font-hanken-grotesk",
       "type": "registry:font",
       "title": "Hanken Grotesk",
@@ -7298,6 +7448,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/homemade-apple"
+      }
+    },
+    {
+      "name": "font-honk",
+      "type": "registry:font",
+      "title": "Honk",
+      "description": "The painted letters of Indian trucks, with their colours in the font.",
+      "files": [],
+      "font": {
+        "family": "'Honk', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Honk",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/honk"
       }
     },
     {
@@ -7585,6 +7752,40 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/italiana"
+      }
+    },
+    {
+      "name": "font-jacquard-24",
+      "type": "registry:font",
+      "title": "Jacquard 24",
+      "description": "A pixel blackletter after a Berlin needlepoint alphabet of about 1880.",
+      "files": [],
+      "font": {
+        "family": "'Jacquard 24', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Jacquard_24",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/jacquard-24"
+      }
+    },
+    {
+      "name": "font-jersey-10",
+      "type": "registry:font",
+      "title": "Jersey 10",
+      "description": "A sporty pixel face that can be knitted, ten stitches to a capital.",
+      "files": [],
+      "font": {
+        "family": "'Jersey 10', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Jersey_10",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/jersey-10"
       }
     },
     {
@@ -8305,6 +8506,23 @@
       }
     },
     {
+      "name": "font-metal-mania",
+      "type": "registry:font",
+      "title": "Metal Mania",
+      "description": "The spiked capitals of heavy-metal record sleeves.",
+      "files": [],
+      "font": {
+        "family": "'Metal Mania', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Metal_Mania",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/metal-mania"
+      }
+    },
+    {
       "name": "font-michroma",
       "type": "registry:font",
       "title": "Michroma",
@@ -8319,6 +8537,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/michroma"
+      }
+    },
+    {
+      "name": "font-micro-5",
+      "type": "registry:font",
+      "title": "Micro 5",
+      "description": "A five-stitch alphabet for knitters, about as small as letters can get.",
+      "files": [],
+      "font": {
+        "family": "'Micro 5', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Micro_5",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/micro-5"
       }
     },
     {
@@ -8382,6 +8617,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/montserrat"
+      }
+    },
+    {
+      "name": "font-mountains-of-christmas",
+      "type": "registry:font",
+      "title": "Mountains of Christmas",
+      "description": "Curly, hand-drawn serifs with a wobble, for the weeks before Christmas.",
+      "files": [],
+      "font": {
+        "family": "'Mountains of Christmas', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Mountains_of_Christmas",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/mountains-of-christmas"
       }
     },
     {
@@ -8462,6 +8714,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/museomoderno"
+      }
+    },
+    {
+      "name": "font-nabla",
+      "type": "registry:font",
+      "title": "Nabla",
+      "description": "Letters of golden blocks seen from a corner, with their colours in the font.",
+      "files": [],
+      "font": {
+        "family": "'Nabla', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Nabla",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/nabla"
       }
     },
     {
@@ -9750,6 +10019,23 @@
       }
     },
     {
+      "name": "font-press-start-2p",
+      "type": "registry:font",
+      "title": "Press Start 2P",
+      "description": "The 8-pixel letters of 1980s arcade cabinets; sharp at multiples of 8 px.",
+      "files": [],
+      "font": {
+        "family": "'Press Start 2P', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Press_Start_2P",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/press-start-2p"
+      }
+    },
+    {
       "name": "font-pt-mono",
       "type": "registry:font",
       "title": "PT Mono",
@@ -10035,6 +10321,23 @@
       }
     },
     {
+      "name": "font-redacted",
+      "type": "registry:font",
+      "title": "Redacted",
+      "description": "Every word becomes a black block, as in a censored file.",
+      "files": [],
+      "font": {
+        "family": "'Redacted', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Redacted",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/redacted"
+      }
+    },
+    {
       "name": "font-reddit-mono",
       "type": "registry:font",
       "title": "Reddit Mono",
@@ -10241,6 +10544,23 @@
       }
     },
     {
+      "name": "font-rubik-glitch",
+      "type": "registry:font",
+      "title": "Rubik Glitch",
+      "description": "Rubik torn sideways into strips, like a broken video signal.",
+      "files": [],
+      "font": {
+        "family": "'Rubik Glitch', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Rubik_Glitch",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/rubik-glitch"
+      }
+    },
+    {
       "name": "font-rufina",
       "type": "registry:font",
       "title": "Rufina",
@@ -10321,6 +10641,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/saira"
+      }
+    },
+    {
+      "name": "font-saira-stencil",
+      "type": "registry:font",
+      "title": "Saira Stencil",
+      "description": "Saira with cuts in expected and odd places, from narrow to wide.",
+      "files": [],
+      "font": {
+        "family": "'Saira Stencil Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Saira_Stencil",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/saira-stencil"
       }
     },
     {
@@ -10462,6 +10798,23 @@
       }
     },
     {
+      "name": "font-silkscreen",
+      "type": "registry:font",
+      "title": "Silkscreen",
+      "description": "Tiny pixel capitals from the early web, made for labels of 8 px.",
+      "files": [],
+      "font": {
+        "family": "'Silkscreen', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Silkscreen",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/silkscreen"
+      }
+    },
+    {
       "name": "font-six-caps",
       "type": "registry:font",
       "title": "Six Caps",
@@ -10476,6 +10829,40 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/six-caps"
+      }
+    },
+    {
+      "name": "font-sixtyfour",
+      "type": "registry:font",
+      "title": "Sixtyfour",
+      "description": "Home-computer letters of 1982 with the scan lines of a tube screen.",
+      "files": [],
+      "font": {
+        "family": "'Sixtyfour', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Sixtyfour",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/sixtyfour"
+      }
+    },
+    {
+      "name": "font-sniglet",
+      "type": "registry:font",
+      "title": "Sniglet",
+      "description": "A plump, round face for children's headings, in regular and extra bold.",
+      "files": [],
+      "font": {
+        "family": "'Sniglet', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Sniglet",
+        "variable": "--font-heading",
+        "weight": ["400", "800"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/sniglet"
       }
     },
     {
@@ -10638,6 +11025,23 @@
       }
     },
     {
+      "name": "font-special-elite",
+      "type": "registry:font",
+      "title": "Special Elite",
+      "description": "An inky old typewriter, with worn edges and uneven strikes.",
+      "files": [],
+      "font": {
+        "family": "'Special Elite', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Special_Elite",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/special-elite"
+      }
+    },
+    {
       "name": "font-special-gothic",
       "type": "registry:font",
       "title": "Special Gothic",
@@ -10732,6 +11136,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/staatliches"
+      }
+    },
+    {
+      "name": "font-stardos-stencil",
+      "type": "registry:font",
+      "title": "Stardos Stencil",
+      "description": "A stencilled book serif, as on tea chests and old army boxes.",
+      "files": [],
+      "font": {
+        "family": "'Stardos Stencil', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Stardos_Stencil",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/stardos-stencil"
       }
     },
     {
@@ -10945,6 +11366,22 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/tilt-warp"
+      }
+    },
+    {
+      "name": "font-tiny5",
+      "type": "registry:font",
+      "title": "Tiny5",
+      "description": "Five-pixel letters whose pixels can turn round, bleed or go astray.",
+      "files": [],
+      "font": {
+        "family": "'Tiny5 Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Tiny5",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/tiny5"
       }
     },
     {
@@ -11184,6 +11621,40 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/vollkorn"
+      }
+    },
+    {
+      "name": "font-vt323",
+      "type": "registry:font",
+      "title": "VT323",
+      "description": "The glyphs of a DEC text terminal of the 1980s, for green-on-black screens.",
+      "files": [],
+      "font": {
+        "family": "'VT323', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "VT323",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/vt323"
+      }
+    },
+    {
+      "name": "font-wallpoet",
+      "type": "registry:font",
+      "title": "Wallpoet",
+      "description": "A squared stencil after messages sprayed on city walls.",
+      "files": [],
+      "font": {
+        "family": "'Wallpoet', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Wallpoet",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/wallpoet"
       }
     },
     {
