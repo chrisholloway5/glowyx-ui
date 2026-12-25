@@ -28,7 +28,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (11) ·
-[Fonts and pairings](#fonts-and-pairings) (236) ·
+[Fonts and pairings](#fonts-and-pairings) (269) ·
 [Hooks](#hooks) (102)
 
 <!-- /sync:contents -->
@@ -567,9 +567,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Abril Fatface](https://glowyx-ui.com/docs/fonts/font-abril-fatface/) | A fat poster serif with fine hairlines, for magazine titles and big numbers. |
 | [Academic Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-academic/) | A science serif for titles and text, for papers, theses and teaching. |
 | [Albert Sans](https://glowyx-ui.com/docs/fonts/font-albert-sans/) | A geometric sans after Scandinavian architects of the early 20th century. |
+| [Alegreya](https://glowyx-ui.com/docs/fonts/font-alegreya/) | A lively serif made for novels, with a calligrapher's rhythm. |
 | [Alegreya Sans](https://glowyx-ui.com/docs/fonts/font-alegreya-sans/) | A calligraphic sans with a lively rhythm, made for long literary texts. |
 | [Alfa Slab One](https://glowyx-ui.com/docs/fonts/font-alfa-slab-one/) | A single, very heavy slab weight, for badges and packaging. |
 | [Amiri](https://glowyx-ui.com/docs/fonts/font-amiri/) | A classical Arabic book face with full vowel signs, for poems and scripture. |
+| [Andada Pro](https://glowyx-ui.com/docs/fonts/font-andada-pro/) | A soft slab serif made for texts in Spanish and Guaraní. |
 | [Andika](https://glowyx-ui.com/docs/fonts/font-andika/) | A sans for people who learn to read, whose b, d, p and q each have their own shape. |
 | [Anonymous Pro](https://glowyx-ui.com/docs/fonts/font-anonymous-pro/) | A coder's font after a Macintosh bitmap of the 1990s, with a slashed zero. |
 | [Anton](https://glowyx-ui.com/docs/fonts/font-anton/) | A single heavy, narrow weight after old adverts, for sale banners. |
@@ -583,18 +585,23 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [B612](https://glowyx-ui.com/docs/fonts/font-b612/) | Airbus's cockpit sans, drawn to be read at a glance on poor screens. |
 | [B612 Mono](https://glowyx-ui.com/docs/fonts/font-b612-mono/) | The fixed-width cockpit face of Airbus, for figures that must not be misread. |
 | [Barlow](https://glowyx-ui.com/docs/fonts/font-barlow/) | A slightly rounded grotesque that takes after California's car plates and road signs. |
+| [Baskervville](https://glowyx-ui.com/docs/fonts/font-baskervville/) | A French reading of Baskerville, sold in Strasbourg in the 19th century. |
 | [Be Vietnam Pro](https://glowyx-ui.com/docs/fonts/font-be-vietnam-pro/) | A clean sans whose Vietnamese accents get as much care as its letters. |
 | [Bebas Neue](https://glowyx-ui.com/docs/fonts/font-bebas-neue/) | Tall, narrow capitals with no small letters, for short and loud headlines. |
 | [Big Shoulders](https://glowyx-ui.com/docs/fonts/font-big-shoulders/) | Tall, condensed letters drawn for the city of Chicago, for events and large figures. |
 | [Bitter](https://glowyx-ui.com/docs/fonts/font-bitter/) | A slab serif made for comfortable reading, even on small screens. |
 | [Bodoni Moda](https://glowyx-ui.com/docs/fonts/font-bodoni-moda/) | Hairlines against strong stems, for fashion titles at very large sizes. |
+| [Bona Nova](https://glowyx-ui.com/docs/fonts/font-bona-nova/) | A cursive roman by the man who drew Poland's banknotes. |
 | [Bookish Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-bookish/) | Soft Fraunces titles over plain Source Sans text, for blogs, food and crafts. |
 | [Bricolage Grotesque](https://glowyx-ui.com/docs/fonts/font-bricolage-grotesque/) | An expressive grotesque whose odd joints show at large sizes. |
+| [Brygada 1918](https://glowyx-ui.com/docs/fonts/font-brygada-1918/) | A forgotten Polish typeface, rebuilt from metal matrices found in a museum. |
 | [Cabin](https://glowyx-ui.com/docs/fonts/font-cabin/) | A humanist sans in the English line of Edward Johnston and Eric Gill. |
 | [Cairo](https://glowyx-ui.com/docs/fonts/font-cairo/) | A modern Arabic sans for headings and brands, with Latin that fits beside it. |
 | [Cantarell](https://glowyx-ui.com/docs/fonts/font-cantarell/) | A wide humanist sans that long served as the face of the GNOME desktop. |
+| [Cardo](https://glowyx-ui.com/docs/fonts/font-cardo/) | An old-style serif for classicists, with ancient Greek and Hebrew. |
 | [Carlito](https://glowyx-ui.com/docs/fonts/font-carlito/) | Lato cut to the widths of Calibri, so that documents keep their lines. |
 | [Cascadia Code](https://glowyx-ui.com/docs/fonts/font-cascadia-code/) | Microsoft's terminal font, with ligatures and letters for Arabic and Hebrew. |
+| [Castoro](https://glowyx-ui.com/docs/fonts/font-castoro/) | A Dutch-flavoured serif with the accents that transcribing Sanskrit needs. |
 | [Caveat](https://glowyx-ui.com/docs/fonts/font-caveat/) | Quick handwriting for notes, arrows and remarks beside a picture. |
 | [Chivo](https://glowyx-ui.com/docs/fonts/font-chivo/) | A firm grotesque with short tails, elegant in text and hard-hitting in black. |
 | [Chivo Mono](https://glowyx-ui.com/docs/fonts/font-chivo-mono/) | A solid grotesque on a fixed width, from hairline to black. |
@@ -605,15 +612,18 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Cormorant Garamond](https://glowyx-ui.com/docs/fonts/font-cormorant-garamond/) | A delicate display serif with tiny small letters, for sizes from 24 px. |
 | [Courier Prime](https://glowyx-ui.com/docs/fonts/font-courier-prime/) | A typewriter face in the measure of Courier, for screenplays and letters. |
 | [Cousine](https://glowyx-ui.com/docs/fonts/font-cousine/) | A mono with the exact widths of Courier New, but with sturdier strokes. |
+| [Crimson Pro](https://glowyx-ui.com/docs/fonts/font-crimson-pro/) | An old-style serif for books, small on the line and calm in long chapters. |
 | [Cutive Mono](https://glowyx-ui.com/docs/fonts/font-cutive-mono/) | A thin electric-typewriter face with wide slabs, after IBM's Executive. |
 | [Dancing Script](https://glowyx-ui.com/docs/fonts/font-dancing-script/) | A lively script with letters that bounce, for invitations and small shops. |
 | [Didact Gothic](https://glowyx-ui.com/docs/fonts/font-didact-gothic/) | Letters in the shapes that primary schools teach, with a one-storey a. |
 | [DM Mono](https://glowyx-ui.com/docs/fonts/font-dm-mono/) | The quiet fixed-width partner to DM Sans, in regular and medium. |
 | [DM Sans](https://glowyx-ui.com/docs/fonts/font-dm-sans/) | A low-contrast geometric sans, drawn for small text as well as headings. |
 | [DM Serif Display](https://glowyx-ui.com/docs/fonts/font-dm-serif-display/) | A confident, high-contrast serif in one weight, for headlines and menus. |
+| [Domine](https://glowyx-ui.com/docs/fonts/font-domine/) | A square-shouldered text serif, tuned for body text on ordinary screens. |
 | [Dosis](https://glowyx-ui.com/docs/fonts/font-dosis/) | A narrow, round-ended sans, slim in its light weights. |
 | [Doto](https://glowyx-ui.com/docs/fonts/font-doto/) | Letters made of dots, like a departure board, for clocks and big figures. |
 | [EB Garamond](https://glowyx-ui.com/docs/fonts/font-eb-garamond/) | A revival of Garamond's 16th-century book face, with rich small details. |
+| [Eczar](https://glowyx-ui.com/docs/fonts/font-eczar/) | A dark, vigorous serif for Latin, Greek and Devanagari side by side. |
 | [Editorial Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-editorial/) | Elegant Playfair titles with warm Lato text, for magazines and travel. |
 | [Elegant Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-elegant/) | Fine Cormorant titles over light Raleway, for hotels and weddings. |
 | [Enterprise Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-enterprise/) | IBM Plex for text, code and Arabic, for large tools and reports. |
@@ -621,6 +631,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Essay Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-essay/) | Newsreader from title to footnote, for essays and newsletters. |
 | [Exo 2](https://glowyx-ui.com/docs/fonts/font-exo-2/) | A technical, slightly squared sans with an italic drawn for each weight. |
 | [Familjen Grotesk](https://glowyx-ui.com/docs/fonts/font-familjen-grotesk/) | A Stockholm grotesque with notches that keep small text clear. |
+| [Faustina](https://glowyx-ui.com/docs/fonts/font-faustina/) | A news serif with firm serifs and a tall x-height, for articles and books. |
 | [Figtree](https://glowyx-ui.com/docs/fonts/font-figtree/) | A simple, cheerful sans in a small file, for apps and start pages. |
 | [Fira Code](https://glowyx-ui.com/docs/fonts/font-fira-code/) | A code font that joins arrows and comparisons into single signs. |
 | [Fira Mono](https://glowyx-ui.com/docs/fonts/font-fira-mono/) | The code font of Mozilla's Fira family, before ligatures were added to it. |
@@ -633,7 +644,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Gallery Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-gallery/) | Wide Syne titles with calm Work Sans text, for portfolios and culture. |
 | [Geist](https://glowyx-ui.com/docs/fonts/font-geist/) | A crisp, even sans for developer sites, with a code font to match. |
 | [Geist Mono](https://glowyx-ui.com/docs/fonts/font-geist-mono/) | A precise fixed-width partner to Geist, for code, figures and small labels. |
+| [Gelasio](https://glowyx-ui.com/docs/fonts/font-gelasio/) | A French transitional serif with the exact widths of Georgia. |
+| [Gentium Plus](https://glowyx-ui.com/docs/fonts/font-gentium-plus/) | A serif for nearly every language in Latin, Greek or Cyrillic letters. |
 | [Geologica](https://glowyx-ui.com/docs/fonts/font-geologica/) | A wide, open sans whose terminals can be set sharper or slanted by axes. |
+| [GFS Didot](https://glowyx-ui.com/docs/fonts/font-gfs-didot/) | Didot's Greek of 1805, still the usual look of a printed Greek book. |
 | [Golos Text](https://glowyx-ui.com/docs/fonts/font-golos-text/) | A closed, even sans commissioned for Russian state and social services. |
 | [Google Sans Code](https://glowyx-ui.com/docs/fonts/font-google-sans-code/) | Google's code font, round like its sans, with braces that stand clearly apart. |
 | [Google Sans Flex](https://glowyx-ui.com/docs/fonts/font-google-sans-flex/) | Google's sans, with axes for width, slant, roundness and size. |
@@ -641,11 +655,15 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Hanken Grotesk](https://glowyx-ui.com/docs/fonts/font-hanken-grotesk/) | A quiet sans in the classic manner, for agencies and portfolios. |
 | [Heebo](https://glowyx-ui.com/docs/fonts/font-heebo/) | Roboto's Latin with Hebrew letters to match, for apps in both. |
 | [Host Grotesk](https://glowyx-ui.com/docs/fonts/font-host-grotesk/) | A sans whose words keep their width when they turn bold. |
+| [Ibarra Real Nova](https://glowyx-ui.com/docs/fonts/font-ibarra-real-nova/) | A revival of the type of a famous Don Quixote, printed in Madrid in 1780. |
 | [IBM Plex Mono](https://glowyx-ui.com/docs/fonts/font-ibm-plex-mono/) | A code font with typewriter details and an italic of its own. |
 | [IBM Plex Sans](https://glowyx-ui.com/docs/fonts/font-ibm-plex-sans/) | An engineered sans with squared details, for enterprise tools and technical writing. |
 | [IBM Plex Sans Arabic](https://glowyx-ui.com/docs/fonts/font-ibm-plex-sans-arabic/) | The Arabic companion to IBM Plex Sans, for tools in two languages. |
+| [IBM Plex Serif](https://glowyx-ui.com/docs/fonts/font-ibm-plex-serif/) | A serif with an engineer's squared details, for reports and long documentation. |
+| [IM Fell English](https://glowyx-ui.com/docs/fonts/font-im-fell-english/) | A 17th-century Oxford type, with the ink spread of its printed pages kept. |
 | [Inclusive Sans](https://glowyx-ui.com/docs/fonts/font-inclusive-sans/) | A sans with a slashed zero and distinct letter pairs, for readable text. |
 | [Inconsolata](https://glowyx-ui.com/docs/fonts/font-inconsolata/) | A slim, clear code font that sets from half to double its normal width. |
+| [Inria Serif](https://glowyx-ui.com/docs/fonts/font-inria-serif/) | A French research institute's serif, geometric in its curves, sharp in its cuts. |
 | [Instrument Sans](https://glowyx-ui.com/docs/fonts/font-instrument-sans/) | A sharp, slightly playful sans that can also be set narrow. |
 | [Instrument Serif](https://glowyx-ui.com/docs/fonts/font-instrument-serif/) | A narrow display serif in one weight, for large headlines on launch pages. |
 | [Intel One Mono](https://glowyx-ui.com/docs/fonts/font-intel-one-mono/) | A code font drawn with and for developers who see poorly. |
@@ -662,7 +680,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Launch Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-launch/) | A narrow serif headline over its sister sans, for landing pages. |
 | [League Spartan](https://glowyx-ui.com/docs/fonts/font-league-spartan/) | A bold, tightly set geometric sans after American type of the early 20th century. |
 | [Lexend](https://glowyx-ui.com/docs/fonts/font-lexend/) | A widely spaced sans designed to make short texts easier to read. |
+| [Libertinus Serif](https://glowyx-ui.com/docs/fonts/font-libertinus-serif/) | The heir of Linux Libertine, for papers that would else be set in Times. |
 | [Libre Baskerville](https://glowyx-ui.com/docs/fonts/font-libre-baskerville/) | A wide Baskerville made for body text, for law, universities and letters. |
+| [Libre Bodoni](https://glowyx-ui.com/docs/fonts/font-libre-bodoni/) | The American Bodoni of the early 1900s, sturdy enough for short texts. |
+| [Libre Caslon Text](https://glowyx-ui.com/docs/fonts/font-libre-caslon-text/) | Caslon tuned for body text at 16 px, with a high x-height. |
 | [Libre Franklin](https://glowyx-ui.com/docs/fonts/font-libre-franklin/) | A free reading of Franklin Gothic, the American news sans of 1912. |
 | [Lilex](https://glowyx-ui.com/docs/fonts/font-lilex/) | IBM Plex Mono with ligatures, Greek and an axis for its weight. |
 | [Limelight](https://glowyx-ui.com/docs/fonts/font-limelight/) | Theatre-poster letters in the style of the 1920s, for cinemas and bars. |
@@ -686,6 +707,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [National Park](https://glowyx-ui.com/docs/fonts/font-national-park/) | Letters after the routed wooden signs of America's national parks. |
 | [Newsreader](https://glowyx-ui.com/docs/fonts/font-newsreader/) | A text serif drawn for news, essays and newsletters read on screens. |
 | [Newsroom Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-newsroom/) | Firm sans headlines over a reading serif, for news and long articles. |
+| [Noticia Text](https://glowyx-ui.com/docs/fonts/font-noticia-text/) | A sturdy news serif with large letters, made for reading on phones. |
 | [Noto Naskh Arabic](https://glowyx-ui.com/docs/fonts/font-noto-naskh-arabic/) | Arabic in the traditional naskh style, for articles and longer texts. |
 | [Noto Nastaliq Urdu](https://glowyx-ui.com/docs/fonts/font-noto-nastaliq-urdu/) | Urdu in its hanging, sloping nastaliq hand; give its lines plenty of height. |
 | [Noto Sans](https://glowyx-ui.com/docs/fonts/font-noto-sans/) | An even sans for sites in many languages, with a sister font for most scripts. |
@@ -720,6 +742,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Noto Serif TC](https://glowyx-ui.com/docs/fonts/font-noto-serif-tc/) | A Mingti serif for books and articles in traditional Chinese. |
 | [Nunito](https://glowyx-ui.com/docs/fonts/font-nunito/) | A soft sans with rounded ends, for learning, health and families. |
 | [Nunito Sans](https://glowyx-ui.com/docs/fonts/font-nunito-sans/) | The plain-ended sister of Nunito, for longer texts under its rounded titles. |
+| [Old Standard TT](https://glowyx-ui.com/docs/fonts/font-old-standard-tt/) | The modern serif of textbooks from around 1900, thin strokes and all. |
 | [Onest](https://glowyx-ui.com/docs/fonts/font-onest/) | A sans that treats Latin and Cyrillic as equals, for interfaces and texts. |
 | [Open Sans](https://glowyx-ui.com/docs/fonts/font-open-sans/) | An open, friendly sans for body text, services and emails. |
 | [Orbitron](https://glowyx-ui.com/docs/fonts/font-orbitron/) | Squared, futuristic letters for games, clocks and control rooms. |
@@ -731,7 +754,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Pacifico](https://glowyx-ui.com/docs/fonts/font-pacifico/) | A round brush script with a holiday mood, for names and short signs. |
 | [Parkinsans](https://glowyx-ui.com/docs/fonts/font-parkinsans/) | A geometric sans with quirks, drawn for a British charity. |
 | [Permanent Marker](https://glowyx-ui.com/docs/fonts/font-permanent-marker/) | Thick felt-pen letters, for a strong word on a sign or label. |
+| [Petrona](https://glowyx-ui.com/docs/fonts/font-petrona/) | A compact text serif with playful, brush-like endings. |
+| [Piazzolla](https://glowyx-ui.com/docs/fonts/font-piazzolla/) | A tight, angular serif that saves space in newspapers. |
 | [Pixelify Sans](https://glowyx-ui.com/docs/fonts/font-pixelify-sans/) | Pixel letters that stay readable in the headings of games and retro pages. |
+| [Platypi](https://glowyx-ui.com/docs/fonts/font-platypi/) | A text serif with sharp, heavy wedges, as odd a mix as the platypus. |
+| [Playfair](https://glowyx-ui.com/docs/fonts/font-playfair/) | The younger Playfair, with an optical-size axis from footnotes to posters. |
 | [Playfair Display](https://glowyx-ui.com/docs/fonts/font-playfair-display/) | A high-contrast serif for elegant titles; too fine for small text. |
 | [Playwrite US Modern](https://glowyx-ui.com/docs/fonts/font-playwrite-us-modern/) | A joined school hand as taught in the US, for writing exercises. |
 | [Plus Jakarta Sans](https://glowyx-ui.com/docs/fonts/font-plus-jakarta-sans/) | A round, modern sans with lively shapes, for consumer apps and landing pages. |
@@ -739,8 +766,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Poster Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-poster/) | Tall capitals over plain Open Sans, for events, sport and film. |
 | [PT Mono](https://glowyx-ui.com/docs/fonts/font-pt-mono/) | A fixed-width face for Russian forms, tables and worksheets. |
 | [PT Sans](https://glowyx-ui.com/docs/fonts/font-pt-sans/) | A sans made for the languages of Russia, clear on signs, forms and screens. |
+| [PT Serif](https://glowyx-ui.com/docs/fonts/font-pt-serif/) | The reading partner of PT Sans, with sturdy slabs for Cyrillic and Latin. |
 | [Public Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-public/) | Slab titles over a neutral sans, for public services and reports. |
 | [Public Sans](https://glowyx-ui.com/docs/fonts/font-public-sans/) | A strong, neutral sans made by the US government for its own websites. |
+| [Quattrocento](https://glowyx-ui.com/docs/fonts/font-quattrocento/) | A sober, wide roman after Renaissance lettering, clear at small sizes. |
 | [Quattrocento Sans](https://glowyx-ui.com/docs/fonts/font-quattrocento-sans/) | A light, classical sans with wide letters and delicate details. |
 | [Questrial](https://glowyx-ui.com/docs/fonts/font-questrial/) | A light, circular sans in one weight, with a one-storey a. |
 | [Quicksand](https://glowyx-ui.com/docs/fonts/font-quicksand/) | A light sans of circles and rounded ends, for short words from 16 px. |
@@ -756,6 +785,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Roboto Condensed](https://glowyx-ui.com/docs/fonts/font-roboto-condensed/) | A narrow Roboto for dense tables, timetables and chart labels. |
 | [Roboto Flex](https://glowyx-ui.com/docs/fonts/font-roboto-flex/) | Roboto with thirteen axes, down to the height of single parts of its letters. |
 | [Roboto Mono](https://glowyx-ui.com/docs/fonts/font-roboto-mono/) | The fixed-width member of the Roboto family, for code and columns of figures. |
+| [Roboto Serif](https://glowyx-ui.com/docs/fonts/font-roboto-serif/) | Roboto's reading face, with widths and optical sizes up to large headlines. |
 | [Roboto Slab](https://glowyx-ui.com/docs/fonts/font-roboto-slab/) | A geometric slab serif with an open rhythm, for headings and technical blogs. |
 | [Rubik](https://glowyx-ui.com/docs/fonts/font-rubik/) | A sans with slightly rounded corners, for games and sites in Hebrew. |
 | [Saira](https://glowyx-ui.com/docs/fonts/font-saira/) | A squared sans that sets from half its normal width to a quarter more. |
@@ -767,6 +797,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Sofia Sans](https://glowyx-ui.com/docs/fonts/font-sofia-sans/) | The city of Sofia's sans, with squared curves and three alphabets. |
 | [Sometype Mono](https://glowyx-ui.com/docs/fonts/font-sometype-mono/) | A clear, wide mono from a Japanese studio, for code and columns. |
 | [Sora](https://glowyx-ui.com/docs/fonts/font-sora/) | A wide sans with a high x-height, drawn for a Japanese technology project. |
+| [Sorts Mill Goudy](https://glowyx-ui.com/docs/fonts/font-sorts-mill-goudy/) | A revival of Goudy Oldstyle, soft and slightly irregular, in one weight. |
 | [Source Code Pro](https://glowyx-ui.com/docs/fonts/font-source-code-pro/) | A quiet code font that keeps signs such as 0 and O, or 1 and l, well apart. |
 | [Source Sans 3](https://glowyx-ui.com/docs/fonts/font-source-sans-3/) | A plain working sans for forms, reports and long documentation. |
 | [Source Serif 4](https://glowyx-ui.com/docs/fonts/font-source-serif-4/) | A sober reading serif with shapes for captions, text and headlines. |
@@ -792,10 +823,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Varela Round](https://glowyx-ui.com/docs/fonts/font-varela-round/) | A round-ended sans in one weight, for soft labels and friendly headings. |
 | [Vazirmatn](https://glowyx-ui.com/docs/fonts/font-vazirmatn/) | A Persian and Arabic sans for screens, with Latin letters included. |
 | [Victor Mono](https://glowyx-ui.com/docs/fonts/font-victor-mono/) | A slim code font whose italics join up like handwriting. |
+| [Vollkorn](https://glowyx-ui.com/docs/fonts/font-vollkorn/) | A dark, hearty text serif whose name is German for wholemeal. |
 | [Wix Madefor Text](https://glowyx-ui.com/docs/fonts/font-wix-madefor-text/) | A sans drawn for the controls of a website builder, with cursive italics. |
 | [Work Sans](https://glowyx-ui.com/docs/fonts/font-work-sans/) | A sans after early grotesques, tuned for body text from 14 to 48 px. |
 | [Xanh Mono](https://glowyx-ui.com/docs/fonts/font-xanh-mono/) | A fixed-width face with the contrast of a book serif and a flowing italic. |
 | [Young Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-young/) | Plus Jakarta Sans throughout, with bold weights to carry the titles. |
+| [Yrsa](https://glowyx-ui.com/docs/fonts/font-yrsa/) | A small-bodied serif for long reading in Central European languages. |
 | [Ysabeau](https://glowyx-ui.com/docs/fonts/font-ysabeau/) | Garamond without its serifs, light and wide, with old-style figures. |
 | [Zen Kaku Gothic New](https://glowyx-ui.com/docs/fonts/font-zen-kaku-gothic-new/) | A calm Japanese gothic with a classic touch, for brands and portfolios. |
 | [Zilla Slab](https://glowyx-ui.com/docs/fonts/font-zilla-slab/) | A smooth slab serif with a technical air, for headings and reports. |

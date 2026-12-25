@@ -5152,6 +5152,22 @@
       }
     },
     {
+      "name": "font-alegreya",
+      "type": "registry:font",
+      "title": "Alegreya",
+      "description": "A lively serif made for novels, with a calligrapher's rhythm.",
+      "files": [],
+      "font": {
+        "family": "'Alegreya Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Alegreya",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/alegreya"
+      }
+    },
+    {
       "name": "font-alegreya-sans",
       "type": "registry:font",
       "title": "Alegreya Sans",
@@ -5199,6 +5215,22 @@
         "subsets": ["arabic", "latin"],
         "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/amiri"
+      }
+    },
+    {
+      "name": "font-andada-pro",
+      "type": "registry:font",
+      "title": "Andada Pro",
+      "description": "A soft slab serif made for texts in Spanish and Guaraní.",
+      "files": [],
+      "font": {
+        "family": "'Andada Pro Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Andada_Pro",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/andada-pro"
       }
     },
     {
@@ -5409,6 +5441,22 @@
       }
     },
     {
+      "name": "font-baskervville",
+      "type": "registry:font",
+      "title": "Baskervville",
+      "description": "A French reading of Baskerville, sold in Strasbourg in the 19th century.",
+      "files": [],
+      "font": {
+        "family": "'Baskervville Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Baskervville",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/baskervville"
+      }
+    },
+    {
       "name": "font-be-vietnam-pro",
       "type": "registry:font",
       "title": "Be Vietnam Pro",
@@ -5490,6 +5538,23 @@
       }
     },
     {
+      "name": "font-bona-nova",
+      "type": "registry:font",
+      "title": "Bona Nova",
+      "description": "A cursive roman by the man who drew Poland's banknotes.",
+      "files": [],
+      "font": {
+        "family": "'Bona Nova', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Bona_Nova",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/bona-nova"
+      }
+    },
+    {
       "name": "font-pairing-bookish",
       "type": "registry:font",
       "title": "Bookish Pairing",
@@ -5519,6 +5584,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/bricolage-grotesque"
+      }
+    },
+    {
+      "name": "font-brygada-1918",
+      "type": "registry:font",
+      "title": "Brygada 1918",
+      "description": "A forgotten Polish typeface, rebuilt from metal matrices found in a museum.",
+      "files": [],
+      "font": {
+        "family": "'Brygada 1918 Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Brygada_1918",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/brygada-1918"
       }
     },
     {
@@ -5569,6 +5650,23 @@
       }
     },
     {
+      "name": "font-cardo",
+      "type": "registry:font",
+      "title": "Cardo",
+      "description": "An old-style serif for classicists, with ancient Greek and Hebrew.",
+      "files": [],
+      "font": {
+        "family": "'Cardo', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Cardo",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/cardo"
+      }
+    },
+    {
       "name": "font-carlito",
       "type": "registry:font",
       "title": "Carlito",
@@ -5598,6 +5696,22 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/cascadia-code"
+      }
+    },
+    {
+      "name": "font-castoro",
+      "type": "registry:font",
+      "title": "Castoro",
+      "description": "A Dutch-flavoured serif with the accents that transcribing Sanskrit needs.",
+      "files": [],
+      "font": {
+        "family": "'Castoro Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Castoro",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/castoro"
       }
     },
     {
@@ -5766,6 +5880,22 @@
       }
     },
     {
+      "name": "font-crimson-pro",
+      "type": "registry:font",
+      "title": "Crimson Pro",
+      "description": "An old-style serif for books, small on the line and calm in long chapters.",
+      "files": [],
+      "font": {
+        "family": "'Crimson Pro Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Crimson_Pro",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/crimson-pro"
+      }
+    },
+    {
       "name": "font-cutive-mono",
       "type": "registry:font",
       "title": "Cutive Mono",
@@ -5864,6 +5994,22 @@
       }
     },
     {
+      "name": "font-domine",
+      "type": "registry:font",
+      "title": "Domine",
+      "description": "A square-shouldered text serif, tuned for body text on ordinary screens.",
+      "files": [],
+      "font": {
+        "family": "'Domine Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Domine",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/domine"
+      }
+    },
+    {
       "name": "font-dosis",
       "type": "registry:font",
       "title": "Dosis",
@@ -5920,6 +6066,22 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/eb-garamond"
+      }
+    },
+    {
+      "name": "font-eczar",
+      "type": "registry:font",
+      "title": "Eczar",
+      "description": "A dark, vigorous serif for Latin, Greek and Devanagari side by side.",
+      "files": [],
+      "font": {
+        "family": "'Eczar Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Eczar",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/eczar"
       }
     },
     {
@@ -6037,6 +6199,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/familjen-grotesk"
+      }
+    },
+    {
+      "name": "font-faustina",
+      "type": "registry:font",
+      "title": "Faustina",
+      "description": "A news serif with firm serifs and a tall x-height, for articles and books.",
+      "files": [],
+      "font": {
+        "family": "'Faustina Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Faustina",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/faustina"
       }
     },
     {
@@ -6244,6 +6422,39 @@
       }
     },
     {
+      "name": "font-gelasio",
+      "type": "registry:font",
+      "title": "Gelasio",
+      "description": "A French transitional serif with the exact widths of Georgia.",
+      "files": [],
+      "font": {
+        "family": "'Gelasio Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Gelasio",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/gelasio"
+      }
+    },
+    {
+      "name": "font-gentium-plus",
+      "type": "registry:font",
+      "title": "Gentium Plus",
+      "description": "A serif for nearly every language in Latin, Greek or Cyrillic letters.",
+      "files": [],
+      "font": {
+        "family": "'Gentium Plus', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Gentium_Plus",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/gentium-plus"
+      }
+    },
+    {
       "name": "font-geologica",
       "type": "registry:font",
       "title": "Geologica",
@@ -6256,6 +6467,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/geologica"
+      }
+    },
+    {
+      "name": "font-gfs-didot",
+      "type": "registry:font",
+      "title": "GFS Didot",
+      "description": "Didot's Greek of 1805, still the usual look of a printed Greek book.",
+      "files": [],
+      "font": {
+        "family": "'GFS Didot', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "GFS_Didot",
+        "variable": "--font-serif",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/gfs-didot"
       }
     },
     {
@@ -6368,6 +6596,22 @@
       }
     },
     {
+      "name": "font-ibarra-real-nova",
+      "type": "registry:font",
+      "title": "Ibarra Real Nova",
+      "description": "A revival of the type of a famous Don Quixote, printed in Madrid in 1780.",
+      "files": [],
+      "font": {
+        "family": "'Ibarra Real Nova Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Ibarra_Real_Nova",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/ibarra-real-nova"
+      }
+    },
+    {
       "name": "font-ibm-plex-mono",
       "type": "registry:font",
       "title": "IBM Plex Mono",
@@ -6417,6 +6661,40 @@
       }
     },
     {
+      "name": "font-ibm-plex-serif",
+      "type": "registry:font",
+      "title": "IBM Plex Serif",
+      "description": "A serif with an engineer's squared details, for reports and long documentation.",
+      "files": [],
+      "font": {
+        "family": "'IBM Plex Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "IBM_Plex_Serif",
+        "variable": "--font-serif",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/ibm-plex-serif"
+      }
+    },
+    {
+      "name": "font-im-fell-english",
+      "type": "registry:font",
+      "title": "IM Fell English",
+      "description": "A 17th-century Oxford type, with the ink spread of its printed pages kept.",
+      "files": [],
+      "font": {
+        "family": "'IM Fell English', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "IM_Fell_English",
+        "variable": "--font-serif",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/im-fell-english"
+      }
+    },
+    {
       "name": "font-inclusive-sans",
       "type": "registry:font",
       "title": "Inclusive Sans",
@@ -6458,6 +6736,23 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "font-inria-serif",
+      "type": "registry:font",
+      "title": "Inria Serif",
+      "description": "A French research institute's serif, geometric in its curves, sharp in its cuts.",
+      "files": [],
+      "font": {
+        "family": "'Inria Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Inria_Serif",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/inria-serif"
+      }
     },
     {
       "name": "font-instrument-sans",
@@ -6713,6 +7008,23 @@
       }
     },
     {
+      "name": "font-libertinus-serif",
+      "type": "registry:font",
+      "title": "Libertinus Serif",
+      "description": "The heir of Linux Libertine, for papers that would else be set in Times.",
+      "files": [],
+      "font": {
+        "family": "'Libertinus Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Libertinus_Serif",
+        "variable": "--font-serif",
+        "weight": ["400", "600", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/libertinus-serif"
+      }
+    },
+    {
       "name": "font-libre-baskerville",
       "type": "registry:font",
       "title": "Libre Baskerville",
@@ -6726,6 +7038,39 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/libre-baskerville"
+      }
+    },
+    {
+      "name": "font-libre-bodoni",
+      "type": "registry:font",
+      "title": "Libre Bodoni",
+      "description": "The American Bodoni of the early 1900s, sturdy enough for short texts.",
+      "files": [],
+      "font": {
+        "family": "'Libre Bodoni Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Libre_Bodoni",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/libre-bodoni"
+      }
+    },
+    {
+      "name": "font-libre-caslon-text",
+      "type": "registry:font",
+      "title": "Libre Caslon Text",
+      "description": "Caslon tuned for body text at 16 px, with a high x-height.",
+      "files": [],
+      "font": {
+        "family": "'Libre Caslon Text', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Libre_Caslon_Text",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/libre-caslon-text"
       }
     },
     {
@@ -7128,6 +7473,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/archivo"
+      }
+    },
+    {
+      "name": "font-noticia-text",
+      "type": "registry:font",
+      "title": "Noticia Text",
+      "description": "A sturdy news serif with large letters, made for reading on phones.",
+      "files": [],
+      "font": {
+        "family": "'Noticia Text', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noticia_Text",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/noticia-text"
       }
     },
     {
@@ -7684,6 +8046,23 @@
       }
     },
     {
+      "name": "font-old-standard-tt",
+      "type": "registry:font",
+      "title": "Old Standard TT",
+      "description": "The modern serif of textbooks from around 1900, thin strokes and all.",
+      "files": [],
+      "font": {
+        "family": "'Old Standard TT', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Old_Standard_TT",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/old-standard-tt"
+      }
+    },
+    {
       "name": "font-onest",
       "type": "registry:font",
       "title": "Onest",
@@ -7857,6 +8236,38 @@
       }
     },
     {
+      "name": "font-petrona",
+      "type": "registry:font",
+      "title": "Petrona",
+      "description": "A compact text serif with playful, brush-like endings.",
+      "files": [],
+      "font": {
+        "family": "'Petrona Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Petrona",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/petrona"
+      }
+    },
+    {
+      "name": "font-piazzolla",
+      "type": "registry:font",
+      "title": "Piazzolla",
+      "description": "A tight, angular serif that saves space in newspapers.",
+      "files": [],
+      "font": {
+        "family": "'Piazzolla Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Piazzolla",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/piazzolla"
+      }
+    },
+    {
       "name": "font-pixelify-sans",
       "type": "registry:font",
       "title": "Pixelify Sans",
@@ -7870,6 +8281,38 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/pixelify-sans"
+      }
+    },
+    {
+      "name": "font-platypi",
+      "type": "registry:font",
+      "title": "Platypi",
+      "description": "A text serif with sharp, heavy wedges, as odd a mix as the platypus.",
+      "files": [],
+      "font": {
+        "family": "'Platypi Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Platypi",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/platypi"
+      }
+    },
+    {
+      "name": "font-playfair",
+      "type": "registry:font",
+      "title": "Playfair",
+      "description": "The younger Playfair, with an optical-size axis from footnotes to posters.",
+      "files": [],
+      "font": {
+        "family": "'Playfair Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Playfair",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/playfair"
       }
     },
     {
@@ -7987,6 +8430,23 @@
       }
     },
     {
+      "name": "font-pt-serif",
+      "type": "registry:font",
+      "title": "PT Serif",
+      "description": "The reading partner of PT Sans, with sturdy slabs for Cyrillic and Latin.",
+      "files": [],
+      "font": {
+        "family": "'PT Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "PT_Serif",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/pt-serif"
+      }
+    },
+    {
       "name": "font-pairing-public",
       "type": "registry:font",
       "title": "Public Pairing",
@@ -8030,6 +8490,23 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "font-quattrocento",
+      "type": "registry:font",
+      "title": "Quattrocento",
+      "description": "A sober, wide roman after Renaissance lettering, clear at small sizes.",
+      "files": [],
+      "font": {
+        "family": "'Quattrocento', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Quattrocento",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/quattrocento"
+      }
     },
     {
       "name": "font-quattrocento-sans",
@@ -8264,6 +8741,22 @@
       }
     },
     {
+      "name": "font-roboto-serif",
+      "type": "registry:font",
+      "title": "Roboto Serif",
+      "description": "Roboto's reading face, with widths and optical sizes up to large headlines.",
+      "files": [],
+      "font": {
+        "family": "'Roboto Serif Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Roboto_Serif",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/roboto-serif"
+      }
+    },
+    {
       "name": "font-roboto-slab",
       "type": "registry:font",
       "title": "Roboto Slab",
@@ -8457,6 +8950,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/sora"
+      }
+    },
+    {
+      "name": "font-sorts-mill-goudy",
+      "type": "registry:font",
+      "title": "Sorts Mill Goudy",
+      "description": "A revival of Goudy Oldstyle, soft and slightly irregular, in one weight.",
+      "files": [],
+      "font": {
+        "family": "'Sorts Mill Goudy', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Sorts_Mill_Goudy",
+        "variable": "--font-serif",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/sorts-mill-goudy"
       }
     },
     {
@@ -8870,6 +9380,22 @@
       }
     },
     {
+      "name": "font-vollkorn",
+      "type": "registry:font",
+      "title": "Vollkorn",
+      "description": "A dark, hearty text serif whose name is German for wholemeal.",
+      "files": [],
+      "font": {
+        "family": "'Vollkorn Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Vollkorn",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/vollkorn"
+      }
+    },
+    {
       "name": "font-wix-madefor-text",
       "type": "registry:font",
       "title": "Wix Madefor Text",
@@ -8931,6 +9457,22 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/plus-jakarta-sans"
+      }
+    },
+    {
+      "name": "font-yrsa",
+      "type": "registry:font",
+      "title": "Yrsa",
+      "description": "A small-bodied serif for long reading in Central European languages.",
+      "files": [],
+      "font": {
+        "family": "'Yrsa Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Yrsa",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/yrsa"
       }
     },
     {
