@@ -5218,6 +5218,23 @@
       }
     },
     {
+      "name": "font-anonymous-pro",
+      "type": "registry:font",
+      "title": "Anonymous Pro",
+      "description": "A coder's font after a Macintosh bitmap of the 1990s, with a slashed zero.",
+      "files": [],
+      "font": {
+        "family": "'Anonymous Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Anonymous_Pro",
+        "variable": "--font-mono",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/anonymous-pro"
+      }
+    },
+    {
       "name": "font-anton",
       "type": "registry:font",
       "title": "Anton",
@@ -5327,6 +5344,22 @@
       }
     },
     {
+      "name": "font-azeret-mono",
+      "type": "registry:font",
+      "title": "Azeret Mono",
+      "description": "A wide, even mono after the letters that scanners read, in nine weights.",
+      "files": [],
+      "font": {
+        "family": "'Azeret Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Azeret_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/azeret-mono"
+      }
+    },
+    {
       "name": "font-b612",
       "type": "registry:font",
       "title": "B612",
@@ -5340,6 +5373,23 @@
         "weight": ["400", "700"],
         "subsets": ["latin"],
         "dependency": "@fontsource/b612"
+      }
+    },
+    {
+      "name": "font-b612-mono",
+      "type": "registry:font",
+      "title": "B612 Mono",
+      "description": "The fixed-width cockpit face of Airbus, for figures that must not be misread.",
+      "files": [],
+      "font": {
+        "family": "'B612 Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "B612_Mono",
+        "variable": "--font-mono",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/b612-mono"
       }
     },
     {
@@ -5582,6 +5632,22 @@
       }
     },
     {
+      "name": "font-chivo-mono",
+      "type": "registry:font",
+      "title": "Chivo Mono",
+      "description": "A solid grotesque on a fixed width, from hairline to black.",
+      "files": [],
+      "font": {
+        "family": "'Chivo Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Chivo_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/chivo-mono"
+      }
+    },
+    {
       "name": "font-cinzel",
       "type": "registry:font",
       "title": "Cinzel",
@@ -5683,6 +5749,40 @@
       }
     },
     {
+      "name": "font-cousine",
+      "type": "registry:font",
+      "title": "Cousine",
+      "description": "A mono with the exact widths of Courier New, but with sturdier strokes.",
+      "files": [],
+      "font": {
+        "family": "'Cousine', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Cousine",
+        "variable": "--font-mono",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/cousine"
+      }
+    },
+    {
+      "name": "font-cutive-mono",
+      "type": "registry:font",
+      "title": "Cutive Mono",
+      "description": "A thin electric-typewriter face with wide slabs, after IBM's Executive.",
+      "files": [],
+      "font": {
+        "family": "'Cutive Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Cutive_Mono",
+        "variable": "--font-mono",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/cutive-mono"
+      }
+    },
+    {
       "name": "font-dancing-script",
       "type": "registry:font",
       "title": "Dancing Script",
@@ -5712,6 +5812,23 @@
         "weight": ["400"],
         "subsets": ["latin"],
         "dependency": "@fontsource/didact-gothic"
+      }
+    },
+    {
+      "name": "font-dm-mono",
+      "type": "registry:font",
+      "title": "DM Mono",
+      "description": "The quiet fixed-width partner to DM Sans, in regular and medium.",
+      "files": [],
+      "font": {
+        "family": "'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "DM_Mono",
+        "variable": "--font-mono",
+        "weight": ["400", "500"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/dm-mono"
       }
     },
     {
@@ -5954,6 +6071,23 @@
       }
     },
     {
+      "name": "font-fira-mono",
+      "type": "registry:font",
+      "title": "Fira Mono",
+      "description": "The code font of Mozilla's Fira family, before ligatures were added to it.",
+      "files": [],
+      "font": {
+        "family": "'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Fira_Mono",
+        "variable": "--font-mono",
+        "weight": ["400", "500", "700"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/fira-mono"
+      }
+    },
+    {
       "name": "font-fira-sans",
       "type": "registry:font",
       "title": "Fira Sans",
@@ -6140,6 +6274,22 @@
       }
     },
     {
+      "name": "font-google-sans-code",
+      "type": "registry:font",
+      "title": "Google Sans Code",
+      "description": "Google's code font, round like its sans, with braces that stand clearly apart.",
+      "files": [],
+      "font": {
+        "family": "'Google Sans Code Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Google_Sans_Code",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/google-sans-code"
+      }
+    },
+    {
       "name": "font-google-sans-flex",
       "type": "registry:font",
       "title": "Google Sans Flex",
@@ -6282,6 +6432,22 @@
       }
     },
     {
+      "name": "font-inconsolata",
+      "type": "registry:font",
+      "title": "Inconsolata",
+      "description": "A slim, clear code font that sets from half to double its normal width.",
+      "files": [],
+      "font": {
+        "family": "'Inconsolata Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Inconsolata",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/inconsolata"
+      }
+    },
+    {
       "name": "inline-list",
       "type": "registry:ui",
       "title": "Inline List",
@@ -6323,6 +6489,22 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/instrument-serif"
+      }
+    },
+    {
+      "name": "font-intel-one-mono",
+      "type": "registry:font",
+      "title": "Intel One Mono",
+      "description": "A code font drawn with and for developers who see poorly.",
+      "files": [],
+      "font": {
+        "family": "'Intel One Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Intel_One_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/intel-one-mono"
       }
     },
     {
@@ -6436,6 +6618,22 @@
       }
     },
     {
+      "name": "font-kode-mono",
+      "type": "registry:font",
+      "title": "Kode Mono",
+      "description": "An angular code font whose corners can be rounded along an axis.",
+      "files": [],
+      "font": {
+        "family": "'Kode Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Kode_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/kode-mono"
+      }
+    },
+    {
       "name": "font-kumbh-sans",
       "type": "registry:font",
       "title": "Kumbh Sans",
@@ -6546,6 +6744,22 @@
       }
     },
     {
+      "name": "font-lilex",
+      "type": "registry:font",
+      "title": "Lilex",
+      "description": "IBM Plex Mono with ligatures, Greek and an axis for its weight.",
+      "files": [],
+      "font": {
+        "family": "'Lilex Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Lilex",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/lilex"
+      }
+    },
+    {
       "name": "font-limelight",
       "type": "registry:font",
       "title": "Limelight",
@@ -6645,6 +6859,39 @@
         "subsets": ["latin"],
         "selector": "[lang|=\"zh-Hant\"], [lang|=\"zh-TW\"], [lang|=\"zh-HK\"], [lang|=\"zh-MO\"], [lang|=\"zh-Hant\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-TW\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-HK\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-MO\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/lxgw-wenkai-tc"
+      }
+    },
+    {
+      "name": "font-m-plus-1-code",
+      "type": "registry:font",
+      "title": "M PLUS 1 Code",
+      "description": "A code font whose Japanese signs are exactly twice as wide as its Latin ones.",
+      "files": [],
+      "font": {
+        "family": "'M PLUS 1 Code Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "M_PLUS_1_Code",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/m-plus-1-code"
+      }
+    },
+    {
+      "name": "font-major-mono-display",
+      "type": "registry:font",
+      "title": "Major Mono Display",
+      "description": "Small letters as thin capitals, capitals as constructivist signs, all of one width.",
+      "files": [],
+      "font": {
+        "family": "'Major Mono Display', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Major_Mono_Display",
+        "variable": "--font-mono",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/major-mono-display"
       }
     },
     {
@@ -6816,6 +7063,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/mulish"
+      }
+    },
+    {
+      "name": "font-nanum-gothic-coding",
+      "type": "registry:font",
+      "title": "Nanum Gothic Coding",
+      "description": "A code font in which Hangul and Latin letters line up in columns.",
+      "files": [],
+      "font": {
+        "family": "'Nanum Gothic Coding', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Nanum_Gothic_Coding",
+        "variable": "--font-mono",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/nanum-gothic-coding"
       }
     },
     {
@@ -7512,6 +7776,22 @@
       }
     },
     {
+      "name": "font-overpass-mono",
+      "type": "registry:font",
+      "title": "Overpass Mono",
+      "description": "The road-sign letters of Overpass on a fixed width, for code and codes.",
+      "files": [],
+      "font": {
+        "family": "'Overpass Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Overpass_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/overpass-mono"
+      }
+    },
+    {
       "name": "font-oxygen",
       "type": "registry:font",
       "title": "Oxygen",
@@ -7671,6 +7951,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/bebas-neue"
+      }
+    },
+    {
+      "name": "font-pt-mono",
+      "type": "registry:font",
+      "title": "PT Mono",
+      "description": "A fixed-width face for Russian forms, tables and worksheets.",
+      "files": [],
+      "font": {
+        "family": "'PT Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "PT_Mono",
+        "variable": "--font-mono",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/pt-mono"
       }
     },
     {
@@ -7844,6 +8141,22 @@
       }
     },
     {
+      "name": "font-red-hat-mono",
+      "type": "registry:font",
+      "title": "Red Hat Mono",
+      "description": "Red Hat's fixed-width face, whose round shapes match its brand sans.",
+      "files": [],
+      "font": {
+        "family": "'Red Hat Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Red_Hat_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/red-hat-mono"
+      }
+    },
+    {
       "name": "font-red-hat-text",
       "type": "registry:font",
       "title": "Red Hat Text",
@@ -7856,6 +8169,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/red-hat-text"
+      }
+    },
+    {
+      "name": "font-reddit-mono",
+      "type": "registry:font",
+      "title": "Reddit Mono",
+      "description": "A humanist mono from Reddit, for code between ordinary comments.",
+      "files": [],
+      "font": {
+        "family": "'Reddit Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Reddit_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/reddit-mono"
       }
     },
     {
@@ -8041,6 +8370,23 @@
       }
     },
     {
+      "name": "font-share-tech-mono",
+      "type": "registry:font",
+      "title": "Share Tech Mono",
+      "description": "A squared, narrow technical face in one weight, for readouts and labels.",
+      "files": [],
+      "font": {
+        "family": "'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Share_Tech_Mono",
+        "variable": "--font-mono",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/share-tech-mono"
+      }
+    },
+    {
       "name": "sidenote",
       "type": "registry:ui",
       "title": "Sidenote",
@@ -8080,6 +8426,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/sofia-sans"
+      }
+    },
+    {
+      "name": "font-sometype-mono",
+      "type": "registry:font",
+      "title": "Sometype Mono",
+      "description": "A clear, wide mono from a Japanese studio, for code and columns.",
+      "files": [],
+      "font": {
+        "family": "'Sometype Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Sometype_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/sometype-mono"
       }
     },
     {
@@ -8241,6 +8603,22 @@
       }
     },
     {
+      "name": "font-spline-sans-mono",
+      "type": "registry:font",
+      "title": "Spline Sans Mono",
+      "description": "A cool fixed-width grotesque for order numbers, receipts and code.",
+      "files": [],
+      "font": {
+        "family": "'Spline Sans Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Spline_Sans_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/spline-sans-mono"
+      }
+    },
+    {
       "name": "font-stix-two-math",
       "type": "registry:font",
       "title": "STIX Two Math",
@@ -8397,6 +8775,22 @@
       }
     },
     {
+      "name": "font-ubuntu-sans-mono",
+      "type": "registry:font",
+      "title": "Ubuntu Sans Mono",
+      "description": "The terminal font of Ubuntu, with the same spurless letters as its sans.",
+      "files": [],
+      "font": {
+        "family": "'Ubuntu Sans Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Ubuntu_Sans_Mono",
+        "variable": "--font-mono",
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource-variable/ubuntu-sans-mono"
+      }
+    },
+    {
       "name": "font-unbounded",
       "type": "registry:font",
       "title": "Unbounded",
@@ -8503,6 +8897,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/work-sans"
+      }
+    },
+    {
+      "name": "font-xanh-mono",
+      "type": "registry:font",
+      "title": "Xanh Mono",
+      "description": "A fixed-width face with the contrast of a book serif and a flowing italic.",
+      "files": [],
+      "font": {
+        "family": "'Xanh Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "provider": "google",
+        "import": "Xanh_Mono",
+        "variable": "--font-mono",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "code, kbd, pre, samp",
+        "dependency": "@fontsource/xanh-mono"
       }
     },
     {
