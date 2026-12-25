@@ -1,8 +1,7 @@
 "use client";
 
-import { cn } from "cn";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { TextLink } from "../prose";
+import { SiteLink } from "../site-link";
 import { useFace } from "./faced";
 import { fitLine } from "./fit";
 import { type Row, useGallery } from "./gallery-context";
@@ -49,7 +48,10 @@ const SHOWN = 6;
 const listOf = (signs: readonly string[]) =>
   signs.length > SHOWN ? `${signs.slice(0, SHOWN).join(" ")} …` : signs.join(" ");
 
-/** One font of the gallery, in the visitor's words. Its height is known before the font is. */
+/**
+ * One font of the gallery, in the visitor's words. Its height is known before the font is. What it looks
+ * like stands in app/styles/fonts.css: as classes on every line it would weigh more than all else here.
+ */
 export function FontLine({ row, href, stack, facts, own }: FontLineProps) {
   const { text, missing: lacking, weight, shown, fit, rows, tell } = useGallery();
   const line = useRef<HTMLLIElement>(null);
@@ -66,45 +68,31 @@ export function FontLine({ row, href, stack, facts, own }: FontLineProps) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: measured again when one of these changes
   useLayoutEffect(() => {
     const element = sample.current;
-    // One that nobody sees is measured when it comes near: 130 fonts at once would hold up the typing.
+    // One that nobody sees is measured when it comes near: all at once would hold up the typing.
     if (!element || !here) return;
     if (state === "ready" && rows === 1) fitLine(element, words);
     else element.style.fontSize = "";
   }, [here, state, drawn, words, fit, rows]);
 
   return (
-    <li
-      ref={line}
-      hidden={shown !== null && !shown.has(row.id)}
-      className="font-line relative grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-1 border-border border-b py-3 hover:bg-muted/40 has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring @2xl:grid-cols-[11rem_minmax(0,1fr)] @2xl:items-center"
-    >
-      <div className="flex flex-wrap items-baseline gap-x-3 text-sm @2xl:flex-col">
-        <TextLink
-          href={withWords(href, text)}
-          className="font-line-link font-medium text-foreground no-underline after:absolute after:inset-0 hover:underline focus-visible:ring-0"
-        >
-          {row.title}
-        </TextLink>
-        <span className="text-muted-foreground tabular-nums">
-          {state === "failed" ? "Couldn't be loaded" : facts}
-        </span>
+    <li ref={line} hidden={shown !== null && !shown.has(row.id)} className="font-line">
+      <div>
+        <SiteLink href={withWords(href, text)}>{row.title}</SiteLink>
+        <span>{state === "failed" ? "Couldn't be loaded" : facts}</span>
         {missing.length > 0 ? (
-          <span className="font-medium">
+          <strong>
             {row.family.partial ? "Only a part of it is here" : `Has no ${listOf(missing)}`}
-          </span>
+          </strong>
         ) : null}
       </div>
       <span
         ref={sample}
         data-sample=""
+        data-ready={state === "ready" ? "" : undefined}
+        data-wraps={rows > 1 ? "" : undefined}
         lang={text ? undefined : own.lang}
         dir={text ? "auto" : own.rtl ? "rtl" : undefined}
-        style={{ fontFamily: stack, fontWeight: drawn, fontSynthesis: "none" }}
-        className={cn(
-          "block h-[calc(var(--line)*1.35*var(--rows))] overflow-x-clip text-start text-[length:var(--line)] leading-[1.35] motion-safe:transition-colors",
-          rows > 1 ? "wrap-anywhere" : "whitespace-nowrap",
-          state === "ready" ? "text-foreground" : "text-muted-foreground",
-        )}
+        style={{ fontFamily: stack, ...(drawn !== 400 && { fontWeight: drawn }) }}
       >
         <Marked text={words} missing={missing} />
       </span>

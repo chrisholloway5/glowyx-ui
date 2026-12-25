@@ -17,7 +17,8 @@ import { FontWeights } from "../fonts/font-weights";
 import { fontUses, italicSheet } from "../fonts/install";
 import { classTitles, type Family, isFamily, isLatin } from "../fonts/order";
 import { PairingWords, UseFonts, YourWords } from "../fonts/pairing-card";
-import { headlineAt, PairingSpecimen } from "../fonts/pairing-specimen";
+import { headlineAt, lookOf } from "../fonts/pairing-look";
+import { PairingSpecimen } from "../fonts/pairing-specimen";
 import { missingSigns, readSigns } from "../fonts/signs";
 import { LINE, ownSpecimen, passages, type Specimen, specimens } from "../fonts/specimens";
 import { headingWeight, weightName, weightRange, weightsOf } from "../fonts/weights";
@@ -438,7 +439,7 @@ export function PairingPage({ item }: { item: FontItem }) {
             <PairingWords own={headlineAt(at)} />
             <UseFonts id={item.id} title={item.title} />
           </div>
-          <PairingSpecimen item={item} byId={byId} at={at} words={YourWords} large />
+          <PairingSpecimen look={lookOf(item, byId, at)} words={YourWords} large />
         </Faced>
       }
       sections={[

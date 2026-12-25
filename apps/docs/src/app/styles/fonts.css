@@ -9,6 +9,67 @@ html:has([data-words-bar]) {
 }
 
 /*
+ * The lines of the gallery. These classes stand in the stylesheet and not on each line, because the page
+ * has five hundred of them.
+ */
+@layer components {
+  .font-line {
+    @apply relative grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-1 border-border border-b py-3 hover:bg-muted/40 has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring @2xl:grid-cols-[11rem_minmax(0,1fr)] @2xl:items-center;
+
+    & > div {
+      @apply flex flex-wrap items-baseline gap-x-3 text-sm @2xl:flex-col;
+    }
+
+    /* The whole line leads to the font's page. */
+    & a {
+      @apply rounded-sm font-medium underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:outline-hidden;
+    }
+
+    & a + span {
+      @apply text-muted-foreground tabular-nums;
+    }
+
+    & strong {
+      @apply font-medium;
+    }
+
+    & [data-sample] {
+      @apply block h-[calc(var(--line)*1.35*var(--rows))] overflow-x-clip whitespace-nowrap text-start font-normal text-[length:var(--line)] text-muted-foreground leading-[1.35] motion-safe:transition-colors;
+      font-synthesis: none;
+    }
+
+    & [data-ready] {
+      @apply text-foreground;
+    }
+
+    & [data-wraps] {
+      @apply wrap-anywhere whitespace-normal;
+    }
+  }
+
+  /* What stands under a pairing: its name, what it is for, and a button once there is script. */
+  .pairing-line {
+    @apply flex min-h-8 flex-wrap items-start justify-between gap-x-4 gap-y-2;
+
+    & > div {
+      @apply min-w-0 grow basis-52;
+    }
+
+    & h3 {
+      @apply font-medium;
+    }
+
+    & h3 a {
+      @apply rounded-sm underline underline-offset-4 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring;
+    }
+
+    & > div > p {
+      @apply text-muted-foreground text-sm;
+    }
+  }
+}
+
+/*
  * A line of the gallery that is far from the window isn't drawn, which keeps typing quick on an old
  * phone: each line is another font. It takes the height that it will have.
  */
@@ -18,7 +79,7 @@ html:has([data-words-bar]) {
 }
 
 /* The focus is drawn round the whole line, so the whole line comes into view with it. */
-.font-line-link {
+.font-line a {
   scroll-margin-block: calc(var(--line) * 0.7 * var(--rows) + 1rem);
 }
 
