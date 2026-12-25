@@ -28,7 +28,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (11) ·
-[Fonts and pairings](#fonts-and-pairings) (573) ·
+[Fonts and pairings](#fonts-and-pairings) (587) ·
 [Hooks](#hooks) (102)
 
 <!-- /sync:contents -->
@@ -582,6 +582,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Almarai](https://glowyx-ui.com/docs/fonts/font-almarai/) | A clear Arabic sans, wide in its small shapes, for screens and packages. |
 | [Alumni Sans](https://glowyx-ui.com/docs/fonts/font-alumni-sans/) | A narrow family that began as Impact and thinned out to a hairline. |
 | [Amatic SC](https://glowyx-ui.com/docs/fonts/font-amatic-sc/) | Tall, thin, hand-drawn capitals, with Hebrew and Cyrillic too. |
+| [Amharic Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-amharic/) | Gentium and Abyssinica, two book faces from SIL that keep the stroke of a pen. |
 | [Amiri](https://glowyx-ui.com/docs/fonts/font-amiri/) | A classical Arabic book face with full vowel signs, for poems and scripture. |
 | [Andada Pro](https://glowyx-ui.com/docs/fonts/font-andada-pro/) | A soft slab serif made for texts in Spanish and Guaraní. |
 | [Andika](https://glowyx-ui.com/docs/fonts/font-andika/) | A sans for people who learn to read, whose b, d, p and q each have their own shape. |
@@ -589,6 +590,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Anton](https://glowyx-ui.com/docs/fonts/font-anton/) | A single heavy, narrow weight after old adverts, for sale banners. |
 | [Antonio](https://glowyx-ui.com/docs/fonts/font-antonio/) | Anton refined, with thin and regular weights as well as bold. |
 | [Anybody](https://glowyx-ui.com/docs/fonts/font-anybody/) | A 1990s square sans that stretches from ultra-narrow to extra-wide. |
+| [Arabic Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-arabic/) | Montserrat with Alexandria, the Arabic that was drawn as its companion. |
 | [Arcade Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-arcade/) | Arcade capitals for a word or two, and squared, readable Exo 2 for the rest. |
 | [Architects Daughter](https://glowyx-ui.com/docs/fonts/font-architects-daughter/) | The squared letters that architects write on their drawings. |
 | [Archive Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-archive/) | Three PT sisters, drawn together for Latin and for all the Cyrillic of Russia. |
@@ -621,6 +623,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Battambang](https://glowyx-ui.com/docs/fonts/font-battambang/) | An upright Khmer text face after a font that Cambodia used in the 1990s. |
 | [Be Vietnam Pro](https://glowyx-ui.com/docs/fonts/font-be-vietnam-pro/) | A clean sans whose Vietnamese accents get as much care as its letters. |
 | [Bebas Neue](https://glowyx-ui.com/docs/fonts/font-bebas-neue/) | Tall, narrow capitals with no small letters, for short and loud headlines. |
+| [Bengali Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-bengali/) | Noto Serif in both scripts, with the same nine weights and two widths. |
 | [Berkshire Swash](https://glowyx-ui.com/docs/fonts/font-berkshire-swash/) | Bold letters with curled capitals, between a serif and a script. |
 | [Besley](https://glowyx-ui.com/docs/fonts/font-besley/) | A Clarendon in the manner of 1845, with soft corners and six weights. |
 | [Bevan](https://glowyx-ui.com/docs/fonts/font-bevan/) | A heavy 1930s advertising slab, remade in one weight with an italic. |
@@ -658,6 +661,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Charm](https://glowyx-ui.com/docs/fonts/font-charm/) | Thai written with a flat pen, swinging above and below the line. |
 | [Chewy](https://glowyx-ui.com/docs/fonts/font-chewy/) | Thick, soft letters like chewing gum, for toys and cartoons. |
 | [Chilanka](https://glowyx-ui.com/docs/fonts/font-chilanka/) | The common handwriting of Kerala, thin and round. |
+| [Chinese Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-chinese/) | Source Serif with the Chinese serif that was drawn around its Latin letters. |
 | [Chiron Hei HK](https://glowyx-ui.com/docs/fonts/font-chiron-hei-hk/) | A Chinese sans for Hong Kong, with the shapes that people there expect. |
 | [Chiron Sung HK](https://glowyx-ui.com/docs/fonts/font-chiron-sung-hk/) | A Chinese serif for Hong Kong, from extra light to black. |
 | [Chivo](https://glowyx-ui.com/docs/fonts/font-chivo/) | A firm grotesque with short tails, elegant in text and hard-hitting in black. |
@@ -758,6 +762,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Handset Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-handset/) | Fira was made for the small screens of phones, and its code font keeps the look. |
 | [Hanken Grotesk](https://glowyx-ui.com/docs/fonts/font-hanken-grotesk/) | A quiet sans in the classic manner, for agencies and portfolios. |
 | [Hanuman](https://glowyx-ui.com/docs/fonts/font-hanuman/) | A Khmer text face made to stand beside a Latin serif, in nine weights. |
+| [Hebrew Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-hebrew/) | Source Sans with Assistant, the Hebrew that was drawn around it. |
 | [Heebo](https://glowyx-ui.com/docs/fonts/font-heebo/) | Roboto's Latin with Hebrew letters to match, for apps in both. |
 | [Hepta Slab](https://glowyx-ui.com/docs/fonts/font-hepta-slab/) | A 19th-century antique slab, from hairline to very heavy. |
 | [Hind](https://glowyx-ui.com/docs/fonts/font-hind/) | A clear Devanagari sans made for app controls, open and evenly dark. |
@@ -766,7 +771,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Hind Mysuru](https://glowyx-ui.com/docs/fonts/font-hind-mysuru/) | The Kannada member of the Hind family, for controls and short texts. |
 | [Hind Siliguri](https://glowyx-ui.com/docs/fonts/font-hind-siliguri/) | The Bengali member of the Hind family, for controls and short texts. |
 | [Hind Vadodara](https://glowyx-ui.com/docs/fonts/font-hind-vadodara/) | The Gujarati member of the Hind family, for controls and short texts. |
+| [Hindi Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-hindi/) | Merriweather with Martel, a Devanagari with Merriweather for its Latin. |
 | [Homemade Apple](https://glowyx-ui.com/docs/fonts/font-homemade-apple/) | An old-fashioned joined pen hand, slanting and slightly shaky. |
+| [Hong Kong Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-hong-kong/) | Source Sans with Chiron Hei, a Hong Kong cut of the Chinese made to go with it. |
 | [Honk](https://glowyx-ui.com/docs/fonts/font-honk/) | The painted letters of Indian trucks, with their colours in the font. |
 | [Host Grotesk](https://glowyx-ui.com/docs/fonts/font-host-grotesk/) | A sans whose words keep their width when they turn bold. |
 | [Huninn](https://glowyx-ui.com/docs/fonts/font-huninn/) | A round-ended Chinese sans cut for Taiwan, with its phonetic signs. |
@@ -790,6 +797,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Italiana](https://glowyx-ui.com/docs/fonts/font-italiana/) | A thin, calligraphic roman with drawn-out joints, for magazine titles. |
 | [Itim](https://glowyx-ui.com/docs/fonts/font-itim/) | A round, casual Thai pen hand with loops, in one weight. |
 | [Jacquard 24](https://glowyx-ui.com/docs/fonts/font-jacquard-24/) | A pixel blackletter after a Berlin needlepoint alphabet of about 1880. |
+| [Japanese Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-japanese/) | Garamond and a mincho after an old Tokyo foundry: metal type on both sides. |
 | [Jersey 10](https://glowyx-ui.com/docs/fonts/font-jersey-10/) | A sporty pixel face that can be knitted, ten stitches to a capital. |
 | [JetBrains Mono](https://glowyx-ui.com/docs/fonts/font-jetbrains-mono/) | A code font with tall small letters, so code stays legible at small sizes. |
 | [Josefin Sans](https://glowyx-ui.com/docs/fonts/font-josefin-sans/) | A 1920s geometric sans with low small letters, for menus and invitations. |
@@ -810,6 +818,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Kavivanar](https://glowyx-ui.com/docs/fonts/font-kavivanar/) | A slanting Tamil handwriting, a little bold, with a Latin to match. |
 | [Klee One](https://glowyx-ui.com/docs/fonts/font-klee-one/) | A pencil-like Japanese textbook hand, calm enough for whole pages. |
 | [Kode Mono](https://glowyx-ui.com/docs/fonts/font-kode-mono/) | An angular code font whose corners can be rounded along an axis. |
+| [Korean Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-korean/) | Two neutral faces, Inter and Gothic A1, and code that keeps Hangul in columns. |
 | [Kosugi Maru](https://glowyx-ui.com/docs/fonts/font-kosugi-maru/) | A round Japanese gothic first made for Android, with Latin of half width. |
 | [Koulen](https://glowyx-ui.com/docs/fonts/font-koulen/) | Tall, bold Khmer headline letters, with Latin capitals to match. |
 | [Kumbh Sans](https://glowyx-ui.com/docs/fonts/font-kumbh-sans/) | A geometric sans whose small letters stand two thirds as high as its capitals. |
@@ -971,6 +980,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Patrick Hand](https://glowyx-ui.com/docs/fonts/font-patrick-hand/) | A designer's tidy handwriting, upright and easy to read in full sentences. |
 | [Patua One](https://glowyx-ui.com/docs/fonts/font-patua-one/) | A dark slab with curved serifs, for headings that stay soft. |
 | [Permanent Marker](https://glowyx-ui.com/docs/fonts/font-permanent-marker/) | Thick felt-pen letters, for a strong word on a sign or label. |
+| [Persian Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-persian/) | Roboto with Vazirmatn, whose own Latin letters are Roboto's. |
 | [Petrona](https://glowyx-ui.com/docs/fonts/font-petrona/) | A compact text serif with playful, brush-like endings. |
 | [Philosopher](https://glowyx-ui.com/docs/fonts/font-philosopher/) | A half-serif between Rotis and calligraphy, for titles with a gentle voice. |
 | [Piazzolla](https://glowyx-ui.com/docs/fonts/font-piazzolla/) | A tight, angular serif that saves space in newspapers. |
@@ -1030,6 +1040,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Rock Salt](https://glowyx-ui.com/docs/fonts/font-rock-salt/) | Rough felt-tip capitals with a dry edge, wide and full of nerve. |
 | [RocknRoll One](https://glowyx-ui.com/docs/fonts/font-rocknroll-one/) | A dancing Japanese pop face with round dots and changing strokes. |
 | [Rokkitt](https://glowyx-ui.com/docs/fonts/font-rokkitt/) | A slab after the geometric Egyptians of the last century, small on the line. |
+| [Round Japanese Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-round-japanese/) | Round ends in both alphabets: Nunito for Latin, Zen Maru Gothic for Japanese. |
 | [Rozha One](https://glowyx-ui.com/docs/fonts/font-rozha-one/) | Very thick and very thin strokes in Hindi and English, for big titles. |
 | [Rubik](https://glowyx-ui.com/docs/fonts/font-rubik/) | A sans with slightly rounded corners, for games and sites in Hebrew. |
 | [Rubik Glitch](https://glowyx-ui.com/docs/fonts/font-rubik-glitch/) | Rubik torn sideways into strips, like a broken video signal. |
@@ -1084,14 +1095,17 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Syncopate](https://glowyx-ui.com/docs/fonts/font-syncopate/) | Wide, thin letters in which small and capital share one height. |
 | [Syne](https://glowyx-ui.com/docs/fonts/font-syne/) | An art-centre sans that turns very wide in its boldest weight. |
 | [Tajawal](https://glowyx-ui.com/docs/fonts/font-tajawal/) | A low-contrast Arabic sans with open counters, matched to a plain Latin. |
+| [Tamil Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-tamil/) | Noto Serif with its Tamil, which has a slanted style where Latin has an italic. |
 | [Tangerine](https://glowyx-ui.com/docs/fonts/font-tangerine/) | A tiny chancery italic with tall stems; set it at 40 px and above. |
 | [Tavern Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-tavern/) | A blackletter that stays readable, over a book face from an older print shop. |
 | [Taviraj](https://glowyx-ui.com/docs/fonts/font-taviraj/) | A wide, formal Thai serif with loops, thick and thin like its Latin. |
 | [Technical Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-technical/) | Geist with its own code font, for developer tools and documentation. |
 | [Teko](https://glowyx-ui.com/docs/fonts/font-teko/) | A low, square headline face for Hindi and English, tight on the line. |
 | [Tektur](https://glowyx-ui.com/docs/fonts/font-tektur/) | An eight-cornered face with rectangular counters, in three alphabets. |
+| [Telugu Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-telugu/) | Nunito with Mandali, a news face whose Latin letters came from Nunito. |
 | [Tenor Sans](https://glowyx-ui.com/docs/fonts/font-tenor-sans/) | A thin humanist sans with slightly flared strokes, for quiet elegant titles. |
 | [Terminal Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-terminal/) | Letters of a 1980s terminal over Plex, which remembers the typewriter. |
+| [Thai Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-thai/) | IBM Plex with its own Thai, whose loops help the eye in small text. |
 | [TikTok Sans](https://glowyx-ui.com/docs/fonts/font-tiktok-sans/) | A lively sans drawn for captions over video, with axes for width and slant. |
 | [Tilt Neon](https://glowyx-ui.com/docs/fonts/font-tilt-neon/) | Letters bent like the glass tubes of a neon sign, in one line weight. |
 | [Tilt Warp](https://glowyx-ui.com/docs/fonts/font-tilt-warp/) | Fat shop-window letters with rounded ends, after a sign painter's geometry. |

@@ -5402,6 +5402,24 @@
       }
     },
     {
+      "name": "font-pairing-amharic",
+      "type": "registry:font",
+      "title": "Amharic Pairing",
+      "description": "Gentium and Abyssinica, two book faces from SIL that keep the stroke of a pen.",
+      "files": [],
+      "registryDependencies": ["font-gentium-plus", "font-abyssinica-sil", "font-fira-mono"],
+      "font": {
+        "family": "'Gentium Plus', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Gentium_Plus",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/gentium-plus"
+      }
+    },
+    {
       "name": "font-amiri",
       "type": "registry:font",
       "title": "Amiri",
@@ -5514,6 +5532,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/anybody"
+      }
+    },
+    {
+      "name": "font-pairing-arabic",
+      "type": "registry:font",
+      "title": "Arabic Pairing",
+      "description": "Montserrat with Alexandria, the Arabic that was drawn as its companion.",
+      "files": [],
+      "registryDependencies": ["font-montserrat", "font-alexandria", "font-fira-code"],
+      "font": {
+        "family": "'Montserrat Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Montserrat",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/montserrat"
       }
     },
     {
@@ -6039,6 +6074,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/bebas-neue"
+      }
+    },
+    {
+      "name": "font-pairing-bengali",
+      "type": "registry:font",
+      "title": "Bengali Pairing",
+      "description": "Noto Serif in both scripts, with the same nine weights and two widths.",
+      "files": [],
+      "registryDependencies": ["font-noto-serif", "font-noto-serif-bengali", "font-noto-sans-mono"],
+      "font": {
+        "family": "'Noto Serif Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/noto-serif"
       }
     },
     {
@@ -6650,6 +6702,23 @@
         "subsets": ["malayalam", "latin"],
         "selector": "[lang|=\"ml\"], [lang|=\"ml\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/chilanka"
+      }
+    },
+    {
+      "name": "font-pairing-chinese",
+      "type": "registry:font",
+      "title": "Chinese Pairing",
+      "description": "Source Serif with the Chinese serif that was drawn around its Latin letters.",
+      "files": [],
+      "registryDependencies": ["font-source-serif-4", "font-noto-serif-sc", "font-source-code-pro"],
+      "font": {
+        "family": "'Source Serif 4 Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Source_Serif_4",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/source-serif-4"
       }
     },
     {
@@ -8329,6 +8398,23 @@
       }
     },
     {
+      "name": "font-pairing-hebrew",
+      "type": "registry:font",
+      "title": "Hebrew Pairing",
+      "description": "Source Sans with Assistant, the Hebrew that was drawn around it.",
+      "files": [],
+      "registryDependencies": ["font-source-sans-3", "font-assistant", "font-source-code-pro"],
+      "font": {
+        "family": "'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Source_Sans_3",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/source-sans-3"
+      }
+    },
+    {
       "name": "font-heebo",
       "type": "registry:font",
       "title": "Heebo",
@@ -8463,6 +8549,23 @@
       }
     },
     {
+      "name": "font-pairing-hindi",
+      "type": "registry:font",
+      "title": "Hindi Pairing",
+      "description": "Merriweather with Martel, a Devanagari with Merriweather for its Latin.",
+      "files": [],
+      "registryDependencies": ["font-merriweather", "font-martel", "font-source-code-pro"],
+      "font": {
+        "family": "'Merriweather Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Merriweather",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/merriweather"
+      }
+    },
+    {
       "name": "font-homemade-apple",
       "type": "registry:font",
       "title": "Homemade Apple",
@@ -8477,6 +8580,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/homemade-apple"
+      }
+    },
+    {
+      "name": "font-pairing-hong-kong",
+      "type": "registry:font",
+      "title": "Hong Kong Pairing",
+      "description": "Source Sans with Chiron Hei, a Hong Kong cut of the Chinese made to go with it.",
+      "files": [],
+      "registryDependencies": ["font-source-sans-3", "font-chiron-hei-hk", "font-source-code-pro"],
+      "font": {
+        "family": "'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Source_Sans_3",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/source-sans-3"
       }
     },
     {
@@ -8870,6 +8990,23 @@
       }
     },
     {
+      "name": "font-pairing-japanese",
+      "type": "registry:font",
+      "title": "Japanese Pairing",
+      "description": "Garamond and a mincho after an old Tokyo foundry: metal type on both sides.",
+      "files": [],
+      "registryDependencies": ["font-eb-garamond", "font-shippori-mincho", "font-m-plus-1-code"],
+      "font": {
+        "family": "'EB Garamond Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "EB_Garamond",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/eb-garamond"
+      }
+    },
+    {
       "name": "font-jersey-10",
       "type": "registry:font",
       "title": "Jersey 10",
@@ -9196,6 +9333,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/kode-mono"
+      }
+    },
+    {
+      "name": "font-pairing-korean",
+      "type": "registry:font",
+      "title": "Korean Pairing",
+      "description": "Two neutral faces, Inter and Gothic A1, and code that keeps Hangul in columns.",
+      "files": [],
+      "registryDependencies": ["font-inter", "font-gothic-a1", "font-nanum-gothic-coding"],
+      "font": {
+        "family": "'Inter Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Inter",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/inter"
       }
     },
     {
@@ -11866,6 +12020,23 @@
       }
     },
     {
+      "name": "font-pairing-persian",
+      "type": "registry:font",
+      "title": "Persian Pairing",
+      "description": "Roboto with Vazirmatn, whose own Latin letters are Roboto's.",
+      "files": [],
+      "registryDependencies": ["font-roboto", "font-vazirmatn", "font-roboto-mono"],
+      "font": {
+        "family": "'Roboto Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Roboto",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/roboto"
+      }
+    },
+    {
       "name": "font-petrona",
       "type": "registry:font",
       "title": "Petrona",
@@ -12835,6 +13006,23 @@
       }
     },
     {
+      "name": "font-pairing-round-japanese",
+      "type": "registry:font",
+      "title": "Round Japanese Pairing",
+      "description": "Round ends in both alphabets: Nunito for Latin, Zen Maru Gothic for Japanese.",
+      "files": [],
+      "registryDependencies": ["font-nunito", "font-zen-maru-gothic", "font-m-plus-1-code"],
+      "font": {
+        "family": "'Nunito Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Nunito",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/nunito"
+      }
+    },
+    {
       "name": "font-rozha-one",
       "type": "registry:font",
       "title": "Rozha One",
@@ -13747,6 +13935,23 @@
       }
     },
     {
+      "name": "font-pairing-tamil",
+      "type": "registry:font",
+      "title": "Tamil Pairing",
+      "description": "Noto Serif with its Tamil, which has a slanted style where Latin has an italic.",
+      "files": [],
+      "registryDependencies": ["font-noto-serif", "font-noto-serif-tamil", "font-noto-sans-mono"],
+      "font": {
+        "family": "'Noto Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/noto-sans"
+      }
+    },
+    {
       "name": "font-tangerine",
       "type": "registry:font",
       "title": "Tangerine",
@@ -13847,6 +14052,23 @@
       }
     },
     {
+      "name": "font-pairing-telugu",
+      "type": "registry:font",
+      "title": "Telugu Pairing",
+      "description": "Nunito with Mandali, a news face whose Latin letters came from Nunito.",
+      "files": [],
+      "registryDependencies": ["font-nunito", "font-mandali", "font-fira-code"],
+      "font": {
+        "family": "'Nunito Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Nunito",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/nunito"
+      }
+    },
+    {
       "name": "font-tenor-sans",
       "type": "registry:font",
       "title": "Tenor Sans",
@@ -13879,6 +14101,27 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/vt323"
+      }
+    },
+    {
+      "name": "font-pairing-thai",
+      "type": "registry:font",
+      "title": "Thai Pairing",
+      "description": "IBM Plex with its own Thai, whose loops help the eye in small text.",
+      "files": [],
+      "registryDependencies": [
+        "font-ibm-plex-sans",
+        "font-ibm-plex-sans-thai-looped",
+        "font-ibm-plex-mono"
+      ],
+      "font": {
+        "family": "'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "IBM_Plex_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/ibm-plex-sans"
       }
     },
     {

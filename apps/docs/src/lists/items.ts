@@ -653,9 +653,13 @@ import fontOxygenItem from "../content/items/font-oxygen.ts";
 import fontPacificoItem from "../content/items/font-pacifico.ts";
 import fontPadaukItem from "../content/items/font-padauk.ts";
 import fontPairingAcademicItem from "../content/items/font-pairing-academic.ts";
+import fontPairingAmharicItem from "../content/items/font-pairing-amharic.ts";
+import fontPairingArabicItem from "../content/items/font-pairing-arabic.ts";
 import fontPairingArcadeItem from "../content/items/font-pairing-arcade.ts";
 import fontPairingArchiveItem from "../content/items/font-pairing-archive.ts";
+import fontPairingBengaliItem from "../content/items/font-pairing-bengali.ts";
 import fontPairingBookishItem from "../content/items/font-pairing-bookish.ts";
+import fontPairingChineseItem from "../content/items/font-pairing-chinese.ts";
 import fontPairingClassicItem from "../content/items/font-pairing-classic.ts";
 import fontPairingClassroomItem from "../content/items/font-pairing-classroom.ts";
 import fontPairingClearItem from "../content/items/font-pairing-clear.ts";
@@ -672,24 +676,34 @@ import fontPairingFriendlyItem from "../content/items/font-pairing-friendly.ts";
 import fontPairingGalleryItem from "../content/items/font-pairing-gallery.ts";
 import fontPairingHandbookItem from "../content/items/font-pairing-handbook.ts";
 import fontPairingHandsetItem from "../content/items/font-pairing-handset.ts";
+import fontPairingHebrewItem from "../content/items/font-pairing-hebrew.ts";
+import fontPairingHindiItem from "../content/items/font-pairing-hindi.ts";
+import fontPairingHongKongItem from "../content/items/font-pairing-hong-kong.ts";
 import fontPairingInvitationItem from "../content/items/font-pairing-invitation.ts";
+import fontPairingJapaneseItem from "../content/items/font-pairing-japanese.ts";
+import fontPairingKoreanItem from "../content/items/font-pairing-korean.ts";
 import fontPairingLaunchItem from "../content/items/font-pairing-launch.ts";
 import fontPairingLetterpressItem from "../content/items/font-pairing-letterpress.ts";
 import fontPairingLiteraryItem from "../content/items/font-pairing-literary.ts";
 import fontPairingManyLanguagesItem from "../content/items/font-pairing-many-languages.ts";
 import fontPairingNewsroomItem from "../content/items/font-pairing-newsroom.ts";
 import fontPairingOrbitItem from "../content/items/font-pairing-orbit.ts";
+import fontPairingPersianItem from "../content/items/font-pairing-persian.ts";
 import fontPairingPosterItem from "../content/items/font-pairing-poster.ts";
 import fontPairingPublicItem from "../content/items/font-pairing-public.ts";
 import fontPairingQuietItem from "../content/items/font-pairing-quiet.ts";
+import fontPairingRoundJapaneseItem from "../content/items/font-pairing-round-japanese.ts";
 import fontPairingRunwayItem from "../content/items/font-pairing-runway.ts";
 import fontPairingSaloonItem from "../content/items/font-pairing-saloon.ts";
 import fontPairingScoreboardItem from "../content/items/font-pairing-scoreboard.ts";
 import fontPairingSiblingsItem from "../content/items/font-pairing-siblings.ts";
 import fontPairingSpaceItem from "../content/items/font-pairing-space.ts";
+import fontPairingTamilItem from "../content/items/font-pairing-tamil.ts";
 import fontPairingTavernItem from "../content/items/font-pairing-tavern.ts";
 import fontPairingTechnicalItem from "../content/items/font-pairing-technical.ts";
+import fontPairingTeluguItem from "../content/items/font-pairing-telugu.ts";
 import fontPairingTerminalItem from "../content/items/font-pairing-terminal.ts";
+import fontPairingThaiItem from "../content/items/font-pairing-thai.ts";
 import fontPairingTwoAlphabetsItem from "../content/items/font-pairing-two-alphabets.ts";
 import fontPairingYoungItem from "../content/items/font-pairing-young.ts";
 import fontParisienneItem from "../content/items/font-parisienne.ts";
@@ -1882,6 +1896,7 @@ export const items = listOf(
   fontAlmaraiItem,
   fontAlumniSansItem,
   fontAmaticScItem,
+  fontPairingAmharicItem,
   fontAmiriItem,
   fontAndadaProItem,
   fontAndikaItem,
@@ -1889,6 +1904,7 @@ export const items = listOf(
   fontAntonItem,
   fontAntonioItem,
   fontAnybodyItem,
+  fontPairingArabicItem,
   fontPairingArcadeItem,
   fontArchitectsDaughterItem,
   fontPairingArchiveItem,
@@ -1921,6 +1937,7 @@ export const items = listOf(
   fontBattambangItem,
   fontBeVietnamProItem,
   fontBebasNeueItem,
+  fontPairingBengaliItem,
   fontBerkshireSwashItem,
   fontBesleyItem,
   fontBevanItem,
@@ -1958,6 +1975,7 @@ export const items = listOf(
   fontCharmItem,
   fontChewyItem,
   fontChilankaItem,
+  fontPairingChineseItem,
   fontChironHeiHkItem,
   fontChironSungHkItem,
   fontChivoItem,
@@ -2060,6 +2078,7 @@ export const items = listOf(
   fontPairingHandsetItem,
   fontHankenGroteskItem,
   fontHanumanItem,
+  fontPairingHebrewItem,
   fontHeeboItem,
   fontHeptaSlabItem,
   fontHindItem,
@@ -2068,7 +2087,9 @@ export const items = listOf(
   fontHindMysuruItem,
   fontHindSiliguriItem,
   fontHindVadodaraItem,
+  fontPairingHindiItem,
   fontHomemadeAppleItem,
+  fontPairingHongKongItem,
   fontHonkItem,
   fontHostGroteskItem,
   fontHuninnItem,
@@ -2093,6 +2114,7 @@ export const items = listOf(
   fontItalianaItem,
   fontItimItem,
   fontJacquard24Item,
+  fontPairingJapaneseItem,
   fontJersey10Item,
   fontJetbrainsMonoItem,
   fontJosefinSansItem,
@@ -2113,6 +2135,7 @@ export const items = listOf(
   fontKavivanarItem,
   fontKleeOneItem,
   fontKodeMonoItem,
+  fontPairingKoreanItem,
   fontKosugiMaruItem,
   fontKoulenItem,
   fontKumbhSansItem,
@@ -2278,6 +2301,7 @@ export const items = listOf(
   fontPatrickHandItem,
   fontPatuaOneItem,
   fontPermanentMarkerItem,
+  fontPairingPersianItem,
   fontPetronaItem,
   fontPhilosopherItem,
   fontPiazzollaItem,
@@ -2338,6 +2362,7 @@ export const items = listOf(
   fontRockSaltItem,
   fontRocknrollOneItem,
   fontRokkittItem,
+  fontPairingRoundJapaneseItem,
   fontRozhaOneItem,
   fontRubikItem,
   fontRubikGlitchItem,
@@ -2394,14 +2419,17 @@ export const items = listOf(
   fontSyncopateItem,
   fontSyneItem,
   fontTajawalItem,
+  fontPairingTamilItem,
   fontTangerineItem,
   fontPairingTavernItem,
   fontTavirajItem,
   fontPairingTechnicalItem,
   fontTekoItem,
   fontTekturItem,
+  fontPairingTeluguItem,
   fontTenorSansItem,
   fontPairingTerminalItem,
+  fontPairingThaiItem,
   fontTiktokSansItem,
   fontTiltNeonItem,
   fontTiltWarpItem,
