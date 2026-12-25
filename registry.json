@@ -5233,6 +5233,23 @@
       }
     },
     {
+      "name": "font-amatic-sc",
+      "type": "registry:font",
+      "title": "Amatic SC",
+      "description": "Tall, thin, hand-drawn capitals, with Hebrew and Cyrillic too.",
+      "files": [],
+      "font": {
+        "family": "'Amatic SC', cursive",
+        "provider": "google",
+        "import": "Amatic_SC",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/amatic-sc"
+      }
+    },
+    {
       "name": "font-amiri",
       "type": "registry:font",
       "title": "Amiri",
@@ -5345,6 +5362,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/anybody"
+      }
+    },
+    {
+      "name": "font-architects-daughter",
+      "type": "registry:font",
+      "title": "Architects Daughter",
+      "description": "The squared letters that architects write on their drawings.",
+      "files": [],
+      "font": {
+        "family": "'Architects Daughter', cursive",
+        "provider": "google",
+        "import": "Architects_Daughter",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/architects-daughter"
       }
     },
     {
@@ -5503,6 +5537,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource/b612-mono"
+      }
+    },
+    {
+      "name": "font-balsamiq-sans",
+      "type": "registry:font",
+      "title": "Balsamiq Sans",
+      "description": "The lettering of a wireframe tool: rough enough to look unfinished.",
+      "files": [],
+      "font": {
+        "family": "'Balsamiq Sans', cursive",
+        "provider": "google",
+        "import": "Balsamiq_Sans",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/balsamiq-sans"
       }
     },
     {
@@ -5765,6 +5816,23 @@
       }
     },
     {
+      "name": "font-cabin-sketch",
+      "type": "registry:font",
+      "title": "Cabin Sketch",
+      "description": "Cabin's letters filled in with pencil strokes, for a hand-drawn heading.",
+      "files": [],
+      "font": {
+        "family": "'Cabin Sketch', cursive",
+        "provider": "google",
+        "import": "Cabin_Sketch",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/cabin-sketch"
+      }
+    },
+    {
       "name": "font-cairo",
       "type": "registry:font",
       "title": "Cairo",
@@ -5979,6 +6047,23 @@
       }
     },
     {
+      "name": "font-comic-neue",
+      "type": "registry:font",
+      "title": "Comic Neue",
+      "description": "Comic Sans straightened out, with bold and slanted styles.",
+      "files": [],
+      "font": {
+        "family": "'Comic Neue', cursive",
+        "provider": "google",
+        "import": "Comic_Neue",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/comic-neue"
+      }
+    },
+    {
       "name": "font-commissioner",
       "type": "registry:font",
       "title": "Commissioner",
@@ -6041,6 +6126,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource/cousine"
+      }
+    },
+    {
+      "name": "font-covered-by-your-grace",
+      "type": "registry:font",
+      "title": "Covered By Your Grace",
+      "description": "A teacher's narrow marker hand, tall and a little hurried.",
+      "files": [],
+      "font": {
+        "family": "'Covered By Your Grace', cursive",
+        "provider": "google",
+        "import": "Covered_By_Your_Grace",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/covered-by-your-grace"
       }
     },
     {
@@ -6735,6 +6837,40 @@
       }
     },
     {
+      "name": "font-gloria-hallelujah",
+      "type": "registry:font",
+      "title": "Gloria Hallelujah",
+      "description": "A wide, comic-like student hand that works well in capitals.",
+      "files": [],
+      "font": {
+        "family": "'Gloria Hallelujah', cursive",
+        "provider": "google",
+        "import": "Gloria_Hallelujah",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/gloria-hallelujah"
+      }
+    },
+    {
+      "name": "font-gochi-hand",
+      "type": "registry:font",
+      "title": "Gochi Hand",
+      "description": "A teenager's thick, rounded felt-pen writing.",
+      "files": [],
+      "font": {
+        "family": "'Gochi Hand', cursive",
+        "provider": "google",
+        "import": "Gochi_Hand",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/gochi-hand"
+      }
+    },
+    {
       "name": "font-golos-text",
       "type": "registry:font",
       "title": "Golos Text",
@@ -6842,6 +6978,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/hepta-slab"
+      }
+    },
+    {
+      "name": "font-homemade-apple",
+      "type": "registry:font",
+      "title": "Homemade Apple",
+      "description": "An old-fashioned joined pen hand, slanting and slightly shaky.",
+      "files": [],
+      "font": {
+        "family": "'Homemade Apple', cursive",
+        "provider": "google",
+        "import": "Homemade_Apple",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/homemade-apple"
       }
     },
     {
@@ -6987,6 +7140,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/inconsolata"
+      }
+    },
+    {
+      "name": "font-indie-flower",
+      "type": "registry:font",
+      "title": "Indie Flower",
+      "description": "A round, carefree hand with bubbly edges, for diaries and craft shops.",
+      "files": [],
+      "font": {
+        "family": "'Indie Flower', cursive",
+        "provider": "google",
+        "import": "Indie_Flower",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/indie-flower"
       }
     },
     {
@@ -7807,6 +7977,23 @@
       }
     },
     {
+      "name": "font-neucha",
+      "type": "registry:font",
+      "title": "Neucha",
+      "description": "A quick Cyrillic and Latin hand, narrow and easy to read.",
+      "files": [],
+      "font": {
+        "family": "'Neucha', cursive",
+        "provider": "google",
+        "import": "Neucha",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/neucha"
+      }
+    },
+    {
       "name": "font-newsreader",
       "type": "registry:font",
       "title": "Newsreader",
@@ -8599,6 +8786,23 @@
       }
     },
     {
+      "name": "font-patrick-hand",
+      "type": "registry:font",
+      "title": "Patrick Hand",
+      "description": "A designer's tidy handwriting, upright and easy to read in full sentences.",
+      "files": [],
+      "font": {
+        "family": "'Patrick Hand', cursive",
+        "provider": "google",
+        "import": "Patrick_Hand",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/patrick-hand"
+      }
+    },
+    {
       "name": "font-patua-one",
       "type": "registry:font",
       "title": "Patua One",
@@ -8743,6 +8947,70 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/playfair-display"
+      }
+    },
+    {
+      "name": "font-playpen-sans",
+      "type": "registry:font",
+      "title": "Playpen Sans",
+      "description": "A school hand that shuffles seven shapes of each letter, as real writing does.",
+      "files": [],
+      "font": {
+        "family": "'Playpen Sans Variable', cursive",
+        "provider": "google",
+        "import": "Playpen_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/playpen-sans"
+      }
+    },
+    {
+      "name": "font-playwrite-de-grund",
+      "type": "registry:font",
+      "title": "Playwrite DE Grund",
+      "description": "The unjoined school hand that many German children learn first.",
+      "files": [],
+      "font": {
+        "family": "'Playwrite DE Grund Variable', cursive",
+        "provider": "google",
+        "import": "Playwrite_DE_Grund",
+        "variable": "--font-heading",
+        "subsets": [],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/playwrite-de-grund"
+      }
+    },
+    {
+      "name": "font-playwrite-fr-trad",
+      "type": "registry:font",
+      "title": "Playwrite FR Trad",
+      "description": "The upright joined hand of French primary schools, loops included.",
+      "files": [],
+      "font": {
+        "family": "'Playwrite FR Trad Variable', cursive",
+        "provider": "google",
+        "import": "Playwrite_FR_Trad",
+        "variable": "--font-heading",
+        "subsets": [],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/playwrite-fr-trad"
+      }
+    },
+    {
+      "name": "font-playwrite-gb-s",
+      "type": "registry:font",
+      "title": "Playwrite GB S",
+      "description": "A slanted English school hand that joins only some of its letters.",
+      "files": [],
+      "font": {
+        "family": "'Playwrite GB S Variable', cursive",
+        "provider": "google",
+        "import": "Playwrite_GB_S",
+        "variable": "--font-heading",
+        "subsets": [],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/playwrite-gb-s"
       }
     },
     {
@@ -9160,6 +9428,23 @@
       }
     },
     {
+      "name": "font-reenie-beanie",
+      "type": "registry:font",
+      "title": "Reenie Beanie",
+      "description": "A loose ballpoint scribble, as on a sticky note.",
+      "files": [],
+      "font": {
+        "family": "'Reenie Beanie', cursive",
+        "provider": "google",
+        "import": "Reenie_Beanie",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/reenie-beanie"
+      }
+    },
+    {
       "name": "font-roboto",
       "type": "registry:font",
       "title": "Roboto",
@@ -9250,6 +9535,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/roboto-slab"
+      }
+    },
+    {
+      "name": "font-rock-salt",
+      "type": "registry:font",
+      "title": "Rock Salt",
+      "description": "Rough felt-tip capitals with a dry edge, wide and full of nerve.",
+      "files": [],
+      "font": {
+        "family": "'Rock Salt', cursive",
+        "provider": "google",
+        "import": "Rock_Salt",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/rock-salt"
       }
     },
     {
@@ -9358,6 +9660,23 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "font-shadows-into-light",
+      "type": "registry:font",
+      "title": "Shadows Into Light",
+      "description": "A thin, neat, slightly slanting hand, for captions and thank-you notes.",
+      "files": [],
+      "font": {
+        "family": "'Shadows Into Light', cursive",
+        "provider": "google",
+        "import": "Shadows_Into_Light",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/shadows-into-light"
+      }
     },
     {
       "name": "font-shantell-sans",
