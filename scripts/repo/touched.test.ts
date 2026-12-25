@@ -95,7 +95,9 @@ describe("the jobs that are left out", () => {
 
   // The scripts' own tests always run.
   it("read nothing of the site but what is on the list", () => {
-    const first = /^packages\/ui\/|^scripts\/(?:icons|package|registry)\/(?!.*\.test\.ts$)/;
+    // They load every entry, example, block and table of variants by its folder, so nobody imports those by name.
+    const first =
+      /^packages\/ui\/|^(?:scripts\/(?:icons|package|registry)|apps\/docs\/src\/(?:content\/items|examples|blocks|variants))\/(?!.*\.test\.tsx?$)/;
     expect(readers(first, (path) => isOfTheSite(path) || isWords(path))).toEqual([]);
   });
 

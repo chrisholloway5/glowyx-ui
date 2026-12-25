@@ -29,12 +29,15 @@ export const SHARED: readonly string[] = [
   "apps/docs/src/content/item.ts",
   "apps/docs/src/content/items/",
   "apps/docs/src/content/kinds.ts",
+  "apps/docs/src/content/shared/",
   "apps/docs/src/content/source-file.ts",
   "apps/docs/src/content/theme-css.ts",
   "apps/docs/src/content/types.ts",
   "apps/docs/src/content/variants.ts",
   "apps/docs/src/examples/",
   "apps/docs/src/variants/",
+  // Vite follows it for each example.
+  "apps/docs/tsconfig.json",
 ];
 
 const isIn = (path: string, places: readonly string[]) =>
