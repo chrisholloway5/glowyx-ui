@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BumpChart, type BumpChartProps } from "./bump-chart.js";
 import { ChartZoom } from "./chart-zoom.js";
 
@@ -187,6 +187,67 @@ describe("BumpChart", () => {
     fireEvent.pointerOut(plot, { pointerType: "mouse" });
     fireEvent.pointerLeave(plot, { pointerType: "mouse" });
     expect(slots("dot").some((dot) => dot.classList.contains("opacity-20"))).toBe(false);
+  });
+
+  describe("under a mouse that is quicker than the drawing", () => {
+    const at = (clientY: number) => ({ clientX: 2, clientY, pointerType: "mouse" });
+    const [oak, cedar] = [at(25), at(125)];
+    const plot = () => slots("view")[0] as HTMLElement;
+    const name = (label: string) => screen.getByRole("button", { name: new RegExp(label) });
+    beforeEach(() => {
+      vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+        new DOMRect(0, 0, 400, 200),
+      );
+      render(chart({ legend: "toggle" }));
+    });
+
+    it("goes with it straight from a line to a name in the legend", () => {
+      fireEvent.pointerMove(plot(), oak);
+      expect(forward()).toEqual(["oak"]);
+      // One event, which React turns into leaving the plot and entering the name.
+      fireEvent.pointerOut(plot(), { ...oak, relatedTarget: name("Birch") });
+      expect(forward()).toEqual(["birch"]);
+      fireEvent.pointerOut(name("Birch"), { pointerType: "mouse" });
+      expect(forward()).toEqual([]);
+    });
+
+    it("goes with it straight from a name in the legend to its own line", () => {
+      fireEvent.pointerOver(name("Oak"), { pointerType: "mouse" });
+      expect(forward()).toEqual(["oak"]);
+      act(() => {
+        fireEvent.pointerOut(name("Oak"), { pointerType: "mouse", relatedTarget: plot() });
+        fireEvent.pointerMove(plot(), oak);
+      });
+      expect(forward()).toEqual(["oak"]);
+    });
+
+    it("goes with it to another line and back", () => {
+      fireEvent.pointerMove(plot(), oak);
+      act(() => {
+        fireEvent.pointerMove(plot(), cedar);
+        fireEvent.pointerMove(plot(), oak);
+      });
+      expect(forward()).toEqual(["oak"]);
+    });
+  });
+
+  it("keeps the line under a finger that is lifted, and picks it with a tap", () => {
+    vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 400, 200),
+    );
+    const onValueChange = vi.fn();
+    render(chart({ onValueChange }));
+    const plot = slots("view")[0] as HTMLElement;
+    const finger = { clientX: 2, clientY: 25, pointerType: "touch" };
+    // The first tap shows the line, and the second picks it.
+    for (const picked of [0, 1]) {
+      fireEvent.pointerDown(plot, finger);
+      fireEvent.pointerOut(plot, finger);
+      fireEvent.click(plot, finger);
+      expect(forward()).toEqual(["oak"]);
+      expect(onValueChange).toHaveBeenCalledTimes(picked);
+    }
+    expect(onValueChange).toHaveBeenLastCalledWith("oak");
   });
 
   it("keeps the line under a pointer forward while a ChartZoom zooms and is dragged", () => {

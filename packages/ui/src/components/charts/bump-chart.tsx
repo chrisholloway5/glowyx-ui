@@ -435,10 +435,22 @@ function Pointing({
       );
       const nearest = found === null ? null : (shown[found]?.key ?? null);
       const lit = emphasised(latest.current)?.key ?? null;
-      if (nearest === null ? pointedRef.current !== null : nearest !== lit) setEmphasis(nearest);
+      // The last move may not be drawn yet, so what is lit isn't enough to go by.
+      if (nearest !== pointedRef.current || (nearest !== null && nearest !== lit)) {
+        setEmphasis(nearest);
+      }
       pointedRef.current = nearest;
     };
-    return addPlotHandlers({ pointerdown: follow, pointermove: follow });
+    const out = ({ pointerType, relatedTarget }: PointerEvent) => {
+      const { plotRef, setEmphasis } = latest.current;
+      // A finger is lifted before it clicks, and its line stays with the tooltip.
+      if (pointerType !== "mouse" || pointedRef.current === null) return;
+      if (relatedTarget instanceof Node && plotRef.current?.contains(relatedTarget)) return;
+      // Right here, and not once it is drawn: the same move may go on to a name in the legend.
+      pointedRef.current = null;
+      setEmphasis(null);
+    };
+    return addPlotHandlers({ pointerdown: follow, pointermove: follow, pointerout: out });
   }, [addPlotHandlers, pointedRef, bend]);
 
   const { byPointer } = cursor;
