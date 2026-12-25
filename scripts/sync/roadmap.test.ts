@@ -21,7 +21,7 @@ describe("the roadmap's section on the version that is being built", () => {
       released(
         "0.4.2",
         { component: ["field", "gone"], hook: ["use-open"], theme: ["theme"] },
-        { icons: 5, styles: 0 },
+        { icons: 1, styles: 0 },
       ),
       entry("component", "field", { title: "Field" }),
       entry("component", "dial", { title: "Dial", variants: { axes: { size: ["sm", "md"] } } }),
@@ -46,7 +46,7 @@ describe("the roadmap's section on the version that is being built", () => {
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](${docs}/components/) | 3 | 2 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 4 |  | Every combination that you can ask for with props |
-| [Icons](${docs}/icons/) | 10 | 5 | 2 drawings, each in 5 styles: outline, thin, bold, solid and duotone |
+| [Icons](${docs}/icons/) | 2 | 1 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](${docs}/hooks/) | 2 | 1 | Among the new ones: [useUndo](${docs}/hooks/use-undo/) |
 | [Fonts](${docs}/fonts/) | 2 | 2 | 1 typefaces, and 1 pairings of them |
 | [Ready-made styles](${docs}/themes/) | 3 | 3 | 2 [edges](${docs}/themes/effect-lines/) and 1 [dividers](${docs}/themes/effect-lines/) |

@@ -6,9 +6,8 @@ export const counts = {
   components: 416,
   /** Each of them in each combination of its variants. */
   looks: 20184,
-  /** Icons, and the same in each of their styles. */
+  /** Icons. Each counts once, however many styles it has. */
   drawings: 1245,
-  drawnIcons: 6225,
   /** CSS variables that an app may set. */
   variables: 636,
   /** Ready values for them: the colours of each theme, by day and by night, and each named shadow. */
