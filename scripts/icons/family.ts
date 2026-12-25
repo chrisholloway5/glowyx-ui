@@ -42,6 +42,8 @@ export interface Family {
   /** The thing without a badge. */
   shapes: readonly ShapeSource[];
   badges: readonly string[];
+  /** The middle of a badge that lies on the thing, in a circle or a speech bubble. Default: bottom right. */
+  inside?: readonly [x: number, y: number];
   /** What is different for some badges. */
   own?: Readonly<Record<string, Partial<Omit<DrawingSource, "id">>>>;
 }
@@ -51,6 +53,15 @@ function tagsOf(names: readonly string[], badge: Badge): string[] {
   const all = names.flatMap((name) => badge.tags.map((tag) => tag.replace("{}", name)));
   return [...new Set(all)].slice(0, names.length > 1 ? 6 : 4);
 }
+
+/** The middle of the badges as their parts have it. */
+const MIDDLE = 18.75;
+
+/** A badge in its place: these two are always where they are. */
+const placed = (part: string, inside: Family["inside"]): ShapeSource =>
+  inside && part !== "slash" && part !== "badge-dot"
+    ? { part, inside: true, move: [inside[0] - MIDDLE, inside[1] - MIDDLE] }
+    : { part };
 
 /** The drawings of a family. */
 export function membersOf(family: Family, badges: Badges): DrawingSource[] {
@@ -65,7 +76,7 @@ export function membersOf(family: Family, badges: Badges): DrawingSource[] {
       category: family.category,
       tags: tagsOf(family.names, badge),
       ...(mirror && { mirror }),
-      shapes: [...family.shapes, { part: badge.part }],
+      shapes: [...family.shapes, placed(badge.part, family.inside)],
       ...own,
     };
   });

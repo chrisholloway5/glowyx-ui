@@ -111,3 +111,17 @@ describe("parts", () => {
     for (const part of names) expect(problemsOf({ part }), part).toEqual([]);
   });
 });
+
+it("lays a part on a body without a gap, its lines cut out", () => {
+  const badge = (more: object) =>
+    drawing({ ...about, shapes: [disc, { part: "badge-plus", ...more }] }, "x");
+  const roles = (one: ReturnType<typeof badge>) => one.shapes.slice(1).map(({ role }) => role);
+  const beside = badge({});
+  expect(roles(beside)).toEqual(["line", "line"]);
+  expect(beside.shapes[1]?.clear).toBeDefined();
+  const inside = badge({ inside: true, move: [-6.75, -6.75] });
+  expect(inside.problems).toEqual([]);
+  expect(roles(inside)).toEqual(["cut", "cut"]);
+  expect(inside.shapes[1]?.clear).toBeUndefined();
+  expect(badge({ inside: true, clear: 1.5 }).problems[0]).toContain('"inside" is true');
+});

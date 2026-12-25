@@ -102,6 +102,8 @@ export interface ShapeSource extends Geometry, Placing {
   only?: "lines" | "solid";
   /** In duotone, a line in the pale tone. */
   soft?: boolean;
+  /** For a part that lies on a body, such as a badge in the middle of a circle: its lines are cut out, and it needs no gap. */
+  inside?: boolean;
 }
 export interface PartSource {
   title: string;
@@ -184,6 +186,7 @@ const known = new Set<string>([
   "clear",
   "only",
   "soft",
+  "inside",
 ]);
 
 const isNumber = (value: unknown): value is number =>
@@ -370,8 +373,11 @@ function expand(
         : steps,
     );
     const offGrid = leavesGrid(source) || (repeat !== undefined && 360 % (repeat[0] * 90) !== 0);
-    const { clear: gap, only, soft } = source;
+    const { clear: gap, only, soft, inside } = source;
     if (soft !== undefined && soft !== true) say('"soft" is true, or left out');
+    if (inside !== undefined && (inside !== true || source.part === undefined || gap)) {
+      say('"inside" is true, or left out, and is for a part that has no "clear"');
+    }
     let clear: Shape["clear"];
     if (isNumber(gap)) clear = gap;
     else if (gap) clear = build(gap, say);
@@ -399,11 +405,12 @@ function expand(
       return copies.flatMap((matrices) =>
         inner.map((shape): Shape => {
           // A gap given with the part replaces the part's own.
-          const own = clear ?? shape.clear;
+          const own = inside ? undefined : (clear ?? shape.clear);
           const kept = Array.isArray(own) ? place(own, matrices) : own;
+          const { clear: _, ...rest } = shape;
           return {
-            ...shape,
-            role: source.role ?? shape.role,
+            ...rest,
+            role: source.role ?? (inside && shape.role === "line" ? "cut" : shape.role),
             subpaths: place(shape.subpaths, matrices),
             group: index,
             turned: shape.turned || offGrid,
