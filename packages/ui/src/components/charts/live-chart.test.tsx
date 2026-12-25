@@ -273,6 +273,56 @@ describe("LiveChart", () => {
     expect(slot("guide")).toBeInTheDocument();
   });
 
+  describe("a pointer that rests", () => {
+    const title = () => document.querySelector("[data-slot=chart-tooltip-title]")?.textContent;
+    const view = () => slot("view") as HTMLElement;
+    const point = (clientX: number) =>
+      fireEvent.pointerMove(view(), { clientX, pointerType: "mouse" });
+    beforeEach(() => {
+      vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
+        new DOMRect(0, 0, 400, 200),
+      );
+      render(chart({ data: rowsTo(20, -80), window: 20_000 }));
+    });
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it.each([
+      ["moved", 300, 100],
+      ["moved the other way", 100, 300],
+      ["only just arrived", null, 200],
+    ])("holds on to its row when the window moves on as it has %s", async (_, before, after) => {
+      point(after);
+      const wanted = title();
+      if (before === null) fireEvent.pointerLeave(view(), { pointerType: "mouse" });
+      else point(before);
+      expect(title()).not.toBe(wanted);
+      const drawn = path();
+      // A browser sends the move right before the frame that moves the window on, and React draws both at once.
+      await act(async () => {
+        point(after);
+        await vi.advanceTimersByTimeAsync(1100);
+      });
+      expect(path()).not.toBe(drawn);
+      expect(title()).toBe(wanted);
+      await pass(1100);
+      expect(title()).toBe(wanted);
+    });
+
+    it("holds on to the newest row while older ones leave and none come", async () => {
+      // Until the last of them is in the window.
+      await pass(3000);
+      point(400);
+      const newest = title();
+      expect(newest).toMatch(/2:00:20 PM$/);
+      const left = Number.parseFloat(slot("guide")?.style.left ?? "");
+      await pass(4000);
+      expect(title()).toBe(newest);
+      expect(Number.parseFloat(slot("guide")?.style.left ?? "")).toBeLessThan(left - 10);
+    });
+  });
+
   it("waits for data, and starts with the first row", async () => {
     const { rerender } = render(chart({ data: [], paused: false }));
     expect(screen.getByText("Waiting for data")).toBeInTheDocument();

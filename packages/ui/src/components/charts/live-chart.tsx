@@ -363,18 +363,23 @@ function Reading() {
   const frame = useChartFrame("LiveChart");
   const { row, own, cursor, show } = useChartActive("LiveChart");
   const { ids, visible, series, values } = frame;
-  const id = row === null ? null : (ids[row] ?? null);
+  const index = cursor.index ?? -1;
   const inSight = `${ids[visible[0] ?? -1]} ${visible.length}`;
-  const last = useRef({ id, inSight });
+  const last = useRef({ index, ids, visible, inSight });
 
   // A pointer that rests would be on the next row as soon as the oldest is gone. The row it chose is what counts. It is
   // asked for twice: right after these effects the cursor goes back to where the keyboard was.
   const wanted = useRef(-1);
   useIsomorphicLayoutEffect(() => {
     const before = last.current;
-    last.current = { id, inSight };
-    if (before.inSight === inSight || before.id === null || !own || !cursor.byPointer) return;
-    const at = ids.indexOf(before.id);
+    last.current = { index, ids, visible, inSight };
+    if (before.inSight === inSight || !own || !cursor.byPointer) return;
+    // Browsers send a move right before a frame, so it often comes here together with the rows that the frame brings. The
+    // pointer was on the picture from before, and its number counts the rows of that. One that rests keeps its own number,
+    // which the cursor makes smaller where fewer rows are left.
+    const rests = index === Math.min(before.index, visible.length - 1);
+    const chosen = before.visible[rests ? before.index : index] ?? -1;
+    const at = ids.indexOf(before.ids[chosen] ?? "");
     if (!visible.includes(at)) return cursor.hide();
     wanted.current = at;
     show(at);
