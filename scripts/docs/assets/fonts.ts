@@ -72,16 +72,22 @@ export const sheetsOf = ({ font }: FontItem): string[] =>
 
 const LATIN = /-latin-(?!ext)/;
 
+/** Signs that Google has cut off, so that no app with next/font has them: often more than the letters weigh. */
+const EXTRA = /-extra-/;
+
 /**
  * Of a font in a hundred files, only those that our own texts need. One that isn't cut at all has every
- * sign in its one file, though its stylesheet names those of Latin letters alone.
+ * sign in its one file, though its stylesheet names those of Latin letters alone. Of the others, all
+ * that Google serves too.
  */
 function shown({ about, font }: FontItem, faces: readonly Face[]): readonly Face[] {
   if (about?.sliced) {
     const text = ownTexts({ about });
     return faces.filter((face) => LATIN.test(face.file) || isFor(face, text));
   }
-  return font.subsets.length > 0 ? faces : faces.map(withoutRange);
+  return font.subsets.length > 0
+    ? faces.filter(({ file }) => !EXTRA.test(file))
+    : faces.map(withoutRange);
 }
 
 /** What a browser loads for a text in the script that the font is made for. */
@@ -200,7 +206,7 @@ export function pairingRules(item: FontItem, byId: ReadonlyMap<string, FontItem>
   ].join("\n");
 }
 
-/** Runs a few at a time: the registry is asked for 130 packages when nothing is kept yet. */
+/** Runs a few at a time: the registry is asked for some hundred packages when nothing is kept yet. */
 async function fewAtOnce<T, R>(all: readonly T[], run: (one: T) => Promise<R>): Promise<R[]> {
   const results: R[] = [];
   let next = 0;

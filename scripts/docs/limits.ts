@@ -84,8 +84,8 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
   { title: "Code file", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
 ];
 
-/** GitHub Pages takes 1 GB. */
-export const whole = { bytes: 850 * MB, files: 40_000, fonts: 30 * MB } as const;
+/** GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts. */
+export const whole = { bytes: 850 * MB, files: 40_000, fonts: 80 * MB } as const;
 
 /** A file's address says what kind of page it is. `undefined` for one that only leads on. */
 export function kindOf(path: string, items: ReadonlyMap<string, Item>): PageKind | undefined {

@@ -167,14 +167,14 @@ describe("font-files.json", () => {
     );
   });
 
-  it("keeps all files together under 30 MB", () => {
+  it("keeps all files together under 80 MB", () => {
     const sizes = Object.values(known).flatMap(({ files, axes, italic }) => [
       ...Object.values(files),
       ...Object.values(axes ?? {}),
       ...Object.values(italic ?? {}),
     ]);
     expect(sizes.length).toBeGreaterThan(families.length);
-    expect(sizes.reduce((sum, size) => sum + size, 0)).toBeLessThan(30e6);
+    expect(sizes.reduce((sum, size) => sum + size, 0)).toBeLessThan(80e6);
   });
 
   it("names a file for each weight of an entry, and its Latin letters weigh what the entry says", () => {
