@@ -118,7 +118,7 @@ describe("the front pages", () => {
     const there = allPages(items).filter(({ soon }) => !soon);
     const known = new Set(there.map(({ path }) => `${site}${path}`));
     const linked = targets(read(page))
-      .filter((to) => to.startsWith(site))
+      .filter((to) => new URL(to, "https://github.com").origin === site)
       .map((to) => to.replace(/#.*$/, ""));
     expect(linked.filter((to) => !known.has(to))).toEqual([]);
   });
