@@ -25,36 +25,90 @@ export const pictureOf = (drawn: Art, size: number) => picture(markup(drawn, "#0
 /** The share of the picture that is inked. */
 export const coverage = ({ ink }: Picture) => ink.reduce((sum, one) => sum + one, 0) / ink.length;
 
-/** How different two pictures are: 0 is the same, 1 has nothing in common. */
-export function difference(a: Picture, b: Picture): number {
-  let apart = 0;
+/** A softened picture of `GRID` pixels a side, in whole numbers, for telling drawings apart. */
+export interface Print {
+  /** The ink of each pixel and its neighbours, from 0 to 4,080: shapes half a pixel apart still count as alike. */
+  ink: Uint16Array;
+  /** The same of blocks of 4 × 4 pixels, and of all: two sums tell most drawings apart. */
+  blocks: Uint32Array;
+  sum: number;
+}
+const GRID = 24;
+const BLOCK = 4;
+
+export function printFrom(ink: Uint16Array): Print {
+  const side = GRID / BLOCK;
+  const blocks = new Uint32Array(side * side);
   let sum = 0;
-  for (let at = 0; at < a.ink.length; at++) {
-    const x = a.ink[at] as number;
-    const y = b.ink[at] as number;
-    apart += Math.abs(x - y);
-    sum += x + y;
-  }
-  return sum === 0 ? 0 : apart / sum;
+  ink.forEach((one, at) => {
+    const block = Math.floor(at / GRID / BLOCK) * side + Math.floor((at % GRID) / BLOCK);
+    blocks[block] = (blocks[block] as number) + one;
+    sum += one;
+  });
+  return { ink, blocks, sum };
 }
 
-/** Softens a picture, so that shapes half a pixel apart still count as alike. */
-export function blurred({ size, ink }: Picture): Picture {
-  const soft = new Float32Array(ink.length);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
+export async function printOf(drawn: Art): Promise<Print> {
+  const { ink } = await pictureOf(drawn, GRID);
+  const soft = new Uint16Array(ink.length);
+  for (let y = 0; y < GRID; y++) {
+    for (let x = 0; x < GRID; x++) {
       let sum = 0;
       for (let dy = -1; dy <= 1; dy++) {
         for (let dx = -1; dx <= 1; dx++) {
-          const inside = x + dx >= 0 && x + dx < size && y + dy >= 0 && y + dy < size;
-          if (inside)
-            sum += (ink[(y + dy) * size + x + dx] as number) * (dx && dy ? 1 : dx || dy ? 2 : 4);
+          const inside = x + dx >= 0 && x + dx < GRID && y + dy >= 0 && y + dy < GRID;
+          if (!inside) continue;
+          const own = Math.round((ink[(y + dy) * GRID + x + dx] as number) * 255);
+          sum += own * (dx && dy ? 1 : dx || dy ? 2 : 4);
         }
       }
-      soft[y * size + x] = sum / 16;
+      soft[y * GRID + x] = sum;
     }
   }
-  return { size, ink: soft };
+  return printFrom(soft);
+}
+
+function apart(a: ArrayLike<number>, b: ArrayLike<number>): number {
+  let sum = 0;
+  for (let at = 0; at < a.length; at++) sum += Math.abs((a[at] as number) - (b[at] as number));
+  return sum;
+}
+const total = (ink: ArrayLike<number>) => {
+  let sum = 0;
+  for (let at = 0; at < ink.length; at++) sum += ink[at] as number;
+  return sum;
+};
+/** How different two pictures are: 0 is the same, 1 has nothing in common. */
+export function difference(
+  a: Pick<Picture, "ink"> | Print,
+  b: Pick<Picture, "ink"> | Print,
+): number {
+  const sum = total(a.ink) + total(b.ink);
+  return sum === 0 ? 0 : apart(a.ink, b.ink) / sum;
+}
+
+/**
+ * The pictures that differ by less than `limit` from others, by id. Pictures can't be nearer to each
+ * other than their sums are, so only those with about as much ink are compared, block by block, and
+ * pixel by pixel only the few that are left.
+ */
+export function alike(prints: ReadonlyMap<string, Print>, limit: number): Map<string, string[]> {
+  const sorted = [...prints].sort(([, a], [, b]) => a.sum - b.sum);
+  const found = new Map<string, string[]>();
+  const add = (id: string, other: string) => found.set(id, [...(found.get(id) ?? []), other]);
+  sorted.forEach(([id, one], index) => {
+    for (let next = index + 1; next < sorted.length; next++) {
+      const [other, print] = sorted[next] as [string, Print];
+      const most = limit * (one.sum + print.sum);
+      if (print.sum - one.sum >= most && print.sum > 0) break;
+      if (apart(one.blocks, print.blocks) >= most && print.sum > 0) continue;
+      if (difference(one, print) >= limit) continue;
+      add(id, other);
+      add(other, id);
+    }
+  });
+  for (const others of found.values()) others.sort();
+  return found;
 }
 
 /** The size in square units and the middle of each patch of pixels that `belongs` picks. */

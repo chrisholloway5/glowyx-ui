@@ -67,10 +67,10 @@ Draw from the thing itself and these rules. Don't open, copy or trace another ic
    node scripts/icons/sheet.ts <id> <file.png>
    ```
    Several ids work, such as `cup key`, and so does a category. Fourteen drawings fit on a page; more go on to `<file>-2.png`.
-3. `node scripts/icons/check.ts <id>` says what to do. **mend** has to be put right; **look** wants a second look and may stay. If a complaint doesn't hold, say why in the file: `"allow": { "opening": "the small triangle may close" }`.
+3. `node scripts/icons/check.ts <ids or a category>` says what to do, and compares yours with all others. **mend** has to be put right; **look** wants a second look and may stay. If a complaint doesn't hold, say why in the file: `"allow": { "opening": "the small triangle may close" }`.
 4. Look again at 16 px: is it known at a glance, as heavy as `file`, `user` and `settings`, and does the solid style say the same thing?
 5. `npx biome format --write <your files>`.
-6. `npm run icons:check` checks the whole set and finds doubles, in about a minute. CI runs it too.
+6. `npm run icons:check` checks the whole set. It looks only at what has changed since the last time, which takes a few seconds, and compares every drawing with all others: no two may look the same or have the same title. `node scripts/icons/check.ts --all` looks at everything again and lists every remark, as CI does.
 7. Add a note for the changelog: `npx changeset`, `minor` for a new icon.
 
 `npm run build` writes the modules into `packages/ui/dist/icons`, and people import one as `import { CupIcon, CupSolidIcon } from "glowyx-ui/icons/cup"`. `node scripts/icons/build.ts --svg <folder>` writes plain SVG files too.
