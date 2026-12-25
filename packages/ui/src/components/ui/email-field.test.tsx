@@ -284,7 +284,8 @@ describe("EmailField", () => {
       rerender(draw({ email: "There is an account already" }));
       expect(screen.getByText("There is an account already")).toBeInTheDocument();
       await userEvent.type(field, "x");
-      await waitFor(() => expect(screen.queryByText("There is an account already")).toBeNull());
+      // Not the form's voice, which has said it aloud and keeps it for a few seconds.
+      await waitFor(() => expect(document.querySelector("[data-slot=field-error]")).toBeNull());
     },
   );
 
