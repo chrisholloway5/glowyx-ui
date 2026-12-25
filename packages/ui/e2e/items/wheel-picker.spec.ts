@@ -53,6 +53,27 @@ test("the keys and a press roll it, and quick keys tell once", { tag: "@engines"
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
+test("a key back before the wheel has moved leaves it on its row, and tells nothing", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "OnAPage");
+  const letters = column(page, "Letter");
+  await letters.focus();
+  // A roll that has only been sent off: Firefox may be on its way already and still say the old place.
+  for (const wait of [0, 0, 5, 10, 15]) {
+    await letters.evaluate(async (box, wait) => {
+      const press = (key: string) =>
+        box.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+      press("ArrowDown");
+      if (wait) await new Promise((done) => setTimeout(done, wait));
+      press("ArrowUp");
+    }, wait);
+    await page.waitForTimeout(700);
+    expect(await inTheMiddle(page, "Letter")).toBe("A");
+    await expect(told(page)).toBeEmpty();
+  }
+});
+
 test("goes round, and stands in the middle copy again at rest", { tag: "@engines" }, async ({
   page,
 }) => {

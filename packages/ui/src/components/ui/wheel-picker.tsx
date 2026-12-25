@@ -389,6 +389,8 @@ function Column<Value extends WheelPickerValue>(
   const rollTo = (place: number) => {
     const element = box.current;
     if (!element) return;
+    // A roll that was sent off hasn't moved yet, perhaps. It is called back by the next one, and only then over.
+    const wasMoving = roll.moving;
     roll.moving = true;
     roll.target = place;
     roll.at = mod(place, count);
@@ -397,7 +399,7 @@ function Column<Value extends WheelPickerValue>(
     if (reducedMotion || typeof element.scrollTo !== "function") {
       element.scrollTop = top;
       settle();
-    } else if (Math.abs(element.scrollTop - top) < 1) settle();
+    } else if (!wasMoving && Math.abs(element.scrollTop - top) < 1) settle();
     else {
       element.scrollTo({ top, behavior: "smooth" });
       // In a box that isn't drawn nothing scrolls, so nothing would come to rest either.
