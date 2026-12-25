@@ -169,6 +169,69 @@ describe("ChartZoom", () => {
     expect(document.querySelector('[data-slot="chart-tooltip"]')).toHaveTextContent("Day 75");
   });
 
+  describe("under a mouse that moves in the very moment of a zoom", () => {
+    const title = () => document.querySelector('[data-slot="chart-tooltip-title"]')?.textContent;
+    const move = (clientX: number, clientY = 50) =>
+      fireEvent.pointerMove(view(), { ...mouse, buttons: 0, clientX, clientY });
+    const turn = () => fireEvent.wheel(view(), { deltaY: -100, clientX: 300, ctrlKey: true });
+
+    it("is on the row of a move right before the wheel turned", () => {
+      render(chart());
+      move(100);
+      act(() => {
+        move(300);
+        turn();
+      });
+      frame();
+      expect(title()).toBe("Day 75");
+    });
+
+    it("is on the row of a move right after the wheel turned", () => {
+      render(chart());
+      move(300);
+      turn();
+      move(300, 51);
+      frame();
+      expect(title()).toBe("Day 75");
+      // Drawn together, and with the pointer already on that row.
+      act(() => {
+        turn();
+        move(301);
+      });
+      frame();
+      expect(title()).toBe("Day 75");
+    });
+
+    it("is on the row of a move right before a pinch on Safari's trackpad", () => {
+      const gesture = (type: string, scale: number) =>
+        view().dispatchEvent(
+          Object.assign(new Event(type, { bubbles: true, cancelable: true }), {
+            ...{ scale, clientX: 300, clientY: 50 },
+          }),
+        );
+      render(chart());
+      move(100);
+      act(() => {
+        move(300);
+        gesture("gesturestart", 1);
+        gesture("gesturechange", 2);
+      });
+      frame();
+      expect(range()).toEqual([37.5, 87.5]);
+      expect(title()).toBe("Day 75");
+    });
+
+    it("is on the row that a swipe brings under it", () => {
+      render(chart({}, { defaultRange: [20, 60] }));
+      move(300);
+      expect(title()).toBe("Day 50");
+      fireEvent.wheel(view(), { deltaX: 40, deltaY: 5, clientX: 300 });
+      move(301);
+      frame();
+      expect(title()).toBe("Day 54");
+    });
+  });
+
   it("marks a stretch and shows it, unless it is a click or Escape comes", () => {
     render(chart({ drag: "select" }));
     fireEvent.pointerDown(view(), { ...mouse, clientX: 300 });

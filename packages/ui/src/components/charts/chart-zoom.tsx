@@ -242,9 +242,9 @@ function listen(latest: { current: Latest }, show: Show): () => void {
 
   /**
    * Keeps the tooltip on its row while the rows move under a resting pointer: the cursor counts the rows in sight, and
-   * would go on with the same number. Drawn at once, as the steps are, or React 18 may draw the step first.
+   * would go on with the same number.
    */
-  const hold = () => flushSync(() => show.active.current?.cursor.hold());
+  const hold = () => show.active.current?.cursor.hold();
 
   // Steps wait for the next frame, however many events come before it. They are then drawn at once, so that the next one
   // goes on from what is on the screen.
@@ -263,6 +263,8 @@ function listen(latest: { current: Latest }, show: Show): () => void {
   /** Zooms so that the value at `at` of the plot stays there. */
   const zoomAt = (factor: number, at: number) => {
     const { from, to } = view();
+    // Only now, and not when the zoom was asked for: the pointer may have moved since.
+    hold();
     latest.current.frame.range.zoom(factor, from + at * (to - from));
   };
 
@@ -297,13 +299,14 @@ function listen(latest: { current: Latest }, show: Show): () => void {
       // In full view a swipe stays the browser's own, which goes back a page with it.
       if (!isZoomed()) return;
       event.preventDefault();
-      hold();
+      // Before the step, and not with it: a pointer that moves until then is on the row that comes to it. Drawn at once, or
+      // React 18 may draw the step first.
+      flushSync(hold);
       shifted += (sideways * lines) / box().length;
     } else if (held) {
       // At the limits too, or the browser would zoom the page from there on.
       event.preventDefault();
       noHint();
-      hold();
       // A pinch sends many small steps, a wheel one of a hundred and more.
       turned *= Math.exp(-Math.min(25, Math.max(-25, event.deltaY * lines)) / 100);
     } else {
@@ -385,7 +388,7 @@ function listen(latest: { current: Latest }, show: Show): () => void {
       plot.setPointerCapture?.(press.id);
       if (press.marks) window.addEventListener("keydown", onEscape, true);
       else {
-        hold();
+        flushSync(hold);
         plot.style.cursor = "grabbing";
       }
     }
@@ -468,7 +471,6 @@ function listen(latest: { current: Latest }, show: Show): () => void {
     const gesture = event as SafariGesture;
     if (event.type === "gesturestart") {
       scale = 1;
-      hold();
       return;
     }
     turned *= gesture.scale / scale;
