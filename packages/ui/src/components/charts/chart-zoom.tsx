@@ -139,7 +139,14 @@ export const ChartZoomToolbar = forwardRef<HTMLElement, ChartZoomToolbarProps>(
     const [from, to] = indexScale.domain;
     const [before, after] = beyond(frame);
     const level = orientation === "horizontal";
-    const button = (label: string, Icon: typeof ZoomIn, disabled: boolean, press: () => void) => (
+    const active = useRef<ChartActiveView | null>(null);
+    const button = (
+      label: string,
+      Icon: typeof ZoomIn,
+      disabled: boolean,
+      press: () => void,
+      zooms = true,
+    ) => (
       <Button
         key={label}
         variant="ghost"
@@ -148,7 +155,11 @@ export const ChartZoomToolbar = forwardRef<HTMLElement, ChartZoomToolbarProps>(
         // The one that has just done its last step keeps the focus.
         focusableWhenDisabled
         disabled={disabled}
-        onClick={press}
+        onClick={() => {
+          // A key may press it while the mouse rests on the plot. The tooltip stays on that row.
+          if (zooms) active.current?.cursor.hold();
+          press();
+        }}
         className="text-muted-foreground hover:text-foreground"
       >
         <Icon aria-hidden="true" />
@@ -162,15 +173,24 @@ export const ChartZoomToolbar = forwardRef<HTMLElement, ChartZoomToolbarProps>(
         ...props,
         children: (
           <>
+            <Follow into={active} />
             {/* Only while there is somewhere to go. The three after them keep their places. */}
             {range.isFull ? null : (
               // Back is to the left on every page, as the plot is.
               <span data-slot="chart-zoom-moves" dir="ltr" className="flex gap-0.5">
-                {button(text.back, level ? ChevronUp : ChevronLeft, !before, () =>
-                  range.pan(-BUTTON_MOVE),
+                {button(
+                  text.back,
+                  level ? ChevronUp : ChevronLeft,
+                  !before,
+                  () => range.pan(-BUTTON_MOVE),
+                  false,
                 )}
-                {button(text.forward, level ? ChevronDown : ChevronRight, !after, () =>
-                  range.pan(BUTTON_MOVE),
+                {button(
+                  text.forward,
+                  level ? ChevronDown : ChevronRight,
+                  !after,
+                  () => range.pan(BUTTON_MOVE),
+                  false,
                 )}
               </span>
             )}
@@ -423,6 +443,7 @@ function listen(latest: { current: Latest }, show: Show): () => void {
             return value !== null && value >= first && value <= last ? [value] : [];
           })
         : [];
+    hold();
     range.set([rows[0] ?? first, rows[rows.length - 1] ?? last]);
   };
 

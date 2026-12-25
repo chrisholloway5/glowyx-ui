@@ -246,6 +246,7 @@ describe("ChartZoom", () => {
     expect(change).not.toHaveBeenCalled();
     drag(300, 100);
     expect(range()).toEqual([25, 75]);
+    expect(title()).toBe("Day 25");
     // The other way of dragging.
     drag(200, 160, { shiftKey: true });
     expect(range()).toEqual([30, 80]);
@@ -325,6 +326,17 @@ describe("ChartZoom", () => {
     expect(range()).toEqual([50, 52]);
     fireEvent.click(button("Reset zoom"));
     expect(change).toHaveBeenLastCalledWith(null);
+  });
+
+  it("stays on the row of a mouse that rests over the plot when a key presses a button", () => {
+    render(chart());
+    move(160);
+    expect(title()).toBe("Day 40");
+    fireEvent.click(button("Zoom in"));
+    expect(range()).toEqual([25, 75]);
+    expect(title()).toBe("Day 40");
+    fireEvent.click(button("Reset zoom"));
+    expect(title()).toBe("Day 40");
   });
 
   it("shows on which side there is more", () => {
