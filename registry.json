@@ -5517,6 +5517,24 @@
       }
     },
     {
+      "name": "font-pairing-arcade",
+      "type": "registry:font",
+      "title": "Arcade Pairing",
+      "description": "Arcade capitals for a word or two, and squared, readable Exo 2 for the rest.",
+      "files": [],
+      "registryDependencies": ["font-exo-2", "font-share-tech-mono"],
+      "font": {
+        "family": "'Press Start 2P', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Press_Start_2P",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/press-start-2p"
+      }
+    },
+    {
       "name": "font-architects-daughter",
       "type": "registry:font",
       "title": "Architects Daughter",
@@ -5531,6 +5549,24 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/architects-daughter"
+      }
+    },
+    {
+      "name": "font-pairing-archive",
+      "type": "registry:font",
+      "title": "Archive Pairing",
+      "description": "Three PT sisters, drawn together for Latin and for all the Cyrillic of Russia.",
+      "files": [],
+      "registryDependencies": ["font-pt-sans", "font-pt-mono"],
+      "font": {
+        "family": "'PT Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "PT_Serif",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/pt-serif"
       }
     },
     {
@@ -6747,6 +6783,23 @@
       }
     },
     {
+      "name": "font-pairing-classroom",
+      "type": "registry:font",
+      "title": "Classroom Pairing",
+      "description": "A teacher's hand over Andika, whose letters beginners can tell apart.",
+      "files": [],
+      "registryDependencies": ["font-andika", "font-atkinson-hyperlegible-mono"],
+      "font": {
+        "family": "'Playpen Sans Variable', cursive",
+        "provider": "google",
+        "import": "Playpen_Sans",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/playpen-sans"
+      }
+    },
+    {
       "name": "font-pairing-clear",
       "type": "registry:font",
       "title": "Clear Pairing",
@@ -6781,6 +6834,24 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/climate-crisis"
+      }
+    },
+    {
+      "name": "font-pairing-cockpit",
+      "type": "registry:font",
+      "title": "Cockpit Pairing",
+      "description": "One family drawn for aircraft screens, where no figure may be mistaken.",
+      "files": [],
+      "registryDependencies": ["font-b612", "font-b612-mono"],
+      "font": {
+        "family": "'B612', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "B612",
+        "variable": "--font-heading",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/b612"
       }
     },
     {
@@ -6846,6 +6917,41 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/commissioner"
+      }
+    },
+    {
+      "name": "font-pairing-company",
+      "type": "registry:font",
+      "title": "Company Pairing",
+      "description": "One design cut three ways: tight for titles, open for text, fixed for code.",
+      "files": [],
+      "registryDependencies": ["font-red-hat-text", "font-red-hat-mono"],
+      "font": {
+        "family": "'Red Hat Display Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Red_Hat_Display",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/red-hat-display"
+      }
+    },
+    {
+      "name": "font-pairing-contrast",
+      "type": "registry:font",
+      "title": "Contrast Pairing",
+      "description": "Three DM faces: high contrast in titles, low in text, one width in code.",
+      "files": [],
+      "registryDependencies": ["font-dm-sans", "font-dm-mono"],
+      "font": {
+        "family": "'DM Serif Display', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "DM_Serif_Display",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/dm-serif-display"
       }
     },
     {
@@ -7050,6 +7156,24 @@
       }
     },
     {
+      "name": "font-pairing-deco",
+      "type": "registry:font",
+      "title": "Deco Pairing",
+      "description": "Hairline Art Deco titles over a sans that looks back to the 1920s as well.",
+      "files": [],
+      "registryDependencies": ["font-josefin-sans", "font-dm-mono"],
+      "font": {
+        "family": "'Poiret One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Poiret_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/poiret-one"
+      }
+    },
+    {
       "name": "font-dela-gothic-one",
       "type": "registry:font",
       "title": "Dela Gothic One",
@@ -7080,6 +7204,24 @@
         "weight": ["400"],
         "subsets": ["latin"],
         "dependency": "@fontsource/didact-gothic"
+      }
+    },
+    {
+      "name": "font-pairing-diner",
+      "type": "registry:font",
+      "title": "Diner Pairing",
+      "description": "A bold script for the sign and a warm sans for the menu, by the same designer.",
+      "files": [],
+      "registryDependencies": ["font-cabin", "font-courier-prime"],
+      "font": {
+        "family": "'Lobster', cursive",
+        "provider": "google",
+        "import": "Lobster",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/lobster"
       }
     },
     {
@@ -8105,6 +8247,23 @@
       }
     },
     {
+      "name": "font-pairing-handbook",
+      "type": "registry:font",
+      "title": "Handbook Pairing",
+      "description": "Merriweather titles over the sans that was drawn to go with them.",
+      "files": [],
+      "registryDependencies": ["font-merriweather-sans", "font-source-code-pro"],
+      "font": {
+        "family": "'Merriweather Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Merriweather",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/merriweather"
+      }
+    },
+    {
       "name": "font-handjet",
       "type": "registry:font",
       "title": "Handjet",
@@ -8118,6 +8277,24 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/handjet"
+      }
+    },
+    {
+      "name": "font-pairing-handset",
+      "type": "registry:font",
+      "title": "Handset Pairing",
+      "description": "Fira was made for the small screens of phones, and its code font keeps the look.",
+      "files": [],
+      "registryDependencies": ["font-fira-sans", "font-fira-code"],
+      "font": {
+        "family": "'Fira Sans', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Fira_Sans",
+        "variable": "--font-heading",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/fira-sans"
       }
     },
     {
@@ -8621,6 +8798,24 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/inter"
+      }
+    },
+    {
+      "name": "font-pairing-invitation",
+      "type": "registry:font",
+      "title": "Invitation Pairing",
+      "description": "A slanting roundhand over Garamond, as on a printed wedding card.",
+      "files": [],
+      "registryDependencies": ["font-eb-garamond", "font-cutive-mono"],
+      "font": {
+        "family": "'Pinyon Script', cursive",
+        "provider": "google",
+        "import": "Pinyon_Script",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/pinyon-script"
       }
     },
     {
@@ -9153,6 +9348,24 @@
       }
     },
     {
+      "name": "font-pairing-letterpress",
+      "type": "registry:font",
+      "title": "Letterpress Pairing",
+      "description": "Caslon in two cuts, as printers had it: a fine one for titles, a firm one for text.",
+      "files": [],
+      "registryDependencies": ["font-libre-caslon-text", "font-courier-prime"],
+      "font": {
+        "family": "'Libre Caslon Display', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Libre_Caslon_Display",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/libre-caslon-display"
+      }
+    },
+    {
       "name": "font-lexend",
       "type": "registry:font",
       "title": "Lexend",
@@ -9367,6 +9580,23 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "font-pairing-literary",
+      "type": "registry:font",
+      "title": "Literary Pairing",
+      "description": "Alegreya and its sans share one calligraphic rhythm, made for reading books.",
+      "files": [],
+      "registryDependencies": ["font-alegreya-sans", "font-fira-mono"],
+      "font": {
+        "family": "'Alegreya Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Alegreya",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/alegreya"
+      }
     },
     {
       "name": "font-literata",
@@ -11391,6 +11621,24 @@
       }
     },
     {
+      "name": "font-pairing-orbit",
+      "type": "registry:font",
+      "title": "Orbit Pairing",
+      "description": "Wide Michroma over narrow Titillium: both round off a square, not a circle.",
+      "files": [],
+      "registryDependencies": ["font-titillium-web", "font-share-tech-mono"],
+      "font": {
+        "family": "'Michroma', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Michroma",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/michroma"
+      }
+    },
+    {
       "name": "font-orbitron",
       "type": "registry:font",
       "title": "Orbitron",
@@ -12653,6 +12901,23 @@
       }
     },
     {
+      "name": "font-pairing-runway",
+      "type": "registry:font",
+      "title": "Runway Pairing",
+      "description": "Bodoni's thick and thin against even, geometric Jost: each sharpens the other.",
+      "files": [],
+      "registryDependencies": ["font-jost", "font-dm-mono"],
+      "font": {
+        "family": "'Bodoni Moda Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Bodoni_Moda",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/bodoni-moda"
+      }
+    },
+    {
       "name": "font-russo-one",
       "type": "registry:font",
       "title": "Russo One",
@@ -12735,6 +13000,24 @@
       }
     },
     {
+      "name": "font-pairing-saloon",
+      "type": "registry:font",
+      "title": "Saloon Pairing",
+      "description": "Wood type of the American West over an even slab: slabs from top to bottom.",
+      "files": [],
+      "registryDependencies": ["font-arvo", "font-courier-prime"],
+      "font": {
+        "family": "'Rye', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Rye",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/rye"
+      }
+    },
+    {
       "name": "font-sarabun",
       "type": "registry:font",
       "title": "Sarabun",
@@ -12798,6 +13081,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/schibsted-grotesk"
+      }
+    },
+    {
+      "name": "font-pairing-scoreboard",
+      "type": "registry:font",
+      "title": "Scoreboard Pairing",
+      "description": "Tall, square Teko for the score, and Barlow from the road signs for the rest.",
+      "files": [],
+      "registryDependencies": ["font-barlow", "font-share-tech-mono"],
+      "font": {
+        "family": "'Teko Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Teko",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/teko"
       }
     },
     {
@@ -12894,6 +13194,23 @@
         "subsets": ["latin"],
         "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/shippori-mincho"
+      }
+    },
+    {
+      "name": "font-pairing-siblings",
+      "type": "registry:font",
+      "title": "Siblings Pairing",
+      "description": "Roboto three times on one skeleton: with slabs, without, and at a fixed width.",
+      "files": [],
+      "registryDependencies": ["font-roboto", "font-roboto-mono"],
+      "font": {
+        "family": "'Roboto Slab Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Roboto_Slab",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/roboto-slab"
       }
     },
     {
@@ -13447,6 +13764,23 @@
       }
     },
     {
+      "name": "font-pairing-tavern",
+      "type": "registry:font",
+      "title": "Tavern Pairing",
+      "description": "A blackletter that stays readable, over a book face from an older print shop.",
+      "files": [],
+      "registryDependencies": ["font-crimson-pro", "font-cutive-mono"],
+      "font": {
+        "family": "'Grenze Gotisch Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Grenze_Gotisch",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/grenze-gotisch"
+      }
+    },
+    {
       "name": "font-taviraj",
       "type": "registry:font",
       "title": "Taviraj",
@@ -13527,6 +13861,24 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/tenor-sans"
+      }
+    },
+    {
+      "name": "font-pairing-terminal",
+      "type": "registry:font",
+      "title": "Terminal Pairing",
+      "description": "Letters of a 1980s terminal over Plex, which remembers the typewriter.",
+      "files": [],
+      "registryDependencies": ["font-ibm-plex-sans", "font-ibm-plex-mono"],
+      "font": {
+        "family": "'VT323', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "VT323",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/vt323"
       }
     },
     {

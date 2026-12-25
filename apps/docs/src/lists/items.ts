@@ -653,23 +653,43 @@ import fontOxygenItem from "../content/items/font-oxygen.ts";
 import fontPacificoItem from "../content/items/font-pacifico.ts";
 import fontPadaukItem from "../content/items/font-padauk.ts";
 import fontPairingAcademicItem from "../content/items/font-pairing-academic.ts";
+import fontPairingArcadeItem from "../content/items/font-pairing-arcade.ts";
+import fontPairingArchiveItem from "../content/items/font-pairing-archive.ts";
 import fontPairingBookishItem from "../content/items/font-pairing-bookish.ts";
 import fontPairingClassicItem from "../content/items/font-pairing-classic.ts";
+import fontPairingClassroomItem from "../content/items/font-pairing-classroom.ts";
 import fontPairingClearItem from "../content/items/font-pairing-clear.ts";
+import fontPairingCockpitItem from "../content/items/font-pairing-cockpit.ts";
+import fontPairingCompanyItem from "../content/items/font-pairing-company.ts";
+import fontPairingContrastItem from "../content/items/font-pairing-contrast.ts";
+import fontPairingDecoItem from "../content/items/font-pairing-deco.ts";
+import fontPairingDinerItem from "../content/items/font-pairing-diner.ts";
 import fontPairingEditorialItem from "../content/items/font-pairing-editorial.ts";
 import fontPairingElegantItem from "../content/items/font-pairing-elegant.ts";
 import fontPairingEnterpriseItem from "../content/items/font-pairing-enterprise.ts";
 import fontPairingEssayItem from "../content/items/font-pairing-essay.ts";
 import fontPairingFriendlyItem from "../content/items/font-pairing-friendly.ts";
 import fontPairingGalleryItem from "../content/items/font-pairing-gallery.ts";
+import fontPairingHandbookItem from "../content/items/font-pairing-handbook.ts";
+import fontPairingHandsetItem from "../content/items/font-pairing-handset.ts";
+import fontPairingInvitationItem from "../content/items/font-pairing-invitation.ts";
 import fontPairingLaunchItem from "../content/items/font-pairing-launch.ts";
+import fontPairingLetterpressItem from "../content/items/font-pairing-letterpress.ts";
+import fontPairingLiteraryItem from "../content/items/font-pairing-literary.ts";
 import fontPairingManyLanguagesItem from "../content/items/font-pairing-many-languages.ts";
 import fontPairingNewsroomItem from "../content/items/font-pairing-newsroom.ts";
+import fontPairingOrbitItem from "../content/items/font-pairing-orbit.ts";
 import fontPairingPosterItem from "../content/items/font-pairing-poster.ts";
 import fontPairingPublicItem from "../content/items/font-pairing-public.ts";
 import fontPairingQuietItem from "../content/items/font-pairing-quiet.ts";
+import fontPairingRunwayItem from "../content/items/font-pairing-runway.ts";
+import fontPairingSaloonItem from "../content/items/font-pairing-saloon.ts";
+import fontPairingScoreboardItem from "../content/items/font-pairing-scoreboard.ts";
+import fontPairingSiblingsItem from "../content/items/font-pairing-siblings.ts";
 import fontPairingSpaceItem from "../content/items/font-pairing-space.ts";
+import fontPairingTavernItem from "../content/items/font-pairing-tavern.ts";
 import fontPairingTechnicalItem from "../content/items/font-pairing-technical.ts";
+import fontPairingTerminalItem from "../content/items/font-pairing-terminal.ts";
 import fontPairingTwoAlphabetsItem from "../content/items/font-pairing-two-alphabets.ts";
 import fontPairingYoungItem from "../content/items/font-pairing-young.ts";
 import fontParisienneItem from "../content/items/font-parisienne.ts";
@@ -1869,7 +1889,9 @@ export const items = listOf(
   fontAntonItem,
   fontAntonioItem,
   fontAnybodyItem,
+  fontPairingArcadeItem,
   fontArchitectsDaughterItem,
+  fontPairingArchiveItem,
   fontArchivoItem,
   fontArefRuqaaItem,
   fontArimaItem,
@@ -1944,12 +1966,16 @@ export const items = listOf(
   fontCinzelItem,
   fontCinzelDecorativeItem,
   fontPairingClassicItem,
+  fontPairingClassroomItem,
   fontPairingClearItem,
   fontClimateCrisisItem,
+  fontPairingCockpitItem,
   fontCodystarItem,
   fontComfortaaItem,
   fontComicNeueItem,
   fontCommissionerItem,
+  fontPairingCompanyItem,
+  fontPairingContrastItem,
   fontCookieItem,
   fontCormorantGaramondItem,
   fontCourgetteItem,
@@ -1962,8 +1988,10 @@ export const items = listOf(
   fontCutiveMonoItem,
   fontDancingScriptItem,
   fontDavidLibreItem,
+  fontPairingDecoItem,
   fontDelaGothicOneItem,
   fontDidactGothicItem,
+  fontPairingDinerItem,
   fontDmMonoItem,
   fontDmSansItem,
   fontDmSerifDisplayItem,
@@ -2027,7 +2055,9 @@ export const items = listOf(
   fontGulzarItem,
   fontHachiMaruPopItem,
   fontHahmletItem,
+  fontPairingHandbookItem,
   fontHandjetItem,
+  fontPairingHandsetItem,
   fontHankenGroteskItem,
   fontHanumanItem,
   fontHeeboItem,
@@ -2059,6 +2089,7 @@ export const items = listOf(
   fontInstrumentSerifItem,
   fontIntelOneMonoItem,
   fontInterItem,
+  fontPairingInvitationItem,
   fontItalianaItem,
   fontItimItem,
   fontJacquard24Item,
@@ -2091,6 +2122,7 @@ export const items = listOf(
   fontPairingLaunchItem,
   fontLeagueGothicItem,
   fontLeagueSpartanItem,
+  fontPairingLetterpressItem,
   fontLexendItem,
   fontLibertinusSerifItem,
   fontLibreBaskervilleItem,
@@ -2105,6 +2137,7 @@ export const items = listOf(
   linkItem,
   linkOverlayItem,
   listItem,
+  fontPairingLiteraryItem,
   fontLiterataItem,
   fontLobsterItem,
   fontLongCangItem,
@@ -2230,6 +2263,7 @@ export const items = listOf(
   fontOleoScriptItem,
   fontOnestItem,
   fontOpenSansItem,
+  fontPairingOrbitItem,
   fontOrbitronItem,
   fontOswaldItem,
   fontOutfitItem,
@@ -2308,21 +2342,25 @@ export const items = listOf(
   fontRubikItem,
   fontRubikGlitchItem,
   fontRufinaItem,
+  fontPairingRunwayItem,
   fontRussoOneItem,
   fontRyeItem,
   fontSacramentoItem,
   fontSairaItem,
   fontSairaStencilItem,
+  fontPairingSaloonItem,
   fontSarabunItem,
   fontSatisfyItem,
   fontScheherazadeNewItem,
   fontSchibstedGroteskItem,
+  fontPairingScoreboardItem,
   searchHighlightItem,
   fontSecularOneItem,
   fontShadowsIntoLightItem,
   fontShantellSansItem,
   fontShareTechMonoItem,
   fontShipporiMinchoItem,
+  fontPairingSiblingsItem,
   sidenoteItem,
   fontSignikaItem,
   fontSilkscreenItem,
@@ -2357,11 +2395,13 @@ export const items = listOf(
   fontSyneItem,
   fontTajawalItem,
   fontTangerineItem,
+  fontPairingTavernItem,
   fontTavirajItem,
   fontPairingTechnicalItem,
   fontTekoItem,
   fontTekturItem,
   fontTenorSansItem,
+  fontPairingTerminalItem,
   fontTiktokSansItem,
   fontTiltNeonItem,
   fontTiltWarpItem,
