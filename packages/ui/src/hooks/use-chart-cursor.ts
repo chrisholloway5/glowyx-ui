@@ -9,6 +9,7 @@ import {
   type RefObject,
   useCallback,
   useEffect,
+  useInsertionEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -71,6 +72,11 @@ export interface UseChartCursorOptions {
   onPick?: ((index: number) => void) | undefined;
   /** Lets a click, a tap or Enter pin the tooltip until Escape, the same again, or a press elsewhere. Default `false`. */
   pinnable?: boolean | undefined;
+  /**
+   * Whether a pointer that rests stays on its mark while others come and go, for a chart that moves by itself. When the mark
+   * goes, nothing shows until the pointer moves. Default `false`: it stays at its place among the marks.
+   */
+  holds?: boolean | undefined;
   /** The mark that other charts of a group are on. It shows here while this chart isn't being used itself. */
   followed?: number | null | undefined;
   /** The mark this chart is on by itself, for the others of its group. `null` when it is left or unmounts. */
@@ -106,6 +112,12 @@ export interface ChartCursor {
    * In `step`, answer `null` after it. The function never changes.
    */
   goTo: (id: string) => void;
+  /**
+   * Keeps a pointer that rests on its mark while the marks move on, until it moves again: call it right before a zoom, for
+   * one. Without it the pointer stays at its place among the marks. When the mark goes, nothing shows until the pointer
+   * moves. It does nothing while no pointer is on a mark. The function never changes.
+   */
+  hold: () => void;
   /** Spread onto the element in `plotRef`. */
   plot: {
     onPointerDown: (event: PointerEvent<Element>) => void;
@@ -130,6 +142,14 @@ export interface ChartCursor {
     onChange: (event: ChangeEvent<HTMLInputElement>) => void;
     onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
   };
+}
+
+/** What a pointer is on. */
+interface Pointed {
+  /** The number that its mark had when it came there. */
+  at: number;
+  /** The mark's id, if the pointer stays on it while other marks come. `null` if it stays at its place among them. */
+  id: string | null;
 }
 
 /** `useLayoutEffect`, but on a server, where React 18 warns about it. */
@@ -160,6 +180,17 @@ function stepKey({ key, altKey, ctrlKey, metaKey }: KeyboardEvent): ChartCursorK
   if (altKey || !STEP_KEYS.includes(key)) return null;
   if (!ctrlKey && !metaKey) return key as ChartCursorKey;
   return key === "Home" || key === "End" ? `Control+${key}` : null;
+}
+
+/**
+ * The number that the mark under a pointer has among `items`. Null when it is held and gone, or when nobody knows any more
+ * which it was: of several with the same id only those that stand side by side are as good as one.
+ */
+function numberOf({ at, id }: Pointed, items: readonly string[]): number | null {
+  if (id === null || items[at] === id) return at;
+  const first = items.indexOf(id);
+  const others = items.slice(first, items.lastIndexOf(id));
+  return first >= 0 && others.every((item) => item === id) ? first : null;
 }
 
 /**
@@ -201,6 +232,7 @@ export function useChartCursor({
   step,
   onPick,
   pinnable = false,
+  holds = false,
   followed = null,
   onActiveChange,
   place: givenPlace,
@@ -214,7 +246,13 @@ export function useChartCursor({
     return at < 0 ? null : at;
   });
   /** The mark a pointer is on, until it leaves. It counts before the slider's. */
-  const [pointed, setPointed] = useState<number | null>(null);
+  const [pointed, setPointed] = useState<Pointed | null>(null);
+  /** The same by the last event. React may not have drawn that yet. */
+  const newest = useRef<Pointed | null>(null);
+  const point = useCallback((next: Pointed | null) => {
+    newest.current = next;
+    setPointed(next);
+  }, []);
   const [shown, setShown] = useState(false);
   const [touch, setTouch] = useState(false);
   const [pin, setPin] = useState(false);
@@ -223,9 +261,12 @@ export function useChartCursor({
   /** The id of the mark the slider is on, to find it again among other marks. */
   const ownPlace = useRef<string | null>(null);
   const place = givenPlace ?? ownPlace;
+  /** Whether that mark has just been found: `selected` is still its number among the marks from before. */
+  const found = useRef(false);
   /** The id that `goTo` asked for and `items` don't hold yet. */
   const wanted = useRef<string | null>(null);
-  const latest = useRef(items);
+  /** What is drawn, for functions that never change. */
+  const latest = useRef({ items, place });
   /** Whether it was the window that lost the focus. The page may have been scrolled since, and must stay there. */
   const windowLeft = useRef(false);
   /** Whether this visit to the chart has already kept an Escape. */
@@ -238,10 +279,12 @@ export function useChartCursor({
   );
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const under = pointed && numberOf(pointed, items);
+  const gone = pointed !== null && under === null && count > 0;
   // Marks can shrink under a selected one: the cursor stays on one that exists.
-  const chosen = pointed ?? selected;
+  const chosen = under ?? selected;
   const index = chosen === null || count === 0 ? null : Math.min(chosen, count - 1);
-  const own = shown ? index : null;
+  const own = shown && !gone ? index : null;
   const showing = own !== null;
   const pinned = pinnable && pin && showing;
   // -1 isn't one either, which is what a search answers when it finds nothing.
@@ -251,6 +294,18 @@ export function useChartCursor({
   const first = isMark(start) ? start : count - 1;
 
   const clamp = (at: number) => Math.min(count - 1, Math.max(0, Math.round(at)));
+
+  // Not in a layout effect: those of the children run first, and may already ask for one of the new marks.
+  useInsertionEffect(() => {
+    latest.current = { items, place };
+  });
+
+  /** Puts the slider on a mark. Its id is noted at once, for React may draw the step together with other marks. */
+  const select = useCallback((at: number) => {
+    const { items: marks, place: noted } = latest.current;
+    noted.current = marks[Math.min(at, marks.length - 1)] ?? noted.current;
+    setSelected(at);
+  }, []);
 
   // The server's slider works before React is there. Somebody who is on it by then keeps their mark, and sees it.
   useBrowserLayoutEffect(() => {
@@ -269,14 +324,16 @@ export function useChartCursor({
     const next = wanted.current === null ? -1 : ids.indexOf(wanted.current);
     if (next >= 0) {
       wanted.current = null;
-      setSelected(next);
+      found.current = true;
+      select(next);
       // Among other marks a pointer that rests is on none until it moves.
-      setPointed(null);
+      point(null);
       return;
     }
     if (place.current === null || itemsKey.startsWith("0")) return;
     const at = ids.indexOf(place.current);
     if (at >= 0 && ids.lastIndexOf(place.current) === at) {
+      found.current = true;
       setSelected(at);
     } else if (!focused.current) {
       setSelected(null);
@@ -285,16 +342,19 @@ export function useChartCursor({
       // On the one they see, or longer rows would later take them to where they were before these got shorter.
       setSelected((now) => (now === null ? null : Math.min(now, ids.length - 1)));
     }
-  }, [itemsKey]);
+  }, [itemsKey, select]);
 
-  // After the effect above, which needs the id from before the marks changed.
+  // After the effect above, which needs the id from before the marks changed. What it has found stays noted: the marks can
+  // change once more before React has drawn its number, and the old number means another mark by now. So does the id of a
+  // step that isn't drawn yet, which is why this waits for something new.
   // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   useBrowserLayoutEffect(() => {
-    latest.current = items;
-    if (count === 0) return;
+    const isNoted = found.current;
+    found.current = false;
+    if (count === 0 || isNoted) return;
     // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     place.current = selected === null ? null : (items[Math.min(selected, count - 1)] ?? null);
-  });
+  }, [selected, itemsKey, place]);
 
   const report = useRef(onActiveChange);
   const reported = useRef(false);
@@ -344,11 +404,17 @@ export function useChartCursor({
   }, [showing, pinned, plotRef]);
 
   const leave = useCallback(() => {
-    setPointed(null);
+    point(null);
     setShown(false);
     setTouch(false);
     setPin(false);
-  }, []);
+  }, [point]);
+
+  // A held mark that has gone is let go of for good, or it would come back when the pointer has long been elsewhere. A move
+  // that React hasn't drawn yet is onto another mark, and stays.
+  useBrowserLayoutEffect(() => {
+    if (gone && newest.current === pointed) leave();
+  }, [gone, pointed, leave]);
 
   // A tapped or pinned tooltip outlasts the pointer, until a press elsewhere, or until a dialog or menu that opens
   // over the chart takes the focus: left behind it, the tooltip would take its first Escape.
@@ -374,24 +440,38 @@ export function useChartCursor({
     };
   }, [stays, plotRef, leave]);
 
-  const show = useCallback((next: number) => {
-    if (!Number.isInteger(next) || next < 0) return;
-    wanted.current = null;
-    setSelected(next);
-    setPointed(null);
-    setShown(true);
-  }, []);
+  const show = useCallback(
+    (next: number) => {
+      if (!Number.isInteger(next) || next < 0) return;
+      wanted.current = null;
+      select(next);
+      point(null);
+      setShown(true);
+    },
+    [select, point],
+  );
   const hide = useCallback(() => {
     escaped.current = false;
     leave();
   }, [leave]);
-  const goTo = useCallback((id: string) => {
-    const at = latest.current.indexOf(id);
-    wanted.current = at < 0 ? id : null;
-    if (at < 0) return;
-    setSelected(at);
-    setPointed(null);
-  }, []);
+  const goTo = useCallback(
+    (id: string) => {
+      const at = latest.current.items.indexOf(id);
+      wanted.current = at < 0 ? id : null;
+      if (at < 0) return;
+      select(at);
+      point(null);
+    },
+    [select, point],
+  );
+  const hold = useCallback(() => {
+    const now = newest.current;
+    if (!now || now.id !== null) return;
+    const { items: marks } = latest.current;
+    const at = Math.min(now.at, marks.length - 1);
+    const id = marks[at];
+    if (id !== undefined) point({ at, id });
+  }, [point]);
 
   /** The mark under a pointer, `null` for none, and `undefined` while the plot has no size. */
   const markAt = ({ clientX, clientY, target }: PointerEvent | MouseEvent) => {
@@ -415,6 +495,13 @@ export function useChartCursor({
     return isMark(at) ? at : null;
   };
 
+  const pointAt = (at: number) => {
+    const id = holds ? (items[at] as string) : null;
+    const now = newest.current;
+    // Most moves stay on their mark, and draw nothing.
+    if (now?.at !== at || now.id !== id) point({ at, id });
+  };
+
   const track = (event: PointerEvent) => {
     const at = markAt(event);
     if (at === undefined) return;
@@ -425,13 +512,13 @@ export function useChartCursor({
     if (pinned) return;
     if (at === null) {
       // With the focus here the tooltip goes back to the slider's own mark, as when the pointer leaves.
-      setPointed(null);
+      point(null);
       setTouch(false);
       if (!focused.current) setShown(false);
       return;
     }
     setTouch(isTouch);
-    setPointed(at);
+    pointAt(at);
     setShown(true);
   };
 
@@ -446,6 +533,7 @@ export function useChartCursor({
     show,
     hide,
     goTo,
+    hold,
     plot: {
       onPointerDown: (event) => {
         const isTouch = event.pointerType === "touch";
@@ -460,7 +548,7 @@ export function useChartCursor({
         if (event.pointerType === "touch") return;
         mouseOver.current = false;
         // With the focus here the tooltip goes back to the slider's own mark.
-        if (focused.current) setPointed(null);
+        if (focused.current) point(null);
         else if (!pinned) leave();
       },
       // The finger is scrolling the page after all, and no press elsewhere may follow to hide the tooltip.
@@ -483,10 +571,11 @@ export function useChartCursor({
           return;
         }
         // The keyboard goes on from the mark that was picked.
-        setSelected(at);
+        select(at);
         if (pinnable) {
           const again = pinned && at === own;
-          setPointed(again ? at : null);
+          if (again) pointAt(at);
+          else point(null);
           setPin(!again);
           setShown(true);
         }

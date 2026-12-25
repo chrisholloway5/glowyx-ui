@@ -64,8 +64,8 @@ test("a pointer that rests holds on to its row until that leaves", async ({ page
   await expect(title).toHaveText(row ?? "");
   expect(before - ((await guide.boundingBox())?.x ?? 0)).toBeGreaterThan(width * 0.1);
 
-  // The row from before isn't there again when this one goes.
-  await page.mouse.move(x + width * 0.08, y + 40);
+  // The row from before isn't there again when this one goes, which takes some three seconds.
+  await page.mouse.move(x + width * 0.2, y + 40);
   await expect(title).not.toHaveText(row ?? "");
-  await expect(title).toHaveCount(0, { timeout: 4000 });
+  await expect(title).toHaveCount(0, { timeout: 8000 });
 });
