@@ -335,6 +335,9 @@ import fontBevanItem from "../content/items/font-bevan.ts";
 import fontBigShouldersItem from "../content/items/font-big-shoulders.ts";
 import fontBiorhymeItem from "../content/items/font-biorhyme.ts";
 import fontBitterItem from "../content/items/font-bitter.ts";
+import fontBizUdpgothicItem from "../content/items/font-biz-udpgothic.ts";
+import fontBizUdpminchoItem from "../content/items/font-biz-udpmincho.ts";
+import fontBlackHanSansItem from "../content/items/font-black-han-sans.ts";
 import fontBlackOpsOneItem from "../content/items/font-black-ops-one.ts";
 import fontBodoniModaItem from "../content/items/font-bodoni-moda.ts";
 import fontBonaNovaItem from "../content/items/font-bona-nova.ts";
@@ -345,6 +348,7 @@ import fontBubblegumSansItem from "../content/items/font-bubblegum-sans.ts";
 import fontBungeeItem from "../content/items/font-bungee.ts";
 import fontCabinItem from "../content/items/font-cabin.ts";
 import fontCabinSketchItem from "../content/items/font-cabin-sketch.ts";
+import fontCactusClassicalSerifItem from "../content/items/font-cactus-classical-serif.ts";
 import fontCairoItem from "../content/items/font-cairo.ts";
 import fontCalSansItem from "../content/items/font-cal-sans.ts";
 import fontCalistogaItem from "../content/items/font-calistoga.ts";
@@ -361,6 +365,8 @@ import fontChangaItem from "../content/items/font-changa.ts";
 import fontCharmItem from "../content/items/font-charm.ts";
 import fontChewyItem from "../content/items/font-chewy.ts";
 import fontChilankaItem from "../content/items/font-chilanka.ts";
+import fontChironHeiHkItem from "../content/items/font-chiron-hei-hk.ts";
+import fontChironSungHkItem from "../content/items/font-chiron-sung-hk.ts";
 import fontChivoItem from "../content/items/font-chivo.ts";
 import fontChivoMonoItem from "../content/items/font-chivo-mono.ts";
 import fontChonburiItem from "../content/items/font-chonburi.ts";
@@ -383,12 +389,16 @@ import fontCrimsonProItem from "../content/items/font-crimson-pro.ts";
 import fontCutiveMonoItem from "../content/items/font-cutive-mono.ts";
 import fontDancingScriptItem from "../content/items/font-dancing-script.ts";
 import fontDavidLibreItem from "../content/items/font-david-libre.ts";
+import fontDelaGothicOneItem from "../content/items/font-dela-gothic-one.ts";
 import fontDidactGothicItem from "../content/items/font-didact-gothic.ts";
 import fontDmMonoItem from "../content/items/font-dm-mono.ts";
 import fontDmSansItem from "../content/items/font-dm-sans.ts";
 import fontDmSerifDisplayItem from "../content/items/font-dm-serif-display.ts";
+import fontDoHyeonItem from "../content/items/font-do-hyeon.ts";
 import fontDomineItem from "../content/items/font-domine.ts";
+import fontDongleItem from "../content/items/font-dongle.ts";
 import fontDosisItem from "../content/items/font-dosis.ts";
+import fontDotgothic16Item from "../content/items/font-dotgothic16.ts";
 import fontDotoItem from "../content/items/font-doto.ts";
 import fontDynapuffItem from "../content/items/font-dynapuff.ts";
 import fontEbGaramondItem from "../content/items/font-eb-garamond.ts";
@@ -413,6 +423,7 @@ import fontFredokaItem from "../content/items/font-fredoka.ts";
 import fontFunnelDisplayItem from "../content/items/font-funnel-display.ts";
 import fontFunnelSansItem from "../content/items/font-funnel-sans.ts";
 import fontGabaritoItem from "../content/items/font-gabarito.ts";
+import fontGaeguItem from "../content/items/font-gaegu.ts";
 import fontGaladaItem from "../content/items/font-galada.ts";
 import fontGayathriItem from "../content/items/font-gayathri.ts";
 import fontGeistItem from "../content/items/font-geist.ts";
@@ -428,9 +439,14 @@ import fontGochiHandItem from "../content/items/font-gochi-hand.ts";
 import fontGolosTextItem from "../content/items/font-golos-text.ts";
 import fontGoogleSansCodeItem from "../content/items/font-google-sans-code.ts";
 import fontGoogleSansFlexItem from "../content/items/font-google-sans-flex.ts";
+import fontGothicA1Item from "../content/items/font-gothic-a1.ts";
+import fontGowunBatangItem from "../content/items/font-gowun-batang.ts";
+import fontGowunDodumItem from "../content/items/font-gowun-dodum.ts";
 import fontGreatVibesItem from "../content/items/font-great-vibes.ts";
 import fontGrenzeGotischItem from "../content/items/font-grenze-gotisch.ts";
 import fontGulzarItem from "../content/items/font-gulzar.ts";
+import fontHachiMaruPopItem from "../content/items/font-hachi-maru-pop.ts";
+import fontHahmletItem from "../content/items/font-hahmlet.ts";
 import fontHandjetItem from "../content/items/font-handjet.ts";
 import fontHankenGroteskItem from "../content/items/font-hanken-grotesk.ts";
 import fontHanumanItem from "../content/items/font-hanuman.ts";
@@ -445,6 +461,7 @@ import fontHindVadodaraItem from "../content/items/font-hind-vadodara.ts";
 import fontHomemadeAppleItem from "../content/items/font-homemade-apple.ts";
 import fontHonkItem from "../content/items/font-honk.ts";
 import fontHostGroteskItem from "../content/items/font-host-grotesk.ts";
+import fontHuninnItem from "../content/items/font-huninn.ts";
 import fontIbarraRealNovaItem from "../content/items/font-ibarra-real-nova.ts";
 import fontIbmPlexMonoItem from "../content/items/font-ibm-plex-mono.ts";
 import fontIbmPlexSansItem from "../content/items/font-ibm-plex-sans.ts";
@@ -469,8 +486,10 @@ import fontJetbrainsMonoItem from "../content/items/font-jetbrains-mono.ts";
 import fontJosefinSansItem from "../content/items/font-josefin-sans.ts";
 import fontJosefinSlabItem from "../content/items/font-josefin-slab.ts";
 import fontJostItem from "../content/items/font-jost.ts";
+import fontJuaItem from "../content/items/font-jua.ts";
 import fontJuliusSansOneItem from "../content/items/font-julius-sans-one.ts";
 import fontK2dItem from "../content/items/font-k2d.ts";
+import fontKaiseiOptiItem from "../content/items/font-kaisei-opti.ts";
 import fontKalamItem from "../content/items/font-kalam.ts";
 import fontKalniaItem from "../content/items/font-kalnia.ts";
 import fontKanitItem from "../content/items/font-kanit.ts";
@@ -480,7 +499,9 @@ import fontKarlaItem from "../content/items/font-karla.ts";
 import fontKarmaItem from "../content/items/font-karma.ts";
 import fontKaushanScriptItem from "../content/items/font-kaushan-script.ts";
 import fontKavivanarItem from "../content/items/font-kavivanar.ts";
+import fontKleeOneItem from "../content/items/font-klee-one.ts";
 import fontKodeMonoItem from "../content/items/font-kode-mono.ts";
+import fontKosugiMaruItem from "../content/items/font-kosugi-maru.ts";
 import fontKoulenItem from "../content/items/font-koulen.ts";
 import fontKumbhSansItem from "../content/items/font-kumbh-sans.ts";
 import fontLalezarItem from "../content/items/font-lalezar.ts";
@@ -498,13 +519,18 @@ import fontLibreFranklinItem from "../content/items/font-libre-franklin.ts";
 import fontLilexItem from "../content/items/font-lilex.ts";
 import fontLilitaOneItem from "../content/items/font-lilita-one.ts";
 import fontLimelightItem from "../content/items/font-limelight.ts";
+import fontLineSeedJpItem from "../content/items/font-line-seed-jp.ts";
 import fontListItem from "../content/items/font-list.ts";
 import fontLiterataItem from "../content/items/font-literata.ts";
 import fontLobsterItem from "../content/items/font-lobster.ts";
+import fontLongCangItem from "../content/items/font-long-cang.ts";
 import fontLoraItem from "../content/items/font-lora.ts";
 import fontLuckiestGuyItem from "../content/items/font-luckiest-guy.ts";
+import fontLxgwMarkerGothicItem from "../content/items/font-lxgw-marker-gothic.ts";
 import fontLxgwWenkaiTcItem from "../content/items/font-lxgw-wenkai-tc.ts";
 import fontMPlus1CodeItem from "../content/items/font-m-plus-1-code.ts";
+import fontMPlus1pItem from "../content/items/font-m-plus-1p.ts";
+import fontMaShanZhengItem from "../content/items/font-ma-shan-zheng.ts";
 import fontMajorMonoDisplayItem from "../content/items/font-major-mono-display.ts";
 import fontMaliItem from "../content/items/font-mali.ts";
 import fontMandaliItem from "../content/items/font-mandali.ts";
@@ -541,7 +567,10 @@ import fontMuktaMaheeItem from "../content/items/font-mukta-mahee.ts";
 import fontMulishItem from "../content/items/font-mulish.ts";
 import fontMuseomodernoItem from "../content/items/font-museomoderno.ts";
 import fontNablaItem from "../content/items/font-nabla.ts";
+import fontNanumGothicItem from "../content/items/font-nanum-gothic.ts";
 import fontNanumGothicCodingItem from "../content/items/font-nanum-gothic-coding.ts";
+import fontNanumMyeongjoItem from "../content/items/font-nanum-myeongjo.ts";
+import fontNanumPenScriptItem from "../content/items/font-nanum-pen-script.ts";
 import fontNationalParkItem from "../content/items/font-national-park.ts";
 import fontNeuchaItem from "../content/items/font-neucha.ts";
 import fontNewsreaderItem from "../content/items/font-newsreader.ts";
@@ -702,6 +731,7 @@ import fontRobotoMonoItem from "../content/items/font-roboto-mono.ts";
 import fontRobotoSerifItem from "../content/items/font-roboto-serif.ts";
 import fontRobotoSlabItem from "../content/items/font-roboto-slab.ts";
 import fontRockSaltItem from "../content/items/font-rock-salt.ts";
+import fontRocknrollOneItem from "../content/items/font-rocknroll-one.ts";
 import fontRokkittItem from "../content/items/font-rokkitt.ts";
 import fontRozhaOneItem from "../content/items/font-rozha-one.ts";
 import fontRubikItem from "../content/items/font-rubik.ts";
@@ -720,6 +750,7 @@ import fontSecularOneItem from "../content/items/font-secular-one.ts";
 import fontShadowsIntoLightItem from "../content/items/font-shadows-into-light.ts";
 import fontShantellSansItem from "../content/items/font-shantell-sans.ts";
 import fontShareTechMonoItem from "../content/items/font-share-tech-mono.ts";
+import fontShipporiMinchoItem from "../content/items/font-shippori-mincho.ts";
 import fontSignikaItem from "../content/items/font-signika.ts";
 import fontSilkscreenItem from "../content/items/font-silkscreen.ts";
 import fontSixCapsItem from "../content/items/font-six-caps.ts";
@@ -790,7 +821,13 @@ import fontYesevaOneItem from "../content/items/font-yeseva-one.ts";
 import fontYoungSerifItem from "../content/items/font-young-serif.ts";
 import fontYrsaItem from "../content/items/font-yrsa.ts";
 import fontYsabeauItem from "../content/items/font-ysabeau.ts";
+import fontYuseiMagicItem from "../content/items/font-yusei-magic.ts";
+import fontZcoolKuaileItem from "../content/items/font-zcool-kuaile.ts";
+import fontZcoolQingkeHuangyouItem from "../content/items/font-zcool-qingke-huangyou.ts";
+import fontZcoolXiaoweiItem from "../content/items/font-zcool-xiaowei.ts";
 import fontZenKakuGothicNewItem from "../content/items/font-zen-kaku-gothic-new.ts";
+import fontZenMaruGothicItem from "../content/items/font-zen-maru-gothic.ts";
+import fontZenOldMinchoItem from "../content/items/font-zen-old-mincho.ts";
 import fontZillaSlabItem from "../content/items/font-zilla-slab.ts";
 import forceLayoutItem from "../content/items/force-layout.ts";
 import formItem from "../content/items/form.ts";
@@ -1868,6 +1905,9 @@ export const items = listOf(
   fontBigShouldersItem,
   fontBiorhymeItem,
   fontBitterItem,
+  fontBizUdpgothicItem,
+  fontBizUdpminchoItem,
+  fontBlackHanSansItem,
   fontBlackOpsOneItem,
   fontBodoniModaItem,
   fontBonaNovaItem,
@@ -1879,6 +1919,7 @@ export const items = listOf(
   fontBungeeItem,
   fontCabinItem,
   fontCabinSketchItem,
+  fontCactusClassicalSerifItem,
   fontCairoItem,
   fontCalSansItem,
   fontCalistogaItem,
@@ -1895,6 +1936,8 @@ export const items = listOf(
   fontCharmItem,
   fontChewyItem,
   fontChilankaItem,
+  fontChironHeiHkItem,
+  fontChironSungHkItem,
   fontChivoItem,
   fontChivoMonoItem,
   fontChonburiItem,
@@ -1919,12 +1962,16 @@ export const items = listOf(
   fontCutiveMonoItem,
   fontDancingScriptItem,
   fontDavidLibreItem,
+  fontDelaGothicOneItem,
   fontDidactGothicItem,
   fontDmMonoItem,
   fontDmSansItem,
   fontDmSerifDisplayItem,
+  fontDoHyeonItem,
   fontDomineItem,
+  fontDongleItem,
   fontDosisItem,
+  fontDotgothic16Item,
   fontDotoItem,
   dropCapItem,
   fontDynapuffItem,
@@ -1955,6 +2002,7 @@ export const items = listOf(
   fontFunnelDisplayItem,
   fontFunnelSansItem,
   fontGabaritoItem,
+  fontGaeguItem,
   fontGaladaItem,
   fontPairingGalleryItem,
   fontGayathriItem,
@@ -1971,9 +2019,14 @@ export const items = listOf(
   fontGolosTextItem,
   fontGoogleSansCodeItem,
   fontGoogleSansFlexItem,
+  fontGothicA1Item,
+  fontGowunBatangItem,
+  fontGowunDodumItem,
   fontGreatVibesItem,
   fontGrenzeGotischItem,
   fontGulzarItem,
+  fontHachiMaruPopItem,
+  fontHahmletItem,
   fontHandjetItem,
   fontHankenGroteskItem,
   fontHanumanItem,
@@ -1988,6 +2041,7 @@ export const items = listOf(
   fontHomemadeAppleItem,
   fontHonkItem,
   fontHostGroteskItem,
+  fontHuninnItem,
   fontIbarraRealNovaItem,
   fontIbmPlexMonoItem,
   fontIbmPlexSansItem,
@@ -2013,8 +2067,10 @@ export const items = listOf(
   fontJosefinSansItem,
   fontJosefinSlabItem,
   fontJostItem,
+  fontJuaItem,
   fontJuliusSansOneItem,
   fontK2dItem,
+  fontKaiseiOptiItem,
   fontKalamItem,
   fontKalniaItem,
   fontKanitItem,
@@ -2024,7 +2080,9 @@ export const items = listOf(
   fontKarmaItem,
   fontKaushanScriptItem,
   fontKavivanarItem,
+  fontKleeOneItem,
   fontKodeMonoItem,
+  fontKosugiMaruItem,
   fontKoulenItem,
   fontKumbhSansItem,
   fontLalezarItem,
@@ -2043,15 +2101,20 @@ export const items = listOf(
   fontLilexItem,
   fontLilitaOneItem,
   fontLimelightItem,
+  fontLineSeedJpItem,
   linkItem,
   linkOverlayItem,
   listItem,
   fontLiterataItem,
   fontLobsterItem,
+  fontLongCangItem,
   fontLoraItem,
   fontLuckiestGuyItem,
+  fontLxgwMarkerGothicItem,
   fontLxgwWenkaiTcItem,
   fontMPlus1CodeItem,
+  fontMPlus1pItem,
+  fontMaShanZhengItem,
   fontMajorMonoDisplayItem,
   fontMaliItem,
   fontMandaliItem,
@@ -2089,7 +2152,10 @@ export const items = listOf(
   fontMulishItem,
   fontMuseomodernoItem,
   fontNablaItem,
+  fontNanumGothicItem,
   fontNanumGothicCodingItem,
+  fontNanumMyeongjoItem,
+  fontNanumPenScriptItem,
   fontNationalParkItem,
   fontNeuchaItem,
   fontNewsreaderItem,
@@ -2236,6 +2302,7 @@ export const items = listOf(
   fontRobotoSerifItem,
   fontRobotoSlabItem,
   fontRockSaltItem,
+  fontRocknrollOneItem,
   fontRokkittItem,
   fontRozhaOneItem,
   fontRubikItem,
@@ -2255,6 +2322,7 @@ export const items = listOf(
   fontShadowsIntoLightItem,
   fontShantellSansItem,
   fontShareTechMonoItem,
+  fontShipporiMinchoItem,
   sidenoteItem,
   fontSignikaItem,
   fontSilkscreenItem,
@@ -2331,7 +2399,13 @@ export const items = listOf(
   fontYoungSerifItem,
   fontYrsaItem,
   fontYsabeauItem,
+  fontYuseiMagicItem,
+  fontZcoolKuaileItem,
+  fontZcoolQingkeHuangyouItem,
+  fontZcoolXiaoweiItem,
   fontZenKakuGothicNewItem,
+  fontZenMaruGothicItem,
+  fontZenOldMinchoItem,
   fontZillaSlabItem,
   useAddressStateItem,
   useAnnounceItem,

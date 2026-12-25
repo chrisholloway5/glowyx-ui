@@ -28,7 +28,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [App templates](#app-templates) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (11) ·
-[Fonts and pairings](#fonts-and-pairings) (516) ·
+[Fonts and pairings](#fonts-and-pairings) (553) ·
 [Hooks](#hooks) (102)
 
 <!-- /sync:contents -->
@@ -625,6 +625,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Big Shoulders](https://glowyx-ui.com/docs/fonts/font-big-shoulders/) | Tall, condensed letters drawn for the city of Chicago, for events and large figures. |
 | [BioRhyme](https://glowyx-ui.com/docs/fonts/font-biorhyme/) | A wide slab with a playful line, wider still along an axis. |
 | [Bitter](https://glowyx-ui.com/docs/fonts/font-bitter/) | A slab serif made for comfortable reading, even on small screens. |
+| [BIZ UDPGothic](https://glowyx-ui.com/docs/fonts/font-biz-udpgothic/) | A Japanese gothic designed for as many readers as possible, wide and open. |
+| [BIZ UDPMincho](https://glowyx-ui.com/docs/fonts/font-biz-udpmincho/) | A sturdy Japanese mincho whose thin strokes stay visible on screens. |
+| [Black Han Sans](https://glowyx-ui.com/docs/fonts/font-black-han-sans/) | A very heavy, compact Korean face for headlines and thumbnails. |
 | [Black Ops One](https://glowyx-ui.com/docs/fonts/font-black-ops-one/) | A heavy military stencil in one weight, for games and warning signs. |
 | [Bodoni Moda](https://glowyx-ui.com/docs/fonts/font-bodoni-moda/) | Hairlines against strong stems, for fashion titles at very large sizes. |
 | [Bona Nova](https://glowyx-ui.com/docs/fonts/font-bona-nova/) | A cursive roman by the man who drew Poland's banknotes. |
@@ -636,6 +639,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Bungee](https://glowyx-ui.com/docs/fonts/font-bungee/) | City-sign capitals that can also be stacked one above the other. |
 | [Cabin](https://glowyx-ui.com/docs/fonts/font-cabin/) | A humanist sans in the English line of Edward Johnston and Eric Gill. |
 | [Cabin Sketch](https://glowyx-ui.com/docs/fonts/font-cabin-sketch/) | Cabin's letters filled in with pencil strokes, for a hand-drawn heading. |
+| [Cactus Classical Serif](https://glowyx-ui.com/docs/fonts/font-cactus-classical-serif/) | A Chinese serif that keeps the character shapes of old printed books. |
 | [Cairo](https://glowyx-ui.com/docs/fonts/font-cairo/) | A modern Arabic sans for headings and brands, with Latin that fits beside it. |
 | [Cal Sans](https://glowyx-ui.com/docs/fonts/font-cal-sans/) | A tight geometric headline sans, drawn for a scheduling app. |
 | [Calistoga](https://glowyx-ui.com/docs/fonts/font-calistoga/) | A railway-poster face from the American West, dark, narrow and cheerful. |
@@ -652,6 +656,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Charm](https://glowyx-ui.com/docs/fonts/font-charm/) | Thai written with a flat pen, swinging above and below the line. |
 | [Chewy](https://glowyx-ui.com/docs/fonts/font-chewy/) | Thick, soft letters like chewing gum, for toys and cartoons. |
 | [Chilanka](https://glowyx-ui.com/docs/fonts/font-chilanka/) | The common handwriting of Kerala, thin and round. |
+| [Chiron Hei HK](https://glowyx-ui.com/docs/fonts/font-chiron-hei-hk/) | A Chinese sans for Hong Kong, with the shapes that people there expect. |
+| [Chiron Sung HK](https://glowyx-ui.com/docs/fonts/font-chiron-sung-hk/) | A Chinese serif for Hong Kong, from extra light to black. |
 | [Chivo](https://glowyx-ui.com/docs/fonts/font-chivo/) | A firm grotesque with short tails, elegant in text and hard-hitting in black. |
 | [Chivo Mono](https://glowyx-ui.com/docs/fonts/font-chivo-mono/) | A solid grotesque on a fixed width, from hairline to black. |
 | [Chonburi](https://glowyx-ui.com/docs/fonts/font-chonburi/) | A high-contrast Thai display serif with loops, in one weight. |
@@ -676,12 +682,16 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Cutive Mono](https://glowyx-ui.com/docs/fonts/font-cutive-mono/) | A thin electric-typewriter face with wide slabs, after IBM's Executive. |
 | [Dancing Script](https://glowyx-ui.com/docs/fonts/font-dancing-script/) | A lively script with letters that bounce, for invitations and small shops. |
 | [David Libre](https://glowyx-ui.com/docs/fonts/font-david-libre/) | The open David, a light and even Hebrew text face from the 1950s. |
+| [Dela Gothic One](https://glowyx-ui.com/docs/fonts/font-dela-gothic-one/) | A flat, extremely thick Japanese gothic for posters and packages. |
 | [Didact Gothic](https://glowyx-ui.com/docs/fonts/font-didact-gothic/) | Letters in the shapes that primary schools teach, with a one-storey a. |
 | [DM Mono](https://glowyx-ui.com/docs/fonts/font-dm-mono/) | The quiet fixed-width partner to DM Sans, in regular and medium. |
 | [DM Sans](https://glowyx-ui.com/docs/fonts/font-dm-sans/) | A low-contrast geometric sans, drawn for small text as well as headings. |
 | [DM Serif Display](https://glowyx-ui.com/docs/fonts/font-dm-serif-display/) | A confident, high-contrast serif in one weight, for headlines and menus. |
+| [Do Hyeon](https://glowyx-ui.com/docs/fonts/font-do-hyeon/) | A square, cut-paper Korean headline face from a food-delivery company. |
 | [Domine](https://glowyx-ui.com/docs/fonts/font-domine/) | A square-shouldered text serif, tuned for body text on ordinary screens. |
+| [Dongle](https://glowyx-ui.com/docs/fonts/font-dongle/) | Small, round Korean letters that leave the usual square; set it large. |
 | [Dosis](https://glowyx-ui.com/docs/fonts/font-dosis/) | A narrow, round-ended sans, slim in its light weights. |
+| [DotGothic16](https://glowyx-ui.com/docs/fonts/font-dotgothic16/) | The 16-dot Japanese of old video games and mobile phones. |
 | [Doto](https://glowyx-ui.com/docs/fonts/font-doto/) | Letters made of dots, like a departure board, for clocks and big figures. |
 | [DynaPuff](https://glowyx-ui.com/docs/fonts/font-dynapuff/) | Puffy balloon letters that jump up and down by themselves. |
 | [EB Garamond](https://glowyx-ui.com/docs/fonts/font-eb-garamond/) | A revival of Garamond's 16th-century book face, with rich small details. |
@@ -710,6 +720,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Funnel Display](https://glowyx-ui.com/docs/fonts/font-funnel-display/) | Funnel Sans with parts of its stems shifted aside, for restless headlines. |
 | [Funnel Sans](https://glowyx-ui.com/docs/fonts/font-funnel-sans/) | A text sans whose corners alternate between square and round. |
 | [Gabarito](https://glowyx-ui.com/docs/fonts/font-gabarito/) | A cheerful geometric sans made for a Brazilian exam-training site. |
+| [Gaegu](https://glowyx-ui.com/docs/fonts/font-gaegu/) | A child-like Korean handwriting, loose and round, in regular and bold. |
 | [Galada](https://glowyx-ui.com/docs/fonts/font-galada/) | The brush script Lobster, continued in Bengali letters. |
 | [Gallery Pairing](https://glowyx-ui.com/docs/fonts/font-pairing-gallery/) | Wide Syne titles with calm Work Sans text, for portfolios and culture. |
 | [Gayathri](https://glowyx-ui.com/docs/fonts/font-gayathri/) | A gentle Malayalam display sans, wide and thin-lined. |
@@ -726,9 +737,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Golos Text](https://glowyx-ui.com/docs/fonts/font-golos-text/) | A closed, even sans commissioned for Russian state and social services. |
 | [Google Sans Code](https://glowyx-ui.com/docs/fonts/font-google-sans-code/) | Google's code font, round like its sans, with braces that stand clearly apart. |
 | [Google Sans Flex](https://glowyx-ui.com/docs/fonts/font-google-sans-flex/) | Google's sans, with axes for width, slant, roundness and size. |
+| [Gothic A1](https://glowyx-ui.com/docs/fonts/font-gothic-a1/) | A neutral Korean gothic in several weights, with an even Latin beside it. |
+| [Gowun Batang](https://glowyx-ui.com/docs/fonts/font-gowun-batang/) | A Korean text serif after neat pencil writing, light on the page. |
+| [Gowun Dodum](https://glowyx-ui.com/docs/fonts/font-gowun-dodum/) | A gentle Korean sans with a trace of the hand, in one weight. |
 | [Great Vibes](https://glowyx-ui.com/docs/fonts/font-great-vibes/) | A flowing formal script with large capitals, for weddings and certificates. |
 | [Grenze Gotisch](https://glowyx-ui.com/docs/fonts/font-grenze-gotisch/) | A blackletter crossed with a roman, readable and in nine weights. |
 | [Gulzar](https://glowyx-ui.com/docs/fonts/font-gulzar/) | A nastaliq for Urdu made to be read on screens, with a Latin to match. |
+| [Hachi Maru Pop](https://glowyx-ui.com/docs/fonts/font-hachi-maru-pop/) | The round, cute handwriting of Japanese schoolgirls around 1980. |
+| [Hahmlet](https://glowyx-ui.com/docs/fonts/font-hahmlet/) | A sharp Korean serif after a 1940s film poster of Hamlet. |
 | [Handjet](https://glowyx-ui.com/docs/fonts/font-handjet/) | Letters printed dot by dot, in any of 23 dot shapes and six alphabets. |
 | [Hanken Grotesk](https://glowyx-ui.com/docs/fonts/font-hanken-grotesk/) | A quiet sans in the classic manner, for agencies and portfolios. |
 | [Hanuman](https://glowyx-ui.com/docs/fonts/font-hanuman/) | A Khmer text face made to stand beside a Latin serif, in nine weights. |
@@ -743,6 +759,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Homemade Apple](https://glowyx-ui.com/docs/fonts/font-homemade-apple/) | An old-fashioned joined pen hand, slanting and slightly shaky. |
 | [Honk](https://glowyx-ui.com/docs/fonts/font-honk/) | The painted letters of Indian trucks, with their colours in the font. |
 | [Host Grotesk](https://glowyx-ui.com/docs/fonts/font-host-grotesk/) | A sans whose words keep their width when they turn bold. |
+| [Huninn](https://glowyx-ui.com/docs/fonts/font-huninn/) | A round-ended Chinese sans cut for Taiwan, with its phonetic signs. |
 | [Ibarra Real Nova](https://glowyx-ui.com/docs/fonts/font-ibarra-real-nova/) | A revival of the type of a famous Don Quixote, printed in Madrid in 1780. |
 | [IBM Plex Mono](https://glowyx-ui.com/docs/fonts/font-ibm-plex-mono/) | A code font with typewriter details and an italic of its own. |
 | [IBM Plex Sans](https://glowyx-ui.com/docs/fonts/font-ibm-plex-sans/) | An engineered sans with squared details, for enterprise tools and technical writing. |
@@ -767,8 +784,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Josefin Sans](https://glowyx-ui.com/docs/fonts/font-josefin-sans/) | A 1920s geometric sans with low small letters, for menus and invitations. |
 | [Josefin Slab](https://glowyx-ui.com/docs/fonts/font-josefin-slab/) | The slab sister of Josefin Sans, after the geometric type of the 1930s. |
 | [Jost](https://glowyx-ui.com/docs/fonts/font-jost/) | A geometric sans after the German ones of the 1920s, close to Futura. |
+| [Jua](https://glowyx-ui.com/docs/fonts/font-jua/) | A thick, round Korean face like old painted shop signs. |
 | [Julius Sans One](https://glowyx-ui.com/docs/fonts/font-julius-sans-one/) | Thin, wide capitals with flared ends and a sweeping Q. |
 | [K2D](https://glowyx-ui.com/docs/fonts/font-k2d/) | A modern Thai with traditional loops, neat in apps and short articles. |
+| [Kaisei Opti](https://glowyx-ui.com/docs/fonts/font-kaisei-opti/) | A breezy Japanese display mincho with soft, swelling strokes. |
 | [Kalam](https://glowyx-ui.com/docs/fonts/font-kalam/) | A pen hand for notes and comics in English and Hindi. |
 | [Kalnia](https://glowyx-ui.com/docs/fonts/font-kalnia/) | A wide Victorian serif with thin joints and ball-shaped endings. |
 | [Kanit](https://glowyx-ui.com/docs/fonts/font-kanit/) | A square, modern Thai face without loops, for shops, sport and brands. |
@@ -778,7 +797,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Karma](https://glowyx-ui.com/docs/fonts/font-karma/) | A sturdy slab-like serif for reading Hindi and English on a screen. |
 | [Kaushan Script](https://glowyx-ui.com/docs/fonts/font-kaushan-script/) | An energetic brush script with rough edges left as they were. |
 | [Kavivanar](https://glowyx-ui.com/docs/fonts/font-kavivanar/) | A slanting Tamil handwriting, a little bold, with a Latin to match. |
+| [Klee One](https://glowyx-ui.com/docs/fonts/font-klee-one/) | A pencil-like Japanese textbook hand, calm enough for whole pages. |
 | [Kode Mono](https://glowyx-ui.com/docs/fonts/font-kode-mono/) | An angular code font whose corners can be rounded along an axis. |
+| [Kosugi Maru](https://glowyx-ui.com/docs/fonts/font-kosugi-maru/) | A round Japanese gothic first made for Android, with Latin of half width. |
 | [Koulen](https://glowyx-ui.com/docs/fonts/font-koulen/) | Tall, bold Khmer headline letters, with Latin capitals to match. |
 | [Kumbh Sans](https://glowyx-ui.com/docs/fonts/font-kumbh-sans/) | A geometric sans whose small letters stand two thirds as high as its capitals. |
 | [Lalezar](https://glowyx-ui.com/docs/fonts/font-lalezar/) | The fat lettering of Iranian film posters of the 1960s and 1970s. |
@@ -797,12 +818,17 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Lilex](https://glowyx-ui.com/docs/fonts/font-lilex/) | IBM Plex Mono with ligatures, Greek and an axis for its weight. |
 | [Lilita One](https://glowyx-ui.com/docs/fonts/font-lilita-one/) | A fat, slightly narrow face with soft edges, known from mobile games. |
 | [Limelight](https://glowyx-ui.com/docs/fonts/font-limelight/) | Theatre-poster letters in the style of the 1920s, for cinemas and bars. |
+| [LINE Seed JP](https://glowyx-ui.com/docs/fonts/font-line-seed-jp/) | The round, geometric sans of a Japanese messenger, for labels and titles. |
 | [Literata](https://glowyx-ui.com/docs/fonts/font-literata/) | A book serif drawn for e-readers, with Greek and Cyrillic as well as Latin. |
 | [Lobster](https://glowyx-ui.com/docs/fonts/font-lobster/) | A bold brush script whose letters change shape to join their neighbours. |
+| [Long Cang](https://glowyx-ui.com/docs/fonts/font-long-cang/) | A quick, dry-brush Chinese hand by a living calligrapher. |
 | [Lora](https://glowyx-ui.com/docs/fonts/font-lora/) | A serif with brushed curves and moderate contrast, for stories and blogs. |
 | [Luckiest Guy](https://glowyx-ui.com/docs/fonts/font-luckiest-guy/) | Heavy, bouncing capitals after hand-lettered adverts of the 1950s. |
+| [LXGW Marker Gothic](https://glowyx-ui.com/docs/fonts/font-lxgw-marker-gothic/) | A felt-pen Chinese after a Japanese original, square and cheerful. |
 | [LXGW WenKai TC](https://glowyx-ui.com/docs/fonts/font-lxgw-wenkai-tc/) | A gentle, brush-like kai face for poems and learning in traditional Chinese. |
 | [M PLUS 1 Code](https://glowyx-ui.com/docs/fonts/font-m-plus-1-code/) | A code font whose Japanese signs are exactly twice as wide as its Latin ones. |
+| [M PLUS 1p](https://glowyx-ui.com/docs/fonts/font-m-plus-1p/) | A plain, modern Japanese gothic with an open Latin, in several weights. |
+| [Ma Shan Zheng](https://glowyx-ui.com/docs/fonts/font-ma-shan-zheng/) | A heavy Chinese brush hand, as on the couplets beside a front door. |
 | [Major Mono Display](https://glowyx-ui.com/docs/fonts/font-major-mono-display/) | Small letters as thin capitals, capitals as constructivist signs, all of one width. |
 | [Mali](https://glowyx-ui.com/docs/fonts/font-mali/) | A schoolchild's Thai handwriting, round and carefree, in several weights. |
 | [Mandali](https://glowyx-ui.com/docs/fonts/font-mandali/) | A round Telugu text face for news, rich in joined consonants. |
@@ -840,7 +866,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Mulish](https://glowyx-ui.com/docs/fonts/font-mulish/) | A spare sans whose a has one storey and whose curves are nearly round. |
 | [MuseoModerno](https://glowyx-ui.com/docs/fonts/font-museomoderno/) | The Buenos Aires museum of modern art's face, with looping G and J. |
 | [Nabla](https://glowyx-ui.com/docs/fonts/font-nabla/) | Letters of golden blocks seen from a corner, with their colours in the font. |
+| [Nanum Gothic](https://glowyx-ui.com/docs/fonts/font-nanum-gothic/) | A soft Korean gothic in wide use, for text and simple headings. |
 | [Nanum Gothic Coding](https://glowyx-ui.com/docs/fonts/font-nanum-gothic-coding/) | A code font in which Hangul and Latin letters line up in columns. |
+| [Nanum Myeongjo](https://glowyx-ui.com/docs/fonts/font-nanum-myeongjo/) | A Korean serif with brush-like endings, for articles and books. |
+| [Nanum Pen Script](https://glowyx-ui.com/docs/fonts/font-nanum-pen-script/) | A quick Korean ballpoint hand, for notes and captions. |
 | [National Park](https://glowyx-ui.com/docs/fonts/font-national-park/) | Letters after the routed wooden signs of America's national parks. |
 | [Neucha](https://glowyx-ui.com/docs/fonts/font-neucha/) | A quick Cyrillic and Latin hand, narrow and easy to read. |
 | [Newsreader](https://glowyx-ui.com/docs/fonts/font-newsreader/) | A text serif drawn for news, essays and newsletters read on screens. |
@@ -985,6 +1014,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Roboto Serif](https://glowyx-ui.com/docs/fonts/font-roboto-serif/) | Roboto's reading face, with widths and optical sizes up to large headlines. |
 | [Roboto Slab](https://glowyx-ui.com/docs/fonts/font-roboto-slab/) | A geometric slab serif with an open rhythm, for headings and technical blogs. |
 | [Rock Salt](https://glowyx-ui.com/docs/fonts/font-rock-salt/) | Rough felt-tip capitals with a dry edge, wide and full of nerve. |
+| [RocknRoll One](https://glowyx-ui.com/docs/fonts/font-rocknroll-one/) | A dancing Japanese pop face with round dots and changing strokes. |
 | [Rokkitt](https://glowyx-ui.com/docs/fonts/font-rokkitt/) | A slab after the geometric Egyptians of the last century, small on the line. |
 | [Rozha One](https://glowyx-ui.com/docs/fonts/font-rozha-one/) | Very thick and very thin strokes in Hindi and English, for big titles. |
 | [Rubik](https://glowyx-ui.com/docs/fonts/font-rubik/) | A sans with slightly rounded corners, for games and sites in Hebrew. |
@@ -1003,6 +1033,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Shadows Into Light](https://glowyx-ui.com/docs/fonts/font-shadows-into-light/) | A thin, neat, slightly slanting hand, for captions and thank-you notes. |
 | [Shantell Sans](https://glowyx-ui.com/docs/fonts/font-shantell-sans/) | A marker hand whose bounce and looseness you can set. |
 | [Share Tech Mono](https://glowyx-ui.com/docs/fonts/font-share-tech-mono/) | A squared, narrow technical face in one weight, for readouts and labels. |
+| [Shippori Mincho](https://glowyx-ui.com/docs/fonts/font-shippori-mincho/) | A mincho for novels, after the type of an old Tokyo foundry. |
 | [Signika](https://glowyx-ui.com/docs/fonts/font-signika/) | A soft sans made for wayfinding, still clear from far away. |
 | [Silkscreen](https://glowyx-ui.com/docs/fonts/font-silkscreen/) | Tiny pixel capitals from the early web, made for labels of 8 px. |
 | [Six Caps](https://glowyx-ui.com/docs/fonts/font-six-caps/) | Extremely narrow capitals, many times taller than wide, for a few words. |
@@ -1077,7 +1108,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Young Serif](https://glowyx-ui.com/docs/fonts/font-young-serif/) | A heavy old-style serif with soft, round b and f, in one weight. |
 | [Yrsa](https://glowyx-ui.com/docs/fonts/font-yrsa/) | A small-bodied serif for long reading in Central European languages. |
 | [Ysabeau](https://glowyx-ui.com/docs/fonts/font-ysabeau/) | Garamond without its serifs, light and wide, with old-style figures. |
+| [Yusei Magic](https://glowyx-ui.com/docs/fonts/font-yusei-magic/) | Japanese in permanent marker, thick downwards and thin across. |
+| [ZCOOL KuaiLe](https://glowyx-ui.com/docs/fonts/font-zcool-kuaile/) | A tilting, playful Chinese display face drawn by a class of apprentices. |
+| [ZCOOL QingKe HuangYou](https://glowyx-ui.com/docs/fonts/font-zcool-qingke-huangyou/) | Narrow, tall Chinese letters with rounded corners, for tight headlines. |
+| [ZCOOL XiaoWei](https://glowyx-ui.com/docs/fonts/font-zcool-xiaowei/) | A slender Chinese display serif, a designer's present to a daughter. |
 | [Zen Kaku Gothic New](https://glowyx-ui.com/docs/fonts/font-zen-kaku-gothic-new/) | A calm Japanese gothic with a classic touch, for brands and portfolios. |
+| [Zen Maru Gothic](https://glowyx-ui.com/docs/fonts/font-zen-maru-gothic/) | A round-cornered Japanese gothic that stays soft when it turns bold. |
+| [Zen Old Mincho](https://glowyx-ui.com/docs/fonts/font-zen-old-mincho/) | A Japanese mincho with a classic skeleton, from regular to bold. |
 | [Zilla Slab](https://glowyx-ui.com/docs/fonts/font-zilla-slab/) | A smooth slab serif with a technical air, for headings and reports. |
 
 ## Hooks

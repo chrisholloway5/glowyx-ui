@@ -6104,6 +6104,57 @@
       }
     },
     {
+      "name": "font-biz-udpgothic",
+      "type": "registry:font",
+      "title": "BIZ UDPGothic",
+      "description": "A Japanese gothic designed for as many readers as possible, wide and open.",
+      "files": [],
+      "font": {
+        "family": "'BIZ UDPGothic', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "BIZ_UDPGothic",
+        "variable": "--font-japanese",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/biz-udpgothic"
+      }
+    },
+    {
+      "name": "font-biz-udpmincho",
+      "type": "registry:font",
+      "title": "BIZ UDPMincho",
+      "description": "A sturdy Japanese mincho whose thin strokes stay visible on screens.",
+      "files": [],
+      "font": {
+        "family": "'BIZ UDPMincho', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "BIZ_UDPMincho",
+        "variable": "--font-japanese",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/biz-udpmincho"
+      }
+    },
+    {
+      "name": "font-black-han-sans",
+      "type": "registry:font",
+      "title": "Black Han Sans",
+      "description": "A very heavy, compact Korean face for headlines and thumbnails.",
+      "files": [],
+      "font": {
+        "family": "'Black Han Sans', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Black_Han_Sans",
+        "variable": "--font-korean",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/black-han-sans"
+      }
+    },
+    {
       "name": "font-black-ops-one",
       "type": "registry:font",
       "title": "Black Ops One",
@@ -6282,6 +6333,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/cabin-sketch"
+      }
+    },
+    {
+      "name": "font-cactus-classical-serif",
+      "type": "registry:font",
+      "title": "Cactus Classical Serif",
+      "description": "A Chinese serif that keeps the character shapes of old printed books.",
+      "files": [],
+      "font": {
+        "family": "'Cactus Classical Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Cactus_Classical_Serif",
+        "variable": "--font-chinese-traditional",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"zh-Hant\"], [lang|=\"zh-TW\"], [lang|=\"zh-HK\"], [lang|=\"zh-MO\"], [lang|=\"zh-Hant\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-TW\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-HK\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-MO\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/cactus-classical-serif"
       }
     },
     {
@@ -6546,6 +6614,38 @@
         "subsets": ["malayalam", "latin"],
         "selector": "[lang|=\"ml\"], [lang|=\"ml\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/chilanka"
+      }
+    },
+    {
+      "name": "font-chiron-hei-hk",
+      "type": "registry:font",
+      "title": "Chiron Hei HK",
+      "description": "A Chinese sans for Hong Kong, with the shapes that people there expect.",
+      "files": [],
+      "font": {
+        "family": "'Chiron Hei HK Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Chiron_Hei_HK",
+        "variable": "--font-chinese-traditional",
+        "subsets": ["latin"],
+        "selector": "[lang|=\"zh-Hant\"], [lang|=\"zh-TW\"], [lang|=\"zh-HK\"], [lang|=\"zh-MO\"], [lang|=\"zh-Hant\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-TW\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-HK\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-MO\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/chiron-hei-hk"
+      }
+    },
+    {
+      "name": "font-chiron-sung-hk",
+      "type": "registry:font",
+      "title": "Chiron Sung HK",
+      "description": "A Chinese serif for Hong Kong, from extra light to black.",
+      "files": [],
+      "font": {
+        "family": "'Chiron Sung HK Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Chiron_Sung_HK",
+        "variable": "--font-chinese-traditional",
+        "subsets": ["latin"],
+        "selector": "[lang|=\"zh-Hant\"], [lang|=\"zh-TW\"], [lang|=\"zh-HK\"], [lang|=\"zh-MO\"], [lang|=\"zh-Hant\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-TW\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-HK\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-MO\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/chiron-sung-hk"
       }
     },
     {
@@ -6950,6 +7050,23 @@
       }
     },
     {
+      "name": "font-dela-gothic-one",
+      "type": "registry:font",
+      "title": "Dela Gothic One",
+      "description": "A flat, extremely thick Japanese gothic for posters and packages.",
+      "files": [],
+      "font": {
+        "family": "'Dela Gothic One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Dela_Gothic_One",
+        "variable": "--font-japanese",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/dela-gothic-one"
+      }
+    },
+    {
       "name": "font-didact-gothic",
       "type": "registry:font",
       "title": "Didact Gothic",
@@ -7015,6 +7132,23 @@
       }
     },
     {
+      "name": "font-do-hyeon",
+      "type": "registry:font",
+      "title": "Do Hyeon",
+      "description": "A square, cut-paper Korean headline face from a food-delivery company.",
+      "files": [],
+      "font": {
+        "family": "'Do Hyeon', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Do_Hyeon",
+        "variable": "--font-korean",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/do-hyeon"
+      }
+    },
+    {
       "name": "font-domine",
       "type": "registry:font",
       "title": "Domine",
@@ -7031,6 +7165,23 @@
       }
     },
     {
+      "name": "font-dongle",
+      "type": "registry:font",
+      "title": "Dongle",
+      "description": "Small, round Korean letters that leave the usual square; set it large.",
+      "files": [],
+      "font": {
+        "family": "'Dongle', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Dongle",
+        "variable": "--font-korean",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/dongle"
+      }
+    },
+    {
       "name": "font-dosis",
       "type": "registry:font",
       "title": "Dosis",
@@ -7043,6 +7194,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/dosis"
+      }
+    },
+    {
+      "name": "font-dotgothic16",
+      "type": "registry:font",
+      "title": "DotGothic16",
+      "description": "The 16-dot Japanese of old video games and mobile phones.",
+      "files": [],
+      "font": {
+        "family": "'DotGothic16', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "DotGothic16",
+        "variable": "--font-japanese",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/dotgothic16"
       }
     },
     {
@@ -7526,6 +7694,23 @@
       }
     },
     {
+      "name": "font-gaegu",
+      "type": "registry:font",
+      "title": "Gaegu",
+      "description": "A child-like Korean handwriting, loose and round, in regular and bold.",
+      "files": [],
+      "font": {
+        "family": "'Gaegu', cursive",
+        "provider": "google",
+        "import": "Gaegu",
+        "variable": "--font-korean",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/gaegu"
+      }
+    },
+    {
       "name": "font-galada",
       "type": "registry:font",
       "title": "Galada",
@@ -7786,6 +7971,57 @@
       }
     },
     {
+      "name": "font-gothic-a1",
+      "type": "registry:font",
+      "title": "Gothic A1",
+      "description": "A neutral Korean gothic in several weights, with an even Latin beside it.",
+      "files": [],
+      "font": {
+        "family": "'Gothic A1', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Gothic_A1",
+        "variable": "--font-korean",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/gothic-a1"
+      }
+    },
+    {
+      "name": "font-gowun-batang",
+      "type": "registry:font",
+      "title": "Gowun Batang",
+      "description": "A Korean text serif after neat pencil writing, light on the page.",
+      "files": [],
+      "font": {
+        "family": "'Gowun Batang', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Gowun_Batang",
+        "variable": "--font-korean",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/gowun-batang"
+      }
+    },
+    {
+      "name": "font-gowun-dodum",
+      "type": "registry:font",
+      "title": "Gowun Dodum",
+      "description": "A gentle Korean sans with a trace of the hand, in one weight.",
+      "files": [],
+      "font": {
+        "family": "'Gowun Dodum', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Gowun_Dodum",
+        "variable": "--font-korean",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/gowun-dodum"
+      }
+    },
+    {
       "name": "font-great-vibes",
       "type": "registry:font",
       "title": "Great Vibes",
@@ -7833,6 +8069,39 @@
         "subsets": ["arabic", "latin"],
         "selector": "[lang|=\"ur\"], [lang|=\"ur\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/gulzar"
+      }
+    },
+    {
+      "name": "font-hachi-maru-pop",
+      "type": "registry:font",
+      "title": "Hachi Maru Pop",
+      "description": "The round, cute handwriting of Japanese schoolgirls around 1980.",
+      "files": [],
+      "font": {
+        "family": "'Hachi Maru Pop', cursive",
+        "provider": "google",
+        "import": "Hachi_Maru_Pop",
+        "variable": "--font-japanese",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/hachi-maru-pop"
+      }
+    },
+    {
+      "name": "font-hahmlet",
+      "type": "registry:font",
+      "title": "Hahmlet",
+      "description": "A sharp Korean serif after a 1940s film poster of Hamlet.",
+      "files": [],
+      "font": {
+        "family": "'Hahmlet Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Hahmlet",
+        "variable": "--font-korean",
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/hahmlet"
       }
     },
     {
@@ -8063,6 +8332,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/host-grotesk"
+      }
+    },
+    {
+      "name": "font-huninn",
+      "type": "registry:font",
+      "title": "Huninn",
+      "description": "A round-ended Chinese sans cut for Taiwan, with its phonetic signs.",
+      "files": [],
+      "font": {
+        "family": "'Huninn', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Huninn",
+        "variable": "--font-chinese-traditional",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"zh-Hant\"], [lang|=\"zh-TW\"], [lang|=\"zh-HK\"], [lang|=\"zh-MO\"], [lang|=\"zh-Hant\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-TW\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-HK\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-MO\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/huninn"
       }
     },
     {
@@ -8468,6 +8754,23 @@
       }
     },
     {
+      "name": "font-jua",
+      "type": "registry:font",
+      "title": "Jua",
+      "description": "A thick, round Korean face like old painted shop signs.",
+      "files": [],
+      "font": {
+        "family": "'Jua', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Jua",
+        "variable": "--font-korean",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/jua"
+      }
+    },
+    {
       "name": "font-julius-sans-one",
       "type": "registry:font",
       "title": "Julius Sans One",
@@ -8499,6 +8802,23 @@
         "subsets": ["thai", "latin"],
         "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/k2d"
+      }
+    },
+    {
+      "name": "font-kaisei-opti",
+      "type": "registry:font",
+      "title": "Kaisei Opti",
+      "description": "A breezy Japanese display mincho with soft, swelling strokes.",
+      "files": [],
+      "font": {
+        "family": "'Kaisei Opti', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Kaisei_Opti",
+        "variable": "--font-japanese",
+        "weight": ["400", "500", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/kaisei-opti"
       }
     },
     {
@@ -8651,6 +8971,23 @@
       }
     },
     {
+      "name": "font-klee-one",
+      "type": "registry:font",
+      "title": "Klee One",
+      "description": "A pencil-like Japanese textbook hand, calm enough for whole pages.",
+      "files": [],
+      "font": {
+        "family": "'Klee One', cursive",
+        "provider": "google",
+        "import": "Klee_One",
+        "variable": "--font-japanese",
+        "weight": ["400", "600"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/klee-one"
+      }
+    },
+    {
       "name": "font-kode-mono",
       "type": "registry:font",
       "title": "Kode Mono",
@@ -8664,6 +9001,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/kode-mono"
+      }
+    },
+    {
+      "name": "font-kosugi-maru",
+      "type": "registry:font",
+      "title": "Kosugi Maru",
+      "description": "A round Japanese gothic first made for Android, with Latin of half width.",
+      "files": [],
+      "font": {
+        "family": "'Kosugi Maru', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Kosugi_Maru",
+        "variable": "--font-japanese",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/kosugi-maru"
       }
     },
     {
@@ -8962,6 +9316,23 @@
       }
     },
     {
+      "name": "font-line-seed-jp",
+      "type": "registry:font",
+      "title": "LINE Seed JP",
+      "description": "The round, geometric sans of a Japanese messenger, for labels and titles.",
+      "files": [],
+      "font": {
+        "family": "'LINE Seed JP', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "LINE_Seed_JP",
+        "variable": "--font-japanese",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/line-seed-jp"
+      }
+    },
+    {
       "name": "link",
       "type": "registry:ui",
       "title": "Link",
@@ -9031,6 +9402,23 @@
       }
     },
     {
+      "name": "font-long-cang",
+      "type": "registry:font",
+      "title": "Long Cang",
+      "description": "A quick, dry-brush Chinese hand by a living calligrapher.",
+      "files": [],
+      "font": {
+        "family": "'Long Cang', cursive",
+        "provider": "google",
+        "import": "Long_Cang",
+        "variable": "--font-chinese-simplified",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang=\"zh\"], [lang|=\"zh-Hans\"], [lang|=\"zh-CN\"], [lang|=\"zh-SG\"], [lang=\"zh\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-Hans\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-CN\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-SG\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/long-cang"
+      }
+    },
+    {
       "name": "font-lora",
       "type": "registry:font",
       "title": "Lora",
@@ -9064,6 +9452,23 @@
       }
     },
     {
+      "name": "font-lxgw-marker-gothic",
+      "type": "registry:font",
+      "title": "LXGW Marker Gothic",
+      "description": "A felt-pen Chinese after a Japanese original, square and cheerful.",
+      "files": [],
+      "font": {
+        "family": "'LXGW Marker Gothic', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "LXGW_Marker_Gothic",
+        "variable": "--font-chinese-traditional",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"zh-Hant\"], [lang|=\"zh-TW\"], [lang|=\"zh-HK\"], [lang|=\"zh-MO\"], [lang|=\"zh-Hant\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-TW\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-HK\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-MO\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/lxgw-marker-gothic"
+      }
+    },
+    {
       "name": "font-lxgw-wenkai-tc",
       "type": "registry:font",
       "title": "LXGW WenKai TC",
@@ -9094,6 +9499,40 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/m-plus-1-code"
+      }
+    },
+    {
+      "name": "font-m-plus-1p",
+      "type": "registry:font",
+      "title": "M PLUS 1p",
+      "description": "A plain, modern Japanese gothic with an open Latin, in several weights.",
+      "files": [],
+      "font": {
+        "family": "'M PLUS 1p', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "M_PLUS_1p",
+        "variable": "--font-japanese",
+        "weight": ["400", "500", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/m-plus-1p"
+      }
+    },
+    {
+      "name": "font-ma-shan-zheng",
+      "type": "registry:font",
+      "title": "Ma Shan Zheng",
+      "description": "A heavy Chinese brush hand, as on the couplets beside a front door.",
+      "files": [],
+      "font": {
+        "family": "'Ma Shan Zheng', cursive",
+        "provider": "google",
+        "import": "Ma_Shan_Zheng",
+        "variable": "--font-chinese-simplified",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang=\"zh\"], [lang|=\"zh-Hans\"], [lang|=\"zh-CN\"], [lang|=\"zh-SG\"], [lang=\"zh\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-Hans\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-CN\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-SG\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/ma-shan-zheng"
       }
     },
     {
@@ -9703,6 +10142,23 @@
       }
     },
     {
+      "name": "font-nanum-gothic",
+      "type": "registry:font",
+      "title": "Nanum Gothic",
+      "description": "A soft Korean gothic in wide use, for text and simple headings.",
+      "files": [],
+      "font": {
+        "family": "'Nanum Gothic', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Nanum_Gothic",
+        "variable": "--font-korean",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/nanum-gothic"
+      }
+    },
+    {
       "name": "font-nanum-gothic-coding",
       "type": "registry:font",
       "title": "Nanum Gothic Coding",
@@ -9717,6 +10173,40 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource/nanum-gothic-coding"
+      }
+    },
+    {
+      "name": "font-nanum-myeongjo",
+      "type": "registry:font",
+      "title": "Nanum Myeongjo",
+      "description": "A Korean serif with brush-like endings, for articles and books.",
+      "files": [],
+      "font": {
+        "family": "'Nanum Myeongjo', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Nanum_Myeongjo",
+        "variable": "--font-korean",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/nanum-myeongjo"
+      }
+    },
+    {
+      "name": "font-nanum-pen-script",
+      "type": "registry:font",
+      "title": "Nanum Pen Script",
+      "description": "A quick Korean ballpoint hand, for notes and captions.",
+      "files": [],
+      "font": {
+        "family": "'Nanum Pen Script', cursive",
+        "provider": "google",
+        "import": "Nanum_Pen_Script",
+        "variable": "--font-korean",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/nanum-pen-script"
       }
     },
     {
@@ -12064,6 +12554,23 @@
       }
     },
     {
+      "name": "font-rocknroll-one",
+      "type": "registry:font",
+      "title": "RocknRoll One",
+      "description": "A dancing Japanese pop face with round dots and changing strokes.",
+      "files": [],
+      "font": {
+        "family": "'RocknRoll One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "RocknRoll_One",
+        "variable": "--font-japanese",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/rocknroll-one"
+      }
+    },
+    {
       "name": "font-rokkitt",
       "type": "registry:font",
       "title": "Rokkitt",
@@ -12370,6 +12877,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource/share-tech-mono"
+      }
+    },
+    {
+      "name": "font-shippori-mincho",
+      "type": "registry:font",
+      "title": "Shippori Mincho",
+      "description": "A mincho for novels, after the type of an old Tokyo foundry.",
+      "files": [],
+      "font": {
+        "family": "'Shippori Mincho', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Shippori_Mincho",
+        "variable": "--font-japanese",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/shippori-mincho"
       }
     },
     {
@@ -13607,6 +14131,74 @@
       }
     },
     {
+      "name": "font-yusei-magic",
+      "type": "registry:font",
+      "title": "Yusei Magic",
+      "description": "Japanese in permanent marker, thick downwards and thin across.",
+      "files": [],
+      "font": {
+        "family": "'Yusei Magic', cursive",
+        "provider": "google",
+        "import": "Yusei_Magic",
+        "variable": "--font-japanese",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/yusei-magic"
+      }
+    },
+    {
+      "name": "font-zcool-kuaile",
+      "type": "registry:font",
+      "title": "ZCOOL KuaiLe",
+      "description": "A tilting, playful Chinese display face drawn by a class of apprentices.",
+      "files": [],
+      "font": {
+        "family": "'ZCOOL KuaiLe', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "ZCOOL_KuaiLe",
+        "variable": "--font-chinese-simplified",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang=\"zh\"], [lang|=\"zh-Hans\"], [lang|=\"zh-CN\"], [lang|=\"zh-SG\"], [lang=\"zh\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-Hans\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-CN\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-SG\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/zcool-kuaile"
+      }
+    },
+    {
+      "name": "font-zcool-qingke-huangyou",
+      "type": "registry:font",
+      "title": "ZCOOL QingKe HuangYou",
+      "description": "Narrow, tall Chinese letters with rounded corners, for tight headlines.",
+      "files": [],
+      "font": {
+        "family": "'ZCOOL QingKe HuangYou', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "ZCOOL_QingKe_HuangYou",
+        "variable": "--font-chinese-simplified",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang=\"zh\"], [lang|=\"zh-Hans\"], [lang|=\"zh-CN\"], [lang|=\"zh-SG\"], [lang=\"zh\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-Hans\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-CN\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-SG\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/zcool-qingke-huangyou"
+      }
+    },
+    {
+      "name": "font-zcool-xiaowei",
+      "type": "registry:font",
+      "title": "ZCOOL XiaoWei",
+      "description": "A slender Chinese display serif, a designer's present to a daughter.",
+      "files": [],
+      "font": {
+        "family": "'ZCOOL XiaoWei', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "ZCOOL_XiaoWei",
+        "variable": "--font-chinese-simplified",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "[lang=\"zh\"], [lang|=\"zh-Hans\"], [lang|=\"zh-CN\"], [lang|=\"zh-SG\"], [lang=\"zh\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-Hans\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-CN\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-SG\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/zcool-xiaowei"
+      }
+    },
+    {
       "name": "font-zen-kaku-gothic-new",
       "type": "registry:font",
       "title": "Zen Kaku Gothic New",
@@ -13621,6 +14213,40 @@
         "subsets": ["latin"],
         "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/zen-kaku-gothic-new"
+      }
+    },
+    {
+      "name": "font-zen-maru-gothic",
+      "type": "registry:font",
+      "title": "Zen Maru Gothic",
+      "description": "A round-cornered Japanese gothic that stays soft when it turns bold.",
+      "files": [],
+      "font": {
+        "family": "'Zen Maru Gothic', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Zen_Maru_Gothic",
+        "variable": "--font-japanese",
+        "weight": ["400", "500", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/zen-maru-gothic"
+      }
+    },
+    {
+      "name": "font-zen-old-mincho",
+      "type": "registry:font",
+      "title": "Zen Old Mincho",
+      "description": "A Japanese mincho with a classic skeleton, from regular to bold.",
+      "files": [],
+      "font": {
+        "family": "'Zen Old Mincho', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Zen_Old_Mincho",
+        "variable": "--font-japanese",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["latin"],
+        "selector": "[lang|=\"ja\"], [lang|=\"ja\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/zen-old-mincho"
       }
     },
     {
