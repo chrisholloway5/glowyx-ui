@@ -1,0 +1,359 @@
+{
+  "plus": {
+    "part": "badge-plus",
+    "title": "with plus",
+    "tags": ["add {}", "new {}", "create {}", "extra {}"],
+    "shows": "adding one"
+  },
+  "minus": {
+    "part": "badge-minus",
+    "title": "with minus",
+    "tags": ["remove {}", "take away {}", "fewer {}", "less {}"],
+    "shows": "taking one away"
+  },
+  "check": {
+    "part": "badge-check",
+    "title": "with check",
+    "tags": ["{} done", "approved {}", "confirmed {}", "{} complete"],
+    "shows": "one that is done or approved"
+  },
+  "x": {
+    "part": "badge-cross",
+    "title": "with cross",
+    "tags": ["delete {}", "cancel {}", "{} failed", "close {}"],
+    "shows": "deleting, or one that failed"
+  },
+  "alert": {
+    "part": "badge-alert",
+    "title": "with alert",
+    "tags": ["{} warning", "{} problem", "{} error", "check {}"],
+    "shows": "a warning about it"
+  },
+  "question": {
+    "part": "badge-question",
+    "title": "with question mark",
+    "tags": ["{} help", "unknown {}", "{} missing", "which {}"],
+    "shows": "help with it, or one that is unknown"
+  },
+  "info": {
+    "part": "badge-info",
+    "title": "with info",
+    "tags": ["about {}", "{} details", "{} information", "more about {}"],
+    "shows": "its details"
+  },
+  "pencil": {
+    "part": "badge-pencil",
+    "title": "edit",
+    "tags": ["edit {}", "change {}", "rename {}", "write {}"],
+    "shows": "changing it"
+  },
+  "search": {
+    "part": "badge-search",
+    "title": "search",
+    "tags": ["find {}", "look for {}", "browse {}", "{} lookup"],
+    "shows": "finding one"
+  },
+  "clock": {
+    "part": "badge-clock",
+    "title": "with clock",
+    "tags": ["{} history", "recent {}", "scheduled {}", "{} time"],
+    "shows": "a time that belongs to it"
+  },
+  "down": {
+    "part": "badge-arrow-down",
+    "title": "with arrow down",
+    "tags": ["download {}", "{} down", "save {}", "lower {}"],
+    "shows": "bringing it down, or saving it"
+  },
+  "up": {
+    "part": "badge-arrow-up",
+    "title": "with arrow up",
+    "tags": ["upload {}", "{} up", "send {}", "raise {}"],
+    "shows": "sending it up"
+  },
+  "left": {
+    "part": "badge-arrow-left",
+    "title": "with arrow left",
+    "tags": ["previous {}", "{} back", "incoming {}", "receive {}"],
+    "shows": "the one before, or one coming in",
+    "mirror": true
+  },
+  "right": {
+    "part": "badge-arrow-right",
+    "title": "with arrow right",
+    "tags": ["next {}", "forward {}", "outgoing {}", "move {}"],
+    "shows": "the next one, or one going out",
+    "mirror": true
+  },
+  "share": {
+    "part": "badge-arrow-out",
+    "title": "with arrow out",
+    "tags": ["share {}", "open {}", "export {}", "external {}"],
+    "shows": "opening or sharing it elsewhere"
+  },
+  "sync": {
+    "part": "badge-sync",
+    "title": "with round arrow",
+    "tags": ["refresh {}", "sync {}", "update {}", "renew {}"],
+    "shows": "bringing it up to date"
+  },
+  "undo": {
+    "part": "badge-undo",
+    "title": "with arrow back",
+    "tags": ["restore {}", "undo {}", "return {}", "revert {}"],
+    "shows": "taking it back",
+    "mirror": true
+  },
+  "swap": {
+    "part": "badge-swap",
+    "title": "with two arrows",
+    "tags": ["transfer {}", "exchange {}", "swap {}", "replace {}"],
+    "shows": "changing it for another"
+  },
+  "lock": {
+    "part": "badge-lock",
+    "title": "with lock",
+    "tags": ["private {}", "locked {}", "protected {}", "secure {}"],
+    "shows": "one that is locked"
+  },
+  "key": {
+    "part": "badge-key",
+    "title": "with key",
+    "tags": ["{} access", "{} permission", "unlock {}", "{} credentials"],
+    "shows": "the right to use it"
+  },
+  "shield": {
+    "part": "badge-shield",
+    "title": "with shield",
+    "tags": ["{} protection", "safe {}", "{} security", "insured {}"],
+    "shows": "one that is protected"
+  },
+  "star": {
+    "part": "badge-star",
+    "title": "with star",
+    "tags": ["favorite {}", "featured {}", "best {}", "rate {}"],
+    "shows": "a favorite"
+  },
+  "heart": {
+    "part": "badge-heart",
+    "title": "with heart",
+    "tags": ["loved {}", "liked {}", "{} wishlist", "health {}"],
+    "shows": "one that somebody likes"
+  },
+  "user": {
+    "part": "badge-user",
+    "title": "with person",
+    "tags": ["my {}", "assigned {}", "{} owner", "personal {}"],
+    "shows": "one that belongs to somebody"
+  },
+  "cog": {
+    "part": "badge-gear",
+    "title": "settings",
+    "tags": ["{} settings", "configure {}", "manage {}", "{} options"],
+    "shows": "its settings"
+  },
+  "zap": {
+    "part": "badge-bolt",
+    "title": "with bolt",
+    "tags": ["fast {}", "instant {}", "{} power", "{} automation"],
+    "shows": "a quick one, or its power"
+  },
+  "eye": {
+    "part": "badge-eye",
+    "title": "with eye",
+    "tags": ["view {}", "preview {}", "watch {}", "visible {}"],
+    "shows": "looking at it"
+  },
+  "bell": {
+    "part": "badge-bell",
+    "title": "with bell",
+    "tags": ["{} reminder", "{} notification", "{} alarm", "notify about {}"],
+    "shows": "a reminder of it"
+  },
+  "flag": {
+    "part": "badge-flag",
+    "title": "with flag",
+    "tags": ["report {}", "mark {}", "flagged {}", "important {}"],
+    "shows": "one that is marked or reported"
+  },
+  "pin": {
+    "part": "badge-pin",
+    "title": "with map pin",
+    "tags": ["{} location", "{} place", "nearby {}", "track {}"],
+    "shows": "where it is"
+  },
+  "home": {
+    "part": "badge-home",
+    "title": "with house",
+    "tags": ["home {}", "{} at home", "household {}", "house {}"],
+    "shows": "the one at home"
+  },
+  "dollar": {
+    "part": "badge-dollar",
+    "title": "with dollar sign",
+    "tags": ["{} price", "{} cost", "paid {}", "{} payment"],
+    "shows": "what it costs"
+  },
+  "percent": {
+    "part": "badge-percent",
+    "title": "with percent sign",
+    "tags": ["{} discount", "{} rate", "{} offer", "{} sale"],
+    "shows": "a discount or a rate"
+  },
+  "play": {
+    "part": "badge-play",
+    "title": "with play",
+    "tags": ["start {}", "run {}", "play {}", "resume {}"],
+    "shows": "starting it"
+  },
+  "pause": {
+    "part": "badge-pause",
+    "title": "with pause",
+    "tags": ["pause {}", "{} on hold", "hold {}", "suspended {}"],
+    "shows": "one that waits"
+  },
+  "stop": {
+    "part": "badge-stop",
+    "title": "with stop",
+    "tags": ["stop {}", "end {}", "halt {}", "{} ended"],
+    "shows": "ending it"
+  },
+  "code": {
+    "part": "badge-code",
+    "title": "with angle brackets",
+    "tags": ["{} code", "{} source", "embed {}", "developer {}"],
+    "shows": "its code"
+  },
+  "sparkle": {
+    "part": "badge-sparkle",
+    "title": "with spark",
+    "tags": ["{} with ai", "generate {}", "smart {}", "magic {}"],
+    "shows": "one that is made or filled in by itself"
+  },
+  "moon": {
+    "part": "badge-moon",
+    "title": "with moon",
+    "tags": ["{} at night", "night {}", "sleeping {}", "{} do not disturb"],
+    "shows": "the one for the night"
+  },
+  "list": {
+    "part": "badge-list",
+    "title": "with list",
+    "tags": ["{} list", "{} contents", "all {}", "{} index"],
+    "shows": "a list of them"
+  },
+  "music": {
+    "part": "badge-music",
+    "title": "with note",
+    "tags": ["{} music", "{} song", "{} sound", "{} audio"],
+    "shows": "its music"
+  },
+  "drop": {
+    "part": "badge-drop",
+    "title": "with drop",
+    "tags": ["{} water", "wet {}", "{} moisture", "{} liquid"],
+    "shows": "water, or how wet it is"
+  },
+  "flame": {
+    "part": "badge-flame",
+    "title": "with flame",
+    "tags": ["hot {}", "{} heat", "popular {}", "trending {}"],
+    "shows": "a hot or a popular one"
+  },
+  "snow": {
+    "part": "badge-snow",
+    "title": "with snowflake",
+    "tags": ["cold {}", "frozen {}", "winter {}", "{} cooling"],
+    "shows": "the cold"
+  },
+  "leaf": {
+    "part": "badge-leaf",
+    "title": "with leaf",
+    "tags": ["green {}", "eco {}", "sustainable {}", "natural {}"],
+    "shows": "one that is kind to nature"
+  },
+  "crown": {
+    "part": "badge-crown",
+    "title": "with crown",
+    "tags": ["premium {}", "vip {}", "{} leader", "top {}"],
+    "shows": "the best, or a paid one"
+  },
+  "bookmark": {
+    "part": "badge-bookmark",
+    "title": "with ribbon",
+    "tags": ["saved {}", "bookmark {}", "keep {}", "{} for later"],
+    "shows": "one to come back to"
+  },
+  "camera": {
+    "part": "badge-camera",
+    "title": "with camera",
+    "tags": ["photo of {}", "{} picture", "scan {}", "{} snapshot"],
+    "shows": "a picture of it"
+  },
+  "message": {
+    "part": "badge-message",
+    "title": "with speech bubble",
+    "tags": ["{} comment", "{} chat", "{} feedback", "discuss {}"],
+    "shows": "talking about it"
+  },
+  "mail": {
+    "part": "badge-mail",
+    "title": "with envelope",
+    "tags": ["{} by mail", "email {}", "{} newsletter", "send {} by post"],
+    "shows": "sending it by mail"
+  },
+  "ban": {
+    "part": "badge-ban",
+    "title": "with stop sign",
+    "tags": ["blocked {}", "no {}", "forbidden {}", "not allowed {}"],
+    "shows": "one that isn't allowed"
+  },
+  "medical": {
+    "part": "badge-medical",
+    "title": "with medical cross",
+    "tags": ["medical {}", "health {}", "{} for patients", "emergency {}"],
+    "shows": "the one for health"
+  },
+  "wifi": {
+    "part": "badge-wifi",
+    "title": "with wireless signal",
+    "tags": ["wireless {}", "connected {}", "smart {}", "{} online"],
+    "shows": "one that is on the network"
+  },
+  "chart": {
+    "part": "badge-chart",
+    "title": "with bars",
+    "tags": ["{} statistics", "{} report", "{} analytics", "{} numbers"],
+    "shows": "numbers about it"
+  },
+  "trend": {
+    "part": "badge-trend",
+    "title": "with line going up",
+    "tags": ["{} growth", "rising {}", "{} trend", "{} performance"],
+    "shows": "how it grows"
+  },
+  "dots": {
+    "part": "badge-dots",
+    "title": "with three dots",
+    "tags": ["more {}", "{} menu", "{} pending", "other {}"],
+    "shows": "more of them, or one that is pending"
+  },
+  "filter": {
+    "part": "badge-filter",
+    "title": "with funnel",
+    "tags": ["filter {}", "sort {}", "narrow {}", "{} criteria"],
+    "shows": "choosing among them"
+  },
+  "dot": {
+    "part": "badge-dot",
+    "title": "with dot",
+    "tags": ["new {}", "unread {}", "{} active", "{} update"],
+    "shows": "something new about it"
+  },
+  "off": {
+    "part": "slash",
+    "title": "off",
+    "tags": ["no {}", "{} disabled", "turn off {}", "without {}"],
+    "shows": "one that is turned off"
+  }
+}
