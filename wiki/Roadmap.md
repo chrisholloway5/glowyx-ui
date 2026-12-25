@@ -20,7 +20,7 @@ The copy registry also has the [Analytics dashboard](https://glowyx-ui.com/docs/
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 416 | 370 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 20,184 |  | Every combination that you can ask for with props |
-| [Icons](https://glowyx-ui.com/docs/icons/) | 6,225 | 6,225 | 1,245 drawings, each in 5 styles: outline, thin, bold, solid and duotone |
+| [Icons](https://glowyx-ui.com/docs/icons/) | 1,245 | 1,245 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 102 | 99 | Among the new ones: [useCopy](https://glowyx-ui.com/docs/hooks/use-copy/), [useHotkey](https://glowyx-ui.com/docs/hooks/use-hotkey/), [useMediaQuery](https://glowyx-ui.com/docs/hooks/use-media-query/), [useUndo](https://glowyx-ui.com/docs/hooks/use-undo/) |
 | [Theme presets](https://glowyx-ui.com/docs/themes/#presets) | 10 | 10 | One trait at a time, over any theme: [Brand colour presets](https://glowyx-ui.com/docs/themes/preset-brand/), [Corner presets](https://glowyx-ui.com/docs/themes/preset-radius/), [Density presets](https://glowyx-ui.com/docs/themes/preset-density/), [Depth presets](https://glowyx-ui.com/docs/themes/preset-shadow/), [Field presets](https://glowyx-ui.com/docs/themes/preset-field/), [Focus presets](https://glowyx-ui.com/docs/themes/preset-focus/), [Grey presets](https://glowyx-ui.com/docs/themes/preset-gray/), [Motion presets](https://glowyx-ui.com/docs/themes/preset-motion/), [Night presets](https://glowyx-ui.com/docs/themes/preset-night/), [Text size presets](https://glowyx-ui.com/docs/themes/preset-text/) |
 | [Theme modes](https://glowyx-ui.com/docs/themes/#modes) | 2 | 2 | Each a class that goes over any theme: [Clear signals mode](https://glowyx-ui.com/docs/themes/mode-signals/), [More contrast mode](https://glowyx-ui.com/docs/themes/mode-contrast/) |
@@ -94,7 +94,7 @@ The library is going to grow a lot. It comes in steps, a version at a time, from
 |:---|---:|---:|
 | React components, with ready-made sections and pages to copy | 416 | 2,000 or more |
 | Whole templates, such as a shop, a dashboard and a website for a product | 1 | 10 or more |
-| Icons, counted in each style | 6,225 | 4,000 or more: there already, and more to come |
+| Icons, each in five styles | 1,245 | 10,000 or more |
 | Fonts | 130 | 500 or more |
 | CSS variables to set | 636 | 2,000 or more |
 | Hooks | 102 | 200 or more |
