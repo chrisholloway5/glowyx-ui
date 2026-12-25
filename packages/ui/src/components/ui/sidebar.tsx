@@ -422,7 +422,7 @@ function usePeek(
     if (!enabled) setPeeking(false);
     return () => clearTimeout(timer.current);
   }, [enabled]);
-  const later = useStableCallback((next: boolean) => {
+  const later = (next: boolean) => {
     clearTimeout(timer.current);
     timer.current = setTimeout(
       () => {
@@ -433,7 +433,8 @@ function usePeek(
       },
       next ? PEEK_AFTER : PEEK_UNTIL,
     );
-  });
+  };
+  const leave = useStableCallback(() => later(false));
   // Rows take the place of the icons, also of the one under the pointer. For what has gone a browser may
   // send no pointerout, and React calls onPointerLeave only after one. The sidebar itself is still told.
   // After a pointerout React knows better: a menu of the sidebar's is drawn elsewhere in the page.
@@ -443,14 +444,14 @@ function usePeek(
     const types = ["pointerover", "pointerout", "pointerleave"] as const;
     let isOut = true;
     const hear = ({ type }: Event) => {
-      if (type === "pointerleave" && !isOut) later(false);
+      if (type === "pointerleave" && !isOut) leave();
       isOut = type !== "pointerover";
     };
     for (const type of types) sidebar.addEventListener(type, hear);
     return () => {
       for (const type of types) sidebar.removeEventListener(type, hear);
     };
-  }, [enabled, aside, later]);
+  }, [enabled, aside, leave]);
   const now = enabled && peeking;
   // What a pointer brings up has to go without moving it.
   useHotkey("escape", () => setPeeking(false), { enabled: now });
