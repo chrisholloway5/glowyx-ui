@@ -286,6 +286,37 @@ describe("LiveChart", () => {
     expect(slot("guide")).toBeInTheDocument();
   });
 
+  it("comes back from a hidden tab on the row where the reader was, by keyboard or by mouse", async () => {
+    const box = new DOMRect(0, 0, 400, 200);
+    const sized = vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(box);
+    const said = () => screen.getByRole("slider").getAttribute("aria-valuetext");
+    const { rerender } = render(chart());
+    let second = 0;
+    const away = async (seconds: number) => {
+      hidePage(true);
+      for (let i = 0; i < seconds; i++) {
+        await pass(1000);
+        rerender(chart({ data: rowsTo(++second) }));
+      }
+      hidePage(false);
+    };
+    act(() => screen.getByRole("slider").focus());
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "50" } });
+    const byKey = said();
+    expect(byKey).toMatch(/1:59:48 PM: Load \d+$/);
+    await away(30);
+    expect(said()).toBe(byKey);
+
+    act(() => screen.getByRole("slider").blur());
+    fireEvent.pointerMove(slot("view") as HTMLElement, { clientX: 380, pointerType: "mouse" });
+    const byMouse = said();
+    expect(byMouse).toMatch(/2:00:25 PM: Load \d+$/);
+    await away(40);
+    expect(said()).toBe(byMouse);
+    expect(slot("guide")).toBeInTheDocument();
+    sized.mockRestore();
+  });
+
   describe("a pointer that rests", () => {
     const title = () => document.querySelector("[data-slot=chart-tooltip-title]")?.textContent;
     const view = () => slot("view") as HTMLElement;

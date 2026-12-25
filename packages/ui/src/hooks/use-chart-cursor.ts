@@ -254,6 +254,8 @@ export function useChartCursor({
   /** The id of the mark the slider is on, to find it again among other marks. */
   const ownPlace = useRef<string | null>(null);
   const place = givenPlace ?? ownPlace;
+  /** Whether that mark has just been found: `selected` is still its number among the marks from before. */
+  const found = useRef(false);
   /** The id that `goTo` asked for and `items` don't hold yet. */
   const wanted = useRef<string | null>(null);
   const latest = useRef(items);
@@ -301,7 +303,9 @@ export function useChartCursor({
     const ids = itemsKey.split("\u0000").slice(1);
     const next = wanted.current === null ? -1 : ids.indexOf(wanted.current);
     if (next >= 0) {
+      place.current = wanted.current;
       wanted.current = null;
+      found.current = true;
       setSelected(next);
       // Among other marks a pointer that rests is on none until it moves.
       point(null);
@@ -310,6 +314,7 @@ export function useChartCursor({
     if (place.current === null || itemsKey.startsWith("0")) return;
     const at = ids.indexOf(place.current);
     if (at >= 0 && ids.lastIndexOf(place.current) === at) {
+      found.current = true;
       setSelected(at);
     } else if (!focused.current) {
       setSelected(null);
@@ -320,11 +325,14 @@ export function useChartCursor({
     }
   }, [itemsKey]);
 
-  // After the effect above, which needs the id from before the marks changed.
+  // After the effect above, which needs the id from before the marks changed. What it has found stays noted: the marks can
+  // change once more before React has drawn its number, and the old number means another mark by now.
   // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
   useBrowserLayoutEffect(() => {
     latest.current = items;
-    if (count === 0) return;
+    const isNoted = found.current;
+    found.current = false;
+    if (count === 0 || isNoted) return;
     // eslint-disable-next-line -- it is made to be changed, and nothing drawn depends on it
     place.current = selected === null ? null : (items[Math.min(selected, count - 1)] ?? null);
   });
