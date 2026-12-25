@@ -32,9 +32,9 @@ export function sourcesOf(file: string, found = new Set<string>()): Set<string> 
   return found;
 }
 
-/** The hash of a script, of all that it imports and of the packages it works with. */
-export function hashOfScript(file: string, packages: readonly string[]): string {
-  const hash = createHash("sha256");
+/** The hash of a script, of all that it imports, of PathKit and of the packages that are named. */
+export function hashOfScript(file: string, packages: readonly string[] = []): string {
+  const hash = createHash("sha256").update(readFileSync(pathkit));
   for (const source of [...sourcesOf(file)].sort()) {
     hash.update(`${basename(source)}\0`).update(readFileSync(source));
   }
