@@ -148,7 +148,8 @@ describe("a drawer beside a page in use", () => {
     render(<Records onEscape={onEscape} />);
     const row = screen.getByRole("button", { name: "Mara Lindqvist" });
     await userEvent.click(row);
-    await screen.findByRole("dialog");
+    // It takes the focus itself just after it has opened.
+    await waitFor(() => expect(screen.getByRole("dialog")).toHaveFocus());
     row.focus();
     await userEvent.keyboard("{Escape}");
     expect(onEscape).toHaveBeenCalledTimes(1);
