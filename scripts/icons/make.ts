@@ -1,7 +1,7 @@
 /** What becomes of a drawing: its paths in every style, and what its file says about it. */
 import { join } from "node:path";
 import { drawingIds, iconsFolder, readDrawing } from "./drawing.ts";
-import { hasher, hashOfScript, Kept } from "./kept.ts";
+import { hashesOf, hashOfScript, Kept, notesFile } from "./kept.ts";
 import { forEach } from "./pool.ts";
 import { type Art, art, type Style, styles } from "./styles.ts";
 
@@ -38,8 +38,7 @@ export async function makeAll(
 ): Promise<Made[]> {
   const script = hashOfScript(join(import.meta.dirname, "make.ts"));
   const kept = new Kept<Made>("icons-made", script, keptIn);
-  const hashOf = hasher(folder);
-  const hashes = new Map(ids.map((id) => [id, hashOf(id)]));
+  const hashes = hashesOf(ids, folder, folder === iconsFolder ? notesFile : undefined);
   const known = (id: string) => kept.get(id, hashes.get(id) as string);
   const fresh = ids.filter((id) => !known(id));
   const found = await forEach(new URL(import.meta.url), make, fresh, folder);

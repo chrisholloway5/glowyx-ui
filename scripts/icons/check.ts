@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { type Drawing, drawingIds, iconsFolder, readDrawing, type Shape } from "./drawing.ts";
 import { distanceToPoints, flatten, isInside, lengthOf, type Point, sample } from "./geometry.ts";
-import { hasher, hashOfScript, Kept } from "./kept.ts";
+import { hashesOf, hashOfScript, Kept, notesFile } from "./kept.ts";
 import { lucideTraces, lucideVersion, nearest, trace } from "./lucide.ts";
 import {
   alike,
@@ -413,12 +413,11 @@ export async function checkSet({
   fresh: Set<string>;
 }> {
   const ids = drawingIds(folder);
-  const hashOf = hasher(folder);
   const script = hashOfScript(join(import.meta.dirname, "check.ts"), [
     `lucide-react ${lucideVersion()}`,
   ]);
   const kept = new Kept<Checked>("icons-check", script, keptIn);
-  const hashes = new Map(ids.map((id) => [id, hashOf(id)]));
+  const hashes = hashesOf(ids, folder, folder === iconsFolder ? notesFile : undefined);
   const known = (id: string) => kept.get(id, hashes.get(id) as string);
   const fresh = ids.filter((id) => again || !known(id));
   const found = await forEach(new URL(import.meta.url), check, fresh, folder, {
