@@ -17,8 +17,8 @@ export interface PairingLook {
 }
 
 /** What the small pages say, one after the other, so that two beside each other differ. */
-const pages = [passages.serif, passages.sans, passages.display, passages.slab];
-const lines = [
+export const pages = [passages.serif, passages.sans, passages.display, passages.slab];
+export const codes = [
   "npm run dev",
   "GET /departures?from=quay-7",
   "git switch -c spring-hours",
@@ -45,7 +45,7 @@ export function lookOf(
   const own = other ? ownSpecimen(fontOf(other)) : undefined;
   return {
     page: pageAt(at),
-    code: lines[at % lines.length] as string,
+    code: codes[at % codes.length] as string,
     heading: stack(pairing?.heading),
     headingWeight: headingWeight(fontOf(pairing?.heading)),
     body: stack(pairing?.body),

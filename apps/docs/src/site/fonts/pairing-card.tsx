@@ -41,13 +41,17 @@ export interface PairingCardProps {
 /** A pairing in the gallery: gone when the filters say so. */
 export function PairingCard({ id, title, description, href, fonts, look }: PairingCardProps) {
   const { shown, tell, text } = useGallery();
-  // The button can do nothing without script, and its class names would be half of what the card weighs.
+  // Without script its fonts don't come and the button does nothing, so the page doesn't bring them.
   const hydrated = useHydrated();
   useEffect(() => tell({ id, title }), [tell, id, title]);
   return (
     <li hidden={shown !== null && !shown.has(id)} className="min-w-0">
       <Faced fonts={fonts} className="flex h-full flex-col gap-3">
-        <PairingSpecimen look={look} words={YourWords} />
+        {hydrated ? (
+          <PairingSpecimen look={look} words={YourWords} />
+        ) : (
+          <div data-needs-script="" className="pairing-place" />
+        )}
         <div className="pairing-line">
           <div>
             <h3>

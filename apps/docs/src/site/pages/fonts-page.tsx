@@ -1,5 +1,4 @@
 import type { FontItem } from "../../content/item.ts";
-import { itemHref } from "../../content/kinds.ts";
 import { items } from "../../lists/items.ts";
 import { DocsPage } from "../docs-page";
 import { FontLines, type LineRow } from "../fonts/font-lines";
@@ -14,13 +13,12 @@ import {
   mixed,
   scriptsOf,
 } from "../fonts/order";
-import { PairingCard } from "../fonts/pairing-card";
-import { lookOf } from "../fonts/pairing-look";
+import { PairingCards } from "../fonts/pairing-cards";
+import { pairingRows } from "../fonts/pairing-rows";
 
 const fonts = items.filter((item) => item.kind === "font") as readonly FontItem[];
 const families = fonts.filter(isFamily);
 const pairings = fonts.filter(({ pairing }) => pairing);
-const byId = new Map(fonts.map((font) => [font.id, font]));
 
 function Group({
   id,
@@ -82,19 +80,7 @@ export function FontsPage() {
             title="Pairings"
             note="A font for headings, one for text and one for code that go together."
           >
-            <ul className="grid gap-x-8 gap-y-12 pt-8 lg:grid-cols-2">
-              {pairings.map((item, i) => (
-                <PairingCard
-                  key={item.id}
-                  id={item.id}
-                  title={item.title}
-                  description={item.description}
-                  href={itemHref(item)}
-                  fonts={[...new Set(Object.values(item.pairing ?? {}))]}
-                  look={lookOf(item, byId, i)}
-                />
-              ))}
-            </ul>
+            <PairingCards {...pairingRows(pairings, lines, tables)} />
           </Group>
         </FontsGallery>
       }
