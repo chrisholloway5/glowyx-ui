@@ -1,0 +1,13 @@
+{
+  "title": "Badge: spark with four points",
+  "shapes": [
+    {
+      "role": "dot",
+      "star": [18.75, 18.75, 4.25, 1.5, 4],
+      "r": 0.25,
+      "clear": {
+        "rect": [13.5, 13.5, 12, 12, 5.25]
+      }
+    }
+  ]
+}

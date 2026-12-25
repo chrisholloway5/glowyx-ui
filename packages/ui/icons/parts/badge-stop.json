@@ -1,0 +1,12 @@
+{
+  "title": "Badge: square for stop",
+  "shapes": [
+    {
+      "role": "dot",
+      "rect": [15.5, 15.5, 6.5, 6.5, 1.5],
+      "clear": {
+        "rect": [13.5, 13.5, 12, 12, 5.25]
+      }
+    }
+  ]
+}
