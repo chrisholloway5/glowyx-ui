@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { type ComponentPropsWithoutRef, Fragment, useEffect, useRef, useState } from "react";
+import { useOpened } from "./tabs";
 
 const messages = {
   idle: "",
@@ -28,6 +29,7 @@ export function CopyCommand({
   const [status, setStatus] = useState<keyof typeof messages>("idle");
   const reset = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(reset.current), []);
+  if (!useOpened()) return null;
 
   async function copy() {
     clearTimeout(reset.current);

@@ -44,6 +44,22 @@
   min-height: min(var(--lines, 4) * 1lh, var(--most, 999rem) - 1.5rem);
 }
 
+/* A list of files in a tab that nobody has opened (site/code/code-files.tsx), as a page without script shows it. */
+.file-links {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-code);
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.file-links li {
+  padding: 0.625rem 0.75rem;
+}
+.file-links li + li {
+  border-top: 1px solid var(--border);
+}
+
 /* An example that moves stands still from the first paint, until site/held.tsx puts its button there. */
 html[data-motion] [data-held] *,
 html[data-motion] [data-held] *::before,

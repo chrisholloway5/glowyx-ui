@@ -1,20 +1,35 @@
 "use client";
 
 import { TabsContent, TabsList, Tabs as TabsRoot, TabsTrigger } from "glowyx-ui";
-import type { ReactNode } from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 
 export interface TabItem {
   title: string;
   content: ReactNode;
 }
 
+const Opened = createContext(true);
+
+/**
+ * Whether the tab that something stands in was opened in this visit. Until then its HTML is for search
+ * engines and for a page without script: what only script brings to life is left out, which was a third
+ * of a piece's page. With the press that opens the tab it is there, before anything is painted.
+ */
+export const useOpened = () => useContext(Opened);
+
 /**
  * The docs' tabs, built on the library's Tabs: arrow keys, Home and End move between tabs and
  * show each panel, and every panel stays in the static HTML.
  */
 export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
+  const [opened, setOpened] = useState<readonly number[]>([0]);
   return (
-    <TabsRoot defaultValue={0}>
+    <TabsRoot
+      defaultValue={0}
+      onValueChange={(value: number) =>
+        setOpened((before) => (before.includes(value) ? before : [...before, value]))
+      }
+    >
       <TabsList aria-label={label}>
         {items.map((item, index) => (
           <TabsTrigger key={item.title} value={index}>
@@ -34,7 +49,7 @@ export function Tabs({ label, items }: { label: string; items: TabItem[] }) {
           inert={false}
           className="rounded-lg"
         >
-          {item.content}
+          <Opened value={opened.includes(index)}>{item.content}</Opened>
         </TabsContent>
       ))}
     </TabsRoot>

@@ -5,9 +5,11 @@ import { chipClass } from "./chosen";
 import { Command } from "./command";
 import { inManager, managers, setManager, useManager } from "./package-manager";
 import { InlineCode } from "./prose";
+import { useOpened } from "./tabs";
 
 function ManagerChoice() {
   const manager = useManager();
+  if (!useOpened()) return null;
   return (
     <ToggleGroup
       data-needs-script=""

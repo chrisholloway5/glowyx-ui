@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { Button } from "glowyx-ui";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useOpened } from "./tabs";
 
 const messages = {
   idle: "",
@@ -41,6 +42,7 @@ export function CopyButton({
   const reset = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(reset.current), []);
+  if (!useOpened()) return null;
 
   const shown = () => button.current?.closest(".code")?.querySelector("pre")?.textContent ?? "";
 

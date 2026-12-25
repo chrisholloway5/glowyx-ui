@@ -2,6 +2,8 @@
 
 import { ChevronRight } from "lucide-react";
 import { CopyButton } from "../copy-button";
+import { TextLink } from "../prose";
+import { useOpened } from "../tabs";
 import type { CodeFile } from "./code-file";
 import { LateCode } from "./late-code";
 import { loadCode } from "./load-code";
@@ -16,11 +18,25 @@ export interface ListedFile {
   lines: number;
 }
 
+/** The files on GitHub, for whoever has no script. */
+function FileLinks({ files }: { files: readonly ListedFile[] }) {
+  return (
+    <ul className="file-links">
+      {files.map(({ title, source }) => (
+        <li key={title} dir="ltr">
+          <TextLink href={source}>{title} on GitHub</TextLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * Files to copy, by name: each opens to show its code, and is copied without being opened. A file's
- * code is fetched when one of the two is asked for. Without script the names open, onto a link.
+ * code is fetched when one of the two is asked for. In a tab that nobody has opened they are links.
  */
 export function CodeFiles({ files, open }: { files: readonly ListedFile[]; open?: string }) {
+  if (!useOpened()) return <FileLinks files={files} />;
   return (
     <ul className="min-w-0 divide-y divide-border overflow-clip rounded-lg border border-border">
       {files.map(({ file, title, source, lines }) => {

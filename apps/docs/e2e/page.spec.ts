@@ -74,6 +74,37 @@ test("nothing moves when code arrives, whether its box scrolls or shows all of i
   expect(await heights()).toEqual(before);
 });
 
+// Until then it holds words, commands and links alone (site/tabs.tsx).
+for (const title of ["CLI", "Manual"]) {
+  test(`the installation's ${title} tab is whole in the first frame that shows it`, async ({
+    page,
+  }) => {
+    // The code of the open file comes later, and has its room.
+    await page.route("**/code/**", () => {});
+    await page.goto("/docs/components/select/", { waitUntil: "networkidle" });
+    const tab = page
+      .getByRole("tablist", { name: "Installation" })
+      .getByRole("tab", { name: title });
+    const first = tab.evaluate(
+      (tab) =>
+        new Promise<number>((done) => {
+          tab.addEventListener("click", () =>
+            requestAnimationFrame(() => {
+              const panel = document.querySelector(`[data-tab="${tab.textContent}"]`);
+              done(panel?.getBoundingClientRect().height ?? 0);
+            }),
+          );
+        }),
+    );
+    await tab.click();
+    const panel = page.getByRole("tabpanel", { name: title });
+    await expect(panel.getByRole("group", { name: "Package manager" })).toBeVisible();
+    await page.waitForTimeout(300);
+    expect(await first).toBeGreaterThan(300);
+    expect((await panel.boundingBox())?.height).toBe(await first);
+  });
+}
+
 withClipboard("a file is copied without being opened", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/docs/components/select/");
@@ -170,6 +201,16 @@ test.describe("without script", () => {
     await page.goto("/docs/components/select/");
     const link = page.locator("a", { hasText: "select.tsx on GitHub" });
     await expect(link).toHaveAttribute("href", /^https:\/\/github\.com\/.+\/select\.tsx$/);
+  });
+
+  test("a piece's page says each way to install it", async ({ page }) => {
+    await page.goto("/docs/components/select/");
+    const install = page.getByRole("region", { name: "Installation" });
+    await expect(install.getByText(/^npm install glowyx-ui/)).toBeVisible();
+    await expect(install.getByText(/^npx shadcn@latest add .+\/select\.json$/)).toBeVisible();
+    await expect(install.getByText(/^npm install @base-ui\/react/)).toBeVisible();
+    await expect(install.getByRole("link", { name: "select.tsx on GitHub" })).toBeVisible();
+    await expect(install.getByRole("button")).toHaveCount(0);
   });
 
   test("every tab's panel shows, under its name", async ({ page }) => {
