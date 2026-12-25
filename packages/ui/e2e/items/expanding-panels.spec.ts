@@ -81,6 +81,36 @@ test("opens under a pointer that rests, and stays under it", async ({ page }) =>
   );
 });
 
+for (const [way, place] of [
+  ["back to the last one", 1],
+  ["on to the next one", 4],
+] as const)
+  test(`opens under a mouse that goes ${way} just as another one opens`, {
+    tag: "@engines",
+  }, async ({ page }) => {
+    await open(page, "Row");
+    const third = await boxOf(panels(page).nth(2));
+    const { x, y } = await boxOf(panels(page).nth(place - 1));
+    // The page is busy as the third one opens, so that the next move always comes before the browser
+    // has looked what is under the mouse now.
+    await panels(page)
+      .nth(2)
+      .evaluate((el) =>
+        new MutationObserver((_, observer) => {
+          observer.disconnect();
+          const start = performance.now();
+          while (performance.now() - start < 400);
+        }).observe(el, { attributeFilter: ["data-open"] }),
+      );
+    await page.mouse.move(third.x + 3, third.y + 40);
+    await page.waitForTimeout(250);
+    await page.mouse.move(x + 3, y + 40);
+    await expect(page.getByRole("button", { name: `Place ${place}` })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+  });
+
 test("Tab passes the titles and the open link, and opens nothing", async ({ page }) => {
   await open(page, "Row");
   const stops: string[] = [];
