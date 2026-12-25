@@ -487,6 +487,8 @@ function listen(latest: { current: Latest }, show: Show): () => void {
     // Ctrl with plus is the browser's own zoom.
     if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     if (!(slider instanceof HTMLInputElement) || slider.type !== "range") return;
+    // The slider is on the row of a mouse that rests over the plot, once its last move is drawn.
+    if (/^[-+=_0]$/.test(event.key)) flushSync(hold);
     const { range, visible, marks, indexScale } = latest.current.frame;
     const place = Number(slider.value);
     const row = marks ? marks[place]?.row : visible[place];

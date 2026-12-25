@@ -29,6 +29,10 @@ const button = (name: string) => screen.getByRole("button", { name });
 const frame = () => act(() => vi.advanceTimersByTime(20));
 const range = () => change.mock.lastCall?.[0]?.map((end: number) => Math.round(end * 100) / 100);
 const mouse = { pointerType: "mouse", pointerId: 1, button: 0, buttons: 1, clientY: 50 };
+const move = (clientX: number, clientY = 50) =>
+  fireEvent.pointerMove(view(), { ...mouse, buttons: 0, clientX, clientY });
+/** The row that the tooltip is on. */
+const title = () => document.querySelector('[data-slot="chart-tooltip-title"]')?.textContent;
 /** Presses, moves and lets go, and draws between. */
 const drag = (from: number, to: number, more = {}) => {
   fireEvent.pointerDown(view(), { ...mouse, ...more, clientX: from });
@@ -170,9 +174,6 @@ describe("ChartZoom", () => {
   });
 
   describe("under a mouse that moves in the very moment of a zoom", () => {
-    const title = () => document.querySelector('[data-slot="chart-tooltip-title"]')?.textContent;
-    const move = (clientX: number, clientY = 50) =>
-      fireEvent.pointerMove(view(), { ...mouse, buttons: 0, clientX, clientY });
     const turn = () => fireEvent.wheel(view(), { deltaY: -100, clientX: 300, ctrlKey: true });
 
     it("is on the row of a move right before the wheel turned", () => {
@@ -275,6 +276,24 @@ describe("ChartZoom", () => {
     fireEvent.keyDown(slider(), { key: "=" });
     fireEvent.keyDown(slider(), { key: "0" });
     expect(change).toHaveBeenLastCalledWith(null);
+  });
+
+  it("zooms with the keys round the row of a mouse that rests over the plot, and stays on it", () => {
+    render(chart());
+    act(() => slider().focus());
+    move(100);
+    for (const key of ["+", "=", "+", "-", "0"]) {
+      fireEvent.keyDown(slider(), { key });
+      expect(title()).toBe("Day 25");
+      expect(slider()).toHaveAttribute("aria-valuetext", expect.stringMatching(/^Day 25:/));
+    }
+    // A key right after a move goes by that one.
+    act(() => {
+      move(300);
+      fireEvent.keyDown(slider(), { key: "+" });
+    });
+    expect(title()).toBe("Day 75");
+    expect(range()).toEqual([37.5, 87.5]);
   });
 
   it("zooms with two fingers and leaves one to the page", () => {
