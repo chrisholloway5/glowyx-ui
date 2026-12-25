@@ -1,0 +1,20 @@
+{
+  "title": "Badge: percent sign",
+  "shapes": [
+    {
+      "role": "line",
+      "line": [16.25, 21.25, 21.25, 16.25],
+      "clear": {
+        "rect": [13.5, 13.5, 12, 12, 5.25]
+      }
+    },
+    {
+      "role": "dot",
+      "circle": [16.25, 16.25, 1]
+    },
+    {
+      "role": "dot",
+      "circle": [21.25, 21.25, 1]
+    }
+  ]
+}

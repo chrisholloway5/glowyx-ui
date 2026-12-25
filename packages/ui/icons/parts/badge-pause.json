@@ -1,0 +1,16 @@
+{
+  "title": "Badge: two bars for pause",
+  "shapes": [
+    {
+      "role": "dot",
+      "rect": [15.75, 15.5, 2.25, 6.5, 1],
+      "clear": {
+        "rect": [13.5, 13.5, 12, 12, 5.25]
+      }
+    },
+    {
+      "role": "dot",
+      "rect": [19.5, 15.5, 2.25, 6.5, 1]
+    }
+  ]
+}

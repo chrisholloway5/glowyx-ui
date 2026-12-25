@@ -1,0 +1,14 @@
+{
+  "title": "Badge: triangle for play",
+  "shapes": [
+    {
+      "role": "dot",
+      "points": [[16, 15], [22.5, 18.75], [16, 22.5]],
+      "r": 0.75,
+      "close": true,
+      "clear": {
+        "rect": [13.5, 13.5, 12, 12, 5.25]
+      }
+    }
+  ]
+}
