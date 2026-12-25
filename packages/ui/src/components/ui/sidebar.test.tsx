@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
@@ -301,9 +301,11 @@ describe("the drawer", () => {
     render(<App />);
     await openDrawer();
     await userEvent.click(screen.getByRole("button", { name: "Account" }));
-    await screen.findByRole("menu");
+    const menu = await screen.findByRole("menu");
+    await waitFor(() => expect(menu.contains(document.activeElement)).toBe(true));
     await userEvent.keyboard("{Escape}");
     expect(document.querySelector("[data-drawer-open]")).not.toBeNull();
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
     await userEvent.click(screen.getByRole("button", { name: "Account" }));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Profile" }));
     expect(document.querySelector("[data-drawer-open]")).toBeNull();

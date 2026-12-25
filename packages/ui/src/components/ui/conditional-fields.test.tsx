@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { frames } from "../../../test/frames.js";
 import { Button } from "./button.js";
 import { Checkbox } from "./checkbox.js";
 import { ConditionalFields, type ConditionalFieldsProps } from "./conditional-fields.js";
@@ -13,7 +14,6 @@ import { Input } from "./input.js";
 import { RadioGroup, RadioGroupItem } from "./radio-group.js";
 
 /** The transitions of the first paint are over, so that a change counts as one. */
-const settle = () => act(() => new Promise((done) => setTimeout(done, 40)));
 
 function Contact(props: Partial<ConditionalFieldsProps>) {
   const [by, setBy] = useState("email");
@@ -85,7 +85,7 @@ describe("ConditionalFields", () => {
         <Button type="submit">Send</Button>
       </Form>,
     );
-    await settle();
+    await frames();
     expect(number()).toBeNull();
     await userEvent.click(screen.getByText("Send"));
     expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith({ by: "email" });
@@ -106,7 +106,7 @@ describe("ConditionalFields", () => {
 
   it("keeps what was typed, and says that there is more", async () => {
     render(<Contact />);
-    await settle();
+    await frames();
     const status = document.querySelector("[data-slot=announcer]");
     await choose("Phone");
     await userEvent.type(number() as HTMLElement, "123");
@@ -163,7 +163,7 @@ describe("ConditionalFields", () => {
         <FromServer />
       </StrictMode>,
     );
-    await settle();
+    await frames();
     await userEvent.click(screen.getByText("Send"));
     await waitFor(() => expect(number()).toHaveFocus());
     expect(screen.getByText("We need a number in your country.")).toBeVisible();
@@ -182,14 +182,14 @@ describe("ConditionalFields", () => {
         <Contact />
       </Form>,
     );
-    await settle();
+    await frames();
     expect(number()).toBeInTheDocument();
     expect(document.body).toHaveFocus();
   });
 
   it("moves into the first question after a button when asked to", async () => {
     render(<AddNote />);
-    await settle();
+    await frames();
     await userEvent.click(screen.getByText("Add a note"));
     await waitFor(() => expect(screen.getByRole("textbox")).toHaveFocus());
   });

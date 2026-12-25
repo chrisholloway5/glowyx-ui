@@ -4,6 +4,7 @@ import { createRef } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
+import { frames } from "../../../test/frames.js";
 import {
   Combobox,
   ComboboxContent,
@@ -171,6 +172,8 @@ describe("searchable select", () => {
     act(() => theTrigger().focus());
     await userEvent.keyboard("co");
     const search = await theSearch();
+    // The popup gives it the focus once more when it is drawn.
+    await frames();
     await userEvent.keyboard("{ArrowDown}{ArrowDown}");
     const [create, archive] = within(screen.getByRole("dialog")).getAllByRole("button");
     expect(create).toHaveFocus();

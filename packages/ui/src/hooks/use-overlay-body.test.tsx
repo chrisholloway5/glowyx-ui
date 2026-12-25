@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import { type ReactNode, StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { frames } from "../../test/frames.js";
 import { useOverlayBody } from "./use-overlay-body.js";
 
 /** jsdom has no layout: how high the content of the body is, which shows 100px of it. */
@@ -29,8 +30,6 @@ function Body({ children, title = true }: { children?: ReactNode; title?: boolea
 }
 
 const body = () => screen.getByTestId("body");
-/** Long enough for an observer and the frame it asks for. */
-const settle = () => act(() => new Promise((done) => setTimeout(done, 50)));
 
 describe("useOverlayBody", () => {
   it("says where there is more", async () => {
@@ -39,12 +38,12 @@ describe("useOverlayBody", () => {
     expect(body()).toHaveAttribute("data-more-below", "");
     body().scrollTop = 50;
     body().dispatchEvent(new Event("scroll"));
-    await settle();
+    await frames();
     expect(body()).toHaveAttribute("data-more-above", "");
     expect(body()).toHaveAttribute("data-more-below", "");
     body().scrollTop = 200;
     body().dispatchEvent(new Event("scroll"));
-    await settle();
+    await frames();
     expect(body()).toHaveAttribute("data-more-above", "");
     expect(body()).not.toHaveAttribute("data-more-below");
   });
@@ -85,7 +84,7 @@ describe("useOverlayBody", () => {
         <p>An error that came later</p>
       </Body>,
     );
-    await settle();
+    await frames();
     expect(body()).toHaveAttribute("data-more-below", "");
     expect(body()).toHaveAttribute("tabindex", "0");
   });
@@ -100,7 +99,7 @@ describe("useOverlayBody", () => {
     );
     expect(body()).toHaveAttribute("tabindex", "0");
     screen.getByRole("button").removeAttribute("disabled");
-    await settle();
+    await frames();
     expect(body()).not.toHaveAttribute("tabindex");
   });
 
@@ -109,11 +108,11 @@ describe("useOverlayBody", () => {
     act(() => body().focus());
     const button = <button type="button">Agree</button>;
     rerender(<Body>{button}</Body>);
-    await settle();
+    await frames();
     expect(body()).toHaveFocus();
     expect(body()).toHaveAttribute("tabindex", "0");
     act(() => screen.getByRole("button").focus());
-    await settle();
+    await frames();
     expect(body()).not.toHaveAttribute("tabindex");
   });
 
@@ -126,11 +125,11 @@ describe("useOverlayBody", () => {
         <p>Less</p>
       </Body>,
     );
-    await settle();
+    await frames();
     expect(body()).not.toHaveAttribute("data-more-below");
     expect(body()).toHaveFocus();
     act(() => body().blur());
-    await settle();
+    await frames();
     expect(body()).not.toHaveAttribute("tabindex");
   });
 
