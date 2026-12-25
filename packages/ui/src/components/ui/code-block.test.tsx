@@ -155,7 +155,7 @@ describe("CodeBlock", () => {
     expect(await navigator.clipboard.readText()).toBe(".size { width: 12px }");
     // The other one stays, with the place it was scrolled to.
     expect(lines()[0]).toHaveTextContent("export const size = 12;");
-    expect(lines()[0]).not.toBeVisible();
+    await waitFor(() => expect(lines()[0]).not.toBeVisible());
     await expectNoA11yViolations(container);
   });
 

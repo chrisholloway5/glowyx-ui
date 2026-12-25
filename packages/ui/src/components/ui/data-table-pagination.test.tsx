@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -73,6 +73,7 @@ describe("DataTablePagination", () => {
     const choose = async (name: string) => {
       await userEvent.click(screen.getByRole("combobox", { name: "Rows per page" }));
       await userEvent.click(await screen.findByRole("option", { name }));
+      await waitFor(() => expect(screen.queryByRole("option")).toBeNull());
     };
     await choose("10");
     expect(part("range")).toBe("51 to 60 of 340");

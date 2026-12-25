@@ -132,13 +132,13 @@ describe("which pictures are taken", () => {
     expect(toTake([item("use-in-view")], hash, {}, folder)).toEqual([]);
   });
 
-  it("shares the work among jobs so that each piece has one", () => {
+  it("shares the work among runs so that each piece has one", () => {
     const all = [1, 2, 3, 4, 5, 6, 7];
     const shares = [1, 2, 3].map((part) => shareOf(all, part, 3));
     expect(shares.flat().sort()).toEqual(all);
   });
 
-  it("puts the jobs' notes together and removes what belongs to no piece", () => {
+  it("puts the notes of all runs together and removes what belongs to no piece", () => {
     put(
       "button-light.webp",
       "button-dark.webp",

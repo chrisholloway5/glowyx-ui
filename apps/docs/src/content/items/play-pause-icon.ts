@@ -39,6 +39,7 @@ export default {
   usage:
     'export function PlayButton({ playing, onToggle }: { playing: boolean; onToggle: () => void }) {\n  return (\n    <Button size="icon" aria-label={playing ? "Pause" : "Play"} onClick={onToggle}>\n      <PlayPauseIcon on={playing} />\n    </Button>\n  );\n}',
   clientUsage: true,
+  picture: { example: "play-pause-icon-looks" },
   examples: [
     "play-pause-icon-basic",
     "play-pause-icon-progress",

@@ -81,7 +81,8 @@ test("what is on or disabled inside of a card is no state of the card", async ({
   await page.getByTestId("switch").focus();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("switch")).toBeFocused();
-  expect(await look(page, "switch")).toEqual(plain);
+  // The card's own ring fades out first.
+  await expect.poll(() => look(page, "switch")).toEqual(plain);
   await page.keyboard.press("Shift+Tab");
   await expect(page.getByTestId("switch")).toBeFocused();
   await expect.poll(() => look(page, "switch")).not.toEqual(plain);

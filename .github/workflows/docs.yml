@@ -16,77 +16,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  plan:
-    name: Count the pictures to take
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    outputs:
-      jobs: ${{ steps.plan.outputs.jobs }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            apps/docs/public/pictures
-            apps/docs/public/share
-          key: glowyx-pictures-${{ github.run_id }}
-          restore-keys: glowyx-pictures-
-      # Those of pieces that are new or changed: jobs=[1,2,…], or jobs=[] when all are there.
-      - id: plan
-        run: node scripts/docs/pictures.ts --plan >> "$GITHUB_OUTPUT"
-
-  # Without a picture the site shows an empty plate, so nothing here holds the site back.
-  pictures:
-    name: Pictures (${{ matrix.part }})
-    needs: plan
-    if: needs.plan.outputs.jobs != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        part: ${{ fromJSON(needs.plan.outputs.jobs) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            apps/docs/public/pictures
-            apps/docs/public/share
-          key: glowyx-pictures-${{ github.run_id }}
-          restore-keys: glowyx-pictures-
-      - run: npm run build
-      - run: bash scripts/repo/browsers.sh chromium
-      - run: node scripts/docs/pictures.ts --shard ${{ matrix.part }}/${{ strategy.job-total }} --out pictures --minutes 12
-      # Also when one of them failed: the others are there.
-      - if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: pictures-${{ matrix.part }}
-          path: pictures
-          if-no-files-found: ignore
-          retention-days: 1
-
+  # The pictures too are taken here and not in jobs of their own: each further job waits for its turn
+  # behind those of ci.yml, which start with the same push, and that can take twenty minutes.
   build:
     name: Build docs
-    needs: [plan, pictures]
-    # With no picture to take that job is skipped, and a job after a skipped one runs only when told to.
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -121,16 +54,19 @@ jobs:
             apps/docs/public/share
           key: glowyx-pictures-${{ github.run_id }}
           restore-keys: glowyx-pictures-
-      - if: needs.pictures.result != 'skipped'
-        continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: pictures-*
-          path: apps/docs/public/pictures
-          merge-multiple: true
-      - run: node scripts/docs/pictures.ts --tidy
-      # The share images are drawn in it.
+      # The pictures are taken in it, and the share images drawn.
       - run: bash scripts/repo/browsers.sh chromium
+      - run: node scripts/docs/pictures.ts --tidy
+      - id: pictures
+        run: node scripts/docs/pictures.ts --count >> "$GITHUB_OUTPUT"
+      # Those of pieces that are new or changed. Without one the site shows an empty plate, so nothing
+      # here holds the site back, and what is left over waits for the next run.
+      - if: steps.pictures.outputs.missing != '0'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          npm run build
+          node scripts/docs/pictures.ts --minutes 15
       # Fails when npm doesn't answer: the site would tell people to copy what they can install.
       - shell: bash
         run: npm view glowyx-ui version exports --json | node scripts/docs/ask-npm.ts >> "$GITHUB_ENV"
@@ -162,8 +98,9 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
+    # The action gives up after ten minutes, and then takes its deployment back.
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
@@ -177,9 +114,8 @@ jobs:
   live:
     name: Check the live site
     needs: [build, deploy]
-    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

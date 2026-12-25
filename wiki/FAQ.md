@@ -41,7 +41,7 @@ We build to WCAG 2.2, level AA. The parts with hard keyboard and focus rules, su
 Until 1.0, names and props may change in a minor version, such as 0.3.0. The [changelog](https://github.com/chrisholloway5/glowyx-ui/blob/main/packages/ui/CHANGELOG.md) lists every change and what to do about it. Patch versions, such as 0.2.1, never break anything.
 
 ### How do I update?
-`npm update` takes new patch versions only. For a new minor version, such as from 0.1 to 0.2, read its part of the changelog and run `npm install glowyx-ui@latest`. Copied components don't change by themselves: to get a newer one, add it again.
+`npm update` takes new patch versions only. For a new minor version, such as from 0.1 to 0.2, read its part of the changelog and run `npm install glowyx-ui@latest`. Copied components stay as they are until you add them again. Add all of yours in one command, because they share files.
 
 ### Can I request a component?
 Please do: [open a component request](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml). 👍 reactions on existing requests count as votes.

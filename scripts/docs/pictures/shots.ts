@@ -92,7 +92,7 @@ export type Made = Readonly<Record<string, string>>;
 
 const isNote = (name: string) => /^made(?:-\d+)?\.json$/.test(name);
 
-/** Reads what stands beside the pictures. Jobs that worked side by side left a file each. */
+/** Reads what stands beside the pictures. Runs side by side left a file each. */
 export function readMade(folder: string): Made {
   if (!existsSync(folder)) return {};
   const notes = readdirSync(folder)
@@ -119,11 +119,11 @@ export function toTake(
   return [...lost, ...old].sort((a, b) => Number(whole(a)) - Number(whole(b)));
 }
 
-/** Every nth of a list, for the job `part` of `parts`. */
+/** Every nth of a list, for the run `part` of `parts`. */
 export const shareOf = <T>(all: readonly T[], part: number, parts: number): T[] =>
   all.filter((_, at) => at % parts === part - 1);
 
-/** Removes the pictures of pieces that are gone, and puts the notes of all jobs into one file. */
+/** Removes the pictures of pieces that are gone, and puts the notes of all runs into one file. */
 export function tidy(items: readonly Item[], folder = PICTURES): number {
   if (!existsSync(folder)) return 0;
   const made = readMade(folder);

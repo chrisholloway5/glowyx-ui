@@ -3,11 +3,11 @@
  * shows in its lists, into apps/docs/public/pictures. Needs the built package (npm run build).
  *   node scripts/docs/pictures.ts                    those that are missing or out of date
  *   node scripts/docs/pictures.ts button dialog      these, whether they are out of date or not
- *     --shard 2/4       every fourth of them, for jobs that work side by side
+ *     --shard 2/4       every fourth of them, for runs side by side on a machine with many cores
  *     --out <folder>    puts them there instead, with a note of what was taken
  *     --minutes 12      begins no picture after that, so the rest waits for the next run
  *     --sheet all.png   also puts them on one sheet with their names, to look at
- *   node scripts/docs/pictures.ts --plan             how many jobs the work is worth: jobs=[1,2,3]
+ *   node scripts/docs/pictures.ts --count            how many are missing or out of date: missing=12
  *   node scripts/docs/pictures.ts --tidy             removes those of pieces that are gone
  * A piece opens with its first example. What opens over the page is opened first. Where that says too
  * little, the piece's entry has a word on it: `picture` in content/item.ts. A piece without a picture
@@ -21,6 +21,7 @@ import { parseArgs } from "node:util";
 import type { Item } from "../../apps/docs/src/content/item.ts";
 import { isDrawn } from "../../apps/docs/src/content/kinds.ts";
 import { loadLibrary } from "../items/library.ts";
+import { workThrough } from "./pictures/queue.ts";
 import {
   hashes,
   PICTURES,
@@ -40,9 +41,6 @@ export {
   picturesOf,
   type Shot,
 } from "./pictures/shots.ts";
-
-/** A job takes a little over a minute to begin with, so few pictures aren't worth several. */
-const jobsFor = (pieces: number) => Math.min(8, Math.ceil(pieces / 150));
 
 interface Options {
   folder: string;
@@ -66,24 +64,19 @@ async function take(
   mkdirSync(folder, { recursive: true });
   // Smooth letters without coloured edges, which would show on another screen.
   const browser = await chromium.launch({ args: ["--disable-lcd-text"] });
-  const queue = [...items];
-  const [taken, failed]: [string[], string[]] = [[], []];
-  const work = async () => {
-    for (let item = queue.shift(); item; item = queue.shift()) {
-      if (performance.now() - began > minutes * 60_000) return;
-      try {
-        const pictures = isDrawn(item)
-          ? await takePiece(browser, item)
-          : await takeTemplate(browser, item as Extract<Item, { kind: "block" }>, picturesOf(item));
-        for (const [name, image] of pictures) writeFileSync(join(folder, name), image);
-        taken.push(item.id);
-      } catch (error) {
-        const [line = ""] = String(error instanceof Error ? error.message : error).split("\n");
-        failed.push(`${item.id}: ${line}`);
-      }
-    }
-  };
-  await Promise.all(Array.from({ length: Math.min(4, cpus().length) }, work));
+  const { done: taken, failed } = await workThrough(
+    items,
+    async (item) => {
+      const pictures = isDrawn(item)
+        ? await takePiece(browser, item)
+        : await takeTemplate(browser, item as Extract<Item, { kind: "block" }>, picturesOf(item));
+      for (const [name, image] of pictures) writeFileSync(join(folder, name), image);
+    },
+    {
+      atOnce: Math.min(4, cpus().length),
+      late: () => performance.now() - began > minutes * 60_000,
+    },
+  );
   await browser.close();
   const byId = new Map(items.map((item) => [item.id, item]));
   const now = taken.map((id) => [id, hash(byId.get(id) as Item)] as const);
@@ -100,7 +93,7 @@ async function main(): Promise<number> {
       out: { type: "string" },
       minutes: { type: "string", default: "Infinity" },
       sheet: { type: "string" },
-      plan: { type: "boolean", default: false },
+      count: { type: "boolean", default: false },
       tidy: { type: "boolean", default: false },
     },
   });
@@ -120,10 +113,8 @@ async function main(): Promise<number> {
     ids.length > 0
       ? items.filter(({ id }) => ids.includes(id))
       : toTake(items, hash, readMade(PICTURES));
-  if (values.plan) {
-    console.log(
-      `jobs=${JSON.stringify(Array.from({ length: jobsFor(all.length) }, (_, at) => at + 1))}`,
-    );
+  if (values.count) {
+    console.log(`missing=${all.length}`);
     return 0;
   }
   const [part = 1, parts = 1] = values.shard.split("/").map(Number);

@@ -51,11 +51,11 @@ export function asked(args: string[]): Asked {
   };
 }
 
-/** A printed command with this checkout's package and registry in it. */
+/** A printed command with this checkout's package and registry in it, in words that all of them take. */
 export function localLine(line: string, to: { tarball: string; registry: string }): string {
   const own = line.replaceAll(REGISTRY_URL, () => to.registry);
   return own.startsWith("npm install ")
-    ? own.replace(/(?<=\s)glowyx-ui(?=\s|$)/, () => `"${to.tarball}"`)
+    ? own.replace(/(?<=\s)glowyx-ui(?=\s|$)/, () => `"glowyx-ui@file:${to.tarball}"`)
     : own;
 }
 
@@ -147,7 +147,11 @@ async function main() {
     await type(`node scripts/registry/build.ts --base-url ${base} --out "${work}"`, repo);
     const tarball = readdirSync(work).find((file) => file.endsWith(".tgz"));
     if (!tarball) throw new Error("npm pack left no file");
-    const local = { tarball: join(work, tarball), registry: `${base}/r` };
+    // Yarn takes no backslashes.
+    const local = {
+      tarball: join(work, tarball).replaceAll("\\", "/"),
+      registry: `${base}/r`,
+    };
     for (const name of names) {
       const folder = join(work, name);
       mkdirSync(folder);

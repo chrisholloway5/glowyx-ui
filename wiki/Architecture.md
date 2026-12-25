@@ -86,7 +86,7 @@ A static export of Next.js. `npm run docs:build` builds the package, the registr
 
 ## What CI checks
 
-The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/workflows/ci.yml) runs on every pull request and on `main`, in jobs side by side. The longest are split into as many parts as the number of pieces needs (`packages/ui/e2e/pieces/shards.ts`).
+The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/workflows/ci.yml) runs on every pull request and on `main`, in jobs side by side. The longest are split into as many parts as the number of pieces needs (`packages/ui/e2e/pieces/shards.ts`). A pull request that touches only the docs site, or only words such as this page, leaves out the jobs that it can't change anything for (`scripts/repo/touched.ts`).
 
 | Job | What it does |
 |---|---|
@@ -99,15 +99,14 @@ The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/
 | Pieces on a server | Renders and hydrates every example with React 18 and 19 |
 | Pieces | The same browser checks for every example, template and table of variants: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
 | Browser tests | The prebuilt stylesheet, and each piece's own tests; some also in Firefox and WebKit |
-| Docs site, and in a browser | Builds the site and tests it |
-| Docs site for GitHub Pages | Builds it as it goes online, and weighs it |
+| Docs site, and in a browser | Builds the site as it goes online, weighs it and tests it |
 | CI passed | One result for all of the above |
 
 ## Other automation
 
 | Workflow | What it does |
 |---|---|
-| Docs site | Builds and deploys the site on a push to `main` and once a day, then checks what is live |
+| Docs site | On a push to `main` and once a day: takes the pictures of new and changed pieces, builds and deploys the site, then checks what is live |
 | Guides | Follows each install guide in an empty folder, weekly and when a guide changes |
 | Release | Checks a version and stages it on npm, for the owner to approve |
 | CodeQL | Security scanning of code and workflows |

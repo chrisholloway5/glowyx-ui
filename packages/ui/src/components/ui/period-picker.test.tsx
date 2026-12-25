@@ -238,6 +238,6 @@ describe("the popup", () => {
       preset: "this-year",
       bucket: "month",
     });
-    expect(inPopup).toThrow();
+    await closed();
   });
 });

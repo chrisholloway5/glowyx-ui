@@ -43,7 +43,7 @@ npm run sync        # writes the lists, which the unit tests check
 npm test            # runs the unit tests
 npm run lint        # lint + format check
 npm run typecheck
-npm run verify      # what CI runs, except the tests on React 18 and the docs build for GitHub Pages
+npm run verify      # what CI runs, except the tests on React 18 and the weighing of the docs site
 npm run media       # takes the README's pictures again, after a change to how things look
 ```
 

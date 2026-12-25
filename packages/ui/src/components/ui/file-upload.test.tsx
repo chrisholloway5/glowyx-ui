@@ -434,7 +434,7 @@ describe("FileUpload in a form", () => {
     expect(error()).toBe("Some files were not uploaded. Try again or remove them.");
     expect(onFormSubmit).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Remove Plan.pdf" }));
-    expect(error()).toBeUndefined();
+    await waitFor(() => expect(error()).toBeUndefined());
     expect(data()).toEqual(["a1"]);
     await send();
     expect(onFormSubmit).toHaveBeenCalledTimes(1);

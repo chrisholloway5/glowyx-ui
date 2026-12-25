@@ -9,7 +9,12 @@ on:
   push:
     branches: [main]
     paths:
+      - "apps/docs/src/content/copied.ts"
       - "apps/docs/src/content/recipes.ts"
+      - "apps/docs/src/content/repo.ts"
+      - "apps/docs/src/content/site.ts"
+      - "apps/docs/src/content/snippets.ts"
+      - "apps/docs/src/site/package-manager.ts"
       - "apps/docs/src/snippets/**"
       - "packages/ui/package.json"
       - "scripts/registry/**"
@@ -17,7 +22,12 @@ on:
       - ".github/workflows/guides.yml"
   pull_request:
     paths:
+      - "apps/docs/src/content/copied.ts"
       - "apps/docs/src/content/recipes.ts"
+      - "apps/docs/src/content/repo.ts"
+      - "apps/docs/src/content/site.ts"
+      - "apps/docs/src/content/snippets.ts"
+      - "apps/docs/src/site/package-manager.ts"
       - "apps/docs/src/snippets/**"
       - "packages/ui/package.json"
       - "scripts/registry/**"
