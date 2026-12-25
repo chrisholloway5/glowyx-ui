@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "cn";
-import { type FocusEvent, forwardRef, useEffect, useRef, useState } from "react";
+import { Component, type FocusEvent, forwardRef, useEffect, useRef, useState } from "react";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
@@ -41,6 +41,38 @@ const axisClasses = {
 interface Place {
   left: number;
   top: number;
+}
+
+/** Notes where the reader is. A box that isn't drawn, as in a closed tab panel, would say at the start. */
+function note(places: Map<string, Place>, key: string, box: HTMLElement) {
+  if (box.getClientRects().length > 0) {
+    places.set(key, { left: box.scrollLeft, top: box.scrollTop });
+  }
+}
+
+interface BeforeProps {
+  box: { readonly current: HTMLElement | null };
+  places: { readonly current: Map<string, Place> };
+  restoreKey: string | undefined;
+}
+
+/**
+ * Draws nothing, and notes where the reader is just before React puts other content in the box: only a
+ * class is told of that moment. The browser tells of scrolling in the next frame, which may be too late.
+ */
+class Before extends Component<BeforeProps> {
+  override getSnapshotBeforeUpdate({ restoreKey }: BeforeProps): null {
+    const { box, places, restoreKey: next } = this.props;
+    if (box.current && restoreKey !== undefined && restoreKey !== next) {
+      note(places.current, restoreKey, box.current);
+    }
+    return null;
+  }
+  // React asks for this beside the other.
+  override componentDidUpdate(): void {}
+  override render(): null {
+    return null;
+  }
 }
 
 /** At once, also where the box scrolls smoothly. Not every environment can scroll (jsdom, for one). */
@@ -131,17 +163,15 @@ export const ScrollBox = forwardRef<HTMLElement, ScrollBoxProps>(function Scroll
       if (target) bringIntoSight(element, target);
     }
     if (restoreKey === undefined) return;
-    // Noted while it scrolls: when the key changes, the new content is in the box already.
-    const note = () => {
-      places.current.set(restoreKey, { left: element.scrollLeft, top: element.scrollTop });
-    };
-    element.addEventListener("scroll", note, { passive: true });
-    return () => element.removeEventListener("scroll", note);
+    // Noted while it scrolls as well: when the key changes, the box may be hidden already.
+    const onScroll = () => note(places.current, restoreKey, element);
+    element.addEventListener("scroll", onScroll, { passive: true });
+    return () => element.removeEventListener("scroll", onScroll);
   }, [restoreKey]);
 
   useEffect(() => (box.current ? watchText(box.current) : undefined), []);
 
-  return usePart(
+  const element = usePart(
     "div",
     "scroll-box",
     cn(
@@ -172,5 +202,11 @@ export const ScrollBox = forwardRef<HTMLElement, ScrollBoxProps>(function Scroll
         if (event.target === event.currentTarget) setFocused(false);
       },
     },
+  );
+  return (
+    <>
+      <Before box={box} places={places} restoreKey={restoreKey} />
+      {element}
+    </>
   );
 });

@@ -6,6 +6,29 @@ const title = (page: Page, name: RegExp) => page.getByRole("heading", { name });
 const folding = (page: Page) =>
   page.evaluate(() => document.getAnimations().filter((one) => one.playState === "running").length);
 
+test("the first step is open from the first frame, and nothing below it moves", {
+  tag: "@engines",
+}, async ({ page }) => {
+  // Where the second step stands in each frame, from before there is one.
+  await page.evaluate(() => {
+    const places: number[] = [];
+    Object.assign(window, { places });
+    const look = () => {
+      const second = document.querySelector("[data-step=delivery]");
+      if (second) places.push(second.getBoundingClientRect().top);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await openPage(page);
+  const places = () => page.evaluate(() => (window as unknown as { places: number[] }).places);
+  await expect.poll(async () => (await places()).length).toBeGreaterThan(20);
+  const seen = await places();
+  expect(Math.min(...seen)).toBeGreaterThan(1200);
+  // Less than one: in its first frame the height of the step above is a whole number.
+  expect(Math.max(...seen) - Math.min(...seen)).toBeLessThan(1);
+});
+
 test("the next title takes the focus and stands below the header", { tag: "@engines" }, async ({
   page,
 }) => {

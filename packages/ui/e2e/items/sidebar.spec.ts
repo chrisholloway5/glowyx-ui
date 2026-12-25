@@ -172,12 +172,13 @@ test("dragging the rail resizes it, folds it, and is remembered", { tag: "@engin
     await page.mouse.up();
   };
   await drag(300);
-  await expect.poll(() => mainLeft(page)).toBeGreaterThan(290);
-  const left = await mainLeft(page);
-  expect(left).toBeLessThan(310);
+  // The rail says it at once. The page beside it glides there on the last step.
+  const width = Number(await rail.getAttribute("aria-valuenow"));
+  expect(width).toBeGreaterThan(290);
+  expect(width).toBeLessThan(310);
+  await expect.poll(() => mainLeft(page)).toBe(width);
   await page.reload();
-  // It may have been on its last step still when it was measured.
-  await expect.poll(async () => Math.abs((await mainLeft(page)) - left)).toBeLessThan(4);
+  await expect.poll(() => mainLeft(page)).toBe(width);
   await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
 
   await rail.dblclick();

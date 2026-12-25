@@ -59,3 +59,46 @@ test("finds each content where the reader left it", async ({ page }) => {
   await page.getByRole("button", { name: "one.ts" }).click();
   await expect.poll(place).toEqual([120, 700]);
 });
+
+test("finds a content again that goes in the moment that it scrolls", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  const box = page.getByTestId("files");
+  const place = () => box.evaluate((el) => [el.scrollLeft, el.scrollTop]);
+  // Both before the next frame, in which the browser tells of the scrolling.
+  await box.evaluate((el) => {
+    el.scrollTo(120, 700);
+    const buttons = [...document.querySelectorAll("button")];
+    buttons.find((button) => button.textContent === "two.ts")?.click();
+  });
+  await expect(box).toHaveText("two.ts");
+  expect(await place()).toEqual([0, 0]);
+  await page.getByRole("button", { name: "one.ts" }).click();
+  await expect.poll(place).toEqual([120, 700]);
+});
+
+test("finds a content again that goes while the box is hidden", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  const box = page.getByTestId("files");
+  const place = () => box.evaluate((el) => [el.scrollLeft, el.scrollTop]);
+  const show = (display: string) =>
+    box.evaluate((el, display) => {
+      el.style.display = display;
+    }, display);
+  await box.evaluate((el) => {
+    const told = new Promise((done) => el.addEventListener("scroll", done, { once: true }));
+    el.scrollTo(120, 700);
+    return told;
+  });
+  // As in a tab panel that closes. A hidden box says that it is at its start.
+  await show("none");
+  expect(await place()).toEqual([0, 0]);
+  await page.getByRole("button", { name: "two.ts" }).click();
+  await expect(box).toHaveText("two.ts");
+  await show("");
+  await page.getByRole("button", { name: "one.ts" }).click();
+  await expect.poll(place).toEqual([120, 700]);
+});
