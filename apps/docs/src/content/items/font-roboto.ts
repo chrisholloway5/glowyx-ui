@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "wdth.css",
     italic: true,
-    latinKb: 42,
+    latinKb: 43,
     suits: "apps that should feel like the system's own",
     goesWith: [
       {

@@ -81,6 +81,14 @@ describe("the mode for more contrast", () => {
     }
   });
 
+  it("under the pointer goes on from an app's own main colour, which its label is made for", () => {
+    const ours = themeLooks.find((look) => look.mode === "light")?.values ?? {};
+    const app = { primary: "oklch(0.87 0.17 90)", "primary-foreground": "oklch(0.2 0.03 90)" };
+    const values = { ...lifted(asSources(ours, "light"), "light"), ...app };
+    const label = ratioOf("var(--primary-foreground)", "var(--primary-hover)", values);
+    expect(label).toBeGreaterThanOrEqual(4.5);
+  });
+
   it.each(cases)("$name: the main colour keeps its hue", ({ looks, mode }) => {
     for (const look of looks) {
       const [before, after] = [look, lifted(look, mode)].map((values) =>

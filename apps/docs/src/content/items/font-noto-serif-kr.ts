@@ -30,7 +30,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 34,
+    latinKb: 35,
     sliced: true,
     suits: "articles and books in Korean",
     goesWith: [

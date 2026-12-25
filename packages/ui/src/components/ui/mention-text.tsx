@@ -20,7 +20,7 @@ export interface ParseMentionsOptions {
 const defaultTriggers = ["@", "#", "/"];
 
 const escaped = (text: string, signs: RegExp) => text.replace(signs, "\\$&");
-const unescaped = (text: string) => text.replace(/\\(.)/gs, "$1");
+const unescaped = (text: string) => text.replace(/\\([\s\S])/g, "$1");
 
 /**
  * Writes a mention as it stands in a stored text: `@[Ada](user:12)`. Brackets in the name and

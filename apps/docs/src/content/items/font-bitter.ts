@@ -29,7 +29,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 33,
+    latinKb: 34,
     suits: "blogs, news and long texts on small screens",
     goesWith: [
       {

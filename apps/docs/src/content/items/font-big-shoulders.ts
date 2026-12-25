@@ -37,7 +37,7 @@ export default {
       },
     ],
     axesCss: "opsz.css",
-    latinKb: 36,
+    latinKb: 37,
     suits: "events, music and large figures",
     goesWith: [
       {

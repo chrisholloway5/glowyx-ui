@@ -732,7 +732,9 @@ export const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function File
             }}
             onFocus={() => {
               const passOn = () =>
-                root.current?.querySelector<HTMLElement>(TRIGGER)?.focus({ focusVisible: true });
+                root.current
+                  ?.querySelector<HTMLElement>(TRIGGER)
+                  ?.focus({ focusVisible: true } as FocusOptions);
               // Later, or Firefox leaves its message over the page: see FormValue.
               if (isRefused.current) setTimeout(passOn);
               else passOn();

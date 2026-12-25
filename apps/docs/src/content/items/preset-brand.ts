@@ -31,7 +31,7 @@ export default {
     {
       id: "own-colour",
       title: "A colour of your own",
-      text: "If your own CSS sets `--primary` in no layer, that wins over these classes. Give your colour as its two sources in the layer `theme` instead: then the page and its dark parts have it, and a class still changes it.",
+      text: "With the package, a `--primary` that your own CSS sets in no layer wins over these classes. Give your colour as its two sources in the layer `theme` instead: then the page and its dark parts have it, and a class still changes it. A file that the shadcn CLI copied is in no layer itself, so there a class wins.",
       lang: "css",
       code: "@layer theme {\n  :root {\n    --glowyx-light-primary: oklch(0.5 0.13 155);\n    --glowyx-dark-primary: oklch(0.78 0.14 155);\n  }\n}",
     },

@@ -72,6 +72,37 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+for (const [what, css, seen] of [
+  // Each item is as wide as the row while it shows, and as its words once it is hidden.
+  ["aren't laid out in a line", { row: "flex-direction: column", item: "" }, ["6 more"]],
+  [
+    "have a width that only holds in the row",
+    { row: "", item: "flex-basis: 160px" },
+    ["Reply", "Forward to somebody", "4 more"],
+  ],
+] as const) {
+  test(`comes to rest when the items ${what}`, { tag: "@engines" }, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", ({ message }) => errors.push(message));
+    await open(page);
+    await page.getByTestId("row").evaluate((row, { row: ofRow, item }) => {
+      row.style.cssText += ofRow;
+      for (const one of row.children) (one as HTMLElement).style.cssText += item;
+    }, css);
+    for (const width of [470, 450, 440]) {
+      await setBox(page, `width: ${width}px`);
+      const more = await page.getByText(/^\d more$/).elementHandle();
+      for (let i = 0; i < 4; i++) {
+        expect(await shown(page), `${width}px`).toEqual(seen);
+        await settled(page);
+      }
+      // Nobody could press a button that is a new one in each frame.
+      expect(await more?.evaluate((button) => button.isConnected)).toBe(true);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
 test("the last item is back at exactly the width of all", { tag: "@engines" }, async ({ page }) => {
   await open(page);
   // A row that shrinks to its items is as wide as all of them.

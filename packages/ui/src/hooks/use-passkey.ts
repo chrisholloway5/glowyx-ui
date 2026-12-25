@@ -77,6 +77,13 @@ export interface UsePasskeyOptions {
   onError?: ((error: unknown) => void) | undefined;
 }
 
+/** What TypeScript 5 doesn't know of a browser. */
+interface Signals {
+  signalUnknownCredential?:
+    | ((options: { rpId: string; credentialId: string }) => Promise<void>)
+    | undefined;
+}
+
 export interface UsePasskeyReturn {
   /** What this browser can do. `"unknown"` on a server and until it has been asked. */
   support: PasskeySupport;
@@ -419,7 +426,7 @@ export function usePasskey(options: UsePasskeyOptions): UsePasskeyReturn {
   const forget = useCallback(
     async (credentialId: string) => {
       try {
-        const signal = PublicKeyCredential.signalUnknownCredential;
+        const { signalUnknownCredential: signal } = PublicKeyCredential as Signals;
         if (!signal) return false;
         await signal.call(PublicKeyCredential, {
           rpId: rpId ?? domain.current ?? location.hostname,

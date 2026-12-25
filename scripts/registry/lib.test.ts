@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { join } from "node:path";
 import { __unstable__loadDesignSystem } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import {
@@ -991,6 +992,38 @@ export const title = cn("text-lg");
       ".dark": { "color-scheme": "dark" },
     });
     expect(build("registry:ui").css).toBeUndefined();
+  });
+
+  it("serves classes that give the page other colours or corners in no layer, and others in theirs", () => {
+    const read = (path: string) => readFileSync(join(import.meta.dirname, "../..", path), "utf8");
+    const layer = /^@layer theme \{\n([\s\S]*?)^\}$/gm;
+    const layered = (css: string) =>
+      Array.from(css.matchAll(layer), ([, rules = ""]) => rules).join("");
+    const plain = (css: string) => css.replace(/\s+/g, "");
+    const sheets = (name: string) => {
+      const item = packageItem(name, `themes/${name}.css`);
+      const ctx = { baseUrl: "https://x.test", tokens, pkgDeps: {}, barrel, read };
+      return [
+        read(item.files[0]?.path ?? ""),
+        buildItem(item, ctx).files[0]?.content ?? "",
+      ] as const;
+    };
+    const colours = ["preset-brand", "preset-gray", "preset-night", "mode-signals"];
+    for (const name of [...colours, "preset-radius"]) {
+      const [ours, copied] = sheets(name);
+      expect(plain(copied), name).toContain(plain(layered(ours)));
+      // What is still in one are the switches between day and night, which no project sets.
+      const set = layered(copied).replace(/--glowyx-if-(?:light|dark):/g, "");
+      expect(set, name).not.toMatch(/--[\w-]+:/);
+    }
+    // The mode for more contrast works without a class, so a project's own colours have to win over it.
+    for (const name of ["preset-density", "mode-contrast"]) {
+      const [ours, copied] = sheets(name);
+      expect(layered(copied), name).toContain(layered(ours));
+      expect(copied.split("@layer theme").length, name).toBeGreaterThanOrEqual(
+        ours.split("@layer theme").length,
+      );
+    }
   });
 });
 

@@ -97,7 +97,7 @@ function takeApart(address: ShopAddress): [path: string, params: URLSearchParams
   // Without its host: a server behind a proxy sees another one than people do.
   const [, host, rest = ""] = /^(https?:\/\/[^/?#]*)?([^#]*)/i.exec(address) ?? [];
   if (!host && !rest.startsWith("/")) return ["", new URLSearchParams(rest)];
-  const [, path = "", search = ""] = /^([^?]*)(.*)/s.exec(rest) ?? [];
+  const [, path = "", search = ""] = /^([^?]*)([\s\S]*)/.exec(rest) ?? [];
   // "//elsewhere.example" would be a link to another host, and anybody can send a server that path.
   // Browsers leave out a tab or a new line between the two.
   return [`/${path.replace(/^[/\\\s]+/, "")}`, new URLSearchParams(search)];

@@ -28,8 +28,11 @@ export const tones: Readonly<Record<string, Shares>> = {
   warning: [30, 100],
   info: [50, 50],
 };
-/** Under the pointer and pressed, a tone goes on towards the text, so its label gets clearer. */
-const states = { hover: 0.7, active: 0.4 };
+/**
+ * Under the pointer and pressed, a tone goes on towards the text, so its label gets clearer. It starts from the
+ * colour on the page, in percent, and not from the theme's source: an app that sets `--primary` itself keeps that.
+ */
+const states = { hover: 70, active: 40 };
 
 /**
  * The share of the text colour in every line and in the edge of a field, in percent. A switch that is off and
@@ -59,20 +62,19 @@ type Shares = readonly [light: number, dark: number];
 type Part = (token: string, shares: Shares) => string;
 
 function values(part: Part): Record<string, string> {
-  const tone = (token: string, state = 1) => {
-    const [light, dark] = tones[token] ?? [50, 50];
-    return mix(part(token, [Math.round(light * state), Math.round(dark * state)]), text);
-  };
   return Object.fromEntries([
     ...words.map((token) => [token, text]),
     ...fills.map((token) => [token, mix(part(token, [50, 50]), page)]),
     ...["border", "input"].map((token) => [token, mix(`${text} ${line}%`, page)]),
-    ...Object.keys(tones).flatMap((token) => [
-      [token, tone(token)],
+    ...Object.entries(tones).flatMap(([token, shares]) => [
+      [token, mix(part(token, shares), text)],
       [`${token}-foreground`, page],
     ]),
     ...["primary", "destructive"].flatMap((token) =>
-      Object.entries(states).map(([state, share]) => [`${token}-${state}`, tone(token, share)]),
+      Object.entries(states).map(([state, share]) => [
+        `${token}-${state}`,
+        mix(`var(--${token}) ${share}%`, text),
+      ]),
     ),
     ...Object.entries(code).map(([token, chart]) => [token, mix(`var(--${chart}) 50%`, text)]),
     ["ring", "var(--primary)"],

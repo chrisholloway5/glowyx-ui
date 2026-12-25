@@ -28,7 +28,7 @@ export function cleanPhone(text: string, pasted: boolean): string {
   if (pasted) {
     const linked = /^\s*tel:/i.test(clean) ? parsePhone(clean) : null;
     if (linked) return formatPhoneNumber(linked.value);
-    clean = /\(?\s*[+\p{Nd}].*/su.exec(clean)?.[0] ?? "";
+    clean = /\(?\s*[+\p{Nd}][\s\S]*/u.exec(clean)?.[0] ?? "";
     clean = clean.slice(0, clean.search(new RegExp(foreign.source, "u")) >>> 0).trim();
   }
   return clean.replace(foreign, "");

@@ -31,6 +31,7 @@ import { useScrollState } from "../hooks/use-scroll-state.js";
 import { useStableCallback } from "../hooks/use-stable-callback.js";
 import { useTightRow } from "../hooks/use-tight-row.js";
 import { buttonVariants } from "./button-variants.js";
+import { hasFocusGoneOn } from "./focus-after-menu.js";
 
 /** The words that a TabsList writes itself with `overflow="menu"`. */
 export interface TabsListLabels {
@@ -705,7 +706,8 @@ function MenuBox({
             finalFocus={() => {
               const tab = chosen.current;
               chosen.current = null;
-              // An owner may have refused it.
+              // An owner may have refused it, and may ask why in a dialog.
+              if (hasFocusGoneOn()) return false;
               return tab?.getAttribute("aria-selected") === "true" ? tab : true;
             }}
             onLost={onLost}

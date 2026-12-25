@@ -14,11 +14,19 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  ColorField,
   Combobox,
   ComboboxContent,
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  CopyField,
+  CurrencyInput,
+  DateField,
+  DatePicker,
+  DatePickerField,
+  DateRangePicker,
+  DateRangePickerField,
   Dialog,
   DialogContent,
   DialogHeader,
@@ -31,14 +39,26 @@ import {
   Field,
   FieldLabel,
   Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
   Link,
   Menu,
   MenuContent,
   MenuItem,
   MenuTrigger,
+  MonthPicker,
+  MonthPickerField,
+  MultiSelect,
+  MultiSelectField,
   NativeSelect,
   NativeSelectOption,
   NumberField,
+  PasswordField,
+  PeriodPicker,
+  PeriodPickerTrigger,
+  PhoneInput,
   Popover,
   PopoverContent,
   PopoverTitle,
@@ -62,7 +82,9 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
+  TagsInput,
   Textarea,
+  TimeField,
   Toaster,
   Toggle,
   Tooltip,
@@ -71,6 +93,7 @@ import {
   textClasses,
   toast,
 } from "glowyx-ui";
+import type { ReactNode } from "react";
 
 const fruits = [
   { value: "apple", label: "Apple" },
@@ -262,5 +285,86 @@ export const Popups = () => (
       Toast
     </Button>
     <Toaster />
+  </div>
+);
+
+type Size = "sm" | "md" | "lg";
+
+/** Every field that has one line. They stand beside each other in filters and forms, so one size is one height. */
+const fields: Readonly<Record<string, (size: Size) => ReactNode>> = {
+  Input: (size) => <Input size={size} aria-label="Name" />,
+  InputGroup: (size) => (
+    <InputGroup size={size}>
+      <InputGroupInput aria-label="Postcode" />
+      <InputGroupAddon align="end">
+        <InputGroupButton>Look up</InputGroupButton>
+      </InputGroupAddon>
+    </InputGroup>
+  ),
+  SearchField: (size) => <SearchField size={size} aria-label="Search" defaultValue="rye" />,
+  PasswordField: (size) => <PasswordField size={size} aria-label="Password" />,
+  CurrencyInput: (size) => <CurrencyInput size={size} aria-label="Price" currency="EUR" />,
+  PhoneInput: (size) => <PhoneInput size={size} aria-label="Mobile" defaultCountry="GB" />,
+  CopyField: (size) => <CopyField size={size} label="Link" value="example.com/join" />,
+  ColorField: (size) => <ColorField size={size} aria-label="Colour" defaultValue="#1d4ed8" />,
+  NumberField: (size) => <NumberField size={size} aria-label="Guests" defaultValue={2} />,
+  TagsInput: (size) => <TagsInput size={size} aria-label="Keywords" defaultValue={["rye"]} />,
+  NativeSelect: (size) => (
+    <NativeSelect size={size} aria-label="Fruit">
+      <NativeSelectOption value="apple">Apple</NativeSelectOption>
+    </NativeSelect>
+  ),
+  Select: (size) => (
+    <Select items={fruits} defaultValue="apple">
+      <SelectTrigger size={size} aria-label="Fruit">
+        <SelectValue />
+      </SelectTrigger>
+    </Select>
+  ),
+  Combobox: (size) => (
+    <Combobox items={["Apple", "Pear"]}>
+      <ComboboxInput size={size} aria-label="Fruit" />
+    </Combobox>
+  ),
+  MultiSelect: (size) => (
+    <MultiSelect items={["Apple", "Pear"]} defaultValue={["Pear"]}>
+      <MultiSelectField size={size} aria-label="Fruit" showClear />
+    </MultiSelect>
+  ),
+  DateField: (size) => (
+    <DateField size={size} aria-label="Day" defaultValue="2027-03-18" clearable />
+  ),
+  TimeField: (size) => <TimeField size={size} aria-label="Time" defaultValue="14:30" clearable />,
+  DatePicker: (size) => (
+    <DatePicker defaultValue="2027-03-18">
+      <DatePickerField size={size} aria-label="Delivery" />
+    </DatePicker>
+  ),
+  DateRangePicker: (size) => (
+    <DateRangePicker defaultValue={{ start: "2027-03-18", end: "2027-03-23" }}>
+      <DateRangePickerField size={size} aria-label="Stay" />
+    </DateRangePicker>
+  ),
+  MonthPicker: (size) => (
+    <MonthPicker size={size} defaultValue="2027-03">
+      <MonthPickerField aria-label="Month" />
+    </MonthPicker>
+  ),
+  PeriodPicker: (size) => (
+    <PeriodPicker locale="en-GB" defaultValue={{ preset: "last-90-days" }}>
+      <PeriodPickerTrigger size={size} />
+    </PeriodPicker>
+  ),
+};
+
+export const Fields = () => (
+  <div style={{ display: "grid", gap: 8, width: 420 }}>
+    {Object.entries(fields).flatMap(([name, draw]) =>
+      (["sm", "md", "lg"] as const).map((size) => (
+        <div key={`${name} ${size}`} data-field={`${name} ${size}`}>
+          {draw(size)}
+        </div>
+      )),
+    )}
   </div>
 );

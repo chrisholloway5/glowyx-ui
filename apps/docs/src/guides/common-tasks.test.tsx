@@ -12,6 +12,7 @@ import {
   MenuContent,
   MenuItem,
   MenuTrigger,
+  NumberField,
   Select,
   SelectContent,
   SelectItem,
@@ -228,6 +229,19 @@ describe("the code of the guide", () => {
     expect(screen.getByText("Monday").getAttribute("aria-pressed")).toBe("true");
     expect(error).not.toHaveBeenCalled();
     error.mockRestore();
+  });
+
+  it("is right that Slider and Number Field show a value whenever it comes", () => {
+    const form = (value?: number) => (
+      <>
+        <Slider aria-label="Volume" value={value} />
+        <NumberField aria-label="Seats" value={value} />
+      </>
+    );
+    const { rerender } = render(form());
+    rerender(form(7));
+    const values = ["Volume", "Seats"].map((name) => screen.getByLabelText(name));
+    expect(values.map((input) => (input as HTMLInputElement).value)).toEqual(["7", "7"]);
   });
 
   it("has Jest transform our package and no other, as npm and as pnpm install it", async () => {

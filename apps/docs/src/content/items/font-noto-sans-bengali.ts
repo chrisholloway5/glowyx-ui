@@ -38,7 +38,7 @@ export default {
       },
     ],
     axesCss: "wdth.css",
-    latinKb: 25,
+    latinKb: 26,
     suits: "interfaces in Bengali",
     goesWith: [
       {

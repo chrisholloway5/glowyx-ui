@@ -204,7 +204,7 @@ describe("ColumnFilterButton", () => {
     expect(screen.getAllByRole("checkbox")).toHaveLength(200);
     expect(screen.getByText("200 of 500 shown. Search for the others.")).toBeInTheDocument();
     const search = screen.getByRole("searchbox", { name: "Search City" });
-    expect(search).toHaveFocus();
+    await waitFor(() => expect(search).toHaveFocus());
     fireEvent.change(search, { target: { value: "zuri" } });
     expect(screen.getAllByRole("checkbox")).toHaveLength(1);
     await userEvent.keyboard("{ArrowDown} ");

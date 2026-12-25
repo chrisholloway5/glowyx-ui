@@ -30,7 +30,7 @@ interface Exact {
 const isCurrency = (code: unknown): code is string =>
   typeof code === "string" && /^[a-z]{3}$/i.test(code);
 
-const tenTo = (digits: number) => 10n ** BigInt(digits);
+const tenTo = (digits: number) => BigInt(10) ** BigInt(digits);
 
 /** The amount as decimal text, or "" when it isn't one. */
 function textOf(amount: MoneyAmount): string {
@@ -57,8 +57,8 @@ function read(amount: MoneyAmount): Exact {
 
 /** A whole number out of a fraction, a half rounded away from zero. `below` is more than 0. */
 function divide(above: bigint, below: bigint): bigint {
-  const half = above < 0n ? -below : below;
-  return (above * 2n + half) / (below * 2n);
+  const half = above < 0 ? -below : below;
+  return (above + above + half) / (below + below);
 }
 
 /** The amount in units of its `digits`-th place. */
@@ -66,9 +66,9 @@ const unitsOf = ({ units, digits: own }: Exact, digits: number) =>
   own <= digits ? units * tenTo(digits - own) : divide(units, tenTo(own - digits));
 
 function write(units: bigint, digits: number): string {
-  const text = String(units < 0n ? -units : units).padStart(digits + 1, "0");
+  const text = String(units < 0 ? -units : units).padStart(digits + 1, "0");
   const point = text.length - digits;
-  return `${units < 0n ? "-" : ""}${text.slice(0, point)}${digits ? `.${text.slice(point)}` : ""}`;
+  return `${units < 0 ? "-" : ""}${text.slice(0, point)}${digits ? `.${text.slice(point)}` : ""}`;
 }
 
 function places(currency: string, digits: number | undefined): number {
@@ -120,7 +120,7 @@ export function sumMoney(
   const to = places(currency, digits);
   const all = amounts.map(read);
   const most = all.reduce((widest, { digits: own }) => Math.max(widest, own), to);
-  const units = all.reduce((sum, amount) => sum + unitsOf(amount, most), 0n);
+  const units = all.reduce((sum, amount) => sum + unitsOf(amount, most), BigInt(0));
   return write(unitsOf({ units, digits: most }, to), to);
 }
 
@@ -156,21 +156,22 @@ export function splitMoney(
   const exactly = given.map(read);
   const most = Math.max(0, ...exactly.map((weight) => weight.digits));
   const weights = exactly.map((weight) => unitsOf(weight, most));
-  const whole = weights.reduce((sum, weight) => sum + weight, 0n);
-  if (whole <= 0n || weights.some((weight) => weight < 0n)) {
+  const whole = weights.reduce((sum, weight) => sum + weight, BigInt(0));
+  if (whole <= 0 || weights.some((weight) => weight < 0)) {
     throw new RangeError("The weights must be 0 or more, and one of them more than 0.");
   }
 
   const units = unitsOf(read(amount), to);
   // Without the sign, so that a refund is split as the payment was.
-  const total = units < 0n ? -units : units;
+  const total = units < 0 ? -units : units;
   const shares = weights.map((weight) => (total * weight) / whole);
-  const left = Number(total - shares.reduce((sum, share) => sum + share, 0n));
+  const left = Number(total - shares.reduce((sum, share) => sum + share, BigInt(0)));
   const cutOff = weights
     .map((weight, index) => ({ index, rest: (total * weight) % whole }))
     .sort((a, b) => (a.rest === b.rest ? a.index - b.index : a.rest > b.rest ? -1 : 1));
-  for (const { index } of cutOff.slice(0, left)) shares[index] = (shares[index] ?? 0n) + 1n;
-  return shares.map((share) => write(units < 0n ? -share : share, to));
+  for (const { index } of cutOff.slice(0, left))
+    shares[index] = (shares[index] ?? BigInt(0)) + BigInt(1);
+  return shares.map((share) => write(units < 0 ? -share : share, to));
 }
 
 /**
@@ -181,8 +182,8 @@ export function percentOff(now: MoneyAmount, was: MoneyAmount): number | null {
   const [low, high] = [read(now), read(was)];
   const digits = Math.max(low.digits, high.digits);
   const [after, before] = [unitsOf(low, digits), unitsOf(high, digits)];
-  if (after < 0n || before <= after) return null;
-  return Number(((before - after) * 100n) / before) || null;
+  if (after < 0 || before <= after) return null;
+  return Number(((before - after) * BigInt(100)) / before) || null;
 }
 
 /** The tax inside a price that includes it. `rate` is in per cent: 19 of 119.00 is "19.00". */
@@ -194,10 +195,10 @@ export function taxIn(
 ): string {
   const to = places(currency, digits);
   const [price, percent] = [read(gross), read(rate)];
-  if (percent.units < 0n) throw new RangeError(`A tax rate is 0 or more, not ${rate}.`);
+  if (percent.units < 0) throw new RangeError(`A tax rate is 0 or more, not ${rate}.`);
   // One digit more than the result has would be rounded twice, so all of it is one fraction.
   const above = price.units * percent.units * tenTo(to);
-  const below = (100n * tenTo(percent.digits) + percent.units) * tenTo(price.digits);
+  const below = (tenTo(percent.digits + 2) + percent.units) * tenTo(price.digits);
   return write(divide(above, below), to);
 }
 

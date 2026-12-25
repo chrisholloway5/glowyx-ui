@@ -108,6 +108,10 @@ function Fitted({ className, children, min: asked = 16, max, by, lines }: Fitted
         // Where the browser does it by itself, the text starts at the smallest size and grows from there.
         byBrowser &&
           "supports-[text-fit:grow]:text-[length:var(--glowyx-fit-text-min)] supports-[text-fit:grow]:[text-fit:grow_consistent_var(--glowyx-fit-text-most)]",
+        // On Linux, Chrome rounds the width of each letter to whole pixels. A text with letter spacing then
+        // misses the width it was to grow to, and its line stays as low as the smallest size, so the large
+        // letters lie on what is below. This asks for exact widths.
+        byBrowser && "supports-[text-fit:grow]:[text-rendering:geometricPrecision]",
         // Not before it is measured: a first guess that is too large still wraps then.
         oneLine && size !== null && fits && "whitespace-nowrap",
         className,

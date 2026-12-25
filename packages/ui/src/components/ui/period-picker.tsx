@@ -293,9 +293,9 @@ export type PeriodPickerTriggerProps = PeriodPickerTriggerOwnProps &
 
 /** With a comparison it is higher where that has no room beside the period. One line is as high as Input. */
 const growingClasses = {
-  sm: "[&_[data-slot=field-trigger-frame]]:min-h-8 [&_[role=combobox]]:py-1",
-  md: "[&_[data-slot=field-trigger-frame]]:min-h-10 [&_[role=combobox]]:py-1.5",
-  lg: "[&_[data-slot=field-trigger-frame]]:min-h-11 [&_[role=combobox]]:py-1.5",
+  sm: "[&_[data-slot=field-trigger-frame]]:min-h-(--glowyx-control-sm,--spacing(8)) [&_[role=combobox]]:py-1",
+  md: "[&_[data-slot=field-trigger-frame]]:min-h-(--glowyx-control-md,--spacing(10)) [&_[role=combobox]]:py-1.5",
+  lg: "[&_[data-slot=field-trigger-frame]]:min-h-(--glowyx-control-lg,--spacing(11)) [&_[role=combobox]]:py-1.5",
 };
 
 /** The button: the preset's name, its dates, and what they are compared with. */

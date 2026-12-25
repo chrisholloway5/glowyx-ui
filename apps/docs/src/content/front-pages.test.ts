@@ -118,7 +118,7 @@ describe("the front pages", () => {
     const there = allPages(items).filter(({ soon }) => !soon);
     const known = new Set(there.map(({ path }) => `${site}${path}`));
     const linked = targets(read(page))
-      .filter((to) => to.startsWith(site))
+      .filter((to) => new URL(to, "https://github.com").origin === site)
       .map((to) => to.replace(/#.*$/, ""));
     expect(linked.filter((to) => !known.has(to))).toEqual([]);
   });
@@ -304,6 +304,13 @@ describe("the front pages", () => {
     );
     expect(imported.length).toBeGreaterThan(0);
     expect(copied.sort()).toEqual(imported.sort());
+  });
+
+  it("the guide to adding a piece makes one that isn't there yet, so that its commands run", () => {
+    const [, id = ""] =
+      /npm run new -- component ([\w-]+)/.exec(read("docs/adding-a-piece.md")) ?? [];
+    expect(id).not.toBe("");
+    expect(items.map((item) => item.id)).not.toContain(id);
   });
 
   it("the package README has absolute links only: npm shows it outside the repo", () => {

@@ -36,7 +36,7 @@ export default {
     ],
     axesCss: "opsz.css",
     italic: true,
-    latinKb: 47,
+    latinKb: 48,
     suits: "dashboards, forms, tables and dense tools",
     goesWith: [
       {

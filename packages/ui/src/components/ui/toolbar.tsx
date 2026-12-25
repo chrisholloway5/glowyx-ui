@@ -30,6 +30,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useOverflowItems } from "../../hooks/use-overflow-items.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { fieldClasses } from "../../lib/field-styles.js";
+import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { hotkeyAria, hotkeyParts, isApple } from "../../lib/hotkey.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -567,6 +568,7 @@ function MoreMenu({
       <MenuContent
         align="end"
         finalFocus={() => {
+          if (hasFocusGoneOn()) return false;
           const last = before.current;
           return keepSelection && last?.isConnected && last !== document.body ? last : true;
         }}

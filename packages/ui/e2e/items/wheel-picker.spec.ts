@@ -40,7 +40,11 @@ test("the keys and a press roll it, and quick keys tell once", { tag: "@engines"
 }) => {
   await open(page, "OnAPage");
   await column(page, "Letter").focus();
-  for (let i = 0; i < 4; i += 1) await page.keyboard.press("ArrowDown");
+  // All in one go. A roll takes Safari 50 ms, and Playwright's own keys can come further apart than that.
+  await column(page, "Letter").evaluate((box) => {
+    const press = { key: "ArrowDown", bubbles: true, cancelable: true };
+    for (let i = 0; i < 4; i += 1) box.dispatchEvent(new KeyboardEvent("keydown", press));
+  });
   await expect(told(page)).toHaveText("E");
   expect(await inTheMiddle(page, "Letter")).toBe("E");
   await column(page, "Letter").getByText("G").click();

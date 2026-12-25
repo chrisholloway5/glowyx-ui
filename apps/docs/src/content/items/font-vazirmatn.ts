@@ -31,7 +31,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 34,
+    latinKb: 35,
     suits: "interfaces and texts in Persian",
     goesWith: [
       {

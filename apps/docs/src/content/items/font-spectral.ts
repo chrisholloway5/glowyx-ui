@@ -22,7 +22,7 @@ export default {
     class: "serif",
     scripts: ["Latin", "Cyrillic", "Vietnamese"],
     italic: true,
-    latinKb: 21,
+    latinKb: 22,
     suits: "essays, culture and quiet pages",
     goesWith: [
       {

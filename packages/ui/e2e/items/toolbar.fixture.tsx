@@ -1,4 +1,7 @@
 import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
   Menu,
   MenuContent,
   MenuItem,
@@ -38,6 +41,25 @@ function Editor(props: Partial<ToolbarProps>) {
 }
 
 const names = ["Undo", "Redo", "Cut", "Copy", "Paste", "Find"];
+
+/** The tool without room opens a dialog. */
+function Settings(props: Partial<ToolbarProps>) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ width: 150 }}>
+      <Toolbar label="Page" overflow="menu" {...props}>
+        <ToolbarButton>Paragraph</ToolbarButton>
+        <ToolbarButton>Quotation</ToolbarButton>
+        <ToolbarButton onClick={() => setOpen(true)}>Settings</ToolbarButton>
+      </Toolbar>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogTitle>Settings of the page</DialogTitle>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
 
 function Scene() {
   return (
@@ -109,6 +131,13 @@ function Scene() {
           </Toolbar>
         </div>
       ))}
+      <section data-testid="settings">
+        <Settings />
+      </section>
+      <section data-testid="settings of a text">
+        <Settings keepSelection />
+        <textarea aria-label="Text" />
+      </section>
     </>
   );
 }

@@ -29,6 +29,7 @@ import {
 } from "../../hooks/use-field-group.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { DateFieldDisabledContext } from "../../lib/date-field-context.js";
 import type { FieldSize } from "../../lib/field-styles.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { tabbableIn } from "../../lib/tabbable.js";
@@ -232,20 +233,16 @@ interface DatePopupButtonProps extends PopoverTriggerProps {
 /** The calendar at the end of a field one types in. */
 export function DatePopupButton({ size = "md", disabled, ...props }: DatePopupButtonProps) {
   const { button } = useDatePopup();
+  const isFieldDisabled = useContext(DateFieldDisabledContext);
   return (
-    // It hears here that the Field around it is disabled, which a plain button doesn't.
-    <BaseField.Item
-      render={(_, state) => (
-        <PopoverTrigger
-          ref={button}
-          disabled={disabled || state.disabled}
-          className={cn(buttonClasses.base, buttonClasses.size[size])}
-          {...props}
-        >
-          <CalendarIcon aria-hidden="true" />
-        </PopoverTrigger>
-      )}
-    />
+    <PopoverTrigger
+      ref={button}
+      disabled={disabled || isFieldDisabled}
+      className={cn(buttonClasses.base, buttonClasses.size[size])}
+      {...props}
+    >
+      <CalendarIcon aria-hidden="true" />
+    </PopoverTrigger>
   );
 }
 

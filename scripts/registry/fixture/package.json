@@ -2,7 +2,7 @@
   "name": "glowyx-registry-fixture",
   "private": true,
   "type": "module",
-  "description": "A fresh Vite app the registry check installs every Glowyx UI item into.",
+  "description": "A fresh Vite app the registry check installs every Glowyx UI item into, with the TypeScript of a new Next.js one, which is the oldest.",
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -18,7 +18,7 @@
     "globals": "17.15.1",
     "shadcn": "4.24.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3",
+    "typescript": "~5.9.3",
     "typescript-eslint": "8.77.0",
     "vite": "^8.4.5"
   }

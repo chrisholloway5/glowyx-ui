@@ -82,7 +82,8 @@ export function withReturnPath(href: string, from: string | null | undefined): s
     safeReturnPath(from, { fallback: "" }) ||
     safeReturnPath(from && read(from)?.searchParams.get("next"), { fallback: "" });
   if (!next || next === "/") return href;
-  const [, path = "", query = "", hash = ""] = /^([^?#]*)(?:\?([^#]*))?(#.*)?$/s.exec(href) ?? [];
+  const [, path = "", query = "", hash = ""] =
+    /^([^?#]*)(?:\?([^#]*))?(#[\s\S]*)?$/.exec(href) ?? [];
   const params = new URLSearchParams(query);
   params.set("next", next);
   return `${path}?${params}${hash}`;

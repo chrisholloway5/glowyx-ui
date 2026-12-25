@@ -39,9 +39,9 @@ const frameClasses = [
 
 /** How far text stands from the frame, and how far a button does: as far as from its top and bottom. */
 const frameSizes: Record<FieldSize, string> = {
-  sm: "[--glowyx-input-group-inset:0.625rem] [--glowyx-input-group-edge:3px]",
-  md: "[--glowyx-input-group-inset:0.75rem] [--glowyx-input-group-edge:5px]",
-  lg: "[--glowyx-input-group-inset:1rem] [--glowyx-input-group-edge:5px]",
+  sm: "[--glowyx-input-group-inset:0.625rem] [--glowyx-input-group-edge:min(3px,(var(--glowyx-control-sm,--spacing(8))_-_2px_-_--spacing(6))/2)]",
+  md: "[--glowyx-input-group-inset:0.75rem] [--glowyx-input-group-edge:min(5px,(var(--glowyx-control-md,--spacing(10))_-_2px_-_--spacing(7))/2)]",
+  lg: "[--glowyx-input-group-inset:1rem] [--glowyx-input-group-edge:min(5px,(var(--glowyx-control-lg,--spacing(11))_-_2px_-_--spacing(8))/2)]",
 };
 
 // The input asks for its smallest width and grows from there. So when the parts beside it leave less,
@@ -56,9 +56,21 @@ const controlClasses = [
 
 /** Button's heights less the frame's two borders, so that the frame is as high as an Input. */
 const rowHeights: Record<FieldSize, { input: string; textarea: string; addon: string }> = {
-  sm: { input: "h-[calc(2rem-2px)]", textarea: "py-[5px]", addon: "min-h-[calc(2rem-2px)]" },
-  md: { input: "h-[calc(2.5rem-2px)]", textarea: "py-[9px]", addon: "min-h-[calc(2.5rem-2px)]" },
-  lg: { input: "h-[calc(2.75rem-2px)]", textarea: "py-[9px]", addon: "min-h-[calc(2.75rem-2px)]" },
+  sm: {
+    input: "h-[calc(var(--glowyx-control-sm,--spacing(8))-2px)]",
+    textarea: "py-[5px]",
+    addon: "min-h-[calc(var(--glowyx-control-sm,--spacing(8))-2px)]",
+  },
+  md: {
+    input: "h-[calc(var(--glowyx-control-md,--spacing(10))-2px)]",
+    textarea: "py-[9px]",
+    addon: "min-h-[calc(var(--glowyx-control-md,--spacing(10))-2px)]",
+  },
+  lg: {
+    input: "h-[calc(var(--glowyx-control-lg,--spacing(11))-2px)]",
+    textarea: "py-[9px]",
+    addon: "min-h-[calc(var(--glowyx-control-lg,--spacing(11))-2px)]",
+  },
 };
 
 /** What answers a press by itself. */

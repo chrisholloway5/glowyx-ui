@@ -26,6 +26,7 @@ import {
 import { type DateLabels, useDateSettings } from "../../hooks/use-date-settings.js";
 import { FieldGroupInput, useFieldGroup } from "../../hooks/use-field-group.js";
 import { useNow } from "../../hooks/use-now.js";
+import { DateFieldDisabledContext } from "../../lib/date-field-context.js";
 import type { DateFieldPart, DateFieldToken, HourCycle } from "../../lib/date-format.js";
 import type { DateSegmentProblem } from "../../lib/date-segments.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
@@ -117,12 +118,7 @@ export function incompleteText(missing: readonly DateFieldPart[]): string {
   return `Enter ${names.length > 0 ? `${names.join(", ")} and ` : ""}${last} too.`;
 }
 
-// Not a fixed height as Input's: with a date and a time the parts may need a second line.
-const heights: Record<FieldSize, string> = {
-  sm: "min-h-(--glowyx-control-sm,--spacing(8)) gap-1.5",
-  md: "min-h-(--glowyx-control-md,--spacing(10)) gap-2 py-1",
-  lg: "min-h-(--glowyx-control-lg,--spacing(11)) gap-2 py-1",
-};
+const gaps: Record<FieldSize, string> = { sm: "gap-1.5", md: "gap-2", lg: "gap-2" };
 
 const partClasses = [
   "h-6 min-w-6 items-center rounded-sm px-1",
@@ -258,7 +254,9 @@ export const DatePartsFrame = forwardRef(function DatePartsFrame<Reason extends 
         "relative flex cursor-text items-center",
         fieldClasses.padding[size],
         fieldClasses.text[size],
-        heights[size],
+        // With a date and a time the parts may need a second line.
+        fieldClasses.growing[size],
+        gaps[size],
         fieldVariants[variant ?? inherited],
         className,
       )}
@@ -342,7 +340,9 @@ export const DatePartsFrame = forwardRef(function DatePartsFrame<Reason extends 
       )}
       {suffix != null && (
         <span data-slot={`${slot}-suffix`} className={slotClasses}>
-          {suffix}
+          <DateFieldDisabledContext.Provider value={group.disabled}>
+            {suffix}
+          </DateFieldDisabledContext.Provider>
         </span>
       )}
       <FieldGroupInput {...group.inputProps} />

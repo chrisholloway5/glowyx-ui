@@ -5,6 +5,7 @@ import { ChevronDownIcon } from "lucide-react";
 import {
   Children,
   createContext,
+  type EffectCallback,
   type ForwardedRef,
   Fragment,
   forwardRef,
@@ -95,7 +96,7 @@ interface Place {
   itemRef?: ((element: HTMLElement | null) => void) | undefined;
   itemClass?: string | undefined;
   /** Returns how it is taken back. */
-  onCurrent?: ((item: HTMLElement) => (() => void) | undefined) | undefined;
+  onCurrent?: ((item: HTMLElement) => ReturnType<EffectCallback>) | undefined;
 }
 const PlaceContext = createContext<Place>({ as: "row" });
 

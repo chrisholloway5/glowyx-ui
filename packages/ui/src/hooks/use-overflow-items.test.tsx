@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import { type CSSProperties, StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { MockResizeObserver, triggerResize } from "../../test/observers.js";
 import { type UseOverflowItemsOptions, useOverflowItems } from "./use-overflow-items.js";
 
@@ -15,6 +15,7 @@ function Row({
   itemWidth = 50,
   itemStyle,
   moreWidth = () => 30,
+  withMore = true,
   ...options
 }: Partial<UseOverflowItemsOptions> & {
   width?: number | "auto";
@@ -22,6 +23,7 @@ function Row({
   itemWidth?: number | "auto";
   itemStyle?: CSSProperties;
   moreWidth?: (hidden: number) => number;
+  withMore?: boolean;
 }) {
   const { ref, itemRef, moreRef, hidden } = useOverflowItems({ count: labels.length, ...options });
   return (
@@ -37,7 +39,7 @@ function Row({
             {label}
           </button>
         ))}
-        {hidden.size > 0 && (
+        {withMore && hidden.size > 0 && (
           <button
             ref={moreRef}
             type="button"
@@ -130,6 +132,70 @@ describe("useOverflowItems", () => {
     expect(new Set(seen.slice(4))).toEqual(new Set(["Archive,Move,Delete"]));
   });
 
+  it.each([
+    // Each as wide as the row while it shows, as in a list that isn't laid out in a line.
+    [290, 50, "Reply,Forward,Archive,Move,Delete"],
+    // Each with a `flex-basis`, which only holds in the row. Two of them and the button fit.
+    [100, 20, "Archive,Move,Delete"],
+  ])(
+    "comes to rest when an item %dpx wide is %dpx wide once it is hidden",
+    (seen, away, expected) => {
+      const style = document.head.appendChild(document.createElement("style"));
+      style.textContent = `button { width: ${seen}px } button[inert] { width: ${away}px }`;
+      onTestFinished(() => style.remove());
+      render(<Row itemStyle={{ width: "" }} />);
+      const button = more();
+      expect(button).toBeVisible();
+      for (let i = 0; i < 4; i++) {
+        expect(hidden()).toBe(expected);
+        // Nobody could press a button that is a new one in each frame.
+        expect(more()).toBe(button);
+        act(() => triggerResize(item("Delete")));
+        act(() => vi.advanceTimersByTime(16));
+      }
+      expect(vi.getTimerCount()).toBe(0);
+    },
+  );
+
+  it("lets a long row go on in the next frame when each item that goes makes the button wider", () => {
+    // Each time the button has room for all but one of what it names. React gives up on fifty in a row.
+    const labels = Array.from({ length: 60 }, (_, index) => `Item ${index}`);
+    render(<Row labels={labels} width={3589} moreWidth={(hidden) => 61 * hidden} />);
+    act(() => vi.advanceTimersByTime(16 * 15));
+    expect(hidden()).toBe(labels.join());
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("comes to rest when it takes many answers to get back to the first", () => {
+    // It hides 21, 22, 23, 24 and 25, each time for a wider button. Then all seem to fit, as each is
+    // only 10px wide out of the row, and it starts again.
+    const style = document.head.appendChild(document.createElement("style"));
+    style.textContent = "button { width: 90px } button[inert] { width: 10px }";
+    onTestFinished(() => style.remove());
+    const labels = Array.from({ length: 40 }, (_, index) => `Item ${index}`);
+    const moreWidth = (hidden: number) => (hidden < 25 ? 100 * hidden - 1960 : 1);
+    render(<Row labels={labels} width={1990} itemStyle={{ width: "" }} moreWidth={moreWidth} />);
+    act(() => vi.advanceTimersByTime(16 * 5));
+    expect(hidden()).toBe(labels.slice(15).join());
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("follows an item that gets wider and narrower time after time", () => {
+    render(<Row width={270} />);
+    for (const [width, expected] of Array.from({ length: 4 }).flatMap(
+      () =>
+        [
+          [50, "Delete"],
+          [60, "Move,Delete"],
+        ] as const,
+    )) {
+      item("Reply").style.width = `${width}px`;
+      act(() => triggerResize(item("Reply")));
+      act(() => vi.advanceTimersByTime(16));
+      expect(hidden()).toBe(expected);
+    }
+  });
+
   it("measures an item whose size changes, once a frame", () => {
     render(<Row />);
     item("Reply").style.width = "60px";
@@ -198,6 +264,19 @@ describe("useOverflowItems", () => {
     expect(more()).toHaveFocus();
     resize(290);
     expect(item("Archive")).toHaveFocus();
+  });
+
+  it("leaves the focus where somebody took it when the button only comes later", () => {
+    const { rerender } = render(<Row withMore={false} />);
+    act(() => item("Delete").focus());
+    rerender(<Row withMore={false} width={210} />);
+    act(() => triggerResize(screen.getByTestId("row")));
+    act(() => vi.advanceTimersByTime(16));
+    expect(hidden()).toBe("Move,Delete");
+    act(() => item("Reply").focus());
+    rerender(<Row width={210} />);
+    expect(more()).toBeVisible();
+    expect(item("Reply")).toHaveFocus();
   });
 
   it("leaves the focus where it is when another item goes", () => {

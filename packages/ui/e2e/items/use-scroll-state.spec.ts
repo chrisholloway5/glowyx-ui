@@ -38,6 +38,8 @@ test("doesn't take the browser's own scrolling for a move", async ({ page }) => 
   await open(page);
   await page.getByRole("button", { name: "Add at the end" }).click();
   await scroll(page, "list", { top: 200 });
+  // Two moves within one frame would be one.
+  await says(page, "list").toHaveText(/forward/);
   await scroll(page, "list", { top: 150 });
   await says(page, "list").toHaveText(/back/);
   await page.getByRole("button", { name: "Add above" }).click();

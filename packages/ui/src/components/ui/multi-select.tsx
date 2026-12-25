@@ -505,7 +505,11 @@ export const MultiSelect = MultiSelectRoot as <Item = unknown>(
 
 // ---- The field.
 
-const frameHeight = { sm: "min-h-8", md: "min-h-10", lg: "min-h-11" };
+const frameHeight = {
+  sm: "min-h-(--glowyx-control-sm,--spacing(8))",
+  md: "min-h-(--glowyx-control-md,--spacing(10))",
+  lg: "min-h-(--glowyx-control-lg,--spacing(11))",
+};
 // With the row's own padding, the text begins where Input's does.
 const textStart = { sm: "ps-1.5", md: "ps-1.5", lg: "ps-2.5" };
 

@@ -37,7 +37,7 @@ export default {
     ],
     axesCss: "opsz.css",
     italic: true,
-    latinKb: 25,
+    latinKb: 26,
     suits: "fashion, perfume and very large titles",
     goesWith: [
       {

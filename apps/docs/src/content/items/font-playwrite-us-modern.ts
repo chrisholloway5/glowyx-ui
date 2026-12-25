@@ -29,7 +29,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 45,
+    latinKb: 46,
     suits: "learning to write and exercise sheets",
     goesWith: [
       {

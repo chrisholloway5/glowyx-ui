@@ -82,8 +82,8 @@ function pairsOf(search: TableSearch): Pair[] {
 // ---- Lists of columns: "due,-amount". A comma or a first minus in an id has a backslash before it.
 
 const writeId = (id: string) => id.replace(/[\\,]|^-/g, "\\$&");
-const listTexts = (text: string) => text.match(/(?:\\.|[^\\,])+/gs) ?? [];
-const readId = (text: string) => text.replace(/\\(.)/gs, "$1");
+const listTexts = (text: string) => text.match(/(?:\\[\s\S]|[^\\,])+/g) ?? [];
+const readId = (text: string) => text.replace(/\\([\s\S])/g, "$1");
 
 // ---- Filters. The words of query-conditions, with a name of the address in the place of the field's.
 
@@ -102,7 +102,7 @@ function readFilter<Row>(isNot: boolean, text: string, field: QueryField<Row>) {
   // An option that is gone takes only itself away.
   const parts = [""];
   let isQuoted = false;
-  for (const [sign] of text.matchAll(/\\.|./gs)) {
+  for (const [sign] of text.matchAll(/\\[\s\S]|[\s\S]/g)) {
     if (sign === '"') isQuoted = !isQuoted;
     if (sign === "," && !isQuoted) parts.push("");
     else parts[parts.length - 1] += sign;

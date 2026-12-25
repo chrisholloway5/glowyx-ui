@@ -59,7 +59,7 @@ export default {
     {
       id: "the-row",
       title: "What the row needs",
-      text: "A width of its own, from its parent and not from its items: `w-full`, or `min-w-0 flex-1` in another row. Space its items with `gap`, as margins aren't counted, and keep them from shrinking with `shrink-0` (Button and Badge do that already). `overflow-clip` cuts off what doesn't fit until the first measure; with it, pad the row by 4px or more so that focus rings aren't cut.",
+      text: "Its items beside each other, with `flex` for example: in a plain list each of them is as wide as the list, so all go behind the button. A width of its own, from its parent and not from its items: `w-full`, or `min-w-0 flex-1` in another row. Space its items with `gap`, as margins aren't counted, and keep them from shrinking with `shrink-0` (Button and Badge do that already). `overflow-clip` cuts off what doesn't fit until the first measure; with it, pad the row by 4px or more so that focus rings aren't cut.",
     },
     {
       id: "hidden-items",

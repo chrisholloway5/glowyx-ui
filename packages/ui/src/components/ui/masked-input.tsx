@@ -98,7 +98,7 @@ const fits = (mask: Mask, raw: string) => applyMask(mask, raw).refused === 0;
 
 /** The pattern with every place open to a letter or a digit. */
 const loosened = (pattern: string) =>
-  pattern.replace(/\\.|[0a]/gsu, (match) => (match.length > 1 ? match : "*"));
+  pattern.replace(/\\[\s\S]|[0a]/gu, (match) => (match.length > 1 ? match : "*"));
 
 /**
  * Somebody who takes away the first letter of "DE89" to write another leaves "E89", which fits no
@@ -326,7 +326,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
 
   const pattern = typeof mask === "object" ? mask.pattern : mask;
   const drawn = typeof pattern === "string" ? pattern : pattern(raw);
-  const digitsOnly = !/[a*]/.test(drawn.replace(/\\./gsu, ""));
+  const digitsOnly = !/[a*]/.test(drawn.replace(/\\[\s\S]/gu, ""));
 
   return (
     <FormValue

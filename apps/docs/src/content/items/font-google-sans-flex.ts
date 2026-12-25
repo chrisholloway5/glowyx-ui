@@ -53,7 +53,7 @@ export default {
       },
     ],
     axesCss: "full.css",
-    latinKb: 50,
+    latinKb: 51,
     suits: "expressive interfaces, moving type and headings",
     goesWith: [
       {

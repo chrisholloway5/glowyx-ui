@@ -29,7 +29,7 @@ export default {
         default: 400,
       },
     ],
-    latinKb: 42,
+    latinKb: 43,
     suits: "invitations, names and small shops",
     goesWith: [
       {

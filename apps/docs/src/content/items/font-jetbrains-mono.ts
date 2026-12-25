@@ -30,7 +30,7 @@ export default {
       },
     ],
     italic: true,
-    latinKb: 39,
+    latinKb: 40,
     suits: "code blocks, editors and terminals",
     goesWith: [
       {

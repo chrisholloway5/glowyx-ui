@@ -41,7 +41,7 @@ export default {
       },
     ],
     axesCss: "standard.css",
-    latinKb: 40,
+    latinKb: 41,
     suits: "headings, culture and magazines",
     goesWith: [
       {

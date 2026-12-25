@@ -88,7 +88,9 @@ describe("ContextMenu", () => {
       keys: "[MouseRight]",
       target: await screen.findByText("Q3 report.pdf"),
     });
-    await screen.findByRole("menu");
+    // The menu takes the focus in the next frame. Until then Escape still belongs to the dialog.
+    const menu = await screen.findByRole("menu");
+    await waitFor(() => expect(menu.contains(document.activeElement)).toBe(true));
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
     const dialog = screen.getByRole("dialog", { name: "Files" });

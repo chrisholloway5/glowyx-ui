@@ -3,14 +3,14 @@ import { importStatement } from "./snippets.ts";
 
 const BARREL = "packages/ui/src/index.ts";
 /** Files that only pass on what another package has: whoever copies takes it from there. */
-const PASSED_ON =
-  /^(?:\s*(?:\/\*[\s\S]*?\*\/|\/\/.*))*\s*export \{[^}]*\} from "(@base-ui\/[^"]+)";\s*$/;
+const PASSED_ON = /^export \{[^}]*\} from "(@base-ui\/[^"]+)";$/;
+const COMMENTS = /\/\*[\s\S]*?\*\/|\/\/.*/g;
 
 let homes: Map<string, string> | undefined;
 
 /** Where the CLI puts what stands at this path of the barrel, as a project imports it. */
 function copiedPath(path: string): string {
-  const elsewhere = PASSED_ON.exec(readPackage(path))?.[1];
+  const elsewhere = PASSED_ON.exec(readPackage(path).replace(COMMENTS, "").trim())?.[1];
   if (elsewhere) return elsewhere;
   return `@/${path.replace(/^components\/\w+\//, "components/ui/")}`;
 }
