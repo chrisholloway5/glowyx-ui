@@ -5103,6 +5103,23 @@
       }
     },
     {
+      "name": "font-abhaya-libre",
+      "type": "registry:font",
+      "title": "Abhaya Libre",
+      "description": "The open version of Sri Lanka's best-known Sinhala book face.",
+      "files": [],
+      "font": {
+        "family": "'Abhaya Libre', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Abhaya_Libre",
+        "variable": "--font-sinhala",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["sinhala", "latin"],
+        "selector": "[lang|=\"si\"], [lang|=\"si\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/abhaya-libre"
+      }
+    },
+    {
       "name": "font-abril-fatface",
       "type": "registry:font",
       "title": "Abril Fatface",
@@ -5515,6 +5532,22 @@
       }
     },
     {
+      "name": "font-arima",
+      "type": "registry:font",
+      "title": "Arima",
+      "description": "Soft-edged calligraphic letters for Tamil, Malayalam, Greek and Latin.",
+      "files": [],
+      "font": {
+        "family": "'Arima Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Arima",
+        "variable": "--font-tamil",
+        "subsets": ["tamil", "latin"],
+        "selector": "[lang|=\"ta\"], [lang|=\"ta\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/arima"
+      }
+    },
+    {
       "name": "font-arimo",
       "type": "registry:font",
       "title": "Arimo",
@@ -5625,6 +5658,23 @@
       }
     },
     {
+      "name": "font-atma",
+      "type": "registry:font",
+      "title": "Atma",
+      "description": "An informal Bengali with the bounce of a comic, in several weights.",
+      "files": [],
+      "font": {
+        "family": "'Atma', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Atma",
+        "variable": "--font-bengali",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["bengali", "latin"],
+        "selector": "[lang|=\"bn\"], [lang|=\"as\"], [lang|=\"bn\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"as\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/atma"
+      }
+    },
+    {
       "name": "font-audiowide",
       "type": "registry:font",
       "title": "Audiowide",
@@ -5722,6 +5772,70 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/ballet"
+      }
+    },
+    {
+      "name": "font-baloo-2",
+      "type": "registry:font",
+      "title": "Baloo 2",
+      "description": "A soft, bouncing Devanagari display face with a round Latin beside it.",
+      "files": [],
+      "font": {
+        "family": "'Baloo 2 Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Baloo_2",
+        "variable": "--font-devanagari",
+        "subsets": ["devanagari", "latin"],
+        "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/baloo-2"
+      }
+    },
+    {
+      "name": "font-baloo-bhaina-2",
+      "type": "registry:font",
+      "title": "Baloo Bhaina 2",
+      "description": "The Odia Baloo: round, soft and best in large sizes.",
+      "files": [],
+      "font": {
+        "family": "'Baloo Bhaina 2 Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Baloo_Bhaina_2",
+        "variable": "--font-oriya",
+        "subsets": ["oriya", "latin"],
+        "selector": "[lang|=\"or\"], [lang|=\"or\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/baloo-bhaina-2"
+      }
+    },
+    {
+      "name": "font-baloo-da-2",
+      "type": "registry:font",
+      "title": "Baloo Da 2",
+      "description": "The Bengali Baloo: round, soft and best in large sizes.",
+      "files": [],
+      "font": {
+        "family": "'Baloo Da 2 Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Baloo_Da_2",
+        "variable": "--font-bengali",
+        "subsets": ["bengali", "latin"],
+        "selector": "[lang|=\"bn\"], [lang|=\"as\"], [lang|=\"bn\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"as\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/baloo-da-2"
+      }
+    },
+    {
+      "name": "font-baloo-tamma-2",
+      "type": "registry:font",
+      "title": "Baloo Tamma 2",
+      "description": "The Kannada Baloo: round, soft and best in large sizes.",
+      "files": [],
+      "font": {
+        "family": "'Baloo Tamma 2 Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Baloo_Tamma_2",
+        "variable": "--font-kannada",
+        "subsets": ["kannada", "latin"],
+        "selector": "[lang|=\"kn\"], [lang|=\"kn\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/baloo-tamma-2"
       }
     },
     {
@@ -6251,6 +6365,22 @@
       }
     },
     {
+      "name": "font-catamaran",
+      "type": "registry:font",
+      "title": "Catamaran",
+      "description": "A Tamil sans of even line with nine weights, for text and headings.",
+      "files": [],
+      "font": {
+        "family": "'Catamaran Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Catamaran",
+        "variable": "--font-tamil",
+        "subsets": ["tamil", "latin"],
+        "selector": "[lang|=\"ta\"], [lang|=\"ta\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/catamaran"
+      }
+    },
+    {
       "name": "font-caveat",
       "type": "registry:font",
       "title": "Caveat",
@@ -6297,6 +6427,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/chewy"
+      }
+    },
+    {
+      "name": "font-chilanka",
+      "type": "registry:font",
+      "title": "Chilanka",
+      "description": "The common handwriting of Kerala, thin and round.",
+      "files": [],
+      "font": {
+        "family": "'Chilanka', cursive",
+        "provider": "google",
+        "import": "Chilanka",
+        "variable": "--font-malayalam",
+        "weight": ["400"],
+        "subsets": ["malayalam", "latin"],
+        "selector": "[lang|=\"ml\"], [lang|=\"ml\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/chilanka"
       }
     },
     {
@@ -7260,6 +7407,23 @@
       }
     },
     {
+      "name": "font-galada",
+      "type": "registry:font",
+      "title": "Galada",
+      "description": "The brush script Lobster, continued in Bengali letters.",
+      "files": [],
+      "font": {
+        "family": "'Galada', cursive",
+        "provider": "google",
+        "import": "Galada",
+        "variable": "--font-bengali",
+        "weight": ["400"],
+        "subsets": ["bengali", "latin"],
+        "selector": "[lang|=\"bn\"], [lang|=\"as\"], [lang|=\"bn\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"as\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/galada"
+      }
+    },
+    {
       "name": "font-pairing-gallery",
       "type": "registry:font",
       "title": "Gallery Pairing",
@@ -7274,6 +7438,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/syne"
+      }
+    },
+    {
+      "name": "font-gayathri",
+      "type": "registry:font",
+      "title": "Gayathri",
+      "description": "A gentle Malayalam display sans, wide and thin-lined.",
+      "files": [],
+      "font": {
+        "family": "'Gayathri', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Gayathri",
+        "variable": "--font-malayalam",
+        "weight": ["400", "700"],
+        "subsets": ["malayalam", "latin"],
+        "selector": "[lang|=\"ml\"], [lang|=\"ml\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/gayathri"
       }
     },
     {
@@ -7596,6 +7777,108 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/hepta-slab"
+      }
+    },
+    {
+      "name": "font-hind",
+      "type": "registry:font",
+      "title": "Hind",
+      "description": "A clear Devanagari sans made for app controls, open and evenly dark.",
+      "files": [],
+      "font": {
+        "family": "'Hind', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Hind",
+        "variable": "--font-devanagari",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["devanagari", "latin"],
+        "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/hind"
+      }
+    },
+    {
+      "name": "font-hind-guntur",
+      "type": "registry:font",
+      "title": "Hind Guntur",
+      "description": "The Telugu member of the Hind family, for controls and short texts.",
+      "files": [],
+      "font": {
+        "family": "'Hind Guntur', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Hind_Guntur",
+        "variable": "--font-telugu",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["telugu", "latin"],
+        "selector": "[lang|=\"te\"], [lang|=\"te\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/hind-guntur"
+      }
+    },
+    {
+      "name": "font-hind-madurai",
+      "type": "registry:font",
+      "title": "Hind Madurai",
+      "description": "The Tamil member of the Hind family, for controls and short texts.",
+      "files": [],
+      "font": {
+        "family": "'Hind Madurai', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Hind_Madurai",
+        "variable": "--font-tamil",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["tamil", "latin"],
+        "selector": "[lang|=\"ta\"], [lang|=\"ta\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/hind-madurai"
+      }
+    },
+    {
+      "name": "font-hind-mysuru",
+      "type": "registry:font",
+      "title": "Hind Mysuru",
+      "description": "The Kannada member of the Hind family, for controls and short texts.",
+      "files": [],
+      "font": {
+        "family": "'Hind Mysuru', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Hind_Mysuru",
+        "variable": "--font-kannada",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["kannada", "latin"],
+        "selector": "[lang|=\"kn\"], [lang|=\"kn\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/hind-mysuru"
+      }
+    },
+    {
+      "name": "font-hind-siliguri",
+      "type": "registry:font",
+      "title": "Hind Siliguri",
+      "description": "The Bengali member of the Hind family, for controls and short texts.",
+      "files": [],
+      "font": {
+        "family": "'Hind Siliguri', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Hind_Siliguri",
+        "variable": "--font-bengali",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["bengali", "latin"],
+        "selector": "[lang|=\"bn\"], [lang|=\"as\"], [lang|=\"bn\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"as\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/hind-siliguri"
+      }
+    },
+    {
+      "name": "font-hind-vadodara",
+      "type": "registry:font",
+      "title": "Hind Vadodara",
+      "description": "The Gujarati member of the Hind family, for controls and short texts.",
+      "files": [],
+      "font": {
+        "family": "'Hind Vadodara', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Hind_Vadodara",
+        "variable": "--font-gujarati",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["gujarati", "latin"],
+        "selector": "[lang|=\"gu\"], [lang|=\"gu\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/hind-vadodara"
       }
     },
     {
@@ -8115,6 +8398,23 @@
       }
     },
     {
+      "name": "font-karma",
+      "type": "registry:font",
+      "title": "Karma",
+      "description": "A sturdy slab-like serif for reading Hindi and English on a screen.",
+      "files": [],
+      "font": {
+        "family": "'Karma', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Karma",
+        "variable": "--font-devanagari",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["devanagari", "latin"],
+        "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/karma"
+      }
+    },
+    {
       "name": "font-kaushan-script",
       "type": "registry:font",
       "title": "Kaushan Script",
@@ -8129,6 +8429,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/kaushan-script"
+      }
+    },
+    {
+      "name": "font-kavivanar",
+      "type": "registry:font",
+      "title": "Kavivanar",
+      "description": "A slanting Tamil handwriting, a little bold, with a Latin to match.",
+      "files": [],
+      "font": {
+        "family": "'Kavivanar', cursive",
+        "provider": "google",
+        "import": "Kavivanar",
+        "variable": "--font-tamil",
+        "weight": ["400"],
+        "subsets": ["tamil", "latin"],
+        "selector": "[lang|=\"ta\"], [lang|=\"ta\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/kavivanar"
       }
     },
     {
@@ -8578,6 +8895,40 @@
       }
     },
     {
+      "name": "font-mandali",
+      "type": "registry:font",
+      "title": "Mandali",
+      "description": "A round Telugu text face for news, rich in joined consonants.",
+      "files": [],
+      "font": {
+        "family": "'Mandali', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Mandali",
+        "variable": "--font-telugu",
+        "weight": ["400"],
+        "subsets": ["telugu", "latin"],
+        "selector": "[lang|=\"te\"], [lang|=\"te\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/mandali"
+      }
+    },
+    {
+      "name": "font-manjari",
+      "type": "registry:font",
+      "title": "Manjari",
+      "description": "A Malayalam built of smooth curves with round ends, for text and titles.",
+      "files": [],
+      "font": {
+        "family": "'Manjari', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Manjari",
+        "variable": "--font-malayalam",
+        "weight": ["400", "700"],
+        "subsets": ["malayalam", "latin"],
+        "selector": "[lang|=\"ml\"], [lang|=\"ml\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/manjari"
+      }
+    },
+    {
       "name": "font-manrope",
       "type": "registry:font",
       "title": "Manrope",
@@ -8673,6 +9024,23 @@
         "subsets": ["arabic", "latin"],
         "selector": "[lang|=\"fa\"], [lang|=\"ar\"], [lang|=\"fa\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/markazi-text"
+      }
+    },
+    {
+      "name": "font-martel",
+      "type": "registry:font",
+      "title": "Martel",
+      "description": "A Devanagari text serif with strong contrast, for books and long articles.",
+      "files": [],
+      "font": {
+        "family": "'Martel', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Martel",
+        "variable": "--font-devanagari",
+        "weight": ["400", "600", "700"],
+        "subsets": ["devanagari", "latin"],
+        "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/martel"
       }
     },
     {
@@ -8821,6 +9189,40 @@
       }
     },
     {
+      "name": "font-modak",
+      "type": "registry:font",
+      "title": "Modak",
+      "description": "Devanagari as plump as the sweet it is named after, with thin gaps inside.",
+      "files": [],
+      "font": {
+        "family": "'Modak', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Modak",
+        "variable": "--font-devanagari",
+        "weight": ["400"],
+        "subsets": ["devanagari", "latin"],
+        "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/modak"
+      }
+    },
+    {
+      "name": "font-mogra",
+      "type": "registry:font",
+      "title": "Mogra",
+      "description": "Heavy marker letters for Gujarati, with a swinging stroke at the end.",
+      "files": [],
+      "font": {
+        "family": "'Mogra', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Mogra",
+        "variable": "--font-gujarati",
+        "weight": ["400"],
+        "subsets": ["gujarati", "latin"],
+        "selector": "[lang|=\"gu\"], [lang|=\"gu\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/mogra"
+      }
+    },
+    {
       "name": "font-mona-sans",
       "type": "registry:font",
       "title": "Mona Sans",
@@ -8947,6 +9349,23 @@
         "subsets": ["devanagari", "latin"],
         "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/mukta"
+      }
+    },
+    {
+      "name": "font-mukta-mahee",
+      "type": "registry:font",
+      "title": "Mukta Mahee",
+      "description": "Mukta for Gurmukhi: an even sans for Punjabi text and controls.",
+      "files": [],
+      "font": {
+        "family": "'Mukta Mahee', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Mukta_Mahee",
+        "variable": "--font-gurmukhi",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["gurmukhi", "latin"],
+        "selector": "[lang|=\"pa\"], [lang|=\"pa\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/mukta-mahee"
       }
     },
     {
@@ -9576,6 +9995,38 @@
       }
     },
     {
+      "name": "font-noto-serif-bengali",
+      "type": "registry:font",
+      "title": "Noto Serif Bengali",
+      "description": "A Bengali text serif from thin to black, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Bengali Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Bengali",
+        "variable": "--font-bengali",
+        "subsets": ["bengali", "latin"],
+        "selector": "[lang|=\"bn\"], [lang|=\"as\"], [lang|=\"bn\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"as\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-bengali"
+      }
+    },
+    {
+      "name": "font-noto-serif-devanagari",
+      "type": "registry:font",
+      "title": "Noto Serif Devanagari",
+      "description": "A Devanagari serif in nine weights, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Devanagari Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Devanagari",
+        "variable": "--font-devanagari",
+        "subsets": ["devanagari", "latin"],
+        "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-devanagari"
+      }
+    },
+    {
       "name": "font-noto-serif-display",
       "type": "registry:font",
       "title": "Noto Serif Display",
@@ -9589,6 +10040,38 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/noto-serif-display"
+      }
+    },
+    {
+      "name": "font-noto-serif-gujarati",
+      "type": "registry:font",
+      "title": "Noto Serif Gujarati",
+      "description": "A Gujarati text serif in nine weights, for articles and headings.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Gujarati Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Gujarati",
+        "variable": "--font-gujarati",
+        "subsets": ["gujarati", "latin"],
+        "selector": "[lang|=\"gu\"], [lang|=\"gu\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-gujarati"
+      }
+    },
+    {
+      "name": "font-noto-serif-gurmukhi",
+      "type": "registry:font",
+      "title": "Noto Serif Gurmukhi",
+      "description": "A Gurmukhi serif in nine weights, for Punjabi articles and titles.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Gurmukhi Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Gurmukhi",
+        "variable": "--font-gurmukhi",
+        "subsets": ["gurmukhi", "latin"],
+        "selector": "[lang|=\"pa\"], [lang|=\"pa\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-gurmukhi"
       }
     },
     {
@@ -9624,6 +10107,22 @@
       }
     },
     {
+      "name": "font-noto-serif-kannada",
+      "type": "registry:font",
+      "title": "Noto Serif Kannada",
+      "description": "A Kannada text serif in nine weights, for articles and headings.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Kannada Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Kannada",
+        "variable": "--font-kannada",
+        "subsets": ["kannada", "latin"],
+        "selector": "[lang|=\"kn\"], [lang|=\"kn\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-kannada"
+      }
+    },
+    {
       "name": "font-noto-serif-kr",
       "type": "registry:font",
       "title": "Noto Serif KR",
@@ -9637,6 +10136,38 @@
         "subsets": ["latin"],
         "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/noto-serif-kr"
+      }
+    },
+    {
+      "name": "font-noto-serif-malayalam",
+      "type": "registry:font",
+      "title": "Noto Serif Malayalam",
+      "description": "A Malayalam text serif in nine weights, for articles and headings.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Malayalam Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Malayalam",
+        "variable": "--font-malayalam",
+        "subsets": ["malayalam", "latin"],
+        "selector": "[lang|=\"ml\"], [lang|=\"ml\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-malayalam"
+      }
+    },
+    {
+      "name": "font-noto-serif-oriya",
+      "type": "registry:font",
+      "title": "Noto Serif Oriya",
+      "description": "An Odia text serif from regular to bold, for articles and books.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Oriya Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Oriya",
+        "variable": "--font-oriya",
+        "subsets": ["oriya", "latin"],
+        "selector": "[lang|=\"or\"], [lang|=\"or\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-oriya"
       }
     },
     {
@@ -9656,6 +10187,38 @@
       }
     },
     {
+      "name": "font-noto-serif-sinhala",
+      "type": "registry:font",
+      "title": "Noto Serif Sinhala",
+      "description": "A Sinhala text serif in nine weights, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Sinhala Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Sinhala",
+        "variable": "--font-sinhala",
+        "subsets": ["sinhala", "latin"],
+        "selector": "[lang|=\"si\"], [lang|=\"si\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-sinhala"
+      }
+    },
+    {
+      "name": "font-noto-serif-tamil",
+      "type": "registry:font",
+      "title": "Noto Serif Tamil",
+      "description": "A Tamil text serif with a slanted style as well, in nine weights.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Tamil Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Tamil",
+        "variable": "--font-tamil",
+        "subsets": ["tamil", "latin"],
+        "selector": "[lang|=\"ta\"], [lang|=\"ta\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-tamil"
+      }
+    },
+    {
       "name": "font-noto-serif-tc",
       "type": "registry:font",
       "title": "Noto Serif TC",
@@ -9669,6 +10232,22 @@
         "subsets": ["latin"],
         "selector": "[lang|=\"zh-Hant\"], [lang|=\"zh-TW\"], [lang|=\"zh-HK\"], [lang|=\"zh-MO\"], [lang|=\"zh-Hant\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-TW\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-HK\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"zh-MO\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/noto-serif-tc"
+      }
+    },
+    {
+      "name": "font-noto-serif-telugu",
+      "type": "registry:font",
+      "title": "Noto Serif Telugu",
+      "description": "A Telugu text serif in nine weights, for articles and headings.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Telugu Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Telugu",
+        "variable": "--font-telugu",
+        "subsets": ["telugu", "latin"],
+        "selector": "[lang|=\"te\"], [lang|=\"te\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-telugu"
       }
     },
     {
@@ -10571,6 +11150,39 @@
       }
     },
     {
+      "name": "font-ramabhadra",
+      "type": "registry:font",
+      "title": "Ramabhadra",
+      "description": "Round, heavy Telugu letters with small temple-shaped tips, for headlines.",
+      "files": [],
+      "font": {
+        "family": "'Ramabhadra', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Ramabhadra",
+        "variable": "--font-telugu",
+        "weight": ["400"],
+        "subsets": ["telugu", "latin"],
+        "selector": "[lang|=\"te\"], [lang|=\"te\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/ramabhadra"
+      }
+    },
+    {
+      "name": "font-rasa",
+      "type": "registry:font",
+      "title": "Rasa",
+      "description": "A Gujarati text serif for long articles, grown together with Yrsa's Latin.",
+      "files": [],
+      "font": {
+        "family": "'Rasa Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Rasa",
+        "variable": "--font-gujarati",
+        "subsets": ["gujarati", "latin"],
+        "selector": "[lang|=\"gu\"], [lang|=\"gu\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/rasa"
+      }
+    },
+    {
       "name": "font-readex-pro",
       "type": "registry:font",
       "title": "Readex Pro",
@@ -10870,6 +11482,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/rokkitt"
+      }
+    },
+    {
+      "name": "font-rozha-one",
+      "type": "registry:font",
+      "title": "Rozha One",
+      "description": "Very thick and very thin strokes in Hindi and English, for big titles.",
+      "files": [],
+      "font": {
+        "family": "'Rozha One', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Rozha_One",
+        "variable": "--font-devanagari",
+        "weight": ["400"],
+        "subsets": ["devanagari", "latin"],
+        "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/rozha-one"
       }
     },
     {
@@ -11534,6 +12163,22 @@
       }
     },
     {
+      "name": "font-stick-no-bills",
+      "type": "registry:font",
+      "title": "Stick No Bills",
+      "description": "A narrow stencil for Sinhala and English, from a poster gallery in Galle.",
+      "files": [],
+      "font": {
+        "family": "'Stick No Bills Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Stick_No_Bills",
+        "variable": "--font-sinhala",
+        "subsets": ["sinhala", "latin"],
+        "selector": "[lang|=\"si\"], [lang|=\"si\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/stick-no-bills"
+      }
+    },
+    {
       "name": "font-stix-two-math",
       "type": "registry:font",
       "title": "STIX Two Math",
@@ -11581,6 +12226,23 @@
         "subsets": ["hebrew", "latin"],
         "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/suez-one"
+      }
+    },
+    {
+      "name": "font-suranna",
+      "type": "registry:font",
+      "title": "Suranna",
+      "description": "A Telugu news face whose strokes grow heavier towards the foot.",
+      "files": [],
+      "font": {
+        "family": "'Suranna', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Suranna",
+        "variable": "--font-telugu",
+        "weight": ["400"],
+        "subsets": ["telugu", "latin"],
+        "selector": "[lang|=\"te\"], [lang|=\"te\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/suranna"
       }
     },
     {
@@ -11794,6 +12456,74 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/tiny5"
+      }
+    },
+    {
+      "name": "font-tiro-bangla",
+      "type": "registry:font",
+      "title": "Tiro Bangla",
+      "description": "A literary Bengali face with an italic for the Latin beside it.",
+      "files": [],
+      "font": {
+        "family": "'Tiro Bangla', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Tiro_Bangla",
+        "variable": "--font-bengali",
+        "weight": ["400"],
+        "subsets": ["bengali", "latin"],
+        "selector": "[lang|=\"bn\"], [lang|=\"as\"], [lang|=\"bn\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"as\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/tiro-bangla"
+      }
+    },
+    {
+      "name": "font-tiro-devanagari-hindi",
+      "type": "registry:font",
+      "title": "Tiro Devanagari Hindi",
+      "description": "A literary Devanagari from an Indian classics series, with Hindi forms.",
+      "files": [],
+      "font": {
+        "family": "'Tiro Devanagari Hindi', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Tiro_Devanagari_Hindi",
+        "variable": "--font-devanagari",
+        "weight": ["400"],
+        "subsets": ["devanagari", "latin"],
+        "selector": "[lang|=\"hi\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/tiro-devanagari-hindi"
+      }
+    },
+    {
+      "name": "font-tiro-gurmukhi",
+      "type": "registry:font",
+      "title": "Tiro Gurmukhi",
+      "description": "A literary Gurmukhi in the tradition of printed Punjabi books.",
+      "files": [],
+      "font": {
+        "family": "'Tiro Gurmukhi', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Tiro_Gurmukhi",
+        "variable": "--font-gurmukhi",
+        "weight": ["400"],
+        "subsets": ["gurmukhi", "latin"],
+        "selector": "[lang|=\"pa\"], [lang|=\"pa\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/tiro-gurmukhi"
+      }
+    },
+    {
+      "name": "font-tiro-kannada",
+      "type": "registry:font",
+      "title": "Tiro Kannada",
+      "description": "A literary Kannada with traditional letter shapes, for prose and verse.",
+      "files": [],
+      "font": {
+        "family": "'Tiro Kannada', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Tiro_Kannada",
+        "variable": "--font-kannada",
+        "weight": ["400"],
+        "subsets": ["kannada", "latin"],
+        "selector": "[lang|=\"kn\"], [lang|=\"kn\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/tiro-kannada"
       }
     },
     {
@@ -12117,6 +12847,22 @@
       }
     },
     {
+      "name": "font-yaldevi",
+      "type": "registry:font",
+      "title": "Yaldevi",
+      "description": "A narrow Sinhala sans that gets more words into a title.",
+      "files": [],
+      "font": {
+        "family": "'Yaldevi Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Yaldevi",
+        "variable": "--font-sinhala",
+        "subsets": ["sinhala", "latin"],
+        "selector": "[lang|=\"si\"], [lang|=\"si\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/yaldevi"
+      }
+    },
+    {
       "name": "font-yanone-kaffeesatz",
       "type": "registry:font",
       "title": "Yanone Kaffeesatz",
@@ -12130,6 +12876,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/yanone-kaffeesatz"
+      }
+    },
+    {
+      "name": "font-yatra-one",
+      "type": "registry:font",
+      "title": "Yatra One",
+      "description": "The brush-painted signs of Mumbai's local trains, in one heavy weight.",
+      "files": [],
+      "font": {
+        "family": "'Yatra One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Yatra_One",
+        "variable": "--font-devanagari",
+        "weight": ["400"],
+        "subsets": ["devanagari", "latin"],
+        "selector": "[lang|=\"hi\"], [lang|=\"mr\"], [lang|=\"ne\"], [lang|=\"hi\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"mr\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ne\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/yatra-one"
       }
     },
     {
