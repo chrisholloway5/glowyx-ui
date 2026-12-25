@@ -5758,6 +5758,23 @@
       }
     },
     {
+      "name": "font-bai-jamjuree",
+      "type": "registry:font",
+      "title": "Bai Jamjuree",
+      "description": "A square-shouldered Thai sans near Eurostile, for headings and short texts.",
+      "files": [],
+      "font": {
+        "family": "'Bai Jamjuree', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Bai_Jamjuree",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/bai-jamjuree"
+      }
+    },
+    {
       "name": "font-ballet",
       "type": "registry:font",
       "title": "Ballet",
@@ -5902,6 +5919,23 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/baskervville"
+      }
+    },
+    {
+      "name": "font-battambang",
+      "type": "registry:font",
+      "title": "Battambang",
+      "description": "An upright Khmer text face after a font that Cambodia used in the 1990s.",
+      "files": [],
+      "font": {
+        "family": "'Battambang', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Battambang",
+        "variable": "--font-khmer",
+        "weight": ["400", "700"],
+        "subsets": ["khmer", "latin"],
+        "selector": "[lang|=\"km\"], [lang|=\"km\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/battambang"
       }
     },
     {
@@ -6397,6 +6431,23 @@
       }
     },
     {
+      "name": "font-chakra-petch",
+      "type": "registry:font",
+      "title": "Chakra Petch",
+      "description": "A square Thai sans with cut corners that keeps the loops of its letters.",
+      "files": [],
+      "font": {
+        "family": "'Chakra Petch', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Chakra_Petch",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/chakra-petch"
+      }
+    },
+    {
       "name": "font-changa",
       "type": "registry:font",
       "title": "Changa",
@@ -6410,6 +6461,23 @@
         "subsets": ["arabic", "latin"],
         "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/changa"
+      }
+    },
+    {
+      "name": "font-charm",
+      "type": "registry:font",
+      "title": "Charm",
+      "description": "Thai written with a flat pen, swinging above and below the line.",
+      "files": [],
+      "font": {
+        "family": "'Charm', cursive",
+        "provider": "google",
+        "import": "Charm",
+        "variable": "--font-thai",
+        "weight": ["400", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/charm"
       }
     },
     {
@@ -6475,6 +6543,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/chivo-mono"
+      }
+    },
+    {
+      "name": "font-chonburi",
+      "type": "registry:font",
+      "title": "Chonburi",
+      "description": "A high-contrast Thai display serif with loops, in one weight.",
+      "files": [],
+      "font": {
+        "family": "'Chonburi', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Chonburi",
+        "variable": "--font-thai",
+        "weight": ["400"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/chonburi"
       }
     },
     {
@@ -7748,6 +7833,22 @@
       }
     },
     {
+      "name": "font-hanuman",
+      "type": "registry:font",
+      "title": "Hanuman",
+      "description": "A Khmer text face made to stand beside a Latin serif, in nine weights.",
+      "files": [],
+      "font": {
+        "family": "'Hanuman Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Hanuman",
+        "variable": "--font-khmer",
+        "subsets": ["khmer", "latin"],
+        "selector": "[lang|=\"km\"], [lang|=\"km\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/hanuman"
+      }
+    },
+    {
       "name": "font-heebo",
       "type": "registry:font",
       "title": "Heebo",
@@ -7996,6 +8097,23 @@
       }
     },
     {
+      "name": "font-ibm-plex-sans-thai-looped",
+      "type": "registry:font",
+      "title": "IBM Plex Sans Thai Looped",
+      "description": "Plex for Thai with full loops, the form that long texts are read in.",
+      "files": [],
+      "font": {
+        "family": "'IBM Plex Sans Thai Looped', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "IBM_Plex_Sans_Thai_Looped",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/ibm-plex-sans-thai-looped"
+      }
+    },
+    {
       "name": "font-ibm-plex-serif",
       "type": "registry:font",
       "title": "IBM Plex Serif",
@@ -8203,6 +8321,23 @@
       }
     },
     {
+      "name": "font-itim",
+      "type": "registry:font",
+      "title": "Itim",
+      "description": "A round, casual Thai pen hand with loops, in one weight.",
+      "files": [],
+      "font": {
+        "family": "'Itim', cursive",
+        "provider": "google",
+        "import": "Itim",
+        "variable": "--font-thai",
+        "weight": ["400"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/itim"
+      }
+    },
+    {
       "name": "font-jacquard-24",
       "type": "registry:font",
       "title": "Jacquard 24",
@@ -8316,6 +8451,23 @@
       }
     },
     {
+      "name": "font-k2d",
+      "type": "registry:font",
+      "title": "K2D",
+      "description": "A modern Thai with traditional loops, neat in apps and short articles.",
+      "files": [],
+      "font": {
+        "family": "'K2D', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "K2D",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/k2d"
+      }
+    },
+    {
       "name": "font-kalam",
       "type": "registry:font",
       "title": "Kalam",
@@ -8363,6 +8515,22 @@
         "subsets": ["thai", "latin"],
         "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource/kanit"
+      }
+    },
+    {
+      "name": "font-kantumruy-pro",
+      "type": "registry:font",
+      "title": "Kantumruy Pro",
+      "description": "A modern Khmer sans, seen on many Cambodian brands.",
+      "files": [],
+      "font": {
+        "family": "'Kantumruy Pro Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Kantumruy_Pro",
+        "variable": "--font-khmer",
+        "subsets": ["khmer", "latin"],
+        "selector": "[lang|=\"km\"], [lang|=\"km\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/kantumruy-pro"
       }
     },
     {
@@ -8462,6 +8630,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/kode-mono"
+      }
+    },
+    {
+      "name": "font-koulen",
+      "type": "registry:font",
+      "title": "Koulen",
+      "description": "Tall, bold Khmer headline letters, with Latin capitals to match.",
+      "files": [],
+      "font": {
+        "family": "'Koulen', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Koulen",
+        "variable": "--font-khmer",
+        "weight": ["400"],
+        "subsets": ["khmer", "latin"],
+        "selector": "[lang|=\"km\"], [lang|=\"km\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/koulen"
       }
     },
     {
@@ -8895,6 +9080,23 @@
       }
     },
     {
+      "name": "font-mali",
+      "type": "registry:font",
+      "title": "Mali",
+      "description": "A schoolchild's Thai handwriting, round and carefree, in several weights.",
+      "files": [],
+      "font": {
+        "family": "'Mali', cursive",
+        "provider": "google",
+        "import": "Mali",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/mali"
+      }
+    },
+    {
       "name": "font-mandali",
       "type": "registry:font",
       "title": "Mandali",
@@ -9189,6 +9391,23 @@
       }
     },
     {
+      "name": "font-mitr",
+      "type": "registry:font",
+      "title": "Mitr",
+      "description": "A broad, rounded Thai whose name means friend, dark even in regular.",
+      "files": [],
+      "font": {
+        "family": "'Mitr', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Mitr",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/mitr"
+      }
+    },
+    {
       "name": "font-modak",
       "type": "registry:font",
       "title": "Modak",
@@ -9283,6 +9502,23 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/montserrat"
+      }
+    },
+    {
+      "name": "font-moul",
+      "type": "registry:font",
+      "title": "Moul",
+      "description": "The ornate Khmer style of temples, school signs and book covers.",
+      "files": [],
+      "font": {
+        "family": "'Moul', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Moul",
+        "variable": "--font-khmer",
+        "weight": ["400"],
+        "subsets": ["khmer", "latin"],
+        "selector": "[lang|=\"km\"], [lang|=\"km\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/moul"
       }
     },
     {
@@ -10123,6 +10359,22 @@
       }
     },
     {
+      "name": "font-noto-serif-khmer",
+      "type": "registry:font",
+      "title": "Noto Serif Khmer",
+      "description": "A Khmer serif with contrast, in nine weights, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Khmer Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Khmer",
+        "variable": "--font-khmer",
+        "subsets": ["khmer", "latin"],
+        "selector": "[lang|=\"km\"], [lang|=\"km\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-khmer"
+      }
+    },
+    {
       "name": "font-noto-serif-kr",
       "type": "registry:font",
       "title": "Noto Serif KR",
@@ -10136,6 +10388,22 @@
         "subsets": ["latin"],
         "selector": "[lang|=\"ko\"], [lang|=\"ko\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/noto-serif-kr"
+      }
+    },
+    {
+      "name": "font-noto-serif-lao",
+      "type": "registry:font",
+      "title": "Noto Serif Lao",
+      "description": "A Lao serif in nine weights, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Lao Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Lao",
+        "variable": "--font-lao",
+        "subsets": ["lao", "latin"],
+        "selector": "[lang|=\"lo\"], [lang|=\"lo\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-lao"
       }
     },
     {
@@ -10248,6 +10516,22 @@
         "subsets": ["telugu", "latin"],
         "selector": "[lang|=\"te\"], [lang|=\"te\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/noto-serif-telugu"
+      }
+    },
+    {
+      "name": "font-noto-serif-thai",
+      "type": "registry:font",
+      "title": "Noto Serif Thai",
+      "description": "A Thai serif in nine weights, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Thai Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Thai",
+        "variable": "--font-thai",
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-thai"
       }
     },
     {
@@ -10481,6 +10765,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/pacifico"
+      }
+    },
+    {
+      "name": "font-padauk",
+      "type": "registry:font",
+      "title": "Padauk",
+      "description": "A round Burmese that also writes Myanmar's minority languages.",
+      "files": [],
+      "font": {
+        "family": "'Padauk', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Padauk",
+        "variable": "--font-myanmar",
+        "weight": ["400", "700"],
+        "subsets": ["myanmar", "latin"],
+        "selector": "[lang|=\"my\"], [lang|=\"my\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/padauk"
       }
     },
     {
@@ -10924,6 +11225,40 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/press-start-2p"
+      }
+    },
+    {
+      "name": "font-pridi",
+      "type": "registry:font",
+      "title": "Pridi",
+      "description": "A soft Thai slab serif with small loops, for headings and text.",
+      "files": [],
+      "font": {
+        "family": "'Pridi', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Pridi",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/pridi"
+      }
+    },
+    {
+      "name": "font-prompt",
+      "type": "registry:font",
+      "title": "Prompt",
+      "description": "A wide, loopless Thai with a geometric Latin, for brands and headings.",
+      "files": [],
+      "font": {
+        "family": "'Prompt', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Prompt",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/prompt"
       }
     },
     {
@@ -12325,6 +12660,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/tangerine"
+      }
+    },
+    {
+      "name": "font-taviraj",
+      "type": "registry:font",
+      "title": "Taviraj",
+      "description": "A wide, formal Thai serif with loops, thick and thin like its Latin.",
+      "files": [],
+      "font": {
+        "family": "'Taviraj', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Taviraj",
+        "variable": "--font-thai",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["thai", "latin"],
+        "selector": "[lang|=\"th\"], [lang|=\"th\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/taviraj"
       }
     },
     {
