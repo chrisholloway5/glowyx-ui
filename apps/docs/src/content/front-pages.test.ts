@@ -166,6 +166,11 @@ describe("the front pages", () => {
     let before = Number(firstVersion.match(/(\d+) components\b/)?.[1]);
     for (const section of laterVersions) {
       const [heading = ""] = section.split("\n");
+      // One that only fixes things has nothing to count, and lists them.
+      if (/: fixes$/.test(heading)) {
+        expect(section.match(/^- \*\*/gm)?.length, heading).toBeGreaterThan(0);
+        continue;
+      }
       const [things = [], groups = []] = section.split("\n| Group |").map(rowsOf);
       expect(things.length, heading).toBeGreaterThan(0);
       expect([...things, ...groups].filter(({ all, added }) => added > all)).toEqual([]);
