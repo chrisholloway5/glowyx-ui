@@ -5152,6 +5152,23 @@
       }
     },
     {
+      "name": "font-alef",
+      "type": "registry:font",
+      "title": "Alef",
+      "description": "A Hebrew sans drawn pixel by pixel for screens, to replace Arial there.",
+      "files": [],
+      "font": {
+        "family": "'Alef', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Alef",
+        "variable": "--font-hebrew",
+        "weight": ["400", "700"],
+        "subsets": ["hebrew", "latin"],
+        "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/alef"
+      }
+    },
+    {
       "name": "font-alegreya",
       "type": "registry:font",
       "title": "Alegreya",
@@ -5217,6 +5234,22 @@
       }
     },
     {
+      "name": "font-alexandria",
+      "type": "registry:font",
+      "title": "Alexandria",
+      "description": "Montserrat's Arabic companion, wide and geometric.",
+      "files": [],
+      "font": {
+        "family": "'Alexandria Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Alexandria",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/alexandria"
+      }
+    },
+    {
       "name": "font-alfa-slab-one",
       "type": "registry:font",
       "title": "Alfa Slab One",
@@ -5265,6 +5298,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/allura"
+      }
+    },
+    {
+      "name": "font-almarai",
+      "type": "registry:font",
+      "title": "Almarai",
+      "description": "A clear Arabic sans, wide in its small shapes, for screens and packages.",
+      "files": [],
+      "font": {
+        "family": "'Almarai', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Almarai",
+        "variable": "--font-arabic",
+        "weight": ["400", "700"],
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/almarai"
       }
     },
     {
@@ -5448,6 +5498,23 @@
       }
     },
     {
+      "name": "font-aref-ruqaa",
+      "type": "registry:font",
+      "title": "Aref Ruqaa",
+      "description": "The everyday ruqaa hand of Arabic, short and slanting, for titles.",
+      "files": [],
+      "font": {
+        "family": "'Aref Ruqaa', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Aref_Ruqaa",
+        "variable": "--font-arabic",
+        "weight": ["400", "700"],
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/aref-ruqaa"
+      }
+    },
+    {
       "name": "font-arimo",
       "type": "registry:font",
       "title": "Arimo",
@@ -5508,6 +5575,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/asap"
+      }
+    },
+    {
+      "name": "font-assistant",
+      "type": "registry:font",
+      "title": "Assistant",
+      "description": "A light, plain Hebrew sans beside the Latin of Source Sans.",
+      "files": [],
+      "font": {
+        "family": "'Assistant Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Assistant",
+        "variable": "--font-hebrew",
+        "subsets": ["hebrew", "latin"],
+        "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/assistant"
       }
     },
     {
@@ -6184,6 +6267,22 @@
       }
     },
     {
+      "name": "font-changa",
+      "type": "registry:font",
+      "title": "Changa",
+      "description": "A squared Arabic and Latin sans with short stems, for tight headings.",
+      "files": [],
+      "font": {
+        "family": "'Changa Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Changa",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/changa"
+      }
+    },
+    {
       "name": "font-chewy",
       "type": "registry:font",
       "title": "Chewy",
@@ -6568,6 +6667,23 @@
       }
     },
     {
+      "name": "font-david-libre",
+      "type": "registry:font",
+      "title": "David Libre",
+      "description": "The open David, a light and even Hebrew text face from the 1950s.",
+      "files": [],
+      "font": {
+        "family": "'David Libre', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "David_Libre",
+        "variable": "--font-hebrew",
+        "weight": ["400", "500", "700"],
+        "subsets": ["hebrew", "latin"],
+        "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/david-libre"
+      }
+    },
+    {
       "name": "font-didact-gothic",
       "type": "registry:font",
       "title": "Didact Gothic",
@@ -6757,6 +6873,22 @@
       }
     },
     {
+      "name": "font-el-messiri",
+      "type": "registry:font",
+      "title": "El Messiri",
+      "description": "A soft, curved Arabic grown out of the Latin and Cyrillic of Philosopher.",
+      "files": [],
+      "font": {
+        "family": "'El Messiri Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "El_Messiri",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/el-messiri"
+      }
+    },
+    {
       "name": "font-pairing-elegant",
       "type": "registry:font",
       "title": "Elegant Pairing",
@@ -6824,6 +6956,22 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/newsreader"
+      }
+    },
+    {
+      "name": "font-estedad",
+      "type": "registry:font",
+      "title": "Estedad",
+      "description": "A Persian-made Arabic sans whose letters keep an even, open flow.",
+      "files": [],
+      "font": {
+        "family": "'Estedad Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Estedad",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"fa\"], [lang|=\"ar\"], [lang|=\"fa\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/estedad"
       }
     },
     {
@@ -7368,6 +7516,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/grenze-gotisch"
+      }
+    },
+    {
+      "name": "font-gulzar",
+      "type": "registry:font",
+      "title": "Gulzar",
+      "description": "A nastaliq for Urdu made to be read on screens, with a Latin to match.",
+      "files": [],
+      "font": {
+        "family": "'Gulzar', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Gulzar",
+        "variable": "--font-urdu",
+        "weight": ["400"],
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ur\"], [lang|=\"ur\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/gulzar"
       }
     },
     {
@@ -7918,6 +8083,23 @@
       }
     },
     {
+      "name": "font-karantina",
+      "type": "registry:font",
+      "title": "Karantina",
+      "description": "A narrow, angular Hebrew poster face drawn during a lockdown.",
+      "files": [],
+      "font": {
+        "family": "'Karantina', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Karantina",
+        "variable": "--font-hebrew",
+        "weight": ["400", "700"],
+        "subsets": ["hebrew", "latin"],
+        "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/karantina"
+      }
+    },
+    {
       "name": "font-karla",
       "type": "registry:font",
       "title": "Karla",
@@ -7978,6 +8160,40 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/kumbh-sans"
+      }
+    },
+    {
+      "name": "font-lalezar",
+      "type": "registry:font",
+      "title": "Lalezar",
+      "description": "The fat lettering of Iranian film posters of the 1960s and 1970s.",
+      "files": [],
+      "font": {
+        "family": "'Lalezar', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Lalezar",
+        "variable": "--font-arabic",
+        "weight": ["400"],
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"fa\"], [lang|=\"ar\"], [lang|=\"fa\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/lalezar"
+      }
+    },
+    {
+      "name": "font-lateef",
+      "type": "registry:font",
+      "title": "Lateef",
+      "description": "A light, sloping Arabic for Sindhi and other languages of South Asia.",
+      "files": [],
+      "font": {
+        "family": "'Lateef', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Lateef",
+        "variable": "--font-arabic",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"sd\"], [lang|=\"ar\"], [lang|=\"sd\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/lateef"
       }
     },
     {
@@ -8428,6 +8644,38 @@
       }
     },
     {
+      "name": "font-marhey",
+      "type": "registry:font",
+      "title": "Marhey",
+      "description": "A bouncy hand-lettered Arabic with thick and thin strokes.",
+      "files": [],
+      "font": {
+        "family": "'Marhey Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Marhey",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/marhey"
+      }
+    },
+    {
+      "name": "font-markazi-text",
+      "type": "registry:font",
+      "title": "Markazi Text",
+      "description": "A compact Arabic text face for Persian and Arabic news in narrow columns.",
+      "files": [],
+      "font": {
+        "family": "'Markazi Text Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Markazi_Text",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"fa\"], [lang|=\"ar\"], [lang|=\"fa\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/markazi-text"
+      }
+    },
+    {
       "name": "font-martian-mono",
       "type": "registry:font",
       "title": "Martian Mono",
@@ -8554,6 +8802,22 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/micro-5"
+      }
+    },
+    {
+      "name": "font-miriam-libre",
+      "type": "registry:font",
+      "title": "Miriam Libre",
+      "description": "A one-line Hebrew sans after the Miriam type of 1908.",
+      "files": [],
+      "font": {
+        "family": "'Miriam Libre Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Miriam_Libre",
+        "variable": "--font-hebrew",
+        "subsets": ["hebrew", "latin"],
+        "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/miriam-libre"
       }
     },
     {
@@ -8833,6 +9097,22 @@
       }
     },
     {
+      "name": "font-noto-kufi-arabic",
+      "type": "registry:font",
+      "title": "Noto Kufi Arabic",
+      "description": "An angular kufi for headings, menus and buttons in Arabic.",
+      "files": [],
+      "font": {
+        "family": "'Noto Kufi Arabic Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Noto_Kufi_Arabic",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"fa\"], [lang|=\"ur\"], [lang|=\"ps\"], [lang|=\"ckb\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"fa\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ur\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ps\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"ckb\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-kufi-arabic"
+      }
+    },
+    {
       "name": "font-noto-naskh-arabic",
       "type": "registry:font",
       "title": "Noto Naskh Arabic",
@@ -8862,6 +9142,22 @@
         "subsets": ["arabic", "latin"],
         "selector": "[lang|=\"ur\"], [lang|=\"ur\"] :is(h1, h2, h3, h4, h5, h6)",
         "dependency": "@fontsource-variable/noto-nastaliq-urdu"
+      }
+    },
+    {
+      "name": "font-noto-rashi-hebrew",
+      "type": "registry:font",
+      "title": "Noto Rashi Hebrew",
+      "description": "The half-cursive Hebrew in which commentaries are printed round a text.",
+      "files": [],
+      "font": {
+        "family": "'Noto Rashi Hebrew Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Rashi_Hebrew",
+        "variable": "--font-hebrew",
+        "subsets": ["hebrew", "latin"],
+        "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-rashi-hebrew"
       }
     },
     {
@@ -9293,6 +9589,22 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/noto-serif-display"
+      }
+    },
+    {
+      "name": "font-noto-serif-hebrew",
+      "type": "registry:font",
+      "title": "Noto Serif Hebrew",
+      "description": "A Hebrew text serif in nine weights, normal or condensed.",
+      "files": [],
+      "font": {
+        "family": "'Noto Serif Hebrew Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Noto_Serif_Hebrew",
+        "variable": "--font-hebrew",
+        "subsets": ["hebrew", "latin"],
+        "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/noto-serif-hebrew"
       }
     },
     {
@@ -10259,6 +10571,22 @@
       }
     },
     {
+      "name": "font-readex-pro",
+      "type": "registry:font",
+      "title": "Readex Pro",
+      "description": "Lexend carried over to Arabic, with wide spacing for easier reading.",
+      "files": [],
+      "font": {
+        "family": "'Readex Pro Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Readex_Pro",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/readex-pro"
+      }
+    },
+    {
       "name": "font-recursive",
       "type": "registry:font",
       "title": "Recursive",
@@ -10366,6 +10694,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/reddit-sans"
+      }
+    },
+    {
+      "name": "font-reem-kufi",
+      "type": "registry:font",
+      "title": "Reem Kufi",
+      "description": "A display kufi after the masters of early Quran manuscripts.",
+      "files": [],
+      "font": {
+        "family": "'Reem Kufi Variable', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Reem_Kufi",
+        "variable": "--font-arabic",
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource-variable/reem-kufi"
       }
     },
     {
@@ -10694,6 +11038,23 @@
       }
     },
     {
+      "name": "font-scheherazade-new",
+      "type": "registry:font",
+      "title": "Scheherazade New",
+      "description": "A traditional naskh with every Arabic letter, also for African languages.",
+      "files": [],
+      "font": {
+        "family": "'Scheherazade New', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Scheherazade_New",
+        "variable": "--font-arabic",
+        "weight": ["400", "500", "600", "700"],
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"fa\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6), [lang|=\"fa\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/scheherazade-new"
+      }
+    },
+    {
       "name": "font-schibsted-grotesk",
       "type": "registry:font",
       "title": "Schibsted Grotesk",
@@ -10719,6 +11080,23 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "font-secular-one",
+      "type": "registry:font",
+      "title": "Secular One",
+      "description": "A dark humanist Hebrew sans in one weight, for headings.",
+      "files": [],
+      "font": {
+        "family": "'Secular One', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Secular_One",
+        "variable": "--font-hebrew",
+        "weight": ["400"],
+        "subsets": ["hebrew", "latin"],
+        "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/secular-one"
+      }
     },
     {
       "name": "font-shadows-into-light",
@@ -11189,6 +11567,23 @@
       }
     },
     {
+      "name": "font-suez-one",
+      "type": "registry:font",
+      "title": "Suez One",
+      "description": "A heavy Hebrew display serif with the pull of a broad pen.",
+      "files": [],
+      "font": {
+        "family": "'Suez One', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Suez_One",
+        "variable": "--font-hebrew",
+        "weight": ["400"],
+        "subsets": ["hebrew", "latin"],
+        "selector": "[lang|=\"he\"], [lang|=\"he\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/suez-one"
+      }
+    },
+    {
       "name": "font-suse",
       "type": "registry:font",
       "title": "SUSE",
@@ -11234,6 +11629,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/syne"
+      }
+    },
+    {
+      "name": "font-tajawal",
+      "type": "registry:font",
+      "title": "Tajawal",
+      "description": "A low-contrast Arabic sans with open counters, matched to a plain Latin.",
+      "files": [],
+      "font": {
+        "family": "'Tajawal', ui-sans-serif, system-ui, sans-serif",
+        "provider": "google",
+        "import": "Tajawal",
+        "variable": "--font-arabic",
+        "weight": ["400", "500", "700"],
+        "subsets": ["arabic", "latin"],
+        "selector": "[lang|=\"ar\"], [lang|=\"ar\"] :is(h1, h2, h3, h4, h5, h6)",
+        "dependency": "@fontsource/tajawal"
       }
     },
     {
