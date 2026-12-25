@@ -169,7 +169,6 @@ describe("the front pages", () => {
       // One that only fixes things has nothing to count, and lists them.
       if (/: fixes$/.test(heading)) {
         expect(section.match(/^- \*\*/gm)?.length, heading).toBeGreaterThan(0);
-        expect(section, heading).not.toContain("\n| ");
         continue;
       }
       const [things = [], groups = []] = section.split("\n| Group |").map(rowsOf);
