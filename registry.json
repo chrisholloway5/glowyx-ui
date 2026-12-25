@@ -5184,6 +5184,22 @@
       }
     },
     {
+      "name": "font-aleo",
+      "type": "registry:font",
+      "title": "Aleo",
+      "description": "Lato's slab-serif companion, with the same half-round corners.",
+      "files": [],
+      "font": {
+        "family": "'Aleo Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Aleo",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/aleo"
+      }
+    },
+    {
       "name": "font-alfa-slab-one",
       "type": "registry:font",
       "title": "Alfa Slab One",
@@ -5327,6 +5343,23 @@
         "weight": ["400", "700"],
         "subsets": ["latin"],
         "dependency": "@fontsource/arsenal"
+      }
+    },
+    {
+      "name": "font-arvo",
+      "type": "registry:font",
+      "title": "Arvo",
+      "description": "A geometric slab with even strokes, in two weights and their italics.",
+      "files": [],
+      "font": {
+        "family": "'Arvo', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Arvo",
+        "variable": "--font-serif",
+        "weight": ["400", "700"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/arvo"
       }
     },
     {
@@ -5490,6 +5523,39 @@
       }
     },
     {
+      "name": "font-besley",
+      "type": "registry:font",
+      "title": "Besley",
+      "description": "A Clarendon in the manner of 1845, with soft corners and six weights.",
+      "files": [],
+      "font": {
+        "family": "'Besley Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Besley",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/besley"
+      }
+    },
+    {
+      "name": "font-bevan",
+      "type": "registry:font",
+      "title": "Bevan",
+      "description": "A heavy 1930s advertising slab, remade in one weight with an italic.",
+      "files": [],
+      "font": {
+        "family": "'Bevan', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Bevan",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/bevan"
+      }
+    },
+    {
       "name": "font-big-shoulders",
       "type": "registry:font",
       "title": "Big Shoulders",
@@ -5503,6 +5569,22 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/big-shoulders"
+      }
+    },
+    {
+      "name": "font-biorhyme",
+      "type": "registry:font",
+      "title": "BioRhyme",
+      "description": "A wide slab with a playful line, wider still along an axis.",
+      "files": [],
+      "font": {
+        "family": "'BioRhyme Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "BioRhyme",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/biorhyme"
       }
     },
     {
@@ -5569,6 +5651,23 @@
         "subsets": ["latin"],
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/fraunces"
+      }
+    },
+    {
+      "name": "font-bree-serif",
+      "type": "registry:font",
+      "title": "Bree Serif",
+      "description": "An upright italic with slabs, friendly and round, in one weight.",
+      "files": [],
+      "font": {
+        "family": "'Bree Serif', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Bree_Serif",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/bree-serif"
       }
     },
     {
@@ -5877,6 +5976,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource/cousine"
+      }
+    },
+    {
+      "name": "font-crete-round",
+      "type": "registry:font",
+      "title": "Crete Round",
+      "description": "A warm slab with rounded serifs, in one weight and an italic.",
+      "files": [],
+      "font": {
+        "family": "'Crete Round', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Crete_Round",
+        "variable": "--font-serif",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource/crete-round"
       }
     },
     {
@@ -6581,6 +6697,22 @@
       }
     },
     {
+      "name": "font-hepta-slab",
+      "type": "registry:font",
+      "title": "Hepta Slab",
+      "description": "A 19th-century antique slab, from hairline to very heavy.",
+      "files": [],
+      "font": {
+        "family": "'Hepta Slab Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Hepta_Slab",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/hepta-slab"
+      }
+    },
+    {
       "name": "font-host-grotesk",
       "type": "registry:font",
       "title": "Host Grotesk",
@@ -6846,6 +6978,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/josefin-sans"
+      }
+    },
+    {
+      "name": "font-josefin-slab",
+      "type": "registry:font",
+      "title": "Josefin Slab",
+      "description": "The slab sister of Josefin Sans, after the geometric type of the 1930s.",
+      "files": [],
+      "font": {
+        "family": "'Josefin Slab Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Josefin_Slab",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/josefin-slab"
       }
     },
     {
@@ -7346,6 +7494,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/mona-sans"
+      }
+    },
+    {
+      "name": "font-montagu-slab",
+      "type": "registry:font",
+      "title": "Montagu Slab",
+      "description": "A 19th-century display slab whose contrast grows with its size.",
+      "files": [],
+      "font": {
+        "family": "'Montagu Slab Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Montagu_Slab",
+        "variable": "--font-heading",
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource-variable/montagu-slab"
       }
     },
     {
@@ -8219,6 +8383,23 @@
       }
     },
     {
+      "name": "font-patua-one",
+      "type": "registry:font",
+      "title": "Patua One",
+      "description": "A dark slab with curved serifs, for headings that stay soft.",
+      "files": [],
+      "font": {
+        "family": "'Patua One', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Patua_One",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/patua-one"
+      }
+    },
+    {
       "name": "font-permanent-marker",
       "type": "registry:font",
       "title": "Permanent Marker",
@@ -8360,6 +8541,22 @@
         "variable": "--font-sans",
         "subsets": ["latin"],
         "dependency": "@fontsource-variable/plus-jakarta-sans"
+      }
+    },
+    {
+      "name": "font-podkova",
+      "type": "registry:font",
+      "title": "Podkova",
+      "description": "A single-stroke slab with slanted ends; its name is Russian for horseshoe.",
+      "files": [],
+      "font": {
+        "family": "'Podkova Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Podkova",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/podkova"
       }
     },
     {
@@ -8770,6 +8967,22 @@
         "subsets": ["latin"],
         "selector": ".font-serif",
         "dependency": "@fontsource-variable/roboto-slab"
+      }
+    },
+    {
+      "name": "font-rokkitt",
+      "type": "registry:font",
+      "title": "Rokkitt",
+      "description": "A slab after the geometric Egyptians of the last century, small on the line.",
+      "files": [],
+      "font": {
+        "family": "'Rokkitt Variable', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Rokkitt",
+        "variable": "--font-serif",
+        "subsets": ["latin"],
+        "selector": ".font-serif",
+        "dependency": "@fontsource-variable/rokkitt"
       }
     },
     {
@@ -9298,6 +9511,23 @@
         "subsets": ["latin"],
         "selector": "code, kbd, pre, samp",
         "dependency": "@fontsource-variable/ubuntu-sans-mono"
+      }
+    },
+    {
+      "name": "font-ultra",
+      "type": "registry:font",
+      "title": "Ultra",
+      "description": "A very black slab in the manner of wood type, for one or two words.",
+      "files": [],
+      "font": {
+        "family": "'Ultra', ui-serif, Georgia, serif",
+        "provider": "google",
+        "import": "Ultra",
+        "variable": "--font-heading",
+        "weight": ["400"],
+        "subsets": ["latin"],
+        "selector": "h1, h2, h3, h4, h5, h6",
+        "dependency": "@fontsource/ultra"
       }
     },
     {
