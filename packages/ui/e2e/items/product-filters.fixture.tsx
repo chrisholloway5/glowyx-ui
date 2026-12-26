@@ -158,14 +158,14 @@ function Narrow() {
 }
 
 createRoot(document.getElementById("root") as HTMLElement).render(
-  <div className="flex flex-col gap-10 p-4">
-    <section id="side" className="w-64">
+  <div className="glowyx flex flex-col gap-10 p-4">
+    <section id="side" className="glowyx w-64">
       <Side />
     </section>
     <section id="drawer">
       <InADrawer />
     </section>
-    <section id="narrow" className="w-55">
+    <section id="narrow" style={{ width: 220 }}>
       <Narrow />
     </section>
   </div>,

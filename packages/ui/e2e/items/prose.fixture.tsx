@@ -100,7 +100,7 @@ const Text = () => (
       <li>A map</li>
     </ul>
     <hr />
-    <p className="text-sm" style={{ marginTop: 3 }}>
+    <p className="glowyx text-sm" style={{ marginTop: 3 }}>
       Set by hand.
     </p>
     <h2>High water</h2>
