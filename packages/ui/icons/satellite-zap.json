@@ -1,0 +1,14 @@
+{
+  "id": "satellite-zap",
+  "title": "Satellite with bolt",
+  "category": "space",
+  "tags": [
+    "fast satellite",
+    "instant satellite",
+    "satellite power",
+    "satellite automation",
+    "fast orbit",
+    "instant orbit"
+  ],
+  "shapes": [{ "part": "satellite-beside" }, { "part": "badge-bolt" }]
+}
