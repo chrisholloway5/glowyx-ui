@@ -256,6 +256,8 @@ export interface TemplateItem extends WithPage {
   makeItYours: Filled<{ text: string; code?: string; lang?: "css" }>;
   accessibility: string;
   motion?: string;
+  /** For one whose pages do much: the most that the scripts of its heaviest page may weigh, in gzipped bytes. */
+  size?: { limit: number; why: string };
 }
 
 export interface TemplatePage {

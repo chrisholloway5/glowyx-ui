@@ -1,6 +1,7 @@
 /** What holds for every page of every whole template. A new template needs no line here. */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { expect, type Page, test } from "@playwright/test";
 import { loadItems } from "../../../../scripts/items/load.ts";
 import { onlyPieces } from "../../../../scripts/items/only.ts";
@@ -25,12 +26,15 @@ const shared = {
   "reduced-motion": others["reduced-motion"],
 };
 
+/** What a page may weigh on its way to a reader, in gzipped bytes. React and Next alone are half of the scripts. */
+const most = { html: 80_000, scripts: 280_000, styles: 60_000 };
+
 const attributes = (page: Page, selector: string, name: string) =>
   page
     .locator(selector)
     .evaluateAll((all, name) => all.map((each) => each.getAttribute(name) ?? ""), name);
 
-for (const { id, pages } of templates) {
+for (const { id, pages, size } of templates) {
   test.describe(id, () => {
     const paths = pagesOfTemplate(id);
 
@@ -93,6 +97,35 @@ for (const { id, pages } of templates) {
         }
       }
       expect(lost).toEqual([]);
+    });
+
+    test("no page is heavy", async () => {
+      const limits = { ...most, ...(size && { scripts: size.limit }) };
+      const heavy: string[] = [];
+      for (const path of paths) {
+        const html = await readFile(join(SITE, pathOf(id), path, "index.html"), "utf8");
+        // The one for old browsers says `nomodule`: those of today leave it.
+        const scripts = html.matchAll(/<script(?![^>]*nomodule)[^>]*\ssrc="([^"?]+)/gi);
+        const styles = html.matchAll(/<link(?=[^>]*rel="stylesheet")[^>]*\shref="([^"?]+)/g);
+        const weigh = async (found: Iterable<RegExpMatchArray>) => {
+          const files = new Set(Array.from(found, ([, file = ""]) => decodeURIComponent(file)));
+          const sizes = [...files].map(
+            async (file) => gzipSync(await readFile(join(SITE, file))).length,
+          );
+          return (await Promise.all(sizes)).reduce((sum, each) => sum + each, 0);
+        };
+        const weights = {
+          html: gzipSync(html).length,
+          scripts: await weigh(scripts),
+          styles: await weigh(styles),
+        };
+        expect(weights.scripts, `${path}: its scripts`).toBeGreaterThan(50_000);
+        for (const what of ["html", "scripts", "styles"] as const) {
+          if (weights[what] > limits[what])
+            heavy.push(`${path}: ${what} ${weights[what]} of ${limits[what]}`);
+        }
+      }
+      expect(heavy).toEqual([]);
     });
 
     test("goes from page to page without loading anew", async ({ page }) => {
