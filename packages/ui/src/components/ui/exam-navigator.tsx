@@ -177,8 +177,10 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
   const look = cn(
     square,
     size === "sm"
-      ? "h-8 min-w-8 px-1 text-xs pointer-coarse:h-11 pointer-coarse:min-w-11"
-      : "h-10 min-w-10 px-1.5 text-sm pointer-coarse:h-11 pointer-coarse:min-w-11",
+      ? "min-h-8 min-w-8 px-1 text-xs pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+      : "min-h-10 min-w-10 px-1.5 text-sm pointer-coarse:min-h-11 pointer-coarse:min-w-11",
+    // A long word in place of a number takes a second line rather than a wider page.
+    layout === "grid" ? "max-w-full py-1 wrap-anywhere" : "whitespace-nowrap",
   );
   const question = (item: ExamNavigatorItem, index: number) => {
     const isCurrent = index === at;
@@ -191,7 +193,7 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
       "data-flagged": item.flagged ? "" : undefined,
     };
     return (
-      <li key={item.id} data-slot="exam-navigator-item" className="flex">
+      <li key={item.id} data-slot="exam-navigator-item" className="flex max-w-full">
         {linear && index !== at && index !== at + 1 ? (
           <span {...shared} className={cn(look, "text-muted-foreground")}>
             <span aria-hidden="true">{label}</span>
@@ -248,7 +250,10 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
                   <span
                     id={`${id}-${from}`}
                     data-slot="exam-navigator-heading"
-                    className="whitespace-nowrap text-muted-foreground text-xs"
+                    className={cn(
+                      "text-muted-foreground text-xs",
+                      layout === "row" ? "whitespace-nowrap" : "wrap-anywhere",
+                    )}
                   >
                     {name}
                   </span>

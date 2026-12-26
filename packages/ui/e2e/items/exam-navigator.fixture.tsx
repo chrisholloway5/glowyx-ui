@@ -32,8 +32,12 @@ export const Narrow = () => (
     width={220}
     onFlagChange={() => {}}
     items={[
-      { id: "q1", section: "Donaudampfschifffahrt" },
-      { id: "q2", section: "Donaudampfschifffahrt", label: "Hausarbeit" },
+      { id: "q1", section: "Listening to a talk about boats, part two" },
+      {
+        id: "q2",
+        section: "Donaudampfschifffahrtsgesellschaft",
+        label: "Oberflächenbeschichtungszusammensetzung",
+      },
       ...items.slice(2),
     ]}
   />
