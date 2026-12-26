@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 721,
+    "components": 743,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
-    "variables": 1133,
+    "variables": 1255,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -263,11 +263,13 @@
       "product-compare": "Product Compare | Sets products or plans side by side, row by row, and shows what differs.",
       "product-filters": "Product Filters | Filters a list by brand, size, colour and more, with counts and what is applied.",
       "product-grid": "Product Grid | A list of products in columns that fit, with loading, none found and load more.",
+      "region-picker": "Region Picker | Sets the country to deliver to, the language and the currency in one place.",
       "review-form": "Review Form | Lets a customer give stars, words and pictures, and saves what was begun.",
       "shipping-options": "Shipping Options | Chooses how and when an order arrives, by the day it comes and what it costs.",
       "size-guide": "Size Guide | A table of sizes in centimetres and inches that finds the size for your measures.",
       "store-credit": "Store Credit | Pays a part with a gift card, credit or points, and says what is left to pay.",
       "tax-id-field": "Tax ID Field | A company's VAT or tax number in its country's shape, checked by your server.",
+      "transaction-list": "Transaction List | Money in and out by day: from whom, how much, and whether it has gone through.",
       "transfer-details": "Transfer Details | What to type for a bank transfer, each part to copy, with a code for the bank's app.",
       "voucher": "Voucher | A coupon or gift card as a thing: its worth, code, terms and until when it holds."
     },
@@ -307,6 +309,9 @@
       "site-header-one-page": "One-page Header | Links to the parts of a single page, with the current one marked, and an action that joins when it is needed.",
       "page-intro-plain": "Page Opening | The top of an inside page: where people are, its title and one sentence.",
       "page-intro-facts": "Page Opening with Facts | Title at the start, a list of hard facts at the end: for projects, services and jobs.",
+      "site-footer-app": "Product Footer | A slim row under a web app: how the service is, what version is running, help, and light or dark.",
+      "site-footer-publication": "Publication Footer | The newest pieces first, then the letter, the subjects and who answers for it all.",
+      "site-header-publication": "Publication Header | The name large at first, then the sections, and a slim bar once the name has gone.",
       "site-footer-simple": "Simple Footer | One line: whose site it is, the few links the law wants, and where else to look.",
       "site-header-simple": "Simple Site Header | Logo, a handful of links and two buttons in one row, with a sheet on a phone.",
       "site-footer-columns": "Site Footer with Columns | Your pages in four named columns, with logo, a line of text and the legal row.",
@@ -335,6 +340,7 @@
       "numbers-row": "Numbers in a Row | Two to five large figures side by side, each with what it counts.",
       "numbers-split": "Numbers: With a Story | A few figures with a sentence each, beside the words that say why these are counted.",
       "testimonial-single": "Single Testimonial | One strong quote alone, large, with the person and their company.",
+      "testimonial-split": "Testimonial: Portrait and Results | One customer's words beside a tall picture, and below them what was measured.",
       "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role."
     },
     "sections-contact": {
@@ -343,20 +349,33 @@
       "cta-centered": "Centred Call to Action | One sentence and one button in a panel in the middle: the usual end of a page.",
       "contact-split": "Contact Form and Facts | The ways to reach you on one side, and a form on the other.",
       "contact-project": "Contact: About a Project | An enquiry with services, dates, budget and files, for those who sell their work.",
+      "contact-booking": "Contact: Book a Talk | Books a first talk: a free time on the visitor's own clock, then a short form.",
+      "newsletter-topics": "Newsletter: Choose What Comes | Several letters to choose from, the month that they make, and one address for all.",
+      "newsletter-inline": "Newsletter: One Line | What comes, how often and on which day, with the email field beside it.",
+      "newsletter-preview": "Newsletter: See the Last One | The email field beside the last letter itself, with earlier ones to read below.",
       "questions-accordion": "Questions in One Column | Six to ten common questions in a centred column, each opening to its answer.",
       "questions-split": "Questions with a Person | Questions at one side, and at the other the title and somebody to ask, who stays in view."
     },
     "sections-writing": {
       "article-header": "Article Opening | Topic, title, summary, byline and picture: the top of an article in four layouts.",
+      "article-author": "Article: About the Author | Who wrote this: a face, a few lines, their website and what else they wrote.",
       "article-end": "Article: Ending | Topics, sharing, a short \"Was this useful?\" and the way to the piece before and after.",
+      "article-related": "Article: Read Next | What to read after an article, chosen by subject and series, with the reason beside it.",
+      "article-page": "Article: Whole Page | A long read from its title to the next part, with contents, notes and corrections.",
+      "blog-author": "Author: Page | One writer with a picture, a few words, what they are on, and everything they wrote.",
+      "blog-archive": "Blog: By Year | Every piece you ever published in one line each, by year and month, with a search.",
+      "blog-magazine": "Blog: Front Page | A front page with sections: a lead story, briefs, an opinion column and topics.",
       "blog-list": "Blog: Titles and Dates | Articles as plain lines with date, title and a sentence, without any pictures.",
+      "blog-topic": "Blog: Topic Page | Everything on one subject: what it is about, where to begin, its parts, then the rest.",
       "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."
     },
     "sections-pages": {
       "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search.",
       "search-results-page": "Site Search Results | Results of a website's search with the words marked, kinds to filter and a way on.",
-      "team-grid": "Team Portraits | Everybody with a portrait, a name and what they do, in an even grid."
+      "team-grid": "Team Portraits | Everybody with a portrait, a name and what they do, in an even grid.",
+      "team-leaders": "Team: Few and Large | Two to four people with tall pictures and a paragraph each, changing sides.",
+      "team-hiring": "Team: With Free Places | The team's faces, and among them empty chairs that lead to the open jobs."
     },
     "sections-shop": {
       "category-tiles": "Category Tiles | The departments of a shop as pictures with names, in a grid without a hole.",
@@ -370,12 +389,17 @@
       "figures-row": "Figures in a Row | Three to six key figures side by side, each with its change and a small line."
     },
     "sections-accounts": {
+      "invite-accept": "Accept an Invitation | Says who invites whom into what, with a way for the wrong account and a dead link.",
       "check-inbox": "Check Your Inbox | Says which mail to look for, sends it again and lets people mend a wrong address.",
       "forgot-password": "Forgot Password | Asks for the address and sends a link, without telling who has an account.",
       "new-password": "New Password | Sets a new password from the link in the mail, and says what happens to other devices.",
       "sign-in-card": "Sign-in Card | Address, password, passkey and two providers in one quiet card: what most apps need.",
       "sign-up-card": "Sign-up Card | Name, address and one password with honest advice: an account in under a minute.",
+      "two-step-challenge": "Two-step Challenge | Asks for the second step after a password, with every other way when that one is lost.",
       "verify-code": "Verify Code | Six digits from a mail or a text message, filled in by the phone, a paste or by hand."
+    },
+    "sections-settings": {
+      "two-step-setup": "Two-step Setup | Switches on the second step: an app, a passkey or messages, one try, and codes to save."
     },
     "sections-work": {
       "shell-sidebar": "Sidebar Shell | An app's frame with a sidebar: workspace, grouped pages, search, account and content."
