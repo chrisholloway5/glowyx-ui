@@ -2,6 +2,7 @@ import { expect, type Locator, type Page, test } from "@playwright/test";
 import {
   animations,
   contrastNextToText,
+  expectFitted,
   expectNothingMoves,
   itemPage,
   picture,
@@ -97,6 +98,13 @@ test("moves no letter", { tag: "@engines" }, async ({ page }) => {
   );
   expect(places[0]?.length).toBeGreaterThan(10);
   expect(places[0]).toEqual(places[1]);
+});
+
+test("stays on one line in a box that is as wide as its words", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Fitted");
+  await expectFitted(page);
 });
 
 for (const dark of [false, true]) {

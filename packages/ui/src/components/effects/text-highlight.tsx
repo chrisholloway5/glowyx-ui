@@ -54,14 +54,26 @@ const tones = {
 } as const;
 
 // They stick out by less than half a space, or two that follow each other would add up between them.
+// Firefox takes that room off the line before the margin gives it back, so in a box that is as wide as
+// its words the last one went onto a second line. A percentage is nothing while a box looks for its
+// width: there the box takes the room in, and everywhere else the end is the same as the start.
+const room = cn(
+  "-ms-(--glowyx-text-highlight-room) me-(--glowyx-text-highlight-end) px-(--glowyx-text-highlight-room)",
+  "[--glowyx-text-highlight-end:calc(var(--glowyx-text-highlight-room)*-1)] supports-[-moz-appearance:none]:[--glowyx-text-highlight-end:max(var(--glowyx-text-highlight-room)*-1,-100%)]",
+);
+
 const looks = {
-  marker:
-    "[--glowyx-text-highlight-height:66%] -mx-[0.1em] rounded-[0.18em] px-[0.1em] text-foreground",
+  marker: [
+    room,
+    "[--glowyx-text-highlight-height:66%] [--glowyx-text-highlight-room:0.1em] rounded-[0.18em] text-foreground",
+  ],
   underline: "[--glowyx-text-highlight-height:0.18em] text-inherit",
   // No higher than the line: in a tight heading the bands of two lines would add up too.
-  block:
-    "[--glowyx-text-highlight-height:min(100%,1lh)] [--glowyx-text-highlight-y:50%] -mx-[0.12em] rounded-[0.2em] px-[0.12em] py-[0.06em] text-foreground",
-  fade: "-mx-[0.1em] rounded-[0.3em] px-[0.1em] text-foreground",
+  block: [
+    room,
+    "[--glowyx-text-highlight-height:min(100%,1lh)] [--glowyx-text-highlight-y:50%] [--glowyx-text-highlight-room:0.12em] rounded-[0.2em] py-[0.06em] text-foreground",
+  ],
+  fade: [room, "[--glowyx-text-highlight-room:0.1em] rounded-[0.3em] text-foreground"],
 };
 
 const sweep =

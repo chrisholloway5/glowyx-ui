@@ -3,6 +3,7 @@ import {
   TextHighlight,
   type TextHighlightProps,
 } from "../../src/components/effects/text-highlight.js";
+import { FittedWords } from "./fitted.js";
 
 const Page = ({ children }: { children: ReactNode }) => (
   <div style={{ width: 300, padding: 20, fontSize: 20, lineHeight: 1.6 }}>{children}</div>
@@ -117,4 +118,21 @@ export const Below = () => (
     <TextHighlight>before noon</TextHighlight>
     <div style={{ height: 1000 }} />
   </Page>
+);
+
+const fitted = "leaves before noon";
+export const Fitted = () => (
+  <FittedWords
+    ways={[
+      ...variants.map((variant) => (
+        <TextHighlight key={variant} variant={variant} trigger="none">
+          {fitted}
+        </TextHighlight>
+      )),
+      <TextHighlight key="without its room" className="mx-0 px-0" trigger="none">
+        {fitted}
+      </TextHighlight>,
+    ]}
+    plain={fitted}
+  />
 );
