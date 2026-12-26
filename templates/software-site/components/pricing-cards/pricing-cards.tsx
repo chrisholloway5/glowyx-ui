@@ -113,13 +113,16 @@ function PlanCard({
         <PlanFeatures
           features={plan.features}
           heading={plan.includes && labels.includes(plan.includes)}
-          className={cn(folded && "@max-2xl:[&_li:nth-child(n+6)]:hidden")}
+          className={cn(
+            folded &&
+              "@max-2xl:[&_li:nth-child(n+6)]:hidden noscript:@max-2xl:[&_li:nth-child(n+6)]:flex",
+          )}
         />
         {folded && (
           <Button
             variant="ghost"
             size="sm"
-            className="-ms-3 mt-3 @2xl:hidden"
+            className="-ms-3 mt-3 noscript:hidden @2xl:hidden"
             onClick={() => setAll(true)}
           >
             {labels.more(rest)}
@@ -154,7 +157,8 @@ export function PricingCards({
               monthLabel={labels.month}
               yearLabel={labels.year}
               savingLabel={labels.saving}
-              className="mt-8 justify-center"
+              // Without scripts it could do nothing, and the prices stay those by the month.
+              className="mt-8 justify-center noscript:hidden"
             />
           </SectionHeader>
           <ul className={cn("grid grid-cols-1 gap-5", columns[plans.length] ?? columns[4])}>

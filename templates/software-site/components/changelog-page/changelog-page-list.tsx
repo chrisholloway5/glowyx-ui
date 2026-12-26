@@ -209,7 +209,8 @@ export function ChangelogPageList({
 
   return (
     <>
-      <div className="mb-12 flex flex-col gap-4 border-border border-b pb-6 @2xl:flex-row @2xl:items-center @2xl:justify-between">
+      {/* Without scripts neither could do anything, and every release is in sight. */}
+      <div className="mb-12 flex flex-col gap-4 border-border border-b pb-6 noscript:hidden @2xl:flex-row @2xl:items-center @2xl:justify-between">
         <ChoiceChips
           aria-label={labels.filter}
           overflow="scroll"
