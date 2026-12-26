@@ -210,13 +210,15 @@ describe("power over a long list", () => {
     await user.click(screen.getByRole("checkbox", { name: /^Select Person 3$/ }));
     await user.click(next());
     await user.click(await screen.findByRole("checkbox", { name: /^Select Person 30$/ }));
-    await user.click(await screen.findByRole("button", { name: labels.remove }));
+    expect(await screen.findByText("2 selected")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: labels.remove }));
     const dialog = await screen.findByRole("alertdialog", { name: labels.askRemove("2 people") });
     expect(dialog).toHaveTextContent("Their 28 plans stay here");
     await user.click(within(dialog).getByRole("button", { name: labels.remove }));
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
     expect(actions.remove).toHaveBeenCalledWith(["person-3", "person-30"], expect.anything());
-    await waitFor(() => expect(screen.queryByText(/selected$/)).toBeNull());
+    // "Nothing selected" is said aloud then, and stands there for a while.
+    await waitFor(() => expect(screen.queryByText(/\d selected$/)).toBeNull());
   });
 
   it("offers no selection of everybody, whose ids aren't here", async () => {
