@@ -42,6 +42,12 @@ export const overlayFrameClasses = {
     // its side with the keyboard open, the whole window scrolls, or there would be buttons and no field.
     "[@container_overlay-room_(max-height:18rem)]:flex-none [@container_overlay-room_(max-height:18rem)]:overflow-visible",
   ].join(" "),
+  /**
+   * Beside `body`, in a `window`: as high as its content, but never lower than 8rem for a longer one. With
+   * large text a head of several lines and a foot take all of a phone's height, and nothing of the body could
+   * be reached. Then the window scrolls as a whole. `useDialogBody` says how high the content is.
+   */
+  leastBody: "min-h-[min(8rem,var(--glowyx-overlay-content,0px))]",
   foot: "shrink-0 px-(--glowyx-overlay-pad,var(--glowyx-pad-dialog,--spacing(6))) pt-4 pb-(--glowyx-overlay-pad,var(--glowyx-pad-dialog,--spacing(6))) max-sm:px-4 max-sm:pt-3 max-sm:pb-4",
   /** Beside `head`, for a line that is always there. It lies on the body's own, so there are never two. */
   headDivided: "-mb-px border-b border-border",

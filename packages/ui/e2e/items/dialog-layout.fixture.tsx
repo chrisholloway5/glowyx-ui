@@ -54,9 +54,33 @@ function Growing() {
   );
 }
 
+/** With large text on a phone: a head and a foot that leave hardly any height between them. */
+function Tight({ count }: { count: number }) {
+  return (
+    <Dialog>
+      <DialogTrigger>{`Tight ${count}`}</DialogTrigger>
+      <DialogContent scroll="body">
+        <DialogHeader>
+          <DialogTitle>{`Tight ${count}`}</DialogTitle>
+          <div style={{ height: 180 }}>Several lines of words</div>
+        </DialogHeader>
+        <DialogBody>
+          {lines(count)}
+          <input aria-label="Note" style={{ display: "block", height: 24 }} />
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button style={{ height: 130 }} />}>Done</DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function App() {
   return (
     <>
+      <Tight count={40} />
+      <Tight count={0} />
       <Try name="Long" count={200} scroll="body" />
       <Try name="Short" count={2} scroll="body" />
       <Try name="Full" count={2} scroll="body" size="full" />
