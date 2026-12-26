@@ -1524,47 +1524,48 @@ const ofImages = [
  * replace the drawings, only the data changes. `loading`, `sizes` and the like go to a photograph and
  * are left out of a drawing.
  */
-export const ShopPicture = forwardRef<HTMLImageElement | SVGSVGElement, ShopPictureProps>(
-  function ShopPicture({ picture, fit = "cover", alt = picture.alt, className, ...props }, ref) {
-    if (picture.src !== undefined) {
-      return (
-        <img
-          ref={ref as ForwardedRef<HTMLImageElement>}
-          data-slot="shop-picture"
-          {...props}
-          src={picture.src}
-          alt={alt}
-          width={picture.width}
-          height={picture.height}
-          className={cn(
-            "block aspect-4/5 h-full w-full",
-            fit === "cover" ? "object-cover" : "object-contain",
-            fit === "stand" && "object-bottom",
-            className,
-          )}
-        />
-      );
-    }
-    const shared: Record<string, unknown> = { ...props };
-    for (const name of ofImages) delete shared[name];
-    const drawn = {
-      ref: ref as ForwardedRef<SVGSVGElement>,
-      "data-slot": "shop-picture",
-      // The handlers and attributes that are left are those of any element.
-      ...(shared as Omit<ComponentPropsWithoutRef<"svg">, "color">),
-      label: alt,
-      className: cn("aspect-4/5", className),
-    };
-    return picture.scene !== undefined ? (
-      <SamplePicture {...drawn} scene={picture.scene} />
-    ) : (
-      <SampleGood
-        {...drawn}
-        good={picture.good}
-        view={picture.view}
-        color={picture.color}
-        fit={fit}
+export const ShopPicture = /* @__PURE__ */ forwardRef<
+  HTMLImageElement | SVGSVGElement,
+  ShopPictureProps
+>(function ShopPicture({ picture, fit = "cover", alt = picture.alt, className, ...props }, ref) {
+  if (picture.src !== undefined) {
+    return (
+      <img
+        ref={ref as ForwardedRef<HTMLImageElement>}
+        data-slot="shop-picture"
+        {...props}
+        src={picture.src}
+        alt={alt}
+        width={picture.width}
+        height={picture.height}
+        className={cn(
+          "block aspect-4/5 h-full w-full",
+          fit === "cover" ? "object-cover" : "object-contain",
+          fit === "stand" && "object-bottom",
+          className,
+        )}
       />
     );
-  },
-);
+  }
+  const shared: Record<string, unknown> = { ...props };
+  for (const name of ofImages) delete shared[name];
+  const drawn = {
+    ref: ref as ForwardedRef<SVGSVGElement>,
+    "data-slot": "shop-picture",
+    // The handlers and attributes that are left are those of any element.
+    ...(shared as Omit<ComponentPropsWithoutRef<"svg">, "color">),
+    label: alt,
+    className: cn("aspect-4/5", className),
+  };
+  return picture.scene !== undefined ? (
+    <SamplePicture {...drawn} scene={picture.scene} />
+  ) : (
+    <SampleGood
+      {...drawn}
+      good={picture.good}
+      view={picture.view}
+      color={picture.color}
+      fit={fit}
+    />
+  );
+});
