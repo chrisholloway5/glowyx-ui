@@ -160,6 +160,12 @@ test("the form checks an address, says what is wrong, and what happens next", as
   );
 });
 
+test("says beside its customers that they are samples, as they don't exist", async ({ page }) => {
+  await open(page, "/");
+  const beside = page.getByText("Houses that plan their evenings with us").locator("..");
+  await expect(beside.getByText("Sample", { exact: true })).toBeVisible();
+});
+
 test("marks the page that is open in the menu", async ({ page }) => {
   await open(page, "/pricing/");
   const current = page.locator("header [aria-current=page]");
