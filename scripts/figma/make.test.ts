@@ -202,6 +202,14 @@ describe("where a plan has modes and pages enough", () => {
     expect(node?.textWrapStyle).toBe("BALANCE");
   });
 
+  it("draws a heading though Figma can't share its words out between the lines", async () => {
+    const text = words("Hello there", { width: 60, height: 41, across: "FIXED", wrap: "BALANCE" });
+    const { document, report } = await made({ wraps: false }, only(button([text])));
+    const [node] = marked(document, "set:card").children as unknown as StandInText[];
+    expect(node?.characters).toBe("Hello there");
+    expect(report.notes).toEqual([]);
+  });
+
   it("offers words that are the same in every variant as a property", async () => {
     const { document } = await made();
     const set = marked(document, "set:button");

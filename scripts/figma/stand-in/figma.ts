@@ -33,6 +33,8 @@ export interface StandInOptions {
   measure?: Measure;
   /** Whether a variable may be so many percent of another. */
   parts?: boolean;
+  /** Whether a text can share its words out between its lines. */
+  wraps?: boolean;
 }
 
 const roughly: Measure = (text, wide) => {
@@ -43,6 +45,22 @@ const roughly: Measure = (text, wide) => {
   const lines = wide === null ? 1 : Math.max(1, Math.ceil(natural / Math.max(1, wide)));
   return [natural, line * Math.min(lines, text.maxLines ?? lines)];
 };
+
+/** The first bytes of the kinds of pictures that Figma takes: PNG, JPEG and GIF. */
+const KINDS = [
+  [0x89, 0x50, 0x4e, 0x47],
+  [0xff, 0xd8, 0xff],
+  [0x47, 0x49, 0x46],
+];
+
+function checkPicture(data: Uint8Array): void {
+  const kind = KINDS.find((first) => first.every((byte, at) => data[at] === byte));
+  if (!kind) throw new Refused("createImage", "Image type is unsupported");
+  if (kind !== KINDS[0]) return;
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  if (Math.max(view.getUint32(16), view.getUint32(20)) > 4096)
+    throw new Refused("createImage", "Image is too large");
+}
 
 /** Everything of the stand-in that Figma's own object has, and the file behind it. */
 export interface StandIn {
@@ -55,9 +73,11 @@ export function makeStandIn({
   fonts = standInFonts,
   measure = roughly,
   parts = true,
+  wraps = true,
 }: StandInOptions = {}): StandIn {
   const document = new Document(plan, fonts, measure);
   document.parts = parts;
+  document.wraps = wraps;
   const first = new StandInPage(document, "Page 1");
   first.loaded = true;
   document.pages.push(first);
@@ -145,6 +165,7 @@ export function makeStandIn({
     base64Decode: (data: string) => new Uint8Array(Buffer.from(data, "base64")),
     createImage(data: Uint8Array) {
       if (data.length === 0) throw new Refused("createImage", "Image is empty");
+      checkPicture(data);
       const hash = `image-${data.length}-${data.reduce((sum, byte) => (sum * 31 + byte) | 0, 7)}`;
       document.images.set(hash, data);
       return { hash };

@@ -86,6 +86,8 @@ export class Document {
   readonly loaded = new Set<string>();
   /** Whether a variable may be so many percent of another. Figma has that since September 2026. */
   parts = true;
+  /** Whether texts know how their lines are shared out. An older Figma has no `textWrapStyle`. */
+  wraps = true;
   #last = 0;
 
   constructor(plan: Plan, fonts: readonly FontName[], measure: Measure) {

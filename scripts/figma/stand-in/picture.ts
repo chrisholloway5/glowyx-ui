@@ -312,7 +312,7 @@ export class Picture {
       `color:${this.#ink(first)}`,
       `text-align:${node.textAlignHorizontal.toLowerCase()}`,
       `white-space:${hugs ? "pre" : "pre-wrap"}`,
-      `text-wrap-style:${node.textWrapStyle.toLowerCase()}`,
+      `text-wrap-style:${(node.textWrapStyle ?? "AUTO").toLowerCase()}`,
       ...(edge && node.strokeAlign === "OUTSIDE"
         ? [`-webkit-text-stroke:${n(node.strokeWeight * 2)}px ${edge};paint-order:stroke`]
         : edge

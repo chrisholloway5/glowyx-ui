@@ -184,7 +184,7 @@ export async function makeBench(ruler: Ruler) {
     figma,
     variable: () => undefined,
     about: () => undefined,
-    picture: () => figma.createImage(new Uint8Array([1])).hash,
+    picture: () => figma.createImage(new Uint8Array([0x47, 0x49, 0x46])).hash,
   };
   const pen = new Pen(supply, fonts, new Map(), "both");
   const draw = async (kit: KitFrame): Promise<FrameNode> => {

@@ -337,7 +337,7 @@ export class Pen {
     node.textTruncation = kit.cut ? "ENDING" : "DISABLED";
     if (kit.cut) node.maxLines = kit.cut;
     const wrap = kit.wrap ?? "AUTO";
-    if (node.textWrapStyle !== wrap) node.textWrapStyle = wrap;
+    if (node.textWrapStyle !== undefined && node.textWrapStyle !== wrap) node.textWrapStyle = wrap;
     if (kit.across === "HUG") node.textAutoResize = "WIDTH_AND_HEIGHT";
     else {
       node.textAutoResize = "HEIGHT";

@@ -86,6 +86,43 @@ describe("the stand-in refuses what Figma refuses", () => {
     expect(() => figma.variables.createVariable("a.b", collection, "COLOR")).toThrow(/invalid/);
   });
 
+  it("a variable offered where its type has no place, or in the same place twice", () => {
+    const { figma } = makeStandIn();
+    const collection = figma.variables.createVariableCollection("Theme");
+    const make = (type: "COLOR" | "FLOAT" | "STRING") =>
+      figma.variables.createVariable(type.toLowerCase(), collection, type);
+    const [colour, size, font] = [make("COLOR"), make("FLOAT"), make("STRING")];
+    expect(() => {
+      colour.scopes = ["GAP"];
+    }).toThrow(/no scope of a COLOR/);
+    expect(() => {
+      font.scopes = ["FONT_SIZE"];
+    }).toThrow(/no scope of a STRING/);
+    expect(() => {
+      size.scopes = ["GAP", "GAP"];
+    }).toThrow(/twice/);
+    expect(() => {
+      colour.scopes = ["ALL_FILLS", "TEXT_FILL"];
+    }).toThrow(/ALL_FILLS can't stand beside/);
+    colour.scopes = ["ALL_FILLS", "STROKE_COLOR"];
+    size.scopes = [];
+    expect([colour.scopes, size.scopes]).toEqual([["ALL_FILLS", "STROKE_COLOR"], []]);
+  });
+
+  it("a picture with more pixels on a side than it takes, or that is none", () => {
+    const { figma } = makeStandIn();
+    const png = (width: number, height: number) => {
+      const data = new Uint8Array(33);
+      data.set([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82]);
+      new DataView(data.buffer).setUint32(16, width);
+      new DataView(data.buffer).setUint32(20, height);
+      return data;
+    };
+    expect(figma.createImage(png(4096, 1)).hash).toBeTruthy();
+    expect(() => figma.createImage(png(1, 4097))).toThrow(/too large/);
+    expect(() => figma.createImage(new Uint8Array([1, 2, 3]))).toThrow(/unsupported/);
+  });
+
   it("a part of a colour that is no part, or of what is no colour", () => {
     const { figma } = makeStandIn();
     const collection = figma.variables.createVariableCollection("Colours");

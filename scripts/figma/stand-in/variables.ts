@@ -15,12 +15,22 @@ import type { Document } from "./document.ts";
 import { Marked } from "./nodes.ts";
 import { checkColour, checkEffects, checkNumber, Refused } from "./rules.ts";
 
-const SCOPES = [
-  ...["ALL_SCOPES", "TEXT_CONTENT", "CORNER_RADIUS", "WIDTH_HEIGHT", "GAP", "ALL_FILLS"],
-  ...["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR", "STROKE_FLOAT", "EFFECT_FLOAT"],
-  ...["EFFECT_COLOR", "OPACITY", "COLOR_OPACITY", "FONT_FAMILY", "FONT_STYLE", "FONT_WEIGHT"],
-  ...["FONT_SIZE", "LINE_HEIGHT", "LETTER_SPACING", "PARAGRAPH_SPACING", "PARAGRAPH_INDENT"],
-];
+/** Where each type of variable may be offered. One that is true or false has no such places. */
+const SCOPES: Readonly<Record<VariableType, readonly string[]>> = {
+  COLOR: [
+    ...["ALL_SCOPES", "ALL_FILLS", "FRAME_FILL", "SHAPE_FILL", "TEXT_FILL"],
+    ...["STROKE_COLOR", "EFFECT_COLOR"],
+  ],
+  FLOAT: [
+    ...["ALL_SCOPES", "TEXT_CONTENT", "CORNER_RADIUS", "WIDTH_HEIGHT", "GAP", "OPACITY"],
+    ...["COLOR_OPACITY", "STROKE_FLOAT", "EFFECT_FLOAT", "FONT_WEIGHT", "FONT_SIZE"],
+    ...["LINE_HEIGHT", "LETTER_SPACING", "PARAGRAPH_SPACING", "PARAGRAPH_INDENT"],
+  ],
+  STRING: ["ALL_SCOPES", "TEXT_CONTENT", "FONT_FAMILY", "FONT_STYLE"],
+  BOOLEAN: [],
+};
+/** Each of these takes in others, and can't stand beside one of them. */
+const WIDE = { ALL_SCOPES: /./, ALL_FILLS: /^(FRAME|SHAPE|TEXT)_FILL$/ };
 const isAlias = (value: VariableValue): value is VariableAlias =>
   typeof value === "object" && "type" in value;
 const isPart = (value: VariableValue): value is ComposedColor =>
@@ -107,9 +117,13 @@ export class StandInVariable extends Marked {
   set scopes(scopes: string[]) {
     this.alive("set_scopes");
     for (const scope of scopes)
-      if (!SCOPES.includes(scope)) throw new Refused("set_scopes", `no scope: ${scope}`);
-    if (scopes.length > 1 && scopes.includes("ALL_SCOPES"))
-      throw new Refused("set_scopes", "ALL_SCOPES can't stand beside another");
+      if (!SCOPES[this.resolvedType].includes(scope))
+        throw new Refused("set_scopes", `${scope} is no scope of a ${this.resolvedType} variable`);
+    if (new Set(scopes).size < scopes.length)
+      throw new Refused("set_scopes", "the same scope is there twice");
+    for (const [wide, part] of Object.entries(WIDE))
+      if (scopes.includes(wide) && scopes.some((other) => other !== wide && part.test(other)))
+        throw new Refused("set_scopes", `${wide} can't stand beside a part of it`);
     this.#scopes = [...scopes];
   }
   setValueForMode(modeId: string, value: VariableValue): void {

@@ -1181,10 +1181,12 @@ export class StandInText extends StandInPainted {
     this.#most = value;
     this.touch();
   }
-  get textWrapStyle() {
-    return this.#wraps;
+  get textWrapStyle(): "AUTO" | "BALANCE" | "PRETTY" | undefined {
+    return this.document.wraps ? this.#wraps : undefined;
   }
   set textWrapStyle(value: "AUTO" | "BALANCE" | "PRETTY") {
+    if (!this.document.wraps)
+      throw new TypeError("Cannot add property textWrapStyle, object is not extensible");
     this.#font("set_textWrapStyle");
     this.#wraps = value;
     this.touch();
