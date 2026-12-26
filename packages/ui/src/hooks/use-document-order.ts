@@ -1,11 +1,14 @@
 "use client";
 
 import {
+  Children,
   createContext,
   createElement,
+  isValidElement,
   type ReactElement,
   type ReactNode,
   type RefCallback,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
@@ -314,10 +317,31 @@ function useReading<T>(store: Store, read: () => T): T {
 }
 
 /**
+ * A long text from a server component comes in parts. React goes on with what stands behind a part that
+ * isn't there yet, and a server, which counts as it draws, would number that first. So it asks for all
+ * parts before it begins: React waits here for one that is still to come.
+ */
+function awaitParts(children: ReactNode): void {
+  try {
+    Children.forEach(children, (child) => {
+      // What has a fallback of its own may come later than the rest.
+      if (isValidElement<{ children?: ReactNode }>(child) && child.type !== Suspense) {
+        awaitParts(child.props.children);
+      }
+    });
+  } catch (reason) {
+    // Anything else is no text, but an object that a component takes as its children.
+    if (typeof (reason as PromiseLike<unknown> | null)?.then === "function") throw reason;
+  }
+}
+
+/**
  * Goes round a text in which things are counted, such as its notes and figures. It draws nothing. One
  * inside another counts anew, or, with `kinds`, only what it names.
  */
 export function DocumentOrder({ children, kinds }: DocumentOrderProps): ReactElement {
+  // A browser goes by the elements in the page.
+  if (typeof document === "undefined") awaitParts(children);
   const [store] = useState(createStore);
   const outer = useContext(ScopeContext);
   // As a text, since an array written in place is a new one at every render.

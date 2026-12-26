@@ -1,8 +1,10 @@
+import { PassThrough } from "node:stream";
 import { act, render, screen } from "@testing-library/react";
-import { memo, type ReactNode, StrictMode, Suspense } from "react";
+import { lazy, memo, type ReactNode, StrictMode, Suspense } from "react";
 import { hydrateRoot } from "react-dom/client";
-import { renderToString } from "react-dom/server";
+import { renderToPipeableStream, renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { hasServerComponents } from "../../test/from-server.js";
 import {
   DocumentOrder,
   type OrderLookup,
@@ -253,6 +255,111 @@ describe("useDocumentOrder", () => {
     expect(numbers().slice(0, 3)).toEqual([1, 2, 3]);
     expect(numbers().at(-1)).toBe(501);
     expect(compare.mock.calls.length).toBeLessThan(10_000);
+  });
+});
+
+/** A part of a text that a server component has sent, and that is still on its way when React comes to it. */
+function onItsWay(element: ReactNode, wait = 5): ReactNode {
+  const part = lazy(
+    () =>
+      new Promise<never>((resolve) => {
+        setTimeout(() => resolve({ default: element } as never), wait);
+      }),
+  );
+  return part as unknown as ReactNode;
+}
+
+const Odd = ({ children }: { children: unknown }) => (
+  <i>{typeof children === "function" ? children() : Object.keys(children as object)}</i>
+);
+
+/** What a server sends in all. It has no document, which jsdom has. */
+async function sent(page: ReactNode): Promise<HTMLElement> {
+  vi.stubGlobal("document", undefined);
+  try {
+    const html = await new Promise<string>((resolve, reject) => {
+      let text = "";
+      const out = new PassThrough();
+      out.on("data", (chunk) => {
+        text += chunk;
+      });
+      out.on("end", () => resolve(text));
+      const { pipe } = renderToPipeableStream(page, {
+        onAllReady: () => pipe(out),
+        onError: reject,
+      });
+    });
+    vi.unstubAllGlobals();
+    const place = document.createElement("div");
+    place.innerHTML = html;
+    return place;
+  } finally {
+    vi.unstubAllGlobals();
+  }
+}
+
+// React 18 has no server components, so nothing comes to it in parts.
+describe.runIf(hasServerComponents)("a text that comes to a server in parts", () => {
+  const marks = (page: HTMLElement) =>
+    [...page.querySelectorAll("b")].map(({ textContent }) => textContent).join("");
+
+  it("is counted in its order, and a list behind it has all", async () => {
+    const page = await sent(
+      inOrder(
+        <>
+          <p>
+            <Item id="a" />
+          </p>
+          <section>
+            {onItsWay(
+              <p>
+                <Item id="b" />
+                {onItsWay(<Item id="c" />)}
+              </p>,
+              20,
+            )}
+            {onItsWay(<Item id="d" />)}
+          </section>
+          <Item id="e" />
+          <All />
+        </>,
+      ),
+    );
+    expect(marks(page)).toBe("12345");
+    expect(page.textContent).toContain("a:0 b:1 c:2 d:3 e:4");
+  });
+
+  it("doesn't wait for what has a fallback of its own", async () => {
+    let seen = "";
+    await sent(
+      inOrder(
+        <>
+          <Item id="a" />
+          <Suspense fallback={<i>Soon</i>}>{onItsWay(<Item id="b" />, 20)}</Suspense>
+          <Look
+            onRender={(found) => {
+              seen ||= (found as OrderLookup).items.map(({ id }) => id).join("");
+            }}
+          />
+        </>,
+      ),
+    );
+    expect(seen).toBe("a");
+  });
+
+  it("leaves a function and other things among the children alone", async () => {
+    const page = await sent(
+      inOrder(
+        <>
+          <Odd>{() => <Item id="a" />}</Odd>
+          <Odd>{{ made: true }}</Odd>
+          {onItsWay(<Item id="b" />)}
+          <Item id="c" />
+        </>,
+      ),
+    );
+    expect(marks(page)).toBe("123");
+    expect(page.textContent).toContain("made");
   });
 });
 
