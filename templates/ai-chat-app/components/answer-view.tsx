@@ -18,6 +18,7 @@ import {
   SourcesList,
   SourcesTrigger,
   StreamingText,
+  type StreamingTextBlock,
   ThinkingIndicator,
   ToolCall,
   ToolCallTrigger,
@@ -46,7 +47,10 @@ const statusOf: Record<Answer["state"], RunStatus> = {
 const LeaveToSave = later(() => import("./leave-to-save").then((file) => file.LeaveToSave));
 
 const none: readonly Source[] = [];
-const draw = (text: string) => <Markdown>{text}</Markdown>;
+const drawWhole = (text: string, { settled }: StreamingTextBlock) => (
+  <Markdown isOpen={!settled}>{text}</Markdown>
+);
+const drawPart = (text: string) => <Markdown isOpen>{text}</Markdown>;
 
 interface AnswerViewProps {
   chat: string;
@@ -104,7 +108,13 @@ export function AnswerView({ chat, answer, answers, isNew }: AnswerViewProps) {
             <Prose
               measure="none"
               className="max-w-[44rem]"
-              render={<StreamingText text={text} streaming={isRunning} renderMarkdown={draw} />}
+              render={
+                <StreamingText
+                  text={text}
+                  streaming={isRunning}
+                  renderMarkdown={state === "done" ? drawWhole : drawPart}
+                />
+              }
             />
           </MessageContent>
         )}

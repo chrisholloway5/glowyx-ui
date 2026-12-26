@@ -12,6 +12,7 @@ import { blocksOf } from "../../../../templates/ai-chat-app/lib/markdown.ts";
 import { piecesIn, streamOf } from "../../../../templates/ai-chat-app/lib/pieces.ts";
 import { answers } from "../../../../templates/ai-chat-app/lib/pretend/answers.ts";
 import type { Asked, Chat, Entry, Piece } from "../../../../templates/ai-chat-app/lib/types.ts";
+import { completeMarkdown, splitMarkdownBlocks } from "../../src/lib/complete-markdown.ts";
 import type { PieceOptions } from "../pieces/page.ts";
 import { needsBuild, openTemplate } from "./page.ts";
 
@@ -307,6 +308,45 @@ test.describe("what an assistant writes", () => {
     expect(blocksOf("# Learn C#")).toEqual(title(1, "Learn C#"));
     expect(blocksOf("## Learn C# ##")).toEqual(title(2, "Learn C#"));
     expect(blocksOf("### Learn ###  ")).toEqual(title(3, "Learn"));
+  });
+
+  test("shows no bare mark while it grows, wherever it stands or was stopped", () => {
+    const wordsIn = (part: unknown): string[] => {
+      if (Array.isArray(part)) return part.flatMap(wordsIn);
+      if (!part || typeof part !== "object" || ("kind" in part && part.kind === "code")) return [];
+      return "text" in part ? [String(part.text)] : Object.values(part).flatMap(wordsIn);
+    };
+    const bare = /\*|__|~~|`|\[|\|/;
+    const drawn = (text: string, isWhole = false) =>
+      splitMarkdownBlocks(text).flatMap((piece, place, all) =>
+        place < all.length - 1 || isWhole
+          ? blocksOf(piece)
+          : blocksOf(completeMarkdown(piece), true),
+      );
+    for (const { id, text } of answers) {
+      // One of them is about such marks.
+      if (wordsIn(drawn(text, true)).some((words) => bare.test(words))) continue;
+      for (let end = 1; end < text.length; end++) {
+        const shown = wordsIn(drawn(text.slice(0, end))).filter((words) => bare.test(words));
+        expect(shown, `${id} after "${text.slice(Math.max(0, end - 30), end)}"`).toEqual([]);
+      }
+    }
+  });
+
+  test("a table is one from its first word on", () => {
+    const table = blocksOf("| Day | Pressed |\n|--", true);
+    expect(table).toEqual([
+      {
+        kind: "table",
+        head: [[{ kind: "text", text: "Day" }], [{ kind: "text", text: "Pressed" }]],
+        sides: ["start", "start"],
+        rows: [],
+      },
+    ]);
+    expect(blocksOf("| Day | Pressed", true)).toEqual(table);
+    expect(blocksOf("|", true)).toEqual([]);
+    // What nothing follows any more is what it says.
+    expect(blocksOf("| Day")).toMatchObject([{ kind: "paragraph" }]);
   });
 
   test("runs nothing, loads nothing and links nowhere unsafe", async ({ page }) => {

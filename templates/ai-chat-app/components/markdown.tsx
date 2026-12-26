@@ -25,12 +25,20 @@ export const SourcesContext = createContext<{
   onOpen?: (source: Source) => void;
 }>({ sources: [] });
 
+interface MarkdownProps {
+  children: string;
+  /** Whether more may follow, or was to. */
+  isOpen?: boolean;
+}
+
 /**
  * Draws what an assistant has written. Its text is never trusted: there is no HTML in it, a link that isn't safe to
  * follow stays words, and a picture is a link, as its address would tell somebody else who reads this.
  */
-export const Markdown = memo(function Markdown({ children }: { children: string }) {
-  return blocksOf(children).map((block, place) => <BlockView key={keyOf(place)} block={block} />);
+export const Markdown = memo(function Markdown({ children, isOpen }: MarkdownProps) {
+  return blocksOf(children, isOpen).map((block, place) => (
+    <BlockView key={keyOf(place)} block={block} />
+  ));
 });
 
 /** Nothing in an answer changes its place, so the place is a name that lasts. */

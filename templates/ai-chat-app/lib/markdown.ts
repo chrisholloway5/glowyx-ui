@@ -32,12 +32,15 @@ const rule = /^ {0,3}(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/;
 const quote = /^ {0,3}>\s?/;
 const item = /^( {0,3})([-*+]|\d{1,9}[.)])(\s+)(?=\S)/;
 const divider = /^\s*(?:\|\s*)?:?-+:?\s*(?:\|\s*:?-+:?\s*)*(?:\|\s*)?$/;
+const halfDivider = /^[\s|:-]*$/;
 
-export function blocksOf(markdown: string): Block[] {
-  return read(markdown.replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n"), 0);
+/** `isOpen`: more may follow, or was to. A table that has only begun is one already, and no row of bars. */
+export function blocksOf(markdown: string, isOpen = false): Block[] {
+  const lines = markdown.replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n");
+  return read(lines, 0, isOpen);
 }
 
-function read(lines: readonly string[], depth: number): Block[] {
+function read(lines: readonly string[], depth: number, isOpen = false): Block[] {
   const blocks: Block[] = [];
   let words: string[] = [];
   const endOfText = () => {
@@ -119,6 +122,16 @@ function read(lines: readonly string[], depth: number): Block[] {
         blocks.push({ kind: "table", head: head.map((cell) => inlinesOf(cell)), sides, rows });
         continue;
       }
+    }
+
+    // A row of bars that nothing but a part of the line below it follows.
+    const isBegun = isOpen && at + 2 >= lines.length && halfDivider.test(lines[at + 1] ?? "");
+    if (isBegun && words.length === 0 && line.trimStart().startsWith("|")) {
+      const head = cellsOf(line).map((cell) => inlinesOf(cell));
+      const sides = head.map(() => "start" as const);
+      if (head.some((cell) => cell.length > 0))
+        blocks.push({ kind: "table", head, sides, rows: [] });
+      break;
     }
 
     words.push(line.replace(/^\s+/, ""));
