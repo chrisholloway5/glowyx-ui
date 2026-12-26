@@ -162,6 +162,7 @@ import chartTooltipItem from "../content/items/chart-tooltip.ts";
 import chartTooltipLinesItem from "../content/items/chart-tooltip-lines.ts";
 import chartUtilsItem from "../content/items/chart-utils.ts";
 import chartZoomItem from "../content/items/chart-zoom.ts";
+import chatNoticeItem from "../content/items/chat-notice.ts";
 import checkboxItem from "../content/items/checkbox.ts";
 import checkboxListItem from "../content/items/checkbox-list.ts";
 import checkboxTreeItem from "../content/items/checkbox-tree.ts";
@@ -205,6 +206,8 @@ import contextMenuItem from "../content/items/context-menu.ts";
 import contrastCheckItem from "../content/items/contrast-check.ts";
 import controlChartItem from "../content/items/control-chart.ts";
 import controlChartSignalsItem from "../content/items/control-chart-signals.ts";
+import conversationItem from "../content/items/conversation.ts";
+import conversationKeeperItem from "../content/items/conversation-keeper.ts";
 import conversationListItem from "../content/items/conversation-list.ts";
 import conversationListGroupsItem from "../content/items/conversation-list-groups.ts";
 import conversationMarkerItem from "../content/items/conversation-marker.ts";
@@ -638,6 +641,7 @@ import menuCloseIconItem from "../content/items/menu-close-icon.ts";
 import menubarItem from "../content/items/menubar.ts";
 import mergeClassNameItem from "../content/items/merge-class-name.ts";
 import messageItem from "../content/items/message.ts";
+import messageActionsItem from "../content/items/message-actions.ts";
 import messageEditorItem from "../content/items/message-editor.ts";
 import messageFormItem from "../content/items/message-form.ts";
 import messageFormMailItem from "../content/items/message-form-mail.ts";
@@ -1649,12 +1653,15 @@ export const items = listOf(
   agentQuestionItem,
   agentRunListItem,
   agentScreenItem,
+  chatNoticeItem,
+  conversationItem,
   conversationListItem,
   conversationMarkerItem,
   generatedImageItem,
   linkGuardItem,
   maskPainterItem,
   messageItem,
+  messageActionsItem,
   messageEditorItem,
   microphonePickerItem,
   modelMarkItem,
@@ -2095,6 +2102,7 @@ export const items = listOf(
   consentRecordItem,
   contrastCheckItem,
   controlChartSignalsItem,
+  conversationKeeperItem,
   conversationListGroupsItem,
   copyTextItem,
   correlationsItem,

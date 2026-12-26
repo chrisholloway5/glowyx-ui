@@ -5329,6 +5329,30 @@
       ]
     },
     {
+      "name": "chat-notice",
+      "type": "registry:ui",
+      "title": "Chat Notice",
+      "description": "Says in the chat that an answer failed, stopped or hit a limit, and what to do next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/chat-notice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "Holds the messages of a chat, and follows the answer as it grows.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/conversation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conversation-list",
       "type": "registry:ui",
       "title": "Conversation List",
@@ -5396,6 +5420,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:ui",
+      "title": "Message Actions",
+      "description": "The small buttons under an answer: copy, try again, good, bad, and more.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/message-actions.tsx",
           "type": "registry:ui"
         }
       ]
@@ -11337,6 +11373,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/control-chart-signals.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "conversation-keeper",
+      "type": "registry:lib",
+      "title": "Conversation Keeper",
+      "description": "Keeps what one reads in a chat where it is, and makes room for a question at the top.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/conversation-keeper.ts",
           "type": "registry:lib"
         }
       ]

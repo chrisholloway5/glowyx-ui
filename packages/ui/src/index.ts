@@ -1663,6 +1663,23 @@ export {
   type CharacterCountValue,
 } from "./components/ui/character-count.js";
 export {
+  ChatNotice,
+  ChatNoticeActions,
+  type ChatNoticeActionsProps,
+  ChatNoticeCountdown,
+  type ChatNoticeCountdownOwnProps,
+  type ChatNoticeCountdownProps,
+  ChatNoticeDescription,
+  type ChatNoticeDescriptionProps,
+  type ChatNoticeKind,
+  type ChatNoticeLabels,
+  type ChatNoticeOpenChangeDetails,
+  type ChatNoticeOwnProps,
+  type ChatNoticeProps,
+  ChatNoticeTitle,
+  type ChatNoticeTitleProps,
+} from "./components/ui/chat-notice.js";
+export {
   Checkbox,
   CheckboxGroup,
   type CheckboxGroupProps,
@@ -1999,6 +2016,25 @@ export {
   ContextMenuTrigger,
   type ContextMenuTriggerProps,
 } from "./components/ui/context-menu.js";
+export {
+  Conversation,
+  ConversationContent,
+  type ConversationContentOwnProps,
+  type ConversationContentProps,
+  ConversationHistory,
+  type ConversationHistoryOwnProps,
+  type ConversationHistoryProps,
+  ConversationJump,
+  type ConversationJumpLabels,
+  type ConversationJumpOwnProps,
+  type ConversationJumpProps,
+  type ConversationLabels,
+  type ConversationOwnProps,
+  type ConversationProps,
+  type ConversationScrollOptions,
+  type UseConversationReturn,
+  useConversation,
+} from "./components/ui/conversation.js";
 export {
   ConversationList,
   ConversationListActions,
@@ -3304,6 +3340,23 @@ export {
   type MessageTimeOwnProps,
   type MessageTimeProps,
 } from "./components/ui/message.js";
+export {
+  MessageAction,
+  MessageActionCopy,
+  type MessageActionCopyOwnProps,
+  type MessageActionCopyProps,
+  type MessageActionOwnProps,
+  type MessageActionProps,
+  MessageActionRating,
+  type MessageActionRatingOwnProps,
+  type MessageActionRatingProps,
+  MessageActionRetry,
+  type MessageActionRetryOwnProps,
+  type MessageActionRetryProps,
+  MessageActions,
+  type MessageActionsOwnProps,
+  type MessageActionsProps,
+} from "./components/ui/message-actions.js";
 export {
   MessageEditor,
   type MessageEditorOwnProps,

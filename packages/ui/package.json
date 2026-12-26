@@ -441,6 +441,10 @@
       "types": "./dist/components/charts/chart-zoom.d.ts",
       "default": "./dist/components/charts/chart-zoom.js"
     },
+    "./chat-notice": {
+      "types": "./dist/components/ui/chat-notice.d.ts",
+      "default": "./dist/components/ui/chat-notice.js"
+    },
     "./checkbox": {
       "types": "./dist/components/ui/checkbox.d.ts",
       "default": "./dist/components/ui/checkbox.js"
@@ -596,6 +600,10 @@
     "./control-chart-signals": {
       "types": "./dist/lib/control-chart-signals.d.ts",
       "default": "./dist/lib/control-chart-signals.js"
+    },
+    "./conversation": {
+      "types": "./dist/components/ui/conversation.d.ts",
+      "default": "./dist/components/ui/conversation.js"
     },
     "./conversation-list": {
       "types": "./dist/components/ui/conversation-list.d.ts",
@@ -1396,6 +1404,10 @@
     "./message": {
       "types": "./dist/components/ui/message.d.ts",
       "default": "./dist/components/ui/message.js"
+    },
+    "./message-actions": {
+      "types": "./dist/components/ui/message-actions.d.ts",
+      "default": "./dist/components/ui/message-actions.js"
     },
     "./message-editor": {
       "types": "./dist/components/ui/message-editor.d.ts",

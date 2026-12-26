@@ -34,6 +34,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { changeDetails } from "../../lib/change-details.js";
 import { formatDuration } from "../../lib/duration-format.js";
 import { runStatusIconClasses } from "../../lib/run-status.js";
 import { type Status, statusChip, statusClasses } from "../../lib/status-styles.js";
@@ -106,7 +107,7 @@ export interface ChatNoticeOpenChangeDetails {
   event: globalThis.MouseEvent;
   /** Keeps the notice open. */
   cancel(): void;
-  isCanceled: boolean;
+  readonly isCanceled: boolean;
 }
 
 export interface ChatNoticeOwnProps {
@@ -321,14 +322,7 @@ export const ChatNotice = forwardRef<HTMLDivElement, ChatNoticeProps>(function C
   }, [news, old, say]);
 
   const close = ({ nativeEvent: event }: MouseEvent) => {
-    const change: ChatNoticeOpenChangeDetails = {
-      reason: "close-press",
-      event,
-      isCanceled: false,
-      cancel() {
-        change.isCanceled = true;
-      },
-    };
+    const change = changeDetails<ChatNoticeOpenChangeDetails>("close-press", event);
     onOpenChange?.(false, change);
     if (!change.isCanceled) setClosed(what);
   };
@@ -343,7 +337,7 @@ export const ChatNotice = forwardRef<HTMLDivElement, ChatNoticeProps>(function C
         <Box
           ref={ref}
           {...props}
-          contentRef={content}
+          contentRef={content as RefObject<HTMLDivElement>}
           details={isBack ? undefined : details}
           onClose={showCloseButton && !isBack ? close : undefined}
         />
@@ -359,7 +353,7 @@ export const ChatNotice = forwardRef<HTMLDivElement, ChatNoticeProps>(function C
 
 type BoxProps = Pick<ChatNoticeOwnProps, "icon" | "details"> &
   PartProps<"div"> & {
-    contentRef: RefObject<HTMLDivElement | null>;
+    contentRef: RefObject<HTMLDivElement>;
     onClose: ((event: MouseEvent) => void) | undefined;
   };
 

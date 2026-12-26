@@ -178,6 +178,7 @@ export default {
     "MessageContent",
     "MessageFooter",
   ],
+  clientUsage: true,
   usage:
     'export function Answer({ text, answerAgain }: { text: string; answerAgain: () => Promise<void> }) {\n  return (\n    <Message from="assistant">\n      <MessageContent>{text}</MessageContent>\n      <MessageFooter className="-ms-2">\n        <MessageActions>\n          <MessageActionCopy text={text} />\n          <MessageActionRetry onRetry={answerAgain} />\n          <MessageActionRating />\n        </MessageActions>\n      </MessageFooter>\n    </Message>\n  );\n}',
   examples: [
