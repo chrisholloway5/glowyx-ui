@@ -1,0 +1,54 @@
+import { type RefObject, useEffect, useState } from "react";
+
+export interface Reading {
+  /** The question whose answer is in view, by id. */
+  id: string | null;
+  /** Whether the question itself is above the view by now. */
+  isPast: boolean;
+}
+
+/** How far below the upper edge a question counts as the one that is read, in px. */
+const LINE = 120;
+
+/** Which question of a conversation somebody is reading. `count` is how many there are. */
+export function useReading(viewport: RefObject<HTMLElement | null>, count: number): Reading {
+  const [reading, setReading] = useState<Reading>({ id: null, isPast: false });
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: it looks for the questions anew when there are others
+  useEffect(() => {
+    const box = viewport.current;
+    if (!box) return;
+    let frame = 0;
+    const look = () => {
+      frame = 0;
+      const cards = box.querySelectorAll<HTMLElement>("[data-message-id][data-from=user]");
+      const top = box.getBoundingClientRect().top;
+      // They stand in their order, so half of them are ruled out at each step.
+      let [from, to] = [0, cards.length];
+      while (from < to) {
+        const middle = (from + to) >> 1;
+        if ((cards[middle]?.getBoundingClientRect().top ?? 0) - top <= LINE) from = middle + 1;
+        else to = middle;
+      }
+      const card = cards[Math.max(0, from - 1)];
+      const id = card?.dataset.messageId ?? null;
+      const isPast = card ? card.getBoundingClientRect().bottom < top + 8 : false;
+      setReading((last) => (last.id === id && last.isPast === isPast ? last : { id, isPast }));
+    };
+    const plan = () => {
+      frame ||= requestAnimationFrame(look);
+    };
+    plan();
+    box.addEventListener("scroll", plan, { passive: true });
+    const sizes = new ResizeObserver(plan);
+    sizes.observe(box);
+    if (box.firstElementChild) sizes.observe(box.firstElementChild);
+    return () => {
+      cancelAnimationFrame(frame);
+      box.removeEventListener("scroll", plan);
+      sizes.disconnect();
+    };
+  }, [viewport, count]);
+
+  return reading;
+}

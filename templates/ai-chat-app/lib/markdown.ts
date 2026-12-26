@@ -1,0 +1,350 @@
+/*
+ * Reads the Markdown that an assistant writes into a tree, which components/markdown.tsx draws. There is no HTML in that
+ * tree and no way to put any in: a tag in the text is letters like all others.
+ */
+
+export type Inline =
+  | { kind: "text"; text: string }
+  | { kind: "code"; text: string }
+  | { kind: "strong" | "em" | "del"; inside: Inline[] }
+  /** The address as it was written: whether it is safe is asked where the link is drawn. */
+  | { kind: "link"; href: string; inside: Inline[] }
+  | { kind: "source"; index: number }
+  | { kind: "break" };
+
+export type Block =
+  | { kind: "paragraph"; inside: Inline[] }
+  | { kind: "heading"; level: number; inside: Inline[] }
+  | { kind: "code"; language: string; text: string }
+  | { kind: "quote"; inside: Block[] }
+  | { kind: "list"; start: number | null; items: Block[][] }
+  | { kind: "table"; head: Inline[][]; sides: ("start" | "center" | "end")[]; rows: Inline[][][] }
+  | { kind: "rule" };
+
+/** How deep a list or a quote can stand in another. What is deeper is text, so that nobody can choke the page. */
+const DEEP = 8;
+
+const fence = /^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)[^`]*$/;
+const heading = /^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$/;
+const rule = /^ {0,3}(?:(?:\*\s*){3,}|(?:-\s*){3,}|(?:_\s*){3,})$/;
+const quote = /^ {0,3}>\s?/;
+const item = /^( {0,3})([-*+]|\d{1,9}[.)])(\s+)(?=\S)/;
+const divider = /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
+
+export function blocksOf(markdown: string): Block[] {
+  return read(markdown.replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n"), 0);
+}
+
+function read(lines: readonly string[], depth: number): Block[] {
+  const blocks: Block[] = [];
+  let words: string[] = [];
+  const endOfText = () => {
+    if (words.length > 0) blocks.push({ kind: "paragraph", inside: inlinesOf(words.join("\n")) });
+    words = [];
+  };
+
+  for (let at = 0; at < lines.length; at++) {
+    const line = lines[at] ?? "";
+    if (!line.trim()) {
+      endOfText();
+      continue;
+    }
+
+    const [, marks = "", language = ""] = fence.exec(line) ?? [];
+    if (marks) {
+      endOfText();
+      const inside: string[] = [];
+      const isEnd = (text: string) =>
+        text.trim().length >= marks.length &&
+        !text
+          .trim()
+          .split(marks[0] ?? "")
+          .join("");
+      for (at++; at < lines.length && !isEnd(lines[at] ?? ""); at++) inside.push(lines[at] ?? "");
+      blocks.push({ kind: "code", language: language.toLowerCase(), text: inside.join("\n") });
+      continue;
+    }
+
+    const title = heading.exec(line);
+    if (title) {
+      endOfText();
+      blocks.push({
+        kind: "heading",
+        level: title[1]?.length ?? 1,
+        inside: inlinesOf(title[2] ?? ""),
+      });
+      continue;
+    }
+
+    if (rule.test(line)) {
+      endOfText();
+      blocks.push({ kind: "rule" });
+      continue;
+    }
+
+    if (depth < DEEP && quote.test(line)) {
+      endOfText();
+      const inside: string[] = [];
+      for (; at < lines.length && quote.test(lines[at] ?? ""); at++)
+        inside.push((lines[at] ?? "").replace(quote, ""));
+      at--;
+      blocks.push({ kind: "quote", inside: read(inside, depth + 1) });
+      continue;
+    }
+
+    if (depth < DEEP && item.test(line)) {
+      endOfText();
+      const [list, last] = readList(lines, at, depth);
+      blocks.push(list);
+      at = last;
+      continue;
+    }
+
+    if (words.length === 0 && line.includes("|") && divider.test(lines[at + 1] ?? "")) {
+      const head = cellsOf(line);
+      const sides = cellsOf(lines[at + 1] ?? "").map((cell) =>
+        cell.endsWith(":") ? (cell.startsWith(":") ? "center" : "end") : "start",
+      );
+      if (head.length === sides.length) {
+        const rows: Inline[][][] = [];
+        for (at += 2; at < lines.length && (lines[at] ?? "").includes("|"); at++) {
+          const cells = cellsOf(lines[at] ?? "");
+          rows.push(head.map((_, column) => inlinesOf(cells[column] ?? "")));
+        }
+        at--;
+        blocks.push({ kind: "table", head: head.map(inlinesOf), sides, rows });
+        continue;
+      }
+    }
+
+    words.push(line.replace(/^\s+/, ""));
+  }
+  endOfText();
+  return blocks;
+}
+
+/** The list that begins in this line, and the line that it ends in. */
+function readList(lines: readonly string[], from: number, depth: number): [Block, number] {
+  const kindOf = (mark: string) => (/\d/.test(mark) ? mark.slice(-1) : mark);
+  const [, , first = ""] = item.exec(lines[from] ?? "") ?? [];
+  const items: string[][] = [];
+  let room = 0;
+  let last = from;
+  for (let at = from; at < lines.length; at++) {
+    const line = lines[at] ?? "";
+    const mark = item.exec(line);
+    const indent = line.search(/\S/);
+    if (indent < 0) {
+      // A blank line ends the list, unless something of it follows.
+      const next = lines[at + 1] ?? "";
+      const isMore =
+        next.search(/\S/) >= room || kindOf(item.exec(next)?.[2] ?? "") === kindOf(first);
+      if (!isMore) break;
+      items.at(-1)?.push("");
+    } else if (mark && (items.length === 0 || indent < room)) {
+      if (kindOf(mark[2] ?? "") !== kindOf(first)) break;
+      // Text that stands far to the right of its mark is still text, and no block of code.
+      room = (mark[1]?.length ?? 0) + (mark[2]?.length ?? 0) + Math.min(mark[3]?.length ?? 1, 4);
+      items.push([line.slice(room).trimStart()]);
+    } else if (indent >= room) {
+      items.at(-1)?.push(line.slice(room));
+    } else if (
+      lines[at - 1]?.trim() &&
+      !fence.test(line) &&
+      !heading.test(line) &&
+      !quote.test(line)
+    ) {
+      // The rest of a sentence that somebody didn't indent.
+      items.at(-1)?.push(line.trimStart());
+    } else break;
+    last = at;
+  }
+  const start = /^\d/.test(first) ? Number.parseInt(first, 10) : null;
+  return [{ kind: "list", start, items: items.map((each) => read(each, depth + 1)) }, last];
+}
+
+/** The cells of a row. A bar with a backslash before it, or in code, is a letter. */
+function cellsOf(line: string): string[] {
+  const cells: string[] = [""];
+  let isCode = false;
+  const text = line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/(?<!\\)\|$/, "");
+  for (let at = 0; at < text.length; at++) {
+    const letter = text[at] ?? "";
+    if (letter === "`") isCode = !isCode;
+    if (letter === "\\" && text[at + 1] === "|") {
+      cells[cells.length - 1] += "|";
+      at++;
+    } else if (letter === "|" && !isCode) cells.push("");
+    else cells[cells.length - 1] += letter;
+  }
+  return cells.map((cell) => cell.trim());
+}
+
+const special = /[\\`*_~[!<\n]|https?:\/\//g;
+const marksOf = /(\*\*|__|~~|\*|_)/y;
+const link =
+  /!?\[((?:[^[\]\\]|\\.|\[[^[\]]*\])*)\]\(\s*<?([^\s<>()]*(?:\([^\s()]*\)[^\s<>()]*)*)>?(?:\s+["'(][^)]*)?\s*\)/y;
+const source = /\[\^(\d{1,4})\]/y;
+const bareLink = /https?:\/\/[^\s<>"'`]+/y;
+const angled = /<(https?:\/\/[^\s<>]+|[\w.+-]+@[\w-]+\.[\w.-]+)>/y;
+const lineBreak = /<br\s*\/?>/iy;
+
+const matchAt = (pattern: RegExp, text: string, at: number) => {
+  pattern.lastIndex = at;
+  return pattern.exec(text);
+};
+const isWord = (letter: string | undefined) => letter !== undefined && /[\p{L}\p{N}]/u.test(letter);
+
+export function inlinesOf(text: string, depth = 0): Inline[] {
+  const parts: Inline[] = [];
+  let words = "";
+  const add = (part?: Inline) => {
+    if (words) parts.push({ kind: "text", text: words });
+    words = "";
+    if (part) parts.push(part);
+  };
+  /** Marks that have no other one after this place, so that nobody looks for it again and again. */
+  const alone = new Set<string>();
+
+  let at = 0;
+  while (at < text.length) {
+    special.lastIndex = at;
+    const next = special.exec(text)?.index ?? text.length;
+    words += text.slice(at, next);
+    at = next;
+    if (at >= text.length) break;
+    const letter = text[at] ?? "";
+
+    if (letter === "\\") {
+      const after = text[at + 1] ?? "";
+      if (after === "\n") add({ kind: "break" });
+      else words += /[!-/:-@[-`{-~]/.test(after) ? after : `\\${after}`;
+      at += 2;
+      continue;
+    }
+
+    if (letter === "\n") {
+      if (/ {2,}$/.test(words)) {
+        words = words.trimEnd();
+        add({ kind: "break" });
+      } else words += " ";
+      at++;
+      continue;
+    }
+
+    if (letter === "`") {
+      const marks = /^`+/.exec(text.slice(at, at + 40))?.[0] ?? "`";
+      const end = alone.has(marks) ? -1 : endOfCode(text, marks, at + marks.length);
+      if (end < 0) {
+        alone.add(marks);
+        words += marks;
+        at += marks.length;
+      } else {
+        add({ kind: "code", text: text.slice(at + marks.length, end).replace(/^ (.+) $/, "$1") });
+        at = end + marks.length;
+      }
+      continue;
+    }
+
+    if (letter === "[" || letter === "!") {
+      const cited = matchAt(source, text, at);
+      if (cited) {
+        // Behind the last word without a space, so that it never begins a line.
+        words = words.trimEnd();
+        add({ kind: "source", index: Number(cited[1]) });
+        at += cited[0].length;
+        continue;
+      }
+      const found = depth < DEEP ? matchAt(link, text, at) : null;
+      if (found) {
+        // A picture is named and linked, and never loaded: its address can tell others who reads this.
+        const inside = inlinesOf(found[1] || found[2] || "", depth + 1).filter(
+          ({ kind }) => kind !== "link" && kind !== "source",
+        );
+        add({ kind: "link", href: found[2] ?? "", inside });
+        at += found[0].length;
+        continue;
+      }
+    }
+
+    if (letter === "<") {
+      const broken = matchAt(lineBreak, text, at);
+      const address = broken ? null : matchAt(angled, text, at);
+      if (broken) add({ kind: "break" });
+      if (address?.[1]) {
+        const href = address[1].includes("://") ? address[1] : `mailto:${address[1]}`;
+        add({ kind: "link", href, inside: [{ kind: "text", text: address[1] }] });
+      }
+      const length = (broken ?? address)?.[0].length ?? 0;
+      if (length > 0) {
+        at += length;
+        continue;
+      }
+    }
+
+    if (letter === "h") {
+      const [found = ""] = matchAt(bareLink, text, at) ?? [];
+      // The full stop belongs to the sentence, and a bracket that was opened before it, too.
+      let address = found.replace(/[.,;:!?*_~]+$/, "");
+      if (address.endsWith(")") && !address.includes("(")) address = address.slice(0, -1);
+      add({ kind: "link", href: address, inside: [{ kind: "text", text: address }] });
+      at += address.length;
+      continue;
+    }
+
+    const [marks = ""] = matchAt(marksOf, text, at) ?? [];
+    if (marks && depth < DEEP) {
+      const end = alone.has(marks) ? -1 : endOfMarks(text, marks, at);
+      if (end > 0) {
+        const kind = marks === "~~" ? "del" : marks.length === 2 ? "strong" : "em";
+        add({ kind, inside: inlinesOf(text.slice(at + marks.length, end), depth + 1) });
+        at = end + marks.length;
+        continue;
+      }
+      if (end < 0) alone.add(marks);
+      words += marks;
+      at += marks.length;
+      continue;
+    }
+
+    words += letter;
+    at++;
+  }
+  add();
+  return parts;
+}
+
+function endOfCode(text: string, marks: string, from: number): number {
+  for (let end = text.indexOf(marks, from); end >= 0; end = text.indexOf(marks, end + 1)) {
+    if (text[end + marks.length] !== "`" && text[end - 1] !== "`") return end;
+  }
+  return -1;
+}
+
+/** Where what these marks open ends: 0 when they open nothing, and -1 when nothing after them closes any. */
+function endOfMarks(text: string, marks: string, at: number): number {
+  const first = text[at + marks.length];
+  if (!first || /\s/.test(first)) return 0;
+  // Within a word they are a part of it, as in snake_case.
+  if (marks.startsWith("_") && isWord(text[at - 1])) return 0;
+  let end = text.indexOf(marks, at + marks.length + 1);
+  for (; end >= 0; end = text.indexOf(marks, end + 1)) {
+    const before = text[end - 1] ?? "";
+    const after = text[end + marks.length];
+    if (/\s/.test(before) || before === "\\") continue;
+    if (marks.startsWith("_") && isWord(after)) continue;
+    if (marks.length === 1) {
+      // One of two, which are another mark.
+      if (after === marks) {
+        end++;
+        continue;
+      }
+      if (before === marks) continue;
+    } else if (after === marks[0]) end++;
+    return end;
+  }
+  return -1;
+}
