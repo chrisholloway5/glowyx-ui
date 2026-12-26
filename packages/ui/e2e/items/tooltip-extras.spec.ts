@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/tooltip-extras.fixture");
 
@@ -22,10 +22,6 @@ async function box(locator: Locator) {
     y: y + height / 2,
   };
 }
-
-/** Waits until it stands still: it scales in. */
-const settled = (locator: Locator) =>
-  locator.evaluate((element) => Promise.all(element.getAnimations().map((each) => each.finished)));
 
 /** The arrow reaches from the tooltip towards the trigger, at its middle, and stops before its focus ring. */
 async function expectPoints(

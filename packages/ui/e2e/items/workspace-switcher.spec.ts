@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { settled } from "../support.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("workspace-switcher");
@@ -25,9 +26,6 @@ const isUnseen = (part: Locator) =>
     ).getBoundingClientRect();
     return width <= 1 && height <= 1;
   });
-/** Waits until the panel no longer moves. */
-const atRest = (part: Locator) =>
-  part.evaluate((el) => Promise.all(el.getAnimations().map((each) => each.finished)));
 
 test("the keyboard switches, and the focus is on the new name", { tag: "@engines" }, async ({
   page,
@@ -105,7 +103,7 @@ test.describe("with a finger", () => {
     const trigger = await open(page, "Many");
     await trigger.tap();
     await expect(panel(page)).toBeVisible();
-    await atRest(panel(page));
+    await settled(panel(page));
     // A field with the focus would bring the keyboard up, over half of the list.
     expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe("INPUT");
     await option(page, "Team 1").tap();
@@ -125,7 +123,7 @@ test("folded, only the picture stays, named by a tooltip, and the panel opens be
   await trigger.click();
   await expect(page.locator("[data-slot=tooltip-content]")).toBeHidden();
   await expect(option(page, /Lakeside/)).toBeVisible();
-  await atRest(panel(page));
+  await settled(panel(page));
   const beside = await boxOf(panel(page));
   expect(beside.x).toBeGreaterThan(box.right);
   expect(beside.width).toBeGreaterThanOrEqual(256);
@@ -161,7 +159,7 @@ test("a link is followed by a click, by Enter and by letting the mouse go on it"
   await page.mouse.move(...(await middle(trigger)));
   await page.mouse.down();
   await expect(option(page, /Harbour/)).toBeVisible();
-  await atRest(panel(page));
+  await settled(panel(page));
   await page.mouse.move(...(await middle(option(page, /Harbour/))), { steps: 6 });
   await expect(option(page, /Harbour/)).toHaveAttribute("data-highlighted", "");
   await page.mouse.up();
@@ -195,7 +193,7 @@ for (const width of [220, 280, 320]) {
     expect(help.right).toBeLessThanOrEqual(width);
     await trigger.click();
     await expect(option(page, /^W+/)).toBeVisible();
-    await atRest(panel(page));
+    await settled(panel(page));
     const { x, right } = await boxOf(panel(page));
     expect(x).toBeGreaterThanOrEqual(0);
     expect(right).toBeLessThanOrEqual(width);
@@ -211,7 +209,7 @@ for (const dir of ["ltr", "rtl"] as const) {
     const trigger = await open(page, "Many", { dir });
     await trigger.click();
     await expect(option(page, "Team 1")).toBeVisible();
-    await atRest(panel(page));
+    await settled(panel(page));
     for (const row of [option(page, /الميناء/), option(page, "Team 1")]) {
       const picture = await boxOf(row.locator("[data-slot=avatar]"));
       const name = await boxOf(row.locator("[data-slot=workspace-switcher-item-name]"));

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { test as withClipboard } from "../clipboard.js";
+import { settled } from "../support.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("mentions-input");
@@ -98,8 +99,6 @@ test("the list stands below the sign, and above it where there is no room", {
   tag: "@engines",
 }, async ({ page }) => {
   const popup = page.locator("[data-slot=mentions-input-list]");
-  const settle = () =>
-    popup.evaluate((el) => Promise.all(el.getAnimations().map((each) => each.finished)));
   const place = async (name: string) => {
     const found = await page.locator(`[data-slot=${name}]`).boundingBox();
     if (!found) throw new Error(`no ${name}`);
@@ -110,7 +109,7 @@ test("the list stands below the sign, and above it where there is no room", {
   await box(page).click();
   await page.keyboard.type("Who is it, @");
   await expect(list(page)).toBeVisible();
-  await settle();
+  await settled(popup);
   let [sign, at] = [await place("mentions-input-place"), await place("mentions-input-list")];
   expect(sign.x).toBeGreaterThan(80);
   expect(at.x).toBeCloseTo(sign.x, 0);
@@ -121,7 +120,7 @@ test("the list stands below the sign, and above it where there is no room", {
   await box(page).click();
   await page.keyboard.type("@");
   await expect(list(page)).toBeVisible();
-  await settle();
+  await settled(popup);
   [sign, at] = [await place("mentions-input-place"), await place("mentions-input-list")];
   expect(Math.abs(sign.y - (at.y + at.height) - 6)).toBeLessThanOrEqual(0.5);
 });

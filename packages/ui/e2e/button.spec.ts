@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture, srOnly } from "./support.js";
+import { fixture, settled, srOnly } from "./support.js";
 
 const open = fixture("button", srOnly);
 
@@ -111,8 +111,8 @@ test("a button passes under a sticky header", async ({ page }) => {
 
 /** The fill of the button with this test id and what a press lays over it, once they stand still. */
 async function fill(page: Page, id: string) {
-  return page.getByTestId(id).evaluate(async (el) => {
-    await Promise.all(el.getAnimations().map((animation) => animation.finished));
+  await settled(page);
+  return page.getByTestId(id).evaluate((el) => {
     const { backgroundColor, boxShadow, textDecorationLine } = getComputedStyle(el);
     const press = /[^,]*\([^)]*\)[^,]* 0px 0px 0px 999px inset/.exec(boxShadow)?.[0].trim();
     // An icon has nothing to underline.

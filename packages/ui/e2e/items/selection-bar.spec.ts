@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/selection-bar.fixture");
 
@@ -28,10 +28,6 @@ const parts = (page: Page, id: string) => {
         ),
   };
 };
-
-/** Once it has stopped moving. */
-const settled = (bar: Locator) =>
-  bar.evaluate((el) => Promise.all(el.getAnimations().map(({ finished }) => finished)));
 
 test("what doesn't fit is in the menu, in order, and comes back when there is room", async ({
   page,

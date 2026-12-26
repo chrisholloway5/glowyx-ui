@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { type Page, test } from "@playwright/test";
+import { type Locator, type Page, test } from "@playwright/test";
 import { build, type Rolldown } from "vite";
 
 const here = import.meta.dirname;
@@ -31,15 +31,24 @@ export const srOnly =
   ".sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}";
 
 /**
- * Waits until nothing on the page moves any more. An animation that is stopped refuses its promise,
- * and another may stand in its place, so it is asked again until there is none.
+ * Waits until nothing on the page moves any more but what never ends, such as a spinner; with a
+ * part of the page, until that is shown first. An animation that is stopped refuses its promise, and
+ * another may stand in its place, so it is asked again until there is none.
  */
-export const settled = (page: Page) =>
-  page.evaluate(async () => {
+export async function settled(what: Page | Locator) {
+  if ("waitFor" in what) await what.waitFor();
+  await ("waitFor" in what ? what.page() : what).evaluate(async () => {
     await new Promise(requestAnimationFrame);
-    const moving = () => document.getAnimations().filter((one) => one.playState === "running");
+    const moving = () =>
+      document
+        .getAnimations()
+        .filter(
+          (one) =>
+            one.playState === "running" && one.effect?.getComputedTiming().endTime !== Infinity,
+        );
     while (moving().length > 0) await Promise.allSettled(moving().map((one) => one.finished));
   });
+}
 
 /** A CSS colour, such as `var(--ring)` or `GrayText`, as this page computes it. */
 export function computedColor(page: Page, color: string): Promise<string> {

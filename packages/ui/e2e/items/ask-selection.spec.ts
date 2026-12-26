@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { settled } from "../support.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("ask-selection");
@@ -57,9 +58,7 @@ const boxes = async (page: Page) => {
 };
 /** Where it stands once it has come in. */
 async function boxOf(locator: Locator) {
-  await locator.evaluate((element) =>
-    Promise.all(element.getAnimations().map((animation) => animation.finished)),
-  );
+  await settled(locator);
   const box = await locator.boundingBox();
   if (!box) throw new Error("It isn't drawn.");
   return box;

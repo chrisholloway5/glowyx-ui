@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { settled } from "../support.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("language-switcher");
@@ -23,8 +24,6 @@ const boxOf = async (part: Locator) => {
   if (!box) throw new Error("It has no box");
   return { ...box, right: box.x + box.width, bottom: box.y + box.height };
 };
-const atRest = (part: Locator) =>
-  part.evaluate((el) => Promise.all(el.getAnimations().map((each) => each.finished)));
 
 test("the keyboard chooses a language, and the button says it", { tag: "@engines" }, async ({
   page,
@@ -63,7 +62,7 @@ test("a name from right to left begins at its own side, and every code at the en
     await open(page, "Links", { dir });
     await button(page).click();
     const menu = page.getByRole("menu");
-    await atRest(menu);
+    await settled(menu);
     const inside = async (name: string) => {
       const item = menu.getByRole("menuitem", { name });
       const [text, code] = await Promise.all([
@@ -127,7 +126,7 @@ test("many links, by a press that began on the button", { tag: "@engines" }, asy
   await page.mouse.down();
   const danish = page.getByRole("option", { name: "Dansk" });
   await expect(danish).toBeVisible();
-  await atRest(page.locator("[data-slot=combobox-content]"));
+  await settled(page.locator("[data-slot=combobox-content]"));
   // Longer than a click takes: only then a release counts as a choice.
   await page.waitForTimeout(500);
   const to = await boxOf(danish);
@@ -192,7 +191,7 @@ test.describe("the offer", () => {
     const before = await boxOf(page.getByRole("button", { name: "In the page" }));
     await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
     await expect(offer(page)).toBeVisible();
-    await atRest(offer(page));
+    await settled(offer(page));
     expect(await boxOf(page.getByRole("button", { name: "In the page" }))).toEqual(before);
     expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
     const [bar, line] = [await boxOf(button(page)), await boxOf(offer(page))];

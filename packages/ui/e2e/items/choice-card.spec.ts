@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { fixture, settled } from "../support.js";
 
 const open = fixture("../items/choice-card.fixture");
 
@@ -57,11 +57,11 @@ test("marking a text with the mouse chooses nothing, and neither does a link", a
 });
 
 /** What a card looks like, without its place and size, once its ring and colours have come or gone. */
-const look = (page: Page, id: string) =>
-  page.getByTestId(id).evaluate(async (control) => {
+const look = async (page: Page, id: string) => {
+  await settled(page);
+  return page.getByTestId(id).evaluate((control) => {
     const card = control.closest("[data-slot=choice-card]") as HTMLElement;
     const title = card.querySelector("[data-slot=choice-card-title]") as HTMLElement;
-    await Promise.all(card.getAnimations().map((animation) => animation.finished));
     const { borderColor, backgroundColor, boxShadow, cursor, opacity } = getComputedStyle(card);
     return [
       borderColor,
@@ -72,6 +72,7 @@ const look = (page: Page, id: string) =>
       getComputedStyle(title).opacity,
     ];
   });
+};
 
 test("what is on or disabled inside of a card is no state of the card", async ({ page }) => {
   await open(page);
