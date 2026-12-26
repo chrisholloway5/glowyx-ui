@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-shield",
+  "title": "Window frame with shield",
+  "category": "buildings",
+  "tags": [
+    "window protection",
+    "safe window",
+    "window security",
+    "insured window",
+    "glazing protection",
+    "safe glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-shield" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "window-frame-lock",
+  "title": "Window frame with lock",
+  "category": "buildings",
+  "tags": [
+    "private window",
+    "locked window",
+    "protected window",
+    "secure window",
+    "private glazing",
+    "locked glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-lock" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

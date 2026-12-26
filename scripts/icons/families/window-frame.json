@@ -1,0 +1,27 @@
+{
+  "id": "window-frame",
+  "title": "Window frame",
+  "category": "buildings",
+  "names": ["window", "glazing"],
+  "shapes": [{ "part": "window-frame" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "heart",
+    "shield",
+    "clock",
+    "snow",
+    "lock",
+    "sun"
+  ],
+  "own": {
+    "lock": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    }
+  }
+}
