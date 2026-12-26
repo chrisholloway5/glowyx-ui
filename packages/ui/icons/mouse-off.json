@@ -1,0 +1,14 @@
+{
+  "id": "mouse-off",
+  "title": "Mouse off",
+  "category": "devices",
+  "tags": [
+    "no computer mouse",
+    "computer mouse disabled",
+    "turn off computer mouse",
+    "without computer mouse",
+    "no pointer",
+    "pointer disabled"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "slash" }]
+}
