@@ -1,0 +1,8 @@
+{
+  "id": "hard-hat",
+  "title": "Hard hat",
+  "category": "construction",
+  "names": ["safety helmet", "construction site"],
+  "shapes": [{ "part": "hard-hat" }],
+  "badges": ["plus", "check", "x", "alert", "user", "star", "shield", "search", "info"]
+}

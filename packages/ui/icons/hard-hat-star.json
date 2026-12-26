@@ -1,0 +1,14 @@
+{
+  "id": "hard-hat-star",
+  "title": "Hard hat with star",
+  "category": "construction",
+  "tags": [
+    "favorite safety helmet",
+    "featured safety helmet",
+    "best safety helmet",
+    "rate safety helmet",
+    "favorite construction site",
+    "featured construction site"
+  ],
+  "shapes": [{ "part": "hard-hat" }, { "part": "badge-star" }]
+}
