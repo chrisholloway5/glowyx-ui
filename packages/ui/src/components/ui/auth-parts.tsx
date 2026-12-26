@@ -275,7 +275,9 @@ const wrapping = (address: string) => {
       {address.slice(0, end)}
       {end > 0 && <wbr />}
       {/* A block of its own, or it would break at the hyphen of a long domain before that. */}
-      <span className="inline-block max-w-full">{address.slice(end)}</span>
+      <span data-slot="auth-address-domain" className="inline-block max-w-full">
+        {address.slice(end)}
+      </span>
     </>
   );
 };
@@ -461,7 +463,7 @@ export const AuthLegal = forwardRef<HTMLElement, AuthLegalProps>(function AuthLe
     "p",
     "auth-legal",
     cn(
-      "wrap-anywhere max-w-88 text-pretty text-start text-muted-foreground text-xs leading-5 group-data-[words=center]/auth-page:text-balance group-data-[words=center]/auth-page:text-center",
+      "wrap-anywhere w-full max-w-88 text-pretty text-start text-muted-foreground text-xs leading-5 group-data-[words=center]/auth-page:text-balance group-data-[words=center]/auth-page:text-center",
       "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",
     ),
     props,
