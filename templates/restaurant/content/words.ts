@@ -202,6 +202,8 @@ export const book = {
     code: "Booking",
     link: "Copy the link to this booking",
     calendar: "Into my calendar",
+    /** In its place, once the evening has gone by. */
+    over: "It has gone by",
     move: "Take another time",
     give: "Give the table back",
     sure: "Give this table back?",
@@ -223,6 +225,10 @@ export const evenings = {
   price: "a guest",
   includes: "With it:",
   until: "until",
+  calendar: "Calendar",
+  /** In its place, once an evening has ended. */
+  over: "Over",
+  /** What a screen reader hears: which one. */
   calendarNamed: (name: string, day: string) => `Put ${name} on ${day} into my calendar`,
   write: "Ask for a chair",
   writeNamed: (name: string, day: string) => `Ask for a chair at ${name} on ${day}`,

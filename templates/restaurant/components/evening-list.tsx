@@ -1,16 +1,6 @@
 "use client";
 
-import {
-  buttonVariants,
-  DateTile,
-  downloadFile,
-  IconButton,
-  type InstantLike,
-  icsBlob,
-  toIcs,
-  useNow,
-} from "glowyx-ui";
-import { CalendarPlus } from "lucide-react";
+import { AddToCalendar, buttonVariants, DateTile, type InstantLike, useNow } from "glowyx-ui";
 import { hours, money } from "@/content/house";
 import { site } from "@/content/site";
 import { evenings } from "@/content/words";
@@ -21,18 +11,15 @@ import { type Night, nextEvenings } from "@/lib/tables";
 import { LeaderLine } from "./leader-line";
 import { Ornament } from "./ornament";
 
-function putIntoCalendar({ id, day, name, about, start, end }: Night) {
-  const event = {
-    id: `${id}-${day}`,
-    title: `${name}, ${site.name}`,
-    start,
-    end,
-    description: about,
-    location: whereWeAre,
-  };
-  const text = toIcs([event], { domain: calendarDomain, timeZone: hours.timeZone });
-  downloadFile(icsBlob(text), `${id}-${day}.ics`);
-}
+const eventOf = ({ id, day, name, about, start, end }: Night) => ({
+  id: `${id}-${day}`,
+  title: `${name}, ${site.name}`,
+  start,
+  end,
+  timeZone: hours.timeZone,
+  description: about,
+  location: whereWeAre,
+});
 
 export interface EveningListProps {
   /** When the page was made. The reader's own clock counts as soon as it is known. */
@@ -95,25 +82,29 @@ export function EveningList({ now: made, most, short = false }: EveningListProps
         <p className="mt-1 text-pretty text-muted-foreground text-sm">
           {evenings.includes} {includes}. {wholeHouse && evenings.whole}
         </p>
-        <ul className="mt-6 grid w-full max-w-lg gap-1 text-start">
+        <ul className="mt-6 grid w-full max-w-lg gap-1 text-start max-sm:gap-5">
           {nights.slice(0, DATES).map((night) => {
             const long = sayDay(night.day);
             const subject = encodeURIComponent(evenings.letter(name, long));
             return (
               <li key={night.day}>
                 <LeaderLine
-                  className="items-center flex-wrap [&>[aria-hidden]]:translate-y-1.5 max-sm:[&>[aria-hidden]]:hidden"
+                  className="flex-wrap items-center max-sm:flex-col max-sm:gap-1 [&>[aria-hidden]]:translate-y-1.5 max-sm:[&>[aria-hidden]]:hidden max-sm:[&>span]:ms-0"
                   name={
                     <span className="whitespace-nowrap font-serif text-lg sm:text-xl">{long}</span>
                   }
                   end={
                     <span className="flex items-center gap-1">
-                      <IconButton
-                        label={evenings.calendarNamed(name, long)}
-                        onClick={() => putIntoCalendar(night)}
-                      >
-                        <CalendarPlus />
-                      </IconButton>
+                      <AddToCalendar
+                        event={eventOf(night)}
+                        fileName={`${id}-${night.day}`}
+                        domain={calendarDomain}
+                        now={now}
+                        variant="ghost"
+                        size="sm"
+                        aria-label={evenings.calendarNamed(name, long)}
+                        labels={{ add: evenings.calendar, over: evenings.over }}
+                      />
                       <a
                         href={`mailto:${site.email}?subject=${subject}`}
                         aria-label={evenings.writeNamed(name, long)}
