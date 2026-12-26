@@ -37,7 +37,8 @@
     "code",
     "zap",
     "ban",
-    "crown"
+    "crown",
+    "dot"
   ],
   "own": {
     "clock": {
@@ -104,6 +105,7 @@
         "unwanted",
         "filter"
       ]
-    }
+    },
+    "dot": { "title": "Unread mail" }
   }
 }

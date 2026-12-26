@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-user",
+  "title": "Megaphone with person",
+  "category": "marketing",
+  "tags": [
+    "my announcement",
+    "assigned announcement",
+    "announcement owner",
+    "personal announcement",
+    "my campaign",
+    "assigned campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-user" }]
+}

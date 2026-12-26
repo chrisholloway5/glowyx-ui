@@ -29,7 +29,10 @@
     "home",
     "clock",
     "pin",
-    "lock"
+    "lock",
+    "mail",
+    "dot"
   ],
-  "inside": [8.25, 9.75]
+  "inside": [8.25, 9.75],
+  "own": { "mail": { "title": "Full mailbox" } }
 }

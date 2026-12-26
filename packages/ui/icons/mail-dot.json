@@ -1,0 +1,14 @@
+{
+  "id": "mail-dot",
+  "title": "Unread mail",
+  "category": "mail",
+  "tags": [
+    "new email",
+    "unread email",
+    "email active",
+    "email update",
+    "new message",
+    "unread message"
+  ],
+  "shapes": [{ "part": "mail" }, { "part": "badge-dot" }]
+}

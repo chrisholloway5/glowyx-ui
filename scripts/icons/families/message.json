@@ -48,7 +48,8 @@
     "flame",
     "briefcase",
     "home",
-    "pause"
+    "pause",
+    "undo"
   ],
   "inside": [12, 9.75, 1.25],
   "own": {
@@ -129,6 +130,7 @@
         "photo message",
         "media"
       ]
-    }
+    },
+    "undo": { "title": "Reply to a message" }
   }
 }
