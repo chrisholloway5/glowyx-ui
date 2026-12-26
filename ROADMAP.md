@@ -21,9 +21,9 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 17 points finished | 193 finished, 18 being made, 169 to come, 436 fonts and pairings being made |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 7 being made, 332 to come |
-| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 517 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 17 points finished | 222 finished, 10 being made, 160 to come, 436 fonts and pairings finished |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 329 to come |
+| [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 515 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
 | [0.2.1: fixes](#021-fixes) | **out, the newest** |  |
 | [0.2.0: from 46 components to 416](#020-from-46-components-to-416) | out |  |
@@ -37,11 +37,11 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +187 | +23 | **627** | 2,000 or more | 0.6.0 | 30 % `■■■□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +216 | +8 | **641** | 2,000 or more | 0.6.0 | 31 % `■■■□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +1 | 0 | **1** | 10 or more | 0.3.0 | 10 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
-| **Fonts**, without the pairings | 130 | 0 | +402 | **532** | 500 or more | 0.3.0 | 26 % `■■▨▨▨▨▨▨▨▨` |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +24 | 0 | **660** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
+| **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 500 or more | 0.3.0 | 106 % `■■■■■■■■■■` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +27 | 0 | **663** | 2,000 or more | 0.6.0 | 33 % `■■■□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | 1 % `□□□□□□□□□□` |
 | **Hooks**: small helpers for developers | 102 | +2 | +1 | **105** | 200 or more | not set | 52 % `■■■■■□□□□□` |
@@ -63,21 +63,21 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**193 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**658 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 131</summary>
+<summary>Components: 145</summary>
 
-- **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Floating Label, Key Value Editor, Mentions Input, Message Form, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Unit Input
+- **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Filter Bar, Floating Label, Key Value Editor, Mentions Input, Message Form, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Tree Select, Unit Input
 - **Dates and times:** Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Due Date, Duration Field, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Period Stepper, Time Grid, Time Range Field, Time Slots, Weekday Picker
-- **Data display:** Activity Feed, Article Parts, Avatar Group, Barcode, Contact Details, Data Table Export, Diff Viewer, Empty Illustrations, Error Illustrations, Feed, Person Parts, Question List, Quote Parts, Sortable Tree, Swipe Actions
-- **Media:** Audio Recorder, Carousel, File Preview, Image Cover, Logo, Photo Grid
-- **Navigation:** Command Palette, Language Switcher, Navigation Menu, Pull to Refresh, Route Announcer, Scroll Progress, Shortcuts Help, Synced Tabs, User Menu, Wizard, Workspace Switcher
-- **Layout:** Backdrop, Bento Grid, Section Parts
+- **Data display:** Activity Feed, Article Parts, Avatar Group, Barcode, Contact Details, Data Table Export, Diff Viewer, Empty Illustrations, Error Illustrations, Feed, Kanban, Person Parts, Question List, Quote Parts, Sortable Tree, Swipe Actions, Vote
+- **Media:** Audio Recorder, Carousel, File Preview, Image Cover, Logo, Pan Zoom, Photo Grid
+- **Navigation:** Back Link, Command Palette, Language Switcher, Mega Menu, Navigation Menu, Pull to Refresh, Route Announcer, Scroll Progress, Shortcuts Help, Synced Tabs, Task List, User Menu, Wizard, Workspace Switcher
+- **Layout:** Backdrop, Bento Grid, Masonry, Section Parts
 - **Overlays:** Action Sheet, Help Panel, Responsive Popover, Session Timeout, Tour
 - **Feedback:** Anchored Toast, Bars Loader, Dots Loader, Edit Notice, Grid Loader, Locked Content, Notification List, Password Strength, Progress Sections, Pulse Loader, Quick Exit, Status Button, Task Tray, Watermark
-- **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Attachment, Chat Notice, Conversation, Generated Label, Message Actions, Model Picker, Prompt Suggestions, Reasoning, Sources, Streaming Text, Thinking Indicator, Tool Call
-- **Commerce:** Address Check, Address Form, Bundle Picker, Cart, Delivery Estimate, Invoice, Nutrition Table, Payment Method Picker, Payment Schedule, Plan Picker, Product Filters, Product Grid, Review Form, Shipping Options, Size Guide, Store Credit, Transfer Details, Voucher
+- **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Ask Selection, Attachment, Change Review, Chat Notice, Conversation, Generated Label, Message Actions, Model Picker, Prompt Suggestions, Reasoning, Sources, Streaming Text, Thinking Indicator, Tool Call
+- **Commerce:** Address Check, Address Form, Allergen Filter, Balance Card, Bundle Picker, Cart, Delivery Estimate, Invoice, Journey Card, Nutrition Table, Payment Method Picker, Payment Schedule, Plan Picker, Product Filters, Product Grid, Review Form, Shipping Options, Size Guide, Store Credit, Transfer Details, Voucher
 - **Typography:** Blockquote, Footnotes, Heading, Heading Anchor, Icon Text, Inline Code, Numbered Clauses, Prose, Text
 
 </details>
@@ -90,31 +90,31 @@ Adjacency Matrix, Arc Diagram, Chart Export, Correlation Matrix, Drill-Down Bar 
 </details>
 
 <details>
-<summary>Effects: 14</summary>
+<summary>Effects: 16</summary>
 
 - **Text effects:** Media Text, Outline Text, Scramble Text: on hover, Split Text: order, Spoiler Text, Text Ring, Wave Text
 - **Background effects:** Media Backdrop, Pause Motion
-- **Interactive effects:** Curtain Reveal, Floating Reactions, Preview List, Scroll Stage, Sticky Cards
+- **Interactive effects:** Curtain Reveal, Floating Reactions, Preview List, Scroll Stage, Scroll Story, Sideways Scroll, Sticky Cards
 
 </details>
 
 <details>
-<summary>Animated icons: 13</summary>
+<summary>Animated icons: 18</summary>
 
-Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Animated Navigation, Animated Transfers, Cart Fill Icon, Cloud State Icon, Document State Icon, Level Icons, Message State Icon, Parcel State Icon, Sort Icon
+Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Animated Files, Animated Navigation, Animated People, Animated Transfers, Assistant State Icon, Cart Fill Icon, Cloud State Icon, Document State Icon, Level Icons, Message State Icon, Mood Face Icon, Parcel State Icon, Pie Progress Icon, Sort Icon
 
 </details>
 
 <details>
-<summary>Sections and pages for websites: 19</summary>
+<summary>Sections and pages for websites: 27</summary>
 
-- **Heroes:** Hero with a Screen Below
-- **Headers and footers:** Page Opening, Site Footer with Columns, Site Header with Menus
-- **Features:** Feature Beside a Picture, Features in a Grid, Features in Rows, Features in Tabs
+- **Heroes:** Hero with a Screen Below, Portfolio Hero
+- **Headers and footers:** Floating Site Header, Footer with Email Address, Page Opening, Page Opening with Facts, Site Footer with Columns, Site Header with Menus
+- **Features:** Feature Beside a Picture, Features in a Grid, Features in Rows, Features in Tabs, Features: Selected Work
 - **Pricing:** Pricing Cards, Pricing Table
-- **Customers and proof:** Logos in a Row, Testimonials in a Grid
+- **Customers and proof:** Logos in a Row, Single Testimonial, Testimonials in a Grid
 - **Contact and calls to action:** Call to Action in One Row, Centred Call to Action, Contact Form and Facts, Questions in One Column
-- **Articles and docs:** Changelog
+- **Articles and docs:** Article: Ending, Blog: Titles and Dates, Changelog
 - **Company and small pages:** Legal Page, Page Not Found
 
 </details>
@@ -131,6 +131,20 @@ Software Product
 
 - **Hooks:** useEventDrag, useRouterLinks
 - **Helpers without a page of their own:** ICS
+
+</details>
+
+<details>
+<summary>Fonts: 436</summary>
+
+- **Without serifs:** ABeeZee, Albert Sans, Alegreya Sans, Alumni Sans, Andika, Antonio, Anybody, Arimo, Arsenal, Asap, B612, Barlow, Cabin, Cal Sans, Cantarell, Carlito, Chivo, Commissioner, Didact Gothic, Dosis, Epilogue, Exo 2, Familjen Grotesk, Fira Sans, Fjalla One, Funnel Sans, Gabarito, Geologica, Golos Text, Host Grotesk, Inclusive Sans, Jost, Julius Sans One, Karla, Kumbh Sans, League Gothic, League Spartan, Libre Franklin, Maven Pro, Merriweather Sans, Mozilla Text, Mulish, National Park, Nunito Sans, Overpass, Oxygen, Parkinsans, Philosopher, PT Sans, Quattrocento Sans, Questrial, Radio Canada, Rajdhani, Red Hat Display, Red Hat Text, Reddit Sans, Roboto Flex, Saira, Schibsted Grotesk, Signika, Sofia Sans, Sora, Special Gothic, Spline Sans, SUSE, Teko, Tenor Sans, TikTok Sans, Titillium Web, Ubuntu Sans, Urbanist, Varela Round, Wix Madefor Text, Yanone Kaffeesatz, Ysabeau
+- **With serifs:** Alegreya, Andada Pro, Baskervville, Bona Nova, Brygada 1918, Cardo, Castoro, Crimson Pro, Domine, Eczar, Faustina, Forum, Gelasio, Gentium Plus, GFS Didot, Gloock, Ibarra Real Nova, IBM Plex Serif, IM Fell English, Inria Serif, Libertinus Serif, Libre Bodoni, Libre Caslon Display, Libre Caslon Text, Marcellus, Noticia Text, Noto Serif Display, Old Standard TT, Petrona, Piazzolla, Platypi, Prata, PT Serif, Quattrocento, Roboto Serif, Rufina, Sorts Mill Goudy, Vollkorn, Yeseva One, Young Serif, Yrsa
+- **With heavy serifs:** Aleo, Arvo, Besley, Bevan, BioRhyme, Bree Serif, Crete Round, Hepta Slab, Josefin Slab, Montagu Slab, Patua One, Podkova, Rokkitt, Ultra
+- **For code:** Anonymous Pro, Azeret Mono, B612 Mono, Chivo Mono, Cousine, Cutive Mono, DM Mono, Fira Mono, Google Sans Code, Inconsolata, Intel One Mono, Kode Mono, Lilex, M PLUS 1 Code, Major Mono Display, Nanum Gothic Coding, Overpass Mono, PT Mono, Red Hat Mono, Reddit Mono, Share Tech Mono, Sometype Mono, Spline Sans Mono, Ubuntu Sans Mono, Xanh Mono
+- **For headlines:** Allerta Stencil, Audiowide, Bangers, Berkshire Swash, Black Ops One, Bubblegum Sans, Bungee, Calistoga, Caprasimo, Chewy, Cinzel Decorative, Climate Crisis, Codystar, Comfortaa, Creepster, DynaPuff, Flow Circular, Funnel Display, Gluten, Grenze Gotisch, Handjet, Honk, Imbue, Italiana, Jacquard 24, Jersey 10, Kalnia, Lilita One, Luckiest Guy, Metal Mania, Michroma, Micro 5, Monoton, Mountains of Christmas, MuseoModerno, Nabla, Oxanium, Pirata One, Poiret One, Press Start 2P, Redacted, Righteous, Rubik Glitch, Russo One, Rye, Saira Stencil, Silkscreen, Six Caps, Sixtyfour, Sniglet, Special Elite, Special Gothic Expanded One, Staatliches, Stardos Stencil, Syncopate, Tektur, Tilt Neon, Tilt Warp, Tiny5, Titan One, Uncial Antiqua, UnifrakturMaguntia, VT323, Wallpoet
+- **Handwriting:** Alex Brush, Allura, Amatic SC, Architects Daughter, Bad Script, Ballet, Balsamiq Sans, Cabin Sketch, Comic Neue, Cookie, Courgette, Covered By Your Grace, Gloria Hallelujah, Gochi Hand, Homemade Apple, Indie Flower, Kaushan Script, Lobster, Marck Script, Merienda, Mr Dafoe, Neucha, Oleo Script, Parisienne, Patrick Hand, Pinyon Script, Playball, Playpen Sans, Playwrite DE Grund, Playwrite FR Trad, Playwrite GB S, Reenie Beanie, Rock Salt, Sacramento, Satisfy, Shadows Into Light, Tangerine, Yellowtail
+- **For other scripts than Latin:** Abhaya Libre, Abyssinica SIL, ADLaM Display, Alef, Alexandria, Almarai, Aref Ruqaa, Arima, Assistant, Atma, Bai Jamjuree, Baloo 2, Baloo Bhaina 2, Baloo Da 2, Baloo Tamma 2, Battambang, BIZ UDPGothic, BIZ UDPMincho, Black Han Sans, Cactus Classical Serif, Catamaran, Chakra Petch, Changa, Charm, Chilanka, Chiron Hei HK, Chiron Sung HK, Chonburi, David Libre, Dela Gothic One, Do Hyeon, Dongle, DotGothic16, El Messiri, Estedad, Gaegu, Galada, Gayathri, Gothic A1, Gowun Batang, Gowun Dodum, Gulzar, Hachi Maru Pop, Hahmlet, Hanuman, Hind, Hind Guntur, Hind Madurai, Hind Mysuru, Hind Siliguri, Hind Vadodara, Huninn, IBM Plex Sans Thai Looped, Itim, Jua, K2D, Kaisei Opti, Kantumruy Pro, Karantina, Karma, Kavivanar, Klee One, Kosugi Maru, Koulen, Lalezar, Lateef, LINE Seed JP, Long Cang, LXGW Marker Gothic, M PLUS 1p, Ma Shan Zheng, Mali, Mandali, Manjari, Marhey, Markazi Text, Martel, Menbere, Miriam Libre, Mitr, Modak, Mogra, Moul, Mukta Mahee, Nanum Gothic, Nanum Myeongjo, Nanum Pen Script, Noto Kufi Arabic, Noto Rashi Hebrew, Noto Sans Adlam, Noto Sans Canadian Aboriginal, Noto Sans Cherokee, Noto Sans Javanese, Noto Sans Meetei Mayek, Noto Sans Syriac, Noto Sans Thaana, Noto Sans Tifinagh, Noto Serif Armenian, Noto Serif Bengali, Noto Serif Devanagari, Noto Serif Ethiopic, Noto Serif Georgian, Noto Serif Gujarati, Noto Serif Gurmukhi, Noto Serif Hebrew, Noto Serif Kannada, Noto Serif Khmer, Noto Serif Lao, Noto Serif Malayalam, Noto Serif Oriya, Noto Serif Sinhala, Noto Serif Tamil, Noto Serif Telugu, Noto Serif Thai, Noto Serif Tibetan, Nuosu SIL, Padauk, Pridi, Prompt, Ramabhadra, Rasa, Readex Pro, Reem Kufi, RocknRoll One, Rozha One, Scheherazade New, Secular One, Shippori Mincho, Stick No Bills, Suez One, Suranna, Tajawal, Taviraj, Tiro Bangla, Tiro Devanagari Hindi, Tiro Gurmukhi, Tiro Kannada, Yaldevi, Yatra One, Yusei Magic, ZCOOL KuaiLe, ZCOOL QingKe HuangYou, ZCOOL XiaoWei, Zen Maru Gothic, Zen Old Mincho
+- **Pairings:** Amharic Pairing, Arabic Pairing, Arcade Pairing, Archive Pairing, Bengali Pairing, Chinese Pairing, Classroom Pairing, Cockpit Pairing, Company Pairing, Contrast Pairing, Deco Pairing, Diner Pairing, Handbook Pairing, Handset Pairing, Hebrew Pairing, Hindi Pairing, Hong Kong Pairing, Invitation Pairing, Japanese Pairing, Korean Pairing, Letterpress Pairing, Literary Pairing, Orbit Pairing, Persian Pairing, Round Japanese Pairing, Runway Pairing, Saloon Pairing, Scoreboard Pairing, Siblings Pairing, Tamil Pairing, Tavern Pairing, Telugu Pairing, Terminal Pairing, Thai Pairing
 
 </details>
 
@@ -154,7 +168,6 @@ Finished too, beside these pieces:
 | [Repairs for 0.2.2](#repairs-for-022) | 0.2.2 | 4 of 9 |
 | [Components that are being made](#components-that-are-being-made) | 0.3.0 | 1 of 5 |
 | [The first whole template: Software Product](#the-first-whole-template-software-product) | 0.3.0 | 8 of 14 |
-| [Fonts: from 130 to more than 500](#fonts-from-130-to-more-than-500) | 0.3.0 | 2 of 5 |
 | [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 3 of 10 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
@@ -194,51 +207,16 @@ For 0.3.0, but for a few that are planned for later. Most of them come to GitHub
 Counted on 26 December 2026.
 
 <details>
-<summary>Built, and waiting for a second look: 5</summary>
+<summary>Begun, and not finished: 11</summary>
 
-- **Animated Files** (animated icons): Files, folders, archives, clipboards and attachments.
-- **Animated People** (animated icons): People, faces, keys and shields for teams, profiles and safety.
-- **Assistant State Icon** (animated icons): One sign for an assistant that rests, listens, thinks, speaks or needs you.
-- **Mood Face Icon** (animated icons): A face whose mouth follows a value from unhappy to happy.
-- **Pie Progress Icon** (animated icons): A disc that fills like a cake with what is done, at the size of text.
-
-</details>
-
-<details>
-<summary>Fonts, built, and waiting for a second look: 436</summary>
-
-- **Without serifs** (75): ABeeZee, Albert Sans, Alegreya Sans, Alumni Sans, Andika, Antonio, Anybody, Arimo, Arsenal, Asap, B612, Barlow, Cabin, Cal Sans, Cantarell, Carlito, Chivo, Commissioner, Didact Gothic, Dosis, Epilogue, Exo 2, Familjen Grotesk, Fira Sans, Fjalla One, Funnel Sans, Gabarito, Geologica, Golos Text, Host Grotesk, Inclusive Sans, Jost, Julius Sans One, Karla, Kumbh Sans, League Gothic, League Spartan, Libre Franklin, Maven Pro, Merriweather Sans, Mozilla Text, Mulish, National Park, Nunito Sans, Overpass, Oxygen, Parkinsans, Philosopher, PT Sans, Quattrocento Sans, Questrial, Radio Canada, Rajdhani, Red Hat Display, Red Hat Text, Reddit Sans, Roboto Flex, Saira, Schibsted Grotesk, Signika, Sofia Sans, Sora, Special Gothic, Spline Sans, SUSE, Teko, Tenor Sans, TikTok Sans, Titillium Web, Ubuntu Sans, Urbanist, Varela Round, Wix Madefor Text, Yanone Kaffeesatz, Ysabeau
-- **With serifs** (41): Alegreya, Andada Pro, Baskervville, Bona Nova, Brygada 1918, Cardo, Castoro, Crimson Pro, Domine, Eczar, Faustina, Forum, Gelasio, Gentium Plus, GFS Didot, Gloock, Ibarra Real Nova, IBM Plex Serif, IM Fell English, Inria Serif, Libertinus Serif, Libre Bodoni, Libre Caslon Display, Libre Caslon Text, Marcellus, Noticia Text, Noto Serif Display, Old Standard TT, Petrona, Piazzolla, Platypi, Prata, PT Serif, Quattrocento, Roboto Serif, Rufina, Sorts Mill Goudy, Vollkorn, Yeseva One, Young Serif, Yrsa
-- **With heavy serifs** (14): Aleo, Arvo, Besley, Bevan, BioRhyme, Bree Serif, Crete Round, Hepta Slab, Josefin Slab, Montagu Slab, Patua One, Podkova, Rokkitt, Ultra
-- **For code** (25): Anonymous Pro, Azeret Mono, B612 Mono, Chivo Mono, Cousine, Cutive Mono, DM Mono, Fira Mono, Google Sans Code, Inconsolata, Intel One Mono, Kode Mono, Lilex, M PLUS 1 Code, Major Mono Display, Nanum Gothic Coding, Overpass Mono, PT Mono, Red Hat Mono, Reddit Mono, Share Tech Mono, Sometype Mono, Spline Sans Mono, Ubuntu Sans Mono, Xanh Mono
-- **For headlines** (64): Allerta Stencil, Audiowide, Bangers, Berkshire Swash, Black Ops One, Bubblegum Sans, Bungee, Calistoga, Caprasimo, Chewy, Cinzel Decorative, Climate Crisis, Codystar, Comfortaa, Creepster, DynaPuff, Flow Circular, Funnel Display, Gluten, Grenze Gotisch, Handjet, Honk, Imbue, Italiana, Jacquard 24, Jersey 10, Kalnia, Lilita One, Luckiest Guy, Metal Mania, Michroma, Micro 5, Monoton, Mountains of Christmas, MuseoModerno, Nabla, Oxanium, Pirata One, Poiret One, Press Start 2P, Redacted, Righteous, Rubik Glitch, Russo One, Rye, Saira Stencil, Silkscreen, Six Caps, Sixtyfour, Sniglet, Special Elite, Special Gothic Expanded One, Staatliches, Stardos Stencil, Syncopate, Tektur, Tilt Neon, Tilt Warp, Tiny5, Titan One, Uncial Antiqua, UnifrakturMaguntia, VT323, Wallpoet
-- **Handwriting** (38): Alex Brush, Allura, Amatic SC, Architects Daughter, Bad Script, Ballet, Balsamiq Sans, Cabin Sketch, Comic Neue, Cookie, Courgette, Covered By Your Grace, Gloria Hallelujah, Gochi Hand, Homemade Apple, Indie Flower, Kaushan Script, Lobster, Marck Script, Merienda, Mr Dafoe, Neucha, Oleo Script, Parisienne, Patrick Hand, Pinyon Script, Playball, Playpen Sans, Playwrite DE Grund, Playwrite FR Trad, Playwrite GB S, Reenie Beanie, Rock Salt, Sacramento, Satisfy, Shadows Into Light, Tangerine, Yellowtail
-- **For other scripts than Latin** (145): Abhaya Libre, Abyssinica SIL, ADLaM Display, Alef, Alexandria, Almarai, Aref Ruqaa, Arima, Assistant, Atma, Bai Jamjuree, Baloo 2, Baloo Bhaina 2, Baloo Da 2, Baloo Tamma 2, Battambang, BIZ UDPGothic, BIZ UDPMincho, Black Han Sans, Cactus Classical Serif, Catamaran, Chakra Petch, Changa, Charm, Chilanka, Chiron Hei HK, Chiron Sung HK, Chonburi, David Libre, Dela Gothic One, Do Hyeon, Dongle, DotGothic16, El Messiri, Estedad, Gaegu, Galada, Gayathri, Gothic A1, Gowun Batang, Gowun Dodum, Gulzar, Hachi Maru Pop, Hahmlet, Hanuman, Hind, Hind Guntur, Hind Madurai, Hind Mysuru, Hind Siliguri, Hind Vadodara, Huninn, IBM Plex Sans Thai Looped, Itim, Jua, K2D, Kaisei Opti, Kantumruy Pro, Karantina, Karma, Kavivanar, Klee One, Kosugi Maru, Koulen, Lalezar, Lateef, LINE Seed JP, Long Cang, LXGW Marker Gothic, M PLUS 1p, Ma Shan Zheng, Mali, Mandali, Manjari, Marhey, Markazi Text, Martel, Menbere, Miriam Libre, Mitr, Modak, Mogra, Moul, Mukta Mahee, Nanum Gothic, Nanum Myeongjo, Nanum Pen Script, Noto Kufi Arabic, Noto Rashi Hebrew, Noto Sans Adlam, Noto Sans Canadian Aboriginal, Noto Sans Cherokee, Noto Sans Javanese, Noto Sans Meetei Mayek, Noto Sans Syriac, Noto Sans Thaana, Noto Sans Tifinagh, Noto Serif Armenian, Noto Serif Bengali, Noto Serif Devanagari, Noto Serif Ethiopic, Noto Serif Georgian, Noto Serif Gujarati, Noto Serif Gurmukhi, Noto Serif Hebrew, Noto Serif Kannada, Noto Serif Khmer, Noto Serif Lao, Noto Serif Malayalam, Noto Serif Oriya, Noto Serif Sinhala, Noto Serif Tamil, Noto Serif Telugu, Noto Serif Thai, Noto Serif Tibetan, Nuosu SIL, Padauk, Pridi, Prompt, Ramabhadra, Rasa, Readex Pro, Reem Kufi, RocknRoll One, Rozha One, Scheherazade New, Secular One, Shippori Mincho, Stick No Bills, Suez One, Suranna, Tajawal, Taviraj, Tiro Bangla, Tiro Devanagari Hindi, Tiro Gurmukhi, Tiro Kannada, Yaldevi, Yatra One, Yusei Magic, ZCOOL KuaiLe, ZCOOL QingKe HuangYou, ZCOOL XiaoWei, Zen Maru Gothic, Zen Old Mincho
-- **Pairings** (34): Amharic Pairing, Arabic Pairing, Arcade Pairing, Archive Pairing, Bengali Pairing, Chinese Pairing, Classroom Pairing, Cockpit Pairing, Company Pairing, Contrast Pairing, Deco Pairing, Diner Pairing, Handbook Pairing, Handset Pairing, Hebrew Pairing, Hindi Pairing, Hong Kong Pairing, Invitation Pairing, Japanese Pairing, Korean Pairing, Letterpress Pairing, Literary Pairing, Orbit Pairing, Persian Pairing, Round Japanese Pairing, Runway Pairing, Saloon Pairing, Scoreboard Pairing, Siblings Pairing, Tamil Pairing, Tavern Pairing, Telugu Pairing, Terminal Pairing, Thai Pairing
-
-</details>
-
-<details>
-<summary>Begun, and not finished: 21</summary>
-
-- **Filter Bar** (forms and inputs): Conditions as chips above a list: add one, change its value, take it away.
 - **Rich Text Editor** (forms and inputs): Formatted text with headings, lists and links, for comments, articles and mails.
-- **Tree Select** (forms and inputs): Chooses one or several entries of a tree in a dropdown, with search.
 - **JSON Viewer** (data display): Browses JSON as a tree that folds, searches and copies values or their paths.
-- **Kanban** (data display): A board of columns with cards that move from one to the next.
 - **Live Value** (data display): Marks a value for a moment when it rises or falls, and shows when it is old.
-- **Vote** (data display): Votes up, or up and down, with their sum, for ideas, answers and comments.
-- **Pan Zoom** (media): A frame in which a plan, a diagram or a large picture can be moved and enlarged.
-- **Masonry** (layout): Packs cards of different heights into columns without holes between them.
 - **Floating Window** (overlays): A window over the page that can be moved, resized and folded, while work goes on.
-- **Ask Selection** (chat and AI): Offers to ask about, quote or explain the words somebody has just marked.
-- **Change Review** (chat and AI): Shows what is to change in a text, to accept or reject piece by piece.
 - **Font Pairing Picker** (typography): Shows headings and text in matched fonts to choose from, as small page samples.
 - **Font Specimen** (typography): A page about one font: its weights, sizes, letters and a line to type in.
 - **Histogram** (charts): Shows how values are spread, by counting how many fall into each range.
 - **Sunburst Chart** (charts): A hierarchy as rings: the middle is the whole, each ring outwards a level deeper.
-- **Scroll Story** (interactive effects): Steps of text scroll past a picture that stays and follows along.
-- **Sideways Scroll** (interactive effects): A row of panels that goes sideways while the page scrolls down.
 - **useWebFont** (hooks): Loads a font when it is first needed and says when it is there.
 - **Gantt Scale** (helpers without a page of their own): The arithmetic of a plan: days to places, links, spans and what moves with what.
 - **Parse ANSI** (helpers without a page of their own): Reads the colour codes in a program's output and gives pieces of text with a look.
@@ -265,16 +243,6 @@ For 0.3.0. A website for a software product, to change into your own. What it ha
 - [ ] The same trial in a browser, with a press on each form and button.
 - [ ] A small fault: a free plan that holds a single event says "1 events a year".
 - [ ] A page on the docs site with a preview and a download.
-
-### Fonts: from 130 to more than 500
-
-For 0.3.0. They are on [a branch of their own](https://github.com/chrisholloway5/glowyx-ui/tree/fonts-500).
-
-- [x] More than 400 new fonts and 34 new pairings, each with its page.
-- [x] Fonts for many more of the world's scripts, from Arabic and Devanagari to Thai, Chinese, Japanese and Korean.
-- [ ] A second look: some pages of each script, the pairings, and the licences.
-- [ ] Words on the pages of new scripts that say when nobody who reads them has checked the sample.
-- [ ] Bringing them together with the rest of 0.3.0, without making the docs pages heavier.
 
 ### Icons: from 1,245 to 10,000
 
@@ -449,7 +417,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [ ] **Ten whole templates:** Software Product, Portfolio, Documentation, Agency, Magazine, Restaurant, Accounts and Billing, Admin Panel, Online Shop and AI Chat. Each will be a finished website or app with 5 to 10 pages, to start with one command or to download.
 - [ ] **About 150 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
-- [ ] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
+- [x] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
 - [ ] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
@@ -466,25 +434,25 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 193 finished, 18 being made, 169 to come, 436 fonts and pairings being made. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 777 React components.
+**By name:** 222 finished, 10 being made, 160 to come, 436 fonts and pairings finished. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 789 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 131 | 8 | 30 |
+| Components | 145 | 5 | 29 |
 | Charts | 12 | 2 | 0 |
-| Effects | 14 | 0 | 0 |
-| Animated icons | 13 | 5 | 0 |
-| Sections and pages for websites | 19 | 0 | 64 |
+| Effects | 16 | 0 | 0 |
+| Animated icons | 18 | 0 | 0 |
+| Sections and pages for websites | 27 | 0 | 56 |
 | Sections and pages for apps | 0 | 0 | 45 |
 | Sections and pages for shops and bookings | 0 | 0 | 19 |
 | Whole templates | 1 | 0 | 9 |
 | For developers | 3 | 3 | 2 |
-| Fonts | 0 | 436 | 0 |
+| Fonts | 436 | 0 | 0 |
 
 Still to come in 0.3.0:
 
 <details>
-<summary>Components: 30</summary>
+<summary>Components: 29</summary>
 
 - **Forms and inputs:** Request Builder
 - **Dates and times:** Add to Calendar
@@ -494,21 +462,21 @@ Still to come in 0.3.0:
 - **Layout:** Email Columns, Email Frame
 - **Feedback:** Notification Center
 - **Chat and AI:** Artifact, Citation, Inline Assist, Message Versions, Sandbox Preview
-- **Commerce:** Allergen Filter, Buy Box, Checkout Parts, Email Button, Email Lines
+- **Commerce:** Buy Box, Checkout Parts, Email Button, Email Lines
 - **Typography:** Email Text
 
 </details>
 
 <details>
-<summary>Sections and pages for websites: 64</summary>
+<summary>Sections and pages for websites: 56</summary>
 
-- **Heroes:** Full Picture Hero, Portfolio Hero, Statement Hero
+- **Heroes:** Full Picture Hero, Statement Hero
 - **Landing pages:** CV Page
-- **Headers and footers:** Announcement Line, Contact Footer, Directory Footer, Documentation Footer, Documentation Header, Floating Site Header, Footer with Email Address, Footer with Large Name, Full Screen Menu Header, Page Opening with Facts, Product Footer, Publication Footer, Publication Header, Shop Footer, Shop Header, Simple Footer, Simple Site Header, Site Header for One Task, Site Header over a Picture
-- **Features:** Bento: A Place at a Glance, Bento: Picture Mosaic, Features: Selected Work, Features: Services List, Features: Strip of Promises, How It Works: Down the Page, How It Works: Steps in a Row
-- **Customers and proof:** Customer Stories: Cards, Customer Story: Page, Logos: Moving Rows, Numbers: With a Story, Testimonial: Portrait and Results, Testimonial: Single, Testimonials: Slides
+- **Headers and footers:** Announcement Line, Contact Footer, Directory Footer, Documentation Footer, Documentation Header, Footer with Large Name, Full Screen Menu Header, Product Footer, Publication Footer, Publication Header, Shop Footer, Shop Header, Simple Footer, Simple Site Header, Site Header for One Task, Site Header over a Picture
+- **Features:** Bento: A Place at a Glance, Bento: Picture Mosaic, Features: Services List, Features: Strip of Promises, How It Works: Down the Page, How It Works: Steps in a Row
+- **Customers and proof:** Customer Stories: Cards, Customer Story: Page, Logos: Moving Rows, Numbers: With a Story, Testimonial: Portrait and Results, Testimonials: Slides
 - **Contact and calls to action:** Call to Action: Over Light, Contact: About a Project, Contact: Book a Talk, Contact: Where We Are, Newsletter: Choose What Comes, Newsletter: One Line, Newsletter: See the Last One, Questions: Title Beside
-- **Articles and docs:** API Reference Page, Article: About the Author, Article: Ending, Article: Opening, Article: Read Next, Article: Whole Page, Author: Page, Blog: By Year, Blog: Front Page, Blog: Titles and Dates, Blog: Topic Page, Documentation Home Page, Documentation Page, Site Search Results
+- **Articles and docs:** API Reference Page, Article: About the Author, Article: Opening, Article: Read Next, Article: Whole Page, Author: Page, Blog: By Year, Blog: Front Page, Blog: Topic Page, Documentation Home Page, Documentation Page, Site Search Results
 - **Company and small pages:** Events, Job Page, Team: Few and Large, Team: Portraits, Team: With Free Places
 
 </details>
@@ -623,36 +591,37 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 187 more React components, 1 more whole template, 24 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 216 more React components, 1 more whole template, 402 more fonts, 27 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 584 | 168 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 27,543 | 7,359 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 605 | 189 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 28,601 | 8,417 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 20 | 19 | Parts of a page and whole pages, to copy |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 660 | 24 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 28 | 27 | Parts of a page and whole pages, to copy |
+| [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 663 | 27 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 584 by group</summary>
+<summary>The 605 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
-| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 83 | 17 | Message Form, Repeater, Unit Input, Schema Form, Signup Form, Checkbox Tree |
+| [Forms and inputs](https://glowyx-ui.com/docs/categories/forms/) | 85 | 19 | Message Form, Repeater, Filter Bar, Unit Input, Schema Form, Signup Form |
 | [Dates and times](https://glowyx-ui.com/docs/categories/dates/) | 39 | 18 | Countdown, Event Calendar, Date Text Input, Date Time Picker, Event Calendar Week, Time Grid |
-| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 48 | 15 | Quote Parts, Person Parts, Barcode, Diff Viewer, Activity Feed, Article Parts |
-| [Media](https://glowyx-ui.com/docs/categories/media/) | 30 | 6 | Carousel, Photo Grid, Logo, Image Cover, File Preview, Audio Recorder |
-| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 39 | 11 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
-| [Layout](https://glowyx-ui.com/docs/categories/layout/) | 20 | 3 | Backdrop, Bento Grid, Section Parts |
+| [Data display](https://glowyx-ui.com/docs/categories/data-display/) | 50 | 17 | Kanban, Quote Parts, Person Parts, Vote, Barcode, Diff Viewer |
+| [Media](https://glowyx-ui.com/docs/categories/media/) | 31 | 7 | Carousel, Photo Grid, Logo, Pan Zoom, Image Cover, File Preview |
+| [Navigation](https://glowyx-ui.com/docs/categories/navigation/) | 42 | 14 | Navigation Menu, Pull to Refresh, Workspace Switcher, Wizard, User Menu, Command Palette |
+| [Layout](https://glowyx-ui.com/docs/categories/layout/) | 21 | 4 | Backdrop, Bento Grid, Masonry, Section Parts |
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 24 | 5 | Tour, Help Panel, Action Sheet, Session Timeout, Responsive Popover |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 43 | 14 | Notification List, Watermark, Password Strength, Task Tray, Quick Exit, Edit Notice |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart, Venn Diagram |
 | [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 14 | 5 | Outline Text, Text Ring, Media Text, Wave Text, Spoiler Text |
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
-| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 28 | 5 | Preview List, Scroll Stage, Floating Reactions, Sticky Cards, Curtain Reveal |
-| [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
-| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 37 | 15 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
-| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 50 | 18 | Cart, Invoice, Voucher, Product Grid, Product Filters, Size Guide |
+| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 30 | 7 | Preview List, Scroll Stage, Sideways Scroll, Floating Reactions, Scroll Story, Sticky Cards |
+| [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 38 | 18 | Level Icons, Mood Face Icon, Assistant State Icon, Animated Files, Cart Fill Icon, Animated Alerts |
+| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 39 | 17 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
+| [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 53 | 21 | Cart, Invoice, Voucher, Product Grid, Product Filters, Size Guide |
 | [Typography](https://glowyx-ui.com/docs/categories/typography/) | 20 | 9 | Prose, Blockquote, Text, Heading, Icon Text, Inline Code |
 
 </details>
@@ -665,20 +634,20 @@ Each of them goes through the same steps:
 
 - [ ] **Four more whole templates:** Event, Course, Help Desk and Project Tool.
 - [ ] **About 180 more sections and pages:** front pages for different trades, dashboards for money, sales, people and projects, mail and chat apps, and pages for tickets and bookings.
-- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a kanban, a tree view, a file tree, a street map, a tour and a rich text editor.
+- [ ] **About 90 components** for tables, boards, maps, files and texts, among them a data grid, a tree view, a file tree, a street map and a rich text editor.
 - [ ] **More charts,** among them a scatter chart, a gauge, a treemap and a sankey chart.
 - [ ] **About 30 effects,** among them sparkles, confetti, parallax and a globe.
 - [ ] **Eleven colour themes** beside the default one, and a small panel in which people choose one.
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 7 being made, 332 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,082 React components.
+**By name:** 1 being made, 329 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,085 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 6 | 80 |
+| Components | 0 | 1 | 77 |
 | Charts | 0 | 0 | 8 |
-| Effects | 0 | 1 | 28 |
+| Effects | 0 | 0 | 28 |
 | Sections and pages for websites | 0 | 0 | 87 |
 | Sections and pages for apps | 0 | 0 | 81 |
 | Sections and pages for shops and bookings | 0 | 0 | 14 |
@@ -689,18 +658,18 @@ Each of them goes through the same steps:
 Still to come in 0.4.0:
 
 <details>
-<summary>Components: 80</summary>
+<summary>Components: 77</summary>
 
 - **Forms and inputs:** Account Number Field, Alt Text Field, Checklist Editor, Declaration, Fill in the Blanks, Guest Picker, Hand-in, Leave Request, Linked Numbers, Match Pairs, Place Search, Query Builder, Quiz Question, Reply Composer, Rubric, Scan Field, Trip Search
 - **Dates and times:** Event Form, Event Tray, Focus Timer, Interval Timer, Recurrence Editor, Resource Scheduler, Session Planner
 - **Data display:** Access List, Approval Chain, Certificate, Check Answers, Data Grid, Data Grid Editing, Data Table Details, Data Table Groups, Data Table Resize, Device Tile, Escalation Policy, File Grid, File Tree, Flash Cards, Gantt, Gantt Editing, Gradebook, Job Card, Leaderboard, Milestone Track, Place Card, Queue Status, Quiz Review, Recipe Ingredients, Recovery Codes, Release Notes, Salary Range, Scoreboard, Sticky Note, Task Links, Tree View, Weather Forecast
 - **Media:** Media Playlist, Scene Frame, Street Map
-- **Navigation:** Course Outline, Exam Navigator, Mega Menu, Mini Map
+- **Navigation:** Course Outline, Exam Navigator, Mini Map
 - **Layout:** Area Select, Transform Box, Whiteboard
 - **Overlays:** Display Settings, Find and Replace, Saved Replies
 - **Feedback:** Hint Ladder, Reply Deadline, Streak
 - **Chat and AI:** Agent Steps, Answer Feedback, Usage Breakdown
-- **Commerce:** Balance Card, Dish Builder, Journey Card
+- **Commerce:** Dish Builder
 - **Typography:** Heading Group
 - **Tools for themes:** Theme Picker
 
@@ -832,13 +801,13 @@ Course, Event, Help Desk, Project Tool
 
 <!-- sync:plan-0.5.0 -->
 
-**By name:** 1 being made, 517 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,551 React components.
+**By name:** 515 to come. [The page on 0.5.0](docs/roadmap/0.5.0.md) names all of them and says of each what it is. With all of these, there are 1,551 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 0 | 204 |
+| Components | 0 | 0 | 202 |
 | Charts | 0 | 0 | 24 |
-| Effects | 0 | 1 | 60 |
+| Effects | 0 | 0 | 60 |
 | Animated icons | 0 | 0 | 31 |
 | Sections and pages for websites | 0 | 0 | 152 |
 | For developers | 0 | 0 | 9 |
@@ -847,13 +816,13 @@ Course, Event, Help Desk, Project Tool
 Still to come in 0.5.0:
 
 <details>
-<summary>Components: 204</summary>
+<summary>Components: 202</summary>
 
 - **Forms and inputs:** Allocation Editor, Amount per Period, Calculator, Cascader, Coordinate Field, Drawing Pad, Emoji Picker, Evidence List, Expense Lines, Field Mapper, Filter Input, Formula Bar, Icon Picker, Interest Picker, Interview Scorecard, Light Control, Lock Control, Parcel Size, Password Maker, Paste Table, Priority Matrix, Proof of Delivery, Props Panel, Quick Entry, Radius Picker, Redactor, Rich Text Toolbar, Rollout Control, RSVP Card, Score Sheet, Screen Keyboard, Set Logger, Slug Field, Text Checker, Thermostat, Time Clock
 - **Dates and times:** Availability Editor, Availability Grid, Clock, Cycle Calendar, Date Parts Field, Elapsed Time, Event Calendar Resources, Event Details, Schedule Menu
 - **Data display:** Achievement List, Air Quality, Audience Questions, Budget List, Business Letter, Calc Sheet, Call Board, Candidate Card, Column Summary, Conflict Resolver, Consent List, Cooking Steps, Custom Icon, Data Grid Clipboard, Data Table Column Menu, Data Table Edit, Data Table Reorder, Departure Board, Deployment Card, Error Group, Experience Timeline, Habit Grid, Holdings, Icon Corner, Idea Matrix, Lab Results, Layer List, League Table, Link Preview, Log Viewer, Medication Plan, Meeting Agenda, Mind Map, Money Illustrations, Name Badge, Objective Tree, Org Chart, Permission Illustrations, Permission List, Pick List, Pipeline View, Queue Ticket, Recurring Payments, Response Viewer, Roadmap, Route Options, Route Steps, Savings Goal, Seating Plan, Share Preview, Shift Card, Shopping List, Stock Level, Stop List, Swimlane Board, Terminal, Thread Summary, Transit Line, Tree Table, Trip Itinerary, Virtual Table, Work Illustrations, Workload Grid
 - **Media:** Area Editor, Audio Visualizer, Call Bar, Camera Tile, Document Viewer Panels, Email Viewer, Episode List, Focal Point Picker, Image Hotspots, Image Regions, Live Captions, Map Layers, Marker Cluster, Output Picker, Photo Field, Sign Video, Sleep Timer, Video Dialog, Voice Message
-- **Navigation:** Back Link, Column Browser, Environment Switch, Follow Bar, Learning Path, Letter Index, Navbar Search, Scroll Marks, Task List
+- **Navigation:** Column Browser, Environment Switch, Follow Bar, Learning Path, Letter Index, Navbar Search, Scroll Marks
 - **Layout:** Colour Vision Preview, Margin Comments, Paged Document, Whiteboard Links, Whiteboard Shapes
 - **Overlays:** Chat Launcher, Comment Pins, Dialog Views, Drop Overlay, Figure Definition, Folder Picker, Guided Task, Long Description, Menu Options, Name Clash, Page Outline Check, Report Content
 - **Feedback:** Answer Suggestions, Data Request, Eligibility Result, Fill Loader, Hint Spot, Live Cursors, Message Stack, Page Progress, Path Loader, Save and Return, Sender Notice, Trial Status, Upload Queue

@@ -14,7 +14,7 @@ it("names each font once, by class and then by name", () => {
 
 it("has only fonts that anybody may use, with a weight and a script", () => {
   for (const font of fontList) {
-    expect(["OFL-1.1", "Apache-2.0"], font.id).toContain(font.licence);
+    expect(["OFL-1.1", "Apache-2.0", "UFL-1.0"], font.id).toContain(font.licence);
     expect(font.weights.length, font.id).toBeGreaterThan(0);
     expect(font.scripts.length, font.id).toBeGreaterThan(0);
     expect(font.package, font.id).toMatch(
@@ -26,11 +26,12 @@ it("has only fonts that anybody may use, with a weight and a script", () => {
 it("names fonts of the list wherever it speaks of others", () => {
   const named = [
     ...fontList.flatMap(({ pairing = [] }) => pairing.map(({ font }) => font)),
-    ...fontPairings.flatMap(({ heading, body, mono, arabic }) => [
+    ...fontPairings.flatMap(({ heading, body, mono, arabic, script }) => [
       heading,
       body,
       mono,
       ...(arabic ? [arabic] : []),
+      ...(script ? [script] : []),
     ]),
   ];
   expect(named.filter((id) => !ids.has(id))).toEqual([]);

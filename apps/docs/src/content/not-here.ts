@@ -26,8 +26,8 @@ export const notHere: readonly NotHere[] = [
     title: "Textarea",
   },
   {
-    names: ["tree view", "treeview", "file tree"],
-    note: "There’s no ready-made tree yet. useTree holds the state and the keys for one of your own.",
+    names: ["file tree"],
+    note: "There’s no file tree yet. useTree holds the state and the keys for one of your own.",
     href: "/docs/hooks/use-tree/",
     title: "useTree",
   },
@@ -69,7 +69,7 @@ export const notHere: readonly NotHere[] = [
     title: "Simple Icons",
   },
   {
-    names: ["changelog", "release notes", "releases"],
+    names: ["releases"],
     note: "What each version changed is in the changelog, on GitHub.",
     href: sourceUrl("packages/ui/CHANGELOG.md"),
     title: "the changelog",

@@ -252,6 +252,8 @@ export interface TemplateItem extends WithPage {
   /** Its pages, the first one first, then as its menu has them. */
   pages: Filled<TemplatePage>;
   look: TemplateLook;
+  /** The ids of code that glowyx-ui doesn't hold, such as "feed-xml": it gets each as a file, lib/<id>.ts. */
+  libs?: Filled<string>;
   /** What to change, and where. What stands between backticks is shown as code. */
   makeItYours: Filled<{ text: string; code?: string; lang?: "css" }>;
   accessibility: string;
@@ -306,9 +308,12 @@ export interface StylesItem extends WithPage {
 
 /** The variable of a font for one script. Such a font stands beside the page's own, for some languages. */
 type ScriptVariable =
+  | "--font-adlam"
   | "--font-arabic"
   | "--font-armenian"
   | "--font-bengali"
+  | "--font-canadian-syllabics"
+  | "--font-cherokee"
   | "--font-chinese-simplified"
   | "--font-chinese-traditional"
   | "--font-devanagari"
@@ -318,19 +323,26 @@ type ScriptVariable =
   | "--font-gurmukhi"
   | "--font-hebrew"
   | "--font-japanese"
+  | "--font-javanese"
   | "--font-kannada"
   | "--font-khmer"
   | "--font-korean"
   | "--font-lao"
   | "--font-malayalam"
   | "--font-math"
+  | "--font-meetei-mayek"
   | "--font-myanmar"
   | "--font-oriya"
   | "--font-sinhala"
+  | "--font-syriac"
   | "--font-tamil"
   | "--font-telugu"
+  | "--font-thaana"
   | "--font-thai"
-  | "--font-urdu";
+  | "--font-tibetan"
+  | "--font-tifinagh"
+  | "--font-urdu"
+  | "--font-yi";
 
 /** An openly licensed family, or a pairing of some. It has no file: this is all there is. */
 export interface FontItem extends WithPage {
@@ -370,6 +382,8 @@ export interface FontItem extends WithPage {
     mono: string;
     /** For text in Arabic. */
     arabic?: string;
+    /** For text in one other script than Latin or Arabic: Devanagari, Thai, Japanese. */
+    script?: string;
   };
 }
 

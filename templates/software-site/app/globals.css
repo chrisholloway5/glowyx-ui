@@ -3,6 +3,9 @@
 @import "./glowyx-ui.css";
 @import "./look.css";
 
+/* `dark:` follows the class that ThemeScript sets, and not the device: whoever chooses the day gets its pictures. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * The narrow serif is for the title of a page and of a section. Every smaller one is in the letters of the
  * text, on whichever level it stands.

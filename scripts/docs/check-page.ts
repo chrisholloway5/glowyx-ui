@@ -15,6 +15,8 @@ export interface Expected {
   panel?: boolean;
   /** Has a table of variants to open. */
   variants?: boolean;
+  /** A template alone, as it would be in an app. Its headings are its own, and a row of logos has none. */
+  alone?: boolean;
 }
 
 /** The pages of a piece. A template also has one where it stands alone. */
@@ -26,7 +28,7 @@ export function pagesOf(item: PageItem): Expected[] {
     panel: drawn && panelOf(item) !== undefined,
     variants: drawn && item.variants !== null,
   };
-  return item.kind === "block" ? [own, { path: `/blocks/${item.id}/` }] : [own];
+  return item.kind === "block" ? [own, { path: `/blocks/${item.id}/`, alone: true }] : [own];
 }
 
 /** Presses the button of the variants until they open: before the page's script is there, a press is lost. */
@@ -43,7 +45,7 @@ async function openVariants(page: Page): Promise<void> {
 
 /** Opens a page as wide as a narrow phone and says what is wrong with it. */
 export async function pageProblems(page: Page, expected: Expected): Promise<string[]> {
-  const { path, drawn, panel, variants } = expected;
+  const { path, drawn, panel, variants, alone } = expected;
   const problems: string[] = [];
   const missing = async (what: string, there: Promise<unknown>) => {
     await there.catch(() => problems.push(`has no ${what}`));
@@ -56,8 +58,13 @@ export async function pageProblems(page: Page, expected: Expected): Promise<stri
   const response = await page.goto(path);
   if (!response?.ok()) return [`answers ${response?.status() ?? "nothing"}`];
 
-  // A template's page may have two: its own, and the template's.
-  await missing("heading", page.locator("main h1").first().waitFor());
+  if (alone) {
+    const drawing = page.locator("main :is(h1, h2, h3, p, li, a, button, input, img, svg)");
+    await missing("content", drawing.filter({ visible: true }).first().waitFor());
+  } else {
+    // A template's page may have two: its own, and the template's.
+    await missing("heading", page.locator("main h1").first().waitFor());
+  }
   if (drawn) {
     if (panel) {
       await missing("live panel", page.getByRole("region", { name: "Playground" }).waitFor());

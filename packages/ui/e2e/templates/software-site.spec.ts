@@ -1,18 +1,26 @@
 /** What Software Product promises beyond what every template does. */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import sharp from "sharp";
 import { repo } from "../../../../scripts/items/load.ts";
 import { pathOf, SITE } from "../../../../scripts/templates/build.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { features } from "../../../../templates/software-site/content/features.ts";
+import { pictures } from "../../../../templates/software-site/content/pictures.ts";
 import {
   contents,
+  eventsAYear,
   isFree,
   prices,
   priceText,
 } from "../../../../templates/software-site/content/prices.ts";
-import { site } from "../../../../templates/software-site/content/site.ts";
+import {
+  allPages,
+  newsFeed,
+  pages,
+  site,
+} from "../../../../templates/software-site/content/site.ts";
 import { serve } from "../pieces/page.ts";
 import { needsBuild, openTemplate } from "./page.ts";
 
@@ -96,6 +104,12 @@ test("knows a free plan by its price, and not by the word for it, which may chan
   expect(Object.values(prices).filter((plan) => isFree(plan))).toEqual([prices.room]);
   expect(isFree({ prices: { month: 0 } })).toBe(true);
   expect(isFree({ price: "custom" })).toBe(false);
+});
+
+test("counts the events of the free plan as people say it, also if there is only one", () => {
+  expect(eventsAYear(1)).toBe("1 event a year");
+  expect(eventsAYear(2)).toBe("2 events a year");
+  expect(filesWith("events a year")).toEqual([]);
 });
 
 test("goes from the button of a plan to the form, which knows the plan", async ({ page }) => {
@@ -201,4 +215,161 @@ test("keeps to one address for mail, and says that the message of a sample goes 
   await message.getByLabel("Message").fill("Can we bring our own chairs?");
   await message.getByRole("button", { name: "Send message" }).click();
   await expect(page.locator("main")).toContainText("This is a sample, and nothing was sent.");
+});
+
+test("finds a change by the keyboard alone, and says how many it found", async ({ page }) => {
+  await open(page, "/changelog/");
+  const releases = page.locator("main ol > li");
+  await expect(releases.first()).toBeVisible();
+  const before = await releases.count();
+  const search = page.getByRole("searchbox", { name: "Search the changes" });
+  await search.focus();
+  await page.keyboard.type("quotation");
+  await expect(page.getByRole("status").filter({ hasText: "1 of" })).toBeVisible();
+  await expect(releases).toHaveCount(1);
+  await expect(page).toHaveURL(/[?&]q=quotation/);
+  const reset = page.getByRole("button", { name: "Show everything" });
+  await reset.focus();
+  await page.keyboard.press("Enter");
+  await expect(releases).toHaveCount(before);
+  await expect(search).toHaveValue("");
+});
+
+test("tells feed readers the news of the page, each at its own place there", async ({ page }) => {
+  await open(page, "/changelog/");
+  const feed = `${pathOf(id)}/changelog/feed.xml`;
+  await expect(page.locator('main a[href$="/feed.xml"]')).toHaveAttribute("href", feed);
+  // Without the path that this build stands below, as `newsFeed` is read here outside of it.
+  await expect(page.locator('head link[type="application/atom+xml"]')).toHaveAttribute(
+    "href",
+    `${site.url}${pathOf(id)}${newsFeed}`,
+  );
+  const text = readFileSync(join(SITE, feed), "utf8");
+  const entries = await page.evaluate((xml) => {
+    const read = new DOMParser().parseFromString(xml, "application/xml");
+    if (read.querySelector("parsererror")) throw new Error("The feed is no XML.");
+    return [...read.querySelectorAll("entry")].map((entry) => ({
+      title: entry.querySelector("title")?.textContent,
+      href: entry.querySelector("link")?.getAttribute("href"),
+      content: entry.querySelector("content")?.textContent,
+    }));
+  }, text);
+  expect(entries.length).toBeGreaterThan(4);
+  const places = await page
+    .locator("main ol > li")
+    .evaluateAll((all) => all.map((each) => [each.id, each.querySelector("h2")?.textContent]));
+  expect(entries.map(({ title, href }) => [new URL(href ?? "").hash.slice(1), title])).toEqual(
+    places,
+  );
+  for (const { href, content } of entries) {
+    expect(href?.startsWith(`${site.url}${pathOf(id)}${pages.news.href}#`)).toBe(true);
+    expect(content).toMatch(/^<p>.*<li>/s);
+  }
+});
+
+test("says above its terms and its privacy notice that they are samples and no legal advice", async ({
+  page,
+}) => {
+  await open(page, "/pricing/");
+  for (const [label, { href, title }] of [
+    ["Terms", pages.terms],
+    ["Privacy", pages.privacy],
+  ] as const) {
+    await page.locator("footer").getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${href}/?$`));
+    await expect(page.locator("h1")).toHaveText(title);
+    const notice = page.locator("main").getByText("This is a sample text for a company that");
+    await expect(notice).toContainText("It is no legal advice");
+    await expect(notice).toContainText("have a lawyer read it");
+    // Before the text itself, where nobody can miss it.
+    const below = await page.locator("main h2, main h3").first().boundingBox();
+    expect((await notice.boundingBox())?.y).toBeLessThan(below?.y ?? 0);
+  }
+});
+
+test("keeps to what its privacy notice says of the site: no cookies, and nothing stored", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  page.on("request", (request) => asked.push(request.url()));
+  for (const { href } of allPages()) {
+    await open(page, `${href.replace(/\/$/, "")}/`);
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    const kept = await page.evaluate(() => [
+      document.cookie,
+      ...Object.keys(localStorage),
+      ...Object.keys(sessionStorage),
+    ]);
+    expect(kept).toEqual([""]);
+  }
+  const own = new URL(page.url()).origin;
+  expect(asked.filter((url) => /^https?:/.test(url) && !url.startsWith(own))).toEqual([]);
+});
+
+test("guesses from a wrong address which page was meant, and leads to it", async ({ page }) => {
+  await open(page, "/contact/");
+  await page.route("**/prcing/", async (route) => {
+    const body = readFileSync(join(SITE, pathOf(id), "404.html"), "utf8");
+    await route.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body });
+  });
+  await page.goto(new URL(`${pathOf(id)}/prcing/`, page.url()).href);
+  const main = page.locator("main");
+  await expect(main.locator("h1")).toHaveText("We can't find this page");
+  const guess = main.getByRole("heading", { name: "Did you mean" }).locator("..");
+  await expect(guess.getByRole("link")).toHaveAttribute("href", `${pathOf(id)}/pricing`);
+  expect(await main.getByRole("link").count()).toBeGreaterThan(4);
+  await guess.getByRole("link").click();
+  await expect(page).toHaveURL(/\/pricing\/?$/);
+});
+
+test("has each picture of the product by day and by night, in its size and light", async () => {
+  const folder = join(repo, folderOf(id), "public/product");
+  const sizes = { "": [1344, 1008], "-detail": [1080, 810], "-wide": [1960, 1120] };
+  const wanted = Object.keys(pictures).flatMap((name) =>
+    (name === "board" ? ["", "-detail", "-wide"] : ["", "-detail"]).flatMap((view) =>
+      ["light", "dark"].map((mode) => ({ file: `${name}${view}-${mode}.webp`, view })),
+    ),
+  );
+  expect(readdirSync(folder).sort()).toEqual(wanted.map(({ file }) => file).sort());
+  for (const { file, view } of wanted) {
+    const { width, height } = await sharp(join(folder, file)).metadata();
+    expect([width, height], file).toEqual(sizes[view as keyof typeof sizes]);
+    // A phone gets the parts alone, so these weigh less.
+    const most = view === "-detail" ? 45_000 : 75_000;
+    expect(statSync(join(folder, file)).size, file).toBeLessThan(most);
+  }
+});
+
+for (const [mode, width, file] of [
+  ["light", 1280, "board-wide-light"],
+  ["dark", 1280, "board-wide-dark"],
+  ["light", 390, "board-detail-light"],
+  ["dark", 390, "board-detail-dark"],
+] as const) {
+  test(`loads one picture of the board, ${file}, and keeps its place before`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const loaded: string[] = [];
+    page.on("request", (request) => {
+      const [, name] = /\/product\/(board-.+)\.webp$/.exec(request.url()) ?? [];
+      if (name) loaded.push(name);
+    });
+    await openTemplate(page, { id, show: "/" }, mode === "dark" ? { mode } : {});
+    const picture = page.locator("[data-slot=browser-frame] img").filter({ visible: true });
+    await expect(picture).toHaveCount(1);
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => loaded).toEqual([file]);
+    // Without the tilt with which the frame begins.
+    const shape = await picture.evaluate((img: HTMLImageElement) => [
+      img.offsetWidth,
+      img.offsetHeight,
+    ]);
+    const [wide = 0, high = 0] = width > 672 ? [1960, 1120] : [1080, 810];
+    expect(Math.abs((shape[1] ?? 0) - ((shape[0] ?? 0) * high) / wide)).toBeLessThanOrEqual(1);
+  });
+}
+
+test("says of each picture beside a feature what it shows, once", async ({ page }) => {
+  await open(page, "/features/calendar/");
+  await expect(page.getByRole("img", { name: pictures.calendar })).toHaveCount(1);
+  await expect(page.getByRole("img", { name: pictures.things })).toHaveCount(1);
 });

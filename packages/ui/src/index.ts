@@ -763,6 +763,19 @@ export {
   type ScrollStageProps,
 } from "./components/effects/scroll-stage.js";
 export {
+  ScrollStory,
+  type ScrollStoryOwnProps,
+  type ScrollStoryPicture,
+  type ScrollStoryProps,
+  ScrollStoryStage,
+  type ScrollStoryStageProps,
+  ScrollStoryStep,
+  type ScrollStoryStepProps,
+  ScrollStorySteps,
+  type ScrollStoryStepsProps,
+  type ScrollStoryValueChangeDetails,
+} from "./components/effects/scroll-story.js";
+export {
   SeededArt,
   type SeededArtOwnProps,
   type SeededArtProps,
@@ -772,6 +785,14 @@ export {
   type ShimmerTextOwnProps,
   type ShimmerTextProps,
 } from "./components/effects/shimmer-text.js";
+export {
+  SidewaysScroll,
+  SidewaysScrollItem,
+  type SidewaysScrollItemOwnProps,
+  type SidewaysScrollItemProps,
+  type SidewaysScrollOwnProps,
+  type SidewaysScrollProps,
+} from "./components/effects/sideways-scroll.js";
 export {
   SplitText,
   type SplitTextOwnProps,
@@ -876,6 +897,19 @@ export {
   AnimatedReplyIcon,
 } from "./components/icons/animated-communication.js";
 export {
+  AnimatedArchiveIcon,
+  AnimatedAttachmentIcon,
+  AnimatedClipboardIcon,
+  AnimatedFileCheckIcon,
+  AnimatedFileIcon,
+  AnimatedFilePlusIcon,
+  type AnimatedFilesIconProps,
+  AnimatedFileTextIcon,
+  AnimatedFolderIcon,
+  AnimatedFolderPlusIcon,
+  AnimatedPrinterIcon,
+} from "./components/icons/animated-files.js";
+export {
   AnimatedAppleIcon,
   AnimatedBandageIcon,
   AnimatedDropletIcon,
@@ -915,6 +949,21 @@ export {
   AnimatedRouteIcon,
 } from "./components/icons/animated-navigation.js";
 export {
+  AnimatedFaceScanIcon,
+  AnimatedFingerprintIcon,
+  AnimatedHandWaveIcon,
+  AnimatedKeyIcon,
+  type AnimatedPeopleIconProps,
+  AnimatedShieldAlertIcon,
+  AnimatedShieldCheckIcon,
+  AnimatedSmileIcon,
+  AnimatedUserCheckIcon,
+  AnimatedUserIcon,
+  AnimatedUserPlusIcon,
+  AnimatedUsersIcon,
+  AnimatedUserXIcon,
+} from "./components/icons/animated-people.js";
+export {
   AnimatedCloudDownloadIcon,
   AnimatedCloudUploadIcon,
   AnimatedDownloadIcon,
@@ -944,6 +993,11 @@ export {
   type AnimatedWeatherIconProps,
   AnimatedWindIcon,
 } from "./components/icons/animated-weather.js";
+export {
+  AssistantStateIcon,
+  type AssistantStateIconOwnProps,
+  type AssistantStateIconProps,
+} from "./components/icons/assistant-state-icon.js";
 export {
   CartFillIcon,
   type CartFillIconOwnProps,
@@ -1025,6 +1079,11 @@ export {
   type MessageStateIconProps,
 } from "./components/icons/message-state-icon.js";
 export {
+  MoodFaceIcon,
+  type MoodFaceIconOwnProps,
+  type MoodFaceIconProps,
+} from "./components/icons/mood-face-icon.js";
+export {
   BookToggleIcon,
   type BookToggleIconProps,
   BoxToggleIcon,
@@ -1049,6 +1108,11 @@ export {
   type ParcelStateIconOwnProps,
   type ParcelStateIconProps,
 } from "./components/icons/parcel-state-icon.js";
+export {
+  PieProgressIcon,
+  type PieProgressIconOwnProps,
+  type PieProgressIconProps,
+} from "./components/icons/pie-progress-icon.js";
 export {
   PlayPauseIcon,
   type PlayPauseIconOwnProps,
@@ -1347,6 +1411,19 @@ export {
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
 export {
+  AllergenFilter,
+  type AllergenFilterLabels,
+  type AllergenFilterOwnProps,
+  type AllergenFilterProps,
+  AllergenKey,
+  type AllergenKeyOwnProps,
+  type AllergenKeyProps,
+  AllergenMarks,
+  type AllergenMarksLabels,
+  type AllergenMarksOwnProps,
+  type AllergenMarksProps,
+} from "./components/ui/allergen-filter.js";
+export {
   AnchoredToaster,
   type AnchoredToasterProps,
   type AnchoredToastOptions,
@@ -1440,6 +1517,18 @@ export {
   type ArticleTopicsOwnProps,
   type ArticleTopicsProps,
 } from "./components/ui/article-parts.js";
+export {
+  AskSelection,
+  AskSelectionAction,
+  type AskSelectionActionOwnProps,
+  type AskSelectionActionProps,
+  type AskSelectionDetails,
+  type AskSelectionOwnProps,
+  type AskSelectionProps,
+  PromptQuote,
+  type PromptQuoteOwnProps,
+  type PromptQuoteProps,
+} from "./components/ui/ask-selection.js";
 export {
   AspectRatio,
   type AspectRatioOwnProps,
@@ -1537,6 +1626,7 @@ export {
   type AvatarUploadOwnProps,
   type AvatarUploadProps,
 } from "./components/ui/avatar-upload.js";
+export { BackLink, type BackLinkOwnProps, type BackLinkProps } from "./components/ui/back-link.js";
 export {
   BackToTop,
   type BackToTopOwnProps,
@@ -1556,6 +1646,15 @@ export {
   type BackdropProps,
 } from "./components/ui/backdrop.js";
 export { Badge, type BadgeOwnProps, type BadgeProps } from "./components/ui/badge.js";
+export {
+  BalanceCard,
+  BalanceCardActions,
+  type BalanceCardActionsProps,
+  type BalanceCardFigure,
+  type BalanceCardLabels,
+  type BalanceCardOwnProps,
+  type BalanceCardProps,
+} from "./components/ui/balance-card.js";
 export {
   Banner,
   BannerActions,
@@ -1885,6 +1984,21 @@ export {
   CartLineTitle,
   type CartLineTitleProps,
 } from "./components/ui/cart-line.js";
+export {
+  ChangeReview,
+  ChangeReviewBar,
+  type ChangeReviewBarOwnProps,
+  type ChangeReviewBarProps,
+  type ChangeReviewChange,
+  type ChangeReviewDecision,
+  type ChangeReviewDecisions,
+  type ChangeReviewLabels,
+  type ChangeReviewOwnProps,
+  type ChangeReviewProps,
+  ChangeReviewText,
+  type ChangeReviewTextProps,
+  type ChangeReviewView,
+} from "./components/ui/change-review.js";
 export {
   CharacterCount,
   type CharacterCountOwnProps,
@@ -2997,6 +3111,20 @@ export {
   type FileUploadTriggerProps,
   type UploadFile,
 } from "./components/ui/file-upload.js";
+export {
+  FilterAdd,
+  type FilterAddProps,
+  FilterBar,
+  type FilterBarChange,
+  type FilterBarLabels,
+  type FilterBarOwnProps,
+  type FilterBarProps,
+  FilterChip,
+  type FilterChipOwnProps,
+  type FilterChipProps,
+  FilterClear,
+  type FilterClearProps,
+} from "./components/ui/filter-bar.js";
 export { FitText, type FitTextOwnProps, type FitTextProps } from "./components/ui/fit-text.js";
 export {
   FloatingCard,
@@ -3399,6 +3527,39 @@ export {
   type ItemTitleOwnProps,
   type ItemTitleProps,
 } from "./components/ui/item-list.js";
+export {
+  JourneyCard,
+  type JourneyCardLabels,
+  type JourneyCardLeg,
+  type JourneyCardOwnProps,
+  type JourneyCardProps,
+  type JourneyMode,
+  type JourneySentence,
+} from "./components/ui/journey-card.js";
+export {
+  Kanban,
+  KanbanAdd,
+  type KanbanAddOwnProps,
+  type KanbanAddProps,
+  KanbanCard,
+  type KanbanCardOwnProps,
+  type KanbanCardProps,
+  KanbanCards,
+  type KanbanCardsOwnProps,
+  type KanbanCardsProps,
+  KanbanColumn,
+  type KanbanColumnData,
+  KanbanColumnHeader,
+  type KanbanColumnHeaderOwnProps,
+  type KanbanColumnHeaderProps,
+  type KanbanColumnMove,
+  type KanbanColumnOwnProps,
+  type KanbanColumnProps,
+  type KanbanLabels,
+  type KanbanLaneData,
+  type KanbanOwnProps,
+  type KanbanProps,
+} from "./components/ui/kanban.js";
 export { Kbd, type KbdProps } from "./components/ui/kbd.js";
 export {
   KeyValueEditor,
@@ -3588,6 +3749,7 @@ export {
   type MaskedInputOwnProps,
   type MaskedInputProps,
 } from "./components/ui/masked-input.js";
+export { Masonry, type MasonryOwnProps, type MasonryProps } from "./components/ui/masonry.js";
 export {
   MediaButton,
   type MediaButtonOwnProps,
@@ -3664,6 +3826,29 @@ export {
   type MediaSpeedOwnProps,
   type MediaSpeedProps,
 } from "./components/ui/media-player-options.js";
+export {
+  MegaMenuColumn,
+  type MegaMenuColumnOwnProps,
+  type MegaMenuColumnProps,
+  MegaMenuFeature,
+  type MegaMenuFeatureOwnProps,
+  type MegaMenuFeatureProps,
+  MegaMenuFooter,
+  type MegaMenuFooterProps,
+  MegaMenuHeading,
+  type MegaMenuHeadingOwnProps,
+  type MegaMenuHeadingProps,
+  MegaMenuLink,
+  type MegaMenuLinkOwnProps,
+  type MegaMenuLinkProps,
+  MegaMenuPanel,
+  type MegaMenuPanelOwnProps,
+  type MegaMenuPanelProps,
+  MegaMenuTabs,
+  type MegaMenuTabsItem,
+  type MegaMenuTabsOwnProps,
+  type MegaMenuTabsProps,
+} from "./components/ui/mega-menu.js";
 export {
   formatMention,
   type Mention,
@@ -4278,6 +4463,23 @@ export {
   type PaginationProps,
   type PaginationStepOwnProps,
 } from "./components/ui/pagination.js";
+export {
+  PanZoom,
+  type PanZoomActions,
+  PanZoomContent,
+  type PanZoomContentOwnProps,
+  type PanZoomContentProps,
+  type PanZoomControl,
+  PanZoomControls,
+  type PanZoomControlsOwnProps,
+  type PanZoomControlsProps,
+  type PanZoomLabels,
+  PanZoomMinimap,
+  type PanZoomMinimapOwnProps,
+  type PanZoomMinimapProps,
+  type PanZoomOwnProps,
+  type PanZoomProps,
+} from "./components/ui/pan-zoom.js";
 export {
   PasswordField,
   type PasswordFieldLabels,
@@ -6056,6 +6258,23 @@ export {
   type TagsInputTagState,
 } from "./components/ui/tags-input.js";
 export {
+  TaskList,
+  TaskListGroup,
+  type TaskListGroupOwnProps,
+  type TaskListGroupProps,
+  TaskListItem,
+  type TaskListItemData,
+  type TaskListItemOwnProps,
+  type TaskListItemProps,
+  type TaskListLabels,
+  type TaskListOwnProps,
+  type TaskListProps,
+  type TaskListStatus,
+  TaskListSummary,
+  type TaskListSummaryOwnProps,
+  type TaskListSummaryProps,
+} from "./components/ui/task-list.js";
+export {
   TaskTray,
   type TaskTrayAction,
   TaskTrayHeader,
@@ -6430,6 +6649,20 @@ export {
   type TransferListProps,
   type TransferListSide,
 } from "./components/ui/transfer-list.js";
+export {
+  TreeSelect,
+  TreeSelectContent,
+  type TreeSelectContentOwnProps,
+  type TreeSelectContentProps,
+  type TreeSelectLabels,
+  type TreeSelectOne,
+  type TreeSelectOwnProps,
+  type TreeSelectProps,
+  type TreeSelectSeveral,
+  TreeSelectTrigger,
+  type TreeSelectTriggerOwnProps,
+  type TreeSelectTriggerProps,
+} from "./components/ui/tree-select.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
 export {
   toastUndo,
@@ -6563,6 +6796,13 @@ export {
   type VoicePickerTriggerProps,
   type VoicePickerVoice,
 } from "./components/ui/voice-picker.js";
+export {
+  Vote,
+  type VoteLabels,
+  type VoteOwnProps,
+  type VoteProps,
+  type VoteValue,
+} from "./components/ui/vote.js";
 export {
   Voucher,
   VoucherAction,
@@ -7244,6 +7484,18 @@ export {
   groupActivities,
 } from "./lib/activity-groups.js";
 export type { AgentPlanTask, AgentPlanTaskStatus } from "./lib/agent-plan-tasks.js";
+export {
+  type Allergen,
+  type AllergenChoice,
+  type AllergenCount,
+  type AllergenDiet,
+  type AllergenFacts,
+  type AllergenFit,
+  type AllergenFitOptions,
+  allergenCount,
+  allergenFit,
+  euAllergens,
+} from "./lib/allergen-facts.js";
 export { answerCalls } from "./lib/answer-calls.js";
 export type { ArcDiagramText } from "./lib/arc-diagram-text.js";
 export {
@@ -7563,6 +7815,7 @@ export {
   diffWords,
   parsePatch,
 } from "./lib/diff-lines.js";
+export { type DiffProseOptions, diffProse, type ProseChange } from "./lib/diff-prose.js";
 export { DirectionProvider, type DirectionProviderProps } from "./lib/direction-provider.js";
 export { type DownloadFileOptions, downloadFile } from "./lib/download-file.js";
 export {
@@ -7699,6 +7952,12 @@ export {
   paintMarks,
 } from "./lib/image-marks.js";
 export type { JourneyMapMoodPoint } from "./lib/journey-map-mood.js";
+export {
+  type KanbanCardData,
+  type KanbanMove,
+  type KanbanPlace,
+  moveCard,
+} from "./lib/kanban-moves.js";
 export { joinsLetters, needsLineRoom } from "./lib/language-styles.js";
 export {
   type LayeredBox,

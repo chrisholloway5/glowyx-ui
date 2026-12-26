@@ -194,7 +194,7 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
     ? Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
     : 16;
   const { line, rows: lines } = fitOf(width, lettersIn(text || LINE), now, root);
-  const gallery = useMemo<Gallery>(
+  const asked = useMemo<Gallery>(
     () => ({
       text,
       missing,
@@ -206,6 +206,8 @@ export function FontsGallery({ classes, scripts, parts, children }: FontsGallery
     }),
     [text, missing, bold, shown, width, line, lines, measured, tell],
   );
+  // Five hundred lines are drawn anew for it, so what was pressed shows that first and they follow.
+  const gallery = useDeferredValue(asked);
   const someLack = missing !== null && families.some(lacks);
 
   const nothing = shown?.size === 0;
