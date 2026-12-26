@@ -38,7 +38,7 @@ export const labels = {
   updated: "Updated",
   minutes: (minutes: number) => `${minutes} min read`,
   /** For somebody who has just begun. */
-  none: "The first piece isn't out yet.",
+  none: "The first piece isn’t out yet.",
 };
 
 /** The language of the dates. */
@@ -138,8 +138,8 @@ export const pieces: readonly AuthorPiece[] = [
   line("2025-06-12", people, "The man who mends umbrellas for nothing"),
   line("2024-09-14", boats, "Three knots worth an evening"),
   { ...line("2024-07-07", boats, "No two pairs of oars are alike"), authors: [marta, ines] },
-  line("2023-11-05", boats, "A winter cover from a lorry's tarpaulin"),
-  line("2023-06-11", boats, "She has a name. Don't paint over it"),
+  line("2023-11-05", boats, "A winter cover from a lorry’s tarpaulin"),
+  line("2023-06-11", boats, "She has a name. Don’t paint over it"),
   line("2022-12-11", boats, "Ice on the slip"),
   line("2022-01-30", people, "Her father built the boats. She sells the wood"),
   line("2021-11-14", boats, "How I learnt to trust a clamp"),

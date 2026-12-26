@@ -21,7 +21,7 @@ export function newsletters(): Letter[] {
     {
       id: "sunday",
       name: "The Sunday letter",
-      text: "Three pieces from the magazine, and a photo that didn't fit into it.",
+      text: "Three pieces from the magazine, and a photo that didn’t fit into it.",
       rhythm: "Every first Sunday of the month",
       days: [6],
       ...(sunday && { last: { label: `Read number ${sunday.number}`, href: sunday.href } }),
@@ -40,7 +40,7 @@ export function newsletters(): Letter[] {
       text: "Tide, ferry, road and quay, before seven in the morning.",
       rhythm: "Monday to Friday",
       days: every(0, 1, 2, 3, 4),
-      last: { label: "Read today's", href: pages.briefs.href },
+      last: { label: "Read today’s", href: pages.briefs.href },
     },
     {
       id: "puzzles",

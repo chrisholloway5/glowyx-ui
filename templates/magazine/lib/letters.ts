@@ -20,13 +20,33 @@ export interface SentLetter {
   preview: string;
 }
 
+/** What mail programs have nothing for. */
+function unfit(blocks: readonly Block[]): string | undefined {
+  for (const block of blocks) {
+    if (block.kind === "table") return "a table";
+    if (block.kind === "code") return "a block of code";
+    const found =
+      block.kind === "list"
+        ? unfit(block.items.flat())
+        : block.kind === "note" || block.kind === "quote"
+          ? unfit(block.inside)
+          : undefined;
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/** The files of the pictures in some blocks. */
+export const picturesIn = (blocks: readonly Block[]): string[] =>
+  blocks.flatMap((block) => (block.kind === "picture" ? block.src : []));
+
 /** Every letter that has gone out, the newest first. */
 export const letters = kept((): SentLetter[] => {
   const byName = new Map(articles().map((piece) => [piece.id, piece]));
   const today = articleDay(now, { timeZone: paper.timeZone });
   return markdownIn("content/letters")
     .map(({ name, file, source }): SentLetter => {
-      const { head, blocks } = readMarkdown(source, file);
+      const { head, blocks, notes } = readMarkdown(source, file);
       const number = Number(name);
       if (!Number.isInteger(number) || number < 1) {
         throw new MarkdownError(
@@ -43,6 +63,14 @@ export const letters = kept((): SentLetter[] => {
       if (!writer) throw new MarkdownError(file, 2, `content/writers.ts has no ${from}`);
       if (picture && !hasPicture(picture)) {
         throw new MarkdownError(file, 2, `public/pictures/${picture} isn't there`);
+      }
+      const wrong = notes.size > 0 ? "a note" : unfit(blocks);
+      if (wrong) {
+        throw new MarkdownError(
+          file,
+          1,
+          `it has ${wrong}, which a mail can't show. Lead to a page that has it`,
+        );
       }
       follow(blocks, { file, source }, byName);
       const words = textOf(blocks.filter(({ kind }) => kind === "paragraph").slice(0, 2));

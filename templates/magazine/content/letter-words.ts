@@ -21,14 +21,14 @@ export const confirm = {
   noneText:
     "Somebody has pressed it already, or it is older than two days. Choose your letters anew.",
   choose: "Choose letters",
-  failed: "That didn't work. Try once more.",
+  failed: "That didn’t work. Try once more.",
   retry: "Try again",
 };
 
 export const yours = {
   title: "Your letters",
   text: "Take one away, take another, or end all of them.",
-  none: "We don't know whose letters these are",
+  none: "We don’t know whose letters these are",
   noneText:
     "The link at the foot of each letter leads here and says who you are. Open the last one, and press it.",
 };

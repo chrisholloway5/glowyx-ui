@@ -158,7 +158,7 @@ export const pieces: readonly MagazinePiece[] = [
   piece("2025-12-14", kitchen, "A pudding that is older than the house", [noor]),
   piece("2025-11-23", workshop, "The sound of a plane that is set right", [ines]),
   piece("2025-11-23", workshop, "A handle for an old spade", [ines]),
-  piece("2025-11-06", people, "She tunes the bells, and can't stand music at dinner", [dov]),
+  piece("2025-11-06", people, "She tunes the bells, and can’t stand music at dinner", [dov]),
   piece("2025-10-19", harbour, "Who owns the mud?", [dov]),
   piece("2025-09-21", garden, "Leave the seed heads, and see who comes", [tomas]),
   piece("2025-07-27", kitchen, "Cold soup for a crew of nine", [noor]),
@@ -218,7 +218,7 @@ export const briefs: readonly Brief[] = [
   {
     id: "lamp",
     href: "#brief-lamp",
-    title: "Somebody has painted the lamp at the end of the wall. It wasn't the harbour",
+    title: "Somebody has painted the lamp at the end of the wall. It wasn’t the harbour",
     published: "2026-06-08T12:10",
   },
 ];

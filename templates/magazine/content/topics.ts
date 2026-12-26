@@ -34,7 +34,7 @@ export const topics: readonly Subject[] = [
     begin: [
       {
         file: "how-to-tell-a-good-boat-from-the-quay",
-        why: "Before you spend anything. Seven things to look at, and the paint isn't one of them.",
+        why: "Before you spend anything. Seven things to look at, and the paint isn’t one of them.",
       },
       {
         file: "three-knots-worth-an-evening",
@@ -131,7 +131,7 @@ export const topics: readonly Subject[] = [
   }),
   subject("people", "People", {
     description:
-      "Those who can do something that others can't any more, or not yet. We go and watch, and mostly we are given something to hold.",
+      "Those who can do something that others can’t any more, or not yet. We go and watch, and mostly we are given something to hold.",
     begin: [
       {
         file: "a-repair-shop-that-sends-work-away",

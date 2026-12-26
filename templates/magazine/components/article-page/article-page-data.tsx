@@ -191,14 +191,14 @@ export const parts: readonly ArticlePart[] = [
             around itself. We counted eleven rings.
           </li>
           <li>
-            <strong>The knife.</strong> Push, don't stab. If the point goes in by more than three
+            <strong>The knife.</strong> Push, don’t stab. If the point goes in by more than three
             millimetres and nobody has made an effort, mark the place with chalk.
           </li>
         </ul>
         <p>
           Mark more than you think.
           <Sidenote mark="none">
-            We left a hand's width of sound wood at each end. Marta would have left two, and said so
+            We left a hand’s width of sound wood at each end. Marta would have left two, and said so
             afterwards.
           </Sidenote>{" "}
           Rot goes on along the grain, where nobody sees it, and a piece that was cut out too short
@@ -217,7 +217,7 @@ export const parts: readonly ArticlePart[] = [
           own.
           <FootnoteRef id="oak">
             Old boats with one new plank of oak are known by the crack beside it. Marta keeps a list
-            of them, and won't lend it.
+            of them, and won’t lend it.
           </FootnoteRef>
         </p>
         <p>
@@ -278,7 +278,7 @@ export const parts: readonly ArticlePart[] = [
         </p>
         <p>
           The pipe goes soft at that heat, so it has to lie on a board for the whole of its length.
-          Ours lay on two trestles at first. It has a bend in it now that isn't in the plan.
+          Ours lay on two trestles at first. It has a bend in it now that isn’t in the plan.
         </p>
         <Callout tone="warning" toneLabel="Take care:">
           <CalloutContent>
@@ -304,7 +304,7 @@ export const parts: readonly ArticlePart[] = [
         </p>
         <Blockquote>
           <BlockquoteText>
-            <p>Don't push it. Lean on it, as if you were waiting for a bus.</p>
+            <p>Don’t push it. Lean on it, as if you were waiting for a bus.</p>
           </BlockquoteText>
           <BlockquoteSource>Marta Ellingrud, who has bent some four hundred</BlockquoteSource>
         </Blockquote>
@@ -388,7 +388,7 @@ export const parts: readonly ArticlePart[] = [
           needed only two boards.
         </p>
         <p>
-          She has twenty-two planks again. What she doesn't have is water. A hull that has been dry
+          She has twenty-two planks again. What she doesn’t have is water. A hull that has been dry
           for so long will leak like a basket, and has to be left alone while it does. That is the
           next part, and the last.
         </p>

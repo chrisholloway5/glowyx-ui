@@ -6,7 +6,7 @@ import { sampleNote } from "@/components/sample-note";
 export const text = {
   title: "One letter, on the first Sunday",
   description:
-    "Three pieces from the magazine, and a photo that didn't fit into it. No news, no offers, nothing that can't wait until Monday.",
+    "Three pieces from the magazine, and a photo that didn’t fit into it. No news, no offers, nothing that can’t wait until Monday.",
   /** Under the field: what you do with the address, and how one gets out again. */
   note: "For this letter alone. Each one has a link that ends it.",
 };
@@ -34,7 +34,7 @@ export const labels = {
   subscribe: "Send it to me",
   empty: "Enter your email address.",
   invalid: "Check the address. It should look like name@example.com.",
-  failed: "That didn't work, and your address is still here. Try once more.",
+  failed: "That didn’t work, and your address is still here. Try once more.",
   /** When a link in a mail has to be pressed first. */
   confirm: (email: ReactNode): ReactNode => (
     <>Now press the link that we have just sent to {email}.</>

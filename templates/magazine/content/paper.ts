@@ -10,6 +10,11 @@ export const addressOf = (path: `/${string}`) => `${base}${path}`;
  */
 export const isSample = true;
 
+interface Masthead {
+  day: string;
+  night?: string;
+}
+
 /** Who you are, here and nowhere else. */
 export const paper = {
   name: "Varrowby",
@@ -27,6 +32,11 @@ export const paper = {
   /** The quotation marks of your language, double and single. Write straight ones, and the page sets these. */
   quotes: ["“", "”", "‘", "’"],
   email: "post@varrowby.example",
+  /**
+   * The name as a picture in public/pictures/, for the head of the mails, which load no type: 1200 by 336, and
+   * one for programs that are dark. Without your own write `masthead: null`, and the name stands there in letters.
+   */
+  masthead: { day: "masthead.png", night: "masthead-night.png" } as Masthead | null,
   /** Who answers for what stands here. Many countries ask for a name and an address. */
   publisher: {
     name: "Varrowby Magazine",

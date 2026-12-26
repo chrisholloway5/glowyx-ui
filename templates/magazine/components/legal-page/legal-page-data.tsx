@@ -144,10 +144,10 @@ export const parts: readonly LegalPart[] = [
       },
       {
         id: "forbidden",
-        text: "Don't use Loomferry",
+        text: "Don’t use Loomferry",
         points: [
           "to break the law, or to help somebody break it,",
-          "to send messages to people who don't want them, or",
+          "to send messages to people who don’t want them, or",
           "to get into plans of others.",
         ],
       },
@@ -157,13 +157,13 @@ export const parts: readonly LegalPart[] = [
     id: "paying",
     title: "Prices and paying",
     changed: "2026-10-01",
-    note: "You pay ahead. A bill that isn't paid closes nothing for thirty days.",
+    note: "You pay ahead. A bill that isn’t paid closes nothing for thirty days.",
     clauses: [
       "What each plan costs is on our page of prices. Taxes are added to it where the law says so.",
       "You pay for a month or for a year ahead. It goes on for as long again, unless you stop it before the last day.",
       {
         id: "late-payment",
-        text: "If a bill isn't paid, we remind you twice. After thirty days your plans can be read and no longer changed, until it is paid.",
+        text: "If a bill isn’t paid, we remind you twice. After thirty days your plans can be read and no longer changed, until it is paid.",
       },
       "When a price goes up, the old one holds until the end of what you have paid for.",
     ],
@@ -172,11 +172,11 @@ export const parts: readonly LegalPart[] = [
   {
     id: "service",
     title: "What we promise",
-    note: "It works nearly always. When it doesn't, you get money back.",
+    note: "It works nearly always. When it doesn’t, you get money back.",
     clauses: [
       {
         id: "uptime",
-        text: "Loomferry can be reached for 99.5% of each month. Work that we announce three days ahead isn't counted.",
+        text: "Loomferry can be reached for 99.5% of each month. Work that we announce three days ahead isn’t counted.",
       },
       <>
         For each hour below what <ClauseRef to="uptime">clause</ClauseRef> promises, we give you a
@@ -214,17 +214,17 @@ export const parts: readonly LegalPart[] = [
     clauses: [
       "We are liable without a limit for harm to life and health, and for damage that we cause on purpose.",
       "For all other damage we are liable up to what you paid us in the twelve months before it.",
-      "We aren't liable for an event that has to be called off, unless we caused that on purpose.",
+      "We aren’t liable for an event that has to be called off, unless we caused that on purpose.",
     ],
   },
   {
     id: "changes",
     title: "When these terms change",
-    note: "You hear of it a month before, and can leave if you don't agree.",
+    note: "You hear of it a month before, and can leave if you don’t agree.",
     clauses: [
       "We write to you at least thirty days before a new version holds, and say what is different.",
       <>
-        If you don't agree, close your account before that day. You then get back what you have paid
+        If you don’t agree, close your account before that day. You then get back what you have paid
         for the time after it, also where <ClauseRef to="ending">part</ClauseRef> says otherwise.
       </>,
     ],
@@ -258,7 +258,7 @@ export const versions: readonly LegalVersion[] = [
   {
     date: "2026-02-15",
     title: "Version 3",
-    text: "A day for free for each hour that Loomferry can't be reached.",
+    text: "A day for free for each hour that Loomferry can’t be reached.",
     link: { label: "Read version 3", href: "#version-3" },
   },
   {

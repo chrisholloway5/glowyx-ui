@@ -67,7 +67,7 @@ export const privacy = {
       title: "When you order a letter",
       note: "One address, the letters that you chose, and nothing beside them.",
       clauses: [
-        "We keep your address and the letters that you chose, because you have asked for them. We send nothing until you have pressed the link in our first mail, and forget your address after two days if you don't.",
+        "We keep your address and the letters that you chose, because you have asked for them. We send nothing until you have pressed the link in our first mail, and forget your address after two days if you don’t.",
         "We write down when you pressed that link, so that we can show that it was you.",
         "Our letters hold no picture that tells us whether you have opened them, and their links lead straight to where they say.",
         "Each letter has a link that ends it. Your address is deleted on the same day.",

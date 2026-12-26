@@ -6,7 +6,7 @@ export const text = {
   title: "Boats",
   /** An empty line begins a new paragraph. */
   description:
-    "How to find one, what it is made of, and how to keep it on top of the water. Most of this is about wood, since most of what floats in Varrowby is wood.\n\nMarta Ellingrud, who builds them, reads every page before it is printed. Where we didn't listen to her, the correction says so.",
+    "How to find one, what it is made of, and how to keep it on top of the water. Most of this is about wood, since most of what floats in Varrowby is wood.\n\nMarta Ellingrud, who builds them, reads every page before it is printed. Where we didn’t listen to her, the correction says so.",
 };
 
 export const labels = {
@@ -98,8 +98,8 @@ export const pieces: readonly TopicPiece[] = [
     media: <SamplePicture scene="harbour" label="" />,
   }),
   piece("2024-07-07", "No two pairs of oars are alike", 1380),
-  piece("2023-11-05", "A winter cover from a lorry's tarpaulin", 940),
-  piece("2023-06-11", "She has a name. Don't paint over it", 700),
+  piece("2023-11-05", "A winter cover from a lorry’s tarpaulin", 940),
+  piece("2023-06-11", "She has a name. Don’t paint over it", 700),
   piece("2022-12-11", "Ice on the slip", 860),
   piece("2022-07-24", "Learning to scull at sixty", 1240),
   piece("2021-11-14", "How I learnt to trust a clamp", 1060),
@@ -119,7 +119,7 @@ export const pieces: readonly TopicPiece[] = [
 export const picks: readonly { id: string; why: string }[] = [
   {
     id: "how-to-tell-a-good-boat-from-the-quay",
-    why: "Before you spend anything. Seven things to look at, and the paint isn't one of them.",
+    why: "Before you spend anything. Seven things to look at, and the paint isn’t one of them.",
   },
   {
     id: "three-knots-worth-an-evening",

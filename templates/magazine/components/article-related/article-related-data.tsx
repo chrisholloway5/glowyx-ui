@@ -9,7 +9,7 @@ export const labels = {
   part: (part: number, series: string) => `Part ${part} of ${series}`,
   also: (topic: string) => `Also in ${topic}`,
   /** For one that the editor has put here, and that shares neither subject nor series. */
-  chosen: "Our editor's choice",
+  chosen: "Our editor’s choice",
   /** The way to everything on the subject. */
   all: (topic: string) => `All of ${topic}`,
   /** When no other piece fits. */

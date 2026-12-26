@@ -31,7 +31,7 @@ export const labels = {
   subscribe: "Send me these",
   empty: "Enter your email address.",
   invalid: "Check the address. It should look like name@example.com.",
-  failed: "That didn't work, and your address is still here. Try once more.",
+  failed: "That didn’t work, and your address is still here. Try once more.",
   /** When a link in a mail has to be pressed first. */
   confirm: (email: ReactNode): ReactNode => (
     <>Now press the link that we have just sent to {email}.</>
@@ -46,7 +46,7 @@ export const labels = {
   save: "Save",
   saved: "Saved.",
   /** For a change that didn't reach your server. */
-  notSaved: "That didn't work, and your choice is still here. Try once more.",
+  notSaved: "That didn’t work, and your choice is still here. Try once more.",
   stop: "Stop all letters",
   stopped: "All letters have been stopped.",
   /** It goes by itself once lib/server.ts plays no server any more. */

@@ -35,7 +35,7 @@ export const labels = {
   subscribe: "Send it to me",
   empty: "Enter your email address.",
   invalid: "Check the address. It should look like name@example.com.",
-  failed: "That didn't work, and your address is still here. Try once more.",
+  failed: "That didn’t work, and your address is still here. Try once more.",
   /** When a link in a mail has to be pressed first. */
   confirm: (email: ReactNode): ReactNode => (
     <>Look into your mail: the link that we sent to {email} makes it certain.</>

@@ -31,7 +31,7 @@ export const writers: readonly Writer[] = [
     role: "Editor",
     tool: "pencil.svg",
     band: "pencil-wide.svg",
-    bio: "Ruth answers for all of this. She learnt printing, began the magazine in 2016 with a loan and eleven pages about a pump, and reads every letter herself.\n\nShe corrects in red, and other people's shopping lists too.",
+    bio: "Ruth answers for all of this. She learnt printing, began the magazine in 2016 with a loan and eleven pages about a pump, and reads every letter herself.\n\nShe corrects in red, and other people’s shopping lists too.",
     ways: [{ kind: "email", href: "ruth@varrowby.example" }],
   }),
   writer("ines", "Ines Haddad", {
@@ -46,7 +46,7 @@ export const writers: readonly Writer[] = [
     role: "Master boatbuilder",
     tool: "iron.svg",
     band: "iron-wide.svg",
-    bio: "Marta has built nineteen boats and repaired some four hundred. She writes seldom. Since 2018 she has read everything that we print about boats before we print it, and what she takes out is gone.\n\nShe lives above her workshop and says that it's below her flat.",
+    bio: "Marta has built nineteen boats and repaired some four hundred. She writes seldom. Since 2018 she has read everything that we print about boats before we print it, and what she takes out is gone.\n\nShe lives above her workshop and says that it’s below her flat.",
     ways: [{ kind: "email", href: "marta@varrowby.example" }],
   }),
   writer("tomas", "Tomas Wray", {
@@ -61,14 +61,14 @@ export const writers: readonly Writer[] = [
     role: "Kitchen",
     tool: "ladle.svg",
     band: "ladle-wide.svg",
-    bio: "Noor cooked on ships for eleven years, and then for a school. She has written about food here since the first issue, and prints nothing that she hasn't made three times.\n\nThe kitchen scales in her pieces belong to the magazine, and are lent out a good deal.",
+    bio: "Noor cooked on ships for eleven years, and then for a school. She has written about food here since the first issue, and prints nothing that she hasn’t made three times.\n\nThe kitchen scales in her pieces belong to the magazine, and are lent out a good deal.",
     ways: [{ kind: "email", href: "noor@varrowby.example" }],
   }),
   writer("dov", "Dov Merrick", {
     role: "Harbour and People",
     tool: "notebook.svg",
     band: "notebook-wide.svg",
-    bio: "Dov was a postman, which is how he knows where everybody lives. He writes about the harbour and about people who can do something, and asks again on Thursday if somebody has said that they don't know yet.\n\nHe has a bad back, and it comes up in his pieces more often than he thinks.",
+    bio: "Dov was a postman, which is how he knows where everybody lives. He writes about the harbour and about people who can do something, and asks again on Thursday if somebody has said that they don’t know yet.\n\nHe has a bad back, and it comes up in his pieces more often than he thinks.",
     desk: "The bench on the east quay.",
     ways: [
       { kind: "email", href: "dov@varrowby.example" },
@@ -79,7 +79,7 @@ export const writers: readonly Writer[] = [
     role: "Books",
     tool: "lens.svg",
     band: "lens-wide.svg",
-    bio: "Eluned ran the library on Harbour Road until 2022, and has read for us since. She doesn't give stars. She says who a book is for, and mostly it's for somebody.\n\nShe weighs salt.",
+    bio: "Eluned ran the library on Harbour Road until 2022, and has read for us since. She doesn’t give stars. She says who a book is for, and mostly it’s for somebody.\n\nShe weighs salt.",
     ways: [{ kind: "email", href: "eluned@varrowby.example" }],
   }),
   writer("jory", "Jory Penrice", {

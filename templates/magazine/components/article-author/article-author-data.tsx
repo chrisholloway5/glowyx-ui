@@ -42,7 +42,7 @@ export const authors: readonly Writer[] = [
     text: "Ines took over a boat shed eleven years ago without knowing how to steam a plank. She writes down what went wrong, so that you can make other mistakes.",
     picture: <SamplePortrait seed={7} crop="head" className="size-full" />,
     href: "#ines",
-    links: [{ label: "Ines's website", href: "#ines-website", kind: "website" }],
+    links: [{ label: "Ines’s website", href: "#ines-website", kind: "website" }],
     articles: [
       { title: "What the tide brings to a workshop", href: "#tide" },
       { title: "Forty coats of varnish, and why the last one failed", href: "#varnish" },

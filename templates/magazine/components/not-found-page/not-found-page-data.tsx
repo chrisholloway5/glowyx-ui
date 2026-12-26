@@ -5,7 +5,7 @@ export const text = {
   code: "404",
   title: "This page has gone under",
   description:
-    "The address has a typing mistake, or it was never here. Nothing is lost: it's all in the archive.",
+    "The address has a typing mistake, or it was never here. Nothing is lost: it’s all in the archive.",
 };
 
 /** What a screen reader says, and what stands on buttons and above lists. */
