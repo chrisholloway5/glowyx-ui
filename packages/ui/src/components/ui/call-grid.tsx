@@ -343,7 +343,7 @@ const landingClasses =
 
 /** The dark tokens in light mode too: a face on a camera has no light mode. */
 const tileSurface =
-  "dark relative isolate overflow-hidden rounded-(--glowyx-radius-media,--theme(--radius-xl)) bg-muted text-foreground forced-colors:border";
+  "dark relative isolate overflow-hidden rounded-(--glowyx-call-grid-radius,var(--glowyx-radius-media,--theme(--radius-xl))) bg-muted text-foreground forced-colors:border";
 
 const chipClasses =
   "flex min-w-0 max-w-full items-center gap-1.5 rounded-full bg-background/75 px-2 py-1 font-medium text-xs leading-4 [&_svg]:size-3.5 [&_svg]:shrink-0 forced-colors:border forced-colors:bg-[Canvas]";
@@ -493,7 +493,7 @@ export const CallTile = forwardRef<HTMLDivElement, CallTileProps>(function CallT
               data-slot="call-tile-ring"
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute inset-0 rounded-(--glowyx-radius-media,--theme(--radius-xl)) border-[3px] border-success transition-opacity duration-150 motion-reduce:transition-none forced-colors:border-[Highlight]",
+                "pointer-events-none absolute inset-0 rounded-(--glowyx-call-grid-radius,var(--glowyx-radius-media,--theme(--radius-xl))) border-[3px] border-success transition-opacity duration-150 motion-reduce:transition-none forced-colors:border-[Highlight]",
                 !speaking && "opacity-0",
               )}
             />
@@ -845,7 +845,7 @@ export const CallGrid = forwardRef<HTMLDivElement, CallGridProps>(function CallG
     "div",
     "call-grid",
     cn(
-      "relative w-full min-w-0 rounded-(--glowyx-radius-media,--theme(--radius-xl))",
+      "relative w-full min-w-0 rounded-(--glowyx-call-grid-radius,var(--glowyx-radius-media,--theme(--radius-xl)))",
       landingClasses,
       // The clip is for the shape, which may be higher than a box whose class says otherwise.
       !strip && "h-full min-h-80 overflow-clip",
@@ -871,7 +871,7 @@ export const CallGrid = forwardRef<HTMLDivElement, CallGridProps>(function CallG
               {...(strip && overflowing && { tabIndex: 0 })}
               style={strip ? undefined : arrange(count, stage)}
               className={cn(
-                "m-0 flex list-none gap-2 rounded-(--glowyx-radius-media,--theme(--radius-xl)) p-0",
+                "m-0 flex list-none gap-2 rounded-(--glowyx-call-grid-radius,var(--glowyx-radius-media,--theme(--radius-xl))) p-0",
                 landingClasses,
                 strip
                   ? "relative w-0 min-w-full justify-center-safe overflow-x-auto"

@@ -142,4 +142,17 @@ export default {
       why: "The rings say how far the photos are, step by step, until all are sent.",
     },
   ],
+  variables: [
+    {
+      name: "--glowyx-photo-collage-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the whole.",
+    },
+    {
+      name: "--glowyx-photo-collage-gap",
+      default: "0.125rem",
+      description: "The space between two photos.",
+    },
+  ],
 } as const satisfies Item;

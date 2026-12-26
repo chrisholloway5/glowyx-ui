@@ -90,4 +90,12 @@ export default {
   },
   accessibility:
     "Decoration by default: a screen reader passes over the drawing. Where the missing picture matters, give it a label, and it becomes an image with that name. An image hides what is inside it from screen readers, so the types allow a label or children, not both. A caption and a button are read as usual.",
+  variables: [
+    {
+      name: "--glowyx-image-placeholder-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

@@ -791,7 +791,7 @@ export const DocumentViewer = forwardRef<HTMLElement, DocumentViewerProps>(funct
     "document-viewer",
     cn(
       // A panel beside the pages takes the first or the last column of the second row.
-      "relative isolate grid h-[70svh] w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)] overflow-clip rounded-xl border border-border bg-muted text-foreground",
+      "relative isolate grid h-(--glowyx-document-viewer-height,70svh) w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_minmax(0,1fr)] overflow-clip rounded-(--glowyx-document-viewer-radius,--theme(--radius-xl)) border border-border bg-muted text-foreground",
       "data-fullscreen:h-full data-fullscreen:rounded-none data-fullscreen:border-0",
     ),
     {

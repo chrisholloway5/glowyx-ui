@@ -171,4 +171,18 @@ export default {
     limit: 3300,
     why: "It plays two kinds of preview, a clip and stills cut from one large picture, and holds that only one runs on a page and none longer than six seconds.",
   },
+  variables: [
+    {
+      name: "--glowyx-video-thumbnail-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-video-thumbnail-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line that shows how much was watched.",
+    },
+  ],
 } as const satisfies Item;

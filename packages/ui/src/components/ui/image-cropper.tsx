@@ -849,7 +849,7 @@ export const ImageCropperArea = forwardRef<HTMLElement, ImageCropperAreaProps>(
       "div",
       "image-cropper-area",
       cn(
-        "relative isolate aspect-4/3 max-h-[70svh] w-full select-none overflow-clip rounded-(--glowyx-radius-media,--theme(--radius-xl)) bg-muted",
+        "relative isolate aspect-4/3 max-h-(--glowyx-image-cropper-max-height,70svh) w-full select-none overflow-clip rounded-(--glowyx-image-cropper-radius,var(--glowyx-radius-media,--theme(--radius-xl))) bg-muted",
         "forced-colors:border forced-colors:border-[CanvasText]",
         disabled && "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-50",
         isFrame &&

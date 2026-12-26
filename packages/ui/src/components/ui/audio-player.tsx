@@ -504,7 +504,8 @@ const layoutClasses = {
   row: "",
   card: "",
   // Its own colours may be replaced by a class: what is inside follows its text.
-  bubble: "rounded-[1.75rem] border-0 bg-muted text-foreground forced-colors:border",
+  bubble:
+    "rounded-(--glowyx-audio-player-radius,1.75rem) border-0 bg-muted text-foreground forced-colors:border",
   bar: "rounded-none border-x-0 border-b-0",
 } as const;
 
@@ -564,7 +565,10 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
         shape="square"
         fallbackSrc={undefined}
         crossOrigin={asks ? "anonymous" : undefined}
-        className={cn("shrink-0 rounded-md", className)}
+        className={cn(
+          "shrink-0 rounded-(--glowyx-audio-player-picture-radius,--theme(--radius-md))",
+          className,
+        )}
       />
     );
   const less = layout === "bar" ? "@max-[40rem]/controls:hidden" : undefined;
@@ -631,7 +635,9 @@ export const AudioPlayer = forwardRef<HTMLDivElement, AudioPlayerProps>(function
         data-slot="audio-player-body"
         className="flex min-w-0 flex-1 flex-col gap-4 p-1 @md/controls:flex-row @md/controls:items-center @md/controls:gap-5"
       >
-        {picture("w-full rounded-lg @md/controls:w-44")}
+        {picture(
+          "w-full rounded-(--glowyx-audio-player-picture-radius,--theme(--radius-lg)) @md/controls:w-44",
+        )}
         <div data-slot="audio-player-main" className="flex min-w-0 flex-1 flex-col gap-3">
           <Words subtitle={subtitle} wraps />
           <div data-slot="audio-player-line" className="flex flex-col">

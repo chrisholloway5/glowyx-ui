@@ -353,4 +353,12 @@ export default {
     limit: 6500,
     why: "Tiles, streams, sound, the news of who comes and goes, and the controls are one call.",
   },
+  variables: [
+    {
+      name: "--glowyx-call-grid-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
+      description: "The corner of a picture.",
+    },
+  ],
 } as const satisfies Item;

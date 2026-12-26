@@ -190,4 +190,12 @@ export default {
     "Words have a contrast of at least 4.5:1 on a white picture, a black one and a chequered one, which a browser test measures. The picture is passed over by a screen reader unless `alt` says something. A cover with a LinkOverlay is one link that is called by its heading, and its focus ring goes round the whole cover, outside the picture. In forced colours the words stand on the reader's own ground.",
   motion:
     "With `zoomOnHover` the picture grows by 4% in half a second. With reduced motion it stands still.",
+  variables: [
+    {
+      name: "--glowyx-image-cover-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
+      description: "The corner of the picture.",
+    },
+  ],
 } as const satisfies Item;

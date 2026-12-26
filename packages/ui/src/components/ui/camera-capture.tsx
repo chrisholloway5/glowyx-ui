@@ -537,7 +537,7 @@ const CameraRoot = forwardRef<HTMLElement, CameraRootProps>(function CameraRoot(
     "div",
     "camera-capture",
     // Dark in a light page too, as a camera is: what is around a picture must not outshine it.
-    "dark relative isolate flex w-full min-w-0 flex-col overflow-clip rounded-xl border border-border bg-background text-foreground data-invalid:border-destructive data-invalid:ring-1 data-invalid:ring-destructive forced-colors:data-invalid:border-dashed",
+    "dark relative isolate flex w-full min-w-0 flex-col overflow-clip rounded-(--glowyx-camera-capture-radius,--theme(--radius-xl)) border border-border bg-background text-foreground data-invalid:border-destructive data-invalid:ring-1 data-invalid:ring-destructive forced-colors:data-invalid:border-dashed",
     props,
     ref,
     {
@@ -925,8 +925,8 @@ export const CameraCapture = forwardRef<HTMLElement, CameraCaptureProps>(functio
             isMessage
               ? // As high as the picture will be, by something in the same cell that has its shape: so a long
                 // message in large letters makes it higher.
-                "before:col-start-1 before:row-start-1 before:aspect-4/3 before:max-h-[70svh] before:w-full max-sm:portrait:before:aspect-3/4"
-              : "aspect-4/3 max-h-[70svh] max-sm:portrait:aspect-3/4",
+                "before:col-start-1 before:row-start-1 before:aspect-4/3 before:max-h-(--glowyx-camera-capture-max-height,70svh) before:w-full max-sm:portrait:before:aspect-3/4"
+              : "aspect-4/3 max-h-(--glowyx-camera-capture-max-height,70svh) max-sm:portrait:aspect-3/4",
           )}
           style={
             isMessage

@@ -45,9 +45,17 @@ interface Look {
   gap?: number | undefined;
 }
 
-const heights = { sm: "h-6", md: "h-10", lg: "h-16" } as const;
+const heights = {
+  sm: "h-(--glowyx-waveform-height,--spacing(6))",
+  md: "h-(--glowyx-waveform-height,--spacing(10))",
+  lg: "h-(--glowyx-waveform-height,--spacing(16))",
+} as const;
 /** The same, unless the element around it has a height: then the drawing takes what is left of that. */
-const bases = { sm: "basis-6", md: "basis-10", lg: "basis-16" } as const;
+const bases = {
+  sm: "basis-(--glowyx-waveform-height,--spacing(6))",
+  md: "basis-(--glowyx-waveform-height,--spacing(10))",
+  lg: "basis-(--glowyx-waveform-height,--spacing(16))",
+} as const;
 
 /** How many steps a server draws, which doesn't know the width. */
 const GUESS = 64;
@@ -348,7 +356,7 @@ export const Waveform = forwardRef<HTMLDivElement, WaveformProps>(function Wavef
                   <Slider.Thumb
                     data-slot="waveform-thumb"
                     aria-label={label ?? "Seek"}
-                    className="h-full w-0.5 rounded-full bg-primary shadow-[0_0_calc(var(--glow-dark,0)*10px)_var(--glow-1)] data-disabled:hidden forced-colors:bg-[Highlight]"
+                    className="h-full w-0.5 rounded-full bg-(--glowyx-waveform-marker-fill,--theme(--color-primary)) shadow-[0_0_calc(var(--glow-dark,0)*10px)_var(--glow-1)] data-disabled:hidden forced-colors:bg-[Highlight]"
                     {...thumbProps}
                   />
                 </Slider.Track>

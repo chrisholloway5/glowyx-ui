@@ -252,8 +252,8 @@ const RecorderRoot = forwardRef<HTMLElement, RecorderRootProps>(function Recorde
     cn(
       "@container/recorder relative isolate w-full min-w-0 text-foreground data-invalid:ring-1 data-invalid:ring-destructive forced-colors:border forced-colors:data-invalid:border-dashed",
       layout === "bar"
-        ? "rounded-[1.75rem] bg-muted"
-        : "rounded-xl border border-border bg-card text-card-foreground data-invalid:border-destructive",
+        ? "rounded-(--glowyx-audio-recorder-radius,1.75rem) bg-muted"
+        : "rounded-(--glowyx-audio-recorder-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground data-invalid:border-destructive",
     ),
     props,
     ref,
@@ -273,8 +273,16 @@ const RecorderRoot = forwardRef<HTMLElement, RecorderRootProps>(function Recorde
 });
 
 const cardButton = { sm: "size-12", md: "size-14", lg: "size-16" } as const;
-const cardPadding = { sm: "p-4", md: "p-5", lg: "p-6" } as const;
-const cardStage = { sm: "min-h-24", md: "min-h-28", lg: "min-h-36" } as const;
+const cardPadding = {
+  sm: "p-(--glowyx-audio-recorder-pad,--spacing(4))",
+  md: "p-(--glowyx-audio-recorder-pad,--spacing(5))",
+  lg: "p-(--glowyx-audio-recorder-pad,--spacing(6))",
+} as const;
+const cardStage = {
+  sm: "min-h-(--glowyx-audio-recorder-height,--spacing(24))",
+  md: "min-h-(--glowyx-audio-recorder-height,--spacing(28))",
+  lg: "min-h-(--glowyx-audio-recorder-height,--spacing(36))",
+} as const;
 const cardTime = { sm: "text-2xl", md: "text-3xl", lg: "text-4xl" } as const;
 
 /**

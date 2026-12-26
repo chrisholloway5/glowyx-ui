@@ -201,4 +201,12 @@ export default {
     limit: 3600,
     why: "It is a whole player: the presses and taps on the picture, the poster, the bar in two forms, the end and the points of progress.",
   },
+  variables: [
+    {
+      name: "--glowyx-video-player-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The large button in the middle.",
+    },
+  ],
 } as const satisfies Item;

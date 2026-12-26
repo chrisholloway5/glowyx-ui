@@ -135,4 +135,18 @@ export default {
     "One button covers the box. Its name is “Play video: ” and the title, with the length in words, and the notice describes it. After the press the focus is in the frame, which has the same title, and not back at the top of the page. Without JavaScript the button is a link to the video. On paper the poster, the title and the address stay.",
   motion:
     "The play button grows a little under the pointer, and a circle turns on it until the frame has loaded. With reduced motion both stand still.",
+  variables: [
+    {
+      name: "--glowyx-video-embed-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-video-embed-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The button that plays it.",
+    },
+  ],
 } as const satisfies Item;

@@ -248,7 +248,7 @@ const largeSizes = {
 const aboveBar = { full: "@max-md:pb-20", minimal: "@max-md:pb-14", none: "" } as const;
 
 const largeClasses =
-  "rounded-full bg-primary text-primary-foreground shadow-[0_0_2.5rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_55%,transparent)]";
+  "rounded-full bg-(--glowyx-video-player-fill,--theme(--color-primary)) text-primary-foreground shadow-[0_0_2.5rem_color-mix(in_oklab,var(--glow-1,--theme(--color-primary))_55%,transparent)]";
 
 /**
  * The large sign to play. Where there is a bar it is only a sign: the picture under it takes the press,

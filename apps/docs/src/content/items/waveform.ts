@@ -180,4 +180,17 @@ export default {
     limit: 3800,
     why: "It is two components, one for a recording and one for a voice, that share their drawing.",
   },
+  variables: [
+    {
+      name: "--glowyx-waveform-height",
+      default: "2.5rem",
+      description: "The height, unless the element around a Waveform has one.",
+    },
+    {
+      name: "--glowyx-waveform-marker-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The line at the place that is playing.",
+    },
+  ],
 } as const satisfies Item;
