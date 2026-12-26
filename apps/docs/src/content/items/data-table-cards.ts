@@ -170,6 +170,8 @@ export default {
     "data-table-cards-switch": "People choose",
     "data-table-cards-own-card": "A card of your own",
   },
+  // The other two open as a table, and nothing would show what the controls do.
+  panel: { example: "data-table-cards-own-card" },
   notes: [
     {
       id: "one",
