@@ -1,0 +1,18 @@
+{
+  "id": "clipboard-key",
+  "title": "Clipboard with key",
+  "category": "files",
+  "tags": [
+    "form access",
+    "form permission",
+    "unlock form",
+    "form credentials",
+    "checklist access",
+    "checklist permission"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-key", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

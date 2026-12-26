@@ -1,0 +1,11 @@
+{
+  "id": "clipboard-up",
+  "title": "Clipboard with arrow up",
+  "category": "files",
+  "tags": ["upload form", "form up", "send form", "raise form", "upload checklist", "checklist up"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-arrow-up", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

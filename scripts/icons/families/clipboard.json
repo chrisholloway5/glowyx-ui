@@ -1,0 +1,71 @@
+{
+  "id": "clipboard",
+  "title": "Clipboard",
+  "category": "files",
+  "names": ["form", "checklist"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 }
+  ],
+  "badges": [
+    "plus",
+    "x",
+    "alert",
+    "minus",
+    "pencil",
+    "search",
+    "clock",
+    "lock",
+    "user",
+    "down",
+    "up",
+    "share",
+    "question",
+    "star",
+    "info",
+    "sync",
+    "shield",
+    "heart",
+    "cog",
+    "right",
+    "left",
+    "dollar",
+    "key",
+    "eye",
+    "sparkle",
+    "bell",
+    "flag",
+    "code",
+    "zap",
+    "chart",
+    "off",
+    "medical",
+    "home",
+    "pin",
+    "leaf",
+    "filter",
+    "trend",
+    "music",
+    "trash",
+    "image",
+    "globe",
+    "link",
+    "briefcase"
+  ],
+  "inside": [12, 13.5, 1.25],
+  "own": {
+    "trend": {
+      "tags": [
+        "business plan",
+        "form growth",
+        "rising form",
+        "form trend",
+        "form performance",
+        "checklist growth",
+        "strategy",
+        "startup",
+        "document"
+      ]
+    }
+  }
+}

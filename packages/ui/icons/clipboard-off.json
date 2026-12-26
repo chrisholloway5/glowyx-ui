@@ -1,0 +1,18 @@
+{
+  "id": "clipboard-off",
+  "title": "Clipboard off",
+  "category": "files",
+  "tags": [
+    "no form",
+    "form disabled",
+    "turn off form",
+    "without form",
+    "no checklist",
+    "checklist disabled"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "slash" }
+  ]
+}

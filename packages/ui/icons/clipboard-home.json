@@ -1,0 +1,18 @@
+{
+  "id": "clipboard-home",
+  "title": "Clipboard with house",
+  "category": "files",
+  "tags": [
+    "home form",
+    "form at home",
+    "household form",
+    "house form",
+    "home checklist",
+    "checklist at home"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 18, 3.75] },
+    { "role": "body", "rect": [8.25, 2.25, 7.5, 3, 1.5], "clear": 1.5 },
+    { "part": "badge-home", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}
