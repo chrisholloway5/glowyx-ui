@@ -34,6 +34,7 @@ export type Rooms = Readonly<Record<string, Rect>>;
 /** How round their corners are, where the box has round ones. */
 export type Rounds = Readonly<Record<string, Corners>>;
 
+const isRound = (corners: Corners) => corners.some((corner) => corner > 0);
 const ink = (alpha: number): SolidPaint => ({ kind: "solid", color: [0, 0, 0, alpha] });
 export const NO_CORNERS: Corners = [0, 0, 0, 0];
 
@@ -134,8 +135,8 @@ function pictureOf(css: MaskCss, at: number, rooms: Rooms, rounds: Rounds): Mask
           }),
         };
   const isSame = origin.join() === clip.join();
-  const corners = rounds[own(css.clip)] ?? NO_CORNERS;
-  if (corners.some((corner) => corner > 0)) {
+  const corners = clip === whole ? NO_CORNERS : (rounds[own(css.clip)] ?? NO_CORNERS);
+  if (isRound(corners)) {
     const plate = shapeMask(plateOf(clip, corners), "NONZERO", whole);
     return isSame && patches.some(isAll) ? plate : both(painted, plate);
   }
@@ -166,7 +167,11 @@ export function maskOf(css: MaskCss, rooms: Rooms, rounds: Rounds = {}): Mask | 
     else if (found === "all" || found === "none") found = found === "all" ? not(own, size) : own;
     else return undefined;
   }
-  return found;
+  // Nothing of a box is left outside its own corners, whatever the parts of its mask are.
+  const outer = rounds["border-box"] ?? NO_CORNERS;
+  return found && isRound(outer)
+    ? both(found, shapeMask(plateOf([0, 0, width, height], outer), "NONZERO", [0, 0, ...size]))
+    : found;
 }
 
 /** A box with round corners, as path data. Corners that are too large for it shrink. */

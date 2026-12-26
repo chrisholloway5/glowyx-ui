@@ -83,6 +83,15 @@ describe("a mask", () => {
   });
 });
 
+it("a mask of a round box ends at its corners", () => {
+  const css = { ...{ image: down, size: "auto", place: "0% 0%", repeat: "repeat" } };
+  const more = { composite: "add", origin: "border-box", clip: "border-box" };
+  const rounds = { "border-box": [8, 8, 8, 8] as const };
+  const found = maskOf({ ...css, ...more }, rooms, rounds);
+  expect(found).toMatchObject({ is: "both", of: [{ is: "painted" }, { is: "painted" }] });
+  expect(JSON.stringify(found)).toContain("M 8 0 L 42 0 A 8 8 0 0 1 50 8");
+});
+
 describe("the layer of a mask", () => {
   it("is the one thing that it lets through", () => {
     const layer = maskLayer(shapeMask("M 0 0 L 10 0 L 5 8 Z", "NONZERO", [4, 4, 10, 8]), [50, 40]);
