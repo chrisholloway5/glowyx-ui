@@ -321,7 +321,8 @@ const LONGEST = 24;
 
 /** Ties the last two words of a line. `held` is what its placeholders stand for. */
 function tieLast(line: string, held: readonly string[]): string {
-  const words = line.replace(/[\s\ue001\ue002]+$/, "");
+  // From the first of a row only: from each space of a long one it would take too long.
+  const words = line.replace(/(?<![\s\ue001\ue002])[\s\ue001\ue002]+$/, "");
   const at = Math.max(words.lastIndexOf(" "), words.lastIndexOf("\t"));
   const head = words.slice(0, Math.max(at, 0)).trimEnd();
   const last = words.slice(at + 1);

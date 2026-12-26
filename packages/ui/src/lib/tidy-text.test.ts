@@ -298,4 +298,10 @@ describe("noOrphan", () => {
     const long = "Read the Donaudampfschifffahrt Gesellschaftsordnung";
     expect(noOrphan(long)).toBe(long);
   });
+
+  it("is done at once with a long row of spaces", () => {
+    const began = performance.now();
+    expect(seen(noOrphan(`Come and${" ".repeat(100_000)}see`))).toBe("Come and~see");
+    expect(performance.now() - began).toBeLessThan(1000);
+  });
 });
