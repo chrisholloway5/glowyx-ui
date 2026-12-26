@@ -298,6 +298,24 @@ describe("HelpPanel", () => {
     await waitFor(() => expect(button("Help: Tax number")).toHaveFocus());
   });
 
+  it("leaves the focus alone when a drawer opens by itself", async () => {
+    wide(800);
+    show({ panel: <HelpPanel />, children: <Open /> });
+    await press("none");
+    await screen.findByRole("dialog");
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(button("vat")).toHaveFocus();
+  });
+
+  it("gives the focus back to where it was when its owner has opened it", async () => {
+    render(<Owner />);
+    button("Outside").focus();
+    button("Close help").focus();
+    await userEvent.keyboard("{Enter}");
+    expect(panel()).toBeNull();
+    expect(button("Outside")).toHaveFocus();
+  });
+
   it("is beside in a wide box, and a sheet on a phone", async () => {
     wide(1200);
     const { unmount } = show({ panel: <HelpPanel /> });

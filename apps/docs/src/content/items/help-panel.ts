@@ -110,7 +110,7 @@ const hook: PropDocs<UseHelpPanelReturn> = {
   open: {
     type: "(id?: string, options?: { focus?: boolean }) => void",
     description:
-      "Opens a topic, or home. The focus goes to its title: with focus: false it stays, for a panel that opens by itself.",
+      "Opens a topic, or home. The focus goes to its title: with focus: false it stays, for a panel that opens by itself. On a phone the sheet takes it all the same.",
   },
   close: {
     type: "() => void",

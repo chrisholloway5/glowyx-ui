@@ -66,3 +66,26 @@ test("is a sheet of two thirds on a phone", async ({ page }) => {
   await expect(panel).toHaveCount(0);
   await expect(link(page)).toBeFocused();
 });
+
+test("leaves somebody typing when the drawer opens by itself", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 700 });
+  await open(page, "ByItself");
+  const search = page.getByRole("textbox", { name: "Search" });
+  await search.pressSequentially("tax", { delay: 100 });
+  await expect(page.getByRole("dialog", { name: "VAT" })).toBeVisible();
+  await search.press("Shift");
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("tax");
+});
+
+test("keeps the focus and the place when the window gets narrower", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 700 });
+  await open(page, "Page");
+  await link(page).click();
+  const body = page.locator("[data-slot=help-panel-body]");
+  await body.evaluate((element) => element.scrollTo(0, 200));
+  await page.setViewportSize({ width: 900, height: 700 });
+  await expect(page.getByRole("dialog", { name: "Tax number" })).toBeVisible();
+  await expect(title(page, "Tax number")).toBeFocused();
+  expect(await body.evaluate((element) => element.scrollTop)).toBe(200);
+});

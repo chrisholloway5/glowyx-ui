@@ -1,4 +1,11 @@
-import { HelpLink, HelpPanel, HelpPanelProvider, type HelpTopic, Input } from "glowyx-ui";
+import {
+  HelpLink,
+  HelpPanel,
+  HelpPanelProvider,
+  type HelpTopic,
+  Input,
+  useHelpPanel,
+} from "glowyx-ui";
 
 const topics: Record<string, HelpTopic> = {
   tax: {
@@ -15,6 +22,21 @@ const topics: Record<string, HelpTopic> = {
   },
   vat: { title: "VAT", content: <p>It is added to the price.</p> },
 };
+
+function Search() {
+  const { open } = useHelpPanel();
+  return <Input aria-label="Search" onValueChange={() => open("vat", { focus: false })} />;
+}
+
+/** A drawer that opens by itself while somebody types. */
+export function ByItself() {
+  return (
+    <HelpPanelProvider topics={topics}>
+      <Search />
+      <HelpPanel mode="over" />
+    </HelpPanelProvider>
+  );
+}
 
 /** A page with a panel in its row, whose mode the width decides. */
 export function Page() {

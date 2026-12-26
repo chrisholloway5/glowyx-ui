@@ -49,36 +49,38 @@ export default function HelpPanelForm() {
     <HelpPanelProvider topics={topics} home="start">
       {/* The page and the panel stand in a row. In an app leave `mode` out: then a drawer takes over
           where the row is too narrow, and a sheet on a phone. */}
-      <div className="flex flex-col min-h-96 w-full max-w-4xl self-stretch overflow-hidden sm:flex-row rounded-lg border border-border">
-        <Form className="flex min-w-0 flex-1 flex-col gap-5 p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-semibold text-lg">Your business</h3>
-            <HelpLink render={<Button variant="outline" size="sm" />}>Help</HelpLink>
-          </div>
-          <Field name="business">
-            <FieldLabel>Name of the business</FieldLabel>
-            <Input />
-          </Field>
-          <Field name="tax-number">
-            <div className="flex items-center gap-1">
-              <FieldLabel>Tax number</FieldLabel>
-              <HelpLink topic="tax-number" />
+      <div className="@container w-full max-w-4xl self-stretch">
+        <div className="flex min-h-96 flex-col overflow-hidden rounded-lg border border-border @2xl:flex-row">
+          <Form className="flex min-w-0 flex-1 flex-col gap-5 p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-semibold text-lg">Your business</h3>
+              <HelpLink render={<Button variant="outline" size="sm" />}>Help</HelpLink>
             </div>
-            <Input inputMode="numeric" />
-          </Field>
-          <Field name="first-sale">
-            <div className="flex items-center gap-1">
-              <FieldLabel>First sale</FieldLabel>
-              <HelpLink topic="first-sale" />
-            </div>
-            <Input placeholder="March 2026" />
-          </Field>
-        </Form>
-        <HelpPanel
-          mode="beside"
-          size="sm"
-          className="max-sm:w-full max-sm:border-s-0 max-sm:border-t"
-        />
+            <Field name="business">
+              <FieldLabel>Name of the business</FieldLabel>
+              <Input />
+            </Field>
+            <Field name="tax-number">
+              <div className="flex items-center gap-1">
+                <FieldLabel>Tax number</FieldLabel>
+                <HelpLink topic="tax-number" />
+              </div>
+              <Input inputMode="numeric" />
+            </Field>
+            <Field name="first-sale">
+              <div className="flex items-center gap-1">
+                <FieldLabel>First sale</FieldLabel>
+                <HelpLink topic="first-sale" />
+              </div>
+              <Input placeholder="March 2026" />
+            </Field>
+          </Form>
+          <HelpPanel
+            mode="beside"
+            size="sm"
+            className="@max-2xl:w-full @max-2xl:border-s-0 @max-2xl:border-t"
+          />
+        </div>
       </div>
     </HelpPanelProvider>
   );

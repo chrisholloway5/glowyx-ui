@@ -36,18 +36,20 @@ const topics: Record<string, HelpTopic> = {
 export default function HelpPanelBetweenTopics() {
   return (
     <HelpPanelProvider topics={topics} defaultTopic="roles">
-      <div className="flex flex-col min-h-72 w-full max-w-3xl self-stretch overflow-hidden sm:flex-row rounded-lg border border-border">
-        <div className="min-w-0 flex-1 p-6 text-sm">
-          <h3 className="font-semibold text-base">Members</h3>
-          <p className="mt-1 text-muted-foreground">
-            Everybody here has a role. <HelpLink topic="roles">About roles</HelpLink>
-          </p>
+      <div className="@container w-full max-w-3xl self-stretch">
+        <div className="flex min-h-72 flex-col overflow-hidden rounded-lg border border-border @2xl:flex-row">
+          <div className="min-w-0 flex-1 p-6 text-sm">
+            <h3 className="font-semibold text-base">Members</h3>
+            <p className="mt-1 text-muted-foreground">
+              Everybody here has a role. <HelpLink topic="roles">About roles</HelpLink>
+            </p>
+          </div>
+          <HelpPanel
+            mode="beside"
+            size="sm"
+            className="@max-2xl:w-full @max-2xl:border-s-0 @max-2xl:border-t"
+          />
         </div>
-        <HelpPanel
-          mode="beside"
-          size="sm"
-          className="max-sm:w-full max-sm:border-s-0 max-sm:border-t"
-        />
       </div>
     </HelpPanelProvider>
   );

@@ -26,32 +26,34 @@ async function loadTopic(id: string): Promise<HelpTopic | null> {
 export default function HelpPanelLoaded() {
   return (
     <HelpPanelProvider load={loadTopic} helpHref="#all-help">
-      <div className="flex flex-col min-h-72 w-full max-w-3xl self-stretch overflow-hidden sm:flex-row rounded-lg border border-border">
-        <dl className="flex min-w-0 flex-1 flex-col gap-4 p-6 text-sm">
-          <div>
-            <dt className="font-medium">Last backup</dt>
-            <dd className="text-muted-foreground">
-              Today at 02:14.{" "}
-              <HelpLink topic="backups" label="backups">
-                How it works
-              </HelpLink>
-            </dd>
-          </div>
-          <div>
-            <dt className="font-medium">Copies kept</dt>
-            <dd className="text-muted-foreground">
-              41.{" "}
-              <HelpLink topic="retention" label="how long copies are kept">
-                Why so many?
-              </HelpLink>
-            </dd>
-          </div>
-        </dl>
-        <HelpPanel
-          mode="beside"
-          size="sm"
-          className="max-sm:w-full max-sm:border-s-0 max-sm:border-t"
-        />
+      <div className="@container w-full max-w-3xl self-stretch">
+        <div className="flex min-h-72 flex-col overflow-hidden rounded-lg border border-border @2xl:flex-row">
+          <dl className="flex min-w-0 flex-1 flex-col gap-4 p-6 text-sm">
+            <div>
+              <dt className="font-medium">Last backup</dt>
+              <dd className="text-muted-foreground">
+                Today at 02:14.{" "}
+                <HelpLink topic="backups" label="backups">
+                  How it works
+                </HelpLink>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium">Copies kept</dt>
+              <dd className="text-muted-foreground">
+                41.{" "}
+                <HelpLink topic="retention" label="how long copies are kept">
+                  Why so many?
+                </HelpLink>
+              </dd>
+            </div>
+          </dl>
+          <HelpPanel
+            mode="beside"
+            size="sm"
+            className="@max-2xl:w-full @max-2xl:border-s-0 @max-2xl:border-t"
+          />
+        </div>
       </div>
     </HelpPanelProvider>
   );

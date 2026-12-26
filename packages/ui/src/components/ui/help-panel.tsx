@@ -6,6 +6,7 @@ import { cn } from "cn";
 import { ArrowLeftIcon, CircleHelpIcon, XIcon } from "lucide-react";
 import {
   createContext,
+  type FocusEvent,
   forwardRef,
   type KeyboardEvent,
   type MouseEvent,
@@ -110,7 +111,7 @@ export interface UseHelpPanelReturn {
   topic: string | null;
   /**
    * Opens a topic, or `home`. The focus goes to its title: with `focus: false` it stays, for a panel that
-   * opens by itself.
+   * opens by itself. On a phone the sheet takes it all the same.
    */
   open: (id?: string, options?: { focus?: boolean | undefined }) => void;
   /** Closes the panel. A focus in it goes back to where it was. */
@@ -183,9 +184,10 @@ interface HelpValue {
   body: { current: HTMLElement | null };
   /** What had the focus before the panel, if that is to have it again. */
   returnTo: { current: HTMLElement | null };
-  /** What the next topic is to do once it is drawn. */
   /** Called once a topic is drawn: goes to where it was read, and gives its title the focus if it is due. */
   arrive: () => void;
+  /** Called as the panel is taken away, which may be to stand in another frame. */
+  leave: () => void;
 }
 const HelpContext = createContext<HelpValue | null>(null);
 
@@ -333,6 +335,11 @@ export function HelpPanelProvider({
     arrival.current = { focus: false, scroll: 0 };
   }, []);
 
+  const leave = useCallback(() => {
+    if (!panel.current?.contains(activeIn(panel.current))) return;
+    arrival.current = { focus: true, scroll: body.current?.scrollTop ?? 0 };
+  }, []);
+
   const baseId = useId();
   const value: HelpValue = {
     topic,
@@ -361,6 +368,7 @@ export function HelpPanelProvider({
     body,
     returnTo,
     arrive,
+    leave,
   };
   return <HelpContext.Provider value={value}>{children}</HelpContext.Provider>;
 }
@@ -396,7 +404,7 @@ export interface HelpLinkOwnProps {
 export type HelpLinkProps = HelpLinkOwnProps & Omit<PartProps<"button">, keyof HelpLinkOwnProps>;
 
 const focusRing =
-  "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring transition-colors duration-150 motion-reduce:transition-none";
+  "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring transition-colors duration-150 motion-reduce:transition-none";
 
 /**
  * Opens the panel at a topic, and closes it when that topic is open. A text among other words, or an
@@ -423,11 +431,11 @@ export const HelpLink = forwardRef<HTMLElement, HelpLinkProps>(function HelpLink
       ? ""
       : isIcon
         ? cn(
-            "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:text-foreground data-open:text-primary [&>svg]:size-4",
+            "inline-flex size-6 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-full text-muted-foreground hover:text-foreground data-open:text-primary [&>svg]:size-4",
             focusRing,
           )
         : cn(
-            "relative inline min-h-6 cursor-pointer rounded-sm text-start text-primary underline decoration-current/75 underline-offset-4 hover:decoration-2 hover:decoration-current",
+            "relative inline min-h-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm text-start text-primary underline decoration-current/75 underline-offset-4 hover:decoration-2 hover:decoration-current",
             focusRing,
           ),
     {
@@ -476,7 +484,8 @@ const prose = [
   "[:where(&>:is(h3,h4))]:font-semibold",
   "[:where(&>:is(ul,ol))]:ps-5 [:where(&>ul)]:list-disc [:where(&>ol)]:list-decimal [:where(&>:is(ul,ol)>li+li)]:mt-1",
   "[:where(&_:is(img,video))]:h-auto [:where(&_:is(img,video))]:max-w-full [:where(&_:is(img,video))]:rounded-md",
-  "[:where(&>pre)]:overflow-x-auto [&_pre]:[overflow-wrap:normal]",
+  // A panel is narrow, and a box that scrolls sideways can't be read with the keyboard everywhere.
+  "[:where(&_pre)]:whitespace-pre-wrap",
 ].join(" ");
 
 const PlainBody = forwardRef<HTMLElement, PartProps<"div">>(function PlainBody(props, given) {
@@ -508,9 +517,9 @@ export type HelpPanelContentProps = HelpPanelContentOwnProps & Omit<PartProps<"d
  * nothing while no topic is open.
  */
 export const HelpPanelContent = forwardRef<HTMLElement, HelpPanelContentProps>(
-  function HelpPanelContent({ headingLevel = 2, onKeyDown, ...props }, forwardedRef) {
+  function HelpPanelContent({ headingLevel = 2, onKeyDown, onFocus, ...props }, forwardedRef) {
     const help = useHelp("HelpPanelContent");
-    const { topic, last, shown, labels, helpHref, arrive, title, body } = help;
+    const { topic, last, shown, labels, helpHref, arrive, leave, title, body, returnTo } = help;
     const frame = useContext(FrameContext);
     const { announce, region } = useAnnounce();
     const ref = useMergedRefs<HTMLElement>(help.panel, forwardedRef);
@@ -520,6 +529,7 @@ export const HelpPanelContent = forwardRef<HTMLElement, HelpPanelContentProps>(
     useIsomorphicLayoutEffect(() => {
       if (topic !== null) arrive();
     }, [topic, arrive]);
+    useIsomorphicLayoutEffect(() => leave, [leave]);
 
     const name = {
       ready: shown.state === "ready" ? shown.topic.title : "",
@@ -543,6 +553,14 @@ export const HelpPanelContent = forwardRef<HTMLElement, HelpPanelContentProps>(
       "flex min-h-0 min-w-0 flex-1 flex-col",
       {
         ...props,
+        onFocus: (event: FocusEvent<HTMLDivElement>) => {
+          onFocus?.(event);
+          const from = event.relatedTarget;
+          // Its owner has opened it, and nobody knows of a link.
+          if (from instanceof HTMLElement && !event.currentTarget.contains(from)) {
+            returnTo.current ??= from;
+          }
+        },
         onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => {
           onKeyDown?.(event);
           // A drawer and a sheet do it themselves.
@@ -576,7 +594,7 @@ export const HelpPanelContent = forwardRef<HTMLElement, HelpPanelContentProps>(
                 id={help.titleId}
                 tabIndex={-1}
                 data-slot="help-panel-title"
-                className="min-w-0 flex-1 rounded-sm py-1 font-semibold text-base text-foreground leading-6 wrap-anywhere focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+                className="min-w-0 flex-1 rounded-sm py-1 font-semibold text-base text-foreground leading-6 wrap-anywhere focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
               >
                 {name}
               </Heading>
@@ -616,7 +634,7 @@ export const HelpPanelContent = forwardRef<HTMLElement, HelpPanelContentProps>(
                 <nav
                   aria-label={labels.more}
                   data-slot="help-panel-more"
-                  className="mt-5 flex flex-col items-start gap-1 border-border border-t pt-3 text-sm"
+                  className="mt-5 flex flex-col items-start gap-1 border-border border-t pt-3 text-sm *:max-w-full"
                 >
                   {more.map(({ label, href }) => (
                     <Link key={href} href={href} variant="quiet" standalone>
@@ -710,7 +728,6 @@ export const HelpPanel = forwardRef<HTMLElement, HelpPanelProps>(function HelpPa
 
   const over = {
     "aria-labelledby": titleId,
-    initialFocus: title,
     // Set to null by `close` when the focus was in the page.
     finalFocus: () => returnTo.current ?? false,
     container,
@@ -767,6 +784,8 @@ export const HelpPanel = forwardRef<HTMLElement, HelpPanelProps>(function HelpPa
             scroll="body"
             backdrop="none"
             showCloseButton={false}
+            // The content does it, since a drawer that opens by itself leaves the focus where it is.
+            initialFocus={false}
             {...over}
           >
             <FrameContext.Provider value="drawer">{children}</FrameContext.Provider>
@@ -775,7 +794,11 @@ export const HelpPanel = forwardRef<HTMLElement, HelpPanelProps>(function HelpPa
       )}
       {!isBeside && isPhone && (
         <BottomSheet open={isOpen} onOpenChange={onOpenChange} snapPoints={heights}>
-          <BottomSheetContent ref={ref as RefObject<HTMLDivElement>} {...over}>
+          <BottomSheetContent
+            ref={ref as RefObject<HTMLDivElement>}
+            initialFocus={title as RefObject<HTMLElement>}
+            {...over}
+          >
             <FrameContext.Provider value="sheet">{children}</FrameContext.Provider>
           </BottomSheetContent>
         </BottomSheet>
