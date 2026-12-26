@@ -62,9 +62,9 @@ export function TestimonialsCarousel({
         label={labels.quotes}
         controls="below"
         transition={isOne ? "fade" : "slide"}
-        perView={{ base: inView(1.14), "2xl": inView(1.5), "5xl": inView(2.5) }}
+        perView={{ base: inView(1.14), sm: inView(1.5), lg: inView(2.5) }}
         respondTo="container"
-        gap={{ base: 3, "2xl": 5 }}
+        gap={{ base: 3, sm: 5 }}
         {...(onIndexChange && { onIndexChange })}
         labels={{
           carousel: labels.carousel,

@@ -59,10 +59,10 @@ export function QuotesPeople({
             aria-current={isCurrent ? "true" : undefined}
             onClick={() => goTo(at)}
             className={cn(
-              "box-border size-11 cursor-(--glowyx-cursor-action,pointer) rounded-full border-2 bg-transparent p-0.5 transition-[border-color,opacity] duration-150 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none @2xl:size-14",
+              "box-border size-11 cursor-(--glowyx-cursor-action,pointer) rounded-full border-2 bg-transparent p-0.5 transition-[border-color] duration-150 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring motion-reduce:transition-none @2xl:size-14",
               isCurrent
                 ? "border-primary forced-colors:border-[Highlight]"
-                : "border-transparent opacity-65 hover:opacity-100",
+                : "border-transparent hover:border-input",
             )}
           >
             <span aria-hidden="true" className="block size-full">
