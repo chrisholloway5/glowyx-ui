@@ -504,8 +504,8 @@ describe("a press", () => {
 
 describe("two time zones", () => {
   const hours = () =>
-    [...grid().querySelectorAll("[data-slot=time-grid-hour]")].map((hour) =>
-      [...hour.querySelectorAll("bdi")].map(({ textContent }) => textContent),
+    [...grid().querySelectorAll("[data-slot=event-calendar-week-zones]")].map((hour) =>
+      [...hour.children].map(({ textContent }) => textContent),
     );
 
   it("stand beside each other, and the grid is named with both", () => {

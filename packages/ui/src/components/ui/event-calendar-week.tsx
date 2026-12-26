@@ -313,6 +313,7 @@ const LINE = 16;
 function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
   const { calendar, drag, words, hours, timeOf } = week;
   const { event, startsBefore, endsAfter, column, columns, span } = box;
+  const { timeZone, hourCycle } = calendar.settings;
   const [isNear, setIsNear] = useState(false);
   const isLifted = drag.lifted?.id === event.id;
 
@@ -320,8 +321,14 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
   const room = (box.height / 60) * hours.px - 2;
   const isLine = room < 2.5 * LINE;
   const lines = Math.floor((room - LINE / 2) / LINE);
-  const { startMinute, endMinute } = eventSpan(event, calendar.settings.timeZone);
+  const { startMinute, endMinute } = eventSpan(event, timeZone);
   const isCovered = span < columns;
+  // Only over its own place. So the pointer comes to the events beside it, which it covers.
+  const come = ({ currentTarget, clientX, pointerType }: PointerEvent<HTMLElement>) => {
+    const place = currentTarget.parentElement?.getBoundingClientRect();
+    const isOver = place && clientX >= place.left && clientX < place.right;
+    setIsNear(pointerType === "mouse" && isOver === true);
+  };
 
   return (
     <div
@@ -346,12 +353,8 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
         } as CSSProperties
       }
       {...(isCovered && {
-        // Only over its own place. So the pointer comes to the events beside it, which it covers.
-        onPointerMove: ({ currentTarget, clientX, pointerType }) => {
-          const place = currentTarget.parentElement?.getBoundingClientRect();
-          const isOver = place && clientX >= place.left && clientX < place.right;
-          setIsNear(pointerType === "mouse" && isOver === true);
-        },
+        onPointerEnter: come,
+        onPointerMove: come,
         onPointerLeave: () => setIsNear(false),
       })}
     >
@@ -369,7 +372,11 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
           "min-h-0",
           isLine
             ? "py-0 pointer-coarse:[&_[data-slot=event-calendar-week-handle]]:hidden [&_[data-slot=event-calendar-event-time]]:hidden @min-[9rem]/event:[&_[data-slot=event-calendar-event-time]]:inline"
-            : "[&_[data-slot=event-calendar-event-title]]:line-clamp-(--glowyx-event-calendar-week-lines)",
+            : "[&_[data-slot=event-calendar-event-time]]:max-w-full [&_[data-slot=event-calendar-event-time]]:truncate [&_[data-slot=event-calendar-event-title]]:line-clamp-(--glowyx-event-calendar-week-lines)",
+          // "10:0…" says less than its place among the hours.
+          !isLine &&
+            hourCycle === 12 &&
+            "@max-[4.25rem]/event:[&_[data-slot=event-calendar-event-time]]:hidden",
           startsBefore && "rounded-t-none",
           endsAfter && "rounded-b-none",
         )}
@@ -678,15 +685,21 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
       const isReal = toWallTime(instant, zone) === here;
       return (
         <span data-slot="event-calendar-week-zones" className="grid grid-cols-2 gap-1">
-          <bdi className="whitespace-nowrap">
-            {isReal && hourText(there)}
+          <span data-slot="event-calendar-week-there" className="relative whitespace-nowrap">
+            {isReal && <bdi>{hourText(there)}</bdi>}
             {isReal && by !== 0 && (
-              <span data-slot="event-calendar-week-shift" className="align-super text-[0.625rem]">
-                {by > 0 ? `+${by}` : `−${-by}`}
+              // Beside the hour, so that all hours stand below each other.
+              <span
+                data-slot="event-calendar-week-shift"
+                className="-top-1 absolute start-full text-[0.625rem]"
+              >
+                <bdi>{by > 0 ? `+${by}` : `−${-by}`}</bdi>
               </span>
             )}
-          </bdi>
-          <bdi className="whitespace-nowrap text-foreground">{hourText(here)}</bdi>
+          </span>
+          <span data-slot="event-calendar-week-here" className="whitespace-nowrap text-foreground">
+            <bdi>{hourText(here)}</bdi>
+          </span>
         </span>
       );
     };
@@ -871,7 +884,8 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
           style={second ? ({ "--glowyx-time-grid-gutter": "7rem" } as CSSProperties) : undefined}
         >
           <TimeGridHeader
-            className="bg-card"
+            // The numbers stand in one line, also beside a day with a name below its own.
+            className="bg-card [&_[data-slot=time-grid-head]]:justify-start"
             corner={
               second ? (
                 <span
@@ -879,7 +893,9 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
                   className="grid w-full grid-cols-2 gap-1 text-end"
                 >
                   <span>{zoneText(second, "offset")}</span>
-                  <span className="text-foreground">{zoneText(zone, "offset")}</span>
+                  <span data-slot="event-calendar-week-offset" className="text-foreground">
+                    {zoneText(zone, "offset")}
+                  </span>
                 </span>
               ) : (
                 isForeign && zoneText(zone, "offset")
