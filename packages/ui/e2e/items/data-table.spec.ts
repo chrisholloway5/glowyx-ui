@@ -14,6 +14,7 @@ const row = (page: Page, name: string, text: string) =>
 const hash = (page: Page) => page.evaluate(() => location.hash);
 /** Presses in the middle of an element, whatever lies there. */
 const pressAt = async (page: Page, locator: Locator, x = 0.5) => {
+  await locator.scrollIntoViewIfNeeded();
   const { x: left, y, width, height } = await box(locator);
   await page.mouse.click(left + width * x, y + height / 2);
 };
@@ -42,11 +43,61 @@ for (const dir of ["ltr", "rtl"] as const) {
   });
 }
 
+test("the surface of a link ends with its row", async ({ page }) => {
+  await open(page);
+  for (const [name, id] of [
+    ["Mei", 5],
+    ["Rue", 1],
+    ["Lin", 3],
+  ] as const) {
+    await pressAt(page, row(page, "Plain", name).locator("td").first());
+    expect(await hash(page)).toBe(`#plain-${id}`);
+  }
+});
+
+for (const dir of ["ltr", "rtl"] as const) {
+  test(`columns stay under their names in a header of two rows, ${dir}`, async ({ page }) => {
+    await open(page, { dir });
+    const grouped = table(page, "Grouped");
+    const heads = grouped.locator("thead th[data-pin]");
+    const cells = grouped.locator("tbody tr").first().locator("[data-pin]");
+    const name = (text: string) => grouped.getByRole("columnheader", { name: text, exact: true });
+    const check = async () => {
+      const places = await Promise.all((await cells.all()).map(box));
+      expect(places).toHaveLength(5);
+      const [tick, first, town, amount, menu] = places;
+      for (const [head, cell] of [
+        [heads.first(), tick],
+        [name("Name"), first],
+        [name("Town"), town],
+        // The shared name is parted, so that the part above what stays does so, too.
+        [name("Place").first(), town],
+        [name("Amount"), amount],
+        [name("Actions"), menu],
+      ] as const) {
+        const own = await box(head);
+        expect(own.x).toBeCloseTo(cell?.x ?? 0, 0);
+        expect(own.width).toBeCloseTo(cell?.width ?? 0, 0);
+      }
+      return places;
+    };
+    const before = await check();
+    await grouped
+      .locator("..")
+      .evaluate((el, by) => el.scrollBy(by, 0), dir === "ltr" ? 300 : -300);
+    await page.waitForTimeout(100);
+    const after = await check();
+    // Each lies up to a pixel over the one before it, so that no gap shows.
+    const moved = after.map(({ x }, i) => Math.abs(x - (before[i]?.x ?? 0)));
+    expect(Math.max(...moved), moved.join(" ")).toBeLessThanOrEqual(2);
+  });
+}
+
 test("a link's row leaves presses on its own buttons and checkboxes alone", async ({ page }) => {
   await open(page);
-  await page.getByRole("checkbox", { name: "Select Ada" }).click();
-  await expect(page.getByRole("checkbox", { name: "Select Ada" })).toBeChecked();
-  const edit = page.getByRole("button", { name: "Edit Ada" });
+  await table(page, "Links").getByRole("checkbox", { name: "Select Ada" }).click();
+  await expect(table(page, "Links").getByRole("checkbox", { name: "Select Ada" })).toBeChecked();
+  const edit = table(page, "Links").getByRole("button", { name: "Edit Ada" });
   await edit.scrollIntoViewIfNeeded();
   await edit.click();
   expect(await hash(page)).toBe("");
@@ -67,8 +118,10 @@ test("a pinned cell takes the fill of a row under the pointer", async ({ page })
 
 test("ticks a run of rows with Shift, without marking their text", async ({ page }) => {
   await open(page);
-  await page.getByRole("checkbox", { name: "Select Rue" }).click();
-  await page.getByRole("checkbox", { name: "Select Tom" }).click({ modifiers: ["Shift"] });
+  await table(page, "Links").getByRole("checkbox", { name: "Select Rue" }).click();
+  await table(page, "Links")
+    .getByRole("checkbox", { name: "Select Tom" })
+    .click({ modifiers: ["Shift"] });
   await expect(table(page, "Links").locator("tbody [role=checkbox][data-checked]")).toHaveCount(4);
   expect(await page.evaluate(() => String(getSelection()))).toBe("");
 });
@@ -113,6 +166,14 @@ test("one row of a table with radio buttons is chosen by arrow keys", async ({ p
   await page.keyboard.press("ArrowDown");
   await expect(table(page, "Single").getByRole("radio", { name: "Select Lin" })).toBeChecked();
   await expect(row(page, "Single", "Lin")).toHaveAttribute("data-selected", "true");
+  // With the focus on the box that scrolls, they scroll it and choose nothing.
+  const scroller = table(page, "Single").locator("..");
+  await scroller.focus();
+  await expect(scroller).toBeFocused();
+  const before = await scroller.evaluate((el) => el.scrollTop);
+  await page.keyboard.press("ArrowDown");
+  await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBeGreaterThan(before);
+  await expect(table(page, "Single").getByRole("radio", { name: "Select Lin" })).toBeChecked();
 });
 
 test("keeps its place while it loads", async ({ page }) => {

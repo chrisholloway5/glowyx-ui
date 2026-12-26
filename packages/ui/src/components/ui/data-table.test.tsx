@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { createRef } from "react";
+import { createRef, forwardRef } from "react";
 import { createPortal } from "react-dom";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
@@ -91,6 +92,16 @@ function Days() {
   return <DataTable table={table} label="Days" locale="en" />;
 }
 
+/** Half an hour before midnight in London is the next day in Berlin. */
+function Late() {
+  const table = useDataTable({
+    rows: [{ id: "1", day: new Date(Date.UTC(2026, 11, 24, 23, 30)), year: 2026 }],
+    columns: days.slice(0, 1),
+    getRowId: ({ id }) => id,
+  });
+  return <DataTable table={table} label="Late" />;
+}
+
 describe("DataTable", () => {
   it("draws the columns and rows, named by its label", async () => {
     const ref = createRef<HTMLDivElement>();
@@ -136,6 +147,19 @@ describe("DataTable", () => {
     ]);
     // On a server, where nobody knows the reader's language and place.
     expect(renderToString(<Days />)).toContain("Mar 9, 2026");
+  });
+
+  it("writes the same day on a server and in a browser of another place, until that has woken up", async () => {
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(<Late />);
+    expect(page.querySelector("tbody td, tbody th")).toHaveTextContent("Dec 24, 2026");
+    document.body.append(page);
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const root = await act(async () => hydrateRoot(page, <Late />));
+    expect(error).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    page.remove();
+    error.mockRestore();
   });
 
   it("names a header that is a picture by its label", () => {
@@ -191,6 +215,11 @@ describe("DataTable: sorting", () => {
     // The numbers of the order are for the eye: the name is the column's.
     expect(within(head("Customer")).getByText("1")).toHaveAttribute("aria-hidden", "true");
     expect(within(head("Amount")).getByText("2")).toHaveAttribute("aria-hidden", "true");
+    // Only one column can say that it is sorted. The other one has a sentence.
+    expect(screen.getByRole("button", { name: "Customer" })).not.toHaveAccessibleDescription();
+    expect(screen.getByRole("button", { name: "Amount" })).toHaveAccessibleDescription(
+      "Sorted by Customer, ascending, then by Amount, descending",
+    );
     // Without Shift it is the only one again.
     press("Invoice");
     expect(model.state.sort).toEqual([{ column: "id", direction: "ascending" }]);
@@ -389,6 +418,34 @@ describe("DataTable: rows that open something", () => {
   });
 });
 
+/** A router's link, which asks for `to`. */
+const Router = forwardRef<HTMLAnchorElement, { to: string; children?: React.ReactNode }>(
+  function Router({ to, ...props }, ref) {
+    return <a ref={ref} href={to} data-router="" {...props} />;
+  },
+);
+
+describe("DataTable: addresses", () => {
+  it("leads nowhere when an address would run a script", () => {
+    render(<Invoices rowHref={() => " java\nscript:alert(1)"} />);
+    const link = screen.getByRole("link", { name: "INV-1" });
+    expect(link).not.toHaveAttribute("href");
+    expect(link).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("nor when your router's link is given one", () => {
+    render(
+      <Invoices
+        rowHref={() => "javascript:alert(1)"}
+        renderLink={({ href }) => <Router to={href} />}
+      />,
+    );
+    const link = screen.getByRole("link", { name: "INV-1" });
+    expect(link).not.toHaveAttribute("href");
+    expect(link).toHaveAttribute("aria-disabled", "true");
+  });
+});
+
 describe("DataTable: what stands in place of the rows", () => {
   it("has grey bars until the first rows come", () => {
     vi.useFakeTimers();
@@ -478,7 +535,10 @@ describe("DataTable: columns", () => {
     );
     expect(head("Who")).toHaveAttribute("colspan", "2");
     expect(head("Who")).toHaveAttribute("scope", "colgroup");
-    expect(screen.getAllByRole("row")[0]?.querySelectorAll("th")).toHaveLength(1);
+    // A column without one reaches down over both rows, and so do the checkboxes.
+    expect(head("Invoice")).toHaveAttribute("rowspan", "2");
+    expect(screen.getAllByRole("row")[0]?.querySelectorAll("th")).toHaveLength(4);
+    expect(document.querySelectorAll("thead td")).toHaveLength(0);
     act(() => model.setHidden(["paid"]));
     expect(head("Who")).toHaveAttribute("colspan", "1");
     act(() => model.setHidden(["paid", "customer"]));
@@ -511,6 +571,45 @@ describe("DataTable: columns", () => {
       cell.getAttribute("data-pin"),
     );
     expect(pinned).toEqual(["start", "start", "start", "start", null]);
+  });
+
+  it("counts pinned cells across the rows of the header", () => {
+    render(
+      <Invoices
+        options={{
+          columns: grouped,
+          selectionMode: "multiple",
+          defaultState: { pinned: { start: ["id", "customer"], end: ["amount"] } },
+        }}
+        rowActions={() => <button type="button">Open</button>}
+      />,
+    );
+    // The third one that stays, though it is the first in its row.
+    expect(head("Customer").style.getPropertyValue("--glowyx-table-start-0")).toBe(
+      "var(--glowyx-table-start-2)",
+    );
+    expect(head("Invoice").getAttribute("style") ?? "").not.toContain("--glowyx");
+    // Before the actions, which stand in the first row, as it does.
+    expect(head("Amount").getAttribute("style") ?? "").not.toContain("--glowyx");
+    // Parted, so that the pinned part can stay.
+    expect(screen.getAllByRole("columnheader", { name: "Who" })).toHaveLength(2);
+  });
+
+  it("stands with no columns and no rows", () => {
+    render(<Invoices options={{ columns: [], rows: [] }} />);
+    expect(screen.getByText("Nothing here yet")).toBeInTheDocument();
+  });
+
+  it("names a row by its id when the cell that names it has no text", () => {
+    render(
+      <Invoices
+        options={{
+          columns: [{ id: "icon", header: "Icon", cell: () => <hr /> }],
+          selectionMode: "multiple",
+        }}
+      />,
+    );
+    expect(screen.getByRole("checkbox", { name: "Select INV-1" })).toBeInTheDocument();
   });
 
   it("sets widths, from the column or from the state", () => {

@@ -31,8 +31,8 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import type { PartProps } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { handFocusOn } from "../../lib/hand-focus-on.js";
+import { type TableHeaderCell, tableHeaderRows } from "../../lib/table-header-rows.js";
 import {
-  columnGroups,
   columnLabel,
   columnValue,
   type DataColumn,
@@ -207,7 +207,8 @@ interface Whole {
   entries: readonly TableEntry<unknown>[];
   /** How many rows the header has. */
   headRows: number;
-  groups: ReturnType<typeof columnGroups<unknown>>;
+  /** The cells of each of them, those that several columns share among them. */
+  heads: TableHeaderCell<unknown>[][];
   isLoading: boolean;
   loadingRows: number;
   /** What stands in place of the rows. */
@@ -258,6 +259,38 @@ const pinOf = ({ starts, ends }: View, column: string): Side | undefined =>
 const pinAt = (view: View, side: Side): Side | undefined =>
   view[side === "start" ? "starts" : "ends"].length > 0 ? side : undefined;
 
+/**
+ * CSS finds where a pinned cell stops by counting those beside it. In a header of several rows some of
+ * them stand in the row above, or are as wide as two. So this leads the count on to the right place.
+ */
+function pinnedPlace(
+  view: View,
+  cells: readonly TableHeaderCell<unknown>[],
+  cell: TableHeaderCell<unknown>,
+  isTop: boolean,
+): CSSProperties | undefined {
+  const { pin, at, colSpan } = cell;
+  if (!pin) return undefined;
+  const isStart = pin === "start";
+  // The checkboxes and the actions stand in the first row only.
+  const ahead = Number(isStart ? view.select !== "none" : !!view.rowActions);
+  const index = cells.indexOf(cell);
+  const beside = isStart ? cells.slice(0, index) : cells.slice(index + 1);
+  const counted = beside.filter((each) => each.pin === pin).length + (isTop ? ahead : 0);
+  const first = ahead + (isStart ? at : view.columns.length - at - colSpan);
+  const place: Record<string, string> = {};
+  for (const [name, to] of [
+    ["", first],
+    ["-edge", first + colSpan - 1],
+  ] as const) {
+    const variable = `--glowyx-table-${pin}${name}`;
+    // One that led to itself would be nothing at all.
+    if (to !== counted)
+      place[`${variable}-${counted}`] = `var(${variable}-${Math.min(to, PINS - 1)})`;
+  }
+  return place as CSSProperties;
+}
+
 /** How a cell of the column is drawn, whatever is in it. */
 const cellProps = (view: View, { id, align, minWidth, maxWidth }: DataColumn<unknown>) => ({
   numeric: align === "end",
@@ -277,6 +310,13 @@ const reach =
 /** What a press in a row is meant for, and not for the row. */
 const pressable =
   "a,button,input,select,textarea,label,summary,[role=button],[role=checkbox],[role=radio],[role=switch],[tabindex],[contenteditable],[data-select]";
+
+/** With Shift the browser would mark the text between two presses. The focus still comes. */
+function keepText(event: MouseEvent<HTMLElement>, control: HTMLElement | null) {
+  if (!event.shiftKey) return;
+  event.preventDefault();
+  control?.focus();
+}
 
 function isForRow(event: MouseEvent<HTMLElement>): boolean {
   const { currentTarget: row, detail } = event;
@@ -355,7 +395,12 @@ const DrawnRow = memo(
           return table;
         },
       };
-      let content = column.cell ? column.cell(row, context) : view.write(context.value);
+      let content: ReactNode = column.cell?.(row, context);
+      if (!column.cell) {
+        const text = view.write(context.value);
+        // By itself: among Arabic the parts of "24 Dec 2026" would change their places.
+        content = text === null ? null : <bdi>{text}</bdi>;
+      }
       if (column === naming && isLink) {
         content = (
           <LinkOverlay href={href} render={view.renderLink?.({ href })}>
@@ -437,8 +482,9 @@ const DrawnRow = memo(
                 data-select=""
                 className={cn(narrow, "cursor-default")}
                 pin={pinAt(view, "start")}
-                // With Shift the browser would mark the text between the two presses.
-                onMouseDown={(event) => event.shiftKey && event.preventDefault()}
+                onMouseDown={(event) =>
+                  keepText(event, event.currentTarget.querySelector("[role=checkbox]"))
+                }
               >
                 {select === "single" ? (
                   <RadioGroupItem
@@ -474,7 +520,12 @@ const DrawnRow = memo(
       <LinkArea
         data-slot="table-row"
         render={drawn}
-        className="has-[[data-slot=link-overlay]:focus-visible]:-outline-offset-3"
+        className={cn(
+          "has-[[data-slot=link-overlay]:focus-visible]:-outline-offset-3",
+          // An older Safari takes a row for the box that the link's surface fills only when it is moved.
+          // A cell that stays in place is such a box itself.
+          naming && !pinOf(view, naming.id) && "transform-[translate(0)]",
+        )}
       />
     ) : (
       drawn
@@ -664,13 +715,21 @@ function title(column: DataColumn<unknown>): ReactNode {
   );
 }
 
-function Head({ column }: { column: DataColumn<unknown> }) {
-  const { table, view } = useWhole("DataTableHeader");
+interface HeadProps {
+  column: DataColumn<unknown>;
+  rowSpan: number;
+  place: CSSProperties | undefined;
+}
+
+function Head({ column, rowSpan, place }: HeadProps) {
+  const { table, view, words } = useWhole("DataTableHeader");
   const { sort, widths } = table.state;
   const nameId = useId();
   const at = sort.findIndex((each) => each.column === column.id);
   const direction = sort[at]?.direction;
   const { numeric, pin, className, style } = cellProps(view, column);
+  // A screen reader hears that a column is sorted from one alone. The others have a sentence.
+  const isLater = at > 0;
   const extras = view.features.flatMap(({ id, head }) => {
     const extra = head?.(column, table);
     return extra === undefined || extra === null || extra === false
@@ -685,6 +744,8 @@ function Head({ column }: { column: DataColumn<unknown> }) {
   const width = widths[column.id] ?? column.width;
   const content = column.sortable ? (
     <TableSortButton
+      aria-describedby={isLater ? `${nameId}-sorted` : undefined}
+      onMouseDown={(event) => keepText(event, event.currentTarget)}
       onClick={(event) => table.toggleSort(column.id, { add: event.shiftKey })}
       className={cn(
         // Where nothing hovers, as on a phone, the arrow is always there.
@@ -706,6 +767,7 @@ function Head({ column }: { column: DataColumn<unknown> }) {
   return (
     <TableHead
       scope="col"
+      rowSpan={rowSpan}
       sort={direction}
       numeric={numeric}
       pin={pin}
@@ -713,11 +775,11 @@ function Head({ column }: { column: DataColumn<unknown> }) {
       {...mergePropsN<"th">([
         {
           className,
-          style: width === undefined ? style : { ...style, width },
+          style: { ...style, ...(width !== undefined && { width }), ...place },
           // Else each cell would be read with the names of the buttons in its header before it.
           "aria-labelledby": extras.length ? nameId : undefined,
           // Only one column may say that it is sorted. The others show their arrow and a number.
-          ...(at > 0 && { "aria-sort": undefined }),
+          ...(isLater && { "aria-sort": undefined }),
         },
         ...view.features.map((feature) => feature.headProps?.(column, table) as object | undefined),
       ])}
@@ -733,46 +795,12 @@ function Head({ column }: { column: DataColumn<unknown> }) {
       ) : (
         content
       )}
+      {isLater && (
+        <span id={`${nameId}-sorted`} hidden data-slot="data-table-sorted">
+          {words.sorted(sortedBy(table))}
+        </span>
+      )}
     </TableHead>
-  );
-}
-
-/** A row of headers that columns share. Those side by side with the same one are one cell. */
-function GroupRow({ level }: { level: number }) {
-  const { view, groups, isPartial } = useWhole("DataTableHeader");
-  const { columns } = view;
-  const runs: { id: string; group: DataColumn<unknown> | undefined; from: number; to: number }[] =
-    [];
-  columns.forEach(({ id }, at) => {
-    const group = groups.get(id)?.[level];
-    const last = runs.at(-1);
-    const isSame =
-      group &&
-      last?.group === group &&
-      pinOf(view, id) === pinOf(view, columns[last.from]?.id ?? "");
-    if (isSame) last.to = at + 1;
-    else runs.push({ id, group, from: at, to: at + 1 });
-  });
-  return (
-    <TableRow aria-rowindex={isPartial ? level + 1 : undefined}>
-      {view.select !== "none" && <TableCell className="p-0" pin={pinAt(view, "start")} />}
-      {runs.map(({ id, group, from, to }) => {
-        const pin = pinOf(view, id);
-        if (!group) return <TableCell key={id} className="p-0" pin={pin} />;
-        return (
-          <TableHead
-            key={id}
-            scope="colgroup"
-            colSpan={to - from}
-            pin={pin}
-            className={cn(group.align === "center" && "text-center")}
-          >
-            {title(group)}
-          </TableHead>
-        );
-      })}
-      {view.rowActions && <TableCell className="p-0" pin={pinAt(view, "end")} />}
-    </TableRow>
   );
 }
 
@@ -781,7 +809,7 @@ export type DataTableHeaderProps = Omit<PartProps<"thead">, "children">;
 /** The columns' names, with a button for each that can be sorted, and the checkbox for the page. */
 export const DataTableHeader = forwardRef<HTMLElement, DataTableHeaderProps>(
   function DataTableHeader({ className, ...props }, ref) {
-    const { table, view, words, headRows, isLoading, entries, isPartial } =
+    const { table, view, words, heads, isLoading, entries, isPartial } =
       useWhole("DataTableHeader");
     return (
       <TableHeader
@@ -803,40 +831,66 @@ export const DataTableHeader = forwardRef<HTMLElement, DataTableHeaderProps>(
           className,
         )}
       >
-        {Array.from({ length: headRows - 1 }, (_, level) => (
+        {heads.map((cells, level) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the level is what tells them apart.
-          <GroupRow key={level} level={level} />
-        ))}
-        <TableRow aria-rowindex={isPartial ? headRows : undefined}>
-          {view.select !== "none" && (
-            <TableHead scope="col" className={narrow} pin={pinAt(view, "start")}>
-              {view.select === "multiple" ? (
-                <Checkbox
-                  aria-label={words.selectPage}
-                  checked={table.pageSelection === "all"}
-                  indeterminate={table.pageSelection === "some"}
-                  disabled={!table.pageRows.some(table.isRowSelectable)}
-                  onCheckedChange={() => table.togglePage(table.pageSelection !== "all")}
-                  className={reach}
-                />
-              ) : (
+          <TableRow key={level} aria-rowindex={isPartial ? level + 1 : undefined}>
+            {level === 0 && view.select !== "none" && (
+              <TableHead
+                scope="col"
+                rowSpan={heads.length}
+                className={narrow}
+                pin={pinAt(view, "start")}
+              >
+                {view.select === "multiple" ? (
+                  <Checkbox
+                    aria-label={words.selectPage}
+                    checked={table.pageSelection === "all"}
+                    indeterminate={table.pageSelection === "some"}
+                    disabled={!table.pageRows.some(table.isRowSelectable)}
+                    onCheckedChange={() => table.togglePage(table.pageSelection !== "all")}
+                    className={reach}
+                  />
+                ) : (
+                  <span data-slot="data-table-title-text" className="sr-only">
+                    {words.select}
+                  </span>
+                )}
+              </TableHead>
+            )}
+            {cells.map((cell) => {
+              const { column, isGroup, at, colSpan, rowSpan, pin } = cell;
+              const place =
+                heads.length > 1 ? pinnedPlace(view, cells, cell, level === 0) : undefined;
+              if (!isGroup) {
+                return <Head key={column.id} column={column} rowSpan={rowSpan} place={place} />;
+              }
+              return (
+                <TableHead
+                  key={`${column.id} ${at}`}
+                  scope="colgroup"
+                  colSpan={colSpan}
+                  pin={pin}
+                  style={place}
+                  className={cn(column.align === "center" && "text-center")}
+                >
+                  {title(column)}
+                </TableHead>
+              );
+            })}
+            {level === 0 && view.rowActions && (
+              <TableHead
+                scope="col"
+                rowSpan={heads.length}
+                className={narrow}
+                pin={pinAt(view, "end")}
+              >
                 <span data-slot="data-table-title-text" className="sr-only">
-                  {words.select}
+                  {words.actions}
                 </span>
-              )}
-            </TableHead>
-          )}
-          {view.columns.map((column) => (
-            <Head key={column.id} column={column} />
-          ))}
-          {view.rowActions && (
-            <TableHead scope="col" className={narrow} pin={pinAt(view, "end")}>
-              <span data-slot="data-table-title-text" className="sr-only">
-                {words.actions}
-              </span>
-            </TableHead>
-          )}
-        </TableRow>
+              </TableHead>
+            )}
+          </TableRow>
+        ))}
       </TableHeader>
     );
   },
@@ -936,7 +990,7 @@ function useNews(
     told.current = { sort, search };
     if (before.search !== search) asked.current = table.rows;
     const isServer = table.mode === "server";
-    const { rowCount, columns } = table;
+    const { rowCount } = table;
     if (asked.current && !isLoading && !(isServer && asked.current === table.rows)) {
       asked.current = null;
       if (rowCount === undefined) return;
@@ -944,17 +998,7 @@ function useNews(
       return announce(words.matching(count(rowCount), total === undefined ? total : count(total)));
     }
     if (before.sort === sort) return;
-    const names = columnNames(columns);
-    announce(
-      sort.length === 0
-        ? words.unsorted
-        : words.sorted(
-            sort.map(({ column, direction }) => ({
-              column: names.get(column) ?? column,
-              direction,
-            })),
-          ),
-    );
+    announce(sort.length === 0 ? words.unsorted : words.sorted(sortedBy(table)));
   });
   const say = useStableCallback(() => {
     asked.current = table.rows;
@@ -970,6 +1014,15 @@ function columnNames(columns: readonly DataColumn<unknown>[]): Map<string, strin
       ...(column.columns ? columnNames(column.columns) : []),
     ]),
   );
+}
+
+/** What the table is sorted by, for a sentence. */
+function sortedBy({ state, columns }: DataTableModel<unknown>) {
+  const names = columnNames(columns);
+  return state.sort.map(({ column, direction }) => ({
+    column: names.get(column) ?? column,
+    direction,
+  }));
 }
 
 const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
@@ -1038,8 +1091,6 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
     (list, feature) => feature.columns?.(list) ?? list,
     visibleColumns,
   );
-  const groups = useMemo(() => columnGroups(table.columns), [table.columns]);
-  const headRows = 1 + Math.max(0, ...columns.map(({ id }) => groups.get(id)?.length ?? 0));
 
   // ---- What people do with the rows.
 
@@ -1060,14 +1111,22 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
   const [reads] = useState(() => ({ table: false }));
   const ids = columns.map(({ id }) => id);
   const selects = selectionMode !== "none";
+  // The checkboxes and the actions take a place, too.
+  const starts = ids
+    .filter((id) => state.pinned.start.includes(id))
+    .slice(0, PINS - Number(selects));
+  const ends = ids
+    .filter((id) => state.pinned.end.includes(id))
+    .slice(rowActions ? 1 - PINS : -PINS);
+  const heads = tableHeaderRows(table.columns, columns, { start: starts, end: ends });
+  const headRows = heads.length;
 
   const view: View = {
     columns,
     naming: columns.find(({ rowHeader }) => rowHeader) ?? columns[0],
     features,
-    // The checkboxes and the actions take a place, too.
-    starts: ids.filter((id) => state.pinned.start.includes(id)).slice(0, PINS - Number(selects)),
-    ends: ids.filter((id) => state.pinned.end.includes(id)).slice(rowActions ? 1 - PINS : -PINS),
+    starts,
+    ends,
     select: selectionMode,
     selectRow: words.selectRow,
     write,
@@ -1154,7 +1213,7 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
     words,
     entries,
     headRows,
-    groups,
+    heads,
     isLoading: loading,
     loadingRows,
     message,
@@ -1208,6 +1267,10 @@ const Root = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
           <RadioGroup
             aria-label={label ?? words.select}
             className="contents"
+            // The arrow keys belong to the box that scrolls while the focus is on it.
+            onKeyDown={(event) => {
+              if (!(event.target as Element).closest("[role=radio]")) event.preventBaseUIHandler();
+            }}
             value={state.selected[0] ?? null}
             onValueChange={(id: string | null) => {
               if (id !== null) table.toggleRow(id, true);
