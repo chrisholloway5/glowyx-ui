@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-clock",
+  "title": "Window frame with clock",
+  "category": "buildings",
+  "tags": [
+    "window history",
+    "recent window",
+    "scheduled window",
+    "window time",
+    "glazing history",
+    "recent glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-clock" }]
+}

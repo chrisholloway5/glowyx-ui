@@ -1,0 +1,14 @@
+{
+  "id": "window-frame-heart",
+  "title": "Window frame with heart",
+  "category": "buildings",
+  "tags": [
+    "loved window",
+    "liked window",
+    "window wishlist",
+    "health window",
+    "loved glazing",
+    "liked glazing"
+  ],
+  "shapes": [{ "part": "window-frame" }, { "part": "badge-heart" }]
+}
