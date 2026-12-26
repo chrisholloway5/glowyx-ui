@@ -1,0 +1,139 @@
+/** Reads one piece of the library and makes what the kit has of it: a component set for each part. */
+import { createHash } from "node:crypto";
+import type { Browser } from "@playwright/test";
+import type { DrawnItem } from "../../apps/docs/src/content/item.ts";
+import { itemHref } from "../../apps/docs/src/content/kinds.ts";
+import type { KitComponent, KitFrame, KitSet } from "../../apps/figma/src/kit.ts";
+import type { Dyes } from "./dyes.ts";
+import { type Found, openUp, readLooks, readStates, type Taking, viewOf } from "./looks.ts";
+import { markAt, openPage } from "./open.ts";
+import type { Palette } from "./paints.ts";
+import { ordered, recipeFor, type Take, type Values } from "./recipes.ts";
+import { STATE } from "./states.ts";
+import { shareTexts } from "./texts.ts";
+import { makeBench, Ruler } from "./try.ts";
+
+export interface Tools {
+  browser: Browser;
+  dyes: Dyes;
+  palette: Palette;
+  /** The site's address, for the links. */
+  site: string;
+}
+
+/** Where a variant is on its page, to compare it with. */
+export interface Spot extends Omit<Found, "node"> {
+  /** The id of its set. */
+  set: string;
+}
+
+export interface Piece extends Pick<Taking, "pictures" | "odd" | "gave"> {
+  component: KitComponent;
+  spots: Spot[];
+}
+
+const TAKEN = "data-figma-taken";
+const drawingOf = (node: KitFrame) => JSON.stringify(node);
+const printOf = (node: KitFrame) =>
+  createHash("sha1").update(drawingOf(node)).digest("base64url").slice(0, 16);
+
+/** Every look of a take, with those that were held in a state last. */
+async function readAllLooks(taking: Taking, browser: Browser, take: Take, first: Values) {
+  const looks: Found[] = [];
+  for (const { show, open, select, values } of take.pages) {
+    const page = await openPage(browser, { id: taking.item.id, show }, viewOf(show));
+    try {
+      if (open) await openUp(page, open);
+      const wanted = values.flatMap((each, at) => (each ? [{ values: each, at }] : []));
+      const places = wanted.map(({ at }) => at);
+      const count = await markAt(page, select, places, TAKEN);
+      if (count !== values.length)
+        throw new Error(`${show} has ${count} of ${values.length} looks`);
+      const about = { page, show, wanted, names: `${take.id}-${show}` };
+      const bare = open !== undefined;
+      looks.push(...(await readLooks(taking, { ...about, select: `[${TAKEN}]`, bare })));
+      if (show === "variants")
+        looks.push(...(await readStates(taking, { ...about, select }, first)));
+    } finally {
+      await page.close();
+    }
+  }
+  return looks;
+}
+
+/**
+ * Gives every look a value for its state. A state in which nothing looks other than at rest is left out,
+ * and a component that has none left goes without the property.
+ */
+export function withStates<T extends Pick<Found, "node" | "values" | "held">>(
+  looks: readonly T[],
+  first: Values,
+): T[] {
+  const resting = looks.filter(({ held }) => !held);
+  const usual = first[STATE] ?? resting[0]?.values[STATE] ?? "default";
+  const named = resting.map((look) => ({
+    ...look,
+    values: { ...look.values, [STATE]: look.values[STATE] ?? usual },
+  }));
+  const key = (values: Values) => JSON.stringify(Object.entries(values).sort());
+  const still = new Map(named.map(({ values, node }) => [key(values), drawingOf(node)]));
+  const moves = new Set(
+    looks.flatMap(({ held, values, node }) =>
+      held && still.get(key({ ...values, [STATE]: usual })) !== drawingOf(node) ? [held] : [],
+    ),
+  );
+  if (moves.size === 0) return resting;
+  return [...named, ...looks.filter(({ held }) => held && moves.has(held))];
+}
+
+async function readTake(
+  tools: Tools,
+  taking: Taking,
+  take: Take,
+  first: Values,
+): Promise<{ set: KitSet; spots: Spot[] }> {
+  const { item } = taking;
+  const looks = withStates(await readAllLooks(taking, tools.browser, take, first), first);
+  if (looks.length === 0) throw new Error("it shows nothing");
+  const drawn = looks.map(({ node, values }) => ({ values, node, print: "" }));
+  const { variants, texts } = shareTexts(ordered(drawn, first));
+  const { alone = [] } = take;
+  const thin = `Each value of ${alone.join(" and ")} is here once, and not with all the others.`;
+  return {
+    spots: looks.map(({ node: _, ...where }) => ({ ...where, set: take.id })),
+    set: {
+      id: take.id,
+      name: take.name,
+      description: [
+        item.description,
+        ...(alone.length > 0 ? [thin] : []),
+        item.keywords.join(", "),
+      ].join("\n\n"),
+      link: `${tools.site}${itemHref(item)}`,
+      texts,
+      variants: variants.map((variant) => ({ ...variant, print: printOf(variant.node) })),
+    },
+  };
+}
+
+export async function readPiece(tools: Tools, item: DrawnItem): Promise<Piece> {
+  const { takes, first } = recipeFor(item);
+  const { id, title, category } = item;
+  const { dyes, palette } = tools;
+  const heard = {
+    pictures: new Map<string, string>(),
+    odd: new Map<string, number>(),
+    gave: new Map<string, number>(),
+  };
+  const made: Awaited<ReturnType<typeof readTake>>[] = [];
+  for (const take of takes) {
+    const ruler = new Ruler();
+    const taking = { item, dyes, palette, ruler, bench: await makeBench(ruler), ...heard };
+    made.push(await readTake(tools, taking, take, first));
+  }
+  return {
+    ...heard,
+    component: { id, title, category, sets: made.map(({ set }) => set) },
+    spots: made.flatMap(({ spots }) => spots),
+  };
+}

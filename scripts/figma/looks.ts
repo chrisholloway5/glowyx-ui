@@ -1,0 +1,168 @@
+/** Reads the looks of a component from a page: each variant at rest, and some of them held in a state. */
+import type { Page } from "@playwright/test";
+import type { DrawnItem } from "../../apps/docs/src/content/item.ts";
+import type { KitFrame } from "../../apps/figma/src/kit.ts";
+import { type BoxDraft, type Draft, Drafter, union } from "./draft.ts";
+import type { Dyes } from "./dyes.ts";
+import { calm, readPage, type View } from "./open.ts";
+import type { Rect } from "./page/read.ts";
+import type { Palette } from "./paints.ts";
+import { Placer } from "./place.ts";
+import type { Opening, Values } from "./recipes.ts";
+import { HELD, Holder, restingOnes, STATE, type State, states } from "./states.ts";
+import { type Bench, type Ruler, settle } from "./try.ts";
+
+/** The window a page is read in. An example takes the room it gets, as on the docs site. */
+export const viewOf = (show: string): Required<Omit<View, "scale">> =>
+  show === "variants" ? { width: 1280, height: 900 } : { width: 688, height: 1000 };
+
+/** Opens what a page only shows when something is done to it. */
+export async function openUp(page: Page, how: Opening): Promise<void> {
+  const trigger = page.locator('main [data-slot$="trigger"], main button').first();
+  if (how === "press") {
+    await trigger.click();
+    // What opens may come under the pointer, and would look pointed at.
+    await page.mouse.move(0, 0);
+  }
+  if (how === "hover") await trigger.hover();
+  if (how === "right") await trigger.click({ button: "right" });
+  await calm(page);
+  // A field that has the focus shows its ring, and this is the piece at rest.
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+}
+
+/** What a variant is without the box that the page puts round it. */
+function unwrapped(draft: BoxDraft, bare: boolean): BoxDraft {
+  if (!bare) return draft;
+  const [kid, ...others] = draft.kids;
+  if (kid?.is === "box" && others.length === 0) {
+    const { loose: _, ...rest } = kid;
+    return rest;
+  }
+  // Several things, or a text or a drawing alone: a frame just round them.
+  const box = draft.kids.length > 0 ? union(draft.kids.map((each: Draft) => each.box)) : draft.box;
+  return { ...draft, box, said: ["auto", "auto"] };
+}
+
+/** A variant to read: its values, and its place among the elements that the page's selector finds. */
+export interface Wanted {
+  values: Values;
+  at: number;
+}
+
+/** What was read of a variant, and where. */
+export interface Found extends Wanted {
+  node: KitFrame;
+  show: string;
+  box: Rect;
+  /** The state in which it was held. */
+  held?: State;
+}
+
+/** What reads a component, and what it hears on the way. */
+export interface Taking {
+  item: DrawnItem;
+  dyes: Dyes;
+  palette: Palette;
+  bench: Bench;
+  ruler: Ruler;
+  /** PNG files as base64, by the names that the paints have for them. */
+  pictures: Map<string, string>;
+  /** What can't be shown as it is, and how often. */
+  odd: Map<string, number>;
+  /** Frames that do without auto layout, and what strayed. */
+  gave: Map<string, number>;
+}
+
+export interface Looks {
+  page: Page;
+  show: string;
+  /** Finds the elements to read, one for each that is wanted. */
+  select: string;
+  wanted: readonly Wanted[];
+  /** What the names of its pictures begin with. */
+  names: string;
+  /** Whether the element is the thing itself and no box of the page around it. */
+  bare: boolean;
+  held?: State;
+}
+
+const more = (counts: Map<string, number>, what: string) =>
+  counts.set(what, (counts.get(what) ?? 0) + 1);
+
+/** Makes a frame of each element that is wanted, tried in the stand-in. */
+export async function readLooks(
+  { dyes, palette, item, bench, ruler, pictures, odd, gave }: Taking,
+  { page, show, select, wanted, names, bare, held }: Looks,
+): Promise<Found[]> {
+  const { roots, ...reading } = await readPage(page, select, dyes);
+  if (roots.length !== wanted.length)
+    throw new Error(`${show} has ${roots.length} of ${wanted.length} looks`);
+  const say = (what: string) => void more(odd, what);
+  const drafter = new Drafter({ reading: { roots, ...reading }, palette, odd: say, names });
+  const placer = new Placer(drafter, say);
+  const made = wanted.flatMap((about, index): Found[] => {
+    const raw = roots[index];
+    const [draft] = raw ? drafter.draft(raw, true) : [];
+    const shows =
+      draft?.is === "box" && (draft.kids.length > 0 || drafter.paints(draft.look, draft.box));
+    if (!shows) {
+      say("a look that shows nothing");
+      return [];
+    }
+    const root = unwrapped(draft, !bare);
+    const node = { ...placer.root(root), name: item.id, x: 0, y: 0 };
+    ruler.note(node);
+    return [{ ...about, node, box: root.box, show, ...(held && { held }) }];
+  });
+  const found: Found[] = [];
+  for (const one of made) {
+    const { kit, gave: why } = await settle(bench, one.node);
+    for (const each of why) more(gave, each);
+    found.push({ ...one, node: kit });
+  }
+  for (const [name, { source, width, height }] of drafter.pictures)
+    pictures.set(
+      name,
+      await page.evaluate(
+        ([source, width, height]) => window.figmaRead.picture(source, width, height),
+        [source, width, height] as const,
+      ),
+    );
+  return found;
+}
+
+/** Room for the states of a set that is full already. */
+const MOST_WITH_STATES = 200;
+
+/** The states that a component hasn't as a value of its own, for as many looks as the set has room for. */
+export async function readStates(
+  taking: Taking,
+  { page, show, select, names, wanted }: Omit<Looks, "bare" | "held">,
+  first: Values,
+): Promise<Found[]> {
+  const values = wanted.map((one) => one.values);
+  const known = new Set(values.map((each) => each[STATE]));
+  const others = states.filter((state) => !known.has(state));
+  const resting = restingOnes(values, first).flatMap((at) => wanted[at] ?? []);
+  const fits = wanted.length + resting.length * others.length <= MOST_WITH_STATES;
+  const chosen = fits ? resting : resting.slice(0, 1);
+  const holder = await Holder.of(
+    page,
+    select,
+    chosen.map(({ at }) => at),
+  );
+  if (!holder) return [];
+  const found: Found[] = [];
+  try {
+    for (const held of others) {
+      await holder.hold(held);
+      const own = chosen.map(({ values, at }) => ({ values: { ...values, [STATE]: held }, at }));
+      const looks = { page, show, select: HELD, wanted: own, bare: false, held };
+      found.push(...(await readLooks(taking, { ...looks, names: `${names}-${held}` })));
+    }
+  } finally {
+    await holder.release();
+  }
+  return found;
+}

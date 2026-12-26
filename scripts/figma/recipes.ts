@@ -1,0 +1,181 @@
+/** What of each piece the kit shows, and which pieces it leaves out. Whatever isn't named here goes by the rule. */
+import type { DrawnItem } from "../../apps/docs/src/content/item.ts";
+import { type Combination, combinations } from "../../apps/docs/src/content/variants.ts";
+
+/** A page of the pieces app, and what on it goes into one component set. */
+export interface Take {
+  /** "button", or "select/list" for a part that is drawn by itself. */
+  id: string;
+  /** "Button", "Select list". */
+  name: string;
+  /** Each page with the values of what is on it, in the page's own order. */
+  pages: readonly {
+    show: string;
+    /** What is done to the first trigger on the page before it is read. */
+    open?: Opening;
+    /** The elements that are variants. */
+    select: string;
+    /** By the place of the element among those that the selector finds. Null for one that is left out. */
+    values: readonly (Values | null)[];
+  }[];
+  /** Properties whose values are only shown one by one. */
+  alone?: readonly string[];
+}
+
+export type Values = Readonly<Record<string, string>>;
+export type Opening = "press" | "hover" | "right";
+
+const VARIANTS = ".piece-variants > [data-variant]";
+const EXAMPLE = ".piece-example";
+
+/** What opens over the page: how, and the part that holds all of it. */
+const opened: Readonly<Record<string, readonly [Opening, slot: string]>> = {
+  "alert-dialog": ["press", "alert-dialog-content"],
+  confirm: ["press", "alert-dialog-content"],
+  "context-menu": ["right", "context-menu-content"],
+  dialog: ["press", "dialog-content"],
+  drawer: ["press", "drawer-content"],
+  menu: ["press", "menu-content"],
+  popover: ["press", "popover-content"],
+  "preview-card": ["hover", "preview-card-content"],
+  tooltip: ["hover", "tooltip-content"],
+};
+
+/** Parts that only show when something is opened, beside the component itself. */
+const parts: Readonly<Record<string, { id: string; name: string; show: string; slot: string }>> = {
+  select: { id: "list", name: "Select list", show: "select-basic", slot: "select-content" },
+};
+
+const word = (value: string | number | boolean) => String(value);
+
+/** What each axis is when nobody sets it, from the table of the component's props. */
+function defaults(item: DrawnItem, axes: Readonly<Record<string, readonly unknown[]>>) {
+  const rows = item.props.flatMap(({ rows }) =>
+    Object.entries(rows as Record<string, { default?: string }>),
+  );
+  return Object.fromEntries(
+    Object.entries(axes).flatMap(([axis, values]) => {
+      const said = rows.find(([name]) => name === axis)?.[1].default?.replace(/^"(.*)"$/, "$1");
+      return said !== undefined && values.map((value) => String(value)).includes(said)
+        ? [[axis, said]]
+        : [];
+    }),
+  );
+}
+
+/**
+ * The order in which Figma gets the variants: what is there when nothing is set comes first, for the
+ * first one is what a designer gets.
+ */
+export function ordered<T extends { values: Readonly<Record<string, string>> }>(
+  variants: readonly T[],
+  first: Readonly<Record<string, string>>,
+): T[] {
+  const axes = Object.keys(variants[0]?.values ?? {});
+  const places = axes.map((axis) => {
+    const values = [...new Set(variants.map(({ values }) => values[axis] ?? ""))];
+    const start = first[axis];
+    return start === undefined ? values : [start, ...values.filter((value) => value !== start)];
+  });
+  const place = ({ values }: T) =>
+    axes.map((axis, at) => places[at]?.indexOf(values[axis] ?? "") ?? 0);
+  return [...variants].sort((a, b) => {
+    const [left, right] = [place(a), place(b)];
+    const at = left.findIndex((each, index) => each !== right[index]);
+    return at < 0 ? 0 : (left[at] ?? 0) - (right[at] ?? 0);
+  });
+}
+
+/**
+ * The most variants of one set. Figma has no limit of its own, but every variant is a frame with all its
+ * layers, a file has 2 GB of memory, and on the free plan each is there by day and by night.
+ */
+export const MOST = 144;
+
+/**
+ * Leaves out what makes a set too large. The property with the most values is then shown by itself: each
+ * of its values once, with everything else as it is when nobody sets it.
+ */
+export function thinned(
+  all: readonly Values[],
+  first: Values,
+  most = MOST,
+): { kept: ReadonlySet<Values>; alone: string[] } {
+  const axes = Object.keys(all[0] ?? {});
+  const usual = (axis: string) => first[axis] ?? all[0]?.[axis];
+  const valuesOf = (axis: string) => new Set(all.map((values) => values[axis] ?? ""));
+  const queue = [...axes].sort((a, b) => valuesOf(b).size - valuesOf(a).size);
+  const alone: string[] = [];
+  let kept = new Set(all);
+  while (kept.size > most && queue.length > 0) {
+    alone.push(queue.shift() as string);
+    kept = new Set(
+      all.filter((values) => {
+        const off = axes.filter((axis) => values[axis] !== usual(axis));
+        return off.length <= 1 || !off.some((axis) => alone.includes(axis));
+      }),
+    );
+    // A value that never comes with the usual ones is there in the first combination that has it.
+    for (const axis of axes)
+      for (const value of valuesOf(axis))
+        if (![...kept].some((values) => values[axis] === value)) {
+          const one = all.find((values) => values[axis] === value);
+          if (one) kept.add(one);
+        }
+  }
+  return { kept, alone };
+}
+
+export interface Recipe {
+  takes: readonly Take[];
+  /** What each property is when nobody sets it. */
+  first: Readonly<Record<string, string>>;
+}
+
+export function recipeFor(item: DrawnItem): Recipe {
+  const { id, title, variants, examples } = item;
+  const [open, slot] = opened[id] ?? [];
+  const part = parts[id];
+  const extra: Take[] = part
+    ? [
+        {
+          id: `${id}/${part.id}`,
+          name: part.name,
+          pages: [
+            { show: part.show, open: "press", select: `[data-slot="${part.slot}"]`, values: [{}] },
+          ],
+        },
+      ]
+    : [];
+  if (variants && !slot) {
+    const all = combinations(variants).map((combination: Combination) =>
+      Object.fromEntries(Object.entries(combination).map(([axis, value]) => [axis, word(value)])),
+    );
+    const first = defaults(item, variants.axes);
+    const { kept, alone } = thinned(all, first);
+    const values = all.map((one) => (kept.has(one) ? one : null));
+    const pages = [{ show: "variants", select: VARIANTS, values }];
+    return {
+      takes: [{ id, name: title, pages, ...(alone.length > 0 && { alone }) }, ...extra],
+      first,
+    };
+  }
+  // A piece without a table of variants shows its examples, each as a value of one property.
+  const shown = examples.map((example) => example.slice(id.length + 1));
+  return {
+    takes: [
+      {
+        id,
+        name: title,
+        pages: examples.map((show, at) => ({
+          show,
+          ...(open && { open }),
+          select: slot ? `[data-slot="${slot}"]` : EXAMPLE,
+          values: [(examples.length > 1 ? { example: shown[at] ?? show } : {}) as Values],
+        })),
+      },
+      ...extra,
+    ],
+    first: {},
+  };
+}
