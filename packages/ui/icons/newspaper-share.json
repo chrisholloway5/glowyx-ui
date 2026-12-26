@@ -1,0 +1,7 @@
+{
+  "id": "newspaper-share",
+  "title": "Newspaper with arrow out",
+  "category": "education",
+  "tags": ["share news", "open news", "export news", "external news", "share press", "open press"],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-arrow-out" }]
+}

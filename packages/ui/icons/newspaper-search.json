@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-search",
+  "title": "Newspaper search",
+  "category": "education",
+  "tags": [
+    "find news",
+    "look for news",
+    "browse news",
+    "news lookup",
+    "find press",
+    "look for press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "newspaper-bookmark",
+  "title": "Newspaper with ribbon",
+  "category": "education",
+  "tags": [
+    "saved news",
+    "bookmark news",
+    "keep news",
+    "news for later",
+    "saved press",
+    "bookmark press"
+  ],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-bookmark" }]
+}

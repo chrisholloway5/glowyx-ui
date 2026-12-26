@@ -1,0 +1,7 @@
+{
+  "id": "newspaper-plus",
+  "title": "Newspaper with plus",
+  "category": "education",
+  "tags": ["add news", "new news", "create news", "extra news", "add press", "new press"],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "newspaper-user",
+  "title": "Newspaper with person",
+  "category": "education",
+  "tags": ["my news", "assigned news", "news owner", "personal news", "my press", "assigned press"],
+  "shapes": [{ "part": "newspaper" }, { "part": "badge-user" }]
+}
