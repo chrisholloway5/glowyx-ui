@@ -265,12 +265,14 @@ export default {
       name: "--glowyx-wheel-picker-row-height",
       default: "2.25rem",
       description: "How high a row is.",
+      part: "wheel-picker-item",
     },
     {
       name: "--glowyx-wheel-picker-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of the band that marks what is chosen.",
+      part: "wheel-picker-band",
     },
   ],
 } as const satisfies Item;

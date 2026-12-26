@@ -158,12 +158,14 @@ export default {
       name: "--glowyx-weekday-picker-height",
       default: "2.5rem",
       description: "How high a day is.",
+      part: "weekday-picker-day",
     },
     {
       name: "--glowyx-weekday-picker-fill",
       type: "color",
       default: "var(--primary)",
       description: "The day that is chosen. Its name stays `--primary-foreground`.",
+      part: "weekday-picker-day",
     },
   ],
 } as const satisfies Item;

@@ -435,12 +435,14 @@ function Day() {
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of an event.",
+      part: "event-calendar-event",
     },
     {
       name: "--glowyx-event-calendar-today-fill",
       type: "color",
       default: "var(--primary)",
       description: "The mark of today's date. Its number stays `--primary-foreground`.",
+      part: "event-calendar-month-number",
     },
   ],
 } as const satisfies Item;

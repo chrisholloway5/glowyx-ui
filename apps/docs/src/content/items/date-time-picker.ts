@@ -333,6 +333,7 @@ export default {
       type: "radius",
       default: "var(--radius)",
       description: "The corner of the frame, where the calendar stands in the page.",
+      part: "date-time-picker-inline",
     },
   ],
 } as const satisfies Item;

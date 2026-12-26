@@ -216,18 +216,21 @@ export default {
       name: "--glowyx-date-strip-height",
       default: "3.75rem",
       description: "How high a day is.",
+      part: "date-strip-tile",
     },
     {
       name: "--glowyx-date-strip-radius",
       type: "radius",
       default: "var(--radius)",
       description: "The corner of a day.",
+      part: "date-strip-tile",
     },
     {
       name: "--glowyx-date-strip-fill",
       type: "color",
       default: "var(--primary)",
       description: "The day that is chosen. What stands on it stays `--primary-foreground`.",
+      part: "date-strip-tile",
     },
   ],
 } as const satisfies Item;

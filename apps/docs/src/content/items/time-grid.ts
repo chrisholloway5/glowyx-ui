@@ -360,6 +360,7 @@ export default {
       type: "color",
       default: "var(--primary)",
       description: "The mark of today's date. Its number stays `--primary-foreground`.",
+      part: "time-grid-day",
     },
   ],
 } as const satisfies Item;

@@ -216,6 +216,7 @@ const opens: Readonly<
   autocomplete: ["autocomplete-basic", (page) => page.getByRole("combobox").fill("B")],
   "command-palette": ["command-palette-basic", press],
   "data-table-filters": ["data-table-filters-buttons", press],
+  "date-filter": ["date-filter-table", press],
   lightbox: [
     "lightbox-mixed",
     (page) => page.locator("[data-slot=lightbox-trigger]").first().click(),
@@ -229,26 +230,34 @@ const opens: Readonly<
   "setup-checklist": ["setup-checklist-floating", press],
   "task-tray": ["task-tray-uploads", (page) => page.getByRole("button").first().click()],
   "tool-picker": ["tool-picker-basic", press],
+  "time-zone-select": ["time-zone-select-basic", (page) => page.getByRole("combobox").click()],
   "tree-select": ["tree-select-basic", (page) => page.getByRole("combobox").click()],
   "user-menu": ["user-menu-basic", press],
   "voice-picker": ["voice-picker-basic", press],
   "workspace-switcher": ["workspace-switcher-basic", press],
 };
 
+/** Another piece whose pages show what its own don't: the band of a range, and the days of a month. */
+const alsoOn: Readonly<Record<string, string>> = {
+  calendar: "range-calendar",
+  "event-calendar": "event-calendar-month",
+};
+
 const only = onlyPieces();
 for (const { id, tokens } of own) {
   if (overIt.has(id) || only?.has(id) === false) continue;
-  const item = items.find((each) => each.id === id);
+  const pages = [alsoOn[id], id].flatMap((name) =>
+    items.filter((item) => item.id === name).flatMap(pagesOf),
+  );
   test(`the variables of its own do to ${id} what they are called`, async ({ page }) => {
     const [show, open] = opens[id] ?? [];
-    const shows = item ? pagesOf(item).map((each) => each.show) : [];
     let left = tokens.flatMap((token) => (token.parts ?? [id]).map((part) => ({ token, part })));
     // The table of variants first: it has the most to change.
-    for (const each of [...shows.reverse(), ...(show ? [show] : [])]) {
+    for (const each of [...pages.toReversed(), ...(show ? [{ id, show }] : [])]) {
       if (left.length === 0) break;
-      await openPiece(page, { id, show: each });
+      await openPiece(page, each);
       await page.addStyleTag({ content: still });
-      if (each === show) await open?.(page);
+      if (each.show === show) await open?.(page);
       await watch(page);
       const changed = new Map<Token, readonly string[]>();
       for (const token of new Set(left.map(({ token }) => token))) {

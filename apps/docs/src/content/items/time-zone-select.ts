@@ -200,11 +200,13 @@ export default {
       name: "--glowyx-time-zone-select-popup-width",
       default: "22.5rem",
       description: "The least width of the popup.",
+      part: "combobox-content",
     },
     {
       name: "--glowyx-time-zone-select-list-height",
       default: "21rem",
       description: "The most height of the popup before its zones scroll.",
+      part: "combobox-content",
     },
   ],
 } as const satisfies Item;

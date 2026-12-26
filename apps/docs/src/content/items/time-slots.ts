@@ -245,22 +245,26 @@ export default {
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of a time.",
+      part: "time-slot",
     },
     {
       name: "--glowyx-time-slots-height",
       default: "2.5rem",
       description: "The least height of a time.",
+      part: "time-slot",
     },
     {
       name: "--glowyx-time-slots-gap",
       default: "0.5rem",
       description: "The space between two times.",
+      part: "time-slots-items",
     },
     {
       name: "--glowyx-time-slots-fill",
       type: "color",
       default: "var(--primary)",
       description: "The time that is chosen. What stands on it stays `--primary-foreground`.",
+      part: "time-slot",
     },
   ],
 } as const satisfies Item;

@@ -122,6 +122,7 @@ export default {
       type: "radius",
       default: "min(calc(var(--radius) * 4), 0.875rem)",
       description: "The corner of a heading that is a pill.",
+      part: "day-heading-pill",
     },
   ],
 } as const satisfies Item;

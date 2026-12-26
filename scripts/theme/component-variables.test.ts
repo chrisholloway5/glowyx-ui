@@ -144,7 +144,7 @@ const elsewhere: Record<string, readonly string[]> = {
   "glowyx-menubar-height": ["2.25rem"],
   "glowyx-meter-height": ["0.25rem", "0.75rem"],
   "glowyx-model-settings-gap": ["1rem"],
-  "glowyx-month-picker-height": ["2rem", "2.75rem"],
+  "glowyx-month-picker-month-height": ["2rem", "2.75rem"],
   "glowyx-month-picker-width": ["14rem", "19rem"],
   "glowyx-nav-list-height": ["2rem", "2.5rem", "0px"],
   "glowyx-nav-list-pad": ["0.625rem", "0.875rem"],

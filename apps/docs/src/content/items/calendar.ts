@@ -158,12 +158,14 @@ export default {
       default: "2.25rem",
       description:
         "How large a day is, in every calendar of a month and in the pickers that open one.",
+      part: "calendar-day",
     },
     {
       name: "--glowyx-calendar-day-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of a day, and of both ends of a range.",
+      part: "calendar-day",
     },
     {
       name: "--glowyx-calendar-fill",
@@ -171,6 +173,7 @@ export default {
       default: "var(--primary)",
       description:
         "The day that is chosen, and the tint of a range. The number stays `--primary-foreground`.",
+      part: ["calendar-day", "calendar-day-cell"],
     },
   ],
 } as const satisfies Item;

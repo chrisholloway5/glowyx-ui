@@ -171,12 +171,14 @@ export default {
       name: "--glowyx-date-presets-height",
       default: "2rem",
       description: "The least height of a preset.",
+      part: "date-presets-item",
     },
     {
       name: "--glowyx-date-presets-fill",
       type: "color",
       default: "var(--primary)",
       description: "The edge and the tint of the preset that is chosen, or the bar beside it.",
+      part: ["date-presets-bar", "date-presets-item"],
     },
   ],
 } as const satisfies Item;

@@ -223,12 +223,14 @@ export default {
       name: "--glowyx-year-calendar-day-height",
       default: "1.75rem",
       description: "How high a day is on a screen.",
+      part: "year-calendar-day",
     },
     {
       name: "--glowyx-year-calendar-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of a day, and of both ends of a time that is marked.",
+      part: ["year-calendar-number", "year-calendar-fill"],
     },
     {
       name: "--glowyx-year-calendar-fill",
@@ -236,6 +238,7 @@ export default {
       default: "var(--primary)",
       description:
         "The day that is chosen, and the tint of a range. The number stays `--primary-foreground`.",
+      part: ["year-calendar-number", "year-calendar-range"],
     },
   ],
 } as const satisfies Item;

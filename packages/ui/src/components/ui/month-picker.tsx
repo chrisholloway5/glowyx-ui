@@ -305,9 +305,9 @@ const tilesOf = (unit: MonthPickerUnit, year: string): PeriodValue[] =>
       : Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, "0")}`);
 
 const sizeClasses: Record<FieldSize, string> = {
-  sm: "w-(--glowyx-month-picker-width,--spacing(56)) text-[0.8125rem] [--glowyx-month-tile:var(--glowyx-month-picker-height,2rem)]",
-  md: "w-(--glowyx-month-picker-width,--spacing(64)) text-sm [--glowyx-month-tile:var(--glowyx-month-picker-height,2.5rem)]",
-  lg: "w-(--glowyx-month-picker-width,--spacing(76)) text-base [--glowyx-month-tile:var(--glowyx-month-picker-height,2.75rem)]",
+  sm: "w-(--glowyx-month-picker-width,--spacing(56)) text-[0.8125rem] [--glowyx-month-tile:var(--glowyx-month-picker-month-height,2rem)]",
+  md: "w-(--glowyx-month-picker-width,--spacing(64)) text-sm [--glowyx-month-tile:var(--glowyx-month-picker-month-height,2.5rem)]",
+  lg: "w-(--glowyx-month-picker-width,--spacing(76)) text-base [--glowyx-month-tile:var(--glowyx-month-picker-month-height,2.75rem)]",
 };
 
 const tileClasses = [

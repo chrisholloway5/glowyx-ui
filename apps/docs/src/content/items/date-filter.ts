@@ -211,6 +211,7 @@ export default {
       name: "--glowyx-date-filter-width",
       default: "20rem",
       description: "How wide the popup is.",
+      part: "popover-content",
     },
   ],
 } as const satisfies Item;

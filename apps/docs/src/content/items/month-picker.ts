@@ -321,17 +321,20 @@ export default {
       name: "--glowyx-month-picker-width",
       default: "16rem",
       description: "How wide the months of a year are.",
+      part: "month-grid",
     },
     {
-      name: "--glowyx-month-picker-height",
+      name: "--glowyx-month-picker-month-height",
       default: "2.5rem",
       description: "The least height of a month.",
+      part: "month-grid-item",
     },
     {
       name: "--glowyx-month-picker-month-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of a month, and of both ends of a range.",
+      part: "month-grid-item",
     },
     {
       name: "--glowyx-month-picker-fill",
@@ -339,6 +342,7 @@ export default {
       default: "var(--primary)",
       description:
         "The month that is chosen, and the tint of a range. The word stays `--primary-foreground`.",
+      part: ["month-grid-item", "month-grid-cell"],
     },
   ],
 } as const satisfies Item;
