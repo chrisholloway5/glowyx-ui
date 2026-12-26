@@ -1,0 +1,15 @@
+{
+  "id": "fish-check",
+  "title": "Fish with check",
+  "category": "animals",
+  "tags": [
+    "fish done",
+    "approved fish",
+    "confirmed fish",
+    "fish complete",
+    "seafood done",
+    "approved seafood"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }, { "part": "badge-check" }]
+}

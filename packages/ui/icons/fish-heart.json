@@ -1,0 +1,15 @@
+{
+  "id": "fish-heart",
+  "title": "Fish with heart",
+  "category": "animals",
+  "tags": [
+    "loved fish",
+    "liked fish",
+    "fish wishlist",
+    "health fish",
+    "loved seafood",
+    "liked seafood"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }, { "part": "badge-heart" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "fish-star",
+  "title": "Fish with star",
+  "category": "animals",
+  "tags": [
+    "favorite fish",
+    "featured fish",
+    "best fish",
+    "rate fish",
+    "favorite seafood",
+    "featured seafood"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }, { "part": "badge-star" }]
+}

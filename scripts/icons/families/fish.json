@@ -1,0 +1,9 @@
+{
+  "id": "fish",
+  "title": "Fish",
+  "category": "animals",
+  "names": ["fish", "seafood"],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "star", "ban", "heart", "snow"]
+}

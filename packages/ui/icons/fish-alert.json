@@ -1,0 +1,15 @@
+{
+  "id": "fish-alert",
+  "title": "Fish with alert",
+  "category": "animals",
+  "tags": [
+    "fish warning",
+    "fish problem",
+    "fish error",
+    "check fish",
+    "seafood warning",
+    "seafood problem"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "fish" }, { "part": "badge-alert" }]
+}
