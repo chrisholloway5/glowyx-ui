@@ -331,7 +331,7 @@ export function SearchResultsList({
               <Heading
                 ref={heading}
                 tabIndex={-1}
-                className="scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+5rem)] rounded-sm font-(--glowyx-heading-weight,700) font-heading text-xl leading-snug focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-solid"
+                className="scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+5rem)] rounded-sm font-(--glowyx-heading-weight,700) text-xl leading-snug focus-visible:outline-(length:--glowyx-ring-width,3px) focus-visible:outline-ring focus-visible:outline-solid"
                 suppressHydrationWarning
               >
                 {title}

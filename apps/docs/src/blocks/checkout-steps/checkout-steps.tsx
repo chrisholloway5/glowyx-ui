@@ -399,7 +399,7 @@ export function CheckoutSteps({
   };
   const next = (one: CheckoutStep) => (
     <>
-      <InlineMessage tone="error" live="assertive" className="mt-4 empty:hidden">
+      <InlineMessage tone="error" live="assertive" className="mt-4">
         {problem?.step === one ? problem.text : null}
       </InlineMessage>
       <CheckoutSectionContinue onContinue={goOn(one)}>{labels.next}</CheckoutSectionContinue>
@@ -529,12 +529,7 @@ export function CheckoutSteps({
                 </CheckoutSectionSummary>
                 <CheckoutSectionContent>
                   <Form aria-label={labels.delivery}>
-                    <InlineMessage
-                      tone="info"
-                      live="polite"
-                      size="md"
-                      className="mb-4 empty:hidden"
-                    >
+                    <InlineMessage tone="info" live="polite" size="md" className="mb-4">
                       {news}
                     </InlineMessage>
                     <CheckoutDelivery

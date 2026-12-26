@@ -40,6 +40,7 @@ export const past: Past[] = [
       "packages/ui/src/components/ui/checkout-section.tsx",
     ],
     pieces: ["checkout-section"],
+    without: ["button"],
   },
   {
     commit: "1d6c65f0e",
@@ -70,6 +71,7 @@ export const past: Past[] = [
       "packages/ui/src/components/ui/avatar-upload.tsx",
     ],
     pieces: ["avatar-upload"],
+    without: ["avatar"],
   },
   {
     commit: "924e2c6fa",

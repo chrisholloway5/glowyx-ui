@@ -16,7 +16,7 @@ interface Node {
 }
 
 /** These name an element for the classes of others, or a mode. */
-const marks = /^((group|peer)(\/[\w-]+)?|glowyx|dark)$/;
+const marks = /^((group|peer)(\/[\w-]+)?|glowyx|dark|light)$/;
 /** With a variant before it, as `hover:underline` and `@max-2xl/section:hidden`. */
 const varied =
   /^(?:[*@a-z][\w@/*-]*(?:\[\S*?\]|\(\S*?\))?(?:\/[\w-]+)?|\[\S+?\]):[!@a-z[-][^\s;{}]*$/;
