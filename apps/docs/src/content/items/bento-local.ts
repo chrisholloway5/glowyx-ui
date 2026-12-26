@@ -22,7 +22,7 @@ export default {
       text: "The hours, the address and the phone are one record, `place` in `bento-local-data.tsx`. Hand the same one to your footer, and the two always agree. Our sample stands still on a Thursday noon: put `at = null` there, and it goes by the clock.",
     },
     {
-      text: "`offers` has a dish or an offer for each weekday, from 0 for Sunday. On a day without one the next day's stands there, with its name.",
+      text: "`offers` has a dish or an offer for each weekday, from 0 for Sunday. On a day without one, on a holiday and once the door is shut, that of the next open day stands there, with the name of the day.",
       code: 'offers={{ 4: { title: "Split pea soup", price: 5.8 } }}',
     },
     {
