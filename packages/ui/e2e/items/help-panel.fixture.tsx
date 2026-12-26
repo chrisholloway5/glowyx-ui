@@ -21,6 +21,20 @@ const topics: Record<string, HelpTopic> = {
     ),
   },
   vat: { title: "VAT", content: <p>It is added to the price.</p> },
+  forms: {
+    title: "Forms",
+    content: (
+      <>
+        <p>Send these.</p>
+        <h3>By post</h3>
+        <p>Both of them.</p>
+        <ul>
+          <li>The form</li>
+          <li>Its copy</li>
+        </ul>
+      </>
+    ),
+  },
 };
 
 function Search() {
@@ -34,6 +48,15 @@ export function ByItself() {
     <HelpPanelProvider topics={topics}>
       <Search />
       <HelpPanel mode="over" />
+    </HelpPanelProvider>
+  );
+}
+
+/** Text of every sort, as an app writes it. */
+export function Text() {
+  return (
+    <HelpPanelProvider topics={topics} defaultTopic="forms">
+      <HelpPanel />
     </HelpPanelProvider>
   );
 }

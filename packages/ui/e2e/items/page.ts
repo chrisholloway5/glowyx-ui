@@ -199,6 +199,15 @@ export function animations(root: Locator) {
 export const states = async (root: Locator) =>
   (await animations(root)).map((animation) => animation.state);
 
+/** The room above and at the start of what stands in a box: a margin, and a padding for a list's marks. */
+export const gapsIn = (box: Locator): Promise<string[]> =>
+  box.evaluate((el) =>
+    [...el.querySelectorAll(":scope > *, li")].map((part) => {
+      const { marginTop, paddingLeft } = getComputedStyle(part);
+      return `${part.tagName.toLowerCase()} ${marginTop} ${paddingLeft}`;
+    }),
+  );
+
 /** On how many lines the words of each element stand. */
 export const linesOf = (elements: Locator): Promise<number[]> =>
   elements.evaluateAll((all) =>

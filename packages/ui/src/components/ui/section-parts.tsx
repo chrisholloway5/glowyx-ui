@@ -200,9 +200,10 @@ export const SectionHeader = forwardRef<HTMLElement, SectionHeaderProps>(functio
     "div",
     "section-header",
     cn(
-      "group/section-header flex min-w-0 flex-col [:where(&:not(:last-child))]:mb-(--glowyx-section-head,3rem)",
+      // The space loses to any class of the caller's, and `:not(br)` lets it win against the reset in styles.css.
+      "group/section-header flex min-w-0 flex-col [:where(&:not(:last-child)):not(br)]:mb-(--glowyx-section-head,3rem)",
       // A column that isn't stretched is as wide as its longest word, unless it is told not to.
-      "[:where(&>*)]:max-w-full",
+      "[:where(&)>*]:max-w-full",
       align === "center" ? "items-center text-center" : "items-start text-start",
       split &&
         "@3xl/section:grid @3xl/section:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] @3xl/section:items-end @3xl/section:gap-x-16",

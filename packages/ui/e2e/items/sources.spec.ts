@@ -37,3 +37,19 @@ test("the whole tile is the link, and nobody is asked for an icon", {
   await page.mouse.click(passage.x + 10, passage.y + 8);
   await expect(page).toHaveURL("https://b.example/page");
 });
+
+test("the icons on the button lie over each other a little, in both directions", async ({
+  page,
+}) => {
+  for (const dir of ["ltr", "rtl"] as const) {
+    await open(page, "Tiles", { dir });
+    const icons = await page.locator("[data-slot=sources-icons] > *").evaluateAll((all) =>
+      all.map((icon) => {
+        const { left, right } = icon.getBoundingClientRect();
+        return { left, right };
+      }),
+    );
+    const [first, second] = dir === "ltr" ? icons : icons.slice(0, 2).reverse();
+    expect((first?.right ?? 0) - (second?.left ?? 0), dir).toBe(4);
+  }
+});

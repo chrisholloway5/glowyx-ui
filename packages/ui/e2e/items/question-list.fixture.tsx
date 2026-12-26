@@ -49,6 +49,26 @@ export function OneAtATime() {
   );
 }
 
+/** An answer of every sort of text, as an app writes it. */
+export function Text() {
+  const answer = (
+    <>
+      <p>Send us both.</p>
+      <p>In one parcel:</p>
+      <ul>
+        <li>The lid</li>
+        <li>The receipt</li>
+      </ul>
+    </>
+  );
+  return (
+    <QuestionList
+      questions={[{ id: "returns", question: "How do I return a lid?", answer }]}
+      defaultValue={["returns"]}
+    />
+  );
+}
+
 /** A list that no server has drawn. */
 export function Late() {
   const [ready, setReady] = useState(false);
