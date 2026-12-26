@@ -496,16 +496,16 @@ export const SupportTable = forwardRef<HTMLElement, SupportTableProps>(function 
                         canNarrow && hiddenNarrow,
                       )}
                     >
-                      {/* It stays in sight over its columns while they scroll. */}
-                      <bdi
+                      {/* It stays in sight over its columns while they scroll. Not the bdi itself: that has a direction of its own. */}
+                      <span
                         data-slot="support-table-group"
                         className="sticky"
                         style={{
                           insetInlineStart: `calc(var(--glowyx-support-table-name, 10rem) + ${pinned.length} * var(--glowyx-support-table-column, 5.5rem) + 0.75rem)`,
                         }}
                       >
-                        {group}
-                      </bdi>
+                        <bdi>{group}</bdi>
+                      </span>
                     </TableHead>
                   ),
                 ),

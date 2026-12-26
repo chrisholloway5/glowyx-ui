@@ -12,7 +12,8 @@ const tableRows: PropDocs<DataTableOwnProps<unknown>> = {
   caption: { type: "ReactNode", description: "A line at the table that names it for everybody." },
   features: {
     type: "TableFeature<Row>[]",
-    description: "Additions, each made by a hook of its own, such as useVirtualTable.",
+    description:
+      "Additions, each made by a hook of its own, such as useVirtualTable. An addition can also say what a press on a row does, as useRecordPanel does.",
   },
   empty: {
     type: "ReactNode",
