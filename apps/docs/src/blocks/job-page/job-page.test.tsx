@@ -99,7 +99,8 @@ it("gives search engines the facts of a real job while it is open, and never tho
   expect(sheet()).toMatchObject({
     "@type": "JobPosting",
     title: "Gardener, from March",
-    validThrough: "2030-01-31T23:59:59+01:00",
+    // Midnight in Ghent, an hour before that of London.
+    validThrough: "2030-01-31T22:59:59.000Z",
     employmentType: "PART_TIME",
     baseSalary: { currency: "EUR", value: { minValue: 2900, maxValue: 3300, unitText: "MONTH" } },
   });
@@ -107,6 +108,10 @@ it("gives search engines the facts of a real job while it is open, and never tho
   cleanup();
   // A server that knows the time doesn't even send them.
   expect(renderToString(<JobPage job={job} now={after} />)).not.toContain("ld+json");
+  // The night after this day the clocks of Auckland go back.
+  render(<JobPage job={{ ...job, closes: "2029-03-31" }} timeZone="Pacific/Auckland" />);
+  expect(sheet()).toMatchObject({ validThrough: "2029-03-31T10:59:59.000Z" });
+  cleanup();
   render(<JobPage job={{ ...job, closes: "2024-01-31" }} />);
   expect(sheet()).toBeNull();
   cleanup();
@@ -128,18 +133,18 @@ it("gives whoever runs no scripts the address in place of the form", () => {
   expect(instead).toBe(`${data.labels.noScript} ${data.contact.email}`);
 });
 
-const drawForm = (onSend: MessageFormSend, id: string) =>
-  render(
-    <JobPageForm
-      job={{ ...data.job, id }}
-      timeZone={data.timeZone}
-      locale={data.locale}
-      contact={data.contact}
-      questions={data.questions}
-      files={data.files}
-      onSend={onSend}
-    />,
-  );
+const formOf = (onSend: MessageFormSend | undefined, id: string) => (
+  <JobPageForm
+    job={{ ...data.job, id }}
+    timeZone={data.timeZone}
+    locale={data.locale}
+    contact={data.contact}
+    questions={data.questions}
+    files={data.files}
+    {...(onSend && { onSend })}
+  />
+);
+const drawForm = (onSend: MessageFormSend | undefined, id: string) => render(formOf(onSend, id));
 
 const field = (name: string | RegExp) => screen.getByRole("textbox", { name });
 
@@ -167,7 +172,8 @@ it("names what is missing, keeps what was written and the file, and sends all of
   await screen.findByRole("link", { name: data.labels.wrongEmail });
   await user.type(field("Email"), ".com");
   await user.click(screen.getByRole("button", { name: "Send the application" }));
-  await screen.findByText(/Your application wasn't sent/);
+  // It may have arrived before the line broke.
+  await screen.findByText(/nobody knows whether your application has arrived/);
   // All of it is still there, and can go by mail.
   expect(screen.getByText("work.pdf")).toBeDefined();
   expect(field("Name")).toHaveProperty("value", "Ama");
@@ -179,10 +185,97 @@ it("names what is missing, keeps what was written and the file, and sends all of
   await screen.findByText("We have your application");
   const { formData } = onSend.mock.lastCall?.[1] ?? {};
   expect(formData?.get("job")).toBe("kept");
+  // The same one twice is one application, and so it says.
+  expect(formData?.get("id")).toMatch(/^\S{10,}$/);
+  expect(formData?.get("id")).toBe(onSend.mock.calls[0]?.[1].formData.get("id"));
   expect(formData?.get("still-there")).toBe("A wall");
   expect(formData?.get("files")).toHaveProperty("name", "work.pdf");
   expect(screen.getByText("With it came: work.pdf")).toBeDefined();
-  expect(screen.getByText(/This is a sample, and nothing was sent/)).toBeDefined();
+  // It went to somebody's own server, so nothing says that it is a sample.
+  expect(screen.queryByText(/sample/i)).toBeNull();
+});
+
+const fillIn = async (user: ReturnType<typeof userEvent.setup>) => {
+  await user.type(field("Name"), "Ama");
+  await user.type(field("Email"), "ama@example.com");
+  await user.type(field(/still there/), "A wall");
+  await user.type(field(/From when/), "March");
+};
+const press = (user: ReturnType<typeof userEvent.setup>) =>
+  user.click(screen.getByRole("button", { name: "Send the application" }));
+
+it("says of the sample that nothing was sent, before it says anything else", async () => {
+  const user = userEvent.setup();
+  drawForm(undefined, "sample");
+  await fillIn(user);
+  await press(user);
+  await screen.findByRole("heading", { name: "Nothing was sent. This is a sample" });
+  expect(screen.queryByText("We have your application")).toBeNull();
+});
+
+it("says what is sure without a connection: nothing was sent, and nothing was asked", async () => {
+  const user = userEvent.setup();
+  const onSend = vi.fn<MessageFormSend>();
+  drawForm(onSend, "offline");
+  await fillIn(user);
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+  await press(user);
+  await screen.findByText(/Your application wasn't sent/);
+  expect(onSend).not.toHaveBeenCalled();
+});
+
+it("lets nobody wait for ever: one can stop it, and after a while it stops by itself", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+  const signals: AbortSignal[] = [];
+  drawForm((_, { signal }) => {
+    signals.push(signal);
+    return new Promise(() => {});
+  }, "silent");
+  await fillIn(user);
+  await press(user);
+  expect(screen.queryByRole("button", { name: "Stop" })).toBeNull();
+  await act(() => vi.advanceTimersByTimeAsync(8_500));
+  await user.click(screen.getByRole("button", { name: "Stop" }));
+  await screen.findByText(/nobody knows whether your application has arrived/);
+  expect(signals[0]?.aborted).toBe(true);
+  expect(document.activeElement).toBe(screen.getByRole("button", { name: "Send the application" }));
+  // The button turns a moment longer, or it would only flicker.
+  await act(() => vi.advanceTimersByTimeAsync(1_000));
+  await press(user);
+  await act(() => vi.advanceTimersByTimeAsync(29_000));
+  expect(signals[1]?.aborted).toBe(false);
+  await act(() => vi.advanceTimersByTimeAsync(2_000));
+  expect(signals[1]?.aborted).toBe(true);
+  expect(screen.getByText(/nobody knows whether your application has arrived/)).toBeDefined();
+});
+
+it("names a file that can't be read any more, and sends nothing without it", async () => {
+  const user = userEvent.setup();
+  const onSend = vi.fn<MessageFormSend>();
+  const { container } = drawForm(onSend, "gone");
+  const file = new File(["%PDF-1.4"], "work.pdf", { type: "application/pdf" });
+  file.slice = () => {
+    throw new DOMException("It was changed on the disk", "NotReadableError");
+  };
+  await user.upload(container.querySelector<HTMLInputElement>("input[type=file]") as never, file);
+  await fillIn(user);
+  await press(user);
+  await screen.findByText(/One of your files can't be read any more/);
+  expect(screen.getByText(/moved or changed since you chose it/)).toBeDefined();
+  expect(onSend).not.toHaveBeenCalled();
+  await user.click(screen.getByRole("button", { name: /Remove work\.pdf/ }));
+  await press(user);
+  await screen.findByText("We have your application");
+});
+
+it("never sends to one job what was written for another", async () => {
+  const user = userEvent.setup();
+  const { rerender } = drawForm(vi.fn(), "one");
+  await user.type(field("Name"), "Ama");
+  rerender(formOf(vi.fn(), "two"));
+  expect(field("Name")).toHaveProperty("value", "");
 });
 
 it("knows on the next visit that somebody applied from here, and lets them apply again", async () => {

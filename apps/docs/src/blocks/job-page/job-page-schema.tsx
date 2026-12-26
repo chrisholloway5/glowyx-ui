@@ -1,12 +1,5 @@
+import { toInstant } from "glowyx-ui";
 import type { company, Job } from "./job-page-data";
-
-/** How far a zone is from Greenwich as a day ends there: "+01:00". */
-function offsetOf(day: string, timeZone: string): string {
-  const name = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "longOffset" })
-    .formatToParts(new Date(`${day}T22:00:00Z`))
-    .find(({ type }) => type === "timeZoneName")?.value;
-  return name?.replace("GMT", "") || "Z";
-}
 
 const unit = { hour: "HOUR", month: "MONTH", year: "YEAR" };
 
@@ -25,7 +18,7 @@ const factsOf = (
   url,
   datePosted: posted,
   // A day belongs to the job whole. As a day alone, search engines would end it as it begins.
-  validThrough: closes && `${closes}T23:59:59${offsetOf(closes, timeZone)}`,
+  validThrough: closes && toInstant(`${closes}T23:59:59`, timeZone),
   employmentType: kind.replace("-", "_").toUpperCase(),
   hiringOrganization: { "@type": "Organization", name: company.name, sameAs: company.href },
   jobLocation: place && {

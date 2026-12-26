@@ -167,6 +167,7 @@ export const contact: {
  * question ends in court.
  */
 export const questions: readonly {
+  /** Its name for your server. These are taken: id, job, name, email, link, more, files. */
   id: string;
   label: string;
   hint?: string;
@@ -268,8 +269,19 @@ export const labels = {
   /** The same in the list above the form, where two of them would read alike. */
   noAnswerTo: "No answer yet: {question}",
   wrongLink: "Check the link. It should look like example.com/me.",
+  /** Only where that is sure: without a connection, and where your server says no without a reason. */
   failed:
     "Your application wasn't sent. Try again. All that you wrote is still here, and your files too.",
+  /** No answer came. Your server knows by its `id` that the second one is the first one again. */
+  unsure:
+    "No answer came, so nobody knows whether your application has arrived. Send it again: it counts once. All that you wrote is still here, and your files too.",
+  /** After some seconds, with a button beside it. */
+  slow: "Still on its way. That can take a while on a slow line.",
+  stop: "Stop",
+  goneFiles:
+    "One of your files can't be read any more, so nothing was sent. Take it out, and choose it again.",
+  /** Beside the file itself. */
+  goneFile: "It was moved or changed since you chose it.",
   offline: "You're offline. Go on writing, and send it when you're connected again.",
   /** Offers the text as an email when it can't be sent. */
   mail: "Or send it by email to {email}. Your text goes along. Add your files there yourself.",
@@ -280,10 +292,10 @@ export const labels = {
 
   draft: "You began an application here",
   draftSince:
-    "It was kept in this browser on {date}, without your name, your address and your files.",
+    "It was kept in this browser on {date}, without your name, your address, your link and your files.",
   goOn: "Go on with it",
   anew: "Begin anew",
-  kept: "Kept in this browser for two weeks, without your name, your address and your files.",
+  kept: "Kept in this browser for two weeks, without your name, your address, your link and your files.",
 
   sent: "We have your application",
   answer: "The answer goes to {email}.",
@@ -302,8 +314,8 @@ export const labels = {
   closedTextNow: "The page stays, so that you can see what we look for.",
   similar: "Free just now",
 
-  /** Below the answer while the sample stands in for your server. It goes with the sample. */
-  sampleSent: "This is a sample, and nothing was sent. Put your request into job-page-form.tsx.",
+  /** The answer while the sample stands in for your server. */
+  sampleSent: "Nothing was sent. This is a sample",
 
   /** The words of the field for the files. Those you leave out are English. */
   upload: {

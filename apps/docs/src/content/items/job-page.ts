@@ -31,7 +31,7 @@ export default {
       code: "<JobPage now={new Date()} />",
     },
     {
-      text: "The form sends nothing yet. Put your request into `send`, in `job-page-form.tsx`: `formData` has the fields and the files, which leave the device only then. Return `errors` or `message` for what you refuse, and take `sampleSent` out of the labels.",
+      text: "The form sends nothing yet. Put your request into `send`, in `job-page-form.tsx`: `formData` has the fields and the files, which leave the device only then. Return `errors` or `message` for what you refuse. What you throw counts as no answer: the form says so, and sends the same `id` once more. Keep one application for each `id`.",
       code: 'const send: MessageFormSend = async (_, { formData, signal }) => {\n  const answer = await fetch("/api/apply", { method: "POST", body: formData, signal });\n  if (!answer.ok) throw new Error("Not sent");\n};',
     },
     {

@@ -1,3 +1,4 @@
+import { rm, writeFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
 import { pagesWith } from "../../test/pdf.js";
 import { openPiece } from "./page.js";
@@ -103,13 +104,39 @@ test("a file that is too large is named and not taken, a fault keeps the one tha
   await page.keyboard.type("A wall");
   await page.getByRole("textbox", { name: /From when/ }).fill("March");
   await send(page).click();
-  await expect(page.getByText("We have your application")).toBeVisible();
-  await expect(page.getByText("We have your application")).toBeInViewport();
+  const answer = page.getByRole("heading", { name: "Nothing was sent. This is a sample" });
+  await expect(answer).toBeInViewport();
   await expect(page.getByText("With it came: work.pdf")).toBeVisible();
-  await expect(page.getByText(/This is a sample, and nothing was sent/)).toBeVisible();
   await page.reload();
   await expect(page.getByText(/^You applied here on /)).toBeVisible();
 });
+
+test(
+  "a file that is gone by the time it is sent is named, and nothing is sent without it",
+  {
+    tag: "@engines",
+  },
+  async ({ page }, info) => {
+    const path = info.outputPath("work.pdf");
+    await writeFile(path, "%PDF-1.4");
+    await openPiece(page, piece);
+    await page.locator("input[type=file]").setInputFiles(path);
+    for (const [name, text] of [
+      ["Name", "Ama"],
+      ["Email", "ama@example.com"],
+      [/still there/, "A wall"],
+      [/From when/, "March"],
+    ] as const)
+      await page.getByRole("textbox", { name }).fill(text);
+    await rm(path);
+    await send(page).click();
+    await expect(page.getByText(/One of your files can't be read any more/)).toBeVisible();
+    await expect(page.getByText(/moved or changed since you chose it/).first()).toBeVisible();
+    await page.getByRole("button", { name: "Remove work.pdf" }).click();
+    await send(page).click();
+    await expect(page.getByRole("heading", { name: /^Nothing was sent/ })).toBeVisible();
+  },
+);
 
 test("without a connection nothing is lost, and the text can go by mail", {
   tag: "@engines",

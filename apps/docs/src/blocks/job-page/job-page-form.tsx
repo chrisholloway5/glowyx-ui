@@ -39,13 +39,34 @@ import {
 import { type Opening, useOpening } from "./job-page-parts";
 import { dayOf, Filled, fill } from "./job-page-words";
 
+/** What the function below answers, and by it alone people are told that nothing was sent. */
+const sampleAnswer = { ok: true };
+
 /**
  * Stands in for your server, and sends nothing. Put your own request here: `formData` has the fields and the
- * files. Then take `sampleSent` out of the data file. It says so to everybody who tries the form.
+ * files, and an `id` that stays the same whenever somebody sends one application again, because no answer came.
+ * Keep the last one of them.
  */
 const send: MessageFormSend = async () => {
   await new Promise((done) => setTimeout(done, 900));
-  if (!navigator.onLine) throw new TypeError("No connection");
+  return sampleAnswer;
+};
+
+/** After how many ms somebody may stop it, and after how many it ends by itself: more for large files. */
+const SLOW = 8_000;
+const patience = (bytes: number) => 30_000 + bytes / 30;
+
+/** Not `randomUUID`, which a page without https doesn't have. */
+const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+
+/** Whether a file is still there as it was chosen: somebody may have moved it, or gone on writing in it. */
+const canRead = async ({ file }: UploadFile) => {
+  try {
+    await file?.slice(0, 1).arrayBuffer();
+    return true;
+  } catch {
+    return false;
+  }
 };
 
 const empty = { name: "", email: "", link: "", more: "", answers: {} as Record<string, string> };
@@ -59,7 +80,10 @@ export interface JobPageFormProps extends Opening {
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   labels?: Partial<typeof ourLabels> | undefined;
   locale: string;
-  /** Sends it. `formData` has the files too. Return `{ errors, message }` for what you refuse. */
+  /**
+   * Sends it. `formData` has the files too. Return `{ errors, message }` for what you refuse. What it throws
+   * counts as no answer.
+   */
   onSend?: MessageFormSend;
 }
 
@@ -67,6 +91,11 @@ const links = "[&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4";
 
 /** The end of the page: a form while one can apply, and nothing afterwards. */
 export function JobPageForm(props: JobPageFormProps) {
+  // What was written for one job never goes to another, where an app shows both in one place.
+  return <Place key={props.job.id} {...props} />;
+}
+
+function Place(props: JobPageFormProps) {
   const labels = { ...ourLabels, ...props.labels };
   const { isOpen } = useOpening(props);
   // At midnight it doesn't vanish from under somebody's fingers.
@@ -177,19 +206,68 @@ function Application({
     maxAgeDays: 14,
     omit: ["name", "email", "link"],
   });
-  const [sent, setSent] = useState({ email: "", files: [] as string[] });
+  const [id] = useState(newId);
+  const [sent, setSent] = useState({ email: "", files: [] as string[], isSample: false });
+  const [isSlow, setSlow] = useState(false);
+  const stop = useRef<(() => void) | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  /** What your server answers, or an error where it doesn't in time. */
+  const ask = async (all: Record<string, string>, formData: FormData, signal: AbortSignal) => {
+    const own = new AbortController();
+    const end = () => own.abort();
+    stop.current = end;
+    signal.addEventListener("abort", end);
+    const slow = setTimeout(() => setSlow(true), SLOW);
+    const last = setTimeout(end, patience(files.reduce((sum, { size = 0 }) => sum + size, 0)));
+    try {
+      return await Promise.race([
+        Promise.resolve(onSend(all, { signal: own.signal, formData })),
+        new Promise<never>((_, fail) =>
+          own.signal.addEventListener("abort", () => fail(new Error("No answer came in time"))),
+        ),
+      ]);
+    } finally {
+      clearTimeout(slow);
+      clearTimeout(last);
+      signal.removeEventListener("abort", end);
+      setSlow(false);
+    }
+  };
+
   const form = useMessageForm(
-    (_, { signal }) => {
+    async (_, { signal }) => {
+      // Nothing has left the page in these two cases, so that much is sure.
+      if (!navigator.onLine) return { ok: false, message: labels.failed };
+      const isThere = await Promise.all(files.map(canRead));
+      if (isThere.includes(false)) {
+        setFiles((last) =>
+          last.map((one) =>
+            files.some(({ id: other }, index) => other === one.id && !isThere[index])
+              ? { ...one, status: "error", error: labels.goneFile }
+              : one,
+          ),
+        );
+        return { ok: false, message: labels.goneFiles };
+      }
       const { answers, ...rest } = values;
-      const all = { job: job.id, ...rest, email: rest.email.trim(), ...answers };
+      const all = { id, job: job.id, ...rest, email: rest.email.trim(), ...answers };
       const formData = new FormData();
       for (const [name, value] of Object.entries(all)) formData.append(name, value);
       for (const { file } of files) if (file) formData.append("files", file);
-      setSent({ email: all.email, files: files.map(({ name }) => name) });
-      return onSend(all, { signal, formData });
+      const answer = await ask(all, formData, signal);
+      setSent({
+        email: all.email,
+        files: files.map(({ name }) => name),
+        isSample: answer === sampleAnswer,
+      });
+      // A no without a reason.
+      if (answer?.ok === false && !answer.message && !answer.errors)
+        return { ok: false, message: labels.failed };
+      return answer;
     },
     {
-      failedMessage: labels.failed,
+      failedMessage: labels.unsure,
       onSent: () => {
         draft.clear();
         onSent();
@@ -209,7 +287,13 @@ function Application({
   const isOffline = useConnection().status === "offline";
   const { announce, region } = useAnnounce();
   const isPending = status === "pending";
-  const news = isPending ? labels.sending : isOffline ? labels.offline : "";
+  const news = isPending
+    ? isSlow
+      ? labels.slow
+      : labels.sending
+    : isOffline
+      ? labels.offline
+      : "";
   useEffect(() => announce(news), [news, announce]);
   const filesId = useId();
 
@@ -222,7 +306,7 @@ function Application({
           focusOnMount
           headingLevel={Math.min(headingLevel + 1, 6) as 3}
           labels={{
-            sent: labels.sent,
+            sent: sent.isSample ? labels.sampleSent : labels.sent,
             answer: (email: ReactNode) => (
               <Filled sentence={labels.answer} name="email">
                 {email}
@@ -235,7 +319,13 @@ function Application({
               {fill(labels.sentFiles, { names: sent.files.join(", ") })}
             </p>
           )}
-          {labels.sampleSent && <p className="text-muted-foreground">{labels.sampleSent}</p>}
+          {sent.isSample && (
+            <p className="text-muted-foreground">
+              Your own request belongs in the function <code>send</code> in{" "}
+              <code className="wrap-anywhere">job-page-form.tsx</code>. This note goes with the
+              sample.
+            </p>
+          )}
         </MessageFormSent>
       </div>
     );
@@ -451,13 +541,33 @@ function Application({
             </Alert>
           )}
           <FormActions>
-            <StatusButton type="submit" size="lg" status={isPending ? "pending" : "idle"}>
+            <StatusButton
+              ref={button}
+              type="submit"
+              size="lg"
+              status={isPending ? "pending" : "idle"}
+            >
               {labels.send}
             </StatusButton>
             <p className="min-w-0 flex-1 basis-56 text-pretty text-muted-foreground text-sm max-sm:basis-auto">
               {labels.privacy}
             </p>
           </FormActions>
+          {isSlow && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <p className="min-w-0">{labels.slow}</p>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  button.current?.focus();
+                  stop.current?.();
+                }}
+              >
+                {labels.stop}
+              </Button>
+            </div>
+          )}
           {/* It has its room from the start, and speaks only once something is kept. */}
           <p className={cn("text-muted-foreground text-xs", draft.savedAt === null && "invisible")}>
             {labels.kept}
