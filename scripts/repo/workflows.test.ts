@@ -140,14 +140,15 @@ describe("ci.yml", () => {
     }
   });
 
-  // vitest.config.ts leaves the pieces' own tests out, by ONLY_PIECES. The site's and the scripts' always run.
+  // vitest.config.ts leaves the pieces' own tests out, by ONLY_PIECES. The site's, the scripts' and the
+  // fuzz tests always run.
   it("runs all unit tests that there are, whatever a pull request touches", async () => {
     expect(jobs.get("test")).toContain(
       `- run: npm test -- --shard=${expression("matrix.part")}/${expression("needs.detect.outputs.test_shards")}\n`,
     );
     const { default: config } = await import("../../vitest.config.ts");
     const projects = config.test?.projects as { test: { name: string } }[];
-    expect(projects.map(({ test }) => test.name)).toEqual(["ui", "scripts", "docs"]);
+    expect(projects.map(({ test }) => test.name)).toEqual(["ui", "scripts", "docs", "fuzz"]);
     expect(jobs.get("react18")).toContain("- run: npx vitest run --project ui\n");
     const { scripts } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
     expect(scripts.test).toBe("vitest run");
