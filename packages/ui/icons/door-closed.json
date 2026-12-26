@@ -2,7 +2,7 @@
   "id": "door-closed",
   "title": "Closed door",
   "category": "buildings",
-  "tags": ["room", "closed", "private", "entrance"],
+  "tags": ["room", "closed", "private", "entrance", "door"],
   "shapes": [
     {
       "role": "body",

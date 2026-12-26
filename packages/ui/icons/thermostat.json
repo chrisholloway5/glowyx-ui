@@ -2,7 +2,7 @@
   "id": "thermostat",
   "title": "Thermostat",
   "category": "home",
-  "tags": ["heating", "temperature", "climate", "smart home"],
+  "tags": ["heating", "temperature", "climate", "smart home", "room temperature"],
   "shapes": [{ "part": "thermostat" }],
   "allow": { "pixels": "a stem that ends on a pixel would be too narrow to stay open in bold" }
 }

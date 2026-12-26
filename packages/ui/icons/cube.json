@@ -2,6 +2,6 @@
   "id": "cube",
   "title": "Cube",
   "category": "design",
-  "tags": ["3d", "box", "block", "object", "dimension"],
+  "tags": ["3d", "box", "block", "object", "dimension", "3d model"],
   "shapes": [{ "part": "cube" }]
 }

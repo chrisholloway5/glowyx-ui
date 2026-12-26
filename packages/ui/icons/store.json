@@ -2,7 +2,7 @@
   "id": "store",
   "title": "Store",
   "category": "commerce",
-  "tags": ["shop", "retail", "marketplace", "merchant", "market"],
+  "tags": ["shop", "retail", "marketplace", "merchant", "market", "storefront"],
   "shapes": [
     {
       "role": "body",
@@ -24,25 +24,9 @@
       "path": "M5.25 2.25h13.5l3 6.75a3.25 2.75 0 0 1-6.5 0 3.25 2.75 0 0 1-6.5 0 3.25 2.75 0 0 1-6.5 0z",
       "clear": 1.5
     },
-    {
-      "role": "cut",
-      "line": [8.75, 9, 9.75, 2.25],
-      "only": "lines"
-    },
-    {
-      "role": "cut",
-      "line": [15.25, 9, 14.25, 2.25],
-      "only": "lines"
-    },
-    {
-      "role": "cut",
-      "line": [8.5, 11.5, 9.75, 2.25],
-      "only": "solid"
-    },
-    {
-      "role": "cut",
-      "line": [15.5, 11.5, 14.25, 2.25],
-      "only": "solid"
-    }
+    { "role": "cut", "line": [8.75, 9, 9.75, 2.25], "only": "lines" },
+    { "role": "cut", "line": [15.25, 9, 14.25, 2.25], "only": "lines" },
+    { "role": "cut", "line": [8.5, 11.5, 9.75, 2.25], "only": "solid" },
+    { "role": "cut", "line": [15.5, 11.5, 14.25, 2.25], "only": "solid" }
   ]
 }

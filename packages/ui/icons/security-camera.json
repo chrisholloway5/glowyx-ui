@@ -2,6 +2,6 @@
   "id": "security-camera",
   "title": "Security camera",
   "category": "security",
-  "tags": ["cctv", "surveillance", "monitor", "guard"],
+  "tags": ["cctv", "surveillance", "monitor", "guard", "surveillance camera"],
   "shapes": [{ "part": "security-camera" }]
 }

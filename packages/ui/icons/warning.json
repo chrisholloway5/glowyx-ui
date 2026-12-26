@@ -2,7 +2,7 @@
   "id": "warning",
   "title": "Warning",
   "category": "status",
-  "tags": ["alert", "caution", "danger", "attention", "problem"],
+  "tags": ["alert", "caution", "danger", "attention", "problem", "risk"],
   "shapes": [
     { "part": "warning-sign" },
     { "role": "cut", "line": [12, 8.25, 12, 12.75] },

@@ -2,6 +2,6 @@
   "id": "laptop",
   "title": "Laptop",
   "category": "devices",
-  "tags": ["notebook", "computer", "portable", "work"],
+  "tags": ["notebook", "computer", "portable", "work", "notebook computer"],
   "shapes": [{ "part": "laptop" }]
 }

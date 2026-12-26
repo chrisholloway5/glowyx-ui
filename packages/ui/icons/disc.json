@@ -2,7 +2,7 @@
   "id": "disc",
   "title": "Disc",
   "category": "audio",
-  "tags": ["cd", "dvd", "album", "optical", "compact disc"],
+  "tags": ["cd", "dvd", "album", "optical", "compact disc", "blu-ray", "record"],
   "shapes": [
     { "role": "body", "circle": [12, 12, 9.75] },
     { "role": "hole", "circle": [12, 12, 2.75] },

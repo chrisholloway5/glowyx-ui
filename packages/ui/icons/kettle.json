@@ -2,7 +2,7 @@
   "id": "kettle",
   "title": "Kettle",
   "category": "food",
-  "tags": ["boil water", "tea", "kitchen appliance", "hot water"],
+  "tags": ["boil water", "tea", "kitchen appliance", "hot water", "boiling water"],
   "shapes": [
     {
       "role": "body",

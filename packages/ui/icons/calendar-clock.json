@@ -2,6 +2,6 @@
   "id": "calendar-clock",
   "title": "Calendar with clock",
   "category": "time",
-  "tags": ["schedule", "deadline", "reminder", "appointment time"],
+  "tags": ["schedule", "deadline", "reminder", "appointment time", "due date"],
   "shapes": [{ "part": "calendar" }, { "part": "badge-clock" }]
 }

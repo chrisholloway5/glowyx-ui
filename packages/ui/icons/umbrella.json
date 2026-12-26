@@ -2,7 +2,7 @@
   "id": "umbrella",
   "title": "Umbrella",
   "category": "weather",
-  "tags": ["rain", "weather protection", "cover", "wet"],
+  "tags": ["rain", "weather protection", "cover", "wet", "insurance", "rain cover"],
   "shapes": [
     {
       "role": "body",

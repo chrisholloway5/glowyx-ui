@@ -2,6 +2,6 @@
   "id": "heart-pulse",
   "title": "Heart rate",
   "category": "health",
-  "tags": ["heartbeat", "cardio", "vitals", "fitness", "health"],
+  "tags": ["heartbeat", "cardio", "vitals", "fitness", "health", "pulse"],
   "shapes": [{ "part": "heart-pulse" }]
 }

@@ -2,6 +2,6 @@
   "id": "stamp",
   "title": "Stamp",
   "category": "design",
-  "tags": ["approve", "official", "seal", "notary", "clone"],
+  "tags": ["approve", "official", "seal", "notary", "clone", "approval"],
   "shapes": [{ "part": "stamp" }]
 }

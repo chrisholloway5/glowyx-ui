@@ -230,6 +230,8 @@ const TITLE = 100;
 const OTHER = 95;
 const OTHER_PART = 75;
 const SEVERAL = 40;
+/** A name that fits only without the small words is worth less: "sign in" is Log in before Signature. */
+const WITHOUT_FILLERS = 2;
 /** So many names are worth less, one after the other. */
 const PLACES = 10;
 
@@ -275,6 +277,7 @@ export class NameList {
       if (!asked) continue;
       for (const at of this.words.find(asked)) {
         const own = best(this.#names[at] as Names, asked, bare, fit);
+        if (own && bare) own.score -= WITHOUT_FILLERS;
         const score = better(own, { score: SEVERAL, at: undefined }) as NameScore;
         found.set(at, better(found.get(at), score) as NameScore);
       }

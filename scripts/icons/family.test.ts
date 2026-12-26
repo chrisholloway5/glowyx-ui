@@ -1,8 +1,8 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { drawing } from "./drawing.ts";
+import { type DrawingSource, drawing, iconsFolder } from "./drawing.ts";
 import {
   type Badges,
   type Family,
@@ -147,4 +147,20 @@ it("has tables that make good drawings", () => {
       expect(drawing(member, member.id).problems, member.id).toEqual([]);
     }
   }
+});
+
+describe("the things of the families", () => {
+  const spelled = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, " ");
+
+  it("are found by the names their badges are found by", () => {
+    const missing = familyIds().flatMap((id) => {
+      const { names } = readFamily(id);
+      const path = join(iconsFolder, `${id}.json`);
+      if (!existsSync(path)) return [];
+      const { title, tags } = JSON.parse(readFileSync(path, "utf8")) as DrawingSource;
+      const known = new Set([id, title, ...tags].map(spelled));
+      return names.filter((name) => !known.has(spelled(name))).map((name) => `${id}: ${name}`);
+    });
+    expect(missing).toEqual([]);
+  });
 });

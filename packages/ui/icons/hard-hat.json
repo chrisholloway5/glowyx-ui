@@ -2,6 +2,14 @@
   "id": "hard-hat",
   "title": "Hard hat",
   "category": "tools",
-  "tags": ["construction", "safety", "worker", "builder", "helmet"],
+  "tags": [
+    "construction",
+    "safety",
+    "worker",
+    "builder",
+    "helmet",
+    "safety helmet",
+    "construction site"
+  ],
   "shapes": [{ "part": "hard-hat" }]
 }

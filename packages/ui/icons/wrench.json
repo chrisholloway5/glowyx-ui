@@ -2,6 +2,6 @@
   "id": "wrench",
   "title": "Wrench",
   "category": "tools",
-  "tags": ["spanner", "repair", "maintenance", "fix", "tool"],
+  "tags": ["spanner", "repair", "maintenance", "fix", "tool", "mechanic", "tools"],
   "shapes": [{ "part": "wrench" }]
 }

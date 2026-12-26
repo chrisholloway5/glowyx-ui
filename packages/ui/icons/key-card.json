@@ -2,6 +2,6 @@
   "id": "key-card",
   "title": "Key card",
   "category": "travel",
-  "tags": ["hotel room", "room key", "access card", "check-in"],
+  "tags": ["hotel room", "room key", "access card", "check-in", "hotel key"],
   "shapes": [{ "part": "key-card" }]
 }

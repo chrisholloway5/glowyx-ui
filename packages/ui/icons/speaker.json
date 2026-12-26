@@ -2,6 +2,6 @@
   "id": "speaker",
   "title": "Speaker",
   "category": "audio",
-  "tags": ["sound system", "audio output", "hi-fi", "bass"],
+  "tags": ["sound system", "audio output", "hi-fi", "bass", "loudspeaker", "sound box"],
   "shapes": [{ "part": "speaker" }]
 }

@@ -2,6 +2,6 @@
   "id": "alarm",
   "title": "Alarm clock",
   "category": "time",
-  "tags": ["wake up", "reminder", "alert", "morning"],
+  "tags": ["wake up", "reminder", "alert", "morning", "wake-up call"],
   "shapes": [{ "part": "alarm" }]
 }

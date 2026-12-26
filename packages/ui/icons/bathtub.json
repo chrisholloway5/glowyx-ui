@@ -2,6 +2,6 @@
   "id": "bathtub",
   "title": "Bathtub",
   "category": "home",
-  "tags": ["bath", "bathroom", "wash", "relax"],
+  "tags": ["bath", "bathroom", "wash", "relax", "tub"],
   "shapes": [{ "part": "bathtub" }]
 }

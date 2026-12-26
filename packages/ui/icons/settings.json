@@ -2,6 +2,6 @@
   "id": "settings",
   "title": "Settings",
   "category": "interface",
-  "tags": ["gear", "cog", "preferences", "options", "configure"],
+  "tags": ["gear", "cog", "preferences", "options", "configure", "gear wheel"],
   "shapes": [{ "part": "settings" }]
 }

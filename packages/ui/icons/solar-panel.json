@@ -2,6 +2,6 @@
   "id": "solar-panel",
   "title": "Solar panel",
   "category": "home",
-  "tags": ["renewable", "photovoltaic", "green energy", "roof"],
+  "tags": ["renewable", "photovoltaic", "green energy", "roof", "solar power"],
   "shapes": [{ "part": "solar-panel" }]
 }

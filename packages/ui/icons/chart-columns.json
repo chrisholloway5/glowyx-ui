@@ -2,6 +2,6 @@
   "id": "chart-columns",
   "title": "Column chart",
   "category": "charts",
-  "tags": ["bar chart", "statistics", "analytics", "report", "graph"],
+  "tags": ["bar chart", "statistics", "analytics", "report", "graph", "chart"],
   "shapes": [{ "part": "chart-columns" }]
 }

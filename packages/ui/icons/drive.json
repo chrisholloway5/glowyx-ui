@@ -2,7 +2,7 @@
   "id": "drive",
   "title": "Drive",
   "category": "files",
-  "tags": ["hard disk", "storage", "disk space", "volume"],
+  "tags": ["hard disk", "storage", "disk space", "volume", "hard drive", "disk"],
   "shapes": [
     {
       "role": "body",

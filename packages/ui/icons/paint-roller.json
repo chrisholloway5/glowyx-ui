@@ -2,6 +2,15 @@
   "id": "paint-roller",
   "title": "Paint roller",
   "category": "design",
-  "tags": ["theme", "decorate", "color", "colour", "painting"],
+  "tags": [
+    "theme",
+    "decorate",
+    "color",
+    "colour",
+    "painting",
+    "format painter",
+    "copy formatting",
+    "decorating"
+  ],
   "shapes": [{ "part": "paint-roller" }]
 }

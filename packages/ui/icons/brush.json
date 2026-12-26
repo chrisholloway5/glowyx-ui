@@ -2,6 +2,6 @@
   "id": "brush",
   "title": "Paint brush",
   "category": "design",
-  "tags": ["paint", "art", "style", "theme", "draw"],
+  "tags": ["paint", "art", "style", "theme", "draw", "painting"],
   "shapes": [{ "part": "brush" }]
 }

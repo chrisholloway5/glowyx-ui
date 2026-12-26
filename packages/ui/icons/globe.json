@@ -2,6 +2,6 @@
   "id": "globe",
   "title": "Globe",
   "category": "maps",
-  "tags": ["world", "internet", "language", "web", "international"],
+  "tags": ["world", "internet", "language", "web", "international", "domain", "website"],
   "shapes": [{ "part": "globe" }]
 }

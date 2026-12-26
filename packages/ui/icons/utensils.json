@@ -2,6 +2,6 @@
   "id": "utensils",
   "title": "Fork and knife",
   "category": "food",
-  "tags": ["restaurant", "dining", "eat", "cutlery", "meal"],
+  "tags": ["food", "restaurant", "dining", "eat", "cutlery", "meal", "fork", "knife", "dinner"],
   "shapes": [{ "part": "utensils" }]
 }

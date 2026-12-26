@@ -2,6 +2,6 @@
   "id": "chart-line",
   "title": "Line chart",
   "category": "charts",
-  "tags": ["trend", "time series", "graph", "progress"],
+  "tags": ["trend", "time series", "graph", "progress", "trend report"],
   "shapes": [{ "part": "chart-line" }]
 }

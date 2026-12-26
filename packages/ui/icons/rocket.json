@@ -2,7 +2,7 @@
   "id": "rocket",
   "title": "Rocket",
   "category": "development",
-  "tags": ["launch", "deploy", "start", "release", "boost"],
+  "tags": ["launch", "deploy", "start", "release", "boost", "ship it", "startup"],
   "shapes": [
     {
       "role": "body",

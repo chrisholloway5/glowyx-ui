@@ -2,7 +2,7 @@
   "id": "stopwatch",
   "title": "Stopwatch",
   "category": "time",
-  "tags": ["timer", "lap", "speed", "race", "measure time"],
+  "tags": ["timer", "lap", "speed", "race", "measure time", "lap time"],
   "shapes": [
     { "role": "body", "circle": [12, 13.5, 8.25] },
     { "role": "line", "line": [12, 2.25, 12, 5.25] },

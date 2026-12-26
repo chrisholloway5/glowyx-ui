@@ -2,7 +2,7 @@
   "id": "age-18",
   "title": "From the age of 18",
   "category": "signs",
-  "tags": ["18", "18+", "age rating", "adults only"],
+  "tags": ["18", "18+", "age rating", "adults only", "age restriction"],
   "shapes": [
     { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 1.5] },
     { "role": "cut", "letters": ["18", 12, 9] }

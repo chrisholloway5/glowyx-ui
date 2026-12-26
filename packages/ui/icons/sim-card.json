@@ -2,7 +2,7 @@
   "id": "sim-card",
   "title": "SIM card",
   "category": "communication",
-  "tags": ["mobile plan", "esim", "carrier", "phone number"],
+  "tags": ["mobile plan", "esim", "carrier", "phone number", "sim"],
   "shapes": [
     {
       "role": "body",

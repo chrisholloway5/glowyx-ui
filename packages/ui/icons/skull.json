@@ -2,7 +2,7 @@
   "id": "skull",
   "title": "Skull",
   "category": "games",
-  "tags": ["danger", "dead", "poison", "game over"],
+  "tags": ["danger", "dead", "poison", "game over", "death"],
   "shapes": [
     {
       "role": "body",

@@ -2,7 +2,7 @@
   "id": "newspaper-ad",
   "title": "Advert",
   "category": "marketing",
-  "tags": ["advertisement", "sponsored", "promotion", "ad"],
+  "tags": ["advertisement", "sponsored", "promotion", "ad", "sponsored post"],
   "shapes": [
     { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3.75] },
     {

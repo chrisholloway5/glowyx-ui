@@ -2,7 +2,7 @@
   "id": "weight-scale",
   "title": "Weight scale",
   "category": "health",
-  "tags": ["body weight", "bmi", "diet", "kilograms", "pounds"],
+  "tags": ["body weight", "bmi", "diet", "kilograms", "pounds", "weight", "scale"],
   "shapes": [{ "part": "weight-scale" }],
   "allow": { "line": "the needle stands in the dial's hole, where the solid style shows it" }
 }

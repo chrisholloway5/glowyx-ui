@@ -2,6 +2,6 @@
   "id": "bookmark",
   "title": "Bookmark",
   "category": "interface",
-  "tags": ["save", "read later", "keep", "favorite", "favourite"],
+  "tags": ["save", "read later", "keep", "favorite", "favourite", "saved item", "reading list"],
   "shapes": [{ "part": "bookmark" }]
 }

@@ -2,7 +2,7 @@
   "id": "magnet",
   "title": "Magnet",
   "category": "design",
-  "tags": ["snap", "attract", "snapping", "physics", "retain"],
+  "tags": ["snap", "attract", "snapping", "physics", "retain", "attraction"],
   "shapes": [
     {
       "role": "body",

@@ -2,6 +2,6 @@
   "id": "snowflake",
   "title": "Snowflake",
   "category": "weather",
-  "tags": ["cold", "winter", "frozen", "freeze", "frost"],
+  "tags": ["cold", "winter", "frozen", "freeze", "frost", "snow", "freezing"],
   "shapes": [{ "part": "snowflake" }]
 }

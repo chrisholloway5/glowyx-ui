@@ -2,6 +2,6 @@
   "id": "tag",
   "title": "Tag",
   "category": "interface",
-  "tags": ["label", "category", "price", "keyword", "topic"],
+  "tags": ["label", "category", "price", "keyword", "topic", "price tag"],
   "shapes": [{ "part": "tag" }]
 }

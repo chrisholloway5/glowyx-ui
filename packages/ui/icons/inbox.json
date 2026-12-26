@@ -2,6 +2,6 @@
   "id": "inbox",
   "title": "Inbox",
   "category": "files",
-  "tags": ["incoming", "tray", "mail", "requests", "received"],
+  "tags": ["incoming", "tray", "mail", "requests", "received", "incoming mail"],
   "shapes": [{ "part": "inbox" }]
 }

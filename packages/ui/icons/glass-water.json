@@ -2,6 +2,6 @@
   "id": "glass-water",
   "title": "Glass of water",
   "category": "food",
-  "tags": ["drink", "hydration", "water", "thirst"],
+  "tags": ["drink", "hydration", "water", "thirst", "drinking glass", "glass"],
   "shapes": [{ "part": "glass-water" }]
 }

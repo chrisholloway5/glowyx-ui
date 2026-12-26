@@ -2,6 +2,6 @@
   "id": "hammer",
   "title": "Hammer",
   "category": "tools",
-  "tags": ["build", "repair", "construction", "diy", "tool"],
+  "tags": ["build", "repair", "construction", "diy", "tool", "building work"],
   "shapes": [{ "part": "hammer" }]
 }

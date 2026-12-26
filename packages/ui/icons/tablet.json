@@ -2,6 +2,6 @@
   "id": "tablet",
   "title": "Tablet",
   "category": "devices",
-  "tags": ["touchscreen", "slate", "device", "reader"],
+  "tags": ["touchscreen", "slate", "device", "reader", "pad"],
   "shapes": [{ "part": "tablet" }]
 }

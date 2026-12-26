@@ -2,6 +2,6 @@
   "id": "mouse",
   "title": "Mouse",
   "category": "devices",
-  "tags": ["click", "pointer device", "scroll", "computer mouse"],
+  "tags": ["click", "pointer device", "scroll", "computer mouse", "pointer"],
   "shapes": [{ "part": "mouse" }]
 }
