@@ -233,7 +233,11 @@ export default {
     {
       component: "RegionPickerTrigger",
       rows: trigger,
-      inherits: "It also takes the props of Button, such as `variant`.",
+      inherits: {
+        text: "Also takes the props of a button, such as variant and disabled. See",
+        label: "Button",
+        href: "/docs/components/button",
+      },
     },
     { component: "RegionPickerContent", rows: content, inherits: partsNote },
     { component: "RegionPickerNotice", rows: notice, inherits: partsNote },
@@ -242,7 +246,8 @@ export default {
   ],
   variants: {
     axes: {
-      variant: ["popover", "dialog", "inline"],
+      // While it is closed, a dialog looks like a popover.
+      variant: ["popover", "inline"],
       show: ["name", "code", "icon"],
       size: ["md", "sm"],
     },
