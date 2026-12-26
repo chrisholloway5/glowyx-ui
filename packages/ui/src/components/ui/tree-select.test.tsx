@@ -45,7 +45,7 @@ const world: OptionNode[] = [
 
 type Parts = { trigger?: TreeSelectTriggerProps; content?: TreeSelectContentProps };
 const element = (props: Partial<TreeSelectProps> = {}, { trigger, content }: Parts = {}) => (
-  <TreeSelect options={world} {...(props as TreeSelectProps)}>
+  <TreeSelect {...({ options: world, ...props } as TreeSelectProps)}>
     <TreeSelectTrigger aria-label="Place" placeholder="Choose a place" {...trigger} />
     <TreeSelectContent {...content} />
   </TreeSelect>

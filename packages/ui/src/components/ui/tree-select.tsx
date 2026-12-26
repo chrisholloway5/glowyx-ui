@@ -415,7 +415,7 @@ export const TreeSelectTrigger = forwardRef<HTMLButtonElement, TreeSelectTrigger
     } else {
       const text = multiple ? chosen.size > 0 && words.count(chosen.size) : names[0];
       shown = (
-        <FieldTriggerValue className="gap-1">
+        <FieldTriggerValue className="has-[>*]:gap-1">
           {text && (
             <>
               {way.length > 1 && (
@@ -539,7 +539,10 @@ export const TreeSelectContent = forwardRef<HTMLDivElement, TreeSelectContentPro
             )) ||
           panel.current
         }
-        className={mergeClassName("min-w-64 overflow-hidden", className)}
+        className={mergeClassName(
+          "min-w-[min(16rem,var(--available-width))] overflow-hidden",
+          className,
+        )}
         {...props}
       >
         <Tree searchable={searchable} renderLabel={renderLabel} />
@@ -767,7 +770,7 @@ function Tree({
       <div
         ref={scroller}
         data-slot="tree-select-scroller"
-        className="@container relative max-h-72 min-h-0 shrink overflow-y-auto overscroll-contain p-(--glowyx-pad-popup,--spacing(1)) [scrollbar-color:var(--input)_transparent]"
+        className="@container relative max-h-80 min-h-0 shrink overflow-y-auto overscroll-contain p-(--glowyx-pad-popup,--spacing(1)) [scrollbar-color:var(--input)_transparent]"
       >
         {rows.length > 0 && (
           <div
@@ -923,6 +926,7 @@ const Row = memo(function Row({
           ) : (
             open !== undefined && (
               <ChevronRightIcon
+                data-slot="tree-select-chevron"
                 className={cn(
                   "size-4 transition-transform duration-120 motion-reduce:transition-none",
                   open ? "rotate-90" : "rtl:rotate-180",
@@ -937,7 +941,7 @@ const Row = memo(function Row({
           aria-hidden="true"
           data-slot="tree-select-box"
           data-checked={checked === false ? undefined : ""}
-          className={cn(choiceClasses.mark, "rounded-sm", isDisabled && rowClasses.disabled)}
+          className={cn(choiceClasses.mark.square, isDisabled && rowClasses.disabled)}
         >
           {checked === "mixed" ? <MinusIcon /> : isOn && <CheckIcon />}
         </span>
