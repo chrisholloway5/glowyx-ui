@@ -1,31 +1,7 @@
 import type { Article, Topic } from "glowyx-ui";
 import type { ReactNode } from "react";
-import { paper } from "@/content/paper";
 
 export const text = { title: "Today" };
-
-export const labels = {
-  /** At the head: how old the page is. Below a header that has the date, write the time alone. */
-  asOf: (time: string, day: string) => `As of ${time} on ${day}`,
-  /** In its place, once more has come out. */
-  fresh: (count: number, time: string) =>
-    count === 1 ? `1 new piece since ${time}` : `${count} new pieces since ${time}`,
-  show: "Show them",
-  /** Beside the time of a change. */
-  updated: "Updated",
-  /** The names of the two lists with the lead, for a screen reader and for the eye. */
-  updates: "What has changed",
-  beside: "More on this",
-  briefs: "In brief",
-  allBriefs: "All briefs",
-  opinions: "In our opinion, and yours",
-  minutes: (minutes: number) => `${minutes} min read`,
-  /** As long as nothing has come out. */
-  none: "Nothing has come out yet.",
-};
-
-/** The language of the dates. */
-export const locale: string = paper.locale;
 
 /** When this page was put together. Yours is `new Date().toISOString()`, on the server that does it. */
 export const now = "";

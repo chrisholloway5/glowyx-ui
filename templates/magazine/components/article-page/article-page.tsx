@@ -35,8 +35,6 @@ import {
   caption as ourCaption,
   corrections as ourCorrections,
   credit as ourCredit,
-  labels as ourLabels,
-  locale as ourLocale,
   next as ourNext,
   opening as ourOpening,
   parts as ourParts,
@@ -47,6 +45,7 @@ import {
 } from "./article-page-data";
 import { ArticlePageNotes } from "./article-page-notes";
 import { ArticlePageProgress } from "./article-page-progress";
+import { labels as ourLabels, locale as ourLocale } from "./article-page-words";
 
 export interface ArticlePageProps extends Omit<SectionProps, "title"> {
   article?: Article;

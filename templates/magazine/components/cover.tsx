@@ -1,5 +1,5 @@
 import { ArticleByline, buttonVariants, LinkArea, LinkOverlay, readingMinutes } from "glowyx-ui";
-import { labels } from "@/components/article-page/article-page-data";
+import { labels } from "@/components/article-page/article-page-words";
 import { paper } from "@/content/paper";
 import { front } from "@/content/words";
 import type { Piece } from "@/lib/articles";

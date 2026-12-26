@@ -2,7 +2,7 @@ import { paper } from "./paper";
 
 /*
  * The words that the pages of this site have of their own. Those of the parts from Glowyx UI stand beside them,
- * in components/<part>/<part>-data.tsx.
+ * in components/<part>/<part>-data.tsx or <part>-words.ts.
  */
 
 export const front = {
