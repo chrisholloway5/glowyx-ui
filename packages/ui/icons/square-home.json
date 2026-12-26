@@ -1,0 +1,17 @@
+{
+  "id": "square-home",
+  "title": "Square with house",
+  "category": "shapes",
+  "tags": [
+    "home box",
+    "box at home",
+    "household box",
+    "house box",
+    "home square",
+    "square at home"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-home", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

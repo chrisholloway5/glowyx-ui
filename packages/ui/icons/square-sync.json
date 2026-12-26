@@ -1,0 +1,10 @@
+{
+  "id": "square-sync",
+  "title": "Square with round arrow",
+  "category": "shapes",
+  "tags": ["refresh box", "sync box", "update box", "renew box", "refresh square", "sync square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-sync", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

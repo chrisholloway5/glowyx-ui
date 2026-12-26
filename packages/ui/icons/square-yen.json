@@ -1,0 +1,10 @@
+{
+  "id": "square-yen",
+  "title": "Square with yen sign",
+  "category": "shapes",
+  "tags": ["box in yen", "yuan box", "box price", "box cost", "square in yen", "yuan square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-yen", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

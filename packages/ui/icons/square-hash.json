@@ -1,0 +1,17 @@
+{
+  "id": "square-hash",
+  "title": "Square with number sign",
+  "category": "shapes",
+  "tags": [
+    "box number",
+    "box channel",
+    "numbered box",
+    "box topic",
+    "square number",
+    "square channel"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-hash", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

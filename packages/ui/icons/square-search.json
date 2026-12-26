@@ -1,0 +1,17 @@
+{
+  "id": "square-search",
+  "title": "Square search",
+  "category": "shapes",
+  "tags": [
+    "find box",
+    "look for box",
+    "browse box",
+    "box lookup",
+    "find square",
+    "look for square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-search", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

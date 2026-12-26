@@ -1,0 +1,17 @@
+{
+  "id": "square-star",
+  "title": "Square with star",
+  "category": "shapes",
+  "tags": [
+    "favorite box",
+    "featured box",
+    "best box",
+    "rate box",
+    "favorite square",
+    "featured square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-star", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

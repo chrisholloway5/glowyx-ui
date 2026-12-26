@@ -1,0 +1,10 @@
+{
+  "id": "square-question",
+  "title": "Square with question mark",
+  "category": "shapes",
+  "tags": ["box help", "unknown box", "box missing", "which box", "square help", "unknown square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-question", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

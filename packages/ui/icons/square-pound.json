@@ -1,0 +1,17 @@
+{
+  "id": "square-pound",
+  "title": "Square with pound sign",
+  "category": "shapes",
+  "tags": [
+    "box in pounds",
+    "sterling box",
+    "box price",
+    "box cost",
+    "square in pounds",
+    "sterling square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-pound", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

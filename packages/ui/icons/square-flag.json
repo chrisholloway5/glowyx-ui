@@ -1,0 +1,17 @@
+{
+  "id": "square-flag",
+  "title": "Square with flag",
+  "category": "shapes",
+  "tags": [
+    "report box",
+    "mark box",
+    "flagged box",
+    "important box",
+    "report square",
+    "mark square"
+  ],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-flag", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

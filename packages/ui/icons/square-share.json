@@ -1,0 +1,10 @@
+{
+  "id": "square-share",
+  "title": "Square with arrow out",
+  "category": "shapes",
+  "tags": ["share box", "open box", "export box", "external box", "share square", "open square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-arrow-out", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "square-pencil",
+  "title": "Square edit",
+  "category": "shapes",
+  "tags": ["edit box", "change box", "rename box", "write box", "edit square", "change square"],
+  "shapes": [
+    { "part": "square" },
+    { "part": "badge-pencil", "inside": true, "scale": 1.25, "move": [-6.75, -6.75] }
+  ]
+}
