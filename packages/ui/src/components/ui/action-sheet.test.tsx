@@ -1,7 +1,14 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { FileIcon, PencilIcon } from "lucide-react";
-import { type AnchorHTMLAttributes, createRef, forwardRef, StrictMode, useState } from "react";
+import {
+  type AnchorHTMLAttributes,
+  createRef,
+  forwardRef,
+  type MouseEvent,
+  StrictMode,
+  useState,
+} from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -282,6 +289,29 @@ describe("ActionSheet", () => {
   describe.each(forms)("as a %s", (form, isWide) => {
     beforeEach(() => {
       wide = isWide;
+    });
+
+    it("opens with a handler of the page's on its trigger, too", async () => {
+      const onRow = vi.fn();
+      const own = { onClick: vi.fn((event: MouseEvent) => event.stopPropagation()) };
+      render(
+        // biome-ignore lint/a11y: a row that can be pressed, as lists of files have
+        <div onClick={onRow}>
+          <ActionSheet>
+            <ActionSheetTrigger className="ms-2" {...own}>
+              More
+            </ActionSheetTrigger>
+            <ActionSheetContent>
+              <ActionSheetItem>Rename</ActionSheetItem>
+            </ActionSheetContent>
+          </ActionSheet>
+        </div>,
+      );
+      expect(await open()).toHaveAttribute("data-mode", form);
+      expect(own.onClick).toHaveBeenCalledTimes(1);
+      expect(onRow).not.toHaveBeenCalled();
+      expect(trigger()).toHaveClass("ms-2");
+      expect(trigger()).toHaveAttribute("data-slot", "action-sheet-trigger");
     });
 
     it("runs an item once and closes, unless the item keeps it open", async () => {
@@ -662,6 +692,30 @@ describe("ActionSheet", () => {
       item.click();
     });
     expect(onClick).toHaveBeenCalledTimes(1);
+    await gone();
+  });
+
+  it("follows no link on a second press, when its handler hears nothing any more", async () => {
+    const go = vi.fn();
+    render(
+      <Actions>
+        <ActionSheetLinkItem
+          href="/versions"
+          onClick={(event) => {
+            event.preventDefault();
+            go();
+          }}
+        >
+          Versions
+        </ActionSheetLinkItem>
+      </Actions>,
+    );
+    await open();
+    const link = screen.getByRole("link", { name: "Versions" });
+    // `false` says that the browser stays on the page.
+    expect(fireEvent.click(link)).toBe(false);
+    expect(fireEvent.click(link)).toBe(false);
+    expect(go).toHaveBeenCalledTimes(1);
     await gone();
   });
 

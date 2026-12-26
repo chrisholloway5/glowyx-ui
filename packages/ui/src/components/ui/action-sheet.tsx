@@ -1,5 +1,6 @@
 "use client";
 
+import { mergeProps } from "@base-ui/react/merge-props";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { cn } from "cn";
 import { CheckIcon } from "lucide-react";
@@ -100,7 +101,7 @@ interface SheetContext {
   triggerId: string | undefined;
   setTriggerId: (id: string | undefined) => void;
   /** A press on an item of the sheet: runs what it is for, and closes the sheet. */
-  press: (event: Event, run: (() => void) | undefined, how: Press) => void;
+  press: (event: MouseEvent, run: (() => void) | undefined, how: Press) => void;
 }
 interface Press {
   /** Whether it closes the sheet. */
@@ -175,12 +176,16 @@ export function ActionSheet({
   }
 
   const press: SheetContext["press"] = useStableCallback((event, run, { closes, waits }) => {
-    // The second press of a double click lands on a sheet that is on its way out.
-    if (!open) return;
+    // The second press of a double click lands on a sheet that is on its way out. A link isn't followed
+    // either: its handler, which may be a router's, hears nothing of this press.
+    if (!open) {
+      event.preventDefault();
+      return;
+    }
     const isLate = closes && waits;
     if (!isLate) run?.();
     if (!closes) return;
-    const details = changeDetails<ActionSheetChangeDetails>("item-press", event);
+    const details = changeDetails<ActionSheetChangeDetails>("item-press", event.nativeEvent);
     change("sheet", false, details);
     if (!isLate) return;
     if (details.isCanceled) run?.();
@@ -240,9 +245,14 @@ export const ActionSheetTrigger = forwardRef<HTMLButtonElement, ActionSheetTrigg
         {...shared}
         ref={ref}
         render={(sheetProps) => {
-          const rest: Record<string, unknown> = { ...sheetProps };
-          if (mode !== "sheet") for (const name of stateOf) delete rest[name];
-          return <MenuTrigger {...shared} {...rest} data-slot="action-sheet-trigger" {...props} />;
+          const sheet: Record<string, unknown> = {
+            ...sheetProps,
+            "data-slot": "action-sheet-trigger",
+          };
+          if (mode !== "sheet") for (const name of stateOf) delete sheet[name];
+          // Merged, or a handler of the caller's would take the place of the one that opens the sheet.
+          const all = mergeProps<"button">(sheet, props as ComponentPropsWithoutRef<"button">);
+          return <MenuTrigger {...shared} {...all} />;
         }}
       />
     );
@@ -549,7 +559,7 @@ export const ActionSheetItem = forwardRef<HTMLElement, ActionSheetItemProps>(
         className={cn(rowClasses, variant === "destructive" && "text-destructive", className)}
         onClick={(event) => {
           const how = { closes: closeOnClick, waits: opensDialog };
-          if (!disabled) press(event.nativeEvent, () => onClick?.(event), how);
+          if (!disabled) press(event, () => onClick?.(event), how);
         }}
       >
         {text}
@@ -581,7 +591,7 @@ export const ActionSheetLinkItem = forwardRef<HTMLAnchorElement, ActionSheetLink
         ...props,
         children: text,
         onClick: (event: MouseEvent<HTMLAnchorElement>) =>
-          press(event.nativeEvent, () => onClick?.(event), { closes: closeOnClick }),
+          press(event, () => onClick?.(event), { closes: closeOnClick }),
       },
       ref as ForwardedRef<HTMLElement>,
     );
@@ -662,9 +672,10 @@ export const ActionSheetCheckboxItem = forwardRef<HTMLElement, ActionSheetCheckb
         data-slot="action-sheet-checkbox-item"
         {...(props as ComponentPropsWithoutRef<"button">)}
         className={cn(rowClasses, className)}
-        onClick={({ nativeEvent }) => {
+        onClick={(event) => {
+          const { nativeEvent } = event;
           const details = changeDetails<ActionSheetCheckedChangeDetails>("item-press", nativeEvent);
-          if (!disabled) press(nativeEvent, () => change(!isOn, details), { closes: closeOnClick });
+          if (!disabled) press(event, () => change(!isOn, details), { closes: closeOnClick });
         }}
       >
         {text}
@@ -823,8 +834,8 @@ export const ActionSheetRadioItem = forwardRef<HTMLElement, ActionSheetRadioItem
         {...{ value, disabled }}
         {...(props as ComponentPropsWithoutRef<"span">)}
         className={cn(rowClasses, className)}
-        onClick={({ nativeEvent }) => {
-          if (!disabled) press(nativeEvent, undefined, { closes: closeOnClick });
+        onClick={(event) => {
+          if (!disabled) press(event, undefined, { closes: closeOnClick });
         }}
       >
         {text}
