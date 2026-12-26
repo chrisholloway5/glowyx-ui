@@ -1,0 +1,8 @@
+{
+  "id": "telescope",
+  "title": "Telescope",
+  "category": "space",
+  "names": ["telescope", "observation"],
+  "shapes": [{ "part": "telescope" }],
+  "badges": ["plus", "check", "x", "alert", "pin", "star", "camera", "heart", "info"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "telescope-x",
+  "title": "Telescope with cross",
+  "category": "space",
+  "tags": [
+    "delete telescope",
+    "cancel telescope",
+    "telescope failed",
+    "close telescope",
+    "delete observation",
+    "cancel observation"
+  ],
+  "shapes": [{ "part": "telescope" }, { "part": "badge-cross" }]
+}
