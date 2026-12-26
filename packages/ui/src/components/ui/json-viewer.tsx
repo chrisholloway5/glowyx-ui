@@ -16,6 +16,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -59,8 +60,6 @@ export interface JsonViewerLabels {
   keys: (count: number) => string;
   /** The size of a list, for screen readers. Default `"340 entries"`. */
   entries: (count: number) => string;
-  /** A part of a long list, for screen readers. Default `"100 to 199"`. */
-  part: (first: number, last: number) => string;
   /** The kinds of values, for screen readers, who can't see the colours. */
   object: string;
   list: string;
@@ -148,7 +147,6 @@ const defaultLabels: JsonViewerLabels = {
   whole: "everything",
   keys: (count) => `${write(count)} ${count === 1 ? "key" : "keys"}`,
   entries: (count) => `${write(count)} ${count === 1 ? "entry" : "entries"}`,
-  part: (first, last) => `${first} to ${last}`,
   object: "object",
   list: "list",
   text: "text",
@@ -279,6 +277,11 @@ function above(node: JsonNode | undefined): string[] {
 
 const getId = (node: JsonNode) => node.id;
 
+function isInView(element: Element, scroller: Element | null): boolean {
+  const [inner, outer] = [element.getBoundingClientRect(), scroller?.getBoundingClientRect()];
+  return Boolean(outer && inner.top >= outer.top && inner.bottom <= outer.bottom);
+}
+
 /** Whether somebody has marked text in the element, which a press or Ctrl+C is then about. */
 function hasSelection(element: Element | null): boolean {
   const selection = element?.ownerDocument.getSelection();
@@ -315,6 +318,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
   ref,
 ) {
   const words = { ...defaultLabels, ...labels };
+  const base = useId();
   const content = useMemo(() => read(value, { pageSize, sortKeys }), [value, pageSize, sortKeys]);
   const data = content.state === "ready" ? content.tree : null;
 
@@ -374,6 +378,9 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
   const { rows } = tree;
 
   const scroller = useRef<HTMLDivElement>(null);
+  const drawnRows = () => [
+    ...(scroller.current?.querySelectorAll<HTMLElement>("[data-tree-row]") ?? []),
+  ];
   const isFew = rows.length <= FEW;
   const virtual = useVirtualRows({
     count: rows.length,
@@ -404,14 +411,18 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
     if (wanted.current === null) return;
     const index = rows.findIndex((row) => row.id === wanted.current);
     if (index < 0) return;
+    const line = drawnRows().find((row) => row.dataset.treeRow === wanted.current);
     wanted.current = null;
-    virtual.scrollToIndex(index, { align: "nearest" });
+    // A line that is in view stays where it is. Another comes to the middle, with what is around it.
+    if (!line || !isInView(line, scroller.current)) {
+      virtual.scrollToIndex(index, { align: "center" });
+    }
   });
   const turn = (by: 1 | -1) => total > 0 && goTo((at + by + total) % total);
   const count = !query ? "" : total > 0 ? words.matches(at + 1, total, isMore) : words.noMatches;
   /** From the search into the tree: to the match, or to where Tab would go. */
   const enter = () => {
-    const drawn = [...(scroller.current?.querySelectorAll<HTMLElement>("[data-tree-row]") ?? [])];
+    const drawn = drawnRows();
     const isCurrent = (row: HTMLElement) => query !== "" && row.dataset.treeRow === current?.id;
     (drawn.find(isCurrent) ?? drawn.find((row) => row.tabIndex === 0))?.focus();
   };
@@ -440,19 +451,29 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
   const [menuFor, setMenuFor] = useState<JsonNode | undefined>(undefined);
   const [hovered, setHovered] = useState<string | null>(null);
 
+  /** What a value is, which its colour says to the eye. */
+  function kindWord({ kind, size: length }: JsonNode): string {
+    if (kind === "part") return words.entries(length);
+    const isNamed =
+      kind === "object" ||
+      kind === "list" ||
+      kind === "text" ||
+      kind === "number" ||
+      kind === "date";
+    return isNamed ? words[kind] : "";
+  }
+  /** A line in words, for whoever steps through the matches without seeing them. */
   function describe(node: JsonNode): string {
-    const { kind, size: length, value: own } = node;
-    if (kind === "part") {
-      const [from = "", to = ""] = node.name.split(" \u2026 ");
-      return words.part(Number(from), Number(to));
-    }
-    const name = nameOf(node) || words.whole;
-    if (kind === "object") return `${name}, ${words.object}, ${words.keys(length)}`;
-    if (kind === "list") return `${name}, ${words.list}, ${words.entries(length)}`;
-    if (kind === "circular") return `${name}, ${words.circular(placeName(own as string))}`;
-    const text = writtenValue(node).slice(0, 300);
-    const word = kind === "text" || kind === "number" || kind === "date" ? words[kind] : "";
-    return [name, word, text].filter(Boolean).join(", ");
+    const { kind, size: length } = node;
+    const text =
+      kind === "object"
+        ? words.keys(length)
+        : kind === "list"
+          ? words.entries(length)
+          : kind === "circular"
+            ? words.circular(placeName(node.value as string))
+            : writtenValue(node).slice(0, 300);
+    return [nameOf(node), text].filter(Boolean).join(", ");
   }
   const placeName = (place: string) => (place === WHOLE ? (rootName ?? words.whole) : place);
 
@@ -486,7 +507,8 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
         {marked(shown, isCut ? maxStringLength : undefined)}
         {quote}
         {isCut && (
-          <span data-slot="json-viewer-more" className="ms-2 text-muted-foreground">
+          <span data-slot="json-viewer-more" className="text-muted-foreground">
+            {"  "}
             {words.more(text.length - maxStringLength)}
           </span>
         )}
@@ -499,7 +521,8 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
     const press = tree.rowProps(row);
     const own = {
       ...press,
-      "aria-label": describe(node),
+      // Not the button at its end.
+      "aria-labelledby": `${base}-${item.index}`,
       onClick(event: ReactMouseEvent<HTMLElement>) {
         // Whoever has just marked text with the mouse didn't mean to open anything.
         if (event.detail === 0 || !hasSelection(scroller.current)) press.onClick(event);
@@ -511,6 +534,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
     const isActive = hasChildren || isLong(node);
     const hasButton = canCopy(node) && (hovered === id || row.isTabStop);
     const name = nameOf(node);
+    const word = kindWord(node);
     return (
       <div
         key={item.key}
@@ -521,7 +545,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
         className={cn(
           "group/row relative flex rounded-(--glowyx-radius-field,--theme(--radius-md)) [padding-inline-start:min(var(--glowyx-json-viewer-indent),40%)] hover:bg-foreground/4 focus-visible:z-1 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset pointer-coarse:py-2",
           // A hairline for each level that it stands in, under the arrow of that level.
-          "bg-[repeating-linear-gradient(to_right,transparent_0_calc(var(--glowyx-json-viewer-step)/2-1px),--theme(--color-border)_calc(var(--glowyx-json-viewer-step)/2-1px)_calc(var(--glowyx-json-viewer-step)/2),transparent_calc(var(--glowyx-json-viewer-step)/2)_var(--glowyx-json-viewer-step))] bg-no-repeat [background-size:min(var(--glowyx-json-viewer-indent),40%)_100%]",
+          "before:pointer-events-none before:absolute before:inset-y-0 before:start-0 before:w-[min(var(--glowyx-json-viewer-indent),40%)] before:bg-[repeating-linear-gradient(to_right,transparent_0_calc(var(--glowyx-json-viewer-step)/2-1px),--theme(--color-border)_calc(var(--glowyx-json-viewer-step)/2-1px)_calc(var(--glowyx-json-viewer-step)/2),transparent_calc(var(--glowyx-json-viewer-step)/2)_var(--glowyx-json-viewer-step))]",
           "data-current:bg-primary/10 forced-colors:data-current:outline-2 forced-colors:data-current:outline-[Highlight] forced-colors:data-current:-outline-offset-2",
           isActive && "cursor-(--glowyx-cursor-action,pointer)",
           copies !== "none" && "pe-8",
@@ -547,6 +571,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
           )}
         </span>
         <span
+          id={`${base}-${item.index}`}
           data-slot="json-viewer-line"
           className="wrap-anywhere min-w-0 whitespace-pre-wrap ps-1"
         >
@@ -564,6 +589,12 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
           <span data-slot="json-viewer-value" className={codeTokenClasses[tokens[node.kind]]}>
             {draw(node)}
           </span>
+          {word && (
+            // Left out of what people mark and copy.
+            <span data-slot="json-viewer-kind" className="sr-only select-none">
+              , {word}
+            </span>
+          )}
         </span>
         {hasButton && (
           <CopyButton

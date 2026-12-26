@@ -22,8 +22,19 @@ const tree = () => screen.getByRole("tree", { name: "Order" });
 const lines = () =>
   within(tree())
     .getAllByRole("treeitem")
-    .map((row) => row.querySelector("[data-slot=json-viewer-line]")?.textContent);
-const row = (name: string | RegExp) => screen.getByRole("treeitem", { name });
+    .map((row) => {
+      const line = row.querySelector("[data-slot=json-viewer-line]") as HTMLElement;
+      const kind = line.querySelector("[data-slot=json-viewer-kind]")?.textContent ?? "";
+      return line.textContent.slice(0, line.textContent.length - kind.length);
+    });
+/** The tests' own reading of names drops the space after a colon. Browsers keep it. */
+const row = (name: string | RegExp) =>
+  screen.getByRole("treeitem", {
+    name: (found) => {
+      const read = found.replace(/:(?! )/, ": ");
+      return typeof name === "string" ? read === name : name.test(read);
+    },
+  });
 const box = () => screen.getByRole("searchbox", { name: "Search" });
 const count = () => document.querySelector("[data-slot=json-viewer-count]")?.textContent;
 const current = () =>
@@ -78,7 +89,7 @@ describe("JsonViewer", () => {
     ]);
     expect(ref.current).toHaveClass("mt-4");
     expect(ref.current).toHaveAttribute("id", "order");
-    expect(row("tags, list, 0 entries")).not.toHaveAttribute("aria-expanded");
+    expect(row("tags: [], list")).not.toHaveAttribute("aria-expanded");
     await expectNoA11yViolations(container);
   });
 
@@ -87,22 +98,24 @@ describe("JsonViewer", () => {
     expect(
       within(tree())
         .getAllByRole("treeitem")
-        .map((one) => one.getAttribute("aria-label")),
+        .map(
+          (one) => document.getElementById(one.getAttribute("aria-labelledby") ?? "")?.textContent,
+        ),
     ).toEqual([
-      "order, object, 6 keys",
-      "id, number, 1042",
-      "paid, true",
-      "note, null",
-      "customer, object, 2 keys",
-      "name, text, Ana Silva",
-      "e.mail, text, ana@example.com",
-      "items, list, 2 entries",
-      "0, object, 2 keys",
-      "name, text, Desk lamp",
-      "price, number, 49",
-      "1, object, 1 key",
-      "name, text, Shade",
-      "tags, list, 0 entries",
+      "order: { 6 keys }, object",
+      "id: 1042, number",
+      "paid: true",
+      "note: null",
+      "customer: { 2 keys }, object",
+      'name: "Ana Silva", text',
+      'e.mail: "ana@example.com", text',
+      "items: [ 2 ], list",
+      "0: { 2 keys }, object",
+      'name: "Desk lamp", text',
+      "price: 49, number",
+      "1: { 1 key }, object",
+      'name: "Shade", text',
+      "tags: [], list",
     ]);
   });
 
@@ -111,13 +124,13 @@ describe("JsonViewer", () => {
     const onExpandedChange = vi.fn();
     draw({ onExpandedChange });
     await actions.tab();
-    expect(row(/^everything/)).toHaveFocus();
+    expect(row(/^\{ 6 keys/)).toHaveFocus();
     await actions.keyboard("{ArrowDown}cu");
     expect(row(/^customer/)).toHaveFocus();
     await actions.keyboard("{ArrowRight}");
     expect(onExpandedChange).toHaveBeenLastCalledWith([".", "customer"]);
     await actions.keyboard("{ArrowRight}");
-    expect(row("name, text, Ana Silva")).toHaveFocus();
+    expect(row('name: "Ana Silva", text')).toHaveFocus();
     await actions.keyboard("{ArrowLeft}{Enter}");
     expect(row(/^customer/)).toHaveAttribute("aria-expanded", "false");
     await actions.tab();
@@ -182,14 +195,14 @@ describe("JsonViewer", () => {
       "list: [ 1 ]",
       "0: the same as everything",
     ]);
-    expect(row("0, the same as everything")).toBeInTheDocument();
+    expect(row("0: the same as everything")).toBeInTheDocument();
   });
 
   it("tells a key without letters from the whole", async () => {
     const actions = user();
     draw({ value: { "": 1 }, rootName: "answer" });
     expect(lines()).toEqual(["answer: { 1 key }", '"": 1']);
-    act(() => row('"", number, 1').focus());
+    act(() => row('"": 1, number').focus());
     await actions.keyboard("{Control>}c{/Control}");
     await copied("1");
   });
@@ -207,18 +220,18 @@ describe("JsonViewer", () => {
     draw({ value: { rows: Array.from({ length: 50_000 }, (_, i) => i) } });
     const actions = user();
     await actions.click(screen.getByText("rows"));
-    expect(row("100 to 199")).toHaveAttribute("aria-setsize", "500");
+    expect(row("100 \u2026 199, 100 entries")).toHaveAttribute("aria-setsize", "500");
     // Not all of the 500 parts are in the page.
     expect(lines().length).toBeLessThan(100);
     await actions.click(screen.getByText("100 \u2026 199"));
-    expect(row("100, number, 100")).toHaveAttribute("aria-level", "4");
+    expect(row("100: 100, number")).toHaveAttribute("aria-level", "4");
   });
 
   it("cuts a long text, and opens it with a press", async () => {
     const text = `${"word ".repeat(60)}end`;
     const actions = user();
     draw({ value: { text }, maxStringLength: 50 });
-    expect(lines()[1]).toMatch(/^text: "word[^e]*\u2026"253 more$/);
+    expect(lines()[1]).toMatch(/^text: "word[^e]*\u2026" {2}253 more$/);
     await actions.click(screen.getByText("text"));
     expect(lines()[1]).toBe(`text: "${text}"`);
     await actions.keyboard("{Enter}");
@@ -267,13 +280,13 @@ describe("JsonViewer's search", () => {
     expect(current()).toBe("customer.name");
     await actions.click(screen.getByRole("button", { name: "Previous match" }));
     expect(current()).toBe("items[1].name");
-    expect(row("name, text, Shade").querySelector("mark")).toHaveTextContent("name");
+    expect(row('name: "Shade", text').querySelector("mark")).toHaveTextContent("name");
 
     // The way stays open when the search is gone, or nobody would see where it was.
     await actions.clear(box());
     await waitFor(() => expect(count()).toBeUndefined());
     expect(current()).toBeUndefined();
-    expect(row("name, text, Shade")).toBeInTheDocument();
+    expect(row('name: "Shade", text')).toBeInTheDocument();
   });
 
   it("says which line it is, and that there is none", async () => {
@@ -284,7 +297,7 @@ describe("JsonViewer's search", () => {
       [...document.querySelectorAll("[data-slot=announcer]")]
         .map((one) => one.textContent)
         .join("");
-    await waitFor(() => expect(spoken()).toBe("1 of 1: name, text, Desk lamp"), { timeout: 3000 });
+    await waitFor(() => expect(spoken()).toBe("1 of 1: name, Desk lamp"), { timeout: 3000 });
     await actions.type(box(), "x");
     await waitFor(() => expect(count()).toBe("No matches"));
     expect(screen.getByRole("button", { name: "Next match" })).toBeDisabled();
@@ -296,10 +309,10 @@ describe("JsonViewer's search", () => {
     await actions.type(box(), "shade");
     await waitFor(() => expect(current()).toBe("items[1].name"));
     await actions.keyboard("{ArrowDown}");
-    expect(row("name, text, Shade")).toHaveFocus();
+    expect(row('name: "Shade", text')).toHaveFocus();
     await actions.clear(box());
     await actions.keyboard("{ArrowDown}");
-    expect(row("name, text, Shade")).toHaveFocus();
+    expect(row('name: "Shade", text')).toHaveFocus();
   });
 
   it("is there from the start with a search, and waits for a value that comes later", async () => {
@@ -387,7 +400,7 @@ describe("JsonViewer's copying", () => {
 
   it("offers no path of a whole that has no name", () => {
     draw({ copy: "path" });
-    const whole = row(/^everything/);
+    const whole = row(/^\{ 6 keys/);
     expect(fireEvent.contextMenu(whole)).toBe(true);
     expect(fireEvent.keyDown(whole, { key: "c", ctrlKey: true })).toBe(true);
     expect(within(whole).queryByRole("button")).toBeNull();
@@ -442,7 +455,7 @@ describe("JsonViewer with a text", () => {
   it("shows a value that is no list and no object as one line", () => {
     draw({ value: "42" });
     expect(lines()).toEqual(["42"]);
-    expect(row("everything, number, 42")).toBeInTheDocument();
+    expect(row("42, number")).toBeInTheDocument();
   });
 });
 
