@@ -52,9 +52,9 @@ interface MoveProps {
 
 /** What was typed. The rest keeps up with the event, which somebody else may move meanwhile. */
 interface Typed {
-  start?: EventMoment;
-  end?: EventMoment;
-  resourceId?: string;
+  start?: EventMoment | undefined;
+  end?: EventMoment | undefined;
+  resourceId?: string | undefined;
 }
 
 const isPromise = (value: unknown): value is PromiseLike<unknown> =>

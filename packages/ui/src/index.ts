@@ -3312,6 +3312,7 @@ export {
   type EventCalendarOwnProps,
   type EventCalendarProps,
   type EventCalendarRenderDetails,
+  type EventCalendarResources,
   type EventCalendarSource,
   type EventCalendarSpan,
   EventCalendarTitle,
@@ -5942,6 +5943,15 @@ export {
   type ResizableTextareaProps,
   type ResizableTextareaRowsDetails,
 } from "./components/ui/resizable-textarea.js";
+export {
+  ResourceScheduler,
+  type ResourceSchedulerBackground,
+  type ResourceSchedulerLabels,
+  type ResourceSchedulerOwnProps,
+  type ResourceSchedulerProps,
+  type ResourceSchedulerResource,
+  type ResourceSchedulerSpan,
+} from "./components/ui/resource-scheduler.js";
 export {
   ResponseComparison,
   ResponseComparisonChoice,
@@ -8990,6 +9000,7 @@ export {
   rememberedScript,
 } from "./lib/remembered.js";
 export { type RenderedEmail, renderEmail } from "./lib/render-email.js";
+export { type IsResourceFreeOptions, isResourceFree } from "./lib/resource-schedule.js";
 export { backoffDelay, type RetryOptions, retry, wait } from "./lib/retry.js";
 export {
   type ChatStatus,

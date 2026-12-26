@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 757,
+    "components": 758,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
-    "variables": 1255,
+    "variables": 1258,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -53,6 +53,7 @@
       "interval-timer": "Interval Timer | Runs through rounds of work and rest, and shows and says what comes next.",
       "period-stepper": "Period Stepper | Go to the previous or next day, week, month or year, with the period between.",
       "recurrence-editor": "Recurrence Editor | Says how something repeats: every weekday, or monthly on the last Friday.",
+      "resource-scheduler": "Resource Scheduler | People or things in rows against a line of days or hours, with bars to plan by.",
       "time-grid": "Time Grid | Columns of days or people against the hours: the ground for week views and planners.",
       "time-range-field": "Time Range Field | From and to in one field, with the length in between and nights that end next day.",
       "time-slots": "Time Slots | Free times of one day as buttons, in groups for morning, afternoon and evening.",

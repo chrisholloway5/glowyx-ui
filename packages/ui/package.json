@@ -2404,6 +2404,14 @@
       "types": "./dist/components/ui/resizable-textarea.d.ts",
       "default": "./dist/components/ui/resizable-textarea.js"
     },
+    "./resource-schedule": {
+      "types": "./dist/lib/resource-schedule.d.ts",
+      "default": "./dist/lib/resource-schedule.js"
+    },
+    "./resource-scheduler": {
+      "types": "./dist/components/ui/resource-scheduler.d.ts",
+      "default": "./dist/components/ui/resource-scheduler.js"
+    },
     "./response-comparison": {
       "types": "./dist/components/ui/response-comparison.d.ts",
       "default": "./dist/components/ui/response-comparison.js"

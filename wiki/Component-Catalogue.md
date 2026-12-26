@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->659 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->660 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -11,7 +11,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 <!-- sync:contents -->
 
 [Forms and inputs](#forms-and-inputs) (86) ·
-[Dates and times](#dates-and-times) (44) ·
+[Dates and times](#dates-and-times) (45) ·
 [Data display](#data-display) (57) ·
 [Media](#media) (35) ·
 [Navigation](#navigation) (45) ·
@@ -166,6 +166,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Range Calendar](https://glowyx-ui.com/docs/components/range-calendar/) | A calendar to pick a first and a last day, over as many months as it takes. |
 | [Recurrence Editor](https://glowyx-ui.com/docs/components/recurrence-editor/) | Says how something repeats: every weekday, or monthly on the last Friday. |
 | [Relative Time](https://glowyx-ui.com/docs/components/relative-time/) | How long ago or how soon, in the reader's language, kept up to date by itself. |
+| [Resource Scheduler](https://glowyx-ui.com/docs/components/resource-scheduler/) | People or things in rows against a line of days or hours, with bars to plan by. |
 | [Time Field](https://glowyx-ui.com/docs/components/time-field/) | A time of day typed part by part, on a 12 or a 24 hour clock. |
 | [Time Grid](https://glowyx-ui.com/docs/components/time-grid/) | Columns of days or people against the hours: the ground for week views and planners. |
 | [Time Picker](https://glowyx-ui.com/docs/components/time-picker/) | A time to type or to pick, from a list of steps or from columns. |

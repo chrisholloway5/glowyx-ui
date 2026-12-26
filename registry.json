@@ -1435,6 +1435,18 @@
       ]
     },
     {
+      "name": "resource-scheduler",
+      "type": "registry:ui",
+      "title": "Resource Scheduler",
+      "description": "People or things in rows against a line of days or hours, with bars to plan by.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/resource-scheduler.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "time-field",
       "type": "registry:ui",
       "title": "Time Field",
@@ -22889,6 +22901,18 @@
       ]
     },
     {
+      "name": "event-calendar-row-field",
+      "type": "registry:component",
+      "title": "Event Calendar Row Field",
+      "description": "The field that asks whose row an event is for, in a plan of people or things.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-calendar-row-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "event-drag-math",
       "type": "registry:lib",
       "title": "Event Drag Math",
@@ -24829,6 +24853,30 @@
         {
           "path": "packages/ui/src/lib/render-email.ts",
           "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "resource-schedule",
+      "type": "registry:lib",
+      "title": "Resource Schedule",
+      "description": "Time as a line with bookings along it, and whether somebody is free at a time.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/resource-schedule.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "resource-scheduler-move",
+      "type": "registry:component",
+      "title": "Resource Scheduler Move",
+      "description": "The panel of an event in a Resource Scheduler, with fields to move it without dragging.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/resource-scheduler-move.tsx",
+          "type": "registry:ui"
         }
       ]
     },

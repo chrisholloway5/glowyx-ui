@@ -450,6 +450,7 @@ export const drawings = {
   repeater: () => import("../variants/repeater.tsx"),
   "resizable-panels": () => import("../variants/resizable-panels.tsx"),
   "resizable-textarea": () => import("../variants/resizable-textarea.tsx"),
+  "resource-scheduler": () => import("../variants/resource-scheduler.tsx"),
   "response-comparison": () => import("../variants/response-comparison.tsx"),
   "responsive-dialog": () => import("../variants/responsive-dialog.tsx"),
   "responsive-popover": () => import("../variants/responsive-popover.tsx"),

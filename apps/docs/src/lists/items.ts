@@ -413,6 +413,7 @@ import eventCalendarItem from "../content/items/event-calendar.ts";
 import eventCalendarAgendaItem from "../content/items/event-calendar-agenda.ts";
 import eventCalendarMonthItem from "../content/items/event-calendar-month.ts";
 import eventCalendarPartsItem from "../content/items/event-calendar-parts.ts";
+import eventCalendarRowFieldItem from "../content/items/event-calendar-row-field.ts";
 import eventCalendarWeekItem from "../content/items/event-calendar-week.ts";
 import eventDragMathItem from "../content/items/event-drag-math.ts";
 import eventFormItem from "../content/items/event-form.ts";
@@ -1462,6 +1463,9 @@ import repeatModeIconItem from "../content/items/repeat-mode-icon.ts";
 import repeaterItem from "../content/items/repeater.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
 import resizableTextareaItem from "../content/items/resizable-textarea.ts";
+import resourceScheduleItem from "../content/items/resource-schedule.ts";
+import resourceSchedulerItem from "../content/items/resource-scheduler.ts";
+import resourceSchedulerMoveItem from "../content/items/resource-scheduler-move.ts";
 import responseComparisonItem from "../content/items/response-comparison.ts";
 import responsiveDialogItem from "../content/items/responsive-dialog.ts";
 import responsivePopoverItem from "../content/items/responsive-popover.ts";
@@ -2080,6 +2084,7 @@ export const items = listOf(
   rangeCalendarItem,
   recurrenceEditorItem,
   relativeTimeItem,
+  resourceSchedulerItem,
   timeFieldItem,
   timeGridItem,
   timePickerItem,
@@ -3592,6 +3597,7 @@ export const items = listOf(
   emptyStateAnnouncerItem,
   useEventCalendarDragItem,
   eventCalendarPartsItem,
+  eventCalendarRowFieldItem,
   eventDragMathItem,
   eventFormDraftItem,
   eventLayoutItem,
@@ -3754,6 +3760,8 @@ export const items = listOf(
   relativeFormatItem,
   rememberedItem,
   renderEmailItem,
+  resourceScheduleItem,
+  resourceSchedulerMoveItem,
   retryItem,
   rowFocusItem,
   runStatusItem,
