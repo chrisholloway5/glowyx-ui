@@ -65,18 +65,18 @@ export const pieces: readonly HeroPiece[] = [
     ratio: 4 / 5,
   },
   {
-    title: "The Rope Works",
+    title: "Little Harbour Stage",
     detail: "2026",
-    href: "#rope-works",
-    picture: <SamplePicture scene="workshop" label="A workbench under a wall of tools" />,
+    href: "#stage",
+    picture: <SamplePicture scene="stage" label="A stage with a microphone in a beam of light" />,
     ratio: 3 / 2,
   },
   {
-    title: "Little Harbour Stage",
+    title: "Osterfen Pottery",
     detail: "2025",
-    href: "#stage",
-    picture: <SamplePicture scene="stage" label="A stage with a microphone in a beam of light" />,
-    ratio: 1,
+    href: "#pottery",
+    picture: <SamplePicture scene="object" label="A vase with a dry branch" seed={2} />,
+    ratio: 3 / 4,
   },
   {
     title: "Quay No. 9",
@@ -84,12 +84,5 @@ export const pieces: readonly HeroPiece[] = [
     href: "#quay",
     picture: <SamplePicture scene="harbour" label="Sailing boats before three houses on a quay" />,
     ratio: 16 / 10,
-  },
-  {
-    title: "Osterfen Pottery",
-    detail: "2024",
-    href: "#pottery",
-    picture: <SamplePicture scene="object" label="A vase with a dry branch" seed={2} />,
-    ratio: 3 / 4,
   },
 ];
