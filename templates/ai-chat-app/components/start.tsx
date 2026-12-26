@@ -37,9 +37,9 @@ function Box() {
   };
 
   return (
-    <main id="main" className="flex min-h-dvh flex-1 flex-col">
+    <main id="main" className="flex min-h-dvh flex-1 flex-col print:min-h-0">
       <div className="flex min-h-14 items-center px-2 lg:px-1">
-        <SidebarTrigger label="Conversations and pages" />
+        <SidebarTrigger label="Conversations and pages" className="print:hidden" />
       </div>
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-end sm:px-6 lg:justify-center">
         <Heading

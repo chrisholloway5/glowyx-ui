@@ -48,7 +48,7 @@ export function QuestionTabs({ chat, entries, current, onGo, onRegister }: Quest
     <nav
       ref={ref}
       aria-label="Questions"
-      className="hidden min-h-0 w-12 shrink-0 flex-col items-start pt-3 @2xl/talk:flex @min-[60rem]/talk:w-52"
+      className="hidden min-h-0 w-12 shrink-0 flex-col items-start pt-3 @2xl/talk:flex @min-[60rem]/talk:w-52 print:hidden!"
     >
       {width > 0 && (
         <>

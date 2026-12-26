@@ -24,12 +24,13 @@ const words = (page: Page) => answer(page).locator("[data-slot=message-content]"
 const cards = (page: Page) => page.locator('[data-message-id][data-from="user"]');
 const tabs = (page: Page) => page.getByRole("navigation", { name: "Questions" });
 
-/** Waits until there is an answer, and nothing more of one is on its way. */
+/** Waits until there is an answer, and nothing more of one is on its way or still being drawn. */
 async function settled(page: Page) {
   await expect(answer(page)).toBeAttached();
   await expect(page.locator('[data-message-id][data-status="running"]')).toHaveCount(0, {
     timeout: 20_000,
   });
+  await expect(page.locator("[data-message-id] [data-streaming]")).toHaveCount(0);
 }
 
 async function ask(page: Page, question: string) {
@@ -917,6 +918,31 @@ test.describe("for everybody", () => {
     expect(out).toEqual([]);
   });
 
+  test("prints a conversation whole, with its sources, and without what only a screen needs", async ({
+    page,
+  }) => {
+    await open(page, "/chat/?c=sample-year");
+    await expect(cards(page)).toHaveCount(2);
+    await page.emulateMedia({ media: "print" });
+    await expect(cards(page).first()).toBeVisible();
+    await expect(answer(page).getByRole("list", { name: "Sources" })).toBeVisible();
+    for (const gone of [field(page), tabs(page), page.getByRole("button", { name: /^Register/ })])
+      await expect(gone).toBeHidden();
+    // Nothing on the way up from a message cuts it off or is only as high as the window.
+    const cuts = await answer(page).evaluate((message) => {
+      const found: string[] = [];
+      for (let each = message.parentElement; each; each = each.parentElement) {
+        const { overflowY } = getComputedStyle(each);
+        const isRoot = each === document.body || each === document.documentElement;
+        if (!isRoot && overflowY !== "visible" && each.scrollHeight > each.clientHeight + 1)
+          found.push(`${each.tagName} ${each.className}`);
+      }
+      return found;
+    });
+    expect(cuts).toEqual([]);
+    expect(await page.locator("main").evaluate((main) => main.scrollHeight)).toBeGreaterThan(2000);
+  });
+
   test("sends with Ctrl and Enter for whoever wants that, and keeps it", async ({ page }) => {
     await open(page, "/settings/");
     await page
@@ -951,7 +977,8 @@ test("a conversation without scripts says what it needs", async ({ browser }) =>
   const page = await context.newPage();
   await open(page, "/chat/", { scripts: false });
   const said = page.locator("main noscript");
-  await expect(said).toHaveText(/a script has to fetch it from there/);
+  // Playwright's own look at a text leaves out what stands in a noscript.
+  expect(await said.innerText()).toContain("a script has to fetch it from there");
   expect((await said.boundingBox())?.height).toBeGreaterThan(10);
   await context.close();
 });

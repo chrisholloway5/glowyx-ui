@@ -17,7 +17,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <DateSettingsProvider locale={site.locale}>
       <SkipLink />
-      <SidebarProvider className="min-h-dvh bg-desk!">
+      <SidebarProvider className="min-h-dvh bg-desk! print:min-h-0">
         <AppSidebar />
         <div className="flex min-w-0 flex-1 flex-col">{children}</div>
       </SidebarProvider>

@@ -111,7 +111,7 @@ export function AnswerView({ chat, answer, answers, isNew }: AnswerViewProps) {
         {request && <LeaveToSave chat={chat} answer={answer} />}
         <AnswerNotice chat={chat} answer={answer} isNew={isNew} />
         {sources.length > 0 && !isRunning && (
-          <Sources variant="list" size="sm" className="mt-1 w-full max-w-2xl">
+          <Sources variant="list" size="sm" className="mt-1 w-full max-w-2xl print:hidden">
             <SourcesTrigger />
             <SourcesList>
               {sources.map((source) => (
@@ -133,8 +133,16 @@ export function AnswerView({ chat, answer, answers, isNew }: AnswerViewProps) {
             </SourcesList>
           </Sources>
         )}
+        {sources.length > 0 && (
+          // The list above is folded, and paper can't open it.
+          <ol aria-label="Sources" className="hidden text-sm print:block">
+            {sources.map(({ index, title, place, href }) => (
+              <li key={index}>{[`${index}. ${title}`, place, href].filter(Boolean).join(", ")}</li>
+            ))}
+          </ol>
+        )}
         {!isRunning && (text || answers.length > 1) && (
-          <MessageFooter className="-ms-2">
+          <MessageFooter className="-ms-2 print:hidden">
             <MessageActions>
               <MessageVersions
                 count={answers.length}

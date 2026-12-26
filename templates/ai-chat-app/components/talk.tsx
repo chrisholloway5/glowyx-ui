@@ -107,7 +107,7 @@ export function Talk({ chat }: { chat: Chat }) {
       status={status}
       viewportRef={viewport}
       {...sayingOf(last, aloud)}
-      className="h-[calc(100dvh-var(--glowyx-keyboard-inset,0px))]"
+      className="h-[calc(100dvh-var(--glowyx-keyboard-inset,0px))] print:block"
     >
       <Inside chat={chat} turns={turns} status={status} viewport={viewport} />
     </Conversation>
@@ -157,7 +157,10 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
     if (!entry) return;
     goal.current = next;
     void go(entry.id, { focus: false }).then(() => {
-      if (goal.current === next) goal.current = null;
+      // Any key stops the way there, also the one that is about to count on from this goal. So that one comes first.
+      setTimeout(() => {
+        if (goal.current === next) goal.current = null;
+      });
     });
   };
   const close = () => {
@@ -197,7 +200,7 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
     <SourcesContext.Provider value={opens}>
       <main
         id="main"
-        className="@container/talk mx-auto flex min-h-0 w-full max-w-[80rem] flex-1 flex-col"
+        className="@container/talk mx-auto flex min-h-0 w-full max-w-[80rem] flex-1 flex-col print:block"
       >
         <DeskBar
           size="line"
@@ -213,7 +216,7 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
             )
           }
           actions={
-            <div className="flex shrink-0 items-center gap-0.5 @2xl/talk:pe-12 @min-[60rem]/talk:pe-52">
+            <div className="flex shrink-0 items-center gap-0.5 @2xl/talk:pe-12 @min-[60rem]/talk:pe-52 print:hidden">
               {chat.sample && (
                 <Badge variant="outline" className="me-1 border-current @max-lg/talk:hidden">
                   Sample
@@ -279,10 +282,11 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
             </div>
           }
         />
-        <div className="flex min-h-0 flex-1">
-          <div className="relative flex min-w-0 flex-1 flex-col rounded-t-2xl bg-background">
-            <div className="relative flex min-h-0 flex-1 flex-col overflow-clip rounded-t-2xl">
-              <div inert={isClosed} className="flex min-h-0 flex-1 flex-col">
+        {/* On paper all of it stands one below the other, and not only what is in view. */}
+        <div className="flex min-h-0 flex-1 print:block">
+          <div className="relative flex min-w-0 flex-1 flex-col rounded-t-2xl bg-background print:block">
+            <div className="relative flex min-h-0 flex-1 flex-col overflow-clip rounded-t-2xl print:block print:overflow-visible">
+              <div inert={isClosed} className="flex min-h-0 flex-1 flex-col print:block">
                 <RunningCard entry={current} isShown={reading.isPast} onGo={go} />
                 <ConversationContent width="full" className="px-0! py-0!">
                   <Turns chat={id} turns={turns} since={since} />
@@ -298,7 +302,7 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
                 />
               )}
             </div>
-            <div className="w-full max-w-[53rem] px-3 pt-1 pb-[max(0.5rem,calc(env(safe-area-inset-bottom)-var(--glowyx-keyboard-inset,0px)))] @lg/talk:px-6 @2xl/talk:ps-16 @2xl/talk:pe-10">
+            <div className="w-full max-w-[53rem] px-3 pt-1 print:hidden pb-[max(0.5rem,calc(env(safe-area-inset-bottom)-var(--glowyx-keyboard-inset,0px)))] @lg/talk:px-6 @2xl/talk:ps-16 @2xl/talk:pe-10">
               <ChatNotice kind="offline" variant="bar">
                 <ChatNoticeTitle />
                 <ChatNoticeDescription>

@@ -36,7 +36,7 @@ export function Register({ chat, entries, current, onGo }: RegisterProps) {
   return (
     <section
       aria-label="Register of this conversation"
-      className="absolute inset-0 z-3 flex flex-col overflow-y-auto overscroll-contain rounded-t-2xl bg-background"
+      className="absolute inset-0 z-3 flex flex-col overflow-y-auto overscroll-contain rounded-t-2xl bg-background print:hidden"
     >
       <div className="sticky top-0 z-1 bg-background px-4 py-3 @lg/talk:px-8">
         <SearchField

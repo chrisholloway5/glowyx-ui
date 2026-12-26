@@ -85,7 +85,7 @@ export function QuestionCard({ chat, turn: { question, questions }, place }: Que
             size="sm"
             label="Put it in other words"
             onClick={() => setEditing(true)}
-            className="-me-2 shrink-0 text-ink hover:bg-ink/10"
+            className="-me-2 shrink-0 text-ink hover:bg-ink/10 print:hidden"
           >
             <PenLine />
           </IconButton>
@@ -111,7 +111,7 @@ export function QuestionCard({ chat, turn: { question, questions }, place }: Que
         </AttachmentList>
       )}
       {questions.length > 1 && !isEditing && (
-        <MessageActions label="Ways it was put" size="sm" className="-ms-2">
+        <MessageActions label="Ways it was put" size="sm" className="-ms-2 print:hidden">
           <MessageVersions
             count={questions.length}
             index={questions.indexOf(id)}
