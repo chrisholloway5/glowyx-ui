@@ -1,0 +1,14 @@
+{
+  "id": "camera-minus",
+  "title": "Camera with minus",
+  "category": "photography",
+  "tags": [
+    "remove photo camera",
+    "take away photo camera",
+    "fewer photo camera",
+    "less photo camera",
+    "remove photos",
+    "take away photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-minus" }]
+}

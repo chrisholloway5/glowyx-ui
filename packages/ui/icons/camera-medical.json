@@ -1,0 +1,14 @@
+{
+  "id": "camera-medical",
+  "title": "Camera with medical cross",
+  "category": "photography",
+  "tags": [
+    "medical photo camera",
+    "health photo camera",
+    "photo camera for patients",
+    "emergency photo camera",
+    "medical photos",
+    "health photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-medical" }]
+}

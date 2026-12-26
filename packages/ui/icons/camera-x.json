@@ -1,0 +1,14 @@
+{
+  "id": "camera-x",
+  "title": "Camera with cross",
+  "category": "photography",
+  "tags": [
+    "delete photo camera",
+    "cancel photo camera",
+    "photo camera failed",
+    "close photo camera",
+    "delete photos",
+    "cancel photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-cross" }]
+}

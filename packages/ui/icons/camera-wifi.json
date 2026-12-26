@@ -1,0 +1,14 @@
+{
+  "id": "camera-wifi",
+  "title": "Camera with wireless signal",
+  "category": "photography",
+  "tags": [
+    "wireless photo camera",
+    "connected photo camera",
+    "smart photo camera",
+    "photo camera online",
+    "wireless photos",
+    "connected photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-wifi" }]
+}

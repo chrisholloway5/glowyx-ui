@@ -1,0 +1,14 @@
+{
+  "id": "camera-lock",
+  "title": "Camera with lock",
+  "category": "photography",
+  "tags": [
+    "private photo camera",
+    "locked photo camera",
+    "protected photo camera",
+    "secure photo camera",
+    "private photos",
+    "locked photos"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-lock" }]
+}
