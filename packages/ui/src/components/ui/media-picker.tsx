@@ -372,8 +372,9 @@ export interface MediaPickerBrowserOwnProps<Multiple extends boolean = false> {
   /** How many files the search and the filters find in all, with `mode="server"`. */
   total?: number | undefined;
   /**
-   * Uploads one file and gives the new asset, which is chosen at once. When it rejects, the file can be
-   * tried again, and the message of an `Error` you throw is shown. Without it nothing can be uploaded.
+   * Uploads one file and gives the new asset, which is chosen at once, unless only one is wanted and
+   * people have chosen another in the meantime. When it rejects, the file can be tried again, and the
+   * message of an `Error` you throw is shown. Without it nothing can be uploaded.
    */
   onUpload?: ((task: MediaUploadTask) => Promise<MediaAsset>) | undefined;
   /** What can be uploaded, as an input's `accept` says it. Default: what fits the `kinds`. */
@@ -728,6 +729,10 @@ function useLibrary(
     upload(files: readonly File[], others?: readonly File[]) {
       hasChosen.current = false;
       uploading.add(files, others);
+    },
+    retry(id: string) {
+      hasChosen.current = false;
+      uploading.retry(id);
     },
     loading,
     error,
@@ -1174,7 +1179,7 @@ function UploadRow({ upload, library }: { upload: Upload; library: Library }) {
         locale={locale}
         labels={{ ...(state !== "error" && { remove: words.cancelUpload }), ...words.item }}
         onRemove={() => uploading.cancel(id)}
-        onRetry={() => uploading.retry(id)}
+        onRetry={() => library.retry(id)}
       />
     </li>
   );

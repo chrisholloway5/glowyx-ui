@@ -526,7 +526,10 @@ describe("MediaPickerBrowser: uploads", () => {
     expect(chosen()).toEqual(["c"]);
     expect(change).toHaveBeenCalledExactlyOnceWith("c", [assets[2]]);
     choose(file("lake.jpg"));
-    await act(async () => tasks[1]?.done({ id: "l", name: "lake.jpg", src: "" }));
+    await act(async () => tasks[1]?.fail(new Error("The disk is full.")));
+    await userEvent.click(option(/^dish/));
+    await press("Try lake.jpg again");
+    await act(async () => tasks[2]?.done({ id: "l", name: "lake.jpg", src: "" }));
     expect(chosen()).toEqual(["l"]);
   });
 
@@ -572,15 +575,39 @@ describe("MediaPickerBrowser: uploads", () => {
     expect(refused().at(-1)).toBe("3 more files were not added.");
   });
 
-  it("stops one that is cancelled, and all when the picker goes", () => {
+  it("stops one that is cancelled, and all when the picker goes", async () => {
     const { tasks, onUpload } = byHand();
     const { unmount } = render(<Page onUpload={onUpload} />);
     choose(file("1.jpg"), file("2.jpg"));
     fireEvent.click(screen.getByRole("button", { name: "Cancel the upload of 1.jpg" }));
     expect(tasks[0]?.signal.aborted).toBe(true);
     expect(tasks[1]?.signal.aborted).toBe(false);
+    // A server that didn't hear of it may still answer.
+    await act(async () => tasks[0]?.done(sea));
+    expect(names()).toHaveLength(5);
+    expect(chosen()).toEqual([]);
     unmount();
     expect(tasks[1]?.signal.aborted).toBe(true);
+  });
+
+  it("keeps one that failed while the window was closed, to be tried again", async () => {
+    const { tasks, onUpload } = byHand();
+    render(<Picker onUpload={onUpload} />);
+    await open();
+    choose(file("sea.jpg"), file("lake.jpg"));
+    await press("Cancel");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await act(async () => {
+      tasks[0]?.fail(new Error("The disk is full."));
+      tasks[1]?.done({ id: "l", name: "lake.jpg", src: "" });
+    });
+    await open();
+    expect(names()[0]).toBe("lake.jpg");
+    expect(chosen()).toEqual([]);
+    expect(screen.getByText(/The disk is full\./)).toBeInTheDocument();
+    await press("Try sea.jpg again");
+    await act(async () => tasks[2]?.done(sea));
+    expect(chosen()).toEqual(["s"]);
   });
 
   it("goes on while the window is closed, and chooses nothing then", async () => {
