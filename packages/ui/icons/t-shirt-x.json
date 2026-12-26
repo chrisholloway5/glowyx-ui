@@ -1,0 +1,17 @@
+{
+  "id": "t-shirt-x",
+  "title": "T-shirt with cross",
+  "category": "fashion",
+  "tags": [
+    "delete clothes",
+    "cancel clothes",
+    "clothes failed",
+    "close clothes",
+    "delete shirt",
+    "cancel shirt"
+  ],
+  "shapes": [
+    { "part": "t-shirt-blank" },
+    { "part": "badge-cross", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}
