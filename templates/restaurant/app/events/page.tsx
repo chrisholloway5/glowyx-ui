@@ -12,7 +12,7 @@ export default function Evenings() {
     <>
       <PageHead title={pages.evenings.title} text={evenings.text} />
       <Section spacing="sm" width="sm">
-        <EveningList now={new Date().toISOString()} most={10} />
+        <EveningList now={new Date().toISOString()} />
       </Section>
     </>
   );

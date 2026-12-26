@@ -1,15 +1,9 @@
-import {
-  addDays,
-  formatMoney,
-  type InstantLike,
-  type PlainDate,
-  sumMoney,
-  toInstant,
-  toWallTime,
-} from "glowyx-ui";
-import { hours, kitchen, money, tables } from "@/content/house";
+import { addDays, type InstantLike, type PlainDate, toInstant } from "glowyx-ui";
+import { hours, kitchen, tables } from "@/content/house";
+import { dayOf } from "./moments";
 import { drivesTo, type Line, type Sums, sumsOf, timesFor, type Way } from "./orders";
-import { chairsOf, dayOf, type FreeTime, freeTimes, type Sitting } from "./tables";
+import { priceOf } from "./prices";
+import { chairsOf, type FreeTime, freeTimes, type Sitting } from "./tables";
 
 /**
  * Stands in for your server. Put a request into each of the functions below, and take out the rest. `addressOf`
@@ -131,7 +125,10 @@ const sittingsOn = (day: PlainDate, except?: string): Sitting[] => [
 const timesOn = (day: PlainDate, people: number, now: InstantLike, except?: string) =>
   freeTimes(day, people, sittingsOn(day, except), now);
 
-/** The free times of every day that can be booked. `except` is a booking that is to be moved. */
+/**
+ * The free times by day. A day that is full has none, and one on which nobody can book isn't in it: the house is
+ * closed, or an evening takes every table. `except` is a booking that is to be moved.
+ */
 export async function findTables(
   people: number,
   except?: string,
@@ -141,10 +138,9 @@ export async function findTables(
   const now = Date.now();
   const today = dayOf(now);
   return Object.fromEntries(
-    Array.from({ length: tables.ahead + 1 }, (_, i) => addDays(today, i)).map((day) => [
-      day,
-      timesOn(day, people, now, except),
-    ]),
+    Array.from({ length: tables.ahead + 1 }, (_, i) => addDays(today, i))
+      .filter((day) => freeTimes(day, people, [], now).length > 0)
+      .map((day) => [day, timesOn(day, people, now, except)]),
   );
 }
 
@@ -203,11 +199,7 @@ export async function placeOrder(
   }
   const sums = sumsOf(request.lines, request.way, request.tip);
   if (Number(sums.missing) > 0) {
-    const least = formatMoney(sumMoney([kitchen.delivery.least], money.currency), {
-      ...money,
-      trimZeros: true,
-    });
-    return { error: `We drive from ${least} on.` };
+    return { error: `We drive from ${priceOf(kitchen.delivery.least)} on.` };
   }
   const order: Order = {
     ...request,
@@ -224,6 +216,3 @@ export async function findOrder(code: string, signal?: AbortSignal): Promise<Ord
   await answer("", signal);
   return read<Order>(ORDERS).find((each) => each.code === code) ?? null;
 }
-
-/** The clock of the house, as "19:42". */
-export const clockOf = (moment: InstantLike) => toWallTime(moment, hours.timeZone).slice(11, 16);

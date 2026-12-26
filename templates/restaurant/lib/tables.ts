@@ -5,10 +5,10 @@ import {
   listOccurrences,
   type PlainDate,
   toInstant,
-  toWallTime,
 } from "glowyx-ui";
 import { type Evening, evenings } from "@/content/evenings";
 import { hours, tables } from "@/content/house";
+import { dayOf } from "./moments";
 
 /** Somebody sits at a table. `table` is its place in `chairsOf`. */
 export interface Sitting {
@@ -35,9 +35,6 @@ const time = (value: InstantLike) => new Date(value).getTime();
 
 /** Two people don't sit at a table for eight. */
 const suits = (chairs: number, people: number) => chairs >= people && chairs - people <= 3;
-
-export const dayOf = (moment: InstantLike): PlainDate =>
-  toWallTime(moment, hours.timeZone).slice(0, 10);
 
 /** When an evening begins and ends on one of its days. */
 export function spanOf({ starts, ends }: Pick<Evening, "starts" | "ends">, day: PlainDate) {

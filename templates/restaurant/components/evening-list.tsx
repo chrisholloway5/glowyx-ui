@@ -4,7 +4,7 @@ import {
   Button,
   DateTile,
   downloadFile,
-  formatDate,
+  IconButton,
   type InstantLike,
   icsBlob,
   toIcs,
@@ -12,15 +12,14 @@ import {
 } from "glowyx-ui";
 import { CalendarPlus } from "lucide-react";
 import { hours, money } from "@/content/house";
-import { place, site } from "@/content/site";
+import { site } from "@/content/site";
 import { evenings } from "@/content/words";
+import { calendarDomain, whereWeAre } from "@/lib/calendar";
+import { sayDay } from "@/lib/moments";
 import { priceOf } from "@/lib/prices";
 import { type Night, nextEvenings } from "@/lib/tables";
-
-/** Your own, so that a file that is opened twice changes the entry and doesn't double it. */
-const domain = new URL(site.url).hostname;
-const { lines, city, postcode } = place.address;
-export const address = [...lines, city, postcode].join(", ");
+import { LeaderLine } from "./leader-line";
+import { Ornament } from "./ornament";
 
 function putIntoCalendar({ id, day, name, about, start, end }: Night) {
   const event = {
@@ -29,43 +28,52 @@ function putIntoCalendar({ id, day, name, about, start, end }: Night) {
     start,
     end,
     description: about,
-    location: `${site.name}, ${address}`,
+    location: whereWeAre,
   };
-  const text = toIcs([event], { domain, timeZone: hours.timeZone });
+  const text = toIcs([event], { domain: calendarDomain, timeZone: hours.timeZone });
   downloadFile(icsBlob(text), `${id}-${day}.ics`);
 }
 
 export interface EveningListProps {
   /** When the page was made. The reader's own clock counts as soon as it is known. */
   now: InstantLike;
-  /** How many. */
-  most: number;
-  /** On the first page: beside each other, and without the buttons. */
+  /** How many kinds of evenings. Default: all. */
+  most?: number;
+  /** On the first page: beside each other, with the next date of each alone. */
   short?: boolean;
 }
 
-/** The next evenings, by their rules. What is over goes away by itself. */
+/** How many dates of an evening the page names. */
+const DATES = 3;
+
+/** The evenings with their next dates, by their rules. What is over goes away by itself. */
 export function EveningList({ now: made, most, short = false }: EveningListProps) {
   const now = useNow({ every: "hour", now: made }) ?? made;
-  const nights = nextEvenings(now, 366);
-  // The first page shows each kind once.
-  const shown = (
-    short ? nights.filter(({ id }, at) => nights.findIndex((n) => n.id === id) === at) : nights
-  ).slice(0, most);
   const { locale } = money;
+  const byKind = new Map<string, [Night, ...Night[]]>();
+  for (const night of nextEvenings(now, 366)) {
+    const others = byKind.get(night.id);
+    if (others) others.push(night);
+    else byKind.set(night.id, [night]);
+  }
+  const kinds = [...byKind.values()].slice(0, most);
+  const tile = (day: string) => (
+    <DateTile
+      value={day}
+      show={["month", "day", "weekday"]}
+      variant="soft"
+      size={short ? "md" : "lg"}
+      locale={locale}
+      className="self-center"
+    />
+  );
 
   if (short) {
     return (
       <ul className="grid gap-10 md:grid-cols-3">
-        {shown.map(({ id, day, name, about }) => (
+        {kinds.map(([{ id, day, name, about }]) => (
           <li key={id} className="flex flex-col items-center text-center">
-            <DateTile
-              value={day}
-              show={["month", "day", "weekday"]}
-              variant="soft"
-              locale={locale}
-              className="self-center"
-            />
+            {tile(day)}
             <h3 className="mt-4 text-2xl">{name}</h3>
             <p className="mt-2 max-w-xs text-pretty text-muted-foreground text-sm/6">{about}</p>
           </li>
@@ -73,61 +81,58 @@ export function EveningList({ now: made, most, short = false }: EveningListProps
       </ul>
     );
   }
-  return (
-    <ul>
-      {shown.map((night) => {
-        const { id, day, name, about, starts, ends, price, includes, wholeHouse } = night;
-        const long = formatDate(day, { locale, dateStyle: "full" });
-        const subject = encodeURIComponent(evenings.letter(name, long));
-        return (
-          <li
-            key={`${id}-${day}`}
-            className="grid gap-x-8 gap-y-4 border-border border-t py-10 first:border-t-0 sm:grid-cols-[5rem_1fr]"
-          >
-            <DateTile
-              value={day}
-              show={["month", "day", "weekday"]}
-              variant="soft"
-              size="lg"
-              locale={locale}
-            />
-            <div>
-              <h2 className="text-3xl">{name}</h2>
-              <p className="mt-1 text-sm lining-nums">
-                {starts} {evenings.until} {ends} · {priceOf(price)} {evenings.price}
-              </p>
-              <p className="mt-3 max-w-prose text-pretty">{about}</p>
-              <p className="mt-2 text-muted-foreground text-sm">
-                {evenings.includes} {includes}. {wholeHouse && evenings.whole}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  nativeButton={false}
-                  render={
-                    <a
-                      href={`mailto:${site.email}?subject=${subject}`}
-                      aria-label={evenings.writeNamed(name, long)}
-                    />
+  return kinds.map((nights, at) => {
+    const [{ id, day, name, about, starts, ends, price, includes, wholeHouse }] = nights;
+    return (
+      <article key={id} className="flex flex-col items-center not-first:pt-14 text-center">
+        {at > 0 && <Ornament className="mb-14" />}
+        {tile(day)}
+        <h2 className="mt-5 text-balance text-4xl md:text-5xl">{name}</h2>
+        <p className="mt-4 max-w-lg text-pretty">{about}</p>
+        <p className="mt-4 text-sm">
+          {starts} {evenings.until} {ends} · {priceOf(price)} {evenings.price}
+        </p>
+        <p className="mt-1 text-pretty text-muted-foreground text-sm">
+          {evenings.includes} {includes}. {wholeHouse && evenings.whole}
+        </p>
+        <ul className="mt-6 grid w-full max-w-lg gap-1 text-start">
+          {nights.slice(0, DATES).map((night) => {
+            const long = sayDay(night.day);
+            const subject = encodeURIComponent(evenings.letter(name, long));
+            return (
+              <li key={night.day}>
+                <LeaderLine
+                  className="items-center [&>[aria-hidden]]:translate-y-1.5"
+                  name={<span className="font-serif text-xl">{long}</span>}
+                  end={
+                    <span className="flex items-center gap-1">
+                      <IconButton
+                        label={evenings.calendarNamed(name, long)}
+                        onClick={() => putIntoCalendar(night)}
+                      >
+                        <CalendarPlus />
+                      </IconButton>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        nativeButton={false}
+                        render={
+                          <a
+                            href={`mailto:${site.email}?subject=${subject}`}
+                            aria-label={evenings.writeNamed(name, long)}
+                          />
+                        }
+                      >
+                        {evenings.write}
+                      </Button>
+                    </span>
                   }
-                >
-                  {evenings.write}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  aria-label={evenings.calendarNamed(name, long)}
-                  onClick={() => putIntoCalendar(night)}
-                >
-                  <CalendarPlus aria-hidden="true" />
-                  {evenings.calendar}
-                </Button>
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-  );
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </article>
+    );
+  });
 }
