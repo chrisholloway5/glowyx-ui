@@ -131,7 +131,7 @@ const frameClasses = [
 ].join(" ");
 
 const heights = {
-  // Physical sides: the notch and the round corners of a phone stay where they are in any language.
+  // Physical sides: pr-[env(safe-area-inset-right,0px)] pl-[env(safe-area-inset-left,0px)]. A phone's notch stays where it is in any language.
   screen: [
     "h-[calc(100dvh-var(--glowyx-keyboard-inset,0px))] pt-[env(safe-area-inset-top,0px)] pr-[env(safe-area-inset-right,0px)] pl-[env(safe-area-inset-left,0px)]",
     // The bar that one swipes up by, which the keyboard covers. What is at the lower edge keeps clear of it.

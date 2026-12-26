@@ -90,24 +90,24 @@ type ActionProps = Omit<
 > & { className?: string | undefined };
 
 interface GoProps extends ActionProps {
-  slot: string;
+  dataSlot: string;
   /** Where it leads. Without one it is out of use, but keeps the focus. */
   to: PeriodValue | null;
   onGo: (event: Event) => void;
 }
 
 const GoLink = forwardRef<HTMLElement, GoProps>(function GoLink(
-  { slot, to, onGo, variant, size, className, onClick, disabled, ...props },
+  { dataSlot, to, onGo, variant, size, className, onClick, disabled, ...props },
   ref,
 ) {
-  const { hrefFor, renderLink, value, disabled: isAllOff } = usePeriodStepper(slot);
+  const { hrefFor, renderLink, value, disabled: isAllOff } = usePeriodStepper(dataSlot);
   const isOff = disabled || !to;
   // A router's link wants an address also while it is out of use.
   const target = to ?? value;
   const href = target && hrefFor?.(target);
   return usePart(
     "a",
-    slot,
+    dataSlot,
     cn(buttonVariants({ variant, size }), className),
     {
       ...(href && renderLink && { render: renderLink({ href, value: target }) }),
@@ -138,13 +138,13 @@ const GoLink = forwardRef<HTMLElement, GoProps>(function GoLink(
 
 /** A button, or a link to the same place. */
 const Go = forwardRef<HTMLElement, GoProps>(function Go(props, ref) {
-  const { hrefFor, disabled: isAllOff } = usePeriodStepper(props.slot);
+  const { hrefFor, disabled: isAllOff } = usePeriodStepper(props.dataSlot);
   if (hrefFor) return <GoLink ref={ref} {...props} />;
-  const { slot, to, onGo, onClick, disabled, ...button } = props;
+  const { dataSlot, to, onGo, onClick, disabled, ...button } = props;
   return (
     <Button
       ref={ref}
-      data-slot={slot}
+      data-slot={dataSlot}
       disabled={disabled || !to}
       // The last press before a limit switches it off.
       focusableWhenDisabled={!isAllOff}
@@ -177,7 +177,7 @@ const Arrow = forwardRef<HTMLElement, ActionProps & { count: 1 | -1 }>(function 
   return (
     <Go
       ref={ref}
-      slot={slot}
+      dataSlot={slot}
       to={to}
       onGo={(event) => {
         // A link goes where its address says. A button goes on from the press before.
@@ -298,7 +298,7 @@ export const PeriodStepperToday = forwardRef<HTMLElement, PeriodStepperTodayProp
     return (
       <Go
         ref={ref}
-        slot="period-stepper-today"
+        dataSlot="period-stepper-today"
         to={isThere ? null : present}
         onGo={(event) => present && stepper.goTo(present, "today", event)}
         variant="ghost"
@@ -367,7 +367,7 @@ export const PeriodStepperUnits = forwardRef<HTMLDivElement, PeriodStepperUnitsP
         {units.map((option) => (
           <GoLink
             key={option}
-            slot="period-stepper-unit"
+            dataSlot="period-stepper-unit"
             to={stepper.inUnit(option)}
             onGo={(event) => option !== unit && stepper.changeUnit(option, event)}
             disabled={disabled}

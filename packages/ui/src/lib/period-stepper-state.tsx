@@ -137,9 +137,9 @@ export interface PeriodStepperOptions
     | undefined;
 }
 
-export interface PeriodStepperState
-  extends Pick<PeriodStepperOptions, "hrefFor" | "renderLink">,
-    Required<Pick<PeriodStepperOptions, "size" | "disabled">> {
+export interface PeriodStepperState extends Pick<PeriodStepperOptions, "hrefFor" | "renderLink"> {
+  size: "sm" | "md" | "lg";
+  disabled: boolean;
   unit: PeriodUnit;
   units: readonly PeriodUnit[];
   /** `null` until today is known, where nobody has said another. */
