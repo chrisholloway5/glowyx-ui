@@ -6,7 +6,8 @@ function App() {
   const [size, setSize] = useState("");
   const [added, setAdded] = useState("");
   return (
-    <div style={{ width: 300 }}>
+    // It takes the room there is, also where a row or a column of the page doesn't stretch it.
+    <div style={{ width: 300, display: "flex", flexDirection: "column", alignItems: "start" }}>
       <BundlePicker currency="EUR" locale="en-IE" defaultValue={["b", "c", "d", "e"]}>
         <BundlePickerItem value="a" name="Lamp" price="40.00" required />
         <BundlePickerItem value="b" name="Bulb" price="6.00" href="#bulb" />

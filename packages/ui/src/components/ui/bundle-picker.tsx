@@ -281,7 +281,7 @@ const Picker = forwardRef<HTMLFieldSetElement, Omit<BundlePickerProps, "currency
         // Not taken out of the page: the items have to stay to say when there are two.
         hidden={rules.size === 1}
         className={cn(
-          "@container/bundle relative m-0 min-w-0 gap-4 border-0 p-0 text-foreground [[hidden]]:hidden",
+          "@container/bundle relative m-0 w-full min-w-0 gap-4 border-0 p-0 text-foreground [[hidden]]:hidden",
           className,
         )}
         {...props}
@@ -428,7 +428,7 @@ export const BundlePickerItem = forwardRef<HTMLDivElement, BundlePickerItemProps
           <a
             data-slot="bundle-picker-link"
             href={href}
-            className="rounded-sm text-inherit underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+            className="rounded-sm text-inherit underline-offset-4 hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
           >
             {name}
           </a>
@@ -447,7 +447,8 @@ export const BundlePickerItem = forwardRef<HTMLDivElement, BundlePickerItemProps
         className={isRow ? "font-normal" : "shrink-0 text-end font-normal"}
       />
     );
-    const press = disabled || required || bundle.disabled ? "" : "cursor-pointer";
+    const press =
+      disabled || required || bundle.disabled ? "" : "cursor-(--glowyx-cursor-action,pointer)";
     const noteNode = hasNote && (
       <span
         id={`${id}-note`}
