@@ -1,0 +1,14 @@
+{
+  "id": "thermometer-down",
+  "title": "Thermometer with arrow down",
+  "category": "medicine",
+  "tags": [
+    "download temperature",
+    "temperature down",
+    "save temperature",
+    "lower temperature",
+    "download fever",
+    "fever down"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-arrow-down" }]
+}

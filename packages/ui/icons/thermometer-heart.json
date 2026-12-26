@@ -1,0 +1,17 @@
+{
+  "id": "thermometer-heart",
+  "title": "Thermometer with heart",
+  "category": "medicine",
+  "tags": [
+    "fundraiser",
+    "loved temperature",
+    "liked temperature",
+    "temperature wishlist",
+    "health temperature",
+    "loved fever",
+    "charity",
+    "collect money",
+    "goal"
+  ],
+  "shapes": [{ "part": "thermometer" }, { "part": "badge-heart" }]
+}
