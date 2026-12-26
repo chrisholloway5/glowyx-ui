@@ -568,9 +568,7 @@ export const QueryGroup = forwardRef<HTMLElement, QueryGroupProps>(function Quer
     cn(
       "grid min-w-0 grid-cols-1 gap-3 border-s-2",
       lines[node.combinator],
-      look === "boxes"
-        ? "rounded-e-lg bg-foreground/4 p-2 @lg/query:p-3 dark:bg-foreground/5"
-        : "ps-2 @lg/query:ps-3",
+      look === "boxes" ? "rounded-e-lg bg-foreground/4 p-2 @lg/query:p-3" : "ps-2 @lg/query:ps-3",
       size === "sm" && "gap-2",
     ),
     {
