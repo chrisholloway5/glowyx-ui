@@ -1206,7 +1206,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Red Hat Display](https://glowyx-ui.com/docs/fonts/font-red-hat-display/) | The headline cut of Red Hat's sans, wide and round with tight spacing. |
 | [Red Hat Mono](https://glowyx-ui.com/docs/fonts/font-red-hat-mono/) | Red Hat's fixed-width face, whose round shapes match its brand sans. |
 | [Red Hat Text](https://glowyx-ui.com/docs/fonts/font-red-hat-text/) | The text cut of Red Hat's brand sans, with open shapes for small sizes. |
-| [Redacted](https://glowyx-ui.com/docs/fonts/font-redacted/) | Every word becomes a black block, for the look of a censored file. |
+| [Redacted](https://glowyx-ui.com/docs/fonts/font-redacted/) | Every word becomes a solid block, for the look of a censored file. |
 | [Reddit Mono](https://glowyx-ui.com/docs/fonts/font-reddit-mono/) | A humanist mono from Reddit, for code between ordinary comments. |
 | [Reddit Sans](https://glowyx-ui.com/docs/fonts/font-reddit-sans/) | A humanist sans for threads and comments, with open, sturdy letters. |
 | [Reem Kufi](https://glowyx-ui.com/docs/fonts/font-reem-kufi/) | A display kufi after the masters of early Quran manuscripts. |

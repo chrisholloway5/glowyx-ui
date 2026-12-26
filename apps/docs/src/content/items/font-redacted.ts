@@ -5,7 +5,7 @@ export default {
   kind: "font",
   id: "font-redacted",
   title: "Redacted",
-  description: "Every word becomes a black block, for the look of a censored file.",
+  description: "Every word becomes a solid block, for the look of a censored file.",
   category: "typography",
   keywords: ["placeholder", "wireframe", "censored", "blocks", "one weight"],
   notes: [stillThere, oneWeight],
