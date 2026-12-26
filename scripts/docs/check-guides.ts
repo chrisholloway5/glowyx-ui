@@ -72,7 +72,7 @@ export const missingStyles = (css: string): string[] =>
   [".bg-primary", "--glow-1:"].filter((text) => !css.includes(text));
 
 /** Runs a line as somebody types it. With no input, a command that asks something fails. */
-function type(line: string, cwd: string): Promise<void> {
+export function type(line: string, cwd: string): Promise<void> {
   console.log(`$ ${line}`);
   return new Promise((resolve, reject) => {
     const child = spawn(line, { cwd, shell: true, stdio: ["ignore", "inherit", "inherit"] });
@@ -81,6 +81,18 @@ function type(line: string, cwd: string): Promise<void> {
       code === 0 ? resolve() : reject(new Error(`exit ${code}: ${line}`)),
     );
   });
+}
+
+/** Packs this checkout's package into a folder, as npm would get it, and gives the file. */
+export async function packPackage(work: string): Promise<string> {
+  await type(
+    `npm pack --silent --ignore-scripts --pack-destination "${work}"`,
+    join(repo, "packages", "ui"),
+  );
+  const tarball = readdirSync(work).find((file) => file.endsWith(".tgz"));
+  if (!tarball) throw new Error("npm pack left no file");
+  // Yarn takes no backslashes.
+  return join(work, tarball).replaceAll("\\", "/");
 }
 
 const cssIn = (folder: string) =>
@@ -140,18 +152,8 @@ async function main() {
   const failed: string[] = [];
   try {
     const base = `http://localhost:${server.port}`;
-    await type(
-      `npm pack --silent --ignore-scripts --pack-destination "${work}"`,
-      join(repo, "packages", "ui"),
-    );
+    const local = { tarball: await packPackage(work), registry: `${base}/r` };
     await type(`node scripts/registry/build.ts --base-url ${base} --out "${work}"`, repo);
-    const tarball = readdirSync(work).find((file) => file.endsWith(".tgz"));
-    if (!tarball) throw new Error("npm pack left no file");
-    // Yarn takes no backslashes.
-    const local = {
-      tarball: join(work, tarball).replaceAll("\\", "/"),
-      registry: `${base}/r`,
-    };
     for (const name of names) {
       const folder = join(work, name);
       mkdirSync(folder);
