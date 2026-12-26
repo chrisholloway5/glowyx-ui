@@ -152,8 +152,16 @@ test("Tab goes from the tools through the preview and out of it again", async ({
   await page.goto(page1);
   await expect(inside(page).locator("main h1")).toBeVisible();
   await page.getByRole("button", { name: "Desktop", exact: true }).focus();
+  const expected = [
+    "Light",
+    ...(isOut(first) ? ["Copy command"] : []),
+    "Open the site",
+    "Home",
+    "the preview",
+    "the preview",
+  ];
   const stops: string[] = [];
-  for (const _ of Array.from({ length: 5 })) {
+  for (const _ of expected) {
     await page.keyboard.press("Tab");
     stops.push(
       await page.evaluate(() => {
@@ -162,7 +170,7 @@ test("Tab goes from the tools through the preview and out of it again", async ({
       }),
     );
   }
-  expect(stops).toEqual(["Light", "Open the site", "Home", "the preview", "the preview"]);
+  expect(stops).toEqual(expected);
   // The arrows go on within a group, and Enter presses.
   await page.getByRole("button", { name: "Light", exact: true }).focus();
   await page.keyboard.press("ArrowRight");

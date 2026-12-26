@@ -3,12 +3,12 @@ import { tradeTitle } from "../../content/families.ts";
 import type { TemplateItem } from "../../content/item.ts";
 import { itemHref } from "../../content/kinds.ts";
 import { sourceUrl } from "../../content/site.ts";
+import { presetOf } from "../../content/template-look.ts";
 import {
   isOut,
   liveHref,
   notOutYet,
   pagePicture,
-  presetOf,
   startCommand,
   zipHref,
 } from "../../content/templates.ts";
