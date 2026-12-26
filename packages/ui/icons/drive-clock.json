@@ -1,0 +1,14 @@
+{
+  "id": "drive-clock",
+  "title": "Drive with clock",
+  "category": "hardware",
+  "tags": [
+    "hard drive history",
+    "recent hard drive",
+    "scheduled hard drive",
+    "hard drive time",
+    "disk history",
+    "recent disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-clock" }]
+}

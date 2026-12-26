@@ -1,0 +1,14 @@
+{
+  "id": "drive-drop",
+  "title": "Drive with drop",
+  "category": "hardware",
+  "tags": [
+    "hard drive water",
+    "wet hard drive",
+    "hard drive moisture",
+    "hard drive liquid",
+    "disk water",
+    "wet disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-drop" }]
+}

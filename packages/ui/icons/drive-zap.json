@@ -1,0 +1,14 @@
+{
+  "id": "drive-zap",
+  "title": "Drive with bolt",
+  "category": "hardware",
+  "tags": [
+    "fast hard drive",
+    "instant hard drive",
+    "hard drive power",
+    "hard drive automation",
+    "fast disk",
+    "instant disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-bolt" }]
+}

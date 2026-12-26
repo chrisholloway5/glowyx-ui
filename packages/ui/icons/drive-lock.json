@@ -1,0 +1,14 @@
+{
+  "id": "drive-lock",
+  "title": "Drive with lock",
+  "category": "hardware",
+  "tags": [
+    "private hard drive",
+    "locked hard drive",
+    "protected hard drive",
+    "secure hard drive",
+    "private disk",
+    "locked disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-lock" }]
+}

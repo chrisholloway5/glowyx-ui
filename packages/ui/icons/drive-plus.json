@@ -1,0 +1,14 @@
+{
+  "id": "drive-plus",
+  "title": "Drive with plus",
+  "category": "hardware",
+  "tags": [
+    "add hard drive",
+    "new hard drive",
+    "create hard drive",
+    "extra hard drive",
+    "add disk",
+    "new disk"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-plus" }]
+}

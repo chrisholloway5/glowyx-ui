@@ -1,0 +1,14 @@
+{
+  "id": "drive-up",
+  "title": "Drive with arrow up",
+  "category": "hardware",
+  "tags": [
+    "upload hard drive",
+    "hard drive up",
+    "send hard drive",
+    "raise hard drive",
+    "upload disk",
+    "disk up"
+  ],
+  "shapes": [{ "part": "drive-beside" }, { "part": "badge-arrow-up" }]
+}
