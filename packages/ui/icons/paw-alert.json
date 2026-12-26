@@ -1,0 +1,14 @@
+{
+  "id": "paw-alert",
+  "title": "Paw with alert",
+  "category": "animals",
+  "tags": [
+    "pet warning",
+    "pet problem",
+    "pet error",
+    "check pet",
+    "animal warning",
+    "animal problem"
+  ],
+  "shapes": [{ "part": "paw" }, { "part": "badge-alert" }]
+}

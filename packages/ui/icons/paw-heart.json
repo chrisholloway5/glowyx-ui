@@ -1,0 +1,7 @@
+{
+  "id": "paw-heart",
+  "title": "Paw with heart",
+  "category": "animals",
+  "tags": ["loved pet", "liked pet", "pet wishlist", "health pet", "loved animal", "liked animal"],
+  "shapes": [{ "part": "paw" }, { "part": "badge-heart" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "paw-star",
+  "title": "Paw with star",
+  "category": "animals",
+  "tags": [
+    "favorite pet",
+    "featured pet",
+    "best pet",
+    "rate pet",
+    "favorite animal",
+    "featured animal"
+  ],
+  "shapes": [{ "part": "paw" }, { "part": "badge-star" }]
+}
