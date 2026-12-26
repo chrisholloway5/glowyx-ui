@@ -10,12 +10,13 @@ import {
   OrderSummaryTotal,
   useNow,
 } from "glowyx-ui";
-import { type Ref, useEffect, useState } from "react";
+import type { Ref } from "react";
 import { hours, kitchen, money } from "@/content/house";
-import { order as words } from "@/content/words";
+import { lookUp, order as words } from "@/content/words";
 import { clockOf, sayNear } from "@/lib/moments";
 import { dishOf, priceOfLine } from "@/lib/orders";
-import { findOrder, type Order } from "@/lib/server";
+import { findOrder } from "@/lib/server";
+import { useLookUp } from "@/lib/use-look-up";
 import { PageHead } from "./page-head";
 
 const MINUTE = 60_000;
@@ -23,31 +24,35 @@ const MINUTE = 60_000;
 export interface OrderKeptProps {
   code: string;
   titleRef: Ref<HTMLHeadingElement>;
+  /** After a press whose button is gone, and the focus with it. */
+  focusTitle: () => void;
   onAgain: () => void;
 }
 
 /** Where an order stands: the minute at which it comes, what happens until then, and what it costs. */
-export function OrderKept({ code, titleRef, onAgain }: OrderKeptProps) {
-  const [order, setOrder] = useState<Order | null>();
+export function OrderKept({ code, titleRef, focusTitle, onAgain }: OrderKeptProps) {
+  const { found: order, failed, retry } = useLookUp(findOrder, code);
   const now = useNow() ?? 0;
 
-  useEffect(() => {
-    const control = new AbortController();
-    findOrder(code, control.signal).then(setOrder, () => {
-      if (!control.signal.aborted) setOrder(null);
-    });
-    return () => control.abort();
-  }, [code]);
-
   if (!order || !now) {
+    const [title, text] = failed
+      ? [lookUp.failed, lookUp.failedText]
+      : order === null
+        ? [words.status.lost, words.status.lostText]
+        : [words.status.looking];
     return [
-      <PageHead
-        key="head"
-        title={order === null ? words.status.lost : words.status.looking}
-        text={order === null ? words.status.lostText : undefined}
-        titleRef={titleRef}
-        live
-      >
+      <PageHead key="head" title={title} text={text} titleRef={titleRef} live>
+        {failed && (
+          <Button
+            className="mt-8"
+            onClick={() => {
+              retry();
+              focusTitle();
+            }}
+          >
+            {lookUp.retry}
+          </Button>
+        )}
         {order === null && (
           <Button className="mt-8" onClick={onAgain}>
             {words.status.again}

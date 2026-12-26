@@ -31,6 +31,7 @@ import { useNewView } from "@/lib/use-new-view";
 import { useWhenIdle } from "@/lib/use-when-idle";
 import { GuestFields } from "./guest-fields";
 import { PageHead } from "./page-head";
+import { WithoutScripts } from "./without-scripts";
 
 /** Seen after a table was taken, so it comes after the page. */
 const kept = () => import("./booking-kept");
@@ -51,8 +52,9 @@ const fields = {
 /** The page on which people book: the form, or the booking that the address names. */
 export function BookingDesk() {
   const [{ day, booking: code }, setPlace] = useAddressState(fields, { history: "push" });
-  /** A booking that somebody wants at another time. */
+  /** A booking that somebody wants at another time. The browser's Back leaves it as it is. */
   const [moving, setMoving] = useState<Booking | null>(null);
+  if (moving && moving.code !== code) setMoving(null);
   const [wasMoved, setWasMoved] = useState(false);
   const isKept = code !== "" && moving === null;
   const { titleRef, focusTitle } = useNewView(isKept ? "kept" : moving ? "move" : "form");
@@ -65,7 +67,7 @@ export function BookingDesk() {
         code={code}
         wasMoved={wasMoved}
         titleRef={titleRef}
-        onGiven={focusTitle}
+        focusTitle={focusTitle}
         onMove={setMoving}
         onAgain={() => setPlace({ booking: "", day: null })}
       />
@@ -78,6 +80,7 @@ export function BookingDesk() {
         text={words.text}
         titleRef={titleRef}
       />
+      <WithoutScripts />
       <BookingForm
         key={moving?.code ?? "new"}
         day={moving ? dayOf(moving.start) : day}
@@ -185,7 +188,7 @@ function BookingForm({ day: asked, moving, onStay, onDone }: BookingFormProps) {
   }
 
   return (
-    <div className="mx-auto grid max-w-2xl gap-12 px-4 pb-24">
+    <div className="mx-auto grid max-w-2xl gap-12 px-4 pb-24 noscript:hidden">
       <Question id={`${id}-people`} title={words.people}>
         <ChoiceChips
           aria-labelledby={`${id}-people`}

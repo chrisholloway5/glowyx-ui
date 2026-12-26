@@ -3,14 +3,14 @@ import { type RefCallback, useCallback, useEffect, useRef } from "react";
 export interface NewView {
   /** For the title of each view. */
   titleRef: RefCallback<HTMLHeadingElement>;
-  /** For a view whose title changes after a press that takes its own button away. */
+  /** For a view that stays, but whose title changes after a press that takes its own button away. */
   focusTitle: () => void;
 }
 
 /**
  * For a page that shows something else after a press, without another address being loaded: it begins at the top
- * again, and the focus goes to the new title, so that a screen reader reads on from there. The title may come a
- * moment later, when the code of its view is there.
+ * again, and the focus goes to the new title, so that a screen reader reads on from there and everybody sees what
+ * became of their press. The title may come a moment later, when the code of its view is there.
  */
 export function useNewView(view: string): NewView {
   const title = useRef<HTMLHeadingElement>(null);
@@ -18,6 +18,7 @@ export function useNewView(view: string): NewView {
   const isAwaited = useRef(false);
 
   const focusTitle = useCallback(() => {
+    window.scrollTo(0, 0);
     isAwaited.current = title.current === null;
     title.current?.focus({ preventScroll: true });
   }, []);
@@ -32,7 +33,6 @@ export function useNewView(view: string): NewView {
   useEffect(() => {
     if (last.current === view) return;
     last.current = view;
-    window.scrollTo(0, 0);
     focusTitle();
   }, [view, focusTitle]);
   return { titleRef, focusTitle };

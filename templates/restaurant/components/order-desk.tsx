@@ -15,7 +15,7 @@ import {
 import { ShoppingBasket } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
-import { card, type Dish } from "@/content/house";
+import { card, type Dish, kitchen } from "@/content/house";
 import { pages } from "@/content/site";
 import { order as words } from "@/content/words";
 import { useBasket } from "@/lib/basket";
@@ -27,6 +27,7 @@ import { useWhenIdle } from "@/lib/use-when-idle";
 import { AllergenLine } from "./allergen-line";
 import { DishLine } from "./dish-line";
 import { PageHead } from "./page-head";
+import { WithoutScripts } from "./without-scripts";
 
 /** What only a press brings to light comes after the page, so that the dishes are there sooner on a slow phone. */
 const parts = {
@@ -68,7 +69,7 @@ function itemOf(line: Line): CartItem {
     quantity: line.quantity,
     price: priceOfLine(line),
     options,
-    max: 20,
+    max: kitchen.most,
   };
 }
 
@@ -86,7 +87,7 @@ export function OrderDesk() {
   /** What was taken out, for the cart's Undo. */
   const taken = useRef(new Map<string, Line>());
   const view = order ? "order" : step === "checkout" && lines.length > 0 ? "checkout" : "dishes";
-  const { titleRef } = useNewView(view);
+  const { titleRef, focusTitle } = useNewView(view);
   useWhenIdle(loadParts);
 
   if (view === "order") {
@@ -95,6 +96,7 @@ export function OrderDesk() {
         key={order}
         code={order}
         titleRef={titleRef}
+        focusTitle={focusTitle}
         onAgain={() => setPlace({ order: "" })}
       />
     );
@@ -176,7 +178,7 @@ export function OrderDesk() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="mt-0.5"
+                      className="mt-0.5 noscript:hidden"
                       aria-label={words.addNamed(dish.name)}
                       aria-haspopup={dish.home?.length ? "dialog" : undefined}
                       onClick={() => (dish.home?.length ? setOpen(dish) : put(dish, {}, 1))}
@@ -189,7 +191,8 @@ export function OrderDesk() {
             </section>
           ))}
         </div>
-        <aside aria-label={words.basket} className="hidden lg:block">
+        <WithoutScripts />
+        <aside aria-label={words.basket} className="hidden lg:block noscript:hidden">
           <div className="sticky top-6">
             <div className="rounded-2xl border border-border bg-card p-5">{basket("page")}</div>
             {isPretend && (

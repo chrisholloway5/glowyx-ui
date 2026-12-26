@@ -13,14 +13,16 @@ import {
   Button,
   CopyButton,
   InlineMessage,
+  useNow,
 } from "glowyx-ui";
-import { type Ref, useEffect, useState } from "react";
+import { type Ref, useState } from "react";
 import { hours, tables } from "@/content/house";
 import { bookingAt, site } from "@/content/site";
-import { book } from "@/content/words";
+import { book, lookUp } from "@/content/words";
 import { calendarDomain, whereWeAre } from "@/lib/calendar";
 import { clockOf, dayOf, sayDay } from "@/lib/moments";
 import { type Booking, cancelBooking, findBooking } from "@/lib/server";
+import { useLookUp } from "@/lib/use-look-up";
 import { LeaderLine } from "./leader-line";
 import { PageHead } from "./page-head";
 import { SupperCard } from "./supper-card";
@@ -33,8 +35,8 @@ export interface BookingKeptProps {
   wasMoved: boolean;
   titleRef: Ref<HTMLHeadingElement>;
   onMove: (booking: Booking) => void;
-  /** The table was given back. The button that asked is gone, and the focus with it. */
-  onGiven: () => void;
+  /** After a press whose button is gone, and the focus with it. */
+  focusTitle: () => void;
   onAgain: () => void;
 }
 
@@ -61,31 +63,39 @@ export function BookingKept({
   code,
   wasMoved,
   titleRef,
+  focusTitle,
   onMove,
-  onGiven,
   onAgain,
 }: BookingKeptProps) {
-  const [booking, setBooking] = useState<Booking | null>();
+  const { found: booking, setFound, failed: isUnanswered, retry } = useLookUp(findBooking, code);
   const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    const control = new AbortController();
-    findBooking(code, control.signal).then(setBooking, () => {
-      if (!control.signal.aborted) setBooking(null);
-    });
-    return () => control.abort();
-  }, [code]);
+  const now = useNow();
 
   const isThere = booking && !booking.cancelled;
+  // Then there is nothing left to move or to give back.
+  const isOver = isThere && now !== null && new Date(endOf(booking)).getTime() <= now;
   const [title, text] = isThere
-    ? [wasMoved ? words.moved : words.title]
+    ? [isOver ? words.past : wasMoved ? words.moved : words.title]
     : booking
       ? [words.gone, words.goneText]
       : booking === null
         ? [words.lost, words.lostText]
-        : [words.looking];
+        : isUnanswered
+          ? [lookUp.failed, lookUp.failedText]
+          : [words.looking];
   const head = (
     <PageHead key="head" title={title} text={text} titleRef={titleRef} live>
+      {isUnanswered && (
+        <Button
+          className="mt-8"
+          onClick={() => {
+            retry();
+            focusTitle();
+          }}
+        >
+          {lookUp.retry}
+        </Button>
+      )}
       {!isThere && booking !== undefined && (
         <Button className="mt-8" onClick={onAgain}>
           {words.again}
@@ -122,36 +132,48 @@ export function BookingKept({
         </div>
       </SupperCard>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Button variant="outline" onClick={() => onMove(booking)}>
-          {words.move}
-        </Button>
-        <AlertDialog>
-          <AlertDialogTrigger render={<Button variant="ghost" />}>{words.give}</AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>{words.sure}</AlertDialogTitle>
-              <AlertDialogDescription>{words.sureText}</AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogClose render={<Button variant="outline" />}>{words.no}</AlertDialogClose>
-              <AlertDialogClose
-                render={<Button />}
-                onClick={async () => {
-                  setFailed(false);
-                  try {
-                    await cancelBooking(code);
-                    setBooking({ ...booking, cancelled: true });
-                    onGiven();
-                  } catch {
-                    setFailed(true);
-                  }
-                }}
-              >
-                {words.yes}
-              </AlertDialogClose>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        {isOver ? (
+          <Button variant="outline" onClick={onAgain}>
+            {words.again}
+          </Button>
+        ) : (
+          <>
+            <Button variant="outline" onClick={() => onMove(booking)}>
+              {words.move}
+            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger render={<Button variant="ghost" />}>
+                {words.give}
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>{words.sure}</AlertDialogTitle>
+                  <AlertDialogDescription>{words.sureText}</AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogClose render={<Button variant="outline" />}>
+                    {words.no}
+                  </AlertDialogClose>
+                  <AlertDialogClose
+                    render={<Button />}
+                    onClick={async () => {
+                      setFailed(false);
+                      try {
+                        await cancelBooking(code);
+                        setFound({ ...booking, cancelled: true });
+                        focusTitle();
+                      } catch {
+                        setFailed(true);
+                      }
+                    }}
+                  >
+                    {words.yes}
+                  </AlertDialogClose>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </>
+        )}
       </div>
       <InlineMessage tone="error" live="polite" className="mt-4 justify-center">
         {failed && book.notReached}

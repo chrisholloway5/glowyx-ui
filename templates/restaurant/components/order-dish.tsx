@@ -7,7 +7,6 @@ import {
   type AddOnPickerActions,
   type AddOnPickerValue,
   Button,
-  euAllergens,
   QuantityStepper,
   ResponsiveDialog,
   ResponsiveDialogBody,
@@ -18,8 +17,8 @@ import {
   ResponsiveDialogTitle,
 } from "glowyx-ui";
 import { useRef, useState } from "react";
-import type { Dish } from "@/content/house";
-import { menu, order as words } from "@/content/words";
+import { type Dish, kitchen } from "@/content/house";
+import { allergens, menu, order as words } from "@/content/words";
 import { priceOfLine } from "@/lib/orders";
 import { priceOf } from "@/lib/prices";
 
@@ -61,11 +60,6 @@ const firstOf = ({ home = [] }: Dish): AddOnPickerValue =>
     ),
   );
 
-const names = (contains: readonly string[]) =>
-  contains
-    .map((id) => euAllergens.find((each) => each.id === id)?.label.toLowerCase() ?? id)
-    .join(", ");
-
 function Choices({
   dish,
   onAdd,
@@ -93,7 +87,7 @@ function Choices({
                   value={option}
                   label={label}
                   price={price}
-                  detail={contains && menu.contains(names(contains))}
+                  detail={contains && menu.contains(contains.map((id) => allergens[id]).join(", "))}
                 />
               ))}
             </AddOnGroup>
@@ -105,7 +99,7 @@ function Choices({
           value={quantity}
           onValueChange={setQuantity}
           itemName={dish.name}
-          max={20}
+          max={kitchen.most}
           size="lg"
         />
         <Button

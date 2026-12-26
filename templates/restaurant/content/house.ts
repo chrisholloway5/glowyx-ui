@@ -75,6 +75,8 @@ export const kitchen = {
   driving: 20,
   /** One can choose among times that are so many minutes apart. */
   every: 15,
+  /** So many of one dish at the most in an order. More than that call the house. */
+  most: 20,
   delivery: {
     price: 3.5,
     /** From this sum on it costs nothing. */

@@ -173,9 +173,11 @@ export async function bookTable(request: BookingRequest, code?: string): Promise
   return booking;
 }
 
+/** `null` when there is none with this code. If nothing answers, throw: the page then offers to try again. */
 export async function findBooking(code: string, signal?: AbortSignal): Promise<Booking | null> {
-  await answer("", signal);
-  return read<Booking>(BOOKINGS).find((each) => each.code === code) ?? null;
+  const booking = read<Booking>(BOOKINGS).find((each) => each.code === code) ?? null;
+  await answer(booking?.email, signal);
+  return booking;
 }
 
 /** Gives a table back. */
@@ -225,7 +227,9 @@ export async function placeOrder(
   return { order };
 }
 
+/** The same for an order. */
 export async function findOrder(code: string, signal?: AbortSignal): Promise<Order | null> {
-  await answer("", signal);
-  return read<Order>(ORDERS).find((each) => each.code === code) ?? null;
+  const order = read<Order>(ORDERS).find((each) => each.code === code) ?? null;
+  await answer(order?.email, signal);
+  return order;
 }

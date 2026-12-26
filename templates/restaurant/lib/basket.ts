@@ -1,19 +1,24 @@
 import { useRemembered } from "glowyx-ui";
 import { useCallback } from "react";
+import { kitchen } from "@/content/house";
 import { chosenOf, dishOf, type Line } from "./orders";
+
+const atMost = (quantity: number) => Math.min(quantity, kitchen.most);
 
 /** What was stored may be older than the card: a dish that isn't on it any more is left out. */
 function parse(raw: unknown): Line[] | undefined {
   if (!Array.isArray(raw)) return undefined;
-  return raw.filter(
-    (line): line is Line =>
-      typeof line?.id === "string" &&
-      typeof line.choices === "object" &&
-      line.choices !== null &&
-      Number.isInteger(line.quantity) &&
-      line.quantity > 0 &&
-      dishOf(line) !== undefined,
-  );
+  return raw
+    .filter(
+      (line): line is Line =>
+        typeof line?.id === "string" &&
+        typeof line.choices === "object" &&
+        line.choices !== null &&
+        Number.isInteger(line.quantity) &&
+        line.quantity > 0 &&
+        dishOf(line) !== undefined,
+    )
+    .map((line) => ({ ...line, quantity: atMost(line.quantity) }));
 }
 
 /** The same dish with the same choices is one line, however often it was added. */
@@ -40,7 +45,7 @@ export function useBasket() {
       setValue((last) =>
         last.some((line) => line.id === id)
           ? last.map((line) =>
-              line.id === id ? { ...line, quantity: line.quantity + quantity } : line,
+              line.id === id ? { ...line, quantity: atMost(line.quantity + quantity) } : line,
             )
           : [...last, { id, dish, choices, quantity }],
       );
