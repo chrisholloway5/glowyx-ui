@@ -248,8 +248,10 @@ async function tryAlone(names: readonly string[], packages: string, lint = false
   expectAsked(names, npm.asked());
   const { drawn } = writeMain(app, names);
   say(`${names.join(", ")}: alone with ${drawn} examples`);
+  // An item that is only a stylesheet brings nothing to lint, which ESLint takes for a mistake.
+  const code = [...servedFiles(names, served, folders).keys()].some((path) => /\.tsx?$/.test(path));
   await together([
-    ...(lint ? [() => lintInstalled(app)] : []),
+    ...(lint && code ? [() => lintInstalled(app)] : []),
     () => typecheck(app),
     () => buildApp(app),
   ]);
