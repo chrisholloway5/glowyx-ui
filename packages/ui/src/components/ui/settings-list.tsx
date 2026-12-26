@@ -463,7 +463,7 @@ export const SettingsRowControl = forwardRef<HTMLElement, SettingsRowControlProp
         controlPlace,
         controlSides[isLink && side === "auto" ? "end" : side],
         // These two are as wide as they are allowed to be. In :where, so that a class of theirs wins.
-        "[:where(&>[data-slot=number-field])]:max-w-36 @min-[24rem]/settings-row:[:where(&>[data-slot=slider])]:min-w-40",
+        "[:where(&)>:where([data-slot=number-field])]:max-w-36 @min-[24rem]/settings-row:[:where(&)>:where([data-slot=slider])]:min-w-40",
         isLink && "wrap-anywhere text-end text-muted-foreground text-sm",
       ),
       isLink ? { ...props, id: row?.valueId } : props,

@@ -131,8 +131,8 @@ export const ExpandingCardPreview = forwardRef<HTMLElement, ExpandingCardPreview
         "data-away:opacity-0",
         "outline-ring has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-(length:--glowyx-ring-width,3px) has-[[data-slot=expanding-card-trigger]:focus-visible]:outline-offset-2",
         // Other links and buttons lie above the surface that opens the view.
-        "[:where(&_:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:relative",
-        "[:where(&_:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:z-2",
+        "[:where(&)_:where(:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:relative",
+        "[:where(&)_:where(:is(a,button,input,select,textarea,summary,label):not([data-slot=expanding-card-trigger]))]:z-2",
       ),
       props,
       useMergedRefs<HTMLElement>(ref, card),

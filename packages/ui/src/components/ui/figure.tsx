@@ -33,8 +33,8 @@ export type FigureProps = FigureOwnProps & PartProps<"figure">;
 const alignClasses = {
   start: "",
   center:
-    "[:where(&>*):not(br)]:mx-auto [:where(&>[data-slot=figure-caption]):not(br)]:text-center",
-  end: "[:where(&>*):not(br)]:ms-auto [:where(&>[data-slot=figure-caption]):not(br)]:text-end",
+    "[:where(&)>:not(br)]:mx-auto [:where(&)>:where([data-slot=figure-caption]):not(br)]:text-center",
+  end: "[:where(&)>:not(br)]:ms-auto [:where(&)>:where([data-slot=figure-caption]):not(br)]:text-end",
 } as const;
 
 /** Its margins are half of what it is wider than the text, on both sides. */
@@ -45,7 +45,7 @@ const widthClasses = {
 } as const;
 
 const below =
-  "[:where(&>[data-slot=figure-caption]):not(br)]:mt-3 [:where(&>[data-slot=figure-caption]:first-child):not(br)]:mt-0 [:where(&>[data-slot=figure-caption]:first-child):not(br)]:mb-3";
+  "[:where(&)>:where([data-slot=figure-caption]):not(br)]:mt-3 [:where(&)>:where([data-slot=figure-caption]:first-child):not(br)]:mt-0 [:where(&)>:where([data-slot=figure-caption]:first-child):not(br)]:mb-3";
 
 /**
  * A row that breaks by the figure's own width: under 30rem the bases are far too wide for one line,
@@ -54,8 +54,8 @@ const below =
  */
 const beside = [
   "flex flex-wrap items-end gap-x-6 gap-y-3",
-  "[:where(&>*):not(br)]:min-w-0 [:where(&>*):not(br)]:max-w-full [:where(&>*):not(br)]:grow-[5] [:where(&>*):not(br)]:basis-[calc((30rem-100%)*999)]",
-  "[:where(&>[data-slot=figure-caption]):not(br)]:grow-[2]",
+  "[:where(&)>:not(br)]:min-w-0 [:where(&)>:not(br)]:max-w-full [:where(&)>:not(br)]:grow-[5] [:where(&)>:not(br)]:basis-[calc((30rem-100%)*999)]",
+  "[:where(&)>:where([data-slot=figure-caption]):not(br)]:grow-[2]",
 ].join(" ");
 
 /**
@@ -68,11 +68,11 @@ const beside = [
 const overlay = [
   "@container/figure relative",
   below,
-  "not-print:not-forced-colors:@[30rem]/figure:[:where(&>[data-slot=figure-caption]:not([data-long])):not(br)]:absolute not-print:not-forced-colors:@[30rem]/figure:[:where(&>[data-slot=figure-caption]:not([data-long])):not(br)]:inset-x-0 not-print:not-forced-colors:@[30rem]/figure:[:where(&>[data-slot=figure-caption]:not([data-long])):not(br)]:bottom-0",
-  "not-print:not-forced-colors:@[30rem]/figure:[:where(&>[data-slot=figure-caption]:not([data-long])):not(br)]:m-0 not-print:not-forced-colors:@[30rem]/figure:[:where(&>[data-slot=figure-caption]:not([data-long])):not(br)]:px-5 not-print:not-forced-colors:@[30rem]/figure:[:where(&>[data-slot=figure-caption]:not([data-long])):not(br)]:pt-14 not-print:not-forced-colors:@[30rem]/figure:[:where(&>[data-slot=figure-caption]:not([data-long])):not(br)]:pb-4",
-  "not-print:not-forced-colors:@[30rem]/figure:[:where(&>[data-slot=figure-caption]:not([data-long])):not(br)]:[--glowyx-figure-text:white] not-print:not-forced-colors:@[30rem]/figure:[:where(&>[data-slot=figure-caption]:not([data-long])):not(br)]:bg-[linear-gradient(to_top,rgb(0_0_0/0.8),rgb(0_0_0/0.6)_calc(100%-3.5rem),rgb(0_0_0/0.2)_calc(100%-1.5rem),transparent)]",
+  "not-print:not-forced-colors:@[30rem]/figure:[:where(&)>:where([data-slot=figure-caption]:not([data-long])):not(br)]:absolute not-print:not-forced-colors:@[30rem]/figure:[:where(&)>:where([data-slot=figure-caption]:not([data-long])):not(br)]:inset-x-0 not-print:not-forced-colors:@[30rem]/figure:[:where(&)>:where([data-slot=figure-caption]:not([data-long])):not(br)]:bottom-0",
+  "not-print:not-forced-colors:@[30rem]/figure:[:where(&)>:where([data-slot=figure-caption]:not([data-long])):not(br)]:m-0 not-print:not-forced-colors:@[30rem]/figure:[:where(&)>:where([data-slot=figure-caption]:not([data-long])):not(br)]:px-5 not-print:not-forced-colors:@[30rem]/figure:[:where(&)>:where([data-slot=figure-caption]:not([data-long])):not(br)]:pt-14 not-print:not-forced-colors:@[30rem]/figure:[:where(&)>:where([data-slot=figure-caption]:not([data-long])):not(br)]:pb-4",
+  "not-print:not-forced-colors:@[30rem]/figure:[:where(&)>:where([data-slot=figure-caption]:not([data-long])):not(br)]:[--glowyx-figure-text:white] not-print:not-forced-colors:@[30rem]/figure:[:where(&)>:where([data-slot=figure-caption]:not([data-long])):not(br)]:bg-[linear-gradient(to_top,rgb(0_0_0/0.8),rgb(0_0_0/0.6)_calc(100%-3.5rem),rgb(0_0_0/0.2)_calc(100%-1.5rem),transparent)]",
   // The corners of our Image, unless it has none.
-  "has-[[data-slot=image][data-shape=rounded]]:[:where(&>[data-slot=figure-caption]):not(br)]:rounded-b-xl",
+  "has-[[data-slot=image][data-shape=rounded]]:[:where(&)>:where([data-slot=figure-caption]):not(br)]:rounded-b-xl",
 ].join(" ");
 
 /**

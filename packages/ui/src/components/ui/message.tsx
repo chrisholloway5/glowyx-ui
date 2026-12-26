@@ -376,7 +376,7 @@ export const MessageContent = forwardRef<HTMLElement, MessageContentProps>(funct
             ? "min-h-[calc(1.6em+1rem)] min-w-[calc(1.6em+1rem)]"
             : "min-h-[calc(1.6em+1.25rem)] min-w-[calc(1.6em+1.25rem)]",
       // What people write in Markdown can be wider than the column.
-      "[:where(&_pre)]:overflow-x-auto [:where(&_:is(img,video))]:max-w-full",
+      "[:where(&)_:where(pre)]:overflow-x-auto [:where(&)_:where(img,video)]:max-w-full",
     ),
     props,
     ref,

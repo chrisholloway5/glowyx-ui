@@ -392,7 +392,7 @@ export const AuthLegal = forwardRef<HTMLElement, AuthLegalProps>(function AuthLe
     "auth-legal",
     cn(
       "wrap-anywhere max-w-88 text-pretty text-start text-muted-foreground text-xs leading-5 group-data-[align=center]/auth-page:text-balance group-data-[align=center]/auth-page:text-center",
-      "[:where(&_a:not([data-slot],.glowyx))]:text-inherit [:where(&_a:not([data-slot],.glowyx))]:underline [:where(&_a:not([data-slot],.glowyx))]:underline-offset-4",
+      "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",
     ),
     props,
     ref,

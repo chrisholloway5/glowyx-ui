@@ -857,7 +857,7 @@ const Row = forwardRef<HTMLElement, ListboxItemProps & { label: string }>(functi
             <span
               aria-hidden="true"
               data-slot="listbox-item-icon"
-              className="flex h-lh shrink-0 items-center text-muted-foreground [:where(&>svg)]:size-4"
+              className="flex h-lh shrink-0 items-center text-muted-foreground [:where(&)>:where(svg)]:size-4"
             >
               {icon}
             </span>
@@ -906,7 +906,7 @@ export const ListboxItemIndicator = forwardRef<HTMLElement, ListboxItemIndicator
       "listbox-item-indicator",
       mark === "checkbox"
         ? cn(choiceClasses.mark.square, "mt-[calc((1lh-1rem)/2)]")
-        : "absolute end-2 flex h-lh w-4 items-center justify-center [:where(&>svg)]:size-4",
+        : "absolute end-2 flex h-lh w-4 items-center justify-center [:where(&)>:where(svg)]:size-4",
       { ...props, children: selected ? children : null },
       ref,
       { "aria-hidden": true },

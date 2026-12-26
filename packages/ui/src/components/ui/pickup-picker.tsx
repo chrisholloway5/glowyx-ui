@@ -630,7 +630,7 @@ function PlaceAddress({ place, id }: { place: PickupPlace; id?: string }) {
  * that a class such as `absolute` on it wins.
  */
 const lifted =
-  "[:where(&_:is(a,button,input,select,textarea,summary,label,[role=button],[role=link]):not([data-slot=radio-group-item]))]:relative [:where(&_:is(a,button,input,select,textarea,summary,label,[role=button],[role=link]):not([data-slot=radio-group-item]))]:z-2";
+  "[:where(&)_:where(:is(a,button,input,select,textarea,summary,label,[role=button],[role=link]):not([data-slot=radio-group-item]))]:relative [:where(&)_:where(:is(a,button,input,select,textarea,summary,label,[role=button],[role=link]):not([data-slot=radio-group-item]))]:z-2";
 
 export interface PickupPickerItemOwnProps {
   /** The place that is drawn, as it is in `places`. */

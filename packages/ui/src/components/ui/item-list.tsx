@@ -293,7 +293,7 @@ export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
         // The row shows the focus, inside itself: a card would cut it off. The line under the title says that
         // it is the title's and no action's.
         "-outline-offset-3 outline-ring has-[[data-slot=item-title]:focus-visible]:outline-(length:--glowyx-ring-width,3px)",
-        "[:where(&_:is(a,button,input,select,textarea,summary,label,[role=button],[role=checkbox],[role=switch],[role=radio]):not([data-slot=item-title]))]:relative [:where(&_:is(a,button,input,select,textarea,summary,label,[role=button],[role=checkbox],[role=switch],[role=radio]):not([data-slot=item-title]))]:z-1",
+        "[:where(&)_:where(:is(a,button,input,select,textarea,summary,label,[role=button],[role=checkbox],[role=switch],[role=radio]):not([data-slot=item-title]))]:relative [:where(&)_:where(:is(a,button,input,select,textarea,summary,label,[role=button],[role=checkbox],[role=switch],[role=radio]):not([data-slot=item-title]))]:z-1",
       ],
       press &&
         !disabled &&

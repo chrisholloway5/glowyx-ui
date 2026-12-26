@@ -334,9 +334,9 @@ export const SiteFooterBar = forwardRef<HTMLElement, SiteFooterBarProps>(
       "div",
       "site-footer-bar",
       cn(
-        "flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground wrap-break-word [:where(&>:first-child)]:me-auto [:where(&>*)]:min-w-0",
+        "flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground wrap-break-word [:where(&)>:where(:first-child)]:me-auto [:where(&)>*]:min-w-0",
         // With several links on a phone the copyright has a line of its own, or it would tear them apart.
-        "max-sm:[:where(&:has(>:nth-child(3))>:first-child)]:basis-full",
+        "max-sm:[:where(&:has(>:nth-child(3)))>:where(:first-child)]:basis-full",
         // Below the groups a line sets it apart.
         "[[data-slot=site-footer-main]~&]:mt-10 [[data-slot=site-footer-main]~&]:border-border [[data-slot=site-footer-main]~&]:border-t [[data-slot=site-footer-main]~&]:pt-6",
       ),

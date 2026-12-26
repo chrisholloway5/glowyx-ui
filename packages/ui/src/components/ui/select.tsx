@@ -33,7 +33,7 @@ const scrollArrowClasses =
 // An icon before an option's label: beside it, 16px unless it has a size of its own, and with room
 // for a long word. An option of plain text stays a plain line of text.
 const itemTextClasses =
-  "has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2 has-[>svg]:wrap-anywhere [:where(&>svg)]:size-4 [&>svg]:shrink-0";
+  "has-[>svg]:flex has-[>svg]:items-center has-[>svg]:gap-2 has-[>svg]:wrap-anywhere [:where(&)>:where(svg)]:size-4 [&>svg]:shrink-0";
 
 /** What `onOpenChange` hears when a reset closes the list. It has closed, so there is nothing to call off. */
 function resetDetails(): BaseSelect.Root.OpenChangeEventDetails {

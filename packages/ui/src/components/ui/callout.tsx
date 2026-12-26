@@ -52,10 +52,10 @@ const plainPad = { sm: "py-0.5 ps-3", md: "py-0.5 ps-4", lg: "py-1 ps-5" } as co
 const prose = [
   // The padding looks even only if the first and the last thing bring no margin of their own.
   "[&>:first-child]:mt-0 [&>:last-child]:mb-0",
-  "[:where(&>*+:is(p,ul,ol,dl,pre,blockquote,table))]:mt-2",
-  "[:where(&>:is(ul,ol))]:ps-5 [:where(&>ul)]:list-disc [:where(&>ol)]:list-decimal",
+  "[:where(&)>:where(p,ul,ol,dl,pre,blockquote,table):where(:not(:first-child))]:mt-2",
+  "[:where(&)>:where(ul,ol)]:ps-5 [:where(&)>:where(ul)]:list-disc [:where(&)>:where(ol)]:list-decimal",
   // A wide code block scrolls in the callout instead of widening it.
-  "[:where(&>pre)]:max-w-full [:where(&>pre)]:overflow-x-auto [&_pre]:[overflow-wrap:normal]",
+  "[:where(&)>:where(pre)]:max-w-full [:where(&)>:where(pre)]:overflow-x-auto [&_pre]:[overflow-wrap:normal]",
 ].join(" ");
 
 /**
@@ -116,7 +116,7 @@ export const Callout = forwardRef<HTMLDivElement, CalloutProps>(function Callout
       variant === "plain" ? plainPad[size] : cn("rounded-lg", pad),
       toneSurfaces[variant][tone],
       // The primary colour on a tint can be hard to read, so a link has the text's colour and a line.
-      "[:where(&_a:not([data-slot],.glowyx))]:text-inherit [:where(&_a:not([data-slot],.glowyx))]:underline [:where(&_a:not([data-slot],.glowyx))]:underline-offset-4",
+      "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",
       solid && quietButtonsOnSolid,
     ),
     { ...props, role, children: body },
