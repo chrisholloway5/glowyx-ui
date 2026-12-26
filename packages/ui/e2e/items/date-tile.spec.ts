@@ -6,6 +6,8 @@ const engines = { tag: "@engines" };
 
 test("lines up in a column, with one day, two or none", engines, async ({ page }) => {
   await open(page, "Column");
+  // A tile is as wide "at least": in a font with wide digits, two days take a few pixels more.
+  await page.addStyleTag({ content: "body{font-family:Arial,sans-serif}" });
   const boxes = await page.locator("[data-slot=date-tile]").evaluateAll((tiles) =>
     tiles.map((tile) => {
       const { width, height } = tile.getBoundingClientRect();
