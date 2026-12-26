@@ -4,26 +4,10 @@
   "category": "education",
   "tags": ["laboratory", "research", "biology", "analysis", "science"],
   "shapes": [
-    {
-      "role": "body",
-      "rect": [6.5, 3, 5, 8, 1.5],
-      "turn": [30, 9, 7]
-    },
-    {
-      "role": "line",
-      "line": [7, 10.5, 6.25, 12]
-    },
-    {
-      "role": "line",
-      "path": "M11.25 8.25H12A6.75 6.75 0 0 1 12 21.75"
-    },
-    {
-      "role": "line",
-      "line": [3.75, 17.25, 11.25, 17.25]
-    },
-    {
-      "role": "line",
-      "line": [3.75, 21.75, 20.25, 21.75]
-    }
+    { "role": "body", "rect": [6.5, 3, 5, 8, 1.5], "turn": [30, 9, 7] },
+    { "role": "line", "line": [7, 10.5, 6.25, 12] },
+    { "role": "line", "path": "M11.25 8.25H12A6.75 6.75 0 0 1 12 21.75" },
+    { "role": "line", "line": [3.75, 17.25, 11.25, 17.25] },
+    { "role": "line", "line": [3.75, 21.75, 20.25, 21.75] }
   ]
 }

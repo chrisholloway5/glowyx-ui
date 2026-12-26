@@ -1,0 +1,14 @@
+{
+  "id": "microscope-camera",
+  "title": "Microscope with camera",
+  "category": "science",
+  "tags": [
+    "photo of microscope",
+    "microscope picture",
+    "scan microscope",
+    "microscope snapshot",
+    "photo of research",
+    "research picture"
+  ],
+  "shapes": [{ "part": "microscope-beside" }, { "part": "badge-camera" }]
+}

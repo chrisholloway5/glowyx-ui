@@ -1,0 +1,14 @@
+{
+  "id": "microscope-star",
+  "title": "Microscope with star",
+  "category": "science",
+  "tags": [
+    "favorite microscope",
+    "featured microscope",
+    "best microscope",
+    "rate microscope",
+    "favorite research",
+    "featured research"
+  ],
+  "shapes": [{ "part": "microscope-beside" }, { "part": "badge-star" }]
+}

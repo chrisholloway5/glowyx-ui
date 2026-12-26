@@ -1,0 +1,14 @@
+{
+  "id": "microscope-heart",
+  "title": "Microscope with heart",
+  "category": "science",
+  "tags": [
+    "loved microscope",
+    "liked microscope",
+    "microscope wishlist",
+    "health microscope",
+    "loved research",
+    "liked research"
+  ],
+  "shapes": [{ "part": "microscope-beside" }, { "part": "badge-heart" }]
+}

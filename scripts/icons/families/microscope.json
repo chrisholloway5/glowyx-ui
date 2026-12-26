@@ -1,0 +1,8 @@
+{
+  "id": "microscope",
+  "title": "Microscope",
+  "category": "science",
+  "names": ["microscope", "research"],
+  "shapes": [{ "part": "microscope-beside" }],
+  "badges": ["plus", "check", "x", "alert", "user", "star", "camera", "heart", "zap"]
+}

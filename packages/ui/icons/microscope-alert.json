@@ -1,0 +1,14 @@
+{
+  "id": "microscope-alert",
+  "title": "Microscope with alert",
+  "category": "science",
+  "tags": [
+    "microscope warning",
+    "microscope problem",
+    "microscope error",
+    "check microscope",
+    "research warning",
+    "research problem"
+  ],
+  "shapes": [{ "part": "microscope-beside" }, { "part": "badge-alert" }]
+}

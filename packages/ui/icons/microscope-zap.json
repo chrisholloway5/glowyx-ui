@@ -1,0 +1,14 @@
+{
+  "id": "microscope-zap",
+  "title": "Microscope with bolt",
+  "category": "science",
+  "tags": [
+    "fast microscope",
+    "instant microscope",
+    "microscope power",
+    "microscope automation",
+    "fast research",
+    "instant research"
+  ],
+  "shapes": [{ "part": "microscope-beside" }, { "part": "badge-bolt" }]
+}
