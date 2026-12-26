@@ -134,6 +134,13 @@ describe("rank", () => {
     expect(top(small, "pricing page")?.row[0]).toBe("pricing-plans");
   });
 
+  it("puts a full title first, where a word of it means a kind too", () => {
+    const named: Library = {
+      rows: { icons: [row("file", "File"), row("file-svg", "SVG file")] },
+    };
+    expect(rank(named, "svg file")[0]?.hits.map((hit) => hit.row[1])).toEqual(["SVG file", "File"]);
+  });
+
   it("works before the later files are there", () => {
     const early = { rows: small.rows };
     expect(top(early, "modal")?.row[1]).toBe("Dialog");
