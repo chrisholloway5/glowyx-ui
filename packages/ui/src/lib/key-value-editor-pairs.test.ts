@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { parseEnv, parseHeaders } from "./key-value-editor-parse.js";
+import {
+  mergePairs,
+  type PairRow,
+  parseEnv,
+  parseHeaders,
+  wrongNames,
+} from "./key-value-editor-pairs.js";
 
 const rowsOf = ({ pairs }: ReturnType<typeof parseEnv>) =>
   pairs.map(({ key, value }): [string, string] => [key, value]);
@@ -154,5 +160,111 @@ describe("parseHeaders", () => {
       pairs: [{ key: "Host", value: "example.com" }],
       skipped: 2,
     });
+  });
+});
+
+const row = (id: string, key: string, value = "", more: Partial<PairRow> = {}): PairRow => ({
+  id,
+  key,
+  value,
+  ...more,
+});
+
+describe("mergePairs", () => {
+  const rows = [row("a", "PORT", "1"), row("b", "KEY", "", { locked: true, secret: true })];
+  const ids = () => {
+    let count = 0;
+    return () => {
+      count += 1;
+      return `new-${count}`;
+    };
+  };
+  const options = { isHeader: false, room: 10, empty: "draft" };
+
+  it("gives a name that is there its new value, and puts the others where they were pasted", () => {
+    const pairs = [
+      { key: "HOST", value: "x" },
+      { key: "KEY", value: "k" },
+      { key: "A", value: "1" },
+    ];
+    const merged = mergePairs(rows, 2, pairs, { ...options, newId: ids() });
+    expect(merged.rows).toEqual([
+      rows[0],
+      row("b", "KEY", "k", { secret: true, locked: false }),
+      row("draft", "HOST", "x"),
+      row("new-1", "A", "1"),
+    ]);
+    expect([...merged.added]).toEqual(["draft", "new-1"]);
+    expect(merged.changed).toEqual([rows[1]]);
+  });
+
+  it("takes the place of an empty row, and leaves one alone that has the same value", () => {
+    const all = [row("a", "PORT", "1"), row("draft", ""), row("c", "C", "3")];
+    const pairs = [
+      { key: "PORT", value: "1" },
+      { key: "B", value: "2" },
+    ];
+    const merged = mergePairs(all, 1, pairs, { ...options, newId: ids() });
+    expect(merged.rows).toEqual([all[0], row("draft", "B", "2"), all[2]]);
+    expect(merged.changed).toEqual([]);
+  });
+
+  it("keeps an empty row when nothing new comes", () => {
+    const all = [row("a", "PORT", "1"), row("draft", "")];
+    const merged = mergePairs(all, 1, [{ key: "PORT", value: "2" }], { ...options, newId: ids() });
+    expect(merged.rows).toEqual([row("a", "PORT", "2", { locked: false }), all[1]]);
+  });
+
+  it("takes no more than there is room for", () => {
+    const pairs = ["A", "B", "C"].map((key) => ({ key, value: "" }));
+    const merged = mergePairs(rows, 2, pairs, { ...options, room: 1, newId: ids() });
+    expect(merged.rows).toHaveLength(3);
+    expect(merged.over).toBe(2);
+  });
+
+  it("knows a header whatever its capitals", () => {
+    const all = [row("a", "Accept", "x")];
+    const pairs = [{ key: "accept", value: "y" }];
+    const merged = mergePairs(all, 1, pairs, { ...options, isHeader: true, newId: ids() });
+    expect(merged.rows).toEqual([row("a", "Accept", "y", { locked: false })]);
+  });
+});
+
+describe("wrongNames", () => {
+  const words = { missing: "Enter a name", twice: (key: string) => `${key} is there twice` };
+  const rows = [
+    row("a", "PORT", "1"),
+    row("b", " PORT ", "2"),
+    row("c", "", "3"),
+    row("d", ""),
+    row("e", "port", "4"),
+    row("f", "", "", { locked: true }),
+  ];
+
+  it("marks both of two, and a value without a name, but no empty row", () => {
+    expect([...wrongNames(rows, { ...words, isHeader: false })]).toEqual([
+      ["a", "PORT is there twice"],
+      ["b", "PORT is there twice"],
+      ["c", "Enter a name"],
+      ["f", "Enter a name"],
+    ]);
+    expect(wrongNames(rows, { ...words, isHeader: true }).get("e")).toBe("port is there twice");
+  });
+
+  it("waits for the row that somebody is writing in", () => {
+    expect([...wrongNames(rows, { ...words, isHeader: false, skip: "b" }).keys()]).toEqual([
+      "c",
+      "f",
+    ]);
+  });
+
+  it("asks your own rule with the name as it is sent", () => {
+    const validateKey = (key: string) => (key === "PORT" ? "Not PORT" : null);
+    const wrong = wrongNames([row("a", " PORT"), row("b", "")], {
+      ...words,
+      isHeader: false,
+      validateKey,
+    });
+    expect([...wrong]).toEqual([["a", "Not PORT"]]);
   });
 });
