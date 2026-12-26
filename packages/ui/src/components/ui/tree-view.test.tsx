@@ -273,29 +273,26 @@ describe("TreeView with a search", () => {
   });
 });
 
-describe("TreeView with children that load", () => {
-  const regions: TreeNode[] = [{ id: "coast", label: "Coast", hasChildren: true }];
+const regions: TreeNode[] = [{ id: "coast", label: "Coast", hasChildren: true }];
+const loaded: TreeNode[] = [
+  { id: "coast", label: "Coast", children: [{ id: "pier", label: "Pier" }] },
+];
+/** Lets the children of the region come. */
+let come = () => {};
+function Regions() {
+  const [nodes, setNodes] = useState(regions);
+  const loadChildren = () =>
+    new Promise<void>((resolve) => {
+      come = () => {
+        setNodes(loaded);
+        resolve();
+      };
+    });
+  return <Tree nodes={nodes} loadChildren={loadChildren} />;
+}
 
+describe("TreeView with children that load", () => {
   it("shows that they are on their way, and then them", async () => {
-    let come = () => {};
-    function Regions() {
-      const [nodes, setNodes] = useState(regions);
-      return (
-        <Tree
-          nodes={nodes}
-          loadChildren={() =>
-            new Promise<void>((resolve) => {
-              come = () => {
-                setNodes([
-                  { id: "coast", label: "Coast", children: [{ id: "pier", label: "Pier" }] },
-                ]);
-                resolve();
-              };
-            })
-          }
-        />
-      );
-    }
     render(<Regions />);
     await userEvent.click(arrow("coast"));
     expect(row("coast")).toHaveAttribute("aria-busy", "true");
@@ -384,6 +381,7 @@ describe("TreeView with menus", () => {
     expect(fireEvent.contextMenu(row("gifts"))).toBe(true);
     expect(screen.queryByRole("menu")).toBeNull();
     expect(part("gifts", "menu")).toBeNull();
+    expect(part("garden", "menu")).toBeNull();
   });
 
   it("gives the focus to the next row when the menu takes its own away", async () => {

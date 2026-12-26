@@ -204,6 +204,7 @@ const Root = forwardRef<HTMLDivElement, TreeViewProps>(function TreeView(
 ) {
   const words = { ...defaultLabels, ...labels };
   const { announce, region } = useAnnounce();
+  const scroller = useRef<HTMLDivElement | null>(null);
 
   // ---- What is open. A search opens what it finds, and leaves what people have opened as it is.
 
@@ -272,6 +273,8 @@ const Root = forwardRef<HTMLDivElement, TreeViewProps>(function TreeView(
   useEffect(() => {
     if (said.current === query) return;
     said.current = query;
+    // Another list, which begins at its top.
+    scroller.current?.scrollTo?.({ top: 0 });
     announce(query === "" ? "" : result);
   }, [query, result, announce]);
 
@@ -285,7 +288,6 @@ const Root = forwardRef<HTMLDivElement, TreeViewProps>(function TreeView(
         ]
       : [{ row, isRow: true }],
   );
-  const scroller = useRef<HTMLDivElement | null>(null);
   const isLong = virtual === "auto" ? lines.length >= MANY : virtual;
   const stop = lines.findIndex(({ row }) => row.isTabStop);
   const { items, before, after, scrollToIndex } = useVirtualRows({
@@ -447,7 +449,7 @@ const Root = forwardRef<HTMLDivElement, TreeViewProps>(function TreeView(
           lit: isLit(index) && branch && branch.level <= DEEPEST ? branch.level : undefined,
           query,
           holds: holders.has(row.id),
-          openMenu: itemMenu && !row.isDisabled ? openMenu : undefined,
+          openMenu: !row.isDisabled && itemMenu?.(row.node) ? openMenu : undefined,
           isMenuOpen: isMenuOpen && menuRow === row,
           words,
           measure,
@@ -548,7 +550,7 @@ export const TreeItem = forwardRef<HTMLElement, TreeItemProps>(function TreeItem
     "div",
     "tree-item",
     cn(
-      "group/tree-item relative box-border flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-start gap-1.5 rounded-(--glowyx-radius-field,--theme(--radius-md)) pe-2 text-inherit no-underline [padding-inline-start:var(--glowyx-tree-view-indent)]",
+      "group/tree-item relative box-border flex min-w-0 cursor-(--glowyx-cursor-action,pointer) items-start gap-1.5 rounded-(--glowyx-radius-field,--theme(--radius-md)) pe-2 text-inherit no-underline [padding-inline-start:var(--glowyx-tree-view-indent)] pointer-coarse:min-h-11 pointer-coarse:py-3",
       "hover:bg-foreground/4 focus-visible:z-1 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset",
       "data-menu-open:bg-foreground/6 data-selected:bg-primary/12 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:text-muted-foreground",
       "forced-colors:data-selected:outline-2 forced-colors:data-selected:outline-[Highlight] forced-colors:data-selected:-outline-offset-2 forced-colors:data-disabled:text-[GrayText]",
