@@ -1052,6 +1052,7 @@ import holdHiddenInputsItem from "../content/items/hold-hidden-inputs.ts";
 import holdNoticeItem from "../content/items/hold-notice.ts";
 import horizonChartItem from "../content/items/horizon-chart.ts";
 import horizonChartBandsItem from "../content/items/horizon-chart-bands.ts";
+import hostInTextItem from "../content/items/host-in-text.ts";
 import hotkeyItem from "../content/items/hotkey.ts";
 import hoverCardItem from "../content/items/hover-card.ts";
 import hoverFillItem from "../content/items/hover-fill.ts";
@@ -3403,6 +3404,7 @@ export const items = listOf(
   holdHiddenInputsItem,
   holdNoticeItem,
   horizonChartBandsItem,
+  hostInTextItem,
   hotkeyItem,
   iconPartsItem,
   icsItem,

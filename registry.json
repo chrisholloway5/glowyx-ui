@@ -21545,6 +21545,18 @@
       ]
     },
     {
+      "name": "host-in-text",
+      "type": "registry:lib",
+      "title": "Host in Text",
+      "description": "Keeps the name of a site in one piece in a sentence that runs from right to left.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/host-in-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "hotkey",
       "type": "registry:lib",
       "title": "Hotkey",
