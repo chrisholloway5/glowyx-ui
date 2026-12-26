@@ -318,7 +318,8 @@ export class Pen {
     if (kit.across === "HUG") node.textAutoResize = "WIDTH_AND_HEIGHT";
     else {
       node.textAutoResize = "HEIGHT";
-      node.resize(fits(kit.width), fits(kit.height));
+      // Given another height it would keep that one, and no longer take it from its lines.
+      node.resize(fits(kit.width), node.height);
     }
     if (kit.property) {
       const list = this.texts.get(kit.property) ?? [];

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SolidPaint } from "../../apps/figma/src/api.ts";
-import type { Kit } from "../../apps/figma/src/kit.ts";
+import type { Kit, KitFrame } from "../../apps/figma/src/kit.ts";
 import { makeKit, type Wish } from "../../apps/figma/src/make.ts";
 import { markOf } from "../../apps/figma/src/marks.ts";
 import { sourceOf } from "./gather.ts";
@@ -42,6 +42,16 @@ const marked = (document: Document, is: string) => {
 /** A set's variants by their names. */
 const variants = (set: StandInComponentSet) =>
   new Map(set.children.map((child) => [child.name, child as StandInComponent]));
+/** The small kit with another card in it. */
+function only(node: KitFrame): Kit {
+  const kit = smallKit();
+  const [set] = kit.parts.card?.component.sets ?? [];
+  const component = {
+    ...kit.parts.card?.component,
+    sets: [{ ...set, variants: [variant({}, node)] }],
+  };
+  return smallKit({ parts: { ...kit.parts, card: { component, pictures: {} } } as Kit["parts"] });
+}
 /** Everything there is, as a person sees it: names, and how it lies together. */
 const outline = (document: Document) =>
   JSON.stringify([
@@ -118,6 +128,13 @@ describe("where a plan has modes and pages enough", () => {
     expect(node?.bound.get("height")?.name).toBe("sizes/control");
     expect(node?.bound.get("topLeftRadius")?.name).toBe("sizes/corner");
     expect(node?.effectStyleId).toBe(document.effectStyles[0]?.id);
+  });
+
+  it("lets a text that is as wide as its frame grow with its words", async () => {
+    const text = words("Hello there", { width: 60, height: 41, across: "FIXED", lines: 2 });
+    const { document } = await made({}, only(button([text])));
+    const [node] = marked(document, "set:card").children as unknown as StandInText[];
+    expect([node?.width, node?.textAutoResize]).toEqual([60, "HEIGHT"]);
   });
 
   it("offers words that are the same in every variant as a property", async () => {
@@ -349,19 +366,11 @@ describe("when something is in the way", () => {
   });
 
   it("shows another font's texts in Inter and says so", async () => {
-    const mono = variant({}, button([words("npm")]));
-    const [text] = mono.node.children as [ReturnType<typeof words>];
-    const run = { ...(text.runs[0] as (typeof text.runs)[number]), family: "mono" as const };
-    const node = { ...mono.node, children: [{ ...text, runs: [run] }] };
-    const kit = smallKit();
-    const [set] = kit.parts.card?.component.sets ?? [];
-    const component = {
-      ...kit.parts.card?.component,
-      sets: [{ ...set, variants: [{ ...mono, node }] }],
-    };
-    const parts = { ...kit.parts, card: { component, pictures: {} } } as Kit["parts"];
+    const text = words("npm");
+    const [run] = text.runs as [(typeof text.runs)[number]];
+    const kit = only(button([{ ...text, runs: [{ ...run, family: "mono" }] }]));
     const fonts = makeStandIn().document.fonts.filter(({ family }) => family === "Inter");
-    const { report } = await made({ fonts }, smallKit({ parts }));
+    const { report } = await made({ fonts }, kit);
     expect(report.notes.join(" ")).toMatch(/JetBrains Mono isn't there/);
   });
 });

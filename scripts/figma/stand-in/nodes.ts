@@ -1098,11 +1098,13 @@ export class StandInText extends StandInPainted {
       );
     super.layoutSizingHorizontal = value;
   }
+  /** One that is given another height than its letters have keeps it from then on. */
   override resize(width: number, height: number): void {
     this.#font("resize");
+    const grows = this.#resizes === "HEIGHT" && Math.abs(height - this.height) < 0.001;
     super.resize(width, height);
-    if (this.#resizes === "WIDTH_AND_HEIGHT") this.#resizes = "NONE";
-    if (this.#resizes === "HEIGHT") this.sizing[1] = "HUG";
+    this.#resizes = grows ? "HEIGHT" : "NONE";
+    this.sizing[1] = grows ? "HUG" : "FIXED";
   }
   get textTruncation() {
     return this.#truncates;

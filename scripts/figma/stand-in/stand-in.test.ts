@@ -269,4 +269,16 @@ describe("the stand-in lays out as Figma does", () => {
     text.resize(60, 20);
     expect([text.width, text.height]).toEqual([60, 40]);
   });
+
+  it("leaves a text at the height that it is given, whatever is written in it then", async () => {
+    const { figma } = makeStandIn();
+    await figma.loadFontAsync(INTER);
+    const text = figma.createText();
+    text.characters = "Hello there";
+    text.textAutoResize = "HEIGHT";
+    text.resize(60, text.height);
+    expect(text.textAutoResize).toBe("HEIGHT");
+    text.resize(60, 90);
+    expect([text.textAutoResize, text.height]).toEqual(["NONE", 90]);
+  });
 });
