@@ -31,6 +31,17 @@ describe("addressesIn", () => {
     expect(fits(code, "/orders/accounts")).toBe(false);
   });
 
+  it("takes what stands under an address with a slash at its end, where the two are only put together", () => {
+    const path = 'const path = "/goods/"; const home = "/"; const other = "/orders";';
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: the code of a section
+    const code = [path, "<a href={`${path}${product.slug}`}>"].join(" ");
+    expect(fits(code, "/goods/mug")).toBe(true);
+    expect(fits(code, "/goods/mug?size=large")).toBe(true);
+    expect(fits(code, "/orders/mug")).toBe(false);
+    expect(fits(code, "/mug")).toBe(false);
+    expect(fits(path, "/goods/mug")).toBe(false);
+  });
+
   it("finds the parts of a page that some code names", () => {
     // biome-ignore lint/suspicious/noTemplateCurlyInString: the code of a template
     const code = '<a href="#prices">Prices</a>; <a href={`#${id}`}>';
@@ -68,6 +79,13 @@ describe("madeUpLinks", () => {
     expect(address?.test("/shop-home/part")).toBe(false);
     expect(of("docs/blocks/shop-home/index.html")).toHaveLength(1);
     expect(of("blocks/shop-home/index.html")).toHaveLength(1);
+  });
+
+  it("puts an address together from two files of a piece", () => {
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: the code of a section
+    const files = ['export const path = "/goods/";', "<a href={`${path}${slug}`}>"];
+    const found = madeUpLinks(items, () => files)("blocks/shop-home/index.html");
+    expect(found.some((address) => address.test("/goods/mug"))).toBe(true);
   });
 
   it("allows none on any other page", () => {

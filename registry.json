@@ -8778,6 +8778,10 @@
         {
           "path": "apps/docs/src/blocks/shop-campaign/shop-campaign-data.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/shop-campaign/shop-campaign-goods.tsx",
+          "type": "registry:component"
         }
       ]
     },
