@@ -564,9 +564,9 @@ function useFrame(part: string): FrameContextValue {
 }
 
 const sizeClasses = {
-  sm: "text-[0.8125rem] [--glowyx-calendar-day:2rem]",
-  md: "text-sm [--glowyx-calendar-day:2.25rem]",
-  lg: "text-base [--glowyx-calendar-day:2.75rem]",
+  sm: "text-[0.8125rem] [--glowyx-calendar-day:var(--glowyx-calendar-day-size,2rem)]",
+  md: "text-sm [--glowyx-calendar-day:var(--glowyx-calendar-day-size,2.25rem)]",
+  lg: "text-base [--glowyx-calendar-day:var(--glowyx-calendar-day-size,2.75rem)]",
 };
 
 export interface CalendarFrameOwnProps {
@@ -898,14 +898,14 @@ export const CalendarWeekNumber = forwardRef<HTMLTableCellElement, CalendarWeekN
 
 /** The band of a range, behind the numbers. It ends in the middle of the first and the last day, or around them when they aren't filled. */
 const bandClasses = [
-  "before:absolute before:inset-y-0.5 before:bg-primary/12 before:content-['']",
-  "first-of-type:before:rounded-s-md last-of-type:before:rounded-e-md",
-  "data-preview:before:border-primary/60 data-preview:before:border-y data-preview:before:border-dashed",
+  "before:absolute before:inset-y-0.5 before:bg-(--glowyx-calendar-fill,--theme(--color-primary))/12 before:content-['']",
+  "first-of-type:before:rounded-s-(--glowyx-calendar-day-radius,--theme(--radius-md)) last-of-type:before:rounded-e-(--glowyx-calendar-day-radius,--theme(--radius-md))",
+  "data-preview:before:border-(color:--glowyx-calendar-fill,--theme(--color-primary))/60 data-preview:before:border-y data-preview:before:border-dashed",
   "forced-colors:before:border-[Highlight] forced-colors:before:border-y",
 ].join(" ");
 
 const dayClasses = [
-  "relative mx-auto flex h-(--glowyx-calendar-height) w-full max-w-(--glowyx-calendar-day) flex-col items-center justify-center rounded-md",
+  "relative mx-auto flex h-(--glowyx-calendar-height) w-full max-w-(--glowyx-calendar-day) flex-col items-center justify-center rounded-(--glowyx-calendar-day-radius,--theme(--radius-md))",
   "cursor-(--glowyx-cursor-action,pointer) select-none border-0 bg-transparent p-0 text-inherit tabular-nums leading-none [font:inherit]",
   "transition-[color,background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-[length:var(--glowyx-ring-offset,2px)] focus-visible:ring-offset-background",
@@ -915,8 +915,8 @@ const dayClasses = [
 ].join(" ");
 
 const chosenDay = [
-  "bg-primary text-primary-foreground [print-color-adjust:exact]",
-  "shadow-[0_0_14px_-2px_color-mix(in_oklab,--theme(--color-primary)_calc(var(--glow-dark,0)*75%),transparent)]",
+  "bg-(--glowyx-calendar-fill,--theme(--color-primary)) text-primary-foreground [print-color-adjust:exact]",
+  "shadow-[0_0_14px_-2px_color-mix(in_oklab,var(--glowyx-calendar-fill,--theme(--color-primary))_calc(var(--glow-dark,0)*75%),transparent)]",
   "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
 ].join(" ");
 
@@ -977,11 +977,15 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
             : rangeStart
               ? cn(
                   "before:end-0",
-                  selected ? "before:start-1/2" : "before:start-0 before:rounded-s-md",
+                  selected
+                    ? "before:start-1/2"
+                    : "before:start-0 before:rounded-s-(--glowyx-calendar-day-radius,--theme(--radius-md))",
                 )
               : cn(
                   "before:start-0",
-                  selected ? "before:end-1/2" : "before:end-0 before:rounded-e-md",
+                  selected
+                    ? "before:end-1/2"
+                    : "before:end-0 before:rounded-e-(--glowyx-calendar-day-radius,--theme(--radius-md))",
                 )),
         className,
       )}
@@ -993,7 +997,9 @@ export const CalendarDay = forwardRef<HTMLTableCellElement, CalendarDayProps>(fu
         className={cn(
           dayClasses,
           selected ? chosenDay : quietDay,
-          isBand && !selected && "hover:not-disabled:not-aria-disabled:bg-primary/12",
+          isBand &&
+            !selected &&
+            "hover:not-disabled:not-aria-disabled:bg-(--glowyx-calendar-fill,--theme(--color-primary))/12",
           outside && !selected && "text-muted-foreground",
           state.today && "font-semibold",
           state.today && !selected && "text-primary",

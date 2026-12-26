@@ -7858,6 +7858,26 @@
       ]
     },
     {
+      "name": "site-footer-newsletter",
+      "type": "registry:block",
+      "title": "Footer with Newsletter",
+      "description": "Links beside a field for the newsletter, with what people get, how often, and a letter to look at first.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-newsletter/site-footer-newsletter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-newsletter/site-footer-newsletter-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-newsletter/site-footer-newsletter-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "hero-screen-below",
       "type": "registry:block",
       "title": "Hero with a Screen Below",
@@ -7905,6 +7925,38 @@
         },
         {
           "path": "apps/docs/src/blocks/logos-row/logos-row-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "numbers-row",
+      "type": "registry:block",
+      "title": "Numbers in a Row",
+      "description": "Two to five large figures side by side, each with what it counts.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/numbers-row/numbers-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/numbers-row/numbers-row-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-header-one-page",
+      "type": "registry:block",
+      "title": "One-page Header",
+      "description": "Links to the parts of a single page, with the current one marked, and an action that joins when it is needed.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-one-page/site-header-one-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-one-page/site-header-one-page-data.tsx",
           "type": "registry:component"
         }
       ]
@@ -8110,6 +8162,22 @@
       ]
     },
     {
+      "name": "site-header-focus",
+      "type": "registry:block",
+      "title": "Site Header for One Task",
+      "description": "Only the logo, the step that people are at, somebody to ask and a way out: no other link.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-focus/site-header-focus.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-focus/site-header-focus-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "site-header-menus",
       "type": "registry:block",
       "title": "Site Header with Menus",
@@ -8121,6 +8189,38 @@
         },
         {
           "path": "apps/docs/src/blocks/site-header-menus/site-header-menus-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "steps-row",
+      "type": "registry:block",
+      "title": "Steps in a Row",
+      "description": "Three to five numbered steps on one line, each with the time that it takes.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/steps-row/steps-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/steps-row/steps-row-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-grid",
+      "type": "registry:block",
+      "title": "Team Portraits",
+      "description": "Everybody with a portrait, a name and what they do, in an even grid.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/team-grid/team-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/team-grid/team-grid-data.tsx",
           "type": "registry:component"
         }
       ]

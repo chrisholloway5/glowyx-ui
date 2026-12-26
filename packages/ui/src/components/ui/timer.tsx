@@ -678,19 +678,23 @@ function faceOf(elapsed: number, mode: "up" | "down", duration: number | null, h
 
 const timeSizes = {
   text: {
-    sm: "[--glowyx-timer-size:2rem]",
-    md: "[--glowyx-timer-size:3rem]",
-    lg: "[--glowyx-timer-size:4.5rem]",
+    sm: "[--glowyx-timer-size:var(--glowyx-timer-time-text,2rem)]",
+    md: "[--glowyx-timer-size:var(--glowyx-timer-time-text,3rem)]",
+    lg: "[--glowyx-timer-size:var(--glowyx-timer-time-text,4.5rem)]",
   },
   ring: {
-    sm: "[--glowyx-timer-size:1.75rem]",
-    md: "[--glowyx-timer-size:2.5rem]",
-    lg: "[--glowyx-timer-size:3.5rem]",
+    sm: "[--glowyx-timer-size:var(--glowyx-timer-time-text,1.75rem)]",
+    md: "[--glowyx-timer-size:var(--glowyx-timer-time-text,2.5rem)]",
+    lg: "[--glowyx-timer-size:var(--glowyx-timer-time-text,3.5rem)]",
   },
   compact: { sm: "text-[0.8125rem]", md: "text-sm", lg: "text-base" },
 };
 
-const ringSizes = { sm: "w-32", md: "w-44", lg: "w-60" };
+const ringSizes = {
+  sm: "w-(--glowyx-timer-ring-width,--spacing(32))",
+  md: "w-(--glowyx-timer-ring-width,--spacing(44))",
+  lg: "w-(--glowyx-timer-ring-width,--spacing(60))",
+};
 
 export type TimerDisplayProps = HTMLAttributes<HTMLDivElement>;
 
@@ -813,7 +817,7 @@ function Ring({ timer }: { timer: UseTimerReturn }) {
         data-slot="timer-glow"
         className={cn(
           "absolute inset-1 rounded-full opacity-0 transition-opacity duration-300 motion-reduce:transition-none",
-          "shadow-[0_0_2rem_-0.25rem_color-mix(in_oklab,--theme(--color-primary)_calc(20%+var(--glow-dark,0)*30%),transparent)]",
+          "shadow-[0_0_2rem_-0.25rem_color-mix(in_oklab,var(--glowyx-timer-fill,--theme(--color-primary))_calc(20%+var(--glow-dark,0)*30%),transparent)]",
           running && !finished && "opacity-100",
         )}
       />
@@ -840,7 +844,7 @@ function Ring({ timer }: { timer: UseTimerReturn }) {
           strokeDashoffset={100 - part * 100}
           data-slot="timer-ring-rest"
           className={cn(
-            "stroke-primary forced-colors:stroke-[Highlight]",
+            "stroke-(color:--glowyx-timer-fill,--theme(--color-primary)) forced-colors:stroke-[Highlight]",
             part === 0 && "opacity-0",
             running &&
               !isNewRound &&

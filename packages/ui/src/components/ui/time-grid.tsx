@@ -629,7 +629,7 @@ export const TimeGrid = forwardRef<HTMLDivElement, TimeGridProps>(function TimeG
         data-slot="time-grid"
         data-dragging={isDragging ? "" : undefined}
         className={cn(
-          "group/time-grid @container relative flex max-h-[min(40rem,85dvh)] w-full flex-col overflow-hidden rounded-lg border border-border bg-background text-foreground text-sm",
+          "group/time-grid @container relative flex max-h-(--glowyx-time-grid-height,min(40rem,85dvh)) w-full flex-col overflow-hidden rounded-(--glowyx-time-grid-radius,--theme(--radius-lg)) border border-border bg-background text-foreground text-sm",
           className,
         )}
         style={
@@ -835,7 +835,7 @@ function Day({
         className={cn(
           "grid h-8 min-w-8 place-items-center rounded-full px-1 font-medium text-lg tabular-nums leading-none",
           isToday &&
-            "bg-primary text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
+            "bg-(--glowyx-time-grid-today-fill,--theme(--color-primary)) text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
         )}
       >
         {formatDate(date, { locale, parts: { day: "numeric" } })}

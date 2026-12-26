@@ -264,10 +264,18 @@ export type IntervalTimerProps = IntervalTimerOwnProps &
   Omit<PartProps<"div">, keyof IntervalTimerOwnProps | "children">;
 
 const sizes = {
-  md: { root: "max-w-sm gap-3 rounded-xl p-5", time: "4.5rem", label: "text-xl" },
-  lg: { root: "max-w-xl gap-4 rounded-xl p-6", time: "7rem", label: "text-3xl" },
+  md: {
+    root: "max-w-sm gap-3 rounded-(--glowyx-interval-timer-radius,--theme(--radius-xl)) p-(--glowyx-interval-timer-pad,--spacing(5))",
+    time: "4.5rem",
+    label: "text-xl",
+  },
+  lg: {
+    root: "max-w-xl gap-4 rounded-(--glowyx-interval-timer-radius,--theme(--radius-xl)) p-(--glowyx-interval-timer-pad,--spacing(6))",
+    time: "7rem",
+    label: "text-3xl",
+  },
   full: {
-    root: "h-full min-h-fit justify-center gap-[min(1.25rem,2dvh)] rounded-[inherit] p-6",
+    root: "h-full min-h-fit justify-center gap-[min(1.25rem,2dvh)] rounded-[inherit] p-(--glowyx-interval-timer-pad,--spacing(6))",
     time: "min(16rem,34dvh)",
     label: "text-[length:clamp(1.5rem,7vw,3.5rem)]",
   },

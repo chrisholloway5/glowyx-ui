@@ -608,7 +608,7 @@ const Frame = forwardRef<HTMLElement, EventCalendarProps>(function EventCalendar
           className={cn(
             // A container has no width of its own: without this one, it is 0 wide in a parent that shrinks to fit.
             "[contain-intrinsic-inline-size:min(20rem,75vw)]",
-            "@container/event-calendar relative flex min-w-0 flex-col rounded-xl border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+            "@container/event-calendar relative flex min-w-0 flex-col rounded-(--glowyx-event-calendar-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
             size === "sm" ? "text-xs" : "text-sm",
             className,
           )}
@@ -908,7 +908,7 @@ export const EventCalendarEvent = forwardRef<HTMLButtonElement, EventCalendarEve
       "data-variant": look,
       "data-layout": layout,
       className: cn(
-        "relative flex min-h-6 w-full min-w-0 select-none overflow-hidden rounded-md text-start text-foreground",
+        "relative flex min-h-6 w-full min-w-0 select-none overflow-hidden rounded-(--glowyx-event-calendar-event-radius,--theme(--radius-md)) text-start text-foreground",
         tones[tone],
         size === "sm" ? "text-[0.6875rem] leading-4" : "text-xs leading-4",
         compact ? "items-center gap-1.5 px-2 py-1" : "flex-col items-start gap-x-1.5 px-2 py-1",

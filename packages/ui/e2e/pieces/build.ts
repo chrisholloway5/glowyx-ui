@@ -16,7 +16,7 @@ export const appDir = resolve(
 );
 
 const examples =
-  /\/(apps\/docs\/src\/(examples|variants|blocks)\/.+|e2e\/pieces\/faults\/[^/]+)\.tsx$/;
+  /\/(apps\/docs\/src\/(examples|variants|blocks|stages)\/.+|e2e\/pieces\/faults\/[^/]+)\.tsx$/;
 
 /** Compiles the examples' files, and no others, with the JSX runtime that marks what they write. */
 const markExamples: Plugin = {

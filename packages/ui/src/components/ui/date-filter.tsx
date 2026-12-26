@@ -569,7 +569,7 @@ export const DateFilter = forwardRef<HTMLButtonElement, DateFilterProps>(functio
           side={side}
           align={align}
           container={container}
-          className="w-80"
+          className="w-(--glowyx-date-filter-width,--spacing(80))"
         >
           <DateFilterContent
             value={value}

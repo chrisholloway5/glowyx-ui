@@ -103,7 +103,10 @@ const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 const CUSTOM = "\u0000custom";
 
 const classes = {
-  size: { sm: "min-h-7 text-[0.8125rem]", md: "min-h-8 text-sm" },
+  size: {
+    sm: "min-h-(--glowyx-date-presets-height,--spacing(7)) text-[0.8125rem]",
+    md: "min-h-(--glowyx-date-presets-height,--spacing(8)) text-sm",
+  },
   item: [
     "relative flex cursor-(--glowyx-cursor-action,pointer) select-none items-center wrap-break-word py-1 leading-snug",
     "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
@@ -124,7 +127,7 @@ const classes = {
     horizontal: [
       "max-w-full shrink-0 rounded-full border border-input bg-background px-3 font-medium text-foreground",
       "not-data-disabled:not-data-checked:hover:bg-muted",
-      "data-checked:border-primary data-checked:bg-[color-mix(in_oklab,var(--primary)_12%,var(--background))]",
+      "data-checked:border-(color:--glowyx-date-presets-fill,--theme(--color-primary)) data-checked:bg-[color-mix(in_oklab,var(--glowyx-date-presets-fill,var(--primary))_12%,var(--background))]",
     ].join(" "),
   },
 };
@@ -282,7 +285,7 @@ export const DatePresets = forwardRef<HTMLDivElement, DatePresetsProps>(function
               <span
                 aria-hidden="true"
                 data-slot="date-presets-bar"
-                className="absolute inset-y-2 start-1 hidden w-0.5 rounded-full bg-primary [print-color-adjust:exact] forced-colors:hidden! [[data-checked]>&]:block"
+                className="absolute inset-y-2 start-1 hidden w-0.5 rounded-full bg-(--glowyx-date-presets-fill,--theme(--color-primary)) [print-color-adjust:exact] forced-colors:hidden! [[data-checked]>&]:block"
               />
             )}
             <span data-slot="date-presets-label" className="min-w-0">

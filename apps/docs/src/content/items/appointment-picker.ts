@@ -326,7 +326,28 @@ return Response.json(free);`,
   motion:
     "The colours of days and times change over 150 ms, and on a small screen the times slide into view. Reduced motion has neither.",
   size: {
-    limit: 5500,
+    limit: 5600,
     why: "Five parts that share one state: a month or a week, its times, the zone, the choice in words, and a hold on the server that can fail. What the parts are made of isn't in it.",
   },
+  variables: [
+    {
+      name: "--glowyx-appointment-picker-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the frame round the calendar and the times.",
+    },
+    {
+      name: "--glowyx-appointment-picker-pad",
+      default: "1rem",
+      description: "The space inside the frame.",
+      part: ["appointment-picker-days", "appointment-picker-scroller", "appointment-picker-footer"],
+    },
+    {
+      name: "--glowyx-appointment-picker-free-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The tint of a day that still has times.",
+      part: "calendar-day",
+    },
+  ],
 } as const satisfies Item;

@@ -327,4 +327,13 @@ export default {
     limit: 7000,
     why: "It is a field, a button, a popup and a panel in the page around one value, with and without a time zone.",
   },
+  variables: [
+    {
+      name: "--glowyx-date-time-picker-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the frame, where the calendar stands in the page.",
+      part: "date-time-picker-inline",
+    },
+  ],
 } as const satisfies Item;

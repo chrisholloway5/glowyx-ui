@@ -163,7 +163,7 @@ export const DayHeading = forwardRef<HTMLElement, DayHeadingProps>(function DayH
       children: isPill ? (
         <span
           data-slot="day-heading-pill"
-          className="inline-flex min-w-0 max-w-full items-baseline gap-x-2 rounded-[min(calc(var(--radius)*4),0.875rem)] border border-border bg-popover px-3 py-1 text-center shadow-xs"
+          className="inline-flex min-w-0 max-w-full items-baseline gap-x-2 rounded-(--glowyx-day-heading-radius,min(calc(var(--radius)*4),0.875rem)) border border-border bg-popover px-3 py-1 text-center shadow-xs"
         >
           {words}
         </span>

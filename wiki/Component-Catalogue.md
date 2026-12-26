@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (55) ·
 [Templates](#templates) (5) ·
-[Website sections](#website-sections) (36) ·
+[Website sections](#website-sections) (42) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
@@ -770,9 +770,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Features: Selected Work](https://glowyx-ui.com/docs/blocks/features-projects/) | Finished projects as large pictures with name, year and kind, to filter by kind. |
 | [Floating Site Header](https://glowyx-ui.com/docs/blocks/site-header-floating/) | A pill above the page that draws together as people scroll, and unrolls on a phone. |
 | [Footer with Email Address](https://glowyx-ui.com/docs/blocks/site-footer-email/) | The end of a page as one address, as large as it fits, to write to or to copy. |
+| [Footer with Newsletter](https://glowyx-ui.com/docs/blocks/site-footer-newsletter/) | Links beside a field for the newsletter, with what people get, how often, and a letter to look at first. |
 | [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |
 | [Legal Page](https://glowyx-ui.com/docs/blocks/legal-page/) | Terms or a privacy notice with numbered clauses, contents and dates of change. |
 | [Logos in a Row](https://glowyx-ui.com/docs/blocks/logos-row/) | A quiet row of customer or partner marks under a short sentence. |
+| [Numbers in a Row](https://glowyx-ui.com/docs/blocks/numbers-row/) | Two to five large figures side by side, each with what it counts. |
+| [One-page Header](https://glowyx-ui.com/docs/blocks/site-header-one-page/) | Links to the parts of a single page, with the current one marked, and an action that joins when it is needed. |
 | [Page Not Found](https://glowyx-ui.com/docs/blocks/not-found-page/) | Says the address leads nowhere, guesses what was meant and offers a search. |
 | [Page Opening](https://glowyx-ui.com/docs/blocks/page-intro-plain/) | The top of an inside page: where people are, its title and one sentence. |
 | [Page Opening with Facts](https://glowyx-ui.com/docs/blocks/page-intro-facts/) | Title at the start, a list of hard facts at the end: for projects, services and jobs. |
@@ -785,7 +788,10 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Simple Site Header](https://glowyx-ui.com/docs/blocks/site-header-simple/) | Logo, a handful of links and two buttons in one row, with a sheet on a phone. |
 | [Single Testimonial](https://glowyx-ui.com/docs/blocks/testimonial-single/) | One strong quote alone, large, with the person and their company. |
 | [Site Footer with Columns](https://glowyx-ui.com/docs/blocks/site-footer-columns/) | Your pages in four named columns, with logo, a line of text and the legal row. |
+| [Site Header for One Task](https://glowyx-ui.com/docs/blocks/site-header-focus/) | Only the logo, the step that people are at, somebody to ask and a way out: no other link. |
 | [Site Header with Menus](https://glowyx-ui.com/docs/blocks/site-header-menus/) | Links that open small panels of pages, each with an icon and a line of text. |
+| [Steps in a Row](https://glowyx-ui.com/docs/blocks/steps-row/) | Three to five numbered steps on one line, each with the time that it takes. |
+| [Team Portraits](https://glowyx-ui.com/docs/blocks/team-grid/) | Everybody with a portrait, a name and what they do, in an even grid. |
 | [Testimonials in a Grid](https://glowyx-ui.com/docs/blocks/testimonials-grid/) | Three to nine customer quotes in cards of equal height, each with a name and a role. |
 
 ## App sections

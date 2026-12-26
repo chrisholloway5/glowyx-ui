@@ -83,9 +83,9 @@ const LookContext = createContext<Look>({
 });
 
 const sizeClasses = {
-  sm: "text-[0.8125rem] [--glowyx-wheel-picker-row:2rem]",
-  md: "text-sm [--glowyx-wheel-picker-row:2.25rem]",
-  lg: "text-base [--glowyx-wheel-picker-row:2.75rem]",
+  sm: "text-[0.8125rem] [--glowyx-wheel-picker-row:var(--glowyx-wheel-picker-row-height,2rem)]",
+  md: "text-sm [--glowyx-wheel-picker-row:var(--glowyx-wheel-picker-row-height,2.25rem)]",
+  lg: "text-base [--glowyx-wheel-picker-row:var(--glowyx-wheel-picker-row-height,2.75rem)]",
 };
 
 /**
@@ -132,7 +132,7 @@ export const WheelPicker = forwardRef<HTMLDivElement, WheelPickerProps>(function
           aria-hidden="true"
           data-slot="wheel-picker-band"
           className={cn(
-            "absolute inset-x-0 top-1/2 -z-10 h-(--glowyx-wheel-picker-row) -translate-y-1/2 rounded-md",
+            "absolute inset-x-0 top-1/2 -z-10 h-(--glowyx-wheel-picker-row) -translate-y-1/2 rounded-(--glowyx-wheel-picker-radius,--theme(--radius-md))",
             // The clear line is what forced colours draw when they take the fill away.
             "border border-transparent bg-muted",
             invalid &&
@@ -499,7 +499,7 @@ function Column<Value extends WheelPickerValue>(
       className={cn(
         "relative min-w-0 flex-auto",
         // The row that a key moves, and not the whole column, whose faded ends would fade a ring too.
-        "before:pointer-events-none before:absolute before:inset-x-0 before:top-1/2 before:z-10 before:h-(--glowyx-wheel-picker-row) before:-translate-y-1/2 before:rounded-md before:content-['']",
+        "before:pointer-events-none before:absolute before:inset-x-0 before:top-1/2 before:z-10 before:h-(--glowyx-wheel-picker-row) before:-translate-y-1/2 before:rounded-(--glowyx-wheel-picker-radius,--theme(--radius-md)) before:content-['']",
         "has-focus-visible:before:ring-(length:--glowyx-ring-width,3px) has-focus-visible:before:ring-ring",
         invalid && "has-focus-visible:before:ring-destructive",
         className,

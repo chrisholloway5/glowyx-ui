@@ -113,6 +113,14 @@ describe("generatedFiles", () => {
     );
   });
 
+  it("draws a section on its stage, where it has one", () => {
+    const files = generatedFiles([{ ...block, stage: true }]);
+    const alone = files.get("app/blocks/(pieces)/pricing-3/page.tsx");
+    expect(alone).toContain('import Stage from "@/stages/pricing-3.tsx";');
+    expect(alone).toContain("<Stage />");
+    expect(alone).not.toContain("@/blocks/");
+  });
+
   it("gives a whole template its page and leads its live address above to the list", () => {
     const [template] = all.filter((item) => item.kind === "template");
     if (!template) throw new Error("no template is there");

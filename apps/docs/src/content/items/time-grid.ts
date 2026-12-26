@@ -343,4 +343,24 @@ export default {
     limit: 7500,
     why: "The ground that week views, planners and booking grids share: heads that stay, slots to pick by pointer and keyboard, days when the clocks change, and the row for whole days.",
   },
+  variables: [
+    {
+      name: "--glowyx-time-grid-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the frame.",
+    },
+    {
+      name: "--glowyx-time-grid-height",
+      default: "min(40rem, 85dvh)",
+      description: "The most height before the hours scroll.",
+    },
+    {
+      name: "--glowyx-time-grid-today-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The mark of today's date. Its number stays `--primary-foreground`.",
+      part: "time-grid-day",
+    },
+  ],
 } as const satisfies Item;

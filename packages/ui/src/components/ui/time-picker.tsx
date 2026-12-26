@@ -374,7 +374,7 @@ const optionClasses = [
   "transition-[color,background-color] duration-150 motion-reduce:transition-none",
   // The fill alone is too faint to say where the keys are.
   "hover:bg-muted focus:bg-muted focus:inset-ring focus:inset-ring-input",
-  "data-selected:bg-primary data-selected:text-primary-foreground data-selected:[print-color-adjust:exact]",
+  "data-selected:bg-(--glowyx-time-picker-fill,--theme(--color-primary)) data-selected:text-primary-foreground data-selected:[print-color-adjust:exact]",
   "data-selected:focus:z-10 data-selected:focus:inset-ring-0 data-selected:focus:ring-2 data-selected:focus:ring-ring data-selected:focus:ring-offset-1 data-selected:focus:ring-offset-popover",
   "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 data-disabled:focus:inset-ring-foreground",
   "forced-colors:hover:outline forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-2 forced-colors:focus:outline-[Highlight] forced-colors:focus:outline-solid",
@@ -383,9 +383,9 @@ const optionClasses = [
 ].join(" ");
 
 const optionSizes: Record<FieldSize, string> = {
-  sm: "min-h-7 text-[0.8125rem]",
-  md: "min-h-8 text-sm",
-  lg: "min-h-10 text-base",
+  sm: "min-h-(--glowyx-time-picker-row-height,--spacing(7)) text-[0.8125rem]",
+  md: "min-h-(--glowyx-time-picker-row-height,--spacing(8)) text-sm",
+  lg: "min-h-(--glowyx-time-picker-row-height,--spacing(10)) text-base",
 };
 
 interface Choice<Value> {
@@ -669,7 +669,10 @@ export const TimePickerList = forwardRef<HTMLDivElement, TimePickerListProps>(
         size={size}
         fade={6}
         // Half a row at the end says that it goes on.
-        className={cn("max-h-[min(15.25rem,var(--available-height,15.25rem))]", className)}
+        className={cn(
+          "max-h-[min(var(--glowyx-time-picker-list-height,15.25rem),var(--available-height,15.25rem))]",
+          className,
+        )}
         optionClassName="justify-between gap-6 px-2.5"
         onChoose={(time) => {
           if (options.readOnly) return;
@@ -701,7 +704,7 @@ export const TimePickerList = forwardRef<HTMLDivElement, TimePickerListProps>(
                     <span
                       aria-hidden="true"
                       data-slot="time-picker-now"
-                      className="size-1.5 rounded-full bg-primary group-data-selected/option:bg-current forced-colors:bg-[CanvasText]"
+                      className="size-1.5 rounded-full bg-(--glowyx-time-picker-fill,--theme(--color-primary)) group-data-selected/option:bg-current forced-colors:bg-[CanvasText]"
                     />
                   )}
                 </span>{" "}
@@ -887,7 +890,7 @@ export const TimePickerColumns = forwardRef<HTMLDivElement, TimePickerColumnsPro
                 disabled={options.disabled}
                 size={size}
                 fade={8}
-                className="max-h-[min(14rem,var(--available-height,14rem))] w-14 flex-1 [scrollbar-width:none]"
+                className="max-h-[min(var(--glowyx-time-picker-list-height,14rem),var(--available-height,14rem))] w-14 flex-1 [scrollbar-width:none]"
                 optionClassName="justify-center"
               />
             )

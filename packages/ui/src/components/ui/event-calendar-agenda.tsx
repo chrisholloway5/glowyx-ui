@@ -656,7 +656,7 @@ function List({
             "inline-flex h-8 min-w-8 items-center font-medium tabular-nums",
             isCompact ? "text-lg" : "text-xl",
             day === today &&
-              "-ms-1 me-1 justify-center rounded-full bg-primary text-primary-foreground",
+              "-ms-1 me-1 justify-center rounded-full bg-(--glowyx-event-calendar-today-fill,--theme(--color-primary)) text-primary-foreground",
           )}
         >
           {new Intl.NumberFormat(locale).format(Number(day.slice(8)))}

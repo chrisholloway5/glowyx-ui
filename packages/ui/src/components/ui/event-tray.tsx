@@ -254,7 +254,7 @@ interface TrayItemProps<Data>
 }
 
 const cardClasses = cn(
-  "relative flex min-h-8 w-full min-w-0 flex-col justify-center overflow-hidden rounded-md border border-border bg-card ps-3 pe-2 text-start text-card-foreground shadow-foreground/6 shadow-xs",
+  "relative flex min-h-8 w-full min-w-0 flex-col justify-center overflow-hidden rounded-(--glowyx-event-tray-radius,--theme(--radius-md)) border border-border bg-card ps-3 pe-2 text-start text-card-foreground shadow-foreground/6 shadow-xs",
   "before:absolute before:inset-y-0 before:start-0 before:w-[3px] before:bg-(--glowyx-tone) forced-colors:before:bg-[CanvasText]",
 );
 
@@ -401,7 +401,7 @@ const layouts = {
   column: {
     root: "@3xl/event-calendar:flex-row",
     // Without a header above them, the corners at the top are the calendar's too.
-    list: "[:first-child>&]:rounded-t-xl [:first-child>&]:border-t-0 @3xl/event-calendar:[:first-child>&]:rounded-se-none @3xl/event-calendar:min-h-56 @3xl/event-calendar:w-60 @3xl/event-calendar:rounded-es-xl @3xl/event-calendar:border-e @3xl/event-calendar:data-folded:w-11",
+    list: "[:first-child>&]:rounded-t-xl [:first-child>&]:border-t-0 @3xl/event-calendar:[:first-child>&]:rounded-se-none @3xl/event-calendar:min-h-56 @3xl/event-calendar:w-(--glowyx-event-tray-width,--spacing(60)) @3xl/event-calendar:rounded-es-xl @3xl/event-calendar:border-e @3xl/event-calendar:data-folded:w-11",
     inside: "@3xl/event-calendar:absolute @3xl/event-calendar:inset-0",
     head: "@3xl/event-calendar:in-data-folded:h-full @3xl/event-calendar:in-data-folded:items-start @3xl/event-calendar:in-data-folded:p-1.5 @3xl/event-calendar:in-data-folded:[writing-mode:vertical-rl]",
     items:

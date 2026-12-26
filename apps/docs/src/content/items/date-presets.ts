@@ -166,4 +166,19 @@ export default {
   accessibility:
     "A radio group to a screen reader, named Period unless you name it. The dates that a preset stands for are read as its description. It announces nothing itself: say it where the dates are shown, once. It takes no part in a form: put the dates or the id into a field of your own. A right-to-left page needs DirectionProvider around it as well as `dir`, or the arrow keys of the chips run the wrong way.",
   motion: "The colours fade over 150 ms, and change at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-date-presets-height",
+      default: "2rem",
+      description: "The least height of a preset.",
+      part: "date-presets-item",
+    },
+    {
+      name: "--glowyx-date-presets-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The edge and the tint of the preset that is chosen, or the bar beside it.",
+      part: ["date-presets-bar", "date-presets-item"],
+    },
+  ],
 } as const satisfies Item;

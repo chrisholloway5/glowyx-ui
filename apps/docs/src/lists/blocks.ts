@@ -76,6 +76,8 @@ export const blocks = {
     import("../blocks/not-found-page/not-found-page.tsx").then((file) => ({
       default: file.NotFoundPage,
     })),
+  "numbers-row": () =>
+    import("../blocks/numbers-row/numbers-row.tsx").then((file) => ({ default: file.NumbersRow })),
   "page-intro-facts": () =>
     import("../blocks/page-intro-facts/page-intro-facts.tsx").then((file) => ({
       default: file.PageIntroFacts,
@@ -112,6 +114,10 @@ export const blocks = {
     import("../blocks/site-footer-email/site-footer-email.tsx").then((file) => ({
       default: file.SiteFooterEmail,
     })),
+  "site-footer-newsletter": () =>
+    import("../blocks/site-footer-newsletter/site-footer-newsletter.tsx").then((file) => ({
+      default: file.SiteFooterNewsletter,
+    })),
   "site-footer-simple": () =>
     import("../blocks/site-footer-simple/site-footer-simple.tsx").then((file) => ({
       default: file.SiteFooterSimple,
@@ -120,14 +126,26 @@ export const blocks = {
     import("../blocks/site-header-floating/site-header-floating.tsx").then((file) => ({
       default: file.SiteHeaderFloating,
     })),
+  "site-header-focus": () =>
+    import("../blocks/site-header-focus/site-header-focus.tsx").then((file) => ({
+      default: file.SiteHeaderFocus,
+    })),
   "site-header-menus": () =>
     import("../blocks/site-header-menus/site-header-menus.tsx").then((file) => ({
       default: file.SiteHeaderMenus,
+    })),
+  "site-header-one-page": () =>
+    import("../blocks/site-header-one-page/site-header-one-page.tsx").then((file) => ({
+      default: file.SiteHeaderOnePage,
     })),
   "site-header-simple": () =>
     import("../blocks/site-header-simple/site-header-simple.tsx").then((file) => ({
       default: file.SiteHeaderSimple,
     })),
+  "steps-row": () =>
+    import("../blocks/steps-row/steps-row.tsx").then((file) => ({ default: file.StepsRow })),
+  "team-grid": () =>
+    import("../blocks/team-grid/team-grid.tsx").then((file) => ({ default: file.TeamGrid })),
   "testimonial-single": () =>
     import("../blocks/testimonial-single/testimonial-single.tsx").then((file) => ({
       default: file.TestimonialSingle,

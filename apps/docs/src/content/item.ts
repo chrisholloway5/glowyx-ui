@@ -237,6 +237,13 @@ export interface BlockItem extends WithPage {
   trades?: readonly Trade[];
   /** Each region, with the ids of the pieces in it. Without it the page lists what the files import. */
   builtWith?: Filled<{ region: string; components: Filled<string> }>;
+  /**
+   * The docs draw it in its place on a page, which is the default export of apps/docs/src/stages/<id>.tsx.
+   * For one that shows little alone: a header that says where on the page people are, say.
+   */
+  stage?: true;
+  /** The code of its use, where it takes more than its one element inside `main`. */
+  usage?: string;
   /** What to change, and where. What stands between backticks is shown as code. */
   makeItYours: Filled<{ text: string; code?: string; lang?: "css" }>;
   keyboard?: readonly Key[];

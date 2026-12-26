@@ -1239,6 +1239,7 @@ import numberScrubItem from "../content/items/number-scrub.ts";
 import numberScrubTargetItem from "../content/items/number-scrub-target.ts";
 import numberTextItem from "../content/items/number-text.ts";
 import numberedClausesItem from "../content/items/numbered-clauses.ts";
+import numbersRowItem from "../content/items/numbers-row.ts";
 import nutritionTableItem from "../content/items/nutrition-table.ts";
 import nutritionTableValuesItem from "../content/items/nutrition-table-values.ts";
 import observeSizeItem from "../content/items/observe-size.ts";
@@ -1507,9 +1508,12 @@ import siteFooterItem from "../content/items/site-footer.ts";
 import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
 import siteFooterDirectoryItem from "../content/items/site-footer-directory.ts";
 import siteFooterEmailItem from "../content/items/site-footer-email.ts";
+import siteFooterNewsletterItem from "../content/items/site-footer-newsletter.ts";
 import siteFooterSimpleItem from "../content/items/site-footer-simple.ts";
 import siteHeaderFloatingItem from "../content/items/site-header-floating.ts";
+import siteHeaderFocusItem from "../content/items/site-header-focus.ts";
 import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
+import siteHeaderOnePageItem from "../content/items/site-header-one-page.ts";
 import siteHeaderSimpleItem from "../content/items/site-header-simple.ts";
 import sitePageItem from "../content/items/site-page.ts";
 import sizeGuideItem from "../content/items/size-guide.ts";
@@ -1557,6 +1561,7 @@ import statusItem from "../content/items/status.ts";
 import statusButtonItem from "../content/items/status-button.ts";
 import statusStylesItem from "../content/items/status-styles.ts";
 import stepperItem from "../content/items/stepper.ts";
+import stepsRowItem from "../content/items/steps-row.ts";
 import stickyBarItem from "../content/items/sticky-bar.ts";
 import stickyBuyBarItem from "../content/items/sticky-buy-bar.ts";
 import stickyCardsItem from "../content/items/sticky-cards.ts";
@@ -1594,6 +1599,7 @@ import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import taskTrayItem from "../content/items/task-tray.ts";
 import taxIdItem from "../content/items/tax-id.ts";
 import taxIdFieldItem from "../content/items/tax-id-field.ts";
+import teamGridItem from "../content/items/team-grid.ts";
 import testimonialSingleItem from "../content/items/testimonial-single.ts";
 import testimonialsCasesItem from "../content/items/testimonials-cases.ts";
 import testimonialsGridItem from "../content/items/testimonials-grid.ts";
@@ -2528,9 +2534,12 @@ export const items = listOf(
   featuresProjectsItem,
   siteHeaderFloatingItem,
   siteFooterEmailItem,
+  siteFooterNewsletterItem,
   heroScreenBelowItem,
   legalPageItem,
   logosRowItem,
+  numbersRowItem,
+  siteHeaderOnePageItem,
   notFoundPageItem,
   pageIntroPlainItem,
   pageIntroFactsItem,
@@ -2543,7 +2552,10 @@ export const items = listOf(
   siteHeaderSimpleItem,
   testimonialSingleItem,
   siteFooterColumnsItem,
+  siteHeaderFocusItem,
   siteHeaderMenusItem,
+  stepsRowItem,
+  teamGridItem,
   testimonialsGridItem,
   analyticsDashboardItem,
   presetBrandItem,

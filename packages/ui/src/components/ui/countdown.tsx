@@ -393,14 +393,14 @@ function CountdownText({ units }: { units: readonly DurationUnit[] }) {
 
 const boxes = {
   tiles: {
-    sm: "[--glowyx-countdown-box:3.25rem]",
-    md: "[--glowyx-countdown-box:4.5rem]",
-    lg: "[--glowyx-countdown-box:7.5rem]",
+    sm: "[--glowyx-countdown-box:var(--glowyx-countdown-width,3.25rem)]",
+    md: "[--glowyx-countdown-box:var(--glowyx-countdown-width,4.5rem)]",
+    lg: "[--glowyx-countdown-box:var(--glowyx-countdown-width,7.5rem)]",
   },
   ring: {
-    sm: "[--glowyx-countdown-box:4rem]",
-    md: "[--glowyx-countdown-box:5.5rem]",
-    lg: "[--glowyx-countdown-box:8rem]",
+    sm: "[--glowyx-countdown-box:var(--glowyx-countdown-width,4rem)]",
+    md: "[--glowyx-countdown-box:var(--glowyx-countdown-width,5.5rem)]",
+    lg: "[--glowyx-countdown-box:var(--glowyx-countdown-width,8rem)]",
   },
 };
 
@@ -429,7 +429,7 @@ const names = {
 };
 
 const surface = cn(
-  "rounded-lg border border-border bg-card text-card-foreground shadow-xs",
+  "rounded-(--glowyx-countdown-radius,--theme(--radius-lg)) border border-border bg-card text-card-foreground shadow-xs",
   "bg-[image:radial-gradient(90%_70%_at_50%_0%,color-mix(in_oklab,--theme(--color-primary)_calc(22%*var(--glow-dark,0)),transparent),transparent)]",
 );
 
@@ -544,8 +544,8 @@ function Rolling({ text, className }: { text: string; className: string }) {
 }
 
 const halves = {
-  top: "top-0 rounded-t-lg border-b-0",
-  bottom: "bottom-0 rounded-b-lg border-t-0",
+  top: "top-0 rounded-t-(--glowyx-countdown-radius,--theme(--radius-lg)) border-b-0",
+  bottom: "bottom-0 rounded-b-(--glowyx-countdown-radius,--theme(--radius-lg)) border-t-0",
 };
 
 /** The upper half of the old number falls, and its back is the lower half of the new one. */
@@ -582,7 +582,7 @@ function Flipping({ text, className }: { text: string; className: string }) {
     <span
       data-slot="countdown-number"
       className={cn(
-        "relative block h-[1.75em] w-full rounded-lg text-card-foreground shadow-xs perspective-[20rem]",
+        "relative block h-[1.75em] w-full rounded-(--glowyx-countdown-radius,--theme(--radius-lg)) text-card-foreground shadow-xs perspective-[20rem]",
         className,
       )}
     >
@@ -639,7 +639,7 @@ function Ring({ part, children }: { part: number; children: ReactNode }) {
           strokeDashoffset={100 - part * 100}
           data-slot="countdown-ring-rest"
           className={cn(
-            "stroke-primary transition-[stroke-dashoffset] duration-300 ease-out motion-reduce:transition-none forced-colors:stroke-[Highlight]",
+            "stroke-(color:--glowyx-countdown-fill,--theme(--color-primary)) transition-[stroke-dashoffset] duration-300 ease-out motion-reduce:transition-none forced-colors:stroke-[Highlight]",
             // A round cap would leave a dot.
             part === 0 && "opacity-0",
           )}

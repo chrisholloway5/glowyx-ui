@@ -300,13 +300,13 @@ const ghost =
   "pointer-events-none animate-pulse border-transparent bg-muted shadow-none *:invisible motion-reduce:animate-none forced-colors:border-[GrayText]";
 
 const slotClasses = [
-  "relative inline-flex min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none flex-col items-center justify-center rounded-md border border-input bg-background py-1 text-center font-medium text-foreground shadow-xs",
+  "relative inline-flex min-w-0 cursor-(--glowyx-cursor-action,pointer) select-none flex-col items-center justify-center rounded-(--glowyx-time-slots-radius,--theme(--radius-md)) border border-input bg-background py-1 text-center font-medium text-foreground shadow-xs",
   "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
   "[&:not(:disabled,[data-disabled],[data-readonly],[data-pressed],[data-checked])]:hover:bg-muted",
   "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-  "[&:is([data-pressed],[data-checked])]:border-primary [&:is([data-pressed],[data-checked])]:bg-primary [&:is([data-pressed],[data-checked])]:text-primary-foreground [&:is([data-pressed],[data-checked])]:[print-color-adjust:exact]",
+  "[&:is([data-pressed],[data-checked])]:border-(color:--glowyx-time-slots-fill,--theme(--color-primary)) [&:is([data-pressed],[data-checked])]:bg-(--glowyx-time-slots-fill,--theme(--color-primary)) [&:is([data-pressed],[data-checked])]:text-primary-foreground [&:is([data-pressed],[data-checked])]:[print-color-adjust:exact]",
   // A soft light around it, which only a dark page shows.
-  "[&:is([data-pressed],[data-checked]):not(:focus-visible)]:shadow-[0_0_0.75rem_color-mix(in_oklab,--theme(--color-primary)_calc(45%_*_var(--glow-dark,0)),transparent)]",
+  "[&:is([data-pressed],[data-checked]):not(:focus-visible)]:shadow-[0_0_0.75rem_color-mix(in_oklab,var(--glowyx-time-slots-fill,--theme(--color-primary))_calc(45%_*_var(--glow-dark,0)),transparent)]",
   "data-readonly:cursor-default [&[data-readonly]:not([data-pressed],[data-checked])]:bg-muted",
   "group-data-invalid/slots:border-destructive group-data-invalid/slots:focus-visible:ring-destructive forced-colors:group-data-invalid/slots:border-2 forced-colors:group-data-invalid/slots:border-dashed",
   "disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50 data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50",
@@ -317,16 +317,28 @@ const slotClasses = [
 ].join(" ");
 
 const sizes: Record<FieldSize, { height: string; slot: string; note: string }> = {
-  sm: { height: "min-h-8", slot: "px-2.5 text-[0.8125rem]/5", note: "text-[0.6875rem]/4" },
-  md: { height: "min-h-10", slot: "px-3 text-sm/5", note: "text-xs/4" },
-  lg: { height: "min-h-11", slot: "px-4 text-base/6", note: "text-[0.8125rem]/4.5" },
+  sm: {
+    height: "min-h-(--glowyx-time-slots-height,--spacing(8))",
+    slot: "px-2.5 text-[0.8125rem]/5",
+    note: "text-[0.6875rem]/4",
+  },
+  md: {
+    height: "min-h-(--glowyx-time-slots-height,--spacing(10))",
+    slot: "px-3 text-sm/5",
+    note: "text-xs/4",
+  },
+  lg: {
+    height: "min-h-(--glowyx-time-slots-height,--spacing(11))",
+    slot: "px-4 text-base/6",
+    note: "text-[0.8125rem]/4.5",
+  },
 };
 
 const layouts: Record<TimeSlotsLayout, string> = {
   // As wide as the longest time, so that times stand under each other in every row.
-  grid: "grid grid-cols-[repeat(auto-fill,minmax(min(100%,var(--glowyx-time-slots-width,6rem)),1fr))] gap-2",
-  list: "flex flex-col gap-2",
-  row: "flex gap-2",
+  grid: "grid grid-cols-[repeat(auto-fill,minmax(min(100%,var(--glowyx-time-slots-width,6rem)),1fr))] gap-(--glowyx-time-slots-gap,--spacing(2))",
+  list: "flex flex-col gap-(--glowyx-time-slots-gap,--spacing(2))",
+  row: "flex gap-(--glowyx-time-slots-gap,--spacing(2))",
 };
 
 export interface TimeSlotOwnProps extends Omit<TimeSlotOption, "start"> {
@@ -363,7 +375,7 @@ export const TimeSlot = forwardRef<HTMLElement, TimeSlotProps>(function TimeSlot
       layout === "list" && "w-full",
       // Of the two, the button is the one to press.
       shared.confirm &&
-        "flex-1 [&:is([data-pressed],[data-checked])]:bg-primary/10 [&:is([data-pressed],[data-checked])]:text-foreground",
+        "flex-1 [&:is([data-pressed],[data-checked])]:bg-(--glowyx-time-slots-fill,--theme(--color-primary))/10 [&:is([data-pressed],[data-checked])]:text-foreground",
       isGhost && ghost,
       className,
     ),
@@ -710,7 +722,7 @@ export const TimeSlots = forwardRef<HTMLDivElement, TimeSlotsProps>(function Tim
         size={size}
         data-slot="time-slots-confirm"
         className={cn(
-          "h-auto flex-1 rounded-md px-3 transition-[background-color,box-shadow,opacity] duration-150 starting:opacity-0 motion-reduce:transition-none",
+          "h-auto flex-1 rounded-(--glowyx-time-slots-radius,--theme(--radius-md)) px-3 transition-[background-color,box-shadow,opacity] duration-150 starting:opacity-0 motion-reduce:transition-none",
           sizes[size].height,
         )}
         disabled={isOff || readOnly}

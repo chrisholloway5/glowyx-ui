@@ -206,4 +206,12 @@ export default {
     limit: 3700,
     why: "Two components: a button that says its condition and can be cleared, and a form of nine conditions with the sentence of what each matches.",
   },
+  variables: [
+    {
+      name: "--glowyx-date-filter-width",
+      default: "20rem",
+      description: "How wide the popup is.",
+      part: "popover-content",
+    },
+  ],
 } as const satisfies Item;

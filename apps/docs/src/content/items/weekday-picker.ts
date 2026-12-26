@@ -153,4 +153,19 @@ export default {
     limit: 3500,
     why: "Toggles for several days and radio buttons for one, both with their looks in forced colours, three shortcuts, and the last day that stays on.",
   },
+  variables: [
+    {
+      name: "--glowyx-weekday-picker-height",
+      default: "2.5rem",
+      description: "How high a day is.",
+      part: "weekday-picker-day",
+    },
+    {
+      name: "--glowyx-weekday-picker-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The day that is chosen. Its name stays `--primary-foreground`.",
+      part: "weekday-picker-day",
+    },
+  ],
 } as const satisfies Item;
