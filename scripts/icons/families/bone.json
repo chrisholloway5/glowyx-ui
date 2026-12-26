@@ -1,0 +1,8 @@
+{
+  "id": "bone",
+  "title": "Bone",
+  "category": "medicine",
+  "names": ["bone", "skeleton"],
+  "shapes": [{ "part": "bone" }],
+  "badges": ["plus", "check", "x", "alert", "zap", "star", "info", "heart", "dollar", "search"]
+}

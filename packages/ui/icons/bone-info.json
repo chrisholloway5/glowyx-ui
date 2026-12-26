@@ -1,0 +1,14 @@
+{
+  "id": "bone-info",
+  "title": "Bone with info",
+  "category": "medicine",
+  "tags": [
+    "about bone",
+    "bone details",
+    "bone information",
+    "more about bone",
+    "about skeleton",
+    "skeleton details"
+  ],
+  "shapes": [{ "part": "bone" }, { "part": "badge-info" }]
+}

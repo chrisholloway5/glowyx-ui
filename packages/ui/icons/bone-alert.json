@@ -1,0 +1,14 @@
+{
+  "id": "bone-alert",
+  "title": "Bone with alert",
+  "category": "medicine",
+  "tags": [
+    "bone warning",
+    "bone problem",
+    "bone error",
+    "check bone",
+    "skeleton warning",
+    "skeleton problem"
+  ],
+  "shapes": [{ "part": "bone" }, { "part": "badge-alert" }]
+}
