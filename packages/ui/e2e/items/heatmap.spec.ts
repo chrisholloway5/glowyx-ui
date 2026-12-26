@@ -86,3 +86,30 @@ test("a sign stays before its number in a right-to-left page", async ({ page }) 
   expect(await drawn("value")).toBe("-16%");
   expect(await drawn("total")).toBe("+2%");
 });
+
+test("the cells fill their columns under upright names, with and without their numbers", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 200, height: 700 });
+  await open(page);
+  const seen: string[] = [];
+  for (const width of [200, 240, 280, 320, 360, 400]) {
+    await page.setViewportSize({ width, height: 700 });
+    const { apart, state } = await chart(page, "Long names").evaluate((figure) => {
+      const part = (name: string) =>
+        figure.querySelector(`[data-slot="heatmap-${name}"]`) as Element;
+      const cell = part("cell").getBoundingClientRect();
+      // It is as wide as all four columns, with three gaps of 2 pixels.
+      const column = (part("row").getBoundingClientRect().width - 6) / 4;
+      const isUpright = getComputedStyle(part("column-name")).writingMode === "vertical-rl";
+      return {
+        apart: Math.abs(cell.width - column),
+        state: `${isUpright ? "upright" : "level"}, ${part("value").checkVisibility() ? "numbers" : "none"}`,
+      };
+    });
+    expect(apart, `at ${width} pixels: ${state}`).toBeLessThan(1);
+    seen.push(state);
+  }
+  // Both at once is what this is about.
+  expect(seen).toContain("upright, numbers");
+});
