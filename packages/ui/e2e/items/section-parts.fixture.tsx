@@ -109,7 +109,19 @@ export function LongWord() {
           <SectionEyebrow>{word}</SectionEyebrow>
           <SectionTitle size="lg">{word}</SectionTitle>
           <SectionDescription>{word}</SectionDescription>
+          <SectionActions>
+            <Button id="long" size="lg">
+              {word}
+            </Button>
+            <Button id="short" size="lg" variant="outline">
+              Start
+            </Button>
+            <Link href="#more" standalone id="link">
+              {word}
+            </Link>
+          </SectionActions>
         </SectionHeader>
+        <p id="own">{word}</p>
       </Section>
     </div>
   );

@@ -92,6 +92,14 @@ test("a word of 59 letters stays inside 320 px", async ({ page }) => {
     expect(await words.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
     expect((await box(page, `[data-slot=section-${part}]`)).right).toBeLessThanOrEqual(304.5);
   }
+  // Also in a text, a button and a link that a section brings itself.
+  for (const own of ["#own", "#long", "#link"]) {
+    const over = await page.locator(own).evaluate((one) => one.scrollWidth - one.clientWidth);
+    expect(over, own).toBeLessThanOrEqual(0);
+    expect((await box(page, own)).right, own).toBeLessThanOrEqual(304.5);
+  }
+  expect((await box(page, "#short")).height).toBe(44);
+  expect((await box(page, "#long")).height).toBeGreaterThan(60);
 });
 
 for (const dark of [false, true]) {

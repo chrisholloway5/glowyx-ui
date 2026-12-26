@@ -150,6 +150,8 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
     cn(
       // Clip along the width only: what is sticky inside goes on sticking, and no shadow is cut below.
       "group/section @container/section relative isolate w-full min-w-0 scroll-mt-[var(--glowyx-inset-top,0px)] overflow-x-clip",
+      // All text in it takes this over: a word that is longer than its line breaks, and is not clipped.
+      "wrap-break-word",
       "pt-(--glowyx-section-space) pb-(--glowyx-section-below) [--glowyx-section-below:var(--glowyx-section-space)]",
       spaces[spacing],
       tones[tone],
@@ -303,6 +305,9 @@ export const SectionActions = forwardRef<HTMLElement, SectionActionsProps>(funct
       "flex w-full min-w-0 flex-wrap items-center gap-x-4 gap-y-3 not-first:mt-7",
       "group-data-[align=center]/section-header:justify-center",
       stretch && "@max-md/section:*:w-full",
+      // On a phone a long label, or large text, takes two lines: a button that can't break would lose the end of it.
+      "@max-md/section:[&>.glowyx:not([data-slot=icon-button])]:h-auto @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:min-h-(--glowyx-control-lg,--spacing(11)) @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:max-w-full",
+      "@max-md/section:[&>.glowyx:not([data-slot=icon-button])]:whitespace-normal @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:wrap-anywhere @max-md/section:[&>.glowyx:not([data-slot=icon-button])]:py-2",
       "@3xl/section:group-data-[layout=split]/section-header:col-start-2 @3xl/section:group-data-[layout=split]/section-header:row-start-3",
       // Without a text they stand at the end of the title's last line.
       "@3xl/section:group-data-[layout=split]/section-header:mt-0 @3xl/section:group-data-[layout=split]/section-header:not-[[data-slot=section-description]+*]:justify-end",
