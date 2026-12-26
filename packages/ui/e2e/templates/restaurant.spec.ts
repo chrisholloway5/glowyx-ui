@@ -63,6 +63,27 @@ async function takeBigTable(page: Page, starts: readonly string[]) {
   );
 }
 
+/** Puts a booking of tomorrow at 19:30 into the browser, as if it had been made before. */
+const keep = (page: Page, more: { email?: string; start?: string } = {}) =>
+  page.addInitScript(
+    ([key, more]) => {
+      const booking = {
+        code: "KEPT34",
+        people: 2,
+        start: "2027-03-04T19:30:00.000Z",
+        table: 0,
+        name: "Robin",
+        email: "robin@example.com",
+        phone: "",
+        note: "",
+        moves: 0,
+        cancelled: false,
+      };
+      localStorage.setItem(key, JSON.stringify([{ ...booking, ...more }]));
+    },
+    [BOOKINGS, more] as const,
+  );
+
 /** What was put into the calendar, as text. */
 async function savedBy(page: Page, press: () => Promise<void>) {
   const download = page.waitForEvent("download");
@@ -381,6 +402,54 @@ test.describe("a table", () => {
     await expect(page.getByRole("textbox", { name: "Name" })).toBeFocused();
   });
 
+  test("is given back on a phone with the new title in sight", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 700 });
+    await keep(page);
+    await open(page, "/book/?booking=KEPT34");
+    await button(page, "Give the table back").click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "Give it back" }).click();
+    await expect(title(page)).toHaveText("The table is free again");
+    await expect(title(page)).toBeFocused();
+    await expect(title(page)).toBeInViewport({ ratio: 1 });
+  });
+
+  test("isn't half moved after the browser's Back", async ({ page }) => {
+    await keep(page);
+    await open(page, "/book/");
+    // Within the site, as from the page on which it was made.
+    await page.evaluate(() => {
+      history.pushState(null, "", "?booking=KEPT34");
+      dispatchEvent(new PopStateEvent("popstate"));
+    });
+    await expect(title(page)).toHaveText("The table is yours");
+    await button(page, "Take another time").click();
+    await expect(title(page)).toHaveText("Move it to this time");
+    await page.goBack();
+    await expect(title(page)).toHaveText("A table");
+    await expect(page.getByRole("textbox", { name: "Name" })).toHaveValue("");
+  });
+
+  test("that has gone by can't be moved or given back", async ({ page }) => {
+    await keep(page, { start: "2027-03-01T19:30:00.000Z" });
+    await open(page, "/book/?booking=KEPT34");
+    await expect(title(page)).toHaveText("The table was yours");
+    await expect(button(page, "Take another time")).toHaveCount(0);
+    await expect(button(page, "Give the table back")).toHaveCount(0);
+  });
+
+  test("isn't called unknown when nothing answers", async ({ page }) => {
+    await keep(page, { email: "offline@example.com" });
+    await open(page, "/book/?booking=KEPT34");
+    await expect(title(page)).toHaveText("We can't look that up just now");
+    await page.evaluate(
+      (key) =>
+        localStorage.setItem(key, localStorage.getItem(key)?.replace("offline@", "robin@") ?? ""),
+      BOOKINGS,
+    );
+    await button(page, "Try again").click();
+    await expect(title(page)).toHaveText("The table is yours");
+  });
+
   test("is never shown as an empty form first, when its link is opened", async ({ page }) => {
     await openTemplate(page, { id, show: "/contact/" });
     // The page as it is while its scripts are on their way.
@@ -528,6 +597,14 @@ test.describe("an order", () => {
     await expect(title(page)).toHaveText("It's on, Robin");
   });
 
+  test("has no more than twenty of a dish, however often it is added", async ({ page }) => {
+    await open(page, "/order/");
+    const press = button(page, "Add Greens and garlic");
+    for (let at = 0; at < 22; at++) await press.click();
+    const kept = await page.evaluate(() => localStorage.getItem("restaurant-basket"));
+    expect(JSON.parse(kept ?? "{}").value).toMatchObject([{ dish: "greens", quantity: 20 }]);
+  });
+
   test("goes back a step with the browser's Back", async ({ page }) => {
     await open(page, "/order/");
     await add(page, "Greens and garlic");
@@ -651,3 +728,59 @@ test("tells search engines the same hours and the same street as the page", asyn
     "Monday",
   );
 });
+
+for (const [path, dead] of [
+  ["/book/", "Take this table"],
+  ["/order/", "Add Greens and garlic"],
+] as const) {
+  test(`${path} without scripts says how else to reach the house`, async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await openTemplate(page, { id, show: path }, { scripts: false });
+    const main = page.locator("main");
+    await expect(main.getByRole("link", { name: place.phone })).toBeVisible();
+    await expect(main.getByRole("link", { name: site.email })).toBeVisible();
+    await expect(main.getByRole("button", { name: dead })).toHaveCount(0);
+    await expect(main.locator("input:visible, [data-slot=skeleton]:visible")).toHaveCount(0);
+    await context.close();
+  });
+}
+
+test("the bar around the page on a phone follows the lamp", async ({ page }) => {
+  await open(page, "/");
+  const bar = () =>
+    page.evaluate(() => document.querySelector<HTMLMetaElement>("meta[name=theme-color]")?.content);
+  const night = await bar();
+  await button(page, "The lamp").click();
+  await expect(page.locator("html")).not.toHaveClass(/(^| )dark( |$)/);
+  await expect.poll(bar).not.toBe(night);
+});
+
+for (const width of [320, 390, 640, 1280]) {
+  test(`a long name stands whole in the header at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 700 });
+    await open(page, "/");
+    const problems = await page.evaluate((name) => {
+      const link = [...document.querySelectorAll("header a")].find(
+        (each) => each.textContent === name,
+      );
+      if (!link) return ["no name"];
+      link.textContent = "Wirtshaus zur Donaudampfschifffahrt";
+      const at = link.getBoundingClientRect();
+      const others = [...document.querySelectorAll("header :is(a, button)")]
+        .filter((each) => each !== link && each.checkVisibility())
+        .filter((each) => {
+          const box = each.getBoundingClientRect();
+          return box.left < at.right && box.right > at.left && box.width > 0;
+        });
+      const lamp = document.querySelector("main button svg")?.getBoundingClientRect();
+      return [
+        ...others.map((each) => `lies on ${each.textContent}`),
+        ...(link.scrollWidth > link.clientWidth + 1 ? ["is cut off"] : []),
+        ...(document.documentElement.scrollWidth > innerWidth ? ["makes the page wider"] : []),
+        ...(lamp && at.bottom > lamp.top + 20 ? ["hangs over the lamp"] : []),
+      ];
+    }, site.name);
+    expect(problems).toEqual([]);
+  });
+}
