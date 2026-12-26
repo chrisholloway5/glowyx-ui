@@ -8,7 +8,7 @@ import { onlyPieces } from "../../../../scripts/items/only.ts";
 import { builtOf, pathOf, SITE } from "../../../../scripts/templates/build.ts";
 import { checks } from "../pieces/checks.ts";
 import type { Shown } from "../pieces/list.ts";
-import { openTemplate, pagesOfTemplate } from "./page.ts";
+import { isBuilt, needsBuild, openTemplate, pagesOfTemplate } from "./page.ts";
 
 const only = onlyPieces();
 const templates = (await loadItems())
@@ -38,6 +38,12 @@ const attributes = (page: Page, selector: string, name: string) =>
     .evaluateAll((all, name) => all.map((each) => each.getAttribute(name) ?? ""), name);
 
 for (const { id, pages, size } of templates) {
+  if (!isBuilt(id)) {
+    // To throw here would stop the tests of all other projects too.
+    test(`${id} is built`, () => needsBuild(id));
+    continue;
+  }
+
   test.describe(id, () => {
     const paths = pagesOfTemplate(id);
 
@@ -140,19 +146,30 @@ for (const { id, pages, size } of templates) {
       expect(heavy).toEqual([]);
     });
 
-    test("goes from page to page without loading anew", async ({ page }) => {
-      const [first = "/", second] = paths;
-      test.skip(second === undefined, "it has one page");
+    test("goes from page to page without loading anew", async ({ page, context }) => {
+      const [first = "/", ...others] = paths;
+      test.skip(others.length === 0, "it has one page");
+      const pathIn = (address: string) =>
+        new URL(address, "http://localhost").pathname.replace(pathOf(id), "").replace(/\/?$/, "/");
       await openTemplate(page, { id, show: first });
+      const inside = `a[href^="${pathOf(id)}/"]:not([href*="#"]):visible`;
+      const links = await attributes(page, inside, "href");
+      // The logo leads to the page that is open.
+      const target = links.find((link) => others.includes(pathIn(link)));
+      if (!target) throw new Error(`nobody sees a link to another page on ${first}`);
+      const there = await context.newPage();
+      await openTemplate(there, { id, show: pathIn(target) });
+      const title = await there.title();
+      await there.close();
       await page.evaluate(() => Object.assign(window, { stayed: true }));
-      const link = page.locator(`a[href^="${pathOf(id)}/"]:not([href*="#"]):visible`).first();
-      const target = await link.getAttribute("href");
-      await link.click();
-      await expect(page).toHaveURL(new RegExp(`${target}/?$`));
+      await page.locator(`a[href="${target}"]:visible`).first().click();
+      await expect(page).toHaveURL(({ pathname }) => pathIn(pathname) === pathIn(target));
+      await expect(page).toHaveTitle(title);
       expect(await page.evaluate(() => "stayed" in window)).toBe(true);
     });
 
-    for (const path of paths) {
+    // The page for wrong addresses is one that people see too.
+    for (const path of [...paths, "/404/"]) {
       const shown: Shown = { id, kind: "template", show: path, open: openTemplate };
       for (const [name, check] of Object.entries(shared)) {
         test(`${path} ${name}`, async ({ page }) => {

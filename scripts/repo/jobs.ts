@@ -14,7 +14,7 @@ import { pagesOf } from "../../packages/ui/e2e/pieces/list.ts";
 import { browserShardsFor, shardsFor, testShardsFor } from "../../packages/ui/e2e/pieces/shards.ts";
 import { type Library, loadLibrary } from "../items/library.ts";
 import { specsOf } from "../items/only.ts";
-import { changesSince, type Touched, touched } from "./touched.ts";
+import { type Touched, touched, touchedSince } from "./touched.ts";
 
 /** The jobs that look at the whole library, or at the site, and those that take the pieces one by one. */
 const JOBS = {
@@ -101,9 +101,8 @@ export function outputsOf(plan: Plan): string {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [before] = process.argv.slice(2);
-  const { paths, written } = before ? changesSince(before) : { paths: [], written: undefined };
   const library = await loadLibrary();
-  const plan = planFor(library, touched(paths, library, written));
+  const plan = planFor(library, before ? touchedSince(before, library) : touched([], library));
   console.log(outputsOf(plan));
   console.error(plan.words);
   const { GITHUB_STEP_SUMMARY: summary } = process.env;

@@ -1,8 +1,10 @@
 name: Release
 
 # Publishing a GitHub Release stages that version on npm. The owner then approves it on
-# npmjs.com, and only that makes it public. docs/releasing.md has the steps.
-# Run by hand on main, it is a rehearsal: everything but the staging.
+# npmjs.com, and only that makes it public on npm. docs/releasing.md has the steps.
+# The release gets the same file as soon as it is staged, with a signed record of where it was built
+# (its provenance).
+# Run by hand on main, it is a rehearsal: everything up to the staging.
 #
 # npm trusts this file by its name, release.yml, and the environment npm. Don't rename either.
 
@@ -56,6 +58,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
+      file: ${{ steps.package.outputs.file }}
+      digest: ${{ steps.package.outputs.digest }}
       integrity: ${{ steps.package.outputs.integrity }}
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
@@ -106,7 +110,91 @@ jobs:
         with:
           artifact-ids: ${{ needs.pack.outputs.artifact-id }}
           path: ${{ runner.temp }}/package
-      - env:
+      - id: check
+        name: Check that it is the same file
+        env:
           TAG: ${{ github.event.release.tag_name }}
           INTEGRITY: ${{ needs.pack.outputs.integrity }}
-        run: node scripts/release/stage.ts "$RUNNER_TEMP/package" --stage --tag="$TAG" --integrity="$INTEGRITY"
+        run: node scripts/release/stage.ts "$RUNNER_TEMP/package" --check --tag="$TAG" --integrity="$INTEGRITY"
+      # Staging only: npm gives it to nobody until the owner approves it there. The command stands here
+      # and not in a script, so that everybody can see it, OpenSSF Scorecard too.
+      # npm says why it refused a trusted publisher only when it is told to be verbose. Bash has to be
+      # asked for by name: only then does the step fail when npm does, and not just when tee does.
+      - id: npm
+        name: Stage it
+        shell: bash
+        env:
+          TARBALL: ${{ steps.check.outputs.tarball }}
+        run: npm stage publish "${TARBALL:?}" --loglevel=verbose 2>&1 | tee "$RUNNER_TEMP/npm.txt"
+      - name: Say what came of it
+        if: ${{ !cancelled() && steps.npm.outcome != 'skipped' }}
+        env:
+          OUTCOME: ${{ steps.npm.outcome }}
+        run: node scripts/release/stage.ts "$RUNNER_TEMP/package" --said="$RUNNER_TEMP/npm.txt" --outcome="$OUTCOME"
+
+  # A signed record of where the file was built. It signs the checksum that Build and pack worked out,
+  # so it needs no file, and no code of this repository runs beside the right to sign.
+  # npm doesn't trust this job: it isn't in the environment npm.
+  sign:
+    name: Sign its provenance
+    needs: [pack, stage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write # says to the signer which workflow this is
+      attestations: write # GitHub keeps the record too
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - id: attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ needs.pack.outputs.file }}
+          subject-digest: ${{ needs.pack.outputs.digest }}
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: provenance
+          path: ${{ steps.attest.outputs.bundle-path }}
+          if-no-files-found: error
+          retention-days: 30
+
+  # The only job that may write to the repository, so it runs nothing that lies in it.
+  # A run gets here only if npm took its file. A second run for the same release replaces the files of
+  # the first, so that the release has the same file as npm.
+  attach:
+    name: Add the files to the release
+    needs: [pack, sign]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # adds files to the release
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.pack.outputs.artifact-id }},${{ needs.sign.outputs.artifact-id }}
+          path: ${{ runner.temp }}/files
+          merge-multiple: true
+      # Nothing is added unless the provenance is for this very file, from this workflow at this tag.
+      # A release can be deleted and made again under the same tag, from another commit. If somebody then
+      # runs the old run again, its file must not replace the new one: so the tag still has to have the
+      # release and the commit that started this run.
+      - name: Check both files and add them
+        working-directory: ${{ runner.temp }}/files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          RELEASE: ${{ github.event.release.id }}
+          FILE: ${{ needs.pack.outputs.file }}
+        run: |
+          mv attestation.json "$FILE.intoto.jsonl"
+          gh attestation verify "$FILE" --bundle "$FILE.intoto.jsonl" --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
+            --source-ref "refs/tags/$TAG" --source-digest "$GITHUB_SHA"
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id)
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$TAG" --jq .sha)
+          if [ "$release $commit" != "$RELEASE $GITHUB_SHA" ]; then
+            echo "::error::$TAG is no longer the release that started this run, so nothing was added."
+            exit 1
+          fi
+          gh release upload "$TAG" "$FILE" "$FILE.intoto.jsonl" --clobber --repo "$GITHUB_REPOSITORY"

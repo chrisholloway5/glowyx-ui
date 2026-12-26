@@ -22,6 +22,7 @@ npx playwright test --project=templates  # every page of every built template
 | `package.json` | What its files import, in the versions that this repository tests |
 | `content/look.ts`, `app/look.css`, `app/font-fallbacks.css` | `look` in the entry: the presets, and a pairing of fonts |
 | `components/<section>/` | The sections that the entry names. The `-data` file is the template's own: sync writes it once, and then leaves it |
+| `lib/<id>.ts` | Code that the package doesn't hold, such as `feed-xml`. The entry names it in `libs` |
 | `next.config.ts`, `lib/metadata.ts`, `app/sitemap.ts`, `app/share/…` and other shared files | `scripts/templates/base/` |
 
 **Yours:**
@@ -34,6 +35,10 @@ npx playwright test --project=templates  # every page of every built template
 | `app/` | A page for each address, a page for wrong ones, `icon.svg` and `globals.css` |
 | `README.md` | For whoever starts with it: the first ten minutes |
 
+## Pictures of a product
+
+A page that shows a product needs more than drawings. The screens of Software Product are in `scripts/media/software-site/`, made of our own components, and `node scripts/media/template.ts software-site` takes their pictures: by day and by night, whole and as a part that a phone shows in a size to read. They go to `public/product/` in the template, whose `components/product-picture.tsx` keeps their place while they load. For another template, put its screens in a folder of its name beside that one, and name them in `template.ts`.
+
 ## What a good one has
 
 - **Words that could be true.** One invented business with its own prices, places and people, the same on every page. No filler, no praise of itself, no names or pictures of anybody real.
@@ -43,6 +48,6 @@ npx playwright test --project=templates  # every page of every built template
 
 ## What is checked by itself
 
-`npm run sync` says what is wrong with an entry or its files. In a browser, every page of every template is opened, by day and by night, at 320, 768, 1280 and 1920 pixels, with text twice as large, with less motion and without a script. It has to have a title, a description and a picture of its own, links that lead somewhere, a visible focus, nothing in the console, nothing that jumps while it loads, and it must not be heavy. A pull request checks the templates that it touches, also through one of their pieces.
+`npm run sync` says what is wrong with an entry or its files, and `build.ts` stops at a type error. In a browser, every page of every template is opened, by day and by night, at 320, 768, 1280 and 1920 pixels, with text twice as large, with less motion and without a script. It has to have a title, a description and a picture of its own, links that lead somewhere, a visible focus, nothing in the console, nothing that jumps while it loads, and it must not be heavy. A pull request checks the templates that it touches, also through one of their pieces.
 
 What only this template promises goes into a test of its own, `packages/ui/e2e/templates/<id>.spec.ts`.

@@ -19,8 +19,12 @@ import { byHand, isBySync } from "../sync/lists.ts";
 import { folderOf } from "../templates/files.ts";
 import { usesOf } from "../templates/uses.ts";
 
-/** What people read on GitHub. Only unit tests open it, and no job leaves those out. */
+/**
+ * What people read on GitHub, and our answers for the badge's site. Only unit tests open these files, and
+ * no job leaves those out.
+ */
 const WORDS: readonly string[] = [
+  ".bestpractices.json",
   "CODE_OF_CONDUCT.md",
   "CONTRIBUTING.md",
   "ROADMAP.md",
@@ -29,11 +33,28 @@ const WORDS: readonly string[] = [
   "docs/",
   // How far the next version is, which the roadmap shows.
   "scripts/release/ready.json",
+  // What is planned and what is being made, which only the roadmap names.
+  "scripts/roadmap/icons.json",
+  "scripts/roadmap/making.json",
+  "scripts/roadmap/plan.json",
   "wiki/",
 ];
 
-/** What every whole template is made with and checked by. Nothing else is. */
-const TEMPLATES: readonly string[] = ["scripts/templates/", "packages/ui/e2e/templates/"];
+/**
+ * What every whole template is made with and checked by, and no piece is. touched.test.ts finds out when
+ * one is missing.
+ */
+const TEMPLATES: readonly string[] = [
+  "scripts/templates/",
+  "packages/ui/e2e/templates/",
+  // The stylesheet with its fonts, and their files.
+  "apps/docs/src/site/fonts/family.ts",
+  "apps/docs/src/site/fonts/install.ts",
+  "scripts/docs/fonts/package.ts",
+];
+
+/** The version of each font's package. Only another one of its own fonts touches a template. */
+const FONT_FILES = "scripts/docs/font-files.json";
 
 /** A note for the changelog, which a release reads. */
 const NOTE = /^\.changeset\/[\w-]+\.md$/;
@@ -112,17 +133,22 @@ function touchedTemplates(
   library: Library,
   paths: readonly string[],
   only: ReadonlySet<string> | "all",
+  fonts: ReadonlySet<string> = new Set(),
 ): string[] {
   const all = library.items.filter((item) => item.kind === "template");
   if (only === "all" || paths.some((path) => isIn(path, TEMPLATES))) return all.map(({ id }) => id);
   const uses = usesOf(library);
+  const newFonts = library.items.filter(
+    (item) => item.kind === "font" && fonts.has(item.font.dependency),
+  );
+  const changed = new Set([...only, ...newFonts.map(({ id }) => id)]);
   return all
     .filter((item) => {
       const folder = `${folderOf(item.id)}/`;
       return (
         only.has(item.id) ||
         paths.some((path) => path.startsWith(folder)) ||
-        [...uses(item)].some((id) => only.has(id))
+        [...uses(item)].some((id) => changed.has(id))
       );
     })
     .map(({ id }) => id);
@@ -130,12 +156,14 @@ function touchedTemplates(
 
 /**
  * What these files touch. `written` are those among them in which only what `npm run sync` writes is
- * another: every job writes it again, from files that are in the list themselves.
+ * another: every job writes it again, from files that are in the list themselves. `fonts` are the packages
+ * of fonts with another version.
  */
 export function touched(
   paths: readonly string[],
   library: Library,
   written: ReadonlySet<string> = new Set(),
+  fonts?: ReadonlySet<string>,
 ): Touched {
   // Without any file nobody knows, so then it is everything.
   if (paths.length === 0) {
@@ -168,7 +196,7 @@ export function touched(
     if (id !== undefined) ids.add(id);
   }
   const only = library.items.filter(({ id }) => ids.has(id)).map(({ id }) => id);
-  return { ...sorted, only, templates: touchedTemplates(library, paths, ids), because };
+  return { ...sorted, only, templates: touchedTemplates(library, paths, ids, fonts), because };
 }
 
 /** The pieces whose own file this is: none when it left with its piece, `undefined` when nobody knows. */
@@ -190,6 +218,8 @@ export interface Changes {
   paths: string[];
   /** Those in which only what `npm run sync` writes is another. */
   written: Set<string>;
+  /** The packages of fonts that have another version, or are new or gone. */
+  fonts: Set<string>;
 }
 
 /** What HEAD changes against another commit. */
@@ -203,17 +233,30 @@ export function changesSince(before: string, root = repo): Changes {
     git("ls-tree", "--name-only", commit, "--", path) ? git("show", `${commit}:${path}`) : "";
   const same = (path: string) =>
     byHand(path, textAt(before, path)) === byHand(path, textAt("HEAD", path));
-  return { paths, written: new Set(paths.filter((path) => isBySync(path) && same(path))) };
+  const versionsAt = (commit: string): Record<string, { version: string }> =>
+    JSON.parse(textAt(commit, FONT_FILES) || "{}");
+  const [old, now] = paths.includes(FONT_FILES)
+    ? [versionsAt(before), versionsAt("HEAD")]
+    : [{}, {}];
+  return {
+    paths,
+    written: new Set(paths.filter((path) => isBySync(path) && same(path))),
+    fonts: new Set(
+      Object.keys({ ...old, ...now }).filter((name) => old[name]?.version !== now[name]?.version),
+    ),
+  };
+}
+
+/** What HEAD touches against another commit. */
+export function touchedSince(before: string, library: Library, root = repo): Touched {
+  const { paths, written, fonts } = changesSince(before, root);
+  return touched(paths, library, written, fonts);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [before = "HEAD^1"] = process.argv.slice(2);
-  const changes = changesSince(before);
-  const { pieces, site, only, templates, because } = touched(
-    changes.paths,
-    await loadLibrary(),
-    changes.written,
-  );
+  const library = await loadLibrary();
+  const { pieces, site, only, templates, because } = touchedSince(before, library);
   console.log(`the whole library: ${pieces}\nthe docs site: ${site}`);
   if (only === "all")
     console.log(`every piece, because of:\n${because.join("\n") || "nothing known"}`);

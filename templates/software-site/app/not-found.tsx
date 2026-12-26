@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import { NotFound } from "@/components/not-found";
+import { text } from "@/components/not-found-page/not-found-page-data";
+
+export const metadata: Metadata = { title: text.title };
+
+export default NotFound;

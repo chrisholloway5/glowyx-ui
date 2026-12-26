@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->565 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->588 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -10,25 +10,26 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 <!-- sync:contents -->
 
-[Forms and inputs](#forms-and-inputs) (82) ·
-[Dates and times](#dates-and-times) (37) ·
+[Forms and inputs](#forms-and-inputs) (85) ·
+[Dates and times](#dates-and-times) (39) ·
 [Data display](#data-display) (48) ·
-[Media](#media) (28) ·
-[Navigation](#navigation) (37) ·
-[Layout](#layout) (19) ·
-[Overlays](#overlays) (23) ·
-[Feedback](#feedback) (42) ·
+[Media](#media) (30) ·
+[Navigation](#navigation) (39) ·
+[Layout](#layout) (20) ·
+[Overlays](#overlays) (24) ·
+[Feedback](#feedback) (43) ·
 [Charts](#charts) (68) ·
-[Text effects](#text-effects) (12) ·
+[Text effects](#text-effects) (14) ·
 [Background effects](#background-effects) (8) ·
-[Interactive effects](#interactive-effects) (27) ·
+[Interactive effects](#interactive-effects) (28) ·
 [Animated icons](#animated-icons) (33) ·
-[Chat and AI](#chat-and-ai) (37) ·
-[Commerce](#commerce) (48) ·
-[Website sections](#website-sections) (17) ·
+[Chat and AI](#chat-and-ai) (39) ·
+[Commerce](#commerce) (50) ·
+[Templates](#templates) (1) ·
+[Website sections](#website-sections) (19) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
-[Typography](#typography) (16) ·
+[Typography](#typography) (20) ·
 [Fonts and pairings](#fonts-and-pairings) (150) ·
 [Hooks](#hooks) (104)
 
@@ -66,6 +67,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Field](https://glowyx-ui.com/docs/components/field/) | Wires a control to its label, description and error message, and groups controls in a fieldset. |
 | [Field Trigger](https://glowyx-ui.com/docs/components/field-trigger/) | The closed look of a select for any popup: a table, a tree, a map or your own list. |
 | [File Upload](https://glowyx-ui.com/docs/components/file-upload/) | Chooses files by button, drop or paste, checks them and shows how each upload goes. |
+| [Filter Bar](https://glowyx-ui.com/docs/components/filter-bar/) | Conditions as chips above a list: add one, change its value, take it away. |
 | [Floating Label](https://glowyx-ui.com/docs/components/floating-label/) | A field with its label inside the frame, that moves up and stays readable. |
 | [Form](https://glowyx-ui.com/docs/components/form/) | A form that shows the error of every wrong field on submit and focuses the first. |
 | [Form Layout](https://glowyx-ui.com/docs/components/form-layout/) | Sections, columns and action rows that keep long forms easy to read. |
@@ -74,6 +76,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Inline Edit](https://glowyx-ui.com/docs/components/inline-edit/) | Text that turns into a field where it stands, and saves or takes back the change. |
 | [Input](https://glowyx-ui.com/docs/components/input/) | A text field with a visible focus ring and an invalid state. |
 | [Input Group](https://glowyx-ui.com/docs/components/input-group/) | One frame around an input with icons, text, buttons or a select at its sides. |
+| [Key Value Editor](https://glowyx-ui.com/docs/components/key-value-editor/) | Pairs of a name and a value, for variables, headers and labels, pasted as a whole. |
 | [Label](https://glowyx-ui.com/docs/components/label/) | A form label that dims when its control is disabled. |
 | [Like Button](https://glowyx-ui.com/docs/components/like-button/) | A like with its count, that answers at once and can be taken back. |
 | [Listbox](https://glowyx-ui.com/docs/components/listbox/) | A list that is always open, to choose one or many with mouse or keys. |
@@ -121,6 +124,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Toggle](https://glowyx-ui.com/docs/components/toggle/) | A button that stays pressed until it is pressed again. |
 | [Toggle Group](https://glowyx-ui.com/docs/components/toggle-group/) | A row of toggles where one or several can be pressed. |
 | [Transfer List](https://glowyx-ui.com/docs/components/transfer-list/) | Moves entries between two lists: what is there and what is chosen. |
+| [Tree Select](https://glowyx-ui.com/docs/components/tree-select/) | Chooses one or several entries of a tree in a dropdown, with search. |
 | [Unit Input](https://glowyx-ui.com/docs/components/unit-input/) | A number with its unit: weight, length, storage or time, converted when asked. |
 
 ## Dates and times
@@ -142,6 +146,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Date Tile](https://glowyx-ui.com/docs/components/date-tile/) | A day as a small tile with month and number, for lists of events and tickets. |
 | [Date Time Picker](https://glowyx-ui.com/docs/components/date-time-picker/) | A day and a time in one field, with the time zone when it matters. |
 | [Day Heading](https://glowyx-ui.com/docs/components/day-heading/) | Today, Yesterday or the date, over a chat, a feed or a list grouped by day. |
+| [Due Date](https://glowyx-ui.com/docs/components/due-date/) | Due tomorrow, 3 days overdue, done: a deadline that says how close it is. |
+| [Duration Field](https://glowyx-ui.com/docs/components/duration-field/) | A length of time as hours and minutes, typed in parts or as 1h 30m. |
 | [Event Calendar](https://glowyx-ui.com/docs/components/event-calendar/) | The frame of a full calendar: its events, its views, its heading and its days. |
 | [Event Calendar Agenda](https://glowyx-ui.com/docs/components/event-calendar-agenda/) | Events as a list under the day they are on: the view that works on every phone. |
 | [Event Calendar Month](https://glowyx-ui.com/docs/components/event-calendar-month/) | A month of events, with long ones running over its days and the rest behind a count. |
@@ -229,6 +235,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Browser Frame](https://glowyx-ui.com/docs/components/browser-frame/) | Puts a page of yours in a plain browser or app window, live or as a picture. |
 | [Call Grid](https://glowyx-ui.com/docs/components/call-grid/) | Tiles for the people in a video call: who speaks, who is muted, whose camera is off. |
 | [Camera Capture](https://glowyx-ui.com/docs/components/camera-capture/) | Takes a photo with the device's camera, with a guide and a second try. |
+| [Carousel](https://glowyx-ui.com/docs/components/carousel/) | A row of slides to swipe, press or key through, one or several at a time. |
 | [Device Frame](https://glowyx-ui.com/docs/components/device-frame/) | Puts a screen of yours in a plain drawn phone, tablet, laptop, monitor or watch. |
 | [Document Viewer](https://glowyx-ui.com/docs/components/document-viewer/) | Pages of a document to read, enlarge, turn and leaf through. |
 | [Figure](https://glowyx-ui.com/docs/components/figure/) | A picture, chart or video with its caption and the credit it needs. |
@@ -245,6 +252,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Media Player](https://glowyx-ui.com/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
 | [Media Player Options](https://glowyx-ui.com/docs/components/media-player-options/) | Captions, settings, chapters, live, casting and picture in picture for a player. |
 | [Photo Collage](https://glowyx-ui.com/docs/components/photo-collage/) | The photos of a post or a message as one tidy block, however many there are. |
+| [Photo Grid](https://glowyx-ui.com/docs/components/photo-grid/) | Many photos in even rows or squares, laid out before any of them loads. |
 | [Transcript](https://glowyx-ui.com/docs/components/transcript/) | The words of a video or recording, marked as they are said and pressed to jump. |
 | [Video Embed](https://glowyx-ui.com/docs/components/video-embed/) | Another site's video that loads only when somebody presses play. |
 | [Video Player](https://glowyx-ui.com/docs/components/video-player/) | A video with captions, chapters, speed, picture in picture and fullscreen. |
@@ -264,6 +272,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Collapsible](https://glowyx-ui.com/docs/components/collapsible/) | One section that opens and closes from a trigger. |
 | [Command](https://glowyx-ui.com/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
 | [Command Palette](https://glowyx-ui.com/docs/components/command-palette/) | Opens over an app at a key press to find a page or run a command. |
+| [Language Switcher](https://glowyx-ui.com/docs/components/language-switcher/) | Lets people read the same page in another language, each named in itself. |
 | [Load More](https://glowyx-ui.com/docs/components/load-more/) | Brings the next entries of a long list, by a button or as people reach the end. |
 | [Menubar](https://glowyx-ui.com/docs/components/menubar/) | File, Edit, View: a row of menus for apps that work like a desktop program. |
 | [Mobile Nav](https://glowyx-ui.com/docs/components/mobile-nav/) | A website's navigation on a phone: a menu button and a panel with every link. |
@@ -279,6 +288,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Previous and Next](https://glowyx-ui.com/docs/components/previous-next/) | Links at the end of an article to the one before and the one after. |
 | [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/) | Pull a list down to fetch what is new, with a button that does the same. |
 | [Route Announcer](https://glowyx-ui.com/docs/components/route-announcer/) | Tells screen readers that the page has changed, and moves the focus there. |
+| [Scroll Progress](https://glowyx-ui.com/docs/components/scroll-progress/) | A thin line or ring that shows how far one has read. |
 | [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/) | A dialog that lists an app's keyboard shortcuts, opened with the question mark. |
 | [Sidebar](https://glowyx-ui.com/docs/components/sidebar/) | The side of an app: opens, folds to icons, can be resized, and is a drawer on phones. |
 | [Site Footer](https://glowyx-ui.com/docs/components/site-footer/) | The end of a website: groups of links, brand, small print and settings. |
@@ -299,6 +309,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Aspect Ratio](https://glowyx-ui.com/docs/components/aspect-ratio/) | Holds a fixed shape for a picture, video or map, so that the page doesn't jump. |
 | [Backdrop](https://glowyx-ui.com/docs/components/backdrop/) | A part of a page with an effect or a picture behind its content. |
+| [Bento Grid](https://glowyx-ui.com/docs/components/bento-grid/) | Tiles of different sizes that always close to a full rectangle. |
 | [Container](https://glowyx-ui.com/docs/components/container/) | Keeps a page's content at a readable width, with a margin at the sides. |
 | [Grid](https://glowyx-ui.com/docs/components/grid/) | Puts things in equal columns, or in as many as fit, with one gap for all. |
 | [Labelled Separator](https://glowyx-ui.com/docs/components/labelled-separator/) | A line with a word in it: "or" between two ways to sign in, or a date in a chat. |
@@ -344,6 +355,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Speed Dial](https://glowyx-ui.com/docs/components/speed-dial/) | A floating button for the main action, or one that opens a few of them. |
 | [Tooltip](https://glowyx-ui.com/docs/components/tooltip/) | A short visual label that appears when a control is hovered or focused. |
 | [Tooltip Extras](https://glowyx-ui.com/docs/components/tooltip-extras/) | An arrow, a shortcut, a second line, and the reason why a button is disabled. |
+| [Tour](https://glowyx-ui.com/docs/components/tour/) | Leads people through a screen, step by step, with a light on each part. |
 
 ## Feedback
 
@@ -369,6 +381,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Load State](https://glowyx-ui.com/docs/components/load-state/) | Switches a region between loading, content, empty and failed, and says so once. |
 | [Loading Overlay](https://glowyx-ui.com/docs/components/loading-overlay/) | Covers one part of a page while it works, and keeps clicks and keys out. |
 | [Locked Content](https://glowyx-ui.com/docs/components/locked-content/) | Shows that something is there but needs a sign-in, a plan or a right to be used. |
+| [Notification List](https://glowyx-ui.com/docs/components/notification-list/) | Rows of what happened: who, what, when, read or not, and what to do about it. |
 | [Password Strength](https://glowyx-ui.com/docs/components/password-strength/) | Shows how good a new password is and what would make it better. |
 | [Permission Prompt](https://glowyx-ui.com/docs/components/permission-prompt/) | Explains why before the browser asks for camera, place or notifications. |
 | [Presence](https://glowyx-ui.com/docs/components/presence/) | Whether somebody is there: online, away, busy or gone, on an avatar or in text. |
@@ -478,9 +491,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Scramble Text](https://glowyx-ui.com/docs/components/scramble-text/) | Text that comes through as static and resolves into words. |
 | [Shimmer Text](https://glowyx-ui.com/docs/components/shimmer-text/) | Muted text with a light that crosses it, rests, and crosses again. |
 | [Split Text](https://glowyx-ui.com/docs/components/split-text/) | Text that arrives as light, letter by letter, and cools into its own colour. |
+| [Spoiler Text](https://glowyx-ui.com/docs/components/spoiler-text/) | Covers a few words until the reader asks to see them. |
 | [Text Highlight](https://glowyx-ui.com/docs/components/text-highlight/) | Runs a marker over key words when the reader reaches them. |
 | [Text Ring](https://glowyx-ui.com/docs/components/text-ring/) | A round seal of slowly turning text, with an icon or a button in its middle. |
 | [Typewriter](https://glowyx-ui.com/docs/components/typewriter/) | Text that types itself, each letter still lit as it lands. |
+| [Wave Text](https://glowyx-ui.com/docs/components/wave-text/) | A soft wave that runs through the letters, for waiting or for play. |
 
 ## Background effects
 
@@ -504,6 +519,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Beam Connector](https://glowyx-ui.com/docs/components/beam-connector/) | Lines between any elements, with light that runs along them. |
 | [Border Beam](https://glowyx-ui.com/docs/components/border-beam/) | A light that travels around the edge of a card or button. |
 | [Click Burst](https://glowyx-ui.com/docs/components/click-burst/) | A small burst of light from the point you click. |
+| [Curtain Reveal](https://glowyx-ui.com/docs/components/curtain-reveal/) | The page slides up off a footer that waited below it, or over a title. |
 | [Dock](https://glowyx-ui.com/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
 | [Expanding Card](https://glowyx-ui.com/docs/components/expanding-card/) | A card that grows into a full view of itself and back. |
 | [Expanding Panels](https://glowyx-ui.com/docs/components/expanding-panels/) | A row of panels in which the chosen one grows and the others make room. |
@@ -573,7 +589,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Agent Question](https://glowyx-ui.com/docs/components/agent-question/) | Lets the assistant ask back: a few choices or your own words, then a line with the answer. |
 | [Agent Run List](https://glowyx-ui.com/docs/components/agent-run-list/) | Agents at work side by side: what each does, how far it is, and who waits for you. |
 | [Agent Screen](https://glowyx-ui.com/docs/components/agent-screen/) | Watches an agent use a browser or a computer, and lets people take over. |
+| [Ask Selection](https://glowyx-ui.com/docs/components/ask-selection/) | Offers to ask about, quote or explain the words somebody has just marked. |
 | [Attachment](https://glowyx-ui.com/docs/components/attachment/) | A file in a prompt or a message, with its picture, its upload and a way out. |
+| [Change Review](https://glowyx-ui.com/docs/components/change-review/) | Shows what is to change in a text, to accept or reject piece by piece. |
 | [Chat Notice](https://glowyx-ui.com/docs/components/chat-notice/) | Says in the chat that an answer failed, stopped or hit a limit, and what to do next. |
 | [Conversation](https://glowyx-ui.com/docs/components/conversation/) | Holds the messages of a chat, and follows the answer as it grows. |
 | [Conversation List](https://glowyx-ui.com/docs/components/conversation-list/) | The list of past chats: by day, with search, rename, pin and delete. |
@@ -627,6 +645,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Delivery Tracker](https://glowyx-ui.com/docs/components/delivery-tracker/) | Shows how far an order or parcel has come, when it arrives and what went wrong. |
 | [Free Shipping Meter](https://glowyx-ui.com/docs/components/free-shipping-meter/) | Shows how much is missing until free delivery, a gift or a lower price. |
 | [Gift Options](https://glowyx-ui.com/docs/components/gift-options/) | Makes an order a gift: wrapping, a message on a card, no prices in the parcel. |
+| [Invoice](https://glowyx-ui.com/docs/components/invoice/) | A bill people can read, print and check, with several tax rates and any currency. |
 | [Nutrition Table](https://glowyx-ui.com/docs/components/nutrition-table/) | What is in a food by 100 g and by portion, with its ingredients and allergens. |
 | [Order Card](https://glowyx-ui.com/docs/components/order-card/) | One past order in a list: its state, day, goods, total and what can be done. |
 | [Order Summary](https://glowyx-ui.com/docs/components/order-summary/) | What an order costs, row by row: goods, discount, delivery, tax and the total. |
@@ -637,6 +656,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Payment Method Picker](https://glowyx-ui.com/docs/components/payment-method-picker/) | Chooses how to pay: a saved card, a new one, a bank, a wallet or later. |
 | [Payment Schedule](https://glowyx-ui.com/docs/components/payment-schedule/) | Shows what is due when: instalments, a deposit and the rest, or coming renewals. |
 | [Pickup Picker](https://glowyx-ui.com/docs/components/pickup-picker/) | Finds a shop or a parcel station near by, with its hours, distance and stock. |
+| [Plan Picker](https://glowyx-ui.com/docs/components/plan-picker/) | Chooses or changes a subscription inside an app, and shows what the change costs. |
 | [Price](https://glowyx-ui.com/docs/components/price/) | A price in any currency: on sale, from, a range, per month or per kilogram. |
 | [Price Tiers](https://glowyx-ui.com/docs/components/price-tiers/) | Shows how the price falls with the number, and which step you are on. |
 | [Product Card](https://glowyx-ui.com/docs/components/product-card/) | One product in a list: picture, name, price, stars, colours and a quick add. |
@@ -660,6 +680,12 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Voucher](https://glowyx-ui.com/docs/components/voucher/) | A coupon or gift card as a thing: its worth, code, terms and until when it holds. |
 | [Wishlist Button](https://glowyx-ui.com/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
 
+## Templates
+
+| Name | What it is |
+|---|---|
+| [Software Product](https://glowyx-ui.com/docs/templates/software-site/) | A website for a product that teams buy on the web, with prices and a page per feature. |
+
 ## Website sections
 
 | Name | What it is |
@@ -673,7 +699,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
 | [Features in Tabs](https://glowyx-ui.com/docs/blocks/features-tabs/) | Switch between a few features; each shows its own picture and points. |
 | [Hero with a Screen Below](https://glowyx-ui.com/docs/blocks/hero-screen-below/) | Centred words with a wide product screen beneath, the top of it above the fold. |
+| [Legal Page](https://glowyx-ui.com/docs/blocks/legal-page/) | Terms or a privacy notice with numbered clauses, contents and dates of change. |
 | [Logos in a Row](https://glowyx-ui.com/docs/blocks/logos-row/) | A quiet row of customer or partner marks under a short sentence. |
+| [Page Not Found](https://glowyx-ui.com/docs/blocks/not-found-page/) | Says the address leads nowhere, guesses what was meant and offers a search. |
 | [Page Opening](https://glowyx-ui.com/docs/blocks/page-intro-plain/) | The top of an inside page: where people are, its title and one sentence. |
 | [Pricing Cards](https://glowyx-ui.com/docs/blocks/pricing-cards/) | Two to four plans side by side with a switch between monthly and yearly. |
 | [Pricing Table](https://glowyx-ui.com/docs/blocks/pricing-table/) | Every feature of every plan in one table whose heads stay in view. |
@@ -717,7 +745,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Blockquote](https://glowyx-ui.com/docs/components/blockquote/) | A quotation with its source, from a short line to several paragraphs. |
 | [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/) | A large first letter over several lines at the start of an article. |
 | [Fit Text](https://glowyx-ui.com/docs/components/fit-text/) | Sizes a headline, name or number so that it just fills its width or box. |
+| [Footnotes](https://glowyx-ui.com/docs/components/footnotes/) | Numbered notes in a text, readable in place and listed at the end. |
 | [Heading](https://glowyx-ui.com/docs/components/heading/) | A heading whose level for the page's outline and whose size are chosen apart. |
+| [Heading Anchor](https://glowyx-ui.com/docs/components/heading-anchor/) | A heading with an address of its own and a button that copies the link to it. |
 | [Icon Text](https://glowyx-ui.com/docs/components/icon-text/) | Puts an icon beside words so that it sits right at any size and on any lines. |
 | [Inline Code](https://glowyx-ui.com/docs/components/inline-code/) | A name, value or command from code inside a sentence. |
 | [Inline List](https://glowyx-ui.com/docs/components/inline-list/) | Names or facts in one line, joined as the language does: Ana, Ben and 3 more. |
@@ -725,6 +755,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Link Overlay](https://glowyx-ui.com/docs/components/link-overlay/) | Makes a whole card or row open one link, with other links in it still working. |
 | [List](https://glowyx-ui.com/docs/components/list/) | Bulleted, numbered and icon lists for text, with marks that line up at any length. |
 | [Number Text](https://glowyx-ui.com/docs/components/number-text/) | Writes numbers, percentages, units and file sizes as the reader's language does. |
+| [Numbered Clauses](https://glowyx-ui.com/docs/components/numbered-clauses/) | Terms and contracts with numbers like 2.1(a), and references that keep up. |
+| [Prose](https://glowyx-ui.com/docs/components/prose/) | Styles a whole text from Markdown or a CMS, and leaves components inside it alone. |
 | [Pull Quote](https://glowyx-ui.com/docs/components/pull-quote/) | Lifts a sentence out of an article and shows it large beside the text. |
 | [Search Highlight](https://glowyx-ui.com/docs/components/search-highlight/) | Marks the words somebody searched for inside a result's text. |
 | [Sidenote](https://glowyx-ui.com/docs/components/sidenote/) | Notes, pictures and asides in the margin beside the line they belong to. |

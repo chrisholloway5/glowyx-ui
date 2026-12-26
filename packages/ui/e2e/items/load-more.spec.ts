@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { itemPage } from "./page.js";
+import { itemPage, seenFromLeft } from "./page.js";
 
 const { open } = itemPage("load-more");
 
@@ -79,4 +79,15 @@ test("older entries above leave the view in place, also while one scrolls on", {
   await expect(entry(page, 20)).toBeFocused();
   expect(Math.abs((await topOf(page, 24)) - now)).toBeLessThanOrEqual(1);
   expect(await requests(page)).toBe(2);
+});
+
+test("a long word breaks inside its button, and the count is the same from right to left", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Narrow", { dir: "rtl" });
+  const { room, needed } = await page
+    .getByRole("button")
+    .evaluate((el) => ({ room: el.clientWidth, needed: el.scrollWidth }));
+  expect(needed).toBeLessThanOrEqual(room);
+  expect(await seenFromLeft(page.locator("[data-slot=load-more-count]"))).toBe("3 of 12");
 });

@@ -316,6 +316,18 @@
       ]
     },
     {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter Bar",
+      "description": "Conditions as chips above a list: add one, change its value, take it away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/filter-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "floating-label",
       "type": "registry:ui",
       "title": "Floating Label",
@@ -407,6 +419,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "key-value-editor",
+      "type": "registry:ui",
+      "title": "Key Value Editor",
+      "description": "Pairs of a name and a value, for variables, headers and labels, pasted as a whole.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/key-value-editor.tsx",
           "type": "registry:ui"
         }
       ]
@@ -977,6 +1001,18 @@
       ]
     },
     {
+      "name": "tree-select",
+      "type": "registry:ui",
+      "title": "Tree Select",
+      "description": "Chooses one or several entries of a tree in a dropdown, with search.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tree-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "unit-input",
       "type": "registry:ui",
       "title": "Unit Input",
@@ -1164,6 +1200,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/day-heading.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "due-date",
+      "type": "registry:ui",
+      "title": "Due Date",
+      "description": "Due tomorrow, 3 days overdue, done: a deadline that says how close it is.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/due-date.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "duration-field",
+      "type": "registry:ui",
+      "title": "Duration Field",
+      "description": "A length of time as hours and minutes, typed in parts or as 1h 30m.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/duration-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2094,6 +2154,18 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A row of slides to swipe, press or key through, one or several at a time.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "device-frame",
       "type": "registry:ui",
       "title": "Device Frame",
@@ -2286,6 +2358,18 @@
       ]
     },
     {
+      "name": "photo-grid",
+      "type": "registry:ui",
+      "title": "Photo Grid",
+      "description": "Many photos in even rows or squares, laid out before any of them loads.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/photo-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "transcript",
       "type": "registry:ui",
       "title": "Transcript",
@@ -2449,6 +2533,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "type": "registry:ui",
+      "title": "Language Switcher",
+      "description": "Lets people read the same page in another language, each named in itself.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/language-switcher.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2636,6 +2732,18 @@
       ]
     },
     {
+      "name": "scroll-progress",
+      "type": "registry:ui",
+      "title": "Scroll Progress",
+      "description": "A thin line or ring that shows how far one has read.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/scroll-progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "shortcuts-help",
       "type": "registry:ui",
       "title": "Shortcuts Help",
@@ -2813,6 +2921,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/backdrop.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "Bento Grid",
+      "description": "Tiles of different sizes that always close to a full rectangle.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/bento-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3300,6 +3420,18 @@
       ]
     },
     {
+      "name": "tour",
+      "type": "registry:ui",
+      "title": "Tour",
+      "description": "Leads people through a screen, step by step, with a light on each part.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tour.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -3535,6 +3667,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/locked-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notification-list",
+      "type": "registry:ui",
+      "title": "Notification List",
+      "description": "Rows of what happened: who, what, when, read or not, and what to do about it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/notification-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4730,6 +4874,18 @@
       ]
     },
     {
+      "name": "spoiler-text",
+      "type": "registry:ui",
+      "title": "Spoiler Text",
+      "description": "Covers a few words until the reader asks to see them.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/spoiler-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "text-highlight",
       "type": "registry:ui",
       "title": "Text Highlight",
@@ -4761,6 +4917,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/typewriter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wave-text",
+      "type": "registry:ui",
+      "title": "Wave Text",
+      "description": "A soft wave that runs through the letters, for waiting or for play.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/wave-text.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4917,6 +5085,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/effects/click-burst.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "curtain-reveal",
+      "type": "registry:ui",
+      "title": "Curtain Reveal",
+      "description": "The page slides up off a footer that waited below it, or over a title.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/effects/curtain-reveal.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5630,6 +5810,18 @@
       ]
     },
     {
+      "name": "ask-selection",
+      "type": "registry:ui",
+      "title": "Ask Selection",
+      "description": "Offers to ask about, quote or explain the words somebody has just marked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/ask-selection.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "attachment",
       "type": "registry:ui",
       "title": "Attachment",
@@ -5637,6 +5829,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "change-review",
+      "type": "registry:ui",
+      "title": "Change Review",
+      "description": "Shows what is to change in a text, to accept or reject piece by piece.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/change-review.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6218,6 +6422,18 @@
       ]
     },
     {
+      "name": "invoice",
+      "type": "registry:ui",
+      "title": "Invoice",
+      "description": "A bill people can read, print and check, with several tax rates and any currency.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/invoice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "nutrition-table",
       "type": "registry:ui",
       "title": "Nutrition Table",
@@ -6333,6 +6549,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/pickup-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plan-picker",
+      "type": "registry:ui",
+      "title": "Plan Picker",
+      "description": "Chooses or changes a subscription inside an app, and shows what the change costs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/plan-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6754,6 +6982,26 @@
       ]
     },
     {
+      "name": "legal-page",
+      "type": "registry:block",
+      "title": "Legal Page",
+      "description": "Terms or a privacy notice with numbered clauses, contents and dates of change.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/legal-page/legal-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/legal-page/legal-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/legal-page/legal-page-print.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "logos-row",
       "type": "registry:block",
       "title": "Logos in a Row",
@@ -6765,6 +7013,30 @@
         },
         {
           "path": "apps/docs/src/blocks/logos-row/logos-row-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found-page",
+      "type": "registry:block",
+      "title": "Page Not Found",
+      "description": "Says the address leads nowhere, guesses what was meant and offers a search.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page-address.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page-guess.ts",
           "type": "registry:component"
         }
       ]
@@ -7694,6 +7966,18 @@
       ]
     },
     {
+      "name": "footnotes",
+      "type": "registry:ui",
+      "title": "Footnotes",
+      "description": "Numbered notes in a text, readable in place and listed at the end.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/footnotes.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-frank-ruhl-libre",
       "type": "registry:font",
       "title": "Frank Ruhl Libre",
@@ -7861,6 +8145,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/heading.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "heading-anchor",
+      "type": "registry:ui",
+      "title": "Heading Anchor",
+      "description": "A heading with an address of its own and a button that copies the link to it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/heading-anchor.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8913,6 +9209,18 @@
       ]
     },
     {
+      "name": "numbered-clauses",
+      "type": "registry:ui",
+      "title": "Numbered Clauses",
+      "description": "Terms and contracts with numbers like 2.1(a), and references that keep up.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/numbered-clauses.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "font-nunito",
       "type": "registry:font",
       "title": "Nunito",
@@ -9134,6 +9442,18 @@
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource/bebas-neue"
       }
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Styles a whole text from Markdown or a CMS, and leaves components inside it alone.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prose.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "font-pairing-public",
@@ -11295,6 +11615,18 @@
       ]
     },
     {
+      "name": "bar-focus",
+      "type": "registry:lib",
+      "title": "Bar focus",
+      "description": "Keeps the page still when somebody goes with the keys into a bar that sticks to an edge.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bar-focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "bar-race-chart-ranks",
       "type": "registry:lib",
       "title": "Bar Race Chart Ranks",
@@ -11338,6 +11670,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/beam-connector-path.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid-plan",
+      "type": "registry:lib",
+      "title": "Bento Grid Plan",
+      "description": "Works out where tiles of different sizes lie, and lets them grow over the holes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/bento-grid-plan.ts",
           "type": "registry:lib"
         }
       ]
@@ -11458,6 +11802,30 @@
       "files": [
         {
           "path": "packages/ui/src/lib/card-classes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-carousel-scroll",
+      "type": "registry:hook",
+      "title": "Carousel Scroll",
+      "description": "Keeps a row of slides that the browser scrolls in step with a number.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-carousel-scroll.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "carousel-stops",
+      "type": "registry:lib",
+      "title": "Carousel Stops",
+      "description": "Works out where a row of slides comes to rest, and which slide is there.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/carousel-stops.ts",
           "type": "registry:lib"
         }
       ]
@@ -12507,6 +12875,18 @@
       ]
     },
     {
+      "name": "diff-prose",
+      "type": "registry:lib",
+      "title": "Diff Prose",
+      "description": "Compares two versions of a text, and gives the changes in pieces that make sense.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/diff-prose.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "diff-viewer-rows",
       "type": "registry:lib",
       "title": "Diff Viewer Rows",
@@ -12598,6 +12978,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/duration-format.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "duration-parts",
+      "type": "registry:lib",
+      "title": "Duration Parts",
+      "description": "The sums of a length of time that somebody fills in part by part.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/duration-parts.ts",
           "type": "registry:lib"
         }
       ]
@@ -12843,6 +13235,18 @@
       ]
     },
     {
+      "name": "filter-bar-conditions",
+      "type": "registry:lib",
+      "title": "Filter Bar Conditions",
+      "description": "Begins a condition of Filter Bar, gives it another operator or value, and says it in words.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/filter-bar-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "find-text",
       "type": "registry:lib",
       "title": "Find Text",
@@ -13047,6 +13451,18 @@
       ]
     },
     {
+      "name": "heading-id",
+      "type": "registry:lib",
+      "title": "Heading Id",
+      "description": "Makes the id of a heading out of its words, in any language.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/heading-id.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "heatmap-values",
       "type": "registry:lib",
       "title": "Heatmap Values",
@@ -13227,6 +13643,18 @@
       ]
     },
     {
+      "name": "invoice-check",
+      "type": "registry:lib",
+      "title": "Invoice Check",
+      "description": "Finds out whether the lines, the taxes and the total of a bill agree.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/invoice-check.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "journey-map-mood",
       "type": "registry:lib",
       "title": "Journey Map Mood",
@@ -13246,6 +13674,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/keep-open-on-toast-press.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "key-value-editor-pairs",
+      "type": "registry:lib",
+      "title": "Key Value Editor Pairs",
+      "description": "Reads a pasted .env file or a block of headers, puts the pairs among others and finds names that are wrong.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/key-value-editor-pairs.ts",
           "type": "registry:lib"
         }
       ]
@@ -13462,6 +13902,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/mark-steps.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "marked-text",
+      "type": "registry:lib",
+      "title": "Marked Text",
+      "description": "The words that somebody has marked on a page, and where a bar for them goes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/marked-text.ts",
           "type": "registry:lib"
         }
       ]
@@ -15334,6 +15786,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/tree-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree-select-options",
+      "type": "registry:lib",
+      "title": "Tree Select options",
+      "description": "What Tree Select works out about its options: ticks, ways, loaded branches, search.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tree-select-options.ts",
           "type": "registry:lib"
         }
       ]

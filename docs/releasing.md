@@ -2,13 +2,15 @@
 
 For the owner. This is how a version of `glowyx-ui` gets from `main` to npm.
 
-You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public. No workflow can publish on npm by itself, and no npm token is stored anywhere.
+You publish a GitHub Release. The [Release workflow](../.github/workflows/release.yml) tests that commit, packs it and **stages** it on npm, which means it waits there where nobody can install it. You approve it on npmjs.com with your second factor, and only that makes it public on npm. No workflow can publish on npm by itself, and no npm token is stored anywhere.
+
+As soon as npm has the file, the workflow adds two files to the GitHub Release. It doesn't wait for your approval, and anybody can download them there: the same package, `glowyx-ui-0.2.0.tgz`, and a signed record of the workflow and the commit that built it, `glowyx-ui-0.2.0.tgz.intoto.jsonl`. That record is its **provenance**. [SECURITY.md](../SECURITY.md#check-the-package-you-have) says how anybody checks one with the other.
 
 The examples use 0.2.0, the release after 0.1.0. For another one, use its number.
 
 ## Set up once
 
-Steps 1 to 4 are done for this repository: 0.1.0 went through them on 24 December 2026. They are written down in case it ever has to be set up again. Step 5 is worth a look before the next release.
+Steps 1 to 4 are done for this repository: 0.1.0 went through them on 24 December 2026. They are written down in case it ever has to be set up again. Steps 5 and 6 are worth a look before the next release.
 
 1. **Second factor.** On npmjs.com, turn on two-factor authentication for the account that owns `glowyx-ui`.
 2. **The GitHub environment.** In the repository, open **Settings → Environments → New environment** and name it `npm`. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a rule of the type **Tag**: `v*`. You don't need reviewers, because you approve on npm. Do this first: if the environment is missing when a release runs, GitHub makes one with no rules.
@@ -31,6 +33,8 @@ Steps 1 to 4 are done for this repository: 0.1.0 went through them on 24 Decembe
 
 5. **No tokens.** After the first release has worked, open **Settings → Publishing access** on npmjs.com and choose **Require two-factor authentication and disallow tokens**. The workflow doesn't use one.
 
+6. **Releases that can still get files.** In the repository, open **Settings** and scroll down to **Releases**. Leave **Enable release immutability** off. With it, a release takes no more files once it is published, and ours gets its files after that.
+
 ## Release a version
 
 ### 1. Open a release pull request
@@ -50,14 +54,15 @@ The last command works out the next version from the notes in `.changeset/`. Wit
 - the new version in `packages/ui/package.json` and `package-lock.json`
 - a new section at the top of `packages/ui/CHANGELOG.md`
 - the notes gone from `.changeset/`
-- the version's section in `ROADMAP.md` moved from **What comes next** to **What is out**, with its numbers as plain text, so that they stay as they are when the library grows. `wiki/Roadmap.md` is a copy of that file, which `npm run sync` writes.
+- the version's section in `ROADMAP.md` moved from **What comes next** to **What is out**, with its numbers as plain text, so that they stay as they are when the library grows. `wiki/Roadmap.md` is a copy of that file, which `npm run sync` writes. The parts **Step by step** and **Before it can go out** go, because they have done their work.
+- after a version with new pieces, its page in `docs/roadmap/` with what came, and `scripts/roadmap/plan.json` without it. What was planned for this version and isn't there moves on to the next one.
 - its pieces in `scripts/release/released.json`, from which the next version counts what is new. Nobody edits that list by hand.
 
 If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
 
 If it stops with "0.2.0 has entries without a tick", the plan in `ROADMAP.md` doesn't fit what you release. Run `git restore .`, tick what is in the version, move the rest to a later one, commit that, and repeat the command.
 
-Read the new section of the changelog as someone who uses the library, and edit it until it reads well. Do the same with the version's section in `ROADMAP.md`, then run `npm run sync`.
+Read the new section of the changelog as someone who uses the library, and edit it until it reads well. Do the same with the version's section in `ROADMAP.md`, take what the version brings out of **Started, not finished** there, which no command does, and run `npm run sync`.
 
 - Up to twelve notes are a plain list. More of them get headings: **Before you update** for the notes that start with "Breaking:", **New** by group, and **Changes and fixes**.
 - Replace the line `### Minor Changes` with a few sentences of your own: what this version is, and what somebody who updates has to know that no note says, such as a stylesheet that has grown a lot.
@@ -79,7 +84,7 @@ Merge it when CI is green. It sets the version, so CI checks every piece, which 
 
 ### 2. Rehearse, if you like
 
-On GitHub, open **Actions → Release → Run workflow** and run it on `main`. It does everything but the staging, and takes as long as a release. A green run ends with "glowyx-ui 0.2.0 is packed and checked".
+On GitHub, open **Actions → Release → Run workflow** and run it on `main`. It does everything up to the staging, and takes as long as a release. A green run ends with "glowyx-ui 0.2.0 is packed and checked".
 
 ### 3. Publish the GitHub Release
 
@@ -93,7 +98,7 @@ Then open **Releases → Draft a new release**.
 - **Description:** what is new and what to know before updating, on one page at most, and a link to the changelog's section: `https://github.com/chrisholloway5/glowyx-ui/blob/v0.2.0/packages/ui/CHANGELOG.md#020`. The end of that link is the version without its dots. If the section itself is that short, paste it instead, without its heading. Nothing checks this text, and you can edit it afterwards. Leave **Generate release notes** alone.
 - Leave **pre-release** off.
 
-Click **Publish release**. Under **Actions → Release** you should see four parts go green: Check the version, Gate (all of CI), Build and pack, Stage on npm. It takes about half an hour. The run's page ends with "glowyx-ui 0.2.0 is waiting for your approval", its file count, sizes and checksum.
+Click **Publish release**. Under **Actions → Release** you should see six parts go green: Check the version, Gate (all of CI), Build and pack, Stage on npm, Sign its provenance, Add the files to the release. It takes about half an hour. The run's page then says "glowyx-ui 0.2.0 is waiting for your approval", with its file count, sizes and checksum.
 
 ### 4. Approve it on npm
 
@@ -102,7 +107,7 @@ Approve only a version whose GitHub Release you have just published yourself. Re
 1. Check that the docs site is up to date, because the npm page links to it: under **Actions → Docs site** the latest run is green, and [the Calendar page](https://glowyx-ui.com/docs/components/calendar/), new in 0.2.0, opens. If the run failed, choose **Re-run failed jobs**.
 2. Sign in to npmjs.com, open your account settings, then **Staged Packages**.
 3. Find `glowyx-ui` 0.2.0. Compare its SHASUM with the one on the run's page.
-4. Click **Approve** and confirm with your second factor. If anything looks wrong, click **Reject**: nothing was public, and you can stage the same version again. If the code needs a fix first, follow **A test fails** in the table below.
+4. Click **Approve** and confirm with your second factor. If anything looks wrong, click **Reject**: nobody could install it from npm, and you can use the same version number again. But the same file is on the GitHub Release already, so delete that Release and its tag too. Then, once it is put right, publish the Release again. If the code needs a fix first, follow **A test fails** in the table below.
 
 If **Approve** is greyed out, npm is still checking the file. Wait, then refresh the page.
 
@@ -115,6 +120,7 @@ npm view glowyx-ui version   # 0.2.0
 ```
 
 - Look at [the npm page](https://www.npmjs.com/package/glowyx-ui): the version, the README and a **Provenance** section that names this repository.
+- The GitHub Release has the two files, `glowyx-ui-0.2.0.tgz` and `glowyx-ui-0.2.0.tgz.intoto.jsonl`. If it doesn't, see [below](#a-release-without-its-files).
 - In an empty folder, run `npm init -y && npm install glowyx-ui react react-dom`. It should end without errors.
 - [The roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) in the wiki has this version. If it doesn't, open **Actions → Wiki → Run workflow** and run it on `main`: after a merge of more than 3,000 files GitHub may not start it by itself.
 - The page of each component that is new in this version still says it isn't on npm yet. That goes by itself within a day. To have it gone now, open **Actions → Docs site → Run workflow** and run it on `main`.
@@ -123,7 +129,16 @@ npm view glowyx-ui version   # 0.2.0
 
 ## The roadmap between two releases
 
-New parts gather on the branch `pieces`. There `npm run sync` counts them, and writes how far the next version is into `scripts/release/ready.json`. `main` has none of them, so its [ROADMAP.md](../ROADMAP.md) shows what that file says. To bring it up to date, take the file over in a branch from `main`:
+People write the text of [ROADMAP.md](../ROADMAP.md), and `npm run sync` writes the numbers and the names between its marks, and the pages in [docs/roadmap](roadmap/0.3.0.md). They come from these files:
+
+| File | What it says | Who writes it |
+|---|---|---|
+| `scripts/roadmap/plan.json` | The goals, and every piece to come by version and group, with a few words on each | People. A piece needs no second hand once it is there: sync sees it, and calls it finished |
+| `scripts/roadmap/icons.json` | The icons that are still to be drawn, by category | People. What is drawn falls out by itself |
+| `scripts/roadmap/making.json` | What is on branches and not checked yet, with the day of the count | `node scripts/roadmap/count.ts` |
+| `scripts/release/ready.json` | What is finished for the next version | `npm run sync`, on the branch `pieces` |
+
+New parts gather on `pieces`. There `npm run sync` counts them. `main` has none of them, so its roadmap shows what `ready.json` says. To bring it up to date, take that file over in a branch from `main`:
 
 ```bash
 git fetch
@@ -131,7 +146,16 @@ git checkout origin/pieces -- scripts/release/ready.json
 npm run sync
 ```
 
-The ticks are set by hand: a point gets one when all of it is finished. A release stops while its version has points without one.
+To count again what is being made, name the branches it is on. On one that is built, everything waits for a second look:
+
+```bash
+node scripts/roadmap/count.ts --built fonts-500 --built icons-10000 --begun figma-kit
+npm run sync
+```
+
+The ticks are set by hand: a point gets one when all of it is finished. A release stops while its version has points without one. The steps under **Step by step** and **Before it can go out** don't stop it, and the page doesn't count them as points.
+
+A work under **Started, not finished** begins with the version it is for, such as "For 0.3.0". The table above them counts its steps. Take a work out when it is released, and put a new one in on the day it is begun.
 
 ## The site is broken
 
@@ -169,12 +193,36 @@ The run's page says what happened in plain words. Until you approve a version on
 | **CI is red on `main`**, though the pull request was green | One of the last merges broke a piece that its pull request didn't check. The log names the piece. If it fails on a second try too, look for the merge that broke it, and fix it on `main` with a pull request before you publish the Release: the Release checks every piece again, and stages nothing while one fails. |
 | A test fails | If it passes on a second try, carry on. If not, fix it on `main` with a pull request. If the fix needs a note, write it in the 0.2.0 section of the changelog and not in `.changeset/`, because 0.2.0 isn't public yet. Then delete the GitHub Release and its tag, and publish the Release again. |
 | **Staging failed** | Choose **Re-run failed jobs** once. If it fails again, publish by hand. |
+| **Sign its provenance** or **Add the files to the release** is red | The version is staged all the same, and you can approve it. Choose **Re-run failed jobs**: that stages nothing again. If the log says **verifying with issuer** or **expected SourceRepository…**, the file and its provenance don't belong together, and nothing was added. Then don't approve the version: find out why first. If it says **is no longer the release that started this run** or **Not Found**, somebody deleted the Release or made it again after this run began, and nothing was added either. Look at the newest run instead. |
 
 A re-run always uses the commit that was tagged. If the code has to change, you need a new tag.
 
+### A release without its files
+
+The versions up to 0.2.1 were released before the workflow added any. It can also happen when you approve a version whose run went red. If **Re-run failed jobs** doesn't add them, take the file from npm, with the provenance that npm keeps for it. The version has to be public. Run this in the repository, in Git Bash or in a terminal on macOS or Linux. Windows PowerShell writes the second file in a way that `gh` can't read.
+
+```bash
+npm pack glowyx-ui@0.2.0
+node scripts/release/npm-provenance.ts glowyx-ui-0.2.0.tgz > glowyx-ui-0.2.0.tgz.intoto.jsonl
+gh attestation verify glowyx-ui-0.2.0.tgz --bundle glowyx-ui-0.2.0.tgz.intoto.jsonl --digest-alg sha512 --repo chrisholloway5/glowyx-ui
+```
+
+The last command should say "Verification succeeded!" and name `release.yml@refs/tags/v0.2.0`. **If it doesn't, stop.** Otherwise add both files, and delete them from the folder:
+
+```bash
+gh release upload v0.2.0 glowyx-ui-0.2.0.tgz glowyx-ui-0.2.0.tgz.intoto.jsonl
+rm glowyx-ui-0.2.0.tgz glowyx-ui-0.2.0.tgz.intoto.jsonl
+```
+
+If the version is newer than 0.2.1, open the release on GitHub, choose **Edit** and add this line to its description. Otherwise a reader who follows SECURITY.md takes the good file for a changed one:
+
+```markdown
+The provenance here comes from npm: check it with `--digest-alg sha512`.
+```
+
 ### Publish by hand
 
-Only for when staging doesn't work. The version gets no provenance this way.
+Only for when staging doesn't work. The version gets no provenance this way, and its GitHub Release no files.
 
 1. If the version is under **Staged Packages**, reject it. Otherwise npm refuses a second one.
 2. On the run's page, under **Artifacts**, download `package`. Take only the `.tgz` out of it, and put it in a new, empty folder outside the repository. Work out its SHASUM there:

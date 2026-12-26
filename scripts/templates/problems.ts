@@ -3,8 +3,18 @@ import { existsSync, readdirSync } from "node:fs";
 import { join, posix } from "node:path";
 import type { TemplateItem } from "../../apps/docs/src/content/item.ts";
 import { BLOCKS, blockFiles, type Library } from "../items/library.ts";
-import { ENTRIES } from "../items/load.ts";
-import { filesIn, folderOf, packagesIn, sectionsOf, TEMPLATES, versionsIn } from "./files.ts";
+import { ENTRIES, repo } from "../items/load.ts";
+import {
+  BASE,
+  filesIn,
+  folderOf,
+  isWritten,
+  packagesIn,
+  SHARED_FILES,
+  sectionsOf,
+  TEMPLATES,
+  versionsIn,
+} from "./files.ts";
 
 type Say = (path: string, what: string) => void;
 
@@ -37,7 +47,12 @@ function hasPage(folder: string, address: string): boolean {
 }
 
 /** What an entry says that isn't so, and what its folder lacks or has too much. */
-export function templateProblems(library: Library, item: TemplateItem, say: Say): void {
+export function templateProblems(
+  library: Library,
+  item: TemplateItem,
+  say: Say,
+  shared: readonly string[] = SHARED_FILES,
+): void {
   const { byId, root } = library;
   const folder = folderOf(item.id);
   const itsEntry = `${ENTRIES}/${item.id}.ts`;
@@ -61,6 +76,21 @@ export function templateProblems(library: Library, item: TemplateItem, say: Say)
     say(itsEntry, `"${item.look.pairing}" is no pairing of fonts`);
   }
 
+  const libs = item.libs ?? [];
+  for (const id of libs) {
+    const lib = byId.get(id);
+    if (lib?.kind !== "lib") say(itsEntry, `"${id}" is no lib`);
+    else if (lib.exports) say(itsEntry, `"${id}" is in glowyx-ui, so it needs no file of its own`);
+  }
+  for (const path of filesIn(root, `${folder}/lib`)) {
+    if (isWritten(path, root) && !libs.some((id) => path.endsWith(`/lib/${id}.ts`))) {
+      const name = posix.basename(path);
+      if (!shared.includes(`lib/${name}`)) {
+        say(path, "has the name of a lib of ours that the entry doesn't name");
+      }
+    }
+  }
+
   // A folder there is a section's: what is the template's own stands beside them.
   const known = new Set(
     sections.flatMap((id) =>
@@ -70,6 +100,12 @@ export function templateProblems(library: Library, item: TemplateItem, say: Say)
   for (const path of filesIn(root, `${folder}/components`)) {
     if (posix.dirname(path) !== `${folder}/components` && !known.has(path)) {
       say(path, "is no file of a section that the entry names");
+    }
+  }
+
+  for (const path of shared) {
+    if (!existsSync(join(repo, BASE, path)) && existsSync(join(root, folder, path))) {
+      say(`${folder}/${path}`, `is left from ${BASE}, which hasn't got it any more`);
     }
   }
 

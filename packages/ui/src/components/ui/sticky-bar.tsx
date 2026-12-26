@@ -18,6 +18,7 @@ import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useScrollState } from "../../hooks/use-scroll-state.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { barFocusBottom, barFocusTop } from "../../lib/bar-focus.js";
 import { type Space, spaceSteps } from "../../lib/layout-props.js";
 import { observeSize } from "../../lib/observe-size.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -334,6 +335,7 @@ export const StickyBar = forwardRef<HTMLElement, StickyBarProps>(function Sticky
       "group/sticky-bar box-border w-full min-w-0 wrap-break-word",
       at.gap,
       at.bar,
+      holds && (edge === "top" ? barFocusTop : barFocusBottom),
       stuckOnly
         ? cn(
             at.inPlace,

@@ -1,13 +1,15 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import type { TemplateItem } from "../../apps/docs/src/content/item.ts";
 import { loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { entry, folderOf as folder, shell } from "../items/made-up.ts";
 import { writeFiles } from "../sync/files.ts";
 import { byHand, lists, written } from "../sync/lists.ts";
 import { Problems } from "../sync/problems.ts";
-import { filesIn, isWritten, packagesIn, sectionsOf } from "./files.ts";
+import { BASE, filesIn, isWritten, packagesIn, SHARED_FILES, sectionsOf } from "./files.ts";
+import { templateProblems } from "./problems.ts";
 
 const blocks = "apps/docs/src/blocks";
 const site = "templates/shop";
@@ -51,7 +53,12 @@ const files = {
   [`${blocks}/hero/hero-data.tsx`]: 'export const words = "Ours";\n',
   [`${blocks}/hero/hero.test.tsx`]: "// Stays here.\n",
   [`${blocks}/foot/foot.tsx`]: "export const Foot = () => null;\n",
-  ...shop(),
+  ...entry("lib", "feed"),
+  "packages/ui/src/lib/feed.ts":
+    'import { day } from "./days.js";\n\nexport const feed = () => day;\n',
+  ...entry("lib", "days", { exports: ["day"] }),
+  "packages/ui/src/lib/days.ts": "export const day = 1;\n",
+  ...shop({ libs: ["feed"] }),
   [`${site}/README.md`]: "# Shop\n",
   [`${site}/app/globals.css`]: '@import "tailwindcss";\n',
   [`${site}/app/icon.svg`]: "<svg/>\n",
@@ -91,6 +98,14 @@ describe("sync of a template", () => {
     );
   });
 
+  it("gives it the code that the package doesn't hold, which takes the rest from the package", () => {
+    expect(read("lib/feed.ts")).toBe(
+      'import { day } from "glowyx-ui";\n\nexport const feed = () => day;\n',
+    );
+    expect(isWritten(`${site}/lib/feed.ts`, root)).toBe(true);
+    expect(isWritten(`${site}/lib/start.ts`, root)).toBe(false);
+  });
+
   it("writes the words of a section once, and then leaves them alone", async () => {
     const words = join(root, site, "components/hero/hero-data.tsx");
     expect(readFileSync(words, "utf8")).toBe('export const words = "Ours";\n');
@@ -117,6 +132,12 @@ describe("sync of a template", () => {
     expect(css).toContain('@import "glowyx-ui/themes/preset-radius.css";');
     expect(css).toContain('@import "@fontsource-variable/plain";');
     expect(css).not.toContain("preset-density");
+  });
+
+  it("names beside the look where else the main colour stands", () => {
+    const [, comment = ""] = /\/\*\*([\s\S]*?)\*\//.exec(read("content/look.ts")) ?? [];
+    expect(comment).toContain("`colour` in content/site.ts");
+    expect(comment).toContain("app/icon.svg");
   });
 
   it("puts a font of the device in the place of one that is on its way, in the same size", () => {
@@ -188,6 +209,19 @@ describe("what is wrong with a template", () => {
     ]);
   });
 
+  it("is code that nobody made, that the package holds, or that the entry doesn't name", async () => {
+    expect(
+      await problemsWith({
+        ...shop({ libs: ["days", "none"] }),
+        [`${site}/lib/feed.ts`]: "export {};\n",
+      }),
+    ).toEqual([
+      'apps/docs/src/content/items/shop.ts: "days" is in glowyx-ui, so it needs no file of its own',
+      'apps/docs/src/content/items/shop.ts: "none" is no lib',
+      "templates/shop/lib/feed.ts: has the name of a lib of ours that the entry doesn't name",
+    ]);
+  });
+
   it("is a file of a section that it doesn't use, and a package that nobody here has", async () => {
     expect(
       await problemsWith({
@@ -206,6 +240,27 @@ describe("what is wrong with a template", () => {
     ).toEqual([
       "apps/docs/src/content/items/shop.ts: it has no templates/shop/README.md",
       "templates/lost: has no entry of a template: apps/docs/src/content/items/lost.ts",
+    ]);
+  });
+});
+
+describe("a file that all templates have in common", () => {
+  it("is on the list of them, on which its name stays", () => {
+    const now = filesIn(repo, BASE).map((path) => path.slice(BASE.length + 1));
+    expect(now.filter((path) => !SHARED_FILES.includes(path))).toEqual([]);
+  });
+
+  it("is said to be left over where it still is, once base/ hasn't got it", async () => {
+    const library = await loadLibrary(folder({ ...files, [`${site}/lib/old.ts`]: "export {};\n" }));
+    const said: string[] = [];
+    templateProblems(
+      library,
+      library.byId.get("shop") as TemplateItem,
+      (path, what) => said.push(`${path}: ${what}`),
+      ["lib/older.ts", "lib/old.ts", "lib/metadata.ts"],
+    );
+    expect(said).toEqual([
+      "templates/shop/lib/old.ts: is left from scripts/templates/base, which hasn't got it any more",
     ]);
   });
 });
@@ -234,9 +289,10 @@ describe("packagesIn", () => {
 const all = (await loadLibrary()).items.filter((item) => item.kind === "template");
 
 describe("the templates of this repository", () => {
-  it("don't look like each other", () => {
-    const looks = all.map(({ look }) => JSON.stringify([look.pairing, look.settings.brand]));
-    expect(new Set(looks).size).toBe(looks.length);
+  it("don't look like each other: each has another pairing, and another colour", () => {
+    const twice = (values: unknown[]) => values.filter((value, at) => values.indexOf(value) !== at);
+    expect(twice(all.map(({ look }) => look.pairing))).toEqual([]);
+    expect(twice(all.map(({ look }) => look.settings.brand))).toEqual([]);
   });
 
   it.each(all)("$id says TODO nowhere", ({ id }) => {
@@ -251,7 +307,9 @@ describe("the templates of this repository", () => {
       .map((path) => readFileSync(join(repo, path), "utf8"))
       .join("\n");
     for (const section of sectionsOf({ pages })) {
-      expect(code).toContain(`from "@/components/${section}/${section}"`);
+      // `import("…")` is for one that loads only when somebody needs it.
+      const file = `"@/components/${section}/${section}"`;
+      expect(code.includes(`from ${file}`) || code.includes(`import(${file})`), section).toBe(true);
     }
   });
 });

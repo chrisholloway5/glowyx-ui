@@ -186,6 +186,7 @@ describe("a new piece of every kind", () => {
   for (const path of [
     ".gitignore",
     "biome.json",
+    "docs/roadmap",
     "package.json",
     "registry.json",
     "README.md",
@@ -204,8 +205,11 @@ describe("a new piece of every kind", () => {
     "packages/ui/package.json",
     "packages/ui/README.md",
     "packages/ui/tsconfig.json",
+    "templates",
   ]) {
-    cpSync(join(repo, path), join(tree, path), { recursive: true });
+    // A template that was tried here has its packages and its build in it.
+    const filter = (from: string) => !/[\\/](?:node_modules|\.next|out)$/.test(from);
+    cpSync(join(repo, path), join(tree, path), { recursive: true, filter });
   }
   afterAll(() => {
     // The link goes first and alone, so that nothing reaches what it leads to.

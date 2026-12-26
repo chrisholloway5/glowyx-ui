@@ -49,6 +49,14 @@ it("every cache is found again: one key, one list of folders", () => {
   for (const [key, paths] of kept) expect([...paths], key).toHaveLength(1);
 });
 
+// Whoever is first to keep a key keeps it for good, so it has to be the job that needs all that is in it.
+it("ci.yml lets nobody keep the fonts but the docs site, which shows them all", () => {
+  const isKeeping = (step: string) =>
+    /uses: actions\/cache(?:\/save)?@/.test(step) && step.includes("key: glowyx-fonts-");
+  const jobs = [...jobsOf("ci.yml")].filter(([, job]) => stepsOf(job).some(isKeeping));
+  expect(jobs.map(([id]) => id)).toEqual(["docs"]);
+});
+
 describe("the docs site's address", () => {
   // docs.yml runs after a merge, so ci.yml has to try the same build before one.
   it.each(["docs.yml", "ci.yml"])("is the package's homepage in %s", (name) => {
@@ -170,6 +178,12 @@ describe("ci.yml", () => {
     );
     expect(job).toContain(`      ONLY_PIECES: ${expression("matrix.id")}\n`);
     expect(job).toContain('- run: node scripts/templates/build.ts "$ONLY_PIECES"\n');
+  });
+
+  // Next looks at the types of what it builds, unless it is told not to. Nothing else does for a template.
+  it("lets no template through that has a type error", () => {
+    const build = readFileSync(join(repo, "scripts/templates/build.ts"), "utf8");
+    expect(build).not.toContain("ignoreBuildErrors");
   });
 
   it("runs the ui tests on the React 18 that the lock file holds, with its types", () => {
@@ -348,6 +362,18 @@ describe("the workflows' npm scripts", () => {
 
   it.each(runs)("$name runs $script, which exists", ({ script }) => {
     expect(scripts).toHaveProperty([String(script)]);
+  });
+
+  it("verify builds the whole templates before it opens them in a browser", () => {
+    const steps: string[] = scripts.verify.split(" && ");
+    const [packing = -1, building = -1, opening = -1] = [
+      "npm run build",
+      "node scripts/templates/build.ts",
+      "npm run test:e2e",
+    ].map((step) => steps.indexOf(step));
+    expect(packing).toBeGreaterThan(-1);
+    expect(building).toBeGreaterThan(packing);
+    expect(opening).toBeGreaterThan(building);
   });
 
   // With it, npm says nothing and succeeds when the script is gone.

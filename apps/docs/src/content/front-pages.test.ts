@@ -18,6 +18,7 @@ import { readSnippet } from "./recipes.ts";
 const repo = join(import.meta.dirname, "..", "..", "..", "..");
 const read = (path: string) => readFileSync(join(repo, path), "utf8");
 const pages = [
+  ...readdirSync(join(repo, "docs", "roadmap")).map((file) => `docs/roadmap/${file}`),
   "README.md",
   "packages/ui/README.md",
   "CONTRIBUTING.md",
@@ -223,6 +224,24 @@ describe("the front pages", () => {
     expect(planned.filter((name) => there.includes(name))).toEqual([]);
   });
 
+  // Sync drops what is there. What a piece is called on the plan alone would stay on it for good.
+  it("the roadmap names nothing twice, whether it is there or still to come", () => {
+    const toCome = [...plans.matchAll(/<!-- sync:plan-[\d.]+ -->([\s\S]*?)<!-- \/sync:plan-/g)]
+      .flatMap(([, part = ""]) => [...part.matchAll(/^(?:- \*\*[^*]+:\*\* )?(\w.*, .*)$/gm)])
+      .flatMap(([, list = ""]) => list.split(", "));
+    expect(toCome.length).toBeGreaterThan(1);
+    const there = new Set(pieces.map(({ title }) => title));
+    expect(toCome.filter((name) => there.has(name))).toEqual([]);
+    expect(toCome.filter((name, i) => toCome.indexOf(name) !== i)).toEqual([]);
+  });
+
+  it("the roadmap has a place for the pieces of every version that has some, and a page for each", () => {
+    const planned = readdirSync(join(repo, "docs", "roadmap")).filter((file) => /^\d/.test(file));
+    const isToCome = (file: string) => read(`docs/roadmap/${file}`).includes("# What comes in");
+    const marks = [...plans.matchAll(/<!-- sync:plan-([\d.]+) -->/g)].map(([, own]) => `${own}.md`);
+    expect(marks).toEqual(planned.filter(isToCome));
+  });
+
   it.each(["README.md", "packages/ui/README.md", "wiki/Home.md"])(
     "%s says how many components there are, and how many with their variants",
     (page) => {
@@ -233,7 +252,7 @@ describe("the front pages", () => {
   );
 
   // A count that somebody writes is wrong as soon as the next piece is in.
-  it.each(pages.filter((page) => !/roadmap\.md$/i.test(page)))(
+  it.each(pages.filter((page) => !/roadmap/i.test(page)))(
     "%s has no count but those that sync writes",
     (page) => {
       const text = read(page).replace(/<!-- sync:([\w-]+) -->[\s\S]*?<!-- \/sync:\1 -->/g, "");
@@ -384,12 +403,13 @@ describe("the front pages", () => {
     },
   );
 
-  it("the FAQ says that shadcn/ui has only what the library still lacks", () => {
-    const [, list] =
-      read("wiki/FAQ.md").match(/shadcn\/ui has (.+), which Glowyx UI doesn't/) ?? [];
-    expect(list).toBeDefined();
+  // Nothing at the moment. A sentence such as "MUI has a rating, which Glowyx UI doesn't" is out of date
+  // as soon as the piece is there.
+  it.each(pages)("%s says that others have only what the library still lacks", (page) => {
     const there = new Set(pieces.map(({ title }) => title.toLowerCase()));
-    expect(names(list).filter((name) => there.has(name.replace(/^an? /, "")))).toEqual([]);
+    const lacks = [...read(page).matchAll(/ has ([^.]+), which Glowyx UI doesn't/g)];
+    const lacking = lacks.flatMap(([, list]) => names(list));
+    expect(lacking.filter((name) => there.has(name.replace(/^an? /, "")))).toEqual([]);
   });
 
   // A new Next.js app has Tailwind CSS set up for Turbopack only.

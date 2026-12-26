@@ -14,7 +14,23 @@ import { repo } from "../items/load.ts";
 type Settings = TemplateItem["look"]["settings"];
 
 export const TEMPLATES = "templates";
-const BASE = "scripts/templates/base";
+export const BASE = "scripts/templates/base";
+/**
+ * Every file that base/ has or has had. A name stays when its file is renamed or taken away there, so that
+ * sync finds the templates that still have it.
+ */
+export const SHARED_FILES: readonly string[] = [
+  ".gitignore",
+  "app/robots.ts",
+  "app/share/[picture]/route.tsx",
+  "app/sitemap.ts",
+  "components/router-links.tsx",
+  "lib/metadata.ts",
+  "next.config.ts",
+  "postcss.config.mjs",
+  "tsconfig.json",
+];
+
 const LOOK = "content/look.ts";
 const LOOK_CSS = "app/look.css";
 const STAND_INS = "app/font-fallbacks.css";
@@ -51,6 +67,9 @@ const SHEETS: Readonly<Record<Exclude<keyof Settings, "theme" | "wireframe">, st
   signals: "mode-signals",
 };
 
+/** Where the code is that a template may get as a file of its own. */
+const LIB = "packages/ui/src/lib";
+
 export const folderOf = (id: string) => `${TEMPLATES}/${id}`;
 
 /** The ids of its sections, each once, in the order in which they are met. */
@@ -83,7 +102,9 @@ export function isWritten(path: string, root = repo): boolean {
   if ([LOOK, LOOK_CSS, STAND_INS, MANIFEST].includes(inside)) return true;
   const [, section] = /^components\/(.+\/.+)$/.exec(inside) ?? [];
   if (section) return !isData(section) && existsSync(join(root, BLOCKS, section));
-  return existsSync(join(repo, BASE, inside));
+  // By its name it can't be told from a file of one's own, so that one mustn't have the name of any there.
+  const [, lib] = /^lib\/([\w-]+\.ts)$/.exec(inside) ?? [];
+  return (!!lib && existsSync(join(root, LIB, lib))) || existsSync(join(repo, BASE, inside));
 }
 
 /** The files of all templates that sync writes, once it has. */
@@ -114,6 +135,14 @@ export function templateFiles(library: Library, item: TemplateItem): Written {
     }
   }
 
+  for (const id of item.libs ?? []) {
+    // What stands beside it there is part of the package here.
+    const code = library
+      .read(`${LIB}/${id}.ts`)
+      .replace(/(\bfrom )"\.\/[\w-]+\.js"/g, '$1"glowyx-ui"');
+    copies.set(`${folder}/lib/${id}.ts`, code);
+  }
+
   const made = new Map<string, string>();
   const pairing = library.byId.get(item.look.pairing);
   if (pairing?.kind === "font") {
@@ -134,6 +163,9 @@ const lookOf = (settings: Settings) => `import type { ThemeSettings } from "glow
 /**
  * How it looks: try another value here. Each of these settings has its file in app/look.css, and one more
  * needs its own there. All of them: https://glowyx-ui.com/docs/themes/#presets
+ *
+ * The main colour, \`brand\`, stands in two more places, which don't follow it: \`colour\` in content/site.ts,
+ * for the pictures of shared links and the bar around the page on a phone, and the tab's icon, app/icon.svg.
  */
 export const look = ${JSON.stringify(settings)} satisfies ThemeSettings;
 `;
