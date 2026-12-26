@@ -1,0 +1,20 @@
+{
+  "id": "ghs-toxic",
+  "title": "Toxic substance",
+  "category": "signs",
+  "tags": ["poison", "ghs", "chemical label", "hazard", "safety"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 1.75], [22.25, 12], [12, 22.25], [1.75, 12]],
+      "close": true,
+      "r": 1.5
+    },
+    {
+      "role": "dot",
+      "path": "M12 7a4.25 4.25 0 0 1 4.25 4.25c0 1.5-.5 2.25-1.5 3v1.25a1.25 1.25 0 0 1-1.25 1.25h-3a1.25 1.25 0 0 1-1.25-1.25v-1.25c-1-.75-1.5-1.5-1.5-3A4.25 4.25 0 0 1 12 7z"
+    },
+    { "role": "dot", "circle": [10.25, 11.5, 1] },
+    { "role": "dot", "circle": [13.75, 11.5, 1] }
+  ]
+}
