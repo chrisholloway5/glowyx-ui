@@ -1084,6 +1084,10 @@
       "types": "./dist/components/ui/file-upload.d.ts",
       "default": "./dist/components/ui/file-upload.js"
     },
+    "./filter-bar": {
+      "types": "./dist/components/ui/filter-bar.d.ts",
+      "default": "./dist/components/ui/filter-bar.js"
+    },
     "./find-text": {
       "types": "./dist/lib/find-text.d.ts",
       "default": "./dist/lib/find-text.js"
@@ -2799,6 +2803,10 @@
     "./tree-data": {
       "types": "./dist/lib/tree-data.d.ts",
       "default": "./dist/lib/tree-data.js"
+    },
+    "./tree-select": {
+      "types": "./dist/components/ui/tree-select.d.ts",
+      "default": "./dist/components/ui/tree-select.js"
     },
     "./truncate": {
       "types": "./dist/components/ui/truncate.d.ts",

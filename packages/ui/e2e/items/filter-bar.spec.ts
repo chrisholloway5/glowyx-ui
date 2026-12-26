@@ -189,6 +189,26 @@ test("nothing sticks out, however narrow it is", everywhere, async ({ page }) =>
   expect(x + width).toBeLessThanOrEqual(320);
 });
 
+test(
+  "a chip that is wider than the row goes on in a second line, with all its words",
+  everywhere,
+  async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await open(page, "Invoices");
+    const chip = page.getByRole("group", { name: "Customer contains Ana" });
+    const { height } = await box(chip);
+    await page.addStyleTag({ content: "html{font-size:200%}" });
+    expect((await box(chip)).height).toBeGreaterThan(height * 3);
+    expect(await sticksOut(page)).toEqual([]);
+    const cut = await bar(page).evaluate((element) =>
+      [...element.querySelectorAll(".truncate")]
+        .filter(({ scrollWidth, clientWidth }) => scrollWidth > clientWidth)
+        .map(({ textContent }) => textContent),
+    );
+    expect(cut).toEqual([]);
+  },
+);
+
 test("beside a button it takes the room that is left", everywhere, async ({ page }) => {
   await open(page, "BesideAButton");
   const other = await box(button(page, "Export"));

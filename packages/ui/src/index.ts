@@ -3024,6 +3024,20 @@ export {
   type FileUploadTriggerProps,
   type UploadFile,
 } from "./components/ui/file-upload.js";
+export {
+  FilterAdd,
+  type FilterAddProps,
+  FilterBar,
+  type FilterBarChange,
+  type FilterBarLabels,
+  type FilterBarOwnProps,
+  type FilterBarProps,
+  FilterChip,
+  type FilterChipOwnProps,
+  type FilterChipProps,
+  FilterClear,
+  type FilterClearProps,
+} from "./components/ui/filter-bar.js";
 export { FitText, type FitTextOwnProps, type FitTextProps } from "./components/ui/fit-text.js";
 export {
   FloatingCard,
@@ -6457,6 +6471,20 @@ export {
   type TransferListProps,
   type TransferListSide,
 } from "./components/ui/transfer-list.js";
+export {
+  TreeSelect,
+  TreeSelectContent,
+  type TreeSelectContentOwnProps,
+  type TreeSelectContentProps,
+  type TreeSelectLabels,
+  type TreeSelectOne,
+  type TreeSelectOwnProps,
+  type TreeSelectProps,
+  type TreeSelectSeveral,
+  TreeSelectTrigger,
+  type TreeSelectTriggerOwnProps,
+  type TreeSelectTriggerProps,
+} from "./components/ui/tree-select.js";
 export { Truncate, type TruncateOwnProps, type TruncateProps } from "./components/ui/truncate.js";
 export {
   toastUndo,

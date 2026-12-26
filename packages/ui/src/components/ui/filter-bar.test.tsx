@@ -352,6 +352,41 @@ describe("removing", () => {
     expect(button("Filter")).toHaveFocus();
   });
 
+  test("leaves the focus where people have gone when a chip goes later, or never", async () => {
+    const bar = (value: QueryCondition[]) => (
+      <>
+        <FilterBar fields={fields} value={value} />
+        <input aria-label="Elsewhere" />
+      </>
+    );
+    const { rerender } = render(bar([open, ada, more]));
+    const user = userEvent.setup();
+    const elsewhere = screen.getByRole("textbox", { name: "Elsewhere" });
+    // The owner keeps it, and changes another one afterwards.
+    await user.click(button("Remove filter: Status"));
+    await user.click(elsewhere);
+    rerender(bar([open, { ...ada, value: "Eva" }, more]));
+    expect(elsewhere).toHaveFocus();
+    // The owner asks a server first.
+    await user.click(button("Remove filter: Status"));
+    await user.click(elsewhere);
+    rerender(bar([ada, more]));
+    expect(elsewhere).toHaveFocus();
+    // Nobody has gone anywhere meanwhile.
+    await user.click(button("Remove filter: Customer"));
+    rerender(bar([{ ...ada, value: "Eva" }, more]));
+    rerender(bar([more]));
+    expect(button("Remove filter: Total")).toHaveFocus();
+  });
+
+  test("writes names and values by their own direction, whichever way the page goes", () => {
+    setUp({ defaultValue: [{ ...open, value: ["open", "paid", "late"] }] });
+    // Else "3 chosen" is read as "chosen 3" on a page from right to left.
+    for (const words of ["Status", "is any of", "3 chosen"]) {
+      expect(screen.getByText(words)).toHaveAttribute("dir", "auto");
+    }
+  });
+
   test("is up to an owner who keeps the conditions", async () => {
     const { user, onValueChange } = setUp({ value: [open] });
     await user.click(button("Remove filter: Status"));

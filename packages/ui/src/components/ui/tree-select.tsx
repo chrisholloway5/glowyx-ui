@@ -6,6 +6,7 @@ import { cn } from "cn";
 import { CheckIcon, ChevronRightIcon, MinusIcon } from "lucide-react";
 import {
   type CSSProperties,
+  Fragment,
   forwardRef,
   type KeyboardEvent,
   type MouseEvent,
@@ -144,7 +145,7 @@ export interface TreeSelectOwnProps {
   open?: boolean | undefined;
   /** Whether it is open at the start. Default `false`. */
   defaultOpen?: boolean | undefined;
-  onOpenChange?: PopoverProps["onOpenChange"];
+  onOpenChange?: PopoverProps["onOpenChange"] | undefined;
   /** The field is 32, 40 or 44px high, a row 28, 32 or 40px. Default `"md"`. */
   size?: FieldSize | undefined;
   /** The name in the form's data. Several values are sent as one entry each. A Field's name wins. */
@@ -421,7 +422,13 @@ export const TreeSelectTrigger = forwardRef<HTMLButtonElement, TreeSelectTrigger
                   data-slot="tree-select-way"
                   className="min-w-0 shrink-999 truncate text-muted-foreground"
                 >
-                  {`${way.slice(0, -1).join(" / ")} /`}
+                  {way.slice(0, -1).map((name, at) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: two levels may have the same name
+                    <Fragment key={at}>
+                      <bdi>{name}</bdi>
+                      {at < way.length - 2 ? " / " : " /"}
+                    </Fragment>
+                  ))}
                 </span>
               )}
               {way.length > 1 && " "}

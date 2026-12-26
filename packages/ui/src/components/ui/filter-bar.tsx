@@ -265,6 +265,7 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
   forwardedRef,
 ) {
   const root = useRef<HTMLElement>(null);
+  const popup = useRef<HTMLDivElement>(null);
   const ref = useMergedRefs(root, forwardedRef);
   const locale = useFormatLocale(ownLocale);
   const labels = useMemo(() => ({ ...english, ...ownLabels }), [ownLabels]);
@@ -295,18 +296,24 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
 
   // ---- Where the focus goes when its chip has gone.
 
-  /** Which chip in the row is being taken away. */
-  const leaving = useRef<number | null>(null);
+  /** Which chip in the row is being taken away: its place, and its condition unless all of them go. */
+  const leaving = useRef<{ at: number; id?: string | undefined } | null>(null);
   const hasMoved = useRef(false);
   const chips = () => [
     ...(root.current?.querySelectorAll<HTMLElement>("[data-slot=filter-chip]") ?? []),
   ];
   // Once the row has other chips.
   useIsomorphicLayoutEffect(() => {
-    const at = leaving.current;
+    const gone = leaving.current;
+    if (!gone || !root.current) return;
+    // An owner may ask a server first, or keep it.
+    if (conditions.some(({ id }) => gone.id === undefined || id === gone.id)) return;
     leaving.current = null;
-    if (at === null || !root.current) return;
-    const next = chips()[at];
+    const active = root.current.ownerDocument.activeElement;
+    const isHere = [root.current, popup.current].some((one) => one?.contains(active));
+    // Whoever has gone elsewhere meanwhile stays there.
+    if (!isHere && active && active !== root.current.ownerDocument.body) return;
+    const next = chips()[gone.at];
     const target =
       next?.querySelector<HTMLElement>("[data-slot=filter-chip-remove]") ??
       (next && tabbableIn(next)[0]) ??
@@ -355,11 +362,11 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
 
   const remove = useStableCallback((condition: QueryCondition, event: MouseEvent<HTMLElement>) => {
     const chip = event.currentTarget.closest<HTMLElement>("[data-slot=filter-chip]");
-    leaving.current = chip ? chips().indexOf(chip) : null;
+    leaving.current = chip && { at: chips().indexOf(chip), id: condition.id };
     announce(labels.removed(sentence(condition), drop(condition)));
   });
   const clear = useStableCallback(() => {
-    leaving.current = Number.POSITIVE_INFINITY;
+    leaving.current = { at: Number.POSITIVE_INFINITY };
     setConditions([], { reason: "clear" });
     announce(labels.cleared);
   });
@@ -418,7 +425,7 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
       if (isEmptyValue(condition.value)) drop(condition);
     } else {
       const at = chips().findIndex((chip) => chip.dataset.condition === before.id);
-      leaving.current = at < 0 ? null : at;
+      leaving.current = at < 0 ? null : { at, id: before.id };
       announce(labels.removed(sentence(before), drop(before)));
     }
   };
@@ -450,7 +457,6 @@ export const FilterBar = forwardRef<HTMLElement, FilterBarProps>(function Filter
 
   const { stage, condition, before, isAdding } = edit;
   const field = fields.find(({ id }) => id === condition?.field);
-  const popup = useRef<HTMLDivElement>(null);
   /** What takes the focus. A text in it is selected, so that typing begins a new one. */
   const main = () => {
     const place = popup.current?.querySelector("[data-slot=filter-bar-value]");
@@ -887,9 +893,17 @@ const heights = {
   sm: "h-7 text-xs",
   md: "h-(--glowyx-control-sm,--spacing(8)) text-[0.8125rem]",
 };
+/** The height of a line in a chip. */
+const chipHeights = {
+  sm: "text-xs [--filter-height:--spacing(7)]",
+  md: "text-[0.8125rem] [--filter-height:var(--glowyx-control-sm,--spacing(8))]",
+};
 
-const chipClasses =
-  "inline-flex min-w-0 max-w-full items-stretch rounded-(--glowyx-radius-control,calc(var(--radius)*4)) border-(length:--glowyx-line,1px) text-foreground";
+const chipClasses = [
+  "inline-flex min-w-0 max-w-full items-stretch overflow-clip border-(length:--glowyx-line,1px) text-foreground",
+  // With a second line the corners stay those of one.
+  "rounded-[min(var(--glowyx-radius-control,calc(var(--radius)*4)),calc(var(--filter-height)/2))]",
+].join(" ");
 
 const chipLooks = {
   // A card stands one step above the page in dark mode.
@@ -897,14 +911,15 @@ const chipLooks = {
   soft: "border-transparent bg-muted [--filter-line:var(--background)] forced-colors:border-[CanvasText]",
 };
 
-/** The corners are the chip's, so that the fill under the pointer and the ring keep inside it. */
+/** Each begins with a line, also the first of a row, whose line the chip cuts off. */
 const partClasses =
-  "relative flex min-w-0 items-center gap-1.5 px-2 first:rounded-s-[inherit] first:ps-3 last:rounded-e-[inherit] last:pe-3 not-first:border-s not-first:border-(color:--filter-line)";
+  "relative flex min-h-[calc(var(--filter-height)-2*var(--glowyx-line,1px))] min-w-0 items-center gap-1.5 border-(color:--filter-line) border-s ps-2.5 pe-2";
 
 const partButtonClasses = [
   "cursor-(--glowyx-cursor-action,pointer) bg-transparent transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
   "[:where(&:not(:disabled))]:hover:bg-foreground/6 aria-expanded:bg-foreground/8",
-  "focus-visible:z-1 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+  // Inside, as the chip cuts off what stands out of it.
+  "focus-visible:-outline-offset-2 focus-visible:outline-hidden focus-visible:inset-ring-(length:--glowyx-ring-width,3px) focus-visible:inset-ring-ring",
   "disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
 ].join(" ");
 
@@ -965,7 +980,7 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
     "filter-chip",
     cn(
       chipClasses,
-      heights[size],
+      chipHeights[size],
       chipLooks[variant],
       isBroken && "border-destructive border-dashed forced-colors:border-[CanvasText]",
       disabled && "opacity-50 forced-colors:text-[GrayText] forced-colors:opacity-100",
@@ -974,60 +989,74 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
       ...props,
       children: (
         <>
-          {says && (
-            <span
-              key="field"
-              data-slot="filter-chip-field"
-              className={cn(partClasses, "text-muted-foreground")}
-            >
-              {isBroken && (
-                <TriangleAlertIcon
-                  aria-hidden="true"
-                  data-slot="filter-chip-warning"
-                  className="size-3.5 shrink-0 text-destructive forced-colors:text-[CanvasText]"
-                />
-              )}
-              <span data-slot="filter-chip-name" className="truncate">
-                {says.field}
-              </span>
-            </span>
-          )}
-          {says?.operator &&
-            part(
-              "operator",
-              labels.changeOperator(says.operator),
-              "text-muted-foreground",
-              <span data-slot="filter-chip-says" className="truncate">
-                {says.operator}
-              </span>,
+          {/* A chip as wide as the row goes on in a second line, and is only cut in the last resort. */}
+          <span
+            data-slot="filter-chip-words"
+            className={cn(
+              // The line before the first part of each row lies outside, where the chip cuts it off.
+              "-ms-px flex min-w-0 flex-wrap rounded-s-[inherit]",
+              (!condition || readOnly) && "*:last:rounded-e-[inherit] *:last:pe-3",
+              !condition && "*:first:rounded-s-[inherit] *:first:ps-3",
             )}
-          {(!says || says.value) &&
-            part(
-              "value",
-              says ? labels.changeValue(says.value) : labels.set(field?.label ?? ""),
-              says ? "font-medium" : "text-muted-foreground",
-              <>
-                {icon && (
-                  <span
+          >
+            {says && (
+              <span
+                key="field"
+                data-slot="filter-chip-field"
+                className={cn(partClasses, "text-muted-foreground")}
+              >
+                {isBroken && (
+                  <TriangleAlertIcon
                     aria-hidden="true"
-                    data-slot="filter-chip-icon"
-                    className="flex shrink-0 text-muted-foreground [&_svg:not([class*='size-'])]:size-3.5"
-                  >
-                    {icon}
-                  </span>
+                    data-slot="filter-chip-warning"
+                    className="size-3.5 shrink-0 text-destructive forced-colors:text-[CanvasText]"
+                  />
                 )}
-                <span
-                  ref={cutRef}
-                  data-slot="filter-chip-text"
-                  title={
-                    says && (cut || !says.sentence.endsWith(says.value)) ? says.sentence : undefined
-                  }
-                  className="max-w-64 truncate"
-                >
-                  {says ? says.value : field?.label}
+                <span dir="auto" data-slot="filter-chip-name" className="truncate">
+                  {says.field}
                 </span>
-              </>,
+              </span>
             )}
+            {says?.operator &&
+              part(
+                "operator",
+                labels.changeOperator(says.operator),
+                "text-muted-foreground",
+                <span dir="auto" data-slot="filter-chip-says" className="truncate">
+                  {says.operator}
+                </span>,
+              )}
+            {(!says || says.value) &&
+              part(
+                "value",
+                says ? labels.changeValue(says.value) : labels.set(field?.label ?? ""),
+                says ? "font-medium" : "text-muted-foreground",
+                <>
+                  {icon && (
+                    <span
+                      aria-hidden="true"
+                      data-slot="filter-chip-icon"
+                      className="flex shrink-0 text-muted-foreground [&_svg:not([class*='size-'])]:size-3.5"
+                    >
+                      {icon}
+                    </span>
+                  )}
+                  <span
+                    ref={cutRef}
+                    dir="auto"
+                    data-slot="filter-chip-text"
+                    title={
+                      says && (cut || !says.sentence.endsWith(says.value))
+                        ? says.sentence
+                        : undefined
+                    }
+                    className="max-w-64 truncate"
+                  >
+                    {says ? says.value : field?.label}
+                  </span>
+                </>,
+              )}
+          </span>
           {condition && !readOnly && (
             <button
               key="remove"
@@ -1038,7 +1067,7 @@ export const FilterChip = forwardRef<HTMLElement, FilterChipProps>(function Filt
               className={cn(
                 partClasses,
                 partButtonClasses,
-                "shrink-0 px-1.5 text-muted-foreground last:pe-2 [:where(&:not(:disabled))]:hover:text-foreground",
+                "shrink-0 rounded-e-[inherit] px-1.5 pe-2 text-muted-foreground [:where(&:not(:disabled))]:hover:text-foreground",
               )}
               onClick={(event) => remove(condition, event)}
             >

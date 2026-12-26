@@ -316,6 +316,18 @@
       ]
     },
     {
+      "name": "filter-bar",
+      "type": "registry:ui",
+      "title": "Filter Bar",
+      "description": "Conditions as chips above a list: add one, change its value, take it away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/filter-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "floating-label",
       "type": "registry:ui",
       "title": "Floating Label",
@@ -984,6 +996,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/transfer-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree-select",
+      "type": "registry:ui",
+      "title": "Tree Select",
+      "description": "Chooses one or several entries of a tree in a dropdown, with search.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tree-select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -13211,6 +13235,18 @@
       ]
     },
     {
+      "name": "filter-bar-conditions",
+      "type": "registry:lib",
+      "title": "Filter Bar Conditions",
+      "description": "Begins a condition of Filter Bar, gives it another operator or value, and says it in words.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/filter-bar-conditions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "find-text",
       "type": "registry:lib",
       "title": "Find Text",
@@ -15750,6 +15786,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/tree-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree-select-options",
+      "type": "registry:lib",
+      "title": "Tree Select options",
+      "description": "What Tree Select works out about its options: ticks, ways, loaded branches, search.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/tree-select-options.ts",
           "type": "registry:lib"
         }
       ]

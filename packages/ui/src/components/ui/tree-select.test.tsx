@@ -138,6 +138,9 @@ describe("one choice", () => {
   it("shows the way from the top, the name of an option that isn't here, or its value", () => {
     const { rerender } = draw({ value: "oslo" }, { trigger: { display: "path" } });
     expect(field()).toHaveTextContent("Europe / Norway / Oslo");
+    // Each by itself, or two English names in a row would change places on a page from right to left.
+    const names = [...field().querySelectorAll("bdi")].map(({ textContent }) => textContent);
+    expect(names).toEqual(["Europe", "Norway"]);
     rerender(element({ value: "mars", knownOptions: [{ value: "mars", label: "Mars" }] }));
     expect(field()).toHaveTextContent("Mars");
     rerender(element({ value: "mars" }));

@@ -383,6 +383,8 @@ import fileRulesItem from "../content/items/file-rules.ts";
 import fileSizeItem from "../content/items/file-size.ts";
 import fileTypeIconItem from "../content/items/file-type-icon.ts";
 import fileUploadItem from "../content/items/file-upload.ts";
+import filterBarItem from "../content/items/filter-bar.ts";
+import filterBarConditionsItem from "../content/items/filter-bar-conditions.ts";
 import findTextItem from "../content/items/find-text.ts";
 import fitTextItem from "../content/items/fit-text.ts";
 import flipCardItem from "../content/items/flip-card.ts";
@@ -1113,6 +1115,8 @@ import transferListItem from "../content/items/transfer-list.ts";
 import transferProgressIconItem from "../content/items/transfer-progress-icon.ts";
 import treeDataItem from "../content/items/tree-data.ts";
 import treeLayoutItem from "../content/items/tree-layout.ts";
+import treeSelectItem from "../content/items/tree-select.ts";
+import treeSelectOptionsItem from "../content/items/tree-select-options.ts";
 import treemapLayoutItem from "../content/items/treemap-layout.ts";
 import truncateItem from "../content/items/truncate.ts";
 import typeClassesItem from "../content/items/type-classes.ts";
@@ -1339,6 +1343,7 @@ export const items = listOf(
   fieldItem,
   fieldTriggerItem,
   fileUploadItem,
+  filterBarItem,
   floatingLabelItem,
   formItem,
   formLayoutItem,
@@ -1395,6 +1400,7 @@ export const items = listOf(
   toggleItem,
   toggleGroupItem,
   transferListItem,
+  treeSelectItem,
   unitInputItem,
   appointmentPickerItem,
   calendarItem,
@@ -2355,6 +2361,7 @@ export const items = listOf(
   fileKindItem,
   fileRulesItem,
   fileSizeItem,
+  filterBarConditionsItem,
   findTextItem,
   focusAfterMenuItem,
   fontFallbacksItem,
@@ -2567,6 +2574,7 @@ export const items = listOf(
   transferCodeItem,
   treeDataItem,
   treeLayoutItem,
+  treeSelectOptionsItem,
   treemapLayoutItem,
   typeClassesItem,
   typeScaleItem,
