@@ -246,15 +246,15 @@ For 0.3.0. A website for a software product, to change into your own. What it ha
 
 ### Icons: from 1,245 to 10,000
 
-For 0.3.0 come 6,000 or more, and all of them for 0.5.0. They are drawn on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000). [The page on the icons](docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn.
+For 0.3.0 come 6,000 or more, and all of them for 0.5.0. [The page on the icons](docs/roadmap/icons.md) has the numbers of each category, and the names of those that are still to be drawn.
 
 - [x] More than 7,000 icons are drawn, in the same five styles. Many belong to one of 311 families: a file, a calendar or a person with all the marks that apps need.
 - [x] A check that finds two that look alike, and parts that can't be seen.
 - [x] The docs page for so many is built.
-- [ ] A look at every new drawing: is it right, can it be read when it is small, and does it look like one of the set?
-- [ ] Going through 815 remarks of the check: each is mended, or has a reason to stay.
-- [ ] Search words for all of them, so that people find an icon by what they call it.
-- [ ] Measuring the package with all of them: its size, how fast an editor stays, and an app that updates.
+- [x] A look at every new drawing, by somebody who hadn't drawn it: is it right, can it be read when it is small, and does it look like one of the set?
+- [x] Going through the remarks of the check: each is mended, or has a reason to stay.
+- [x] Search words for all of them, so that people find an icon by what they call it.
+- [x] Measuring the package with all of them: its size, how fast an editor stays, and an app that updates.
 - [ ] Trying the docs page in a browser with the whole set: the first view, search, copy, keys and a phone.
 - [ ] Bringing them together with the rest of 0.3.0.
 - [ ] The rest up to 10,000.
@@ -418,7 +418,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [ ] **About 150 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - [x] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
-- [ ] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
+- [x] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
 - [ ] **More components,** among them a data table.
