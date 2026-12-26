@@ -1,8 +1,9 @@
 name: Release
 
 # Publishing a GitHub Release stages that version on npm. The owner then approves it on
-# npmjs.com, and only that makes it public. docs/releasing.md has the steps.
-# The release gets the same file, with a signed record of where it was built (its provenance).
+# npmjs.com, and only that makes it public on npm. docs/releasing.md has the steps.
+# The release gets the same file as soon as it is staged, with a signed record of where it was built
+# (its provenance).
 # Run by hand on main, it is a rehearsal: everything up to the staging.
 #
 # npm trusts this file by its name, release.yml, and the environment npm. Don't rename either.
@@ -115,8 +116,8 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
           INTEGRITY: ${{ needs.pack.outputs.integrity }}
         run: node scripts/release/stage.ts "$RUNNER_TEMP/package" --check --tag="$TAG" --integrity="$INTEGRITY"
-      # Staging only: the owner makes it public, on npmjs.com. The command stands here and not in a
-      # script, so that everybody can see it, OpenSSF Scorecard too.
+      # Staging only: npm gives it to nobody until the owner approves it there. The command stands here
+      # and not in a script, so that everybody can see it, OpenSSF Scorecard too.
       # npm says why it refused a trusted publisher only when it is told to be verbose. Bash has to be
       # asked for by name: only then does the step fail when npm does, and not just when tee does.
       - id: npm
