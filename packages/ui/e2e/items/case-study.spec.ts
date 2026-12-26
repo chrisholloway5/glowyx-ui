@@ -33,6 +33,8 @@ test("on a phone the numbers and names are open, in this order, and nothing is w
     page.getByText("cooler on the yard at noon"),
     page.getByText("Maud Everlant, gardens"),
     page.getByRole("heading", { name: "How it was" }),
+    page.getByText("Customer name"),
+    page.getByRole("heading", { name: "What came of it" }),
     page.getByRole("link", { name: "Ask for a walk" }),
   ]) {
     await expect(place).toBeVisible();

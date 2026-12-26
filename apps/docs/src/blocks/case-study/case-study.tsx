@@ -314,7 +314,7 @@ function Chapter({
           marks="language"
           locale={locale}
           labels={{ sample: labels.sample, separator: labels.separator }}
-          className="mt-12 items-start break-inside-avoid border-border border-t pt-8 @5xl:mt-16 print:mt-4 print:pt-3"
+          className="mt-12 h-auto items-start break-inside-avoid border-border border-t pt-8 @5xl:mt-16 print:mt-4 print:pt-3"
         >
           <TestimonialText className="print:text-lg/6" />
           <TestimonialPerson picture="start">
@@ -345,7 +345,7 @@ function Facts({
         {facts.map(({ term, href, lines }) => (
           <div
             key={term}
-            className="col-span-full grid grid-cols-subgrid items-baseline border-border not-last:border-b py-3 first:pt-0 @2xl:@max-5xl:col-span-1 @2xl:@max-5xl:block @2xl:@max-5xl:border-b-0 @2xl:@max-5xl:py-0"
+            className="col-span-full grid grid-cols-subgrid items-baseline border-border @max-2xl:not-last:border-b @5xl:not-last:border-b py-3 first:pt-0 @2xl:@max-5xl:col-span-1 @2xl:@max-5xl:block @2xl:@max-5xl:py-0"
           >
             <dt className="wrap-anywhere min-w-0 text-muted-foreground text-sm/6">{term}</dt>
             {lines.map((line) => (

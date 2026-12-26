@@ -12,7 +12,7 @@ afterEach(() => {
 
 testSectionContract(CaseStudy, {
   level: 1,
-  looks: [{ tone: "inverse" }, { film: <img alt="" src="/yard.webp" /> }],
+  looks: [{ tone: "inverse" }, { film: <svg aria-hidden="true" /> }],
   addresses: data.chapters.map(({ id }) => id),
   optional: {
     back: null,
