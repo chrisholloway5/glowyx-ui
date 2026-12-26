@@ -29,7 +29,7 @@ const rows = [
 
 export default function ToolCallOwnOutput() {
   return (
-    <ToolCall name="run_query" status="done" defaultOpen className="w-full max-w-xl">
+    <ToolCall name="run_query" status="done" defaultOpen className="max-w-xl">
       <ToolCallTrigger icon={<DatabaseIcon />} title="Asked the database" summary="3 rows" />
       <ToolCallContent>
         <ToolCallInput label="Query">

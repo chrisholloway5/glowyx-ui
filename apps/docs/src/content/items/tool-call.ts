@@ -246,7 +246,7 @@ export default {
   accessibility:
     "The line is a button whose name holds the title, the state in words, the summary and, once it has ended, the time. Without anything to open it is no button. A change of state isn't announced, since an answer may use a dozen tools: say what goes on once for all of them. A value that scrolls takes the focus and is named by the word above it. Try again is a button of its own beside the line, and is described by the title.",
   motion:
-    "The title shimmers and the state's icon turns while the tool runs. The content unfolds in 200 ms. With reduced motion all of it stands still.",
+    "The title shimmers and the state's icon turns while the tool runs. The content unfolds in 150 ms. With reduced motion all of it stands still.",
   variables: [
     {
       name: "--glowyx-tool-call-height",

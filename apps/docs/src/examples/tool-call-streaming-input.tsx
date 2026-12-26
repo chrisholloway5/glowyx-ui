@@ -23,12 +23,7 @@ export default function ToolCallStreamingInput() {
 
   return (
     <div className="flex w-full max-w-xl flex-col items-start gap-3">
-      <ToolCall
-        name="send_mail"
-        status={isWhole ? "done" : "running"}
-        defaultOpen
-        className="w-full"
-      >
+      <ToolCall name="send_mail" status={isWhole ? "done" : "running"} defaultOpen>
         <ToolCallTrigger
           icon={<MailIcon />}
           title={isWhole ? "Wrote to Mara" : "Writing to Mara"}

@@ -143,8 +143,8 @@ function holdsAny(children: ReactNode): boolean {
 }
 
 const rootClasses: Record<Variant, string> = {
-  card: "group/tool-call relative min-w-0 rounded-lg border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
-  line: "group/tool-call relative min-w-0",
+  card: "group/tool-call relative w-full min-w-0 rounded-lg border border-border bg-card text-card-foreground shadow-foreground/6 shadow-xs",
+  line: "group/tool-call relative w-full min-w-0",
   // An element of the line, so that what opens in it stands below that line as wide as the text.
   compact: "group/tool-call",
 };

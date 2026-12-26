@@ -23,7 +23,7 @@ export default function ToolCallErrorExample() {
 
   const isDone = status === "done";
   return (
-    <ToolCall name="get_tides" status={status} className="w-full max-w-xl">
+    <ToolCall name="get_tides" status={status} className="max-w-xl">
       <ToolCallTrigger
         icon={<WavesIcon />}
         title="Looked up the tides"

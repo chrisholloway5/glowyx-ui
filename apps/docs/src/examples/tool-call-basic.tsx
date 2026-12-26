@@ -14,7 +14,7 @@ const orders = [
 
 export default function ToolCallBasic() {
   return (
-    <ToolCall name="search_orders" status="done" defaultOpen className="w-full max-w-xl">
+    <ToolCall name="search_orders" status="done" defaultOpen className="max-w-xl">
       <ToolCallTrigger
         icon={<PackageSearchIcon />}
         title="Searched the orders"
