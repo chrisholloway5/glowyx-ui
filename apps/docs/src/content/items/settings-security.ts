@@ -31,7 +31,10 @@ export default {
     },
     {
       text: "An event with `isOdd` is asked about on top: “Was this you?”. “No” leads through three steps, and the first signs out everybody else. Pass `onSignOutOthers` and `onThatWasMe`; without them the section says that it is a sample.",
-      code: '<SettingsSecurity\n  events={[{ id: "7c1", text: "Signed in on Unknown device", place: "Lisbon, Portugal", at: "2026-06-18T03:12:00Z", isOdd: true }]}\n  onSignOutOthers={() => signOutOthers()}\n  onThatWasMe={(id) => remember(id)}\n/>',
+      code: '<SettingsSecurity\n  events={[{ id: "7c1", text: "Signed in on Unknown device", place: "Lisbon, Portugal", at: "2026-06-18T03:12:00Z", isOdd: true }]}\n  onSignOutOthers={({ oddEvent }) => signOutOthers(oddEvent)}\n  onThatWasMe={(id) => remember(id)}\n/>',
+    },
+    {
+      text: "`oddEvent` is what wasn't theirs. Hand it in without `isOdd` from then on, or it is asked about at the next visit too. The three steps stay on the page until somebody has done them, whatever `events` says meanwhile.",
     },
     {
       text: "`managed` is for rows that the company looks after. They say so in place of their button.",

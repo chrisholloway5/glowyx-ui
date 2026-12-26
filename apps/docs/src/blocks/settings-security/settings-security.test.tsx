@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "../../../../../packages/ui/test/setup";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
@@ -53,7 +53,7 @@ testSectionContract(SettingsSecurity, {
     ...[labels.odd, labels.oddYes, labels.oddNo, labels.oddThanks, labels.secure],
     ...[labels.secureText, labels.signOutOthers, labels.newPassword, labels.newPasswordText],
     ...[labels.checkProviders, labels.checkProvidersText, labels.secured],
-    ...[labels.error, labels.offline, labels.sample],
+    ...[labels.error, labels.offline, labels.wait, labels.sample],
     ...events.map(({ place = "" }) => place),
   ],
 });
@@ -170,6 +170,72 @@ describe("an odd event", () => {
     await user.click(button(labels.signOutOthers));
     expect(await screen.findByText(labels.offline)).toBeInTheDocument();
     expect(button(labels.signOutOthers)).toBeInTheDocument();
+  });
+
+  it("asks about one after the other, and about none of them twice", async () => {
+    const second = { ...odd, id: "second", text: "Signed in on Another device" };
+    const onThatWasMe = vi.fn(fine);
+    render(<SettingsSecurity events={[odd, second]} onThatWasMe={onThatWasMe} />);
+    const user = userEvent.setup();
+    await user.click(button(labels.oddYes));
+    await waitFor(() => expect(screen.getByRole("heading", { name: labels.odd })).toHaveFocus());
+    // It was there from the start, so nobody has to be alarmed by it.
+    const [question] = screen.getAllByText("Signed in on Another device");
+    expect(question?.closest("[role=alert]")).toBeNull();
+    await user.click(button(labels.oddYes));
+    await waitFor(() => expect(screen.queryByText(labels.odd)).not.toBeInTheDocument());
+    expect(onThatWasMe.mock.calls.map(([id]: unknown[]) => id)).toEqual(["odd", "second"]);
+  });
+
+  it("goes on with the steps when somebody has pressed Yes by a slip, whatever comes of that", async () => {
+    let settle = () => {};
+    const onThatWasMe = () =>
+      new Promise<void>((resolve) => {
+        settle = resolve;
+      });
+    render(<SettingsSecurity events={[odd]} onThatWasMe={onThatWasMe} onSignOutOthers={fine} />);
+    const user = userEvent.setup();
+    await user.click(button(labels.oddYes));
+    await user.click(button(labels.oddNo));
+    settle();
+    await act(async () => {});
+    expect(button(labels.signOutOthers)).toBeInTheDocument();
+    expect(screen.queryByText(labels.oddThanks)).not.toBeInTheDocument();
+  });
+
+  it("keeps the steps until they are done, though the page finds the event no longer odd", async () => {
+    const onSignOutOthers = vi.fn(fine);
+    const { rerender } = render(
+      <SettingsSecurity events={[odd]} onSignOutOthers={onSignOutOthers} />,
+    );
+    const user = userEvent.setup();
+    await user.click(button(labels.oddNo));
+    await user.click(button(labels.signOutOthers));
+    // The server didn't count them, so nobody claims a number.
+    expect(await screen.findByText("All other devices were signed out.")).toBeInTheDocument();
+    expect(onSignOutOthers).toHaveBeenCalledWith(expect.objectContaining({ oddEvent: "odd" }));
+    expect(screen.getByText(labels.deviceCount(1))).toBeInTheDocument();
+    rerender(
+      <SettingsSecurity
+        events={[{ ...odd, isOdd: false }]}
+        protection={{ ...protection, devices: 1 }}
+        onSignOutOthers={onSignOutOthers}
+      />,
+    );
+    expect(screen.getByRole("link", { name: labels.newPassword })).toBeInTheDocument();
+    await user.click(button(labels.secured));
+    await waitFor(() => expect(screen.getByRole("heading", { name: labels.advice })).toHaveFocus());
+  });
+
+  it("tells a limit without a word of its own as one", async () => {
+    const no = async () => ({ ok: false as const, retryAfter: 0 });
+    render(<SettingsSecurity events={[odd]} onThatWasMe={no} onSignOutOthers={no} />);
+    const user = userEvent.setup();
+    await user.click(button(labels.oddYes));
+    expect(await screen.findByText(labels.wait)).toBeInTheDocument();
+    await user.click(button(labels.oddNo));
+    await user.click(button(labels.signOutOthers));
+    expect(await screen.findByText(labels.wait)).toBeInTheDocument();
   });
 
   it("is an alert only when it comes while the page is open", () => {

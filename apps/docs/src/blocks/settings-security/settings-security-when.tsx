@@ -12,5 +12,9 @@ export function When({ at, locale, timeZone }: WhenProps) {
     timeStyle: "short",
     timeZone,
   });
-  return <time dateTime={at}>{words.format(new Date(at))}</time>;
+  return (
+    <time dateTime={at} suppressHydrationWarning>
+      {words.format(new Date(at))}
+    </time>
+  );
 }

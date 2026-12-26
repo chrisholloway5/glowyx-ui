@@ -24,7 +24,14 @@ import {
   ShieldPlusIcon,
   SmartphoneIcon,
 } from "lucide-react";
-import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { adviceFor } from "./settings-security-advice";
 import {
   events as ourEvents,
@@ -61,8 +68,11 @@ export interface SettingsSecurityProps extends Omit<ComponentPropsWithoutRef<"di
   managed?: { by: string; rows: readonly RowName[] } | null;
   /** Remembers that an odd event was the person's own. */
   onThatWasMe?: (id: string, options: Options) => Answer;
-  /** Signs out everything but this device: the first step for somebody who says that it wasn't them. */
-  onSignOutOthers?: (options: Options) => Answer<{ signedOut?: number }>;
+  /**
+   * Signs out everything but this device: the first step for somebody who says that it wasn't them.
+   * `oddEvent` is the id of what wasn't.
+   */
+  onSignOutOthers?: (options: Options & { oddEvent: string }) => Answer<{ signedOut?: number }>;
   /** The level of the titles. */
   headingLevel?: 2 | 3 | 4;
   labels?: Partial<typeof ourLabels>;
@@ -99,16 +109,28 @@ export function SettingsSecurity({
   const labels = { ...ourLabels, ...ownLabels };
   const hrefs = { ...ourHrefs, ...ownHrefs };
   const Heading = `h${headingLevel}` as "h2";
-  const state = useRef<HTMLHeadingElement>(null);
+  /** The title on top, of whatever stands there. */
+  const top = useRef<HTMLHeadingElement>(null) as RefObject<HTMLHeadingElement>;
 
-  const [settled, setSettled] = useState<{ id: string; said: string } | null>(null);
-  const odd = events.find(({ id, isOdd }) => isOdd && id !== settled?.id);
-  const [oddAtFirst] = useState(odd?.id);
+  const [settled, setSettled] = useState<{ ids: readonly string[]; said: string }>();
+  /**
+   * The one that somebody has begun to answer. It stays until that is done, or all three steps are,
+   * whatever the page says of it by then.
+   */
+  const [begun, setBegun] = useState<{ event: SecurityEvent; isSecuring: boolean }>();
+  const odd = begun?.event ?? events.find(({ id, isOdd }) => isOdd && !settled?.ids.includes(id));
+  const [atFirst] = useState(() => new Set(events.map(({ id }) => id)));
+  // To the next question if there is one. Unless somebody has gone on to something else by then.
   useEffect(() => {
-    if (settled) state.current?.focus();
+    if (!settled || !top.current) return;
+    const { activeElement, body } = top.current.ownerDocument;
+    if (!activeElement || activeElement === body) top.current.focus();
   }, [settled]);
 
-  const { password, passkeys, secondStep, recoveryCodes, devices, providers } = protection;
+  const { password, passkeys, secondStep, recoveryCodes, providers } = protection;
+  /** How many there were when the others were signed out here. It counts until the page has another number. */
+  const [before, setBefore] = useState<number>();
+  const devices = before === protection.devices ? 1 : protection.devices;
   const isManaged = (row: RowName) => managed?.rows.includes(row) ?? false;
   const found = adviceFor(protection);
   // One thing at a time, and nothing that somebody can't do.
@@ -116,7 +138,7 @@ export function SettingsSecurity({
   // Something is missing, and the company decides on it: that isn't "well protected".
   const isHeld = found !== null && advice === null;
   const changedAt = password?.changedAt;
-  const [before = "", after = ""] = labels.passwordChanged("\0").split("\0");
+  const [ahead = "", behind = ""] = labels.passwordChanged("\0").split("\0");
 
   const rows: { row: RowName; has: boolean; says: ReactNode }[] = [
     {
@@ -124,9 +146,9 @@ export function SettingsSecurity({
       has: password !== null,
       says: changedAt ? (
         <>
-          {before}
+          {ahead}
           <When at={changedAt} locale={locale} timeZone={timeZone} />
-          {after}
+          {behind}
         </>
       ) : password ? (
         labels.passwordThere
@@ -172,15 +194,25 @@ export function SettingsSecurity({
         <Odd
           key={odd.id}
           event={odd}
-          isNew={odd.id !== oddAtFirst}
+          title={top}
+          isNew={!atFirst.has(odd.id)}
+          isSecuring={begun?.isSecuring ?? false}
+          onAnswer={(isSecuring) => setBegun({ event: odd, isSecuring })}
           onThatWasMe={async (options) =>
             (await (onThatWasMe ?? pretendToRemember)(odd.id, options)) ?? { ok: true }
           }
           onSignOutOthers={async (options) =>
-            (await (onSignOutOthers ?? pretendToSignOut)(options)) ?? { ok: true }
+            (onSignOutOthers
+              ? await onSignOutOthers({ ...options, oddEvent: odd.id })
+              : await pretendToSignOut()) ?? { ok: true }
           }
-          onSettled={(said) => setSettled({ id: odd.id, said })}
-          others={devices - 1}
+          onSignedOut={() => {
+            if (onSignOutOthers) setBefore(protection.devices);
+          }}
+          onSettled={(said) => {
+            setSettled((last) => ({ ids: [...(last?.ids ?? []), odd.id], said }));
+            setBegun(undefined);
+          }}
           remembers={onThatWasMe !== undefined}
           signsOut={onSignOutOthers !== undefined}
           {...{ hrefs, labels, Heading, locale, timeZone }}
@@ -204,7 +236,7 @@ export function SettingsSecurity({
                 {advice ? <ShieldPlusIcon /> : isHeld ? <LockIcon /> : <ShieldCheckIcon />}
               </span>
               <div className="flex min-w-0 max-w-full flex-[1_1_14rem] flex-col gap-1">
-                <SettingsPanelTitle render={<Heading />} ref={state} tabIndex={-1}>
+                <SettingsPanelTitle render={<Heading />} ref={top} tabIndex={-1}>
                   {advice ? labels.advice : isHeld ? labels.held : labels.well}
                 </SettingsPanelTitle>
                 <SettingsPanelDescription>
@@ -223,12 +255,7 @@ export function SettingsSecurity({
                 </a>
               )}
             </div>
-            <InlineMessage
-              size="md"
-              tone={onThatWasMe ? "success" : "info"}
-              live="polite"
-              className="empty:hidden"
-            >
+            <InlineMessage size="md" tone={onThatWasMe ? "success" : "info"} live="polite">
               {settled?.said}
             </InlineMessage>
           </SettingsPanelBody>

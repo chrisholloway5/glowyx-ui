@@ -104,7 +104,7 @@ export const labels = {
   /** The texts and buttons of the things to do. Only the first one that fits is shown. */
   adviceText: {
     secondStep:
-      "Add a second step. Whoever learns your password still can’t get in without your phone.",
+      "Add a second step. Whoever gets hold of your password or your mail still can’t get in without your phone.",
     recoveryCodes: (left: number) =>
       left === 0
         ? "Your recovery codes are used up. Without one, a lost phone locks you out."
@@ -164,8 +164,11 @@ export const labels = {
   secure: "Secure your account",
   secureText: "Do these in turn. The first one throws out whoever is in there.",
   signOutOthers: "Sign out everywhere else",
-  signedOut: (number: number) =>
-    `${count(number, "other device was", "other devices were")} signed out.`,
+  /** `number` is what the server has counted, `null` if it didn't. */
+  signedOut: (number: number | null) =>
+    number === null
+      ? "All other devices were signed out."
+      : `${count(number, "other device was", "other devices were")} signed out.`,
   newPassword: "Choose a new password",
   newPasswordText: "One that you use nowhere else.",
   checkProviders: "Look at the other services",
@@ -174,6 +177,8 @@ export const labels = {
   /** What a screen reader hears before an error, since it can't see the sign. */
   error: "Error:",
   offline: "No answer came, so it may not have changed. Try again.",
+  /** When the server says that it was too often. */
+  wait: "That was too often. Wait a while, and try again.",
   /** In place of the other messages, as long as nothing is passed that does it. */
   sample: "This is a sample: nobody was signed out, and nothing was saved.",
 };
