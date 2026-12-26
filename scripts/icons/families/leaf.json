@@ -1,0 +1,8 @@
+{
+  "id": "leaf",
+  "title": "Leaf",
+  "category": "plants",
+  "names": ["nature", "organic"],
+  "shapes": [{ "part": "leaf" }],
+  "badges": ["plus", "check", "x", "alert", "zap", "heart", "percent", "star", "dollar"]
+}

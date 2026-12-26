@@ -1,0 +1,14 @@
+{
+  "id": "leaf-percent",
+  "title": "Leaf with percent sign",
+  "category": "plants",
+  "tags": [
+    "nature discount",
+    "nature rate",
+    "nature offer",
+    "nature sale",
+    "organic discount",
+    "organic rate"
+  ],
+  "shapes": [{ "part": "leaf" }, { "part": "badge-percent" }]
+}
