@@ -439,7 +439,7 @@ export const Clause = forwardRef<HTMLElement, ClauseProps>(function Clause(
       level > 1 && "print:break-inside-avoid-page",
       onPaper && [
         "print:block print:*:data-[slot=clause-text]:ps-(--glowyx-clauses-indent) print:[--glowyx-clauses-indent:calc(var(--glowyx-clauses-column)+0.25rem)]",
-        size === "md" ? "print:[&>*+*+*]:mt-4" : "print:[&>*+*+*]:mt-2.5",
+        size === "md" ? "print:[&>:nth-child(n+3)]:mt-4" : "print:[&>:nth-child(n+3)]:mt-2.5",
       ],
     ),
     {
