@@ -72,12 +72,17 @@ describe("slowSelectors", () => {
     ["place", ".x>li:nth-child(-n+3)>[data-slot=swatch]", ".x>li:nth-child(-n+3)"],
     [
       "place",
-      ":first-child>[data-slot=y][data-size]",
-      ":first-child>:where([data-size])[data-slot=y]",
+      ":first-child>[data-slot=y][data-shape]",
+      ":first-child>:where([data-shape])[data-slot=y]",
     ],
     ["sibling", ".x>*+*", ".x>:where(:not(:first-child))"],
     ["sibling", ".x>p~*", ".x>:nth-child(n+2 of p)"],
     ["sibling", `.x${ours}~*`, ".x~*"],
+    [
+      "sibling",
+      "[data-slot=y]+.x>:where([data-size])[data-slot=z]",
+      "[data-slot=y]+.x>:where([data-shape])[data-slot=z]",
+    ],
     [
       "sibling",
       "[data-slot=y]+.x>:where(.a,.b)[data-slot=z]",

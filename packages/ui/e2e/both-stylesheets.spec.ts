@@ -138,10 +138,16 @@ for (const route of ["styles.css", "Tailwind"]) {
       expect(await linesIn(page, "parts", parts, "right")).toEqual([line, "none"]);
     });
 
-    test("a picture of the app's own reaches into the cover of a HoverCard", async ({ page }) => {
-      const avatar = page.getByTestId("avatar");
-      await expect(avatar).toHaveCSS("margin-top", "-36px");
-      expect(await avatar.evaluate((el) => getComputedStyle(el).boxShadow)).toContain("4px");
+    test("a picture of the app's own reaches into the cover of a HoverCard, if it has one", async ({
+      page,
+    }) => {
+      const card = await computedColor(page, "var(--popover)");
+      const picture = (name: string) => page.getByTestId(name).locator("[data-slot=avatar]");
+      const ring = (name: string) => picture(name).evaluate((el) => getComputedStyle(el).boxShadow);
+      await expect(picture("cover")).toHaveCSS("margin-top", "-36px");
+      expect(await ring("cover")).toContain(`${card} 0px 0px 0px 4px`);
+      await expect(picture("no-cover")).toHaveCSS("margin-top", "0px");
+      expect(await ring("no-cover")).not.toMatch(/[1-9]\d*px/);
     });
   });
 }

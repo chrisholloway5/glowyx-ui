@@ -17,10 +17,10 @@ export const shapes = {
   style: "[style] before a combinator: ask for a class or a data attribute",
   // As a popup is put behind the page, the page is no longer the :last-child.
   place:
-    "a place, such as :last-child, before a combinator: name what is styled, by more than its data-slot",
+    "a place, such as :last-child, before a combinator: name what is styled, by more than its data-slot or data-size",
   // A browser goes by the names of what is added, and all that is ours has a data-slot.
   sibling:
-    "~ or + behind no name, or behind only a data-slot: ask for :not(:first-child), or name what is styled",
+    "~ or + behind no name, or behind only a data-slot or data-size: ask for :not(:first-child), or name what is styled",
 } as const;
 
 export type Shape = keyof typeof shapes;
@@ -62,6 +62,9 @@ function namesOf(parts: Selector): string[] {
 
 const isList = (part: SelectorComponent) => nested(part).length > 1;
 
+/** What all of our elements have, and what many have: a table may hold a Button in every row. */
+const common = ["data-slot", "data-size"];
+
 /**
  * Whether it finds only a few. It goes by a class, else by the first attribute, else by a tag. By a list,
  * such as `:where(.a,.b)`, it goes only where nothing beside it has a name.
@@ -70,7 +73,7 @@ function isTold(parts: Selector): boolean {
   const single = namesOf(parts.filter((part) => !isList(part)));
   const names = (single.length > 0 ? single : namesOf(parts)).filter((name) => name !== ".glowyx");
   const name = [".", "[", ""].flatMap((sign) => names.filter((each) => each.startsWith(sign)))[0];
-  return name !== undefined && name !== "[data-slot";
+  return name !== undefined && !common.some((each) => name === `[${each}`);
 }
 
 /** Whether something that is added can stand before a `~` or `+` by this, whatever it is. */
@@ -83,7 +86,7 @@ function isAnything(parts: Selector): boolean {
   };
   const isPlain = ({ type }: SelectorComponent) => type !== "pseudo-class" && type !== "type";
   if (!parts.some((part) => isPlain(part) && names(part).length > 0)) return true;
-  return parts.flatMap(names).some((name) => name === "data-slot" || name === "glowyx");
+  return parts.flatMap(names).some((name) => common.includes(name) || name === "glowyx");
 }
 
 const byPlace = /^((first|last|only|nth|nth-last)-(child|of-type)|nth(-last)?-col)$/;

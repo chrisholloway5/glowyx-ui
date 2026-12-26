@@ -136,20 +136,15 @@ function App() {
           </TimePickerContent>
         </TimePicker>
       ))}
-      <HoverCard defaultOpen>
-        <HoverCardTrigger href="#ada">Ada</HoverCardTrigger>
-        <HoverCardContent>
-          <HoverCardMedia />
-          <HoverCardHeader
-            name="Ada"
-            avatar={
-              <span data-slot="avatar" data-testid="avatar" className="rounded-full">
-                AL
-              </span>
-            }
-          />
-        </HoverCardContent>
-      </HoverCard>
+      {["cover", "no-cover"].map((name) => (
+        <HoverCard key={name} defaultOpen>
+          <HoverCardTrigger href="#ada">Ada</HoverCardTrigger>
+          <HoverCardContent data-testid={name}>
+            {name === "cover" && <HoverCardMedia />}
+            <HoverCardHeader name="Ada" avatar={<span data-slot="avatar">AL</span>} />
+          </HoverCardContent>
+        </HoverCard>
+      ))}
     </main>
   );
 }

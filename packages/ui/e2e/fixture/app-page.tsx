@@ -139,6 +139,12 @@ function Orders() {
                 </ButtonGroup>
               </CardContent>
             </Card>
+            <Menu>
+              <MenuTrigger>Columns</MenuTrigger>
+              <MenuContent>
+                <MenuItem>Status</MenuItem>
+              </MenuContent>
+            </Menu>
             <Tabs defaultValue="all">
               <TabsList>
                 <TabsTrigger value="all">All</TabsTrigger>
