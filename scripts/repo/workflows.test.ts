@@ -31,6 +31,12 @@ it.each(["ci.yml", "docs.yml", "github-packages.yml", "guides.yml"])(
   },
 );
 
+// What npm install finds may be another version tomorrow, which nobody has looked at.
+it.each(readdirSync(folder))("%s takes packages only as the lock file has them", (name) => {
+  const commands = workflow(name).replace(/^ *#.*$/gm, "");
+  expect(commands).not.toMatch(/\bnpm (?:install|i|add|update)\b/);
+});
+
 // A cache is found only under the very paths that it was kept with.
 it("every cache is found again: one key, one list of folders", () => {
   const kept = new Map<string, Set<string>>();
@@ -152,6 +158,15 @@ describe("ci.yml", () => {
     expect(jobs.get("react18")).toContain("- run: npx vitest run --project ui\n");
     const { scripts } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
     expect(scripts.test).toBe("vitest run");
+  });
+
+  it("runs the ui tests on the React 18 that the lock file holds, with its types", () => {
+    const { devDependencies } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
+    const moved = [...(jobs.get("react18") ?? "").matchAll(/^ +mv (\S+) (\S+)$/gm)];
+    const places = moved.map(([, , to]) => to);
+    expect(places).toEqual(["react", "react-dom", "@types/react", "@types/react-dom"]);
+    for (const [, from = "", to] of moved)
+      expect(devDependencies[from].replace(/@\^?18\.[\d.]+$/, "")).toBe(`npm:${to}`);
   });
 
   it("splits each kind of test into the parts that the first job counted", () => {
