@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->660 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->665 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,7 +12,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (86) ·
 [Dates and times](#dates-and-times) (45) ·
-[Data display](#data-display) (57) ·
+[Data display](#data-display) (62) ·
 [Media](#media) (35) ·
 [Navigation](#navigation) (45) ·
 [Layout](#layout) (23) ·
@@ -214,11 +214,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Illustration](https://glowyx-ui.com/docs/components/illustration/) | The frame for a picture beside a message: its size, colours and movement. |
 | [Indicator](https://glowyx-ui.com/docs/components/indicator/) | A number or dot on the corner of an icon, a button or an avatar. |
 | [Item List](https://glowyx-ui.com/docs/components/item-list/) | Rows with a picture or icon, a title, a line of detail and actions. |
+| [JSON Viewer](https://glowyx-ui.com/docs/components/json-viewer/) | Browses JSON as a tree that folds, searches and copies values or their paths. |
 | [Kanban](https://glowyx-ui.com/docs/components/kanban/) | A board of columns with cards that move from one to the next. |
 | [Kbd](https://glowyx-ui.com/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
 | [Link Preview](https://glowyx-ui.com/docs/components/link-preview/) | Shows what a web address leads to: site, title, a line of text and a picture. |
+| [Live Value](https://glowyx-ui.com/docs/components/live-value/) | Marks a value for a moment when it rises or falls, and shows when it is old. |
 | [Meter](https://glowyx-ui.com/docs/components/meter/) | A thin bar for a level within known limits: disk space, a quota, a score. |
 | [Org Chart](https://glowyx-ui.com/docs/components/org-chart/) | People and their teams as a tree of cards that opens level by level. |
+| [Parameter List](https://glowyx-ui.com/docs/components/parameter-list/) | Documents props, settings or an API's fields with type, default and meaning. |
 | [Person Parts](https://glowyx-ui.com/docs/components/person-parts/) | A colleague's picture, name, role and links, for team pages of every shape. |
 | [Poll](https://glowyx-ui.com/docs/components/poll/) | A question with a few answers to choose from and what others chose. |
 | [Product Illustrations](https://glowyx-ui.com/docs/components/product-illustrations/) | Pictures that explain a feature: safety, teams, speed, reports and more. |
@@ -226,12 +229,14 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Question List](https://glowyx-ui.com/docs/components/question-list/) | Questions that open to their answers, with an address for each one. |
 | [Quote Parts](https://glowyx-ui.com/docs/components/quote-parts/) | A customer's words with who said them, where and when, and a mark on sample text. |
 | [Reactions](https://glowyx-ui.com/docs/components/reactions/) | Small reactions with counts below a message, a comment or a post. |
+| [Record Panel](https://glowyx-ui.com/docs/components/record-panel/) | Opens one row of a table beside the list, with the next and the previous one a press away. |
 | [Show More](https://glowyx-ui.com/docs/components/show-more/) | Folds a long text or block after some lines and opens it with a button. |
 | [Sortable List](https://glowyx-ui.com/docs/components/sortable-list/) | A list people put in order by dragging, by a menu or with the keyboard. |
 | [Sortable Tree](https://glowyx-ui.com/docs/components/sortable-tree/) | A nested list people arrange by dragging, from a menu or with the keyboard. |
 | [Stat](https://glowyx-ui.com/docs/components/stat/) | One figure with its name, its change and room for a small chart. |
 | [Status](https://glowyx-ui.com/docs/components/status/) | A dot or icon with a word: online, delayed, failed, or any state of your own. |
 | [Success Illustrations](https://glowyx-ui.com/docs/components/success-illustrations/) | Pictures for done, sent, paid, welcome and other good moments. |
+| [Support Table](https://glowyx-ui.com/docs/components/support-table/) | Which features work where: in browsers, versions or plans, since when and with what limits. |
 | [Swipe Actions](https://glowyx-ui.com/docs/components/swipe-actions/) | Actions behind a row that a swipe brings out, and the same ones in a menu. |
 | [Table](https://glowyx-ui.com/docs/components/table/) | Rows and columns, with sorting, a header that stays and pinned columns. |
 | [Tag](https://glowyx-ui.com/docs/components/tag/) | A small label for a topic or a person that can be a link or be removed. |

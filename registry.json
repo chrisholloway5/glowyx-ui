@@ -1952,6 +1952,18 @@
       ]
     },
     {
+      "name": "json-viewer",
+      "type": "registry:ui",
+      "title": "JSON Viewer",
+      "description": "Browses JSON as a tree that folds, searches and copies values or their paths.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/json-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kanban",
       "type": "registry:ui",
       "title": "Kanban",
@@ -1988,6 +2000,18 @@
       ]
     },
     {
+      "name": "live-value",
+      "type": "registry:ui",
+      "title": "Live Value",
+      "description": "Marks a value for a moment when it rises or falls, and shows when it is old.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/live-value.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
@@ -2007,6 +2031,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/org-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "parameter-list",
+      "type": "registry:ui",
+      "title": "Parameter List",
+      "description": "Documents props, settings or an API's fields with type, default and meaning.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/parameter-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2096,6 +2132,18 @@
       ]
     },
     {
+      "name": "record-panel",
+      "type": "registry:ui",
+      "title": "Record Panel",
+      "description": "Opens one row of a table beside the list, with the next and the previous one a press away.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/record-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "show-more",
       "type": "registry:ui",
       "title": "Show More",
@@ -2163,6 +2211,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/success-illustrations.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "support-table",
+      "type": "registry:ui",
+      "title": "Support Table",
+      "description": "Which features work where: in browsers, versions or plans, since when and with what limits.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/support-table.tsx",
           "type": "registry:ui"
         }
       ]
@@ -24181,6 +24241,18 @@
       ]
     },
     {
+      "name": "json-nodes",
+      "type": "registry:lib",
+      "title": "JSON Nodes",
+      "description": "Reads JSON without losing a digit, and makes a value into the lines of a tree.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/json-nodes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "kanban-moves",
       "type": "registry:lib",
       "title": "Kanban Moves",
@@ -25333,6 +25405,18 @@
       ]
     },
     {
+      "name": "record-steps",
+      "type": "registry:lib",
+      "title": "Record Steps",
+      "description": "Finds the record before and after one of a table, over the ends of its pages.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/record-steps.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "recurrence",
       "type": "registry:lib",
       "title": "Recurrence",
@@ -26192,6 +26276,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/sunburst-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "support-table-rows",
+      "type": "registry:lib",
+      "title": "Support Table Rows",
+      "description": "Works out what differs in a Support Table, and how much of the audience has it.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/support-table-rows.ts",
           "type": "registry:lib"
         }
       ]
@@ -27140,6 +27236,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-rate-limited.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-record-panel",
+      "type": "registry:hook",
+      "title": "useRecordPanel",
+      "description": "Holds which record of a table is open, fetches it, and keeps the address in step.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-record-panel.ts",
           "type": "registry:hook"
         }
       ]

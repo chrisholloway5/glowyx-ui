@@ -1163,6 +1163,8 @@ import journeyCardItem from "../content/items/journey-card.ts";
 import journeyMapItem from "../content/items/journey-map.ts";
 import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
 import journeyTimesItem from "../content/items/journey-times.ts";
+import jsonNodesItem from "../content/items/json-nodes.ts";
+import jsonViewerItem from "../content/items/json-viewer.ts";
 import kanbanItem from "../content/items/kanban.ts";
 import kanbanMovesItem from "../content/items/kanban-moves.ts";
 import kbdItem from "../content/items/kbd.ts";
@@ -1203,6 +1205,7 @@ import listDetailItem from "../content/items/list-detail.ts";
 import listboxItem from "../content/items/listbox.ts";
 import liveChartItem from "../content/items/live-chart.ts";
 import liveChartMathItem from "../content/items/live-chart-math.ts";
+import liveValueItem from "../content/items/live-value.ts";
 import loadMoreItem from "../content/items/load-more.ts";
 import loadStateItem from "../content/items/load-state.ts";
 import loadWebFontItem from "../content/items/load-web-font.ts";
@@ -1331,6 +1334,7 @@ import panZoomItem from "../content/items/pan-zoom.ts";
 import panelAttentionItem from "../content/items/panel-attention.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
 import panelTrendItem from "../content/items/panel-trend.ts";
+import parameterListItem from "../content/items/parameter-list.ts";
 import parcelStateIconItem from "../content/items/parcel-state-icon.ts";
 import paretoChartItem from "../content/items/pareto-chart.ts";
 import partContextItem from "../content/items/part-context.ts";
@@ -1463,6 +1467,8 @@ import ratingSummaryItem from "../content/items/rating-summary.ts";
 import reactionsItem from "../content/items/reactions.ts";
 import readSpamTrapItem from "../content/items/read-spam-trap.ts";
 import reasoningItem from "../content/items/reasoning.ts";
+import recordPanelItem from "../content/items/record-panel.ts";
+import recordStepsItem from "../content/items/record-steps.ts";
 import recurrenceItem from "../content/items/recurrence.ts";
 import recurrenceChoicesItem from "../content/items/recurrence-choices.ts";
 import recurrenceEditorItem from "../content/items/recurrence-editor.ts";
@@ -1667,6 +1673,8 @@ import subscriptionOptionsItem from "../content/items/subscription-options.ts";
 import successIllustrationsItem from "../content/items/success-illustrations.ts";
 import sunburstChartItem from "../content/items/sunburst-chart.ts";
 import sunburstLayoutItem from "../content/items/sunburst-layout.ts";
+import supportTableItem from "../content/items/support-table.ts";
+import supportTableRowsItem from "../content/items/support-table-rows.ts";
 import swipeActionsItem from "../content/items/swipe-actions.ts";
 import switchItem from "../content/items/switch.ts";
 import systemFontsItem from "../content/items/system-fonts.ts";
@@ -1889,6 +1897,7 @@ import usePointerFollowItem from "../content/items/use-pointer-follow.ts";
 import usePreviousItem from "../content/items/use-previous.ts";
 import usePrintItem from "../content/items/use-print.ts";
 import useRateLimitedItem from "../content/items/use-rate-limited.ts";
+import useRecordPanelItem from "../content/items/use-record-panel.ts";
 import useRecordsItem from "../content/items/use-records.ts";
 import useReducedMotionItem from "../content/items/use-reduced-motion.ts";
 import useRememberedItem from "../content/items/use-remembered.ts";
@@ -2149,11 +2158,14 @@ export const items = listOf(
   illustrationItem,
   indicatorItem,
   itemListItem,
+  jsonViewerItem,
   kanbanItem,
   kbdItem,
   linkPreviewItem,
+  liveValueItem,
   meterItem,
   orgChartItem,
+  parameterListItem,
   personPartsItem,
   pollItem,
   productIllustrationsItem,
@@ -2161,12 +2173,14 @@ export const items = listOf(
   questionListItem,
   quotePartsItem,
   reactionsItem,
+  recordPanelItem,
   showMoreItem,
   sortableListItem,
   sortableTreeItem,
   statItem,
   statusItem,
   successIllustrationsItem,
+  supportTableItem,
   swipeActionsItem,
   tableItem,
   tagItem,
@@ -3698,6 +3712,7 @@ export const items = listOf(
   invoiceCheckItem,
   journeyMapMoodItem,
   journeyTimesItem,
+  jsonNodesItem,
   kanbanMovesItem,
   keepOpenOnToastPressItem,
   keyValueEditorPairsItem,
@@ -3794,6 +3809,7 @@ export const items = listOf(
   radialBarRingsItem,
   rangeBarMathItem,
   readSpamTrapItem,
+  recordStepsItem,
   recurrenceItem,
   recurrenceChoicesItem,
   recurrenceSplitItem,
@@ -3866,6 +3882,7 @@ export const items = listOf(
   structuredDataItem,
   submitKeyItem,
   sunburstLayoutItem,
+  supportTableRowsItem,
   systemFontsItem,
   tabbableItem,
   tableAddressItem,
@@ -3945,6 +3962,7 @@ export const items = listOf(
   usePartItem,
   usePointerFollowItem,
   useRateLimitedItem,
+  useRecordPanelItem,
   useRenderItem,
   useRevealItem,
   useRevealInvalidItem,

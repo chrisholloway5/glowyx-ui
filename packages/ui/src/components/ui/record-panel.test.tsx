@@ -45,7 +45,7 @@ let panel: RecordPanelModel<Order>;
 interface Props {
   rows?: readonly Order[];
   options?: Partial<UseDataTableOptions<Order>>;
-  using?: Partial<UseRecordPanelOptions<Order>>;
+  using?: Partial<UseRecordPanelOptions<Order>> | undefined;
   own?: Partial<RecordPanelOwnProps<Order>>;
 }
 function Orders({ rows = orders, options, using, own }: Props) {
@@ -84,7 +84,7 @@ function Server({
   using,
 }: {
   onPage?: (page: number) => void;
-  using?: Partial<UseRecordPanelOptions<Order>>;
+  using?: Partial<UseRecordPanelOptions<Order>> | undefined;
 }) {
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState(orders.slice(0, 3));

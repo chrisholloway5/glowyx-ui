@@ -110,7 +110,7 @@ export const variableGroups: Readonly<Record<string, Group>> = {
   sidebar: { title: "Sidebar", count: 8 },
   "components-forms": { title: "Components: Forms and inputs", count: 142 },
   "components-dates": { title: "Components: Dates and times", count: 59 },
-  "components-data-display": { title: "Components: Data display", count: 90 },
+  "components-data-display": { title: "Components: Data display", count: 99 },
   "components-media": { title: "Components: Media", count: 48 },
   "components-navigation": { title: "Components: Navigation", count: 47 },
   "components-layout": { title: "Components: Layout", count: 15 },
