@@ -117,7 +117,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <SidebarHeader>
               <a
                 href={pages.start.href}
-                className="flex h-8 items-center gap-2 rounded-sm px-1.5 focus-visible:outline-2 focus-visible:outline-ring group-data-folded/sidebar:[&>span]:hidden"
+                className="flex min-h-8 items-center gap-2 rounded-sm px-1.5 focus-visible:outline-2 focus-visible:outline-ring group-data-folded/sidebar:[&>span]:hidden"
               >
                 <Brand />
               </a>

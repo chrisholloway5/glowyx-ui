@@ -18,6 +18,8 @@ export function Sign({ className }: { className?: string }) {
 export const Brand = () => (
   <>
     <Sign className="size-6 shrink-0" />
-    <span className="truncate font-semibold tracking-tight">{site.name}</span>
+    <span className="min-w-0 wrap-anywhere font-semibold leading-5 tracking-tight">
+      {site.name}
+    </span>
   </>
 );

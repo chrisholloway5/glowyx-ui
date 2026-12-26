@@ -87,7 +87,17 @@ export function NewProduct() {
         title={pages.newProduct.title}
         about="It can be ordered as soon as it is added, and taken back again."
       />
-      {me.may("products:change") ? <ProductForm /> : <NotOpen />}
+      {me.may("products:change") ? (
+        <>
+          {/* Without JavaScript nothing that is written here would arrive anywhere. */}
+          <p className={`${gutter} hidden py-6 text-sm noscript:block`}>
+            A product can only be added with JavaScript switched on.
+          </p>
+          <ProductForm />
+        </>
+      ) : (
+        <NotOpen />
+      )}
     </>
   );
 }
@@ -160,7 +170,7 @@ function ProductForm() {
       ref={form}
       errors={errors}
       onFormSubmit={() => void add()}
-      className={`${gutter} flex max-w-4xl flex-col gap-0! py-2`}
+      className={`${gutter} flex max-w-4xl flex-col gap-0! py-2 noscript:hidden`}
     >
       {draft.found && (
         <Alert variant="info" className="my-3">

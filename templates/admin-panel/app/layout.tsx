@@ -1,6 +1,7 @@
 import { ThemeProvider, ThemeScript, type ThemeScriptOptions, themeClasses } from "glowyx-ui";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { LightOnPaper } from "@/components/light-on-paper";
 import { RouterLinks } from "@/components/router-links";
 import { Shell } from "@/components/shell";
 import { look } from "@/content/look";
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </Shell>
           <RouterLinks />
+          <LightOnPaper />
         </ThemeProvider>
       </body>
     </html>
