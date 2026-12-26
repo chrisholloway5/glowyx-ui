@@ -249,6 +249,26 @@ describe("the page", () => {
     expect(within(inner).queryByText("Outer")).toBeNull();
   });
 
+  it("costs a server four times the work for four times as many, and not sixteen times", () => {
+    /** All that is written into a Map while a text with so many clauses is made. */
+    const work = (count: number) => {
+      const set = vi.spyOn(Map.prototype, "set");
+      served(
+        <Clauses>
+          {Array.from({ length: count }, (_, i) => `c${i}`).map((id) => (
+            <Clause key={id} id={id}>
+              <Clause>Words</Clause>
+            </Clause>
+          ))}
+        </Clauses>,
+      );
+      const calls = set.mock.calls.length;
+      set.mockRestore();
+      return calls;
+    };
+    expect(work(200)).toBeLessThan(5 * work(50));
+  });
+
   it("takes refs, classes and an element of one's own", () => {
     const [list, item, link] = [createRef<never>(), createRef<never>(), createRef<never>()];
     render(
