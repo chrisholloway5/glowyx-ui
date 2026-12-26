@@ -151,7 +151,7 @@ export default {
       name: "--glowyx-page-dots-fill",
       type: "color",
       default: "var(--primary)",
-      description: "The dot of the page that shows.",
+      description: "The dot of the page that shows. On a picture it stays white.",
     },
   ],
 } as const satisfies Item;
