@@ -125,7 +125,8 @@ describe("ThemeMenu", () => {
   it("marks the present choice, and closes with the focus back on the button", async () => {
     render(<OwnedMenu />);
     await userEvent.click(button("Theme"));
-    expect(screen.getAllByRole("menuitemradio").map(icon)).toEqual(["light", "dark", "system"]);
+    const rows = await screen.findAllByRole("menuitemradio");
+    expect(rows.map(icon)).toEqual(["light", "dark", "system"]);
     expect(await item("Dark")).toBeChecked();
     expect(await item("System")).not.toBeChecked();
     await userEvent.click(await item("System"));
