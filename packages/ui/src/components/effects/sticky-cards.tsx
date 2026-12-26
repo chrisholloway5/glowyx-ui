@@ -22,7 +22,6 @@ import { useScrollAnimation } from "../../hooks/use-scroll-animation.js";
 import { useScrollProgress } from "../../hooks/use-scroll-progress.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { within } from "../../lib/effect-numbers.js";
-import { cobalt } from "../../lib/glow.js";
 import { findScroller, placeInView } from "../../lib/scroll-range.js";
 import {
   cardsOf,
@@ -38,17 +37,18 @@ import {
 const own = (name: string) => `--glowyx-sticky-cards-${name}`;
 const card = "[data-sticky-cards-card]";
 const face = "[data-sticky-cards-face]";
-const light = `var(${own("rim")},color-mix(in oklab,${cobalt} calc(40% + 30%*var(--glow-dark,0)),transparent))`;
+const rim =
+  "var(--glowyx-sticky-cards-rim,color-mix(in oklab,var(--glow-1,oklch(0.58 0.22 265)) calc(40% + 30%*var(--glow-dark,0)),transparent))";
 
 const styles = [
   // In a column the second space means nothing. The script reads all three there, in px.
-  `[data-glowyx-sticky-cards]{gap:var(${own("gap")},3rem) var(${own("peek")},1rem)}`,
-  `${card}{${own("from")}:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)) + var(${own("top")},1.5rem));scroll-margin-top:var(${own("from")})}`,
+  "[data-glowyx-sticky-cards]{gap:var(--glowyx-sticky-cards-gap,3rem) var(--glowyx-sticky-cards-peek,1rem)}",
+  `${card}{${own("from")}:calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)) + var(--glowyx-sticky-cards-top,1.5rem));scroll-margin-top:var(${own("from")})}`,
   `${card},${face}{display:grid;grid-template-columns:minmax(0,1fr)}`,
   `${face}{position:relative;transform-origin:50% 0}`,
   "[data-sticky-cards-edge],[data-sticky-cards-shade]{position:absolute;inset:0;pointer-events:none;border-radius:var(--glowyx-sticky-cards-radius)}",
   // A line of light on its upper edge, and the shadow that it throws on the card behind it.
-  `[data-sticky-cards-edge]{box-shadow:inset 0 1px 0 ${light},0 -.5rem 1.25rem -.75rem rgb(0 0 0/.2)}`,
+  `[data-sticky-cards-edge]{box-shadow:inset 0 1px 0 ${rim},0 -.5rem 1.25rem -.75rem rgb(0 0 0/.2)}`,
   "[data-sticky-cards-shade]{background:oklch(.2 .05 265);opacity:0}",
   "@media screen{",
   // Counted from the bars in CSS, so a card goes along with one that comes later, or leaves.
@@ -187,6 +187,7 @@ export const StickyCards = forwardRef<HTMLElement, StickyCardsProps>(function St
   const value = useMemo(() => ({ list, pile, recede }), [pile, recede]);
   const ownProps: Record<string, unknown> = {
     "data-glowyx-sticky-cards": "",
+    "data-recede": recede,
     className: cn(
       "glowyx relative isolate m-0 box-border flex min-w-0 list-none flex-col p-0",
       className,
