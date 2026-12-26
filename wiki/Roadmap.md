@@ -406,7 +406,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Trace Chart:** the time that a step waited no longer counts as its own work.
 - [x] **Tables saved for a spreadsheet:** a cell that looks like a formula stays text, also when an invisible sign stands before it.
 - [ ] **Very long texts:** one that is pasted or loaded, with thousands of words or signs in a single line, doesn't stop the page. This is so for most of them already. Colouring a very long shell command and searching a very long Korean text are still slow.
-- [ ] **Events that repeat:** one that comes each month keeps the day on which the clock goes back at night.
+- [ ] **Events that repeat:** one that comes each month isn't left out in the night when the clock goes back.
 - [ ] **Speed:** typing, opening a menu and adding a row stay quick on a page with a long table.
 - [ ] **Without Tailwind CSS:** Description List, enclosed Tabs, Time Picker and the last row of Site Footer have their lines and their space too.
 - [ ] **One line in Firefox:** Shimmer Text, Gradient Text, Text Highlight, Relative Time and Local Time don't break in two in a box that is as wide as they are.
@@ -415,7 +415,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [ ] **Form:** a server's error doesn't turn up at another field when its own has gone.
 - [ ] **Narrow places:** a Link, Load More and the buttons at the foot of Mobile Nav break a long word.
 - [ ] **From right to left:** the number of what has no room stays "+3" in Overflow List, Multi Select, Field Trigger, Reactions and Commit Graph.
-- [ ] **Smaller ones:** the line of Navbar glides to the next link, the ends of a Meter are round, Gradient Text stops with the rest of a page, Escape ends a drag over a grid of cells, and a window with a very long list opens sooner.
+- [ ] **Smaller ones:** the line of Navbar glides to the next link, the ends of a Meter are round, Navbar, Nav Rail and Page Dots follow the focus ring of the page, Escape ends a drag over a grid of cells, the letters that match in Prompt Commands stay readable with forced colours, a window with a very long list opens sooner, and the animated weather and health icons need no script of their own.
 
 #### Before it can go out
 
