@@ -1,0 +1,14 @@
+{
+  "id": "broom-check",
+  "title": "Broom with check",
+  "category": "cleaning",
+  "tags": [
+    "sweep done",
+    "approved sweep",
+    "confirmed sweep",
+    "sweep complete",
+    "clean up done",
+    "approved clean up"
+  ],
+  "shapes": [{ "part": "broom" }, { "part": "badge-check" }]
+}
