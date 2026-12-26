@@ -25,6 +25,7 @@ import {
   transform,
   turned,
 } from "./geometry.ts";
+import { letterSigns, letters } from "./letters.ts";
 
 export const roles = ["body", "hole", "cut", "line", "dot"] as const;
 export type Role = (typeof roles)[number];
@@ -136,6 +137,8 @@ interface Geometry {
   /** From one angle to another, clockwise in degrees; 0 is on the right, 270 on top. */
   arc?: [cx: number, cy: number, r: number, from: number, to: number];
   path?: string;
+  /** A word in small capitals and digits, 6 units high: the middle of the word, and its topmost line. */
+  letters?: [word: string, cx: number, y: number];
 }
 interface Placing {
   move?: [dx: number, dy: number];
@@ -155,6 +158,8 @@ export interface ShapeSource extends Geometry, Placing {
   only?: "lines" | "solid";
   /** In duotone, a line in the pale tone. */
   soft?: boolean;
+  /** For letters: a line that stays fine where the style has a thicker pen, so that they stay open. */
+  fine?: boolean;
   /** For a part that lies on a body, such as a badge in the middle of a circle: its lines are cut out, and it needs no gap. */
   inside?: boolean;
   /** For a badge: so many times as large around its own middle. The pens stay as they are. */
@@ -182,6 +187,7 @@ export interface Shape {
   clear?: number | Subpath[];
   only?: "lines" | "solid";
   soft?: boolean;
+  fine?: boolean;
   /** Which of the file's shapes it is: the shapes of one part keep no gap among themselves. */
   group: number;
   /** The parts it comes from, the outermost first. */
@@ -222,6 +228,7 @@ const kinds = [
   "cog",
   "arc",
   "path",
+  "letters",
   "part",
 ] as const;
 const sizes = {
@@ -246,6 +253,7 @@ const known = new Set<string>([
   "clear",
   "only",
   "soft",
+  "fine",
   "inside",
   "scale",
 ]);
@@ -307,6 +315,18 @@ function build(source: Geometry, report: (problem: string) => void): Subpath[] {
     const start = (from * Math.PI) / 180;
     const sweep = ((to - from) * Math.PI) / 180;
     return [{ segments: [arc([cx, cy], r, start, sweep)], closed: false }];
+  }
+  if (source.letters) {
+    const [word, x, y] = source.letters;
+    if (typeof word !== "string" || !isNumber(x) || !isNumber(y)) {
+      report('letters needs a word, x and y: ["PDF", 12, 14.25]');
+      return [];
+    }
+    grid([x, y]);
+    for (const char of new Set(word.toUpperCase())) {
+      if (!letterSigns.includes(char)) report(`there is no small "${char}": see letters.ts`);
+    }
+    return letters(word, x, y);
   }
   const { r = 0 } = source;
   const even = source.polygon
@@ -445,8 +465,9 @@ function expand(
         : steps,
     );
     const offGrid = leavesGrid(source) || (repeat !== undefined && 360 % (repeat[0] * 90) !== 0);
-    const { clear: gap, only, soft, inside } = source;
+    const { clear: gap, only, soft, fine, inside } = source;
     if (soft !== undefined && soft !== true) say('"soft" is true, or left out');
+    if (fine !== undefined && fine !== true) say('"fine" is true, or left out');
     if (inside !== undefined && (inside !== true || source.part === undefined || gap)) {
       say('"inside" is true, or left out, and is for a part that has no "clear"');
     }
@@ -489,6 +510,7 @@ function expand(
             ...(kept !== undefined && { clear: kept }),
             ...(only && { only }),
             ...(soft && { soft }),
+            ...(fine && { fine }),
           };
         }),
       );
@@ -500,6 +522,10 @@ function expand(
     }
     const subpaths = build(source, say);
     if (subpaths.length === 0) return [];
+    if (source.letters && source.role !== "line" && source.role !== "cut") {
+      say('letters are lines: give them the role "line", or "cut" on a body');
+      return [];
+    }
     if (source.role === "body" || source.role === "hole" || source.role === "dot") {
       if (subpaths.some((subpath) => !subpath.closed)) {
         say(`a ${source.role} is a closed shape: end the path with Z, or set "close": true`);
@@ -518,6 +544,7 @@ function expand(
         }),
         ...(only && { only }),
         ...(soft && { soft }),
+        ...((fine || source.letters) && { fine: true }),
       }),
     );
   });
