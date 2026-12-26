@@ -112,6 +112,57 @@ describe("a passage", () => {
     expect(within(reader()).queryByText(data.labels.notThere)).toBeNull();
   });
 
+  it("is said not to stand there before anybody opens it", () => {
+    const passages = [
+      { index: 1, file: "gate", name: "gate.pdf", page: 1, quote: "The gate is shut at nine." },
+      { index: 2, file: "gate", name: "gate.pdf", page: 1, quote: "The gate is shut at ten." },
+    ];
+    render(<AiDocuments desk={deskWith({ turns: [asked, answer({ passages })] })} />);
+    expect(way(/^1 ?gate\.pdf/).textContent).toContain(data.labels.unsure);
+    expect(way(/^2 ?gate\.pdf/).textContent).not.toContain(data.labels.unsure);
+  });
+
+  it("may go on over paragraphs, and is no part of a larger number", () => {
+    const pages = ["It costs 120 euros.\n\nThe gate is\n  shut.\n\nThe yard is open."];
+    const passages = [
+      { index: 1, file: "gate", name: "gate.pdf", page: 1, quote: "20 euros" },
+      { index: 2, file: "gate", name: "gate.pdf", page: 1, quote: "gate is shut. The yard" },
+    ];
+    const turns = [asked, answer({ passages })];
+    render(<AiDocuments desk={deskWith({ files: [ready("gate", { pages })], turns })} />);
+    expect(way(/^1 ?gate\.pdf/).textContent).toContain(data.labels.unsure);
+    fireEvent.click(way(/^2 ?gate\.pdf/));
+    const marks = [...reader().querySelectorAll("mark")].map(({ textContent }) => textContent);
+    expect(marks).toEqual(["The passage: gate is\n  shut.", "The yard"]);
+  });
+
+  it("is opened where it stands when the answer names another page", () => {
+    const passages = [
+      { index: 1, file: "gate", name: "gate.pdf", page: 1, quote: "The second page." },
+    ];
+    render(<AiDocuments desk={deskWith({ turns: [asked, answer({ passages })] })} />);
+    fireEvent.click(way(/^1 ?gate\.pdf, page 2/));
+    const mark = reader().querySelector("mark");
+    expect(mark?.textContent).toBe("The passage: The second page.");
+    expect(within(reader()).getByText(data.labels.elsewhere(1, 2))).toBeTruthy();
+    // Somebody who can't see the note hears it with the words.
+    const note = document.getElementById(mark?.getAttribute("aria-describedby") ?? "");
+    expect(note?.textContent).toBe(data.labels.elsewhere(1, 2));
+  });
+
+  it.each([99, 0, -1, 1.5])(
+    "on a page %s that isn't there opens the first one, and says so",
+    (page) => {
+      const passages = [
+        { index: 1, file: "gate", name: "gate.pdf", page, quote: "Nothing of it." },
+      ];
+      render(<AiDocuments desk={deskWith({ turns: [asked, answer({ passages })] })} />);
+      fireEvent.click(way(/^1 ?gate\.pdf/));
+      expect(within(reader()).getByText("Page 1 of 2")).toBeTruthy();
+      expect(within(reader()).getByText(data.labels.notAPage(page))).toBeTruthy();
+    },
+  );
+
   it("says when only the page is named, and when the file has changed since", () => {
     const passages = [{ index: 1, file: "gate", name: "gate.pdf", page: 1 }];
     render(
@@ -134,6 +185,20 @@ describe("a passage", () => {
     expect(within(passages).getByText(data.labels.gone)).toBeTruthy();
   });
 
+  it("whose file is being read again can't be opened, and its page doesn't come back by itself", () => {
+    const { rerender } = render(<AiDocuments desk={deskWith()} />);
+    fireEvent.click(way(/^1 ?gate\.pdf/));
+    expect(document.activeElement).toBe(reader().querySelector("mark"));
+    rerender(<AiDocuments desk={deskWith({ files: [ready("gate", { status: "reading" })] })} />);
+    expect(screen.queryByRole("region", { name: "The file" })).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: /^Questions and/ }));
+    const passages = screen.getByRole("list", { name: data.labels.passages });
+    expect(within(passages).queryByRole("button")).toBeNull();
+    expect(within(passages).getByText(data.labels.shut)).toBeTruthy();
+    rerender(<AiDocuments desk={deskWith()} />);
+    expect(screen.queryByRole("region", { name: "The file" })).toBeNull();
+  });
+
   it("is missed in words where an answer has none", () => {
     render(<AiDocuments desk={deskWith({ turns: [asked, answer({ passages: [] })] })} />);
     expect(screen.getByText(data.labels.noPassage)).toBeTruthy();
@@ -150,6 +215,41 @@ describe("a passage", () => {
       expect.objectContaining({ quote: "The gate is shut at ten." }),
     );
     expect(reader().querySelector("canvas")).toBeTruthy();
+  });
+});
+
+describe("an answer", () => {
+  it("isn't drawn anew at each word of the one below it", async () => {
+    const read = vi.fn(() => "At ten.");
+    const first = Object.defineProperty(answer({ id: "first" }), "text", { get: read });
+    const all = [ready("gate")];
+    // An app gives a new set of functions at each word.
+    const draw = (text: string) => {
+      const last = answer({ status: "running", text });
+      const turns = [asked, first, { ...asked, id: "q2" }, last];
+      return <AiDocuments desk={deskWith({ files: all, turns, status: "streaming" })} />;
+    };
+    const { rerender } = render(draw("One"));
+    const before = read.mock.calls.length;
+    rerender(draw("One two"));
+    rerender(draw("One two three"));
+    await waitFor(() => expect(screen.getByRole("log").textContent).toContain("One two three"));
+    expect(read.mock.calls.length).toBe(before);
+  });
+
+  it("keeps a list within a list, and draws no HTML", () => {
+    const text = "1. Gate\n   - at ten\n   - <img src=x onerror=alert(1)>";
+    render(<AiDocuments desk={deskWith({ turns: [asked, answer({ text })] })} />);
+    const inner = screen.getByText("at ten").closest("ul") as HTMLElement;
+    expect(inner.closest("ol")).toBeTruthy();
+    expect(inner.textContent).toContain("<img src=x onerror=alert(1)>");
+  });
+
+  it("that failed before its first word leaves no empty place for words", () => {
+    const turns = [asked, answer({ status: "error", text: "", passages: [] })];
+    render(<AiDocuments desk={deskWith({ turns, status: "error" })} />);
+    expect(screen.getByText(data.labels.broken)).toBeTruthy();
+    expect(screen.getByRole("log").querySelectorAll("[data-slot=message-content]")).toHaveLength(1);
   });
 });
 

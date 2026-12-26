@@ -33,7 +33,8 @@ export interface FilesProps
   onTick: (ids: readonly string[], isTicked: boolean) => void;
   /** The id of the file that is open. */
   open: string | undefined;
-  onOpen: (id: string) => void;
+  /** `from` is what the focus goes back to. */
+  onOpen: (id: string, from: Element) => void;
   /** Opens the dialog for files. Without it nobody may add any. */
   onAdd: (() => void) | undefined;
   level: 2 | 3;
@@ -103,7 +104,7 @@ export function Files({
             isTicked={ticked.includes(file.id)}
             onTick={(isTicked) => onTick([file.id], isTicked)}
             isOpen={file.id === open}
-            onOpen={() => onOpen(file.id)}
+            onOpen={(from) => onOpen(file.id, from)}
             onRetry={retryFile && (() => retryFile(file.id))}
             onRemove={
               removeFile &&
@@ -161,7 +162,7 @@ interface RowProps {
   isTicked: boolean;
   onTick: (isTicked: boolean) => void;
   isOpen: boolean;
-  onOpen: () => void;
+  onOpen: (from: Element) => void;
   onRetry: (() => void) | undefined;
   onRemove: (() => void) | undefined;
   locale: string;
@@ -179,6 +180,7 @@ function Row({
   locale,
   labels,
 }: RowProps) {
+  const options = useRef<HTMLButtonElement>(null);
   const isReady = status === "ready";
   const Mark = status === "failed" ? FileWarningIcon : FileClockIcon;
   const facts = [
@@ -208,7 +210,7 @@ function Row({
             type="button"
             aria-label={labels.open(name)}
             aria-current={isOpen || undefined}
-            onClick={onOpen}
+            onClick={({ currentTarget }) => onOpen(currentTarget)}
             className="wrap-anywhere block w-full cursor-(--glowyx-cursor-action,pointer) rounded-sm border-0 bg-transparent p-0 text-start text-foreground hover:underline focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
           >
             {name}
@@ -252,6 +254,7 @@ function Row({
           <MenuTrigger
             render={
               <IconButton
+                ref={options}
                 label={labels.options(name)}
                 size="sm"
                 variant="ghost"
@@ -263,7 +266,7 @@ function Row({
           </MenuTrigger>
           <MenuContent align="end">
             {isReady && (
-              <MenuItem onClick={onOpen}>
+              <MenuItem onClick={() => options.current && onOpen(options.current)}>
                 <BookOpenIcon aria-hidden="true" />
                 {labels.read}
               </MenuItem>

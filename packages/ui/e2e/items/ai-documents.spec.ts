@@ -77,6 +77,36 @@ test("the words lie in sight on a long page, with the focus, and Escape leads ba
   await expect(passage).toBeFocused();
 });
 
+test("the keyboard keeps its place when what was pressed goes away", async ({ page }) => {
+  await openPiece(page, show, { props: { sample: { ...sample, missing: "At eleven." } } });
+  await page.getByRole("button", { name: "Answer once more" }).press("Enter");
+  await expect(talk(page)).toContainText("At eleven.");
+  await expect(box(page)).toBeFocused();
+
+  // From the menu of a file, whose entry is gone by then.
+  const options = page.getByRole("button", { name: "Options for Yard.pdf" });
+  await options.press("Enter");
+  await page.getByRole("menuitem", { name: "Read it" }).press("Enter");
+  await expect(reader(page).getByRole("heading", { name: "Yard.pdf" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(options).toBeFocused();
+});
+
+test("a number in an answer opens the words, and the way back leads to the answer", async ({
+  page,
+}) => {
+  await openPiece(page, show, { props: { sample } });
+  const mark = talk(page)
+    .getByRole("button", { name: /^Passage 1/ })
+    .first();
+  await mark.focus();
+  await page.keyboard.press("Enter");
+  await expect(reader(page).locator("mark")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(reader(page)).toBeHidden();
+  await expect(mark).toBeFocused();
+});
+
 test("a phone goes from the files into one, and back to the conversation", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openPiece(page, show, { props: { sample } });

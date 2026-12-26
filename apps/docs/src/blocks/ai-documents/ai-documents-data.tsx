@@ -82,6 +82,9 @@ export const labels = {
   noPassage: "It points to no passage, so take it for no answer from your files.",
   at: (name: string, page?: number) => (page ? `${name}, page ${page}` : name),
   gone: "This file was taken out",
+  shut: "This file can't be opened now",
+  unsure: "Not there in these words",
+  noPage: (page: number) => `There is no page ${page} in this file`,
   citation: {
     source: (mark: string, title: string) => `Passage ${mark}: ${title}`,
     pending: (mark: string) => `Passage ${mark}, still to come`,
@@ -108,6 +111,10 @@ export const labels = {
   passage: "The passage:",
   notThere:
     "These words don't stand on this page as the answer gives them. The model may have changed them, so read for yourself.",
+  elsewhere: (named: number, page: number) =>
+    `The answer names page ${named}. These words stand on page ${page}.`,
+  notAPage: (named: number) =>
+    `The answer names page ${named}, which this file doesn't have. Here is its first one.`,
   pageOnly: "The answer names only the page, and no words on it.",
   changed: (date: string) =>
     `This file was changed on ${date}, after the answer. What it says now may be something else.`,

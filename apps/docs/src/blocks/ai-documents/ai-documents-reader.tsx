@@ -1,9 +1,10 @@
 "use client";
 
-import { findText, IconButton } from "glowyx-ui";
+import { IconButton } from "glowyx-ui";
 import { ArrowLeftIcon, ChevronLeftIcon, ChevronRightIcon, InfoIcon, XIcon } from "lucide-react";
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useId, useRef } from "react";
 import type { Labels } from "./ai-documents-data";
+import { type Doubt, paragraphsOf, wordsOn } from "./ai-documents-place";
 import type { DocFile, Passage } from "./ai-documents-types";
 
 /** What is open beside the conversation. */
@@ -13,6 +14,9 @@ export interface Place {
   page: number;
   /** The passage that led here, with the id of its answer and when that was written. */
   passage?: Passage | undefined;
+  /** What isn't right with it, and the page on which it was looked for. */
+  doubt?: Doubt | undefined;
+  found?: number | undefined;
   answer?: string | undefined;
   since?: number | undefined;
 }
@@ -44,10 +48,11 @@ export function Reader({
   timeZone,
   labels,
 }: ReaderProps) {
-  const { page, passage, since } = place;
+  const { page, passage, since, doubt, found } = place;
   const { name, pages = [], changedAt } = file;
   const paper = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const notesId = useId();
   const Heading = `h${level}` as "h2";
 
   // Somebody who follows a number wants to be at the words, and with a screen reader too.
@@ -62,23 +67,28 @@ export function Reader({
     (mark ?? heading.current)?.focus({ preventScroll: true });
   }, [file.id, passage]);
 
-  const isItsPage = passage !== undefined && (passage.page ?? page) === page;
-  const quote = isItsPage ? passage.quote?.trim() : undefined;
-  const paragraphs = (pages[page - 1] ?? "").split(/\n\s*\n/).filter((one) => one.trim());
-  const places = paragraphs.map((one) =>
-    quote ? findText(one, quote, { terms: "phrase", limit: 1 })[0] : undefined,
-  );
-  const isMarked = places.some(Boolean);
+  const isItsPage = passage !== undefined && found === page;
+  const text = pages[page - 1] ?? "";
+  const paragraphs = paragraphsOf(text);
+  const marked = isItsPage ? wordsOn(text, passage.quote) : undefined;
 
   const notes: string[] = [];
   if (isItsPage && since !== undefined && changedAt !== undefined && changedAt > since) {
     const day = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone });
     notes.push(labels.changed(day.format(changedAt)));
   }
-  if (isItsPage && !renderPage && paragraphs.length > 0) {
-    if (!quote) notes.push(labels.pageOnly);
-    else if (!isMarked) notes.push(labels.notThere);
+  if (isItsPage && doubt) {
+    const named = passage.page ?? page;
+    notes.push(
+      {
+        changed: labels.notThere,
+        elsewhere: labels.elsewhere(named, page),
+        "no-page": labels.notAPage(named),
+        "page-only": labels.pageOnly,
+      }[doubt],
+    );
   }
+  const described = notes.length > 0 ? notesId : undefined;
 
   return (
     <div className="flex size-full min-h-0 flex-col">
@@ -94,6 +104,7 @@ export function Reader({
         <Heading
           ref={heading}
           tabIndex={-1}
+          aria-describedby={described}
           className="wrap-anywhere m-0 line-clamp-2 min-w-0 flex-1 rounded-sm px-2 font-medium text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
         >
           {name}
@@ -111,21 +122,29 @@ export function Reader({
         ref={paper}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-muted/50 p-4"
       >
-        {notes.map((note) => (
-          <p
-            key={note}
-            className="wrap-anywhere mx-auto mt-0 mb-3 flex max-w-xl items-start gap-2 text-sm"
-          >
-            <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-            <span className="min-w-0">{note}</span>
-          </p>
-        ))}
+        <div id={notesId}>
+          {notes.map((note) => (
+            <p
+              key={note}
+              className="wrap-anywhere mx-auto mt-0 mb-3 flex max-w-xl items-start gap-2 text-sm"
+            >
+              <InfoIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+              <span className="min-w-0">{note}</span>
+            </p>
+          ))}
+        </div>
         <div className="wrap-anywhere mx-auto flex max-w-xl flex-col gap-4 rounded-md border border-border bg-card px-6 py-8 text-[0.9375rem]/7 text-card-foreground shadow-sm">
           {renderPage
             ? renderPage(file, page, isItsPage ? passage : undefined)
             : paragraphs.length > 0
-              ? Object.entries(paragraphs).map(([key, words]) => (
-                  <Paragraph key={key} range={places[Number(key)]} labels={labels}>
+              ? paragraphs.map(({ start, text: words }) => (
+                  <Paragraph
+                    key={start}
+                    from={(marked?.start ?? 0) - start}
+                    to={(marked?.end ?? 0) - start}
+                    notes={described}
+                    labels={labels}
+                  >
                     {words}
                   </Paragraph>
                 ))
@@ -163,21 +182,26 @@ export function Reader({
 
 interface ParagraphProps {
   children: string;
-  range: { start: number; end: number } | undefined;
+  /** Where the passage begins and ends, counted from the first letter here. It can go on over several paragraphs. */
+  from: number;
+  to: number;
+  /** The id of what is said about the passage. */
+  notes: string | undefined;
   labels: Labels;
 }
 
-function Paragraph({ children, range, labels }: ParagraphProps) {
-  if (!range) return <p className="m-0 whitespace-pre-line">{children}</p>;
-  const { start, end } = range;
+function Paragraph({ children, from, to, notes, labels }: ParagraphProps) {
+  const [start, end] = [Math.max(0, from), Math.min(children.length, to)];
+  if (start >= end) return <p className="m-0 whitespace-pre-line">{children}</p>;
   return (
     <p className="m-0 whitespace-pre-line">
       {children.slice(0, start)}
       <mark
         tabIndex={-1}
+        aria-describedby={notes}
         className="box-decoration-clone rounded-xs bg-warning/30 px-0.5 text-inherit focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 forced-colors:bg-[Mark] forced-colors:text-[MarkText]"
       >
-        <span className="sr-only">{labels.passage} </span>
+        {from >= 0 && <span className="sr-only">{labels.passage} </span>}
         {children.slice(start, end)}
       </mark>
       {children.slice(end)}

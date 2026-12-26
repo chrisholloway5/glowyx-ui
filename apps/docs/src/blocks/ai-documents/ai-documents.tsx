@@ -30,8 +30,10 @@ import {
   type ComponentProps,
   type ReactNode,
   type RefObject,
+  useEffect,
   useId,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -51,7 +53,7 @@ import { Files } from "./ai-documents-files";
 import { type Place, Reader, type ReaderProps } from "./ai-documents-reader";
 import { type Sample, useSampleDesk } from "./ai-documents-sample";
 import { Talk } from "./ai-documents-talk";
-import type { Desk, Passage, Turn } from "./ai-documents-types";
+import type { Desk } from "./ai-documents-types";
 
 export interface AiDocumentsProps extends Omit<ComponentProps<"div">, "children" | "title"> {
   /** Your files and your assistant: what is there, and what the page asks of them. Without it the sample answers. */
@@ -118,7 +120,7 @@ function Page({
   className,
   ...props
 }: PageProps) {
-  const labels = { ...ourLabels, ...ownLabels };
+  const labels = useMemo(() => ({ ...ourLabels, ...ownLabels }), [ownLabels]);
   const { files, turns, status, addFiles } = desk;
   const [isTalk, setTalk] = useState(true);
   /** Those that aren't asked, so that a new file is asked from the start. */
@@ -127,7 +129,8 @@ function Page({
   const [trouble, setTrouble] = useState("");
   const [known] = useState<ReadonlySet<string>>(() => new Set(turns.map(({ id }) => id)));
   /** What was pressed to open a file. The focus goes back there. */
-  const origin = useRef<HTMLElement | null>(null);
+  const origin = useRef<Element | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const box = useRef<UsePromptInputReturn>(null);
   const boxId = useId();
   const { ref: keyboard } = useKeyboardInset();
@@ -140,17 +143,35 @@ function Page({
   const Heading = `h${headingLevel + 1}` as "h2";
   const Greeting = `h${headingLevel + 2}` as "h3";
 
-  function open(next: Place) {
+  // A file that is taken out or read again takes its page with it, which doesn't come back by itself.
+  if (place && !file) setPlace(null);
+
+  const isOpen = file !== undefined;
+  const before = useRef({ isOpen, isBusy });
+  useEffect(() => {
+    const { current: was } = before;
+    before.current = { isOpen, isBusy };
+    const { activeElement } = document;
+    if (activeElement && activeElement !== document.body) return;
+    // The file went away with the focus in it. No keyboard of a phone opens for a heading.
+    if (was.isOpen && !isOpen) heading.current?.focus({ preventScroll: true });
+    // So did the button for another answer. Now the next question can be written.
+    else if (isBusy && !was.isBusy && matchMedia("(any-pointer: fine)").matches)
+      box.current?.focus();
+  }, [isOpen, isBusy]);
+
+  function open(next: Place, from: Element) {
     // From one passage to the next, the way back leads to where the file was opened.
-    if (!file) origin.current = document.activeElement as HTMLElement | null;
+    if (!file) origin.current = from;
     setPlace(next);
     setTalk(true);
   }
   function close() {
-    const { current: before } = origin;
+    const { current: from } = origin;
     flushSync(() => setPlace(null));
-    if (before?.isConnected && before.checkVisibility?.() !== false) before.focus();
-    else box.current?.focus();
+    if (from instanceof HTMLElement && from.isConnected && from.checkVisibility?.() !== false)
+      from.focus();
+    else heading.current?.focus();
   }
 
   function take(chosen: readonly File[], rejected: readonly File[]) {
@@ -227,7 +248,7 @@ function Page({
                   setTrouble("");
                 }}
                 open={file?.id}
-                onOpen={(id) => open({ file: id, page: 1 })}
+                onOpen={(id, from) => open({ file: id, page: 1 }, from)}
                 onAdd={addFiles && (() => box.current?.openFiles())}
                 level={headingLevel === 1 ? 2 : 3}
                 locale={locale}
@@ -250,7 +271,11 @@ function Page({
                   >
                     <div className="flex min-w-0 items-center gap-1 border-border border-b px-2 py-1.5">
                       <ListDetailBack label={labels.files} />
-                      <Heading className="wrap-anywhere m-0 flex min-h-10 min-w-0 flex-1 flex-wrap items-center gap-x-2 px-2 font-medium text-sm">
+                      <Heading
+                        ref={heading}
+                        tabIndex={-1}
+                        className="wrap-anywhere m-0 flex min-h-10 min-w-0 flex-1 flex-wrap items-center gap-x-2 rounded-sm px-2 font-medium text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+                      >
                         {labels.talk}{" "}
                         {ready.length > 0 && (
                           <span className="font-normal text-muted-foreground">
@@ -306,14 +331,19 @@ function Page({
                           isBusy={isBusy}
                           known={known}
                           open={file && place ? place : undefined}
-                          onOpen={(passage: Passage, { id, createdAt }: Turn) =>
-                            open({
-                              file: passage.file,
-                              page: passage.page ?? 1,
-                              passage,
-                              answer: id,
-                              since: createdAt,
-                            })
+                          onOpen={({ passage, page, doubt }, { id, createdAt }, from) =>
+                            open(
+                              {
+                                file: passage.file,
+                                page,
+                                found: page,
+                                passage,
+                                doubt,
+                                answer: id,
+                                since: createdAt,
+                              },
+                              from,
+                            )
                           }
                           level={headingLevel === 1 ? 3 : 4}
                           labels={labels}

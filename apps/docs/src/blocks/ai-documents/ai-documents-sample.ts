@@ -1,7 +1,7 @@
 "use client";
 
 import { findText } from "glowyx-ui";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Desk, DocFile, Passage, Turn } from "./ai-documents-types";
 
 export interface Sample {
@@ -31,6 +31,9 @@ const PACE = 60;
 const READING_PACE = 1000;
 const never = () => () => {};
 let arrived: number | undefined;
+
+/** The same turn for the page as long as nothing in it changes, so that it isn't drawn anew. */
+const drawn = new WeakMap<Kept, Turn>();
 
 const isRunning = ({ status }: Turn) => status === "pending" || status === "running";
 
@@ -113,6 +116,16 @@ export function useSampleDesk(sample: Sample): Desk {
   );
   const later = newest && Math.max(0, Math.floor((arrival - newest) / DAY)) * DAY;
 
+  const day = useCallback(
+    (time: number) => (time <= newest ? time + later : time),
+    [later, newest],
+  );
+  const shown = useMemo(
+    () =>
+      files.map((file) => (file.changedAt ? { ...file, changedAt: day(file.changedAt) } : file)),
+    [day, files],
+  );
+
   return useMemo(() => {
     const newId = () => {
       count.current += 1;
@@ -146,12 +159,21 @@ export function useSampleDesk(sample: Sample): Desk {
       }
       setFiles((all) => all.map((one) => (one.id === id ? { ...one, ...next } : one)));
     };
-    const day = (time: number) => (time <= newest ? time + later : time);
+    const asTurn = (kept: Kept): Turn => {
+      const createdAt = day(kept.createdAt);
+      const known = drawn.get(kept);
+      if (known?.createdAt === createdAt) return known;
+      // A passage comes with the number that points to it.
+      const passages = isRunning(kept)
+        ? kept.passages?.filter(({ index }) => kept.text.includes(`[^${index}]`))
+        : kept.passages;
+      const turn = { ...kept, createdAt, passages };
+      drawn.set(kept, turn);
+      return turn;
+    };
 
     return {
-      files: files.map((file) =>
-        file.changedAt ? { ...file, changedAt: day(file.changedAt) } : file,
-      ),
+      files: shown,
       addFiles: (chosen) => {
         for (const file of chosen) {
           const id = newId();
@@ -168,14 +190,7 @@ export function useSampleDesk(sample: Sample): Desk {
         setFiles((all) => [...gone.filter((file) => file.id === id), ...all]);
         setGone((all) => all.filter((file) => file.id !== id));
       },
-      turns: turns.map((turn) => ({
-        ...turn,
-        createdAt: day(turn.createdAt),
-        // A passage comes with the number that points to it.
-        passages: isRunning(turn)
-          ? turn.passages?.filter(({ index }) => turn.text.includes(`[^${index}]`))
-          : turn.passages,
-      })),
+      turns: turns.map(asTurn),
       status:
         last?.status === "pending"
           ? "submitted"
@@ -206,5 +221,5 @@ export function useSampleDesk(sample: Sample): Desk {
         setTurns((all) => all.map((turn) => (turn.id === id ? answer : turn)));
       },
     };
-  }, [files, gone, isBusy, last, later, newest, sample, turns]);
+  }, [day, files, gone, isBusy, last, sample, shown, turns]);
 }
