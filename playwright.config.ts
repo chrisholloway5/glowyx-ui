@@ -40,6 +40,8 @@ const withApp = { dependencies: ["pieces-app"] };
  * npm run build).
  * items: what a piece proves by itself, in e2e/items/<id>.spec.ts (needs npm run build). The tests
  * tagged @engines run in Firefox and WebKit as well.
+ * templates: the whole templates, each page of each as a site (needs npm run build, and then
+ * node scripts/templates/build.ts).
  * ONLY_PIECES="button dialog" leaves `pieces` and `items` with those two (scripts/items/only.ts).
  */
 export default defineConfig({
@@ -57,7 +59,7 @@ export default defineConfig({
     {
       name: "package",
       testDir: "packages/ui/e2e",
-      testIgnore: ["**/e2e/pieces/**", "**/e2e/items/**"],
+      testIgnore: ["**/e2e/pieces/**", "**/e2e/items/**", "**/e2e/templates/**"],
       use: chromium,
     },
     { name: "pieces-app", testDir: "packages/ui/e2e/pieces", testMatch: "app.setup.ts" },
@@ -65,6 +67,13 @@ export default defineConfig({
       name: "pieces",
       testDir: "packages/ui/e2e/pieces",
       ...withApp,
+      use: engine("Desktop Chrome"),
+    },
+    { name: "templates-app", testDir: "packages/ui/e2e/templates", testMatch: "app.setup.ts" },
+    {
+      name: "templates",
+      testDir: "packages/ui/e2e/templates",
+      dependencies: ["templates-app"],
       use: engine("Desktop Chrome"),
     },
     { name: "items", ...items, ...withApp, use: engine("Desktop Chrome") },

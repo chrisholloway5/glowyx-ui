@@ -1,0 +1,161 @@
+/** What holds for every page of every whole template. A new template needs no line here. */
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import { loadItems } from "../../../../scripts/items/load.ts";
+import { onlyPieces } from "../../../../scripts/items/only.ts";
+import { pathOf, SITE } from "../../../../scripts/templates/build.ts";
+import { checks } from "../pieces/checks.ts";
+import type { Shown } from "../pieces/list.ts";
+import { openTemplate, pagesOfTemplate } from "./page.ts";
+
+const only = onlyPieces();
+const templates = (await loadItems())
+  .filter((item) => item.kind === "template")
+  .filter(({ id }) => only?.has(id) ?? true);
+
+/** The checks of the pieces that a page of a site can fail too. Its sections have the rest behind them. */
+const { console: quiet, axe, narrow, "large-text": largeText, focus, ...others } = checks;
+const shared = {
+  console: quiet,
+  axe,
+  narrow,
+  "large-text": largeText,
+  focus,
+  "reduced-motion": others["reduced-motion"],
+};
+
+const attributes = (page: Page, selector: string, name: string) =>
+  page
+    .locator(selector)
+    .evaluateAll((all, name) => all.map((each) => each.getAttribute(name) ?? ""), name);
+
+for (const { id, pages } of templates) {
+  test.describe(id, () => {
+    const paths = pagesOfTemplate(id);
+
+    test("has the pages that its entry names", () => {
+      for (const { path } of pages) {
+        if (path !== "/404") expect(paths).toContain(`${path.replace(/\/$/, "")}/`);
+      }
+    });
+
+    test("each page says in its head what it is, and no two say the same", async ({ page }) => {
+      const titles = new Map<string, string>();
+      for (const path of paths) {
+        const html = await readFile(join(SITE, pathOf(id), path, "index.html"), "utf8");
+        // Without its scripts: what a search engine reads first, and whoever unpacks a shared link.
+        await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>/g, ""));
+        const title = await page.title();
+        expect(titles.get(title), `${path} has the title of another page`).toBeUndefined();
+        titles.set(title, path);
+        const [description = ""] = await attributes(page, "meta[name=description]", "content");
+        expect(description.length, `${path}: its description`).toBeGreaterThan(40);
+        expect(description.length, `${path}: its description`).toBeLessThan(170);
+        await expect(page.locator("h1"), path).toHaveCount(1);
+        const [picture = ""] = await attributes(page, "meta[property='og:image']", "content");
+        await readFile(join(SITE, new URL(picture).pathname));
+        const [own = ""] = await attributes(page, "link[rel=canonical]", "href");
+        expect(new URL(own).pathname.replace(/\/$/, "")).toBe(
+          `${pathOf(id)}${path}`.replace(/\/$/, ""),
+        );
+      }
+    });
+
+    test("has a page of its own for a wrong address, which leads back", async ({ page }) => {
+      const html = await readFile(join(SITE, pathOf(id), "404.html"), "utf8");
+      await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>/g, ""));
+      await expect(page.locator("h1")).toHaveCount(1);
+      const links = await attributes(page, "main a[href]", "href");
+      expect(links.some((href) => href.startsWith(`${pathOf(id)}/`))).toBe(true);
+    });
+
+    test("every link inside leads to a page and a place that is there", async ({ page }) => {
+      const places = new Map<string, Set<string>>();
+      const links = new Map<string, string[]>();
+      for (const path of paths) {
+        const html = await readFile(join(SITE, pathOf(id), path, "index.html"), "utf8");
+        await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>/g, ""));
+        const address = `${pathOf(id)}${path}`;
+        places.set(address, new Set(await attributes(page, "[id]", "id")));
+        links.set(address, await attributes(page, "a[href]", "href"));
+      }
+      const lost: string[] = [];
+      for (const [from, targets] of links) {
+        for (const target of new Set(targets)) {
+          const url = new URL(target, `http://localhost${from}`);
+          if (url.origin !== "http://localhost") continue;
+          const isFile = /\.[a-z\d]+$/.test(url.pathname);
+          const found = places.get(url.pathname.replace(/\/?$/, "/"));
+          const place = decodeURIComponent(url.hash.slice(1));
+          if (isFile) await readFile(join(SITE, url.pathname)).catch(() => lost.push(target));
+          else if (!found || (place && !found.has(place))) lost.push(`${target} on ${from}`);
+        }
+      }
+      expect(lost).toEqual([]);
+    });
+
+    test("goes from page to page without loading anew", async ({ page }) => {
+      const [first = "/", second] = paths;
+      test.skip(second === undefined, "it has one page");
+      await openTemplate(page, { id, show: first });
+      await page.evaluate(() => Object.assign(window, { stayed: true }));
+      const link = page.locator(`a[href^="${pathOf(id)}/"]:not([href*="#"]):visible`).first();
+      const target = await link.getAttribute("href");
+      await link.click();
+      await expect(page).toHaveURL(new RegExp(`${target}/?$`));
+      expect(await page.evaluate(() => "stayed" in window)).toBe(true);
+    });
+
+    for (const path of paths) {
+      const shown: Shown = { id, kind: "template", show: path, open: openTemplate };
+      for (const [name, check] of Object.entries(shared)) {
+        test(`${path} ${name}`, async ({ page }) => {
+          if (name === "focus") test.slow();
+          const problems = await check(page, shown);
+          if (problems.length > 0) throw new Error(problems.join("\n"));
+        });
+      }
+
+      test(`${path} without scripts`, async ({ browser }) => {
+        const context = await browser.newContext({ javaScriptEnabled: false });
+        const page = await context.newPage();
+        await openTemplate(page, shown, { scripts: false });
+        await expect(page.locator("h1")).toBeVisible();
+        // What only a script would bring to light. A text for another width stands somewhere else in this one.
+        const unseen = await page.locator("main :is(h1, h2, h3, p, a)").evaluateAll((all) => {
+          const words = (text: string) => text.replace(/\s+/g, " ").trim();
+          // biome-ignore lint/performance/useDomNodeTextContent: what is seen, and not all that is there
+          const seen = words(document.querySelector("main")?.innerText ?? "");
+          return all
+            .filter((each) => !each.closest("[hidden], details, .sr-only, [aria-hidden=true]"))
+            .filter((each) =>
+              each.checkVisibility()
+                ? !each.checkVisibility({ opacityProperty: true })
+                : !seen.includes(words(each.textContent)),
+            )
+            .map((each) => each.textContent);
+        });
+        expect(unseen).toEqual([]);
+        await context.close();
+      });
+
+      test(`${path} stays where it is while it wakes up`, async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 800 });
+        await openTemplate(page, shown);
+        const moved = await page.evaluate(
+          () =>
+            new Promise<number>((done) => {
+              let sum = 0;
+              new PerformanceObserver((list) => {
+                for (const each of list.getEntries())
+                  sum += (each as unknown as { value: number }).value;
+              }).observe({ type: "layout-shift", buffered: true });
+              setTimeout(() => done(sum), 1000);
+            }),
+        );
+        expect(moved).toBeLessThan(0.01);
+      });
+    }
+  });
+}

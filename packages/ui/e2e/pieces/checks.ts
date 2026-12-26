@@ -1,14 +1,17 @@
 import type { CDPSession, Page } from "@playwright/test";
 import sharp from "sharp";
-import type { CheckName } from "../../../../apps/docs/src/content/item.ts";
+import type { CheckName, Kind } from "../../../../apps/docs/src/content/item.ts";
 import { few } from "./app/probes/describe.ts";
 import type { Box } from "./app/probes/index.ts";
 import type { Shown } from "./list.ts";
 import { openPiece, type PieceOptions } from "./page.ts";
 
+const open = (page: Page, shown: Shown, options: PieceOptions = {}): Promise<void> =>
+  (shown.open ?? openPiece)(page, shown, options);
+
 /** Opens a page and waits until all that ends by itself has ended. */
 async function openCalm(page: Page, shown: Shown, options: PieceOptions = {}): Promise<void> {
-  await openPiece(page, shown, options);
+  await open(page, shown, options);
   await page.evaluate(() => window.probes.settle());
 }
 
@@ -151,6 +154,12 @@ function around(page: Page, { x, y, width, height }: Box, room: number): Box | u
   return { x: left, y: top, width: right - left, height: bottom - top };
 }
 
+/** Where a page is made for more than its own column. */
+const widths: Partial<Record<Kind, readonly number[]>> = {
+  block: [320, 768, 1280],
+  template: [320, 768, 1280, 1920],
+};
+
 /** A ring or a mark is more than a few pixels. */
 const visible = { least: 10 };
 
@@ -203,7 +212,7 @@ export const checks: Readonly<
     await page.clock.install();
     page.on("pageerror", (error) => said.push(`error: ${error.message}`));
     page.on("console", (message) => said.push(`${message.type()}: ${message.text()}`));
-    await openPiece(page, shown, {
+    await open(page, shown, {
       twice: true,
       onForeign: (url) => said.push(`asks for ${url}: put what an example needs into the example`),
     });
@@ -217,14 +226,16 @@ export const checks: Readonly<
     await calm(page);
     await openCalm(page, shown);
     const problems = await page.evaluate(() => window.probes.axeProblems());
-    await page.evaluate(() => window.probes.setMode("dark"));
+    // A template has the classes of its look beside the mode's.
+    if (shown.kind === "template") await openCalm(page, shown, { mode: "dark" });
+    else await page.evaluate(() => window.probes.setMode("dark"));
     const dark = await page.evaluate(() => window.probes.axeProblems());
     return [...problems, ...dark.map((problem) => `in dark mode, ${problem}`)];
   },
 
   async narrow(page, shown) {
     const problems: string[] = [];
-    for (const width of shown.kind === "block" ? [320, 768, 1280] : [320]) {
+    for (const width of widths[shown.kind] ?? [320]) {
       await page.setViewportSize({ width, height: 800 });
       await openCalm(page, shown);
       const found = await page.evaluate(() => [
@@ -251,7 +262,7 @@ export const checks: Readonly<
   async focus(page, shown) {
     await calm(page);
     await page.clock.install();
-    await openPiece(page, shown);
+    await open(page, shown);
     // What a page loads first has come by then.
     await pass(page, 5000);
     await page.evaluate(() => window.probes.settle());
@@ -276,7 +287,7 @@ export const checks: Readonly<
     await calm(page);
     await page.clock.install({ time: "2026-01-05T09:00:00" });
     await page.clock.pauseAt("2026-01-05T10:00:00");
-    await openPiece(page, shown);
+    await open(page, shown);
     await pass(page, 9000);
     await wholePage(page);
     await pass(page, 1000);
@@ -330,7 +341,7 @@ export const checks: Readonly<
   },
 
   async marked(page, shown) {
-    await openPiece(page, shown, { styles: "prebuilt" });
+    await open(page, shown, { styles: "prebuilt" });
     return page.evaluate(() => window.probes.strays());
   },
 };

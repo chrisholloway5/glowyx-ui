@@ -15,6 +15,7 @@ declare global {
 const origin = "http://localhost";
 
 const types: Readonly<Record<string, string>> = {
+  ".txt": "text/plain; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -36,8 +37,37 @@ export interface PieceOptions {
   twice?: boolean;
   /** Props for it, in JSON: the other look of a section, or a list of another length. */
   props?: Readonly<Record<string, unknown>>;
+  /** Whether the page runs scripts, for one of a whole template. Default `true`. */
+  scripts?: boolean;
   /** Hears of each request for something that isn't the app's own. It gets no answer. */
   onForeign?: (url: string) => void;
+}
+
+/** Answers every request of a page with a file of a folder, and gives back the address of that folder. */
+export async function serve(
+  page: Page,
+  folder: string,
+  onForeign: PieceOptions["onForeign"],
+): Promise<string> {
+  await page.route(/^https?:/, async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) {
+      onForeign?.(url.href);
+      return route.abort();
+    }
+    const path = normalize(decodeURIComponent(url.pathname.replace(/\/$/, "/index.html")));
+    try {
+      const body = await readFile(join(folder, path));
+      return await route.fulfill({
+        body,
+        contentType: types[extname(path)] ?? "application/octet-stream",
+      });
+    } catch {
+      onForeign?.(url.href);
+      return route.fulfill({ status: 404, body: "" });
+    }
+  });
+  return origin;
 }
 
 /**
@@ -49,24 +79,7 @@ export async function openPiece(
   { id, show }: Pick<Shown, "id" | "show">,
   { mode, dir, styles = "tailwind", twice = false, props, onForeign }: PieceOptions = {},
 ): Promise<void> {
-  await page.route(/^https?:/, async (route) => {
-    const url = new URL(route.request().url());
-    if (url.origin !== origin) {
-      onForeign?.(url.href);
-      return route.abort();
-    }
-    const path = url.pathname === "/" ? "index.html" : normalize(decodeURIComponent(url.pathname));
-    try {
-      const body = await readFile(join(appDir, path));
-      return await route.fulfill({
-        body,
-        contentType: types[extname(path)] ?? "application/octet-stream",
-      });
-    } catch {
-      onForeign?.(url.href);
-      return route.fulfill({ status: 404, body: "" });
-    }
-  });
+  await serve(page, appDir, onForeign);
   const address = new URLSearchParams({ id, show, styles });
   if (mode) address.set("mode", mode);
   if (dir) address.set("dir", dir);
