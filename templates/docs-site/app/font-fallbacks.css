@@ -5,7 +5,16 @@
 @font-face {
   font-family: "Teko Fallback";
   src: local("Roboto"), local("Roboto-Regular");
-  font-weight: 100 500;
+  font-weight: 100 300;
+  size-adjust: 59.8%;
+  ascent-override: 160.2%;
+  descent-override: 79.43%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 400;
   size-adjust: 65.64%;
   ascent-override: 145.94%;
   descent-override: 72.36%;
@@ -13,8 +22,26 @@
 }
 @font-face {
   font-family: "Teko Fallback";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 500;
+  size-adjust: 72.16%;
+  ascent-override: 132.75%;
+  descent-override: 65.82%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
   src: local("Roboto Bold"), local("Roboto-Bold");
-  font-weight: 600 900;
+  font-weight: 600;
+  size-adjust: 78.29%;
+  ascent-override: 122.36%;
+  descent-override: 60.67%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 700 900;
   size-adjust: 86.7%;
   ascent-override: 110.5%;
   descent-override: 54.79%;
@@ -23,7 +50,16 @@
 @font-face {
   font-family: "Teko Fallback";
   src: local("Helvetica Neue"), local("HelveticaNeue");
-  font-weight: 100 500;
+  font-weight: 100 300;
+  size-adjust: 59.11%;
+  ascent-override: 162.07%;
+  descent-override: 80.36%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 400;
   size-adjust: 64.89%;
   ascent-override: 147.64%;
   descent-override: 73.2%;
@@ -31,8 +67,26 @@
 }
 @font-face {
   font-family: "Teko Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 500;
+  size-adjust: 71.33%;
+  ascent-override: 134.3%;
+  descent-override: 66.59%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
   src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
-  font-weight: 600 900;
+  font-weight: 600;
+  size-adjust: 73.75%;
+  ascent-override: 129.9%;
+  descent-override: 64.41%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 700 900;
   size-adjust: 81.67%;
   ascent-override: 117.31%;
   descent-override: 58.16%;
@@ -41,7 +95,16 @@
 @font-face {
   font-family: "Teko Fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
-  font-weight: 100 500;
+  font-weight: 100 300;
+  size-adjust: 59.67%;
+  ascent-override: 160.56%;
+  descent-override: 79.61%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 400;
   size-adjust: 65.5%;
   ascent-override: 146.26%;
   descent-override: 72.52%;
@@ -49,10 +112,30 @@
 }
 @font-face {
   font-family: "Teko Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 500;
+  size-adjust: 72.01%;
+  ascent-override: 133.05%;
+  descent-override: 65.97%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
   src:
     local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
     local("LiberationSans-Bold");
-  font-weight: 600 900;
+  font-weight: 600;
+  size-adjust: 73.75%;
+  ascent-override: 129.89%;
+  descent-override: 64.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Teko Fallback";
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"),
+    local("LiberationSans-Bold");
+  font-weight: 700 900;
   size-adjust: 81.67%;
   ascent-override: 117.3%;
   descent-override: 58.16%;
@@ -134,10 +217,10 @@
 }
 @font-face {
   font-family: "Share Tech Mono Fallback";
-  src: local("Courier New"), local("CourierNewPSMT");
+  src: local("Consolas");
   font-weight: 100 900;
-  size-adjust: 89.99%;
-  ascent-override: 98.35%;
-  descent-override: 26.89%;
+  size-adjust: 98.22%;
+  ascent-override: 90.11%;
+  descent-override: 24.64%;
   line-gap-override: 0%;
 }
