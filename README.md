@@ -18,7 +18,7 @@
 [Docs](https://glowyx-ui.com/) ·
 [Theme maker](https://glowyx-ui.com/theme/) ·
 [Wiki](https://github.com/chrisholloway5/glowyx-ui/wiki) ·
-[Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) ·
+[Roadmap](ROADMAP.md) ·
 [Discussions](https://github.com/chrisholloway5/glowyx-ui/discussions)
 
 </div>
@@ -230,7 +230,7 @@ Add the class `dark` to `<html>`, and every component switches to its dark colou
 
 ## What comes next
 
-Page templates to copy, more themes, and more components and charts. The [Roadmap](https://github.com/chrisholloway5/glowyx-ui/wiki/Roadmap) says what is planned, and what each release brought. If something is missing from it, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
+Whole templates, many more components, icons and fonts, and a Figma kit. The [Roadmap](ROADMAP.md) says what is planned for each version, how far it is, and what each release brought. If something is missing from it, [request a component](https://github.com/chrisholloway5/glowyx-ui/issues/new?template=component_request.yml).
 
 ## Versions
 
