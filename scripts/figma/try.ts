@@ -99,12 +99,16 @@ export class Ruler {
   };
 }
 
-/** The first layer that lies elsewhere, by the frames on the way to it. */
-function strayed(
-  node: StandInNode,
-  kit: KitNode,
-  path: readonly KitFrame[],
-): { path: readonly KitFrame[]; why: string } | undefined {
+/** A layer that lies elsewhere, by the frames on the way to it. */
+interface Stray {
+  path: readonly KitFrame[];
+  why: string;
+  /** Itself, where it takes the wrong length from what is in it. */
+  own?: { frame: KitFrame; side: "across" | "down" };
+}
+
+/** The first layer that lies elsewhere. */
+function strayed(node: StandInNode, kit: KitNode, path: readonly KitFrame[]): Stray | undefined {
   if (kit.kind !== "frame") return undefined;
   const inside = [...path, kit];
   const children = (node as StandInFrame).children;
@@ -121,11 +125,11 @@ function strayed(
       // A drawing has the size of its paths, and a text that of its letters, with a layout or without.
       const own = child.kind === "vector" || child.kind === "text";
       if (own && (side === "width" || side === "height")) continue;
-      if (Math.abs(is - was) > NEAR)
-        return {
-          path: inside,
-          why: `${child.name}: ${side} is ${is.toFixed(2)}, not ${was.toFixed(2)}`,
-        };
+      if (Math.abs(is - was) <= NEAR) continue;
+      const why = `${child.name}: ${side} is ${is.toFixed(2)}, not ${was.toFixed(2)}`;
+      const along = side === "width" ? "across" : side === "height" ? "down" : undefined;
+      const hugs = along && child.kind === "frame" && child[along] === "HUG";
+      return { path: inside, why, ...(hugs && { own: { frame: child, side: along } }) };
     }
     const deeper = strayed(real, child, inside);
     if (deeper) return deeper;
@@ -155,6 +159,7 @@ function still(frame: KitFrame): KitFrame {
   };
 }
 
+/** The whole of it with one frame changed. */
 function swap(node: KitFrame, path: readonly KitFrame[], change: KitFrame): KitFrame {
   const [, next, ...rest] = path;
   if (!next) return change;
@@ -205,6 +210,13 @@ export async function settle(
     root.remove();
     if (!found && !size) return { kit: now, gave };
     const path = found?.path ?? [now];
+    if (found?.own) {
+      // It keeps its layout, and gets the length that it has in the browser.
+      const { frame: child, side } = found.own;
+      gave.push(`${path.map(({ name }) => name).join(" > ")}: ${found.why}, so it is set`);
+      now = swap(now, [...path, child], { ...child, [side]: "FIXED" });
+      continue;
+    }
     // The innermost frame that has a layout is the one that moved it.
     let at = path.length - 1;
     while (at >= 0 && !path[at]?.layout) at -= 1;

@@ -45,6 +45,17 @@ describe("a component that is tried", () => {
     expect(gave).toEqual([]);
   });
 
+  it("sets the length of a frame that is another than its content's, and keeps its layout", async () => {
+    const line = { ...column([label({}, 40)]), height: 24 };
+    const kit = { ...column([]), height: 24, children: [line] };
+    const ruler = new Ruler();
+    ruler.note(kit);
+    const { kit: made, gave } = await settle(await makeBench(ruler), kit);
+    expect(gave).toHaveLength(1);
+    expect(made.children[0]).toMatchObject({ down: "FIXED", height: 24, layout: line.layout });
+    expect(made.layout).toBeDefined();
+  });
+
   it("does without auto layout where that would put something elsewhere", async () => {
     const ruler = new Ruler();
     const [one, other] = [label({}, 40), { ...label({ weight: 700 }, 40), y: 31 }];
