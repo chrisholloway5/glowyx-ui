@@ -1,0 +1,14 @@
+{
+  "id": "bus-moon",
+  "title": "Bus with moon",
+  "category": "transport",
+  "tags": [
+    "bus at night",
+    "night bus",
+    "sleeping bus",
+    "bus do not disturb",
+    "coach at night",
+    "night coach"
+  ],
+  "shapes": [{ "part": "bus" }, { "part": "badge-moon" }]
+}

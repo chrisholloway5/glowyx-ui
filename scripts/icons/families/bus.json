@@ -1,0 +1,36 @@
+{
+  "id": "bus",
+  "title": "Bus",
+  "category": "transport",
+  "names": ["bus", "coach"],
+  "shapes": [{ "part": "bus" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "moon",
+    "down",
+    "clock",
+    "up",
+    "user",
+    "swap",
+    "search",
+    "zap"
+  ],
+  "own": {
+    "user": {
+      "tags": [
+        "sightseeing bus",
+        "my bus",
+        "assigned bus",
+        "bus owner",
+        "personal bus",
+        "my coach",
+        "double decker",
+        "open top",
+        "city"
+      ]
+    }
+  }
+}

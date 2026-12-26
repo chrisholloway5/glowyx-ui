@@ -1,0 +1,7 @@
+{
+  "id": "bus-up",
+  "title": "Bus with arrow up",
+  "category": "transport",
+  "tags": ["upload bus", "bus up", "send bus", "raise bus", "upload coach", "coach up"],
+  "shapes": [{ "part": "bus" }, { "part": "badge-arrow-up" }]
+}

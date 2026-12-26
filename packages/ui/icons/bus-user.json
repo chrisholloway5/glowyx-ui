@@ -1,0 +1,17 @@
+{
+  "id": "bus-user",
+  "title": "Bus with person",
+  "category": "transport",
+  "tags": [
+    "sightseeing bus",
+    "my bus",
+    "assigned bus",
+    "bus owner",
+    "personal bus",
+    "my coach",
+    "double decker",
+    "open top",
+    "city"
+  ],
+  "shapes": [{ "part": "bus" }, { "part": "badge-user" }]
+}
