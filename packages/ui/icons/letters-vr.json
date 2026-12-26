@@ -1,0 +1,10 @@
+{
+  "id": "letters-vr",
+  "title": "Virtual reality",
+  "category": "video",
+  "tags": ["vr", "headset", "immersive", "360"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["VR", 12, 8.25, 7.5] }
+  ]
+}

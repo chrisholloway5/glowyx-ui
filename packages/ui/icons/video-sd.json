@@ -1,0 +1,10 @@
+{
+  "id": "video-sd",
+  "title": "Standard definition",
+  "category": "video",
+  "tags": ["low resolution", "data saver", "screen", "quality"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["SD", 12, 8.25, 7.5] }
+  ]
+}
