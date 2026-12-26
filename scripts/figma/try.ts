@@ -78,8 +78,9 @@ export class Ruler {
     const own = list.find(({ width }) => width >= 0);
     const natural = own?.width ?? text.letters.reduce((sum, letter) => sum + letter.size * 0.55, 0);
     if (wide === null) return [natural, own?.height ?? line];
-    const known = list.find(({ width }) => Math.abs(Math.abs(width) - wide) < 1.5);
-    if (known) return [wide, known.height];
+    const off = ({ width }: { width: number }) => Math.abs(Math.abs(width) - wide);
+    const [known] = [...list].sort((a, b) => off(a) - off(b));
+    if (known && off(known) < 1.5) return [wide, known.height];
     const lines = Math.min(text.maxLines ?? 99, Math.max(1, Math.ceil(natural / wide - 0.01)));
     return [wide, lines * line];
   };
@@ -104,7 +105,9 @@ function strayed(
       ["height", real.height, child.height],
     ] as const;
     for (const [side, is, was] of pairs) {
-      if (child.kind === "vector" && (side === "width" || side === "height")) continue;
+      // A drawing has the size of its paths, and a text that of its letters, with a layout or without.
+      const own = child.kind === "vector" || child.kind === "text";
+      if (own && (side === "width" || side === "height")) continue;
       if (Math.abs(is - was) > NEAR)
         return {
           path: inside,

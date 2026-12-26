@@ -541,8 +541,8 @@ export class Placer {
     const box = [...shown] as [number, number, number, number];
     box[across] = start(room, across);
     box[across === 0 ? 2 : 3] = size(room, across);
-    const before = Math.max(0, start(shown, across) - start(room, across));
-    const after = Math.max(0, end(room, across) - end(shown, across));
+    const before = start(shown, across) - start(room, across);
+    const after = end(room, across) - end(shown, across);
     const late = after < NEAR;
     const middle = near(before, after, 1.05);
     const main = middle ? "CENTER" : late ? "MAX" : "MIN";
@@ -553,6 +553,13 @@ export class Placer {
     // What fills its room goes on filling this frame.
     const inner = [...both] as [Sizing, Sizing];
     if (both[along] === "FIXED") sizing[along] = "HUG";
+    if (before < -NEAR || after < -NEAR) {
+      // It is pulled out at a side, and no padding can do that: it lies where it was in a frame of its own.
+      if (sizing[along] === "HUG") sizing[along] = "FIXED";
+      const place = this.#base({ name: "place", box, opacity: 1 }, sizing, from);
+      const still = this.#node(item, [this.#alone(item, 0), this.#alone(item, 1)], box);
+      return { kind: "frame", ...place, children: still };
+    }
     return {
       kind: "frame",
       ...this.#base({ name: "place", box, opacity: 1 }, sizing, from),

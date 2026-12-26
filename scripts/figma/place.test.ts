@@ -134,6 +134,21 @@ describe("a child that lies elsewhere than its neighbours", () => {
     const place = frame(kit.children[2]);
     expect(place).toMatchObject({ name: "place", across: "FILL", layout: { main: "MAX" } });
   });
+
+  it("lies beyond the edge when the sheet pulls it there, and the others keep their layout", async () => {
+    const from = page();
+    const block = (box: Rect, height: number) =>
+      from.box(box, { look: { ...fill, "said-width": "90px", "said-height": `${height}px` } });
+    const root = from.box(
+      [0, 0, 200, 60],
+      { look: { display: "flex", "flex-direction": "column", "said-width": "200px" } },
+      [block([0, 0, 90, 20], 20), block([-10, 20, 90, 40], 40)],
+    );
+    const { kit, gave } = await layersOf(from, root);
+    expect(gave).toEqual([]);
+    expect(kit.layout?.direction).toBe("VERTICAL");
+    expect(frame(kit.children[1]).children[0]).toMatchObject({ x: -10, y: 0 });
+  });
 });
 
 describe("a row", () => {

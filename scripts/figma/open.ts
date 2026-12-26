@@ -70,7 +70,10 @@ export interface View {
   scale?: number;
 }
 
-/** The page of a piece in the kit's fonts, with nothing moving, and the reader in it. */
+/**
+ * The page of a piece in the kit's fonts, with nothing moving, and the reader in it. Its figures are not
+ * all equally wide: a plugin can't ask Figma for that, so the page is laid out as Figma will show it.
+ */
 export async function openPage(
   browser: Browser,
   shown: { id: string; show: string },
@@ -78,7 +81,8 @@ export async function openPage(
 ): Promise<Page> {
   const css = `${await fontFiles()}
 :root{--font-sans:Inter;--font-mono:"JetBrains Mono";--font-serif:"Source Serif 4"}
-html body{font-family:Inter;-webkit-font-smoothing:antialiased}`;
+html body{font-family:Inter;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{font-variant-numeric:normal!important;font-feature-settings:normal!important}`;
   const page = await browser.newPage({
     viewport: { width, height },
     deviceScaleFactor: scale,
