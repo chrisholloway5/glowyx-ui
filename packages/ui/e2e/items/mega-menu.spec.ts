@@ -223,12 +223,15 @@ for (const [story, dir] of [
   test(`the mouse gets to a section's links past other sections, ${dir}`, {
     tag: "@engines",
   }, async ({ page }) => {
+    await page.clock.install();
     await open(page, story);
     await openPanel(page, "Shop");
     const target = link(page, "Garden lamps 7");
     const [from, to] = [await boxOf(tab(page, "Garden")), await boxOf(target)];
     const start = { x: from.x + from.width / 2, y: from.bottom - 4 };
     const end = { x: to.x + to.width / 2, y: to.y + to.height / 2 };
+    // The page's time stands still between the steps, or a slow computer would seem to rest on a section.
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
     await page.mouse.move(start.x, start.y);
     // Straight from one to the other, slower than a section waits: over the sections in between.
     for (let step = 1; step <= 12; step++) {
@@ -236,8 +239,9 @@ for (const [story, dir] of [
         start.x + ((end.x - start.x) * step) / 12,
         start.y + ((end.y - start.y) * step) / 12,
       );
-      await page.waitForTimeout(25);
+      await page.clock.runFor(25);
     }
+    await page.clock.resume();
     await expect(target).toBeVisible();
     await expect(tab(page, "Garden")).toHaveAttribute("aria-expanded", "true");
 
