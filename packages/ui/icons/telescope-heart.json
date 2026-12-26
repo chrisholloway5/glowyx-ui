@@ -1,0 +1,14 @@
+{
+  "id": "telescope-heart",
+  "title": "Telescope with heart",
+  "category": "space",
+  "tags": [
+    "loved telescope",
+    "liked telescope",
+    "telescope wishlist",
+    "health telescope",
+    "loved observation",
+    "liked observation"
+  ],
+  "shapes": [{ "part": "telescope" }, { "part": "badge-heart" }]
+}

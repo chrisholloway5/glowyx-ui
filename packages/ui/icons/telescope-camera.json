@@ -1,0 +1,14 @@
+{
+  "id": "telescope-camera",
+  "title": "Telescope with camera",
+  "category": "space",
+  "tags": [
+    "photo of telescope",
+    "telescope picture",
+    "scan telescope",
+    "telescope snapshot",
+    "photo of observation",
+    "observation picture"
+  ],
+  "shapes": [{ "part": "telescope" }, { "part": "badge-camera" }]
+}
