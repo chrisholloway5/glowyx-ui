@@ -24,6 +24,11 @@ export interface SectionContract<Props> {
    * list or picture under the name of its prop. `locale` is the language of its prices and dates.
    */
   data?: object | undefined;
+  /**
+   * Ids of its data that are places in the page's address, such as a question's. A page has each of them
+   * once, so the two copies here may share them. An id that the section writes by itself is no such one.
+   */
+  addresses?: readonly string[] | undefined;
 }
 
 function stringsIn(data: unknown): string[] {
@@ -35,8 +40,14 @@ function stringsIn(data: unknown): string[] {
 /** Whether people read it: it has a space in it, or begins with a capital letter and goes on small. */
 const isText = (text: string) => /\S\s+\S|^\p{Lu}.*\p{Ll}/u.test(text);
 
-/** `"The day"` and `"Room"`, and neither `"#start"` nor `"USD"`, `"free"` or `"2026-05-01"`. */
-export const textsIn = (data: unknown) => stringsIn(data).filter(isText);
+/**
+ * `"The day"` and `"Room"`, and neither `"#start"` nor `"USD"`, `"free"` or `"2026-05-01"`. An empty line in
+ * a text begins a new paragraph, which is a text of its own.
+ */
+export const textsIn = (data: unknown) =>
+  stringsIn(data)
+    .flatMap((text) => text.split(/\n\s*\n/))
+    .filter(isText);
 
 /** Each letter as one of another alphabet, so that no two words become the same. */
 const foreign = (text: string) =>
@@ -124,11 +135,13 @@ const levelsIn = (root: Element) =>
 const references = ["aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "for"];
 
 /** An id that is there twice, or a name that leads out of its own copy or to nothing. */
-export function mixedUp(copies: readonly Element[]): string[] {
+export function mixedUp(copies: readonly Element[], addresses: readonly string[] = []): string[] {
   const ids = copies.flatMap((copy) =>
     [copy, ...copy.querySelectorAll("[id]")].flatMap(({ id }) => id || []),
   );
-  const twice = ids.filter((id, index) => ids.indexOf(id) !== index).map((id) => `twice: ${id}`);
+  const twice = ids
+    .filter((id, index) => ids.indexOf(id) !== index && !addresses.includes(id))
+    .map((id) => `twice: ${id}`);
   const lost = copies.flatMap((copy) =>
     references.flatMap((name) =>
       [copy, ...copy.querySelectorAll(`[${name}]`)].flatMap((el) =>
@@ -170,7 +183,14 @@ export function speakGerman(): () => void {
  */
 export function testSectionContract<Props extends object>(
   Section: ComponentType<Props>,
-  { landmark = "region", level = 2, looks = [], optional = {}, data }: SectionContract<Props> = {},
+  {
+    landmark = "region",
+    level = 2,
+    looks = [],
+    optional = {},
+    data,
+    addresses,
+  }: SectionContract<Props> = {},
 ): void {
   const draw = (props: object = {}) => createElement(Section, props as Props);
   const show = (props?: object) => {
@@ -271,7 +291,7 @@ export function testSectionContract<Props extends object>(
             {draw(look)}
           </>,
         );
-        expect(mixedUp([...container.children])).toEqual([]);
+        expect(mixedUp([...container.children], addresses)).toEqual([]);
       }
     });
 
