@@ -4,8 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
-import { useInView } from "../../hooks/use-in-view.js";
-import { usePageVisible } from "../../hooks/use-page-visible.js";
+import { pausedValue, useRunning, useStopped } from "../../hooks/use-running.js";
 
 // Each glow is deepened toward the text colour so the words keep 4.5:1 in light and dark mode.
 // The value after each comma is for a page that doesn't define that variable.
@@ -42,13 +41,13 @@ export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function 
   forwardedRef,
 ) {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref);
-  const pageVisible = usePageVisible();
+  const stopped = useStopped(paused);
+  const running = useRunning(ref, stopped);
 
   const stops = colors && colors.length > 0 ? colors : defaultColors;
   const own: Record<string, unknown> = {
     "data-glowyx-gradient-text": "",
-    "data-paused": !paused && inView && pageVisible ? undefined : "",
+    "data-paused": pausedValue(stopped, running),
     // glowyx isn't a utility: it marks the element as ours. A data-slot would too, but styles.css
     // takes the size and weight off a heading that has one.
     className: cn(

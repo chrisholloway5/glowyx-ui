@@ -5,6 +5,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { triggerIntersection } from "../../../test/observers.js";
 import { defaultThemeCss } from "../../../test/themes.js";
+import { MotionScopeContext } from "../../hooks/use-motion-scope.js";
 import { GradientText } from "./gradient-text.js";
 
 function setVisibility(state: DocumentVisibilityState): void {
@@ -143,6 +144,20 @@ describe("GradientText", () => {
       </GradientText>,
     );
     expect(el).toHaveAttribute("data-paused");
+  });
+
+  it("is held with the part of the page around it", () => {
+    const scoped = (paused: boolean) => (
+      <MotionScopeContext.Provider value={{ paused, setPaused() {} }}>
+        <GradientText data-testid="g">x</GradientText>
+      </MotionScopeContext.Provider>
+    );
+    const { rerender } = render(scoped(true));
+    const el = screen.getByTestId("g");
+    act(() => triggerIntersection(el, true));
+    expect(el).toHaveAttribute("data-paused", "asked");
+    rerender(scoped(false));
+    expect(el).not.toHaveAttribute("data-paused");
   });
 
   it("goes on when render puts the words in another element", () => {
