@@ -121,7 +121,7 @@ export function AiStart({
   const [warned, setWarned] = useState<string | null>(null);
   const [passed, setPassed] = useState<number | null>(null);
   const field = useRef<HTMLTextAreaElement>(null);
-  const keyboard = useKeyboardInset();
+  const { ref: keyboard } = useKeyboardInset();
   const titleId = useId();
   const talk = useSampleTalk(sample);
   const days = useSampleDays(ourRecents.map(({ date }) => date));
@@ -195,7 +195,7 @@ export function AiStart({
         {...props}
       >
         <div
-          ref={keyboard.ref}
+          ref={keyboard}
           // What a phone's keyboard leaves of it, so that the box stays in sight.
           className="@container/start flex h-[calc(100%-var(--glowyx-keyboard-inset,0px))] flex-col overflow-y-auto overscroll-contain"
         >

@@ -38,7 +38,7 @@ import {
   ToolCallTrigger,
 } from "glowyx-ui";
 import { CircleAlertIcon, PencilIcon } from "lucide-react";
-import { Fragment, memo } from "react";
+import { Fragment, memo, type ReactNode } from "react";
 import type { Labels } from "./ai-chat-data";
 import { AnswerText } from "./ai-chat-markdown";
 import type { Chat, NoticePart, Part, Source, Turn } from "./ai-chat-types";
@@ -425,7 +425,7 @@ function Notice({
   labels,
 }: TurnProps & { notice: SaidNotice }) {
   const again = () => retry(turn.id);
-  let actions = null;
+  let actions: ReactNode;
   if (isBusy || kind === "info") actions = null;
   else if (kind === "declined") {
     actions = question && (

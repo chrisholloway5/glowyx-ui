@@ -168,7 +168,7 @@ export function useSampleDesk(sample: Sample): Desk {
         setFiles((all) => [...gone.filter((file) => file.id === id), ...all]);
         setGone((all) => all.filter((file) => file.id !== id));
       },
-      turns: turns.map(({ rest: _, ...turn }) => ({
+      turns: turns.map((turn) => ({
         ...turn,
         createdAt: day(turn.createdAt),
         // A passage comes with the number that points to it.

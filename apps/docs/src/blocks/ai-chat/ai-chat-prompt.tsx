@@ -152,7 +152,8 @@ export function Prompt({
       return false;
     }
     say("");
-    const clear = () => setHeld(({ [chat]: _, ...others }) => others);
+    const clear = () =>
+      setHeld((all) => Object.fromEntries(Object.entries(all).filter(([id]) => id !== chat)));
     const sent = onAsk(
       text,
       files.map(({ file }) => file),

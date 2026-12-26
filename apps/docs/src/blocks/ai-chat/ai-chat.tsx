@@ -154,7 +154,7 @@ function Page({
   const [ownModel, setOwnModel] = useState<string | null>(null);
   const box = useRef<UsePromptInputReturn>(null);
   const boxId = useId();
-  const keyboard = useKeyboardInset();
+  const { ref: keyboard } = useKeyboardInset();
   const isBusy = status === "submitted" || status === "streaming";
 
   const [shown, setShown] = useState(() => ({ id: chatId, visit: 0, known: idsOf(messages) }));
@@ -184,7 +184,7 @@ function Page({
         {...props}
       >
         <div
-          ref={keyboard.ref}
+          ref={keyboard}
           // What a phone's keyboard leaves of it, so that the box stays in sight.
           className="relative isolate flex h-[calc(100%-var(--glowyx-keyboard-inset,0px))] flex-col overflow-hidden"
         >

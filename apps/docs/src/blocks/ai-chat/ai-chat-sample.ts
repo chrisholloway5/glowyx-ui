@@ -48,6 +48,8 @@ interface State {
   open: string | null;
 }
 
+/** A turn stays the same object for as long as nothing changes in it. */
+const drawn = new WeakMap<Kept, Turn>();
 const DAY = 86_400_000;
 /** So many milliseconds between two steps, with two words in each. */
 const PACE = 60;
@@ -276,8 +278,6 @@ export function useSampleChat(sample: Sample): Chat {
   const arrival = useArrival(newest);
   const later = Math.max(0, Math.floor((arrival - newest) / DAY)) * DAY;
 
-  /** A turn stays the same object for as long as nothing changes in it. */
-  const drawn = useMemo(() => new WeakMap<Kept, Turn>(), []);
   return useMemo(() => {
     const day = (time: number) => (time <= newest ? time + later : time);
     const asTurn = (kept: Kept): Turn => {
@@ -302,7 +302,7 @@ export function useSampleChat(sample: Sample): Chat {
       })),
       chatId: open,
     };
-  }, [actions, drawn, later, newest, open, talks]);
+  }, [actions, later, newest, open, talks]);
 }
 
 function statusOf(last: Turn["status"] | undefined): Chat["status"] {

@@ -130,7 +130,7 @@ function Page({
   const origin = useRef<HTMLElement | null>(null);
   const box = useRef<UsePromptInputReturn>(null);
   const boxId = useId();
-  const keyboard = useKeyboardInset();
+  const { ref: keyboard } = useKeyboardInset();
 
   const isBusy = status === "submitted" || status === "streaming";
   const ready = files.filter((file) => file.status === "ready");
@@ -194,7 +194,7 @@ function Page({
         {...props}
       >
         <div
-          ref={keyboard.ref}
+          ref={keyboard}
           // What a phone's keyboard leaves of it, so that the box stays in sight.
           className="relative isolate flex h-[calc(100%-var(--glowyx-keyboard-inset,0px))] flex-col overflow-hidden"
         >
@@ -219,7 +219,10 @@ function Page({
                 ticked={ticked}
                 onTick={(ids, isTicked) => {
                   const next = new Set(left);
-                  for (const id of ids) isTicked ? next.delete(id) : next.add(id);
+                  for (const id of ids) {
+                    if (isTicked) next.delete(id);
+                    else next.add(id);
+                  }
                   setLeft(next);
                   setTrouble("");
                 }}
