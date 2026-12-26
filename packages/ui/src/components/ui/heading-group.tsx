@@ -81,7 +81,7 @@ const eyebrows = {
     "[[data-slot=heading-group][data-align=center]>&]:after:w-6 [[data-slot=heading-group][data-align=center]>&]:after:shrink-0 [[data-slot=heading-group][data-align=center]>&]:after:border-current [[data-slot=heading-group][data-align=center]>&]:after:border-t [[data-slot=heading-group][data-align=center]>&]:after:content-['']",
   ].join(" "),
   // Its corners are those of one line, also when the words need two.
-  pill: "rounded-2xl border border-border px-3 py-1 normal-case tracking-normal dark:shadow-[0_0_1rem_-0.375rem_var(--primary)]",
+  pill: "rounded-2xl border border-border px-3 py-1 normal-case tracking-normal shadow-[0_0_1rem_-0.375rem_color-mix(in_oklab,--theme(--color-primary)_calc(100%_*_var(--glow-dark,0)),transparent)]",
 };
 
 /** The small line above a heading: what the section is about. A paragraph, and no heading itself. */
