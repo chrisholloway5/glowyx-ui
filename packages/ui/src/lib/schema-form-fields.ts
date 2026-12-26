@@ -109,6 +109,53 @@ export function completeValues(spec: FormSpec, values: SchemaFormValues): Schema
   return Object.fromEntries([...own, ...given]);
 }
 
+/**
+ * What somebody typed or chose in a control before React was there. It stands in the page, and React
+ * doesn't know of it. `undefined` is for a control that still says what it was drawn with.
+ */
+export function earlyAnswer(
+  kind: string,
+  text: string,
+  control: Pick<HTMLInputElement, "value" | "defaultValue"> | null | undefined,
+): unknown {
+  if (!control) return undefined;
+  const { value, defaultValue } = control;
+  if (kind === "number") {
+    // Written in the way of its country: only a whole number is the same everywhere.
+    const isRead = value !== defaultValue && /^(-?\d+)?$/.test(value);
+    return isRead ? (value ? Number(value) : null) : undefined;
+  }
+  // A textarea has line ends of its own.
+  if (value === text.replace(/\r\n?/g, "\n")) return undefined;
+  return kind === "select" ? value || null : value;
+}
+
+/** The check of what no attribute of the browser says, or says in words that help nobody. */
+export function checkOf(
+  { kind, required, min, max, pattern, patternMessage }: FormFieldSpec,
+  labels: { atLeast: (count: number) => string; atMost: (count: number) => string },
+): ((value: unknown) => string | null) | undefined {
+  if (kind === "checkboxes") {
+    const least = Math.max(min ?? 0, required ? 1 : 0);
+    return (value: unknown) => {
+      const count = Array.isArray(value) ? value.length : 0;
+      // Nothing at all is an answer when none is asked for.
+      if (count < least && (count > 0 || required)) return labels.atLeast(least);
+      return max !== undefined && count > max ? labels.atMost(max) : null;
+    };
+  }
+  if (!pattern || !patternMessage) return undefined;
+  return (value: unknown) => {
+    try {
+      const whole = new RegExp(`^(?:${pattern})$`, "u");
+      return !value || whole.test(String(value)) ? null : patternMessage;
+    } catch {
+      // As a browser does with a pattern it can't read.
+      return null;
+    }
+  };
+}
+
 const conditionsIn = ({ rules }: QueryNode): QueryCondition[] =>
   rules.flatMap((rule) => ("rules" in rule ? conditionsIn(rule) : [rule]));
 

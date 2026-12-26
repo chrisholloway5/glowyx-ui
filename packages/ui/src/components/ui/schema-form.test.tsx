@@ -2,7 +2,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { Button } from "./button.js";
 import { Form } from "./form.js";
 import { Input } from "./input.js";
@@ -118,6 +120,46 @@ describe("what it sends", () => {
     });
     await save();
     expect(sent()).toEqual({ street: "Elm Road", town: "Leeds" });
+  });
+
+  it("sends what was typed and chosen before React woke the page", async () => {
+    const onSubmit = vi.fn<NonNullable<SchemaFormProps["onSubmit"]>>();
+    const onValuesChange = vi.fn();
+    const page = (
+      <SchemaForm
+        fields={[
+          { name: "name", label: "Name", required: true },
+          { name: "note", label: "Note", kind: "textarea" },
+          { name: "seats", label: "Seats", kind: "number" },
+          { name: "plan", label: "Plan", kind: "select", options: ["Free", "Pro"] },
+          { name: "city", label: "City" },
+        ]}
+        defaultValues={{ note: "One\r\nTwo", city: "Bergen" }}
+        onSubmit={onSubmit}
+        onValuesChange={onValuesChange}
+      />
+    );
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(page);
+    document.body.append(container);
+    onTestFinished(() => container.remove());
+    const user = userEvent.setup();
+    await user.type(box(/^Name/), "Ines");
+    await user.type(box("Seats"), "12");
+    await user.selectOptions(screen.getByRole("combobox"), "Pro");
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const root = await act(async () => hydrateRoot(container, page));
+    onTestFinished(() => act(() => root.unmount()));
+    expect(consoleError).not.toHaveBeenCalled();
+    // Of the fields that nobody touched it says nothing.
+    expect(onValuesChange.mock.calls.map(([, { name }]) => name)).toEqual([
+      "name",
+      "seats",
+      "plan",
+    ]);
+    await save();
+    const answers = { name: "Ines", seats: 12, plan: "Pro", city: "Bergen", note: "One\r\nTwo" };
+    expect(onSubmit.mock.lastCall?.[0]).toEqual(answers);
   });
 
   it("sends nothing while a field is empty that must not be, and goes to it", async () => {

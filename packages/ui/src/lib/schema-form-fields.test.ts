@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   completeValues,
+  earlyAnswer,
   type FormFieldSpec,
   type FormSpec,
   groupFields,
@@ -21,6 +22,27 @@ const named = (name: string, more: Partial<FormFieldSpec> = {}): FormFieldSpec =
 });
 const names = (spec: FormSpec, values: Record<string, unknown> = {}) =>
   shownFormFields(spec, values).map(({ name }) => name);
+
+describe("an answer from before React was there", () => {
+  const early = (kind: string, text: string, value: string, defaultValue = text) =>
+    earlyAnswer(kind, text, { value, defaultValue });
+
+  it("is what stands in the control and wasn't drawn there", () => {
+    expect(early("text", "", "Ines")).toBe("Ines");
+    expect(early("text", "Ines", "")).toBe("");
+    expect(early("select", "", "Pro")).toBe("Pro");
+    expect(early("select", "Pro", "")).toBeNull();
+    expect(early("number", "1200", "13", "1,200")).toBe(13);
+    expect(early("number", "1200", "", "1,200")).toBeNull();
+  });
+
+  it("is none where nobody typed, nor where the number depends on the country", () => {
+    expect(early("textarea", "One\r\nTwo", "One\nTwo")).toBeUndefined();
+    expect(early("number", "1200", "1,200", "1,200")).toBeUndefined();
+    expect(early("number", "", "1,5")).toBeUndefined();
+    expect(earlyAnswer("text", "", null)).toBeUndefined();
+  });
+});
 
 describe("the values of a list", () => {
   it("begins each kind with an answer of its type", () => {
