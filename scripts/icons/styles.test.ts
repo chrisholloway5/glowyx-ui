@@ -106,6 +106,17 @@ describe("the duotone style", () => {
   });
 });
 
+describe("the solid style of lines alone", () => {
+  it("makes them heavy, and a badge beside them as thick as beside a mass", () => {
+    const line = { role: "line", line: [2.25, 6, 12, 6] };
+    const one = make(line, { part: "badge-minus" });
+    const { stroke, fill } = art(one, "solid");
+    expect(stroke).toEqual({ d: "M2.25 6H12", width: pens.heavy });
+    const badge = Region.stroke(one.shapes[1]?.subpaths ?? [], pens.beside);
+    expect(fill).toBe(toPathData(badge.outline()));
+  });
+});
+
 it("writes SVG files without ids, masks or styles", () => {
   const file = svg(art(readDrawing("user-plus"), "duotone"));
   expect(file).toMatch(

@@ -2,7 +2,7 @@
  * The styles of the icon set, all computed from one drawing. The line styles stay strokes; the solid
  * style is one filled outline; duotone puts a pale tone under the outline style.
  */
-import type { Drawing, Shape } from "./drawing.ts";
+import { type Drawing, isBadge, type Shape } from "./drawing.ts";
 import {
   distance,
   distanceToPoints,
@@ -51,32 +51,40 @@ export const isLinesOnly = (shapes: readonly Shape[]) =>
 const isClosed = (shape: Shape) => shape.role !== "cut" && shape.role !== "line";
 
 /** A test for points where a line of some width would come too near to a shape in front. */
-function blocker(front: Shape, width: number): ((point: Point) => boolean) | undefined {
+function blocker(
+  front: Shape,
+  width: number,
+  frontWidth: number,
+): ((point: Point) => boolean) | undefined {
   if (front.clear === undefined) return;
   if (Array.isArray(front.clear)) {
     const outlines = front.clear.map((subpath) => flatten(subpath));
     // The place is made for the pen of the outline style: a line in it that gets thicker needs more.
-    const reach = width / 2 + (front.role === "dot" ? 0 : (width - pens.outline) / 2);
+    const reach = width / 2 + (front.role === "dot" ? 0 : (frontWidth - pens.outline) / 2);
     return (point) =>
       isInside(point, outlines) ||
       outlines.some((points) => distanceToPoints(point, points) < reach);
   }
   const outlines = front.subpaths.map((subpath) => flatten(subpath));
   // A dot has no pen around it.
-  const reach = front.clear + width / 2 + (front.role === "dot" ? 0 : width / 2);
+  const reach = front.clear + width / 2 + (front.role === "dot" ? 0 : frontWidth / 2);
   return (point) =>
     (isClosed(front) && isInside(point, outlines)) ||
     outlines.some((points) => distanceToPoints(point, points) < reach);
 }
 
 /** The shapes of the line styles, with what lies behind others cut back to leave the gap. */
-export function visibleShapes(shapes: readonly Shape[], width: number): Shape[] {
+export function visibleShapes(
+  shapes: readonly Shape[],
+  width: number,
+  widthOf: (front: Shape) => number = () => width,
+): Shape[] {
   const drawn = shapes.filter((shape) => shape.only !== "solid");
   return drawn.flatMap((shape, index) => {
     const blockers = drawn
       .slice(index + 1)
       .filter((front) => front.group !== shape.group)
-      .map((front) => blocker(front, width))
+      .map((front) => blocker(front, width, widthOf(front)))
       .filter((test) => test !== undefined);
     if (blockers.length === 0) return [shape];
     const blocked = (point: Point) => blockers.some((test) => test(point));
@@ -193,13 +201,19 @@ export function art({ shapes }: Pick<Drawing, "shapes">, style: Style): Art {
   }
   const width = style === "solid" ? pens.heavy : style === "duotone" ? pens.outline : pens[style];
   // Thin is cut back like outline: with a finer pen, crumbs would show that outline doesn't have.
-  const visible = visibleShapes(shapes, Math.max(width, pens.outline));
+  const reach = Math.max(width, pens.outline);
+  // Beside lines alone, a badge stays as thick as beside a mass: a heavy one runs together.
+  const isLight = (shape: Shape) => style === "solid" && isBadge(shape);
+  const visible = visibleShapes(shapes, reach, (shape) => (isLight(shape) ? pens.beside : reach));
   const isSoft = (shape: Shape) => style === "duotone" && shape.soft === true;
-  const strokes = pathOf(visible.filter((shape) => shape.role !== "dot" && !isSoft(shape)));
-  const dots = pathOf(visible.filter((shape) => shape.role === "dot"));
+  const lines = visible.filter((shape) => shape.role !== "dot" && !isSoft(shape));
+  const strokes = pathOf(lines.filter((shape) => !isLight(shape)));
+  const light = lines.filter(isLight).flatMap((shape) => shape.subpaths);
+  const badge = light.length > 0 ? toPathData(Region.stroke(light, pens.beside).outline()) : "";
+  const fill = pathOf(visible.filter((shape) => shape.role === "dot")) + badge;
   const drawn: Art = {
     ...(strokes && { stroke: { d: strokes, width } }),
-    ...(dots && { fill: dots }),
+    ...(fill && { fill }),
   };
   if (style !== "duotone") return drawn;
   const soft = pathOf(visible.filter(isSoft));
