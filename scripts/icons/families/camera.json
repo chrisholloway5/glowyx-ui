@@ -1,0 +1,27 @@
+{
+  "id": "camera",
+  "title": "Camera",
+  "category": "photography",
+  "names": ["photo camera", "photos"],
+  "shapes": [{ "part": "camera" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "eye",
+    "minus",
+    "flame",
+    "search",
+    "medical",
+    "lock",
+    "music",
+    "cog",
+    "wifi",
+    "undo",
+    "user",
+    "shield",
+    "down",
+    "up"
+  ]
+}

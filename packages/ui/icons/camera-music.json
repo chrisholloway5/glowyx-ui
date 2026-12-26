@@ -1,0 +1,14 @@
+{
+  "id": "camera-music",
+  "title": "Camera with note",
+  "category": "photography",
+  "tags": [
+    "photo camera music",
+    "photo camera song",
+    "photo camera sound",
+    "photo camera audio",
+    "photos music",
+    "photos song"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-music" }]
+}

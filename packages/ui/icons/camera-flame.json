@@ -1,0 +1,14 @@
+{
+  "id": "camera-flame",
+  "title": "Camera with flame",
+  "category": "photography",
+  "tags": [
+    "hot photo camera",
+    "photo camera heat",
+    "popular photo camera",
+    "trending photo camera",
+    "hot photos",
+    "photos heat"
+  ],
+  "shapes": [{ "part": "camera" }, { "part": "badge-flame" }]
+}
