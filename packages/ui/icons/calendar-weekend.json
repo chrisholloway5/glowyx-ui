@@ -1,0 +1,11 @@
+{
+  "id": "calendar-weekend",
+  "title": "Weekend",
+  "category": "time",
+  "tags": ["saturday", "sunday", "free", "days"],
+  "shapes": [
+    { "part": "calendar" },
+    { "role": "cut", "line": [8, 12.75, 8, 18] },
+    { "role": "dot", "rect": [11.25, 12.25, 5.5, 6.25, 1] }
+  ]
+}
