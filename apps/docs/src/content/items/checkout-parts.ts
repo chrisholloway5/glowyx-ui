@@ -462,12 +462,14 @@ export default {
       type: "color",
       default: "var(--background)",
       description: "The ground of the page.",
+      part: "checkout-frame",
     },
     {
       name: "--glowyx-checkout-parts-aside",
       type: "color",
       default: "var(--muted)",
       description: "The ground of the aside, and of the bar on a narrow page.",
+      part: ["checkout-summary-bar", "checkout-aside"],
     },
   ],
 } as const satisfies Item;
