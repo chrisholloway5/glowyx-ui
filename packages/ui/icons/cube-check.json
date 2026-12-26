@@ -1,0 +1,14 @@
+{
+  "id": "cube-check",
+  "title": "Cube with check",
+  "category": "design",
+  "tags": [
+    "3d model done",
+    "approved 3d model",
+    "confirmed 3d model",
+    "3d model complete",
+    "object done",
+    "approved object"
+  ],
+  "shapes": [{ "part": "cube" }, { "part": "badge-check" }]
+}
