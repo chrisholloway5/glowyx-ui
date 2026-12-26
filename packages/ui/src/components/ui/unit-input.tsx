@@ -156,10 +156,9 @@ function readAmount(
   locale: Intl.LocalesArgument,
 ): { amount: number; unit?: string } | null {
   const typed = fold(text);
-  if (!/[\p{L}\p{S}'"’”′]/u.test(typed.replace(/^\+/, ""))) {
-    const number = parseDecimal(typed, locale);
-    return number === null ? null : { amount: Number(number) };
-  }
+  // "5 usd" and "$5" are numbers too, and no lengths.
+  const alone = /[\p{L}\p{Sc}]/u.test(typed) ? null : parseDecimal(typed, locale);
+  if (alone !== null) return { amount: Number(alone) };
   const names = units.flatMap(({ value }, i) =>
     namesOf(units[i] as UnitDefinition, locale).map((name) => ({ name, value })),
   );
@@ -497,7 +496,7 @@ export const UnitInput = forwardRef<HTMLInputElement, UnitInputProps>(function U
                     </span>
                     {/* As wide as the widest, so that the number stays where it is. */}
                     <span aria-hidden="true" data-slot="unit-input-units" className="grid">
-                      {units.map((each) => (
+                      {(known ? units : [unit, ...units]).map((each) => (
                         <span
                           key={each.value}
                           data-slot="unit-input-unit-short"

@@ -133,6 +133,32 @@ describe("UnitInput", () => {
     expect(number()).toHaveAccessibleDescription("Gramm");
   });
 
+  it("reads the minus and the apostrophe that it writes itself, or a language does", async () => {
+    const { unmount } = render(
+      <Owner start={{ amount: -5, unit: "C" }} locale="sv" units={unitSets.temperature} />,
+    );
+    expect(number()).toHaveValue("\u22125");
+    await userEvent.type(number(), "0");
+    expect(held()).toBe("-50 C");
+    unmount();
+    render(<Owner start={{ amount: null, unit: "kg" }} locale="de-CH" />);
+    await userEvent.type(number(), "1'000");
+    expect(held()).toBe("1000 kg");
+    await userEvent.type(number(), " lb");
+    expect(held()).toBe("1000 lb");
+  });
+
+  it.each(["$5", "5 usd", "5'11", "5'11\"", "5 lb 3 oz", "5 %"])(
+    "doesn't guess at %s",
+    async (text) => {
+      render(<Owner start={{ amount: null, unit: "m" }} units={unitSets.length} />);
+      await userEvent.type(number(), text);
+      await userEvent.tab();
+      expect(held()).toMatch(/^null /);
+      expect(number()).toHaveValue(text);
+    },
+  );
+
   it("takes units whose names have digits", async () => {
     render(<Owner start={{ amount: null, unit: "m2" }} units={unitSets.area} />);
     await userEvent.type(number(), "25 km2");
@@ -330,6 +356,10 @@ describe("UnitInput", () => {
     );
     expect(ref.current).toBe(number());
     expect(number()).toHaveAccessibleDescription("crate");
+    const shown = [...document.querySelectorAll("[data-slot=unit-input-unit-short]")].filter(
+      (each) => !each.classList.contains("invisible"),
+    );
+    expect(shown.map((each) => each.textContent)).toEqual(["crate"]);
   });
 
   it("renders on a server", () => {
