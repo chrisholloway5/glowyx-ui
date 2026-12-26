@@ -9,8 +9,9 @@ import { openPiece } from "./page.js";
 /**
  * Each variable of space, size, corner and line, set at the root: a component's own changes that
  * component and nothing else, and one that several share changes what its name says. What isn't in the
- * fixture is looked at on the pages of its own examples and variants, where each variable has to change
- * what it is called after: a "radius" a corner, a "gap" the space between two parts.
+ * fixture is looked at on the pages of its own examples and variants. Each variable of a component has to
+ * change the parts that its entry names, in what it is called after: a "radius" a corner, a "gap" the space
+ * between two parts. That something near them moves along isn't enough.
  */
 
 const everywhere = { tag: "@engines" };
@@ -62,11 +63,11 @@ function sample({ name, type }: Token): string {
 interface Change {
   /** The pieces of the fixture that look another way, by name. */
   pieces: string[];
-  /** The CSS properties that did it. */
-  properties: string[];
+  /** The parts that change in what the name says: by `data-slot`, or "slot>tag" for one without. */
+  parts: string[];
 }
 type Watched = typeof globalThis & {
-  changesBy: (name: string, value: string, everywhere: boolean) => Change;
+  changesBy: (name: string, value: string, says: string, everywhere: boolean) => Change;
 };
 
 /** Keeps what every element looks like, and says later what looks another way, and where. */
@@ -84,6 +85,9 @@ const watch = (page: Page) =>
     ].flatMap((names) => names.split(" "));
     const pieceOf = (element: Element) =>
       element.closest("[data-piece]")?.getAttribute("data-piece") ?? "over the page";
+    const partOf = (element: Element) =>
+      element.getAttribute("data-slot") ??
+      `${element.closest("[data-slot]")?.getAttribute("data-slot") ?? ""}>${element.localName}`;
     const elements = [...document.body.querySelectorAll("*:not(script,style)")];
     const look = () =>
       elements.map((element) =>
@@ -94,29 +98,56 @@ const watch = (page: Page) =>
       );
     const before = look();
     const sheet = document.head.appendChild(document.createElement("style"));
-    (globalThis as Watched).changesBy = (name, value, everywhere) => {
+    (globalThis as Watched).changesBy = (name, value, says, everywhere) => {
       const at = everywhere ? "*" : ":root";
       sheet.textContent = `${at}{${name}:${value}${everywhere ? "!important" : ""}}`;
       const after = look();
       sheet.textContent = "";
       const pieces = new Set<string>();
-      const changed = new Set<string>();
+      const parts = new Set<string>();
+      const meant = new RegExp(says);
       for (const [i, element] of elements.entries()) {
         for (const [at, now] of (after[i] ?? []).entries()) {
           if (now === before[i]?.[at]) continue;
           pieces.add(pieceOf(element));
-          changed.add(properties[at % properties.length] as string);
+          if (meant.test(properties[at % properties.length] as string)) parts.add(partOf(element));
         }
       }
-      return { pieces: [...pieces].sort(), properties: [...changed] };
+      return { pieces: [...pieces].sort(), parts: [...parts] };
     };
   });
+
+/** What has to change for the last word of a name to be true. Other names say it in words of their own. */
+const meant: Readonly<Record<string, RegExp>> = {
+  radius: /radius$/,
+  pad: /^(padding|margin|top|right|bottom|left)/,
+  gap: /^(row-gap|column-gap|padding|margin|width)/,
+  indent: /^(padding|margin|width|left|right)/,
+  height: /^((max-|min-)?height|mask-image)$/,
+  width: /^((max-|min-)?width|mask-image)$/,
+  size: /^(max-|min-)?(width|height)$/,
+  fill: /^(color|background|border-.*-color|fill|stroke|box-shadow)/,
+  shadow: /^(box-shadow|filter)$/,
+  line: /^(border-.*-width|stroke-width|width|height)$/,
+  duration: /duration$/,
+};
+/** A name may say at which size it counts, after that: "button-height-sm". */
+const saysOf = ({ name }: Token) =>
+  (
+    meant[
+      name
+        .replace(/-(xs|sm|md|lg|xl)$/, "")
+        .split("-")
+        .at(-1) ?? ""
+    ] ?? /./
+  ).source;
 
 /** `everywhere`: also below an example that gives the variable a value itself. */
 const changesBy = (page: Page, token: Token, everywhere = false) =>
   page.evaluate(
-    ([name, value, everywhere]) => (globalThis as Watched).changesBy(name, value, everywhere),
-    [`--${token.name}`, sample(token), everywhere] as const,
+    ([name, value, says, everywhere]) =>
+      (globalThis as Watched).changesBy(name, value, says, everywhere),
+    [`--${token.name}`, sample(token), saysOf(token), everywhere] as const,
   );
 const changedBy = async (page: Page, token: Token) => (await changesBy(page, token)).pieces;
 
@@ -155,24 +186,14 @@ for (const { id, tokens } of own.filter(({ id }) => overIt.has(id))) {
     await show(page, id);
     await watch(page);
     for (const token of tokens) {
-      expect.soft(await changedBy(page, token), `--${token.name}`).toEqual(["over the page"]);
+      const { pieces, parts } = await changesBy(page, token);
+      expect.soft(pieces, `--${token.name}`).toEqual(["over the page"]);
+      expect
+        .soft(parts, `--${token.name}`)
+        .toEqual(expect.arrayContaining([...(token.parts ?? [])]));
     }
   });
 }
-
-/** What has to change for the last word of a name to be true. Other names say it in words of their own. */
-const meant: Readonly<Record<string, RegExp>> = {
-  radius: /radius$/,
-  pad: /^(padding|margin|top|right|bottom|left)/,
-  gap: /^(row-gap|column-gap|padding|margin|width)/,
-  indent: /^(padding|margin|width|left|right)/,
-  height: /(height|^mask-image)$/,
-  width: /(width|^mask-image)$/,
-  size: /^(max-|min-)?(width|height)$/,
-  fill: /^(color|background|border-.*-color|fill|stroke|box-shadow)/,
-  shadow: /^(box-shadow|filter)$/,
-  duration: /duration$/,
-};
 
 const press = (page: Page) => page.locator("[aria-haspopup]").first().click();
 /** What is there only after a press or a word: the example, and how it opens. */
@@ -203,12 +224,12 @@ const opens: Readonly<
 
 const only = onlyPieces();
 for (const { id, tokens } of own) {
-  if (together.has(id) || only?.has(id) === false) continue;
+  if (overIt.has(id) || only?.has(id) === false) continue;
   const item = items.find((each) => each.id === id);
   test(`the variables of its own do to ${id} what they are called`, async ({ page }) => {
     const [show, open] = opens[id] ?? [];
     const shows = item ? pagesOf(item).map((each) => each.show) : [];
-    let left = tokens;
+    let left = tokens.flatMap((token) => (token.parts ?? [id]).map((part) => ({ token, part })));
     // The table of variants first: it has the most to change.
     for (const each of [...shows.reverse(), ...(show ? [show] : [])]) {
       if (left.length === 0) break;
@@ -216,15 +237,13 @@ for (const { id, tokens } of own) {
       await page.addStyleTag({ content: still });
       if (each === show) await open?.(page);
       await watch(page);
-      const missing: Token[] = [];
-      for (const token of left) {
-        const { properties } = await changesBy(page, token, true);
-        const says = meant[token.name.split("-").at(-1) ?? ""] ?? /./;
-        if (!properties.some((name) => says.test(name))) missing.push(token);
+      const changed = new Map<Token, readonly string[]>();
+      for (const token of new Set(left.map(({ token }) => token))) {
+        changed.set(token, (await changesBy(page, token, true)).parts);
       }
-      left = missing;
+      left = left.filter(({ token, part }) => !changed.get(token)?.includes(part));
     }
-    expect(left.map(({ name }) => `--${name}`)).toEqual([]);
+    expect(left.map(({ token, part }) => `--${token.name} does nothing to ${part}`)).toEqual([]);
   });
 }
 
