@@ -106,6 +106,36 @@ describe("the duotone style", () => {
   });
 });
 
+describe("fine lines, for letters", () => {
+  const frame = { role: "line", line: [2.25, 6, 21.75, 6] };
+  const letter = {
+    role: "line",
+    points: [
+      [9, 18],
+      [9, 12],
+      [12, 12],
+    ],
+    fine: true,
+  };
+
+  it("stay finer than the others where a style has a thicker pen", () => {
+    const one = make(frame, letter);
+    const { stroke, fill } = art(one, "bold");
+    expect(stroke).toEqual({ d: "M2.25 6h19.5", width: pens.bold });
+    const drawn = Region.stroke(one.shapes[1]?.subpaths ?? [], pens.fine);
+    expect(fill).toBe(toPathData(drawn.outline()));
+    expect(art(one, "solid").fill).toBe(fill);
+  });
+
+  it("are lines like all others where the pen is thin", () => {
+    for (const style of ["outline", "thin"] as const) {
+      expect(art(make(frame, letter), style)).toEqual({
+        stroke: { d: "M2.25 6h19.5M9 18V12h3", width: pens[style] },
+      });
+    }
+  });
+});
+
 describe("the solid style of lines alone", () => {
   it("makes them heavy, and a badge beside them as thick as beside a mass", () => {
     const line = { role: "line", line: [2.25, 6, 12, 6] };

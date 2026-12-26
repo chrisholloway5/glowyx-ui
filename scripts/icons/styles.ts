@@ -28,6 +28,8 @@ export const pens = {
   /** Lines beside the mass in the solid style, and whole drawings that have no mass. */
   beside: 2.25,
   heavy: 3,
+  /** Lines that are marked as fine, where the pen is thicker: letters stay open. */
+  fine: 1.75,
   /** The pale line behind a duotone drawing that has no mass. */
   halo: 5,
 };
@@ -203,14 +205,23 @@ export function art({ shapes }: Pick<Drawing, "shapes">, style: Style): Art {
   // Thin is cut back like outline: with a finer pen, crumbs would show that outline doesn't have.
   const reach = Math.max(width, pens.outline);
   // Beside lines alone, a badge stays as thick as beside a mass: a heavy one runs together.
-  const isLight = (shape: Shape) => style === "solid" && isBadge(shape);
-  const visible = visibleShapes(shapes, reach, (shape) => (isLight(shape) ? pens.beside : reach));
+  const penOf = (shape: Shape) =>
+    shape.fine
+      ? Math.min(width, pens.fine)
+      : style === "solid" && isBadge(shape)
+        ? pens.beside
+        : width;
+  const isLight = (shape: Shape) => penOf(shape) < width;
+  const visible = visibleShapes(shapes, reach, (shape) => Math.max(penOf(shape), pens.outline));
   const isSoft = (shape: Shape) => style === "duotone" && shape.soft === true;
   const lines = visible.filter((shape) => shape.role !== "dot" && !isSoft(shape));
   const strokes = pathOf(lines.filter((shape) => !isLight(shape)));
-  const light = lines.filter(isLight).flatMap((shape) => shape.subpaths);
-  const badge = light.length > 0 ? toPathData(Region.stroke(light, pens.beside).outline()) : "";
-  const fill = pathOf(visible.filter((shape) => shape.role === "dot")) + badge;
+  const lighter = [pens.beside, pens.fine].map((pen) => {
+    const same = lines.filter((shape) => isLight(shape) && penOf(shape) === pen);
+    const subpaths = same.flatMap((shape) => shape.subpaths);
+    return subpaths.length > 0 ? toPathData(Region.stroke(subpaths, pen).outline()) : "";
+  });
+  const fill = pathOf(visible.filter((shape) => shape.role === "dot")) + lighter.join("");
   const drawn: Art = {
     ...(strokes && { stroke: { d: strokes, width } }),
     ...(fill && { fill }),
