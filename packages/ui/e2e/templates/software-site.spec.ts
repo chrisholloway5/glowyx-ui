@@ -18,11 +18,24 @@ test("writes a price in one place: cards, table and form say the same", async ({
   }
 });
 
+test("writes a price in a sentence by the rules of the cards", () => {
+  const { house, room } = prices;
+  expect(priceText(room, "year")).toBe("free");
+  expect(priceText(house)).toBe("$48 a month");
+  expect(priceText(house, "year")).toBe("$480 a year");
+  expect(priceText({ prices: { month: 9.99, year: 99.5 } })).toBe("$9.99 a month");
+  expect(priceText({ prices: { month: 9.99, year: 99.5 } }, "year")).toBe("$99.50 a year");
+  // It has no price for the period that was chosen, so it says the one that it has.
+  expect(priceText({ prices: { year: 540 } })).toBe("$540 a year");
+  expect(priceText({ prices: { month: 0 } })).toBe("free");
+  expect(priceText({ price: "custom" })).toBe("price on request");
+});
+
 test("goes from the button of a plan to the form, which knows the plan", async ({ page }) => {
   await open(page, "/pricing/");
   await page.locator('main a[href*="plan=town"]').first().click();
   await expect(page).toHaveURL(/\?plan=town&period=month#start$/);
-  await expect(page.locator("#start")).toContainText(`Town, ${priceText("town")}.`);
+  await expect(page.locator("#start")).toContainText(`Town, ${priceText(prices.town)}.`);
   await expect(form(page)).toBeInViewport();
 });
 
@@ -30,7 +43,7 @@ test("takes the yearly price along to the form", async ({ page }) => {
   await open(page, "/pricing/");
   await page.getByText("Yearly", { exact: true }).first().click();
   await page.locator('main a[href*="plan=town"]').first().click();
-  await expect(page.locator("#start")).toContainText(`Town, ${priceText("town", "year")}.`);
+  await expect(page.locator("#start")).toContainText(`Town, ${priceText(prices.town, "year")}.`);
 });
 
 test("begins with the free plan, also for a plan that nobody has heard of", async ({ page }) => {

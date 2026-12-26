@@ -16,7 +16,7 @@ function Form({ plan, period }: Choice) {
   return (
     <div className="mx-auto grid w-full max-w-md gap-4 text-start">
       <p className="text-center">
-        {prices[plan].name}, {priceText(plan, period)}.{" "}
+        {prices[plan].name}, {priceText(prices[plan], period)}.{" "}
         <Link href={pages.pricing.href} className="text-inherit underline">
           Compare the plans
         </Link>
