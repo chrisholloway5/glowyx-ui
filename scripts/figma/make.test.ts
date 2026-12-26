@@ -350,6 +350,46 @@ describe("a second run", () => {
     expect(document.variables).toHaveLength(8);
   });
 
+  it("tells its work from the copies that somebody made of it", async () => {
+    const standIn = await made();
+    const { document } = standIn;
+    /** In Figma a copy carries the marks of what it was copied from. */
+    const marks = (of: StandInNode, node: StandInNode) => {
+      for (const key of ["is", "id", "print"])
+        node.setSharedPluginData("glowyx_ui", key, of.getSharedPluginData("glowyx_ui", key));
+    };
+    const copy = (of: StandInNode, name: string) => {
+      const node = standIn.figma.createComponent() as unknown as StandInComponent;
+      marks(of, node);
+      node.name = name;
+      return node;
+    };
+    const card = marked(document, "set:card");
+    const [before, after] = [copy(card, "Card of mine"), copy(card, "Another")];
+    document.pages[0]?.insertChild(0, before);
+    document.pages.at(-1)?.appendChild(after);
+    const set = marked(document, "set:button");
+    const [first] = set.children;
+    if (!first) throw new Error("the set is empty");
+    const own = copy(first, "variant=mine, size=md");
+    set.appendChild(own);
+    const section = standIn.figma.createSection() as unknown as StandInSection;
+    marks(set.parent as StandInSection, section);
+    (set.parent as StandInSection).parent?.appendChild(section);
+    section.x = -700;
+
+    const kit = only(button([words("Goodbye")], { name: "card" }));
+    const report = await run(standIn, kit);
+    expect(report).toMatchObject({ drawn: 1, notes: [] });
+    expect([before.name, after.name, own.name]).toEqual([
+      ...["Card of mine", "Another", "variant=mine, size=md"],
+    ]);
+    expect([before, after, own].flatMap(({ children }) => children)).toEqual([]);
+    expect([set.children.length, section.x]).toEqual([5, -700]);
+    const [text] = card.children as unknown as StandInText[];
+    expect(text?.characters).toBe("Goodbye");
+  });
+
   it("draws an icon again only when its drawing has changed", async () => {
     const standIn = await made();
     const iconSets = { shapes: [icon("square"), icon("box", "M 0 0 L 9 0 L 9 9 Z")] };

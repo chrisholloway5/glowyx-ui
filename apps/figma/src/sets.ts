@@ -3,7 +3,7 @@ import type { ComponentNode, ComponentSetNode, Figma, SceneNode } from "./api.ts
 import type { Pen } from "./draw.ts";
 import type { Made, Place } from "./ground.ts";
 import type { KitSet, KitVariant } from "./kit.ts";
-import { mark, markOf, printOf, setPrint } from "./marks.ts";
+import { byMark, mark, printOf, setPrint } from "./marks.ts";
 import { type Light, paintOf, type Supply } from "./paint.ts";
 
 const GAP = 24;
@@ -58,7 +58,7 @@ function arrange(nodes: readonly SceneNode[], columns: number): [number, number]
 
 /** The components of an earlier run, by the values they stand for. */
 function match(wanted: readonly KitVariant[], old: readonly ComponentNode[]) {
-  const free = new Map(old.map((node) => [markOf(node), node]));
+  const free = byMark(old);
   const found = new Map<KitVariant, ComponentNode>();
   const take = (variant: KitVariant, key: string) => {
     const node = free.get(key);
@@ -109,11 +109,8 @@ export async function makeSet({
   pen,
 }: SetTask): Promise<Drawn> {
   const dark = light === "dark";
-  const old = isSet(before)
-    ? (before.children as readonly ComponentNode[]).filter((child) => markOf(child) !== "")
-    : before
-      ? [before as ComponentNode]
-      : [];
+  const own = before ? [before as ComponentNode] : [];
+  const old = isSet(before) ? (before.children as readonly ComponentNode[]) : own;
   // One that was alone and is in a set now stays the first of the set.
   if (before && !isSet(before)) mark(before, `variant:${nameOf(kit.variants[0]?.values ?? {})}`);
   const { found, gone } = match(kit.variants, old);

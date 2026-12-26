@@ -2,7 +2,7 @@
 import type { ComponentNode, ComponentSetNode, Figma, VectorNode } from "./api.ts";
 import type { Ground } from "./ground.ts";
 import { type IconStyle, iconStyles, type KitIcon, type KitShape } from "./kit.ts";
-import { mark, markOf, printOf, setPrint } from "./marks.ts";
+import { byMark, mark, printOf, setPrint } from "./marks.ts";
 import { paintOf, type Supply } from "./paint.ts";
 
 const SIZE = 24;
@@ -67,7 +67,7 @@ export function makeIcons(
     let set = before;
     if (!before || printOf(before) !== print) {
       drawn += 1;
-      const old = new Map((before?.children ?? []).map((child) => [markOf(child), child]));
+      const old = byMark(before?.children ?? []);
       const nodes = iconStyles.map((style, place): ComponentNode => {
         const node = (old.get(`variant:${style}`) ?? figma.createComponent()) as ComponentNode;
         draw(figma, supply, node, icon.styles[style]);

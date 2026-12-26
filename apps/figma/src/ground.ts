@@ -13,7 +13,7 @@ import type {
   SectionNode,
 } from "./api.ts";
 import type { KitHead } from "./kit.ts";
-import { mark, markOf } from "./marks.ts";
+import { mark, markOf, note } from "./marks.ts";
 import { tiled } from "./tile.ts";
 
 export type Place = PageNode | SectionNode;
@@ -45,8 +45,7 @@ export class Ground {
     const ground = new Ground(figma);
     for (const page of figma.root.children) {
       await page.loadAsync();
-      const is = markOf(page);
-      if (is) ground.#pages.set(is, page);
+      note(ground.#pages, page);
       ground.#look(page);
     }
     await ground.#settle(head);
@@ -56,12 +55,11 @@ export class Ground {
   /** Takes note of what is ours in a page or a section. */
   #look(place: Parent): void {
     for (const node of place.children) {
-      const is = markOf(node);
       if (isSection(node)) {
-        if (is) this.#sections.set(is, node);
+        note(this.#sections, node);
         this.#look(node);
-      } else if (is && (node.type === "COMPONENT" || node.type === "COMPONENT_SET"))
-        this.made.set(is, node as Made);
+      } else if (node.type === "COMPONENT" || node.type === "COMPONENT_SET")
+        note(this.made, node as Made);
     }
   }
 
@@ -147,8 +145,10 @@ export class Ground {
 
   /** Lays all sections out, from the inside out: those of a category first, then the categories. */
   tidy(): void {
-    for (const home of new Set(this.#homes.values())) if (home.type === "SECTION") spread(home);
-    for (const page of this.#pages.values()) spread(page);
+    const own = new Set([...this.#sections.values()].map(({ id }) => id));
+    for (const home of new Set(this.#homes.values()))
+      if (home.type === "SECTION") spread(home, own);
+    for (const page of this.#pages.values()) spread(page, own);
   }
 }
 
@@ -169,8 +169,8 @@ export function stack(section: SectionNode, nodes: readonly SceneNode[], gap = G
  * Lays our sections in a place out. Figma's canvas ends about 65,000 pixels from its middle, and a page
  * with everything on it is larger than that: it begins as much further left and above.
  */
-function spread(place: Place): void {
-  const sections = place.children.filter(isSection).filter((section) => markOf(section) !== "");
+function spread(place: Place, own: ReadonlySet<string>): void {
+  const sections = place.children.filter(isSection).filter(({ id }) => own.has(id));
   if (sections.length === 0) return;
   const { spots, width, height } = tiled(sections, GAP);
   const isPage = place.type === "PAGE";
