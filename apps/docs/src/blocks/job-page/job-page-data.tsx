@@ -245,6 +245,11 @@ export const labels = {
   name: "Name",
   nameHint: "The one we should call you by.",
   email: "Email",
+  emailHint: "The answer goes there.",
+  /** Below an address with a slip in it, and the names of its two buttons. */
+  suggestion: "Did you mean {email}?",
+  useEmail: "Use {email}",
+  keepEmail: "Keep {email}",
   files: "Files, if you have any",
   link: "A link, if you have one",
   linkHint: "A page of yours, a profile, or a folder with pictures.",

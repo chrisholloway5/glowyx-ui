@@ -159,8 +159,11 @@ it("names what is missing, keeps what was written and the file, and sends all of
   expect(onSend).not.toHaveBeenCalled();
   expect(screen.getByText("work.pdf")).toBeDefined();
 
-  await user.type(field("Email"), "ama@example.com");
+  await user.type(field("Email"), "ama@example");
   await user.type(field(/From when/), "March");
+  await user.click(screen.getByRole("button", { name: "Send the application" }));
+  await screen.findByRole("link", { name: data.labels.wrongEmail });
+  await user.type(field("Email"), ".com");
   await user.click(screen.getByRole("button", { name: "Send the application" }));
   await screen.findByText(/Your application wasn't sent/);
   // All of it is still there, and can go by mail.

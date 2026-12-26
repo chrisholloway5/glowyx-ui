@@ -85,12 +85,15 @@ test("a file that is too large is named and not taken, a fault keeps the one tha
   ]);
   await expect(page.getByText(/film\.pdf.*too large/)).toBeVisible();
   await page.getByRole("textbox", { name: "Name" }).fill("Ama");
-  await page.getByRole("textbox", { name: "Email" }).fill("ama@example");
+  await page.getByRole("textbox", { name: "Email" }).fill("ama@gmial.com");
   await send(page).click();
   const faults = page.getByRole("group", { name: "Something is still missing" });
   await expect(faults).toBeInViewport();
   await expect(faults.getByRole("link")).toHaveCount(2);
-  await expect(page.getByText("work.pdf")).toBeVisible();
+  await expect(page.getByText("work.pdf", { exact: true })).toBeVisible();
+  // An answer to this address would never arrive.
+  await page.getByRole("button", { name: "Use ama@gmail.com" }).click();
+  await expect(page.getByRole("textbox", { name: "Email" })).toHaveValue("ama@gmail.com");
   await faults.getByRole("link").first().click();
   await expect(page.getByRole("textbox", { name: /still there/ })).toBeFocused();
   await page.keyboard.type("A wall");

@@ -7,6 +7,7 @@ import {
   AlertDescription,
   AlertTitle,
   Button,
+  EmailField,
   ErrorSummary,
   Field,
   FieldDescription,
@@ -158,7 +159,8 @@ function Application({
     const link = given.link.trim();
     const all: [string, string | false][] = [
       ["name", !given.name.trim() && labels.noName],
-      ["email", !email ? labels.noEmail : !/^\S+@\S+$/.test(email) && labels.wrongEmail],
+      // Whether it is one, the field says itself.
+      ["email", !email && labels.noEmail],
       ["link", link !== "" && !/^\S+\.\S+$/.test(link) && labels.wrongLink],
       ...questions.map(({ id }): [string, string | false] => [
         id,
@@ -324,20 +326,25 @@ function Application({
             />
             <FieldError />
           </Field>
-          <Field
-            name="email"
-            className="@2xl/section:justify-end"
-            validate={() => faultAt("email")}
-          >
+          <Field name="email" validate={() => faultAt("email")}>
             <FieldLabel>{labels.email}</FieldLabel>
-            <Input
+            <FieldDescription>{labels.emailHint}</FieldDescription>
+            {/* It asks about "gmial.com", as whoever makes that slip would never hear from you. */}
+            <EmailField
               required
-              type="email"
-              autoComplete="email"
-              dir="ltr"
-              className="rtl:text-right"
+              className="rtl:*:data-[slot=email-field-input]:text-right"
               value={values.email}
               onValueChange={(email) => set({ email })}
+              suggestionText={(email) => (
+                <Filled sentence={labels.suggestion} name="email">
+                  {email}
+                </Filled>
+              )}
+              labels={{
+                invalid: labels.wrongEmail,
+                use: (email) => fill(labels.useEmail, { email }),
+                keep: (email) => fill(labels.keepEmail, { email }),
+              }}
             />
             <FieldError />
           </Field>
