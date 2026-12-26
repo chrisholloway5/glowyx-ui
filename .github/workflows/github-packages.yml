@@ -1,0 +1,38 @@
+name: GitHub Packages
+
+# Copies the newest version on npm into GitHub's own list of packages, which the repository's page
+# shows. It looks once a day, so a version that the owner approves on npm gets there by itself.
+# Nobody needs it to install the library: that is npm install glowyx-ui.
+
+on:
+  schedule:
+    - cron: "43 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-packages
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    name: Copy the newest version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write # for this repository's own list alone
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+          package-manager-cache: false
+      - run: node scripts/release/github-packages.ts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

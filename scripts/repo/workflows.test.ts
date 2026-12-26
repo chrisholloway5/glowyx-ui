@@ -19,11 +19,14 @@ const stepsOf = (job: string) => job.split(/^ {6}- /m).slice(1);
 const minutesOf = (text: string) => Number(/timeout-minutes: (\d+)/.exec(text)?.[1]);
 
 // Without one a job that hangs stops a merge, a deploy or a release for six hours.
-it.each(["ci.yml", "docs.yml", "guides.yml"])("%s gives every job a time to be done by", (name) => {
-  const jobs = jobsOf(name);
-  expect(jobs.size).toBeGreaterThan(0);
-  for (const [id, job] of jobs) expect(job, id).toMatch(/^ {4}timeout-minutes: \d\d$/m);
-});
+it.each(["ci.yml", "docs.yml", "github-packages.yml", "guides.yml"])(
+  "%s gives every job a time to be done by",
+  (name) => {
+    const jobs = jobsOf(name);
+    expect(jobs.size).toBeGreaterThan(0);
+    for (const [id, job] of jobs) expect(job, id).toMatch(/^ {4}timeout-minutes: \d\d$/m);
+  },
+);
 
 // A cache is found only under the very paths that it was kept with.
 it("every cache is found again: one key, one list of folders", () => {
