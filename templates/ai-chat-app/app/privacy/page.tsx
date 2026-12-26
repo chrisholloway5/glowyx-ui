@@ -12,7 +12,10 @@ export default function Privacy() {
       <div className="flex min-h-14 items-center px-2 lg:px-1">
         <SidebarTrigger label="Conversations and pages" />
       </div>
-      <LegalPage {...privacy} className="flex-1 rounded-t-2xl bg-background" />
+      <LegalPage
+        {...privacy}
+        className="flex-1 rounded-t-2xl bg-background py-8! sm:py-12! [&_:is(h1,h2)]:font-extrabold"
+      />
     </main>
   );
 }

@@ -60,13 +60,13 @@ export function Register({ chat, entries, current, onGo }: RegisterProps) {
         {shown.map(({ id, number, question, gist, marks }) => {
           const isCurrent = id === current;
           return (
-            <li key={id} style={paint(number - 1)} className="-mb-3">
+            <li key={id} style={paint(number - 1)} className="group/card not-last:-mb-5">
               <FollowLink
                 ref={isCurrent ? here : undefined}
                 href={chatHref(chat.id, id)}
                 aria-current={isCurrent ? "true" : undefined}
                 onFollow={() => onGo(id)}
-                className="group flex scroll-mt-20 gap-4 rounded-t-xl bg-(--paint) px-4 pt-3 pb-6 text-ink outline-none transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 motion-reduce:transition-none sm:px-5 forced-colors:border"
+                className="group flex scroll-mt-20 gap-4 rounded-t-xl bg-(--paint) px-4 pt-3 pb-8 text-ink outline-none group-last/card:rounded-b-xl group-last/card:pb-4 transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:-translate-y-1 motion-reduce:transition-none sm:px-5 forced-colors:border"
               >
                 <span className="w-7 shrink-0 font-extrabold font-heading text-xl tabular-nums leading-tight">
                   {number}

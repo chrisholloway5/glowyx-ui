@@ -126,7 +126,7 @@ function Row({ head, hit, query, place }: RowProps) {
   return (
     <li
       style={paint(place)}
-      className="-mb-3 flex items-start gap-2 rounded-t-xl bg-(--paint) px-4 pt-3.5 pb-7 text-ink last:mb-0 last:rounded-b-xl last:pb-4 sm:px-5 forced-colors:border"
+      className="-mb-5 flex items-start gap-2 rounded-t-xl bg-(--paint) px-4 pt-3.5 pb-9 text-ink last:mb-0 last:rounded-b-xl last:pb-4 sm:px-5 forced-colors:border"
     >
       <div className="min-w-0 flex-1">
         {isNaming ? (

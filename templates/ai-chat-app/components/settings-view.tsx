@@ -45,7 +45,7 @@ const sends: { value: Settings["send"]; label: string }[] = [
 const voices: { value: Settings["aloud"]; label: string }[] = [
   { value: "short", label: "Short ones" },
   { value: "whole", label: "All of them" },
-  { value: "state", label: "That they are there" },
+  { value: "state", label: "A note" },
 ];
 
 const modes = [
@@ -106,7 +106,10 @@ export function SettingsView() {
   }
 
   return (
-    <SettingsList variant="separated" className="max-w-3xl">
+    <SettingsList
+      variant="separated"
+      className="max-w-3xl [&_h2]:font-extrabold [&_h2]:font-heading [&_h2]:text-xl"
+    >
       <SettingsGroup title="Answers">
         <SettingsRow>
           <SettingsRowLabel>How to answer</SettingsRowLabel>
@@ -140,7 +143,7 @@ export function SettingsView() {
         <SettingsRow>
           <SettingsRowLabel>What a screen reader reads out</SettingsRowLabel>
           <SettingsRowDescription>
-            Once an answer is whole, sentence by sentence. Of a long one you may only want to know
+            Once an answer is whole, sentence by sentence. Of a long one you may only want a note
             that it is there.
           </SettingsRowDescription>
           <SettingsRowControl>
@@ -165,9 +168,7 @@ export function SettingsView() {
       </SettingsGroup>
 
       <section aria-labelledby="keys" className="mt-2">
-        <h2 id="keys" className="font-semibold text-base">
-          Keys in a conversation
-        </h2>
+        <h2 id="keys">Keys in a conversation</h2>
         <dl className="mt-3 grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-[auto_1fr]">
           {keyList.map(({ keys, does }) => (
             <div key={keys} className="contents">
@@ -312,9 +313,7 @@ function Used() {
 
   return (
     <section aria-labelledby="used">
-      <h2 id="used" className="font-semibold text-base">
-        What was used
-      </h2>
+      <h2 id="used">What was used</h2>
       <p className="mt-1 text-muted-foreground text-sm">
         In your own conversations, without the samples. Counted in words.
       </p>

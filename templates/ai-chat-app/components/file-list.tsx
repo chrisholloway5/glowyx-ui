@@ -53,7 +53,7 @@ export function FileList() {
             <li
               key={id}
               style={paint(place)}
-              className="-mb-3 rounded-t-xl bg-(--paint) px-4 pt-3.5 pb-7 text-ink last:mb-0 last:rounded-b-xl last:pb-4 sm:px-5 forced-colors:border"
+              className="-mb-5 rounded-t-xl bg-(--paint) px-4 pt-3.5 pb-9 text-ink last:mb-0 last:rounded-b-xl last:pb-4 sm:px-5 forced-colors:border"
             >
               <h3 className="wrap-break-word font-extrabold font-heading text-lg leading-snug">
                 <a
