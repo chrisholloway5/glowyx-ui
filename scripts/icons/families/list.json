@@ -15,9 +15,14 @@
     "sparkle",
     "clock",
     "sync",
-    "trash"
+    "trash",
+    "book"
   ],
   "own": {
-    "trash": { "tags": ["delete several", "bulk delete", "remove many", "clear a list", "batch"] }
+    "trash": { "tags": ["delete several", "bulk delete", "remove many", "clear a list", "batch"] },
+    "book": {
+      "title": "Bibliography",
+      "tags": ["references", "reading list", "sources", "works cited", "literature"]
+    }
   }
 }
