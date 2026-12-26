@@ -34,6 +34,18 @@ it("writes the times in another zone, and marks one of the next day", () => {
   expect(texts().map((text) => text?.replace(/\s/g, " "))).toEqual(["2:00 PM", "8:00 PM"]);
 });
 
+it("gives every time an id of its own, in a Field too", () => {
+  const { container } = render(
+    <Field name="time">
+      <FieldLabel>Time</FieldLabel>
+      <TimeSlots {...british} slots={at(9, 10, 11)} />
+    </Field>,
+  );
+  expect(screen.getByRole("radiogroup")).toHaveAccessibleName(/^Time/);
+  const ids = Array.from(container.querySelectorAll("[id]"), ({ id }) => id);
+  expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
+});
+
 it("tells two times apart that read the same when the clocks go back", () => {
   render(
     <TimeSlots

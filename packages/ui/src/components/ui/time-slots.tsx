@@ -426,7 +426,12 @@ export const TimeSlot = forwardRef<HTMLElement, TimeSlotProps>(function TimeSlot
       />
     );
   }
-  const radio = <BaseRadio.Root {...(own as object)} value={value} ref={ref} disabled={taken} />;
+  const radio = (
+    // All times stand in one Field, and each would take its id.
+    <BaseField.Item render={contentsOnly}>
+      <BaseRadio.Root {...(own as object)} value={value} ref={ref} disabled={taken} />
+    </BaseField.Item>
+  );
   if (!shared.confirm) return radio;
   const isChosen = shared.chosen === value;
   return (
