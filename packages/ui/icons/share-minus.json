@@ -1,0 +1,15 @@
+{
+  "id": "share-minus",
+  "title": "Share nodes with minus",
+  "category": "interface",
+  "tags": [
+    "remove share",
+    "take away share",
+    "fewer share",
+    "less share",
+    "remove social",
+    "take away social"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "share-beside" }, { "part": "badge-minus" }]
+}
