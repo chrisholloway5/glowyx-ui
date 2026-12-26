@@ -37,6 +37,39 @@ test("keeps the sum in sight on a phone, and no letter with the focus under it",
   }
 });
 
+test("hides no link with the focus under the sum, at any size of text", {
+  tag: "@engines",
+}, async ({ page }) => {
+  const links = page.getByRole("link").filter({ hasText: /^(Read|Try)/ });
+  const sum = page.getByText(/mails? in four weeks, and one whenever/);
+  for (const [width, height, text] of [
+    [390, 560, 100],
+    [768, 700, 100],
+    [390, 844, 200],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await openPiece(page, show, { props: { chosen: ["sunday", "corrections"] } });
+    await page.addStyleTag({ content: `html { font-size: ${text}% }` });
+    await expect(sum).toBeVisible();
+    for (let at = 0; at < 5; at++) {
+      const link = links.nth(at);
+      await link.focus();
+      const [bottom, top] = await Promise.all([
+        link.evaluate((element) => element.getBoundingClientRect().bottom),
+        sum.evaluate((element) => element.getBoundingClientRect().top),
+      ]);
+      expect(bottom, `${width}, ${text} %, ${at}`).toBeLessThanOrEqual(top);
+    }
+  }
+});
+
+test("lets the sum pass by with the page where the window is low", async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 360 });
+  await openPiece(page, show, { props: { chosen: ["sunday"] } });
+  await page.getByRole("checkbox", { name: /^Kitchen/ }).scrollIntoViewIfNeeded();
+  await expect(page.getByText("1 letter, 1 mail in four weeks.")).not.toBeInViewport();
+});
+
 test("leads back to the letters for a press with nothing chosen", { tag: "@engines" }, async ({
   page,
 }) => {

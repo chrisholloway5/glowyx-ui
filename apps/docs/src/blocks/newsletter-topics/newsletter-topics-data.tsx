@@ -11,15 +11,16 @@ export const text = {
 
 export const labels = {
   legend: "Which letters would you like?",
-  /** What they add up to in four weeks. A letter without a day of its own isn't counted. */
-  sum: (letters: number, mails: number) =>
-    `${letters === 1 ? "1 letter" : `${letters} letters`}, ${
-      mails === 0
-        ? "on no fixed day"
-        : mails === 1
-          ? "1 mail in four weeks"
-          : `${mails} mails in four weeks`
-    }`,
+  /** What they add up to in four weeks. `besides` has the words of those that come on no fixed day. */
+  sum: (letters: number, mails: number, besides: readonly string[]) => {
+    const chosen = letters === 1 ? "1 letter" : `${letters} letters`;
+    const often = mails === 1 ? "1 mail in four weeks" : `${mails} mails in four weeks`;
+    if (mails === 0)
+      return besides.length > 0
+        ? `${chosen}: ${besides.join(", and ")}.`
+        : `${chosen}, on no fixed day.`;
+    return `${[`${chosen}, ${often}`, ...besides].join(", and ")}.`;
+  },
   nothing: "Nothing chosen yet.",
   /** At the letters, for a press on the button with nothing chosen. */
   choose: "Choose at least one letter first.",
@@ -43,6 +44,8 @@ export const labels = {
   managing: (email: ReactNode): ReactNode => <>These go to {email}.</>,
   save: "Save",
   saved: "Saved.",
+  /** For a change that didn't reach your server. */
+  notSaved: "That didn't work, and your choice is still here. Try once more.",
   stop: "Stop all letters",
   stopped: "All letters have been stopped.",
   /** Take it out as soon as the form sends. */
@@ -62,7 +65,7 @@ export interface Letter {
   rhythm: string;
   /** Its days in a month of four weeks, from 0 for the first Monday to 27 for the last Sunday. */
   days: readonly number[];
-  /** What it adds to the sum, if it comes on no fixed day. */
+  /** What it adds to the sum, if it comes on no fixed day: "one whenever we were wrong". */
   besides?: string;
   /** The last one that went out, so that people see what they choose. */
   last?: { label: string; href: string };
@@ -113,7 +116,7 @@ export const letters: readonly Letter[] = [
     text: "What we got wrong, and how it really is.",
     rhythm: "Only when we were wrong",
     days: [],
-    besides: "and one more whenever we were wrong",
+    besides: "one whenever we were wrong",
     last: { label: "Read about the steam box", href: "#letter-corrections" },
   },
 ];

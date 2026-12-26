@@ -3,7 +3,6 @@
 import { cn } from "cn";
 import {
   addressField,
-  Button,
   CheckboxCard,
   CheckboxGroup,
   ChoiceCardDescription,
@@ -31,7 +30,7 @@ const subscribe: SignupFormSubscribe = async () => {
   return { confirm: true };
 };
 
-/** The same for somebody whose letters are known. An empty list stops all of them. */
+/** The same for somebody whose letters are known. An empty list stops all of them. Throw when it didn't work. */
 const save: (letters: readonly string[]) => Promise<void> = async () => {
   await new Promise((done) => setTimeout(done, 700));
 };
@@ -49,6 +48,8 @@ export interface NewsletterTopicsChoiceProps {
   action: string | undefined;
   locale: string;
   labels: Partial<typeof ourLabels> | undefined;
+  onSubscribe?: SignupFormSubscribe;
+  onSave?: typeof save;
 }
 
 /** The letters, the month that they make, and where they go. */
@@ -61,6 +62,8 @@ export function NewsletterTopicsChoice({
   action,
   locale,
   labels: ownLabels,
+  onSubscribe = subscribe,
+  onSave = save,
 }: NewsletterTopicsChoiceProps) {
   const labels = { ...ourLabels, ...ownLabels };
   const own = useId();
@@ -68,9 +71,14 @@ export function NewsletterTopicsChoice({
   const [address] = useAddressState(fields);
   const [picked, setPicked] = useState(chosen);
   const [isMissing, setIsMissing] = useState(false);
-  /** The address that was sent. Another choice after that is a new request. */
-  const [sent, setSent] = useState<{ email: string; round: number }>({ email: "", round: 0 });
-  const [saving, setSaving] = useState<"idle" | "pending" | "saved" | "stopped">("idle");
+  /** The address that was sent, and how often the form began anew: another choice is another request. */
+  const [sent, setSent] = useState({ email: "", isSent: false, round: 0 });
+  const [saving, setSaving] = useState<
+    "idle" | "saving" | "stopping" | "saved" | "stopped" | "failed"
+  >("idle");
+  const isSaving = saving === "saving" || saving === "stopping";
+  /** The last request. An answer to one before it is about another choice. */
+  const request = useRef(0);
 
   const open = letters.filter(({ closed }) => !closed);
   const asked = address.letter.split(",");
@@ -84,13 +92,23 @@ export function NewsletterTopicsChoice({
     setPicked(next);
     setIsMissing(false);
     setSaving("idle");
-    if (sent.email) setSent({ email: "", round: sent.round + 1 });
+    request.current++;
+    // Also while the request runs, whose answer would be about the choice before.
+    if (sent.isSent) setSent({ ...sent, isSent: false, round: sent.round + 1 });
   };
-  const send = async (next: readonly string[], answer: "saved" | "stopped") => {
-    setPicked(next);
-    setSaving("pending");
-    await save(next);
-    setSaving(answer);
+  const send = async (next: readonly string[]) => {
+    if (isSaving) return;
+    const own = ++request.current;
+    setSaving(next === ids ? "saving" : "stopping");
+    try {
+      await onSave(next);
+      if (own !== request.current) return;
+      setPicked(next);
+      setSaving(next.length > 0 ? "saved" : "stopped");
+    } catch (error) {
+      console.error(error);
+      if (own === request.current) setSaving("failed");
+    }
   };
 
   return (
@@ -114,9 +132,10 @@ export function NewsletterTopicsChoice({
             <CheckboxCard
               key={id}
               value={id}
-              disabled={closed !== undefined}
+              // Who has it already can still take it away.
+              disabled={closed !== undefined && !chosen?.includes(id)}
               // The focus is on the box at its top, and all of the letter has to clear the sum below.
-              className="border-x-0 border-t-0 first-of-type:border-t [&>[data-slot=choice-card-control]]:scroll-mb-48 @5xl:[&>[data-slot=choice-card-control]]:scroll-mb-0"
+              className="border-x-0 border-t-0 first-of-type:border-t @max-5xl:[&_a]:scroll-mb-40 @max-5xl:[&>[data-slot=choice-card-control]]:scroll-mb-48"
             >
               <ChoiceCardTitle>
                 {name}
@@ -147,12 +166,10 @@ export function NewsletterTopicsChoice({
         className={cn(
           "bg-(--glowyx-section-ground,var(--background)) py-3 text-pretty font-medium tabular-nums @5xl:border-foreground @5xl:border-t-2",
           mine.length > 0 &&
-            "@max-5xl:sticky @max-5xl:bottom-0 @max-5xl:z-10 @max-5xl:border-foreground @max-5xl:border-t-2 @max-5xl:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]",
+            "@max-5xl:z-10 @max-5xl:border-foreground @max-5xl:border-t-2 @max-5xl:pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] @max-5xl:[@media(min-height:30rem)]:sticky @max-5xl:[@media(min-height:30rem)]:bottom-(--glowyx-inset-bottom,0px)",
         )}
       >
-        {mine.length === 0
-          ? labels.nothing
-          : `${[labels.sum(mine.length, mails), ...besides].join(", ")}.`}
+        {mine.length === 0 ? labels.nothing : labels.sum(mine.length, mails, besides)}
       </p>
 
       <div className="min-w-0 max-w-lg">
@@ -171,8 +188,9 @@ export function NewsletterTopicsChoice({
                 key={day}
                 data-mails={many}
                 className={cn(
-                  "flex h-8 items-center justify-center rounded-md bg-muted font-medium text-primary-foreground tabular-nums transition-colors duration-150 motion-reduce:transition-none forced-colors:border",
-                  many > 0 && "bg-primary forced-colors:bg-[Highlight]",
+                  "flex h-8 items-center justify-center rounded-md bg-muted font-medium text-primary-foreground tabular-nums transition-colors duration-150 forced-color-adjust-none motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText] forced-colors:bg-[Canvas]",
+                  many > 0 &&
+                    "bg-primary forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
                 )}
               >
                 {many > 1 && many}
@@ -188,23 +206,28 @@ export function NewsletterTopicsChoice({
             </p>
             <div className="flex max-w-full flex-wrap gap-3">
               <StatusButton
-                status={saving === "pending" ? "pending" : "idle"}
-                onClick={() => send(ids, ids.length > 0 ? "saved" : "stopped")}
+                status={saving === "saving" ? "pending" : "idle"}
+                onClick={() => send(ids)}
               >
                 {labels.save}
               </StatusButton>
-              <Button
+              <StatusButton
                 variant="outline"
-                disabled={saving === "pending"}
-                onClick={() => send([], "stopped")}
+                status={saving === "stopping" ? "pending" : "idle"}
+                onClick={() => send([])}
               >
                 {labels.stop}
-              </Button>
+              </StatusButton>
             </div>
-            <p role="status" className="text-sm">
-              {saving === "saved" && `${labels.saved} ${labels.sample}`}
-              {saving === "stopped" && `${labels.stopped} ${labels.sample}`}
-            </p>
+            <div className="grid min-h-5 max-w-full text-sm *:col-start-1 *:row-start-1">
+              <p role="status">
+                {saving === "saved" && `${labels.saved} ${labels.sample}`}
+                {saving === "stopped" && `${labels.stopped} ${labels.sample}`}
+              </p>
+              <p role="alert" className="text-destructive forced-colors:font-semibold">
+                {saving === "failed" && labels.notSaved}
+              </p>
+            </div>
           </div>
         ) : (
           <SignupForm
@@ -224,10 +247,19 @@ export function NewsletterTopicsChoice({
               // The question has to be in sight, and what is said below it: the first box alone isn't enough.
               at("legend, [data-slot=fieldset-legend]")?.scrollIntoView({ block: "nearest" });
             }}
+            defaultState={{ email: sent.email }}
             onSubscribe={async (values, details) => {
-              const answer = await subscribe({ ...values, topics: [...ids] }, details);
-              if (!answer?.error) setSent({ ...sent, email: values.email });
-              return answer;
+              const mark = (isSent: boolean) =>
+                setSent(({ round }) => ({ email: values.email, isSent, round }));
+              mark(true);
+              try {
+                const answer = await onSubscribe({ ...values, topics: [...ids] }, details);
+                if (typeof answer?.error === "string" && !details.signal.aborted) mark(false);
+                return answer;
+              } catch (error) {
+                if (!details.signal.aborted) mark(false);
+                throw error;
+              }
             }}
             label={labels.email}
             placeholder={labels.example}
