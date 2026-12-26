@@ -1,0 +1,14 @@
+{
+  "id": "database-pause",
+  "title": "Database with pause",
+  "category": "data",
+  "tags": [
+    "pause records",
+    "records on hold",
+    "hold records",
+    "suspended records",
+    "pause storage",
+    "storage on hold"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-pause" }]
+}

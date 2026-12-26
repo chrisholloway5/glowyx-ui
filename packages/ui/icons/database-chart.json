@@ -1,0 +1,14 @@
+{
+  "id": "database-chart",
+  "title": "Database with bars",
+  "category": "data",
+  "tags": [
+    "records statistics",
+    "records report",
+    "records analytics",
+    "records numbers",
+    "storage statistics",
+    "storage report"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-chart" }]
+}

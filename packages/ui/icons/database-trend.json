@@ -1,0 +1,14 @@
+{
+  "id": "database-trend",
+  "title": "Database with line going up",
+  "category": "data",
+  "tags": [
+    "records growth",
+    "rising records",
+    "records trend",
+    "records performance",
+    "storage growth",
+    "rising storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-trend" }]
+}

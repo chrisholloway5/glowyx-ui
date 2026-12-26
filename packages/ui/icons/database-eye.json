@@ -1,0 +1,14 @@
+{
+  "id": "database-eye",
+  "title": "Database with eye",
+  "category": "data",
+  "tags": [
+    "view records",
+    "preview records",
+    "watch records",
+    "visible records",
+    "view storage",
+    "preview storage"
+  ],
+  "shapes": [{ "part": "database" }, { "part": "badge-eye" }]
+}
