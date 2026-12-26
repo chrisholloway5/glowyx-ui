@@ -1,0 +1,17 @@
+{
+  "id": "luggage-minus",
+  "title": "Luggage with minus",
+  "category": "travel",
+  "tags": [
+    "remove suitcase",
+    "take away suitcase",
+    "fewer suitcase",
+    "less suitcase",
+    "remove baggage",
+    "take away baggage"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-minus", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

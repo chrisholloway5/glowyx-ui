@@ -1,0 +1,17 @@
+{
+  "id": "luggage-pin",
+  "title": "Luggage with map pin",
+  "category": "travel",
+  "tags": [
+    "suitcase location",
+    "suitcase place",
+    "nearby suitcase",
+    "track suitcase",
+    "baggage location",
+    "baggage place"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-pin", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}
