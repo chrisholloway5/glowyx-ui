@@ -1,0 +1,14 @@
+{
+  "id": "cheese-ban",
+  "title": "Cheese with stop sign",
+  "category": "food",
+  "tags": [
+    "blocked cheese",
+    "no cheese",
+    "forbidden cheese",
+    "not allowed cheese",
+    "blocked dairy",
+    "no dairy"
+  ],
+  "shapes": [{ "part": "cheese" }, { "part": "badge-ban" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cheese-heart",
+  "title": "Cheese with heart",
+  "category": "food",
+  "tags": [
+    "loved cheese",
+    "liked cheese",
+    "cheese wishlist",
+    "health cheese",
+    "loved dairy",
+    "liked dairy"
+  ],
+  "shapes": [{ "part": "cheese" }, { "part": "badge-heart" }]
+}

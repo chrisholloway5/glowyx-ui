@@ -1,0 +1,14 @@
+{
+  "id": "cheese-alert",
+  "title": "Cheese with alert",
+  "category": "food",
+  "tags": [
+    "cheese warning",
+    "cheese problem",
+    "cheese error",
+    "check cheese",
+    "dairy warning",
+    "dairy problem"
+  ],
+  "shapes": [{ "part": "cheese" }, { "part": "badge-alert" }]
+}
