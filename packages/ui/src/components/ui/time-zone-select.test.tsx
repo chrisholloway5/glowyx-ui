@@ -124,6 +124,39 @@ describe("timeZoneGroups", () => {
   });
 });
 
+describe("a browser that is older than one of the zones", () => {
+  it("leaves that zone out, and finds the reader's own among the others", async () => {
+    const young = "America/Coyhaique";
+    const { DateTimeFormat, supportedValuesOf } = Intl;
+    vi.spyOn(Intl, "supportedValuesOf").mockImplementation((key) =>
+      supportedValuesOf(key).filter((value) => value !== young),
+    );
+    class Older extends DateTimeFormat {
+      constructor(locale?: Intl.LocalesArgument, options: Intl.DateTimeFormatOptions = {}) {
+        if (options.timeZone === young) throw new RangeError(`invalid time zone: ${young}`);
+        // The reader's zone has a name that isn't on the list.
+        super(locale, { timeZone: "Etc/GMT+5", ...options });
+      }
+    }
+    vi.stubGlobal("Intl", Object.assign(Object.create(Intl), { DateTimeFormat: Older }));
+    // What was found out about the zones is kept, so all of it is loaded anew.
+    vi.resetModules();
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+      vi.resetModules();
+    });
+    const { timeZoneGroups } = await import("./time-zone-select.js");
+    const all = timeZoneGroups({ at: winter, locale: "en-US", pinned: [] }).flatMap(
+      ({ items }) => items,
+    );
+    expect(all.length).toBeGreaterThan(300);
+    expect(all.map(({ value }) => value)).not.toContain(young);
+    const own = timeZoneGroups({ zones: [young, "Asia/Tokyo"], at: winter, pinned: [] });
+    expect(own.flatMap(({ items }) => items.map(({ value }) => value))).toEqual(["Asia/Tokyo"]);
+  });
+});
+
 describe("TimeZoneSelect", () => {
   it.each([
     ["EST", "New York"],
