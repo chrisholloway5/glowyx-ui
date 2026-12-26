@@ -66,6 +66,27 @@ test("the field keeps the focus while people type", async ({ page }) => {
   );
 });
 
+test("nobody who types is taken to the heading by a page asked for before", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openPiece(page, show);
+  await expect(heading(page)).toHaveText("34 results for “bins”");
+  // The page that is open already: there is nothing to go to.
+  await page.getByRole("link", { name: "Page 1" }).click();
+  await field(page).fill("pizza");
+  await expect(heading(page)).toHaveText("1 result for “pizza”");
+  await expect(field(page)).toBeFocused();
+});
+
+test("nothing old comes back when the words are taken away", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openPiece(page, show);
+  await expect(heading(page)).toHaveText("34 results for “bins”");
+  await field(page).fill("");
+  await expect(heading(page)).toHaveText("Pages that many people look for");
+  await field(page).fill("p");
+  await expect(heading(page)).not.toHaveText(/bins/);
+});
+
 test("on a phone the field stays on top, and covers what goes by below it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
   await openPiece(page, show);

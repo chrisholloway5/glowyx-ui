@@ -130,20 +130,23 @@ export function SearchResultsList({
   const isAsked = q !== "" && !isShort(q);
   const key = JSON.stringify([q, kind, page]);
 
-  const [typed, setTyped] = useState(q);
-  const [before, setBefore] = useState(q);
-  if (before !== q) {
-    // Back, or a link, has brought other words.
-    setBefore(q);
-    if (typed.trim() !== q) setTyped(q);
-  }
-
   /* ---- What was answered ---- */
 
   const [held, setHeld] = useState(() => {
     const answer = first ?? (search === sampleSearch ? searchIndex(q, kind, page) : null);
     return answer && isAsked ? { key, q, kind, page, answer } : null;
   });
+
+  const [typed, setTyped] = useState(q);
+  const [before, setBefore] = useState(q);
+  if (before !== q) {
+    // Back, or a link, has brought other words.
+    setBefore(q);
+    if (typed.trim() !== q) setTyped(q);
+    // Results that were gone from the screen don't come back for other words.
+    if (!isAsked) setHeld(null);
+  }
+
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState<{ key: string; attempt: number } | null>(null);
   // Whoever comes back to words that have failed asks anew.
@@ -179,7 +182,8 @@ export function SearchResultsList({
 
   const answer = held?.answer;
   const counts = answer?.counts ?? {};
-  const everything = kinds.reduce((sum, one) => sum + (counts[one] ?? 0), 0);
+  // Of a kind that this file doesn't know too: its results stand among the others.
+  const everything = Object.values(counts).reduce((sum, one) => sum + one, 0);
   /** What stands there may still be the kind and the page from before. */
   const heldKind = held ? held.kind : kind;
   const total = heldKind ? (counts[heldKind] ?? 0) : everything;
@@ -219,8 +223,8 @@ export function SearchResultsList({
     },
   });
   const lookFor = (words: string) => {
-    // Results that were gone from the screen don't come back for other words.
-    if (!words) setHeld(null);
+    // Whoever types stays in the field, whatever was pressed before.
+    toHeading.current = false;
     setState({ q: words });
   };
 
@@ -419,7 +423,8 @@ export function SearchResultsList({
                         <PaginationPrevious
                           label={labels.previous}
                           disabled={page <= 1}
-                          {...to({ page: Math.max(1, page - 1) })}
+                          // Without scripts an old link may stand at a page that is no longer there.
+                          {...to({ page: Math.max(1, Math.min(page - 1, pageCount)) })}
                         />
                       </PaginationItem>
                       {paginationRange({

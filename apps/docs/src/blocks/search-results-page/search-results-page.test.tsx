@@ -248,6 +248,49 @@ it("goes to another page by a real link, back to the first with other words", as
   await waitFor(() => expect(location.search).toBe("?q=council+tax"));
 });
 
+it("leaves the focus in the field once somebody types, whatever was pressed before", async () => {
+  render(<SearchResultsPage />);
+  // The page that is open already: no answer follows that would take the focus.
+  fireEvent.click(screen.getByRole("link", { name: "Page 1" }));
+  field().focus();
+  lookFor("council tax");
+  await waitFor(() => expect(heading()).toMatch(/for “council tax”$/));
+  expect(document.activeElement).toBe(field());
+  // And one that is still on its way.
+  lookFor("bins");
+  await waitFor(() => expect(heading()).toBe("34 results for “bins”"));
+  fireEvent.click(screen.getByRole("link", { name: "Page 2" }));
+  lookFor("library card");
+  await waitFor(() => expect(heading()).toBe("1 result for “library card”"));
+  expect(document.activeElement).toBe(field());
+});
+
+it("shows no results from before after a single letter", async () => {
+  let answer: (one: data.Answer) => void = () => {};
+  const search: data.Search = () => new Promise((resolve) => (answer = resolve));
+  render(<SearchResultsPage startWith="" search={search} />);
+  lookFor("first");
+  await act(async () => answer(answerWith("first")));
+  lookFor("s");
+  lookFor("second");
+  expect(heading()).toBe(labels.searching);
+});
+
+it("counts results of a kind that it doesn't know", () => {
+  const counts = { page: 1, event: 14 } as data.Answer["counts"];
+  render(<SearchResultsPage first={answerWith("bins", { counts })} />);
+  expect(heading()).toBe("15 results for “bins”");
+  expect(screen.getByRole("link", { name: "Page 2" })).toBeTruthy();
+});
+
+it("leads back from a page that is gone, without scripts too", () => {
+  const html = renderToString(<SearchResultsPage address="?q=bins&page=9" startWith="" />);
+  const page = document.createElement("div");
+  page.innerHTML = html;
+  const previous = within(page).getByText(labels.previous).closest("a");
+  expect(previous?.getAttribute("href")).toBe("?q=bins&page=4");
+});
+
 it("leaves a press with a key held to the browser", () => {
   render(<SearchResultsPage />);
   const second = screen.getByRole("link", { name: "Page 2" });
