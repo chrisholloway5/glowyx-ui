@@ -393,7 +393,7 @@ function Session({
       <div
         data-slot="inline-assist-line"
         className={cn(
-          "flex items-center gap-2 border-border border-b px-3 py-2 [&+*]:border-t-0",
+          "flex items-center gap-2 border-border border-b px-3 py-2",
           // It has no box, so the line under it shows the focus.
           "has-[input:focus-visible]:border-ring has-[input:focus-visible]:shadow-[inset_0_-1px_0_var(--ring)] forced-colors:has-[input:focus-visible]:border-b-2 forced-colors:has-[input:focus-visible]:border-[Highlight]",
         )}
@@ -451,7 +451,7 @@ function Session({
           role="listbox"
           aria-label={words.commands}
           data-slot="inline-assist-list"
-          className="max-h-60 overflow-y-auto border-border border-t p-1"
+          className="max-h-60 overflow-y-auto border-border border-t [[data-slot=inline-assist-line]+&]:border-t-0 p-1"
         >
           {fitting.map(({ value: command, label, icon }, at) => (
             // biome-ignore lint/a11y/useKeyWithClickEvents lint/a11y/useFocusableInteractive: the focus stays in the line, whose keys choose
@@ -481,7 +481,7 @@ function Session({
           // It scrolls, so the keys have to get to it.
           {...{ tabIndex: 0 }}
           data-slot="inline-assist-suggestion"
-          className="max-h-60 overflow-y-auto border-border border-t px-3 py-2 text-sm wrap-break-word focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset"
+          className="max-h-60 overflow-y-auto border-border border-t [[data-slot=inline-assist-line]+&]:border-t-0 px-3 py-2 text-sm wrap-break-word focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset"
         >
           {renderSuggestion ? (
             renderSuggestion(shown, { before: passage?.text ?? "", streaming: isWriting })
@@ -493,7 +493,7 @@ function Session({
       {!isWriting && (hasFailed || hasResult) && (
         <div
           data-slot="inline-assist-end"
-          className="flex flex-col gap-2 border-border border-t px-3 py-2"
+          className="flex flex-col gap-2 border-border border-t [[data-slot=inline-assist-line]+&]:border-t-0 px-3 py-2"
         >
           <InlineMessage tone="error" live="polite">
             {hasFailed ? words.failed : hasResult && isChanged ? words.changed : undefined}
