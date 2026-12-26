@@ -1,0 +1,8 @@
+{
+  "id": "eye",
+  "title": "Eye",
+  "category": "interface",
+  "names": ["view", "sight"],
+  "shapes": [{ "part": "eye-beside" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "zap", "medical"]
+}

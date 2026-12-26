@@ -1,0 +1,14 @@
+{
+  "id": "eye-medical",
+  "title": "Eye with medical cross",
+  "category": "interface",
+  "tags": [
+    "medical view",
+    "health view",
+    "view for patients",
+    "emergency view",
+    "medical sight",
+    "health sight"
+  ],
+  "shapes": [{ "part": "eye-beside" }, { "part": "badge-medical" }]
+}

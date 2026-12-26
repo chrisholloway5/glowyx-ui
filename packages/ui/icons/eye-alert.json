@@ -1,0 +1,14 @@
+{
+  "id": "eye-alert",
+  "title": "Eye with alert",
+  "category": "interface",
+  "tags": [
+    "view warning",
+    "view problem",
+    "view error",
+    "check view",
+    "sight warning",
+    "sight problem"
+  ],
+  "shapes": [{ "part": "eye-beside" }, { "part": "badge-alert" }]
+}

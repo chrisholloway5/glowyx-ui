@@ -1,0 +1,14 @@
+{
+  "id": "eye-x",
+  "title": "Eye with cross",
+  "category": "interface",
+  "tags": [
+    "delete view",
+    "cancel view",
+    "view failed",
+    "close view",
+    "delete sight",
+    "cancel sight"
+  ],
+  "shapes": [{ "part": "eye-beside" }, { "part": "badge-cross" }]
+}
