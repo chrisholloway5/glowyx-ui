@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { itemPage } from "./page.js";
 
-const open = fixture("../items/angle-slider.fixture");
+const { open } = itemPage("angle-slider");
 
 const slider = (page: Page, name: string) => page.getByRole("slider", { name });
 const area = (page: Page, name: string) =>
@@ -21,7 +21,7 @@ async function place(page: Page, name: string, angle: number, away = 0.85) {
 
 for (const dir of ["ltr", "rtl"] as const) {
   test(`the thumb stays under the mouse, ${dir}`, { tag: "@engines" }, async ({ page }) => {
-    await open(page, { dir });
+    await open(page, "Dials", { dir });
     const direction = slider(page, "Direction");
     const [from, to] = [await place(page, "Direction", 60), await place(page, "Direction", 100)];
     await page.mouse.move(from.x, from.y);
@@ -40,7 +40,7 @@ for (const dir of ["ltr", "rtl"] as const) {
 }
 
 test("a knob stays at its end while the mouse goes on through the gap", async ({ page }) => {
-  await open(page);
+  await open(page, "Dials");
   const start = await place(page, "Loudness", 0);
   await page.mouse.move(start.x, start.y);
   await page.mouse.down();
@@ -52,8 +52,31 @@ test("a knob stays at its end while the mouse goes on through the gap", async ({
   await page.mouse.up();
 });
 
+test("the whole dot of a knob can be taken, its inner edge too", async ({ page }) => {
+  await open(page, "Dials");
+  // The dot is at the top, 27% of the width from the middle and 6px to its edge.
+  const edge = await place(page, "Loudness", 0, 0.54 - 5 / 80);
+  await page.mouse.move(edge.x, edge.y);
+  await page.mouse.down();
+  const to = await place(page, "Loudness", 90, 0.54);
+  await page.mouse.move(to.x, to.y, { steps: 4 });
+  await page.mouse.up();
+  await expect(slider(page, "Loudness")).toHaveAttribute("aria-valuenow", "83");
+  // It doesn't lie on the number beside it, which can still be pressed.
+  const input = page.getByRole("textbox", { name: "Loudness" });
+  const [box, dot] = [
+    await input.boundingBox(),
+    await area(page, "Loudness").locator("[data-slot=angle-slider-grip]").boundingBox(),
+  ];
+  if (!box || !dot) throw new Error("not drawn");
+  expect(dot.x).toBeGreaterThanOrEqual(box.x + box.width);
+  await input.click();
+  await expect(input).toBeFocused();
+  await expect(slider(page, "Loudness")).toHaveAttribute("aria-valuenow", "83");
+});
+
 test("the number in the middle can be pressed and typed in", async ({ page }) => {
-  await open(page);
+  await open(page, "Dials");
   const input = page.getByRole("textbox", { name: "Loudness" });
   await input.click();
   await input.fill("80");
@@ -79,7 +102,7 @@ test.describe("with a finger", () => {
   const scrolled = (page: Page) => page.evaluate(() => window.scrollY);
 
   test("the ring turns, and the middle leaves the page to the finger", async ({ page }) => {
-    await open(page);
+    await open(page, "Dials");
     await swipe(page, await place(page, "Direction", 90), -60);
     await expect(slider(page, "Direction")).not.toHaveAttribute("aria-valuenow", "0");
     expect(await scrolled(page)).toBe(0);

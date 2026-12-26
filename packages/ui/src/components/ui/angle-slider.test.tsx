@@ -182,6 +182,44 @@ describe("AngleSlider with the keys", () => {
     expect(changed()).toEqual([0.3, 1, 0]);
   });
 
+  it("goes by whole steps where they don't fit into the range", async () => {
+    const { changed } = draw({ step: 7 });
+    expect(slider().getAttribute("aria-valuemax")).toBe("357");
+    act(() => slider().focus());
+    await userEvent.keyboard("{End}{ArrowUp}{ArrowDown}");
+    expect(changed()).toEqual([357, 0, 357]);
+    // 357 is the nearest up to there, and 0 beyond it.
+    drag(356, 359, 3);
+    expect(changed().slice(3)).toEqual([0]);
+  });
+
+  it("goes to the next step from a value between two", async () => {
+    const { changed } = draw({ wrap: false, max: 100, step: 30, defaultValue: 40 });
+    act(() => slider().focus());
+    await userEvent.keyboard("{ArrowDown}{End}{ArrowDown}{ArrowUp}");
+    expect(changed()).toEqual([30, 100, 90, 100]);
+  });
+
+  it("starts at the value it shows after each key that its owner refuses", async () => {
+    const onValueChange = vi.fn();
+    render(<AngleSlider aria-label="Direction" value={90} onValueChange={onValueChange} />);
+    act(() => slider().focus());
+    await userEvent.keyboard("{ArrowUp}{ArrowUp}{ArrowUp}{ArrowDown}");
+    expect(onValueChange.mock.calls.map(([value]) => value)).toEqual([91, 91, 91, 89]);
+  });
+
+  it("stands still where there is nothing to choose", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { changed } = draw({ min: 5, max: 5 });
+    act(() => slider().focus());
+    await userEvent.keyboard("{ArrowUp}{End}");
+    expect(changed()).toEqual([]);
+    expect(slider().getAttribute("aria-valuenow")).toBe("5");
+    expect(document.querySelectorAll("[data-slot=angle-slider-tick]")).toHaveLength(0);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
   it("does nothing while read-only", async () => {
     const { changed } = draw({ readOnly: true });
     act(() => slider().focus());
@@ -341,6 +379,20 @@ describe("AngleSliderValue and AngleSliderMark", () => {
       "rotate(180deg)",
     ]);
     expect(screen.getByText("S")).toBeTruthy();
+  });
+
+  it("hands what a mark is given to its word, or to a tick without one", () => {
+    render(
+      <AngleSlider aria-label="A" marks={[]}>
+        <AngleSliderMark value={0} className="text-primary" data-testid="word">
+          N
+        </AngleSliderMark>
+        <AngleSliderMark value={90} className="bg-primary" data-testid="tick" />
+      </AngleSlider>,
+    );
+    expect(screen.getByTestId("word").textContent).toBe("N");
+    expect(screen.getByTestId("tick").dataset.slot).toBe("angle-slider-tick");
+    expect(screen.getByTestId("tick").classList.contains("bg-primary")).toBe(true);
   });
 
   it("is drawn whole on a server", () => {

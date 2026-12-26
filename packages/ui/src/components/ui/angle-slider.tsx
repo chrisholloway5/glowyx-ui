@@ -14,6 +14,7 @@ import {
   type RefObject,
   useContext,
   useEffect,
+  useReducer,
   useRef,
   useState,
 } from "react";
@@ -121,6 +122,7 @@ function shapeOf(variant: Variant, size: Size): Shape {
 interface Context {
   current: number;
   text: string;
+  variant: Variant;
   size: Size;
   shape: Shape;
   angleOf: (value: number) => number;
@@ -149,7 +151,7 @@ const gripSize = {
 };
 const focusRing = [
   "transition-shadow duration-150 motion-reduce:transition-none",
-  "group-has-[[role=slider]:focus-visible]/angle:ring-[3px] group-has-[[role=slider]:focus-visible]/angle:ring-ring group-has-[[role=slider]:focus-visible]/angle:ring-offset-2 group-has-[[role=slider]:focus-visible]/angle:ring-offset-background",
+  "group-has-[[role=slider]:focus-visible]/angle:ring-(length:--glowyx-ring-width,3px) group-has-[[role=slider]:focus-visible]/angle:ring-ring group-has-[[role=slider]:focus-visible]/angle:ring-offset-[length:var(--glowyx-ring-offset,2px)] group-has-[[role=slider]:focus-visible]/angle:ring-offset-background",
   "forced-colors:group-has-[[role=slider]:focus-visible]/angle:outline-2 forced-colors:group-has-[[role=slider]:focus-visible]/angle:outline-offset-2",
 ];
 
@@ -207,7 +209,7 @@ function Face({
       data-readonly={readOnly ? "" : undefined}
       // Or the words around a disabled one pass for text that is only too pale.
       aria-disabled={field.disabled || undefined}
-      className="group/angle relative size-full"
+      className="group/angle relative isolate size-full"
       onFocus={field.onFocus}
       onBlur={field.onBlur}
     >
@@ -216,7 +218,7 @@ function Face({
         data-slot="angle-slider-area"
         className={cn(
           "absolute inset-0 rounded-full",
-          drag.disabled || "cursor-pointer data-dragging:cursor-grabbing",
+          drag.disabled || "cursor-(--glowyx-cursor-action,pointer) data-dragging:cursor-grabbing",
         )}
       >
         {variant !== "ring" && (
@@ -282,8 +284,8 @@ function Face({
           aria-readonly={readOnly || undefined}
           {...labels}
           onKeyDown={onKeyDown}
-          // 24px, whatever is drawn in it.
-          className="absolute flex size-6 -translate-1/2 items-center justify-center rounded-full focus-visible:outline-hidden"
+          // 24px, whatever is drawn in it, and above the middle and its number: a knob's dot is near to both.
+          className="absolute z-1 flex size-6 -translate-1/2 items-center justify-center rounded-full focus-visible:outline-hidden"
           style={placeOf(spot)}
         >
           <span
@@ -379,8 +381,13 @@ export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(function
     // Taken from the value only where it left the range, or 0.1 would come back as 0.10000000000000009.
     return wanted >= min && wanted < max ? wanted : Number((min + past).toFixed(places + 6));
   };
-  const onStep = (wanted: number) =>
-    fit(Number((min + Math.round((wanted - min) / step) * step).toFixed(places)));
+  /** How many steps a circle that wraps has. After the last comes `min`, also where they don't fit in. */
+  const count = Math.max(Math.ceil(range / step - 1e-9), 1);
+  const onStep = (wanted: number) => {
+    const steps = Math.round((wanted - min) / step);
+    const at = wraps ? ((steps % count) + count) % count : steps;
+    return fit(Number((min + at * step).toFixed(places)));
+  };
 
   const current = fit(held);
   const shareOf = (at: number) => (range > 0 ? (at - min) / range : 0);
@@ -388,6 +395,8 @@ export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(function
 
   // Two moves of the pointer can come before a render, so what was asked for last is kept here.
   const latest = useRef(current);
+  /** Draws again after each change, or a value that its owner refused would stay in `latest`. */
+  const [, redraw] = useReducer((count: number) => count + 1, 0);
   useIsomorphicLayoutEffect(() => {
     latest.current = current;
   });
@@ -399,6 +408,7 @@ export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(function
     if (next === latest.current) return;
     latest.current = next;
     setHeld(next);
+    redraw();
     onValueChange?.(next, { reason, event });
   };
   const commit = (reason: Reason, event: Event) =>
@@ -441,27 +451,35 @@ export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(function
     change(caught ?? onStep(min + (travel / sweep) * range), "drag", event);
   };
 
+  /** The most: on a circle that wraps the last step before it is at `min` again. */
+  const last = wraps ? onStep(min + (count - 1) * step) : max;
+  /** So many steps on. From a value between two of them, the first goes to the next one that way. */
+  const stepped = (from: number, steps: number) => {
+    const at = (from - min) / step;
+    const start = steps > 0 ? Math.floor(at + 1e-9) : Math.ceil(at - 1e-9);
+    return onStep(min + (start + steps) * step);
+  };
   /** Ten steps, but no more than a quarter of the way. */
-  const page = Math.min(10, Math.max(1, Math.round(range / step / 4))) * step;
+  const page = Math.min(10, Math.max(1, Math.round(range / step / 4)));
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (readOnly || event.ctrlKey || event.metaKey || event.altKey) return;
-    const arrow = event.shiftKey ? page : step;
+    const arrow = event.shiftKey ? page : 1;
     const from = latest.current;
     const next = {
       // Right is more from right to left as well: the circle isn't mirrored.
-      ArrowUp: from + arrow,
-      ArrowRight: from + arrow,
-      ArrowDown: from - arrow,
-      ArrowLeft: from - arrow,
-      PageUp: from + page,
-      PageDown: from - page,
+      ArrowUp: stepped(from, arrow),
+      ArrowRight: stepped(from, arrow),
+      ArrowDown: stepped(from, -arrow),
+      ArrowLeft: stepped(from, -arrow),
+      PageUp: stepped(from, page),
+      PageDown: stepped(from, -page),
       Home: min,
-      End: wraps ? max - step : max,
+      End: last,
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
     const { nativeEvent } = event;
-    change(event.key === "End" ? next : onStep(next), "keyboard", nativeEvent);
+    change(next, "keyboard", nativeEvent);
     if (latest.current !== from) commit("keyboard", nativeEvent);
   };
 
@@ -476,7 +494,9 @@ export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(function
 
   const ticks =
     marks ??
-    (variant === "dial" ? Array.from({ length: 12 }, (_, i) => min + (range * i) / 12) : []);
+    (variant === "dial" && range > 0
+      ? Array.from({ length: 12 }, (_, i) => min + (range * i) / 12)
+      : []);
 
   return (
     <div
@@ -489,7 +509,7 @@ export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(function
         { sm: "size-16", md: "size-28", lg: "size-40" }[size],
         // Room for the words around it, which are short: a number or the point of a compass.
         "has-[[data-slot=angle-slider-mark-label]]:px-9 has-[[data-slot=angle-slider-mark-label]]:py-7",
-        "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 forced-colors:has-[input:disabled]:opacity-100",
+        "has-[input:disabled]:cursor-(--glowyx-cursor-disabled,not-allowed) has-[input:disabled]:opacity-50 forced-colors:has-[input:disabled]:opacity-100",
         className,
       )}
       {...props}
@@ -507,6 +527,7 @@ export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(function
           const context: Context = {
             current,
             text,
+            variant,
             size,
             shape: shapeOf(variant, size),
             angleOf,
@@ -536,7 +557,7 @@ export const AngleSlider = forwardRef<HTMLDivElement, AngleSliderProps>(function
                 ends={{
                   start: startAngle,
                   end: startAngle + way * sweep,
-                  most: wraps ? Math.max(current, onStep(max - step)) : max,
+                  most: Math.max(current, last),
                 }}
                 drag={{
                   disabled: field.disabled || readOnly,
@@ -573,13 +594,17 @@ export interface AngleSliderMarkOwnProps {
 export type AngleSliderMarkProps = AngleSliderMarkOwnProps &
   Omit<HTMLAttributes<HTMLSpanElement>, keyof AngleSliderMarkOwnProps>;
 
-/** A tick at a value of an AngleSlider, with a word beside it if it has one. */
+/**
+ * A tick at a value of an AngleSlider, with a word beside it if it has one. `className`, `ref` and the
+ * rest of the props go to the word, or to the tick where there is none.
+ */
 export const AngleSliderMark = forwardRef<HTMLSpanElement, AngleSliderMarkProps>(
   function AngleSliderMark({ value, children, className, style, ...props }, ref) {
     const { angleOf, shape } = useAngleSlider("AngleSliderMark");
     const angle = angleOf(value);
     const [from, to] = shape.ticks;
     const { x, y } = pointOnCircle(angle, 1);
+    const hasWord = children !== undefined;
     return (
       <>
         <span
@@ -589,12 +614,21 @@ export const AngleSliderMark = forwardRef<HTMLSpanElement, AngleSliderMarkProps>
           style={{ transform: `rotate(${angle}deg)` }}
         >
           <span
+            ref={hasWord ? undefined : ref}
             data-slot="angle-slider-tick"
-            className="absolute inset-x-0 mx-auto w-px bg-muted-foreground forced-colors:bg-[CanvasText]"
-            style={{ top: `${50 - to}%`, height: `${to - from}%` }}
+            className={cn(
+              "absolute inset-x-0 mx-auto w-px bg-muted-foreground forced-colors:bg-[CanvasText]",
+              !hasWord && className,
+            )}
+            style={{
+              top: `${50 - to}%`,
+              height: `${to - from}%`,
+              ...(hasWord ? undefined : style),
+            }}
+            {...(hasWord ? undefined : props)}
           />
         </span>
-        {children !== undefined && (
+        {hasWord && (
           <span
             ref={ref}
             // The slider says its value, and a word without its place says nothing.
@@ -638,7 +672,7 @@ const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 export const AngleSliderValue = forwardRef<HTMLSpanElement, AngleSliderValueProps>(
   function AngleSliderValue({ input = false, children, className, ...props }, ref) {
     const context = useAngleSlider("AngleSliderValue");
-    const { current, text, size, change, commit, field, labels, min, max, step } = context;
+    const { current, text, variant, size, change, commit, field, labels, min, max, step } = context;
     return (
       <span
         ref={ref}
@@ -646,9 +680,11 @@ export const AngleSliderValue = forwardRef<HTMLSpanElement, AngleSliderValueProp
         aria-hidden={input ? undefined : true}
         data-slot="angle-slider-value"
         className={cn(
-          "absolute inset-1/4 flex items-center justify-center font-medium tabular-nums",
+          // Only the field itself takes the pointer.
+          "pointer-events-none absolute inset-1/4 flex items-center justify-center font-medium tabular-nums",
+          // Between a knob's dot on one side and on the other.
+          input && variant === "knob" && "inset-x-[28%]",
           valueText[size],
-          input || "pointer-events-none",
           className,
         )}
         {...props}
@@ -677,8 +713,8 @@ export const AngleSliderValue = forwardRef<HTMLSpanElement, AngleSliderValueProp
                 {...labels}
                 aria-invalid={field["aria-invalid"]}
                 className={cn(
-                  "h-8 w-full min-w-0 rounded-md border border-input bg-background px-1 text-center text-foreground outline-none selection:bg-primary selection:text-primary-foreground",
-                  "focus-visible:border-ring focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring read-only:bg-muted aria-invalid:border-destructive",
+                  "pointer-events-auto h-8 w-full min-w-0 rounded-(--glowyx-radius-field,--theme(--radius-md)) border-(length:--glowyx-line,1px) border-input bg-background px-1 text-center text-foreground outline-none selection:bg-primary selection:text-primary-foreground",
+                  "focus-visible:border-ring focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring read-only:bg-muted aria-invalid:border-destructive",
                   size === "lg" ? "text-xl" : "text-base",
                 )}
               />
