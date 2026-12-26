@@ -1,0 +1,14 @@
+{
+  "id": "pill-search",
+  "title": "Pill search",
+  "category": "medicine",
+  "tags": [
+    "find medicine",
+    "look for medicine",
+    "browse medicine",
+    "medicine lookup",
+    "find tablet",
+    "look for tablet"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-search" }]
+}

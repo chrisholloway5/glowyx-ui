@@ -1,0 +1,14 @@
+{
+  "id": "pill-plus",
+  "title": "Pill with plus",
+  "category": "medicine",
+  "tags": [
+    "add medicine",
+    "new medicine",
+    "create medicine",
+    "extra medicine",
+    "add tablet",
+    "new tablet"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pill-minus",
+  "title": "Pill with minus",
+  "category": "medicine",
+  "tags": [
+    "remove medicine",
+    "take away medicine",
+    "fewer medicine",
+    "less medicine",
+    "remove tablet",
+    "take away tablet"
+  ],
+  "shapes": [{ "part": "pill" }, { "part": "badge-minus" }]
+}
