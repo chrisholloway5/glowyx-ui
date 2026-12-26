@@ -95,7 +95,7 @@ export function HeroScreenBelow({
         <HeroTitle id={titleId} headingLevel={headingLevel}>
           {title}
         </HeroTitle>
-        {description && <HeroText>{description}</HeroText>}
+        {description && <HeroText className="text-balance">{description}</HeroText>}
         <HeroActions>
           <a href={action.href} className={buttonVariants({ size: "lg" })}>
             {action.label}
