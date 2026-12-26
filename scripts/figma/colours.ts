@@ -1,6 +1,7 @@
 /** Colours as a browser writes them, and as Figma counts them. */
 import { converter, parse } from "culori";
 import type { Rgba } from "../../apps/figma/src/kit.ts";
+import { listed } from "./lengths.ts";
 
 const toRgb = converter("rgb");
 const held = (x: number | undefined) => Math.round(Math.min(1, Math.max(0, x ?? 0)) * 1e4) / 1e4;
@@ -16,19 +17,6 @@ export function rgbaOf(css: string): Rgba {
 /** Closer than a screen can show. */
 export const sameColour = (a: Rgba, b: Rgba, off = 0.006): boolean =>
   (a[3] < 0.002 && b[3] < 0.002) || a.every((part, at) => Math.abs(part - (b[at] ?? 0)) <= off);
-
-/** Splits at the commas that stand in no brackets. */
-export function listed(text: string): string[] {
-  const found = [""];
-  let depth = 0;
-  for (const letter of text) {
-    if (letter === "(") depth++;
-    if (letter === ")") depth--;
-    if (letter === "," && depth === 0) found.push("");
-    else found[found.length - 1] += letter;
-  }
-  return found.map((part) => part.trim()).filter(Boolean);
-}
 
 export interface CssShadow {
   inner: boolean;

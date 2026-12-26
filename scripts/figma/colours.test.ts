@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { listed, rgbaOf, sameColour, shadowsOf } from "./colours.ts";
+import { rgbaOf, sameColour, shadowsOf } from "./colours.ts";
+import { listed } from "./lengths.ts";
 
 describe("colours", () => {
   it("are red, green, blue and opacity from 0 to 1, whatever way a browser writes them", () => {

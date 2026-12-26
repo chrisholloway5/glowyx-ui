@@ -1,30 +1,14 @@
 /** What a `clip-path` leaves of a box. Charts cut a plain box to the shape of the area under a line. */
 import type { GradientPaint, KitPaint } from "../../apps/figma/src/kit.ts";
+import { lengthOf, wordsOf } from "./lengths.ts";
 import type { Rect } from "./page/read.ts";
 
 /** "whole" when nothing of the box is cut off, a path from the box's corner, or "strange". */
 export type Cut = "whole" | "strange" | { data: string; rule: "NONZERO" | "EVENODD" };
 
-/** "50%", "12px" or "calc(50% + 3px)" in pixels. */
-function lengthOf(text: string, whole: number): number | undefined {
-  const parts = text.replace(/^calc\(|\)$/g, "").match(/[+-]?\s*[\d.]+(?:e-?\d+)?(?:px|%)?/g);
-  if (!parts || /[*/]/.test(text)) return undefined;
-  let sum = 0;
-  for (const part of parts) {
-    const number = Number.parseFloat(part.replace(/\s/g, ""));
-    if (part.endsWith("%")) sum += (number * whole) / 100;
-    else if (part.endsWith("px") || number === 0) sum += number;
-    else return undefined;
-  }
-  return sum;
-}
-
-/** Splits at spaces outside brackets. */
-const words = (text: string) => text.trim().match(/(?:[^\s(]+\([^)]*\)|[^\s()]+)/g) ?? [];
-
 function insetOf(inside: string, [, , width, height]: Rect): Cut {
   const [sides = "", round] = inside.split(/\s+round\s+/);
-  const [top = "0", right = top, bottom = top, left = right] = words(sides);
+  const [top = "0", right = top, bottom = top, left = right] = wordsOf(sides);
   const [t, r, b, l] = [
     lengthOf(top, height),
     lengthOf(right, width),
@@ -46,7 +30,7 @@ export function cutOf(css: string, box: Rect): Cut {
   const [, , width, height] = box;
   const [, rule, list = inside] = /^(evenodd|nonzero),\s*(.*)$/s.exec(inside) ?? [];
   const points = list.split(/,(?![^(]*\))/).map((pair) => {
-    const [x = "", y = ""] = words(pair);
+    const [x = "", y = ""] = wordsOf(pair);
     return [lengthOf(x, width), lengthOf(y, height)] as const;
   });
   if (points.length < 3 || points.some(([x, y]) => x === undefined || y === undefined))
