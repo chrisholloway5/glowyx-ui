@@ -2,7 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadLibrary } from "../items/library.ts";
+import { repo } from "../items/load.ts";
 import { entry, example, folderOf, shell } from "../items/made-up.ts";
+import { isReact, PLAN, type Plan, shelves } from "../roadmap/plan.ts";
 import { writeFiles } from "./files.ts";
 import { fill } from "./front-pages.ts";
 import { lists } from "./lists.ts";
@@ -203,6 +205,53 @@ describe("the numbers beside the goals", () => {
       "1 | +1 | 0 | **2** | 3 or more | not set | 66\u00a0% `■■■■■■□□□□` |",
       "0 | +1 | 0 | **1** | 2 or more | 0.6.0 | 50\u00a0% `■■■■■□□□□□` |",
     ]);
+  });
+
+  it("stand for each version on the way, and for each group of React components", async () => {
+    const library = await made(
+      released("0.4.2", { component: ["field"], block: ["price-list"] }, { icons: 0, styles: 0 }),
+      entry("component", "field"),
+      entry("component", "switch"),
+      entry("block", "price-list"),
+      plan({
+        steps: {
+          components: { "0.10.0": 9000, "0.5.0": 1200 },
+          hooks: { "0.5.0": 4 },
+        },
+        groups: { forms: 8, "Sections and pages for apps": 4 },
+        pieces: {
+          "0.5.0": { forms: { dial: "Dial | A knob.", knob: "Knob | Turns." } },
+          "0.6.0": {
+            "sections-work": { board: "Board | Tasks." },
+            helpers: { angle: "Angle | 1." },
+          },
+        },
+      }),
+    );
+    const { steps = {}, groups = {} } = roadmapParts(library);
+    expect(textOf(steps).split("\n")).toEqual([
+      "| | 0.4.2, out | 0.5.0 | 0.10.0 |",
+      "|:---|---:|---:|---:|",
+      "| React components | 2 | 1,200 | 9,000 |",
+      "| Hooks | 0 | 4 |  |",
+    ]);
+    expect(textOf(groups).split("\n").slice(2)).toEqual([
+      "| Forms and inputs | 1 | +1 | 2 | 4 | 8 | 25\u00a0% `■■□□□□□□□□` |",
+      "| Sections and pages for apps | 1 | 0 | 1 | 2 | 4 | 25\u00a0% `■■□□□□□□□□` |",
+      "| **Together** | 2 | +1 | 3 | 6 | 12 | 25\u00a0% `■■□□□□□□□□` |",
+    ]);
+  });
+
+  it("have every group of the plan in its list, and a step for each goal in its last version", () => {
+    const own = JSON.parse(readFileSync(join(repo, PLAN), "utf8")) as Plan;
+    const known = [...Object.keys(shelves), ...Object.values(shelves).flat()];
+    expect(Object.keys(own.groups).filter((name) => !known.includes(name))).toEqual([]);
+    const covered = Object.keys(own.groups).flatMap((name) => shelves[name] ?? [name]);
+    expect(Object.values(shelves).flat().filter(isReact).sort()).toEqual(covered.sort());
+    for (const [what, by] of Object.entries(own.steps)) {
+      const [goal, version = ""] = own.goals[what] ?? [];
+      expect([what, by[version]]).toEqual([what, goal]);
+    }
   });
 
   it("are noted where the next version gathers, and shown where nothing of it is", async () => {

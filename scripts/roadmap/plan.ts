@@ -37,6 +37,10 @@ export interface Template {
 export interface Plan {
   /** How many there shall be, and the version that has them. Without one, no version is set yet. */
   goals: Readonly<Record<string, readonly [number, string]>>;
+  /** What each version on the way to a goal shall have: the goal's name, then the versions. */
+  steps: Readonly<Record<string, Readonly<Record<string, number>>>>;
+  /** How many React components a group shall have in the last of these versions, by the group or its shelf. */
+  groups: Readonly<Record<string, number>>;
   pieces: Readonly<Record<string, Names>>;
   /** Pieces that will be props or parts of one that is there: its id, and what its source has then. */
   additions: Readonly<Record<string, readonly [string, string]>>;
@@ -70,7 +74,10 @@ function json<T>({ root, read }: Pick<Library, "root" | "read">, path: string, e
   }
 }
 
-const nothing = { goals: {}, pieces: {}, additions: {}, variables: {}, templates: {} };
+const nothing = {
+  ...{ goals: {}, steps: {}, groups: {}, pieces: {} },
+  ...{ additions: {}, variables: {}, templates: {} },
+};
 type Files = Pick<Library, "root" | "read">;
 export const readPlan = (library: Files): Plan => ({ ...nothing, ...json(library, PLAN, nothing) });
 export const readIcons = (library: Files): IconPlan => json(library, ICON_PLAN, {});
@@ -137,7 +144,7 @@ const others = ["Whole templates", "For developers", "Themes and styles", "Fonts
   (name) => shelves[name],
 );
 /** Whether the pieces of a group count as React components. */
-const isReact = (group: string): boolean => !others.includes(group);
+export const isReact = (group: string): boolean => !others.includes(group);
 
 /** The group that a piece of the library stands in. */
 export function groupOf(item: Item): string {
