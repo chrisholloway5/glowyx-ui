@@ -1,0 +1,14 @@
+{
+  "id": "utensils-star",
+  "title": "Fork and knife with star",
+  "category": "food",
+  "tags": [
+    "favorite restaurant",
+    "featured restaurant",
+    "best restaurant",
+    "rate restaurant",
+    "favorite meal",
+    "featured meal"
+  ],
+  "shapes": [{ "part": "utensils" }, { "part": "badge-star" }]
+}

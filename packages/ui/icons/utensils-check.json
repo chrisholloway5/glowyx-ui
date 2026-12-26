@@ -1,0 +1,14 @@
+{
+  "id": "utensils-check",
+  "title": "Fork and knife with check",
+  "category": "food",
+  "tags": [
+    "restaurant done",
+    "approved restaurant",
+    "confirmed restaurant",
+    "restaurant complete",
+    "meal done",
+    "approved meal"
+  ],
+  "shapes": [{ "part": "utensils" }, { "part": "badge-check" }]
+}
