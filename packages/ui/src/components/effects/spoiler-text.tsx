@@ -157,8 +157,9 @@ export const SpoilerText = forwardRef<HTMLElement, SpoilerTextProps>(function Sp
     tabIndex: covered ? 0 : -1,
     className: cn(
       "glowyx relative rounded-[0.25em] box-decoration-clone",
-      // As high as a finger needs, and only the inner part is painted.
-      "border-0 border-y-[max(0px,calc(12px_-_0.62em))] border-transparent border-solid bg-clip-padding",
+      // At least 24px high in any font, though browsers cut a border down to whole pixels. Only the
+      // inner part is painted.
+      "border-0 border-y-[max(0px,calc(13px_-_0.56em))] border-transparent border-solid bg-clip-padding",
       covered && "cursor-(--glowyx-cursor-action,pointer) select-none",
       ring,
       className,
