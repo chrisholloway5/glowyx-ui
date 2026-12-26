@@ -30,6 +30,10 @@ export const blocks = {
     })),
   "check-inbox": () =>
     import("../blocks/check-inbox/check-inbox.tsx").then((file) => ({ default: file.CheckInbox })),
+  "contact-booking": () =>
+    import("../blocks/contact-booking/contact-booking.tsx").then((file) => ({
+      default: file.ContactBooking,
+    })),
   "contact-project": () =>
     import("../blocks/contact-project/contact-project.tsx").then((file) => ({
       default: file.ContactProject,
@@ -220,9 +224,19 @@ export const blocks = {
     })),
   "team-grid": () =>
     import("../blocks/team-grid/team-grid.tsx").then((file) => ({ default: file.TeamGrid })),
+  "team-hiring": () =>
+    import("../blocks/team-hiring/team-hiring.tsx").then((file) => ({ default: file.TeamHiring })),
+  "team-leaders": () =>
+    import("../blocks/team-leaders/team-leaders.tsx").then((file) => ({
+      default: file.TeamLeaders,
+    })),
   "testimonial-single": () =>
     import("../blocks/testimonial-single/testimonial-single.tsx").then((file) => ({
       default: file.TestimonialSingle,
+    })),
+  "testimonial-split": () =>
+    import("../blocks/testimonial-split/testimonial-split.tsx").then((file) => ({
+      default: file.TestimonialSplit,
     })),
   "testimonials-cases": () =>
     import("../blocks/testimonials-cases/testimonials-cases.tsx").then((file) => ({

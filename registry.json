@@ -7802,6 +7802,26 @@
       ]
     },
     {
+      "name": "contact-booking",
+      "type": "registry:block",
+      "title": "Contact: Book a Talk",
+      "description": "Books a first talk: a free time on the visitor's own clock, then a short form.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/contact-booking/contact-booking.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-booking/contact-booking-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-booking/contact-booking-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "testimonials-cases",
       "type": "registry:block",
       "title": "Customer Stories",
@@ -8441,6 +8461,58 @@
         },
         {
           "path": "apps/docs/src/blocks/team-grid/team-grid-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-leaders",
+      "type": "registry:block",
+      "title": "Team: Few and Large",
+      "description": "Two to four people with tall pictures and a paragraph each, changing sides.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/team-leaders/team-leaders.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/team-leaders/team-leaders-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "team-hiring",
+      "type": "registry:block",
+      "title": "Team: With Free Places",
+      "description": "The team's faces, and among them empty chairs that lead to the open jobs.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/team-hiring/team-hiring.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/team-hiring/team-hiring-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/team-hiring/team-hiring-places.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-split",
+      "type": "registry:block",
+      "title": "Testimonial: Portrait and Results",
+      "description": "One customer's words beside a tall picture, and below them what was measured.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/testimonial-split/testimonial-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/testimonial-split/testimonial-split-data.tsx",
           "type": "registry:component"
         }
       ]

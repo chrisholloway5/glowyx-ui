@@ -20,7 +20,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 316 finished, 4 being made, 101 to come, 436 fonts and pairings finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 10 of 17 points finished | 320 finished, 4 being made, 97 to come, 436 fonts and pairings finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 1 being made, 1,083 to come |
 | [0.5.0: maps, networks and 4,000 React components](#050-maps-networks-and-4000-react-components) | planned | 780 to come |
 | [0.6.0: 6,000 React components](#060-6000-react-components) | planned | 643 to come |
@@ -33,7 +33,7 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +304 | +3 | **724** | 6,000 or more | 0.6.0 | 12 % `■□□□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +308 | +3 | **728** | 6,000 or more | 0.6.0 | 12 % `■□□□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | +5 | 0 | **5** | 30 or more | 0.6.0 | 16 % `■□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | +5,840 | 0 | **7,085** | 30,000 or more | 0.6.0 | 23 % `■■□□□□□□□□` |
 | **Fonts**, without the pairings | 130 | +402 | 0 | **532** | 1,500 or more | 0.6.0 | 35 % `■■■□□□□□□□` |
@@ -75,10 +75,10 @@ The React components by group, each with a goal of its own for 0.6.0:
 | Background effects | 6 | +3 | 63 | 88 | 160 | 5 % `□□□□□□□□□□` |
 | Interactive effects | 23 | +12 | 96 | 134 | 265 | 13 % `■□□□□□□□□□` |
 | Animated icons | 20 | +18 | 124 | 148 | 310 | 12 % `■□□□□□□□□□` |
-| Sections and pages for websites | 0 | +49 | 479 | 482 | 1,010 | 4 % `□□□□□□□□□□` |
+| Sections and pages for websites | 0 | +53 | 475 | 482 | 1,010 | 5 % `□□□□□□□□□□` |
 | Sections and pages for apps | 1 | +8 | 464 | 547 | 1,020 | 0 % `□□□□□□□□□□` |
 | Sections and pages for shops and bookings | 0 | +6 | 134 | 120 | 260 | 2 % `□□□□□□□□□□` |
-| **Together** | 417 | +304 | 2,441 | 3,198 | 6,360 | 11 % `■□□□□□□□□□` |
+| **Together** | 417 | +308 | 2,437 | 3,198 | 6,360 | 11 % `■□□□□□□□□□` |
 
 - **Released** is what the newest version has.
 - **Finished for 0.3.0** is new and checked, and waits for that version. You can't install it yet.
@@ -225,7 +225,7 @@ The components work in Safari's engine and on a screen as small as a phone's, an
 
 Checked, and brought together on [a branch of its own](https://github.com/chrisholloway5/glowyx-ui/tree/pieces). `npm install glowyx-ui` doesn't have it yet.
 
-**752 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
+**756 pieces wait for 0.3.0.** [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
 <summary>Components: 186</summary>
@@ -268,17 +268,17 @@ Animated Actions, Animated Alerts, Animated Arrows, Animated Communication, Anim
 </details>
 
 <details>
-<summary>Sections and pages for websites: 49</summary>
+<summary>Sections and pages for websites: 53</summary>
 
 - **Heroes:** Hero with a Screen Below, Portfolio Hero, Statement Hero
 - **Landing pages:** CV Page
 - **Headers and footers:** Directory Footer, Floating Site Header, Footer with Email Address, Footer with Newsletter, One-page Header, Page Opening, Page Opening with Facts, Simple Footer, Simple Site Header, Site Footer with Columns, Site Header for One Task, Site Header with Menus
 - **Features:** Bento: Picture Mosaic, Feature Beside a Picture, Features in a Grid, Features in Rows, Features in Tabs, Features: Selected Work, Features: Services List, How It Works: Down the Page, Steps in a Row
 - **Pricing:** Pricing Cards, Pricing Table
-- **Customers and proof:** Customer Stories, Logos in a Row, Logos: Moving Rows, Numbers in a Row, Numbers: With a Story, Single Testimonial, Testimonials in a Grid
-- **Contact and calls to action:** Call to Action in One Row, Call to Action: Over Light, Centred Call to Action, Contact Form and Facts, Contact: About a Project, Questions in One Column, Questions with a Person
+- **Customers and proof:** Customer Stories, Logos in a Row, Logos: Moving Rows, Numbers in a Row, Numbers: With a Story, Single Testimonial, Testimonial: Portrait and Results, Testimonials in a Grid
+- **Contact and calls to action:** Call to Action in One Row, Call to Action: Over Light, Centred Call to Action, Contact Form and Facts, Contact: About a Project, Contact: Book a Talk, Questions in One Column, Questions with a Person
 - **Articles and docs:** Article Opening, Article: Ending, Blog: Titles and Dates, Changelog
-- **Company and small pages:** Legal Page, Page Not Found, Site Search Results, Team Portraits
+- **Company and small pages:** Legal Page, Page Not Found, Site Search Results, Team Portraits, Team: Few and Large, Team: With Free Places
 
 </details>
 
@@ -580,7 +580,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**By name:** 316 finished, 4 being made, 101 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 817 React components.
+**By name:** 320 finished, 4 being made, 97 to come, 436 fonts and pairings finished. [The page on 0.3.0](https://github.com/chrisholloway5/glowyx-ui/blob/main/docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 817 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
@@ -588,7 +588,7 @@ Nothing in this part is released yet. A tick means that it is finished and waits
 | Charts | 15 | 0 | 0 |
 | Effects | 24 | 0 | 0 |
 | Animated icons | 18 | 0 | 0 |
-| Sections and pages for websites | 49 | 0 | 37 |
+| Sections and pages for websites | 53 | 0 | 33 |
 | Sections and pages for apps | 8 | 0 | 37 |
 | Sections and pages for shops and bookings | 6 | 0 | 13 |
 | Whole templates | 5 | 0 | 5 |
@@ -607,15 +607,15 @@ Still to come in 0.3.0:
 </details>
 
 <details>
-<summary>Sections and pages for websites: 37</summary>
+<summary>Sections and pages for websites: 33</summary>
 
 - **Heroes:** Full Picture Hero
 - **Headers and footers:** Announcement Line, Contact Footer, Documentation Footer, Documentation Header, Footer with Large Name, Full Screen Menu Header, Product Footer, Publication Footer, Publication Header, Shop Footer, Shop Header, Site Header over a Picture
 - **Features:** Bento: A Place at a Glance, Features: Strip of Promises
-- **Customers and proof:** Customer Story: Page, Testimonial: Portrait and Results, Testimonials: Slides
-- **Contact and calls to action:** Contact: Book a Talk, Contact: Where We Are, Newsletter: Choose What Comes, Newsletter: One Line, Newsletter: See the Last One
+- **Customers and proof:** Customer Story: Page, Testimonials: Slides
+- **Contact and calls to action:** Contact: Where We Are, Newsletter: Choose What Comes, Newsletter: One Line, Newsletter: See the Last One
 - **Articles and docs:** API Reference Page, Article: About the Author, Article: Read Next, Article: Whole Page, Author: Page, Blog: By Year, Blog: Front Page, Blog: Topic Page, Documentation Home Page, Documentation Page
-- **Company and small pages:** Events, Job Page, Team: Few and Large, Team: With Free Places
+- **Company and small pages:** Events, Job Page
 
 </details>
 
@@ -728,7 +728,7 @@ Each of them goes through the same steps:
 - [ ] The changelog, and what somebody who updates from 0.2 has to know.
 - [ ] It is approved, and published on npm. The command that starts a template works from that moment on.
 
-**Ready so far, and not released yet: 304 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 560 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
+**Ready so far, and not released yet: 308 more React components, 5 more whole templates, 5,840 more icons, 402 more fonts, 560 more CSS variables and 3 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.2.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
@@ -736,7 +736,7 @@ Each of them goes through the same steps:
 | The same in every variant, size and state | 29,611 | 9,427 | Every combination that you can ask for with props |
 | [Icons](https://glowyx-ui.com/docs/icons/) | 7,085 | 5,840 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 105 | 3 | Among the new ones: useWebFont, useEventDrag, useRouterLinks |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 64 | 63 | Parts of a page and whole pages, to copy |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 68 | 67 | Parts of a page and whole pages, to copy |
 | [Fonts](https://glowyx-ui.com/docs/fonts/) | 586 | 436 | 532 typefaces, and 54 pairings of them |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 1,196 | 560 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 

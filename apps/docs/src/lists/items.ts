@@ -250,6 +250,7 @@ import confirmItem from "../content/items/confirm.ts";
 import confirmPopoverItem from "../content/items/confirm-popover.ts";
 import connectionNoticeItem from "../content/items/connection-notice.ts";
 import consentRecordItem from "../content/items/consent-record.ts";
+import contactBookingItem from "../content/items/contact-booking.ts";
 import contactDetailsItem from "../content/items/contact-details.ts";
 import contactProjectItem from "../content/items/contact-project.ts";
 import contactSplitItem from "../content/items/contact-split.ts";
@@ -1633,7 +1634,10 @@ import taskTrayItem from "../content/items/task-tray.ts";
 import taxIdItem from "../content/items/tax-id.ts";
 import taxIdFieldItem from "../content/items/tax-id-field.ts";
 import teamGridItem from "../content/items/team-grid.ts";
+import teamHiringItem from "../content/items/team-hiring.ts";
+import teamLeadersItem from "../content/items/team-leaders.ts";
 import testimonialSingleItem from "../content/items/testimonial-single.ts";
+import testimonialSplitItem from "../content/items/testimonial-split.ts";
 import testimonialsCasesItem from "../content/items/testimonials-cases.ts";
 import testimonialsGridItem from "../content/items/testimonials-grid.ts";
 import textItem from "../content/items/text.ts";
@@ -2568,6 +2572,7 @@ export const items = listOf(
   changelogPageItem,
   contactSplitItem,
   contactProjectItem,
+  contactBookingItem,
   testimonialsCasesItem,
   cvPageItem,
   siteFooterDirectoryItem,
@@ -2606,6 +2611,9 @@ export const items = listOf(
   heroStatementItem,
   stepsRowItem,
   teamGridItem,
+  teamLeadersItem,
+  teamHiringItem,
+  testimonialSplitItem,
   testimonialsGridItem,
   analyticsDashboardItem,
   checkInboxItem,

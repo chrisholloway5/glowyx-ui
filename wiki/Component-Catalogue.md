@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (60) ·
 [Templates](#templates) (5) ·
-[Website sections](#website-sections) (49) ·
+[Website sections](#website-sections) (53) ·
 [App sections](#app-sections) (9) ·
 [Shop sections](#shop-sections) (6) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -770,6 +770,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Changelog](https://glowyx-ui.com/docs/blocks/changelog-page/) | What changed and when: releases by date, with a search and kinds to filter. |
 | [Contact Form and Facts](https://glowyx-ui.com/docs/blocks/contact-split/) | The ways to reach you on one side, and a form on the other. |
 | [Contact: About a Project](https://glowyx-ui.com/docs/blocks/contact-project/) | An enquiry with services, dates, budget and files, for those who sell their work. |
+| [Contact: Book a Talk](https://glowyx-ui.com/docs/blocks/contact-booking/) | Books a first talk: a free time on the visitor's own clock, then a short form. |
 | [Customer Stories](https://glowyx-ui.com/docs/blocks/testimonials-cases/) | Stories of customers as cards: who, what was done, one result, and the way to read it. |
 | [CV Page](https://glowyx-ui.com/docs/blocks/cv-page/) | One person's working life on a page that reads in a minute and prints on two sheets. |
 | [Directory Footer](https://glowyx-ui.com/docs/blocks/site-footer-directory/) | A site map for a large site: many groups set like an index, and a field to find a page. |
@@ -808,6 +809,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Statement Hero](https://glowyx-ui.com/docs/blocks/hero-statement/) | One sentence as large as the page, with small pictures between its words. |
 | [Steps in a Row](https://glowyx-ui.com/docs/blocks/steps-row/) | Three to five numbered steps on one line, each with the time that it takes. |
 | [Team Portraits](https://glowyx-ui.com/docs/blocks/team-grid/) | Everybody with a portrait, a name and what they do, in an even grid. |
+| [Team: Few and Large](https://glowyx-ui.com/docs/blocks/team-leaders/) | Two to four people with tall pictures and a paragraph each, changing sides. |
+| [Team: With Free Places](https://glowyx-ui.com/docs/blocks/team-hiring/) | The team's faces, and among them empty chairs that lead to the open jobs. |
+| [Testimonial: Portrait and Results](https://glowyx-ui.com/docs/blocks/testimonial-split/) | One customer's words beside a tall picture, and below them what was measured. |
 | [Testimonials in a Grid](https://glowyx-ui.com/docs/blocks/testimonials-grid/) | Three to nine customer quotes in cards of equal height, each with a name and a role. |
 
 ## App sections

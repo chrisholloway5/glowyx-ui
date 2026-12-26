@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 721,
+    "components": 725,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
@@ -335,6 +335,7 @@
       "numbers-row": "Numbers in a Row | Two to five large figures side by side, each with what it counts.",
       "numbers-split": "Numbers: With a Story | A few figures with a sentence each, beside the words that say why these are counted.",
       "testimonial-single": "Single Testimonial | One strong quote alone, large, with the person and their company.",
+      "testimonial-split": "Testimonial: Portrait and Results | One customer's words beside a tall picture, and below them what was measured.",
       "testimonials-grid": "Testimonials in a Grid | Three to nine customer quotes in cards of equal height, each with a name and a role."
     },
     "sections-contact": {
@@ -343,6 +344,7 @@
       "cta-centered": "Centred Call to Action | One sentence and one button in a panel in the middle: the usual end of a page.",
       "contact-split": "Contact Form and Facts | The ways to reach you on one side, and a form on the other.",
       "contact-project": "Contact: About a Project | An enquiry with services, dates, budget and files, for those who sell their work.",
+      "contact-booking": "Contact: Book a Talk | Books a first talk: a free time on the visitor's own clock, then a short form.",
       "questions-accordion": "Questions in One Column | Six to ten common questions in a centred column, each opening to its answer.",
       "questions-split": "Questions with a Person | Questions at one side, and at the other the title and somebody to ask, who stays in view."
     },
@@ -356,7 +358,9 @@
       "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search.",
       "search-results-page": "Site Search Results | Results of a website's search with the words marked, kinds to filter and a way on.",
-      "team-grid": "Team Portraits | Everybody with a portrait, a name and what they do, in an even grid."
+      "team-grid": "Team Portraits | Everybody with a portrait, a name and what they do, in an even grid.",
+      "team-leaders": "Team: Few and Large | Two to four people with tall pictures and a paragraph each, changing sides.",
+      "team-hiring": "Team: With Free Places | The team's faces, and among them empty chairs that lead to the open jobs."
     },
     "sections-shop": {
       "category-tiles": "Category Tiles | The departments of a shop as pictures with names, in a grid without a hole.",
