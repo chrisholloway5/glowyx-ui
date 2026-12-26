@@ -1320,6 +1320,10 @@
       "types": "./dist/components/effects/glow-border.d.ts",
       "default": "./dist/components/effects/glow-border.js"
     },
+    "./goods-shelf": {
+      "types": "./dist/components/ui/goods-shelf.d.ts",
+      "default": "./dist/components/ui/goods-shelf.js"
+    },
     "./gradient-text": {
       "types": "./dist/components/effects/gradient-text.d.ts",
       "default": "./dist/components/effects/gradient-text.js"
@@ -1920,6 +1924,10 @@
       "types": "./dist/components/ui/order-card.d.ts",
       "default": "./dist/components/ui/order-card.js"
     },
+    "./order-states": {
+      "types": "./dist/lib/order-states.d.ts",
+      "default": "./dist/lib/order-states.js"
+    },
     "./order-summary": {
       "types": "./dist/components/ui/order-summary.d.ts",
       "default": "./dist/components/ui/order-summary.js"
@@ -2432,6 +2440,10 @@
       "types": "./dist/lib/safe-url.d.ts",
       "default": "./dist/lib/safe-url.js"
     },
+    "./sample-goods": {
+      "types": "./dist/components/ui/sample-goods.d.ts",
+      "default": "./dist/components/ui/sample-goods.js"
+    },
     "./sample-logo": {
       "types": "./dist/components/ui/sample-logo.d.ts",
       "default": "./dist/components/ui/sample-logo.js"
@@ -2607,6 +2619,10 @@
     "./shipping-options": {
       "types": "./dist/components/ui/shipping-options.d.ts",
       "default": "./dist/components/ui/shipping-options.js"
+    },
+    "./shop-data": {
+      "types": "./dist/lib/shop-data.d.ts",
+      "default": "./dist/lib/shop-data.js"
     },
     "./shortcuts-help": {
       "types": "./dist/components/ui/shortcuts-help.d.ts",
@@ -3367,6 +3383,10 @@
     "./use-leave-guard": {
       "types": "./dist/hooks/use-leave-guard.d.ts",
       "default": "./dist/hooks/use-leave-guard.js"
+    },
+    "./use-list-place": {
+      "types": "./dist/hooks/use-list-place.d.ts",
+      "default": "./dist/hooks/use-list-place.js"
     },
     "./use-loader": {
       "types": "./dist/hooks/use-loader.d.ts",

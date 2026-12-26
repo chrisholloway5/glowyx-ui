@@ -7162,6 +7162,18 @@
       ]
     },
     {
+      "name": "goods-shelf",
+      "type": "registry:ui",
+      "title": "Goods Shelf",
+      "description": "Goods on boards from edge to edge, each as large beside the others as it is in life.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/goods-shelf.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "invoice",
       "type": "registry:ui",
       "title": "Invoice",
@@ -8437,6 +8449,82 @@
         },
         {
           "path": "apps/docs/src/blocks/analytics-dashboard/analytics-dashboard-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "category-tiles",
+      "type": "registry:block",
+      "title": "Category Tiles",
+      "description": "The departments of a shop as pictures with names, in a grid without a hole.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/category-tiles/category-tiles.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/category-tiles/category-tiles-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-list",
+      "type": "registry:block",
+      "title": "Product List",
+      "description": "A department of a shop: filters with the number behind each, an order, and more.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/product-list/product-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-list/product-list-browse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-list/product-list-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-list/product-list-filter.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-list/product-list-view.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "product-shelf",
+      "type": "registry:block",
+      "title": "Product Shelf",
+      "description": "A handful of products and why they stand there: seen last, new, goes well with.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/product-shelf/product-shelf.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/product-shelf/product-shelf-data.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shop-campaign",
+      "type": "registry:block",
+      "title": "Shop Campaign",
+      "description": "A season or a sale: a picture, a sentence, its terms, and goods that it is about.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/shop-campaign/shop-campaign.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/shop-campaign/shop-campaign-data.tsx",
           "type": "registry:component"
         }
       ]
@@ -24044,7 +24132,7 @@
       "name": "shop-data",
       "type": "registry:lib",
       "title": "Shop Data",
-      "description": "The types and invented goods, orders and people that all shop templates share.",
+      "description": "The types and invented goods, orders and people that all sections of a shop share.",
       "files": [
         {
           "path": "packages/ui/src/lib/shop-data.ts",

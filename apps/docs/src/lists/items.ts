@@ -151,6 +151,7 @@ import cartButtonItem from "../content/items/cart-button.ts";
 import cartFillIconItem from "../content/items/cart-fill-icon.ts";
 import cartLineItem from "../content/items/cart-line.ts";
 import cartLinesItem from "../content/items/cart-lines.ts";
+import categoryTilesItem from "../content/items/category-tiles.ts";
 import causeDiagramItem from "../content/items/cause-diagram.ts";
 import changeDetailsItem from "../content/items/change-details.ts";
 import changeReviewItem from "../content/items/change-review.ts";
@@ -1052,6 +1053,7 @@ import giftOptionsItem from "../content/items/gift-options.ts";
 import globeLandItem from "../content/items/globe-land.ts";
 import glowItem from "../content/items/glow.ts";
 import glowBorderItem from "../content/items/glow-border.ts";
+import goodsShelfItem from "../content/items/goods-shelf.ts";
 import gradientCssItem from "../content/items/gradient-css.ts";
 import gradientTextItem from "../content/items/gradient-text.ts";
 import graphDataItem from "../content/items/graph-data.ts";
@@ -1364,6 +1366,8 @@ import productCompareRowsItem from "../content/items/product-compare-rows.ts";
 import productFiltersItem from "../content/items/product-filters.ts";
 import productGridItem from "../content/items/product-grid.ts";
 import productIllustrationsItem from "../content/items/product-illustrations.ts";
+import productListItem from "../content/items/product-list.ts";
+import productShelfItem from "../content/items/product-shelf.ts";
 import progressItem from "../content/items/progress.ts";
 import progressRingItem from "../content/items/progress-ring.ts";
 import progressSectionsItem from "../content/items/progress-sections.ts";
@@ -1507,6 +1511,7 @@ import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shineSweepItem from "../content/items/shine-sweep.ts";
 import shippingOptionsItem from "../content/items/shipping-options.ts";
+import shopCampaignItem from "../content/items/shop-campaign.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import shopQueryItem from "../content/items/shop-query.ts";
 import shortcutsHelpItem from "../content/items/shortcuts-help.ts";
@@ -2497,6 +2502,7 @@ export const items = listOf(
   emailLinesItem,
   freeShippingMeterItem,
   giftOptionsItem,
+  goodsShelfItem,
   invoiceItem,
   journeyCardItem,
   nutritionTableItem,
@@ -2588,6 +2594,10 @@ export const items = listOf(
   teamGridItem,
   testimonialsGridItem,
   analyticsDashboardItem,
+  categoryTilesItem,
+  productListItem,
+  productShelfItem,
+  shopCampaignItem,
   presetBrandItem,
   modeSignalsItem,
   presetRadiusItem,

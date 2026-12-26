@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->656 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->657 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -24,10 +24,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Interactive effects](#interactive-effects) (35) ·
 [Animated icons](#animated-icons) (38) ·
 [Chat and AI](#chat-and-ai) (45) ·
-[Commerce](#commerce) (59) ·
+[Commerce](#commerce) (60) ·
 [Templates](#templates) (5) ·
 [Website sections](#website-sections) (48) ·
 [App sections](#app-sections) (1) ·
+[Shop sections](#shop-sections) (4) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
@@ -706,6 +707,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Email Lines](https://glowyx-ui.com/docs/components/email-lines/) | What was bought with picture, number and price, and the sums beneath, in a mail. |
 | [Free Shipping Meter](https://glowyx-ui.com/docs/components/free-shipping-meter/) | Shows how much is missing until free delivery, a gift or a lower price. |
 | [Gift Options](https://glowyx-ui.com/docs/components/gift-options/) | Makes an order a gift: wrapping, a message on a card, no prices in the parcel. |
+| [Goods Shelf](https://glowyx-ui.com/docs/components/goods-shelf/) | Goods on boards from edge to edge, each as large beside the others as it is in life. |
 | [Invoice](https://glowyx-ui.com/docs/components/invoice/) | A bill people can read, print and check, with several tax rates and any currency. |
 | [Journey Card](https://glowyx-ui.com/docs/components/journey-card/) | One connection by train, bus or plane, with its times, its changes and its price. |
 | [Nutrition Table](https://glowyx-ui.com/docs/components/nutrition-table/) | What is in a food by 100 g and by portion, with its ingredients and allergens. |
@@ -812,6 +814,15 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/) | A sales dashboard you install and make your own: key numbers, charts, a target and recent orders, built from Glowyx's charts and components. |
+
+## Shop sections
+
+| Name | What it is |
+|---|---|
+| [Category Tiles](https://glowyx-ui.com/docs/blocks/category-tiles/) | The departments of a shop as pictures with names, in a grid without a hole. |
+| [Product List](https://glowyx-ui.com/docs/blocks/product-list/) | A department of a shop: filters with the number behind each, an order, and more. |
+| [Product Shelf](https://glowyx-ui.com/docs/blocks/product-shelf/) | A handful of products and why they stand there: seen last, new, goes well with. |
+| [Shop Campaign](https://glowyx-ui.com/docs/blocks/shop-campaign/) | A season or a sale: a picture, a sentence, its terms, and goods that it is about. |
 
 ## Themes and styles
 

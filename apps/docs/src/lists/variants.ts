@@ -242,6 +242,7 @@ export const drawings = {
   "generated-label": () => import("../variants/generated-label.tsx"),
   "gift-options": () => import("../variants/gift-options.tsx"),
   "glow-border": () => import("../variants/glow-border.tsx"),
+  "goods-shelf": () => import("../variants/goods-shelf.tsx"),
   grid: () => import("../variants/grid.tsx"),
   "grid-loader": () => import("../variants/grid-loader.tsx"),
   "grid-pattern": () => import("../variants/grid-pattern.tsx"),

@@ -1,11 +1,11 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 705,
+    "components": 710,
     "templates": 5,
     "icons": 7085,
     "fonts": 532,
-    "variables": 1093,
+    "variables": 1098,
     "hooks": 105,
     "themes": 1,
     "kits": 0
@@ -253,6 +253,7 @@
       "delivery-estimate": "Delivery Estimate | Says on the product page when it would arrive, and until when to order for that.",
       "email-button": "Email Button | A button for a mail that can be pressed anywhere on its face, without a picture.",
       "email-lines": "Email Lines | What was bought with picture, number and price, and the sums beneath, in a mail.",
+      "goods-shelf": "Goods Shelf | Goods on boards from edge to edge, each as large beside the others as it is in life.",
       "invoice": "Invoice | A bill people can read, print and check, with several tax rates and any currency.",
       "journey-card": "Journey Card | One connection by train, bus or plane, with its times, its changes and its price.",
       "nutrition-table": "Nutrition Table | What is in a food by 100 g and by portion, with its ingredients and allergens.",
@@ -355,6 +356,12 @@
       "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",
       "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search.",
       "team-grid": "Team Portraits | Everybody with a portrait, a name and what they do, in an even grid."
+    },
+    "sections-shop": {
+      "category-tiles": "Category Tiles | The departments of a shop as pictures with names, in a grid without a hole.",
+      "product-list": "Product List | A department of a shop: filters with the number behind each, an order, and more.",
+      "product-shelf": "Product Shelf | A handful of products and why they stand there: seen last, new, goes well with.",
+      "shop-campaign": "Shop Campaign | A season or a sale: a picture, a sentence, its terms, and goods that it is about."
     },
     "templates": {
       "admin-panel": "Admin Panel | The inside of a shop or a product: lists to work through, records and figures.",

@@ -233,3 +233,36 @@ test("when nothing is left the button leaves out the filter that shuts out most"
   await expect(side.getByRole("textbox", { name: "From" })).toHaveValue("");
   await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).not.toBe("BODY");
 });
+
+test.describe("with a finger", () => {
+  test.use({ hasTouch: true });
+  test.skip(
+    ({ browserName }) => browserName !== "chromium",
+    "only Chromium takes a finger that moves",
+  );
+  test("a price is dragged, and the panel around it stays", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await openPiece(page, show);
+    await page.getByRole("button", { name: "Filter" }).tap();
+    const panel = page.getByRole("dialog", { name: "Filter" });
+    const thumb = panel.locator("[data-slot=slider-thumb]").first();
+    await thumb.scrollIntoViewIfNeeded();
+    const box = await thumb.boundingBox();
+    if (!box) throw new Error("No thumb");
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    const finger = await page.context().newCDPSession(page);
+    const move = (type: "touchStart" | "touchMove" | "touchEnd", by: number) =>
+      finger.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x: x + by, y }],
+      });
+    await move("touchStart", 0);
+    // The way that would push the panel out of the window.
+    for (let by = 15; by <= 150; by += 15) await move("touchMove", by);
+    const pushed = await panel.evaluate((one) => one.getBoundingClientRect().right);
+    await move("touchEnd", 0);
+    expect(pushed).toBeCloseTo(390, 0);
+    await expect(panel.getByRole("textbox", { name: "From" })).not.toHaveValue("");
+    await expect(panel).toBeVisible();
+  });
+});

@@ -3658,6 +3658,22 @@ export {
   type GiftOptionsWrapProps,
   type GiftWrap,
 } from "./components/ui/gift-options.js";
+export {
+  GoodsShelf,
+  GoodsShelfGood,
+  type GoodsShelfGoodOwnProps,
+  type GoodsShelfGoodProps,
+  GoodsShelfItem,
+  type GoodsShelfItemProps,
+  GoodsShelfName,
+  type GoodsShelfNameOwnProps,
+  type GoodsShelfNameProps,
+  type GoodsShelfOwnProps,
+  type GoodsShelfProps,
+  type GoodsShelfSize,
+  GoodsShelfTag,
+  type GoodsShelfTagProps,
+} from "./components/ui/goods-shelf.js";
 export { Grid, type GridOwnProps, type GridProps } from "./components/ui/grid.js";
 export {
   GridLoader,
@@ -6018,6 +6034,18 @@ export {
 } from "./components/ui/review-form.js";
 export { RouteAnnouncer, type RouteAnnouncerProps } from "./components/ui/route-announcer.js";
 export {
+  type GoodPicture,
+  SampleGood,
+  type SampleGoodName,
+  type SampleGoodOwnProps,
+  type SampleGoodProps,
+  type SampleGoodView,
+  ShopPicture,
+  type ShopPictureOwnProps,
+  type ShopPictureProps,
+  sampleGoodNames,
+} from "./components/ui/sample-goods.js";
+export {
   SampleLogo,
   type SampleLogoData,
   type SampleLogoOwnProps,
@@ -7878,6 +7906,11 @@ export {
   type UseLeaveGuardReturn,
   useLeaveGuard,
 } from "./hooks/use-leave-guard.js";
+export {
+  type UseListPlaceOptions,
+  type UseListPlaceReturn,
+  useListPlace,
+} from "./hooks/use-list-place.js";
 export { type LoaderOwnProps, loaderFill, useLoader } from "./hooks/use-loader.js";
 export {
   type UseLongPressOptions,
@@ -8691,6 +8724,23 @@ export {
   toggleNode,
 } from "./lib/option-tree.js";
 export {
+  type OrderAction,
+  type OrderActionId,
+  type OrderActionsOptions,
+  type OrderLabels,
+  type OrderProgress,
+  type OrderStateText,
+  type OrderStatusCode,
+  type OrderStatusText,
+  type OrderStep,
+  orderActions,
+  orderStatus,
+  type ReturnStatusCode,
+  returnStatus,
+  type ShipmentStatusCode,
+  shipmentStatus,
+} from "./lib/order-states.js";
+export {
   type PaginationRangeItem,
   type PaginationRangeOptions,
   paginationRange,
@@ -8858,6 +8908,32 @@ export type {
   SequenceNote,
   SequenceStep,
 } from "./lib/sequence-diagram-rows.js";
+export {
+  productPhotos,
+  productPrice,
+  SHOP_NOW,
+  type ShopAmounts,
+  type ShopDepartment,
+  type ShopMoment,
+  type ShopOrder,
+  type ShopOrderLine,
+  type ShopPhoto,
+  type ShopPrice,
+  type ShopProduct,
+  type ShopReturn,
+  type ShopReview,
+  type ShopSavedAddress,
+  type ShopSettings,
+  type ShopShipment,
+  type ShopShipmentEvent,
+  type ShopSize,
+  type ShopVariant,
+  sampleAddresses,
+  sampleOrders,
+  sampleProducts,
+  sampleReviews,
+  sampleShop,
+} from "./lib/shop-data.js";
 export type { SliderScale } from "./lib/slider-math.js";
 export { type SlugifyOptions, slugify } from "./lib/slugify.js";
 export { splitEvenly } from "./lib/split-input-math.js";

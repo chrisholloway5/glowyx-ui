@@ -20,6 +20,10 @@ export const blocks = {
     })),
   "blog-list": () =>
     import("../blocks/blog-list/blog-list.tsx").then((file) => ({ default: file.BlogList })),
+  "category-tiles": () =>
+    import("../blocks/category-tiles/category-tiles.tsx").then((file) => ({
+      default: file.CategoryTiles,
+    })),
   "changelog-page": () =>
     import("../blocks/changelog-page/changelog-page.tsx").then((file) => ({
       default: file.ChangelogPage,
@@ -112,6 +116,14 @@ export const blocks = {
     import("../blocks/pricing-table/pricing-table.tsx").then((file) => ({
       default: file.PricingTable,
     })),
+  "product-list": () =>
+    import("../blocks/product-list/product-list.tsx").then((file) => ({
+      default: file.ProductList,
+    })),
+  "product-shelf": () =>
+    import("../blocks/product-shelf/product-shelf.tsx").then((file) => ({
+      default: file.ProductShelf,
+    })),
   "questions-accordion": () =>
     import("../blocks/questions-accordion/questions-accordion.tsx").then((file) => ({
       default: file.QuestionsAccordion,
@@ -119,6 +131,10 @@ export const blocks = {
   "questions-split": () =>
     import("../blocks/questions-split/questions-split.tsx").then((file) => ({
       default: file.QuestionsSplit,
+    })),
+  "shop-campaign": () =>
+    import("../blocks/shop-campaign/shop-campaign.tsx").then((file) => ({
+      default: file.ShopCampaign,
     })),
   "site-footer-columns": () =>
     import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
