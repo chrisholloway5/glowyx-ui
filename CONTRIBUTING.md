@@ -89,6 +89,20 @@ Mend the code, and put the input into a plain test beside it, so that it stays m
 
 New code that reads a text gets rules too. In `packages/ui/test/fuzz/fuzz.ts`, `reads` tries any text and very long ones, and `holds` takes a rule of your own.
 
+### Classes for what is in a component
+
+A class such as `[&>svg]:size-4` styles what somebody puts into a component. Written carelessly, one such class makes every page slow, also a page without that component: Chrome then styles the whole page again whenever a menu opens or a row is added. Another kind works in an app with Tailwind, and is lost in one that loads `glowyx-ui/styles.css`, which ends with a reset. Write them like this:
+
+| Not | But | Why |
+|---|---|---|
+| `[:where(&>*)]:block` | `[:where(&)>*]:block` | The component in brackets of its own, or a browser tries the class on every element |
+| `[&>*+*]:mt-2` | `[&>:where(:not(:first-child))]:mt-2` | Nothing after a `+` or `~` that could be anything. After them, name a class or a tag that is rare on a page. A `div` isn't, and neither is a `data-slot` |
+| `[&>tr:last-child>*]:border-0` | `[&>tr:last-child>:where(td,th)]:border-0` | The same goes for what stands behind a place |
+| `[&[style*=color]>p]:mt-0` | a class or a data attribute | An inline style can change in every frame |
+| `[:where(&)>*]:mt-2`, `space-y-2` | `[:where(&)>:not(br)]:mt-2`, `gap-2` | A margin, a padding or a line needs the weight of one element, which `:not(br)` gives. The reset wins over less, and any class of the app's still wins over this |
+
+`npx vitest run --project scripts restyle weightless` finds them in all sources, and names each class with what to write instead. `scripts/package/restyle.ts` explains the shapes. A component that gives what is in it room or lines also gets a place in `packages/ui/e2e/fixture/both-stylesheets.tsx`, whose test compares both stylesheets in a browser.
+
 ## Making a change
 
 1. **Open or find an issue first** for anything bigger than a typo, so we can agree on the approach before you put in the work.
