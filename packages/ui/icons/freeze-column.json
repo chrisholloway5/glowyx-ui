@@ -1,0 +1,11 @@
+{
+  "id": "freeze-column",
+  "title": "Freeze column",
+  "category": "layout",
+  "tags": ["spreadsheet", "pin", "scroll", "table"],
+  "shapes": [
+    { "role": "dot", "rect": [1.5, 3, 3, 18, 1] },
+    { "role": "body", "rect": [6.75, 3.75, 15, 16.5, 2.25] },
+    { "role": "cut", "line": [14.25, 8.25, 14.25, 15.75], "repeat": [3, 14.25, 12] }
+  ]
+}

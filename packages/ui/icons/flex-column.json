@@ -1,0 +1,13 @@
+{
+  "id": "flex-column",
+  "title": "Flex column",
+  "category": "layout",
+  "tags": ["css layout", "vertical", "direction", "items"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 7.5, 4.5, 1.5] },
+    { "role": "body", "rect": [3.75, 9.75, 7.5, 4.5, 1.5] },
+    { "role": "body", "rect": [3.75, 17.25, 7.5, 4.5, 1.5] },
+    { "role": "line", "line": [17.25, 2.25, 17.25, 21.75] },
+    { "role": "line", "points": [[14.25, 18.75], [17.25, 21.75], [20.25, 18.75]] }
+  ]
+}

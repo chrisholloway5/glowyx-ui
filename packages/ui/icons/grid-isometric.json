@@ -1,0 +1,16 @@
+{
+  "id": "grid-isometric",
+  "title": "Grid isometric",
+  "category": "layout",
+  "tags": ["3d drawing", "paper", "perspective", "guides"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 4.5], [22.5, 12], [12, 19.5], [1.5, 12]],
+      "r": 1,
+      "close": true
+    },
+    { "role": "cut", "line": [6.75, 8.25, 17.25, 15.75] },
+    { "role": "cut", "line": [17.25, 8.25, 6.75, 15.75] }
+  ]
+}
