@@ -1,0 +1,12 @@
+{
+  "id": "math-logarithm",
+  "title": "Math logarithm",
+  "category": "math",
+  "tags": ["log", "power", "calculate", "function"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 3.75, 2.25, 15.75] },
+    { "role": "line", "circle": [8.25, 12.75, 3] },
+    { "role": "line", "circle": [17.25, 12.75, 3] },
+    { "role": "line", "path": "M20.25 9.75v7.5a3 3 0 0 1-3 3h-1.5" }
+  ]
+}

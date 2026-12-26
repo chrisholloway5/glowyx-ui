@@ -1,0 +1,10 @@
+{
+  "id": "math-ratio",
+  "title": "Ratio",
+  "category": "math",
+  "tags": ["proportion", "scale", "a to b", "share"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["1:2", 12, 9] }
+  ]
+}

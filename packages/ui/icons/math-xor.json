@@ -1,0 +1,11 @@
+{
+  "id": "math-xor",
+  "title": "Circled plus",
+  "category": "math",
+  "tags": ["direct sum", "exclusive or", "logic", "operator"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9] },
+    { "role": "cut", "line": [3, 12, 21, 12] },
+    { "role": "cut", "line": [12, 3, 12, 21] }
+  ]
+}

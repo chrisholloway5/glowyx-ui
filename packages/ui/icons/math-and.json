@@ -1,0 +1,7 @@
+{
+  "id": "math-and",
+  "title": "Logical and",
+  "category": "math",
+  "tags": ["conjunction", "both", "boolean", "logic"],
+  "shapes": [{ "role": "line", "points": [[3.75, 20.25], [12, 3.75], [20.25, 20.25]] }]
+}

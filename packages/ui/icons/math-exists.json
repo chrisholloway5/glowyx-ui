@@ -1,0 +1,10 @@
+{
+  "id": "math-exists",
+  "title": "Math exists",
+  "category": "math",
+  "tags": ["logic", "sign", "there is", "quantifier"],
+  "shapes": [
+    { "role": "line", "points": [[5.25, 3.75], [18.75, 3.75], [18.75, 20.25], [5.25, 20.25]] },
+    { "role": "line", "line": [6.75, 12, 18.75, 12] }
+  ]
+}

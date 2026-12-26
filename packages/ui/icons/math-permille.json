@@ -1,0 +1,12 @@
+{
+  "id": "math-permille",
+  "title": "Math permille",
+  "category": "math",
+  "tags": ["thousand", "rate", "sign", "blood alcohol"],
+  "shapes": [
+    { "role": "line", "line": [15.75, 3.75, 3.75, 20.25] },
+    { "role": "body", "circle": [5.25, 6, 3] },
+    { "role": "body", "circle": [12, 18, 2.25] },
+    { "role": "body", "circle": [19.5, 18, 2.25] }
+  ]
+}

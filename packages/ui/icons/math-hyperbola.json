@@ -1,0 +1,12 @@
+{
+  "id": "math-hyperbola",
+  "title": "Math hyperbola",
+  "category": "math",
+  "tags": ["curve", "function", "asymptote", "graph"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 21.75, 12] },
+    { "role": "line", "line": [12, 2.25, 12, 21.75] },
+    { "role": "line", "path": "M15 2.25c0 5 1.75 6.75 6.75 6.75" },
+    { "role": "line", "path": "M9 21.75c0-5-1.75-6.75-6.75-6.75" }
+  ]
+}

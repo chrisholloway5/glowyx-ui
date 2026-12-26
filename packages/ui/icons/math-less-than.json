@@ -1,0 +1,7 @@
+{
+  "id": "math-less-than",
+  "title": "Math less than",
+  "category": "math",
+  "tags": ["smaller", "sign", "compare", "angle"],
+  "shapes": [{ "role": "line", "points": [[21.75, 5.25], [2.25, 12], [21.75, 18.75]] }]
+}
