@@ -53,3 +53,29 @@ test("asks the search with Enter, and asks nothing with an empty field @engines"
   await search(page).press("Enter");
   await expect(page).toHaveURL(/\/search\?q=day\+plan$/);
 });
+
+test("leaves no page alone in a row, however many there are", async ({ page }) => {
+  for (const width of [768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const count of [2, 3, 4, 5, 6, 7, 8, 10]) {
+      const popular = Array.from({ length: count }, (_, at) => ({
+        title: `Page ${at}`,
+        href: `/${at}`,
+      }));
+      await open(page, { popular });
+      const rows = await page
+        .getByRole("listitem")
+        .filter({ hasText: /^Page \d$/ })
+        .evaluateAll((all) => {
+          const byTop = new Map<number, number>();
+          for (const one of all) {
+            const { top, width: wide } = one.getBoundingClientRect();
+            byTop.set(Math.round(top), (byTop.get(Math.round(top)) ?? 0) + wide);
+          }
+          return [...byTop.values()];
+        });
+      const [first = 0] = rows;
+      expect(rows.at(-1), `${count} at ${width} px`).toBeGreaterThan(first * 0.6);
+    }
+  }
+});

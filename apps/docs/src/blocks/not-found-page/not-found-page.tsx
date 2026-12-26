@@ -2,11 +2,8 @@ import { cn } from "cn";
 import {
   Button,
   buttonVariants,
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemList,
-  ItemTitle,
+  LinkArea,
+  LinkOverlay,
   SearchField,
   Section,
   SectionDescription,
@@ -52,7 +49,7 @@ export interface NotFoundPageProps extends Omit<SectionProps, "title" | "childre
   address?: string;
   /** The pages that a mistyped address may have meant: all that you have, or those that matter. */
   pages?: readonly PageLink[];
-  /** The pages that most people look for. An empty list leaves them out. */
+  /** The pages that most people look for, up to ten. An empty list leaves them out. */
   popular?: readonly PageLink[];
   /** Pages that you took down on purpose. */
   removed?: readonly RemovedPage[];
@@ -67,6 +64,16 @@ export interface NotFoundPageProps extends Omit<SectionProps, "title" | "childre
   labels?: Partial<typeof ourLabels>;
   locale?: string;
 }
+
+/** As many columns as leave no page alone in a row: up to five stand side by side. */
+const columnsFor = (count: number) =>
+  count < 6 ? count : count % 5 === 0 ? 5 : count % 3 === 0 ? 3 : 4;
+const columns: Readonly<Record<number, string>> = {
+  2: "@5xl:grid-cols-2",
+  3: "@5xl:grid-cols-3",
+  4: "@5xl:grid-cols-4",
+  5: "@5xl:grid-cols-5",
+};
 
 /** The page for an address that leads nowhere: what was meant, a search, and the pages most people want. */
 export function NotFoundPage({
@@ -205,26 +212,33 @@ export function NotFoundPage({
             {picture}
           </div>
         )}
-        <div className="min-w-0 max-w-160 @5xl:col-span-7 @5xl:row-start-1">
-          {help}
-          {popular.length > 0 && (
-            <>
-              <SectionItemTitle className="mt-12">{labels.popular}</SectionItemTitle>
-              <ItemList className="-ms-3 mt-2 w-auto">
-                {popular.map(({ title: name, href, description: about }) => (
-                  <Item key={href} href={href}>
-                    <ItemContent>
-                      <ItemTitle lines={2}>{name}</ItemTitle>
-                      {about && <ItemDescription lines={2}>{about}</ItemDescription>}
-                    </ItemContent>
-                  </Item>
-                ))}
-              </ItemList>
-            </>
-          )}
-          {way}
-        </div>
+        <div className="min-w-0 max-w-160 @5xl:col-span-7 @5xl:row-start-1">{help}</div>
       </div>
+      {popular.length > 0 && (
+        <div className="mt-12 @5xl:mt-20">
+          <SectionItemTitle>{labels.popular}</SectionItemTitle>
+          <ul
+            className={cn(
+              "mt-4 grid grid-cols-1 @2xl:grid-cols-2 @2xl:gap-x-8 @5xl:gap-x-6",
+              columns[columnsFor(popular.length)],
+            )}
+          >
+            {popular.map(({ title: name, href, description: about }) => (
+              <LinkArea
+                key={href}
+                render={<li />}
+                className="min-w-0 border-border border-t py-4 @2xl:@max-5xl:last:odd:col-span-2"
+              >
+                <LinkOverlay href={href} tone="default" className="font-medium">
+                  {name}
+                </LinkOverlay>
+                {about && <p className="mt-1 text-pretty text-muted-foreground text-sm">{about}</p>}
+              </LinkArea>
+            ))}
+          </ul>
+        </div>
+      )}
+      {way}
     </Section>
   );
 }
