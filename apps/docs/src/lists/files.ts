@@ -5388,6 +5388,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
   "gradient-text": [
     "components/effects/gradient-text",
     "hooks/use-in-view",
+    "hooks/use-motion-scope",
     "hooks/use-page-visible",
   ],
   grid: ["components/ui/grid", "hooks/use-part", "lib/layout-props"],

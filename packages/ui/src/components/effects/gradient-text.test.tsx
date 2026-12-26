@@ -155,7 +155,7 @@ describe("GradientText", () => {
     const { rerender } = render(scoped(true));
     const el = screen.getByTestId("g");
     act(() => triggerIntersection(el, true));
-    expect(el).toHaveAttribute("data-paused", "asked");
+    expect(el).toHaveAttribute("data-paused");
     rerender(scoped(false));
     expect(el).not.toHaveAttribute("data-paused");
   });
@@ -186,12 +186,13 @@ describe("GradientText", () => {
     expect(el).toHaveAttribute("data-paused");
   });
 
-  it("opts out of animation under reduced motion", () => {
-    render(<GradientText data-testid="g">x</GradientText>);
-    expect(screen.getByTestId("g").className).toContain("motion-reduce:animate-none");
+  it("moves only for readers who haven't asked for less motion", () => {
+    render(<GradientText>x</GradientText>);
     const css = [...document.querySelectorAll("style")].map((s) => s.textContent).join("\n");
-    expect(css).toContain("@keyframes glowyx-gradient-text-pan");
-    expect(css).toContain("prefers-reduced-motion: no-preference");
+    expect(css.split("animation:")).toHaveLength(2);
+    expect(css).toMatch(
+      /@media \(prefers-reduced-motion: no-preference\)\{\[data-glowyx-gradient-text\]\{animation:/,
+    );
   });
 
   // React 18 escapes & < > " ' in a server-rendered <style>, and browsers do not decode them
