@@ -500,6 +500,17 @@ describe("words", () => {
     expect(line(await fieldOf("textarea"))).toBe(20);
   });
 
+  it("in an empty field are there only where its sheet shows them", async () => {
+    const field = { text: "Name", placeholder: true, width: 36, height: 17 };
+    const drawn = async (color: string) => {
+      const from = page();
+      const box = from.box([0, 0, 200, 40], { look: fill }, [], { tag: "input", field });
+      return (await layersOf(from, from.hint(box, { color }))).kit;
+    };
+    expect((await drawn("rgb(9, 9, 9)")).children).toHaveLength(1);
+    expect((await drawn("rgba(0, 0, 0, 0)")).children).toEqual([]);
+  });
+
   it("keep their side and how see-through they are when what is around them is no layer", async () => {
     const from = page();
     const shy = from.box([0, 0, 100, 20], { look: { opacity: "0.5", "text-align": "right" } }, [
@@ -529,6 +540,19 @@ describe("words", () => {
           ? node.children.flatMap(texts)
           : [];
     expect(texts(kit).sort()).toEqual(["one", "two"]);
+  });
+
+  it("stay one text where a mark has several boxes on one line, as in a sentence that reads by itself", async () => {
+    const from = page();
+    const words = from.text("Ana approved", [0, 1, 80]);
+    const mark = {
+      ...from.box([0, 0, 80, 18], { look: { display: "inline", ...fill } }, [words]),
+      pieces: [[0, 0, 24, 18] as Rect, [24, 0, 56, 18] as Rect],
+    };
+    const { kit } = await layersOf(from, from.box([0, 0, 90, 20], {}, [mark]));
+    const [kid] = kit.children;
+    expect(kit.children).toHaveLength(1);
+    expect(kid).toMatchObject({ children: [{ runs: [{ text: "Ana approved" }] }] });
   });
 });
 

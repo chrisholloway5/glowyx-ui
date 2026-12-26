@@ -152,6 +152,20 @@ const familyOf = (css: string): KitRun["family"] => {
   return /serif/.test(first) && !/sans/.test(first) ? "serif" : "sans";
 };
 
+/** The boxes of an element that a line breaks in. Where a part of a line reads by itself, it has a box of its own there. */
+function joined(boxes: readonly Rect[]): Rect[] {
+  const all: Rect[] = [];
+  for (const box of boxes) {
+    const before = all.at(-1);
+    const isSame =
+      before && Math.abs(before[1] - box[1]) < 0.6 && Math.abs(before[3] - box[3]) < 0.6;
+    const [first, last] = before && before[0] > box[0] ? [box, before] : [before ?? box, box];
+    if (isSame && last[0] - first[0] - first[2] < 0.6) all[all.length - 1] = union([before, box]);
+    else all.push(box);
+  }
+  return all;
+}
+
 /** What a sheet says of a size, in one word. */
 function saidOf(look: Look, name: "width" | "height"): Said {
   const text = said(look.light, name);
@@ -1022,8 +1036,9 @@ export class Drafter {
 
   /** An element that a line of text breaks in: a box on each line, with the words that stand there. */
   #pieces(raw: RawBox): RawBox[] {
-    const { pieces, ...whole } = raw;
-    if (!pieces || this.look(raw.key).of("display") !== "inline") return [raw];
+    const { pieces: all, ...whole } = raw;
+    const pieces = all && joined(all);
+    if (!pieces || pieces.length < 2 || this.look(raw.key).of("display") !== "inline") return [raw];
     if (!raw.kids.every((kid) => this.#isPlain(kid))) {
       // One that shows nothing itself may break wherever it does.
       if (this.paints(this.look(raw.key), raw.box)) this.#odd("a box on several lines");
@@ -1075,8 +1090,12 @@ export class Drafter {
     );
     if (!draft) return [];
     const [run] = draft.runs;
-    const colour = placeholder ? this.look(`${raw.key}::placeholder`).colour("color") : undefined;
-    if (run && colour) run.fill = colour;
+    if (placeholder) {
+      const colour = this.look(`${raw.key}::placeholder`).colour("color");
+      // Some fields say what to write only when nothing else does.
+      if (!colour) return [];
+      if (run) run.fill = colour;
+    }
     return [{ ...draft, said: ["full", "auto"], ...(!area && width > wide + 0.6 && { cut: 1 }) }];
   }
 

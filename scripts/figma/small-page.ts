@@ -105,6 +105,12 @@ export class SmallPage {
     return box;
   }
 
+  /** How the words look that an empty field says by itself. */
+  hint(field: RawBox, look: Said): RawBox {
+    this.#drawn.set(`${field.key}::placeholder`, { look });
+    return field;
+  }
+
   /** Words on one line, whose letters are as high as a browser finds Inter's at 14 pixels. */
   text(
     text: string,
