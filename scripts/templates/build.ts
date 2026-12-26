@@ -42,10 +42,13 @@ function rootOfAll(): string {
   return folder;
 }
 
+/** Its address on a host, where our site may stand below a path itself. */
+const addressOf = (id: string) => `${process.env.DOCS_BASE_PATH ?? ""}${pathOf(id)}`;
+
 /** In place of the template's own, which leaves all this to whoever puts it online. */
 const config = (id: string) => `export default ${JSON.stringify({
   output: "export",
-  basePath: pathOf(id),
+  basePath: addressOf(id),
   trailingSlash: true,
   images: { unoptimized: true },
   turbopack: { root: rootOfAll() },
@@ -124,7 +127,7 @@ export async function buildTemplate(id: string): Promise<string> {
   // Next takes this one before the template's next.config.ts, which stays for the check of its types.
   writeFileSync(join(folder, "next.config.mjs"), config(id));
   await run("node_modules/next/dist/bin/next", ["build"], folder, {
-    NEXT_PUBLIC_BASE_PATH: pathOf(id),
+    NEXT_PUBLIC_BASE_PATH: addressOf(id),
   });
   // Next adds what it misses there, and would also change the file of whoever begins with the template.
   const [own, now] = [join(repo, folderOf(id)), folder].map((place) =>

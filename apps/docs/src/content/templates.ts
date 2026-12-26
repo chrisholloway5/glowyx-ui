@@ -5,6 +5,24 @@ import { GITHUB_URL } from "./site.ts";
 
 type Template = Pick<TemplateItem, "id" | "since">;
 
+/** The piece with every value of a setting of a template's look, whose file its stylesheet imports. */
+export const presetOf: Readonly<
+  Record<Exclude<keyof TemplateItem["look"]["settings"], "theme" | "wireframe">, string>
+> = {
+  brand: "preset-brand",
+  gray: "preset-gray",
+  corners: "preset-radius",
+  density: "preset-density",
+  depth: "preset-shadow",
+  fields: "preset-field",
+  focus: "preset-focus",
+  motion: "preset-motion",
+  text: "preset-text",
+  night: "preset-night",
+  contrast: "mode-contrast",
+  signals: "mode-signals",
+};
+
 function isBefore(a: string, b: string): boolean {
   const [first, second] = [a, b].map((version) => version.split(".").map(Number));
   const at = second?.findIndex((number, index) => number !== first?.[index]) ?? -1;
@@ -24,6 +42,10 @@ export const startCommand = (item: Template) =>
 /** Where it stands as a site of its own. */
 export const liveHref = ({ id }: Pick<Template, "id">) => `/templates/${id}/`;
 export const zipHref = ({ id }: Pick<Template, "id">) => `/templates/${id}.zip`;
+
+/** What the picture of one of its pages is named after: "software-site-page-pricing". The first page stands for all. */
+export const pagePicture = (id: string, path: string) =>
+  path === "/" ? id : `${id}-page-${path.split("/").filter(Boolean).join("-")}`;
 
 /** The sentence on the page of a template that npm doesn't have the package for. */
 export const notOutYet = ({ since }: Template) =>

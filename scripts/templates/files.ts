@@ -6,6 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { FontItem, TemplateItem } from "../../apps/docs/src/content/item.ts";
+import { presetOf } from "../../apps/docs/src/content/templates.ts";
 import { cssSnippet, fontUses } from "../../apps/docs/src/site/fonts/install.ts";
 import { fontFallbackCss } from "../../packages/ui/src/lib/font-fallbacks.ts";
 import { BLOCKS, blockFiles, byPath, type Library } from "../items/library.ts";
@@ -21,6 +22,7 @@ export const BASE = "scripts/templates/base";
  */
 export const SHARED_FILES: readonly string[] = [
   ".gitignore",
+  "LICENSE",
   "app/robots.ts",
   "app/share/[picture]/route.tsx",
   "app/sitemap.ts",
@@ -50,22 +52,6 @@ const ALWAYS_TO_BUILD = [
   "tailwindcss",
   "typescript",
 ];
-
-/** The file in glowyx-ui/themes/ that holds every value of a setting. */
-const SHEETS: Readonly<Record<Exclude<keyof Settings, "theme" | "wireframe">, string>> = {
-  brand: "preset-brand",
-  gray: "preset-gray",
-  corners: "preset-radius",
-  density: "preset-density",
-  depth: "preset-shadow",
-  fields: "preset-field",
-  focus: "preset-focus",
-  motion: "preset-motion",
-  text: "preset-text",
-  night: "preset-night",
-  contrast: "mode-contrast",
-  signals: "mode-signals",
-};
 
 /** Where the code is that a template may get as a file of its own. */
 const LIB = "packages/ui/src/lib";
@@ -188,7 +174,9 @@ ${[...fontsOf(library, pairing).standIns.values()].map(({ css }) => css).join(""
 
 function lookCss(library: Library, settings: Settings, pairing: FontItem): string {
   const { uses, standIns } = fontsOf(library, pairing);
-  const sheets = Object.keys(settings).flatMap((key) => SHEETS[key as keyof typeof SHEETS] ?? []);
+  const sheets = Object.keys(settings).flatMap(
+    (key) => presetOf[key as keyof typeof presetOf] ?? [],
+  );
   return `/* Every value of the settings in content/look.ts. */
 ${sheets.map((sheet) => `@import "glowyx-ui/themes/${sheet}.css";\n`).join("")}
 /* The fonts, ${pairing.title}. Others: https://glowyx-ui.com/docs/fonts/ */
