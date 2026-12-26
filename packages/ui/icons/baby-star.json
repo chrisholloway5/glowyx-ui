@@ -1,0 +1,14 @@
+{
+  "id": "baby-star",
+  "title": "Baby with star",
+  "category": "people",
+  "tags": [
+    "favorite baby",
+    "featured baby",
+    "best baby",
+    "rate baby",
+    "favorite infant",
+    "featured infant"
+  ],
+  "shapes": [{ "part": "baby-beside" }, { "part": "badge-star" }]
+}
