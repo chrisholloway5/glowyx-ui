@@ -65,7 +65,7 @@ it("knows a page's kind by its address", () => {
     "alone",
     "list",
     "list",
-    "list",
+    "icons",
     "guide",
     "tool",
   ]);
@@ -184,7 +184,7 @@ describe("judge", () => {
       weights({
         late: new Map([
           ["search/components.json", 60_000],
-          ["search/icons.json", 41_000],
+          ["search/fonts.json", 41_000],
           ["search/texts.json", 60_000],
           ["code/ours/a.tsx.json", 59_000],
           ["code/ours/b.tsx.json", 61_000],
