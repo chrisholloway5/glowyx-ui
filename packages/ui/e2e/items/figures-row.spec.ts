@@ -101,8 +101,10 @@ test("the whole tile opens it, and is one stop for the Tab key", async ({ page, 
   await page.mouse.click(box.x + box.width - 40, box.y + box.height - 6);
   await expect(page).toHaveURL(/#income$/);
   // It is one stop: from its name the next one is that of the next tile.
+  // Safari's Tab leaves links out unless people set it otherwise, and no key reaches one in Playwright's WebKit.
+  if (browserName === "webkit") return;
   await page.getByRole("link", { name: "Income" }).focus();
-  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Average time to finish" })).toBeFocused();
 });
 
