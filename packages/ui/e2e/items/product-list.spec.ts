@@ -55,6 +55,94 @@ test("on a phone the filters wait for their button, which says how many there wi
   await expect(page.getByRole("button", { name: "Filter (1)" })).toBeFocused();
 });
 
+test("Back shuts the filters on a phone and leaves the list alone, and then takes off a filter", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await openPiece(page, show);
+  const panel = page.getByRole("dialog", { name: "Filter" });
+  const open = async (name: string) => {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(panel).toBeVisible();
+  };
+  await open("Filter");
+  await panel.getByRole("checkbox", { name: /^Lamps/ }).click();
+  await panel.getByRole("button", { name: "Show 5 products" }).click();
+  await expect(panel).toBeHidden();
+  await expect.poll(() => queryOf(page, "department")).toEqual(["lamps"]);
+
+  await open("Filter (1)");
+  await panel.getByRole("checkbox", { name: /^Charcoal/ }).click();
+  await page.goBack();
+  await expect(panel).toBeHidden();
+  expect(await names(page)).toHaveLength(5);
+  expect(queryOf(page, "department")).toEqual(["lamps"]);
+  await expect(page.getByRole("button", { name: "Filter (1)" })).toBeFocused();
+
+  // Shut by a key it leaves nothing behind, so the next Back is for the filter.
+  await open("Filter (1)");
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect.poll(() => page.evaluate(() => history.state?.productListPanel)).toBeUndefined();
+  await page.goBack();
+  await expect.poll(() => names(page)).toHaveLength(12);
+  expect(queryOf(page, "department")).toEqual([]);
+});
+
+test("a change made far down leads to the start of the list, below the bar", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 });
+  await openPiece(page, show);
+  const top = () => goods(page).evaluate((list) => list.getBoundingClientRect().top);
+  const barAt = async () => {
+    const box = await page.getByRole("button", { name: /^Filter/ }).boundingBox();
+    return (box?.y ?? 0) + (box?.height ?? 0);
+  };
+  const goDown = async () => {
+    await page.getByRole("button", { name: "Show more" }).scrollIntoViewIfNeeded();
+    expect(await top()).toBeLessThan(-500);
+  };
+  await goDown();
+  await page.getByRole("button", { name: "Filter" }).click();
+  const panel = page.getByRole("dialog", { name: "Filter" });
+  await panel.getByRole("checkbox", { name: /^In stock/ }).click();
+  await panel.getByRole("button", { name: /^Show \d+ products/ }).click();
+  await expect(panel).toBeHidden();
+  await expect.poll(top).toBeGreaterThanOrEqual(await barAt());
+  await expect.poll(top).toBeLessThan(200);
+  // The order, too.
+  await goDown();
+  await page.getByRole("combobox", { name: "Sort by" }).click();
+  await page.getByRole("option", { name: "Lowest price first" }).click();
+  await expect.poll(top).toBeGreaterThanOrEqual(await barAt());
+  await expect.poll(top).toBeLessThan(200);
+});
+
+test("the button of the filters keeps its number while the panel shuts", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 780 });
+  await openPiece(page, show);
+  await page.getByRole("button", { name: "Filter" }).click();
+  const panel = page.getByRole("dialog", { name: "Filter" });
+  await panel.getByRole("checkbox", { name: /^Lamps/ }).click();
+  const button = panel.getByRole("button", { name: "Show 5 products" });
+  await button.evaluate((element) => {
+    const seen = new Set([element.textContent]);
+    Object.assign(window, { seen });
+    new MutationObserver(() => seen.add(element.textContent)).observe(element, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+  });
+  await button.click();
+  await expect(panel).toBeHidden();
+  expect(await page.evaluate(() => [...(window as unknown as { seen: Set<string> }).seen])).toEqual(
+    ["Show 5 products"],
+  );
+});
+
 test("the bar with Filter and the order stays in sight, and two cards fit beside each other at 320 px", async ({
   page,
 }) => {

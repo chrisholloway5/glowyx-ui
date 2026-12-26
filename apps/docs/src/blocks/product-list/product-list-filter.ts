@@ -52,6 +52,13 @@ const among = (filters: ProductFiltersValue, name: string) =>
 export const isOn = (chosen: ProductFiltersValue[string]) =>
   isRange(chosen) ? chosen.some((end) => end !== null) : (chosen?.length ?? 0) > 0;
 
+/** How many filters are on, as many as there are chips for them: two colours are two, a price is one. */
+export const countOn = (filters: ProductFiltersValue) =>
+  Object.values(filters).reduce(
+    (sum, chosen) => sum + (isRange(chosen) ? Number(isOn(chosen)) : (chosen?.length ?? 0)),
+    0,
+  );
+
 /**
  * The variants of a product that are as the filters say, all of them at once: with "blue" and "M" a coat
  * that is there in blue, and in M only in green, isn't one of them. None means it isn't in the list.
@@ -163,6 +170,12 @@ const priceField: AddressField<ProductFilterRange> = addressField.custom<Product
   },
 );
 
+/** "At least four stars" takes the place of "at least four and a half": both at once say nothing more. */
+const ratingField: AddressField<string[]> = addressField.custom<string[]>([], {
+  parse: (text) => (Number(text) > 0 ? [text] : undefined),
+  format: ([least = ""]) => least,
+});
+
 /** What this list keeps in the address, so that Back, a reload and a link that is passed on show the same. */
 export const fieldsFor = (groups: readonly OptionGroup[]) => ({
   department: addressField.list([]),
@@ -171,7 +184,7 @@ export const fieldsFor = (groups: readonly OptionGroup[]) => ({
     AddressField<string[]>
   >),
   price: priceField,
-  rating: addressField.list([]),
+  rating: ratingField,
   stock: addressField.list([]),
   sort: addressField.choice(orders, "suggested"),
   page: addressField.integer(1),

@@ -76,6 +76,7 @@ import {
   step as ourStep,
 } from "./product-list-data";
 import {
+  countOn,
   countWith,
   type Found,
   fieldsFor,
@@ -86,6 +87,7 @@ import {
   stopsUpTo,
   strictest,
 } from "./product-list-filter";
+import { useBackShuts, useListStart } from "./product-list-view";
 
 export interface ProductListBrowseProps {
   /** Cards in columns, or things that stand on boards in their own sizes. */
@@ -145,12 +147,26 @@ export function ProductListBrowse({
   }, [groups]);
   const [state, setState] = useAddressState(fields, { history: "push", resets, initial: search });
   const { sort, page, ...filters } = state;
-  const [draft, setDraft] = useState<ProductFiltersValue>(filters);
+  // What is chosen in the panel is a draft of what applies. When that changes, it has had its day.
+  const base = JSON.stringify(filters);
+  const [drafted, setDraft] = useState<{ base: string; value: ProductFiltersValue }>({
+    base,
+    value: filters,
+  });
+  const draft = drafted.base === base ? drafted.value : filters;
+  const [isOpen, setOpen] = useState(false);
+  const keepEntry = useBackShuts(isOpen, setOpen);
+  const { start, ask, hold } = useListStart();
 
   const found = find(products, filters, groups, sort);
   const shown = found.slice(0, page * step);
-  const change = (next: ProductFiltersValue) =>
-    setState({ ...next, price: (next.price as ProductFilterRange | undefined) ?? [null, null] });
+  const change = (next: ProductFiltersValue, history: "push" | "replace" = "push") => {
+    ask();
+    setState(
+      { ...next, price: (next.price as ProductFilterRange | undefined) ?? [null, null] },
+      { history },
+    );
+  };
   const { restore, remember } = useListPlace({
     // Only a key of the browser's memory: it doesn't show, so it may differ from the server's.
     key: `${globalThis.location?.pathname ?? ""}${writeAddress(fields, { ...state, page: 1 })}`,
@@ -165,7 +181,7 @@ export function ProductListBrowse({
       ),
     [products],
   );
-  const inUse = Object.values(filters).filter(isOn).length;
+  const inUse = countOn(filters);
   const kinds = departments.filter(({ id }) => products.some(({ category }) => category === id));
   const nameOf = (group: string) =>
     ({ department: labels.department, price: labels.price, rating: labels.rating })[group] ??
@@ -248,7 +264,10 @@ export function ProductListBrowse({
           )}
         </ProductFilterGroup>
         {stars.length > 0 && (
-          <ProductFilterGroup name="rating" label={labels.rating}>
+          <ProductFilterGroup name="rating" label={labels.rating} type="single">
+            <ProductFilterOption value="" count={count("rating", "")}>
+              {labels.anyRating}
+            </ProductFilterOption>
             {stars.map((least) => (
               <ProductFilterOption
                 key={least}
@@ -386,9 +405,9 @@ export function ProductListBrowse({
       loaded={shown.length}
       total={found.length}
       hasMore={shown.length < found.length}
-      resetKey={JSON.stringify(filters) + sort}
+      resetKey={base + sort}
       // A link until the script runs, so that people without it and search engines get on.
-      href={writeAddress(fields, { ...state, page: page + 1 }) || "?"}
+      href={writeAddress(fields, { ...state, page: page + 1 }, search) || "?"}
       // Back leads to the page before, and not through every press here.
       onLoadMore={async () => setState({ page: page + 1 }, { history: "replace" })}
       labels={labels.more}
@@ -400,7 +419,7 @@ export function ProductListBrowse({
     <MoneyProvider currency={currency} locale={locale}>
       <ProductFilters
         value={filters}
-        onValueChange={change}
+        onValueChange={(next) => change(next)}
         results={found.length}
         locale={locale}
         labels={labels.filters}
@@ -419,7 +438,10 @@ export function ProductListBrowse({
             {groupsFor(filters)}
           </div>
         )}
-        <div className="min-w-0">
+        <div
+          ref={start}
+          className="min-w-0 scroll-mt-(--glowyx-sticky-top,var(--glowyx-inset-top,0px))"
+        >
           <div
             className={cn(
               "mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 noscript:hidden",
@@ -428,7 +450,17 @@ export function ProductListBrowse({
               place === "side" && "@4xl:static",
             )}
           >
-            <Drawer onOpenChange={() => setDraft(filters)}>
+            <Drawer
+              open={isOpen}
+              onOpenChange={(next) => {
+                if (next) {
+                  setDraft({ base, value: filters });
+                  hold(true);
+                }
+                setOpen(next);
+              }}
+              onOpenChangeComplete={(isThere) => !isThere && hold(false)}
+            >
               <DrawerTrigger
                 render={
                   <Button
@@ -444,8 +476,11 @@ export function ProductListBrowse({
                 <ProductFilters
                   mode="apply"
                   value={filters}
-                  onValueChange={change}
-                  onDraftChange={setDraft}
+                  onValueChange={(next) => {
+                    keepEntry();
+                    change(next, "replace");
+                  }}
+                  onDraftChange={(value) => setDraft({ base, value })}
                   results={find(products, draft, groups, "suggested").length}
                   locale={locale}
                   labels={labels.filters}
@@ -470,7 +505,11 @@ export function ProductListBrowse({
             <Select
               items={orders.map((value) => ({ value, label: labels.sorts[value] }))}
               value={sort}
-              onValueChange={(next) => next && setState({ sort: next })}
+              onValueChange={(next) => {
+                if (!next) return;
+                ask();
+                setState({ sort: next });
+              }}
             >
               <SelectTrigger aria-label={labels.sort} className="w-auto min-w-0 max-w-full">
                 <SelectValue />

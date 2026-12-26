@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { sampleProducts } from "glowyx-ui";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
 import { ProductList } from "./product-list";
@@ -168,6 +169,85 @@ describe("the list", () => {
     await user.click(way);
     expect(names().length).toBeGreaterThan(0);
     expect(document.activeElement).not.toBe(document.body);
+  });
+
+  it("puts beside each filter what there will be with it, once two others are set", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ProductList options={["Size", "Colour"]} />);
+    await user.click(side().getByRole("checkbox", { name: /^In stock/ }));
+    await user.click(side().getByRole("radio", { name: /^4 stars/ }));
+    const total = () => Number.parseInt(container.querySelector("p.grow")?.textContent ?? "", 10);
+    const among = total();
+    const seen = new Set<string>();
+    for (const role of ["checkbox", "radio"] as const) {
+      const named = new Map<Element, string>();
+      const all = side().getAllByRole(role, { name: (name, box) => !!named.set(box, name) });
+      for (const box of all) {
+        const name = named.get(box) ?? "";
+        const isOff = box.getAttribute("aria-checked") === "false";
+        const count = Number(/(\d+)(?: products?)?$/.exec(name)?.[1]);
+        // Without a product it can't be put on.
+        if (!isOff || count === 0) continue;
+        await user.click(box);
+        expect(total(), name).toBe(count);
+        seen.add(name);
+        const again = role === "radio" ? side().getByRole("radio", { name: /^4 stars/ }) : box;
+        await user.click(again);
+        expect(total()).toBe(among);
+      }
+    }
+    // Departments, sizes, colours, and the other stars.
+    expect(seen.size).toBeGreaterThan(20);
+  }, 60_000);
+
+  it("takes one number of stars after the other, and all of them again", async () => {
+    const user = userEvent.setup();
+    render(<ProductList />);
+    const all = names().length;
+    await user.click(side().getByRole("radio", { name: /^4.5 stars/ }));
+    await user.click(side().getByRole("radio", { name: /^4 stars/ }));
+    const chips = () => screen.queryAllByRole("button", { name: /^Remove filter/ });
+    expect(chips().map((chip) => chip.textContent)).toEqual(["4 stars and more"]);
+    await user.click(side().getByRole("radio", { name: /^Any rating/ }));
+    expect(chips()).toHaveLength(0);
+    expect(names()).toHaveLength(all);
+  });
+
+  it("counts on its button what is on, each as its chip", async () => {
+    const user = userEvent.setup();
+    render(<ProductList filters="drawer" />);
+    await user.click(screen.getByRole("button", { name: "Filter" }));
+    const panel = within(screen.getByRole("dialog"));
+    await user.click(panel.getByRole("checkbox", { name: /^Moss/ }));
+    await user.click(panel.getByRole("checkbox", { name: /^Clay/ }));
+    await user.click(panel.getByRole("button", { name: /^Show \d+ products/ }));
+    expect(await screen.findByRole("button", { name: "Filter (2)" })).toBeDefined();
+    expect(screen.getAllByRole("button", { name: /^Remove filter/ })).toHaveLength(2);
+  });
+
+  it("leads without a script to the next page of the same address", () => {
+    const html = renderToString(<ProductList search={{ q: "wool", stock: "yes", page: "2" }} />);
+    const page = new DOMParser().parseFromString(html, "text/html");
+    expect(page.querySelector("a[rel=next]")?.getAttribute("href")).toBe(
+      "?q=wool&stock=yes&page=3",
+    );
+  });
+
+  it("forgets what was chosen in the panel when Back changes the list below it", async () => {
+    const user = userEvent.setup();
+    render(<ProductList products={clothes} filters="drawer" />);
+    await user.click(screen.getByRole("button", { name: "Filter" }));
+    await user.click(screen.getByRole("checkbox", { name: /^Plum/ }));
+    await user.click(screen.getByRole("button", { name: "Show 1 product" }));
+    await user.click(await screen.findByRole("button", { name: "Filter (1)" }));
+    await user.click(screen.getByRole("checkbox", { name: /^Moss/ }));
+    expect(screen.queryByRole("button", { name: "Show 1 product" })).toBeNull();
+    // First Back shuts the panel, and the list stays as it was.
+    history.back();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(names()).toEqual(["Small shoulder bag"]);
+    await user.click(screen.getByRole("button", { name: "Filter (1)" }));
+    expect(screen.getByRole("button", { name: "Show 1 product" })).toBeDefined();
   });
 
   it("says that a department is empty, without a filter to blame", () => {

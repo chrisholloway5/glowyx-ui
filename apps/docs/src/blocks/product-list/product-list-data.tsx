@@ -77,6 +77,7 @@ export const labels = {
   priceFrom: (price: string) => `From ${price}`,
   priceBetween: (from: string, to: string) => `${from} to ${to}`,
   rating: "Rating",
+  anyRating: "Any rating",
   stars: (least: number) => `${least} stars and more`,
   stock: "Availability",
   inStock: "In stock",
