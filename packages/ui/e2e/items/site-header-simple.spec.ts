@@ -33,6 +33,44 @@ for (const align of ["start", "center", "end"]) {
   });
 }
 
+const words = (all: string) => all.split(" ").map((label, n) => ({ label, href: `/${n}` }));
+const bars = {
+  "wide letters": {
+    links: words("Membership Community Commercial Workshops Programme Management"),
+  },
+  capitals: { links: words("PRODUCTS CUSTOMERS PRICING COMPANY COMMUNITY") },
+  German: { links: words("Veranstaltungen Preise Schwimmkurse Wohnungen Anmeldung Wohnmobile") },
+  Russian: { links: words("Компания Документация Возможности Мероприятия Программы Цены") },
+  Japanese: { links: words("製品情報 料金プラン 導入事例 サポート 会社概要") },
+  "more than fit": {
+    links: words("Department ".repeat(14).trim()).map(({ href }) => ({
+      label: `Department ${href}`,
+      href,
+    })),
+  },
+  "a narrow row": {
+    width: "md",
+    links: words("Documentation Integrations Customers Enterprise Community"),
+  },
+  "no links": {
+    links: [],
+    signIn: { label: "Anmelden", href: "/in" },
+    start: { label: "Kostenlos registrieren", href: "/new" },
+  },
+};
+test("keeps one row whatever the words are", async ({ page }) => {
+  for (const [name, props] of Object.entries(bars)) {
+    await openPiece(page, show, { props });
+    const header = page.locator("header");
+    for (const width of [320, 390, 576, 672, 768, 864, 960, 1120, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect((await header.boundingBox())?.height, `${name}, ${width}`).toBeLessThan(70);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(wide, `${name}, ${width}`).toBe(0);
+    }
+  }
+});
+
 test("closes its sheet when the window grows", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openPiece(page, show);
@@ -52,5 +90,6 @@ test("without scripts has all links in a phone's bar, and no button that does no
   const still = await withoutScripts(browser, page);
   await expect(still.locator("header nav a:visible")).toHaveCount(5);
   await expect(still.getByRole("button", { name: "Menu" })).toBeHidden();
+  await expect(still.getByRole("link", { name: "Sign in" })).toBeVisible();
   await still.context().close();
 });

@@ -77,3 +77,45 @@ it("gives long words more room before it writes them in the bar", () => {
   expect(widths[1]).toBeGreaterThan(widths[0] as number);
   expect(widths[2]).toBeGreaterThan(widths[0] as number);
 });
+
+/** The width of the bar from which the links stand in it, or none if they never do. */
+const linksFrom = () => {
+  const { className } = screen.getByRole("navigation", { name: "Main" });
+  if (/(?:^|\s)hidden(?:\s|$)/.test(className)) return undefined;
+  return Number(className.match(/(?:^|\s)@max-\[(\d+)rem\]\/bar:hidden/)?.[1]);
+};
+
+it("keeps more links than any bar has room for in the sheet, and the quiet button in the bar", () => {
+  const links = Array.from({ length: 14 }, (_, n) => ({ label: `Department ${n}`, href: `/${n}` }));
+  render(<SiteHeaderSimple links={links} />);
+  expect(linksFrom()).toBeUndefined();
+  expect(screen.getByRole("button", { name: "Menu" }).className).not.toMatch(/\/bar:hidden/);
+  expect(inBar("Sign in")?.className).toContain("@max-[48rem]/bar:hidden");
+});
+
+it("leaves a wide logo and words in capitals the room that they take", () => {
+  render(<SiteHeaderSimple />);
+  const usual = linksFrom() as number;
+  cleanup();
+  render(<SiteHeaderSimple logoWidth={17} />);
+  expect(linksFrom()).toBeGreaterThan(usual);
+  cleanup();
+  const loud = data.links.map(({ label, href }) => ({ label: label.toUpperCase(), href }));
+  render(<SiteHeaderSimple links={loud} />);
+  expect(linksFrom()).toBeGreaterThan(usual);
+});
+
+it("has a sheet without links where two long buttons don't fit on a phone", async () => {
+  const signIn = { label: "Anmelden", href: "/in" };
+  const start = { label: "Kostenlos registrieren", href: "/new" };
+  render(<SiteHeaderSimple links={[]} signIn={signIn} start={start} />);
+  expect(inBar("Anmelden")?.className).toMatch(/@max-\[\d+rem\]\/bar:hidden/);
+  fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+  const sheet = await screen.findByRole("dialog");
+  expect(within(sheet).queryByRole("navigation")).toBeNull();
+  expect(
+    within(sheet)
+      .getAllByRole("link")
+      .map((link) => link.textContent),
+  ).toEqual(["Anmelden", "Kostenlos registrieren"]);
+});

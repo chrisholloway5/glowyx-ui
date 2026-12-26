@@ -29,6 +29,8 @@ export interface SiteHeaderSimpleProps extends Omit<NavbarProps, "children"> {
   brand?: ReactNode;
   /** Where the logo leads. */
   home?: string;
+  /** How wide the logo is, in rem. The links have the room that it leaves. Default 8, which is 128 px. */
+  logoWidth?: number;
   links?: readonly HeaderLink[];
   /** Where the links stand: after the logo, in the middle, or beside the buttons. */
   align?: "start" | "center" | "end";
@@ -58,6 +60,12 @@ const steps = [
   { from: 80, links: "@max-[80rem]/bar:hidden", menu: "@[80rem]/bar:hidden" },
 ] as const;
 
+/** More links than any bar has room for stay in the sheet at every width. */
+const never = { links: "hidden", menu: "" };
+
+/** How wide the row gets for each `width` of Navbar, in rem. It counts as well, not only the window. */
+const widest = { prose: 34, sm: 40, md: 56, lg: 72, xl: 90, full: 90 } as const;
+
 /** The same for the button beside the logo on a phone. In the sheet it is always. */
 const buttonSteps = [
   { from: 22, button: "@max-[22rem]/bar:hidden" },
@@ -65,39 +73,53 @@ const buttonSteps = [
   { from: 32, button: "@max-[32rem]/bar:hidden" },
 ] as const;
 
-/** About how wide a word is in the bar, in rem. A letter of Chinese, Japanese or Korean is as wide as two. */
+/** How wide letters are, in parts of the font's size: an i, an M, a Chinese letter, a capital, all others. */
+const letters: readonly [RegExp, number][] = [
+  [/[\s.,:;'’!|()ijlfrtIїі]/, 0.35],
+  [/[mwMW@&ШЩЖЮЫФМшщжюыфмώω]/, 0.9],
+  [/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/, 1.02],
+  [/\p{Lu}/u, 0.7],
+  [/[\u0370-\u04ff]/, 0.6],
+  [/./su, 0.57],
+];
+
+/** About how wide a word is in the bar, in rem. */
 const widthOf = ({ label }: HeaderLink) =>
-  label.replace(/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/g, "xx").length * 0.43;
+  0.875 *
+  Array.from(label).reduce(
+    (sum, letter) => sum + (letters.find(([kind]) => kind.test(letter))?.[1] ?? 0),
+    0,
+  );
 
 /**
  * Whether all links fit goes by their words, not by the kind of device. It is worked out here and not
  * measured in the browser, so a server writes the same bar, and nothing in it changes when the script comes.
  */
 function roomFor({
+  logo,
   links,
   align,
   actions,
   hasTools,
 }: {
+  logo: number;
   links: readonly HeaderLink[];
   align: "start" | "center" | "end";
   actions: readonly HeaderLink[];
   hasTools: boolean;
 }) {
-  // The logo, the page's two edges, and what a link and a button have around their words.
-  const logo = 8;
-  const edges = 4;
+  // Beside the logo: what a link and a button have around their words.
   const middle = links.reduce((sum, link) => sum + widthOf(link) + 1.75, 0);
   const end = actions.reduce((sum, link) => sum + widthOf(link) + 2.5, hasTools ? 3 : 0);
   // Links in the middle need as much on one side as on the other.
-  const need = edges + middle + 2.5 + (align === "center" ? 2 * Math.max(logo, end) : logo + end);
-  return steps.find(({ from }) => from >= need) ?? steps[steps.length - 1];
+  return middle + 2.5 + (align === "center" ? 2 * Math.max(logo, end) : logo + end);
 }
 
 /** The bar on top of a website: a logo, a handful of links, two buttons. On a phone a sheet has the links. */
 export function SiteHeaderSimple({
   brand = ourBrand,
   home = "/",
+  logoWidth = 8,
   links = ourLinks,
   align = "start",
   tools,
@@ -107,6 +129,7 @@ export function SiteHeaderSimple({
   pending = false,
   labels: ownLabels,
   path,
+  width = "lg",
   className,
   ...props
 }: SiteHeaderSimpleProps) {
@@ -114,17 +137,23 @@ export function SiteHeaderSimple({
   const isOut = !account && !pending;
   const hasLinks = links.length > 0;
   const actions = isOut ? [signIn, start].filter((action) => action !== null) : [];
-  const step = roomFor({ links, align, actions, hasTools: Boolean(tools) });
+  const need = roomFor({ logo: logoWidth, links, align, actions, hasTools: Boolean(tools) });
+  // The page's two edges come on top, and are wider on a wide page.
+  const step =
+    (need <= widest[width] && steps.find(({ from }) => from >= need + (from > 60 ? 4 : 3))) ||
+    never;
+  // Without links two short buttons fit on every phone, and long ones go into a sheet there.
+  const hasSheet = hasLinks || (actions.length > 1 && need > 21);
+  const signInFrom = step === never ? "@max-[48rem]/bar:hidden" : step.links;
   // Beside the logo, the button of the sheet and the page's two edges.
-  const buttonRoom = start && widthOf(start) + (tools ? 19 : 16);
-  const buttonStep =
-    buttonSteps.find(({ from }) => from >= (buttonRoom ?? 0)) ??
-    buttonSteps[buttonSteps.length - 1];
+  const buttonRoom = start ? widthOf(start) + logoWidth + (tools ? 11 : 8) : 0;
+  const buttonFrom = buttonSteps.find(({ from }) => from >= buttonRoom)?.button ?? signInFrom;
 
   return (
     <Navbar
       height="lg"
       path={path}
+      width={width}
       {...props}
       className={cn(
         "[container:bar/inline-size]",
@@ -141,7 +170,7 @@ export function SiteHeaderSimple({
           align={align}
           label={labels.main}
           className={cn(
-            step?.links,
+            step.links,
             "noscript:@max-[48rem]/bar:order-last noscript:@max-[48rem]/bar:-ms-3 noscript:flex noscript:@max-[48rem]/bar:basis-full",
           )}
         >
@@ -160,30 +189,39 @@ export function SiteHeaderSimple({
           {isOut && signIn && (
             <a
               href={signIn.href}
-              className={cn(buttonVariants({ variant: "ghost" }), hasLinks && step?.links)}
+              className={cn(
+                buttonVariants({ variant: "ghost" }),
+                hasSheet && signInFrom,
+                "noscript:inline-flex",
+              )}
             >
               {signIn.label}
             </a>
           )}
           {isOut && start && (
-            <a href={start.href} className={cn(buttonVariants(), hasLinks && buttonStep?.button)}>
+            <a
+              href={start.href}
+              className={cn(buttonVariants(), hasSheet && buttonFrom, "noscript:inline-flex")}
+            >
               {start.label}
             </a>
           )}
-          {hasLinks && (
+          {hasSheet && (
             <MobileNav path={path}>
               <MobileNavTrigger
                 label={labels.menu}
-                className={cn("-me-2.5 noscript:hidden", step?.menu)}
+                className={cn("-me-2.5 noscript:hidden", step.menu)}
               />
               <MobileNavContent title={brand} closeLabel={labels.close}>
-                <MobileNavList label={labels.main}>
-                  {links.map(({ label, href }) => (
-                    <MobileNavLink key={label} href={href}>
-                      {label}
-                    </MobileNavLink>
-                  ))}
-                </MobileNavList>
+                {hasLinks && (
+                  <MobileNavList label={labels.main}>
+                    {links.map(({ label, href }) => (
+                      <MobileNavLink key={label} href={href}>
+                        {label}
+                      </MobileNavLink>
+                    ))}
+                  </MobileNavList>
+                )}
                 {actions.length > 0 && (
                   <MobileNavFooter>
                     {signIn && (

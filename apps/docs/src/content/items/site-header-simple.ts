@@ -33,7 +33,8 @@ export default {
       code: "<SiteHeaderSimple pending={isLoading} account={user && <AccountMenu user={user} />} />",
     },
     {
-      text: "The width at which the links move into the sheet follows from their words, so long ones go earlier. It takes every prop of Navbar, such as `variant`, `hideOnScroll` and `width`.",
+      text: "The width at which the links move into the sheet follows from their words, so long ones go earlier, and more than fit on any page stay there. If your logo is wider than 128 px, say so in rem as `logoWidth`. It takes every prop of Navbar, such as `variant`, `hideOnScroll` and `width`.",
+      code: '<SiteHeaderSimple brand={<img src={logo} alt="Tolmere" width={200} height={28} />} logoWidth={12.5} />',
     },
   ],
   keyboard: [
