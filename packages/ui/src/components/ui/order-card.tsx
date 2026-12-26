@@ -283,6 +283,9 @@ const icons: Record<Status, LucideIcon> = {
   error: CircleXIcon,
 };
 
+/** At large text on a small phone the words go below the icon, before one of them is cut in two. */
+const headline = "min-w-0 flex-1 basis-18";
+
 /** The headline: how the order stands. It is the link to the order, and its surface is the card. */
 export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
   function OrderCardStatus({ label, tone, detail, icon, ...props }, ref) {
@@ -311,7 +314,7 @@ export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
           <>
             <Heading
               data-slot="order-card-headline"
-              className={cn("m-0 flex items-start gap-2 font-semibold", words)}
+              className={cn("m-0 flex flex-wrap items-start gap-x-2 font-semibold", words)}
             >
               {own !== null && (
                 <span
@@ -330,12 +333,12 @@ export const OrderCardStatus = forwardRef<HTMLElement, OrderCardStatusProps>(
                   href={href}
                   render={linkRender}
                   aria-label={labels.action(text, number)}
-                  className="min-w-0"
+                  className={headline}
                 >
                   <bdi>{text}</bdi>
                 </LinkOverlay>
               ) : (
-                <bdi className="glowyx min-w-0">{text}</bdi>
+                <bdi className={`glowyx ${headline}`}>{text}</bdi>
               )}
             </Heading>
             {more != null && (
@@ -410,7 +413,7 @@ export const OrderCardHeader = forwardRef<HTMLElement, OrderCardHeaderProps>(
                     <time
                       data-slot="order-card-date"
                       dateTime={time.machine}
-                      className="whitespace-nowrap"
+                      className="inline-block max-w-full"
                       suppressHydrationWarning
                     >
                       {time.text}
@@ -591,7 +594,7 @@ export interface OrderCardActionsOwnProps {
 export type OrderCardActionsProps = OrderCardActionsOwnProps & Omit<PartProps<"div">, "children">;
 
 /** Long words wrap in it, where a button of its own accord would stick out of a narrow card. */
-const actionClasses = "h-auto min-h-8 max-w-full shrink whitespace-normal py-1";
+const actionClasses = "h-auto min-h-8 max-w-full shrink whitespace-normal py-1 text-center";
 
 /** An action that leads somewhere, as a link that looks like a button. */
 function ActionLink({

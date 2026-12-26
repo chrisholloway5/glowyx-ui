@@ -230,6 +230,25 @@ export const linesOf = (elements: Locator): Promise<number[]> =>
     }),
   );
 
+/** The words of the elements that are cut in two at the end of a line, for want of room. */
+export const brokenWords = (elements: Locator): Promise<string[]> =>
+  elements.evaluateAll((all) =>
+    all.flatMap((element) => {
+      const broken: string[] = [];
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const { 0: word, index } of (node.nodeValue ?? "").matchAll(/[^\s-]+/g)) {
+          range.setStart(node, index);
+          range.setEnd(node, index + word.length);
+          const lines = new Set([...range.getClientRects()].map(({ top }) => Math.round(top)));
+          if (lines.size > 1) broken.push(word);
+        }
+      }
+      return broken;
+    }),
+  );
+
 /** The letters of a text as they are seen from left to right: a page from right to left makes "3+" of "+3". */
 export const seenFromLeft = (element: Locator): Promise<string> =>
   element.evaluate((el) => {

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { openPiece } from "./page.js";
+import { brokenWords, openPiece } from "./page.js";
 
 const open = (page: Page, props: Record<string, unknown> = {}, more: object = {}) =>
   openPiece(page, { id: "order-list", show: "block" }, { props, ...more });
@@ -59,4 +59,20 @@ test("a menu has the rest of what can be done, by the order's number", async ({ 
   await expect(page.getByRole("menuitem", { name: /Invoice/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "More for order 5288" })).toBeFocused();
+});
+
+test("words and days stay whole at 280 px with text of twice the size", async ({ page }) => {
+  await page.setViewportSize({ width: 280, height: 700 });
+  await open(page);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  const part = (name: string) => orders(page).locator(`[data-slot=order-card-${name}]`);
+  expect(await brokenWords(part("headline").filter({ hasText: "Delivered" }))).toEqual([]);
+  const wide = await part("meta").evaluateAll((lines) =>
+    lines.flatMap((line) => (line.scrollWidth > line.clientWidth ? [line.textContent] : [])),
+  );
+  expect(wide).toEqual([]);
+  // Of several lines none touches the round ends of the button.
+  await expect(part("action").first()).toHaveCSS("text-align", "center");
 });
