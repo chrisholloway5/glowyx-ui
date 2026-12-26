@@ -58,7 +58,10 @@ const foreign = (text: string) =>
     return String.fromCharCode(letter.charCodeAt(0) + (small ? 0x430 - 97 : 0x410 - 65));
   });
 
-/** The same data in another language: every text and what a function says. A picture says nothing. */
+/**
+ * The same data in another language: every text and what a function says, and a name that people read, such as
+ * that of an option: `{ Colour: "Moss" }`. A picture says nothing.
+ */
 export function abroad(data: unknown): unknown {
   if (typeof data === "string") return isText(data) ? foreign(data) : data;
   if (typeof data === "function") {
@@ -72,7 +75,7 @@ export function abroad(data: unknown): unknown {
   if (Array.isArray(data)) return data.map(abroad);
   return Object.fromEntries(
     Object.entries(data).map(([name, one]) => [
-      name,
+      isText(name) ? foreign(name) : name,
       // "Europe/Lisbon" is the name of a clock, in every language.
       name === "locale" ? "ru-RU" : name === "timeZone" ? one : abroad(one),
     ]),
