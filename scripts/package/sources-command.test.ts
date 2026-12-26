@@ -1,5 +1,13 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
@@ -186,6 +194,26 @@ describe("the command", () => {
       "glowyx-ui sources: 4 files, in glowyx-ui.css",
     );
     expect(read("glowyx-ui.css")).toContain('@source not "../../node_modules/glowyx-ui";\n');
+  });
+
+  it("follows a link to a folder, once round a circle, and passes one that leads nowhere", () => {
+    put("real/ui/deep/card.tsx", 'import { Glow } from "glowyx-ui";');
+    put("web/src/page.tsx", "");
+    const root = app;
+    app = join(root, "web");
+    const link = (from: string, to: string) =>
+      symlinkSync(join(root, to), join(root, from), "junction");
+    link("web/node_modules", "node_modules");
+    link("web/src/shared", "real/ui");
+    link("web/src/gone", "nowhere");
+    link("web/src/self", "web/src/self");
+    link("real/ui/deep/up", "real/ui");
+    link("real/ui/back", "web");
+    expect(run("sources", "used.css")).toEqual({
+      status: 0,
+      stdout: "glowyx-ui sources: 1 files, in used.css",
+      stderr: "",
+    });
   });
 
   it("names every folder with --all, and when a file imports all there is", () => {

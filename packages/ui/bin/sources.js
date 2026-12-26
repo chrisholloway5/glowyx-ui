@@ -2,7 +2,15 @@
  * Which files of the package an app uses, written down for Tailwind CSS: its stylesheet then holds the
  * classes of those pieces and no others. No dependency and no build: npm runs this file as it is.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, isAbsolute, join, posix, relative, resolve } from "node:path";
 
 const PACKAGE = "glowyx-ui";
@@ -83,13 +91,26 @@ function addNames(uses, code) {
  * Every file with code in a folder and in those below it, but for packages and names with a dot in front.
  * @param {string} folder
  * @param {string} app
+ * @param {Set<string>} [linked] The folders that links led to. Each is read once: it may lead back to itself.
  * @returns {string[]}
  */
-function codeFiles(folder, app) {
+function codeFiles(folder, app, linked = new Set()) {
   return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
     const path = join(folder, entry.name);
     if (/^\.|^node_modules$/.test(entry.name) || NOT_READ.has(relative(app, path))) return [];
-    if (entry.isDirectory()) return codeFiles(path, app);
+    let real = "";
+    if (entry.isSymbolicLink()) {
+      try {
+        real = realpathSync(path);
+      } catch {
+        return []; // It leads nowhere.
+      }
+    }
+    if (real ? statSync(real).isDirectory() : entry.isDirectory()) {
+      if (linked.has(real)) return [];
+      if (real) linked.add(real);
+      return codeFiles(path, app, linked);
+    }
     return CODE.test(entry.name) ? [path] : [];
   });
 }
