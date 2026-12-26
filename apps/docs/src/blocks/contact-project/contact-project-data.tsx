@@ -107,6 +107,7 @@ export const labels = {
   services: "Choose all that fit",
   when: "When should it be up?",
   month: "Which month?",
+  chooseMonth: "Choose a month",
   budget: "What do you want to spend?",
   budgetHint: "A guess is enough. I plan by it, and the price comes later.",
   message: "What is it for, and where does it go?",
@@ -181,10 +182,5 @@ export const labels = {
     rules: ({ maxSize, maxFiles }: { maxSize: string | null; maxFiles: number | null }) =>
       `Pictures or PDF, up to ${maxSize} each, ${maxFiles} at most`,
     list: "Files",
-  },
-  /** And those of the field for the month. */
-  months: {
-    choose: () => "Choose a month",
-    change: (_: string, month: string) => `Change month, ${month}`,
   },
 };

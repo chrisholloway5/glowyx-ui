@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { ContactProject } from "./contact-project";
 import * as data from "./contact-project-data";
@@ -33,6 +33,7 @@ testSectionContract(ContactProject, {
   // Shown by an answer, a fault, a draft, a file or a press. The tests below and in the browser look for them.
   later: [
     labels.month,
+    labels.chooseMonth,
     labels.sending,
     labels.waiting,
     labels.check,
@@ -148,6 +149,35 @@ it("asks for the month only after the answer that needs one", async () => {
   await press(user);
   await screen.findByText(labels.sent);
   expect(onSend.mock.calls[0]?.[0]).toMatchObject({ when: "quarter" });
+});
+
+it("offers this month and those of the next two years, and sends the one that is chosen", async () => {
+  vi.useFakeTimers({ toFake: ["Date"], now: new Date(2026, 10, 30, 12) });
+  onTestFinished(() => void vi.useRealTimers());
+  const { onSend, user } = show();
+  await fill(user);
+  await user.click(screen.getByRole("radio", { name: "By a certain month" }));
+  const select = screen.getByRole("combobox", { name: labels.month }) as HTMLSelectElement;
+  const months = [...select.options].slice(1);
+  expect(months.map(({ value }) => value)).toHaveLength(25);
+  expect(months.slice(0, 3).map(({ value, text }) => [value, text])).toEqual([
+    ["2026-11", "November 2026"],
+    ["2026-12", "December 2026"],
+    ["2027-01", "January 2027"],
+  ]);
+  expect(months.at(-1)?.value).toBe("2028-11");
+  await user.selectOptions(select, "2027-01");
+  await press(user);
+  await screen.findByText(labels.sent);
+  expect(onSend.mock.calls[0]?.[0]).toMatchObject({ when: "month", month: "2027-01" });
+  expect(told(labels.when)?.textContent).toContain("January 2027");
+});
+
+it("asks for the month again when the one in a draft has passed", async () => {
+  keepDraft({ when: "month", month: "2020-03" });
+  const { user } = show();
+  await user.click(screen.getByRole("button", { name: labels.goOn }));
+  expect((field(labels.month) as HTMLSelectElement).value).toBe("");
 });
 
 it("says what is missing in one place, and in words of its own", async () => {
