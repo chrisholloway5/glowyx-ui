@@ -1,6 +1,6 @@
 {
   "id": "border-top-only",
-  "title": "Border top",
+  "title": "Top border",
   "category": "layout",
   "tags": ["line above", "cells", "table lines", "edge"],
   "shapes": [

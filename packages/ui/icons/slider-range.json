@@ -1,6 +1,6 @@
 {
   "id": "slider-range",
-  "title": "Slider range",
+  "title": "Range slider",
   "category": "interface",
   "tags": ["minimum maximum", "price filter", "two handles", "interval"],
   "shapes": [

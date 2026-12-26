@@ -1,6 +1,6 @@
 {
   "id": "chart-bar-grouped",
-  "title": "Chart bar grouped",
+  "title": "Grouped bar chart",
   "category": "charts",
   "tags": ["compare", "pairs", "report", "graph"],
   "shapes": [

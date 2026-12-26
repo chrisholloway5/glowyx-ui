@@ -1,6 +1,6 @@
 {
   "id": "input-text",
-  "title": "Input text",
+  "title": "Text field",
   "category": "interface",
   "tags": ["text field", "type", "form", "cursor"],
   "mirror": true,

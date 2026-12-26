@@ -1,6 +1,6 @@
 {
   "id": "border-right-only",
-  "title": "Border right",
+  "title": "Right border",
   "category": "layout",
   "tags": ["line at right", "cells", "table lines", "edge"],
   "shapes": [

@@ -1,6 +1,6 @@
 {
   "id": "z-index",
-  "title": "Z index",
+  "title": "Z-index",
   "category": "layout",
   "tags": ["stacking", "layer", "css", "depth"],
   "shapes": [

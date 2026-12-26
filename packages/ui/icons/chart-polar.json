@@ -1,6 +1,6 @@
 {
   "id": "chart-polar",
-  "title": "Chart polar",
+  "title": "Polar chart",
   "category": "charts",
   "tags": ["rose", "direction", "compare", "graph"],
   "shapes": [

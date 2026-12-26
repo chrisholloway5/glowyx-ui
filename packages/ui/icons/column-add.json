@@ -1,6 +1,6 @@
 {
   "id": "column-add",
-  "title": "Column add",
+  "title": "Add column",
   "category": "layout",
   "tags": ["table", "insert column", "right", "cells"],
   "shapes": [

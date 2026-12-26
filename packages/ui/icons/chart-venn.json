@@ -1,6 +1,6 @@
 {
   "id": "chart-venn",
-  "title": "Chart venn",
+  "title": "Venn diagram",
   "category": "charts",
   "tags": ["sets", "overlap", "common", "diagram"],
   "shapes": [

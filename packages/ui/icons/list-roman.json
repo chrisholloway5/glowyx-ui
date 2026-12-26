@@ -1,6 +1,6 @@
 {
   "id": "list-roman",
-  "title": "List roman",
+  "title": "Roman numeral list",
   "category": "text",
   "tags": ["ordered", "numerals", "outline", "format"],
   "mirror": true,

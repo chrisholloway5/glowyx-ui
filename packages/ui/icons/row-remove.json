@@ -1,6 +1,6 @@
 {
   "id": "row-remove",
-  "title": "Row remove",
+  "title": "Remove row",
   "category": "layout",
   "tags": ["table", "delete row", "cells", "edit"],
   "shapes": [

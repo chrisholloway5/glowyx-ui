@@ -1,6 +1,6 @@
 {
   "id": "chart-sparkline",
-  "title": "Chart sparkline",
+  "title": "Sparkline",
   "category": "charts",
   "tags": ["mini graph", "trend", "inline", "small"],
   "shapes": [

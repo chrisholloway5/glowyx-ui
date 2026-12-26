@@ -1,6 +1,6 @@
 {
   "id": "chart-line-smooth",
-  "title": "Chart line smooth",
+  "title": "Smooth line chart",
   "category": "charts",
   "tags": ["curve", "series", "trend", "graph"],
   "shapes": [

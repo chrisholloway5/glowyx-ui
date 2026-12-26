@@ -1,6 +1,6 @@
 {
   "id": "navigation-exit",
-  "title": "Navigation exit",
+  "title": "Take the exit",
   "category": "maps",
   "tags": ["drive", "highway", "ramp", "leave"],
   "shapes": [

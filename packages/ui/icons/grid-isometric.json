@@ -1,6 +1,6 @@
 {
   "id": "grid-isometric",
-  "title": "Grid isometric",
+  "title": "Isometric grid",
   "category": "layout",
   "tags": ["3d drawing", "paper", "perspective", "guides"],
   "shapes": [

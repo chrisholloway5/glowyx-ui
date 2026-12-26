@@ -1,6 +1,6 @@
 {
   "id": "chart-step",
-  "title": "Chart step",
+  "title": "Step chart",
   "category": "charts",
   "tags": ["staircase", "levels", "trend", "graph"],
   "shapes": [

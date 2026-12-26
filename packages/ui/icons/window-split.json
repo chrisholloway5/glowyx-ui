@@ -1,6 +1,6 @@
 {
   "id": "window-split",
-  "title": "Window split",
+  "title": "Split window",
   "category": "interface",
   "tags": ["side by side", "multitask", "snap", "arrange"],
   "shapes": [{ "part": "window" }, { "role": "cut", "line": [12, 8.25, 12, 20.25] }]

@@ -1,6 +1,6 @@
 {
   "id": "zoom-fit",
-  "title": "Zoom fit",
+  "title": "Zoom to fit",
   "category": "interface",
   "tags": ["fit to screen", "view all", "whole page", "scale"],
   "shapes": [

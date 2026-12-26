@@ -1,6 +1,6 @@
 {
   "id": "text-replace",
-  "title": "Text replace",
+  "title": "Replace text",
   "category": "text",
   "tags": ["find and replace", "substitute", "editor", "swap"],
   "shapes": [

@@ -1,6 +1,6 @@
 {
   "id": "layout-sidebar-left",
-  "title": "Layout sidebar left",
+  "title": "Layout with left sidebar",
   "category": "layout",
   "tags": ["navigation left", "app shell", "page", "template"],
   "shapes": [

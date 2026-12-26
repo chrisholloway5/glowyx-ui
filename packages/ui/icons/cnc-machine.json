@@ -1,6 +1,6 @@
 {
   "id": "cnc-machine",
-  "title": "Cnc machine",
+  "title": "CNC machine",
   "category": "manufacturing",
   "tags": ["milling", "precision", "metal", "computer controlled"],
   "shapes": [

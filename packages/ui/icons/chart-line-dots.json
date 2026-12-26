@@ -1,6 +1,6 @@
 {
   "id": "chart-line-dots",
-  "title": "Chart line dots",
+  "title": "Line chart with dots",
   "category": "charts",
   "tags": ["points", "series", "trend", "graph"],
   "shapes": [
