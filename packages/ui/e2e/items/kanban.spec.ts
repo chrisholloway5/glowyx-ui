@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { fingersOn } from "./fingers.js";
 import { itemPage } from "./page.js";
 
 const { open } = itemPage("kanban");
@@ -287,17 +288,13 @@ test("on paper all cards are there", async ({ page }) => {
 });
 
 test.describe("with a finger", () => {
-  test.skip(({ browserName }) => browserName !== "chromium", "Only Chromium has touch by CDP");
   test.use({ hasTouch: true });
 
   test("a card is taken by a rest on it, and a swipe scrolls", async ({ page }) => {
     await open(page, "Long");
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     const finger = (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) =>
-      client.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
-      });
+      glass(type, type === "touchEnd" ? [] : [{ x, y }]);
     const list = column(page, "todo").locator("[data-slot=kanban-cards]");
     const from = await boxOf(item(page, "t3"));
     await finger("touchStart", from.x + 30, from.y + 40);

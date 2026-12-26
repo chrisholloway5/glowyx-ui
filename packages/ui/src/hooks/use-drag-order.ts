@@ -209,6 +209,8 @@ const FAR = 5;
 const WANDER = 10;
 /** How long a finger rests on an item before it takes hold of it, in ms. */
 const REST = 250;
+/** So much too late, in ms, means that the page was busy. */
+const LATE = 50;
 /** So near to an edge, in px, a box scrolls, and by so much in a frame at the most. */
 const EDGE = 48;
 const FASTEST = 16;
@@ -819,6 +821,7 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
     /** A finger on an item may want to scroll. On the handle it doesn't: that one has no touch action. */
     const waits = !onHandle && down.pointerType !== "mouse";
     let running: ReturnType<typeof begin>;
+    let timer: number | undefined;
     let at = { x: clientX, y: clientY };
 
     const start = () => {
@@ -877,7 +880,15 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
       ["selectstart", prevent],
       ...(waits || onHandle ? [["contextmenu", prevent]] : []),
     ] as [string, EventListener][];
-    const timer = waits ? window.setTimeout(start, REST) : undefined;
+    const rest = (wait: number) => {
+      const due = performance.now() + wait;
+      timer = window.setTimeout(() => {
+        // The page was busy, as when it lays out a long list. What the finger did meanwhile only comes after this.
+        if (performance.now() - due > LATE) rest(LATE);
+        else start();
+      }, wait);
+    };
+    if (waits) rest(REST);
     for (const [type, listener] of listeners) {
       view.addEventListener(type, listener, { capture: true });
     }

@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { fingersOn } from "./fingers.js";
 import type {} from "./use-drag-order.fixture.js";
 
 const open = fixture("../items/use-drag-order.fixture");
@@ -251,12 +252,9 @@ test.describe("with a finger", () => {
   test.use({ hasTouch: true });
 
   const touch = async (page: Page) => {
-    const client = await page.context().newCDPSession(page);
+    const glass = await fingersOn(page);
     return (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) =>
-      client.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
-      });
+      glass(type, type === "touchEnd" ? [] : [{ x, y }]);
   };
 
   test("scrolls over tiles, and drags one after a rest", async ({ page }) => {
