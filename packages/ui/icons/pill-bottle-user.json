@@ -1,0 +1,17 @@
+{
+  "id": "pill-bottle-user",
+  "title": "Pill bottle with person",
+  "category": "medicine",
+  "tags": [
+    "my medication",
+    "assigned medication",
+    "medication owner",
+    "personal medication",
+    "my prescription",
+    "assigned prescription"
+  ],
+  "shapes": [
+    { "part": "pill-bottle-blank" },
+    { "part": "badge-user", "inside": true, "scale": 1.25, "move": [-6.75, -4.5] }
+  ]
+}

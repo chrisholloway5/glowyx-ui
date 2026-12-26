@@ -1,0 +1,17 @@
+{
+  "id": "pill-bottle-bell",
+  "title": "Pill bottle with bell",
+  "category": "medicine",
+  "tags": [
+    "medication reminder",
+    "medication notification",
+    "medication alarm",
+    "notify about medication",
+    "prescription reminder",
+    "prescription notification"
+  ],
+  "shapes": [
+    { "part": "pill-bottle-blank" },
+    { "part": "badge-bell", "inside": true, "scale": 1.25, "move": [-6.75, -4.5] }
+  ]
+}
