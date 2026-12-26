@@ -23,7 +23,7 @@ import { siteProblems, siteSettings } from "./deployed.ts";
 import { foundProblems } from "./found.ts";
 import { guideTwins } from "./guide-twins.ts";
 import { buildLive, putLive, putZips } from "./live-templates.ts";
-import { madeUpLinks } from "./made-up-links.ts";
+import { madeUpLinks, sectionsOn } from "./made-up-links.ts";
 import { removeSegments } from "./remove-segments.ts";
 import { searchProblems } from "./search-links.ts";
 import { writeShares } from "./share.ts";
@@ -87,8 +87,15 @@ const examplesOf = (item: Item) => [
     existsSync(join(repo, path)),
   ),
 ];
+/** A section's own files, and those of all that its stage draws around it. */
+const filesOf = (id: string) => {
+  const stage = `apps/docs/src/stages/${id}.tsx`;
+  if (!existsSync(join(repo, stage))) return blockFiles(library, id);
+  const drawn = new Set([id, ...sectionsOn(library.read(stage))]);
+  return [stage, ...[...drawn].flatMap((one) => blockFiles(library, one))];
+};
 const madeUp = madeUpLinks(library.items, (item) =>
-  (item.kind === "block" ? blockFiles(library, item.id) : examplesOf(item)).map(library.read),
+  (item.kind === "block" ? filesOf(item.id) : examplesOf(item)).map(library.read),
 );
 // The table of props leads to a control, and the panel unfolds the part that it stands in.
 const allowed = (page: string) => [...madeUp(page), /^#control-/];

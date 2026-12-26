@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Item } from "../../apps/docs/src/content/item.ts";
-import { addressesIn, madeUpLinks } from "./made-up-links.ts";
+import { addressesIn, madeUpLinks, sectionsOn } from "./made-up-links.ts";
 
 const fits = (code: string, address: string) =>
   addressesIn(code).some((pattern) => pattern.test(address));
@@ -62,6 +62,17 @@ describe("addressesIn", () => {
 
   it("leaves other sites and plain words alone", () => {
     expect(addressesIn(`"//example.com/a" "https://example.com/" "and/or"`)).toEqual([]);
+  });
+});
+
+describe("sectionsOn", () => {
+  it("finds the sections that a stage draws, each once", () => {
+    const stage = `import { DocsPage } from "../blocks/docs-page/docs-page";
+import { path } from "../blocks/docs-page/docs-page-data";
+import { SiteFooterDocs } from "@/blocks/site-footer-docs/site-footer-docs";
+import { Button } from "glowyx-ui";`;
+    expect(sectionsOn(stage)).toEqual(["docs-page", "site-footer-docs"]);
+    expect(sectionsOn("")).toEqual([]);
   });
 });
 

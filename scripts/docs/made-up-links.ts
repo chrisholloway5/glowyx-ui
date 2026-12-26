@@ -38,6 +38,14 @@ export function addressesIn(code: string): RegExp[] {
   });
 }
 
+/** The sections that a stage draws, by its code: a page may stand between its header and its footer there. */
+export function sectionsOn(stage: string): string[] {
+  const found = [...stage.matchAll(/from "(?:\.\.|@)\/blocks\/([^/"]+)\//g)].map(
+    ([, id = ""]) => id,
+  );
+  return [...new Set(found)];
+}
+
 /**
  * Gives a function that says which addresses the examples on a page may hold. A page is named by its
  * file in the export, such as "docs/components/tab-nav/index.html". `sources` gives a piece's files:
