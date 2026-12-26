@@ -28,7 +28,7 @@ export const address: string | undefined = undefined;
 
 const sheet = (path: string) => addressOf(`${folderOf(newest.id)}/${path}`);
 
-/** Up to ten. A test of the site finds a link here that leads nowhere. */
+/** Up to ten. When one of them leads nowhere, the build stops and says so. */
 export const popular: readonly PageLink[] = [
   {
     title: "First plot",
