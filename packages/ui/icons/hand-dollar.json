@@ -1,0 +1,7 @@
+{
+  "id": "hand-dollar",
+  "title": "Hand with dollar sign",
+  "category": "gestures",
+  "tags": ["hand price", "hand cost", "paid hand", "hand payment", "palm price", "palm cost"],
+  "shapes": [{ "part": "hand" }, { "part": "badge-dollar" }]
+}
