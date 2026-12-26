@@ -68,6 +68,10 @@ describe("inspect", () => {
   it("finds openings that bold closes", async () => {
     const small = { role: "cut", circle: [12, 12, 1.25] };
     expect(await names([square, small])).toContain("opening");
+    // In bold the gap around the badge is wider, and the upper half of the box is open to it.
+    const box = { role: "body", rect: [2.25, 3.75, 19.5, 16.5, 3.75] };
+    const half = { role: "cut", line: [2.25, 12.75, 21.75, 12.75] };
+    expect(await names([box, half, { part: "badge-plus" }])).toEqual([]);
   });
 
   it("counts the shapes of a thing without those of its badge", async () => {

@@ -10,6 +10,5 @@
     "delete options",
     "cancel options"
   ],
-  "shapes": [{ "part": "settings" }, { "part": "badge-cross" }],
-  "allow": { "opening": "in bold the ring in the middle is open towards the cross" }
+  "shapes": [{ "part": "settings" }, { "part": "badge-cross" }]
 }
