@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type AnimationEvent,
@@ -78,7 +79,7 @@ export interface PulseRingOwnProps {
   paused?: boolean | undefined;
 }
 
-export type PulseRingProps = Omit<useRender.ComponentProps<"span">, "ref" | "color"> &
+export type PulseRingProps = Omit<UseRenderComponentProps<"span">, "ref" | "color"> &
   PulseRingOwnProps;
 
 /** The radius of an element's corners, in pixels, as far as the element has room for it. */

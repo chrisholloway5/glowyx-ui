@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { forwardRef, useCallback, useRef } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
@@ -24,7 +25,7 @@ export interface AutoHeightOwnProps {
   onSettled?: (() => void) | undefined;
 }
 
-export type AutoHeightProps = Omit<useRender.ComponentProps<"div">, "ref"> & AutoHeightOwnProps;
+export type AutoHeightProps = Omit<UseRenderComponentProps<"div">, "ref"> & AutoHeightOwnProps;
 
 interface Size {
   width: number;

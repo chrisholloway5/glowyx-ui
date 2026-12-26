@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   Children,
@@ -160,7 +161,7 @@ export interface ExpandingPanelsOwnProps {
 }
 
 export type ExpandingPanelsProps = Omit<
-  useRender.ComponentProps<"div">,
+  UseRenderComponentProps<"div">,
   "ref" | "defaultValue" | "onChange"
 > &
   ExpandingPanelsOwnProps;

@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -115,7 +116,7 @@ export interface BeamConnectorOwnProps {
   paused?: boolean | undefined;
 }
 
-export type BeamConnectorProps = Omit<useRender.ComponentProps<"div">, "ref"> &
+export type BeamConnectorProps = Omit<UseRenderComponentProps<"div">, "ref"> &
   BeamConnectorOwnProps;
 
 const inWords: NonNullable<BeamConnectorOwnProps["lineLabel"]> = ({ from, to, both }) =>
@@ -403,7 +404,7 @@ export interface BeamConnectorNodeOwnProps {
   label?: string | undefined;
 }
 
-export type BeamConnectorNodeProps = Omit<useRender.ComponentProps<"div">, "ref" | "id"> &
+export type BeamConnectorNodeProps = Omit<UseRenderComponentProps<"div">, "ref" | "id"> &
   BeamConnectorNodeOwnProps;
 
 /** An element that lines can go to. Pass the element itself as `render`, or put it inside. */

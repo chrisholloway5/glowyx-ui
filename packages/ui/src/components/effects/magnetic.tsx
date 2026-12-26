@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { type PointerRivals, usePointerFollow } from "../../hooks/use-pointer-follow.js";
@@ -48,7 +49,7 @@ export interface MagneticOwnProps {
   color?: string | undefined;
 }
 
-export type MagneticProps = Omit<useRender.ComponentProps<"span">, "ref"> & MagneticOwnProps;
+export type MagneticProps = Omit<UseRenderComponentProps<"span">, "ref"> & MagneticOwnProps;
 
 /**
  * Makes the one button or link inside it lean towards the pointer, with a little light escaping on

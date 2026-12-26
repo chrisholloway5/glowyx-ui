@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -75,7 +76,7 @@ export interface DockOwnProps {
   color?: string | undefined;
 }
 
-export type DockProps = Omit<useRender.ComponentProps<"nav">, "ref"> & DockOwnProps;
+export type DockProps = Omit<UseRenderComponentProps<"nav">, "ref"> & DockOwnProps;
 
 /** An item where it rests: its left edge and its middle, in px from the bar's border box. */
 interface Cell {
@@ -390,7 +391,7 @@ export interface DockItemOwnProps {
   disabled?: boolean | undefined;
 }
 
-export type DockItemProps = Omit<useRender.ComponentProps<"a">, "ref"> & DockItemOwnProps;
+export type DockItemProps = Omit<UseRenderComponentProps<"a">, "ref"> & DockItemOwnProps;
 
 /**
  * One link or button of a Dock. Its child is an icon. For a router, pass its link in `render`. Mark

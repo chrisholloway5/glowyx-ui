@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { PlusIcon } from "lucide-react";
 import {
@@ -120,7 +121,7 @@ export interface HoverRevealOwnProps {
   label?: string | undefined;
 }
 
-export type HoverRevealProps = HoverRevealOwnProps & Omit<useRender.ComponentProps<"div">, "ref">;
+export type HoverRevealProps = HoverRevealOwnProps & Omit<UseRenderComponentProps<"div">, "ref">;
 
 interface Look {
   from: From;

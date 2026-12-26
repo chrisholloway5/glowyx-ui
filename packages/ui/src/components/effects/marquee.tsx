@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -92,7 +93,7 @@ export interface MarqueeOwnProps {
   paused?: boolean | undefined;
 }
 
-export type MarqueeProps = Omit<useRender.ComponentProps<"div">, "ref"> & MarqueeOwnProps;
+export type MarqueeProps = Omit<UseRenderComponentProps<"div">, "ref"> & MarqueeOwnProps;
 
 /** What is rendered together, so that the shift always fits the number of groups. */
 interface Row {

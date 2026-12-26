@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useEffect, useMemo, useRef } from "react";
 import { useRender } from "../../hooks/use-render.js";
@@ -62,7 +63,7 @@ export interface SplitTextOwnProps {
   replay?: boolean | undefined;
 }
 
-export type SplitTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+export type SplitTextProps = Omit<UseRenderComponentProps<"span">, "ref" | "children"> &
   SplitTextOwnProps;
 
 /** A piece's place in the order, for the delay its animation works out. */

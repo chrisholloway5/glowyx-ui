@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useEffect, useMemo, useRef } from "react";
 import { useRender } from "../../hooks/use-render.js";
@@ -53,7 +54,7 @@ export interface BlurTextOwnProps {
   replay?: boolean | undefined;
 }
 
-export type BlurTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+export type BlurTextProps = Omit<UseRenderComponentProps<"span">, "ref" | "children"> &
   BlurTextOwnProps;
 
 /**

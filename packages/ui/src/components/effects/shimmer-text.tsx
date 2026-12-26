@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { useRender } from "../../hooks/use-render.js";
@@ -33,7 +34,7 @@ export interface ShimmerTextOwnProps {
   paused?: boolean | undefined;
 }
 
-export type ShimmerTextProps = Omit<useRender.ComponentProps<"span">, "ref"> & ShimmerTextOwnProps;
+export type ShimmerTextProps = Omit<UseRenderComponentProps<"span">, "ref"> & ShimmerTextOwnProps;
 
 /** Muted text with a light that crosses it, rests, and crosses again. The words stay ordinary, selectable text. */
 export const ShimmerText = forwardRef<HTMLElement, ShimmerTextProps>(function ShimmerText(

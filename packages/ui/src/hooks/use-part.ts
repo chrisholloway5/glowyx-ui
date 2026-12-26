@@ -1,11 +1,12 @@
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import type { ForwardedRef, JSX, ReactElement } from "react";
 import { useRender } from "./use-render.js";
 
 /** Props of a part on a plain element: the element's props plus Base UI's `render` prop. */
 export type PartProps<Tag extends keyof JSX.IntrinsicElements> = Omit<
-  useRender.ComponentProps<Tag>,
+  UseRenderComponentProps<Tag>,
   "ref"
 >;
 

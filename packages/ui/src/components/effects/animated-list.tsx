@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type AnimationEvent,
@@ -236,7 +237,7 @@ export interface AnimatedListOwnProps {
   replay?: boolean | undefined;
 }
 
-export type AnimatedListProps = Omit<useRender.ComponentProps<"ul">, "ref" | "children"> &
+export type AnimatedListProps = Omit<UseRenderComponentProps<"ul">, "ref" | "children"> &
   AnimatedListOwnProps;
 
 /**

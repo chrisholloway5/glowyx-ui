@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { usePointerFollow } from "../../hooks/use-pointer-follow.js";
@@ -52,7 +53,7 @@ export interface SpotlightCardOwnProps {
   intensity?: number | undefined;
 }
 
-export type SpotlightCardProps = Omit<useRender.ComponentProps<"div">, "ref"> &
+export type SpotlightCardProps = Omit<UseRenderComponentProps<"div">, "ref"> &
   SpotlightCardOwnProps;
 
 /**

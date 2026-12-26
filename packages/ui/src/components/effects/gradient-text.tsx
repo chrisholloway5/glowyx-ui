@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { useInView } from "../../hooks/use-in-view.js";
@@ -37,8 +38,7 @@ export interface GradientTextOwnProps {
   paused?: boolean | undefined;
 }
 
-export type GradientTextProps = Omit<useRender.ComponentProps<"span">, "ref"> &
-  GradientTextOwnProps;
+export type GradientTextProps = Omit<UseRenderComponentProps<"span">, "ref"> & GradientTextOwnProps;
 
 /** Paints its text with a slowly moving gradient. The words stay ordinary, selectable text. */
 export const GradientText = forwardRef<HTMLElement, GradientTextProps>(function GradientText(

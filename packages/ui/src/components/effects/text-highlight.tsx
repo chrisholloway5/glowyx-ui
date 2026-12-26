@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type AnimationEvent, type CSSProperties, forwardRef, useRef } from "react";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
@@ -108,7 +109,7 @@ export interface TextHighlightOwnProps {
   order?: number | undefined;
 }
 
-export type TextHighlightProps = Omit<useRender.ComponentProps<"mark">, "ref" | "color"> &
+export type TextHighlightProps = Omit<UseRenderComponentProps<"mark">, "ref" | "color"> &
   TextHighlightOwnProps;
 
 /** Words that a felt pen marks once the reader gets to them, line after line. */

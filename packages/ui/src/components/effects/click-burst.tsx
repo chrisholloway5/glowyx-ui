@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -54,7 +55,7 @@ export interface ClickBurstOwnProps {
   enabled?: boolean | undefined;
 }
 
-export type ClickBurstProps = Omit<useRender.ComponentProps<"span">, "ref"> & ClickBurstOwnProps;
+export type ClickBurstProps = Omit<UseRenderComponentProps<"span">, "ref"> & ClickBurstOwnProps;
 
 /** One burst, as it is drawn: every number is settled at the click. */
 interface Burst {

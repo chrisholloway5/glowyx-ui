@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef } from "react";
 import { usePointerFollow } from "../../hooks/use-pointer-follow.js";
@@ -59,7 +60,7 @@ export interface TiltCardOwnProps {
   colors?: readonly string[] | undefined;
 }
 
-export type TiltCardProps = Omit<useRender.ComponentProps<"div">, "ref"> & TiltCardOwnProps;
+export type TiltCardProps = Omit<UseRenderComponentProps<"div">, "ref"> & TiltCardOwnProps;
 
 /**
  * A Card that turns towards the pointer while a blade of light slides through it. It holds Card's

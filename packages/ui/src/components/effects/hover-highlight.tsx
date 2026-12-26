@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type CSSProperties,
@@ -76,7 +77,7 @@ export interface HoverHighlightOwnProps {
   duration?: number | undefined;
 }
 
-export type HoverHighlightProps = Omit<useRender.ComponentProps<"div">, "ref"> &
+export type HoverHighlightProps = Omit<UseRenderComponentProps<"div">, "ref"> &
   HoverHighlightOwnProps;
 
 const resting = "[disabled],[aria-disabled=true],[data-disabled]";
@@ -321,7 +322,7 @@ export interface HoverHighlightItemOwnProps {
   value: string;
 }
 
-export type HoverHighlightItemProps = Omit<useRender.ComponentProps<"div">, "ref"> &
+export type HoverHighlightItemProps = Omit<UseRenderComponentProps<"div">, "ref"> &
   HoverHighlightItemOwnProps;
 
 /**

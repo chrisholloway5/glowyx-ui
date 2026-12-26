@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type AnimationEvent,
@@ -174,7 +175,7 @@ export interface ScrambleTextOwnProps {
   replay?: boolean | undefined;
 }
 
-export type ScrambleTextProps = Omit<useRender.ComponentProps<"span">, "ref" | "children"> &
+export type ScrambleTextProps = Omit<UseRenderComponentProps<"span">, "ref" | "children"> &
   ScrambleTextOwnProps;
 
 /** Text that comes through as static and resolves into words. Screen readers get the words alone. */
