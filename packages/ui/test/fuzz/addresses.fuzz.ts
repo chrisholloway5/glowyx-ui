@@ -54,8 +54,13 @@ const address = [
 ];
 /** The page somebody is on, which an address without a host is read from. */
 const PAGE = "https://site.example/a/b?c#d";
-reads("safeUrl", address, (text) => {
+const hasControl = (text: string) => [...text].some((sign) => sign < " " || sign === "\u007f");
+/** What holds for all that safeUrl lets through, and what it has to let through. */
+function checkUrl(text: string) {
   const safe = safeUrl(text);
+  const read = URL.canParse(text) && !hasControl(text) ? new URL(text) : undefined;
+  if (read && /^https?:$/.test(read.protocol) && !read.username && !read.password)
+    expect(safe?.href).toBe(read.href);
   if (!safe) return;
   const { href, external, host } = safe;
   const url = new URL(href, PAGE);
@@ -64,19 +69,39 @@ reads("safeUrl", address, (text) => {
   // What isn't called external stays on the site, or is a mail address.
   if (!external && url.protocol !== "mailto:") expect(url.origin).toBe("https://site.example");
   if (external) expect(url.host).toBe(host);
-  expect([...href].some((sign) => sign < " " || sign === "\u007f")).toBe(false);
+  expect(hasControl(href)).toBe(false);
   // Reading it again says the same.
   expect(safeUrl(href)?.host).toBe(host);
   // Not even when a list asks for them.
   const asked = safeUrl(text, { schemes: ["javascript", "VBScript:", "data"] });
   if (asked) expect(new URL(asked.href, PAGE).protocol).toMatch(/^(?:https|data):$/);
-});
+}
+reads("safeUrl", address, checkUrl);
+/** An address with all its parts, the usual and the unusual ones. */
+const link = fc
+  .tuple(
+    fc.constantFrom("https:", "HTTP:", " https:", "", "java\nscript:", "mailto:", "data:"),
+    fc.constantFrom("//", "/", "\\\\", "/\\", "", "///"),
+    fc.constantFrom("", "", "me@", ":secret@", "me:secret@", "@"),
+    fc.constantFrom("a.example", "evil.example", "localhost", "[::1]", "xn--a", "а.example"),
+    fc.constantFrom("", "", ":8080", ":443", ":99999"),
+    fc.constantFrom("", "/", "/b?c=@#d", "\\b", "/b:c@d", " "),
+  )
+  .map((parts) => parts.join(""));
+holds("safeUrl reads an address by its parts", [link], checkUrl);
 holds(
-  "safeUrl lets a picture come only from where it may",
-  [textOf(address), fc.constantFrom("https://evil.example", "https://a", "http://localhost:8080")],
+  "safeUrl lets a picture come from where it may, and from nowhere else",
+  [
+    fc.oneof(link, textOf(address)),
+    fc.constantFrom("https://a.example", "https://evil.example/", "http://localhost:8080"),
+  ],
   (text, origin) => {
-    const safe = safeUrl(text, { allow: [origin], relative: false });
-    if (safe) expect(new URL(safe.href, PAGE).origin).toBe(origin);
+    const safe = safeUrl(text, { relative: false });
+    const isThere = safe !== null && new URL(safe.href).origin === new URL(origin).origin;
+    expect(safeUrl(text, { allow: [origin], relative: false })).toEqual(isThere ? safe : null);
+    // More than an origin would let in more than it says, so it lets in nothing.
+    for (const more of ["/a", "?b", "#c"])
+      expect(safeUrl(text, { allow: [new URL(more, origin).href], relative: false })).toBeNull();
   },
 );
 reads("sourceHost", address, (text) => {
@@ -118,6 +143,13 @@ holds(
   (segments, search, hash) => {
     const path = `/${segments.join("/")}${search}${hash}`;
     expect(safeReturnPath(path, { fallback: "no" })).toBe(path);
+    if (path === "/") return;
+    const next = encodeURIComponent(path).replace(/%20/g, "+").replace(/~/g, "%7E");
+    expect(withReturnPath("/sign-in", path)).toBe(`/sign-in?next=${next}`);
+    // From there on to signing up, the way back goes along.
+    expect(withReturnPath("/sign-up#top", `/sign-in?next=${next}`)).toBe(
+      `/sign-up?next=${next}#top`,
+    );
   },
 );
 holds(
