@@ -1,9 +1,10 @@
 /**
  * Counts what is on branches of its own and not checked yet, and writes it into making.json, from which
  * the roadmap says it. Run it now and then, with the names of those branches:
- *   node scripts/roadmap/count.ts --built <branch> --begun <branch> [--base pieces]
- * On a branch that is built, everything is finished by whoever made it and waits for a second look. The
- * base is where the next version gathers: what is there isn't counted. Then run `npm run sync`.
+ *   node scripts/roadmap/count.ts --built <branch> --begun <branch> [--id <id>] [--base pieces]
+ * On a branch that is built, everything is finished by whoever made it and waits for a second look. An id
+ * is a piece of the plan that somebody has begun and not put on a branch. The base is where the next
+ * version gathers: what is there isn't counted. Then run `npm run sync`.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -72,6 +73,7 @@ const { values } = parseArgs({
   options: {
     built: { type: "string", multiple: true, default: [] },
     begun: { type: "string", multiple: true, default: [] },
+    id: { type: "string", multiple: true, default: [] },
     base: { type: "string", default: "pieces" },
   },
 });
@@ -92,8 +94,12 @@ const read = (branch: string, path: string) =>
     ? git(["show", `${branch}:${path}`])
     : "";
 
-/** What these branches have and the base hasn't. */
-async function newOn(branches: readonly string[], known: Set<string>): Promise<Names> {
+/** What these branches have and the base hasn't, and these pieces of the plan. */
+async function newOn(
+  branches: readonly string[],
+  known: Set<string>,
+  ids: readonly string[] = [],
+): Promise<Names> {
   const names: Record<string, Record<string, string>> = {};
   const add = (group: string, id: string, words: string) => {
     if (known.has(id)) return;
@@ -114,12 +120,17 @@ async function newOn(branches: readonly string[], known: Set<string>): Promise<N
         add(own.group, id, own.words);
     }
   }
+  for (const id of ids) {
+    const own = planned.get(id);
+    if (!own) throw new Error(`${PLAN} has no "${id}"`);
+    add(own.group, id, own.words);
+  }
   return inOrder(names);
 }
 
 const known = new Set(atBase.map(({ id }) => id));
 const built = await newOn(values.built, known);
-const begun = await newOn(values.begun, known);
+const begun = await newOn(values.begun, known, values.id);
 const branches = [values.base, ...values.built, ...values.begun];
 
 /** The most that a branch has: each kind of these grows on one branch. */

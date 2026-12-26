@@ -260,6 +260,10 @@
         "parse-ansi": "Parse ANSI | Reads the colour codes in a program's output and gives pieces of text with their look.",
         "theme-derive": "Theme derive | Makes a whole checked theme from three colours, a corner and a temperament.",
         "theme-export": "Theme export | Writes and reads a theme as our CSS, shadcn variables or a token file."
+      },
+      "charts": {
+        "histogram": "Histogram | Shows how values are spread, by counting how many fall into each range.",
+        "sunburst-chart": "Sunburst Chart | A hierarchy as rings: the middle is the whole, each ring outwards a level deeper."
       }
     },
     "0.4.0": {
@@ -367,7 +371,6 @@
         "chart-brush": "Chart Brush | A small overview under a chart whose window picks the stretch the chart shows.",
         "combined-chart": "Combined Chart | Bars, lines, areas and points over the same rows, on one or two value axes.",
         "gauge": "Gauge | One reading on an arc, with zones that say whether it is good.",
-        "histogram": "Histogram | Shows how values are spread, by counting how many fall into each range.",
         "sankey-chart": "Sankey Chart | Where amounts come from and where they go, as bands between stages.",
         "scatter-chart": "Scatter Chart | Shows how two numbers relate, with a third as size, groups, a trend and quadrants.",
         "treemap": "Treemap | Many parts of a whole as boxes by size, in groups you can open.",
@@ -897,7 +900,6 @@
         "risk-matrix": "Risk Matrix | Items placed by how likely and how bad they are, or by effort and value.",
         "sleep-chart": "Sleep Chart | A night as steps between awake, dreaming, light and deep sleep, with how long each took.",
         "status-grid": "Status Grid | Hundreds of machines, seats or jobs as small cells, each with its own state.",
-        "sunburst-chart": "Sunburst Chart | A hierarchy as rings: the middle is the whole, each ring outwards a level deeper.",
         "tree-diagram": "Tree Diagram | Parents and children joined by lines: folders, decisions, families of ideas.",
         "word-cloud": "Word Cloud | The words people use most, larger the more often they come up."
       },

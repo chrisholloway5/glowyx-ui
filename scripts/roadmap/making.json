@@ -4,10 +4,6 @@
     "forms": {
       "key-value-editor": "Key Value Editor | Pairs of a name and a value, for variables, headers and labels, pasted as a whole."
     },
-    "dates": {
-      "appointment-picker": "Appointment Picker | Pick a day, then a free time, in one's own time zone: booking in one piece.",
-      "event-calendar-agenda": "Event Calendar Agenda | Events as a list under the day they are on: the view that works on every phone."
-    },
     "media": {
       "carousel": "Carousel | A row of slides to swipe, press or key through, one or several at a time.",
       "photo-grid": "Photo Grid | Many photos in even rows or squares, laid out before any of them loads."
@@ -22,17 +18,11 @@
       "notification-list": "Notification List | Rows of what happened: who, what, when, read or not, and what to do about it."
     },
     "text-effects": {
-      "scramble-text-hover": "Scramble Text: on hover | Lets Scramble Text play when its link or button is hovered or focused.",
-      "split-text-order": "Split Text: order | Starts the letters or words from the middle, the ends or in a scattered order.",
       "spoiler-text": "Spoiler Text | Covers a few words until the reader asks to see them.",
       "wave-text": "Wave Text | A soft wave that runs through the letters, for waiting or for play."
     },
-    "background-effects": {
-      "media-backdrop": "Media Backdrop | A picture or a silent film that fills a section, with words readable on top."
-    },
     "interactive-effects": {
-      "curtain-reveal": "Curtain Reveal | The page slides up off a footer that waited below it, or over a title.",
-      "sticky-cards": "Sticky Cards | Cards that are held at the top and pile up while people scroll."
+      "curtain-reveal": "Curtain Reveal | The page slides up off a footer that waited below it, or over a title."
     },
     "icons": {
       "animated-files": "Animated Files | Files, folders, archives, clipboards and attachments.",
@@ -41,17 +31,14 @@
       "mood-face-icon": "Mood Face Icon | A face whose mouth follows a value from unhappy to happy.",
       "pie-progress-icon": "Pie Progress Icon | A disc that fills like a cake with what is done, at the size of text."
     },
-    "commerce": {
-      "nutrition-table": "Nutrition Table | What is in a food by 100 g and by portion, with its ingredients and allergens.",
-      "product-filters": "Product Filters | Filters a list by brand, size, colour and more, with counts and what is applied.",
-      "size-guide": "Size Guide | A table of sizes in centimetres and inches that finds the size for your measures."
-    },
     "typography": {
       "footnotes": "Footnotes | Numbered notes in a text, readable in place and listed at the end.",
       "heading-anchor": "Heading Anchor | A heading with an address of its own and a button that copies the link to it.",
       "prose": "Prose | Styles a whole text from Markdown or a CMS, and leaves components inside it alone."
     },
-    "helpers": { "ics": "ICS | Writes calendar files that every calendar app opens." },
+    "sections-pages": {
+      "not-found-page": "Page Not Found | Says the address leads nowhere, guesses what was meant and offers a search."
+    },
     "fonts-sans": {
       "font-abeezee": "ABeeZee | A sans for children who learn to read, with an italic that leads to handwriting.",
       "font-albert-sans": "Albert Sans | A geometric sans after Scandinavian architects of the early 20th century.",
@@ -528,7 +515,12 @@
       "language-switcher": "Language Switcher | Lets people read the same page in another language, each named in itself."
     },
     "overlays": {
+      "floating-window": "Floating Window | A window over the page that can be moved, resized and folded, while work goes on.",
       "tour": "Tour | Leads people through a screen, step by step, with a light on each part."
+    },
+    "charts": {
+      "histogram": "Histogram | Shows how values are spread, by counting how many fall into each range.",
+      "sunburst-chart": "Sunburst Chart | A hierarchy as rings: the middle is the whole, each ring outwards a level deeper."
     },
     "interactive-effects": {
       "scroll-story": "Scroll Story | Steps of text scroll past a picture that stays and follows along.",
@@ -541,6 +533,12 @@
     "commerce": {
       "invoice": "Invoice | A bill people can read, print and check, with several tax rates and any currency.",
       "plan-picker": "Plan Picker | Chooses or changes a subscription inside an app, and shows what the change costs."
+    },
+    "typography": {
+      "numbered-clauses": "Numbered Clauses | Terms and contracts with numbers like 2.1(a), and references that keep up."
+    },
+    "hooks": {
+      "use-web-font": "useWebFont | Loads a font when it is first needed and says when it is there."
     },
     "templates": {
       "software-site": "Software Product | A website for a product that teams buy on the web, with prices and a page per feature."
