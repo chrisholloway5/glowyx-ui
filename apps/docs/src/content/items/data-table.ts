@@ -175,7 +175,7 @@ export default {
     {
       id: "columns",
       title: "What a column says",
-      text: "`header` is its name, `value` what it is sorted and searched by, and `cell` how it looks. Without a `cell`, a number stands there without separators, since it may be a year, a `Date` as a day, and `true` as Yes. Set `rowHeader` on the column that names the row: a screen reader then says whose value each cell holds. Write the columns outside the component, or keep them with `useMemo`.",
+      text: "`header` is its name, `value` what it is sorted and searched by, and `cell` how it looks. Without a `cell`, a number stands there without separators, since it may be a year, a `Date` as a day, and `true` as Yes. For amounts, dates, people, states, tags and buttons there are ready cells, such as `NumberCell` and `PersonCell`: Data Table Cells. Set `rowHeader` on the column that names the row: a screen reader then says whose value each cell holds. Write the columns outside the component, or keep them with `useMemo`.",
       // biome-ignore lint/suspicious/noTemplateCurlyInString: it is source code to show
       code: 'const columns: DataColumn<Order>[] = [\n  { id: "id", header: "Order", rowHeader: true, sortable: true },\n  { id: "total", header: "Total", align: "end", sortable: true, cell: (order) => euros.format(order.total) },\n  { id: "paid", header: "Paid", footer: (rows) => `${rows.filter(({ paid }) => paid).length} paid` },\n];',
     },
@@ -190,6 +190,12 @@ export default {
       id: "states",
       title: "Loading, empty and errors",
       text: "While new rows load, the old ones stay, so that nobody loses the place. An `error` stands above them. Nothing at all and nothing that matches are two messages: the second has a button that clears the search and the filters.",
+    },
+    {
+      id: "phone",
+      title: "On a phone",
+      text: "The table scrolls sideways, and a pinned column stays. If people read whole rows there, show them as cards: `DataTableLayout` changes between the table and `DataTableCards` by its own width, and both draw from the same `table`.",
+      code: '<DataTableLayout\n  table={<DataTable table={table} label="Orders" />}\n  cards={<DataTableCards table={table} label="Orders" />}\n/>',
     },
     {
       id: "speed",
