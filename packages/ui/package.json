@@ -724,6 +724,10 @@
       "types": "./dist/components/ui/currency-input.d.ts",
       "default": "./dist/components/ui/currency-input.js"
     },
+    "./curtain-reveal": {
+      "types": "./dist/components/effects/curtain-reveal.d.ts",
+      "default": "./dist/components/effects/curtain-reveal.js"
+    },
     "./data-table-bulk-bar": {
       "types": "./dist/components/ui/data-table-bulk-bar.d.ts",
       "default": "./dist/components/ui/data-table-bulk-bar.js"
@@ -2368,6 +2372,10 @@
       "types": "./dist/components/effects/split-text.d.ts",
       "default": "./dist/components/effects/split-text.js"
     },
+    "./spoiler-text": {
+      "types": "./dist/components/effects/spoiler-text.d.ts",
+      "default": "./dist/components/effects/spoiler-text.js"
+    },
     "./spotlight-card": {
       "types": "./dist/components/effects/spotlight-card.d.ts",
       "default": "./dist/components/effects/spotlight-card.js"
@@ -3247,6 +3255,10 @@
     "./watermark": {
       "types": "./dist/components/ui/watermark.d.ts",
       "default": "./dist/components/ui/watermark.js"
+    },
+    "./wave-text": {
+      "types": "./dist/components/effects/wave-text.d.ts",
+      "default": "./dist/components/effects/wave-text.js"
     },
     "./waveform": {
       "types": "./dist/components/ui/waveform.d.ts",

@@ -24,6 +24,10 @@ export default {
     {
       text: 'In place of `prices` a plan can have `price: "free"` or `price: "custom"`, for one that you talk about first.',
     },
+    {
+      text: "With Pricing Table on the same page, put one `BillingPeriodProvider` around both. The two switches then change together, and a screen reader hears it once. Without it each section has a period of its own. Put the page's other sections inside as well: one inside and one outside leave twice the usual space between them.",
+      code: "<BillingPeriodProvider>\n  <PricingCards />\n  <PricingTable />\n</BillingPeriodProvider>",
+    },
   ],
   keyboard: [{ keys: "Arrow Left or Arrow Right", action: "Changes between monthly and yearly." }],
   accessibility:

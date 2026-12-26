@@ -3,13 +3,13 @@
 /** What the library holds. */
 export const counts = {
   /** Components, charts, effects and animated icons. */
-  components: 565,
+  components: 568,
   /** Each of them in each combination of its variants. */
-  looks: 27019,
+  looks: 27045,
   /** Icons. Each counts once, however many styles it has. */
-  drawings: 7120,
+  drawings: 7187,
   /** CSS variables that an app may set. */
-  variables: 650,
+  variables: 652,
   /** Ready values for them: the colours of each theme, by day and by night, and each named shadow. */
   styles: 1925,
   /** Fonts that go together. `kinds.font` counts them too. */
@@ -19,7 +19,7 @@ export const counts = {
   kinds: {
     component: 417,
     chart: 68,
-    effect: 47,
+    effect: 50,
     icon: 33,
     hook: 104,
     block: 18,
@@ -38,9 +38,9 @@ export const counts = {
     overlays: 23,
     feedback: 42,
     charts: 68,
-    "text-effects": 12,
+    "text-effects": 14,
     "background-effects": 8,
-    "interactive-effects": 27,
+    "interactive-effects": 28,
     icons: 33,
     ai: 37,
     commerce: 48,

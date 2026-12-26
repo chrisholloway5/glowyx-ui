@@ -10,6 +10,9 @@ export default {
   keywords: ["logos", "customers", "partners", "social proof", "brands", "trusted by"],
   makeItYours: [
     {
+      text: "Our customers are invented, so each says `sample: true`, and the word Sample stands beside the sentence as long as one does. Put your own in place of the whole lines, and only those who agreed to stand here.",
+    },
+    {
       text: "The marks stand in `logos-row-data.tsx` as elements. Put an `img` or an inline SVG in place of each `SampleLogo`, with the company's name as its `alt`. Three to eight look right: on a wide page up to six stand in one row, seven and eight in two. A phone puts as many in a row as fit, each at its own width.",
       code: '{ name: "Osterfen", logo: <img src="/logos/osterfen.svg" alt="Osterfen" className="h-7 w-auto" /> }',
     },

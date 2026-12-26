@@ -49,8 +49,6 @@ const config = (id: string) => `export default ${JSON.stringify({
   trailingSlash: true,
   images: { unoptimized: true },
   turbopack: { root: rootOfAll() },
-  // check.ts looks at the types.
-  typescript: { ignoreBuildErrors: true },
   agentRules: false,
   experimental: { agentUpgrade: false },
 })};
@@ -123,11 +121,18 @@ export async function copyOf(id: string): Promise<string> {
 /** Builds one, and gives back the folder with its pages. */
 export async function buildTemplate(id: string): Promise<string> {
   const folder = await copyOf(id);
-  rmSync(join(folder, "next.config.ts"), { force: true });
+  // Next takes this one before the template's next.config.ts, which stays for the check of its types.
   writeFileSync(join(folder, "next.config.mjs"), config(id));
   await run("node_modules/next/dist/bin/next", ["build"], folder, {
     NEXT_PUBLIC_BASE_PATH: pathOf(id),
   });
+  // Next adds what it misses there, and would also change the file of whoever begins with the template.
+  const [own, now] = [join(repo, folderOf(id)), folder].map((place) =>
+    readFileSync(join(place, "tsconfig.json"), "utf8"),
+  );
+  if (own !== now) {
+    throw new Error(`Next has changed the tsconfig.json of ${id}. The one in base/ needs:\n${now}`);
+  }
   const out = join(folder, "out");
   for (const name of NOT_BELOW_A_PATH) rmSync(join(out, name), { force: true });
   for (const path of readdirSync(out, { recursive: true, encoding: "utf8" })) {

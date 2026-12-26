@@ -1,0 +1,22 @@
+{
+  // As scripts/tsconfig.json has it, but a template's own files leave out the ending of what they import.
+  "extends": "../../../../scripts/tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    // The package's source, also for "glowyx-ui/money" in a template's file: the job for types builds nothing.
+    "paths": {
+      "glowyx-ui": ["../../src/index.ts"],
+      "glowyx-ui/*": [
+        "../../src/lib/*",
+        "../../src/hooks/*",
+        "../../src/components/ui/*",
+        "../../src/components/charts/*",
+        "../../src/components/effects/*",
+        "../../src/components/icons/*"
+      ]
+    }
+  },
+  "include": ["*.ts"],
+  "exclude": []
+}

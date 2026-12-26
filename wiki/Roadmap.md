@@ -25,11 +25,11 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for 0.3.0 | Goal | Planned for |
 |:---|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | 417 | 583 | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | 417 | 586 | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | 0 | 0 | 10 or more | 0.3.0 |
-| **Icons**, each in five styles and counted once | 1,245 | 7,120 | 10,000 or more | 0.5.0 |
+| **Icons**, each in five styles and counted once | 1,245 | 7,187 | 10,000 or more | 0.5.0 |
 | **Fonts** | 130 | 130 | 500 or more | 0.3.0 |
-| **CSS variables**: settings for colours, sizes and corners | 636 | 650 | 2,000 or more | 0.6.0 |
+| **CSS variables**: settings for colours, sizes and corners | 636 | 652 | 2,000 or more | 0.6.0 |
 | **A Figma kit** for designers | none | none | one | 0.3.0 |
 | **Themes**: ready-made looks | 1 | 1 | 60 or more | 0.6.0 |
 | **Hooks**: small helpers for developers | 102 | 104 | 200 or more | no version yet |
@@ -161,19 +161,19 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**Ready so far, and not released yet: 166 more React components, 5,875 more icons, 14 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 169 more React components, 5,942 more icons, 16 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 565 | 149 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 27,019 | 6,835 | Every combination that you can ask for with props |
-| [Icons](https://glowyx-ui.com/docs/icons/) | 7,120 | 5,875 | Each in 5 styles: outline, thin, bold, solid and duotone |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 568 | 152 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 27,045 | 6,861 | Every combination that you can ask for with props |
+| [Icons](https://glowyx-ui.com/docs/icons/) | 7,187 | 5,942 | Each in 5 styles: outline, thin, bold, solid and duotone |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Parts of a page and whole pages, to copy |
-| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 650 | 14 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
+| [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 652 | 16 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 565 by group</summary>
+<summary>The 568 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -186,9 +186,9 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 | [Overlays](https://glowyx-ui.com/docs/categories/overlays/) | 23 | 4 | Help Panel, Action Sheet, Session Timeout, Responsive Popover |
 | [Feedback](https://glowyx-ui.com/docs/categories/feedback/) | 42 | 13 | Watermark, Password Strength, Task Tray, Quick Exit, Edit Notice, Status Button |
 | [Charts](https://glowyx-ui.com/docs/categories/charts/) | 68 | 12 | Share Bar, Slope Chart, Chart Export, Drill-Down Bar Chart, Radar Chart, Venn Diagram |
-| [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 12 | 3 | Outline Text, Text Ring, Media Text |
+| [Text effects](https://glowyx-ui.com/docs/categories/text-effects/) | 14 | 5 | Outline Text, Text Ring, Media Text, Wave Text, Spoiler Text |
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 8 | 2 | Pause Motion, Media Backdrop |
-| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 27 | 4 | Preview List, Scroll Stage, Floating Reactions, Sticky Cards |
+| [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 28 | 5 | Preview List, Scroll Stage, Floating Reactions, Sticky Cards, Curtain Reveal |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
 | [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 37 | 15 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 48 | 16 | Cart, Voucher, Product Grid, Product Filters, Size Guide, Review Form |

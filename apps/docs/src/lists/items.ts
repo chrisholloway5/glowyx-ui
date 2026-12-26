@@ -247,6 +247,7 @@ import cropGeometryItem from "../content/items/crop-geometry.ts";
 import ctaBarItem from "../content/items/cta-bar.ts";
 import ctaCenteredItem from "../content/items/cta-centered.ts";
 import currencyInputItem from "../content/items/currency-input.ts";
+import curtainRevealItem from "../content/items/curtain-reveal.ts";
 import dashboardMathItem from "../content/items/dashboard-math.ts";
 import dashboardPartsItem from "../content/items/dashboard-parts.ts";
 import dataTableBulkBarItem from "../content/items/data-table-bulk-bar.ts";
@@ -973,6 +974,7 @@ import splitInputItem from "../content/items/split-input.ts";
 import splitInputMathItem from "../content/items/split-input-math.ts";
 import splitLayoutItem from "../content/items/split-layout.ts";
 import splitTextItem from "../content/items/split-text.ts";
+import spoilerTextItem from "../content/items/spoiler-text.ts";
 import spotlightCardItem from "../content/items/spotlight-card.ts";
 import springItem from "../content/items/spring.ts";
 import stackItem from "../content/items/stack.ts";
@@ -1259,6 +1261,7 @@ import waffleChartItem from "../content/items/waffle-chart.ts";
 import waterfallChartItem from "../content/items/waterfall-chart.ts";
 import waterfallStepsItem from "../content/items/waterfall-steps.ts";
 import watermarkItem from "../content/items/watermark.ts";
+import waveTextItem from "../content/items/wave-text.ts";
 import waveformItem from "../content/items/waveform.ts";
 import wavesItem from "../content/items/waves.ts";
 import webvttItem from "../content/items/webvtt.ts";
@@ -1672,9 +1675,11 @@ export const items = listOf(
   scrambleTextItem,
   shimmerTextItem,
   splitTextItem,
+  spoilerTextItem,
   textHighlightItem,
   textRingItem,
   typewriterItem,
+  waveTextItem,
   auroraItem,
   beamsItem,
   gridPatternItem,
@@ -1688,6 +1693,7 @@ export const items = listOf(
   beamConnectorItem,
   borderBeamItem,
   clickBurstItem,
+  curtainRevealItem,
   dockItem,
   expandingCardItem,
   expandingPanelsItem,

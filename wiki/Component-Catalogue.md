@@ -1,8 +1,8 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->565 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->568 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
-The <!-- sync:icons -->7,120 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
+The <!-- sync:icons -->7,187 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
 If a name isn't here, it may be under another. The search in the [docs](https://glowyx-ui.com/), Ctrl+K or ⌘K, knows what others call a thing: "modal" finds Dialog.
 
@@ -19,9 +19,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Overlays](#overlays) (23) ·
 [Feedback](#feedback) (42) ·
 [Charts](#charts) (68) ·
-[Text effects](#text-effects) (12) ·
+[Text effects](#text-effects) (14) ·
 [Background effects](#background-effects) (8) ·
-[Interactive effects](#interactive-effects) (27) ·
+[Interactive effects](#interactive-effects) (28) ·
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (37) ·
 [Commerce](#commerce) (48) ·
@@ -478,9 +478,11 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Scramble Text](https://glowyx-ui.com/docs/components/scramble-text/) | Text that comes through as static and resolves into words. |
 | [Shimmer Text](https://glowyx-ui.com/docs/components/shimmer-text/) | Muted text with a light that crosses it, rests, and crosses again. |
 | [Split Text](https://glowyx-ui.com/docs/components/split-text/) | Text that arrives as light, letter by letter, and cools into its own colour. |
+| [Spoiler Text](https://glowyx-ui.com/docs/components/spoiler-text/) | Covers a few words until the reader asks to see them. |
 | [Text Highlight](https://glowyx-ui.com/docs/components/text-highlight/) | Runs a marker over key words when the reader reaches them. |
 | [Text Ring](https://glowyx-ui.com/docs/components/text-ring/) | A round seal of slowly turning text, with an icon or a button in its middle. |
 | [Typewriter](https://glowyx-ui.com/docs/components/typewriter/) | Text that types itself, each letter still lit as it lands. |
+| [Wave Text](https://glowyx-ui.com/docs/components/wave-text/) | A soft wave that runs through the letters, for waiting or for play. |
 
 ## Background effects
 
@@ -504,6 +506,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Beam Connector](https://glowyx-ui.com/docs/components/beam-connector/) | Lines between any elements, with light that runs along them. |
 | [Border Beam](https://glowyx-ui.com/docs/components/border-beam/) | A light that travels around the edge of a card or button. |
 | [Click Burst](https://glowyx-ui.com/docs/components/click-burst/) | A small burst of light from the point you click. |
+| [Curtain Reveal](https://glowyx-ui.com/docs/components/curtain-reveal/) | The page slides up off a footer that waited below it, or over a title. |
 | [Dock](https://glowyx-ui.com/docs/components/dock/) | A bar of icon links or buttons that grow under the pointer, each over a small lamp. |
 | [Expanding Card](https://glowyx-ui.com/docs/components/expanding-card/) | A card that grows into a full view of itself and back. |
 | [Expanding Panels](https://glowyx-ui.com/docs/components/expanding-panels/) | A row of panels in which the chosen one grows and the others make room. |

@@ -562,6 +562,15 @@ export {
 } from "./components/effects/click-burst.js";
 export { CountUp, type CountUpOwnProps, type CountUpProps } from "./components/effects/count-up.js";
 export {
+  CurtainReveal,
+  CurtainRevealBack,
+  type CurtainRevealBackProps,
+  CurtainRevealFront,
+  type CurtainRevealFrontProps,
+  type CurtainRevealOwnProps,
+  type CurtainRevealProps,
+} from "./components/effects/curtain-reveal.js";
+export {
   Dock,
   DockItem,
   type DockItemOwnProps,
@@ -769,6 +778,12 @@ export {
   type SplitTextProps,
 } from "./components/effects/split-text.js";
 export {
+  SpoilerText,
+  type SpoilerTextOpenChangeDetails,
+  type SpoilerTextOwnProps,
+  type SpoilerTextProps,
+} from "./components/effects/spoiler-text.js";
+export {
   SpotlightCard,
   type SpotlightCardOwnProps,
   type SpotlightCardProps,
@@ -800,6 +815,11 @@ export {
   type TypewriterOwnProps,
   type TypewriterProps,
 } from "./components/effects/typewriter.js";
+export {
+  WaveText,
+  type WaveTextOwnProps,
+  type WaveTextProps,
+} from "./components/effects/wave-text.js";
 export { Waves, type WavesOwnProps, type WavesProps } from "./components/effects/waves.js";
 export {
   type AnimatedActionIconProps,
