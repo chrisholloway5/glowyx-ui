@@ -13,7 +13,7 @@ import {
   encodeRemembered,
   rememberedScript,
 } from "../../src/lib/remembered.js";
-import { tidyText } from "../../src/lib/tidy-text.js";
+import { noOrphan, tidyText } from "../../src/lib/tidy-text.js";
 import { parseVtt } from "../../src/lib/webvtt.js";
 import { anyText, holds, reads, textOf } from "./fuzz.js";
 
@@ -175,6 +175,12 @@ for (const locale of ["en", "de", "fr", "es", "pl"]) {
     expect(tidyText(once, { locale })).toBe(once);
   });
 }
+reads("noOrphan", prose, (text) => {
+  const tied = noOrphan(text);
+  const words = (all: string) => all.replace(/\s+/g, " ");
+  expect(words(tied)).toBe(words(text));
+  expect(noOrphan(tied)).toBe(tied);
+});
 
 const text = anyText().filter((all) => /\S/.test(all));
 holds(
@@ -201,6 +207,18 @@ holds(
   },
 );
 
+/** With these a text could end the script that it stands in, or keep it from ending where it should. */
+const ends = [
+  "</script>",
+  "</script ",
+  "</SCRIPT/",
+  "<script>",
+  "<script ",
+  "<!--",
+  "-->",
+  ">",
+  "/",
+];
 /** What the browser finds in a page with this script in its head. */
 const pageWith = (html: string) =>
   new DOMParser().parseFromString(
@@ -211,10 +229,7 @@ holds(
   "StructuredData can't end its script, and says what it was given",
   [
     fc.array(
-      fc.dictionary(
-        textOf(["a", "@type", "</script>", "<!--", "<script>"]),
-        textOf(["</script>", "<!--", "<script", "a", "&lt;", "\u2028"]),
-      ),
+      fc.dictionary(textOf(["a", "@type", ...ends]), textOf(["a", "&lt;", "\u2028", ...ends])),
       { minLength: 1, maxLength: 3 },
     ),
   ],
@@ -236,8 +251,8 @@ holds(
   [
     fc.array(
       fc.record({
-        key: textOf(["</script>", "<!--", "a", "'", '"', "\\"]),
-        version: textOf(["</script>", "<!--", "1"]),
+        key: textOf(["a", "'", '"', "\\", ...ends]),
+        version: textOf(["1", ...ends]),
       }),
       { maxLength: 3 },
     ),
