@@ -1,0 +1,14 @@
+{
+  "id": "coffee-moon",
+  "title": "Coffee cup with moon",
+  "category": "drinks",
+  "tags": [
+    "coffee at night",
+    "night coffee",
+    "sleeping coffee",
+    "coffee do not disturb",
+    "hot drink at night",
+    "night hot drink"
+  ],
+  "shapes": [{ "part": "coffee-beside" }, { "part": "badge-moon" }]
+}
