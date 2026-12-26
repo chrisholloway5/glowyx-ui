@@ -392,7 +392,7 @@ export const NavbarLink = forwardRef<HTMLElement, NavbarLinkProps>(function Navb
             ref={mark}
             aria-hidden="true"
             data-slot="navbar-mark"
-            className="pointer-events-none absolute start-3 bottom-0.5 h-0.5 w-[calc(100%-1.5rem)] rounded-full bg-primary opacity-0 shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] forced-colors:hidden [[aria-current]>&]:opacity-100"
+            className="pointer-events-none absolute start-3 bottom-0.5 h-0.5 w-[calc(100%-1.5rem)] rounded-full bg-primary opacity-0 shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] forced-colors:hidden [[aria-current]:not([aria-current=false])>&]:opacity-100"
           />
         </>
       ),

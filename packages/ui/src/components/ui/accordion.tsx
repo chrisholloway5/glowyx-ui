@@ -1,6 +1,7 @@
 "use client";
 
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
+import { useRender } from "@base-ui/react/use-render";
 import { ChevronDownIcon } from "lucide-react";
 import {
   type ComponentPropsWithoutRef,
@@ -9,7 +10,6 @@ import {
   type ReactElement,
   type RefAttributes,
 } from "react";
-import { useRender } from "../../hooks/use-render.js";
 import { useRevealInvalid } from "../../hooks/use-reveal-invalid.js";
 import { clipWhileMoving } from "../../lib/clip-while-moving.js";
 import { holdHiddenInputs } from "../../lib/hold-hidden-inputs.js";

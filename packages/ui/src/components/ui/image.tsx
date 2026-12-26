@@ -1,6 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type ComponentPropsWithoutRef,
@@ -18,7 +19,6 @@ import {
 import { type ImageStatus, useImageStatus } from "../../hooks/use-image-status.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
-import { useRender } from "../../hooks/use-render.js";
 import { unwrapElement } from "../../lib/unwrap-element.js";
 import { ImagePlaceholder } from "./image-placeholder.js";
 

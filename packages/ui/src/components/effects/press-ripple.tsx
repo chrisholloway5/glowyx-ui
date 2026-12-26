@@ -1,10 +1,10 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
-import { useRender } from "../../hooks/use-render.js";
 import { safeSeconds, seconds, within } from "../../lib/effect-numbers.js";
 
 /** How long a finger waits, in ms: by then the browser has said whether it scrolls the page. */

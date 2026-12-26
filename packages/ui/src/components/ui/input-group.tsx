@@ -2,6 +2,7 @@
 
 import { Field as BaseField } from "@base-ui/react/field";
 import { Input as BaseInput } from "@base-ui/react/input";
+import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   type ComponentPropsWithoutRef,
@@ -17,7 +18,6 @@ import {
 } from "react";
 import { FieldVariantContext } from "../../hooks/field-variant-provider.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
-import { useRender } from "../../hooks/use-render.js";
 import { type FieldSize, fieldClasses } from "../../lib/field-styles.js";
 import { type FieldVariant, fieldVariants } from "../../lib/field-variants.js";
 import { InputGroupContext, type InputGroupValue } from "../../lib/input-group-context.js";

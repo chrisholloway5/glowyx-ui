@@ -1,12 +1,12 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useCallback, useMemo, useRef } from "react";
 import { useAttach } from "../../hooks/use-attach.js";
 import { useMotionScope } from "../../hooks/use-motion-scope.js";
 import { type PointerFrame, usePointerFollow } from "../../hooks/use-pointer-follow.js";
-import { useRender } from "../../hooks/use-render.js";
 import { pausedValue, useRunning, useSpeed } from "../../hooks/use-running.js";
 import { seconds, within } from "../../lib/effect-numbers.js";
 import { cobalt, coral, sun } from "../../lib/glow.js";

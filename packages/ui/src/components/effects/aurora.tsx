@@ -1,11 +1,11 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
+import { useRender } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import { type CSSProperties, forwardRef, useRef, useState } from "react";
 import { useInView } from "../../hooks/use-in-view.js";
 import { usePageVisible } from "../../hooks/use-page-visible.js";
-import { useRender } from "../../hooks/use-render.js";
 
 const defaultColors: readonly [string, string, string] = [
   "var(--glow-1, oklch(0.58 0.22 265))",
