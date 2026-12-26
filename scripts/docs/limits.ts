@@ -66,8 +66,10 @@ export const limits = {
     frame: { script: 230 * kB, html: 90 * kB, data: 37 * kB },
   },
   // The dashboard's lists: its files, each with a button to copy it, and all the pieces in it.
-  template: { title: "Template", script: 240 * kB, html: 130 * kB, gz: 22 * kB },
-  alone: { title: "Template alone", script: 314 * kB, html: 166 * kB, gz: 23 * kB },
+  template: { title: "Section", script: 240 * kB, html: 130 * kB, gz: 22 * kB },
+  alone: { title: "Section alone", script: 314 * kB, html: 166 * kB, gz: 23 * kB },
+  // Its frame, each of its pages with a picture, and the names of all that it is made of.
+  whole: { title: "Template", script: 240 * kB, html: 145 * kB, gz: 22 * kB },
   // Interface has 268 icons, and a category may have 300. Each is drawn in the HTML, and once more in
   // what React wakes up with: a kilobyte for one.
   icons: { title: "Icons", script: 315 * kB, html: 465 * kB, gz: 64 * kB },
@@ -105,18 +107,28 @@ const later: readonly { title: string; files: RegExp; most: number; together?: t
   { title: "Code file", files: /^code\/.+\/.+\.json$/, most: 60 * kB },
 ];
 
-/** GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts. */
-export const whole = { bytes: 850 * MB, files: 40_000, fonts: 90 * MB } as const;
+/**
+ * GitHub Pages takes 1 GB. The fonts are more than 500 typefaces, each in all its scripts. `live` is for one
+ * template as a site of its own, with its scripts and its fonts: what one of its pages may weigh is held in
+ * the tests of all templates (packages/ui/e2e/templates).
+ */
+export const whole = { bytes: 850 * MB, files: 40_000, fonts: 90 * MB, live: 8 * MB } as const;
 
-/** A file's address says what kind of page it is. `undefined` for one that only leads on. */
+/** The live template that a file belongs to. */
+const liveOf = (path: string) => /^templates\/[^/]+(?=\/)/.exec(path)?.[0];
+
+/** A file's address says what kind of page it is. `undefined` for one that only leads on, or is no page of ours. */
 export function kindOf(path: string, items: ReadonlyMap<string, Item>): PageKind | undefined {
   if (path === "index.html") return "landing";
   if (/^blocks\/[^/]+\//.test(path)) return "alone";
   if (path.startsWith("theme/")) return "tool";
   if (path.startsWith("docs/icons/")) return "icons";
+  if (liveOf(path)) return undefined;
   const item = items.get(path);
-  if (item) return isDrawn(item) ? "drawn" : item.kind === "block" ? "template" : "plain";
-  const list = /^docs\/(?:components|blocks|hooks|themes|fonts|variables|categories)\//;
+  if (item?.kind === "block") return "template";
+  if (item?.kind === "template") return "whole";
+  if (item) return isDrawn(item) ? "drawn" : "plain";
+  const list = /^docs\/(?:components|templates|blocks|hooks|themes|fonts|variables|categories)\//;
   return list.test(path) ? "list" : "guide";
 }
 
@@ -220,7 +232,7 @@ async function each<T>(all: readonly T[], run: (one: T) => Promise<void>): Promi
   );
 }
 
-/** Reads the whole export. `sourcesOf` gives the text of a template's files. */
+/** Reads the whole export. `sourcesOf` gives the text of a section's files. */
 export async function weigh(
   out: string,
   items: readonly Item[],
@@ -264,7 +276,7 @@ export async function weigh(
     const item = byPath.get(path);
     if (item?.kind === "block" && sourcesOf(item).some((source) => showsFile(html, source))) {
       problems.push(
-        `${path} holds a file of the template: its code has to come when it is asked for`,
+        `${path} holds a file of the section: its code has to come when it is asked for`,
       );
     }
   });
@@ -382,6 +394,13 @@ export function judge({ pages, files, late, problems: found }: Weights) {
   const own = [...files].filter(([path]) => path.startsWith("fonts/"));
   if (fonts > 0) rows.push(row("Fonts to look at", own, whole.fonts, fonts));
   over("Fonts to look at", fonts, whole.fonts, "together");
+  const live = new Map<string, number>();
+  for (const [path, size] of files) {
+    const site = liveOf(path);
+    if (site) live.set(`/${site}/`, (live.get(`/${site}/`) ?? 0) + size);
+  }
+  if (live.size > 0) rows.push(row("Live template", [...live], whole.live));
+  for (const [site, size] of live) over(site, size, whole.live, "as a live site");
   const bytes = total([...files.values()]);
   rows.push({
     ...row("Whole site, by folder", [...folders], whole.bytes, bytes),
