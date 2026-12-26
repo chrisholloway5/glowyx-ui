@@ -1,0 +1,14 @@
+{
+  "id": "glass-water-star",
+  "title": "Glass of water with star",
+  "category": "drinks",
+  "tags": [
+    "favorite water",
+    "featured water",
+    "best water",
+    "rate water",
+    "favorite glass",
+    "featured glass"
+  ],
+  "shapes": [{ "part": "glass-water" }, { "part": "badge-star" }]
+}

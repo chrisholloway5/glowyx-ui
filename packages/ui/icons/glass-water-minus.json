@@ -1,0 +1,14 @@
+{
+  "id": "glass-water-minus",
+  "title": "Glass of water with minus",
+  "category": "drinks",
+  "tags": [
+    "remove water",
+    "take away water",
+    "fewer water",
+    "less water",
+    "remove glass",
+    "take away glass"
+  ],
+  "shapes": [{ "part": "glass-water" }, { "part": "badge-minus" }]
+}

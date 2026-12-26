@@ -1,0 +1,14 @@
+{
+  "id": "glass-water-x",
+  "title": "Glass of water with cross",
+  "category": "drinks",
+  "tags": [
+    "delete water",
+    "cancel water",
+    "water failed",
+    "close water",
+    "delete glass",
+    "cancel glass"
+  ],
+  "shapes": [{ "part": "glass-water" }, { "part": "badge-cross" }]
+}

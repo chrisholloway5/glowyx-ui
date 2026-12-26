@@ -1,0 +1,14 @@
+{
+  "id": "glass-water-check",
+  "title": "Glass of water with check",
+  "category": "drinks",
+  "tags": [
+    "water done",
+    "approved water",
+    "confirmed water",
+    "water complete",
+    "glass done",
+    "approved glass"
+  ],
+  "shapes": [{ "part": "glass-water" }, { "part": "badge-check" }]
+}
