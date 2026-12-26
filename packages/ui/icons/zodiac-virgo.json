@@ -1,0 +1,12 @@
+{
+  "id": "zodiac-virgo",
+  "title": "Virgo",
+  "category": "fantasy",
+  "tags": ["maiden", "september", "star sign", "horoscope"],
+  "shapes": [
+    { "role": "line", "path": "M3 3.75c1.5 0 2.25.75 2.25 2.25v9" },
+    { "role": "line", "path": "M5.25 6a2.25 2.25 0 0 1 4.5 0v9" },
+    { "role": "line", "path": "M9.75 6a2.25 2.25 0 0 1 4.5 0v8.25c0 3.25 2.25 6 6 6" },
+    { "role": "line", "path": "M14.25 10.5c1-2.75 6-2.75 6 .75 0 3.5-3.5 7-8.25 9" }
+  ]
+}
