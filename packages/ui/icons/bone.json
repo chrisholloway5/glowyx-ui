@@ -3,11 +3,5 @@
   "title": "Bone",
   "category": "health",
   "tags": ["skeleton", "orthopedics", "orthopaedics", "dog treat"],
-  "shapes": [
-    {
-      "role": "body",
-      "path": "M8 9.75h8a3 3 0 1 1 4.5 2.25a3 3 0 1 1-4.5 2.25h-8a3 3 0 1 1-4.5-2.25a3 3 0 1 1 4.5-2.25z",
-      "turn": -45
-    }
-  ]
+  "shapes": [{ "part": "bone" }]
 }

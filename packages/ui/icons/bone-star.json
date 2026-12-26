@@ -1,0 +1,14 @@
+{
+  "id": "bone-star",
+  "title": "Bone with star",
+  "category": "medicine",
+  "tags": [
+    "favorite bone",
+    "featured bone",
+    "best bone",
+    "rate bone",
+    "favorite skeleton",
+    "featured skeleton"
+  ],
+  "shapes": [{ "part": "bone" }, { "part": "badge-star" }]
+}

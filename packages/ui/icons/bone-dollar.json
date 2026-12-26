@@ -1,0 +1,14 @@
+{
+  "id": "bone-dollar",
+  "title": "Bone with dollar sign",
+  "category": "medicine",
+  "tags": [
+    "bone price",
+    "bone cost",
+    "paid bone",
+    "bone payment",
+    "skeleton price",
+    "skeleton cost"
+  ],
+  "shapes": [{ "part": "bone" }, { "part": "badge-dollar" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "bone-search",
+  "title": "Bone search",
+  "category": "medicine",
+  "tags": [
+    "find bone",
+    "look for bone",
+    "browse bone",
+    "bone lookup",
+    "find skeleton",
+    "look for skeleton"
+  ],
+  "shapes": [{ "part": "bone" }, { "part": "badge-search" }]
+}
