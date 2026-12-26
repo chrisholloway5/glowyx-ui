@@ -1,0 +1,14 @@
+{
+  "id": "alarm-star",
+  "title": "Alarm clock with star",
+  "category": "time",
+  "tags": [
+    "favorite alarm",
+    "featured alarm",
+    "best alarm",
+    "rate alarm",
+    "favorite wake-up call",
+    "featured wake-up call"
+  ],
+  "shapes": [{ "part": "alarm" }, { "part": "badge-star" }]
+}

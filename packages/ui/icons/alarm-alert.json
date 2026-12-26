@@ -1,0 +1,14 @@
+{
+  "id": "alarm-alert",
+  "title": "Alarm clock with alert",
+  "category": "time",
+  "tags": [
+    "alarm warning",
+    "alarm problem",
+    "alarm error",
+    "check alarm",
+    "wake-up call warning",
+    "wake-up call problem"
+  ],
+  "shapes": [{ "part": "alarm" }, { "part": "badge-alert" }]
+}
