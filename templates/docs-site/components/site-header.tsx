@@ -65,7 +65,7 @@ export function SiteHeader({ home, news, outline }: SiteHeaderProps) {
       width="full"
       className="bg-background backdrop-blur-none after:hidden *:data-[slot=navbar-row]:items-stretch *:data-[slot=navbar-row]:gap-0 *:data-[slot=navbar-row]:p-0"
     >
-      <NavbarBrand href={home} className="grow px-4 md:grow-0 lg:w-68 lg:px-6">
+      <NavbarBrand href={home} className="grow px-4 md:grow-0 lg:w-[min(17rem,30vw)] lg:px-6">
         <Brand />
       </NavbarBrand>
       {versionMenu && <div className={`${cell} max-md:hidden`}>{versionMenu}</div>}
