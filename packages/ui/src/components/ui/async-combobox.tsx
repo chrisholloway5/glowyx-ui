@@ -497,6 +497,8 @@ const Root = forwardRef<HTMLInputElement, LooseProps>(function AsyncCombobox(
     items: rows,
     filter: null,
     itemToStringLabel: labelOf,
+    // Two may have the same name, and the chips are told apart by this.
+    itemToStringValue: String,
     open: isOpen,
     onOpenChange: (open: boolean, details: BaseCombobox.Root.ChangeEventDetails) => {
       onOpenChange?.(open, details);

@@ -518,6 +518,32 @@ describe("AsyncCombobox", () => {
     expect(onValueChange).toHaveBeenLastCalledWith(["n31"], expect.anything());
   });
 
+  it("tells two with the same name apart, also while their names load", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const twins = [ada, person("p9", "Ada Berg")];
+    const found = new Map(twins.map((one) => [one.id, one]));
+    const onValueChange = vi.fn();
+    render(
+      <AsyncCombobox<Person, true>
+        {...byId}
+        multiple
+        aria-label="Person"
+        load={async () => ({ items: twins })}
+        loadItem={async (id) => found.get(id)}
+        defaultValue={["p1", "p9"]}
+        onValueChange={onValueChange}
+      />,
+    );
+    const remove = await screen.findAllByRole("button", { name: "Remove Ada Berg" });
+    expect(remove).toHaveLength(2);
+    await userEvent.click(remove[1] as HTMLElement);
+    expect(onValueChange.mock.calls[0]?.[0]).toEqual(["p1"]);
+    await userEvent.click(input());
+    expect(await screen.findAllByRole("option", { name: "Ada Berg" })).toHaveLength(2);
+    expect(screen.getAllByRole("option", { selected: true })).toHaveLength(1);
+    expect(error).not.toHaveBeenCalled();
+  });
+
   it("can be controlled, and a change can be refused", async () => {
     render(<Two />);
     // No page has come yet that would know the name.
