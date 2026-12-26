@@ -81,8 +81,8 @@ export interface CourseOutlineLabels {
   allDone: string;
   /** Default "Done". */
   done: string;
-  /** Default `(percent) => "Started, 40%"`. */
-  started: (percent: string) => string;
+  /** Without a percentage when nobody knows how far. Default `(percent) => "Started, 40%"`. */
+  started: (percent?: string) => string;
   /** Default "Locked". */
   locked: string;
   /** Default "Preview". */
@@ -107,7 +107,7 @@ const english: CourseOutlineLabels = {
   left: (time) => `${time} left`,
   allDone: "All done",
   done: "Done",
-  started: (percent) => `Started, ${percent}`,
+  started: (percent) => (percent ? `Started, ${percent}` : "Started"),
   locked: "Locked",
   preview: "Preview",
   liveNow: "Live now",
@@ -139,8 +139,8 @@ export interface CourseOutlineOwnProps {
     | undefined;
   /** Shows a field to search, for a long course. Default `false`. */
   search?: boolean | undefined;
-  /** Your router's link for a lesson: `(lesson) => <NextLink href={lesson.href} />`. */
-  renderLink?: ((lesson: CourseOutlineLesson) => ReactElement) | undefined;
+  /** Your router's link for a lesson: `(lesson) => <NextLink href={lesson.href} />`. With `null` it is only listed. */
+  renderLink?: ((lesson: CourseOutlineLesson) => ReactElement | null) | undefined;
   /** The size of the text. Default `"md"`. */
   size?: "sm" | "md" | undefined;
   /** How much room each lesson has. Under a finger there is always enough. Default `"comfortable"`. */
@@ -167,7 +167,15 @@ const icons = {
 };
 
 /** A circle that is empty, partly filled, or full with a tick. A lock for what can't be opened. */
-function StateMark({ share, isLocked }: { share: number; isLocked: boolean }) {
+function StateMark({
+  share,
+  isBegun,
+  isLocked,
+}: {
+  share: number;
+  isBegun: boolean;
+  isLocked: boolean;
+}) {
   const frame = "flex size-4 shrink-0 items-center justify-center";
   if (isLocked) {
     return (
@@ -190,11 +198,12 @@ function StateMark({ share, isLocked }: { share: number; isLocked: boolean }) {
     >
       {share === 1 ? (
         <CheckIcon data-slot="course-outline-icon" className="size-3" strokeWidth={3} />
-      ) : share > 0 ? (
+      ) : isBegun ? (
         <span
           data-slot="course-outline-part"
           style={{
-            backgroundImage: `conic-gradient(currentColor ${share * 360}deg, transparent 0)`,
+            // A little of it is always to be seen.
+            backgroundImage: `conic-gradient(currentColor ${Math.max(0.1, share) * 360}deg, transparent 0)`,
           }}
           className="size-2.5 rounded-full text-primary [print-color-adjust:exact] forced-colors:text-[Highlight] forced-colors:forced-color-adjust-none"
         />
@@ -249,12 +258,22 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
     name: "open",
   });
   const here = chapters.find(({ lessons }) => lessons.some(({ id }) => id === current))?.id;
-  const arrived = useRef(current);
+  /** The chapters are on their way, and nobody has said which ones to open. */
+  const isWaiting = useRef(
+    chapters.length === 0 && defaultOpen === undefined && openProp === undefined,
+  );
+  /** The lesson whose chapter has been opened for it. */
+  const arrived = useRef(isWaiting.current ? undefined : current);
   useEffect(() => {
-    if (arrived.current === current) return;
-    arrived.current = current;
-    if (here !== undefined) setOpen((all) => (all.includes(here) ? all : [...all, here]));
-  }, [current, here, setOpen]);
+    let next = arrived.current === current ? undefined : here;
+    if (isWaiting.current && chapters.length > 0) {
+      isWaiting.current = false;
+      next = chapterToOpen(chapters, current, marks);
+    }
+    if (here !== undefined || current === undefined) arrived.current = current;
+    if (next !== undefined)
+      setOpen((all) => (all.includes(next as string) ? all : [...all, next as string]));
+  }, [chapters, current, here, marks, setOpen]);
 
   const [query, setQuery] = useState("");
   /** What somebody has closed of the chapters that a search has opened. */
@@ -269,7 +288,8 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
   const lessons = chapters.flatMap((chapter) => chapter.lessons);
   const isFollowed = markable || outlineSum(lessons, marks).isBegun;
   const time = (minutes: number) =>
-    formatDuration(minutes, {
+    // Three tenths of ten are a little more than three for a computer, and would be rounded up to four.
+    formatDuration(Math.round(minutes * 1000) / 1000, {
       unit: "minute",
       units: ["hour", "minute"],
       style: "short",
@@ -283,7 +303,10 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
   const lessonRow = (lesson: CourseOutlineLesson) => {
     const { id, title, href, kind, minutes, locked, startsAt } = lesson;
     const share = lessonShare(lesson, marks);
+    const isBegun = share < 1 && (share > 0 || lesson.status === "started");
     const isLocked = Boolean(locked);
+    const link = isLocked ? null : renderLink?.(lesson);
+    const isLinked = !isLocked && (renderLink ? Boolean(link) : href !== undefined);
     const isCurrent = id === current;
     const Icon = icons[kind];
     // Before anything has begun there is no state to show, so the kind of the lesson stands first.
@@ -321,24 +344,22 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
       ? words.locked
       : share === 1
         ? words.done
-        : share > 0
-          ? words.started(percent.format(share))
+        : isBegun
+          ? words.started(share > 0 ? percent.format(share) : undefined)
           : null;
     return (
       <LinkArea
         key={id}
         render={<li />}
         data-slot="course-outline-lesson"
-        data-state={share === 1 ? "done" : share > 0 ? "started" : "new"}
+        data-state={share === 1 ? "done" : isBegun ? "started" : "new"}
         data-current={isCurrent ? "" : undefined}
         data-locked={isLocked ? "" : undefined}
         className={cn(
           "flex min-w-0 flex-wrap items-start gap-x-2.5 rounded-sm px-2 text-foreground outline-offset-[-3px] has-[[data-slot=link-overlay]:focus-visible]:outline-offset-[-3px]",
           "before:pointer-events-none before:absolute before:inset-y-[25%] before:start-0 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 data-current:before:opacity-100",
           "data-current:bg-primary/10 forced-colors:data-current:outline-2 forced-colors:data-current:outline-[Highlight]",
-          !isLocked &&
-            (href !== undefined || renderLink) &&
-            "hover:bg-muted data-current:hover:bg-primary/15",
+          isLinked && "hover:bg-muted data-current:hover:bg-primary/15",
           density === "compact" ? "py-1" : "py-2",
           "pointer-coarse:py-3",
           isSmall ? "text-[0.8125rem]/5" : "text-sm/5",
@@ -354,7 +375,7 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
               onCheckedChange={(done) => setMarks((all) => ({ ...all, [id]: done }), { id, done })}
             />
           ) : isFollowed || isLocked ? (
-            <StateMark share={share} isLocked={isLocked} />
+            <StateMark {...{ share, isBegun, isLocked }} />
           ) : (
             icon
           )}
@@ -363,7 +384,7 @@ export const CourseOutline = forwardRef<HTMLElement, CourseOutlineProps>(functio
           <LinkOverlay
             aria-current={isCurrent ? "page" : undefined}
             className={cn("wrap-anywhere", isCurrent && "font-medium")}
-            {...(isLocked ? {} : renderLink ? { render: renderLink(lesson) } : { href })}
+            {...(link ? { render: link } : isLinked ? { href } : {})}
           >
             <SearchHighlight query={isSearching ? query : ""}>{title}</SearchHighlight>
           </LinkOverlay>

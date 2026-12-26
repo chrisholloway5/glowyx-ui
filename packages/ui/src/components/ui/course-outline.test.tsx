@@ -116,6 +116,56 @@ describe("CourseOutline", () => {
     expect(row("Wedging")).toHaveTextContent("WedgingDoneVideo8 mins");
   });
 
+  it("says that a lesson has begun when nobody knows how far, and doesn't round a sum up twice", () => {
+    const lessons = [
+      { id: "a", title: "Slab", kind: "video" as const, status: "started" as const },
+      {
+        id: "b",
+        title: "Coil",
+        kind: "video" as const,
+        minutes: 10,
+        status: "started" as const,
+        progress: 0.7,
+      },
+      { id: "c", title: "Pinch", kind: "video" as const },
+    ];
+    render(<Made chapters={[{ id: "hand", title: "By hand", lessons }]} />);
+    expect(row("Slab")).toHaveTextContent(/^SlabStartedVideo$/);
+    expect(row("Slab")).toHaveAttribute("data-state", "started");
+    expect(row("Slab")?.querySelector("[data-slot=course-outline-part]")).not.toBeNull();
+    expect(row("Pinch")).toHaveAttribute("data-state", "new");
+    expect(row("Coil")).toHaveTextContent("3 mins left");
+    expect(chapter("By hand")).toHaveTextContent("3 mins left");
+  });
+
+  it("opens the right chapter when the chapters come later", () => {
+    const { rerender, unmount } = render(<Made chapters={[]} current="ash" />);
+    rerender(<Made current="ash" />);
+    expect([isOpen("Clay"), isOpen("Glazing")]).toEqual([false, true]);
+    unmount();
+    const second = render(<Made chapters={[]} />);
+    second.rerender(<Made />);
+    expect([isOpen("Clay"), isOpen("Glazing")]).toEqual([true, false]);
+    fireEvent.click(chapter("Clay"));
+    second.rerender(<Made chapters={[...chapters]} />);
+    expect(isOpen("Clay")).toBe(false);
+    second.unmount();
+    const third = render(<Made chapters={[]} defaultOpen={[]} />);
+    third.rerender(<Made defaultOpen={[]} />);
+    expect(isOpen("Clay")).toBe(false);
+  });
+
+  it("only lists a lesson that a router has no link for", () => {
+    render(
+      <Made
+        renderLink={({ id }) => (id === "centre" ? null : <RouterLink to={`/kurs/${id}`} />)}
+      />,
+    );
+    expect(link("Wedging")).toHaveAttribute("href", "/kurs/wedge");
+    expect(link("Centring")).not.toHaveAttribute("href");
+    expect(row("Centring")).not.toHaveClass("hover:bg-muted");
+  });
+
   it("has no line of progress while nothing has begun", () => {
     const one = [
       { id: "a", title: "A", lessons: [{ id: "b", title: "B", kind: "text" as const }] },
