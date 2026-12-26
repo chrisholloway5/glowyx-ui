@@ -151,10 +151,10 @@ export function EmailLines({
             >
               {hasPictures ? (
                 <td
-                  width={PICTURE + BESIDE}
+                  width={PICTURE}
                   // Its name stands beside it.
                   data-email-text=""
-                  style={{ ...cell, width: `${PICTURE}px`, paddingInlineEnd: `${BESIDE}px` }}
+                  style={{ ...cell, width: `${PICTURE}px` }}
                 >
                   {image ? (
                     <img
@@ -175,7 +175,13 @@ export function EmailLines({
                   ) : null}
                 </td>
               ) : null}
-              <td style={{ ...cell, ...breaks }}>
+              <td
+                style={{
+                  ...cell,
+                  ...breaks,
+                  ...(hasPictures && { paddingInlineStart: `${BESIDE}px` }),
+                }}
+              >
                 <span data-slot="email-lines-name" style={{ fontWeight: 500 }}>
                   {href ? (
                     <EmailLink href={href} style={{ color: emailColors.text }}>
