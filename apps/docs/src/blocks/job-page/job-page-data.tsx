@@ -38,7 +38,7 @@ export interface Job {
 /** Sillmoor, the studio on all pages of this kind, its people and this job are made up. */
 export const job: Job = {
   id: "gardener",
-  title: "Gardener, four days, from March",
+  title: "Gardener, from March",
   about:
     "You look after what we have planted: 46 gardens in and around Ghent. You prune, water, mend, and tell us which of our ideas didn't work.",
   sample: true,
@@ -166,13 +166,19 @@ export const contact: {
  * somebody works, all of it can make you unfair without your knowing, and in many countries a no after such a
  * question ends in court.
  */
-export const questions: readonly { id: string; label: string; hint?: string }[] = [
+export const questions: readonly {
+  id: string;
+  label: string;
+  hint?: string;
+  /** One line is enough. */
+  isShort?: boolean;
+}[] = [
   {
     id: "still-there",
     label: "What have you planted, built or mended that is still there?",
     hint: "Three sentences are enough.",
   },
-  { id: "when", label: "From when could you start?" },
+  { id: "when", label: "From when could you start?", isShort: true },
 ];
 
 /** What may be sent along, or `null` for no files. The files stay on the device until the form is sent. */
@@ -227,7 +233,7 @@ export const labels = {
   apply: "Apply",
   /** How long it takes. Try it yourself with a clock. */
   effort: "About ten minutes. No account, and no letter.",
-  ask: "Questions? Ask {name}.",
+  ask: "Questions? Call or write.",
   call: "Call {phone}",
 
   /** Beside the form. */

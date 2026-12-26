@@ -89,8 +89,13 @@ export function JobPageForm(props: JobPageFormProps) {
         <Heading className="text-balance font-semibold text-3xl/tight tracking-tight @5xl/section:text-4xl/tight">
           {labels.formTitle}
         </Heading>
-        <p className="mt-4 max-w-[48ch] text-pretty">{labels.promise}</p>
-        <p className="mt-3 max-w-[48ch] text-pretty text-muted-foreground">{labels.notAsked}</p>
+        {/* Afterwards the answer says it. */}
+        {!isSent && (
+          <>
+            <p className="mt-4 max-w-[48ch] text-pretty">{labels.promise}</p>
+            <p className="mt-3 max-w-[48ch] text-pretty text-muted-foreground">{labels.notAsked}</p>
+          </>
+        )}
       </div>
       {applied.known && applied.value && !isAgain && !isSent ? (
         <div className="min-w-0 self-start">
@@ -373,21 +378,25 @@ function Application({
           <FieldError />
         </Field>
 
-        {questions.map(({ id, label, hint }) => (
-          <Field key={id} name={id} validate={() => faultAt(id)}>
-            <FieldLabel>{label}</FieldLabel>
-            {hint && <FieldDescription>{hint}</FieldDescription>}
-            <Textarea
-              required
-              autoGrow
-              rows={3}
-              className="max-h-[60svh]"
-              value={values.answers[id] ?? ""}
-              onValueChange={(answer) => set({ answers: { ...values.answers, [id]: answer } })}
-            />
-            <FieldError />
-          </Field>
-        ))}
+        {questions.map(({ id, label, hint, isShort }) => {
+          const answer = {
+            required: true,
+            value: values.answers[id] ?? "",
+            onValueChange: (text: string) => set({ answers: { ...values.answers, [id]: text } }),
+          };
+          return (
+            <Field key={id} name={id} validate={() => faultAt(id)}>
+              <FieldLabel>{label}</FieldLabel>
+              {hint && <FieldDescription>{hint}</FieldDescription>}
+              {isShort ? (
+                <Input {...answer} />
+              ) : (
+                <Textarea {...answer} autoGrow rows={3} className="max-h-[60svh]" />
+              )}
+              <FieldError />
+            </Field>
+          );
+        })}
         <Field name="more">
           <FieldLabel>
             <span className="min-w-0">

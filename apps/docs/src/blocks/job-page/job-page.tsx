@@ -258,9 +258,7 @@ export function JobPage({
             <div className="flex min-w-0 items-center gap-4">
               <Face {...contact} />
             </div>
-            <p className="mt-4 text-pretty print:mt-1">
-              {fill(labels.ask, { name: contact.name })}
-            </p>
+            <p className="mt-4 text-pretty print:mt-1">{labels.ask}</p>
             <ul className="wrap-anywhere m-0 mt-1 list-none p-0">
               {contact.phone && (
                 <li>

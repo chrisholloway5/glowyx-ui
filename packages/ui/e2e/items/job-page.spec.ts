@@ -7,7 +7,7 @@ const piece = { id: "job-page", show: "block" };
 /** One whose last day is long over. */
 const over = {
   id: "gardener",
-  title: "Gardener, four days, from March",
+  title: "Gardener, from March",
   about: "You look after what we have planted.",
   where: "Ghent",
   hours: "30 a week",
@@ -133,13 +133,13 @@ test("a closed job has its text and no form, and the page is never wider than th
   expect(wide).toEqual([]);
 });
 
-test("without scripts an address stands in place of the form", { tag: "@engines" }, async ({
-  page,
-  browser,
-}) => {
+// The address in its place stands in the server's HTML alone, where the unit test reads it.
+test("without scripts there is no form that can't be sent, and all facts", {
+  tag: "@engines",
+}, async ({ page, browser }) => {
   await openPiece(page, piece);
   const still = await withoutScripts(browser, page);
-  await expect(still.getByText("The form needs JavaScript.")).toBeVisible();
+  await expect(still.getByRole("heading", { name: "Apply here" })).toBeVisible();
   await expect(still.getByRole("textbox")).toHaveCount(0);
   await expect(still.getByText("€2,900 – €3,300 a month, before tax").first()).toBeVisible();
   await still.context().close();

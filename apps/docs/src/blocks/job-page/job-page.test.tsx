@@ -96,7 +96,7 @@ it("gives search engines the facts of a real job while it is open, and never tho
   rerender(<JobPage job={job} />);
   expect(sheet()).toMatchObject({
     "@type": "JobPosting",
-    title: "Gardener, four days, from March",
+    title: "Gardener, from March",
     validThrough: "2030-01-31T23:59:59+01:00",
     employmentType: "PART_TIME",
     baseSalary: { currency: "EUR", value: { minValue: 2900, maxValue: 3300, unitText: "MONTH" } },
@@ -118,6 +118,12 @@ it("says while one develops that a job doesn't say what it pays", () => {
   render(<JobPage job={{ ...data.job, title: "Somebody nice", pay: null }} />);
   expect(warn).toHaveBeenCalledWith(expect.stringContaining('"Somebody nice"'));
   expect(facts().Pay).toBeUndefined();
+});
+
+it("gives whoever runs no scripts the address in place of the form", () => {
+  const html = renderToString(<JobPage />);
+  const instead = /<noscript>.*?<\/noscript>/.exec(html)?.[0].replace(/<[^>]+>|<!--.*?-->/g, "");
+  expect(instead).toBe(`${data.labels.noScript} ${data.contact.email}`);
 });
 
 const drawForm = (onSend: MessageFormSend, id: string) =>
@@ -161,7 +167,7 @@ it("names what is missing, keeps what was written and the file, and sends all of
   expect(screen.getByText("work.pdf")).toBeDefined();
   expect(field("Name")).toHaveProperty("value", "Ama");
   const mail = screen.getByRole("link", { name: data.contact.email }).getAttribute("href") ?? "";
-  expect(decodeURIComponent(mail)).toContain("Application: Gardener, four days, from March");
+  expect(decodeURIComponent(mail)).toContain("Application: Gardener, from March");
   expect(decodeURIComponent(mail)).toContain("A wall");
 
   await user.click(screen.getByRole("button", { name: "Send the application" }));
