@@ -376,6 +376,20 @@ describe("switching", () => {
     expect(button()).toHaveAttribute("aria-busy", "true");
   });
 
+  it.each([
+    ["failed", () => Promise.reject(new Error("offline"))],
+    ["was cancelled", (_: string, details: { cancel: () => void }) => details.cancel()],
+  ])("forgets a change that %s, also when the app goes somewhere later", async (_, change) => {
+    const user = userEvent.setup();
+    const props = { value: "harbour", onValueChange: change, onError: () => {} };
+    const { rerender } = render(<Switcher {...props} />);
+    await openPanel(user);
+    await user.click(screen.getByRole("option", { name: /Lakeside/ }));
+    await waitFor(() => expect(button()).toHaveTextContent("Harbour Team"));
+    rerender(<Switcher {...props} switching />);
+    expect(button()).toHaveTextContent("Harbour Team");
+  });
+
   it("leaves out what can't be chosen", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
@@ -549,6 +563,41 @@ describe("links", () => {
     await user.keyboard("{/Control}");
     expect(onValueChange).not.toHaveBeenCalled();
     expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
+
+  it("go nowhere when they are told to stay", async () => {
+    const followed = vi.fn((event: Event) => event.defaultPrevented);
+    const user = await open({ onValueChange: (_, details) => details.cancel() });
+    document.removeEventListener("click", stay);
+    document.addEventListener("click", followed, { once: true });
+    await user.click(screen.getByRole("option", { name: /Lakeside/ }));
+    expect(followed).toHaveReturnedWith(true);
+    expect(button()).toHaveTextContent("Harbour Team");
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+  });
+
+  it("close the panel once, also those within the page", async () => {
+    const onOpenChange = vi.fn();
+    const user = await open({
+      items: teams.map((team) => ({ ...team, href: `#${team.id}` })),
+      onOpenChange,
+    });
+    onOpenChange.mockClear();
+    await user.click(screen.getByRole("option", { name: /Lakeside/ }));
+    expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(false, expect.anything());
+  });
+
+  it("are none while an entry is out of use, a router's neither", async () => {
+    const went = vi.fn();
+    const user = await open({
+      items: [...teams.slice(0, 1), { id: "old", name: "Old Team", disabled: true }],
+      renderItem: (item) => (
+        <WorkspaceSwitcherItem item={item} render={<Link to={`/t/${item.id}`} go={went} />} />
+      ),
+    });
+    expect(screen.getByRole("option", { name: "Old Team" })).not.toHaveAttribute("href");
+    await user.keyboard("{ArrowDown}{Enter}");
+    expect(went).not.toHaveBeenCalled();
   });
 
   it("can be a router's, with something at the end of the row", async () => {

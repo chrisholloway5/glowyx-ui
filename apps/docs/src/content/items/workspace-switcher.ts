@@ -245,7 +245,7 @@ export default {
     {
       id: "links",
       title: "When a workspace is an address",
-      text: "Give the entries an `href`, and they are links: they open in a new tab with Ctrl or Command, and `onValueChange` is still called. With a router, draw them with its link through `renderItem`. Take the `value` from the address, and hand the router's waiting state on as `switching`, so that the button shows at once where people are going.",
+      text: "Give the entries an `href`, and they are links: they open in a new tab with Ctrl or Command, and `onValueChange` is still called; `details.cancel()` there keeps people on the page. With a router, draw them with its link through `renderItem`. Take the `value` from the address, and hand the router's waiting state on as `switching`, so that the button shows at once where people are going.",
       code: "<WorkspaceSwitcher items={teams} value={params.team} switching={isPending}>\n  <WorkspaceSwitcherTrigger />\n  <WorkspaceSwitcherContent\n    renderItem={(team) => (\n      <WorkspaceSwitcherItem item={team} render={<Link href={team.href} />} />\n    )}\n  />\n</WorkspaceSwitcher>",
     },
     {

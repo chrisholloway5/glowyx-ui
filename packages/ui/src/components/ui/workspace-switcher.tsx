@@ -68,6 +68,7 @@ export interface WorkspaceSwitcherEntry {
 export interface WorkspaceSwitcherGroup<
   Entry extends WorkspaceSwitcherEntry = WorkspaceSwitcherEntry,
 > {
+  /** Its name, which no other group has. */
   label: string;
   items: readonly Entry[];
 }
@@ -167,7 +168,8 @@ const SwitcherContext = createContext<Switcher | null>(null);
 
 /** Apart from the rest and always the same, so that nothing draws the entries again. */
 interface Actions {
-  choose: (item: WorkspaceSwitcherEntry, event: Event) => void;
+  /** Says whether the page has kept the switcher where it is, by `details.cancel()`. */
+  choose: (item: WorkspaceSwitcherEntry, event: Event) => boolean;
   close: (event: Event) => void;
 }
 const ActionsContext = createContext<Actions | null>(null);
@@ -237,17 +239,24 @@ export function WorkspaceSwitcher<Entry extends WorkspaceSwitcherEntry = Workspa
   const [ownValue, setOwnValue] = useState(defaultValue);
   const saved = value === undefined ? ownValue : value;
   const press = useRef<{ item: Entry; details: Details } | undefined>(undefined);
+  // The one chosen last, while the app is on its way there. Arriving, or giving up, ends it.
+  const [heading, setHeading] = useState<string | null>(null);
+  const giveUp = (id: string) => setHeading((last) => (last === id ? null : last));
   const optimistic = useOptimisticValue<string | null>({
     value: saved,
     onCommit(id) {
       if (id === null || !press.current) return { value: saved };
       const { item, details } = press.current;
       const answer: unknown = onValueChange?.(id, Object.assign(details, { item }));
-      if (details.isCanceled) return { value: saved };
+      if (details.isCanceled) {
+        giveUp(id);
+        return { value: saved };
+      }
       if (isPromise(answer)) {
         return answer.then(
           () => setOwnValue(id),
           (error: unknown) => {
+            giveUp(id);
             if (onError) onError(error);
             else console.error(error);
             throw error;
@@ -260,8 +269,6 @@ export function WorkspaceSwitcher<Entry extends WorkspaceSwitcherEntry = Workspa
     },
   });
 
-  // The one chosen last, while the app is on its way there. Arriving, or giving up, ends it.
-  const [heading, setHeading] = useState<string | null>(null);
   const [before, setBefore] = useState({ saved, switching });
   if (before.saved !== saved || before.switching !== switching) {
     setBefore({ saved, switching });
@@ -286,9 +293,11 @@ export function WorkspaceSwitcher<Entry extends WorkspaceSwitcherEntry = Workspa
     setHeading(item.id);
     optimistic.set(item.id);
   };
-  const choose = useStableCallback((item: WorkspaceSwitcherEntry, event: Event) =>
-    change(item as Entry, changeDetails<Details>("item-press", event)),
-  );
+  const choose = useStableCallback((item: WorkspaceSwitcherEntry, event: Event) => {
+    const details = changeDetails<Details>("item-press", event);
+    change(item as Entry, details);
+    return details.isCanceled;
+  });
   const close = useStableCallback((event: Event) =>
     changeOpen(false, changeDetails<Details>("close-press", event)),
   );
@@ -677,16 +686,21 @@ export const WorkspaceSwitcherItem = forwardRef<HTMLDivElement, WorkspaceSwitche
         if (began || event.button !== 0) return;
         if (event.currentTarget.hasAttribute("data-highlighted")) event.currentTarget.click();
       },
-      onClick(event: MouseEvent<HTMLElement>) {
+      onClick(event: MouseEvent<HTMLElement> & { preventBaseUIHandler?: () => void }) {
+        // It would close the panel a second time, or for another tab, where the address begins with "#".
+        event.preventBaseUIHandler?.();
         // Another tab: this page stays where it is.
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        choose(item, event.nativeEvent);
-        close(event.nativeEvent);
+        // Told to stay, it doesn't go to the address either.
+        if (choose(item, event.nativeEvent)) event.preventDefault();
+        else close(event.nativeEvent);
       },
     };
     // biome-ignore lint/a11y/useAnchorContent: the entry puts its name in it
     const anchor = <a href={href} />;
     const works = linked && !item.disabled;
+    // Out of use it is no link, a router's neither: Enter would follow it.
+    const drawn = works ? (render ?? anchor) : isLink(render) ? undefined : render;
     const given = props as ComponentPropsWithoutRef<"div">;
     const own = works
       ? // eslint-disable-next-line -- the handlers read the ref, and not the render
@@ -699,7 +713,7 @@ export const WorkspaceSwitcherItem = forwardRef<HTMLDivElement, WorkspaceSwitche
         value={item}
         disabled={item.disabled ?? false}
         {...own}
-        render={render ?? (works ? anchor : undefined)}
+        render={drawn}
         className={mergeClassName(
           cn("pointer-coarse:min-h-11", linked && "text-inherit no-underline"),
           className,
