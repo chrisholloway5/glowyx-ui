@@ -1,0 +1,14 @@
+{
+  "id": "star-sparkle",
+  "title": "Star with spark",
+  "category": "favorites",
+  "tags": [
+    "favorite with ai",
+    "generate favorite",
+    "smart favorite",
+    "magic favorite",
+    "rating with ai",
+    "generate rating"
+  ],
+  "shapes": [{ "part": "star" }, { "part": "badge-sparkle" }]
+}
