@@ -347,6 +347,30 @@ describe("ClipFeed", () => {
     expect(inView()).toBe("Pier");
   });
 
+  it("keeps the first small moves of a trackpad once there is a clip again in their way", () => {
+    const { rerender } = render(<Feed clips={["Pier", "Fog"]} />);
+    scroller().style.overflowY = "scroll";
+    const roll = (deltaY: number) =>
+      fireEvent(
+        article("Pier"),
+        new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY }),
+      );
+    // At the first clip the page goes on. A browser that is left the first move takes all of a roll.
+    expect(roll(-100)).toBe(true);
+    expect(roll(4)).toBe(false);
+    expect(roll(100)).toBe(false);
+    expect(inView()).toBe("Fog");
+    vi.advanceTimersByTime(1000);
+    expect(roll(-4)).toBe(false);
+    vi.advanceTimersByTime(1000);
+    expect(roll(100)).toBe(true);
+    expect(roll(4)).toBe(true);
+    // More clips have come.
+    rerender(<Feed clips={["Pier", "Fog", "Gulls"]} />);
+    vi.advanceTimersByTime(1000);
+    expect(roll(4)).toBe(false);
+  });
+
   it("moves the focus with Page Down and Page Up", () => {
     render(<Feed />);
     article("Pier").focus();
@@ -453,6 +477,21 @@ describe("ClipFeed", () => {
     rerender(<Feed value="fog" onValueChange={onValueChange} clips={left} />);
     expect(inView()).toBe("Gulls");
     expect(onValueChange).toHaveBeenCalledExactlyOnceWith("gulls");
+  });
+
+  it("gives the focus to the clip that takes the place of one that goes with it", () => {
+    const { rerender } = render(<Feed defaultValue="fog" />);
+    act(() => article("Fog").focus());
+    rerender(<Feed defaultValue="fog" clips={names.filter((name) => name !== "Fog")} />);
+    expect(document.activeElement).toBe(article("Gulls"));
+    // The last one goes, and the one before it is in view.
+    rerender(<Feed defaultValue="fog" clips={["Pier", "Gulls"]} />);
+    rerender(<Feed defaultValue="fog" clips={["Pier"]} />);
+    expect(document.activeElement).toBe(article("Pier"));
+    // Not from elsewhere in the page.
+    act(() => article("Pier").blur());
+    rerender(<Feed defaultValue="fog" clips={["Rope"]} />);
+    expect(document.activeElement).toBe(document.body);
   });
 
   it("follows a value that is held elsewhere", () => {

@@ -153,6 +153,8 @@ interface Inner extends ClipFeedContextValue {
   setRan: (id: string) => void;
   captions: boolean;
   storeOf: (id: string) => MediaStore;
+  /** A clip goes, and the focus is in it. */
+  lose: () => void;
 }
 
 const FeedContext = createContext<Inner | null>(null);
@@ -344,6 +346,17 @@ export const ClipFeed = forwardRef<HTMLDivElement, ClipFeedProps>(function ClipF
         look();
       }, GLIDE);
   });
+  // A clip that goes, as after "Not for me", would leave the focus to the page.
+  const isLost = useRef(false);
+  const [lose] = useState(() => () => {
+    isLost.current = true;
+  });
+  useIsomorphicLayoutEffect(() => {
+    if (!isLost.current) return;
+    isLost.current = false;
+    const items = itemsIn(scroller.current);
+    items[Math.min(at, items.length - 1)]?.focus({ preventScroll: true });
+  });
   // Before the page is painted, so that clips which come in above don't move the one in view.
   useIsomorphicLayoutEffect(() => {
     if (stands.current !== at) reach(glides.current);
@@ -415,24 +428,28 @@ export const ClipFeed = forwardRef<HTMLDivElement, ClipFeedProps>(function ClipF
 
   // A finger swipes one clip further by itself. Not by onWheel, which can't keep the browser from scrolling.
   const step = useStableCallback((by: number) => go(at + by));
+  const hasClip = useStableCallback((by: number) => ids[at + by] !== undefined);
   useEffect(() => {
     const box = scroller.current;
     if (!box) return;
     const stepOf = createWheelSteps();
-    let isLeaving = false;
+    /** The way in which the page goes on, as there was no clip: 1 down, -1 up, or 0. */
+    let leaves = 0;
     const onWheel = (event: WheelEvent) => {
       const { deltaX, deltaY, deltaMode, ctrlKey, shiftKey, target, timeStamp } = event;
       const isOurs = Math.abs(deltaY) > Math.abs(deltaX) && !ctrlKey && !shiftKey;
       // A list in a clip that scrolls by itself keeps the wheel.
       if (!isOurs || findScroller(target as Element, "y") !== box) return;
       const by = stepOf(deltaY * (deltaMode === 0 ? 1 : 33), timeStamp);
-      // At either end the page goes on.
-      if (by !== 0) isLeaving = !step(by);
-      if (!isLeaving) event.preventDefault();
+      // At either end the page goes on. Not once there is a clip again, from the first small move on: a
+      // browser that is left that one takes the whole roll, and passes several clips.
+      if (by !== 0) leaves = step(by) ? 0 : by;
+      else if (leaves * deltaY < 0 || hasClip(leaves)) leaves = 0;
+      if (leaves === 0) event.preventDefault();
     };
     box.addEventListener("wheel", onWheel, { passive: false });
     return () => box.removeEventListener("wheel", onWheel);
-  }, [step]);
+  }, [step, hasClip]);
 
   /** The last thing before the clips that Tab reaches, or the first one after them. */
   const leave = (back: boolean): boolean => {
@@ -528,6 +545,7 @@ export const ClipFeed = forwardRef<HTMLDivElement, ClipFeedProps>(function ClipF
     setRan,
     captions,
     storeOf,
+    lose,
   };
 
   return (
@@ -880,7 +898,15 @@ export const ClipFeedItem = forwardRef<HTMLDivElement, ClipFeedItemProps>(functi
   ref,
 ) {
   const index = useContext(PlaceContext);
-  const { at, value: current, ran, auto, size, actions, labels, storeOf } = useInner();
+  const { at, value: current, ran, auto, size, actions, labels, storeOf, lose } = useInner();
+  const box = useRef<HTMLDivElement>(null);
+  const merged = useMergedRefs(box, ref);
+  useIsomorphicLayoutEffect(() => {
+    const clip = box.current;
+    return () => {
+      if (clip?.contains(clip.ownerDocument.activeElement)) lose();
+    };
+  }, [lose]);
   const store = storeOf(value);
   const isIn = index === at;
   const isNear = Math.abs(index - at) === 1;
@@ -897,7 +923,7 @@ export const ClipFeedItem = forwardRef<HTMLDivElement, ClipFeedItemProps>(functi
 
   return (
     <MediaPlayer
-      ref={ref}
+      ref={merged}
       {...props}
       role="article"
       tabIndex={0}
