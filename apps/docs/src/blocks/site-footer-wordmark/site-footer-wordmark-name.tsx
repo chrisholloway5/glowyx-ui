@@ -10,7 +10,9 @@ interface Ink {
   /** How far the first one stands from the left edge of its box. */
   left: number;
   width: number;
-  /** How far they go below their line. Negative: a tenth of a capital is cut off there. */
+  /** How far the highest one goes above their line. */
+  above: number;
+  /** How far they are shown below their line. Negative: a tenth of a capital is cut off there. */
   below: number;
 }
 
@@ -27,16 +29,28 @@ const standing = /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{N}\p{P
 const leftwards = /^\P{L}*[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}]/u;
 const square = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
-const CUT = -0.073;
+/** Letters that go below the line, and marks that hang there. Cut at their feet, a y is a v and a g is an a. */
+const hanging = /[gjpqyQþŋруфцщдβγζημξρφχψς,;()@]|[\u0323-\u0328\u0331]/;
 
-/** What a server can know of a name: about as wide as its letters are. */
+const CUT = -0.073;
+/** What is cut off where something hangs below the line. */
+const HANGING_CUT = 0.06;
+
+/** What a server can know of a name: about as wide and as high as its letters are. */
 const guess = (name: string): Ink => ({
   left: 0.04,
   width: Array.from(name).reduce(
     (sum, letter) => sum + (letters.find(([kind]) => kind.test(letter))?.[1] ?? 0),
     0,
   ),
-  below: standing.test(name) ? CUT : square.test(name) ? 0.14 : 0.4,
+  above: !standing.test(name) || /\p{Lu}\p{M}/u.test(name.normalize("NFD")) ? 0.95 : 0.74,
+  below: standing.test(name)
+    ? hanging.test(name.normalize("NFD"))
+      ? 0.21 - HANGING_CUT
+      : CUT
+    : square.test(name)
+      ? 0.14
+      : 0.4,
 });
 
 /** The same as it really is, in the font that is there now. `null` for letters that aren't shown. */
@@ -53,22 +67,24 @@ function inkOf(box: HTMLElement, name: string): Ink | null {
   if (drawn.actualBoundingBoxLeft === undefined) return null;
   // The last letter's spacing is part of the box: at its right, or at its left where it is read that way.
   const spacing = (Number.parseFloat(style.letterSpacing) || 0) / size;
+  const below = drawn.actualBoundingBoxDescent / large;
   const left = -drawn.actualBoundingBoxLeft / large + (style.direction === "rtl" ? spacing : 0);
   const right = (drawn.width - drawn.actualBoundingBoxRight) / large;
   return {
     left,
     width: width / size - spacing - left - right + (style.direction === "rtl" ? spacing : 0),
-    below: standing.test(name) ? CUT : drawn.actualBoundingBoxDescent / large + 0.02,
+    above: drawn.actualBoundingBoxAscent / large + 0.01,
+    // Round letters go a hair below their line, which is no hanging.
+    below: !standing.test(name) ? below + 0.02 : below > 0.08 ? below - HANGING_CUT : CUT,
   };
 }
 
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-/** One name on one line, from edge to edge of its container. */
-function Letters({ name, className }: { name: string; className?: string }) {
+/** How a name is drawn, as it was guessed at first and then as it is. The ref goes on its box. */
+function useInk(name: string) {
   const box = useRef<HTMLSpanElement>(null);
   const [measured, setMeasured] = useState<{ name: string; ink: Ink } | null>(null);
-  const ink = measured?.name === name ? measured.ink : guess(name);
 
   useBeforePaint(() => {
     const element = box.current;
@@ -90,6 +106,28 @@ function Letters({ name, className }: { name: string; className?: string }) {
     return () => sizes.disconnect();
   }, [name]);
 
+  const guessed = guess(name);
+  const ink = measured?.name === name ? measured.ink : guessed;
+  /** Of the box, as a share of its width. */
+  const height = Math.max(
+    // With room for other fonts, so that the end of the page stays where it is when one arrives.
+    ((guessed.above + guessed.below) * 1.2) / guessed.width,
+    // One that is much narrower needs more.
+    (ink.above + ink.below) / ink.width,
+  );
+  return { box, ink, height: height.toFixed(4) };
+}
+
+/** One name on one line, from edge to edge of its container. */
+function Letters({
+  name,
+  drawn: { box, ink },
+  className,
+}: {
+  name: string;
+  drawn: ReturnType<typeof useInk>;
+  className?: string;
+}) {
   return (
     <span
       ref={box}
@@ -117,14 +155,6 @@ function Letters({ name, className }: { name: string; className?: string }) {
   );
 }
 
-/** How high the box of the letters is, as a share of its width, with room for a font that is narrower than ours. */
-function heightOf(name: string): string {
-  const hasMarksOnTop = /\p{Lu}\p{M}/u.test(name.normalize("NFD"));
-  const above = hasMarksOnTop || !standing.test(name) ? 0.95 : 0.74;
-  const { width, below } = guess(name);
-  return ((above * 1.14 + below) / width).toFixed(4);
-}
-
 export interface WordmarkProps {
   name: string;
   /** Stands in its place on a phone. */
@@ -135,12 +165,14 @@ export interface WordmarkProps {
 }
 
 /**
- * A name as wide as the page, cut by its lower edge. Its room comes from the letters alone and is there before
- * any script or font, so the end of the page never moves. The name is hidden from screen readers: say it once
- * above, in the logo.
+ * A name as wide as the page, cut a little by its lower edge. Its room is worked out from the letters and is
+ * there before any script or font, so the end of the page stays where it is; only a font with very narrow
+ * letters gets more. The name is hidden from screen readers: say it once above, in the logo.
  */
 export function Wordmark({ name, short = name, look = "filled", reveals = true }: WordmarkProps) {
   const isShorter = short !== name;
+  const long = useInk(name);
+  const other = useInk(isShorter ? short : "");
   const ink = cn(
     "font-[family-name:var(--font-heading,inherit)] font-[number:var(--glowyx-heading-weight,650)] tracking-[calc(-0.045em*var(--glowyx-text-tracking,1))]",
     look === "filled"
@@ -155,12 +187,15 @@ export function Wordmark({ name, short = name, look = "filled", reveals = true }
       className="pointer-events-none select-none [container:name/inline-size] print:hidden"
     >
       <div
-        style={{ "--long": heightOf(name), "--short": heightOf(short) } as CSSProperties}
+        style={
+          { "--long": long.height, "--short": (isShorter ? other : long).height } as CSSProperties
+        }
         className={cn(
           "[--high:calc(98.5cqi*var(--long))] @max-2xl/name:[--high:calc(98.5cqi*var(--short))]",
-          // Twice as high, with the upper half cut off: so much way has what sticks to the window's foot.
+          // Twice as high, with the upper half cut off: so much way has what sticks to the window's foot. A
+          // padding would be no way for it.
           reveals &&
-            "motion-safe:-mt-(--high) motion-safe:pt-(--high) motion-safe:[clip-path:inset(var(--high)_0_0)]",
+            "motion-safe:-mt-(--high) motion-safe:[clip-path:inset(var(--high)_0_0)] motion-safe:before:block motion-safe:before:h-(--high)",
         )}
       >
         <div
@@ -169,8 +204,14 @@ export function Wordmark({ name, short = name, look = "filled", reveals = true }
             reveals && "motion-safe:sticky motion-safe:bottom-0",
           )}
         >
-          <Letters name={name} className={cn(ink, isShorter && "@max-2xl/name:hidden")} />
-          {isShorter && <Letters name={short} className={cn(ink, "@2xl/name:hidden")} />}
+          <Letters
+            name={name}
+            drawn={long}
+            className={cn(ink, isShorter && "@max-2xl/name:hidden")}
+          />
+          {isShorter && (
+            <Letters name={short} drawn={other} className={cn(ink, "@2xl/name:hidden")} />
+          )}
         </div>
       </div>
     </div>

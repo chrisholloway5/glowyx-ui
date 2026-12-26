@@ -23,7 +23,9 @@ it("says the name once: the large letters are for the eyes alone", () => {
   render(<SiteFooterWordmark rights={null} title={null} />);
   const footer = screen.getByRole("contentinfo");
   expect(within(footer).getByText("Sillmoor").closest("a")?.getAttribute("href")).toBe("/");
-  expect(footer.querySelector("[data-name=Sillmoor]")?.closest("[aria-hidden=true]")).not.toBeNull();
+  expect(
+    footer.querySelector("[data-name=Sillmoor]")?.closest("[aria-hidden=true]"),
+  ).not.toBeNull();
 });
 
 it("draws a short name for a phone beside the long one, and only then", () => {
