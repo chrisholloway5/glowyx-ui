@@ -1,0 +1,12 @@
+{
+  "id": "card-diamonds-ten",
+  "title": "Ten of diamonds",
+  "category": "games",
+  "tags": ["10 of diamonds", "playing card", "ten card", "diamonds", "poker"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
+    { "role": "cut", "letters": ["10", 9.75, 5.25] },
+    { "role": "dot", "path": "M15 13.25l2.25 3.25-2.25 3.25-2.25-3.25z" }
+  ],
+  "allow": { "double": "the sign of the suit tells them apart" }
+}
