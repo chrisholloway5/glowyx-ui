@@ -56,8 +56,10 @@ export interface ImageCoverOwnProps {
 export type ImageCoverProps = ImageCoverOwnProps & Omit<PartProps<"div">, keyof ImageCoverOwnProps>;
 export type ImageCoverContentProps = PartProps<"div">;
 
-type Cover = Required<Pick<ImageCoverOwnProps, "scrim" | "placement">> &
-  Pick<ImageCoverOwnProps, "tone">;
+interface Cover extends Pick<ImageCoverOwnProps, "tone"> {
+  scrim: NonNullable<ImageCoverOwnProps["scrim"]>;
+  placement: NonNullable<ImageCoverOwnProps["placement"]>;
+}
 
 const CoverContext = createContext<Cover | null>(null);
 
@@ -86,7 +88,7 @@ const scrims: Record<Cover["scrim"], Record<Cover["placement"], string>> = {
     bottom: rising,
     center:
       "self-center py-12 bg-[linear-gradient(transparent,rgb(var(--glowyx-image-cover-tint)/0.1)_1.0625rem,rgb(var(--glowyx-image-cover-tint)/0.3)_2.125rem,rgb(var(--glowyx-image-cover-tint)/0.5)_3.1875rem,var(--glowyx-image-cover-shade)_4.25rem_calc(100%_-_4.25rem),rgb(var(--glowyx-image-cover-tint)/0.5)_calc(100%_-_3.1875rem),rgb(var(--glowyx-image-cover-tint)/0.3)_calc(100%_-_2.125rem),rgb(var(--glowyx-image-cover-tint)/0.1)_calc(100%_-_1.0625rem),transparent)]",
-    // Physical sides: a gradient knows no start, so it is turned round for a page that runs the other way.
+    // A gradient knows left and right only, so it is turned round for a page that runs the other way.
     start: `${rising} @lg/image-cover:max-w-3/4 @lg/image-cover:self-stretch @lg/image-cover:justify-self-start @lg/image-cover:bg-[linear-gradient(to_right,var(--glowyx-image-cover-rise))] @lg/image-cover:pt-0 @lg/image-cover:pe-12 @lg/image-cover:rtl:bg-[linear-gradient(to_left,var(--glowyx-image-cover-rise))] @3xl/image-cover:pe-32 @3xl/image-cover:[--glowyx-image-cover-run:9.25rem]`,
     "top-start": "self-start pb-12 bg-[linear-gradient(var(--glowyx-image-cover-rise))]",
   },
@@ -114,7 +116,7 @@ const scrims: Record<Cover["scrim"], Record<Cover["placement"], string>> = {
 };
 
 /** The words on a cover, with what makes them readable behind them. Links and buttons fit its tone. */
-export const ImageCoverContent = forwardRef<HTMLDivElement, ImageCoverContentProps>(
+export const ImageCoverContent = forwardRef<HTMLElement, ImageCoverContentProps>(
   function ImageCoverContent(props, ref) {
     const cover = useContext(CoverContext);
     if (!cover) throw new Error("ImageCoverContent belongs inside <ImageCover>.");
@@ -130,7 +132,7 @@ export const ImageCoverContent = forwardRef<HTMLDivElement, ImageCoverContentPro
         isCentred ? "items-center text-center" : "items-start",
         placement === "start" && !isPanel && "@lg/image-cover:self-center",
         isPanel
-          ? "rounded-b-(--glowyx-radius-media,--theme(--radius-xl)) border border-border bg-card text-card-foreground @md/image-cover:max-w-md @md/image-cover:rounded-(--glowyx-radius-card,--theme(--radius-lg)) @md/image-cover:p-6 @md/image-cover:shadow-lg"
+          ? "rounded-b-(--glowyx-radius-media,--theme(--radius-xl)) border border-border bg-card text-card-foreground @md/image-cover:max-w-md @md/image-cover:rounded-(--glowyx-radius-card,--theme(--radius-xl)) @md/image-cover:p-6 @md/image-cover:shadow-lg"
           : [
               "@lg/image-cover:p-8 @4xl/image-cover:p-12",
               // A grey that can be read on a card can't on a photo, and nor can a link in the brand's colour.

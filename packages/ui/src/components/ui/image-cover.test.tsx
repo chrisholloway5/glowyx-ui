@@ -174,7 +174,7 @@ describe("ImageCover", () => {
   });
 
   it("passes ref, class, style and attributes to both of its parts", () => {
-    const [cover, content] = [createRef<HTMLElement>(), createRef<HTMLDivElement>()];
+    const [cover, content] = [createRef<HTMLElement>(), createRef<HTMLElement>()];
     render(
       <ImageCover
         ref={cover}

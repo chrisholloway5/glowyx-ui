@@ -185,7 +185,11 @@ export default {
     {
       component: "ShareAction",
       rows: action,
-      inherits: "Every attribute of an HTML element, for the button or the link.",
+      inherits: {
+        text: "Also takes any attribute of its button or its link. See",
+        label: "HTML's global attributes",
+        href: "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes",
+      },
     },
     { component: "ShareService", rows: service },
     { component: "useShare", rows: hook },

@@ -191,9 +191,10 @@ export interface ShareActionsOwnProps extends ShareContent {
 export type ShareActionsProps = ShareActionsOwnProps &
   Omit<PartProps<"div">, keyof ShareActionsOwnProps>;
 
-interface Shared
-  extends Required<Pick<ShareActionsOwnProps, "layout" | "show" | "size">>,
-    Pick<ShareActionsOwnProps, "onShare"> {
+interface Shared extends Pick<ShareActionsOwnProps, "onShare"> {
+  layout: NonNullable<ShareActionsOwnProps["layout"]>;
+  show: NonNullable<ShareActionsOwnProps["show"]>;
+  size: NonNullable<ShareActionsOwnProps["size"]>;
   content: ShareContent;
   words: ShareActionsLabels;
   /** What became of the last copy, in words, and the picture for it. */
@@ -305,7 +306,7 @@ export const ShareAction = forwardRef<HTMLElement, ShareActionProps>(function Sh
     </>
   );
   if (isRow) {
-    const Row: ElementType = isLink ? MenuLinkItem : MenuItem;
+    const Row = (isLink ? MenuLinkItem : MenuItem) as ElementType;
     return (
       <Row {...common} {...link} className={className}>
         {icon}
@@ -330,7 +331,7 @@ export const ShareAction = forwardRef<HTMLElement, ShareActionProps>(function Sh
       </IconButton>
     );
   }
-  const Text: ElementType = isLink ? "a" : Button;
+  const Text = (isLink ? "a" : Button) as ElementType;
   return (
     <Text
       {...common}
@@ -353,7 +354,7 @@ const layouts = {
 };
 
 /** Passes the page on: by a copy of its address, the device's own share sheet, an email or on paper. */
-export const ShareActions = forwardRef<HTMLDivElement, ShareActionsProps>(function ShareActions(
+export const ShareActions = forwardRef<HTMLElement, ShareActionsProps>(function ShareActions(
   {
     url,
     title,

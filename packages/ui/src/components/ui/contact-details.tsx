@@ -230,7 +230,7 @@ export const ContactDetail = forwardRef<HTMLElement, ContactDetailProps>(functio
           standalone
           dir={dir}
           aria-label={label ?? (isCall ? english.call(text) : at > 0 ? text : undefined)}
-          // Physical sides: it runs from left to right, and its lines begin where those around it do.
+          // Physical sides: text-right. It runs from left to right, and its lines begin where those around it do.
           className="-my-1 min-w-0 rtl:text-right"
         >
           {content}
