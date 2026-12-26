@@ -463,7 +463,8 @@
         "ip-range-field": "IP Range Field | One address or a range of a network, with how many addresses that is and whether one's own is among them.",
         "decision-box": "Decision Box | Agrees, refuses or asks back, with a reason where one is needed, or hands the matter to somebody else.",
         "watch-level": "Watch Level | Sets how much one wants to hear about a thing: everything, only when named, or nothing.",
-        "rotary-knob": "Rotary Knob | Turns a value up and down like on an amplifier, by drag, wheel or keys, with marks around it."
+        "rotary-knob": "Rotary Knob | Turns a value up and down like on an amplifier, by drag, wheel or keys, with marks around it.",
+        "keyboard-bar": "Bar over the Keyboard | A strip on top of a phone's keyboard: field before, field after, done, and a few tools for the field one is in."
       },
       "dates": {
         "due-date": "Due Date | Due tomorrow, 3 days overdue, done: a deadline that says how close it is.",
@@ -498,7 +499,8 @@
         "flexitime-balance": "Flexitime Balance | Hours over or under what was agreed, by week and in all, with the limit and what will be lost.",
         "leave-balance": "Leave Balance | Days off for the year: taken, planned, left over from last year, and until when those must be used.",
         "working-calendar": "Working Calendar | Working days, hours and holidays of a place, with exceptions, for plans and deadlines to reckon with.",
-        "clock-picker": "Clock Picker | Chooses a time on the face of a clock: the hour first, then the minutes, by finger, mouse or keys."
+        "clock-picker": "Clock Picker | Chooses a time on the face of a clock: the hour first, then the minutes, by finger, mouse or keys.",
+        "live-time-window": "Live Time Window | Sets the stretch of time a live page shows: the last 15 minutes, moving on or held still, typed, stepped back or enlarged."
       },
       "data-display": {
         "access-list": "Access List | Who may see or change something: people, groups and the link, with their rights.",
@@ -676,7 +678,8 @@
         "picture-text": "Text in a Picture | Lets people select, copy and search the words in a photo or a scan as if they were real text.",
         "storyboard": "Storyboard | Scenes of a film as frames with picture, words, sound and seconds, to order and to play as a rough cut.",
         "cover-picker": "Cover Picker | Chooses the still of a film from its own frames, or takes a picture, and shows it in the size it will have.",
-        "country-flags": "Country Flags | The flags of all countries and many regions, flat or round, each with its name for those who can't see it."
+        "country-flags": "Country Flags | The flags of all countries and many regions, flat or round, each with its name for those who can't see it.",
+        "designer-animation": "Animation File Player | Plays an animation that a designer has drawn and saved as a file: once, on hover or with the scrolling, still when asked."
       },
       "navigation": {
         "course-outline": "Course Outline | Chapters and lessons of a course with length, kind and what was watched.",
@@ -1008,7 +1011,8 @@
         "variant-board": "Variant Board | One component in all its variants, sizes and states at once, by day and by night.",
         "modes-side-by-side": "Modes Side by Side | The same live piece by day, by night, in high contrast and right to left, next to each other.",
         "stress-check": "Stress Check | Tries a piece with long words, much text, large type, narrow width and no data, and marks what breaks.",
-        "app-defaults": "App Defaults | Sets sizes, looks, words and other props once for every component below it, for an app or a part of it."
+        "app-defaults": "App Defaults | Sets sizes, looks, words and other props once for every component below it, for an app or a part of it.",
+        "announcement-log": "Announcement Log | Lists, while one builds, every message a page sends to screen readers: when, from where, how urgent, and which came twice."
       },
       "sections-landing": {
         "landing-ai": "Landing: AI Product | The page is a document: read it, and watch an assistant edit it in the margin.",
@@ -1593,7 +1597,8 @@
         "posting-code-field": "Posting Code Field | Account, cost centre, project and tax code in one row, offering only what fits together.",
         "daily-allowance": "Daily Allowance | Works out the allowance for each day of a trip by country, hours away and meals that were paid.",
         "personal-number-field": "Personal Number Field | A state number for people, by country: typed in groups, checked, half hidden after, with a way for who has none.",
-        "downtime-log": "Downtime Log | Why a machine stood still, with one press on a cause, split when there were two, and nothing left open."
+        "downtime-log": "Downtime Log | Why a machine stood still, with one press on a cause, split when there were two, and nothing left open.",
+        "guest-pass": "Guest Pass | Lets somebody in for a time: who, which door, from when to when, a code to send, and a way to take it back."
       },
       "dates": {
         "availability-editor": "Availability Editor | Weekly working hours, several spans a day, with other hours on single dates.",
@@ -1678,7 +1683,8 @@
         "case-parties": "Case Parties | Everybody in a case with their part in it, who speaks for whom, how to reach them, and who must not be told.",
         "aging-table": "Aging Table | Open sums by customer and by how late they are, adding up both ways, with each cell to open.",
         "variance-table": "Variance Table | Actual, plan and last year side by side with the difference, good or bad by kind of line, and words for the large ones.",
-        "driving-time": "Driving Time | A driver's day by law: hours at the wheel, breaks and rest, what is left, and until when to stop."
+        "driving-time": "Driving Time | A driver's day by law: hours at the wheel, breaks and rest, what is left, and until when to stop.",
+        "packing-list": "Packing List | What to take on a trip: how many of each for the days and the weather, who carries it, ticked twice, there and back."
       },
       "media": {
         "area-editor": "Area Editor | Draws and changes an area on a map: a delivery zone, a park, a search region.",
@@ -1705,7 +1711,8 @@
         "document-stamp": "Document Stamp | Puts a stamp such as Received or Paid on a page, with day, name and number, where there is room.",
         "plot-picker": "Plot Picker | Finds a piece of land by number, address or on the map, and shows which rules hold there.",
         "panorama-viewer": "Panorama Viewer | Looks round in a picture taken in all directions, by drag, keys or by turning the phone.",
-        "voicemail-list": "Voicemail List | Messages left on the phone: who, when, how long, their words, and call back."
+        "voicemail-list": "Voicemail List | Messages left on the phone: who, when, how long, their words, and call back.",
+        "pen-notebook": "Pen Notebook | Pages to write on by hand, with lines, squares or a picture beneath, to turn, sort and take along as a file."
       },
       "navigation": {
         "back-link": "Back Link | A link to the page above that keeps the list's filters and place when it can.",
@@ -1724,7 +1731,8 @@
         "margin-comments": "Margin Comments | Comments beside a text, level with the words they mean, without covering each other.",
         "paged-document": "Paged Document | Long content laid out on real pages with heads, feet and numbers, on screen and paper.",
         "whiteboard-links": "Whiteboard Links | Arrows that hold on to things and find their way round others.",
-        "whiteboard-shapes": "Whiteboard Shapes | Boxes, rounds, lozenges, arrows and text for a whiteboard, each with words in it."
+        "whiteboard-shapes": "Whiteboard Shapes | Boxes, rounds, lozenges, arrows and text for a whiteboard, each with words in it.",
+        "fold-layout": "Fold Layout | Lays a page out on a screen that folds: one half or two, with buttons and words kept clear of the crease."
       },
       "overlays": {
         "chat-launcher": "Chat Launcher | The button in a corner that opens a chat, with who answers, how soon, and what is new.",
@@ -1756,7 +1764,8 @@
         "sender-notice": "Sender Notice | A line over a mail: unknown sender, blocked pictures, a list to leave.",
         "trial-status": "Trial Status | How many days of a trial are left, what comes after, and what one would lose.",
         "upload-queue": "Upload Queue | Many uploads at once in a corner: how far, how long, pause, try again.",
-        "public-warning": "Public Warning | Warns people of a danger: where, how grave, what to do now, until when, and what has changed since."
+        "public-warning": "Public Warning | Warns people of a danger: where, how grave, what to do now, until when, and what has changed since.",
+        "install-prompt": "Install Prompt | Offers to put a web app on the home screen, with steps where the browser can't ask."
       },
       "charts": {
         "beeswarm-chart": "Beeswarm Chart | Every single value as a dot, set side by side so that none hides another.",
@@ -1995,7 +2004,9 @@
         "source-viewer": "Source Viewer | Shows a source at the passage an answer quotes, marked, with the way to the next one.",
         "tool-form": "Tool Form | Asks for the details a tool still needs, as a form drawn from the tool's own schema.",
         "voice-session": "Voice Session | The screen of a spoken conversation: who is speaking, captions, mute and hang up.",
-        "claim-check": "Claim Check | Goes through a text and marks each claim: backed, doubtful, not found, with the passage it rests on."
+        "claim-check": "Claim Check | Goes through a text and marks each claim: backed, doubtful, not found, with the passage it rests on.",
+        "face-to-face-talk": "Face-to-Face Talk | Two people with two languages and one phone: each half faces its reader and shows what the other one said.",
+        "on-device-model": "Model on the Device | Brings a language model onto the device: how large, how far it has come, whether it runs here, and a way to remove it."
       },
       "commerce": {
         "auction-bid": "Auction Bid | Bids on a thing: highest so far, the least next one, one's own limit, and the end.",
@@ -2393,7 +2404,24 @@
         "phone-notifications": "Phone: what is new | News by day and by sender, gathered in piles, to answer, put off or clear away.",
         "phone-photos": "Phone: photos | Pictures from years down to days by pinching, with choosing many by one stroke, and albums.",
         "phone-delivery": "Phone: on its way | An order on its way: the rider on the map, the minutes left, a word to them, and what to do if nobody is home.",
-        "phone-health": "Phone: health | The day's figures against one's aims, a week behind each, and what has changed in words."
+        "phone-health": "Phone: health | The day's figures against one's aims, a week behind each, and what has changed in words.",
+        "phone-journey": "Phone: on a journey | A trip by train or bus as it happens: what to do next, which platform, whether the change still works, and what else goes.",
+        "phone-parking": "Phone: parking | Park now: the zone found or typed, which car, the clock with its cost, more time from afar, and stop.",
+        "phone-charging": "Phone: charging on the road | Find a free plug, start it, see how full the car is, what it costs so far and when to move on.",
+        "phone-my-car": "Phone: my car | One's own car from afar: locked or open, how far it goes, warm it up, find it, and what the workshop should look at.",
+        "phone-site-visit": "Phone: visit to a customer | The next job: the way there, what is known, the steps, photos before and after, parts used, and a name to sign, also offline.",
+        "phone-my-work": "Phone: my work | Today's shift, clocking in, who else is there, swapping a day, days off left and the last payslip.",
+        "phone-scan-and-go": "Phone: scan while shopping | Scan each thing on the way to the basket, see the sum and what is reduced, pay, and show a code at the door.",
+        "phone-call-for-help": "Phone: call for help | One large button that calls for help after a countdown one can stop, sends the place, and tells the people one chose.",
+        "phone-data-plan": "Phone: data and minutes | What is left of data and minutes and until when, what it costs abroad, a second card, and more in one press.",
+        "phone-screen-time": "Phone: a child's screen time | How long a child may use what, by day of the week, when it rests, and the child's request for ten minutes more.",
+        "phone-recordings": "Phone: recordings | Record a talk with one press, mark a moment, find it later by a word that was said, and cut the ends.",
+        "phone-diary": "Phone: diary | A few lines a day with pictures and the place, a lock in front, and what one wrote on this day in other years.",
+        "phone-map": "Phone: places on a map | A map with places and a sheet over it that lists them, at three heights.",
+        "phone-shared-costs": "Phone: shared costs | Who paid what in a group, who owes whom, and the fewest payments to settle it."
+      },
+      "sections-social": {
+        "personal-year": "Your Year with Us | What somebody did in a year, told in a few full screens with one figure each, and a picture of it to pass on."
       }
     },
     "0.6.0": {
@@ -2566,7 +2594,6 @@
         "breathing-guide": "Breathing Guide | A shape that grows and shrinks at the pace to breathe in, hold and breathe out.",
         "focus-hints": "Focus Hints | A line that says which keys work on what has the focus right now.",
         "gesture-hint": "Gesture Hint | A small moving picture that shows how to scroll, swipe, pinch or drag.",
-        "install-prompt": "Install Prompt | Offers to put a web app on the home screen, with steps where the browser can't ask.",
         "issue-report": "Issue Report | Lets people report a fault with words, a marked screenshot and the page's details.",
         "level-bar": "Level Bar | How far to the next level, with what was just won and what it opens.",
         "loading-screen": "Loading Screen | The first screen of an app while it starts: logo, progress and a word if it's slow.",
@@ -3065,10 +3092,8 @@
         "phone-lesson": "Phone: lesson | Short questions one at a time, with an answer explained at once and a gentle end.",
         "phone-paywall": "Phone: membership offer | What members get, what it costs and when, and an easy way to say no.",
         "phone-notes": "Phone: notes | Write something down at once: a note, a list to tick, a photo, found again by search.",
-        "phone-map": "Phone: places on a map | A map with places and a sheet over it that lists them, at three heights.",
         "phone-scan": "Phone: scan | The camera with a frame to aim, a page or a code taken, and a check before it counts.",
         "phone-send-money": "Phone: send money | Send an amount to somebody in three steps: to whom, how much, and check.",
-        "phone-shared-costs": "Phone: shared costs | Who paid what in a group, who owes whom, and the fewest payments to settle it.",
         "phone-workout": "Phone: training | A training under way: what now, how many, how long to rest, and what comes next.",
         "phone-weather": "Phone: weather | The weather here, by hour and by day, with warnings and a few places to compare.",
         "phone-compose": "Phone: write a post | Write a post on a phone: text, photos in order, who sees it, now or later.",
@@ -3842,6 +3867,27 @@
           "The letter": "New episodes by mail, in the same look."
         },
         "parts": "site-header-simple site-footer-newsletter landing-podcast episode-list audio-player media-player media-playlist transcript waveform sleep-timer output-picker audio-recorder search-highlight search-field choice-chips team-grid person-parts pricing-cards locked-content newsletter-inline email-digest email-frame email-text email-button email-image email-foot share-actions copy-field signup-form status-button section-parts article-parts avatar-group question-list not-found-page image load-more media-player-options article-header"
+      },
+      "trip-companion": {
+        "title": "Trip Companion",
+        "for": "Whoever builds an app for the phone: a few friends or a family on a journey, with everything they need on the way, also without a network.",
+        "pages": {
+          "First start": "What the app does in three pages, what it may use and why, and in by a link from a friend or without an account.",
+          "Today": "The next thing in large type, the weather, what is still to do, and a pill at the top while a train or a ferry is on its way.",
+          "Plan": "Days in a strip above the hours; hold on an hour for something new, move it by a handle, or find a gap.",
+          "Map": "All places of the trip with a sheet over it at three heights; a way by foot from one to the next.",
+          "One place": "Picture, whether it is open now, what the others said, and into the plan with one press.",
+          "On a journey": "What to do next, which platform, whether the change still works, and what else goes.",
+          "Tickets": "Passes in a pile: pull one out, turn it over, and hold its code to a reader, with a bright screen.",
+          "Money": "Who paid what, in which currency, who owes whom, and the fewest payments to settle it.",
+          "Packing": "How many of each for the days and the weather, shared among the bags, ticked there and back.",
+          "Pictures": "Everybody's photos by day and place, many chosen by one stroke, and an album at the end.",
+          "Talk": "The group's chat with places and tickets in it, and a talk across one phone with somebody who speaks another language.",
+          "What is new": "Changes to the plan, delays and payments, to answer, put off or clear away.",
+          "Settings": "Who is along and what they may change, what is kept on the device, a code to open it, day and night, large text.",
+          "No network": "What is still here, what waits to be sent, and what clashed afterwards."
+        },
+        "parts": "bottom-nav nav-rail safe-area page-stack large-title-bar pull-down-search pull-to-refresh bottom-sheet action-sheet swipe-actions edit-list-mode hold-to-preview status-pill glance-tile passcode-screen permission-prompt keyboard-bar fold-layout keep-offline offline-changes connection-notice undo-toast skeleton empty-state phone-first-start phone-home phone-calendar phone-detail phone-journey phone-passes phone-photos phone-messenger phone-notifications phone-settings date-strip reminder-editor weather-forecast street-map map-layers route-steps place-card nearby-list trip-itinerary journey-card transit-line departure-board ticket-pass time-zone-switch local-time bill-split exchange-quote packing-list face-to-face-talk photo-grid lightbox camera-capture mentions-input reactions invite-team access-list notification-list settings-list switch segmented-control theme-toggle use-wake-lock use-keyboard-inset add-to-calendar share-actions"
       }
     },
     "0.6.0": {
