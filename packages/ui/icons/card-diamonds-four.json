@@ -6,6 +6,7 @@
   "shapes": [
     { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
     { "role": "cut", "letters": ["4", 8.25, 5.25] },
-    { "role": "dot", "path": "M14.75 12l2.75 3.75-2.75 3.75-2.75-3.75z" }
-  ]
+    { "part": "pip-diamond" }
+  ],
+  "allow": { "double": "The sign of the suit tells them apart." }
 }

@@ -3,7 +3,7 @@
   "title": "Ten of spades",
   "category": "games",
   "tags": ["10 of spades", "playing card", "ten card", "spades", "poker"],
-  "allow": { "double": "a club has three leaves, and a spade one point" },
+  "allow": { "double": "The sign of the suit tells them apart." },
   "shapes": [
     { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
     { "role": "cut", "letters": ["10", 9.75, 5.25] },

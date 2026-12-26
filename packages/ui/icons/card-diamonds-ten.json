@@ -8,5 +8,5 @@
     { "role": "cut", "letters": ["10", 9.75, 5.25] },
     { "role": "dot", "path": "M15 13.25l2.25 3.25-2.25 3.25-2.25-3.25z" }
   ],
-  "allow": { "double": "the sign of the suit tells them apart" }
+  "allow": { "double": "The sign of the suit tells them apart." }
 }

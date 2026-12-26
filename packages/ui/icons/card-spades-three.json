@@ -3,13 +3,10 @@
   "title": "Three of spades",
   "category": "games",
   "tags": ["3 of spades", "playing card", "three card", "spades", "poker"],
-  "allow": { "double": "a club has three leaves, and a spade one point" },
+  "allow": { "double": "The sign of the suit tells them apart." },
   "shapes": [
     { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },
     { "role": "cut", "letters": ["3", 8.25, 5.25] },
-    {
-      "role": "dot",
-      "path": "M14.25 12.5a.75.75 0 0 1 1 0c1.75 1.5 3 2.5 3 4.25a2 2 0 0 1-2.75 1.75l.75 1.25h-3l.75-1.25a2 2 0 0 1-2.75-1.75c0-1.75 1.25-2.75 3-4.25z"
-    }
+    { "part": "pip-spade" }
   ]
 }
