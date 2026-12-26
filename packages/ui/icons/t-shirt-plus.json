@@ -1,0 +1,17 @@
+{
+  "id": "t-shirt-plus",
+  "title": "T-shirt with plus",
+  "category": "fashion",
+  "tags": [
+    "add clothes",
+    "new clothes",
+    "create clothes",
+    "extra clothes",
+    "add shirt",
+    "new shirt"
+  ],
+  "shapes": [
+    { "part": "t-shirt-blank" },
+    { "part": "badge-plus", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

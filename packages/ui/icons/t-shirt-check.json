@@ -1,0 +1,17 @@
+{
+  "id": "t-shirt-check",
+  "title": "T-shirt with check",
+  "category": "fashion",
+  "tags": [
+    "clothes done",
+    "approved clothes",
+    "confirmed clothes",
+    "clothes complete",
+    "shirt done",
+    "approved shirt"
+  ],
+  "shapes": [
+    { "part": "t-shirt-blank" },
+    { "part": "badge-check", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}

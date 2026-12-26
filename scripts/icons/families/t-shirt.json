@@ -1,0 +1,9 @@
+{
+  "id": "t-shirt",
+  "title": "T-shirt",
+  "category": "fashion",
+  "names": ["clothes", "shirt"],
+  "shapes": [{ "part": "t-shirt-blank" }],
+  "badges": ["plus", "check", "x", "alert", "sparkle", "minus", "swap", "search", "drop"],
+  "inside": [12, 14.25]
+}

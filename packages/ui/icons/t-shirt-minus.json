@@ -1,0 +1,17 @@
+{
+  "id": "t-shirt-minus",
+  "title": "T-shirt with minus",
+  "category": "fashion",
+  "tags": [
+    "remove clothes",
+    "take away clothes",
+    "fewer clothes",
+    "less clothes",
+    "remove shirt",
+    "take away shirt"
+  ],
+  "shapes": [
+    { "part": "t-shirt-blank" },
+    { "part": "badge-minus", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}
