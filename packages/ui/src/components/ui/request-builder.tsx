@@ -12,6 +12,7 @@ import {
 } from "react";
 import { useAsyncAction } from "../../hooks/use-async-action.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
+import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   hasNoBody,
@@ -351,6 +352,12 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
     setMissing(false);
     change({ url: next.url, query: rows });
   };
+
+  // What was typed before React was there stands in the page, and React doesn't know of it.
+  useIsomorphicLayoutEffect(() => {
+    const early = input.current?.value;
+    if (early !== undefined && early !== shown) typeAddress(early);
+  }, []);
 
   // ---- Sending.
 
