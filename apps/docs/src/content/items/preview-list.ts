@@ -101,8 +101,19 @@ export default {
     "preview-list-articles": "Small pictures, as on a phone",
   },
   props: [
-    { component: "PreviewList", rows: listProps, inherits: renderNote("ul") },
-    { component: "PreviewListItem", rows: itemProps, inherits: renderNote("a") },
+    {
+      component: "PreviewList",
+      rows: listProps,
+      inherits: { ...renderNote("div"), text: "Also takes any ul attribute. More on render in" },
+    },
+    {
+      component: "PreviewListItem",
+      rows: itemProps,
+      inherits: {
+        ...renderNote("div"),
+        text: "Also takes any attribute of a link. More on render in",
+      },
+    },
   ],
   variants: {
     axes: {
@@ -135,7 +146,7 @@ export default {
     stage: "wide",
     controls: {
       PreviewList: {
-        ratio: { presets: { "4 / 3": "4 / 3", "1": "1", "16 / 9": "16 / 9", "3 / 4": "3 / 4" } },
+        ratio: { presets: { photo: "4 / 3", square: "1", film: "16 / 9", portrait: "3 / 4" } },
         width: { range: [160, 480, 20] },
       },
     },
