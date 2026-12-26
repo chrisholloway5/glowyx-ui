@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { StrictMode, useState } from "react";
 import { renderToString } from "react-dom/server";
@@ -183,14 +183,14 @@ describe("the period", () => {
     ["the words of a provider inside", undefined, "Jahrespreise"],
   ])("is spoken once for all that share it, in %s", (_, changeLabel, said) => {
     vi.useFakeTimers();
-    const page = (value: BillingPeriod) => (
-      <BillingPeriodProvider value={value} changeLabel={changeLabel}>
+    render(
+      <BillingPeriodProvider changeLabel={changeLabel}>
         <Prices plans={[starter]} changeLabel={() => "Jahrespreise"} />
         <Prices plans={[studio]} />
-      </BillingPeriodProvider>
+      </BillingPeriodProvider>,
     );
-    const { rerender } = render(page("month"));
-    rerender(page("year"));
+    // In the one that has no words of its own.
+    fireEvent.click(screen.getAllByRole("radio", { name: "Yearly" })[1] as HTMLElement);
     act(() => void vi.advanceTimersByTime(1000));
     const spoken = screen.getAllByRole("status").map((region) => region.textContent);
     expect(spoken.filter(Boolean)).toEqual([said]);
