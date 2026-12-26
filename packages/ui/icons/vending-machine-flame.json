@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-flame",
+  "title": "Vending machine with flame",
+  "category": "commerce",
+  "tags": [
+    "hot vending machine",
+    "vending machine heat",
+    "popular vending machine",
+    "trending vending machine",
+    "hot snacks",
+    "snacks heat"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-flame" }]
+}

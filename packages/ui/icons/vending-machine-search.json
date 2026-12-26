@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-search",
+  "title": "Vending machine search",
+  "category": "commerce",
+  "tags": [
+    "find vending machine",
+    "look for vending machine",
+    "browse vending machine",
+    "vending machine lookup",
+    "find snacks",
+    "look for snacks"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-search" }]
+}

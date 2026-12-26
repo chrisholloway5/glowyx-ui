@@ -1,0 +1,14 @@
+{
+  "id": "vending-machine-off",
+  "title": "Vending machine off",
+  "category": "commerce",
+  "tags": [
+    "no vending machine",
+    "vending machine disabled",
+    "turn off vending machine",
+    "without vending machine",
+    "no snacks",
+    "snacks disabled"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "slash" }]
+}
