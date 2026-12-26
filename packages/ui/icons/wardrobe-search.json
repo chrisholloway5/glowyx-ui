@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-search",
+  "title": "Wardrobe search",
+  "category": "furniture",
+  "tags": [
+    "find closet",
+    "look for closet",
+    "browse closet",
+    "closet lookup",
+    "find wardrobe",
+    "look for wardrobe"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-search" }]
+}
