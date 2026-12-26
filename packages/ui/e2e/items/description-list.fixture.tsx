@@ -45,5 +45,9 @@ createRoot(document.getElementById("root") as HTMLElement).render(
         </DescriptionList>
       </div>
     ))}
+    <div id="beside" style={{ display: "flex", gap: 16 }}>
+      <DescriptionList items={items.slice(0, 1).concat({ term: "Paid", value: "Yes" })} />
+      <div style={{ width: 20, height: 600 }} />
+    </div>
   </>,
 );
