@@ -9,6 +9,7 @@ import activityFeedItem from "../content/items/activity-feed.ts";
 import activityGroupsItem from "../content/items/activity-groups.ts";
 import addOnPickerItem from "../content/items/add-on-picker.ts";
 import addOnRulesItem from "../content/items/add-on-rules.ts";
+import addToCalendarItem from "../content/items/add-to-calendar.ts";
 import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
 import addressCheckItem from "../content/items/address-check.ts";
 import addressCheckDiffItem from "../content/items/address-check-diff.ts";
@@ -126,6 +127,7 @@ import calendarControlItem from "../content/items/calendar-control.ts";
 import calendarHeatmapItem from "../content/items/calendar-heatmap.ts";
 import calendarHeatmapDaysItem from "../content/items/calendar-heatmap-days.ts";
 import calendarHeatmapGridItem from "../content/items/calendar-heatmap-grid.ts";
+import calendarLinksItem from "../content/items/calendar-links.ts";
 import calendarPartsItem from "../content/items/calendar-parts.ts";
 import callGridItem from "../content/items/call-grid.ts";
 import callGridSeatsItem from "../content/items/call-grid-seats.ts";
@@ -367,6 +369,8 @@ import eventCalendarWeekItem from "../content/items/event-calendar-week.ts";
 import eventDragMathItem from "../content/items/event-drag-math.ts";
 import eventLayoutItem from "../content/items/event-layout.ts";
 import eventTimeTextItem from "../content/items/event-time-text.ts";
+import eventTrayItem from "../content/items/event-tray.ts";
+import eventTrayTimeItem from "../content/items/event-tray-time.ts";
 import expandingButtonItem from "../content/items/expanding-button.ts";
 import expandingCardItem from "../content/items/expanding-card.ts";
 import expandingCardFlightItem from "../content/items/expanding-card-flight.ts";
@@ -1643,6 +1647,7 @@ import useElapsedItem from "../content/items/use-elapsed.ts";
 import useElementSizeItem from "../content/items/use-element-size.ts";
 import useEnterExitItem from "../content/items/use-enter-exit.ts";
 import useEventCalendarDragItem from "../content/items/use-event-calendar-drag.ts";
+import useEventCalendarOutletItem from "../content/items/use-event-calendar-outlet.ts";
 import useEventDragItem from "../content/items/use-event-drag.ts";
 import useEventListenerItem from "../content/items/use-event-listener.ts";
 import useFaviconItem from "../content/items/use-favicon.ts";
@@ -1877,6 +1882,7 @@ export const items = listOf(
   transferListItem,
   treeSelectItem,
   unitInputItem,
+  addToCalendarItem,
   appointmentPickerItem,
   calendarItem,
   calendarPartsItem,
@@ -1898,6 +1904,7 @@ export const items = listOf(
   eventCalendarAgendaItem,
   eventCalendarMonthItem,
   eventCalendarWeekItem,
+  eventTrayItem,
   localTimeItem,
   monthPickerItem,
   openingHoursItem,
@@ -3180,6 +3187,7 @@ export const items = listOf(
   calendarControlItem,
   calendarHeatmapDaysItem,
   calendarHeatmapGridItem,
+  calendarLinksItem,
   callGridSeatsItem,
   candlestickRowsItem,
   cardClassesItem,
@@ -3294,6 +3302,7 @@ export const items = listOf(
   eventDragMathItem,
   eventLayoutItem,
   eventTimeTextItem,
+  eventTrayTimeItem,
   expandingCardFlightItem,
   feedXmlItem,
   fieldStylesItem,
@@ -3544,6 +3553,7 @@ export const items = listOf(
   useChartSizeItem,
   useCurrentLinkItem,
   useDemoChatItem,
+  useEventCalendarOutletItem,
   useFocusHandoverItem,
   useFocusInSightItem,
   useFormatLocaleItem,

@@ -1268,6 +1268,12 @@ export {
   type AddOnPickerValue,
 } from "./components/ui/add-on-picker.js";
 export {
+  AddToCalendar,
+  type AddToCalendarLabels,
+  type AddToCalendarOwnProps,
+  type AddToCalendarProps,
+} from "./components/ui/add-to-calendar.js";
+export {
   type AddToCartAvailability,
   AddToCartButton,
   type AddToCartButtonLabels,
@@ -2993,6 +2999,13 @@ export {
   type EventCalendarWeekOwnProps,
   type EventCalendarWeekProps,
 } from "./components/ui/event-calendar-week.js";
+export {
+  EventTray,
+  type EventTrayLabels,
+  type EventTrayOwnProps,
+  type EventTrayProps,
+  type EventTrayUnplaceDetails,
+} from "./components/ui/event-tray.js";
 export {
   ExpandingButton,
   type ExpandingButtonOwnProps,
@@ -7602,6 +7615,12 @@ export {
   readPlan,
 } from "./lib/bento-grid-plan.js";
 export { buttonVariants } from "./lib/button-variants.js";
+export {
+  type CalendarLink,
+  type CalendarLinkEvent,
+  type CalendarLinkName,
+  calendarLinks,
+} from "./lib/calendar-links.js";
 export {
   type CanvasPoint,
   type CanvasPointStyle,

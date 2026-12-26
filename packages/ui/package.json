@@ -48,6 +48,10 @@
       "types": "./dist/components/ui/add-on-picker.d.ts",
       "default": "./dist/components/ui/add-on-picker.js"
     },
+    "./add-to-calendar": {
+      "types": "./dist/components/ui/add-to-calendar.d.ts",
+      "default": "./dist/components/ui/add-to-calendar.js"
+    },
     "./add-to-cart-button": {
       "types": "./dist/components/ui/add-to-cart-button.d.ts",
       "default": "./dist/components/ui/add-to-cart-button.js"
@@ -387,6 +391,10 @@
     "./calendar-heatmap": {
       "types": "./dist/components/charts/calendar-heatmap.d.ts",
       "default": "./dist/components/charts/calendar-heatmap.js"
+    },
+    "./calendar-links": {
+      "types": "./dist/lib/calendar-links.d.ts",
+      "default": "./dist/lib/calendar-links.js"
     },
     "./calendar-parts": {
       "types": "./dist/components/ui/calendar-parts.d.ts",
@@ -1043,6 +1051,10 @@
     "./event-layout": {
       "types": "./dist/lib/event-layout.d.ts",
       "default": "./dist/lib/event-layout.js"
+    },
+    "./event-tray": {
+      "types": "./dist/components/ui/event-tray.d.ts",
+      "default": "./dist/components/ui/event-tray.js"
     },
     "./expanding-button": {
       "types": "./dist/components/ui/expanding-button.d.ts",

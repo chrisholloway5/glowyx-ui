@@ -144,7 +144,7 @@ export default {
     {
       id: "back",
       title: "Back into the list",
-      text: "With `onEventUnplace` an event can be dragged over the list, or sent there with Delete. You get it as an `item` as long as it was. The calendar's own rules hold: an event with `readOnly`, or one that `canEdit` refuses, stays where it is.",
+      text: "With `onEventUnplace` an event can be dragged over the list, or sent there with Delete. You get it as an `item` as long as it was. The calendar's own rules hold: an event with `readOnly`, or one that `canEdit` refuses, stays where it is. Return a promise if that takes time: until it is through, the event stands dimmed in the calendar, and nobody can take it a second time. A list of days, the `EventCalendarAgenda`, only shows events, so nothing can be taken out of it.",
     },
   ],
   props: [

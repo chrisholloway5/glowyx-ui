@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 638,
+    "components": 640,
     "templates": 1,
     "icons": 1245,
     "fonts": 532,
@@ -33,6 +33,7 @@
       "unit-input": "Unit Input | A number with its unit: weight, length, storage or time, converted when asked."
     },
     "dates": {
+      "add-to-calendar": "Add to Calendar | Puts an event into the reader's own calendar, as a file or by a link.",
       "appointment-picker": "Appointment Picker | Pick a day, then a free time, in one's own time zone: booking in one piece.",
       "countdown": "Countdown | The time left until a moment in days, hours, minutes and seconds.",
       "date-filter": "Date Filter | A table's date condition: is, before, after, between, in the last or empty.",
@@ -46,6 +47,7 @@
       "event-calendar-agenda": "Event Calendar Agenda | Events as a list under the day they are on: the view that works on every phone.",
       "event-calendar-month": "Event Calendar Month | A month of events, with long ones running over its days and the rest behind a count.",
       "event-calendar-week": "Event Calendar Week | A week, some days or one day of events against the hours, with an all-day row.",
+      "event-tray": "Event Tray | What has no time yet, beside a calendar, to drag onto its day or place by keyboard.",
       "period-stepper": "Period Stepper | Go to the previous or next day, week, month or year, with the period between.",
       "time-grid": "Time Grid | Columns of days or people against the hours: the ground for week views and planners.",
       "time-range-field": "Time Range Field | From and to in one field, with the length in between and nights that end next day.",

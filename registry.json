@@ -1025,6 +1025,18 @@
       ]
     },
     {
+      "name": "add-to-calendar",
+      "type": "registry:ui",
+      "title": "Add to Calendar",
+      "description": "Puts an event into the reader's own calendar, as a file or by a link.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/add-to-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "appointment-picker",
       "type": "registry:ui",
       "title": "Appointment Picker",
@@ -1272,6 +1284,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/event-calendar-week.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-tray",
+      "type": "registry:ui",
+      "title": "Event Tray",
+      "description": "What has no time yet, beside a calendar, to drag onto its day or place by keyboard.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/event-tray.tsx",
           "type": "registry:ui"
         }
       ]
@@ -19388,6 +19412,18 @@
       ]
     },
     {
+      "name": "calendar-links",
+      "type": "registry:lib",
+      "title": "Calendar Links",
+      "description": "Addresses that open an event in a calendar on the web, for its reader to save.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/calendar-links.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "call-grid-seats",
       "type": "registry:lib",
       "title": "Call Grid Seats",
@@ -20739,6 +20775,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/event-time-text.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "event-tray-time",
+      "type": "registry:lib",
+      "title": "Event Tray Time",
+      "description": "Finds when something without a time can be, on a day of a calendar.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/event-tray-time.ts",
           "type": "registry:lib"
         }
       ]
@@ -23739,6 +23787,18 @@
       "files": [
         {
           "path": "packages/ui/src/hooks/use-demo-chat.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-event-calendar-outlet",
+      "type": "registry:hook",
+      "title": "useEventCalendarOutlet",
+      "description": "What the views of an Event Calendar and a list beside them tell each other.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-event-calendar-outlet.ts",
           "type": "registry:hook"
         }
       ]
