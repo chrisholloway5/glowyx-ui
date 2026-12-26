@@ -1,0 +1,14 @@
+{
+  "id": "hotel-crown",
+  "title": "Hotel with crown",
+  "category": "travel",
+  "tags": [
+    "premium hotel",
+    "vip hotel",
+    "hotel leader",
+    "top hotel",
+    "premium accommodation",
+    "vip accommodation"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-crown" }]
+}

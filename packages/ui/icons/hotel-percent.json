@@ -1,0 +1,14 @@
+{
+  "id": "hotel-percent",
+  "title": "Hotel with percent sign",
+  "category": "travel",
+  "tags": [
+    "hotel discount",
+    "hotel rate",
+    "hotel offer",
+    "hotel sale",
+    "accommodation discount",
+    "accommodation rate"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-percent" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "hotel-alert",
+  "title": "Hotel with alert",
+  "category": "travel",
+  "tags": [
+    "hotel warning",
+    "hotel problem",
+    "hotel error",
+    "check hotel",
+    "accommodation warning",
+    "accommodation problem"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-alert" }]
+}

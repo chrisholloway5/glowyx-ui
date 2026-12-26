@@ -1,0 +1,14 @@
+{
+  "id": "hotel-plus",
+  "title": "Hotel with plus",
+  "category": "travel",
+  "tags": [
+    "add hotel",
+    "new hotel",
+    "create hotel",
+    "extra hotel",
+    "add accommodation",
+    "new accommodation"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-plus" }]
+}

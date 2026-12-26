@@ -1,0 +1,14 @@
+{
+  "id": "hotel-camera",
+  "title": "Hotel with camera",
+  "category": "travel",
+  "tags": [
+    "photo of hotel",
+    "hotel picture",
+    "scan hotel",
+    "hotel snapshot",
+    "photo of accommodation",
+    "accommodation picture"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-camera" }]
+}

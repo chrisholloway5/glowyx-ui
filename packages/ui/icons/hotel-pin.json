@@ -1,0 +1,14 @@
+{
+  "id": "hotel-pin",
+  "title": "Hotel with map pin",
+  "category": "travel",
+  "tags": [
+    "hotel location",
+    "hotel place",
+    "nearby hotel",
+    "track hotel",
+    "accommodation location",
+    "accommodation place"
+  ],
+  "shapes": [{ "part": "hotel-beside" }, { "part": "badge-pin" }]
+}
