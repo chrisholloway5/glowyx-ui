@@ -4159,6 +4159,7 @@ export const files: Readonly<Record<string, readonly string[]>> = {
     "lib/hold-hidden-inputs",
     "lib/label-classes",
     "lib/merge-class-name",
+    "lib/unwrap-element",
   ],
   "floating-reactions": [
     "components/effects/floating-reactions",

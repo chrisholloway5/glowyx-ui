@@ -145,7 +145,7 @@ First come:
 - **Page templates to copy:** sections for websites, such as heroes and pricing; screens for apps, such as sign-in, settings and dashboards; and pages for shops, such as product, cart and checkout. The first one is there: the [Analytics dashboard](https://glowyx-ui.com/docs/blocks/analytics-dashboard/).
 - **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and components with their variants. It comes with 0.3.0.
 - **More themes** to choose from, beside the default one.
-- **More components and charts,** among them an event calendar, a rich text editor, a carousel, a tree view, a data grid with cells to edit, a radar chart and a scatter chart.
+- **More components and charts,** among them a rich text editor, a carousel, a tree view, a data grid with cells to edit and a scatter chart.
 - **A listing in the shadcn registry directory,** so that the shadcn CLI finds the components without their full address.
 
 ## Something missing?

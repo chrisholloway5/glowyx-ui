@@ -63,12 +63,6 @@ export const notHere: readonly NotHere[] = [
     title: "Templates",
   },
   {
-    names: ["event calendar", "calendar with events", "full calendar", "fullcalendar", "scheduler"],
-    note: "There’s no calendar of events yet. Calendar chooses days, and can say something under each.",
-    href: "/docs/components/calendar/",
-    title: "Calendar",
-  },
-  {
     names: ["zod", "yup", "react hook form", "formik"],
     note: "Form needs no form library. A Field’s validate function may ask any, and FieldError shows what it says.",
     href: "/docs/components/form/",
