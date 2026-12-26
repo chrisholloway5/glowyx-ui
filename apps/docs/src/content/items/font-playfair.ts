@@ -7,6 +7,15 @@ export default {
   description: "The younger Playfair, with an optical-size axis from footnotes to posters.",
   category: "typography",
   keywords: ["playfair display", "optical size", "magazine", "didone"],
+  notes: [
+    {
+      id: "optical-size",
+      title: "Optical size",
+      text: "The usual stylesheet of its npm package keeps the letters of its smallest size, for footnotes: wider and sturdier than those that Next.js loads. This one has every size, and the browser takes the one that fits the text.",
+      code: '@import "@fontsource-variable/playfair/standard.css";',
+      lang: "css",
+    },
+  ],
   font: {
     family: "Playfair",
     import: "Playfair",

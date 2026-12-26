@@ -83,7 +83,8 @@ export function googleMetrics(): ReadonlyMap<string, Measured> {
 
 /**
  * The fonts that the list doesn't have yet, read in the same way with @capsizecss/unpack from the files of
- * their @fontsource packages, weights 400 and 700.
+ * their @fontsource packages, weights 400 and 700. Also those whose files there are other ones than Google's,
+ * from which the list was made: Playfair has the wide letters of its smallest size in the package.
  */
 const measured: readonly [
   family: string,
@@ -92,6 +93,7 @@ const measured: readonly [
 ][] = [
   ["Atkinson Hyperlegible Mono", 984, -316, 0, 1000, 632, 632],
   ["Atkinson Hyperlegible Next", 984, -316, 0, 1000, 444, 478],
+  ["Bad Script", 2710, -1327, 0, 2048, 743],
   ["Big Shoulders", 1971, -429, 0, 2000, 673, 785],
   ["Cal Sans", 2000, -600, 0, 2000, 947, 1009],
   ["Cascadia Code", 1900, -480, 0, 2048, 1200, 1200],
@@ -102,15 +104,27 @@ const measured: readonly [
   ["Google Sans Flex", 1932, -572, 0, 2000, 903, 983],
   ["Hind Mysuru", 989, -725, 0, 1000, 429, 455],
   ["Huninn", 940, -180, 0, 1000, 473],
+  ["Indie Flower", 994, -500, 0, 1024, 421],
   ["Intel One Mono", 1090, -290, 0, 1000, 614, 614],
   ["Libertinus Serif", 894, -246, 0, 1000, 413, 457],
   ["Lilex", 999, -301, 0, 1000, 600, 600],
   ["LINE Seed JP", 932, -168, 0, 1000, 516, 549],
   ["LXGW Marker Gothic", 982, -198, 0, 1000, 478],
   ["Menbere", 1229, -338, 0, 1000, 491, 517],
+  ["Merriweather", 984, -273, 0, 1000, 485, 499],
   ["Mozilla Text", 945, -255, 0, 1000, 494, 494],
+  ["Nanum Gothic", 844, -156, 0, 1000, 500],
+  ["Nanum Myeongjo", 819, -205, 256, 1024, 500],
+  ["Nanum Pen Script", 800, -200, 250, 1000, 500],
   ["National Park", 1030, -300, 0, 1000, 445, 483],
   ["Parkinsans", 1050, -350, 0, 1000, 505, 518],
+  ["Piazzolla", 1110, -310, 0, 1000, 420, 431],
+  ["Playfair", 1098, -390, 0, 1240, 684, 661],
+  ["Playpen Sans", 1170, -340, 0, 1000, 491, 517],
+  ["Poiret One", 962, -208, 0, 1000, 412],
+  ["Red Hat Display", 1018, -305, 0, 1000, 442, 464],
+  ["Reenie Beanie", 750, -250, 0, 1000, 350],
+  ["Roboto Serif", 927, -244, 0, 1000, 487, 513],
   ["Saira Stencil", 1135, -439, 0, 1000, 462, 475],
   ["Special Gothic Expanded One", 1005, -295, 0, 1000, 590],
   ["Special Gothic", 1005, -295, 0, 1000, 423, 453],
