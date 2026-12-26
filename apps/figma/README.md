@@ -34,4 +34,4 @@ Run the plugin of the new version in the same file. It changes what it made befo
 
 The guide: https://glowyx-ui.com/docs/figma-kit/
 
-Glowyx UI is free under the MIT licence.
+Glowyx UI is free under the MIT licence. Some of the small drawings inside the components are from Lucide, https://lucide.dev, under the ISC licence. Both are in `LICENSES.txt`.

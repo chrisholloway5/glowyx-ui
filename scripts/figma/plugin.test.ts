@@ -74,12 +74,13 @@ describe("the built plugin", () => {
     expect(file(manifest.ui)).toContain("<body");
   });
 
-  it("comes with a readme, and as one file to hand on", () => {
+  it("comes with a readme and the licences, and as one file to hand on", () => {
+    expect(file("LICENSES.txt")).toMatch(/^MIT License[\s\S]+Lucide[\s\S]+ISC License/);
     expect(file("README.txt")).toBe(
       readFileSync(join(import.meta.dirname, "../../apps/figma/README.md"), "utf8"),
     );
     const packed = readFileSync(join(folder, `${PACKED}.zip`), "latin1");
-    for (const name of ["manifest.json", "code.js", "ui.html", "README.txt"])
+    for (const name of ["manifest.json", "code.js", "ui.html", "README.txt", "LICENSES.txt"])
       expect(packed).toContain(`${PACKED}/${name}`);
   });
 

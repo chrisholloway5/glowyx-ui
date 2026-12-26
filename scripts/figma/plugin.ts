@@ -49,6 +49,15 @@ function fill(page: string, place: string, text: string): string {
   return page.replace(place, () => text);
 }
 
+/** The library's own licence, and the one of the drawings that its components take from Lucide. */
+const licences = (): string =>
+  [
+    readFileSync(join(repo, "LICENSE"), "utf8").trim(),
+    "Some of the drawings inside the components are from Lucide (https://lucide.dev):",
+    readFileSync(join(repo, "node_modules", "lucide-react", "LICENSE"), "utf8").trim(),
+    "",
+  ].join("\n\n");
+
 /** Gives the size of what Figma reads, and of the ZIP. */
 export async function buildPlugin(
   kit: Kit,
@@ -71,6 +80,7 @@ export async function buildPlugin(
     "ui.html": Buffer.from(ui),
     // As plain text, which every computer opens.
     "README.txt": readFileSync(join(PLUGIN, "README.md")),
+    "LICENSES.txt": Buffer.from(licences()),
   };
   const packed = zip(
     Object.fromEntries(
