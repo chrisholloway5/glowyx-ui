@@ -114,6 +114,18 @@ describe("AssistantStateIcon", () => {
     expect(states.map((state) => count({ state, level: 0.5 }))).toEqual([0, 0, 3, 0, 0, 0]);
   });
 
+  it("keeps its keyframes out of the svg, out of which React hoists nothing", () => {
+    const { container, rerender } = render(<AssistantStateIcon state="thinking" />);
+    const before = icon();
+    expect(document.documentElement.innerHTML).toContain(
+      "@keyframes glowyx-assistant-state-icon-thinking",
+    );
+    expect(container.querySelector("svg style")).toBeNull();
+    // Without a loop there are none, and the icon is still the same one.
+    rerender(<AssistantStateIcon state="idle" />);
+    expect(icon()).toBe(before);
+  });
+
   it("holds still with reduced motion", () => {
     const { rerender } = render(<AssistantStateIcon />);
     for (const state of states) {

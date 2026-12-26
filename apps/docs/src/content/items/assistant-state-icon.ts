@@ -45,7 +45,7 @@ export default {
     {
       id: "loudness",
       title: "Following a voice",
-      text: "Pass `level` from Use Audio Level, or from what your speech service reports. The bars rise with it while it listens, and the waves go further out while it speaks. Keep the level in a small component around the icon, so that nothing else is drawn anew with every sound.",
+      text: "Pass `level` from `useAudioLevel`, or from what your speech service reports. The bars rise with it while it listens, and the waves go further out while it speaks. Keep the level in a small component around the icon, so that nothing else is drawn anew with every sound.",
       code: 'const audio = useAudioLevel(microphone);\nconst [level, setLevel] = useState(0);\nuseEffect(() => audio.subscribe(setLevel), [audio]);\n\n<AssistantStateIcon state="listening" level={level} />',
     },
     {

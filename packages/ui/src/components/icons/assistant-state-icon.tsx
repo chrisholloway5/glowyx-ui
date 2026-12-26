@@ -103,55 +103,58 @@ export const AssistantStateIcon = forwardRef<SVGSVGElement, AssistantStateIconPr
     const loop = heard && state !== "thinking" ? undefined : loops[state];
 
     return (
-      // biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label.
-      <svg
-        ref={ref}
-        {...stateIconProps(
-          "assistant-state-icon",
-          { on: true, size, weight, label },
-          className,
-          props,
-        )}
-        data-on={undefined}
-        data-state={state}
-        {...props}
-      >
-        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it. */}
+      <>
+        {/* Spread, because @types/react 18 lacks href and precedence on style; React 19 hoists it,
+            but not out of an svg. */}
         {loop && (
           <style {...{ href: "glowyx-assistant-state-icon", precedence: "default" }}>{css}</style>
         )}
-        {lines.map(([x, y, width, height, thicker = 0], index) => {
-          const place = ["start", "middle", "end"][index];
-          const middle = place === "middle";
-          return (
-            <path
-              key={place}
-              data-slot={`assistant-state-icon-${place}`}
-              d={(middle ? spark : arc).replace(
-                /(-?[\d.]+) (-?[\d.]+)/g,
-                (_, dx, dy) => `${round(x + dx * width)} ${round(y + dy * height)}`,
-              )}
-              strokeWidth={iconWeights[weight] + thicker}
-              className={cn(
-                "origin-center",
-                // They go only once they are under the tip of the spark.
-                !middle && !thicker && height === 0.01
-                  ? "opacity-0 [transition:opacity_1ms_250ms,d_250ms_ease-out,stroke-width_250ms_ease-out,stroke-dasharray_250ms_ease-out]"
-                  : "[transition-property:d,stroke-width,stroke-dasharray]",
-                middle && heard ? "duration-150" : "duration-250",
-                // The dot that calls for somebody goes a little too high at first.
-                thicker > 2 ? "ease-[cubic-bezier(0.3,1.6,0.6,1)]" : "ease-out",
-                // The dashes leave a dot at the end: with the line before it an exclamation mark.
-                place === "end" &&
-                  (state === "error"
-                    ? "[stroke-dasharray:4.5px_3.69px_0.01px_9px]"
-                    : "[stroke-dasharray:4.5px_0px_20px_9px]"),
-                loop?.[index],
-              )}
-            />
-          );
-        })}
-      </svg>
+        {/* biome-ignore lint/a11y/noSvgWithoutTitle: stateIconProps hides it, or names it by its label. */}
+        <svg
+          ref={ref}
+          {...stateIconProps(
+            "assistant-state-icon",
+            { on: true, size, weight, label },
+            className,
+            props,
+          )}
+          data-on={undefined}
+          data-state={state}
+          {...props}
+        >
+          {lines.map(([x, y, width, height, thicker = 0], index) => {
+            const place = ["start", "middle", "end"][index];
+            const middle = place === "middle";
+            return (
+              <path
+                key={place}
+                data-slot={`assistant-state-icon-${place}`}
+                d={(middle ? spark : arc).replace(
+                  /(-?[\d.]+) (-?[\d.]+)/g,
+                  (_, dx, dy) => `${round(x + dx * width)} ${round(y + dy * height)}`,
+                )}
+                strokeWidth={iconWeights[weight] + thicker}
+                className={cn(
+                  "origin-center",
+                  // They go only once they are under the tip of the spark.
+                  !middle && !thicker && height === 0.01
+                    ? "opacity-0 [transition:opacity_1ms_250ms,d_250ms_ease-out,stroke-width_250ms_ease-out,stroke-dasharray_250ms_ease-out]"
+                    : "[transition-property:d,stroke-width,stroke-dasharray]",
+                  middle && heard ? "duration-150" : "duration-250",
+                  // The dot that calls for somebody goes a little too high at first.
+                  thicker > 2 ? "ease-[cubic-bezier(0.3,1.6,0.6,1)]" : "ease-out",
+                  // The dashes leave a dot at the end: with the line before it an exclamation mark.
+                  place === "end" &&
+                    (state === "error"
+                      ? "[stroke-dasharray:4.5px_3.69px_0.01px_9px]"
+                      : "[stroke-dasharray:4.5px_0px_20px_9px]"),
+                  loop?.[index],
+                )}
+              />
+            );
+          })}
+        </svg>
+      </>
     );
   },
 );
