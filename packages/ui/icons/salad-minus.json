@@ -1,0 +1,17 @@
+{
+  "id": "salad-minus",
+  "title": "Salad with minus",
+  "category": "food",
+  "tags": [
+    "remove salad",
+    "take away salad",
+    "fewer salad",
+    "less salad",
+    "remove healthy food",
+    "take away healthy food"
+  ],
+  "shapes": [
+    { "part": "salad-beside" },
+    { "part": "badge-minus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
