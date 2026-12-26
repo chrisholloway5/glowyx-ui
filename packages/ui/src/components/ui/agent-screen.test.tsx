@@ -432,6 +432,10 @@ describe("AgentScreen", () => {
     hear();
     expect(slot("-words")).toHaveTextContent("Enter the code");
     expect(spoken()).toBe("Enter the code");
+    // The next thing it needs, though it waits all the while.
+    rerender(<AgentScreen status="waiting" request="Choose a card" onControlChange={() => {}} />);
+    hear();
+    expect(spoken()).toBe("Choose a card");
     rerender(<AgentScreen status="waiting" control="person" onControlChange={() => {}} />);
     hear();
     expect(spoken()).toBe("You are in control");

@@ -485,25 +485,21 @@ export const AgentScreen = forwardRef<HTMLElement, AgentScreenProps>(function Ag
   });
 
   const { announce, region } = useAnnounce();
-  const news = !active ? status : holder === "person" ? "person" : status;
+  const word: Record<RunStatus, string> = {
+    pending: labels.connecting,
+    running: labels.agentControls,
+    waiting: typeof request === "string" ? request : labels.request,
+    done: labels.done,
+    error: labels.failed,
+    stopped: labels.stopped,
+  };
+  const news = holder === "person" ? labels.personControls : word[status];
   const told = useRef(news);
-  const say = useStableCallback(() => {
-    const words: Record<RunStatus | "person", string> = {
-      pending: labels.connecting,
-      running: labels.agentControls,
-      waiting: typeof request === "string" ? request : labels.request,
-      done: labels.done,
-      error: labels.failed,
-      stopped: labels.stopped,
-      person: labels.personControls,
-    };
-    announce(words[news]);
-  });
   useEffect(() => {
     if (told.current === news) return;
     told.current = news;
-    say();
-  }, [news, say]);
+    announce(news);
+  }, [news, announce]);
 
   // The screen and the buttons go when the state changes, and the focus would go with them.
   useFocusHandover(
