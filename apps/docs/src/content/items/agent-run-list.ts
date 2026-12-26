@@ -180,6 +180,11 @@ export default {
       code: '<AgentRunList label="Agents">\n  {runs.map((run) => (\n    <JobRow key={run.id} value={run.id} title={run.title} status={run.status} />\n  ))}\n</AgentRunList>',
     },
     {
+      id: "helpers",
+      title: "Agents that start others",
+      text: "Give a helper the `value` of its parent as `parentId`. It stands under that one, wherever it is among the children. Once all helpers of a run are done they fold up, and people can fold them before. If one of them then waits for somebody, the closed line says so.",
+    },
+    {
       id: "stopping",
       title: "Stopping takes a while",
       text: "After a press on Stop the row says Stopping, and goes on saying it until you change `status`: an agent may have to finish a step first. Return a promise from `onStop` and let it reject if the run couldn't be stopped. The button is then free again.",
