@@ -43,7 +43,7 @@ npm run sync        # writes the lists, which the unit tests check
 npm test            # runs the unit tests
 npm run lint        # lint + format check
 npm run typecheck
-npm run verify      # what CI runs, except the tests on React 18 and the weighing of the docs site
+npm run verify      # what CI runs on main, except the tests on React 18 and the weighing of the docs site
 npm run media       # takes the README's pictures again, after a change to how things look
 ```
 
@@ -66,7 +66,14 @@ Requirements: Node.js 22.18 or newer and npm 10 or newer.
 2. Fork the repo and create a branch: `git checkout -b feat/tooltip-delay`.
 3. Make your change with tests. For a new component, chart, effect, animated icon, hook, template, theme or font, follow [Adding a piece](docs/adding-a-piece.md): `npm run new` writes its files, `npm run item` checks it alone, and no list is edited by hand. For a new drawing in the icon set, follow [Drawing icons](docs/icons.md).
 4. Add a changeset: run `npx changeset` and describe the change for the people who use the library. Choose `patch` for a fix and `minor` for anything new. **Before 1.0, a breaking change is `minor` too, never `major`**; start its text with "Breaking:". Skip this if the change is only to the docs, the tests or CI.
-5. Open a pull request and fill in the template. CI must be green.
+5. Open a pull request and fill in the template. CI must be green. It checks the pieces that your change touches, and every piece when shared code changed. The page of the run says which, and [Architecture](https://github.com/chrisholloway5/glowyx-ui/wiki/Architecture#what-ci-checks) says how it chooses. To run the same on your machine:
+
+   ```bash
+   node scripts/repo/touched.ts main                                # names the pieces that your commits touch
+   npm run build                                                    # the browser tests need the package
+   ONLY_PIECES="button dialog" npx playwright test --project=pieces --project=items
+   ONLY_PIECES="button dialog" npm test
+   ```
 
 ### Commit messages
 
