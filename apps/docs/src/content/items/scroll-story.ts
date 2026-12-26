@@ -88,6 +88,7 @@ export function Harvest() {
     </ScrollStory>
   );
 }`,
+  clientUsage: true,
   notes: [
     {
       id: "words",
@@ -119,7 +120,11 @@ export function Harvest() {
   props: [
     { component: "ScrollStory", rows: storyProps, inherits: renderNote("div") },
     { component: "ScrollStoryStage", rows: stageProps, inherits: renderNote("div") },
-    { component: "ScrollStoryStep", rows: stepProps, inherits: renderNote("li") },
+    {
+      component: "ScrollStoryStep",
+      rows: stepProps,
+      inherits: { ...renderNote("div"), text: "Also takes any li attribute. More on render in" },
+    },
   ],
   variables: [
     {

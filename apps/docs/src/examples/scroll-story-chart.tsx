@@ -21,7 +21,7 @@ const lines = [
   { key: "cars", label: "Cars" },
   { key: "bikes", label: "Bikes" },
   { key: "buses", label: "Buses" },
-];
+] as const;
 
 export default function ScrollStoryChart() {
   return (

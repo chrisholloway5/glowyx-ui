@@ -8,12 +8,12 @@ const text: CSSProperties = { font: "16px/24px Arial, sans-serif", margin: 0 };
 declare global {
   interface Window {
     /** What onIndexChange has been told. */
-    told: number[];
+    passed: number[];
   }
 }
 const tell = (index: number) => {
-  window.told ??= [];
-  window.told.push(index);
+  window.passed ??= [];
+  window.passed.push(index);
 };
 
 /** 300 px of page, then six items of 400 in a room of 952, then more page. */

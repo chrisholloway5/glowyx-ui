@@ -103,8 +103,19 @@ export default {
     "sideways-scroll-sentence": "One long sentence",
   },
   props: [
-    { component: "SidewaysScroll", rows: rowProps, inherits: renderNote("section") },
-    { component: "SidewaysScrollItem", rows: itemProps, inherits: renderNote("li") },
+    {
+      component: "SidewaysScroll",
+      rows: rowProps,
+      inherits: {
+        ...renderNote("div"),
+        text: "Also takes any section attribute. More on render in",
+      },
+    },
+    {
+      component: "SidewaysScrollItem",
+      rows: itemProps,
+      inherits: { ...renderNote("div"), text: "Also takes any li attribute. More on render in" },
+    },
   ],
   variables: [
     {

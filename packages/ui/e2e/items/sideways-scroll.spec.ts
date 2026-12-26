@@ -86,7 +86,7 @@ test("each item is told once, the first and the last too", { tag: "@engines" }, 
 }) => {
   await open(page, "Row");
   for (let way = 0; way <= over + 100; way += 100) await jump(page, start + way);
-  expect(await page.evaluate(() => window.told)).toEqual([1, 2, 3, 4, 5]);
+  expect(await page.evaluate(() => window.passed)).toEqual([1, 2, 3, 4, 5]);
 });
 
 test("items as wide as the row", { tag: "@engines" }, async ({ page }) => {
@@ -174,7 +174,7 @@ test("another size of the window keeps the item", { tag: "@engines" }, async ({ 
   await open(page, "Row");
   await jump(page, start);
   await jump(page, start + 1000);
-  const index = () => page.evaluate(() => window.told.at(-1));
+  const index = () => page.evaluate(() => window.passed.at(-1));
   const before = await index();
   const inView = async () => {
     const { left, right, top } = await boxOf(page, `#item-${(before ?? 0) + 1}`);
@@ -282,7 +282,7 @@ test("the light goes with a swiped row, and tells its items", { tag: "@engines" 
   expect((await light()).left).toBeCloseTo(24, 0);
   await row.evaluate((el) => el.scrollTo({ left: 99_999, behavior: "instant" }));
   await expect.poll(async () => Math.round((await light()).right)).toBe(366);
-  expect(await page.evaluate(() => window.told.at(-1))).toBe(5);
+  expect(await page.evaluate(() => window.passed.at(-1))).toBe(5);
 });
 
 test("without a heading the row fits in a window of its own height", { tag: "@engines" }, async ({
