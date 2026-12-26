@@ -1,0 +1,14 @@
+{
+  "id": "flask-alert",
+  "title": "Flask with alert",
+  "category": "science",
+  "tags": [
+    "experiment warning",
+    "experiment problem",
+    "experiment error",
+    "check experiment",
+    "laboratory warning",
+    "laboratory problem"
+  ],
+  "shapes": [{ "part": "flask-beside" }, { "part": "badge-alert" }]
+}
