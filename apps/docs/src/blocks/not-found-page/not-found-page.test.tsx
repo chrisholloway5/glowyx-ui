@@ -1,9 +1,12 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { StrictMode } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { NotFoundPage } from "./not-found-page";
+import { NotFoundPageAddress } from "./not-found-page-address";
 import * as data from "./not-found-page-data";
 import { closestPages, readable } from "./not-found-page-guess";
 
@@ -11,6 +14,7 @@ afterEach(() => {
   cleanup();
   history.replaceState(null, "", "/");
   Reflect.deleteProperty(document, "referrer");
+  vi.restoreAllMocks();
 });
 
 const { action, labels, pages, popular, removed, report, text } = data;
@@ -29,7 +33,6 @@ testSectionContract(NotFoundPage, {
   data,
   // What another address shows, or another look, or somebody whom a link of this site led here.
   later: [
-    text.description,
     action.label,
     report.label,
     ...pages.slice(popular.length).map(({ title }) => title),
@@ -70,13 +73,52 @@ describe("the guess", () => {
     expect(guess("/season-2026", list)).toEqual([]);
   });
 
-  it("is up to three, when they are equally near", () => {
+  it("is up to three, when they are equally near, and none when more are", () => {
     const list = ["helpers", "a-house", "the-press", "nobody"].map((whom) => ({
       title: whom,
       href: `/guides/invite-${whom}`,
     }));
-    expect(guess("/guides/invite", list)).toEqual(["helpers", "a-house", "the-press"]);
+    expect(guess("/guides/invite", list.slice(0, 3))).toEqual(["helpers", "a-house", "the-press"]);
+    expect(guess("/guides/invite", list)).toEqual([]);
     expect(guess("/guides/invite-helper", list)).toEqual(["helpers"]);
+  });
+
+  const among = (from: string, ...hrefs: string[]) =>
+    closestPages(
+      from,
+      hrefs.map((href) => ({ title: href, href })),
+    ).map(({ href }) => href);
+
+  it.each([
+    // Each has a word that the other lacks, however long the rest is.
+    ["/guides/getting-started-with-react", "/guides/getting-started-with-vue"],
+    ["/stores/opening-hours-berlin", "/stores/opening-hours-munich"],
+    ["/help/export-contacts", "/help/import-contacts"],
+    ["/account/sign-up", "/account/sign-in"],
+    ["/docs/css", "/docs/cms"],
+    // The year or the version is the folder's.
+    ["/2025/programme", "/2026/programme"],
+    ["/docs/v1/install", "/docs/v2/install"],
+    // Other vowels, or another sound: the marks belong to the word.
+    ["/\u0915\u093e\u0932\u093e", "/\u0915\u0940\u0932\u0940"],
+    ["/\u30d0\u30b9", "/\u30cf\u30b9"],
+  ])("of %s isn't %s", (from, other) => {
+    expect(among(from, other)).toEqual([]);
+  });
+
+  it("goes by the folder where many pages have the same name", () => {
+    const list = ["vue", "svelte", "angular", "react"].map((name) => `/docs/${name}/install`);
+    expect(among("/docs/raect/install", ...list)).toEqual(["/docs/react/install"]);
+    expect(among("/docs/react/instal", ...list)).toEqual(["/docs/react/install"]);
+    expect(among("/en/prcing", "/de/pricing", "/en/pricing")).toEqual(["/en/pricing"]);
+  });
+
+  it("reads the whole addresses of a sitemap, and names a page once", () => {
+    const site = "https://loomferry.example";
+    expect(among("/prcing", `${site}/pricing`, "/pricing/", `${site}/`)).toEqual([
+      `${site}/pricing`,
+    ]);
+    expect(among("/pricing", `${site}/pricing`)).toEqual([]);
   });
 });
 
@@ -84,6 +126,7 @@ it("shows an address as people read it, unless a sign in it can't be seen", () =
   expect(readable("/f%C3%BChrung?a=1#b")).toBe("/führung");
   expect(readable("/%E0%A4%A")).toBe("/%E0%A4%A");
   expect(readable("/a%E2%80%AEb")).toBe("/a%E2%80%AEb");
+  expect(readable("/a\u202eb")).toBe("/a%E2%80%AEb");
 });
 
 it("keeps markup in the address as text", () => {
@@ -92,9 +135,54 @@ it("keeps markup in the address as text", () => {
   expect(document.querySelector("img")).toBeNull();
 });
 
-it("reads the address from the window, and the server says nothing about it", () => {
-  const page = <NotFoundPage address={undefined} />;
-  expect(renderToString(page)).toContain(labels.search);
+describe("the address in the window", () => {
+  const address = (list?: typeof pages) => (
+    <StrictMode>
+      <NotFoundPageAddress
+        address={undefined}
+        pages={list}
+        removed={undefined}
+        locale="en-US"
+        labels={undefined}
+      >
+        <p>{text.description}</p>
+      </NotFoundPageAddress>
+    </StrictMode>
+  );
+
+  it("is unknown to the server, which says the sentence, and known when the script is there", async () => {
+    const complaint = vi.spyOn(console, "error").mockImplementation(() => {});
+    history.replaceState(null, "", "/prcing?from=mail");
+    const place = document.body.appendChild(document.createElement("div"));
+    place.innerHTML = renderToString(address());
+    expect(place.textContent).toBe(text.description);
+    const root = await act(async () => hydrateRoot(place, address()));
+    expect(within(place).getByText("/prcing")).toBeTruthy();
+    expect(within(place).getByRole("link", { name: "Prices" })).toBeTruthy();
+    expect(complaint).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    place.remove();
+  });
+
+  it("is compared once, however often what it stands in is drawn", () => {
+    history.replaceState(null, "", "/prcing");
+    let reads = 0;
+    const list = [
+      {
+        title: "Prices",
+        get href() {
+          reads++;
+          return "/pricing";
+        },
+      },
+    ];
+    const { rerender } = render(address(list));
+    rerender(address(list));
+    const drawn = reads;
+    rerender(address(list));
+    // Only its link asks again where it leads, and strict mode asks twice.
+    expect(reads - drawn).toBeLessThanOrEqual(4);
+  });
 });
 
 it("says since when a page is gone, and what is in its place", () => {
@@ -104,6 +192,22 @@ it("says since when a page is gone, and what is in its place", () => {
     "/pricing",
   );
   expect(screen.queryByRole("heading", { name: labels.guess })).toBeNull();
+});
+
+it("leads to the start page where no list of pages stands", () => {
+  render(<NotFoundPage look="picture" address="/xq/zzkw" search={null} />);
+  expect(screen.getByRole("link", { name: action.label }).getAttribute("href")).toBe(action.href);
+});
+
+it("may list two ways to one page", () => {
+  const complaint = vi.spyOn(console, "error").mockImplementation(() => {});
+  render(
+    <NotFoundPage
+      popular={["Prices", "Plans"].map((title) => ({ title, href: "/pricing" }))}
+      address="/xq/zzkw"
+    />,
+  );
+  expect(complaint).not.toHaveBeenCalled();
 });
 
 it("asks a search with a form, which works without script", () => {
