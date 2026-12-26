@@ -1,0 +1,11 @@
+{
+  "id": "bed-percent",
+  "title": "Bed with percent sign",
+  "category": "furniture",
+  "tags": ["bed discount", "bed rate", "bed offer", "bed sale", "bedroom discount", "bedroom rate"],
+  "mirror": true,
+  "shapes": [
+    { "part": "bed" },
+    { "part": "badge-percent", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
