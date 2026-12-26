@@ -113,6 +113,10 @@
       "types": "./dist/components/ui/audio-player.d.ts",
       "default": "./dist/components/ui/audio-player.js"
     },
+    "./audio-recorder": {
+      "types": "./dist/components/ui/audio-recorder.d.ts",
+      "default": "./dist/components/ui/audio-recorder.js"
+    },
     "./aurora": {
       "types": "./dist/components/effects/aurora.d.ts",
       "default": "./dist/components/effects/aurora.js"
@@ -792,6 +796,10 @@
     "./file-kind": {
       "types": "./dist/lib/file-kind.d.ts",
       "default": "./dist/lib/file-kind.js"
+    },
+    "./file-preview": {
+      "types": "./dist/components/ui/file-preview.d.ts",
+      "default": "./dist/components/ui/file-preview.js"
     },
     "./file-rules": {
       "types": "./dist/lib/file-rules.d.ts",

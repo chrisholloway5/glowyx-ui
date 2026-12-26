@@ -151,12 +151,12 @@ export default {
     {
       id: "safe",
       title: "Files from strangers",
-      text: "Nothing in a file is run. HTML is shown as text, and an SVG as a picture, in which scripts don't work. A File that only calls itself a PDF is handed to the browser as a PDF or not at all, and a File is saved by a button and never opened as a page. For an address your server has to do its part: send each file with its true `Content-Type` and `X-Content-Type-Options: nosniff`.",
+      text: "Nothing in a file is run. HTML is shown as text, and an SVG as a picture, in which scripts don't work. A File that only calls itself a PDF is handed to the browser as a PDF or not at all, and a File is saved by a button and never opened as a page. A PDF at an address of your own site is fetched first and handed over in the same way, so that a page which calls itself report.pdf doesn't run as one of yours. One of another site is shown as that site sends it, and can't reach your page. Anybody can still open the address itself in a tab: so let your server send strangers' files with `Content-Disposition: attachment` and `X-Content-Type-Options: nosniff`, or from a site of their own.",
     },
     {
       id: "pdf",
       title: "PDF",
-      text: "The browser's own viewer shows it. Chrome on Android and the browsers inside some apps have none, and there the download stands in its place, as it does when your `Content-Security-Policy` forbids `object-src`. For the same pages everywhere give a renderer for `pdf`.",
+      text: "The browser's own viewer shows it. Chrome on Android and the browsers inside some apps have none, and there the download stands in its place, as it does when your `Content-Security-Policy` forbids `object-src`. One of your own site is fetched whole before it is shown: a policy has to allow `blob:` in `object-src`, and your site in `connect-src`. For the same pages everywhere give a renderer for `pdf`.",
     },
     {
       id: "text",

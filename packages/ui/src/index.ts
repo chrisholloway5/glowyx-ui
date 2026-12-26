@@ -1039,6 +1039,12 @@ export {
   type AudioPlayerProps,
 } from "./components/ui/audio-player.js";
 export {
+  AudioRecorder,
+  type AudioRecorderLabels,
+  type AudioRecorderOwnProps,
+  type AudioRecorderProps,
+} from "./components/ui/audio-recorder.js";
+export {
   Autocomplete,
   AutocompleteContent,
   type AutocompleteContentProps,
@@ -2128,6 +2134,14 @@ export {
   type FileThumbOwnProps,
   type FileThumbProps,
 } from "./components/ui/file-item.js";
+export {
+  FilePreview,
+  type FilePreviewAddress,
+  type FilePreviewLabels,
+  type FilePreviewOwnProps,
+  type FilePreviewProps,
+  type FilePreviewRendererFile,
+} from "./components/ui/file-preview.js";
 export {
   FileTypeIcon,
   type FileTypeIconOwnProps,

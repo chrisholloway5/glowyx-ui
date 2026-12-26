@@ -1529,6 +1529,18 @@
       ]
     },
     {
+      "name": "audio-recorder",
+      "type": "registry:ui",
+      "title": "Audio Recorder",
+      "description": "Records a voice note, plays it back and hands over the file.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/audio-recorder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "avatar-extras",
       "type": "registry:ui",
       "title": "Avatar Extras",
@@ -1620,6 +1632,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/figure.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-preview",
+      "type": "registry:ui",
+      "title": "File Preview",
+      "description": "Shows what is in a file: a picture, video, sound, PDF or text, or how to get it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/file-preview.tsx",
           "type": "registry:ui"
         }
       ]

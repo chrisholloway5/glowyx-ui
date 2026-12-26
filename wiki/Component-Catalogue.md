@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->440 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->442 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -13,7 +13,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Forms and inputs](#forms-and-inputs) (72) ·
 [Dates and times](#dates-and-times) (21) ·
 [Data display](#data-display) (33) ·
-[Media](#media) (24) ·
+[Media](#media) (26) ·
 [Navigation](#navigation) (28) ·
 [Layout](#layout) (17) ·
 [Overlays](#overlays) (19) ·
@@ -181,6 +181,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | Name | What it is |
 |---|---|
 | [Audio Player](https://glowyx-ui.com/docs/components/audio-player/) | Plays a song, an episode or a voice note, from one small row to a full card. |
+| [Audio Recorder](https://glowyx-ui.com/docs/components/audio-recorder/) | Records a voice note, plays it back and hands over the file. |
 | [Avatar Extras](https://glowyx-ui.com/docs/components/avatar-extras/) | Avatars in more sizes and shapes, with a corner mark or a name beside them. |
 | [Avatar Upload](https://glowyx-ui.com/docs/components/avatar-upload/) | Shows a profile picture and lets its owner choose, crop, replace or remove it. |
 | [Browser Frame](https://glowyx-ui.com/docs/components/browser-frame/) | Puts a page of yours in a plain browser or app window, live or as a picture. |
@@ -189,6 +190,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Device Frame](https://glowyx-ui.com/docs/components/device-frame/) | Puts a screen of yours in a plain drawn phone, tablet, laptop, monitor or watch. |
 | [Document Viewer](https://glowyx-ui.com/docs/components/document-viewer/) | Pages of a document to read, enlarge, turn and leaf through. |
 | [Figure](https://glowyx-ui.com/docs/components/figure/) | A picture, chart or video with its caption and the credit it needs. |
+| [File Preview](https://glowyx-ui.com/docs/components/file-preview/) | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it. |
 | [Image](https://glowyx-ui.com/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
 | [Image Compare](https://glowyx-ui.com/docs/components/image-compare/) | Two pictures of the same thing with a line to drag between before and after. |
 | [Image Cropper](https://glowyx-ui.com/docs/components/image-cropper/) | Lets people choose the part of a picture to keep, and gives back the file. |

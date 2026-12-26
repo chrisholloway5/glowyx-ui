@@ -36,6 +36,7 @@ import articleDataItem from "../content/items/article-data.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import audioPlayerItem from "../content/items/audio-player.ts";
+import audioRecorderItem from "../content/items/audio-recorder.ts";
 import auroraItem from "../content/items/aurora.ts";
 import authPartsItem from "../content/items/auth-parts.ts";
 import authProvidersItem from "../content/items/auth-providers.ts";
@@ -280,6 +281,7 @@ import fieldVariantsItem from "../content/items/field-variants.ts";
 import figureItem from "../content/items/figure.ts";
 import fileItemItem from "../content/items/file-item.ts";
 import fileKindItem from "../content/items/file-kind.ts";
+import filePreviewItem from "../content/items/file-preview.ts";
 import fileRulesItem from "../content/items/file-rules.ts";
 import fileSizeItem from "../content/items/file-size.ts";
 import fileTypeIconItem from "../content/items/file-type-icon.ts";
@@ -1198,6 +1200,7 @@ export const items = listOf(
   timelineItem,
   virtualListItem,
   audioPlayerItem,
+  audioRecorderItem,
   avatarExtrasItem,
   avatarUploadItem,
   browserFrameItem,
@@ -1206,6 +1209,7 @@ export const items = listOf(
   deviceFrameItem,
   documentViewerItem,
   figureItem,
+  filePreviewItem,
   imageItem,
   imageCompareItem,
   imageCropperItem,
