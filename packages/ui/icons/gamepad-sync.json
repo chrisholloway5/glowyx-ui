@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-sync",
+  "title": "Game controller with round arrow",
+  "category": "games",
+  "tags": [
+    "refresh game controller",
+    "sync game controller",
+    "update game controller",
+    "renew game controller",
+    "refresh games",
+    "sync games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-sync" }]
+}

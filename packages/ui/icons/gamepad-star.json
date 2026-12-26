@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-star",
+  "title": "Game controller with star",
+  "category": "games",
+  "tags": [
+    "favorite game controller",
+    "featured game controller",
+    "best game controller",
+    "rate game controller",
+    "favorite games",
+    "featured games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-star" }]
+}

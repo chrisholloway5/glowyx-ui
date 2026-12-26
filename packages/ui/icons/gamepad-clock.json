@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-clock",
+  "title": "Game controller with clock",
+  "category": "games",
+  "tags": [
+    "game controller history",
+    "recent game controller",
+    "scheduled game controller",
+    "game controller time",
+    "games history",
+    "recent games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-clock" }]
+}

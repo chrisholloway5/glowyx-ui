@@ -1,0 +1,14 @@
+{
+  "id": "gamepad-zap",
+  "title": "Game controller with bolt",
+  "category": "games",
+  "tags": [
+    "fast game controller",
+    "instant game controller",
+    "game controller power",
+    "game controller automation",
+    "fast games",
+    "instant games"
+  ],
+  "shapes": [{ "part": "gamepad" }, { "part": "badge-bolt" }]
+}
