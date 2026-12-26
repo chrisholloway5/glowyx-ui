@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
 import { ShopCampaign } from "./shop-campaign";
 import * as data from "./shop-campaign-data";
@@ -57,6 +57,25 @@ it.each(["beside", "over", "pair"] as const)("says its terms and its last day, a
   render(<ShopCampaign look={look} campaigns={[sale, season]} />);
   expect(screen.getByText(/lowest of the 30 days before/)).toBeTruthy();
   expect(screen.getByText("Until 31 January 2026")).toBeTruthy();
+});
+
+it("says of its goods which are sold out, instead of a price nobody can pay", () => {
+  const [coat, bag] = sale.products ?? [];
+  if (!coat || !bag) throw new Error("No goods in the sale");
+  const gone = { ...bag, variants: bag.variants.map((one) => ({ ...one, stock: 0 })) };
+  render(<ShopCampaign campaigns={[{ ...sale, products: [coat, gone] }]} />);
+  const [first, second] = screen.getAllByRole("listitem");
+  expect(first?.textContent).toContain("€");
+  expect(second?.textContent).toContain("Sold out");
+  expect(second?.textContent).not.toContain("€");
+});
+
+it("takes two campaigns that lead to the same page", () => {
+  const said = vi.spyOn(console, "error").mockImplementation(() => {});
+  render(<ShopCampaign look="pair" campaigns={[season, { ...sale, action: season.action }]} />);
+  expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  expect(said).not.toHaveBeenCalled();
+  said.mockRestore();
 });
 
 it("sets a pair side by side, and one that is left over as large as any other", () => {

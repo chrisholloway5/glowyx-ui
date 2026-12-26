@@ -120,8 +120,9 @@ export function ShopCampaign({
       <Section headingLevel={headingLevel} {...props}>
         <SectionTitle size="sm">{title}</SectionTitle>
         <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-x-8 gap-y-14 p-0 @3xl:grid-cols-2">
-          {shown.slice(0, 2).map((one) => (
-            <li key={one.action.href} className="min-w-0">
+          {shown.slice(0, 2).map((one, at) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: two may lead to one page, and nothing in them has a state.
+            <li key={at} className="min-w-0">
               <div className="aspect-3/2 overflow-hidden rounded-xl bg-muted *:size-full *:object-cover">
                 {one.picture}
               </div>
@@ -178,7 +179,7 @@ export function ShopCampaign({
                 <ScrollRowViewport>
                   {goods.map((product) => {
                     const [picture] = product.pictures;
-                    const { value, was, from } = productPrice(product);
+                    const { value, was, from, isSoldOut } = productPrice(product);
                     return (
                       <ScrollRowItem key={product.id}>
                         <ProductCard size="sm">
@@ -188,15 +189,19 @@ export function ShopCampaign({
                             </ProductCardTitle>
                           </ProductCardBody>
                           <ProductCardFooter>
-                            <Price
-                              value={value}
-                              was={was}
-                              from={from}
-                              size="sm"
-                              labels={{ from: labels.from, now: labels.now, was: labels.was }}
-                            />
+                            {isSoldOut ? (
+                              <p className="m-0 text-muted-foreground text-sm">{labels.soldOut}</p>
+                            ) : (
+                              <Price
+                                value={value}
+                                was={was}
+                                from={from}
+                                size="sm"
+                                labels={{ from: labels.from, now: labels.now, was: labels.was }}
+                              />
+                            )}
                           </ProductCardFooter>
-                          <ProductCardMedia ratio={1}>
+                          <ProductCardMedia ratio={1} dimmed={isSoldOut}>
                             {picture && (
                               <ShopPicture
                                 picture={picture}

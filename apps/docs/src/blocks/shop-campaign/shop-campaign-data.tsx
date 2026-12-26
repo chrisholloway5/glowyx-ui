@@ -78,6 +78,7 @@ export const locale = "en-IE";
 
 export const labels = {
   goods: "Some of them",
+  soldOut: "Sold out",
   lastDay: (day: string) => `Until ${day}`,
   from: (price: string) => `From ${price}`,
   now: (price: string) => `Now ${price}`,
