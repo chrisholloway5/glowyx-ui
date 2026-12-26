@@ -22,6 +22,12 @@ export const site = {
   colour: "#b0350f",
 };
 
+/**
+ * True for as long as the person, the works, their customers and the notes are the invented ones that came with
+ * this site: the foot of every page says so. Make it false when all of it is yours.
+ */
+export const isSample: boolean = true;
+
 export interface Page {
   title: string;
   /** One sentence for a search engine, and for whoever is sent the link. */
@@ -65,8 +71,13 @@ export const pages = {
   ),
 };
 
-/** What stands in the header. The privacy notice is in the footer. */
-export const menu: readonly Page[] = [pages.work, pages.about, pages.notes, pages.contact];
+/** What stands in the header: the notes only when there are any. The privacy notice is in the footer. */
+export const menu: readonly Page[] = [
+  pages.work,
+  pages.about,
+  ...(notes.length > 0 ? [pages.notes] : []),
+  pages.contact,
+];
 
 /** The page of a work in projects.ts. */
 export const pageOf = ({ id, title, description }: Project): Page =>

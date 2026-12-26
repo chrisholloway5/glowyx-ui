@@ -12,7 +12,7 @@ import { SiteEnd } from "@/components/site-end";
 import { SiteHeader } from "@/components/site-header";
 import { look } from "@/content/look";
 import { menu, pages, site } from "@/content/site";
-import { language } from "@/content/words";
+import { direction, language } from "@/content/words";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ const theme = { defaultSettings: look } satisfies ThemeScriptOptions;
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // The script sets day or night before the first paint, so React finds another class than it wrote.
-    <html lang={language} className={themeClasses(look)} suppressHydrationWarning>
+    <html lang={language} dir={direction} className={themeClasses(look)} suppressHydrationWarning>
       <head>
         <ThemeScript {...theme} />
       </head>
