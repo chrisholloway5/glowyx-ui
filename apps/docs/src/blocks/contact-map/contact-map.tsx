@@ -112,7 +112,7 @@ export function ContactMap({
           labels={{ address: labels.address }}
           className="[&_dt]:sr-only"
         />
-        <div className="flex min-w-0 flex-wrap gap-3 empty:hidden *:grow @2xl/section:*:grow-0">
+        <div className="flex min-w-0 flex-wrap gap-3 empty:hidden *:max-w-full *:grow @2xl/section:*:grow-0">
           {wayHref && (
             <a href={wayHref} className={buttonVariants({ size: "lg" })}>
               <NavigationIcon />

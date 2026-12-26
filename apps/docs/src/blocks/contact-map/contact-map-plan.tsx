@@ -68,26 +68,20 @@ export function ContactMapPlan({ plan, label, title, description, note }: Contac
           <svg
             aria-hidden="true"
             viewBox={`0 0 ${width} ${height}`}
-            className="absolute inset-0 size-full fill-none [print-color-adjust:exact]"
+            className="absolute inset-0 size-full fill-none [print-color-adjust:exact] forced-colors:hidden"
           >
             {water && (
               <path
                 d={water}
                 strokeWidth={waterWidth}
-                className="stroke-[color-mix(in_oklab,var(--info)_24%,var(--background))] forced-colors:stroke-[GrayText]"
+                className="stroke-[color-mix(in_oklab,var(--info)_24%,var(--background))]"
               />
             )}
-            {bridges && (
-              <path
-                d={bridges}
-                strokeWidth={18}
-                className="stroke-background forced-colors:stroke-[Canvas]"
-              />
-            )}
+            {bridges && <path d={bridges} strokeWidth={18} className="stroke-background" />}
             {green && (
               <path
                 d={green}
-                className="fill-[color-mix(in_oklab,var(--success)_22%,var(--background))] forced-colors:fill-[Canvas]"
+                className="fill-[color-mix(in_oklab,var(--success)_22%,var(--background))]"
               />
             )}
           </svg>
