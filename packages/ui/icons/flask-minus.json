@@ -1,0 +1,14 @@
+{
+  "id": "flask-minus",
+  "title": "Flask with minus",
+  "category": "science",
+  "tags": [
+    "remove experiment",
+    "take away experiment",
+    "fewer experiment",
+    "less experiment",
+    "remove laboratory",
+    "take away laboratory"
+  ],
+  "shapes": [{ "part": "flask-beside" }, { "part": "badge-minus" }]
+}

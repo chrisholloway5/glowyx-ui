@@ -1,0 +1,36 @@
+{
+  "id": "flask",
+  "title": "Flask",
+  "category": "science",
+  "names": ["experiment", "laboratory"],
+  "shapes": [{ "part": "flask-beside" }],
+  "badges": ["plus", "check", "x", "alert", "flame", "minus", "snow", "search", "drop"],
+  "own": {
+    "check": {
+      "tags": [
+        "test passed",
+        "experiment done",
+        "approved experiment",
+        "confirmed experiment",
+        "experiment complete",
+        "laboratory done",
+        "green build",
+        "success",
+        "ci"
+      ]
+    },
+    "x": {
+      "tags": [
+        "test failed",
+        "delete experiment",
+        "cancel experiment",
+        "experiment failed",
+        "close experiment",
+        "delete laboratory",
+        "red build",
+        "failure",
+        "ci"
+      ]
+    }
+  }
+}

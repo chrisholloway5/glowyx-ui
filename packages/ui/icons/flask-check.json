@@ -1,0 +1,17 @@
+{
+  "id": "flask-check",
+  "title": "Flask with check",
+  "category": "science",
+  "tags": [
+    "test passed",
+    "experiment done",
+    "approved experiment",
+    "confirmed experiment",
+    "experiment complete",
+    "laboratory done",
+    "green build",
+    "success",
+    "ci"
+  ],
+  "shapes": [{ "part": "flask-beside" }, { "part": "badge-check" }]
+}
