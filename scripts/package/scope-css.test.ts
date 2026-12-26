@@ -52,6 +52,39 @@ describe("scopeStyles", () => {
     );
   });
 
+  it("takes an ancestor out of the brackets that Tailwind writes, where a browser doesn't see it", () => {
+    expect(scoped(":is(.\\*\\:p-0>*){padding:0}")).toBe(`.\\*\\:p-0${ours}>*{padding:0}`);
+    expect(scoped(":is(.\\*\\*\\:p-0 *):hover{padding:0}")).toBe(
+      `.\\*\\*\\:p-0${ours} :hover{padding:0}`,
+    );
+    // Both halves stay without weight.
+    expect(scoped(":where(.divide-y>:not(:last-child)){padding:0}")).toBe(
+      `:where(.divide-y${ours})>:where(:not(:last-child)){padding:0}`,
+    );
+  });
+
+  it("leaves an ancestor in the brackets beside a :has(), which is then only asked behind it", () => {
+    expect(scoped(":where(.row>*):where(:has(~b)) i{padding:0}")).toBe(
+      `:where(.row${ours}>*):where(:has(~b)) i{padding:0}`,
+    );
+    expect(scoped(":is(.row>*,b){padding:0}")).toBe(`:is(.row${ours}>*,b){padding:0}`);
+  });
+
+  it("puts the condition behind each place of a class that a selector has twice", () => {
+    expect(scoped(".p-0:is(b,b~:where(.p-0)){padding:0}")).toBe(
+      `.p-0${ours}:is(b,b~:where(.p-0${ours})){padding:0}`,
+    );
+  });
+
+  // Each element that is added has a data-slot. With that before a ~, a browser styles all behind it anew.
+  it("puts no condition between a class that sets a variable of ours and a ~", () => {
+    const css = ".\\[\\&\\~\\*\\]\\:\\[--glowyx-top\\:0px\\]~*{--glowyx-top:0px}";
+    expect(scoped(css)).toBe(css);
+    expect(unscopedSelectors(css)).toEqual([]);
+    expect(scoped(".mt-0~*{margin:0}")).toBe(`.mt-0${ours}~*{margin:0}`);
+    expect(unscopedSelectors(".mt-0~*{margin:0}")).toEqual([".mt-0~*"]);
+  });
+
   it("leaves out Tailwind's text sizes for a part, since a page may have a --text-sm of its own", () => {
     const sizes = "--text-sm:calc(.875rem*var(--glowyx-type-scale,1))";
     expect(scoped(`[class*=letters-]{${sizes};--text-lg:2rem}`)).toBe("");

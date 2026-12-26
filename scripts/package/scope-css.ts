@@ -16,7 +16,7 @@ const inShadowRoot: Selector = [
 /** Classes that a variant, or a mode of the theme, looks for on another element. They are no utilities. */
 const marker = /^(dark|light|wireframe|group|peer)(\/|$)/;
 
-function print(selector: Selector): string {
+export function print(selector: Selector): string {
   const css = transform({
     filename: "selector.css",
     code: Buffer.from("a{top:0}"),
@@ -27,7 +27,7 @@ function print(selector: Selector): string {
 }
 
 /** The selectors in the brackets of `:where()`, `:is()`, `:not()` or `:has()`. */
-function nested(part: SelectorComponent): Selector[] {
+export function nested(part: SelectorComponent): Selector[] {
   if (part.type !== "pseudo-class" || part.kind === "host") return [];
   return "selectors" in part && part.selectors ? part.selectors : [];
 }
@@ -44,15 +44,57 @@ function classes(selector: Selector): string[] {
  * The names of the utilities in the selector. A class that another one names, as
  * `[&.flex-col]:shrink-0` does, is only what that utility looks for.
  */
-function utilities(selector: Selector): string[] {
-  const names = classes(selector);
+export function utilities(selector: Selector): string[] {
+  const names = [...new Set(classes(selector))];
   return names.filter((name) => !names.some((other) => other.includes(`.${name}`)));
 }
 
-/** The selector with `ours` behind the class `name`. */
+/** Whether it looks at what is in or behind an element, with `:has()`. */
+export function looksAround(part: SelectorComponent): boolean {
+  if (part.type === "pseudo-class" && part.kind === "has") return true;
+  return nested(part).some((selector) => selector.some(looksAround));
+}
+
+/**
+ * What `*:`, `**:` and `divide-y` reach is one `:is(.x > *)` or `:where(.x > *)` in what Tailwind writes. A
+ * browser then can't see that there has to be an `.x` around, so it tries the rule on every element of
+ * a page and follows the changes around each. `.x > *` picks the same elements with the same weight.
+ */
+export function unwrap(selector: Selector): Selector {
+  const [part, ...rest] = selector;
+  if (part?.type !== "pseudo-class" || (part.kind !== "is" && part.kind !== "where")) {
+    return selector;
+  }
+  const [inner = [], ...others] = part.selectors;
+  const at = inner.map(({ type }) => type).lastIndexOf("combinator");
+  const combinator = inner[at];
+  if (!combinator || others.length > 0) return selector;
+  // Beside a `:has()` it stands in brackets on purpose: a browser asks for the `.x` first, and only
+  // where there is one for the dearer rest.
+  const end = rest.findIndex(({ type }) => type === "combinator");
+  if (rest.slice(0, end < 0 ? undefined : end).some(looksAround)) return selector;
+  const half = (parts: Selector) =>
+    part.kind === "is" ? parts : [{ ...part, selectors: [parts] } as SelectorComponent];
+  return [...unwrap(half(inner.slice(0, at))), combinator, ...half(inner.slice(at + 1)), ...rest];
+}
+
+/** A class that names a variable of ours, as `[--glowyx-sticky-top:…]` does, before a `~` or `+`. */
+function saysItself(selector: Selector, i: number): boolean {
+  const [part, next] = selector.slice(i);
+  if (part?.type !== "class" || !part.name.includes("--glowyx-")) return false;
+  return next?.type === "combinator" && /-sibling$/.test(next.value);
+}
+
+/**
+ * The selector with `ours` behind the class `name`. Not where the class is on nothing but ours anyway and
+ * a `~` follows: whenever an element is added that has a name from before a `~`, and `data-slot` is one
+ * that all have, a browser styles again what may stand behind it.
+ */
 function scope(selector: Selector, name: string): Selector {
-  return selector.flatMap((part) => {
-    if (part.type === "class" && part.name === name) return [part, ours];
+  return selector.flatMap((part, i) => {
+    if (part.type === "class" && part.name === name) {
+      return saysItself(selector, i) ? [part] : [part, ours];
+    }
     const inner = nested(part);
     if (inner.length === 0) return [part];
     return [{ ...part, selectors: inner.map((each) => scope(each, name)) } as SelectorComponent];
@@ -116,7 +158,8 @@ export function scopeStyles(css: string): string {
           return rule;
         },
       },
-      Selector(selector) {
+      Selector(wrapped) {
+        const selector = unwrap(wrapped);
         const [name, ...others] = utilities(selector).filter((each) => each !== "glowyx");
         if (!name) return;
         if (others.length > 0) {
@@ -148,7 +191,10 @@ export function unscopedSelectors(css: string): string[] {
     visitor: {
       Selector(selector) {
         const text = print(selector);
-        if (!modes.test(text) && !/\[data-slot[\]=]|\.glowyx\b/.test(text)) found.add(text);
+        const isOurs =
+          /\[data-slot[\]=]|\.glowyx\b/.test(text) ||
+          selector.some((_, i) => saysItself(selector, i));
+        if (!isOurs && !modes.test(text)) found.add(text);
       },
     },
   });
