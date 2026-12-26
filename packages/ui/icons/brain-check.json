@@ -1,0 +1,14 @@
+{
+  "id": "brain-check",
+  "title": "Brain with check",
+  "category": "ai",
+  "tags": [
+    "brain done",
+    "approved brain",
+    "confirmed brain",
+    "brain complete",
+    "mind done",
+    "approved mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-check" }]
+}

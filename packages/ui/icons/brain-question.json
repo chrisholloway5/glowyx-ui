@@ -1,0 +1,14 @@
+{
+  "id": "brain-question",
+  "title": "Brain with question mark",
+  "category": "ai",
+  "tags": [
+    "brain help",
+    "unknown brain",
+    "brain missing",
+    "which brain",
+    "mind help",
+    "unknown mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-question" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "brain-clock",
+  "title": "Brain with clock",
+  "category": "ai",
+  "tags": [
+    "brain history",
+    "recent brain",
+    "scheduled brain",
+    "brain time",
+    "mind history",
+    "recent mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-clock" }]
+}

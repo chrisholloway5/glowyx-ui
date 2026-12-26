@@ -1,0 +1,14 @@
+{
+  "id": "brain-zap",
+  "title": "Brain with bolt",
+  "category": "ai",
+  "tags": [
+    "fast brain",
+    "instant brain",
+    "brain power",
+    "brain automation",
+    "fast mind",
+    "instant mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-bolt" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "brain-trend",
+  "title": "Brain with line going up",
+  "category": "ai",
+  "tags": [
+    "brain growth",
+    "rising brain",
+    "brain trend",
+    "brain performance",
+    "mind growth",
+    "rising mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-trend" }]
+}

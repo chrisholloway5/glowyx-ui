@@ -1,0 +1,14 @@
+{
+  "id": "brain-x",
+  "title": "Brain with cross",
+  "category": "ai",
+  "tags": [
+    "delete brain",
+    "cancel brain",
+    "brain failed",
+    "close brain",
+    "delete mind",
+    "cancel mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-cross" }]
+}

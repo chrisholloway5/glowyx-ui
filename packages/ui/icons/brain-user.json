@@ -1,0 +1,14 @@
+{
+  "id": "brain-user",
+  "title": "Brain with person",
+  "category": "ai",
+  "tags": [
+    "my brain",
+    "assigned brain",
+    "brain owner",
+    "personal brain",
+    "my mind",
+    "assigned mind"
+  ],
+  "shapes": [{ "part": "brain" }, { "part": "badge-user" }]
+}
