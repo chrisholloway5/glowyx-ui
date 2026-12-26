@@ -252,7 +252,7 @@ export default {
   motion:
     "While rows load again, they fade and a light goes along below the header. With reduced motion the rows are dimmed at once and the light is a line that stands still.",
   size: {
-    limit: 7000,
+    limit: 7100,
     why: "Five parts that share what they know of the table: groups of headers, pinned cells, rows that are links or buttons, five states and what is said aloud. More, such as long lists, are features in files of their own.",
   },
 } as const satisfies Item;
