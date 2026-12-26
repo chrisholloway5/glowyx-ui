@@ -1,0 +1,14 @@
+{
+  "id": "stopwatch-check",
+  "title": "Stopwatch with check",
+  "category": "time",
+  "tags": [
+    "stopwatch done",
+    "approved stopwatch",
+    "confirmed stopwatch",
+    "stopwatch complete",
+    "lap time done",
+    "approved lap time"
+  ],
+  "shapes": [{ "part": "stopwatch-beside" }, { "part": "badge-check" }]
+}

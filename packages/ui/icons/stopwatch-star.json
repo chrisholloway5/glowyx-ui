@@ -1,0 +1,14 @@
+{
+  "id": "stopwatch-star",
+  "title": "Stopwatch with star",
+  "category": "time",
+  "tags": [
+    "favorite stopwatch",
+    "featured stopwatch",
+    "best stopwatch",
+    "rate stopwatch",
+    "favorite lap time",
+    "featured lap time"
+  ],
+  "shapes": [{ "part": "stopwatch-beside" }, { "part": "badge-star" }]
+}

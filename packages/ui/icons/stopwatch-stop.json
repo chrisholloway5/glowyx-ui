@@ -1,0 +1,14 @@
+{
+  "id": "stopwatch-stop",
+  "title": "Stopwatch with stop",
+  "category": "time",
+  "tags": [
+    "stop stopwatch",
+    "end stopwatch",
+    "halt stopwatch",
+    "stopwatch ended",
+    "stop lap time",
+    "end lap time"
+  ],
+  "shapes": [{ "part": "stopwatch-beside" }, { "part": "badge-stop" }]
+}
