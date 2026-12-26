@@ -257,9 +257,10 @@ describe("packagesIn", () => {
 const all = (await loadLibrary()).items.filter((item) => item.kind === "template");
 
 describe("the templates of this repository", () => {
-  it("don't look like each other", () => {
-    const looks = all.map(({ look }) => JSON.stringify([look.pairing, look.settings.brand]));
-    expect(new Set(looks).size).toBe(looks.length);
+  it("don't look like each other: each has another pairing, and another colour", () => {
+    const twice = (values: unknown[]) => values.filter((value, at) => values.indexOf(value) !== at);
+    expect(twice(all.map(({ look }) => look.pairing))).toEqual([]);
+    expect(twice(all.map(({ look }) => look.settings.brand))).toEqual([]);
   });
 
   it.each(all)("$id says TODO nowhere", ({ id }) => {
