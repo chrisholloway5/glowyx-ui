@@ -121,6 +121,11 @@ export default {
       },
     ],
   },
+  panel: {
+    controls: {
+      Watermark: { strength: { range: [0.04, 0.2, 0.01] }, angle: { range: [-60, 60, 1] } },
+    },
+  },
   accessibility:
     "The marks are hidden from screen readers, which hear the text once, before the content. The marks can't be pressed or selected. In forced colours the text stands as one line at the top instead.",
   motion: "Nothing moves.",

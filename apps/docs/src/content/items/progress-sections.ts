@@ -137,6 +137,7 @@ export default {
       },
     ],
   },
+  panel: { stage: "wide" },
   accessibility:
     "Several values are no single progress, so the bar is an image with a name, and the legend a list with the figures. Without a legend the name of the bar holds every section with its figure. Colour is never the only sign: the legend stands in the order of the bar, and in forced colours each section has a hatching of its own, in the bar and in the legend.",
   motion:
