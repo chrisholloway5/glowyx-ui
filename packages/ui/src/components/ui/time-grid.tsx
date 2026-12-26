@@ -1055,6 +1055,11 @@ export const TimeGridColumn = forwardRef(function TimeGridColumn<Item extends Ti
     );
   };
 
+  const shown = mark?.columnId === columnId && {
+    from: Math.max(mark.from, start),
+    to: Math.min(mark.to, end),
+  };
+
   return (
     <div
       ref={ref}
@@ -1142,14 +1147,14 @@ export const TimeGridColumn = forwardRef(function TimeGridColumn<Item extends Ti
             </Slot>
           );
         })}
-        {mark?.columnId === columnId && mark.to > mark.from ? (
+        {mark && shown && shown.to > shown.from ? (
           <div
             aria-hidden="true"
             data-slot="time-grid-mark"
             className="pointer-events-none absolute start-0 end-2 z-[2] overflow-hidden rounded-md border border-primary bg-primary/15 px-1.5 text-xs tabular-nums leading-5 forced-colors:border-[Highlight] forced-colors:border-2"
             style={{
-              top: heightOf(Math.max(mark.from, start) - start),
-              height: heightOf(Math.min(mark.to, end) - Math.max(mark.from, start)),
+              top: heightOf(shown.from - start),
+              height: heightOf(shown.to - shown.from),
             }}
           >
             {labels.range(grid.formatTime(mark.from), grid.formatTime(mark.to))}

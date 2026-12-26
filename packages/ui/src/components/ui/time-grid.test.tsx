@@ -324,6 +324,20 @@ describe("the pointer", () => {
     expect(all("column")[1]).toContainElement(screen.getByText("10:00 – 10:45"));
   });
 
+  it("cuts the time you say is picked at the hours of the grid", () => {
+    const at = (from: number, to: number) => (
+      <Week selected={{ columnId: "2026-12-22", from, to }} />
+    );
+    const { rerender } = render(at(1050, 1200));
+    const { height } = (all("mark")[0] as HTMLElement).style;
+    expect(height).toBe("calc(var(--glowyx-time-grid-hour) * 0.5)");
+    // Below the last hour it would make the grid longer.
+    rerender(at(1100, 1200));
+    expect(all("mark")).toHaveLength(0);
+    rerender(at(300, 400));
+    expect(all("mark")).toHaveLength(0);
+  });
+
   it("presses a day in the row above the hours", () => {
     const onDayPress = vi.fn();
     render(
