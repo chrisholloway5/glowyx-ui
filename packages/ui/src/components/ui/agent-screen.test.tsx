@@ -498,7 +498,8 @@ describe("AgentScreen", () => {
   });
 
   it("doesn't write the log again for each picture, and writes nothing while it is closed", async () => {
-    const written = vi.spyOn(Intl.DateTimeFormat.prototype, "format");
+    // Every row with a time asks for it as it is written.
+    const written = vi.spyOn(Date.prototype, "toISOString");
     // New objects each time, as most apps make them.
     const at = (src: string) => (
       <AgentScreen src={src} locale="en-GB" actions={actions.map((action) => ({ ...action }))} />
