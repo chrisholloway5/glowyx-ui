@@ -327,14 +327,16 @@ test("has each picture of the product by day and by night, in its size and light
   const sizes = { "": [1344, 1008], "-detail": [1080, 810], "-wide": [1960, 1120] };
   const wanted = Object.keys(pictures).flatMap((name) =>
     (name === "board" ? ["", "-detail", "-wide"] : ["", "-detail"]).flatMap((view) =>
-      ["light", "dark"].map((mode) => ({ file: `${name}${view}-${mode}.avif`, view })),
+      ["light", "dark"].map((mode) => ({ file: `${name}${view}-${mode}.webp`, view })),
     ),
   );
   expect(readdirSync(folder).sort()).toEqual(wanted.map(({ file }) => file).sort());
   for (const { file, view } of wanted) {
     const { width, height } = await sharp(join(folder, file)).metadata();
     expect([width, height], file).toEqual(sizes[view as keyof typeof sizes]);
-    expect(statSync(join(folder, file)).size, file).toBeLessThan(60_000);
+    // A phone gets the parts alone, so these weigh less.
+    const most = view === "-detail" ? 45_000 : 75_000;
+    expect(statSync(join(folder, file)).size, file).toBeLessThan(most);
   }
 });
 
@@ -348,7 +350,7 @@ for (const [mode, width, file] of [
     await page.setViewportSize({ width, height: 900 });
     const loaded: string[] = [];
     page.on("request", (request) => {
-      const [, name] = /\/product\/(board-.+)\.avif$/.exec(request.url()) ?? [];
+      const [, name] = /\/product\/(board-.+)\.webp$/.exec(request.url()) ?? [];
       if (name) loaded.push(name);
     });
     await openTemplate(page, { id, show: "/" }, mode === "dark" ? { mode } : {});

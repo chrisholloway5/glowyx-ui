@@ -1,7 +1,7 @@
 /**
  * The pictures of the product, which lie in public/product/: what each shows, in one sentence, for those who
- * don't see it. Each has four files. `board-light.avif` and `board-dark.avif` are the whole screen by day and by
- * night, 1344 by 1008. `board-detail-light.avif` and `board-detail-dark.avif` are a part of it that can be read
+ * don't see it. Each has four files. `board-light.webp` and `board-dark.webp` are the whole screen by day and by
+ * night, 1344 by 1008. `board-detail-light.webp` and `board-detail-dark.webp` are a part of it that can be read
  * on a phone, 1080 by 810.
  */
 export const pictures = {

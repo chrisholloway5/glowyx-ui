@@ -31,9 +31,9 @@ The eight screens of Loomferry lie in `public/product/`, and `content/pictures.t
 
 | File | Size | Where it is seen |
 |---|---|---|
-| `board-light.avif`, `board-dark.avif` | 1344 by 1008 | On a wide page, by day and by night |
-| `board-detail-light.avif`, `board-detail-dark.avif` | 1080 by 810 | On a phone, and in the three rows of the first page. A part of the screen, 360 pixels wide, that can be read there |
-| `board-wide-light.avif`, `board-wide-dark.avif` | 1960 by 1120 | In the frame at the top of the first page |
+| `board-light.webp`, `board-dark.webp` | 1344 by 1008 | On a wide page, by day and by night |
+| `board-detail-light.webp`, `board-detail-dark.webp` | 1080 by 810 | On a phone, and in the three rows of the first page. A part of the screen, 360 pixels wide, that can be read there |
+| `board-wide-light.webp`, `board-wide-dark.webp` | 1960 by 1120 | In the frame at the top of the first page |
 
 Other sizes and other endings stand in `components/product-picture.tsx`. With one picture for day and night, take `<img src="/board.png" width="1600" height="1200" alt="…" />` instead of `<ProductPicture name="board" />`: every place takes any element.
 
