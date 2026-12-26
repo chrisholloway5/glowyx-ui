@@ -7,6 +7,7 @@ import { useChat } from "@/lib/chats";
 import { paint } from "@/lib/paint";
 import { turnsOf } from "@/lib/tree";
 import { DeskBar } from "./desk-bar";
+import { WithoutScripts } from "./without-scripts";
 
 /** Stands there until the browser has looked the conversation up. */
 export function ChatWaiting({ asked }: { asked?: string }) {
@@ -28,16 +29,16 @@ export function ChatWaiting({ asked }: { asked?: string }) {
             {asked}
           </div>
           <div className="grid max-w-3xl gap-3 px-4 py-6 @lg/talk:px-8 @2xl/talk:ps-20">
-            <noscript>
+            <WithoutScripts>
               A conversation is kept by your browser, and a script has to fetch it from there.
-            </noscript>
+            </WithoutScripts>
             {asked && (
               <p role="status">
                 Your question is kept here, and goes out as soon as there is a connection.
               </p>
             )}
             {["w-11/12", "w-full", "w-10/12", "w-7/12"].map((width) => (
-              <Skeleton key={width} className={`h-4 ${width}`} />
+              <Skeleton key={width} className={`h-4 noscript:hidden ${width}`} />
             ))}
           </div>
         </div>

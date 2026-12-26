@@ -11,6 +11,7 @@ import { AskedWaiting } from "./chat-waiting";
 import { later } from "./later";
 import { PromptBox } from "./prompt-box";
 import { StandInNote } from "./stand-in-note";
+import { WithoutScripts } from "./without-scripts";
 
 const ChatView = later(async () => {
   const { ChatView, loadRest } = await import("./chat-view");
@@ -39,7 +40,7 @@ function Box() {
   return (
     <main id="main" className="flex min-h-dvh flex-1 flex-col print:min-h-0">
       <div className="flex min-h-14 items-center px-2 lg:px-1">
-        <SidebarTrigger label="Conversations and pages" className="print:hidden" />
+        <SidebarTrigger label="Conversations and pages" className="noscript:hidden print:hidden" />
       </div>
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-end sm:px-6 lg:justify-center">
         <Heading
@@ -50,7 +51,7 @@ function Box() {
         </Heading>
         <ul aria-label="Questions to begin with" className="flex list-none flex-col p-0">
           {starters.map(({ tab, question }, place) => (
-            <li key={tab} style={paint(place)} className="isolate -mb-7 flex flex-col">
+            <li key={tab} style={paint(place)} className="isolate -mb-8 flex flex-col">
               <button
                 type="button"
                 onClick={() => ask(question)}
@@ -62,7 +63,7 @@ function Box() {
                 >
                   {tab}
                 </span>
-                <span className="block rounded-t-lg bg-(--paint) px-4 pt-2.5 pb-11 font-semibold leading-snug group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
+                <span className="block rounded-t-lg bg-(--paint) px-4 pt-2.5 pb-12 font-semibold leading-snug group-focus-visible:underline group-focus-visible:decoration-2 group-focus-visible:underline-offset-4">
                   {question}
                 </span>
               </button>
@@ -70,10 +71,13 @@ function Box() {
           ))}
         </ul>
         <div className="sticky bottom-[min(0px,calc(100dvh-22rem))] z-1 rounded-t-2xl bg-background px-3 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-5 lg:rounded-b-2xl">
-          <Suspense fallback={<PromptBox onAsk={ask} minRows={2} />}>
-            <WithFile ask={ask} />
-          </Suspense>
-          <StandInNote />
+          <WithoutScripts>A script takes your question along and brings the answer.</WithoutScripts>
+          <div className="noscript:hidden">
+            <Suspense fallback={<PromptBox onAsk={ask} minRows={2} />}>
+              <WithFile ask={ask} />
+            </Suspense>
+            <StandInNote />
+          </div>
         </div>
       </div>
     </main>

@@ -41,7 +41,7 @@ async function remove(file: OwnFile) {
 export function FileList() {
   const { files, ready } = useFiles();
   return (
-    <div className="grid gap-12">
+    <div className="grid gap-12 noscript:mt-6">
       <section aria-labelledby="papers">
         <h2 id="papers" className="font-extrabold font-heading text-xl">
           The papers of {site.name}
@@ -71,7 +71,7 @@ export function FileList() {
           ))}
         </ul>
       </section>
-      <section aria-labelledby="yours">
+      <section aria-labelledby="yours" className="noscript:hidden">
         <h2 id="yours" className="font-extrabold font-heading text-xl">
           Yours
         </h2>

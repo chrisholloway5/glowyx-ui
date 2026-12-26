@@ -1,5 +1,6 @@
 import { AllChats } from "@/components/all-chats";
 import { SheetPage } from "@/components/sheet-page";
+import { WithoutScripts } from "@/components/without-scripts";
 import { pages } from "@/content/site";
 import { metadataOf } from "@/lib/metadata";
 
@@ -11,7 +12,12 @@ export default function Chats() {
       title={pages.chats.title}
       intro="Kept by this browser and by nobody else. Another device knows nothing of them."
     >
-      <AllChats />
+      <WithoutScripts>
+        Your browser keeps the conversations, and a script has to fetch them from there.
+      </WithoutScripts>
+      <div className="noscript:hidden">
+        <AllChats />
+      </div>
     </SheetPage>
   );
 }

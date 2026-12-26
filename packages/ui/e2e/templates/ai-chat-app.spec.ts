@@ -683,6 +683,21 @@ test.describe("a long conversation", () => {
     }
   });
 
+  test("an address that was cut off opens what is left of it", async ({ page }) => {
+    const faults: string[] = [];
+    page.on("pageerror", (fault) => faults.push(String(fault)));
+    await open(page, "/chat/?c=sample-pressing#%E0%A4%A");
+    await expect(cards(page).first()).toBeVisible();
+    await page.waitForTimeout(300);
+    await open(page, "/files/?file=members#%E0%A4%A");
+    await expect(page.locator("main section").first()).toBeVisible();
+    await page.waitForTimeout(300);
+    await open(page, "/chat/?c=nowhere");
+    await expect(page.locator("main")).toContainText("This conversation isn't in this browser");
+    await expect(page).toHaveTitle(`No conversation here | ${site.name}`);
+    expect(faults).toEqual([]);
+  });
+
   test("the tabs lead to every question, and the running card says whose answer it is", async ({
     page,
   }) => {
@@ -1191,14 +1206,26 @@ test.describe("for everybody", () => {
   });
 });
 
-test("a conversation without scripts says what it needs", async ({ browser }) => {
+test("every page that needs a script says so without one, and shows nothing that waits", async ({
+  browser,
+}) => {
   needsBuild(id);
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await open(page, "/chat/", { scripts: false });
-  const said = page.locator("main noscript");
-  // Playwright's own look at a text leaves out what stands in a noscript.
-  expect(await said.innerText()).toContain("a script has to fetch it from there");
-  expect((await said.boundingBox())?.height).toBeGreaterThan(10);
+  for (const [path, words] of [
+    ["/", "A script takes your question along"],
+    ["/chat/", "a script has to fetch it from there"],
+    ["/chats/", "a script has to fetch them from there"],
+    ["/files/", "A script has to open"],
+    ["/settings/", "a script has to put them there"],
+  ] as const) {
+    await open(page, path, { scripts: false });
+    const said = page.locator("main p").filter({ hasText: words });
+    await expect(said, path).toBeVisible();
+    await expect(said.getByRole("link", { name: "what is said about privacy" })).toBeVisible();
+    for (const dead of ["[data-slot=skeleton]", "textarea", "input", "[role=radiogroup]"])
+      await expect(page.locator(dead).filter({ visible: true }), `${path} ${dead}`).toHaveCount(0);
+    await expect(page.getByText(/^Looking/).filter({ visible: true }), path).toHaveCount(0);
+  }
   await context.close();
 });

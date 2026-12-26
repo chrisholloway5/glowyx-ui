@@ -83,7 +83,9 @@ export function AppSidebar() {
           >
             {pages.privacy.title}
           </a>
-          <ThemeChoice />
+          <span className="noscript:hidden">
+            <ThemeChoice />
+          </span>
         </div>
       </SidebarFooter>
     </Sidebar>
@@ -119,6 +121,7 @@ function LastChats() {
       label="Conversations"
       value={open}
       loading={!ready}
+      className="noscript:hidden"
       labels={{
         empty: "No conversations yet",
         noResults: (words) => `No conversation has “${words}”`,

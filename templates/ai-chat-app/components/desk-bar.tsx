@@ -22,7 +22,7 @@ export function DeskBar({ title, children, actions, size = "page" }: DeskBarProp
           : "flex flex-wrap items-start gap-x-2 px-2 pt-2 pb-5 sm:pb-6 lg:px-1 lg:pt-6"
       }
     >
-      <SidebarTrigger label="Conversations and pages" className="print:hidden" />
+      <SidebarTrigger label="Conversations and pages" className="noscript:hidden print:hidden" />
       {/* With large letters on a narrow screen it takes a line of its own. */}
       <div className={`min-w-0 flex-1 ${isLine ? "basis-24" : "basis-56"}`}>
         <Heading
