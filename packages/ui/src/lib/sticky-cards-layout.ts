@@ -23,8 +23,8 @@ export interface PileSizes {
   peek: number;
   /** The space between two cards before they are held. */
   gap: number;
-  /** What the list has above its first card, such as padding. */
-  before: number;
+  /** What the list has above each card besides that space: its padding, and other things that stand in it. */
+  before: readonly number[];
 }
 
 /** What stays free below a card that is higher than the room. */
@@ -41,9 +41,10 @@ export function pileCards(
 ): PiledCard[] {
   // Many edges would leave no room for the last card.
   const step = Math.min(peek, view / 3 / Math.max(1, heights.length - 1));
-  let start = before;
+  let start = 0;
   let place = top;
-  const cards = heights.map((height): PiledCard => {
+  const cards = heights.map((height, i): PiledCard => {
+    start += before[i] ?? 0;
     const tall = place + height > view;
     const at = tall ? view - FOOT - height : place;
     const held = start - at;
@@ -166,6 +167,24 @@ function holdsOnTo(list: Element): Element | null {
   return null;
 }
 
+/** What stands above each card besides the space between two: the first one's is the list's own padding. */
+function roomsAbove(list: Element, cards: readonly Element[], padding: number, gap: number) {
+  const rooms: number[] = [];
+  let above = padding;
+  for (const child of list.children) {
+    if (cards.includes(child)) {
+      rooms.push(above);
+      above = 0;
+      continue;
+    }
+    // Such as a heading before them.
+    const { position, marginTop, marginBottom } = getComputedStyle(child);
+    if (child.getClientRects().length === 0 || /absolute|fixed/.test(position)) continue;
+    above += (child as HTMLElement).offsetHeight + read(marginTop) + read(marginBottom) + gap;
+  }
+  return rooms;
+}
+
 /** Measures the list and says where its cards are held, or `null` when they aren't. */
 export function pileOf(list: HTMLElement): Pile | null {
   const scroller = findScroller(list, "y");
@@ -180,6 +199,7 @@ export function pileOf(list: HTMLElement): Pile | null {
   const from =
     (scroller ? read(getComputedStyle(scroller).paddingTop) : 0) +
     read(styles[0]?.scrollMarginTop ?? "");
+  const gap = read(style.rowGap);
   const corners = found.map((card) => {
     const held = card.firstElementChild?.firstElementChild;
     return (held && getComputedStyle(held).borderRadius) || "0px";
@@ -193,8 +213,8 @@ export function pileOf(list: HTMLElement): Pile | null {
         view,
         top: from,
         peek: read(style.columnGap),
-        gap: read(style.rowGap),
-        before: read(style.borderTopWidth) + read(style.paddingTop),
+        gap,
+        before: roomsAbove(list, found, read(style.borderTopWidth) + read(style.paddingTop), gap),
       },
     ),
     corners,

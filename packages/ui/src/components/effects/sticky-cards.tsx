@@ -124,15 +124,22 @@ export const StickyCards = forwardRef<HTMLElement, StickyCardsProps>(function St
       view?.addEventListener("resize", measure);
       // While Safari says that the window is another, it still answers for the old one.
       const forget = roomy.subscribe(measure);
+      const scroller = findScroller(element, "y");
       if (typeof ResizeObserver !== "undefined") {
         const observer = new ResizeObserver(measure);
         sizes.current = { observer, watched: new Set() };
         observer.observe(element);
-        const scroller = findScroller(element, "y");
         if (scroller) observer.observe(scroller);
         measure();
       }
+      // A bar that comes writes its height there, as useEdgeInset does. It changes the size of nothing here,
+      // but a card that had room below the top may have none below the bar.
+      const bars = new MutationObserver(measure);
+      bars.observe(scroller ?? element.ownerDocument.documentElement, {
+        attributeFilter: ["style"],
+      });
       return () => {
+        bars.disconnect();
         view?.removeEventListener("resize", measure);
         forget();
         sizes.current?.observer.disconnect();

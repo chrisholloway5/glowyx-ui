@@ -284,6 +284,46 @@ test("a bar that comes later takes the pile along", async ({ page }) => {
   expect((await topsOf(page)).slice(0, 2)).toEqual([88, 104]);
 });
 
+test("a card that no longer fits below a new bar goes on to its lower edge", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Snug");
+  // The second one is held here: from 40 to 740 in a window of 760.
+  await jump(page, 660);
+  expect((await topsOf(page))[1]).toBe(40);
+  const setBar = (height: string) =>
+    page.evaluate(
+      (height) => document.documentElement.style.setProperty("--glowyx-inset-top", height),
+      height,
+    );
+  await setBar("64px");
+  await expect.poll(async () => (await topsOf(page))[1]).toBe(760 - 24 - 700);
+  await setBar("0px");
+  await expect.poll(async () => (await topsOf(page))[1]).toBe(40);
+});
+
+test("cards go by their own places where other things stand in the list", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Between");
+  // 300, a heading of 220 and the space after it. The second card touches the first at 504.
+  expect((await topsOf(page))[0]).toBe(568);
+  await jump(page, 1096 - 510);
+  expect(await topsOf(page)).toEqual([24, 510, 1026]);
+  await expect.poll(() => scales(page)).toEqual([1, 1, 1]);
+  const cuts = () =>
+    page
+      .locator("[data-sticky-cards-card]")
+      .evaluateAll((all) => all.map((card) => getComputedStyle(card).clipPath));
+  expect(await cuts()).toEqual(["none", "none", "none"]);
+  // The third one lies on both, and is lower than they are.
+  await jump(page, 1612 - 56);
+  expect(await topsOf(page)).toEqual([24, 40, 56]);
+  await expect.poll(() => scales(page)).toEqual([0.94, 0.97, 1]);
+  const shown = (await seen(page)).filter((card) => card !== null);
+  expect(shown).toEqual([...shown].sort((a, b) => a - b));
+});
+
 test("thirty cards keep most of the window for the last one", async ({ page }) => {
   await open(page, "Thirty");
   // The last one begins at 10972, and all their edges take a third of the window.

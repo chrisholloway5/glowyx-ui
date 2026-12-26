@@ -102,6 +102,33 @@ export function Grows() {
   );
 }
 
+/** The second one just fits below the top of the window, and no longer below a bar. */
+export const Snug = () => (
+  <Page>
+    <Pile heights={[320, 700, 200]} />
+  </Page>
+);
+
+/** Other things stand in the list too: a heading at its beginning, and a word between two cards. */
+export const Between = () => (
+  <Page>
+    <StickyCards render={<div />} recede="shrink">
+      <h2 style={{ height: 200, margin: "0 0 20px" }}>What we do</h2>
+      <StickyCard render={<div />}>
+        <article style={{ ...panel, height: 480 }}>One</article>
+      </StickyCard>
+      <StickyCard render={<div />}>
+        <article style={{ ...panel, height: 320 }}>Two</article>
+      </StickyCard>
+      <p style={{ height: 100, margin: 0 }}>And one more</p>
+      <span style={{ position: "absolute", height: 300 }} />
+      <StickyCard render={<div />}>
+        <article style={{ ...panel, height: 200 }}>Three</article>
+      </StickyCard>
+    </StickyCards>
+  </Page>
+);
+
 /** In a box that scrolls and has a padding. The window is higher than the page. */
 export const Boxed = () => (
   <main>

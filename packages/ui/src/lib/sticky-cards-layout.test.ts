@@ -10,7 +10,7 @@ import {
   sticksOut,
 } from "./sticky-cards-layout.js";
 
-const sizes: PileSizes = { view: 800, top: 24, peek: 16, gap: 48, before: 0 };
+const sizes: PileSizes = { view: 800, top: 24, peek: 16, gap: 48, before: [] };
 const pile = (heights: readonly number[], other?: Partial<PileSizes>) =>
   pileCards(heights, { ...sizes, ...other });
 const at = (cards: readonly PiledCard[], index: number) => {
@@ -29,7 +29,13 @@ describe("pileCards", () => {
   });
 
   it("counts what the list has above the first one", () => {
-    expect(pile([300, 300], { before: 20 }).map(({ held }) => held)).toEqual([-4, 328]);
+    expect(pile([300, 300], { before: [20] }).map(({ held }) => held)).toEqual([-4, 328]);
+  });
+
+  it("counts what stands between two of them", () => {
+    expect(pile([300, 300, 300], { before: [20, 0, 148] }).map(({ held }) => held)).toEqual([
+      -4, 328, 808,
+    ]);
   });
 
   it("leaves each the room to go with the last one", () => {
