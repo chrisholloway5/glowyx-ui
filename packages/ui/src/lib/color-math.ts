@@ -230,7 +230,8 @@ function read(text: string): AnyColor | null {
   if (css === "transparent") return readHex("0000");
   const [, digits] = /^#?([\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/.exec(css) ?? [];
   if (digits) return readHex(digits);
-  if (/^[a-z]+$/.test(css)) {
+  // No name is longer, and a pattern can't be as long as a text that somebody pastes.
+  if (/^[a-z]{3,20}$/.test(css)) {
     const [, named] = new RegExp(`\\b${css} (\\w{6})\\b`).exec(names) ?? [];
     return named ? readHex(named) : null;
   }

@@ -282,7 +282,8 @@ export function parseRecurrence(
   const lines = text
     .replace(/\r?\n[ \t]/g, "")
     .trim()
-    .split(/\s*\n\s*/);
+    // From the first space of a row only: from each of them, a long row would take too long.
+    .split(/(?<!\s)\s*\n\s*/);
   const refuse = (unsupported: string) => ({ unsupported, text });
   if (lines[1]) return refuse(lines[1]);
   const parts = (lines[0] ?? "")
