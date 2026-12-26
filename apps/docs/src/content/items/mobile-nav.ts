@@ -71,6 +71,16 @@ const contentProps: PropDocs<MobileNavContentOwnProps> = {
     default: '"Close"',
     description: "The name of the close button.",
   },
+  header: {
+    type: "ReactNode",
+    description:
+      "What stands in place of the row with the title and the close button, or null for nothing. The title is then for screen readers alone, and a way out is yours to give: a DrawerClose. Not for from top.",
+  },
+  initialFocus: {
+    type: "RefObject<HTMLElement | null>",
+    description:
+      "What has the focus once it is open. By default the first thing in it. Not for from top.",
+  },
   container: {
     type: "HTMLElement | ShadowRoot | RefObject | null",
     description: "Where the drawer goes in the page. By default the end of the body.",
@@ -166,6 +176,12 @@ export default {
       id: "below-the-header",
       title: "Below the header",
       text: 'With `from="top"` the panel unrolls under the nearest positioned element, so your header has to be `relative`, `sticky` or `fixed`. It isn\'t a dialog: the page behind can be used and scrolled, and a press or Tab outside closes it.',
+    },
+    {
+      id: "own-header",
+      title: "A header of your own",
+      text: "`header` takes the place of the row with the title and the close button, for a logo, say. Put a `DrawerClose` into it, or people without a keyboard find no way out. A `MobileNavLink` outside of a `MobileNavList` closes the menu as the others do and has no look of its own.",
+      code: '<MobileNavContent\n  from="full"\n  header={\n    <div className="flex items-center justify-between p-4">\n      <MobileNavLink href="/">Lamps & Sons</MobileNavLink>\n      <DrawerClose render={<Button variant="ghost" />}>Close</DrawerClose>\n    </div>\n  }\n>\n  …\n</MobileNavContent>',
     },
     {
       id: "back",

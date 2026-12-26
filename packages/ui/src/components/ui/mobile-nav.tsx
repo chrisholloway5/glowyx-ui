@@ -347,6 +347,13 @@ export interface MobileNavContentOwnProps {
   title?: ReactNode | undefined;
   /** The name of the close button. Default `"Close"`. */
   closeLabel?: string | undefined;
+  /**
+   * What stands in place of the row with the title and the close button, or `null` for nothing. The title
+   * is then for screen readers alone, and a way out is yours to give: a `DrawerClose`. Not for `from="top"`.
+   */
+  header?: ReactNode | undefined;
+  /** What has the focus once it is open. Default: the first thing in it. Not for `from="top"`. */
+  initialFocus?: RefObject<HTMLElement | null> | undefined;
   /** Where the drawer goes in the page. Default: the end of the body. */
   container?:
     | HTMLElement
@@ -391,7 +398,7 @@ const fullClasses = [
 ].join(" ");
 
 const DrawerPanel = forwardRef<HTMLDivElement, PanelProps & { full: boolean }>(function DrawerPanel(
-  { full, title = "Menu", closeLabel = "Close", container, className, children, ...props },
+  { full, title = "Menu", closeLabel = "Close", header, container, className, children, ...props },
   ref,
 ) {
   const { open, setOpen, onClosed, contentId, trigger, isJumping } = useNav("MobileNavContent");
@@ -421,19 +428,26 @@ const DrawerPanel = forwardRef<HTMLDivElement, PanelProps & { full: boolean }>(f
         }
         className={cn(drawerClasses, full && fullClasses, className)}
       >
-        <div
-          data-slot="mobile-nav-header"
-          className="flex shrink-0 items-center justify-between gap-2 border-border border-b py-2 ps-5 pe-3"
-        >
-          <DrawerTitle className="min-w-0 text-base">{title}</DrawerTitle>
-          <DrawerClose
-            render={<Button variant="ghost" size="icon-lg" />}
-            data-slot="mobile-nav-close"
-            aria-label={closeLabel}
+        {header === undefined ? (
+          <div
+            data-slot="mobile-nav-header"
+            className="flex shrink-0 items-center justify-between gap-2 border-border border-b py-2 ps-5 pe-3"
           >
-            <XIcon aria-hidden="true" data-slot="mobile-nav-close-icon" className="size-6" />
-          </DrawerClose>
-        </div>
+            <DrawerTitle className="min-w-0 text-base">{title}</DrawerTitle>
+            <DrawerClose
+              render={<Button variant="ghost" size="icon-lg" />}
+              data-slot="mobile-nav-close"
+              aria-label={closeLabel}
+            >
+              <XIcon aria-hidden="true" data-slot="mobile-nav-close-icon" className="size-6" />
+            </DrawerClose>
+          </div>
+        ) : (
+          <>
+            <DrawerTitle className="sr-only">{title}</DrawerTitle>
+            {header}
+          </>
+        )}
         {children}
       </DrawerContent>
     </Drawer>
@@ -441,10 +455,11 @@ const DrawerPanel = forwardRef<HTMLDivElement, PanelProps & { full: boolean }>(f
 });
 
 const TopContent = forwardRef<HTMLDivElement, PanelProps>(function TopContent(
-  // eslint-disable-next-line -- it is only kept out of the rest
-  { title: _title, closeLabel: _close, container: _container, className, children, ...props },
+  { className, children, ...rest },
   forwardedRef,
 ) {
+  // eslint-disable-next-line -- these are only kept out of the rest
+  const { title: _t, closeLabel: _l, container: _c, header: _h, initialFocus: _f, ...props } = rest;
   const { open, setOpen, onClosed, contentId, trigger } = useNav("MobileNavContent");
   const panel = useRef<HTMLDivElement>(null);
   const ref = useMergedRefs<HTMLDivElement>(panel, forwardedRef);
@@ -660,19 +675,68 @@ export interface MobileNavLinkOwnProps {
 }
 export type MobileNavLinkProps = MobileNavLinkOwnProps & PartProps<"a">;
 
+/** The picture before a name. */
+const Mark = ({ children }: { children: ReactNode }) =>
+  children != null &&
+  children !== false && (
+    <span
+      aria-hidden="true"
+      data-slot="mobile-nav-icon"
+      className="inline-flex h-lh shrink-0 items-center"
+    >
+      {children}
+    </span>
+  );
+
+/** What a press on a link does, in a list or anywhere else. */
+function useFollow(onClick: MobileNavLinkProps["onClick"]) {
+  const { follow, isAgain } = useNav("MobileNavLink");
+  return (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!isAgain()) onClick?.(event);
+    follow(event);
+  };
+}
+
 /**
  * A link. It closes the navigation when it is followed. Pass `render` to use your router's link, and
- * `href` beside it.
+ * `href` beside it. Outside of a `MobileNavList`, in a header or a foot, it has no look of its own.
  */
-export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(function MobileNavLink(
+export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(
+  function MobileNavLink(props, ref) {
+    const Kind = useContext(ListContext) ? ListLink : LooseLink;
+    return <Kind {...props} ref={ref} />;
+  },
+);
+
+const LooseLink = forwardRef<HTMLElement, MobileNavLinkProps>(function LooseLink(
+  { current, match: _match, icon, children, ...props },
+  ref,
+) {
+  return usePart(
+    "a",
+    "mobile-nav-link",
+    "",
+    {
+      ...props,
+      onClick: useFollow(props.onClick),
+      children: (
+        <>
+          <Mark>{icon}</Mark>
+          {children}
+        </>
+      ),
+    },
+    ref,
+    { "aria-current": current ? "page" : undefined },
+  );
+});
+
+const ListLink = forwardRef<HTMLElement, MobileNavLinkProps>(function ListLink(
   { current, match, icon, className, children, ...props },
   ref,
 ) {
-  const { levels, follow, isAgain } = useNav("MobileNavLink");
-  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (!isAgain()) props.onClick?.(event);
-    follow(event);
-  };
+  const { levels } = useNav("MobileNavLink");
+  const onClick = useFollow(props.onClick);
   const { links, reveal } = useList("MobileNavLink");
   const trail = useContext(TrailContext);
   const { isCurrent } = useCurrentLink(links, { href: props.href, current, match });
@@ -681,15 +745,6 @@ export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(functio
   useIsomorphicLayoutEffect(
     () => (isChosen ? reveal(trail) : undefined),
     [isChosen, trail, reveal],
-  );
-  const mark = icon != null && icon !== false && (
-    <span
-      aria-hidden="true"
-      data-slot="mobile-nav-icon"
-      className="inline-flex h-lh shrink-0 items-center"
-    >
-      {icon}
-    </span>
   );
   const link = usePart(
     "a",
@@ -701,7 +756,7 @@ export const MobileNavLink = forwardRef<HTMLElement, MobileNavLinkProps>(functio
       className,
       children: (
         <>
-          {mark}
+          <Mark>{icon}</Mark>
           <span data-slot="mobile-nav-text" className="min-w-0 flex-1">
             {children}
           </span>
@@ -816,15 +871,7 @@ export const MobileNavGroup = forwardRef<HTMLButtonElement, MobileNavGroupProps>
             aria-current={holds && !open ? "true" : undefined}
             className={cn(rowClasses, depth > 0 && innerClasses, className)}
           >
-            {icon != null && icon !== false && (
-              <span
-                aria-hidden="true"
-                data-slot="mobile-nav-icon"
-                className="inline-flex h-lh shrink-0 items-center"
-              >
-                {icon}
-              </span>
-            )}
+            <Mark>{icon}</Mark>
             <span data-slot="mobile-nav-text" className="min-w-0 flex-1">
               {label}
             </span>
