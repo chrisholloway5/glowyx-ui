@@ -56,6 +56,7 @@ export const categories = [
   "design",
   "development",
   "devices",
+  "diagrams",
   "drinks",
   "education",
   "electronics",
