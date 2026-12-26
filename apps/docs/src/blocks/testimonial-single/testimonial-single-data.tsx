@@ -35,7 +35,7 @@ export const quote: Testimonial = {
 };
 
 /** The company's logo above the words, in one colour, or `null`. An `img` has its name as the `alt`. */
-export const logo: ReactNode = <SampleLogo name="Osterfen" mark={5} size="md" />;
+export const logo: ReactNode = <SampleLogo name="Osterfen" mark={1} size="md" />;
 
 /** The large picture of the look `portrait`. The name stands beside it, so it needs no `alt` text. */
 export const portrait: ReactNode = <SamplePortrait seed={7} crop="half" />;
