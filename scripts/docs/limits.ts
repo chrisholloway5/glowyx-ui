@@ -102,8 +102,21 @@ export const exceptions: Readonly<
   "/blocks/job-page/": {
     script: 385 * kB,
     html: 185 * kB,
-    gz: 26 * kB,
-    why: "A whole application under the job: files to upload, an address that is checked for slips, a list of what is missing and a draft that is kept.",
+    gz: 28 * kB,
+    why: "A whole application under the job: files to upload, an address that is checked for slips, a list of what is missing and a draft that is kept. Its faces are drawn, 41 kB of HTML and React's data that photos don't need.",
+  },
+  "/blocks/case-study/": {
+    html: 200 * kB,
+    gz: 32 * kB,
+    why: "Its five pictures and a face are drawn, in the HTML and once more in React's data: 78 kB, 10 of them gzipped, that photos don't need. Without them it is as light as others.",
+  },
+  "/blocks/panel-trend/": {
+    script: 380 * kB,
+    why: "A chart as lines, areas or bars, with its axes, its marks and its table: 73 kB of script, and a list and buttons to choose what it shows.",
+  },
+  "/blocks/settings-page/": {
+    script: 330 * kB,
+    why: "Every kind of field that a setting may need: switches, choices, lists, numbers and, 15 kB of script by itself, times of the day.",
   },
   "/blocks/shell-sidebar/": {
     script: 385 * kB,
