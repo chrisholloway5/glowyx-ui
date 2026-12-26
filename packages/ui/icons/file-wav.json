@@ -1,0 +1,7 @@
+{
+  "id": "file-wav",
+  "title": "WAV file",
+  "category": "files",
+  "tags": ["sound", "uncompressed", "audio format", "recording"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["WAV", 12, 14.25] }]
+}

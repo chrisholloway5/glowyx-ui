@@ -1,0 +1,7 @@
+{
+  "id": "file-png",
+  "title": "PNG file",
+  "category": "files",
+  "tags": ["picture", "transparent", "graphic", "web"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["PNG", 12, 14.25] }]
+}

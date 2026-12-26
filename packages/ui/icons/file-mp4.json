@@ -1,0 +1,7 @@
+{
+  "id": "file-mp4",
+  "title": "MP4 file",
+  "category": "files",
+  "tags": ["clip", "film", "video format", "watch"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["MP4", 12, 14.25] }]
+}

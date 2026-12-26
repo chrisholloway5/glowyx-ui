@@ -1,0 +1,7 @@
+{
+  "id": "file-md",
+  "title": "Markdown file",
+  "category": "files",
+  "tags": ["readme", "notes", "developer", "plain"],
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["MD", 12, 14.25] }]
+}
