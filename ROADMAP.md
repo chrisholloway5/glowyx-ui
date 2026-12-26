@@ -21,8 +21,8 @@ A tick means finished and checked. There are no dates: a version comes out when 
 | Version | Where it stands | Its pieces by name |
 |:---|:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 16 points finished |  |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 17 points finished | 174 finished, 29 being made, 171 to come, 436 fonts and pairings being made |
-| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 12 being made, 333 to come |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 17 points finished | 181 finished, 25 being made, 169 to come, 436 fonts and pairings being made |
+| [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned | 12 being made, 332 to come |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned | 1 being made, 517 to come |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned | 572 to come |
 | [0.2.1: fixes](#021-fixes) | **out, the newest** |  |
@@ -37,11 +37,11 @@ A tick means finished and checked. There are no dates: a version comes out when 
 
 | | Released | Finished for 0.3.0 | Being made | Together | Goal | Version | Finished in all |
 |:---|---:|---:|---:|---:|---:|:---|:---|
-| **React components**, with sections and pages to copy | 417 | +169 | +38 | **624** | 2,000 or more | 0.6.0 | 29 % `■■▨□□□□□□□` |
+| **React components**, with sections and pages to copy | 417 | +176 | +34 | **627** | 2,000 or more | 0.6.0 | 29 % `■■▨□□□□□□□` |
 | **Whole templates**: a finished website or app to start from | 0 | 0 | +1 | **1** | 10 or more | 0.3.0 | 0 % `▨□□□□□□□□□` |
 | **Icons**, each counted once, though every one comes in five styles | 1,245 | 0 | +5,942 | **7,187** | 10,000 or more | 0.5.0 | 12 % `■▨▨▨▨▨▨□□□` |
 | **Fonts**, without the pairings | 130 | 0 | +402 | **532** | 500 or more | 0.3.0 | 26 % `■■▨▨▨▨▨▨▨▨` |
-| **CSS variables**: settings for colours, sizes and corners | 636 | +16 | 0 | **652** | 2,000 or more | 0.6.0 | 32 % `■■■□□□□□□□` |
+| **CSS variables**: settings for colours, sizes and corners | 636 | +22 | 0 | **658** | 2,000 or more | 0.6.0 | 32 % `■■■□□□□□□□` |
 | **A Figma kit** for designers | 0 | 0 | +1 | **1** | 1 | 0.3.0 | 0 % `▨▨▨▨▨▨▨▨▨▨` |
 | **Themes**: ready-made looks | 1 | 0 | 0 | **1** | 60 or more | 0.6.0 | 1 % `□□□□□□□□□□` |
 | **Hooks**: small helpers for developers | 102 | +2 | +1 | **105** | 200 or more | not set | 52 % `■■■■■□□□□□` |
@@ -63,22 +63,22 @@ Checked, and brought together on [a branch of its own](https://github.com/chrish
 
 <!-- sync:finished -->
 
-**174 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
+**181 pieces wait for 0.3.0.** [The page on 0.3.0](docs/roadmap/0.3.0.md) says of each what it is.
 
 <details>
-<summary>Components: 115</summary>
+<summary>Components: 122</summary>
 
 - **Forms and inputs:** Angle Slider, Async Combobox, Checkbox Tree, Floating Label, Mentions Input, Message Form, Question Matrix, Repeater, Schema Form, Share Actions, Signature Pad, Signup Form, Split Input, Theme Toggle, Transfer List, Unit Input
 - **Dates and times:** Appointment Picker, Countdown, Date Filter, Date Text Input, Date Tile, Date Time Picker, Day Heading, Event Calendar, Event Calendar Agenda, Event Calendar Month, Event Calendar Week, Period Stepper, Time Grid, Time Range Field, Time Slots, Weekday Picker
 - **Data display:** Activity Feed, Article Parts, Avatar Group, Barcode, Contact Details, Data Table Export, Diff Viewer, Empty Illustrations, Error Illustrations, Feed, Person Parts, Question List, Quote Parts, Sortable Tree, Swipe Actions
-- **Media:** Audio Recorder, File Preview, Image Cover, Logo
-- **Navigation:** Command Palette, Navigation Menu, Pull to Refresh, Route Announcer, Shortcuts Help, Synced Tabs, User Menu, Wizard, Workspace Switcher
-- **Layout:** Backdrop, Section Parts
+- **Media:** Audio Recorder, Carousel, File Preview, Image Cover, Logo, Photo Grid
+- **Navigation:** Command Palette, Navigation Menu, Pull to Refresh, Route Announcer, Scroll Progress, Shortcuts Help, Synced Tabs, User Menu, Wizard, Workspace Switcher
+- **Layout:** Backdrop, Bento Grid, Section Parts
 - **Overlays:** Action Sheet, Help Panel, Responsive Popover, Session Timeout
 - **Feedback:** Anchored Toast, Bars Loader, Dots Loader, Edit Notice, Grid Loader, Locked Content, Password Strength, Progress Sections, Pulse Loader, Quick Exit, Status Button, Task Tray, Watermark
 - **Chat and AI:** Agent Question, Agent Run List, Agent Screen, Attachment, Chat Notice, Conversation, Generated Label, Message Actions, Model Picker, Prompt Suggestions, Reasoning, Sources, Streaming Text, Thinking Indicator, Tool Call
 - **Commerce:** Address Check, Address Form, Bundle Picker, Cart, Delivery Estimate, Nutrition Table, Payment Method Picker, Payment Schedule, Product Filters, Product Grid, Review Form, Shipping Options, Size Guide, Store Credit, Transfer Details, Voucher
-- **Typography:** Blockquote, Heading, Icon Text, Inline Code, Text
+- **Typography:** Blockquote, Footnotes, Heading, Heading Anchor, Icon Text, Inline Code, Prose, Text
 
 </details>
 
@@ -150,7 +150,7 @@ Finished too, beside these pieces:
 | [Icons: from 1,245 to 10,000](#icons-from-1245-to-10000) | 0.3.0 | 3 of 10 |
 | [The Figma kit](#the-figma-kit) | 0.3.0 | 4 of 10 |
 | [A stylesheet with only what an app uses](#a-stylesheet-with-only-what-an-app-uses) | 0.3.0 | 2 of 4 |
-| [Files that prove where they come from](#files-that-prove-where-they-come-from) | 0.2.2 | 3 of 6 |
+| [Files that prove where they come from](#files-that-prove-where-they-come-from) | 0.2.2 | 4 of 7 |
 | [The rich text editor](#the-rich-text-editor) | 0.4.0 | 1 of 5 |
 
 <!-- /sync:begun -->
@@ -186,15 +186,11 @@ For 0.3.0, but for a few that are planned for later. Most of them come to GitHub
 Counted on 26 December 2026.
 
 <details>
-<summary>Built, and waiting for a second look: 14</summary>
+<summary>Built, and waiting for a second look: 10</summary>
 
 - **Key Value Editor** (forms and inputs): Pairs of a name and a value, for variables, headers and labels, pasted as a whole.
-- **Scroll Progress** (navigation): A thin line or ring that shows how far one has read.
 - **Notification List** (feedback): Rows of what happened: who, what, when, read or not, and what to do about it.
-- **Footnotes** (typography): Numbered notes in a text, readable in place and listed at the end.
-- **Heading Anchor** (typography): A heading with an address of its own and a button that copies the link to it.
 - **Numbered Clauses** (typography): Terms and contracts with numbers like 2.1(a), and references that keep up.
-- **Prose** (typography): Styles a whole text from Markdown or a CMS, and leaves components inside it alone.
 - **Animated Files** (animated icons): Files, folders, archives, clipboards and attachments.
 - **Animated People** (animated icons): People, faces, keys and shields for teams, profiles and safety.
 - **Assistant State Icon** (animated icons): One sign for an assistant that rests, listens, thinks, speaks or needs you.
@@ -472,11 +468,11 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 
 <!-- sync:plan-0.3.0 -->
 
-**By name:** 174 finished, 29 being made, 171 to come, 436 fonts and pairings being made. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 771 React components.
+**By name:** 181 finished, 25 being made, 169 to come, 436 fonts and pairings being made. [The page on 0.3.0](docs/roadmap/0.3.0.md) names all of them and says of each what it is. With all of these, there are 772 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 115 | 16 | 32 |
+| Components | 122 | 12 | 30 |
 | Charts | 12 | 2 | 0 |
 | Effects | 14 | 0 | 0 |
 | Animated icons | 13 | 5 | 0 |
@@ -490,14 +486,14 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 Still to come in 0.3.0:
 
 <details>
-<summary>Components: 32</summary>
+<summary>Components: 30</summary>
 
 - **Forms and inputs:** Request Builder
 - **Dates and times:** Add to Calendar
 - **Data display:** Data Table, Data Table Cards, Data Table Cells, Data Table Columns, Email Code, Parameter List, Record Panel, Support Table
-- **Media:** Carousel, Clip Feed, Email Image, Image Gallery, Locator Map, Media Picker
+- **Media:** Clip Feed, Email Image, Image Gallery, Locator Map, Media Picker
 - **Navigation:** Email Foot
-- **Layout:** Bento Grid, Email Columns, Email Frame
+- **Layout:** Email Columns, Email Frame
 - **Feedback:** Notification Center
 - **Chat and AI:** Artifact, Citation, Inline Assist, Message Versions, Sandbox Preview
 - **Commerce:** Allergen Filter, Buy Box, Checkout Parts, Email Button, Email Lines
@@ -629,7 +625,7 @@ Each of them goes through the same steps:
 
 <!-- sync:next -->
 
-**Ready so far, and not released yet: 169 more React components, 16 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 176 more React components, 22 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5/glowyx-ui/tree/pieces).
 
@@ -648,11 +644,11 @@ They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5
 
 <!-- sync:plan-0.4.0 -->
 
-**By name:** 12 being made, 333 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,082 React components.
+**By name:** 12 being made, 332 to come. [The page on 0.4.0](docs/roadmap/0.4.0.md) names all of them and says of each what it is. With all of these, there are 1,082 React components.
 
 | | Finished | Being made | To come |
 |:---|---:|---:|---:|
-| Components | 0 | 11 | 81 |
+| Components | 0 | 11 | 80 |
 | Charts | 0 | 0 | 8 |
 | Effects | 0 | 1 | 28 |
 | Sections and pages for websites | 0 | 0 | 87 |
@@ -665,12 +661,12 @@ They wait on a branch of their own, [`pieces`](https://github.com/chrisholloway5
 Still to come in 0.4.0:
 
 <details>
-<summary>Components: 81</summary>
+<summary>Components: 80</summary>
 
 - **Forms and inputs:** Account Number Field, Alt Text Field, Checklist Editor, Declaration, Fill in the Blanks, Guest Picker, Hand-in, Leave Request, Linked Numbers, Match Pairs, Place Search, Query Builder, Quiz Question, Reply Composer, Rubric, Scan Field, Trip Search
 - **Dates and times:** Event Form, Event Tray, Focus Timer, Interval Timer, Recurrence Editor, Resource Scheduler, Session Planner
 - **Data display:** Access List, Approval Chain, Certificate, Check Answers, Data Grid, Data Grid Editing, Data Table Details, Data Table Groups, Data Table Resize, Device Tile, Escalation Policy, File Grid, File Tree, Flash Cards, Gantt, Gantt Editing, Gradebook, Job Card, Leaderboard, Milestone Track, Place Card, Queue Status, Quiz Review, Recipe Ingredients, Recovery Codes, Release Notes, Salary Range, Scoreboard, Sticky Note, Task Links, Tree View, Weather Forecast
-- **Media:** Media Playlist, Photo Grid, Scene Frame, Street Map
+- **Media:** Media Playlist, Scene Frame, Street Map
 - **Navigation:** Course Outline, Exam Navigator, Mega Menu, Mini Map
 - **Layout:** Area Select, Transform Box, Whiteboard
 - **Overlays:** Display Settings, Find and Replace, Saved Replies
