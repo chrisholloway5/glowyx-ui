@@ -277,7 +277,8 @@ export const BottomNav = forwardRef<HTMLElement, BottomNavProps>(function Bottom
   );
 });
 
-const place = "relative m-0 flex min-w-0 list-none items-stretch justify-center";
+// Not stretched: beside a name of two lines the icons of the others would stand lower than its own.
+const place = "relative m-0 flex min-w-0 list-none items-start justify-center";
 
 /** Icon and label side by side in a low window, such as a phone's on its side, to save height. */
 const inLine =
@@ -398,7 +399,8 @@ export const BottomNavItem = forwardRef<HTMLElement, BottomNavItemProps>(functio
           </span>
           <span
             data-slot="bottom-nav-label"
-            className={hasLabel ? "max-w-full truncate" : "sr-only"}
+            // A longer name, or large text, takes a second line, and the bar grows with it.
+            className={hasLabel ? "line-clamp-3 max-w-full hyphens-auto wrap-anywhere" : "sr-only"}
           >
             {label}
           </span>
