@@ -60,9 +60,15 @@ function namesOf(parts: Selector): string[] {
   });
 }
 
-/** Whether it finds only a few. It goes by a class, else by the first attribute, else by a tag. */
+const isList = (part: SelectorComponent) => nested(part).length > 1;
+
+/**
+ * Whether it finds only a few. It goes by a class, else by the first attribute, else by a tag. By a list,
+ * such as `:where(.a,.b)`, it goes only where nothing beside it has a name.
+ */
 function isTold(parts: Selector): boolean {
-  const names = namesOf(parts).filter((name) => name !== ".glowyx");
+  const single = namesOf(parts.filter((part) => !isList(part)));
+  const names = (single.length > 0 ? single : namesOf(parts)).filter((name) => name !== ".glowyx");
   const name = [".", "[", ""].flatMap((sign) => names.filter((each) => each.startsWith(sign)))[0];
   return name !== undefined && name !== "[data-slot";
 }
