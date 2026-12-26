@@ -1,0 +1,14 @@
+{
+  "id": "basket-flame",
+  "title": "Basket with flame",
+  "category": "commerce",
+  "tags": [
+    "hot shopping basket",
+    "shopping basket heat",
+    "popular shopping basket",
+    "trending shopping basket",
+    "hot groceries",
+    "groceries heat"
+  ],
+  "shapes": [{ "part": "basket" }, { "part": "badge-flame" }]
+}
