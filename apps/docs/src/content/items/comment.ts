@@ -333,4 +333,17 @@ export default {
     limit: 6_300,
     why: "It is a thread in five parts: a comment, its actions, its replies, and the box that writes, changes and answers.",
   },
+  variables: [
+    {
+      name: "--glowyx-comment-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of a comment that stands in a `bubble` or a `card`.",
+    },
+    {
+      name: "--glowyx-comment-gap",
+      default: "1.5rem",
+      description: "The space between two comments that aren't replies.",
+    },
+  ],
 } as const satisfies Item;

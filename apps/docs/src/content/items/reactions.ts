@@ -302,4 +302,22 @@ export default {
     "A named group of toggle buttons. Each is called by its name and its count, Love, 4, and says whether it is pressed. Who chose it is its description. The picker is one tab stop and gives the focus back to its button. A new count isn't announced by itself, since the button is read with it; that a reaction wasn't saved is. The buttons are at least 24px high.",
   motion:
     "The symbol grows for a quarter of a second when it is chosen. With reduced motion it doesn't.",
+  variables: [
+    {
+      name: "--glowyx-reactions-height",
+      default: "1.75rem",
+      description: "The height of a reaction.",
+    },
+    {
+      name: "--glowyx-reactions-gap",
+      default: "0.375rem",
+      description: "The space between two reactions.",
+    },
+    {
+      name: "--glowyx-reactions-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The edge and the tint of a reaction of one's own.",
+    },
+  ],
 } as const satisfies Item;

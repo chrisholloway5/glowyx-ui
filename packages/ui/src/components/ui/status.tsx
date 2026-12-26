@@ -122,7 +122,7 @@ export const Status = forwardRef<HTMLSpanElement, StatusProps>(function Status(
         toneSurfaces[variant][surfaceTones[tone]],
         pillSizes[size],
         // Two lines in a pill would have half circles at their sides. A square theme stays square.
-        "rounded-[min(calc(var(--radius)*4),0.875rem)] py-px transition-colors duration-150 [print-color-adjust:exact] motion-reduce:transition-none",
+        "rounded-(--glowyx-status-radius,min(calc(var(--radius)*4),0.875rem)) py-px transition-colors duration-150 [print-color-adjust:exact] motion-reduce:transition-none",
       ],
     ),
     {

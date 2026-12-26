@@ -207,4 +207,11 @@ export default {
   },
   accessibility:
     "A real list of terms, `dl`, whose words stand there with and without an icon; the icons are hidden from screen readers. The link of a number reads “Call 0117 496 0114”, that of a map “Get directions: 4 Quayside Row”, so that two places can be told apart, and each copy button says what it copies. The address is an `address` element with a line each, and each line keeps its own direction. Numbers read from left to right on every page.",
+  variables: [
+    {
+      name: "--glowyx-contact-details-gap",
+      default: "1.5rem",
+      description: "The space between two rows.",
+    },
+  ],
 } as const satisfies Item;

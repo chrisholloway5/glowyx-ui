@@ -1248,7 +1248,7 @@ export const DiffFile = forwardRef<HTMLDivElement, DiffFileProps>(function DiffF
   return usePart(
     "div",
     "diff-file",
-    "@container relative w-full min-w-0 overflow-clip rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
+    "@container relative w-full min-w-0 overflow-clip rounded-(--glowyx-diff-viewer-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground",
     {
       ...props,
       children: (

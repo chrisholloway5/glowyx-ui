@@ -595,9 +595,9 @@ export type CodeBlockProps = CodeBlockOwnProps &
   Omit<PartProps<"figure">, keyof CodeBlockOwnProps | "aria-label">;
 
 const surfaceClasses = {
-  card: "overflow-hidden rounded-xl border border-border bg-card text-card-foreground [--glowyx-code-frame-background:var(--card)]",
+  card: "overflow-hidden rounded-(--glowyx-code-block-radius,--theme(--radius-xl)) border border-border bg-card text-card-foreground [--glowyx-code-frame-background:var(--card)]",
   muted:
-    "overflow-hidden rounded-xl bg-muted text-foreground [--glowyx-code-frame-background:var(--muted)] forced-colors:border",
+    "overflow-hidden rounded-(--glowyx-code-block-radius,--theme(--radius-xl)) bg-muted text-foreground [--glowyx-code-frame-background:var(--muted)] forced-colors:border",
   plain: "",
 };
 

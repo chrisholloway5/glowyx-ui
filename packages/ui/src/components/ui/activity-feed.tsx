@@ -413,12 +413,12 @@ const gaps: Record<Variant, Record<Size, string>> = {
     md: "[[data-orientation=vertical]>&]:not-last:pb-4",
   },
   cards: {
-    sm: "p-2.5 [[data-orientation=vertical]>&]:not-last:pb-2.5",
-    md: "p-3 [[data-orientation=vertical]>&]:not-last:pb-3",
+    sm: "p-(--glowyx-activity-feed-pad,--spacing(2.5)) [[data-orientation=vertical]>&]:not-last:pb-(--glowyx-activity-feed-pad,--spacing(2.5))",
+    md: "p-(--glowyx-activity-feed-pad,--spacing(3)) [[data-orientation=vertical]>&]:not-last:pb-(--glowyx-activity-feed-pad,--spacing(3))",
   },
 };
 const cardClasses =
-  "not-last:mb-2 rounded-(--glowyx-radius-card,--theme(--radius-xl)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground";
+  "not-last:mb-2 rounded-(--glowyx-activity-feed-radius,var(--glowyx-radius-card,--theme(--radius-xl))) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground";
 
 /** The disk of an icon in its colour. The icon itself keeps 3:1 on it. */
 const toneClasses =

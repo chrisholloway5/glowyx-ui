@@ -212,4 +212,11 @@ export default {
   accessibility:
     'With a label or people it is a list. Each avatar is read by its person\'s name, and the number as "3 more people". The names stand in a list that a finger and the keyboard can open, not in tooltips that only a mouse finds. An avatar with the focus comes to the front and shows its whole ring.',
   motion: "The list fades and scales in over 150 ms; with reduced motion it appears at once.",
+  variables: [
+    {
+      name: "--glowyx-avatar-group-list-height",
+      default: "21.25rem",
+      description: "The most height of the list of the others before it scrolls.",
+    },
+  ],
 } as const satisfies Item;

@@ -89,12 +89,12 @@ const defaultLabels: ReactionsLabels = {
 // ---- The drawings.
 
 const inks = {
-  face: "[--glowyx-reactions-fill:--theme(--color-warning)] [--glowyx-reactions-ink:--theme(--color-warning-foreground)]",
-  blue: "[--glowyx-reactions-fill:--theme(--color-primary)]",
-  red: "[--glowyx-reactions-fill:--theme(--color-destructive)]",
+  face: "[--reactions-fill:--theme(--color-warning)] [--reactions-ink:--theme(--color-warning-foreground)]",
+  blue: "[--reactions-fill:--theme(--color-primary)]",
+  red: "[--reactions-fill:--theme(--color-destructive)]",
 };
-const fill = "var(--glowyx-reactions-fill)";
-const ink = "var(--glowyx-reactions-ink)";
+const fill = "var(--reactions-fill)";
+const ink = "var(--reactions-ink)";
 const line = { fill: "none", stroke: ink, strokeWidth: 1.8, strokeLinecap: "round" } as const;
 
 function Drawing({ look, children }: { look: keyof typeof inks; children: ReactNode }) {
@@ -208,11 +208,14 @@ const pillClasses = {
   variant: { pill: "bg-muted", plain: "bg-transparent" },
   hover: "not-data-disabled:hover:border-input not-data-disabled:hover:text-foreground",
   // A line as well, since the tint alone is too faint.
-  mine: "border-primary bg-primary/12 not-data-disabled:hover:border-primary",
+  mine: "border-(color:--glowyx-reactions-fill,--theme(--color-primary)) bg-(--glowyx-reactions-fill,--theme(--color-primary))/12 not-data-disabled:hover:border-(color:--glowyx-reactions-fill,--theme(--color-primary))",
   // A fill of the system's, since the tint is gone there.
   mineForced:
     "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none",
-  size: { sm: "h-6 min-w-8 gap-1 px-2 text-xs", md: "h-7 min-w-9 gap-1.5 px-2.5 text-[0.8125rem]" },
+  size: {
+    sm: "h-(--glowyx-reactions-height,--spacing(6)) min-w-8 gap-1 px-2 text-xs",
+    md: "h-(--glowyx-reactions-height,--spacing(7)) min-w-9 gap-1.5 px-2.5 text-[0.8125rem]",
+  },
   symbol: { sm: "text-sm", md: "text-base" },
 };
 
@@ -723,7 +726,7 @@ export const Reactions = forwardRef<HTMLDivElement, ReactionsProps>(
     const element = usePart(
       "div",
       "reactions",
-      "relative flex min-w-0 flex-wrap items-center gap-1.5",
+      "relative flex min-w-0 flex-wrap items-center gap-(--glowyx-reactions-gap,--spacing(1.5))",
       mergeProps<"div">(
         // eslint-disable-next-line -- it wants what an earlier render or an event left there
         {

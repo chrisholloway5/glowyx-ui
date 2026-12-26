@@ -223,4 +223,22 @@ export default {
     why: "Nine parts in one file, and a row whose title, actions and description each take their own press.",
   },
   motion: "Colours and actions fade over 150 ms; at once with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-item-list-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner of the frame round the rows, or of each row that has one.",
+    },
+    {
+      name: "--glowyx-item-list-height",
+      default: "3.5rem",
+      description: "The least height of a row.",
+    },
+    {
+      name: "--glowyx-item-list-picture-size",
+      default: "2.25rem",
+      description: "How large the picture of a row is.",
+    },
+  ],
 } as const satisfies Item;

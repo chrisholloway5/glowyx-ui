@@ -837,8 +837,9 @@ function useAddressed(id: string | undefined, root: { current: HTMLElement | nul
 
 const surfaceClasses = {
   plain: "",
-  bubble: "w-fit max-w-full rounded-2xl bg-muted px-3 py-2 forced-colors:border",
-  card: "rounded-xl border border-border bg-card px-3.5 py-3 text-card-foreground",
+  bubble:
+    "w-fit max-w-full rounded-(--glowyx-comment-radius,--theme(--radius-2xl)) bg-muted px-3 py-2 forced-colors:border",
+  card: "rounded-(--glowyx-comment-radius,--theme(--radius-xl)) border border-border bg-card px-3.5 py-3 text-card-foreground",
 };
 
 /** One comment: who wrote it, when, what they said and what can be done with it. */
@@ -1262,7 +1263,10 @@ const Thread = forwardRef<HTMLElement, CommentThreadProps>(function CommentThrea
       ...props,
       children: items.length > 0 && (
         <ThreadContext.Provider value={thread}>
-          <ol data-slot="comment-thread-list" className="m-0 flex list-none flex-col gap-6 p-0">
+          <ol
+            data-slot="comment-thread-list"
+            className="m-0 flex list-none flex-col gap-(--glowyx-comment-gap,--spacing(6)) p-0"
+          >
             {items}
           </ol>
         </ThreadContext.Provider>

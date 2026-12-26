@@ -295,4 +295,22 @@ export default {
     "A real list with buttons, so a screen reader says how many items there are. Each handle is named after its item and opens a menu with every place the item can go to: nobody has to drag. After a move the place is said, moved to position 2 of 5, and the handle keeps the focus. The handle of an only item is marked as disabled and keeps the focus. An item that stays put says so in place of its handle. Handles are at least 24px.",
   motion:
     "The others make room over 200 ms, and an item that is let go glides to its place. With reduced motion both happen at once.",
+  variables: [
+    {
+      name: "--glowyx-sortable-list-gap",
+      default: "0.5rem",
+      description: "The space between two items that don't touch.",
+    },
+    {
+      name: "--glowyx-sortable-list-height",
+      default: "2.5rem",
+      description: "The least height of a row.",
+    },
+    {
+      name: "--glowyx-sortable-list-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of an item, or of the whole list where its items touch.",
+    },
+  ],
 } as const satisfies Item;

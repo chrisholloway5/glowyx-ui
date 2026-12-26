@@ -46,12 +46,16 @@ const surfaceClasses = {
 };
 
 const sizeClasses = {
-  sm: "[--glowyx-stat-size:1.25rem]",
-  md: "[--glowyx-stat-size:1.875rem]",
-  lg: "[--glowyx-stat-size:2.25rem]",
+  sm: "[--glowyx-stat-size:var(--glowyx-stat-value-text,1.25rem)]",
+  md: "[--glowyx-stat-size:var(--glowyx-stat-value-text,1.875rem)]",
+  lg: "[--glowyx-stat-size:var(--glowyx-stat-value-text,2.25rem)]",
 };
 
-const paddings = { sm: "p-4", md: "p-5", lg: "p-6" };
+const paddings = {
+  sm: "p-(--glowyx-stat-pad,--spacing(4))",
+  md: "p-(--glowyx-stat-pad,--spacing(5))",
+  lg: "p-(--glowyx-stat-pad,--spacing(6))",
+};
 
 const aligns = { start: "text-start", center: "text-center", end: "text-end" };
 
@@ -102,7 +106,7 @@ export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat(
     "div",
     "stat",
     cn(
-      "group/stat relative flex min-w-0 flex-col gap-1 rounded-(--glowyx-radius-card,--theme(--radius-xl))",
+      "group/stat relative flex min-w-0 flex-col gap-1 rounded-(--glowyx-stat-radius,var(--glowyx-radius-card,--theme(--radius-xl)))",
       aligns[align],
       sizeClasses[size],
       surfaceClasses[surface],
@@ -439,14 +443,14 @@ export const StatGroup = forwardRef<HTMLUListElement, StatGroupProps>(function S
       lines
         ? [
             // Each tile has a line at its start and one above. Those at the edge are pulled out and cut.
-            "overflow-hidden [--glowyx-stat-gap:0rem] [&>li]:-ms-px [&>li]:-mt-px [&>li]:border-border [&>li]:border-s [&>li]:border-t",
-            "[&>li>[data-slot=stat]]:rounded-none [&>li>[data-slot=stat]]:p-5 [&>li>[data-slot=stat][data-size=sm]]:p-4 [&>li>[data-slot=stat]]:-outline-offset-[3px]",
+            "overflow-hidden [--stat-gap:0rem] [&>li]:-ms-px [&>li]:-mt-px [&>li]:border-border [&>li]:border-s [&>li]:border-t",
+            "[&>li>[data-slot=stat]]:rounded-none [&>li>[data-slot=stat]]:p-(--glowyx-stat-pad,--spacing(5)) [&>li>[data-slot=stat][data-size=sm]]:p-(--glowyx-stat-pad,--spacing(4)) [&>li>[data-slot=stat]]:-outline-offset-[3px]",
           ]
-        : "gap-(--glowyx-stat-gap) [--glowyx-stat-gap:1rem]",
+        : "gap-(--stat-gap) [--stat-gap:var(--glowyx-stat-gap,1rem)]",
       columns === "auto"
         ? "grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))]"
         : // A hair less than its share, or a rounded width would leave room for one column fewer.
-          "grid-cols-[repeat(auto-fit,minmax(max(min(100%,8.5rem),(100%_-_(var(--glowyx-stat-columns)_-_1)_*_var(--glowyx-stat-gap))_/_var(--glowyx-stat-columns)_-_0.1px),1fr))]",
+          "grid-cols-[repeat(auto-fit,minmax(max(min(100%,8.5rem),(100%_-_(var(--glowyx-stat-columns)_-_1)_*_var(--stat-gap))_/_var(--glowyx-stat-columns)_-_0.1px),1fr))]",
     ),
     {
       ...props,

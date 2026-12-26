@@ -152,4 +152,23 @@ export default {
     'An ordered list, so a screen reader says how many events there are and which one it is at. The state is read before the title: "Current, On its way". The current event has aria-current="step". Times with dateTime are time elements. The markers hold no words of their own: an icon that tells something the text doesn\'t needs a label. A horizontal timeline is a stop of the Tab key while it scrolls, and only then.',
   motion:
     "Nothing moves by itself. A horizontal one starts with the current event in sight, without moving the page.",
+  variables: [
+    {
+      name: "--glowyx-timeline-mark-size",
+      default: "0.75rem",
+      description: "How large the mark of an entry is.",
+    },
+    {
+      name: "--glowyx-timeline-gap",
+      default: "1.5rem",
+      description: "The space between two entries.",
+    },
+    {
+      name: "--glowyx-timeline-done-fill",
+      type: "color",
+      default: "var(--primary)",
+      description:
+        "The mark and the line of what is done, and the edge of the mark of what is going on.",
+    },
+  ],
 } as const satisfies Item;

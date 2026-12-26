@@ -173,11 +173,12 @@ const rowClasses = {
   },
   variant: {
     lines: "",
-    separated: "rounded-md border-(length:--glowyx-line,1px) border-border bg-card",
+    separated:
+      "rounded-(--glowyx-sortable-tree-radius,--theme(--radius-md)) border-(length:--glowyx-line,1px) border-border bg-card",
   },
   // A small card beside the pointer, so that the line where it lands and the level of it stay in sight.
   dragging:
-    "absolute start-0 top-0 z-10 w-max max-w-[min(100%,16rem)] rounded-md bg-popover text-popover-foreground ring-1 ring-primary/30 shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))] forced-colors:outline forced-colors:outline-[Highlight]",
+    "absolute start-0 top-0 z-10 w-max max-w-[min(100%,16rem)] rounded-(--glowyx-sortable-tree-radius,--theme(--radius-md)) bg-popover text-popover-foreground ring-1 ring-primary/30 shadow-[shadow:var(--popup-shadow,0_12px_32px_oklch(0.18_0.02_265_/_0.2))] forced-colors:outline forced-colors:outline-[Highlight]",
 };
 /** The room before a handle, and before a text without one. */
 const starts: Record<Size, { handle: string; text: string }> = {
@@ -670,7 +671,8 @@ const Item = memo(function Item({ view, look }: { view: View; look: Look }) {
           level > 1 &&
             "not-last:after:pointer-events-none not-last:after:absolute not-last:after:-start-(--glowyx-sortable-tree-guide) not-last:after:inset-y-0 not-last:after:border-border not-last:after:border-s",
         ],
-        isDragged && "rounded-md bg-muted forced-colors:outline-1 forced-colors:outline-dashed",
+        isDragged &&
+          "rounded-(--glowyx-sortable-tree-radius,--theme(--radius-md)) bg-muted forced-colors:outline-1 forced-colors:outline-dashed",
       )}
     >
       <div

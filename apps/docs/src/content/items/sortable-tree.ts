@@ -257,4 +257,12 @@ export default {
   accessibility:
     "Nested lists with buttons, so a screen reader says how many are in each, and each is named after its node. Every handle opens a menu with the places the node can go to: nobody has to drag. After a move the place is said, now inside About us, 2 of 3, and the handle keeps the focus. The arrow of a branch says whether it is open. Handles and arrows are at least 24px.",
   motion: "Rows glide to their new places over 200 ms. With reduced motion they are there at once.",
+  variables: [
+    {
+      name: "--glowyx-sortable-tree-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of a row that has a frame.",
+    },
+  ],
 } as const satisfies Item;

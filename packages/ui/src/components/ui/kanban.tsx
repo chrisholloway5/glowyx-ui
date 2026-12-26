@@ -529,7 +529,7 @@ const ColumnTabs = memo(function ColumnTabs({
 // ---- The board.
 
 const gridClasses =
-  "grid w-min min-w-full shrink-0 grid-rows-[minmax(0,1fr)] gap-3 print:w-full print:min-w-0 print:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]! print:grid-rows-none";
+  "grid w-min min-w-full shrink-0 grid-rows-[minmax(0,1fr)] gap-(--glowyx-kanban-gap,--spacing(3)) print:w-full print:min-w-0 print:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]! print:grid-rows-none";
 
 interface BoxProps {
   label: string;
@@ -579,7 +579,7 @@ export const Kanban = forwardRef<HTMLElement, KanbanProps>(function Kanban(
     lanes,
     size = "md",
     surface = "tinted",
-    columnWidth = "18rem",
+    columnWidth = "var(--glowyx-kanban-column-width,18rem)",
     collapsible = false,
     collapsed,
     defaultCollapsed = none,
@@ -1012,7 +1012,7 @@ function Count({
 
 const columnClasses = {
   base: [
-    "group/kanban-column relative flex min-h-0 min-w-0 flex-col rounded-(--glowyx-radius-card,--theme(--radius-xl)) @max-[40rem]/kanban:snap-start",
+    "group/kanban-column relative flex min-h-0 min-w-0 flex-col rounded-(--glowyx-kanban-radius,var(--glowyx-radius-card,--theme(--radius-xl))) @max-[40rem]/kanban:snap-start",
     "transition-[background-color,opacity] duration-150 motion-reduce:transition-none data-refused:opacity-40",
     "data-over:outline-2 data-over:outline-primary/50 data-over:-outline-offset-2 data-over:outline-solid",
     "print:break-inside-avoid",
@@ -1371,7 +1371,7 @@ const handleClasses = [
 
 const cardClasses = {
   base: [
-    "wrap-anywhere flex flex-col rounded-lg border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground shadow-xs",
+    "wrap-anywhere flex flex-col rounded-(--glowyx-kanban-card-radius,--theme(--radius-lg)) border-(length:--glowyx-line,1px) border-border bg-card text-card-foreground shadow-xs",
     "transition-[border-color] duration-150 motion-reduce:transition-none",
     // useDragOrder moves the item around it, so what lifts the card is only its look.
     "group-data-dragging/kanban-item:border-transparent group-data-dragging/kanban-item:bg-popover group-data-dragging/kanban-item:text-popover-foreground group-data-dragging/kanban-item:ring-2 group-data-dragging/kanban-item:ring-primary/40",
@@ -1379,9 +1379,9 @@ const cardClasses = {
     "forced-colors:group-data-dragging/kanban-item:border-[Highlight]",
   ].join(" "),
   size: {
-    sm: "gap-1.5 p-2 text-[0.8125rem]",
-    md: "gap-2 p-3 text-sm",
-    lg: "gap-2.5 p-4 text-base",
+    sm: "gap-1.5 p-(--glowyx-kanban-card-pad,--spacing(2)) text-[0.8125rem]",
+    md: "gap-2 p-(--glowyx-kanban-card-pad,--spacing(3)) text-sm",
+    lg: "gap-2.5 p-(--glowyx-kanban-card-pad,--spacing(4)) text-base",
   },
 };
 

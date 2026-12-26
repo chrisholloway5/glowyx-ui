@@ -256,4 +256,11 @@ export default {
     limit: 4_100,
     why: "It holds the place of the reader in every browser when items come in above, and beside that the pill, the keys of a feed, the way back to an item and the focus of one that is taken out.",
   },
+  variables: [
+    {
+      name: "--glowyx-feed-gap",
+      default: "1rem",
+      description: "The space between two posts. A line stands in the middle of it.",
+    },
+  ],
 } as const satisfies Item;

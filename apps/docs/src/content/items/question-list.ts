@@ -157,4 +157,11 @@ export function Questions() {
     "Each question is a button inside a heading, one level below the section's title, and an open answer is a region with the question as its name. Closed answers stay in the page, hidden until found, so the browser's find in page opens them, and paper and pages without a script show them all. The button beside an answer is named after its question, such as Copy link to: How do I stop?, and says when the link is copied. With layout open there are headings and text and nothing else. Leave at least 8px free at each side of the list: a question's focus ring reaches that far past its words.",
   motion:
     "An answer opens and closes over 150 ms, and the arrow turns; with reduced motion both happen at once. An answer that a link leads to is open at once.",
+  variables: [
+    {
+      name: "--glowyx-question-list-gap",
+      default: "0.5rem",
+      description: "The space between two questions without a line between them.",
+    },
+  ],
 } as const satisfies Item;

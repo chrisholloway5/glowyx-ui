@@ -179,7 +179,7 @@ export const PersonMedia = forwardRef<HTMLElement, PersonMediaProps>(function Pe
         : [
             ratios[ratio ?? card.ratio],
             // A quarter of a small box, which the theme's corner would make a circle of.
-            "rounded-[min(25%,var(--glowyx-radius-media,--theme(--radius-xl)))]",
+            "rounded-[min(25%,var(--glowyx-person-parts-radius,var(--glowyx-radius-media,--theme(--radius-xl))))]",
           ],
       "[&>:is(img,svg,picture,video)]:absolute [&>:is(img,svg,picture,video)]:inset-0 [&>:is(img,svg,picture,video)]:aspect-auto [&>:is(img,svg,picture,video)]:size-full [&>:is(img,video)]:object-cover",
       // A white wall behind somebody ends somewhere on a white page.
@@ -638,7 +638,8 @@ export const PersonCard = forwardRef<HTMLElement, PersonCardProps>(function Pers
       className={cn(
         "block h-full min-w-0",
         // For the focus ring around the card. Without either the caller's lines between rows stay straight.
-        (href || over) && "rounded-(--glowyx-radius-media,--theme(--radius-xl))",
+        (href || over) &&
+          "rounded-(--glowyx-person-parts-radius,var(--glowyx-radius-media,--theme(--radius-xl)))",
         layout === "start" && size === "lg" && "@container/person w-full",
         props.className,
       )}

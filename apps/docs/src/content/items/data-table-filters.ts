@@ -218,4 +218,16 @@ export default {
     limit: 7000,
     why: "Three components in one file, with a control for each of five kinds of column, two layouts and a drawer.",
   },
+  variables: [
+    {
+      name: "--glowyx-data-table-filters-list-height",
+      default: "18rem",
+      description: "The most height of the choices before they scroll.",
+    },
+    {
+      name: "--glowyx-data-table-filters-width",
+      default: "15rem",
+      description: "How wide the popup of one filter is.",
+    },
+  ],
 } as const satisfies Item;

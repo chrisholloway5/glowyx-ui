@@ -246,4 +246,12 @@ export function Head() {
     limit: 4000,
     why: "It is six parts that only make sense together, with the addresses, the names and the icons of four kinds of links.",
   },
+  variables: [
+    {
+      name: "--glowyx-person-parts-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-media, calc(var(--radius) * 1.25))",
+      description: "The corner of a picture that isn't a circle.",
+    },
+  ],
 } as const satisfies Item;

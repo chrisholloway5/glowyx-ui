@@ -259,7 +259,7 @@ export const Barcode = forwardRef<HTMLElement, BarcodeProps>(function Barcode(
     "div",
     "barcode",
     failed
-      ? "inline-flex size-fit max-w-xs rounded-md border-(length:--glowyx-line,1px) border-border bg-card px-3 py-2 align-top text-card-foreground"
+      ? "inline-flex size-fit max-w-xs rounded-(--glowyx-barcode-radius,--theme(--radius-md)) border-(length:--glowyx-line,1px) border-border bg-card px-3 py-2 align-top text-card-foreground"
       : cn(
           // `light` gives the plate the colours of the light mode.
           "light inline-grid size-fit max-w-full shrink-0 place-content-center align-top text-black [print-color-adjust:exact] forced-color-adjust-none",
@@ -267,7 +267,9 @@ export const Barcode = forwardRef<HTMLElement, BarcodeProps>(function Barcode(
           rotate !== 90 &&
             "grid-cols-[minmax(0,max-content)] overflow-x-auto overflow-y-hidden overscroll-x-contain",
           // In forced colours a white label is as dark as the page.
-          surface === "white" ? "rounded-md bg-white" : "forced-colors:bg-white",
+          surface === "white"
+            ? "rounded-(--glowyx-barcode-radius,--theme(--radius-md)) bg-white"
+            : "forced-colors:bg-white",
           tones[tone],
         ),
     {

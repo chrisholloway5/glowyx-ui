@@ -127,4 +127,12 @@ export default {
     "The mark itself is hidden, and the label takes its place: in the description of the button or link inside, after its name, or as text after a picture that can't take the focus. So write a label that is complete by itself. A number that changes isn't read out unless you set live, and then once in ten seconds at most, with the latest label. The mark never takes a press: it goes through to the element.",
   motion:
     "A new number grows by an eighth and back, once. The pulse is one CSS animation of size and opacity that lays nothing out again. With reduced motion the number changes without moving and the ring stands still.",
+  variables: [
+    {
+      name: "--glowyx-indicator-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The mark, unless `tone` names another colour.",
+    },
+  ],
 } as const satisfies Item;

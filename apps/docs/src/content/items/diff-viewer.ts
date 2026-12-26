@@ -385,4 +385,12 @@ export default {
   accessibility:
     "A real table with a caption and column headers. Each line that changed begins with the hidden word Added or Removed, and shows a sign, so colour is never needed. The buttons for hidden lines say how many there are, and the focus goes to the first line that appears. Copying gives only the text: no numbers, no signs, and of two sides the one where the selection began. Forced colours keep the signs and underline the words. Code reads from left to right on any page, comments and prose in the direction of their own words.",
   motion: "Only the arrow of the fold button turns, over 150 ms, and not with reduced motion.",
+  variables: [
+    {
+      name: "--glowyx-diff-viewer-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

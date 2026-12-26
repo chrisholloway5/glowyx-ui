@@ -91,15 +91,15 @@ type Layout = NonNullable<VoteOwnProps["layout"]>;
 
 const variants = {
   outline:
-    "border-input bg-background shadow-xs data-[value=down]:bg-muted data-[value=up]:border-primary data-[value=up]:bg-primary/12",
+    "border-input bg-background shadow-xs data-[value=down]:bg-muted data-[value=up]:border-(color:--glowyx-vote-fill,--theme(--color-primary)) data-[value=up]:bg-(--glowyx-vote-fill,--theme(--color-primary))/12",
   ghost: "border-transparent",
-  soft: "border-transparent bg-muted data-[value=down]:bg-[color-mix(in_oklab,var(--muted)_88%,var(--foreground))] data-[value=up]:bg-primary/12",
+  soft: "border-transparent bg-muted data-[value=down]:bg-[color-mix(in_oklab,var(--muted)_88%,var(--foreground))] data-[value=up]:bg-(--glowyx-vote-fill,--theme(--color-primary))/12",
 };
 
 const layouts = {
-  row: "rounded-(--glowyx-radius-control,calc(var(--radius)*4))",
+  row: "rounded-(--glowyx-vote-radius,var(--glowyx-radius-control,calc(var(--radius)*4)))",
   stacked:
-    "h-fit flex-col rounded-[min(var(--glowyx-radius-control,calc(var(--radius)*4)),--spacing(4))]",
+    "h-fit flex-col rounded-[min(var(--glowyx-vote-radius,var(--glowyx-radius-control,calc(var(--radius)*4))),--spacing(4))]",
 };
 
 const rows = {

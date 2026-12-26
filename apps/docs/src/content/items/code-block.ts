@@ -296,4 +296,12 @@ export default {
     limit: 3_600,
     why: "It has files in tabs, marked lines, line numbers, wrapping and copying in one figure.",
   },
+  variables: [
+    {
+      name: "--glowyx-code-block-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the frame.",
+    },
+  ],
 } as const satisfies Item;

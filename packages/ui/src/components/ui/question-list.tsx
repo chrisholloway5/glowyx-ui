@@ -398,8 +398,8 @@ export type QuestionListProps = QuestionListOwnProps &
 
 const lists: Readonly<Record<Layout, string>> = {
   lines: "",
-  cards: "gap-2",
-  open: "flex w-full flex-col gap-7",
+  cards: "gap-(--glowyx-question-list-gap,--spacing(2))",
+  open: "flex w-full flex-col gap-(--glowyx-question-list-gap,--spacing(7))",
 };
 
 /**

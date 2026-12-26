@@ -331,4 +331,17 @@ export default {
     limit: 5_300,
     why: "Sentences with their links, runs that open, old values beside new ones, days, and the place somebody reads at are one list.",
   },
+  variables: [
+    {
+      name: "--glowyx-activity-feed-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner of a `card`.",
+    },
+    {
+      name: "--glowyx-activity-feed-pad",
+      default: "0.75rem",
+      description: "The space inside a `card`.",
+    },
+  ],
 } as const satisfies Item;

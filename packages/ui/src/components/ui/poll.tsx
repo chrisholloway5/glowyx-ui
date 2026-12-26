@@ -462,7 +462,7 @@ export const PollOptions = forwardRef<HTMLDivElement, PollOptionsProps>(function
     poll;
   const hintId = useId();
   const rows = children ?? options.map(({ id }) => <PollOption key={id} value={id} />);
-  const rowsClasses = "flex min-w-0 flex-col gap-2";
+  const rowsClasses = "flex min-w-0 flex-col gap-(--glowyx-poll-gap,--spacing(2))";
   const group = {
     "aria-labelledby": questionId,
     "aria-describedby": multiple ? hintId : undefined,
@@ -594,8 +594,8 @@ function NewOption() {
 const heavy = "[-webkit-text-stroke:0.035em_currentColor]";
 
 const rowSizes = {
-  sm: "min-h-8 gap-2 px-2.5 py-1 text-[0.8125rem]/5",
-  md: "min-h-10 gap-3 px-3 py-1.5 text-sm/5",
+  sm: "min-h-(--glowyx-poll-height,--spacing(8)) gap-2 px-2.5 py-1 text-[0.8125rem]/5",
+  md: "min-h-(--glowyx-poll-height,--spacing(10)) gap-3 px-3 py-1.5 text-sm/5",
 };
 
 export interface PollOptionOwnProps {
@@ -649,8 +649,8 @@ export const PollOption = forwardRef<HTMLElement, PollOptionProps>(function Poll
           <span
             data-slot="poll-bar"
             className={cn(
-              "block h-full w-(--glowyx-poll-share) bg-primary/12 transition-[width] duration-500 ease-out [print-color-adjust:exact] motion-reduce:transition-none",
-              leads && "bg-primary/20",
+              "block h-full w-(--glowyx-poll-share) bg-(--glowyx-poll-fill,--theme(--color-primary))/12 transition-[width] duration-500 ease-out [print-color-adjust:exact] motion-reduce:transition-none",
+              leads && "bg-(--glowyx-poll-fill,--theme(--color-primary))/20",
               poll.grows && "starting:w-0",
               // Forced colours take the fill away: its end is a line.
               share > 0 && "forced-colors:border-[Highlight] forced-colors:border-e-4",
@@ -721,7 +721,7 @@ export const PollOption = forwardRef<HTMLElement, PollOptionProps>(function Poll
         data-own={own ? "" : undefined}
         data-leading={leads ? "" : undefined}
         className={cn(
-          "relative isolate flex min-w-0 items-center rounded-lg border border-transparent bg-muted/60 text-foreground forced-colors:border-[CanvasText]",
+          "relative isolate flex min-w-0 items-center rounded-(--glowyx-poll-radius,--theme(--radius-lg)) border border-transparent bg-muted/60 text-foreground forced-colors:border-[CanvasText]",
           rowSizes[size],
           className,
         )}

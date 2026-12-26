@@ -186,4 +186,17 @@ export default {
   },
   accessibility:
     "It is a dl whose pairs stand in divs, so screen readers read each term with its value. Name it with aria-labelledby from the heading above it, or with aria-label. A copy button is named after its term, Copy order number, and says when it has copied. A missing value is read as No value.",
+  variables: [
+    {
+      name: "--glowyx-description-list-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of the frame round a `table`.",
+    },
+    {
+      name: "--glowyx-description-list-gap",
+      default: "0.75rem",
+      description: "The space between two entries without a line between them.",
+    },
+  ],
 } as const satisfies Item;

@@ -407,4 +407,33 @@ export function Board() {
     limit: 9500,
     why: "The board with its columns, lanes, cards and field is one component, whose parts can do nothing alone.",
   },
+  variables: [
+    {
+      name: "--glowyx-kanban-column-width",
+      default: "18rem",
+      description: "How wide a column is, unless `columnWidth` says it.",
+    },
+    {
+      name: "--glowyx-kanban-gap",
+      default: "0.75rem",
+      description: "The space between two columns.",
+    },
+    {
+      name: "--glowyx-kanban-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner of a column.",
+    },
+    {
+      name: "--glowyx-kanban-card-radius",
+      type: "radius",
+      default: "var(--radius)",
+      description: "The corner of a card.",
+    },
+    {
+      name: "--glowyx-kanban-card-pad",
+      default: "0.75rem",
+      description: "The space inside a card.",
+    },
+  ],
 } as const satisfies Item;

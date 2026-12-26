@@ -434,7 +434,9 @@ export const ContactDetails = forwardRef<HTMLElement, ContactDetailsProps>(funct
       data-size={size}
       {...props}
       className={cn(
-        size === "sm" ? "gap-y-4" : "gap-y-6",
+        size === "sm"
+          ? "gap-y-(--glowyx-contact-details-gap,--spacing(4))"
+          : "gap-y-(--glowyx-contact-details-gap,--spacing(6))",
         layout === "grid" && ["gap-x-8", columns.two, columns.three, columns.four],
         icons
           ? layout === "grid"

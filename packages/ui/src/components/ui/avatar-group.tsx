@@ -149,7 +149,10 @@ export const AvatarGroupMore = forwardRef<HTMLElement, AvatarGroupMoreProps>(
             </span>
           </PopoverHeader>
           {/* Eight and a half rows: the half one says that there are more. */}
-          <PopoverBody className="max-h-85" onScroll={drawNext}>
+          <PopoverBody
+            className="max-h-(--glowyx-avatar-group-list-height,--spacing(85))"
+            onScroll={drawNext}
+          >
             <ul data-slot="avatar-group-list" className="m-0 flex list-none flex-col gap-2 p-0">
               {shown.map(({ name, src, href, detail }, at) => (
                 <li key={keys[at]} data-slot="avatar-group-list-item" className="flex min-w-0">

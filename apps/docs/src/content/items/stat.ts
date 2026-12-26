@@ -219,4 +219,27 @@ export default {
     'A Stat is a group named by its StatLabel, which has to stand straight in it. The direction of a change is said in words, "Up 12% from last month", and seen in an arrow and a sign, so it never rests on colour. Say in a StatDetail whether a change is good news where that isn\'t plain. A StatGroup is a list with a name. While a Stat loads it is busy, and a screen reader hears "Loading" and not the old figures.',
   motion:
     "Only the placeholders pulse, and they stand still with reduced motion. The figure doesn't count up by itself.",
+  variables: [
+    {
+      name: "--glowyx-stat-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-stat-pad",
+      default: "1.25rem",
+      description: "The space inside it.",
+    },
+    {
+      name: "--glowyx-stat-value-text",
+      default: "1.875rem",
+      description: "How large the number is written.",
+    },
+    {
+      name: "--glowyx-stat-gap",
+      default: "1rem",
+      description: "The space between the numbers of a group without lines.",
+    },
+  ],
 } as const satisfies Item;

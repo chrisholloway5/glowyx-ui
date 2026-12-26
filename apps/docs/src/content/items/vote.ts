@@ -186,4 +186,18 @@ export default {
     limit: 3400,
     why: "The vote that shows before it is saved, the short sum with its whole, and the reason and the failure in popovers are one button.",
   },
+  variables: [
+    {
+      name: "--glowyx-vote-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-control, calc(var(--radius) * 4))",
+      description: "The corner.",
+    },
+    {
+      name: "--glowyx-vote-fill",
+      type: "color",
+      default: "var(--primary)",
+      description: "The edge and the tint after a vote for it.",
+    },
+  ],
 } as const satisfies Item;

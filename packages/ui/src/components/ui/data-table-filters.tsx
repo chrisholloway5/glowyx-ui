@@ -531,7 +531,7 @@ function ChoiceControl<Row>({
         role="group"
         aria-label={field.label}
         data-slot="data-table-filters-list"
-        className="relative -mx-1 max-h-72 scroll-py-1 overflow-y-auto overscroll-contain px-1 py-0.5 [scrollbar-color:var(--input)_transparent]"
+        className="relative -mx-1 max-h-(--glowyx-data-table-filters-list-height,--spacing(72)) scroll-py-1 overflow-y-auto overscroll-contain px-1 py-0.5 [scrollbar-color:var(--input)_transparent]"
       >
         {shown.map(({ value, label, icon }) => line(value, label, icon))}
         {hasEmpty && fold(words.noValue).includes(asked) && line("", words.noValue)}
@@ -930,7 +930,7 @@ const FilterButton = forwardRef(function ColumnFilterButton<Row>(
         <PopoverContent
           ref={content}
           align="start"
-          className="w-60 gap-2 p-3"
+          className="w-(--glowyx-data-table-filters-width,--spacing(60)) gap-2 p-3"
           // To the field, and not to the choice before it of how it is compared. Under a finger the
           // keyboard would cover half of the screen unasked.
           initialFocus={(type) =>

@@ -161,4 +161,12 @@ export default {
   accessibility:
     "One picture, named by label and then by the value digit by digit, as a number of thirteen digits would else be read as trillions. The value is real text, and one press selects all of it. A value that can't be a barcode shows its message as text with a warning sign. In forced colours and on paper the code keeps its black on white, as a scanner needs it.",
   motion: "Nothing in it moves.",
+  variables: [
+    {
+      name: "--glowyx-barcode-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner of the card, or of the white ground.",
+    },
+  ],
 } as const satisfies Item;
