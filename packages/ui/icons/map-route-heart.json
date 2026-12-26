@@ -1,0 +1,14 @@
+{
+  "id": "map-route-heart",
+  "title": "Route with heart",
+  "category": "maps",
+  "tags": [
+    "loved route",
+    "liked route",
+    "route wishlist",
+    "health route",
+    "loved directions",
+    "liked directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-heart" }]
+}

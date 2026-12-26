@@ -1,0 +1,14 @@
+{
+  "id": "map-route-user",
+  "title": "Route with person",
+  "category": "maps",
+  "tags": [
+    "my route",
+    "assigned route",
+    "route owner",
+    "personal route",
+    "my directions",
+    "assigned directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-user" }]
+}

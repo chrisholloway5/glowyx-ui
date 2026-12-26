@@ -1,0 +1,14 @@
+{
+  "id": "map-route-plus",
+  "title": "Route with plus",
+  "category": "maps",
+  "tags": [
+    "add route",
+    "new route",
+    "create route",
+    "extra route",
+    "add directions",
+    "new directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-plus" }]
+}

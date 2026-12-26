@@ -1,0 +1,14 @@
+{
+  "id": "map-route-search",
+  "title": "Route search",
+  "category": "maps",
+  "tags": [
+    "find route",
+    "look for route",
+    "browse route",
+    "route lookup",
+    "find directions",
+    "look for directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-search" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "map-route-star",
+  "title": "Route with star",
+  "category": "maps",
+  "tags": [
+    "favorite route",
+    "featured route",
+    "best route",
+    "rate route",
+    "favorite directions",
+    "featured directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-star" }]
+}

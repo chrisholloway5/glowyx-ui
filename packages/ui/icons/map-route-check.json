@@ -1,0 +1,14 @@
+{
+  "id": "map-route-check",
+  "title": "Route with check",
+  "category": "maps",
+  "tags": [
+    "route done",
+    "approved route",
+    "confirmed route",
+    "route complete",
+    "directions done",
+    "approved directions"
+  ],
+  "shapes": [{ "part": "route-beside" }, { "part": "badge-check" }]
+}

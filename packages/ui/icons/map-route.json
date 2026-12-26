@@ -3,9 +3,7 @@
   "title": "Route",
   "category": "maps",
   "tags": ["directions", "journey", "path", "way", "itinerary"],
-  "allow": {
-    "pixels": "the sides of the pin are sharp, and the way ends in its middle"
-  },
+  "allow": { "pixels": "the sides of the pin are sharp, and the way ends in its middle" },
   "shapes": [
     {
       "role": "line",
@@ -18,17 +16,11 @@
         [18, 12]
       ]
     },
-    {
-      "role": "body",
-      "circle": [5.25, 18.75, 2.25]
-    },
+    { "role": "body", "circle": [5.25, 18.75, 2.25] },
     {
       "role": "body",
       "path": "M18.75 11.75a1.25 1.25 0 0 1-1.5 0c-2-1.5-3-3.25-3-5a3.75 3.75 0 0 1 7.5 0c0 1.75-1 3.5-3 5z"
     },
-    {
-      "role": "dot",
-      "circle": [18, 6.75, 1.25]
-    }
+    { "role": "dot", "circle": [18, 6.75, 1.25] }
   ]
 }
