@@ -123,19 +123,19 @@
 }
 @font-face {
   font-family: "Geist Mono Fallback";
-  src: local("Courier New"), local("CourierNewPSMT");
+  src: local("Consolas");
   font-weight: 100 500;
-  size-adjust: 99.98%;
-  ascent-override: 100.52%;
-  descent-override: 29.5%;
+  size-adjust: 109.13%;
+  ascent-override: 92.09%;
+  descent-override: 27.03%;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: "Geist Mono Fallback";
-  src: local("Courier New Bold"), local("CourierNewPS-BoldMT");
+  src: local("Consolas Bold"), local("Consolas-Bold");
   font-weight: 600 900;
-  size-adjust: 99.98%;
-  ascent-override: 100.52%;
-  descent-override: 29.5%;
+  size-adjust: 109.13%;
+  ascent-override: 92.09%;
+  descent-override: 27.03%;
   line-gap-override: 0%;
 }

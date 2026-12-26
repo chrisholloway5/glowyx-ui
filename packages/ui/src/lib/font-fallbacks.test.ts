@@ -73,7 +73,10 @@ describe("fontFallbackCss", () => {
       /^"Inter", "Inter Fallback", /,
     );
     expect(fontFallbackCss("font-lora").css).toContain('local("Georgia")');
-    expect(fontFallbackCss("font-fira-code").css).toContain('local("Courier New")');
+    // Code makes the small letters of every font equally high, and Courier New would be a third wider then.
+    const mono = rules(fontFallbackCss("font-fira-code").css).map(({ src }) => src);
+    expect(mono.at(-1)).toBe('local("Consolas Bold"), local("Consolas-Bold")');
+    expect(mono.join()).not.toContain("Courier");
   });
 
   it("has one rule for all weights of a font without a bold", () => {
