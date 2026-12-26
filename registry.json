@@ -8050,6 +8050,90 @@
       ]
     },
     {
+      "name": "site-footer-docs",
+      "type": "registry:block",
+      "title": "Documentation Footer",
+      "description": "Where to read on, whether the page helped, who can mend it, and how old its text is.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-footer-docs/site-footer-docs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-docs/site-footer-docs-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-footer-docs/site-footer-docs-question.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "site-header-docs",
+      "type": "registry:block",
+      "title": "Documentation Header",
+      "description": "Search first, the version people read and its parts, and a way out of a version that is old.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/site-header-docs/site-header-docs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-docs/site-header-docs-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-docs/site-header-docs-find.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-docs/site-header-docs-palette.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-docs/site-header-docs-places.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/site-header-docs/site-header-docs-search.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "docs-page",
+      "type": "registry:block",
+      "title": "Documentation Page",
+      "description": "The list of all pages, your text, and what is on the page, down to a phone and to paper.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/docs-page/docs-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/docs-page/docs-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/docs-page/docs-page-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/docs-page/docs-page-places.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/docs-page/docs-page-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/docs-page/docs-page-tree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "features-split",
       "type": "registry:block",
       "title": "Feature Beside a Picture",

@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 748,
+    "components": 751,
     "templates": 6,
     "icons": 7085,
     "fonts": 532,
@@ -303,6 +303,8 @@
     },
     "sections-frames": {
       "site-footer-directory": "Directory Footer | A site map for a large site: many groups set like an index, and a field to find a page.",
+      "site-footer-docs": "Documentation Footer | Where to read on, whether the page helped, who can mend it, and how old its text is.",
+      "site-header-docs": "Documentation Header | Search first, the version people read and its parts, and a way out of a version that is old.",
       "site-header-floating": "Floating Site Header | A pill above the page that draws together as people scroll, and unrolls on a phone.",
       "site-footer-email": "Footer with Email Address | The end of a page as one address, as large as it fits, to write to or to copy.",
       "site-footer-newsletter": "Footer with Newsletter | Links beside a field for the newsletter, with what people get, how often, and a letter to look at first.",
@@ -367,7 +369,8 @@
       "blog-magazine": "Blog: Front Page | A front page with sections: a lead story, briefs, an opinion column and topics.",
       "blog-list": "Blog: Titles and Dates | Articles as plain lines with date, title and a sentence, without any pictures.",
       "blog-topic": "Blog: Topic Page | Everything on one subject: what it is about, where to begin, its parts, then the rest.",
-      "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter."
+      "changelog-page": "Changelog | What changed and when: releases by date, with a search and kinds to filter.",
+      "docs-page": "Documentation Page | The list of all pages, your text, and what is on the page, down to a phone and to paper."
     },
     "sections-pages": {
       "legal-page": "Legal Page | Terms or a privacy notice with numbered clauses, contents and dates of change.",

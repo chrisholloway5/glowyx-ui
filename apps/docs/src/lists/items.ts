@@ -360,6 +360,7 @@ import differenceChartItem from "../content/items/difference-chart.ts";
 import directionProviderItem from "../content/items/direction-provider.ts";
 import dockItem from "../content/items/dock.ts";
 import dockLensItem from "../content/items/dock-lens.ts";
+import docsPageItem from "../content/items/docs-page.ts";
 import docsSiteItem from "../content/items/docs-site.ts";
 import documentStateIconItem from "../content/items/document-state-icon.ts";
 import documentViewerItem from "../content/items/document-viewer.ts";
@@ -1561,10 +1562,12 @@ import siteFooterItem from "../content/items/site-footer.ts";
 import siteFooterAppItem from "../content/items/site-footer-app.ts";
 import siteFooterColumnsItem from "../content/items/site-footer-columns.ts";
 import siteFooterDirectoryItem from "../content/items/site-footer-directory.ts";
+import siteFooterDocsItem from "../content/items/site-footer-docs.ts";
 import siteFooterEmailItem from "../content/items/site-footer-email.ts";
 import siteFooterNewsletterItem from "../content/items/site-footer-newsletter.ts";
 import siteFooterPublicationItem from "../content/items/site-footer-publication.ts";
 import siteFooterSimpleItem from "../content/items/site-footer-simple.ts";
+import siteHeaderDocsItem from "../content/items/site-header-docs.ts";
 import siteHeaderFloatingItem from "../content/items/site-header-floating.ts";
 import siteHeaderFocusItem from "../content/items/site-header-focus.ts";
 import siteHeaderMenusItem from "../content/items/site-header-menus.ts";
@@ -2613,6 +2616,9 @@ export const items = listOf(
   testimonialsCasesItem,
   cvPageItem,
   siteFooterDirectoryItem,
+  siteFooterDocsItem,
+  siteHeaderDocsItem,
+  docsPageItem,
   featuresSplitItem,
   featuresGridItem,
   featuresRowsItem,

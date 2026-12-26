@@ -88,6 +88,8 @@ export const blocks = {
     import("../blocks/delivery-returns/delivery-returns.tsx").then((file) => ({
       default: file.DeliveryReturns,
     })),
+  "docs-page": () =>
+    import("../blocks/docs-page/docs-page.tsx").then((file) => ({ default: file.DocsPage })),
   "features-grid": () =>
     import("../blocks/features-grid/features-grid.tsx").then((file) => ({
       default: file.FeaturesGrid,
@@ -244,6 +246,10 @@ export const blocks = {
     import("../blocks/site-footer-directory/site-footer-directory.tsx").then((file) => ({
       default: file.SiteFooterDirectory,
     })),
+  "site-footer-docs": () =>
+    import("../blocks/site-footer-docs/site-footer-docs.tsx").then((file) => ({
+      default: file.SiteFooterDocs,
+    })),
   "site-footer-email": () =>
     import("../blocks/site-footer-email/site-footer-email.tsx").then((file) => ({
       default: file.SiteFooterEmail,
@@ -259,6 +265,10 @@ export const blocks = {
   "site-footer-simple": () =>
     import("../blocks/site-footer-simple/site-footer-simple.tsx").then((file) => ({
       default: file.SiteFooterSimple,
+    })),
+  "site-header-docs": () =>
+    import("../blocks/site-header-docs/site-header-docs.tsx").then((file) => ({
+      default: file.SiteHeaderDocs,
     })),
   "site-header-floating": () =>
     import("../blocks/site-header-floating/site-header-floating.tsx").then((file) => ({

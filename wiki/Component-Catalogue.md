@@ -26,7 +26,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Chat and AI](#chat-and-ai) (45) ·
 [Commerce](#commerce) (62) ·
 [Templates](#templates) (6) ·
-[Website sections](#website-sections) (66) ·
+[Website sections](#website-sections) (69) ·
 [App sections](#app-sections) (12) ·
 [Shop sections](#shop-sections) (11) ·
 [Themes and styles](#themes-and-styles) (17) ·
@@ -784,6 +784,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Customer Stories](https://glowyx-ui.com/docs/blocks/testimonials-cases/) | Stories of customers as cards: who, what was done, one result, and the way to read it. |
 | [CV Page](https://glowyx-ui.com/docs/blocks/cv-page/) | One person's working life on a page that reads in a minute and prints on two sheets. |
 | [Directory Footer](https://glowyx-ui.com/docs/blocks/site-footer-directory/) | A site map for a large site: many groups set like an index, and a field to find a page. |
+| [Documentation Footer](https://glowyx-ui.com/docs/blocks/site-footer-docs/) | Where to read on, whether the page helped, who can mend it, and how old its text is. |
+| [Documentation Header](https://glowyx-ui.com/docs/blocks/site-header-docs/) | Search first, the version people read and its parts, and a way out of a version that is old. |
+| [Documentation Page](https://glowyx-ui.com/docs/blocks/docs-page/) | The list of all pages, your text, and what is on the page, down to a phone and to paper. |
 | [Feature Beside a Picture](https://glowyx-ui.com/docs/blocks/features-split/) | One benefit told in full: the words and a checklist beside a large picture. |
 | [Features in a Grid](https://glowyx-ui.com/docs/blocks/features-grid/) | Three to nine short features with an icon each, in a calm grid. |
 | [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |

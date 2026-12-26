@@ -28,14 +28,14 @@ test("says at every width that the version is old, and leads out of it", async (
 
 test("shows the keys of the search at its far end, from right to left too", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 700 });
-  for (const dir of ["ltr", "rtl"] as const) {
-    await openPiece(page, show, { dir });
+  for (const dir of [undefined, "rtl"] as const) {
+    await openPiece(page, show, dir ? { dir } : {});
     const button = page.locator("header").getByRole("button", { name: "Search" });
     const field = await button.boundingBox();
     const key = await button.locator("kbd").first().boundingBox();
     if (!field || !key) throw new Error("not drawn");
     const middle = key.x + key.width / 2 - field.x;
-    expect(dir === "rtl" ? middle : field.width - middle, dir).toBeLessThan(80);
+    expect(dir === "rtl" ? middle : field.width - middle, dir ?? "ltr").toBeLessThan(80);
   }
 });
 
