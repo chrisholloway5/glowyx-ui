@@ -215,11 +215,13 @@ export default {
       name: "--glowyx-hover-card-width",
       default: "20rem",
       description: "How wide it is.",
+      part: "hover-card-content",
     },
     {
       name: "--glowyx-hover-card-gap",
       default: "0.75rem",
       description: "The space between two of its parts.",
+      part: "hover-card-content",
     },
   ],
 } as const satisfies Item;

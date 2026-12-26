@@ -200,11 +200,13 @@ export default {
       type: "radius",
       default: "1.25rem",
       description: "The two corners at the top.",
+      part: "bottom-sheet-content",
     },
     {
       name: "--glowyx-bottom-sheet-width",
       default: "40rem",
       description: "The most width of a sheet that isn't as wide as the window.",
+      part: "bottom-sheet-content",
     },
   ],
 } as const satisfies Item;

@@ -494,7 +494,7 @@ export const TourSpotlight = forwardRef<HTMLElement, TourSpotlightProps>(functio
     "div",
     "tour-spotlight",
     cn(
-      "pointer-events-none fixed z-50 rounded-(--glowyx-tour-light-radius,--theme(--radius-lg)) opacity-0 outline-2 outline-transparent transition-opacity duration-200 ease-out data-lit:outline-primary data-shown:opacity-100 data-ending-style:opacity-0 motion-reduce:transition-none print:hidden forced-colors:data-lit:outline-[Highlight]",
+      "pointer-events-none fixed z-50 rounded-lg opacity-0 outline-2 outline-transparent transition-opacity duration-200 ease-out data-lit:outline-primary data-shown:opacity-100 data-ending-style:opacity-0 motion-reduce:transition-none print:hidden forced-colors:data-lit:outline-[Highlight]",
       isGliding &&
         "transition-[opacity,left,top,width,height,border-radius,outline-color] duration-250 ease-in-out",
       // One shadow as wide as any screen is the veil, and has the hole's own round corners.

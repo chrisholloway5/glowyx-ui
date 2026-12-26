@@ -264,18 +264,14 @@ export default {
       name: "--glowyx-tour-width",
       default: "20rem",
       description: "How wide a step is.",
-    },
-    {
-      name: "--glowyx-tour-light-radius",
-      type: "radius",
-      default: "var(--radius)",
-      description: "The corner of the light round what a step speaks of.",
+      part: "tour-content",
     },
     {
       name: "--glowyx-tour-fill",
       type: "color",
       default: "var(--primary)",
       description: "The dot of the step that is shown, or the bar.",
+      part: "tour-dot",
     },
   ],
 } as const satisfies Item;

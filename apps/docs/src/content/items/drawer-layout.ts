@@ -208,6 +208,7 @@ export default {
       name: "--glowyx-drawer-layout-bar-height",
       default: "3.5rem",
       description: "The least height of the bar with the title.",
+      part: "drawer-bar",
     },
   ],
 } as const satisfies Item;

@@ -81,6 +81,7 @@ export default {
       name: "--glowyx-alert-dialog-width",
       default: "--theme(--container-md)",
       description: "The most width.",
+      part: "alert-dialog-content",
     },
   ],
 } as const satisfies Item;

@@ -303,12 +303,14 @@ export default {
       name: "--glowyx-action-sheet-item-height",
       default: "3rem",
       description: "The least height of an action.",
+      part: "action-sheet-item",
     },
     {
       name: "--glowyx-action-sheet-item-radius",
       type: "radius",
       default: "calc(var(--radius) * 0.875)",
       description: "The corner of an action.",
+      part: "action-sheet-item",
     },
   ],
 } as const satisfies Item;

@@ -286,11 +286,13 @@ export default {
       type: "radius",
       default: "1rem",
       description: "The corner of a window. As a sheet on a phone it has corners of its own.",
+      part: "floating-window-content",
     },
     {
       name: "--glowyx-floating-window-bar-height",
       default: "2.75rem",
       description: "The least height of the bar that moves it.",
+      part: "floating-window-header",
     },
   ],
 } as const satisfies Item;

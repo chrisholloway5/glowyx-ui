@@ -222,6 +222,7 @@ export default {
       name: "--glowyx-confirm-popover-pad",
       default: "0.75rem",
       description: "The space inside it.",
+      part: "confirm-popover-content",
     },
   ],
 } as const satisfies Item;

@@ -240,16 +240,19 @@ export default {
       name: "--glowyx-speed-dial-size",
       default: "3rem",
       description: "How large the round button is.",
+      part: "speed-dial-trigger",
     },
     {
       name: "--glowyx-speed-dial-action-size",
       default: "2.75rem",
       description: "How large the circle of an action is.",
+      part: "speed-dial-item-icon",
     },
     {
       name: "--glowyx-speed-dial-gap",
       default: "0.5rem",
       description: "The space between two actions.",
+      part: "speed-dial-content",
     },
     {
       name: "--glowyx-speed-dial-action-fill",
@@ -257,6 +260,7 @@ export default {
       default: "var(--primary)",
       description:
         "The circle of the action that the pointer or the keys are on. Its icon stays `--primary-foreground`.",
+      part: "speed-dial-item-icon",
     },
   ],
 } as const satisfies Item;
