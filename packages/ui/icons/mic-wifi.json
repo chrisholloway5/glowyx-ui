@@ -1,0 +1,14 @@
+{
+  "id": "mic-wifi",
+  "title": "Microphone with wireless signal",
+  "category": "audio",
+  "tags": [
+    "wireless microphone",
+    "connected microphone",
+    "smart microphone",
+    "microphone online",
+    "wireless recording",
+    "connected recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-wifi" }]
+}

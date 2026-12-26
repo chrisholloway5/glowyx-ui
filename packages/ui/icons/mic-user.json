@@ -1,0 +1,14 @@
+{
+  "id": "mic-user",
+  "title": "Microphone with person",
+  "category": "audio",
+  "tags": [
+    "my microphone",
+    "assigned microphone",
+    "microphone owner",
+    "personal microphone",
+    "my recording",
+    "assigned recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-user" }]
+}

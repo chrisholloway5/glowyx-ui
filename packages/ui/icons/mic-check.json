@@ -1,0 +1,14 @@
+{
+  "id": "mic-check",
+  "title": "Microphone with check",
+  "category": "audio",
+  "tags": [
+    "microphone done",
+    "approved microphone",
+    "confirmed microphone",
+    "microphone complete",
+    "recording done",
+    "approved recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-check" }]
+}

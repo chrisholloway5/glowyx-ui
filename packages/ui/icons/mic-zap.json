@@ -1,0 +1,14 @@
+{
+  "id": "mic-zap",
+  "title": "Microphone with bolt",
+  "category": "audio",
+  "tags": [
+    "fast microphone",
+    "instant microphone",
+    "microphone power",
+    "microphone automation",
+    "fast recording",
+    "instant recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-bolt" }]
+}

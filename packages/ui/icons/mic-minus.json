@@ -1,0 +1,14 @@
+{
+  "id": "mic-minus",
+  "title": "Microphone with minus",
+  "category": "audio",
+  "tags": [
+    "remove microphone",
+    "take away microphone",
+    "fewer microphone",
+    "less microphone",
+    "remove recording",
+    "take away recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-minus" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mic-search",
+  "title": "Microphone search",
+  "category": "audio",
+  "tags": [
+    "find microphone",
+    "look for microphone",
+    "browse microphone",
+    "microphone lookup",
+    "find recording",
+    "look for recording"
+  ],
+  "shapes": [{ "part": "mic" }, { "part": "badge-search" }]
+}
