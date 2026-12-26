@@ -739,7 +739,7 @@ Course, Event, Help Desk, Project Tool
 
 - [ ] **All 10,000 icons.** [Those that are still to be drawn](docs/roadmap/icons.md), by name.
 - [ ] **About 150 more sections for websites,** for many trades and in more shapes.
-- [ ] **About 200 components** for work, travel, health and money, among them a terminal, an org chart, an emoji picker, a seating plan and a drawing pad.
+- [ ] **About 200 components** for work, travel, health and money, among them a terminal, an emoji picker, a seating plan and a drawing pad.
 - [ ] **About 25 charts,** among them a network graph, a region map and a word cloud.
 - [ ] **About 60 effects** for text, scrolling and backgrounds, and about 30 sets of icons that move.
 - [ ] **About 30 themes,** and a builder that makes one from a few choices.
