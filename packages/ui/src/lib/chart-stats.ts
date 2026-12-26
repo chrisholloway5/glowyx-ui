@@ -136,7 +136,9 @@ function edgesFor(values: Float64Array, options: BinOptions, min?: number, max?:
     return Array.from({ length: span + 2 }, (_, i) => start - 0.5 + i);
   }
   if (span === 0) {
-    step = width ?? roundStep(Math.abs(start) / 10 || 1, false);
+    // A width that is lost in the last digits of the value would make no bin at all.
+    const isSeen = width && clean(start - width) < start && clean(start + width) > start;
+    step = isSeen ? width : roundStep(Math.abs(start) / 10 || 1, false);
     if (min !== undefined) return [min, clean(min + step)];
     if (max !== undefined) return [clean(max - step), max];
     const from = clean(Math.floor(start / step + 1e-9) * step);

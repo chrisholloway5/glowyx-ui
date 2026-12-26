@@ -181,6 +181,9 @@ describe("bins", () => {
     expect(bins([7])).toEqual([{ from: 6.5, to: 7.5, count: 1 }]);
     expect(bins([0.25], { count: 5 })).toHaveLength(1);
     expect(bins([-1e300])).toMatchObject([{ count: 1 }]);
+    // Even of a width that is lost in the last digit of the value.
+    for (const limit of [{}, { min: -1_000_001 }, { max: -1_000_001 }])
+      expect(bins([-1_000_001], { ...limit, width: 1e-9 })).toMatchObject([{ count: 1 }]);
     expect(bins([])).toEqual([]);
     expect(bins(missing)).toEqual([]);
     expect(bins([1, 2], { min: 5 })).toEqual([]);
