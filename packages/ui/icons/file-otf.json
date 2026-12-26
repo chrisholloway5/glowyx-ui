@@ -3,6 +3,5 @@
   "title": "OTF file",
   "category": "files",
   "tags": ["font", "opentype", "typeface", "install font"],
-  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["OTF", 12, 14.25] }],
-  "allow": { "double": "the letters tell the two kinds apart, also at 16 px" }
+  "shapes": [{ "part": "file-top" }, { "role": "cut", "letters": ["OTF", 12, 14.25] }]
 }

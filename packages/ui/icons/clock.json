@@ -3,12 +3,9 @@
   "title": "Clock",
   "category": "time",
   "tags": ["time", "hour", "watch", "recent", "schedule"],
-  "shapes": [
-    {
-      "part": "dial"
-    }
-  ],
+  "shapes": [{ "part": "dial" }],
   "allow": {
-    "lucide": "a round face and two hands, the plain geometry of any clock"
+    "lucide": "a round face and two hands, the plain geometry of any clock",
+    "double": "the hands stand for any time, and those of the hours for one"
   }
 }
