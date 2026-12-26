@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-check",
+  "title": "Bicycle with check",
+  "category": "transport",
+  "tags": [
+    "bike done",
+    "approved bike",
+    "confirmed bike",
+    "bike complete",
+    "cycling done",
+    "approved cycling"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-check", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

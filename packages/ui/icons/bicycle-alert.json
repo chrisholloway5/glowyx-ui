@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-alert",
+  "title": "Bicycle with alert",
+  "category": "transport",
+  "tags": [
+    "bike warning",
+    "bike problem",
+    "bike error",
+    "check bike",
+    "cycling warning",
+    "cycling problem"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-alert", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

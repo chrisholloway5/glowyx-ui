@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-search",
+  "title": "Bicycle search",
+  "category": "transport",
+  "tags": [
+    "find bike",
+    "look for bike",
+    "browse bike",
+    "bike lookup",
+    "find cycling",
+    "look for cycling"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-search", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "bicycle-plus",
+  "title": "Bicycle with plus",
+  "category": "transport",
+  "tags": ["add bike", "new bike", "create bike", "extra bike", "add cycling", "new cycling"],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-plus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

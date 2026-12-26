@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-swap",
+  "title": "Bicycle with two arrows",
+  "category": "transport",
+  "tags": [
+    "transfer bike",
+    "exchange bike",
+    "swap bike",
+    "replace bike",
+    "transfer cycling",
+    "exchange cycling"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-swap", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

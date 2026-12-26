@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-x",
+  "title": "Bicycle with cross",
+  "category": "transport",
+  "tags": [
+    "delete bike",
+    "cancel bike",
+    "bike failed",
+    "close bike",
+    "delete cycling",
+    "cancel cycling"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

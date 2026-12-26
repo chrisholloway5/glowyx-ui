@@ -1,0 +1,18 @@
+{
+  "id": "bicycle-clock",
+  "title": "Bicycle with clock",
+  "category": "transport",
+  "tags": [
+    "bike history",
+    "recent bike",
+    "scheduled bike",
+    "bike time",
+    "cycling history",
+    "recent cycling"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bicycle-beside" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
