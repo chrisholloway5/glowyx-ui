@@ -1,0 +1,10 @@
+{
+  "id": "slash-command",
+  "title": "Slash command",
+  "category": "text",
+  "tags": ["insert block", "quick action", "editor", "menu"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 3.75, 16.5, 16.5, 3.75] },
+    { "role": "cut", "line": [9.75, 16.5, 14.25, 7.5] }
+  ]
+}

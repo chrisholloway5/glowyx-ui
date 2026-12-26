@@ -1,0 +1,11 @@
+{
+  "id": "dictionary",
+  "title": "Dictionary",
+  "category": "text",
+  "tags": ["definition", "words", "language", "lookup"],
+  "shapes": [
+    { "part": "book" },
+    { "role": "cut", "points": [[11.25, 17.25], [14.25, 6.75], [17.25, 17.25]], "r": 0.5 },
+    { "role": "cut", "line": [12, 14.25, 16.5, 14.25] }
+  ]
+}

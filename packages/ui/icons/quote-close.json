@@ -1,0 +1,10 @@
+{
+  "id": "quote-close",
+  "title": "Quote close",
+  "category": "text",
+  "tags": ["citation", "speech", "end", "typography"],
+  "shapes": [
+    { "part": "quote-mark", "turn": 180 },
+    { "part": "quote-mark", "turn": 180, "move": [-12, 0] }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "glyph",
+  "title": "Glyph",
+  "category": "text",
+  "tags": ["character", "symbol", "special sign", "typography"],
+  "shapes": [
+    {
+      "role": "line",
+      "points": [[3.75, 8.25], [3.75, 3.75, 3], [8.25, 3.75]],
+      "repeat": [4, 12, 12],
+      "soft": true
+    },
+    { "role": "line", "points": [[8.25, 17.25], [12, 6.75], [15.75, 17.25]], "r": 0.5 },
+    { "role": "line", "line": [9.25, 14.25, 14.75, 14.25] }
+  ]
+}
