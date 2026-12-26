@@ -28,8 +28,6 @@ export default function CombinedChartTwoAxes() {
       ]}
       dots="all"
       legend="toggle"
-      valueAxis={{ title: "Orders" }}
-      endAxis={{ title: "Visitors who buy" }}
       label="Orders and visitors who buy, by week"
       className="w-full"
     />

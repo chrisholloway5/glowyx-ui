@@ -124,6 +124,72 @@ describe("CombinedChart", () => {
     expect(said(0)).toBe("Jan: Orders 100, Plan 90, Returns -20, Rate 2%");
   });
 
+  it("never lays bars of two axes on each other, whatever their stack is called", () => {
+    render(
+      chart({
+        series: [
+          { ...orders, stack: "a" },
+          { ...rate, type: "bar", stack: "a" },
+        ],
+      }),
+    );
+    // Not above 4%, and so not on top of the orders.
+    expect([...ticks("end").keys()].at(-1)).toBe("4%");
+    const [zero, ...rest] = slots("bar").map((bar) => bar.style.bottom);
+    expect(rest.every((bottom) => bottom === zero)).toBe(true);
+  });
+
+  it("shows above each axis the samples of the series that are read on it", () => {
+    const { rerender } = render(chart({ series: [orders, plan, rate] }));
+    const titles = () => slots("axis-title").map((title) => title.textContent);
+    const samples = () =>
+      slots("axis-title").map(
+        (title) => title.querySelectorAll('[data-slot="chart-swatch"]').length,
+      );
+    expect(titles()).toEqual(["", ""]);
+    expect(samples()).toEqual([2, 1]);
+    rerender(
+      chart({
+        series: [orders, plan, rate],
+        valueAxis: { title: "Pieces" },
+        endAxis: { title: "Share" },
+        hiddenSeries: ["plan"],
+      }),
+    );
+    expect(titles()).toEqual(["Pieces", "Share"]);
+    expect(samples()).toEqual([1, 1]);
+    rerender(chart({ series: [orders, plan] }));
+    expect(slots("axis-title")).toHaveLength(0);
+    rerender(chart({ series: [orders, plan, rate], valueAxis: { hidden: true } }));
+    expect(slots("axis-title")).toHaveLength(0);
+  });
+
+  it("writes each axis like the first of its series", () => {
+    const euro = { style: "currency", currency: "EUR" } as const;
+    render(chart({ series: [{ ...orders, format: euro }, plan, rate] }));
+    expect(ticks("start").has("€200")).toBe(true);
+    expect(ticks("end").has("4%")).toBe(true);
+    // The line has no format of its own, and keeps the chart's.
+    expect(said(1)).toBe("Feb: Orders €200.00, Plan 150, Rate 4%");
+  });
+
+  it("lets the first axis go with the last of its series", () => {
+    const { rerender } = render(chart({ series: [orders, rate], hiddenSeries: ["orders"] }));
+    expect(ticks("start").size).toBe(0);
+    expect(ticks("end").has("4%")).toBe(true);
+    const samples = document.querySelectorAll(
+      '[data-slot="combined-chart-axis-title"] [data-slot="chart-swatch"]',
+    );
+    expect(samples).toHaveLength(1);
+    // The gridlines are those of the axis that is left.
+    expect(slots("grid-line").map((line) => `${line.getAttribute("y1")}%`)).toEqual([
+      ...ticks("end").values(),
+    ]);
+    rerender(chart({ series: [rate], endAxis: { align: "free", max: 0.1 } }));
+    expect(ticks("start").size).toBe(0);
+    expect(slots("grid-line")).toHaveLength(ticks("end").size);
+  });
+
   it("sets a stack beside a bar alone", () => {
     render(
       chart({

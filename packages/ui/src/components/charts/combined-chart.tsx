@@ -57,7 +57,8 @@ export interface CombinedChartOwnProps<T extends object = object> extends ChartB
   series: readonly CombinedChartSeries<NumericKey<T>>[];
   /**
    * The axis of the series with `axis: "end"`. Both axes have their zero on one line and as many gridlines, unless `align`
-   * is "free" or one of them has a `min` or a `max`.
+   * is "free" or one of them has a `min` or a `max`. Above each stand the samples of its series, and its
+   * `title`.
    */
   endAxis?: ChartFrameOwnProps["secondAxis"];
   /** The shape of lines and areas. Default "linear". */
@@ -180,6 +181,8 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CombinedChart(
     hiddenSeries,
     defaultHiddenSeries = [],
     onHiddenSeriesChange,
+    valueAxis,
+    format,
     children,
     ...props
   },
@@ -197,16 +200,20 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CombinedChart(
   );
   const ends = series.some(({ key, axis }) => axis === "end" && !hidden.includes(key));
 
+  // With an empty title the samples of its series stand above an axis: nobody could tell otherwise what is read where.
+  const untitled = valueAxis?.hidden ? undefined : "";
+  const startFormat = series.find(({ axis }) => axis !== "end")?.format;
+
   const bars = keysOf(series, "bar");
   const lines = keysOf(series, "line");
   const areas = keysOf(series, "area");
   const points = keysOf(series, "points");
 
-  // Each bar that stands beside the others, with the parts it is made of.
+  // Each bar that stands beside the others, with the parts it is made of. Two axes can't share one.
   const stacks = new Map<string, string[]>();
-  for (const { key, type, stack } of series) {
+  for (const { key, type, stack, axis = "start" } of series) {
     if (type !== "bar") continue;
-    const name = stack === undefined ? `bar ${key}` : `stack ${stack}`;
+    const name = stack === undefined ? `bar ${key}` : `${axis} ${stack}`;
     stacks.set(name, [...(stacks.get(name) ?? []), key]);
   }
   const piled = stacks.size < bars.length;
@@ -238,17 +245,20 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function CombinedChart(
       slot={slot}
       data={data}
       index={props.index as never}
-      series={series.map(({ key, label, color, format, type, axis }) => ({
+      series={series.map(({ key, label, color, format: own, type, axis }) => ({
         key: key as never,
         label,
         color,
-        format,
+        // The frame's format is the axis's, which isn't that of a series without one.
+        format: own ?? (axis === "end" ? endAxis?.format : undefined) ?? format ?? {},
         swatch: swatches[type],
         axis: ends ? axis : "start",
       }))}
       mode={bars.length > 0 ? "band" : "point"}
       spans={piled ? spansOf : undefined}
-      secondAxis={ends ? endAxis : undefined}
+      valueAxis={ends ? { ...valueAxis, title: valueAxis?.title ?? untitled } : valueAxis}
+      secondAxis={ends ? { ...endAxis, title: endAxis?.title ?? untitled } : undefined}
+      format={format ?? startFormat}
       hiddenSeries={hidden}
       onHiddenSeriesChange={setHidden}
     >

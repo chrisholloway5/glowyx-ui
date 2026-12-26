@@ -28,7 +28,7 @@ const combinedChartProps = {
   endAxis: {
     type: "{ min?, max?, title?, format?, align? }",
     description:
-      'The axis of the series with axis: "end". Both axes have their zero on one line and as many gridlines, unless align is "free" or one of them has a min or a max.',
+      'The axis of the series with axis: "end". Both axes have their zero on one line and as many gridlines, unless align is "free" or one of them has a min or a max. Above each stand the samples of its series, and its title.',
   },
   curve: {
     type: '"linear" | "smooth" | "level" | "step" | "step-before" | "step-middle"',
@@ -104,12 +104,13 @@ export default {
         stack: {
           type: "string",
           description:
-            "For bars: those with the same name lie on one another, values below zero downwards.",
+            "For bars: those with the same name on the same axis lie on one another, values below zero downwards.",
         },
         format: {
           type: "Intl.NumberFormatOptions",
           default: "the chart's",
-          description: "How its values are written, for a unit of its own.",
+          description:
+            "How its values are written, for a unit of its own. Each axis takes the format of its first series.",
         },
       } satisfies PropDocs<CombinedChartSeries>,
     },
@@ -125,7 +126,7 @@ export default {
     {
       id: "two-axes",
       title: "Two axes with care",
-      text: "Where two lines cross on two axes says nothing: another end of one axis moves the crossing. So both have their zero on the same line by default, a `title` on each names what it counts, and the second one goes when its last series is switched off. For two things that need close reading, two charts below each other in a Chart Group are clearer.",
+      text: "Where two lines cross on two axes says nothing: another end of one axis moves the crossing. So both have their zero on the same line by default. Above each axis stand the samples of the series that are read on it, and beside them its `title`, such as a unit. An axis goes when its last series is switched off. For two things that need close reading, two charts below each other in a Chart Group are clearer.",
     },
     {
       id: "looks",
