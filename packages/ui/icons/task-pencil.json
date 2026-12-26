@@ -1,0 +1,7 @@
+{
+  "id": "task-pencil",
+  "title": "Task edit",
+  "category": "work",
+  "tags": ["edit task", "change task", "rename task", "write task", "edit to-do", "change to-do"],
+  "shapes": [{ "part": "task" }, { "part": "badge-pencil" }]
+}

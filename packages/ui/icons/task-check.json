@@ -1,0 +1,14 @@
+{
+  "id": "task-check",
+  "title": "Task with check",
+  "category": "work",
+  "tags": [
+    "task done",
+    "approved task",
+    "confirmed task",
+    "task complete",
+    "to-do done",
+    "approved to-do"
+  ],
+  "shapes": [{ "part": "task" }, { "part": "badge-check" }]
+}

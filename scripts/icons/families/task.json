@@ -1,0 +1,29 @@
+{
+  "id": "task",
+  "title": "Task",
+  "category": "work",
+  "names": ["task", "to-do"],
+  "shapes": [{ "part": "task" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "moon",
+    "minus",
+    "home",
+    "pencil",
+    "play",
+    "search",
+    "pause",
+    "clock",
+    "stop",
+    "lock",
+    "swap",
+    "user",
+    "filter",
+    "share",
+    "mail",
+    "question"
+  ]
+}
