@@ -184,6 +184,9 @@ const pad = "py-(--glowyx-accordion-pad,--spacing(4))";
 /** Where the page comes to rest when a link leads to a question. */
 const place = "scroll-mt-[calc(var(--glowyx-sticky-top,var(--glowyx-inset-top,0px))+1rem)]";
 
+/** On paper no page ends between a question and its answer. */
+const whole = "print:break-inside-avoid-page";
+
 const card = cn(
   cardClasses,
   "gap-0 py-0 last:border-b-(length:--glowyx-card-line,var(--glowyx-line,1px)) data-open:border-foreground/25",
@@ -294,6 +297,7 @@ export const QuestionItem = forwardRef<HTMLElement, QuestionItemProps>(function 
         {...props}
         className={cn(
           isCard && card,
+          whole,
           "flex min-w-0 flex-col gap-1.5",
           layout !== "open" && pad,
           inset,
@@ -313,7 +317,7 @@ export const QuestionItem = forwardRef<HTMLElement, QuestionItemProps>(function 
       value={id}
       data-slot="question"
       {...props}
-      className={cn("group/question", isCard && card, className)}
+      className={cn("group/question", whole, isCard && card, className)}
     >
       <BaseAccordion.Header render={<SectionItemTitle {...title} />}>
         <BaseAccordion.Trigger

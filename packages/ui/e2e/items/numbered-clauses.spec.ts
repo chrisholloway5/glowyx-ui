@@ -53,6 +53,34 @@ for (const width of [320, 900]) {
 }
 
 test(
+  "has everything at its place on paper too, where a title and its clauses are blocks",
+  everywhere,
+  async ({ page }) => {
+    await open(page, "Deep");
+    const places = () =>
+      page
+        .locator("[data-slot=clause-number], [data-slot=clause-title], [data-slot=clause-text]")
+        .evaluateAll((all) => {
+          const top = all[0]?.getBoundingClientRect().top ?? 0;
+          return all.map((each) => {
+            const range = document.createRange();
+            range.selectNodeContents(each);
+            const { left, top: own } = range.getBoundingClientRect();
+            return [Math.round(left), Math.round(own - top)];
+          });
+        });
+    const seen = await places();
+    await page.emulateMedia({ media: "print" });
+    // A grid would be parted between the title and the first clause.
+    const part = page.locator("[data-slot=clause][data-level='1']", {
+      has: page.locator("> [data-slot=clause-title]"),
+    });
+    await expect(part.first()).toHaveCSS("display", "block");
+    expect(await places()).toEqual(seen);
+  },
+);
+
+test(
   "keeps the signs of a number in their order from right to left",
   everywhere,
   async ({ page }) => {

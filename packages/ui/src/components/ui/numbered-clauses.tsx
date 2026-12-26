@@ -406,7 +406,11 @@ export const Clause = forwardRef<HTMLElement, ClauseProps>(function Clause(
   const Title = `h${Math.min(terms.headingLevel + level - 1, 6)}` as keyof JSX.IntrinsicElements &
     "h3";
   const titled = title !== undefined && title !== null && title !== false && !removed;
+  // Chromium parts the rows of a grid on paper even where they are to stay together, and a title would stand alone at
+  // the foot of a page. As blocks they keep together, with the number beside them.
+  const onPaper = level === 1 && titled && !wide;
   const markClasses = cn(
+    onPaper && "print:absolute print:start-0 print:top-0",
     "col-start-1 row-start-1 justify-self-start whitespace-nowrap",
     // On the first line of a title, whose letters are larger.
     titled && !wide && titleClasses(level, size),
@@ -433,6 +437,10 @@ export const Clause = forwardRef<HTMLElement, ClauseProps>(function Clause(
       // Where a link has led to.
       "before:pointer-events-none before:absolute before:inset-y-0 before:-start-3 before:w-0.5 before:rounded-full target:before:bg-primary forced-colors:target:before:bg-[Highlight]",
       level > 1 && "print:break-inside-avoid-page",
+      onPaper && [
+        "print:block print:*:data-[slot=clause-text]:ps-(--glowyx-clauses-indent) print:[--glowyx-clauses-indent:calc(var(--glowyx-clauses-column)+0.25rem)]",
+        size === "md" ? "print:[&>*+*+*]:mt-4" : "print:[&>*+*+*]:mt-2.5",
+      ],
     ),
     {
       ...props,
@@ -466,6 +474,7 @@ export const Clause = forwardRef<HTMLElement, ClauseProps>(function Clause(
                     className={cn(
                       "m-0 min-w-0 text-pretty print:break-after-avoid-page",
                       wide ? "col-span-2" : "col-start-2",
+                      onPaper && "print:ps-(--glowyx-clauses-indent)",
                       titleClasses(level, size),
                     )}
                   >
