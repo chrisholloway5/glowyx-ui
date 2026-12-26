@@ -370,6 +370,44 @@ describe("the pointer", () => {
     expect(picked).toHaveLength(1);
   });
 
+  it("ends a drag with Escape: the button that comes up after it picks nothing", () => {
+    const picked: unknown[] = [];
+    const onKeyDown = vi.fn();
+    let under: Element | null = null;
+    Object.assign(document, { elementFromPoint: () => under });
+    onTestFinished(() => void Reflect.deleteProperty(document, "elementFromPoint"));
+    render(
+      <Week
+        onKeyDown={onKeyDown}
+        onSlotPress={(...args) => picked.push(args.slice(0, 2))}
+        onSlotRange={(...args) => picked.push(args.slice(0, 3))}
+      />,
+    );
+    const from = slot("Tuesday 22 December, 10:00");
+    const to = slot("Tuesday 22 December, 11:30");
+    const moveTo = (next: Element) => {
+      under = next;
+      fireEvent.mouseMove(document, { buttons: 1 });
+    };
+    fireEvent.mouseDown(from);
+    moveTo(to);
+    expect(all("mark")[0]).toHaveTextContent("10:00 – 12:00");
+    fireEvent.keyDown(from, { key: "Escape" });
+    expect(all("mark")).toHaveLength(0);
+    // The button is still down.
+    moveTo(slot("Tuesday 22 December, 12:30"));
+    expect(all("mark")).toHaveLength(0);
+    fireEvent.mouseUp(to);
+    expect(picked).toEqual([]);
+    // The key ended the drag, and not the dialog around it.
+    expect(onKeyDown).not.toHaveBeenCalled();
+
+    fireEvent.mouseDown(from);
+    moveTo(to);
+    fireEvent.mouseUp(to);
+    expect(picked).toEqual([["2026-12-22", 600, 720]]);
+  });
+
   it("does nothing in a grid that only shows", async () => {
     vi.useRealTimers();
     const user = userEvent.setup();
