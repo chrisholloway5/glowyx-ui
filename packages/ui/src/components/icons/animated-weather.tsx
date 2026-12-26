@@ -1,5 +1,3 @@
-"use client";
-
 import { forwardRef } from "react";
 import { type IconMotion, type IconPart, swing } from "../../lib/icon-parts.js";
 import { AnimatedIcon, type AnimatedIconProps } from "./animated-icon.js";
