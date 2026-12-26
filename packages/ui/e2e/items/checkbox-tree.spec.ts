@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from "@playwright/test";
-import { fixture } from "../support.js";
+import { itemPage } from "./page.js";
 
-const open = fixture("../items/checkbox-tree.fixture");
+const { open } = itemPage("checkbox-tree");
 
 const boxOf = async (locator: Locator) => {
   const box = await locator.boundingBox();
@@ -12,7 +12,7 @@ const boxOf = async (locator: Locator) => {
 test("the head stays in view while the page scrolls, and its boxes stand over theirs", async ({
   page,
 }) => {
-  await open(page);
+  await open(page, "Areas");
   const head = page.locator("[data-slot=checkbox-tree-head]");
   const last = page.getByRole("checkbox", { name: "Part 5.1, Approve" });
   await last.evaluate((element) => element.scrollIntoView({ block: "center" }));
@@ -31,7 +31,7 @@ test("the head stays in view while the page scrolls, and its boxes stand over th
 test("a press anywhere in a cell ticks it, and Tab goes through the arrows and the boxes", async ({
   page,
 }) => {
-  await open(page);
+  await open(page, "Areas");
   const write = page.getByRole("checkbox", { name: "Part 1.1, Write" });
   const cell = await boxOf(page.locator("[data-slot=checkbox-tree-cell]", { has: write }));
   await page.mouse.click(cell.x + 3, cell.y + 3);
@@ -56,7 +56,7 @@ test.describe("on a small screen", () => {
   test.use({ viewport: { width: 320, height: 640 } });
 
   test("the grid scrolls inside, and the names stay", async ({ page }) => {
-    await open(page);
+    await open(page, "Areas");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     const name = page.locator("[data-slot=checkbox-tree-name]", { hasText: "Part 1.1" }).first();
     const before = await boxOf(name);
@@ -86,4 +86,28 @@ test.describe("on a small screen", () => {
     );
     expect(hit).toBe("Part 1.1");
   });
+});
+
+test("the arrow of an open branch points down, from right to left too", async ({ page }) => {
+  // While it still turns, it would pass on its way.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, "Areas");
+  const arrow = page.getByRole("button", { name: "Parts of Area 1" }).last();
+  // Where the tip of the arrow, which is drawn pointing to the right, is on the page.
+  const tip = () =>
+    arrow.locator("svg").evaluate((svg) => {
+      const { rotate, scale } = getComputedStyle(svg);
+      const [x = 1] = scale === "none" ? [1] : scale.split(" ").map(Number);
+      const turn = ((rotate === "none" ? 0 : Number.parseFloat(rotate)) * Math.PI) / 180;
+      return [Math.round(x * Math.cos(turn)), Math.round(x * Math.sin(turn))].map(
+        (each) => each + 0,
+      );
+    });
+  await expect.poll(tip).toEqual([0, 1]);
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+  });
+  await expect.poll(tip).toEqual([0, 1]);
+  await arrow.click();
+  await expect.poll(tip).toEqual([-1, 0]);
 });

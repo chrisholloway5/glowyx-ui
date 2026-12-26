@@ -269,7 +269,7 @@ const sizes = {
 };
 
 const shutClasses =
-  "cursor-not-allowed opacity-50 forced-colors:text-[GrayText] forced-colors:opacity-100";
+  "cursor-(--glowyx-cursor-disabled,not-allowed) opacity-50 forced-colors:text-[GrayText] forced-colors:opacity-100";
 
 /**
  * Nested checkboxes that stand open on the page, for rights, scopes and areas: a branch ticks all
@@ -486,7 +486,9 @@ export const CheckboxTree = forwardRef<HTMLDivElement, CheckboxTreeProps>(functi
             data-slot="checkbox-tree-press"
             className={cn(
               "relative flex flex-1 items-center justify-center",
-              isShut ? "cursor-not-allowed" : !readOnly && "cursor-pointer",
+              isShut
+                ? "cursor-(--glowyx-cursor-disabled,not-allowed)"
+                : !readOnly && "cursor-(--glowyx-cursor-action,pointer)",
             )}
           >
             {boxAt(at, node, field, { "aria-label": name })}
@@ -563,14 +565,14 @@ export const CheckboxTree = forwardRef<HTMLDivElement, CheckboxTreeProps>(functi
                 aria-label={words.toggle(option.label)}
                 data-slot="checkbox-tree-toggle"
                 className={cn(
-                  "me-1 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground",
+                  "me-1 inline-flex size-6 shrink-0 cursor-(--glowyx-cursor-action,pointer) items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground",
                   size === "sm" ? "my-1" : size === "md" ? "my-1.5" : "my-2.5",
                 )}
               >
                 <ChevronRightIcon
                   aria-hidden="true"
                   data-slot="checkbox-tree-arrow"
-                  className="size-4 transition-transform duration-150 motion-reduce:transition-none rtl:-scale-x-100 [[data-panel-open]>&]:rotate-90"
+                  className="size-4 transition-transform duration-150 motion-reduce:transition-none rtl:rotate-180 [[data-panel-open]>&]:rotate-90"
                 />
               </CollapsibleTrigger>
             ) : (
@@ -604,7 +606,11 @@ export const CheckboxTree = forwardRef<HTMLDivElement, CheckboxTreeProps>(functi
                 className={cn(
                   textClasses,
                   "select-none ps-2",
-                  isShut ? shutClasses : readOnly ? "cursor-default" : "cursor-pointer",
+                  isShut
+                    ? shutClasses
+                    : readOnly
+                      ? "cursor-default"
+                      : "cursor-(--glowyx-cursor-action,pointer)",
                 )}
               >
                 {text}
@@ -727,8 +733,8 @@ export const CheckboxTree = forwardRef<HTMLDivElement, CheckboxTreeProps>(functi
               className={cn(
                 "relative flex w-(--glowyx-checkbox-tree-column) shrink-0 flex-col items-center justify-end gap-1.5 px-0.5 py-2 text-center font-medium text-muted-foreground",
                 field.disabled || all.disabled
-                  ? "cursor-not-allowed"
-                  : !readOnly && "cursor-pointer",
+                  ? "cursor-(--glowyx-cursor-disabled,not-allowed)"
+                  : !readOnly && "cursor-(--glowyx-cursor-action,pointer)",
               )}
             >
               <span data-slot="checkbox-tree-level-name" className="max-w-full wrap-anywhere">

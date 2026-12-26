@@ -1,5 +1,4 @@
 import { CheckboxTree } from "glowyx-ui";
-import { createRoot } from "react-dom/client";
 
 const levels = ["Read", "Write", "Delete", "Approve"].map((label) => ({
   value: label.toLowerCase(),
@@ -14,7 +13,7 @@ const areas = Array.from({ length: 6 }, (_, area) => ({
   })),
 }));
 
-function App() {
+export function Areas() {
   return (
     <form style={{ padding: 16 }}>
       <CheckboxTree
@@ -27,6 +26,3 @@ function App() {
     </form>
   );
 }
-
-// biome-ignore lint/style/noNonNullAssertion: the test puts it in the page.
-createRoot(document.getElementById("root")!).render(<App />);
