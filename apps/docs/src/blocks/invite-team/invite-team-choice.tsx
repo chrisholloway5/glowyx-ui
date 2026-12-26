@@ -1,0 +1,31 @@
+"use client";
+
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "glowyx-ui";
+
+interface ChoiceProps {
+  options: readonly { value: string; label: string }[];
+  value: string;
+  onChange: (value: string) => void;
+}
+
+/** One of a few, in a Field that names it. */
+export function Choice({ options, value, onChange }: ChoiceProps) {
+  return (
+    <Select
+      items={options}
+      value={value}
+      onValueChange={(next: string | null) => next !== null && onChange(next)}
+    >
+      <SelectTrigger className="w-full">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
