@@ -72,7 +72,7 @@ export default {
       rows: avatarGroupProps,
       inherits: {
         ...renderNote("div"),
-        text: 'Put words such as "+5 others" after the group, not in it. Also takes any div attribute. More on render in',
+        text: 'Put words such as "+5 others" after the group, not in it. The page of Avatar Group has its other props: people, a limit and a number for the rest. Also takes any div attribute. More on render in',
       },
     },
   ],
