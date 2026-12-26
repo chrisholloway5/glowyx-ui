@@ -25,7 +25,7 @@ export default {
       text: '`better: "less"` is for what should fall, such as a waiting time. With `rate` the figure is a share, such as 0.031, and changes in points: from 2% to 3% is one point, not 50%.',
     },
     {
-      text: "`comparison` says once what all of them are compared with. Take the same number of days on both sides, or every month begins with a fall. Without an earlier time set it to `null` and leave `before` out.",
+      text: "`comparison` says once what all of them are compared with. Take the same number of days on both sides, or every month begins with a fall. Without an earlier time set it to `null` and leave `before` out. An earlier figure below zero gets no change: no percentage is right there.",
     },
     {
       text: '`look` puts each into a card, all of them into one ("joined"), or none ("plain"). `main` names the one that matters most: it comes first, in two columns.',

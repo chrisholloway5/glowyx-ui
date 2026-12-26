@@ -4,7 +4,7 @@ export interface Figure {
   name: string;
   /** `null` when nobody knows it: the tile shows a dash. */
   value: number | null;
-  /** The same figure for the time before. Leave it out when there is none, and nothing is compared. */
+  /** The same figure for the time before. Without one, or with one below zero, nothing is compared. */
   before?: number | null;
   /** How to write it: `Intl.NumberFormat` options, such as a currency or a unit. */
   format?: Intl.NumberFormatOptions;
