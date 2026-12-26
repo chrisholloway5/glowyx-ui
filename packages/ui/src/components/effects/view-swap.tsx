@@ -1,7 +1,7 @@
 "use client";
 
 import { mergeProps } from "@base-ui/react/merge-props";
-import { useRender } from "@base-ui/react/use-render";
+import type { UseRenderComponentProps } from "@base-ui/react/use-render";
 import { cn } from "cn";
 import {
   Children,
@@ -18,6 +18,7 @@ import {
 } from "react";
 import { useEnterExit } from "../../hooks/use-enter-exit.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
+import { useRender } from "../../hooks/use-render.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { safeSeconds, seconds } from "../../lib/effect-numbers.js";
 import { AutoHeight } from "./auto-height.js";
@@ -99,7 +100,7 @@ export interface ViewSwapOwnProps {
   onSettled?: ((value: ViewSwapValue) => void) | undefined;
 }
 
-export type ViewSwapProps = Omit<useRender.ComponentProps<"div">, "ref"> & ViewSwapOwnProps;
+export type ViewSwapProps = Omit<UseRenderComponentProps<"div">, "ref"> & ViewSwapOwnProps;
 
 /** The values of the panels, in the order in which they are written. */
 function valuesOf(children: ReactNode): ViewSwapValue[] {
@@ -196,7 +197,7 @@ export interface ViewSwapPanelOwnProps {
   keepMounted?: boolean | undefined;
 }
 
-export type ViewSwapPanelProps = Omit<useRender.ComponentProps<"div">, "ref"> &
+export type ViewSwapPanelProps = Omit<UseRenderComponentProps<"div">, "ref"> &
   ViewSwapPanelOwnProps;
 
 /** One of the views. */
