@@ -76,9 +76,9 @@ export default {
   category: "typography",
   keywords: ["email heading", "email paragraph", "email link", "email list", "newsletter text"],
   needs: ["email-frame"],
-  imports: ["EmailHeading", "EmailLink", "EmailText"],
+  imports: ["EmailHeading", "EmailLink", "EmailSection", "EmailText"],
   usage:
-    '<EmailHeading>Your table is booked</EmailHeading>\n<EmailText>\n  Friday at 19:30, for four. <EmailLink href="https://tern.example/b/81">Change it</EmailLink>\n</EmailText>',
+    '<EmailSection>\n  <EmailHeading>Your table is booked</EmailHeading>\n  <EmailText>\n    Friday at 19:30, for four. <EmailLink href="https://tern.example/b/81">Change it</EmailLink>\n  </EmailText>\n</EmailSection>',
   examples: ["email-text-basic", "email-text-steps", "email-text-right-to-left"],
   exampleTitles: { "email-text-right-to-left": "From right to left" },
   notes: [
