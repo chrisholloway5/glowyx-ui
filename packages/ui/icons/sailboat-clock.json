@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-clock",
+  "title": "Sailboat with clock",
+  "category": "marine",
+  "tags": [
+    "sailing boat history",
+    "recent sailing boat",
+    "scheduled sailing boat",
+    "sailing boat time",
+    "yacht history",
+    "recent yacht"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-clock", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

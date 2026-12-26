@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-dollar",
+  "title": "Sailboat with dollar sign",
+  "category": "marine",
+  "tags": [
+    "sailing boat price",
+    "sailing boat cost",
+    "paid sailing boat",
+    "sailing boat payment",
+    "yacht price",
+    "yacht cost"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-dollar", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

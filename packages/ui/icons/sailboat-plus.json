@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-plus",
+  "title": "Sailboat with plus",
+  "category": "marine",
+  "tags": [
+    "add sailing boat",
+    "new sailing boat",
+    "create sailing boat",
+    "extra sailing boat",
+    "add yacht",
+    "new yacht"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-plus", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

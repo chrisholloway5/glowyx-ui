@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-search",
+  "title": "Sailboat search",
+  "category": "marine",
+  "tags": [
+    "find sailing boat",
+    "look for sailing boat",
+    "browse sailing boat",
+    "sailing boat lookup",
+    "find yacht",
+    "look for yacht"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-search", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

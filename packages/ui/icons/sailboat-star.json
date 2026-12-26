@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-star",
+  "title": "Sailboat with star",
+  "category": "marine",
+  "tags": [
+    "favorite sailing boat",
+    "featured sailing boat",
+    "best sailing boat",
+    "rate sailing boat",
+    "favorite yacht",
+    "featured yacht"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-star", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}

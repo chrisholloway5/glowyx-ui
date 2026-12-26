@@ -1,0 +1,18 @@
+{
+  "id": "sailboat-alert",
+  "title": "Sailboat with alert",
+  "category": "marine",
+  "tags": [
+    "sailing boat warning",
+    "sailing boat problem",
+    "sailing boat error",
+    "check sailing boat",
+    "yacht warning",
+    "yacht problem"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "sailboat-beside" },
+    { "part": "badge-alert", "clear": 0, "move": [-1.5, -10.5] }
+  ]
+}
