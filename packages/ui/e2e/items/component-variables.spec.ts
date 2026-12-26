@@ -180,7 +180,10 @@ const opens: Readonly<
   Record<string, readonly [show: string, open: (page: Page) => Promise<void>]>
 > = {
   autocomplete: ["autocomplete-basic", (page) => page.getByRole("combobox").fill("B")],
-  lightbox: ["lightbox-mixed", (page) => page.getByRole("button").first().click()],
+  lightbox: [
+    "lightbox-mixed",
+    (page) => page.locator("[data-slot=lightbox-trigger]").first().click(),
+  ],
   "mentions-input": [
     "mentions-input-basic",
     (page) => page.getByRole("textbox").pressSequentially(" @"),
