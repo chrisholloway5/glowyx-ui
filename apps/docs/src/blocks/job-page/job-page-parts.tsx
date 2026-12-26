@@ -131,7 +131,14 @@ export function JobPageBar({
     >
       <div className="flex min-w-0 items-center justify-between gap-4 py-3">
         {/* Large text on a phone needs all the room for the button. */}
-        {short && <p className="min-w-0 text-pretty text-sm/5 @max-2xs/section:hidden">{short}</p>}
+        {short && (
+          <p
+            className="min-w-0 text-pretty text-sm/5 @max-2xs/section:hidden"
+            suppressHydrationWarning
+          >
+            {short}
+          </p>
+        )}
         <a
           href="#apply"
           className={cn(

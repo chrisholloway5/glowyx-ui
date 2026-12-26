@@ -179,7 +179,12 @@ export function JobPage({
                     <dt className="wrap-anywhere min-w-0 text-muted-foreground text-sm/6">
                       {term}
                     </dt>
-                    <dd className="wrap-anywhere m-0 min-w-0 text-pretty font-medium">{value}</dd>
+                    <dd
+                      className="wrap-anywhere m-0 min-w-0 text-pretty font-medium"
+                      suppressHydrationWarning
+                    >
+                      {value}
+                    </dd>
                   </div>
                 ))}
             </dl>
