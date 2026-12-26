@@ -1,0 +1,14 @@
+{
+  "id": "heater-down",
+  "title": "Heater with arrow down",
+  "category": "appliances",
+  "tags": [
+    "download radiator",
+    "radiator down",
+    "save radiator",
+    "lower radiator",
+    "download heating",
+    "heating down"
+  ],
+  "shapes": [{ "part": "heater" }, { "part": "badge-arrow-down" }]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "heater",
+  "title": "Heater",
+  "category": "appliances",
+  "names": ["radiator", "heating"],
+  "shapes": [{ "part": "heater" }],
+  "badges": ["plus", "check", "x", "alert", "down", "cog", "up", "clock", "pin", "wifi", "zap"]
+}

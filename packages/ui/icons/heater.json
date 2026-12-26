@@ -3,45 +3,6 @@
   "title": "Heater",
   "category": "home",
   "tags": ["radiator", "heating", "warm", "boiler"],
-  "shapes": [
-    {
-      "role": "line",
-      "path": "M8.25 6.75c-2-1.75 2-2.75 0-4.5"
-    },
-    {
-      "role": "line",
-      "path": "M15.75 6.75c-2-1.75 2-2.75 0-4.5"
-    },
-    {
-      "role": "body",
-      "rect": [2.25, 9.75, 19.5, 9, 2.25]
-    },
-    {
-      "role": "cut",
-      "line": [6.75, 12.75, 6.75, 15.75]
-    },
-    {
-      "role": "cut",
-      "line": [10.25, 12.75, 10.25, 15.75]
-    },
-    {
-      "role": "cut",
-      "line": [13.75, 12.75, 13.75, 15.75]
-    },
-    {
-      "role": "cut",
-      "line": [17.25, 12.75, 17.25, 15.75]
-    },
-    {
-      "role": "line",
-      "line": [6.75, 18.75, 6.75, 21.75]
-    },
-    {
-      "role": "line",
-      "line": [17.25, 18.75, 17.25, 21.75]
-    }
-  ],
-  "allow": {
-    "pixels": "the four ribs stand evenly, and the outer two are sharp"
-  }
+  "shapes": [{ "part": "heater" }],
+  "allow": { "pixels": "the four ribs stand evenly, and the outer two are sharp" }
 }
