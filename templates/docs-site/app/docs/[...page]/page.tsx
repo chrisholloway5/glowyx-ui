@@ -59,7 +59,7 @@ export default async function SheetPage(props: Props) {
   const sheet = await sheetOf(props);
   const all = sheetsOf(sheet.version);
   return (
-    <div className="flex-1 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="flex-1 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] print:block">
       <div className="border-e max-lg:hidden print:hidden">
         <div className="sticky top-(--glowyx-inset-top,3.5rem) max-h-[calc(100dvh-var(--glowyx-inset-top,3.5rem))] overflow-y-auto px-3 py-6">
           <HandbookTree
@@ -73,7 +73,7 @@ export default async function SheetPage(props: Props) {
           />
         </div>
       </div>
-      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_17rem]">
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_17rem] print:block">
         <div className="contents xl:col-start-2 xl:row-start-1 xl:block xl:border-s xl:px-6 xl:py-8">
           <Contents key={sheet.href} items={headingsOf(sheet)} />
         </div>

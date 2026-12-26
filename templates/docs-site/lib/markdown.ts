@@ -1,4 +1,4 @@
-import { headingId } from "glowyx-ui";
+import { headingId } from "glowyx-ui/heading-id";
 
 /*
  * Reads the Markdown of the handbook while the site is built. It knows what a handbook needs, and says in which

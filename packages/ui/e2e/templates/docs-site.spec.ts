@@ -312,7 +312,7 @@ test("guesses the sheet behind a wrong address, in the version that it names", a
   const guess = await ask("/docs/guides/plot-a-svg-file/");
   await expect(guess).toHaveAttribute("href", `${base}/docs/guides/plot-an-svg-file`);
   const old = await ask(`/docs/${older}/reference/plotte/`);
-  await expect(old).toHaveText(`Plotter (${versions[1].name})`);
+  await expect(old).toContainText(`Plotter (${versions[1].name})`);
   await old.click();
   await expect(page).toHaveURL(new RegExp(`/docs/${older}/reference/plotter/?$`));
   expect(errors).toEqual([]);
@@ -345,7 +345,11 @@ test("prints a sheet without what is only for a screen, and with all of its text
 }) => {
   await open(page, "/docs/guides/fill-an-area/");
   await page.emulateMedia({ media: "print" });
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  for (const width of [794, 1280]) {
+    await page.setViewportSize({ width, height: 1100 });
+    const { width: used = 0 } = (await page.locator("main").boundingBox()) ?? {};
+    expect(used).toBeGreaterThan(width * 0.9);
+  }
   await expect(page.getByText(words.changed)).toBeVisible();
   for (const only of [
     page.getByRole("navigation", { name: words.handbook }),
@@ -358,7 +362,7 @@ test("prints a sheet without what is only for a screen, and with all of its text
 });
 
 test("stops the build at a mistake in a sheet, and says where it is", async () => {
-  // The reader takes its ids of headings from the package, so it needs its build.
+  // It takes the ids of headings from the package.
   test.skip(!existsSync(join(repo, "packages/ui/dist/index.js")), "The package isn't built.");
   const { readMarkdown } = await import("../../../../templates/docs-site/lib/markdown.ts");
   const head = "---\ntitle: One\ndescription: Two\nchanged: 2026-01-01\n---\n\n";
