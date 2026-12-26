@@ -1,0 +1,13 @@
+{
+  "id": "thyristor",
+  "title": "Thyristor",
+  "category": "electronics",
+  "tags": ["scr", "silicon switch", "circuit symbol", "dimmer"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 6.75, 12] },
+    { "role": "line", "line": [17.25, 12, 21.75, 12] },
+    { "role": "body", "points": [[6.75, 5.25], [17.25, 12], [6.75, 18.75]], "close": true },
+    { "role": "line", "line": [17.25, 5.25, 17.25, 18.75] },
+    { "role": "line", "points": [[17.25, 15.75], [21.75, 20.25]] }
+  ]
+}
