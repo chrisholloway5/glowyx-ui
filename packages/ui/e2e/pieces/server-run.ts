@@ -70,6 +70,10 @@ async function becomeBrowser(say: (text: string) => void): Promise<void> {
   URL.createObjectURL = () => `blob:http://localhost/${++blobs}`;
   URL.revokeObjectURL = () => {};
   window.Element.prototype.getAnimations ??= () => [];
+  // Every browser has these, and jsdom, which lays nothing out, has none.
+  for (const name of ["scroll", "scrollTo", "scrollBy", "scrollIntoView"] as const) {
+    window.Element.prototype[name] ??= () => {};
+  }
   window.HTMLCanvasElement.prototype.getContext = () => null;
   // In a browser a video that comes with `muted` in its HTML is muted. React compares the two.
   const muted = Object.getOwnPropertyDescriptor(window.HTMLMediaElement.prototype, "muted");
