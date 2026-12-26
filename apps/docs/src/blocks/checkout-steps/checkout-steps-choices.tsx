@@ -8,12 +8,18 @@ import {
   PaymentMethod,
   PaymentMethodPanel,
   PaymentMethodPicker,
+  PickupPicker,
+  type PickupPickerProps,
 } from "glowyx-ui";
 import type { ReactNode } from "react";
 import type { CheckoutMethod, labels as ourLabels } from "./checkout-steps-data";
 
 // The page fetches this file once it stands: nobody needs these two in the first step.
-export { PickupPicker as CheckoutPlaces } from "glowyx-ui";
+
+/** The shops to collect it from. */
+export function CheckoutPlaces(props: PickupPickerProps) {
+  return <PickupPicker {...props} />;
+}
 
 export interface CheckoutMethodsProps {
   methods: readonly CheckoutMethod[];
