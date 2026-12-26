@@ -152,7 +152,7 @@ export function OrderConfirmationEmail({ email, onChange, labels: own }: EmailPr
           {labels.change}
         </Button>
       )}
-      <InlineMessage tone="success" live="polite" className="mt-1 empty:hidden">
+      <InlineMessage tone="success" live="polite" className="mt-1">
         {done}
       </InlineMessage>
     </div>

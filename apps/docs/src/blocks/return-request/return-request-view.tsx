@@ -91,6 +91,7 @@ export function ReturnRequestView({
       <p
         ref={line}
         tabIndex={-1}
+        suppressHydrationWarning
         className="m-0 mb-6 text-muted-foreground wrap-anywhere focus:outline-hidden"
       >
         {labels.order(number)}

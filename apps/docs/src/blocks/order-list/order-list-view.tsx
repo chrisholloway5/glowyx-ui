@@ -226,7 +226,7 @@ export function OrderListView({
       >
         <p className="m-0 mb-4 text-muted-foreground text-sm tabular-nums">
           <span role="status">{pages.isAsking ? "" : labels.count(all)}</span>{" "}
-          <span>{labels.asOf(time(moment))}</span>
+          <span suppressHydrationWarning>{labels.asOf(time(moment))}</span>
         </p>
         {pages.hasFailed && (
           <div className="mb-5 flex flex-wrap items-center gap-3">
@@ -290,11 +290,13 @@ export function OrderListView({
   );
 }
 
-interface CardProps
-  extends Required<Pick<OrderListViewProps, "timeZone" | "locale" | "links" | "path">>,
-    Pick<OrderListViewProps, "onAgain" | "returnDays" | "cart"> {
+interface CardProps extends Pick<OrderListViewProps, "onAgain" | "returnDays" | "cart"> {
   order: ListedOrder;
   now: InstantLike;
+  timeZone: TimeZoneId;
+  locale: string;
+  links: typeof ourLinks;
+  path: string;
   level: 3;
   labels: Labels;
 }
@@ -449,24 +451,22 @@ function OrderListCard({
             </span>
           ))}
         </div>
-        <p className="m-0 mt-2 text-sm leading-6 wrap-anywhere">
+        <p className="m-0 mt-2 text-sm leading-6 wrap-anywhere" suppressHydrationWarning>
           {new Intl.ListFormat(locale, { type: "conjunction" }).format(
             lines.map(({ name, quantity }) => labels.item(name, quantity)),
           )}
         </p>
         {lost.length > 0 && (
-          <p className="m-0 text-muted-foreground text-sm leading-6 wrap-anywhere">
+          <p
+            className="m-0 text-muted-foreground text-sm leading-6 wrap-anywhere"
+            suppressHydrationWarning
+          >
             {labels.gone(names(lost))}
           </p>
         )}
       </div>
       <OrderCardActions actions={actions} fold={2} />
-      <InlineMessage
-        live="polite"
-        tone={said?.isWrong ? "warning" : "success"}
-        toneLabel={null}
-        className="empty:hidden"
-      >
+      <InlineMessage live="polite" tone={said?.isWrong ? "warning" : "success"} toneLabel={null}>
         {said?.text}
         {said && !said.isWrong && cart && (
           <>

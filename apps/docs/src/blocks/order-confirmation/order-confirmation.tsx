@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "cn";
 import {
   AddressDisplay,
@@ -202,7 +204,12 @@ export function OrderConfirmation({
             <OrderConfirmationTitle focus={focusTitle}>
               {labels[state](customer?.name)}
             </OrderConfirmationTitle>
-            <p className="m-0 mt-3 max-w-prose text-base leading-7 wrap-anywhere">{notes[state]}</p>
+            <p
+              className="m-0 mt-3 max-w-prose text-base leading-7 wrap-anywhere"
+              suppressHydrationWarning
+            >
+              {notes[state]}
+            </p>
             {payment.href && (state === "open" || state === "failed") && (
               <a href={payment.href} className={cn(linkButton("default"), "mt-4")}>
                 <span className="min-w-0">
@@ -220,7 +227,7 @@ export function OrderConfirmation({
                 </bdi>
               </span>
               <CopyButton size="xs" value={number} label={labels.copyNumber} />
-              <span>
+              <span suppressHydrationWarning>
                 {labels.placedAt(
                   formatDate(toWallTime(order.placedAt, timeZone), {
                     locale,
@@ -249,7 +256,9 @@ export function OrderConfirmation({
                   <div key={name} className="min-w-0">
                     <dt className="text-muted-foreground text-sm">{name}</dt>
                     <dd className="m-0 flex min-h-8 items-center gap-1 font-medium tabular-nums">
-                      <bdi className="min-w-0 wrap-anywhere">{text}</bdi>
+                      <bdi className="min-w-0 wrap-anywhere" suppressHydrationWarning>
+                        {text}
+                      </bdi>
                       <CopyButton size="xs" value={copy} label={labels.copy(name)} />
                     </dd>
                   </div>
@@ -261,7 +270,10 @@ export function OrderConfirmation({
 
           {!isClosed && (
             <div className={card}>
-              <Heading className="m-0 text-balance font-semibold text-2xl tracking-tight wrap-anywhere @max-[14rem]/section:text-lg">
+              <Heading
+                className="m-0 text-balance font-semibold text-2xl tracking-tight wrap-anywhere @max-[14rem]/section:text-lg"
+                suppressHydrationWarning
+              >
                 {headline}
               </Heading>
               {pickup && (
@@ -289,7 +301,7 @@ export function OrderConfirmation({
                       key={at}
                       className="min-w-0 border-border border-t pt-3 text-sm leading-6 wrap-anywhere"
                     >
-                      <span className="block font-medium">
+                      <span className="block font-medium" suppressHydrationWarning>
                         {labels.parcel(at + 1)}
                         {isUpcoming(parcel.arrives) && !waits && (
                           <>: {labels.arrives(day(parcel.arrives))}</>
@@ -372,7 +384,7 @@ export function OrderConfirmation({
                           {labels.changeAddress}
                         </Link>
                         {order.changeAddress.until !== undefined && (
-                          <span className="block text-muted-foreground">
+                          <span className="block text-muted-foreground" suppressHydrationWarning>
                             {labels.changeUntil(limit(order.changeAddress.until) ?? "")}
                           </span>
                         )}
@@ -388,7 +400,9 @@ export function OrderConfirmation({
               )}
               <Fact name={labels.paidWith}>
                 <span className="block first-letter:uppercase">{by}</span>
-                <span className="block text-muted-foreground">{total}</span>
+                <span className="block text-muted-foreground" suppressHydrationWarning>
+                  {total}
+                </span>
               </Fact>
             </dl>
             {isHidden && (

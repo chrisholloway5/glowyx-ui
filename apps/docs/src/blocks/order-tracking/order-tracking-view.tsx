@@ -160,7 +160,9 @@ export function OrderTrackingView({
         <p className="m-0 mb-3 text-muted-foreground text-sm wrap-anywhere">
           {labels.order(order.number)}
           {" · "}
-          <span className="tabular-nums">{labels.asOf(momentOf(clock))}</span>
+          <span className="tabular-nums" suppressHydrationWarning>
+            {labels.asOf(momentOf(clock))}
+          </span>
           {region}
         </p>
         {parcels.length > 1 && (
@@ -201,6 +203,7 @@ export function OrderTrackingView({
         <SectionTitle
           ref={heading}
           size="sm"
+          suppressHydrationWarning
           tabIndex={-1}
           className={cn(
             "rounded-md wrap-anywhere focus-visible:ring-offset-4 focus-visible:ring-offset-background",
@@ -210,7 +213,12 @@ export function OrderTrackingView({
           {said.title}
         </SectionTitle>
         {said.note && (
-          <p className="m-0 mt-3 max-w-prose text-base leading-7 wrap-anywhere">{said.note}</p>
+          <p
+            className="m-0 mt-3 max-w-prose text-base leading-7 wrap-anywhere"
+            suppressHydrationWarning
+          >
+            {said.note}
+          </p>
         )}
         {actions.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-3">
