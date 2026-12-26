@@ -59,6 +59,7 @@ const soundPages = [
   "sound-folded",
   "sound-going",
   "sound-halves",
+  "sound-inert",
   "sound-line-ends",
   "sound-loading",
   "sound-marquee",
