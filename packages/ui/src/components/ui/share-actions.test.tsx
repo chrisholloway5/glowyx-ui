@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -234,6 +234,33 @@ describe("ShareActions", () => {
     rerender(<ShareActions url={url} actions={[app]} />);
     expect(link("Share on Harbour Social")).not.toHaveAttribute("target");
   });
+
+  it.each(["icons", "text"] as const)(
+    "leads to no address that runs a script, as %s",
+    async (show) => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const onShare = vi.fn();
+      const next = { address: "javascript:void 0" };
+      const own: ShareService = { ...harbour, href: () => next.address };
+      const { rerender } = render(
+        <ShareActions url={url} actions={[own]} {...{ show, onShare }} />,
+      );
+      const service = () => screen.getByRole("link", { name: /Harbour Social/ });
+      expect(service()).not.toHaveAttribute("href");
+      expect(service()).toHaveAttribute("aria-disabled", "true");
+      fireEvent.click(service());
+      expect(service()).not.toHaveAttribute("href");
+
+      // It asks for the address again at the press.
+      next.address = "#fine";
+      rerender(<ShareActions url={`${url}?b`} actions={[own]} {...{ show, onShare }} />);
+      expect(service()).toHaveAttribute("href", "#fine");
+      next.address = " javascript:void 0";
+      expect(fireEvent.click(service())).toBe(false);
+      expect(service()).toHaveAttribute("href", "#fine");
+      expect(onShare).not.toHaveBeenCalled();
+    },
+  );
 
   it("prints the page, and is busy until it is ready", async () => {
     const seen: (string | null)[] = [];

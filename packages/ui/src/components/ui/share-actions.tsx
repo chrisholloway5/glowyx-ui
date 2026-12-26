@@ -19,6 +19,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { usePrint } from "../../hooks/use-print.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
 import { buttonVariants } from "../../lib/button-variants.js";
+import { linkTo, runsScript } from "../../lib/script-address.js";
 import { ShareFrameContext } from "../../lib/share-frame.js";
 import { Button } from "./button.js";
 import { CopyButton } from "./copy-button.js";
@@ -289,7 +290,12 @@ export const ShareAction = forwardRef<HTMLElement, ShareActionProps>(function Sh
       return;
     }
     // An app may have gone to another page since this was drawn.
-    (event.currentTarget as HTMLAnchorElement).href = hrefOf(contentOf(content));
+    const now = hrefOf(contentOf(content));
+    if (runsScript(now)) {
+      event.preventDefault();
+      return;
+    }
+    (event.currentTarget as HTMLAnchorElement).href = now;
     onShare?.(id);
   };
 
@@ -335,7 +341,9 @@ export const ShareAction = forwardRef<HTMLElement, ShareActionProps>(function Sh
   return (
     <Text
       {...common}
-      {...(isLink ? link : { variant: "ghost", size, loading })}
+      {...(isLink
+        ? { ...link, href: undefined, ...linkTo(href) }
+        : { variant: "ghost", size, loading })}
       className={cn(isLink && buttonVariants({ variant: "ghost", size }), classes)}
     >
       {icon}
