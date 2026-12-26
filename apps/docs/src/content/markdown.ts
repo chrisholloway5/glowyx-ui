@@ -481,27 +481,37 @@ export function listMarkdown(
   ]);
 }
 
-/** The page of all drawn icons as Markdown: how to import one, and the name of each. */
-export function iconsMarkdown(
-  { title, description, path }: SitePage,
-  drawings: readonly { id: string; category: string; tags: readonly string[] }[],
-): string {
-  const groups = Object.entries(iconGroups).map(([id, { title: name }]) => {
-    const own = drawings.filter(({ category }) => category === id);
-    return [
-      `## ${name}`,
-      list(own.map((each) => `${pascal(each.id)}Icon: ${each.tags.join(", ")}`)),
-    ];
-  });
+const ICONS = "/docs/icons/";
+
+/** The page of all drawn icons as Markdown: how to import one, and where the names of each category are. */
+export function iconsMarkdown({ title, description, path }: SitePage): string {
+  const groups = Object.entries(iconGroups).map(
+    ([id, { title: name, count }]) => `[${name}](${twinUrl(`${ICONS}${id}/`)}): ${count} icons`,
+  );
   return textOf([
     `# ${title}`,
     description,
     list([`Page: ${SITE_URL}${path}`]),
-    "Each icon comes in five styles, and each style is a component. The lists below name the outline ones. The others have the style's name before the word `Icon`: `CalendarIcon`, `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon`, `CalendarDuotoneIcon`.",
+    "Each icon comes in five styles, and each style is a component. The files below name the outline ones. The others have the style's name before the word `Icon`: `CalendarIcon`, `CalendarThinIcon`, `CalendarBoldIcon`, `CalendarSolidIcon`, `CalendarDuotoneIcon`.",
     fence("bash", "npm install glowyx-ui"),
     fence("tsx", 'import { CalendarIcon } from "glowyx-ui/icons/calendar";'),
     "The path is the icon's name in small letters with hyphens. `glowyx-ui/icons` has all of them.",
-    ...groups.flat(),
+    "## Categories",
+    "Each leads to the names of its icons and what they are for.",
+    list(groups),
+  ]);
+}
+
+/** The page of one category of icons as Markdown: the name of each, and other words for it. */
+export function iconCategoryMarkdown(
+  { title, description, path }: SitePage,
+  drawings: readonly { id: string; tags: readonly string[] }[],
+): string {
+  return textOf([
+    `# ${title}`,
+    description,
+    list([`Page: ${SITE_URL}${path}`, `How to import one: ${twinUrl(ICONS)}`]),
+    list(drawings.map(({ id, tags }) => `${pascal(id)}Icon: ${tags.join(", ")}`)),
   ]);
 }
 
