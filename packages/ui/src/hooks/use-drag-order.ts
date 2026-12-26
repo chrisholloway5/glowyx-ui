@@ -687,6 +687,8 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
     if (!now) return undefined;
     const wardrobe = createWardrobe();
     const { dress } = wardrobe;
+    /** What stands aside for it. */
+    let aside: HTMLElement[] = [];
     drag.current = now;
     const { element, home } = now;
     const putDown =
@@ -733,7 +735,11 @@ export function useDragOrder(options: DragOrderOptions): UseDragOrderReturn {
       const over = target.takes ? { group: target.id, index } : now.from;
       if (same(over, now.over)) return;
       now.over = over;
-      for (const [other, { x, y }] of slides(now, orientation)) {
+      const ways = slides(now, orientation);
+      // The items of a group that it has left again go back.
+      for (const other of aside) if (!ways.has(other)) ways.set(other, { x: 0, y: 0 });
+      aside = [...ways].flatMap(([other, { x, y }]) => (x || y ? [other] : []));
+      for (const [other, { x, y }] of ways) {
         dress(other, {
           transition: reduced ? "none" : `transform ${GLIDE.duration}ms ${GLIDE.easing}`,
           transform: x || y ? `translate(${x}px, ${y}px)` : "",
