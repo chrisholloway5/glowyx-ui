@@ -319,6 +319,24 @@ describe("TreeView with children that load", () => {
   });
 });
 
+/** Its menu opens a field for the name in the row. */
+function Renames() {
+  const [renames, setRenames] = useState(false);
+  return (
+    <Shop
+      itemMenu={() => <MenuItem onClick={() => setRenames(true)}>Rename</MenuItem>}
+      renderItem={({ id }) => (
+        <TreeItem>
+          <TreeItemLabel>
+            {/* biome-ignore lint/a11y/noAutofocus: somebody has asked for the field */}
+            {renames && id === "garden" ? <input aria-label="Name" autoFocus /> : undefined}
+          </TreeItemLabel>
+        </TreeItem>
+      )}
+    />
+  );
+}
+
 function Shop(props: Partial<TreeViewProps>) {
   const [nodes, setNodes] = useState(shop);
   const [done, setDone] = useState("");
@@ -390,6 +408,16 @@ describe("TreeView with menus", () => {
     await userEvent.keyboard("{Shift>}{F10}{/Shift}");
     await userEvent.click(await screen.findByRole("menuitem", { name: "Delete" }));
     await waitFor(() => expect(row("garden")).toHaveFocus());
+  });
+
+  it("leaves the focus in a field that an item of the menu has opened in the row", async () => {
+    render(<Renames />);
+    act(() => row("garden").focus());
+    await userEvent.keyboard("{Shift>}{F10}{/Shift}");
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Rename" }));
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+    await act(() => new Promise((done) => setTimeout(done, 50)));
+    expect(screen.getByRole("textbox", { name: "Name" })).toHaveFocus();
   });
 });
 

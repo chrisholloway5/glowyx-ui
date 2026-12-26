@@ -377,6 +377,9 @@ const Root = forwardRef<HTMLDivElement, TreeViewProps>(function TreeView(
   const menuRow = rows.find((row) => row.id === menuFor?.row.id);
   /** Where the focus goes from the menu. Its row may have gone by it: then to the one after that. */
   const afterMenu = () => {
+    // One of its items may have put it somewhere, such as into a field for the row's new name.
+    const now = scroller.current?.ownerDocument.activeElement;
+    if (now && now !== now.ownerDocument.body && !now.closest("[role=menu]")) return false;
     const id = (menuRow ?? rows[Math.min(menuFor?.at ?? 0, rows.length - 1)])?.id;
     const drawn = scroller.current?.querySelectorAll<HTMLElement>("[data-tree-row]") ?? [];
     return [...drawn].find((one) => one.dataset.treeRow === id) ?? true;
