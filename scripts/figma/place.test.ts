@@ -119,6 +119,32 @@ describe("a column", () => {
   });
 });
 
+describe("a line that is half a pixel higher than its words", () => {
+  it("keeps its height, so that the lines under it stay where they are", async () => {
+    const from = page();
+    const line = (y: number) =>
+      from.box(
+        [0, y, 100, 28],
+        { look: { ...flex, ...pads(4, 12), "min-height": "28px", "line-height": "19.5px" } },
+        [from.text("Today", [12, y + 5.5, 40])],
+      );
+    const { kit, gave } = await layersOf(
+      from,
+      from.box([0, 0, 100, 88], { look: { display: "grid", "row-gap": "2px" } }, [
+        line(0),
+        line(30),
+        line(60),
+      ]),
+    );
+    expect(gave).toEqual([]);
+    expect(kit.children.map(({ y, height }) => [y, height])).toEqual([
+      [0, 28],
+      [30, 28],
+      [60, 28],
+    ]);
+  });
+});
+
 describe("a child that lies elsewhere than its neighbours", () => {
   it("is held there by a frame, for Figma lines up all children alike", async () => {
     const from = page();

@@ -37,6 +37,14 @@ describe("a component that is tried", () => {
     expect(gave).toEqual([]);
   });
 
+  it("knows words that came in several pieces and look the same", async () => {
+    const text = label({}, 40);
+    const [run] = text.runs;
+    if (!run) throw new Error("no words");
+    const { gave } = await tried([{ ...text, runs: [run, { ...run, text: " all" }] }]);
+    expect(gave).toEqual([]);
+  });
+
   it("does without auto layout where that would put something elsewhere", async () => {
     const ruler = new Ruler();
     const [one, other] = [label({}, 40), { ...label({ weight: 700 }, 40), y: 31 }];

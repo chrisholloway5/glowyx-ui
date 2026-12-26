@@ -356,7 +356,8 @@ export class Placer {
     if (item.said[axis] === "set" || item.is === "art") return false;
     if (item.is === "box" && !this.#row(item)) return false;
     const content = this.#content(item)[axis];
-    return content !== null && near(content, size(item.box, axis));
+    // Half a pixel in each of many rows would put the last one elsewhere.
+    return content !== null && near(content, size(item.box, axis), 0.25);
   }
 
   /** Whether something in a frame takes all the room there is, one way or the other. */

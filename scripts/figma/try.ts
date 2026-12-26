@@ -40,21 +40,34 @@ const keyOf = (stretches: readonly Stretch[]) =>
       ...[size, spacing, line ?? -1].map((each) => Math.round(each * 100)),
     ]),
   );
+/** Words that look the same side by side are one stretch in Figma, in how many pieces they came. */
+const joined = (stretches: readonly Stretch[]) =>
+  stretches.reduce<Stretch[]>((sum, next) => {
+    const last = sum.at(-1);
+    if (last && keyOf([{ ...last, text: "" }]) === keyOf([{ ...next, text: "" }]))
+      sum[sum.length - 1] = { ...last, text: last.text + next.text };
+    else sum.push(next);
+    return sum;
+  }, []);
 const ofKit = ({ runs }: KitText): Stretch[] =>
-  runs.map(({ text, family, weight, size, spacing = 0, line, upper = false }) => ({
-    ...{ text, family: kitFonts[family], weight, size, spacing, line, upper },
-  }));
+  joined(
+    runs.map(({ text, family, weight, size, spacing = 0, line, upper = false }) => ({
+      ...{ text, family: kitFonts[family], weight, size, spacing, line, upper },
+    })),
+  );
 
 const ofLayer = (layer: StandInText): Stretch[] =>
-  stretchesOf(layer).map(({ look, text }) => ({
-    text,
-    family: look.font.family,
-    weight: weightOf(look.font.style).weight,
-    size: look.size,
-    spacing: look.spacing.unit === "PIXELS" ? look.spacing.value : 0,
-    line: "value" in look.line ? look.line.value : undefined,
-    upper: look.case === "UPPER",
-  }));
+  joined(
+    stretchesOf(layer).map(({ look, text }) => ({
+      text,
+      family: look.font.family,
+      weight: weightOf(look.font.style).weight,
+      size: look.size,
+      spacing: look.spacing.unit === "PIXELS" ? look.spacing.value : 0,
+      line: "value" in look.line ? look.line.value : undefined,
+      upper: look.case === "UPPER",
+    })),
+  );
 
 /** Knows how large texts are because the browser measured them. */
 export class Ruler {
