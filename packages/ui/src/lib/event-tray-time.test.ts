@@ -42,6 +42,13 @@ describe("freeStart", () => {
     );
   });
 
+  it("begins tomorrow when the last time of today is over", () => {
+    expect(free([], 60, Date.parse("2026-12-24T22:44:00Z"))).toBe("2026-12-24T22:45:00Z");
+    expect(free([], 60, Date.parse("2026-12-24T22:46:00Z"))).toBe("2026-12-25T08:00:00Z");
+    const tomorrow = event("2026-12-25T09:00", "2026-12-25T10:00");
+    expect(free([tomorrow], 60, Date.parse("2026-12-24T22:46:00Z"))).toBe("2026-12-25T09:00:00Z");
+  });
+
   it("goes past what is there, also what goes on from the day before", () => {
     const events = [
       event("2026-12-24T10:20", "2026-12-24T11:10"),
@@ -69,8 +76,6 @@ describe("freeStart", () => {
     expect(free([], 30, Date.parse("2026-12-24T13:07:00Z"))).toBe("2026-12-24T13:15:00Z");
     expect(free([], 30, Date.parse("2026-12-24T13:15:40Z"))).toBe("2026-12-24T13:15:00Z");
     expect(free([], 30, Date.parse("2026-12-24T04:00:00Z"))).toBe("2026-12-24T08:00:00Z");
-    // The last of the day, and not one of the next.
-    expect(free([], 30, Date.parse("2026-12-24T22:55:00Z"))).toBe("2026-12-24T22:45:00Z");
   });
 
   it("offers the first time on a day without room", () => {
@@ -79,7 +84,8 @@ describe("freeStart", () => {
   });
 
   it("can count in steps that don't divide the day", () => {
-    expect(free([], 30, Date.parse("2026-12-24T22:55:00Z"), 25)).toBe("2026-12-24T22:45:00Z");
+    expect(free([], 30, Date.parse("2026-12-24T22:20:00Z"), 25)).toBe("2026-12-24T22:20:00Z");
+    expect(free([], 30, Date.parse("2026-12-24T22:55:00Z"), 25)).toBe("2026-12-25T08:00:00Z");
     expect(free([event("2026-12-24T09:00", "2026-12-24T09:50")], 30, options.now, 25)).toBe(
       "2026-12-24T09:00:00Z",
     );
