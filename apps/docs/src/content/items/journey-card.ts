@@ -201,7 +201,7 @@ export default {
     },
   },
   size: {
-    limit: 5000,
+    limit: 4300,
     why: "It draws a journey twice, as a line and leg by leg, with delays, changes and seven ways to travel.",
   },
   accessibility:
