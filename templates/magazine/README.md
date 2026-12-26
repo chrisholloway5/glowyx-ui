@@ -89,6 +89,6 @@ Whoever types `slow@example.com` waits for five seconds, and `offline@example.co
 - [ ] Your own privacy notice is there, a lawyer has read it, and the notice above it is gone.
 - [ ] It names all that you have added. The site as it comes sets no cookies, counts nobody and loads nothing from other servers. Statistics, comments or advertisements change that.
 
-`npm run build` writes a site that any host for Next.js can serve, and with `output: "export"` in `next.config.ts` it is a folder of files that needs no server at all. If it stands below a path, such as `/paper`, set `NEXT_PUBLIC_BASE_PATH=/paper` when you build it.
+`npm run build` writes a site that any host for Next.js can serve, and with `output: "export"` in `next.config.ts` it is a folder of files that needs no server at all. If it stands below a path, such as `/paper`, set `NEXT_PUBLIC_BASE_PATH=/paper` both when you build it and when you start it with `npm start`.
 
 An article comes out with a build. Let your host build the site when a file changes, and once early each morning, so that the day above the name is right and what waited for today appears.
