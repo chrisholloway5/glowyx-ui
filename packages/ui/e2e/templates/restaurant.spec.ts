@@ -652,6 +652,16 @@ test.describe("the card", () => {
     await expect(button(page, "1 thing left out")).toBeVisible();
   });
 
+  test("is one sheet from the browser's own menu as well", async ({ page }) => {
+    await open(page, "/menu/");
+    await page.emulateMedia({ media: "print" });
+    await expect(page.getByRole("navigation").first()).toBeHidden();
+    await expect(button(page, "Print it on one sheet")).toBeHidden();
+    const margin = { top: "12mm", bottom: "12mm", left: "12mm", right: "12mm" };
+    const pdf = await page.pdf({ format: "A4", margin });
+    expect([...pdf.toString("latin1").matchAll(/\/MediaBox/g)]).toHaveLength(1);
+  });
+
   test("prints on one sheet of A4, without the page around it", async ({ page }) => {
     await openTemplate(page, { id, show: "/menu/" });
     await page.evaluate(() => {

@@ -9,7 +9,10 @@ export const metadata = metadataOf(pages.menu);
 export default function Menu() {
   return (
     <>
-      <PageHead title={pages.menu.title} text={menu.text} />
+      {/* On paper the card has a head of its own, with the name of the house. */}
+      <div className="print:hidden">
+        <PageHead title={pages.menu.title} text={menu.text} />
+      </div>
       <TheCard />
     </>
   );

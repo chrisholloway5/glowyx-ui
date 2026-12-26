@@ -44,8 +44,8 @@ export function TheCard() {
   const chosen = choice.without.length + (choice.diets?.length ?? 0);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-20 md:px-6">
-      <Collapsible className="mb-8 text-center noscript:hidden">
+    <div className="mx-auto max-w-3xl px-4 pb-20 md:px-6 print:p-0">
+      <Collapsible className="mb-8 text-center noscript:hidden print:hidden">
         <CollapsibleTrigger render={<Button variant="ghost" />} className="group">
           {chosen > 0 ? menu.chosen(chosen) : menu.without}
           <ChevronDown
@@ -66,7 +66,7 @@ export function TheCard() {
         </CollapsibleContent>
       </Collapsible>
 
-      <StickyBar variant="surface" className="-mx-4 mb-8 px-4 md:mx-0 md:px-0">
+      <StickyBar variant="surface" className="-mx-4 mb-8 px-4 md:mx-0 md:px-0 print:hidden">
         <nav aria-label={menu.courses} className="overflow-x-auto py-1">
           <ul className="mx-auto flex w-max gap-6">
             {card.map(({ id, name }) => (
@@ -131,7 +131,7 @@ export function TheCard() {
         </SupperCard>
       </div>
 
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 print:hidden">
         <Button variant="outline" className="noscript:hidden" onClick={() => print()}>
           <Printer aria-hidden="true" />
           {menu.print}
