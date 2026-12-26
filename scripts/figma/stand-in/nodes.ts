@@ -860,11 +860,17 @@ export interface Letter {
   fills: readonly Paint[];
   decoration: "NONE" | "UNDERLINE" | "STRIKETHROUGH";
   /** How the line under the letter is drawn. Only what is underlined has it. */
-  underline: { offset: LineLength; thickness: LineLength; color: SolidPaint | "AUTO" };
+  underline: {
+    style: "SOLID" | "DOTTED" | "WAVY";
+    offset: LineLength;
+    thickness: LineLength;
+    color: SolidPaint | "AUTO";
+  };
   case: "ORIGINAL" | "UPPER";
 }
 
 const AUTO: Letter["underline"] = {
+  style: "SOLID",
   offset: { unit: "AUTO" },
   thickness: { unit: "AUTO" },
   color: "AUTO",
@@ -1024,6 +1030,13 @@ export class StandInText extends StandInPainted {
     if (this.letters.slice(start, end).some(({ decoration }) => decoration !== "UNDERLINE"))
       throw new Refused(where, "the text isn't underlined");
     this.#range(where, start, end, { underline: { ...now, ...how } });
+  }
+  setRangeTextDecorationStyle(
+    start: number,
+    end: number,
+    style: Letter["underline"]["style"],
+  ): void {
+    this.#underline("setRangeTextDecorationStyle", start, end, { style });
   }
   setRangeTextDecorationOffset(start: number, end: number, offset: LineLength): void {
     const where = "setRangeTextDecorationOffset";

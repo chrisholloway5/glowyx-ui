@@ -189,11 +189,11 @@ export class Picture {
     );
   }
 
-  #underline({ offset, thickness, color }: Letter["underline"]): string[] {
+  #underline({ style, offset, thickness, color }: Letter["underline"]): string[] {
     const length = (value: LineLength) =>
       value.unit === "AUTO" ? "auto" : `${n(value.value)}${value.unit === "PIXELS" ? "px" : "%"}`;
     return [
-      "text-decoration:underline",
+      `text-decoration:underline ${style.toLowerCase()}`,
       `text-underline-offset:${length(offset)}`,
       `text-decoration-thickness:${length(thickness)}`,
       ...(color === "AUTO" ? [] : [`text-decoration-color:${this.#solid(color)}`]),

@@ -49,6 +49,7 @@ export const PROPS = [
   "text-transform",
   "text-decoration-line",
   "text-decoration-color",
+  "text-decoration-style",
   "text-decoration-thickness",
   "text-underline-offset",
   "white-space",

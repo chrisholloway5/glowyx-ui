@@ -137,6 +137,8 @@ export interface KitRect extends KitBox {
 }
 
 export interface KitUnderline {
+  /** A plain line when it isn't there. */
+  style?: "DOTTED" | "WAVY";
   offset?: number;
   weight?: number;
   paint?: KitPaint;

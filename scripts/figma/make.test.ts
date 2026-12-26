@@ -338,18 +338,24 @@ describe("a second run", () => {
   });
 
   it("ties the colours of a changed variant anew, the line under a word too", async () => {
-    const link = (width: number) => {
+    const link = (width: number, style?: "DOTTED") => {
       const text = words("Read more");
       const [run] = text.runs as [(typeof text.runs)[number]];
       const paint = { kind: "solid", color: [0.9, 0.9, 0.9, 1], variable: "border" } as const;
       const line = { paint, weight: 1, align: "INSIDE" as const };
-      const runs = [{ ...run, underline: true as const, underlined: { paint } }];
+      const runs = [
+        { ...run, underline: true as const, underlined: { paint, ...(style && { style }) } },
+      ];
       const shadows = [{ ...{ inner: true, x: 0, y: 1, blur: 0, spread: 0 }, ...paint }];
       return button([{ ...text, runs }], { width, stroke: line, shadows, across: "FIXED" });
     };
-    const standIn = await made({}, only(link(80)));
+    const standIn = await made({}, only(link(80, "DOTTED")));
+    const drawn = () =>
+      (marked(standIn.document, "set:card").children[0] as StandInText).letters[0]?.underline.style;
+    expect(drawn()).toBe("DOTTED");
     const report = await run(standIn, only(link(90)));
     expect(report).toMatchObject({ drawn: 1, notes: [] });
+    expect(drawn()).toBe("SOLID");
     expect(marked(standIn.document, "set:card").width).toBe(90);
   });
 

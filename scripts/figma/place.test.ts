@@ -467,6 +467,7 @@ describe("words", () => {
       "text-decoration-line": "underline",
       "text-underline-offset": "4px",
       "text-decoration-thickness": "auto",
+      "text-decoration-style": "dotted",
     };
     const bold = from.box([0, 1, 30, 17], { look: { display: "inline", "font-weight": "700" } }, [
       from.text("Read", [0, 1, 30]),
@@ -480,8 +481,8 @@ describe("words", () => {
     const [text] = kit.children;
     const runs = text?.kind === "text" ? text.runs : [];
     expect(runs.map(({ underline, underlined }) => [underline, underlined])).toEqual([
-      [true, { offset: 4 }],
-      [true, { offset: 4 }],
+      [true, { offset: 4, style: "DOTTED" }],
+      [true, { offset: 4, style: "DOTTED" }],
     ]);
   });
 

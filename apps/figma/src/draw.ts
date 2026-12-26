@@ -294,6 +294,7 @@ export class Pen {
   #underline(node: TextNode, start: number, end: number, how: KitUnderline): void {
     const length = (value: number | undefined) =>
       value === undefined ? { unit: "AUTO" as const } : { value, unit: "PIXELS" as const };
+    node.setRangeTextDecorationStyle(start, end, how.style ?? "SOLID");
     node.setRangeTextDecorationOffset(start, end, length(how.offset));
     node.setRangeTextDecorationThickness(start, end, length(how.weight));
     // As with all colours, what an earlier run tied has to go first.

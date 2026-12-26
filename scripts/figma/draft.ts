@@ -77,6 +77,12 @@ const wraps: Readonly<Record<string, TextDraft["wrap"]>> = {
   balance: "BALANCE",
   pretty: "PRETTY",
 };
+/** How a line under words is drawn. Figma has no dashes, and dots come nearest to them. */
+const lines: Readonly<Record<string, "DOTTED" | "WAVY">> = {
+  dotted: "DOTTED",
+  dashed: "DOTTED",
+  wavy: "WAVY",
+};
 const union = (boxes: readonly Rect[]): Rect => {
   const left = Math.min(...boxes.map(([x]) => x));
   const top = Math.min(...boxes.map(([, y]) => y));
@@ -165,7 +171,9 @@ export class Drafter {
     ];
     const colour = look.colour("text-decoration-color");
     const isOwn = JSON.stringify(colour) !== JSON.stringify(look.colour("color"));
+    const style = lines[look.of("text-decoration-style")];
     const how = {
+      ...(style && { style }),
       ...(offset !== undefined && { offset }),
       ...(weight !== undefined && { weight }),
       ...(colour && isOwn && { paint: colour }),

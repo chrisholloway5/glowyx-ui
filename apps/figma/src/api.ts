@@ -266,7 +266,8 @@ export interface TextNode extends PaintedNode {
     end: number,
     value: "NONE" | "UNDERLINE" | "STRIKETHROUGH",
   ): void;
-  /** Only where the text is underlined. */
+  /** Only where the text is underlined, as the three below. */
+  setRangeTextDecorationStyle(start: number, end: number, value: "SOLID" | "DOTTED" | "WAVY"): void;
   setRangeTextDecorationOffset(start: number, end: number, value: LineLength): void;
   setRangeTextDecorationThickness(start: number, end: number, value: LineLength): void;
   setRangeTextDecorationColor(
