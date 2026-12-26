@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-plus",
+  "title": "Wardrobe with plus",
+  "category": "furniture",
+  "tags": [
+    "add closet",
+    "new closet",
+    "create closet",
+    "extra closet",
+    "add wardrobe",
+    "new wardrobe"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-plus" }]
+}

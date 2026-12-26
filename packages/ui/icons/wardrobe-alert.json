@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-alert",
+  "title": "Wardrobe with alert",
+  "category": "furniture",
+  "tags": [
+    "closet warning",
+    "closet problem",
+    "closet error",
+    "check closet",
+    "wardrobe warning",
+    "wardrobe problem"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-alert" }]
+}

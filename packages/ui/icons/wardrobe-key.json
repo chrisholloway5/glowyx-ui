@@ -1,0 +1,14 @@
+{
+  "id": "wardrobe-key",
+  "title": "Wardrobe with key",
+  "category": "furniture",
+  "tags": [
+    "closet access",
+    "closet permission",
+    "unlock closet",
+    "closet credentials",
+    "wardrobe access",
+    "wardrobe permission"
+  ],
+  "shapes": [{ "part": "wardrobe" }, { "part": "badge-key" }]
+}
