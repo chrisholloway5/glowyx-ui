@@ -67,12 +67,21 @@ export const ownPages: readonly SitePage[] = [
     group: "browse",
   },
   {
-    path: "/docs/blocks/",
+    path: "/docs/templates/",
     title: "Templates",
-    searchTitle: "React templates: sections and whole pages",
+    searchTitle: "Free Next.js templates made of React components",
+    description:
+      "Whole websites and apps, each a Next.js project to start with one command or to download, made of the sections and components here.",
+    names: ["templates", "starter", "nextjs template", "website template", "whole site", "theme"],
+    group: "browse",
+  },
+  {
+    path: "/docs/blocks/",
+    title: "Sections",
+    searchTitle: "React sections and whole pages to copy",
     description:
       "Sections and whole pages made of the components, for websites, apps and shops, to copy and make your own.",
-    names: ["templates", "blocks", "sections", "examples of pages", "landing page"],
+    names: ["sections", "blocks", "examples of pages", "landing page", "page sections"],
     group: "browse",
   },
   {
@@ -178,11 +187,19 @@ const rules = {
     ]),
   }),
   block: ({ title, description }: PageItem) => ({
-    searchTitle: fitting([`${title}: React template`, title]),
+    searchTitle: fitting([`${title}: React section`, title]),
     description: described(description, [
-      "A React template to copy, change and keep, for phone, tablet and desktop.",
-      "A React template to copy and change.",
+      "A React section to copy, change and keep, for phone, tablet and desktop.",
+      "A React section to copy and change.",
       "To copy and change.",
+    ]),
+  }),
+  template: ({ title, description }: PageItem) => ({
+    searchTitle: fitting([`${title}: free Next.js template`, `${title}: Next.js template`, title]),
+    description: described(description, [
+      "A whole Next.js app to start with one command or to download, free and yours to change.",
+      "A Next.js app to start with one command.",
+      "A free Next.js template.",
     ]),
   }),
   theme: ({ id, title, description }: PageItem) => {

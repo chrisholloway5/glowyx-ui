@@ -22,6 +22,7 @@ const rest = {
   icon: { category: "icons", variants: null },
   hook: { category: "hooks" },
   block: { category: "app-templates" },
+  template: { category: "templates" },
   theme: { category: "themes" },
   font: { category: "typography" },
   lib: {},

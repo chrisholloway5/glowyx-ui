@@ -247,6 +247,8 @@ export interface TemplateItem extends WithPage {
   kind: "template";
   category: "templates";
   trades?: Filled<Trade>;
+  /** The version of the package that it came with: npm needs that one or a later one. */
+  since: `${number}.${number}.${number}`;
   /** Its pages, the first one first, then as its menu has them. */
   pages: Filled<TemplatePage>;
   look: TemplateLook;
@@ -266,12 +268,12 @@ export interface TemplatePage {
   sections: Filled<string>;
 }
 
-/** What makes it look like itself: classes of the presets on `html`, and the fonts of a pairing. */
+/** What makes it look like itself: settings of the presets, and the fonts of a pairing. */
 export interface TemplateLook {
   /** The id of a pairing. */
   pairing: `font-pairing-${string}`;
-  /** Classes such as "brand-violet", one for each preset that isn't left at its default. */
-  classes: readonly string[];
+  /** What it gives ThemeProvider and ThemeScript as `defaultSettings`: the presets, where they aren't left alone. */
+  settings: Library.ThemeSettings;
 }
 
 /**

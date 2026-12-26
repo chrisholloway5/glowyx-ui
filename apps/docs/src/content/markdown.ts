@@ -25,6 +25,7 @@ import type {
   Note,
   PageItem,
   StylesItem,
+  TemplateItem,
   ThemeItem,
 } from "./item.ts";
 import { categories, hasPage, isDrawn, itemHref, themeSort } from "./kinds.ts";
@@ -34,6 +35,7 @@ import { readRepo, repoRoot } from "./repo.ts";
 import { GITHUB_URL, REGISTRY_URL, SITE_URL, sourceUrl } from "./site.ts";
 import { usageSnippet } from "./snippets.ts";
 import { sourceOf } from "./source-file.ts";
+import { isOut, liveHref, notOutYet, startCommand, zipHref } from "./templates.ts";
 import { twinUrl } from "./twins.ts";
 import type { PropRow, PropsTable } from "./types.ts";
 
@@ -254,12 +256,17 @@ function blockCode(id: string): string[] {
     .map((name) => readRepo(`${folder}/${name}`));
 }
 
+const changes = (all: BlockItem["makeItYours"]): Parts => [
+  "## Make it yours",
+  ...all.flatMap(({ text, code, lang }) => [text, ...(code ? [fence(lang ?? "tsx", code)] : [])]),
+];
+
 const block = (item: BlockItem): Parts => {
   const name = pascal(item.id);
   const { packages } = neededFor(item.id, blockCode(item.id));
   return [
     "## Installation",
-    "The CLI copies the template's files into `components/` and the components they use beside them:",
+    "The CLI copies the section's files into `components/` and the components they use beside them:",
     fence("bash", add([item.id])),
     COPY_NEEDS,
     ...OUR_THEME,
@@ -278,16 +285,35 @@ const block = (item: BlockItem): Parts => {
           item.builtWith.map(({ region, components }) => `${region}: ${words(links(components))}`),
         )
       : `${words(links((files[item.id] ?? []).map(stem)))}.`,
-    "## Make it yours",
-    ...item.makeItYours.flatMap(({ text, code, lang }) => [
-      text,
-      ...(code ? [fence(lang ?? "tsx", code)] : []),
-    ]),
+    ...changes(item.makeItYours),
     ...notes(item.notes),
     ...accessibility(item.accessibility, item.keyboard),
     ...motion(item.motion),
   ];
 };
+
+const template = (item: TemplateItem): Parts => [
+  "## Start with it",
+  "A Next.js app with TypeScript and Tailwind CSS. One command puts it into a folder of its own, here `my-site`, and installs what it needs:",
+  fence("bash", startCommand(item)),
+  `Or download it: ${SITE_URL}${zipHref(item)}`,
+  ...(isOut(item) ? [] : [notOutYet(item)]),
+  "Then start it with `npm run dev` in that folder. It needs no key, no account and no server.",
+  "## Its pages",
+  `Each of them live: ${SITE_URL}${liveHref(item)}`,
+  list(
+    item.pages.map(
+      ({ title, path, does, sections }) =>
+        `${title} (\`${path}\`): ${does} Its sections: ${words(links(sections))}.`,
+    ),
+  ),
+  "## Its look",
+  `The fonts of ${links([item.look.pairing])[0]}, and these settings of the theme, which stand in \`app/layout.tsx\`:`,
+  fence("json", JSON.stringify(item.look.settings, null, 2)),
+  ...changes(item.makeItYours),
+  ...accessibility(item.accessibility),
+  ...motion(item.motion),
+];
 
 /** The CSS of a theme, a preset, a mode or a style. What stands over it is for whoever changes it in the repository. */
 const themeFile = (item: ThemeItem | StylesItem) =>
@@ -436,6 +462,7 @@ function partsOf(item: PageItem): Parts {
   if (isDrawn(item)) return drawn(item);
   if (item.kind === "hook") return hook(item);
   if (item.kind === "block") return block(item);
+  if (item.kind === "template") return template(item);
   if (item.kind === "font") return font(item);
   return "examples" in item ? styles(item) : theme(item);
 }
@@ -459,7 +486,8 @@ export function pieceMarkdown(item: PageItem): string {
 /** One line for a piece in a list: its name, which leads to its Markdown, and what it is for. */
 function pieceLine(item: PageItem): string {
   const inPackage = isDrawn(item) || item.kind === "hook";
-  const missing = inPackage && isNew(item.id) ? " Not in the version on npm yet." : "";
+  const isMissing = item.kind === "template" ? !isOut(item) : inPackage && isNew(item.id);
+  const missing = isMissing ? " Not in the version on npm yet." : "";
   return `[${item.title}](${twinUrl(itemHref(item))}): ${item.description}${missing}`;
 }
 
