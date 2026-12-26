@@ -18,16 +18,24 @@ export const signInHref = "/sign-in";
 /** Where new recovery codes are made. */
 export const newCodesHref = "/settings/two-step";
 
-/** What to have at hand for somebody without any of the ways, and where to write. */
+/**
+ * What to have at hand for somebody without any of the ways, and where to write. Whoever has stolen a
+ * password reads it too: no digits of a card, no birthday, and no mailbox but that of the account.
+ */
 export const support = [
-  "The address of the account, and a mailbox that is yours",
-  "The last bill, or the last four digits of the card",
-  "The name of somebody in your workspace who can speak for you",
+  "The mailbox of the account, where we write first",
+  "A device on which you have signed in before",
+  "Somebody in your workspace who can speak for you",
 ];
 export const supportHref = "/support";
 
 /** The language of the times. */
 export const locale = "en-US";
+
+/** Your server doesn't have to say which one it is. */
+const device = (to: string) => to || "your other device";
+const number = (to: string) =>
+  to ? `the number that ends in ${to}` : "the number of your account";
 
 const left = (tries: number) => (tries === 1 ? "One try is left." : `${tries} tries are left.`);
 
@@ -54,20 +62,20 @@ export const labels = {
   },
   tap: {
     name: "A tap on another device",
-    hint: (to: string) => `On ${to}`,
-    title: (to: string) => `Say yes on ${to}`,
+    hint: (to: string) => `On ${device(to)}`,
+    title: (to: string) => `Say yes on ${device(to)}`,
     description: "It shows three numbers there. Pick the one that stands here.",
-    submit: (to: string) => `Ask ${to}`,
+    submit: (to: string) => `Ask ${device(to)}`,
     /** While nobody has answered yet: said once by a screen reader, after the number. */
-    waiting: (to: string) => `Pick this number on ${to}.`,
+    waiting: (to: string) => `Pick this number on ${device(to)}.`,
     denied: "Somebody said no there. If that wasn’t you, change your password: it is known.",
     expired: "Nobody answered there in time.",
   },
   text: {
     name: "Text message",
-    hint: (to: string) => `To the number that ends in ${to}`,
+    hint: (to: string) => `To ${number(to)}`,
     title: "Get a code by text message",
-    description: (to: string) => `It goes to the number that ends in ${to}.`,
+    description: (to: string) => `It goes to ${number(to)}.`,
     submit: "Send me a code",
     wrong: "That isn’t the code. Look again and type it anew.",
     expired: "This code has run out. Send a new one.",
@@ -76,7 +84,9 @@ export const labels = {
   recovery: {
     name: "Recovery code",
     hint: (left?: number, of?: number) =>
-      left === undefined ? "One of those that you have saved" : `${left} of ${of} left`,
+      left === undefined
+        ? "One of those that you have saved"
+        : `${left}${of === undefined ? "" : ` of ${of}`} left`,
     title: "Enter a recovery code",
     description: "One of those that you saved when you switched this on. Each works once.",
     wrong: "That is none of your codes, or you have used it already.",

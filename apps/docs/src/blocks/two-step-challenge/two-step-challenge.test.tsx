@@ -18,6 +18,7 @@ beforeEach(() => sessionStorage.clear());
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
+  vi.unstubAllGlobals();
   window.history.replaceState(null, "", "/");
 });
 
@@ -134,6 +135,35 @@ describe("the other ways", () => {
     }
   });
 
+  it("say why one has come to its end, also to whom goes away and comes back", async () => {
+    render(<TwoStepChallenge onCheck={checking({ ok: false, triesLeft: 0 })} />);
+    const user = userEvent.setup();
+    await enter(user, "123456{Enter}");
+    expect(await screen.findByText(labels.app.spent)).toBeInTheDocument();
+    await user.click(button(labels.others));
+    await user.click(button(labels.back));
+    expect(button(labels.submit)).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByText(labels.app.spent)).toBeInTheDocument();
+    expect(heading()).toHaveFocus();
+  });
+
+  it("read well when the server says less of them", async () => {
+    const little: TwoStepWay[] = [
+      { id: "a", kind: "app" },
+      { id: "b", kind: "tap" },
+      { id: "c", kind: "text" },
+      { id: "d", kind: "recovery", left: 7 },
+    ];
+    render(<TwoStepChallenge ways={little} onSend={async () => ({ ok: true })} />);
+    const user = userEvent.setup();
+    await user.click(button(labels.others));
+    const rows = screen.getAllByRole("listitem").map((one) => one.textContent);
+    expect(rows.join(" ")).not.toMatch(/undefined|ends in$|ends in [A-Z]|On $/);
+    expect(rows[2]).toContain("7 left");
+    await user.click(button(labels.text.name));
+    expect(document.body).not.toHaveTextContent(/ends in \./);
+  });
+
   it("end with what support asks for, also for whom none is left", async () => {
     render(<TwoStepChallenge ways={only("app")} />);
     const user = userEvent.setup();
@@ -212,6 +242,21 @@ describe("a code", () => {
     expect(onSend).toHaveBeenCalledTimes(1);
     expect(typed()).toBe("");
     expect(button(labels.submit)).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("that wasn't sent is said so, and one that came before still has its field", async () => {
+    const onSend = vi
+      .fn<TwoStepSend>()
+      .mockResolvedValueOnce({ ok: false })
+      .mockResolvedValue({ ok: false, retryAfter: 60 });
+    render(<TwoStepChallenge ways={first("text")} onSend={onSend} />);
+    const user = userEvent.setup();
+    await user.click(button(labels.text.submit));
+    await waitFor(() => expect(said()).toContain(labels.offline));
+    expect(screen.queryByRole("textbox")).toBeNull();
+    await user.click(button(labels.text.submit));
+    expect(await screen.findByText(labels.resend.tooMany)).toBeInTheDocument();
+    expect(boxes()).toHaveLength(6);
   });
 
   it("for recovery is taken as it was printed or read aloud, and tells how many are left", async () => {
@@ -319,6 +364,36 @@ it("says why a passkey led to nothing, in the words of the data file", async () 
   await take(userEvent.setup(), labels.passkey.name);
   await waitFor(() => expect(said()).toContain(labels.passkeyFailures.unsupported));
   expect(passkey.getSignInOptions).not.toHaveBeenCalled();
+});
+
+it("hands the tick over with a passkey, and says when one try was too many", async () => {
+  vi.stubGlobal("navigator", {
+    ...navigator,
+    credentials: { get: async () => ({ id: "key", toJSON: () => ({ id: "key" }) }) },
+  });
+  vi.stubGlobal("PublicKeyCredential", {});
+  const onDone = vi.fn();
+  const onCredential = vi
+    .fn()
+    .mockResolvedValueOnce({ ok: false, retryAfter: 0 })
+    .mockResolvedValue({ ok: true });
+  const passkey = { getSignInOptions: async () => ({ challenge: "AQI" }), onCredential };
+  const one = { ways: first("passkey"), passkey, onDone };
+  const { unmount } = render(<TwoStepChallenge {...one} />);
+  const user = userEvent.setup();
+  await user.click(button(labels.passkey.submit));
+  await waitFor(() => expect(said()).toMatch(/one try too many\. It goes on at/));
+  expect(said()).not.toContain(labels.passkeyFailures.refused);
+  expect(button(labels.passkey.submit)).toHaveAttribute("aria-disabled", "true");
+  unmount();
+  render(<TwoStepChallenge {...one} />);
+  await user.click(tick());
+  await user.click(button(labels.passkey.submit));
+  await waitFor(() => expect(onDone.mock.calls).toEqual([["/"]]));
+  expect(onCredential.mock.calls.map(([, , values]) => values)).toEqual([
+    { way: "key", remember: false },
+    { way: "key", remember: true },
+  ]);
 });
 
 it("says that it is a sample", async () => {

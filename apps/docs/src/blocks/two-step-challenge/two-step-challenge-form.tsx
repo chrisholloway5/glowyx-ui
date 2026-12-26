@@ -139,8 +139,15 @@ export interface TwoStepChallengeFormProps {
   onCheck?: TwoStepCheck | undefined;
   onSend?: TwoStepSend | undefined;
   onTap?: TwoStepTap | undefined;
-  /** For the ways that are a passkey: what `usePasskey` needs from your server. */
-  passkey?: Pick<UsePasskeyOptions, "getSignInOptions" | "onCredential"> | undefined;
+  /** For the ways that are a passkey: what `usePasskey` needs from your server, which also gets the tick. */
+  passkey?:
+    | {
+        getSignInOptions?: UsePasskeyOptions["getSignInOptions"];
+        onCredential: (
+          ...given: [...Parameters<UsePasskeyOptions["onCredential"]>, values: Chosen]
+        ) => ReturnType<UsePasskeyOptions["onCredential"]>;
+      }
+    | undefined;
   /** Takes people on, with a path of this site. Default: loads that page. */
   onDone?: ((path: string) => void) | undefined;
   /** How many digits a code has. */
@@ -292,7 +299,9 @@ export function TwoStepChallengeForm({
       holdOnSuccess: onCheck !== undefined || onTap !== undefined,
     },
   );
-  const { waiting, time } = useWaitUntil(ask.retryAt, locale);
+  const [keyRetryAt, setKeyRetryAt] = useState<number | null>(null);
+  const retryAt = way?.kind === "passkey" ? keyRetryAt : ask.retryAt;
+  const { waiting, time } = useWaitUntil(retryAt, locale);
   useGoneOn(ask.pending && !ask.done, ask.reset);
 
   /** The first text message of a way. Those after it are the business of AuthResend. */
@@ -300,30 +309,46 @@ export function TwoStepChallengeForm({
     async ({ id }, options): Promise<FormResult> => {
       const answer = await (onSend ?? pretendToSend)({ way: id }, options);
       if (answer.ok) return answer;
-      return { ...answer, message: answer.message ?? labels.resend.tooMany };
+      const isTooMany = answer.retryAfter !== undefined;
+      // One that came before is still good, so its field has to be there.
+      if (isTooMany) setSent((last) => [...last, id]);
+      const message = answer.message ?? (isTooMany ? labels.resend.tooMany : undefined);
+      return { ok: false, message };
     },
     { onDone: (_, { id }) => setSent((last) => [...last, id]), offlineMessage: labels.offline },
   );
   const isSent = way?.sent || sent.includes(way?.id ?? "");
 
-  const place = useRef<string | null>(null);
+  /** The way that was begun last, while somebody is still there. */
+  const place = useRef<TwoStepWay | null>(null);
   const keys = usePasskey({
     getSignInOptions: passkey?.getSignInOptions,
-    onCredential: async (credential, action) => {
-      const answer = await passkey?.onCredential(credential, action);
+    onCredential: async (credential, action): Promise<FormResult> => {
+      const one = place.current;
       // Whoever has taken another way meanwhile stays there.
-      if (place.current === "passkey" && (!answer || answer.ok)) leave(path);
-      return answer;
+      if (one?.kind !== "passkey") return { ok: false, canceled: true };
+      const values = { way: one.id, remember };
+      const answer = (await passkey?.onCredential(credential, action, values)) ?? { ok: true };
+      if (answer.ok) {
+        if (place.current === one) leave(path);
+        return answer;
+      }
+      const retryAfter = secondsToWait(answer.retryAfter);
+      if (!retryAfter) return answer;
+      setKeyRetryAt(Date.now() + retryAfter * 1000);
+      // Below the button it says when it goes on, and not that this passkey is no good.
+      return { ...answer, canceled: !answer.message };
     },
     labels: labels.passkeyFailures,
   });
 
   const begin = (one: TwoStepWay) => {
     setIsSample(false);
-    place.current = one.kind;
+    place.current = one;
     if (one.kind === "text") first.submit(one);
     else if (one.kind === "tap") ask.submit(one);
     else if (one.kind === "passkey") {
+      setKeyRetryAt(null);
       if (passkey) keys.signIn();
       else setIsSample(true);
     }
@@ -342,7 +367,8 @@ export function TwoStepChallengeForm({
   /** Away from a way. What is under way there is dropped, and what is typed stays for who comes back. */
   const show = (view: "way" | "others" | "help") => {
     place.current = null;
-    ask.reset();
+    // Why a way has come to its end is still true for whoever comes back to it.
+    if (!isDead) ask.reset();
     first.reset();
     setNumber(null);
     setIsSample(false);
@@ -369,7 +395,7 @@ export function TwoStepChallengeForm({
   ]
     .filter(Boolean)
     .join(" ");
-  const said = isSample ? sampleNote : ask.retryAt !== null && !waiting ? labels.goOn : "";
+  const said = isSample ? sampleNote : retryAt !== null && !waiting ? labels.goOn : "";
   const notice = (
     // Below the button, so that nothing slides under a finger that presses again.
     <AuthNotice tone={problem ? "error" : "info"} toneLabel={problem ? labels.error : undefined}>
@@ -416,7 +442,9 @@ export function TwoStepChallengeForm({
         pressed.current = true;
       }}
       onFormSubmit={() => {
-        if (!waiting && !isDead) ask.submit(one);
+        if (waiting || isDead) return;
+        first.reset();
+        ask.submit(one);
       }}
       className="gap-4"
     >

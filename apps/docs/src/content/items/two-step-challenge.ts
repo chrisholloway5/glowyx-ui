@@ -30,14 +30,14 @@ export default {
       text: "Nobody is signed in before your server has seen the second step. Until then keep only that the password was right, for a few minutes. Count wrong codes for the account and over all of its ways, take each code once, and keep recovery codes as hashes. They reach you in capitals, without dashes and spaces.",
     },
     {
-      text: "`onTap` asks another device. Call `show` with a number that only this page has, and offer it there among others: whoever gets a question that they didn't cause can't say yes by accident. Answer once something was pressed there, and take the question back when `signal` is aborted:",
+      text: "`onTap` asks another device. Call `show` with a number that only this page has, and offer it there among others: whoever gets a question that they didn't cause can't say yes by accident. After a no, ask that device nothing more for this sign-in, or somebody with the password goes on until a tired owner says yes. Answer once something was pressed there, and take the question back when `signal` is aborted:",
       code: 'onTap={async ({ way, remember }, { signal, show }) => {\n  const { id, number } = await askDevice(way, { signal });\n  show(number);\n  signal.addEventListener("abort", () => takeBack(id));\n  const said = await waitForAnswer(id, { signal });\n  if (said === "yes") return { ok: true };\n  return said === "no" ? { ok: false, denied: true } : { ok: false, expired: true };\n}}',
     },
     {
-      text: "`remember` is off at first. If somebody ticks it, give this browser a secret of its own that you can take back, and end it with a new password. `rememberDays={0}` takes the tick away, and the last digit then sends the code. A recovery code never comes with it.",
+      text: "`remember` is off at first. If somebody ticks it, give this browser a secret of its own that you can take back, and end it with a new password. For a passkey it is the third thing that `onCredential` gets: `(credential, action, { way, remember })`. `rememberDays={0}` takes the tick away, and the last digit then sends the code. A recovery code never comes with it.",
     },
     {
-      text: "After a recovery code answer with how many are `left`, and people are told before they go on. `support` is what they need when no way is left, and `supportHref` where they write; what support asks for has to be harder to know than the password.",
+      text: "After a recovery code answer with how many are `left`, and people are told before they go on. `support` is what they need when no way is left, and `supportHref` where they write. That way is the one that thieves take: ask for nothing that stands on a bill or a card, write to the account's own mailbox, and wait a day for a no.",
       code: "return { ok: true, data: { left: 6 } };",
     },
     {
