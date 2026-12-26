@@ -23,21 +23,26 @@ export interface ListedOrder extends Omit<ShopOrder, "lines" | "customer" | "add
 }
 
 /** The chairs of 2024 are no longer made. */
-const gone = new Set(["dining-chair-moss"]);
+const isGone = ({ placedAt }: ShopOrder, { variantId }: ShopOrderLine) =>
+  placedAt < "2025" && variantId === "dining-chair-moss";
 
 /** The newest first. All of them, or the first page with `total` and `onFind`. */
 export const orders: readonly ListedOrder[] = sampleOrders
   .filter(({ customer }) => !customer.guest)
-  .map(({ customer: _, addresses: __, shop: ___, ...order }) =>
-    order.placedAt < "2025"
-      ? {
-          ...order,
-          lines: order.lines.map((line) =>
-            gone.has(line.variantId) ? { ...line, gone: true } : line,
-          ),
-        }
-      : order,
-  );
+  .map((order) => ({
+    number: order.number,
+    placedAt: order.placedAt,
+    status: order.status,
+    lines: order.lines.map((line) => (isGone(order, line) ? { ...line, gone: true } : line)),
+    shipments: order.shipments,
+    returns: order.returns,
+    currency: order.currency,
+    amounts: order.amounts,
+    payment: order.payment,
+    pickup: order.pickup,
+    arrives: order.arrives,
+    returnBy: order.returnBy,
+  }));
 
 /**
  * Where people go for what they can do with an order. `{number}` is the order's. What has no address isn't

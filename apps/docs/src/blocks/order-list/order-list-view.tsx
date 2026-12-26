@@ -144,7 +144,9 @@ export function OrderListView({
     [ownYears, orders, timeZone],
   );
 
-  const moment = now ?? Date.now();
+  // The clock of the visitor, read once, so that a list which is drawn again doesn't change by itself.
+  const [opened] = useState(() => Date.now());
+  const moment = now ?? opened;
   const time = (at: InstantLike) =>
     formatDate(toWallTime(at, timeZone), {
       locale,
