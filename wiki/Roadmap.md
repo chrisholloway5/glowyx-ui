@@ -25,7 +25,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for 0.3.0 | With what is being made | Goal | Planned for |
 |:---|---:|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | 417 | 599 | 621 | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | 417 | 600 | 621 | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | 0 | 1 | 1 | 10 or more | 0.3.0 |
 | **Icons**, each counted once. Every one comes in five styles, so 1,245 icons are 6,225 drawings | 1,245 | 1,245 | **7,131** | 10,000 or more | 0.5.0 |
 | **Fonts** | 130 | 130 | 533 | 500 or more | 0.3.0 |
@@ -162,14 +162,14 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**Ready so far, and not released yet: 182 more React components, 1 more whole template, 24 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 183 more React components, 1 more whole template, 24 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
 | [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 580 | 164 | Each with a live preview, its code, its props and accessibility notes |
 | The same in every variant, size and state | 27,326 | 7,142 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
-| [Sections](https://glowyx-ui.com/docs/blocks/) | 19 | 18 | Parts of a page and whole pages, to copy |
+| [Sections](https://glowyx-ui.com/docs/blocks/) | 20 | 19 | Parts of a page and whole pages, to copy |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 660 | 24 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>

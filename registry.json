@@ -6922,6 +6922,30 @@
       ]
     },
     {
+      "name": "not-found-page",
+      "type": "registry:block",
+      "title": "Page Not Found",
+      "description": "Says the address leads nowhere, guesses what was meant and offers a search.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page-address.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/not-found-page/not-found-page-guess.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "page-intro-plain",
       "type": "registry:block",
       "title": "Page Opening",

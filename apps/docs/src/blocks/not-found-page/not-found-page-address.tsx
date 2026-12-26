@@ -159,10 +159,13 @@ export function NotFoundPageWay({
         <button
           type="button"
           onClick={() => history.back()}
-          className={buttonVariants({ variant: "ghost" })}
+          className={cn(
+            buttonVariants({ variant: "ghost" }),
+            "@max-2xl:h-auto @max-2xl:min-h-10 @max-2xl:whitespace-normal @max-2xl:py-2 @max-2xl:text-start",
+          )}
         >
           <ArrowLeftIcon className="rtl:-scale-x-100" />
-          {labels.back}
+          <span className="min-w-0 wrap-anywhere">{labels.back}</span>
         </button>
       )}
       {from && report && (

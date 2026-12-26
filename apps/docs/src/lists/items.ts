@@ -714,6 +714,7 @@ import navRailItem from "../content/items/nav-rail.ts";
 import navbarItem from "../content/items/navbar.ts";
 import navigationMenuItem from "../content/items/navigation-menu.ts";
 import nearControlItem from "../content/items/near-control.ts";
+import notFoundPageItem from "../content/items/not-found-page.ts";
 import notificationListItem from "../content/items/notification-list.ts";
 import numberFieldItem from "../content/items/number-field.ts";
 import numberPadItem from "../content/items/number-pad.ts";
@@ -1873,6 +1874,7 @@ export const items = listOf(
   heroScreenBelowItem,
   legalPageItem,
   logosRowItem,
+  notFoundPageItem,
   pageIntroPlainItem,
   pricingCardsItem,
   pricingTableItem,

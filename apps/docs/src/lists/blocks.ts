@@ -46,6 +46,10 @@ export const blocks = {
     import("../blocks/legal-page/legal-page.tsx").then((file) => ({ default: file.LegalPage })),
   "logos-row": () =>
     import("../blocks/logos-row/logos-row.tsx").then((file) => ({ default: file.LogosRow })),
+  "not-found-page": () =>
+    import("../blocks/not-found-page/not-found-page.tsx").then((file) => ({
+      default: file.NotFoundPage,
+    })),
   "page-intro-plain": () =>
     import("../blocks/page-intro-plain/page-intro-plain.tsx").then((file) => ({
       default: file.PageIntroPlain,
