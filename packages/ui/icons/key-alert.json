@@ -1,0 +1,14 @@
+{
+  "id": "key-alert",
+  "title": "Key with alert",
+  "category": "security",
+  "tags": [
+    "access key warning",
+    "access key problem",
+    "access key error",
+    "check access key",
+    "credential warning",
+    "credential problem"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-alert" }]
+}

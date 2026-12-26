@@ -1,0 +1,9 @@
+{
+  "title": "Key with room for a badge",
+  "shapes": [
+    { "role": "body", "circle": [6.75, 17.25, 4.5] },
+    { "role": "dot", "circle": [6.75, 17.25, 1.25] },
+    { "role": "line", "points": [[10, 14], [20.25, 3.75], [21.75, 5.25]] },
+    { "role": "line", "line": [17.25, 6.75, 19.5, 9] }
+  ]
+}

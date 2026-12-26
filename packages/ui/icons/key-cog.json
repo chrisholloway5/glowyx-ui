@@ -1,0 +1,14 @@
+{
+  "id": "key-cog",
+  "title": "Key settings",
+  "category": "security",
+  "tags": [
+    "access key settings",
+    "configure access key",
+    "manage access key",
+    "access key options",
+    "credential settings",
+    "configure credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-gear" }]
+}

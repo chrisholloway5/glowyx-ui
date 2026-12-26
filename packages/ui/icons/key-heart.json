@@ -1,0 +1,14 @@
+{
+  "id": "key-heart",
+  "title": "Key with heart",
+  "category": "security",
+  "tags": [
+    "loved access key",
+    "liked access key",
+    "access key wishlist",
+    "health access key",
+    "loved credential",
+    "liked credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-heart" }]
+}

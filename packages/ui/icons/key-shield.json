@@ -1,0 +1,14 @@
+{
+  "id": "key-shield",
+  "title": "Key with shield",
+  "category": "security",
+  "tags": [
+    "access key protection",
+    "safe access key",
+    "access key security",
+    "insured access key",
+    "credential protection",
+    "safe credential"
+  ],
+  "shapes": [{ "part": "key-beside" }, { "part": "badge-shield" }]
+}
