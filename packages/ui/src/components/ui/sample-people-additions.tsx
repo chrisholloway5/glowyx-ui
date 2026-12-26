@@ -230,7 +230,7 @@ export const SocialPersonLine = forwardRef<HTMLSpanElement, SocialPersonLineProp
   function SocialPersonLine({ person, detail, ...props }, ref) {
     if (detail !== "handle") return <PersonLine ref={ref} {...{ person, detail }} {...props} />;
     // PersonLine knows no handles. Here one stands in the place of the team.
-    const team = person?.handle && `@${person.handle}`;
+    const team = person?.handle ? `@${person.handle}` : "";
     return <PersonLine ref={ref} person={person && { ...person, team }} detail="team" {...props} />;
   },
 );
