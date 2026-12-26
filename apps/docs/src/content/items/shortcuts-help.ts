@@ -77,6 +77,12 @@ const keysProps: PropDocs<ShortcutKeysOwnProps> = {
     description:
       'Required. The shortcut, written as for useHotkey: "mod+shift+p", "g then h", or several that do the same.',
   },
+  system: {
+    type: '"auto" | "apple" | "other"',
+    default: '"auto"',
+    description:
+      "Whose keys it draws: those of the reader's system, or always those of a Mac, or of the others.",
+  },
   labels: {
     type: "Partial<ShortcutKeysLabels>",
     description:
@@ -119,7 +125,7 @@ export default {
     {
       id: "systems",
       title: "Mac and the others",
-      text: "`mod` is ⌘ on Apple's systems and Ctrl elsewhere. A server can't know which, so it writes Ctrl, and a Mac shows its own keys once the page has woken up. In the dialog they are right from the first moment.",
+      text: "`mod` is ⌘ on Apple's systems and Ctrl elsewhere. A server can't know which, so it writes Ctrl, and a Mac shows its own keys once the page has woken up. In the dialog they are right from the first moment. A `ShortcutKeys` in a line of text gets a little narrower then. Where that must not be, or to show the keys of both, set `system`: your server can read it from the request's `User-Agent`.",
     },
     {
       id: "touch",

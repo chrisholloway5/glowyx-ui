@@ -457,6 +457,10 @@
       "types": "./dist/components/ui/command.d.ts",
       "default": "./dist/components/ui/command.js"
     },
+    "./command-palette": {
+      "types": "./dist/components/ui/command-palette.d.ts",
+      "default": "./dist/components/ui/command-palette.js"
+    },
     "./command-snippet": {
       "types": "./dist/components/ui/command-snippet.d.ts",
       "default": "./dist/components/ui/command-snippet.js"
@@ -1513,6 +1517,10 @@
       "types": "./dist/components/ui/pull-quote.d.ts",
       "default": "./dist/components/ui/pull-quote.js"
     },
+    "./pull-to-refresh": {
+      "types": "./dist/components/ui/pull-to-refresh.d.ts",
+      "default": "./dist/components/ui/pull-to-refresh.js"
+    },
     "./pulse-ring": {
       "types": "./dist/components/effects/pulse-ring.d.ts",
       "default": "./dist/components/effects/pulse-ring.js"
@@ -1788,6 +1796,10 @@
     "./shimmer-text": {
       "types": "./dist/components/effects/shimmer-text.d.ts",
       "default": "./dist/components/effects/shimmer-text.js"
+    },
+    "./shortcuts-help": {
+      "types": "./dist/components/ui/shortcuts-help.d.ts",
+      "default": "./dist/components/ui/shortcuts-help.js"
     },
     "./show-more": {
       "types": "./dist/components/ui/show-more.d.ts",

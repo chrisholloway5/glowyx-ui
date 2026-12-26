@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->445 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->448 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->102 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -14,7 +14,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Dates and times](#dates-and-times) (21) ·
 [Data display](#data-display) (33) ·
 [Media](#media) (26) ·
-[Navigation](#navigation) (28) ·
+[Navigation](#navigation) (31) ·
 [Layout](#layout) (17) ·
 [Overlays](#overlays) (19) ·
 [Feedback](#feedback) (29) ·
@@ -222,6 +222,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Breadcrumbs Menu](https://glowyx-ui.com/docs/components/breadcrumbs-menu/) | A trail that folds its middle into a menu when there is no room, and fits a phone. |
 | [Collapsible](https://glowyx-ui.com/docs/components/collapsible/) | One section that opens and closes from a trigger. |
 | [Command](https://glowyx-ui.com/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
+| [Command Palette](https://glowyx-ui.com/docs/components/command-palette/) | Opens over an app at a key press to find a page or run a command. |
 | [Load More](https://glowyx-ui.com/docs/components/load-more/) | Brings the next entries of a long list, by a button or as people reach the end. |
 | [Menubar](https://glowyx-ui.com/docs/components/menubar/) | File, Edit, View: a row of menus for apps that work like a desktop program. |
 | [Mobile Nav](https://glowyx-ui.com/docs/components/mobile-nav/) | A website's navigation on a phone: a menu button and a panel with every link. |
@@ -234,6 +235,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Pager](https://glowyx-ui.com/docs/components/pager/) | Pages through a list from numbers alone: buttons, range, page size, phone form. |
 | [Pagination](https://glowyx-ui.com/docs/components/pagination/) | Links to the pages of a long list, with the current page marked. |
 | [Previous and Next](https://glowyx-ui.com/docs/components/previous-next/) | Links at the end of an article to the one before and the one after. |
+| [Pull to Refresh](https://glowyx-ui.com/docs/components/pull-to-refresh/) | Pull a list down to fetch what is new, with a button that does the same. |
+| [Shortcuts Help](https://glowyx-ui.com/docs/components/shortcuts-help/) | A dialog that lists an app's keyboard shortcuts, opened with the question mark. |
 | [Sidebar](https://glowyx-ui.com/docs/components/sidebar/) | The side of an app: opens, folds to icons, can be resized, and is a drawer on phones. |
 | [Site Footer](https://glowyx-ui.com/docs/components/site-footer/) | The end of a website: groups of links, brand, small print and settings. |
 | [Skip Link](https://glowyx-ui.com/docs/components/skip-link/) | Lets keyboard users jump past the navigation, straight to the page's content. |

@@ -165,6 +165,7 @@ import colorSwatchPickerItem from "../content/items/color-swatch-picker.ts";
 import columnMatchItem from "../content/items/column-match.ts";
 import comboboxItem from "../content/items/combobox.ts";
 import commandItem from "../content/items/command.ts";
+import commandPaletteItem from "../content/items/command-palette.ts";
 import commandSnippetItem from "../content/items/command-snippet.ts";
 import commentItem from "../content/items/comment.ts";
 import commitGraphItem from "../content/items/commit-graph.ts";
@@ -681,6 +682,7 @@ import promptQueueItem from "../content/items/prompt-queue.ts";
 import promptTemplateItem from "../content/items/prompt-template.ts";
 import promptTemplatePartsItem from "../content/items/prompt-template-parts.ts";
 import pullQuoteItem from "../content/items/pull-quote.ts";
+import pullToRefreshItem from "../content/items/pull-to-refresh.ts";
 import pulseRingItem from "../content/items/pulse-ring.ts";
 import pyramidDiagramItem from "../content/items/pyramid-diagram.ts";
 import pyramidLayersItem from "../content/items/pyramid-layers.ts";
@@ -777,6 +779,7 @@ import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import shopQueryItem from "../content/items/shop-query.ts";
+import shortcutsHelpItem from "../content/items/shortcuts-help.ts";
 import showMoreItem from "../content/items/show-more.ts";
 import sidebarItem from "../content/items/sidebar.ts";
 import sidenoteItem from "../content/items/sidenote.ts";
@@ -1241,6 +1244,7 @@ export const items = listOf(
   breadcrumbsMenuItem,
   collapsibleItem,
   commandItem,
+  commandPaletteItem,
   loadMoreItem,
   menubarItem,
   mobileNavItem,
@@ -1253,6 +1257,8 @@ export const items = listOf(
   pagerItem,
   paginationItem,
   previousNextItem,
+  pullToRefreshItem,
+  shortcutsHelpItem,
   sidebarItem,
   siteFooterItem,
   skipLinkItem,

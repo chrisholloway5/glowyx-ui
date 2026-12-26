@@ -1961,6 +1961,18 @@
       ]
     },
     {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "Opens over an app at a key press to find a page or run a command.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "load-more",
       "type": "registry:ui",
       "title": "Load More",
@@ -2102,6 +2114,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/previous-next.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pull-to-refresh",
+      "type": "registry:ui",
+      "title": "Pull to Refresh",
+      "description": "Pull a list down to fetch what is new, with a button that does the same.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pull-to-refresh.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shortcuts-help",
+      "type": "registry:ui",
+      "title": "Shortcuts Help",
+      "description": "A dialog that lists an app's keyboard shortcuts, opened with the question mark.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/shortcuts-help.tsx",
           "type": "registry:ui"
         }
       ]

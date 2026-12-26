@@ -56,6 +56,11 @@ export interface ShortcutKeysLabels {
 export interface ShortcutKeysOwnProps {
   /** The shortcut, as `useHotkey` takes it: `"mod+shift+p"`, `"g then h"`, or several that do the same. */
   keys: string | readonly string[];
+  /**
+   * Whose keys it draws. A server can't tell without a request at hand, writes those of `other`, and a
+   * Mac changes them once the page has woken up. Default `"auto"`.
+   */
+  system?: "auto" | "apple" | "other" | undefined;
   /** The words between the keys, and the names of the keys, for another language. */
   labels?: Partial<ShortcutKeysLabels> | undefined;
 }
@@ -107,18 +112,16 @@ function wordsOf(step: string, apple: boolean, names: ShortcutKeysLabels["names"
   );
 }
 
-/** Whether this is one of Apple's systems. A server can't know, and writes the keys of the others. */
-const useApple = () => useHydrated() && isApple();
-
 /**
  * A keyboard shortcut in keys: ⌘ ⇧ P on Apple's systems, Ctrl Shift P elsewhere. A screen reader says
  * "Command, Shift, P". It shows the keys and binds nothing.
  */
 export const ShortcutKeys = forwardRef<HTMLElement, ShortcutKeysProps>(function ShortcutKeys(
-  { keys, labels, ...props },
+  { keys, system = "auto", labels, ...props },
   ref,
 ) {
-  const apple = useApple();
+  const hydrated = useHydrated();
+  const apple = system === "auto" ? hydrated && isApple() : system === "apple";
   const { or = "or", then = "then", names } = labels ?? {};
   const all = listOf(keys);
   const between = (word: string) => (

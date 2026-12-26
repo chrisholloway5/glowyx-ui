@@ -88,6 +88,15 @@ describe("ShortcutKeys", () => {
     expect(error).not.toHaveBeenCalled();
     act(() => root.unmount());
   });
+
+  it("has the keys of the system it is told, also on a server and on another one", () => {
+    const box = document.createElement("div");
+    box.innerHTML = renderToString(<ShortcutKeys system="apple" keys="mod+k" />);
+    expect(read(box)).toEqual({ seen: "⌘K", said: "Command, K" });
+    onMac();
+    render(<ShortcutKeys system="other" data-testid="keys" keys="mod+k" />);
+    expect(read(screen.getByTestId("keys"))).toEqual({ seen: "CtrlK", said: "Control, K" });
+  });
 });
 
 describe("ShortcutsHelp", () => {
