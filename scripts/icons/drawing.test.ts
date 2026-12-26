@@ -19,7 +19,7 @@ describe("a drawing's file", () => {
       expect.stringContaining('"colour" isn\'t a field'),
       '"id" must be the file\'s name, "x"',
       expect.stringContaining('"title" says what the icon shows'),
-      expect.stringContaining('the category "stuff" doesn\'t exist: use ai, arrows'),
+      expect.stringContaining('the category "stuff" doesn\'t exist: use accessibility, ai'),
       expect.stringContaining("2 tags: give four to ten"),
       'the tag "One" should be plain words in small letters',
     ]);
