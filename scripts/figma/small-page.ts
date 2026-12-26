@@ -1,11 +1,14 @@
 /** Pages as the reader gives them, written by hand, for the tests of what is made of them. */
 import type { KitVariable } from "../../apps/figma/src/kit.ts";
 import type { Token } from "../theme/tokens.ts";
+import { Drafter } from "./draft.ts";
 import { type Dyes, makeDyes } from "./dyes.ts";
 import type { PseudoBox, Reading } from "./open.ts";
 import { MAPPED, PROPS, type Prop } from "./page/props.ts";
 import type { RawBox, RawLabel, RawShape, RawText, Rect, Styles } from "./page/read.ts";
 import { Palette } from "./paints.ts";
+import { Placer } from "./place.ts";
+import { makeBench, Ruler, settle } from "./try.ts";
 
 type Said = Partial<Record<Prop | `said-${(typeof MAPPED)[number]}`, string>>;
 
@@ -204,3 +207,21 @@ export const lengthsOf = (name: string, prop: Prop, coat: 0 | 1 = 0): readonly [
   const [a, b] = smallDyes.coats[coat].sizes;
   return [{ [prop]: a[`--${name}`] ?? "" }, { [prop]: b[`--${name}`] ?? "" }];
 };
+
+/** Makes layers of an element, tries them in the stand-in, and says which frames had to give up their layout. */
+export async function layersOf(from: SmallPage, root: RawBox, more: Partial<Reading> = {}) {
+  const odd: string[] = [];
+  const say = (what: string) => void odd.push(what);
+  const drafter = new Drafter({
+    reading: from.reading(root, more),
+    palette: smallPalette(),
+    odd: say,
+  });
+  const [draft] = drafter.draft(root, true);
+  if (draft?.is !== "box") throw new Error("nothing to draw");
+  const node = { ...new Placer(drafter, say).root(draft), x: 0, y: 0 };
+  const ruler = new Ruler();
+  ruler.note(node);
+  const { kit, gave } = await settle(await makeBench(ruler), node);
+  return { kit, gave, odd, pictures: [...drafter.pictures.values()] };
+}

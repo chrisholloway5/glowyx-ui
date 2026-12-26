@@ -1,31 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { KitFrame, KitNode } from "../../apps/figma/src/kit.ts";
-import { Drafter } from "./draft.ts";
-import type { Reading } from "./open.ts";
 import type { RawBox, RawKid, RawShape, RawText, Rect, Turned } from "./page/read.ts";
-import { Placer } from "./place.ts";
-import { type Drawn, SmallPage, smallPalette } from "./small-page.ts";
-import { makeBench, Ruler, settle } from "./try.ts";
+import { type Drawn, layersOf, SmallPage } from "./small-page.ts";
 
 const page = () => new SmallPage();
-
-/** Makes layers of an element, tries them in the stand-in, and says which frames had to give up their layout. */
-async function layersOf(from: SmallPage, root: RawBox, more: Partial<Reading> = {}) {
-  const odd: string[] = [];
-  const say = (what: string) => void odd.push(what);
-  const drafter = new Drafter({
-    reading: from.reading(root, more),
-    palette: smallPalette(),
-    odd: say,
-  });
-  const [draft] = drafter.draft(root, true);
-  if (draft?.is !== "box") throw new Error("nothing to draw");
-  const node = { ...new Placer(drafter, say).root(draft), x: 0, y: 0 };
-  const ruler = new Ruler();
-  ruler.note(node);
-  const { kit, gave } = await settle(await makeBench(ruler), node);
-  return { kit, gave, odd, pictures: [...drafter.pictures.values()] };
-}
 const frame = (node: KitNode | undefined): KitFrame => {
   if (node?.kind !== "frame") throw new Error(`a ${node?.kind} is no frame`);
   return node;
