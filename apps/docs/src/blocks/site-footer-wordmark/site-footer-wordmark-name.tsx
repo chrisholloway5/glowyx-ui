@@ -3,7 +3,7 @@
 import { cn } from "cn";
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 
-// Physical sides: left-[calc(…)]. The letters are placed by where their ink begins, whichever way they are read.
+// Physical sides: left-[calc(0.75cqi-var(--left)*1em)]. The letters are placed by where their ink begins, whichever way they are read.
 
 /** In ems: from where to where the letters have ink, without the empty edge that each one brings. */
 interface Ink {
@@ -22,7 +22,7 @@ const letters: readonly [RegExp, number][] = [
   [/[mwMW@&ШЩЖЮЫФМшщжюыфмώω]/, 0.92],
   [/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]/, 1.02],
   [/\p{Lu}/u, 0.72],
-  [/./su, 0.59],
+  [/^/, 0.59],
 ];
 /** These stand on a line, and stay readable when a little of their feet is cut off. Others have dots there, or a stroke. */
 const standing = /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{N}\p{P}\p{S}\s]*$/u;
