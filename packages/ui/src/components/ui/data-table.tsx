@@ -788,10 +788,14 @@ export const DataTableHeader = forwardRef<HTMLElement, DataTableHeaderProps>(
         ref={ref}
         {...props}
         className={cn(
+          // A light that goes along below the header. A header that stays has a place of its own already.
+          // Its box is always there: one that comes makes a browser give the line below the header to it,
+          // and all rows move by a pixel in Safari. Sticky with no edge stays where it is, as relative does,
+          // which Safari doesn't know on a header.
+          // Nor may Safari take it for the place that people read: they would go down with each new row.
+          "[:where(&)]:sticky [overflow-anchor:none] after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:z-1 after:h-0.5 after:content-['']",
           isLoading &&
             entries.length > 0 && [
-              // A light that goes along below the header. A header that stays has a place of its own already.
-              "[:where(&)]:relative after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:z-1 after:h-0.5 after:content-['']",
               "after:bg-size-[40%_100%] after:bg-linear-to-r after:from-transparent after:via-primary after:to-transparent after:bg-no-repeat",
               "after:animate-[glowyx-data-table_1.2s_ease-in-out_infinite] motion-reduce:after:animate-none motion-reduce:after:bg-size-[100%_100%] motion-reduce:after:opacity-60",
               "forced-colors:after:bg-[Highlight]",

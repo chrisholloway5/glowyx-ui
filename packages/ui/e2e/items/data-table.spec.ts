@@ -134,9 +134,8 @@ test("keeps its place while it loads", async ({ page }) => {
   await press("again");
   await expect(body).toHaveCSS("opacity", "0.6");
   const again = await place();
-  // Half of a line counts to the header or to the rows, as the browser likes.
-  expect(Math.abs(again.top - ready.top)).toBeLessThan(1);
-  expect(Math.abs(again.height - ready.height)).toBeLessThan(1);
+  expect(again.top).toBeCloseTo(ready.top, 1);
+  expect(again.height).toBeCloseTo(ready.height, 1);
   const light = await table(page, "States")
     .locator("thead")
     .evaluate((el) => {
@@ -165,11 +164,12 @@ test("the focus stays near when the button it was on goes", async ({ page }) => 
   await open(page);
   const states = page.locator("#states");
   const isIn = () => states.evaluate((el) => el.contains(document.activeElement));
-  await states.getByRole("button", { name: "search", exact: true }).click();
+  // All by keyboard: after a click Firefox shows no focus, and one that doesn't show isn't handed on.
+  await states.getByRole("button", { name: "search", exact: true }).press("Enter");
   await states.getByRole("button", { name: "Clear filters" }).press("Enter");
   await expect(table(page, "States").locator("tbody tr")).toHaveCount(5);
   expect(await isIn()).toBe(true);
-  await states.getByRole("button", { name: "error", exact: true }).click();
+  await states.getByRole("button", { name: "error", exact: true }).press("Enter");
   await states.getByRole("button", { name: "Try again" }).press("Enter");
   await expect(states.getByRole("alert")).toHaveCount(0);
   expect(await isIn()).toBe(true);
