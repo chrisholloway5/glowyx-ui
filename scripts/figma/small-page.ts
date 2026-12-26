@@ -40,6 +40,7 @@ const plain: Said = {
   "text-transform": "none",
   "text-decoration-line": "none",
   "white-space": "normal",
+  "text-wrap-style": "auto",
   "writing-mode": "horizontal-tb",
   filter: "none",
   "backdrop-filter": "none",

@@ -50,6 +50,7 @@ export const PROPS = [
   "text-decoration-thickness",
   "text-underline-offset",
   "white-space",
+  "text-wrap-style",
   "text-overflow",
   "-webkit-line-clamp",
   "writing-mode",

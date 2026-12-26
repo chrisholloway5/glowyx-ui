@@ -141,10 +141,12 @@ describe("where a plan has modes and pages enough", () => {
   });
 
   it("lets a text that is as wide as its frame grow with its words", async () => {
-    const text = words("Hello there", { width: 60, height: 41, across: "FIXED", lines: 2 });
+    const size = { width: 60, height: 41, across: "FIXED" } as const;
+    const text = words("Hello there", { ...size, lines: 2, wrap: "BALANCE" });
     const { document } = await made({}, only(button([text])));
     const [node] = marked(document, "set:card").children as unknown as StandInText[];
     expect([node?.width, node?.textAutoResize]).toEqual([60, "HEIGHT"]);
+    expect(node?.textWrapStyle).toBe("BALANCE");
   });
 
   it("offers words that are the same in every variant as a property", async () => {

@@ -42,6 +42,7 @@ export interface TextDraft extends Common {
   lines: number;
   cut?: number;
   align?: "CENTER" | "RIGHT";
+  wrap?: "BALANCE" | "PRETTY";
 }
 
 export interface ArtDraft extends Common {
@@ -71,6 +72,11 @@ export interface Drafting {
 }
 
 const NONE: readonly [boolean, boolean, boolean, boolean] = [false, false, false, false];
+/** How words are shared out between the lines, by the sheet's word for it. */
+const wraps: Readonly<Record<string, TextDraft["wrap"]>> = {
+  balance: "BALANCE",
+  pretty: "PRETTY",
+};
 const union = (boxes: readonly Rect[]): Rect => {
   const left = Math.min(...boxes.map(([x]) => x));
   const top = Math.min(...boxes.map(([, y]) => y));
@@ -276,6 +282,7 @@ export class Drafter {
     const ink: Rect = [over ? (room?.[0] ?? x) : x, top, over ? wide : width, height];
     const align = of.of("text-align");
     const right = align === "right" || align === "end";
+    const wrap = wraps[of.of("text-wrap-style")];
     return {
       is: "text",
       // The part it is, and not its words: Figma keeps what was changed on an instance when another
@@ -292,6 +299,7 @@ export class Drafter {
       ...(cut && { cut }),
       ...(align === "center" && { align: "CENTER" as const }),
       ...(right && { align: "RIGHT" as const }),
+      ...(wrap && { wrap }),
     };
   }
 

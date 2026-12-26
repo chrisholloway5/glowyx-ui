@@ -451,7 +451,7 @@ export class Placer {
   }
 
   #text(item: TextDraft, sizing: readonly [Sizing, Sizing], from: Rect): KitText {
-    const { runs, align, lines, cut } = item;
+    const { runs, align, lines, cut, wrap } = item;
     return {
       kind: "text",
       ...this.#base({ ...item, box: sizing[0] === "HUG" ? item.ink : item.box }, sizing, from),
@@ -459,6 +459,7 @@ export class Placer {
       lines,
       ...(align && { align }),
       ...(cut && { cut }),
+      ...(wrap && sizing[0] !== "HUG" && { wrap }),
     };
   }
 

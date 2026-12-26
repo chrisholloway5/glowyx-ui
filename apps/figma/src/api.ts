@@ -249,6 +249,7 @@ export interface TextNode extends PaintedNode {
   textAutoResize: "NONE" | "WIDTH_AND_HEIGHT" | "HEIGHT" | "TRUNCATE";
   textTruncation: "DISABLED" | "ENDING";
   maxLines: number | null;
+  textWrapStyle: "AUTO" | "BALANCE" | "PRETTY" | symbol;
   getRangeAllFontNames(start: number, end: number): FontName[];
   setRangeFontName(start: number, end: number, value: FontName): void;
   setRangeFontSize(start: number, end: number, value: number): void;

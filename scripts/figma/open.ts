@@ -76,8 +76,7 @@ export interface View {
 
 /**
  * The page of a piece in the kit's fonts, with nothing moving, and the reader in it. The page is laid out
- * as Figma will show it: its figures aren't all equally wide, for a plugin can't ask for that, and lines
- * break where they are full, for Figma can't share a heading's words out between its lines.
+ * as Figma will show it: its figures aren't all equally wide, for a plugin can't ask for that.
  */
 export async function openPage(
   browser: Browser,
@@ -87,7 +86,7 @@ export async function openPage(
   const css = `${await fontFiles()}
 :root{--font-sans:Inter;--font-mono:"JetBrains Mono";--font-serif:"Source Serif 4"}
 html body{font-family:Inter;-webkit-font-smoothing:antialiased}
-*,*::before,*::after{font-variant-numeric:normal!important;font-feature-settings:normal!important;text-wrap-style:auto!important}`;
+*,*::before,*::after{font-variant-numeric:normal!important;font-feature-settings:normal!important}`;
   const page = await browser.newPage({
     viewport: { width, height },
     deviceScaleFactor: scale,

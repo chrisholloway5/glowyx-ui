@@ -232,6 +232,7 @@ export class Picture {
       `font:${n(first?.size ?? 12)}px/${line} "${first?.font.family}"`,
       `text-align:${node.textAlignHorizontal.toLowerCase()}`,
       `white-space:${hugs ? "pre" : "pre-wrap"}`,
+      `text-wrap-style:${node.textWrapStyle.toLowerCase()}`,
       ...(cut === 1 ? ["white-space:pre;overflow:hidden;text-overflow:ellipsis"] : []),
       ...(cut && cut > 1
         ? [

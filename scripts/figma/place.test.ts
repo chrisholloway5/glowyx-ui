@@ -381,6 +381,25 @@ describe("words", () => {
     ]);
   });
 
+  it("are shared out between their lines as the sheet says, where they can break", async () => {
+    const from = page();
+    const look = { "text-wrap-style": "balance" };
+    const line = (y: number, width: number): Rect => [0, y, width, 17];
+    const title = from.box([0, 0, 200, 40], { look: { ...look, "said-width": "200px" } }, [
+      {
+        ...from.text("A heading that needs two", [0, 1, 110]),
+        lines: [line(1, 110), line(21, 90)],
+      },
+    ]);
+    const tag = from.box([0, 40, 24, 20], { look }, [from.text("New", [0, 41, 24])]);
+    const row = from.box([0, 40, 60, 20], { look: { ...flex, ...fill } }, [tag]);
+    const { kit } = await layersOf(from, from.box([0, 0, 200, 60], {}, [title, row]));
+    expect(kit.children[0]).toMatchObject({ kind: "text", lines: 2, wrap: "BALANCE" });
+    const [short] = frame(kit.children[1]).children;
+    expect(short).toMatchObject({ kind: "text", across: "HUG" });
+    expect(short).not.toHaveProperty("wrap");
+  });
+
   it("are underlined as the element says that draws the line", async () => {
     const from = page();
     const lined = {

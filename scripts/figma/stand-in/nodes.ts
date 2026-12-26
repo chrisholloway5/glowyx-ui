@@ -890,6 +890,7 @@ export class StandInText extends StandInPainted {
   #resizes: "NONE" | "WIDTH_AND_HEIGHT" | "HEIGHT" | "TRUNCATE" = "WIDTH_AND_HEIGHT";
   #truncates: "DISABLED" | "ENDING" = "DISABLED";
   #most: number | null = null;
+  #wraps: "AUTO" | "BALANCE" | "PRETTY" = "AUTO";
   #references: PropertyReferences | null = null;
 
   constructor(document: Document) {
@@ -1138,6 +1139,14 @@ export class StandInText extends StandInPainted {
         throw new Refused("set_maxLines", "only when textTruncation is ENDING");
     }
     this.#most = value;
+    this.touch();
+  }
+  get textWrapStyle() {
+    return this.#wraps;
+  }
+  set textWrapStyle(value: "AUTO" | "BALANCE" | "PRETTY") {
+    this.#font("set_textWrapStyle");
+    this.#wraps = value;
     this.touch();
   }
   get componentPropertyReferences(): PropertyReferences | null {
