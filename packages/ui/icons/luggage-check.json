@@ -1,0 +1,20 @@
+{
+  "id": "luggage-check",
+  "title": "Luggage with check",
+  "category": "travel",
+  "tags": [
+    "baggage check",
+    "suitcase done",
+    "approved suitcase",
+    "confirmed suitcase",
+    "suitcase complete",
+    "baggage done",
+    "counter",
+    "airport",
+    "tag"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-check", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

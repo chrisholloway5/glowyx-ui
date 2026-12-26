@@ -1,0 +1,17 @@
+{
+  "id": "luggage-plus",
+  "title": "Luggage with plus",
+  "category": "travel",
+  "tags": [
+    "add suitcase",
+    "new suitcase",
+    "create suitcase",
+    "extra suitcase",
+    "add baggage",
+    "new baggage"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-plus", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

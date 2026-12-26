@@ -1,0 +1,17 @@
+{
+  "id": "luggage-snow",
+  "title": "Luggage with snowflake",
+  "category": "travel",
+  "tags": [
+    "cold suitcase",
+    "frozen suitcase",
+    "winter suitcase",
+    "suitcase cooling",
+    "cold baggage",
+    "frozen baggage"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-snow", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

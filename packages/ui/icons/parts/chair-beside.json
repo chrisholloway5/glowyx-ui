@@ -1,0 +1,12 @@
+{
+  "title": "Chair from the side, for a badge above its seat",
+  "shapes": [
+    { "role": "line", "line": [5.25, 2.25, 5.25, 21.75] },
+    {
+      "role": "body",
+      "points": [[5.25, 12.75, 0], [18.75, 12.75, 1.5], [18.75, 16.5, 1], [5.25, 16.5, 0]],
+      "close": true
+    },
+    { "role": "line", "line": [17.25, 16.5, 17.25, 21.75] }
+  ]
+}

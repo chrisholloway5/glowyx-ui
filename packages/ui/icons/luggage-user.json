@@ -1,0 +1,17 @@
+{
+  "id": "luggage-user",
+  "title": "Luggage with person",
+  "category": "travel",
+  "tags": [
+    "my suitcase",
+    "assigned suitcase",
+    "suitcase owner",
+    "personal suitcase",
+    "my baggage",
+    "assigned baggage"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-user", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}

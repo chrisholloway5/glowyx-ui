@@ -1,0 +1,17 @@
+{
+  "id": "luggage-percent",
+  "title": "Luggage with percent sign",
+  "category": "travel",
+  "tags": [
+    "suitcase discount",
+    "suitcase rate",
+    "suitcase offer",
+    "suitcase sale",
+    "baggage discount",
+    "baggage rate"
+  ],
+  "shapes": [
+    { "part": "luggage-blank" },
+    { "part": "badge-percent", "inside": true, "scale": 1.25, "move": [-6.75, -5.25] }
+  ]
+}
