@@ -1,5 +1,5 @@
 import type { PlanPriceLabels, PlanPriceOwnProps } from "glowyx-ui";
-import { priceNote, prices, priceText } from "@/content/prices";
+import { isFree, priceNote, prices } from "@/content/prices";
 
 /** What is in each plan stands beside the prices. */
 export { contents as groups, locale } from "@/content/prices";
@@ -79,5 +79,5 @@ export const plans: readonly TablePlan[] = Object.values(prices).map((price) => 
   ...price,
   description: "",
   features: [],
-  action: { label: priceText(price) === "free" ? "Start" : "Choose", href: price.href },
+  action: { label: isFree(price) ? "Start" : "Choose", href: price.href },
 }));
