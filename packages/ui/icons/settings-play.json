@@ -1,0 +1,14 @@
+{
+  "id": "settings-play",
+  "title": "Settings with play",
+  "category": "interface",
+  "tags": [
+    "start preferences",
+    "run preferences",
+    "play preferences",
+    "resume preferences",
+    "start options",
+    "run options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-play" }]
+}

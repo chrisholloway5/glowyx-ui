@@ -1,0 +1,14 @@
+{
+  "id": "settings-plus",
+  "title": "Settings with plus",
+  "category": "interface",
+  "tags": [
+    "add preferences",
+    "new preferences",
+    "create preferences",
+    "extra preferences",
+    "add options",
+    "new options"
+  ],
+  "shapes": [{ "part": "settings" }, { "part": "badge-plus" }]
+}
