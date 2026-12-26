@@ -1,0 +1,12 @@
+{
+  "id": "chart-pareto",
+  "title": "Chart pareto",
+  "category": "charts",
+  "tags": ["80 20", "cause", "quality", "graph"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 8.25, 4.5, 13.5, 1.5] },
+    { "role": "body", "rect": [9.75, 12.75, 4.5, 9, 1.5] },
+    { "role": "body", "rect": [17.25, 17.25, 4.5, 4.5, 1.5] },
+    { "role": "line", "points": [[9.75, 8.25], [14.25, 3.75], [21.75, 2.25]], "r": 0.75 }
+  ]
+}

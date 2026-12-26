@@ -1,0 +1,11 @@
+{
+  "id": "chart-venn",
+  "title": "Chart venn",
+  "category": "charts",
+  "tags": ["sets", "overlap", "common", "diagram"],
+  "shapes": [
+    { "role": "body", "circle": [8.25, 12, 6] },
+    { "role": "body", "circle": [15.75, 12, 6] },
+    { "role": "cut", "path": "M12 7.25a6 6 0 0 1 0 9.5a6 6 0 0 1 0-9.5z" }
+  ]
+}
