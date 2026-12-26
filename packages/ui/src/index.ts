@@ -1368,6 +1368,19 @@ export {
   type AlertDialogTriggerProps,
 } from "./components/ui/alert-dialog.js";
 export {
+  AllergenFilter,
+  type AllergenFilterLabels,
+  type AllergenFilterOwnProps,
+  type AllergenFilterProps,
+  AllergenKey,
+  type AllergenKeyOwnProps,
+  type AllergenKeyProps,
+  AllergenMarks,
+  type AllergenMarksLabels,
+  type AllergenMarksOwnProps,
+  type AllergenMarksProps,
+} from "./components/ui/allergen-filter.js";
+export {
   AnchoredToaster,
   type AnchoredToasterProps,
   type AnchoredToastOptions,
@@ -1570,6 +1583,7 @@ export {
   type AvatarUploadOwnProps,
   type AvatarUploadProps,
 } from "./components/ui/avatar-upload.js";
+export { BackLink, type BackLinkOwnProps, type BackLinkProps } from "./components/ui/back-link.js";
 export {
   BackToTop,
   type BackToTopOwnProps,
@@ -1589,6 +1603,15 @@ export {
   type BackdropProps,
 } from "./components/ui/backdrop.js";
 export { Badge, type BadgeOwnProps, type BadgeProps } from "./components/ui/badge.js";
+export {
+  BalanceCard,
+  BalanceCardActions,
+  type BalanceCardActionsProps,
+  type BalanceCardFigure,
+  type BalanceCardLabels,
+  type BalanceCardOwnProps,
+  type BalanceCardProps,
+} from "./components/ui/balance-card.js";
 export {
   Banner,
   BannerActions,
@@ -3462,6 +3485,15 @@ export {
   type ItemTitleProps,
 } from "./components/ui/item-list.js";
 export {
+  JourneyCard,
+  type JourneyCardLabels,
+  type JourneyCardLeg,
+  type JourneyCardOwnProps,
+  type JourneyCardProps,
+  type JourneyMode,
+  type JourneySentence,
+} from "./components/ui/journey-card.js";
+export {
   Kanban,
   KanbanAdd,
   type KanbanAddOwnProps,
@@ -3751,6 +3783,29 @@ export {
   type MediaSpeedOwnProps,
   type MediaSpeedProps,
 } from "./components/ui/media-player-options.js";
+export {
+  MegaMenuColumn,
+  type MegaMenuColumnOwnProps,
+  type MegaMenuColumnProps,
+  MegaMenuFeature,
+  type MegaMenuFeatureOwnProps,
+  type MegaMenuFeatureProps,
+  MegaMenuFooter,
+  type MegaMenuFooterProps,
+  MegaMenuHeading,
+  type MegaMenuHeadingOwnProps,
+  type MegaMenuHeadingProps,
+  MegaMenuLink,
+  type MegaMenuLinkOwnProps,
+  type MegaMenuLinkProps,
+  MegaMenuPanel,
+  type MegaMenuPanelOwnProps,
+  type MegaMenuPanelProps,
+  MegaMenuTabs,
+  type MegaMenuTabsItem,
+  type MegaMenuTabsOwnProps,
+  type MegaMenuTabsProps,
+} from "./components/ui/mega-menu.js";
 export {
   formatMention,
   type Mention,
@@ -6160,6 +6215,23 @@ export {
   type TagsInputTagState,
 } from "./components/ui/tags-input.js";
 export {
+  TaskList,
+  TaskListGroup,
+  type TaskListGroupOwnProps,
+  type TaskListGroupProps,
+  TaskListItem,
+  type TaskListItemData,
+  type TaskListItemOwnProps,
+  type TaskListItemProps,
+  type TaskListLabels,
+  type TaskListOwnProps,
+  type TaskListProps,
+  type TaskListStatus,
+  TaskListSummary,
+  type TaskListSummaryOwnProps,
+  type TaskListSummaryProps,
+} from "./components/ui/task-list.js";
+export {
   TaskTray,
   type TaskTrayAction,
   TaskTrayHeader,
@@ -7369,6 +7441,18 @@ export {
   groupActivities,
 } from "./lib/activity-groups.js";
 export type { AgentPlanTask, AgentPlanTaskStatus } from "./lib/agent-plan-tasks.js";
+export {
+  type Allergen,
+  type AllergenChoice,
+  type AllergenCount,
+  type AllergenDiet,
+  type AllergenFacts,
+  type AllergenFit,
+  type AllergenFitOptions,
+  allergenCount,
+  allergenFit,
+  euAllergens,
+} from "./lib/allergen-facts.js";
 export { answerCalls } from "./lib/answer-calls.js";
 export type { ArcDiagramText } from "./lib/arc-diagram-text.js";
 export {

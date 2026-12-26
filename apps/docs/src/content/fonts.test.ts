@@ -55,6 +55,14 @@ describe("a font's facts", () => {
     expect(wrong.map(({ id }) => id)).toEqual([]);
   });
 
+  it("name the stylesheet with all axes where the weight isn't the only one", () => {
+    const wrong = families.filter(
+      ({ about }) =>
+        Boolean(about?.axesCss) !== Boolean(about?.axes?.some(({ tag }) => tag !== "wght")),
+    );
+    expect(wrong.map(({ id }) => id)).toEqual([]);
+  });
+
   it("are on the page of every family, and lead to others that are there", () => {
     for (const { id, about, font } of families) {
       expect(about, id).toBeDefined();

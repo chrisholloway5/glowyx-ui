@@ -96,6 +96,14 @@
       "types": "./dist/components/ui/alert-dialog.d.ts",
       "default": "./dist/components/ui/alert-dialog.js"
     },
+    "./allergen-facts": {
+      "types": "./dist/lib/allergen-facts.d.ts",
+      "default": "./dist/lib/allergen-facts.js"
+    },
+    "./allergen-filter": {
+      "types": "./dist/components/ui/allergen-filter.d.ts",
+      "default": "./dist/components/ui/allergen-filter.js"
+    },
     "./anchored-toast": {
       "types": "./dist/components/ui/anchored-toast.d.ts",
       "default": "./dist/components/ui/anchored-toast.js"
@@ -240,6 +248,10 @@
       "types": "./dist/components/ui/avatar-upload.d.ts",
       "default": "./dist/components/ui/avatar-upload.js"
     },
+    "./back-link": {
+      "types": "./dist/components/ui/back-link.d.ts",
+      "default": "./dist/components/ui/back-link.js"
+    },
     "./back-to-top": {
       "types": "./dist/components/ui/back-to-top.d.ts",
       "default": "./dist/components/ui/back-to-top.js"
@@ -251,6 +263,10 @@
     "./badge": {
       "types": "./dist/components/ui/badge.d.ts",
       "default": "./dist/components/ui/badge.js"
+    },
+    "./balance-card": {
+      "types": "./dist/components/ui/balance-card.d.ts",
+      "default": "./dist/components/ui/balance-card.js"
     },
     "./banner": {
       "types": "./dist/components/ui/banner.d.ts",
@@ -1360,6 +1376,10 @@
       "types": "./dist/components/ui/item-list.d.ts",
       "default": "./dist/components/ui/item-list.js"
     },
+    "./journey-card": {
+      "types": "./dist/components/ui/journey-card.d.ts",
+      "default": "./dist/components/ui/journey-card.js"
+    },
     "./journey-map": {
       "types": "./dist/components/charts/journey-map.d.ts",
       "default": "./dist/components/charts/journey-map.js"
@@ -1543,6 +1563,10 @@
     "./media-time": {
       "types": "./dist/lib/media-time.d.ts",
       "default": "./dist/lib/media-time.js"
+    },
+    "./mega-menu": {
+      "types": "./dist/components/ui/mega-menu.d.ts",
+      "default": "./dist/components/ui/mega-menu.js"
     },
     "./mention-text": {
       "types": "./dist/components/ui/mention-text.d.ts",
@@ -2615,6 +2639,10 @@
     "./tags-input": {
       "types": "./dist/components/ui/tags-input.d.ts",
       "default": "./dist/components/ui/tags-input.js"
+    },
+    "./task-list": {
+      "types": "./dist/components/ui/task-list.d.ts",
+      "default": "./dist/components/ui/task-list.js"
     },
     "./task-status-icon": {
       "types": "./dist/components/icons/task-status-icon.d.ts",

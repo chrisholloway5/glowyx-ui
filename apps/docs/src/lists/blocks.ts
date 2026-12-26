@@ -8,6 +8,10 @@ export const blocks = {
     import("../blocks/analytics-dashboard/analytics-dashboard.tsx").then((file) => ({
       default: file.AnalyticsDashboard,
     })),
+  "article-end": () =>
+    import("../blocks/article-end/article-end.tsx").then((file) => ({ default: file.ArticleEnd })),
+  "blog-list": () =>
+    import("../blocks/blog-list/blog-list.tsx").then((file) => ({ default: file.BlogList })),
   "changelog-page": () =>
     import("../blocks/changelog-page/changelog-page.tsx").then((file) => ({
       default: file.ChangelogPage,
@@ -26,6 +30,10 @@ export const blocks = {
     import("../blocks/features-grid/features-grid.tsx").then((file) => ({
       default: file.FeaturesGrid,
     })),
+  "features-projects": () =>
+    import("../blocks/features-projects/features-projects.tsx").then((file) => ({
+      default: file.FeaturesProjects,
+    })),
   "features-rows": () =>
     import("../blocks/features-rows/features-rows.tsx").then((file) => ({
       default: file.FeaturesRows,
@@ -38,6 +46,10 @@ export const blocks = {
     import("../blocks/features-tabs/features-tabs.tsx").then((file) => ({
       default: file.FeaturesTabs,
     })),
+  "hero-portfolio": () =>
+    import("../blocks/hero-portfolio/hero-portfolio.tsx").then((file) => ({
+      default: file.HeroPortfolio,
+    })),
   "hero-screen-below": () =>
     import("../blocks/hero-screen-below/hero-screen-below.tsx").then((file) => ({
       default: file.HeroScreenBelow,
@@ -49,6 +61,10 @@ export const blocks = {
   "not-found-page": () =>
     import("../blocks/not-found-page/not-found-page.tsx").then((file) => ({
       default: file.NotFoundPage,
+    })),
+  "page-intro-facts": () =>
+    import("../blocks/page-intro-facts/page-intro-facts.tsx").then((file) => ({
+      default: file.PageIntroFacts,
     })),
   "page-intro-plain": () =>
     import("../blocks/page-intro-plain/page-intro-plain.tsx").then((file) => ({
@@ -70,9 +86,21 @@ export const blocks = {
     import("../blocks/site-footer-columns/site-footer-columns.tsx").then((file) => ({
       default: file.SiteFooterColumns,
     })),
+  "site-footer-email": () =>
+    import("../blocks/site-footer-email/site-footer-email.tsx").then((file) => ({
+      default: file.SiteFooterEmail,
+    })),
+  "site-header-floating": () =>
+    import("../blocks/site-header-floating/site-header-floating.tsx").then((file) => ({
+      default: file.SiteHeaderFloating,
+    })),
   "site-header-menus": () =>
     import("../blocks/site-header-menus/site-header-menus.tsx").then((file) => ({
       default: file.SiteHeaderMenus,
+    })),
+  "testimonial-single": () =>
+    import("../blocks/testimonial-single/testimonial-single.tsx").then((file) => ({
+      default: file.TestimonialSingle,
     })),
   "testimonials-grid": () =>
     import("../blocks/testimonials-grid/testimonials-grid.tsx").then((file) => ({
