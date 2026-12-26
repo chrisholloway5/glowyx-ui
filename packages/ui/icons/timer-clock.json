@@ -1,0 +1,14 @@
+{
+  "id": "timer-clock",
+  "title": "Timer with clock",
+  "category": "time",
+  "tags": [
+    "countdown history",
+    "recent countdown",
+    "scheduled countdown",
+    "countdown time",
+    "timer history",
+    "recent timer"
+  ],
+  "shapes": [{ "part": "timer-beside" }, { "part": "badge-clock" }]
+}

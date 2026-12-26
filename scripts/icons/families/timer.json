@@ -1,0 +1,8 @@
+{
+  "id": "timer",
+  "title": "Timer",
+  "category": "time",
+  "names": ["countdown", "timer"],
+  "shapes": [{ "part": "timer-beside" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "heart", "play", "clock", "pause"]
+}
