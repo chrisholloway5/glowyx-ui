@@ -1,0 +1,14 @@
+{
+  "id": "fuel-star",
+  "title": "Fuel pump with star",
+  "category": "roads",
+  "tags": [
+    "favorite petrol",
+    "featured petrol",
+    "best petrol",
+    "rate petrol",
+    "favorite gas station",
+    "featured gas station"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-star" }]
+}

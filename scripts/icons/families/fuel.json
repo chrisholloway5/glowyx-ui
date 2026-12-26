@@ -1,0 +1,35 @@
+{
+  "id": "fuel",
+  "title": "Fuel pump",
+  "category": "transport",
+  "names": ["petrol", "gas station"],
+  "shapes": [{ "part": "fuel" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "star",
+    "dollar",
+    "search",
+    "leaf",
+    "clock",
+    "drop",
+    "lock",
+    "percent"
+  ],
+  "own": {
+    "plus": { "category": "roads" },
+    "check": { "category": "roads" },
+    "x": { "category": "roads" },
+    "alert": { "category": "roads" },
+    "star": { "category": "roads" },
+    "dollar": { "category": "roads" },
+    "search": { "category": "roads" },
+    "leaf": { "category": "roads" },
+    "clock": { "category": "roads" },
+    "drop": { "category": "roads" },
+    "lock": { "category": "roads" },
+    "percent": { "category": "roads" }
+  }
+}

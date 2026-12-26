@@ -1,0 +1,14 @@
+{
+  "id": "fuel-dollar",
+  "title": "Fuel pump with dollar sign",
+  "category": "roads",
+  "tags": [
+    "petrol price",
+    "petrol cost",
+    "paid petrol",
+    "petrol payment",
+    "gas station price",
+    "gas station cost"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-dollar" }]
+}

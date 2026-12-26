@@ -1,0 +1,14 @@
+{
+  "id": "fuel-plus",
+  "title": "Fuel pump with plus",
+  "category": "roads",
+  "tags": [
+    "add petrol",
+    "new petrol",
+    "create petrol",
+    "extra petrol",
+    "add gas station",
+    "new gas station"
+  ],
+  "shapes": [{ "part": "fuel" }, { "part": "badge-plus" }]
+}
