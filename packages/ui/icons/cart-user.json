@@ -1,0 +1,15 @@
+{
+  "id": "cart-user",
+  "title": "Cart with person",
+  "category": "commerce",
+  "tags": [
+    "my basket",
+    "assigned basket",
+    "basket owner",
+    "personal basket",
+    "my shopping",
+    "assigned shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cart-dot",
+  "title": "Cart with dot",
+  "category": "commerce",
+  "tags": [
+    "new basket",
+    "unread basket",
+    "basket active",
+    "basket update",
+    "new shopping",
+    "unread shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-dot" }]
+}

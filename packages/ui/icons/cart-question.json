@@ -1,0 +1,15 @@
+{
+  "id": "cart-question",
+  "title": "Cart with question mark",
+  "category": "commerce",
+  "tags": [
+    "basket help",
+    "unknown basket",
+    "basket missing",
+    "which basket",
+    "shopping help",
+    "unknown shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-question" }]
+}

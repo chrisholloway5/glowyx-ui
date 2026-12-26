@@ -1,0 +1,55 @@
+{
+  "id": "cart",
+  "title": "Cart",
+  "category": "commerce",
+  "names": ["basket", "shopping"],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }],
+  "badges": [
+    "alert",
+    "search",
+    "clock",
+    "star",
+    "heart",
+    "user",
+    "lock",
+    "dollar",
+    "percent",
+    "share",
+    "down",
+    "up",
+    "sync",
+    "undo",
+    "right",
+    "left",
+    "question",
+    "cog",
+    "pin",
+    "home",
+    "shield",
+    "bell",
+    "ban",
+    "sparkle",
+    "crown",
+    "flag",
+    "info",
+    "eye",
+    "off",
+    "dot"
+  ],
+  "own": {
+    "clock": {
+      "tags": [
+        "shopping cart abandoned",
+        "basket history",
+        "recent basket",
+        "scheduled basket",
+        "basket time",
+        "shopping history",
+        "left basket",
+        "recover",
+        "forgotten"
+      ]
+    }
+  }
+}

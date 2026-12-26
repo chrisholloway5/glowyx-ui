@@ -1,0 +1,15 @@
+{
+  "id": "cart-sparkle",
+  "title": "Cart with spark",
+  "category": "commerce",
+  "tags": [
+    "basket with ai",
+    "generate basket",
+    "smart basket",
+    "magic basket",
+    "shopping with ai",
+    "generate shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-sparkle" }]
+}

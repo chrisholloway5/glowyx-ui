@@ -1,0 +1,15 @@
+{
+  "id": "cart-share",
+  "title": "Cart with arrow out",
+  "category": "commerce",
+  "tags": [
+    "share basket",
+    "open basket",
+    "export basket",
+    "external basket",
+    "share shopping",
+    "open shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-arrow-out" }]
+}

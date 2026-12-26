@@ -1,0 +1,15 @@
+{
+  "id": "cart-shield",
+  "title": "Cart with shield",
+  "category": "commerce",
+  "tags": [
+    "basket protection",
+    "safe basket",
+    "basket security",
+    "insured basket",
+    "shopping protection",
+    "safe shopping"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "cart" }, { "part": "badge-shield" }]
+}
