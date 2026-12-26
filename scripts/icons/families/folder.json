@@ -6,6 +6,7 @@
   "shapes": [{ "part": "folder" }],
   "badges": [
     "alert",
+    "cloud",
     "home",
     "pencil",
     "music",
@@ -34,6 +35,7 @@
   ],
   "own": {
     "alert": { "category": "files" },
+    "cloud": { "category": "files" },
     "home": { "category": "files" },
     "pencil": { "category": "files" },
     "music": { "category": "files" },
