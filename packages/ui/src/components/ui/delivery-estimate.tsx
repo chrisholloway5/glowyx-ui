@@ -260,9 +260,9 @@ function Sentence({ slot, words, part, read = part, time, partClassName }: Sente
   );
 }
 
-/** Statements in one flow, with a point between them. */
-function Flow({ children }: { children: ReactNode[] }) {
-  const facts = children.filter(isThere);
+/** Statements in one flow, with a point between them. Not its children: React 18 asks those for a key. */
+function Flow({ of }: { of: ReactNode[] }) {
+  const facts = of.filter(isThere);
   return facts.map((child, index) => (
     // biome-ignore lint/suspicious/noArrayIndexKey: they have no other name, and keep their order.
     <Fragment key={index}>
@@ -433,7 +433,7 @@ function Way({ way, index }: { way: DeliveryWay; index: number }) {
       <>
         {sign}
         <span data-slot="delivery-estimate-text" className="min-w-0 flex-1 wrap-break-word">
-          <Flow>{[name, shownArrival, shownEnd, cost, free]}</Flow>
+          <Flow of={[name, shownArrival, shownEnd, cost, free]} />
         </span>
       </>
     );
@@ -457,7 +457,7 @@ function Way({ way, index }: { way: DeliveryWay; index: number }) {
               data-slot="delivery-estimate-details"
               className={size === "sm" ? "text-xs" : "text-[0.8125rem] leading-5"}
             >
-              <Flow>{more}</Flow>
+              <Flow of={more} />
             </div>
           )}
         </div>
