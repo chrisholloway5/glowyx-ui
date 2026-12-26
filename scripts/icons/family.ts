@@ -44,6 +44,8 @@ export interface Family {
   badges: readonly string[];
   /** The middle of a badge that lies on the thing, in a circle or a speech bubble. Default: bottom right. */
   inside?: readonly [x: number, y: number];
+  /** The badges stand at the top right, where a telephone receiver has nothing. Default: bottom right. */
+  corner?: "top";
   /** What is different for some badges. */
   own?: Readonly<Record<string, Partial<Omit<DrawingSource, "id">>>>;
 }
@@ -57,11 +59,16 @@ function tagsOf(names: readonly string[], badge: Badge): string[] {
 /** The middle of the badges as their parts have it. */
 const MIDDLE = 18.75;
 
-/** A badge in its place: these two are always where they are. */
-const placed = (part: string, inside: Family["inside"]): ShapeSource =>
-  inside && part !== "slash" && part !== "badge-dot"
-    ? { part, inside: true, move: [inside[0] - MIDDLE, inside[1] - MIDDLE] }
-    : { part };
+/** From the bottom right to the top right, with a gap that is round at the bottom instead. */
+const AT_TOP = { move: [0, -13.5], clear: { rect: [13.5, 12, 12, 12, 3.75] } } as const;
+
+/** A badge in its place. */
+function placed(part: string, { inside, corner }: Family): ShapeSource {
+  // These two are always where they are.
+  if (part === "slash" || part === "badge-dot") return { part };
+  if (inside) return { part, inside: true, move: [inside[0] - MIDDLE, inside[1] - MIDDLE] };
+  return corner === "top" ? { part, ...AT_TOP } : { part };
+}
 
 /** The drawings of a family. */
 export function membersOf(family: Family, badges: Badges): DrawingSource[] {
@@ -76,7 +83,7 @@ export function membersOf(family: Family, badges: Badges): DrawingSource[] {
       category: family.category,
       tags: tagsOf(family.names, badge),
       ...(mirror && { mirror }),
-      shapes: [...family.shapes, placed(badge.part, family.inside)],
+      shapes: [...family.shapes, placed(badge.part, family)],
       ...own,
     };
   });
