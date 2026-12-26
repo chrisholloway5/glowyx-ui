@@ -168,6 +168,10 @@ export default {
   },
   accessibility:
     "A region with a heading that says how many items there are, and a list. Each item is a button. Space picks it up and takes the focus into the calendar, to today or the first day that is shown, the arrow keys move it, Enter puts it down, and Escape brings the focus back. The button behind each item does the same without a drag, as WCAG 2.5.7 asks. After an item has gone, the focus is on the next. What happens is said to screen readers, with the reason where a place is refused.",
+  size: {
+    limit: 5300,
+    why: "It takes items into the calendar by pointer and by keys, takes events out again, asks for a day and a time, and is a column, a strip, folded or compact.",
+  },
   motion:
     "An item follows the pointer. Nothing else moves but the arrow of the fold, and that not with reduced motion.",
 } as const satisfies Item;
