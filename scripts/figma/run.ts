@@ -25,7 +25,7 @@ import { repo } from "../items/load.ts";
 import { componentGroups } from "../theme/tokens.ts";
 import { type Gathered, gather, LAYERS, layersOf } from "./gather.ts";
 import { type IconCategory, readIcons } from "./icons.ts";
-import { buildPlugin, OUT } from "./plugin.ts";
+import { buildPlugin, OUT, PACKED } from "./plugin.ts";
 import { readAll } from "./read-all.ts";
 import { keepIcons, readKept, readKeptIcons, readKeptVariables } from "./store.ts";
 
@@ -33,7 +33,7 @@ const HERE = "scripts/figma";
 /** What comes after a piece was read. A change to one of these reads nothing again. */
 const LATER = [
   ...["check", "check-icons", "compare", "gather", "icons", "picture", "plugin", "run"],
-  ...["small-kit", "small-page"],
+  ...["small-kit", "small-page", "cover", "zip"],
 ];
 /** What reads a piece, with the pen that tries it out. A change to one of these reads every piece again. */
 const READERS = [
@@ -160,6 +160,8 @@ export async function makeKitData(
   };
 }
 
+const megabytes = (bytes: number) => `${(bytes / 1e6).toFixed(1)} MB`;
+
 async function main(): Promise<number> {
   const { positionals: ids, values } = parseArgs({
     allowPositionals: true,
@@ -175,7 +177,7 @@ async function main(): Promise<number> {
     { ids, icons: Number(values.icons), layers: Number(values.layers), again, built },
     (line) => console.log(line),
   );
-  const { bytes } = await buildPlugin(kit);
+  const { bytes, zipped } = await buildPlugin(kit);
   const sets = Object.values(kit.parts).flatMap(({ component }) => component.sets);
   const nodes = sets.flatMap(({ variants }) => variants.map(({ node }) => node));
   const layers = nodes.reduce((sum, node) => sum + layersOf(node), 0);
@@ -186,7 +188,7 @@ async function main(): Promise<number> {
     [
       `${kit.variables.length} variables, ${kit.textStyles.length} text styles, ${kit.effectStyles.length} shadows,`,
       `${icons} icons, ${Object.keys(kit.parts).length} components with ${nodes.length} variants and ${layers} layers.`,
-      `The plugin is in ${OUT} (${(bytes / 1e6).toFixed(1)} MB).`,
+      `The plugin is in ${OUT} (${megabytes(bytes)}), and as ${PACKED}.zip (${megabytes(zipped)}).`,
     ].join(" "),
   );
   return failed.length > 0 ? 1 : 0;

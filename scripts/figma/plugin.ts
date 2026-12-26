@@ -1,4 +1,4 @@
-/** Builds the plugin with the kit's data in it, as the three files that Figma reads. */
+/** Builds the plugin with the kit's data in it: the three files that Figma reads, and a ZIP to hand on. */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { deflateRawSync } from "node:zlib";
@@ -6,9 +6,12 @@ import { build } from "vite";
 import type { Kit } from "../../apps/figma/src/kit.ts";
 import type { PartName } from "../../apps/figma/src/talk.ts";
 import { repo } from "../items/load.ts";
+import { zip } from "./zip.ts";
 
 const PLUGIN = join(repo, "apps", "figma");
 export const OUT = join(PLUGIN, "dist");
+/** What a release has of the kit, and the folder that it unpacks to. */
+export const PACKED = "glowyx-ui-figma-kit";
 
 /** A part as the window unpacks it: JSON, deflated, as base64. */
 export const pack = (part: unknown): string =>
@@ -46,7 +49,11 @@ function fill(page: string, place: string, text: string): string {
   return page.replace(place, () => text);
 }
 
-export async function buildPlugin(kit: Kit, folder = OUT): Promise<{ bytes: number }> {
+/** Gives the size of what Figma reads, and of the ZIP. */
+export async function buildPlugin(
+  kit: Kit,
+  folder = OUT,
+): Promise<{ bytes: number; zipped: number }> {
   const [code, window] = await Promise.all([
     script("main.ts", "es2017"),
     script("ui/window.ts", "es2022"),
@@ -58,9 +65,23 @@ export async function buildPlugin(kit: Kit, folder = OUT): Promise<{ bytes: numb
     'type="application/json">{}</script>',
     `type="application/json">${data}</script>`,
   );
+  const files = {
+    "manifest.json": readFileSync(join(PLUGIN, "manifest.json")),
+    "code.js": Buffer.from(code),
+    "ui.html": Buffer.from(ui),
+    // As plain text, which every computer opens.
+    "README.txt": readFileSync(join(PLUGIN, "README.md")),
+  };
+  const packed = zip(
+    Object.fromEntries(
+      Object.entries(files).map(([name, content]) => [`${PACKED}/${name}`, content]),
+    ),
+  );
   mkdirSync(folder, { recursive: true });
-  writeFileSync(join(folder, "manifest.json"), readFileSync(join(PLUGIN, "manifest.json")));
-  writeFileSync(join(folder, "code.js"), code);
-  writeFileSync(join(folder, "ui.html"), ui);
-  return { bytes: ui.length };
+  for (const [name, content] of Object.entries(files)) writeFileSync(join(folder, name), content);
+  writeFileSync(join(folder, `${PACKED}.zip`), packed);
+  return {
+    bytes: Object.values(files).reduce((sum, { length }) => sum + length, 0),
+    zipped: packed.length,
+  };
 }

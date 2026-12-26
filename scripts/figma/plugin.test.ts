@@ -7,7 +7,7 @@ import type { Report } from "../../apps/figma/src/make.ts";
 import type { FromWindow, ToWindow } from "../../apps/figma/src/talk.ts";
 import { Asking } from "../../apps/figma/src/talk.ts";
 import { unpack } from "../../apps/figma/src/ui/unpack.ts";
-import { buildPlugin, pack, partsOf } from "./plugin.ts";
+import { buildPlugin, PACKED, pack, partsOf } from "./plugin.ts";
 import { smallKit } from "./small-kit.ts";
 import { makeStandIn } from "./stand-in/figma.ts";
 
@@ -72,6 +72,15 @@ describe("the built plugin", () => {
     });
     expect(file(manifest.main)).not.toMatch(/\bfetch\(|XMLHttpRequest/);
     expect(file(manifest.ui)).toContain("<body");
+  });
+
+  it("comes with a readme, and as one file to hand on", () => {
+    expect(file("README.txt")).toBe(
+      readFileSync(join(import.meta.dirname, "../../apps/figma/README.md"), "utf8"),
+    );
+    const packed = readFileSync(join(folder, `${PACKED}.zip`), "latin1");
+    for (const name of ["manifest.json", "code.js", "ui.html", "README.txt"])
+      expect(packed).toContain(`${PACKED}/${name}`);
   });
 
   it("holds the kit in its window, whole, and nothing that would end a script early", async () => {
