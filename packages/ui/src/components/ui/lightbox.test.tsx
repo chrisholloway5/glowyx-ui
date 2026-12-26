@@ -223,6 +223,36 @@ describe("opening and closing", () => {
     expect(screen.getByText("First")).toHaveFocus();
   });
 
+  it("gives the focus to the trigger that stands nearest where several show the last one", async () => {
+    const two = photos.slice(0, 2);
+    render(
+      <Lightbox items={two}>
+        <ul>
+          {two.map(({ src }, index) => (
+            <LightboxTrigger key={src} index={index}>
+              {`Above ${index}`}
+            </LightboxTrigger>
+          ))}
+        </ul>
+        <article>
+          {two.map(({ src }, index) => (
+            <LightboxTrigger key={src} index={index}>
+              {`Below ${index}`}
+            </LightboxTrigger>
+          ))}
+        </article>
+      </Lightbox>,
+    );
+    for (const place of ["Below", "Above"]) {
+      fireEvent.click(screen.getByText(`${place} 0`));
+      await waitFor(() => expect(popup()).toHaveFocus());
+      key("ArrowRight");
+      key("Escape");
+      await closed();
+      expect(screen.getByText(`${place} 1`)).toHaveFocus();
+    }
+  });
+
   it("closes at a press beside the picture, and not at the end of a drag", async () => {
     render(<Gallery />);
     await open();
