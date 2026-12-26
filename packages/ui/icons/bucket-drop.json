@@ -1,0 +1,14 @@
+{
+  "id": "bucket-drop",
+  "title": "Bucket with drop",
+  "category": "cleaning",
+  "tags": [
+    "bucket water",
+    "wet bucket",
+    "bucket moisture",
+    "bucket liquid",
+    "cleaning water",
+    "wet cleaning"
+  ],
+  "shapes": [{ "part": "bucket-beside" }, { "part": "badge-drop" }]
+}

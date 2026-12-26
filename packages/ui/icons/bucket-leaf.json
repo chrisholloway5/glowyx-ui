@@ -1,0 +1,14 @@
+{
+  "id": "bucket-leaf",
+  "title": "Bucket with leaf",
+  "category": "cleaning",
+  "tags": [
+    "green bucket",
+    "eco bucket",
+    "sustainable bucket",
+    "natural bucket",
+    "green cleaning",
+    "eco cleaning"
+  ],
+  "shapes": [{ "part": "bucket-beside" }, { "part": "badge-leaf" }]
+}

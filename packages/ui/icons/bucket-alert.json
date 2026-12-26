@@ -1,0 +1,14 @@
+{
+  "id": "bucket-alert",
+  "title": "Bucket with alert",
+  "category": "cleaning",
+  "tags": [
+    "bucket warning",
+    "bucket problem",
+    "bucket error",
+    "check bucket",
+    "cleaning warning",
+    "cleaning problem"
+  ],
+  "shapes": [{ "part": "bucket-beside" }, { "part": "badge-alert" }]
+}
