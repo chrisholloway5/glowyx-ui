@@ -34,6 +34,7 @@ import { chatHref } from "@/content/site";
 import { askNext, rename, stop, useAnswering, useHeads } from "@/lib/chats";
 import { entryOf } from "@/lib/entries";
 import { plainOf } from "@/lib/gist";
+import { placeInAddress } from "@/lib/place";
 import { saveFile } from "@/lib/save-file";
 import { type Settings, useSettings } from "@/lib/settings";
 import { asMarkdown } from "@/lib/take-along";
@@ -183,7 +184,7 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: once, as the page opens
   useEffect(() => {
     const open = () => {
-      const question = decodeURIComponent(location.hash.slice(1));
+      const question = placeInAddress();
       if (question) void scrollToMessage(question, { behavior: "instant" });
     };
     open();

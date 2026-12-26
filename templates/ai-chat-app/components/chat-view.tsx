@@ -21,7 +21,8 @@ export { loadRest };
 export function ChatView() {
   const id = useSearchParams().get("c");
   const chat = useChat(id);
-  useDocumentTitle(chat ? `${chat.title} | ${site.name}` : null);
+  const title = chat === null ? "No conversation here" : chat?.title;
+  useDocumentTitle(title ? `${title} | ${site.name}` : null);
 
   if (chat === undefined) return <ChatWaiting />;
   if (chat) return <Talk key={chat.id} chat={chat} />;

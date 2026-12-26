@@ -5,11 +5,13 @@ import { ArrowLeft, MessageCircleQuestion } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { pages, site } from "@/content/site";
+import { placeInAddress } from "@/lib/place";
 import { type Readable, usePaper } from "@/lib/use-paper";
 import { FileList } from "./file-list";
 import { LinkButton } from "./link-button";
 import { PassageText } from "./passage-text";
 import { SheetPage } from "./sheet-page";
+import { WithoutScripts } from "./without-scripts";
 
 /** All files, or the one that the address names. */
 export function FilesView() {
@@ -38,6 +40,9 @@ export function AllFiles() {
       title={pages.files.title}
       intro="Every source under an answer leads here, to the passage that it stands on."
     >
+      <WithoutScripts>
+        These are the names. A script has to open what stands behind them.
+      </WithoutScripts>
       <FileList />
     </SheetPage>
   );
@@ -59,7 +64,7 @@ function OneFile({ paper }: { paper: Readable }) {
 
   useEffect(() => {
     const look = () => {
-      const at = decodeURIComponent(location.hash.slice(1));
+      const at = placeInAddress();
       setWanted(at);
       // The browser looked for it before the file was there.
       document.getElementById(at)?.scrollIntoView({ block: "center" });
