@@ -1,0 +1,14 @@
+{
+  "id": "bag-up",
+  "title": "Shopping bag with arrow up",
+  "category": "commerce",
+  "tags": [
+    "upload purchase",
+    "purchase up",
+    "send purchase",
+    "raise purchase",
+    "upload order",
+    "order up"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-arrow-up" }]
+}

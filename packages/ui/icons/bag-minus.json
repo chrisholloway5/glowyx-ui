@@ -1,0 +1,14 @@
+{
+  "id": "bag-minus",
+  "title": "Shopping bag with minus",
+  "category": "commerce",
+  "tags": [
+    "remove purchase",
+    "take away purchase",
+    "fewer purchase",
+    "less purchase",
+    "remove order",
+    "take away order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-minus" }]
+}

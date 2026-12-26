@@ -1,0 +1,14 @@
+{
+  "id": "bag-heart",
+  "title": "Shopping bag with heart",
+  "category": "commerce",
+  "tags": [
+    "loved purchase",
+    "liked purchase",
+    "purchase wishlist",
+    "health purchase",
+    "loved order",
+    "liked order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-heart" }]
+}

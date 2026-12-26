@@ -1,0 +1,17 @@
+{
+  "id": "bag-share",
+  "title": "Shopping bag with arrow out",
+  "category": "commerce",
+  "tags": [
+    "checkout",
+    "share purchase",
+    "open purchase",
+    "export purchase",
+    "external purchase",
+    "share order",
+    "finish order",
+    "pay",
+    "buy now"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-arrow-out" }]
+}

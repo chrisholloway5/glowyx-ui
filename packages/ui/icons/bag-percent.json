@@ -1,0 +1,14 @@
+{
+  "id": "bag-percent",
+  "title": "Shopping bag with percent sign",
+  "category": "commerce",
+  "tags": [
+    "purchase discount",
+    "purchase rate",
+    "purchase offer",
+    "purchase sale",
+    "order discount",
+    "order rate"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-percent" }]
+}

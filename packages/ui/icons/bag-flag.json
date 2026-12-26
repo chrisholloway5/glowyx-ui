@@ -1,0 +1,14 @@
+{
+  "id": "bag-flag",
+  "title": "Shopping bag with flag",
+  "category": "commerce",
+  "tags": [
+    "report purchase",
+    "mark purchase",
+    "flagged purchase",
+    "important purchase",
+    "report order",
+    "mark order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-flag" }]
+}

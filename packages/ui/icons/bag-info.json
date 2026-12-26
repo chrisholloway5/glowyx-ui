@@ -1,0 +1,14 @@
+{
+  "id": "bag-info",
+  "title": "Shopping bag with info",
+  "category": "commerce",
+  "tags": [
+    "about purchase",
+    "purchase details",
+    "purchase information",
+    "more about purchase",
+    "about order",
+    "order details"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-info" }]
+}

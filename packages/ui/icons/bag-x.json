@@ -1,0 +1,14 @@
+{
+  "id": "bag-x",
+  "title": "Shopping bag with cross",
+  "category": "commerce",
+  "tags": [
+    "delete purchase",
+    "cancel purchase",
+    "purchase failed",
+    "close purchase",
+    "delete order",
+    "cancel order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-cross" }]
+}

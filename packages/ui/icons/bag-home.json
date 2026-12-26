@@ -1,0 +1,14 @@
+{
+  "id": "bag-home",
+  "title": "Shopping bag with house",
+  "category": "commerce",
+  "tags": [
+    "home purchase",
+    "purchase at home",
+    "household purchase",
+    "house purchase",
+    "home order",
+    "order at home"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-home" }]
+}

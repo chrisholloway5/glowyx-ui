@@ -1,0 +1,14 @@
+{
+  "id": "bag-user",
+  "title": "Shopping bag with person",
+  "category": "commerce",
+  "tags": [
+    "my purchase",
+    "assigned purchase",
+    "purchase owner",
+    "personal purchase",
+    "my order",
+    "assigned order"
+  ],
+  "shapes": [{ "part": "bag" }, { "part": "badge-user" }]
+}
