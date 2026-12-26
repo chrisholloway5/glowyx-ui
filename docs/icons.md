@@ -25,7 +25,7 @@ Calm and exact, with soft corners and light between the parts.
   ]
 }
 ```
-`id`: the thing before the action, `file-plus`. `tags`: four to ten words people search for, without the id's own. `"mirror": true` when it points in reading direction (arrows left and right, a car, a cart). The categories are in `scripts/icons/drawing.ts`.
+`id`: the thing before the action, `file-plus`. `tags`: four to ten words people search for, without the id's own, the most usual first: the finder ranks by their place. What a thing is called in its family's table belongs there too, so that the plain thing comes before the ones with a badge. `"mirror": true` when it points in reading direction (arrows left and right, a car, a cart). The categories are in `scripts/icons/drawing.ts`.
 
 **Roles.** Shapes lie over one another, the first at the back.
 
@@ -87,8 +87,9 @@ Draw from the thing itself and these rules. Don't open, copy or trace another ic
 4. Look again at 16 px: is it known at a glance, as heavy as `file`, `user` and `settings`, and does the solid style say the same thing?
 5. `npx biome format --write <your files>`.
 6. `npm run icons:check` checks the whole set. It looks only at what has changed since the last time, which takes a few seconds, and compares every drawing with all others: no two may look the same or have the same title. `node scripts/icons/check.ts --all` looks at everything again and lists every remark, as CI does.
-7. Add a note for the changelog: `npx changeset`, `minor` for a new icon.
+7. Look for it in the docs as somebody would who doesn't know its name. `apps/docs/src/site/icons/queries.ts` has what people type and which icon must be among the first three; a test asks for each.
+8. Add a note for the changelog: `npx changeset`, `minor` for a new icon.
 
-`npm run build` writes the icons into `packages/ui/dist/icons`, and people import one as `import { CupIcon, CupSolidIcon } from "glowyx-ui/icons/cup"`. Icons whose ids begin alike share a file there: `scripts/icons/files.ts` says why, and a test says when a file needs to be cut in two. `node scripts/icons/build.ts --svg <folder>` writes plain SVG files too.
+`npm run build` writes the icons into `packages/ui/dist/icons`, and people import one as `import { CupIcon, CupSolidIcon } from "glowyx-ui/icons/cup"`. Icons whose ids begin alike share a file there: `scripts/icons/files.ts` says why, and a test says when a file needs to be cut in two. The build ends with `scripts/package/check-icons.ts`: how many files the icons may be, how large, and how much TypeScript may have to read for them. One icon in an app may weigh 800 bytes, whatever the set grows to (`scripts/package/size-budgets.ts`). `node scripts/icons/build.ts --svg <folder>` writes plain SVG files too.
 
 Good ones to learn from: `cup` (body and lines), `calendar` (floating details), `home` (its own solid), `users` and `car` (the gap), `settings` (hole), `bell-off` (slash), `package` (points), `leaf` (free curves), `sun` (repeat), `wifi` (soft lines).
