@@ -263,6 +263,9 @@ interface ItemContextValue {
 
 const ItemContext = createContext<ItemContextValue | null>(null);
 
+/** Two things beside each other, as long as there is room for both. */
+const beside = "flex min-w-0 flex-1 flex-wrap items-start gap-x-3";
+
 /** For a control alone: those that share a Field share its id as well. */
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
@@ -533,19 +536,21 @@ const Picker = forwardRef<HTMLDivElement, Omit<ReturnsPickerProps, "currency" | 
                               onCheckedChange={(all, { event }) => changeAll(all, event)}
                             />
                           </BaseField.Root>
-                          <span
-                            id={`${id}-all`}
-                            data-slot="returns-picker-all-label"
-                            className="min-w-0 flex-1 font-medium wrap-anywhere"
-                          >
-                            {words.returnAll}
-                          </span>
-                          <span
-                            id={`${id}-count`}
-                            data-slot="returns-picker-count"
-                            className="shrink-0 text-muted-foreground text-xs leading-5 tabular-nums"
-                          >
-                            {words.chosen({ chosen: count, of: most })}
+                          <span className={beside}>
+                            <span
+                              id={`${id}-all`}
+                              data-slot="returns-picker-all-label"
+                              className="min-w-0 flex-1 basis-16 font-medium wrap-anywhere"
+                            >
+                              {words.returnAll}
+                            </span>
+                            <span
+                              id={`${id}-count`}
+                              data-slot="returns-picker-count"
+                              className="max-w-full shrink-0 text-muted-foreground text-xs leading-5 tabular-nums"
+                            >
+                              {words.chosen({ chosen: count, of: most })}
+                            </span>
                           </span>
                         </label>
                       )}
@@ -814,84 +819,86 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
               className="mt-0.5"
             />
           </BaseField.Root>
-          <Picture image={item.image} density={density} faded={isBlocked} />
-          <span
-            data-slot="returns-picker-text"
-            // Beside a price that is long, or with large text, the price goes below.
-            className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-3"
-          >
+          {/* With large text the words go below the picture, and the price below the words. */}
+          <span data-slot="returns-picker-product" className={beside}>
+            <Picture image={item.image} density={density} faded={isBlocked} />
             <span
-              data-slot="returns-picker-words"
-              className="flex min-w-0 flex-1 basis-32 flex-col"
+              data-slot="returns-picker-text"
+              className={cn(beside, "basis-24 justify-between")}
             >
               <span
-                id={`${id}-name`}
-                data-slot="returns-picker-name"
-                className={cn("font-medium wrap-anywhere", quiet)}
+                data-slot="returns-picker-words"
+                className="flex min-w-0 flex-1 basis-32 flex-col"
               >
-                {item.name}
-              </span>
-              {item.options && item.options.length > 0 && (
                 <span
-                  id={`${id}-options`}
-                  data-slot="returns-picker-options"
-                  className="flex flex-wrap gap-x-3 text-[0.8125rem] text-muted-foreground"
+                  id={`${id}-name`}
+                  data-slot="returns-picker-name"
+                  className={cn("font-medium wrap-anywhere", quiet)}
                 >
-                  {item.options.map(({ label, value }) => (
-                    <span
-                      key={label}
-                      data-slot="returns-picker-option"
-                      className="min-w-0 wrap-anywhere"
-                    >
-                      {label}{" "}
-                      <bdi
-                        data-slot="returns-picker-option-value"
-                        className={isBlocked ? undefined : "text-foreground"}
-                      >
-                        {value}
-                      </bdi>
-                    </span>
-                  ))}
+                  {item.name}
                 </span>
-              )}
-              {why && (
-                <span
-                  id={`${id}-why`}
-                  data-slot="returns-picker-why"
-                  className="text-[0.8125rem] text-foreground wrap-anywhere"
-                >
-                  {why}
-                </span>
-              )}
-              {facts.length > 0 && (
-                <span
-                  data-slot="returns-picker-facts"
-                  className="text-[0.8125rem] text-muted-foreground tabular-nums wrap-anywhere"
-                >
-                  {facts.map(({ slot, text }, i) => (
-                    <Fragment key={slot}>
-                      {i > 0 && <span aria-hidden="true"> · </span>}
+                {item.options && item.options.length > 0 && (
+                  <span
+                    id={`${id}-options`}
+                    data-slot="returns-picker-options"
+                    className="flex flex-wrap gap-x-3 text-[0.8125rem] text-muted-foreground"
+                  >
+                    {item.options.map(({ label, value }) => (
                       <span
-                        id={`${id}-${slot}`}
-                        data-slot={`returns-picker-${slot}`}
-                        suppressHydrationWarning
+                        key={label}
+                        data-slot="returns-picker-option"
+                        className="min-w-0 wrap-anywhere"
                       >
-                        {text}
+                        {label}{" "}
+                        <bdi
+                          data-slot="returns-picker-option-value"
+                          className={isBlocked ? undefined : "text-foreground"}
+                        >
+                          {value}
+                        </bdi>
                       </span>
-                    </Fragment>
-                  ))}
+                    ))}
+                  </span>
+                )}
+                {why && (
+                  <span
+                    id={`${id}-why`}
+                    data-slot="returns-picker-why"
+                    className="text-[0.8125rem] text-foreground wrap-anywhere"
+                  >
+                    {why}
+                  </span>
+                )}
+                {facts.length > 0 && (
+                  <span
+                    data-slot="returns-picker-facts"
+                    className="text-[0.8125rem] text-muted-foreground tabular-nums wrap-anywhere"
+                  >
+                    {facts.map(({ slot, text }, i) => (
+                      <Fragment key={slot}>
+                        {i > 0 && <span aria-hidden="true"> · </span>}
+                        <span
+                          id={`${id}-${slot}`}
+                          data-slot={`returns-picker-${slot}`}
+                          suppressHydrationWarning
+                        >
+                          {text}
+                        </span>
+                      </Fragment>
+                    ))}
+                  </span>
+                )}
+              </span>
+              {item.price !== undefined && (
+                <span
+                  data-slot="returns-picker-price"
+                  className={cn("max-w-full shrink-0 text-end tabular-nums", quiet)}
+                  suppressHydrationWarning
+                >
+                  {item.quantity > 1 ? words.each(format(item.price)) : format(item.price)}
                 </span>
               )}
             </span>
-            {item.price !== undefined && (
-              <span
-                data-slot="returns-picker-price"
-                className={cn("max-w-full shrink-0 text-end tabular-nums", quiet)}
-                suppressHydrationWarning
-              >
-                {item.quantity > 1 ? words.each(format(item.price)) : format(item.price)}
-              </span>
-            )}
           </span>
         </label>
         <CollapsibleContent className="duration-200">
