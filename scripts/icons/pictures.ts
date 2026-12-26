@@ -111,21 +111,32 @@ export function alike(prints: ReadonlyMap<string, Print>, limit: number): Map<st
   return found;
 }
 
-/** The size in square units and the middle of each patch of pixels that `belongs` picks. */
-export function patches(
-  { size }: Picture,
-  belongs: (at: number) => boolean,
-): { area: number; x: number; y: number; atEdge: boolean }[] {
+/** A patch of pixels that belong together. */
+export interface Patch {
+  /** In square units. */
+  area: number;
+  /** Its middle. */
+  x: number;
+  y: number;
+  atEdge: boolean;
+  /** Where in the picture its pixels are. */
+  pixels: readonly number[];
+}
+
+/** The patches of pixels that `belongs` picks. */
+export function patches({ size }: Picture, belongs: (at: number) => boolean): Patch[] {
   const seen = new Uint8Array(size * size);
   const unit = 24 / size;
-  const found: { area: number; x: number; y: number; atEdge: boolean }[] = [];
+  const found: Patch[] = [];
   for (let start = 0; start < seen.length; start++) {
     if (seen[start] || !belongs(start)) continue;
     const queue = [start];
+    const pixels: number[] = [];
     seen[start] = 1;
     let [count, sumX, sumY, atEdge] = [0, 0, 0, false];
     while (queue.length > 0) {
       const at = queue.pop() as number;
+      pixels.push(at);
       const x = at % size;
       const y = (at - x) / size;
       count++;
@@ -139,7 +150,7 @@ export function patches(
       }
     }
     const middle = (sum: number) => Math.round((sum / count + 0.5) * unit * 4) / 4;
-    found.push({ area: count * unit * unit, x: middle(sumX), y: middle(sumY), atEdge });
+    found.push({ area: count * unit * unit, x: middle(sumX), y: middle(sumY), atEdge, pixels });
   }
   return found;
 }
