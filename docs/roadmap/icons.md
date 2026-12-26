@@ -2,7 +2,7 @@
 
 # The way to 10,000 icons
 
-An icon counts once, however many styles it has. **7,187** are drawn, and 1,245 of them are in the library. The others wait for a second look. Counted on 26 December 2026. The list has 3,980 more names. That is more than are needed, because some fall away when they are drawn: they look like another one, or can't be read when they are small. [Back to the roadmap](../../ROADMAP.md)
+An icon counts once, however many styles it has. **7,187** are drawn, and 1,245 of them are in the library. The others wait for a second look. Counted on 26 December 2026. The list has 3,915 more names. That is more than are needed, because some fall away when they are drawn: they look like another one, or can't be read when they are small. [Back to the roadmap](../../ROADMAP.md)
 
 ## By category
 
@@ -10,13 +10,13 @@ An icon counts once, however many styles it has. **7,187** are drawn, and 1,245 
 |:---|---:|---:|
 | Accessibility | 9 | 59 |
 | Ai | 66 | 36 |
-| Animals | 82 | 129 |
+| Animals | 82 | 109 |
 | Appliances | 121 | 30 |
 | Arrows | 83 | 0 |
 | Audio | 118 | 43 |
-| Aviation | 53 | 30 |
-| Bathroom | 53 | 35 |
-| Beauty | 20 | 36 |
+| Aviation | 53 | 28 |
+| Bathroom | 53 | 34 |
+| Beauty | 20 | 34 |
 | Billing | 40 | 50 |
 | Buildings | 96 | 0 |
 | Business | 104 | 61 |
@@ -32,29 +32,29 @@ An icon counts once, however many styles it has. **7,187** are drawn, and 1,245 
 | Data | 55 | 28 |
 | Design | 130 | 95 |
 | Development | 119 | 85 |
-| Devices | 168 | 48 |
+| Devices | 168 | 46 |
 | Diagrams | 63 | 0 |
-| Drinks | 48 | 80 |
+| Drinks | 48 | 77 |
 | Education | 122 | 0 |
 | Electronics | 66 | 0 |
 | Emergency | 0 | 41 |
-| Emotions | 1 | 68 |
+| Emotions | 1 | 67 |
 | Energy | 86 | 33 |
-| Events | 29 | 73 |
+| Events | 29 | 71 |
 | Fantasy | 12 | 39 |
-| Fashion | 68 | 118 |
+| Fashion | 68 | 117 |
 | Favorites | 89 | 0 |
 | Files | 241 | 0 |
-| Food | 126 | 164 |
+| Food | 126 | 160 |
 | Furniture | 76 | 46 |
-| Games | 165 | 90 |
-| Garden | 2 | 52 |
+| Games | 165 | 88 |
+| Garden | 2 | 50 |
 | Gestures | 9 | 39 |
 | Hardware | 141 | 98 |
 | Health | 56 | 91 |
 | Home | 80 | 49 |
 | Interface | 268 | 0 |
-| Kitchen | 2 | 83 |
+| Kitchen | 2 | 81 |
 | Landmarks | 0 | 65 |
 | Law | 66 | 37 |
 | Layout | 76 | 0 |
@@ -63,35 +63,35 @@ An icon counts once, however many styles it has. **7,187** are drawn, and 1,245 
 | Mail | 90 | 0 |
 | Manufacturing | 91 | 0 |
 | Maps | 158 | 38 |
-| Marine | 27 | 52 |
+| Marine | 27 | 50 |
 | Marketing | 32 | 0 |
 | Math | 91 | 0 |
 | Media | 78 | 0 |
-| Medicine | 131 | 95 |
+| Medicine | 131 | 92 |
 | Music | 22 | 89 |
 | Nature | 25 | 30 |
 | Offers | 109 | 23 |
 | Outdoors | 21 | 26 |
 | Payments | 201 | 59 |
-| People | 148 | 39 |
+| People | 148 | 38 |
 | Photography | 51 | 68 |
 | Places | 0 | 71 |
-| Plants | 38 | 61 |
-| Produce | 9 | 78 |
+| Plants | 38 | 60 |
+| Produce | 9 | 69 |
 | Professions | 0 | 85 |
 | Rail | 39 | 19 |
 | Roads | 103 | 11 |
 | Science | 78 | 0 |
-| Security | 162 | 57 |
+| Security | 162 | 56 |
 | Shapes | 217 | 0 |
 | Signs | 90 | 0 |
 | Social | 5 | 0 |
 | Space | 54 | 74 |
-| Sports | 79 | 155 |
+| Sports | 79 | 152 |
 | Status | 25 | 15 |
 | Text | 147 | 0 |
 | Time | 176 | 0 |
-| Tools | 54 | 90 |
+| Tools | 54 | 89 |
 | Toys | 0 | 34 |
 | Transport | 88 | 77 |
 | Travel | 95 | 53 |
@@ -195,9 +195,9 @@ ai agent, ai assistant, ai chip, ai model, ai music, ai summary, ai translate, a
 </details>
 
 <details>
-<summary>Animals: 129</summary>
+<summary>Animals: 109</summary>
 
-ant, antlers, aquarium, badger, bat animal, bear, beaver, beehive, beetle, bird cage, bird house, bird track, bone treat, buffalo, bull, camel, cat face, caterpillar, chick, chicken, claw marks, clownfish, cocoon, conch shell, coral, cow, crab, crocodile, crow, deer, dinosaur, dinosaur egg, dog bowl, dog face, dog house, dog leash, dolphin, donkey, dragonfly, duck, eagle, elephant, fish bowl, fish hook, flamingo, fly insect, fossil, fox, frog, giraffe, goat, goose, gorilla, grasshopper, guinea pig, hamster, hamster wheel, hedgehog, hippo, honeycomb, hoof print, horseshoe, hummingbird, jellyfish, kangaroo, koala, ladybug, leopard, lion, litter box, lizard, llama, lobster, mole animal, monkey, moose, mosquito, mouse animal, nest, octopus, ostrich, otter, owl, panda, parrot, paw prints, peacock, penguin, pet carrier, pet collar, pet friendly, pig, pigeon, polar bear, pony, pufferfish, raccoon, rat, rhino, rooster, saddle, scorpion, seagull, seahorse, seal animal, seashell, shark, shark fin, sheep, sloth, snake, spider, squid, squirrel, starfish, stork, swan, tick insect, tiger, toucan, turkey bird, unicorn, veterinary, walrus, whale, whale tail, wolf, worm, zebra
+ant, antlers, aquarium, badger, bat animal, beaver, beehive, beetle, bird cage, bird house, bird track, bone treat, buffalo, bull, camel, cat face, caterpillar, chick, chicken, claw marks, clownfish, cocoon, conch shell, coral, crocodile, crow, deer, dinosaur egg, dog bowl, dog face, dog house, dog leash, donkey, dragonfly, eagle, fish bowl, fish hook, flamingo, fly insect, fossil, giraffe, goat, goose, gorilla, grasshopper, guinea pig, hamster, hamster wheel, hedgehog, hippo, honeycomb, hoof print, horseshoe, hummingbird, jellyfish, kangaroo, koala, leopard, litter box, lizard, llama, lobster, mole animal, moose, mosquito, mouse animal, nest, ostrich, otter, panda, parrot, paw prints, peacock, pet carrier, pet collar, pet friendly, pigeon, polar bear, pony, pufferfish, raccoon, rat, rhino, rooster, saddle, scorpion, seagull, seahorse, seal animal, seashell, shark fin, sloth, snake, squid, squirrel, starfish, stork, swan, tick insect, tiger, toucan, turkey bird, unicorn, veterinary, walrus, whale tail, wolf, worm, zebra
 
 </details>
 
@@ -216,23 +216,23 @@ amplifier, audio cable rca, audio cable xlr, audio description, audio guide, aud
 </details>
 
 <details>
-<summary>Aviation: 30</summary>
+<summary>Aviation: 28</summary>
 
-airplane cargo, airplane front, airplane landing, airplane meal, airplane paper, airplane propeller, airplane seat legroom, airplane side, airplane takeoff, airplane ticket window, airplane window shade, airport gate, airport lounge, airport scanner, airport security, airship, biplane, black box, control tower, departures board, drone delivery, fighter jet, glider, helipad, hot air balloon, jet engine, radar, runway airport, windsock, wing aircraft
-
-</details>
-
-<details>
-<summary>Bathroom: 35</summary>
-
-bath bomb, bath duck, bath mat, bathrobe, bathroom cabinet, bathroom scale, bidet, bubble bath, changing room, drain, hand dryer, hand sanitizer, hand wash, hot tub, locker, pipe leak, plunger, sauna, shower curtain, shower head, sink pedestal, soap, soap dispenser, steam room, toilet brush, toilet paper, towel, towel rail, towel stack, urinal, water filter, water heater, water meter, water pipe, water softener
+airplane cargo, airplane front, airplane landing, airplane meal, airplane paper, airplane propeller, airplane seat legroom, airplane side, airplane takeoff, airplane ticket window, airplane window shade, airport gate, airport lounge, airport scanner, airport security, airship, biplane, black box, departures board, drone delivery, fighter jet, glider, helipad, jet engine, radar, runway airport, windsock, wing aircraft
 
 </details>
 
 <details>
-<summary>Beauty: 36</summary>
+<summary>Bathroom: 34</summary>
 
-barber chair, barber pole, blush, cotton pad, cream jar, eyeliner, eyeshadow, face mask beauty, foundation makeup, hair brush, hair clip, hair curler, hair cut, hair dye, hair spray, hair tie, hand mirror, lip gloss, lotion bottle, makeup bag, makeup brush, mascara, nail clipper, nail file, nail polish, piercing, powder compact, razor, razor straight, salon hood, serum bottle, shaving brush, shaving foam, tanning bed, tattoo, tweezers
+bath bomb, bath duck, bath mat, bathrobe, bathroom cabinet, bathroom scale, bidet, bubble bath, changing room, drain, hand dryer, hand sanitizer, hand wash, hot tub, locker, pipe leak, plunger, sauna, shower curtain, shower head, sink pedestal, soap dispenser, steam room, toilet brush, toilet paper, towel, towel rail, towel stack, urinal, water filter, water heater, water meter, water pipe, water softener
+
+</details>
+
+<details>
+<summary>Beauty: 34</summary>
+
+barber chair, barber pole, blush, cotton pad, cream jar, eyeliner, eyeshadow, face mask beauty, foundation makeup, hair brush, hair clip, hair curler, hair cut, hair dye, hair spray, hair tie, hand mirror, lip gloss, lotion bottle, makeup bag, makeup brush, mascara, nail clipper, nail file, piercing, powder compact, razor straight, salon hood, serum bottle, shaving brush, shaving foam, tanning bed, tattoo, tweezers
 
 </details>
 
@@ -314,16 +314,16 @@ ab test, algorithm, app window stack, async, boolean, browser cookies, browser e
 </details>
 
 <details>
-<summary>Devices: 48</summary>
+<summary>Devices: 46</summary>
 
-action camera, baby monitor, barcode scanner, boombox, camcorder, cassette player, charger, charging cable, dash cam, digital signage, e reader, fitness tracker, foldable phone, gps device, hoverboard, intercom, kiosk terminal, metal detector, monitor curved, monitor tv wall, mouse drag, mouse scroll, mouse wheel click, old phone, pager, phone case, phone charging, phone cracked, phone hand, phone landscape, phone pay, phone qr, phone screen time, phone stand, power bank, ring light, robot pet, screen protector, selfie stick, smart glasses, smart ring, stylus, telephone rotary, ticket machine, two monitors, typewriter, usb microphone, wireless charger
+action camera, baby monitor, barcode scanner, camcorder, cassette player, charger, charging cable, dash cam, digital signage, e reader, fitness tracker, foldable phone, gps device, hoverboard, intercom, kiosk terminal, metal detector, monitor curved, monitor tv wall, mouse drag, mouse scroll, mouse wheel click, old phone, pager, phone case, phone charging, phone cracked, phone hand, phone landscape, phone pay, phone qr, phone screen time, phone stand, power bank, ring light, robot pet, screen protector, selfie stick, smart glasses, smart ring, stylus, telephone rotary, ticket machine, two monitors, usb microphone, wireless charger
 
 </details>
 
 <details>
-<summary>Drinks: 80</summary>
+<summary>Drinks: 77</summary>
 
-beer bottle, beer can, beer keg, beer tap, beers cheers, bottle, bottle cap, bottle opener, bubble tea, champagne, champagne glasses, cocktail shaker, coffee affogato, coffee americano, coffee cappuccino, coffee capsule, coffee cortado, coffee flat white, coffee grinder, coffee macchiato, coffee machine, coffee mocha, coffee pot, coffee pour over, coffee to go, corkscrew, drink coaster, drinking fountain, energy drink, espresso, french press, glass carafe, glass coupe, glass flute, glass highball, glass hurricane, glass pint, glass red wine, glass snifter, glass stein, glass tiki, glass tulip, glass tumbler, glass weizen, glass white wine, hot chocolate, ice cubes, iced coffee, juice, juice box, latte, lemonade, liquor bottle, margarita, matcha, milk bottle, milk carton, milkshake, mojito, moka pot, mug, no alcohol, protein shake, sake, shot glass, smoothie, sparkling water, straw, tea bag, tea cup, tea leaves, teapot, vacuum flask, water bottle, water dispenser, water glass half, water jug, whiskey, wine barrel, wine bottle
+beer bottle, beer can, beer keg, beer tap, beers cheers, bottle, bottle cap, bottle opener, bubble tea, champagne, champagne glasses, cocktail shaker, coffee affogato, coffee americano, coffee cappuccino, coffee capsule, coffee cortado, coffee flat white, coffee grinder, coffee macchiato, coffee machine, coffee mocha, coffee pot, coffee pour over, coffee to go, corkscrew, drink coaster, drinking fountain, energy drink, espresso, french press, glass carafe, glass coupe, glass flute, glass highball, glass hurricane, glass pint, glass red wine, glass snifter, glass stein, glass tiki, glass tulip, glass tumbler, glass weizen, glass white wine, hot chocolate, ice cubes, iced coffee, juice box, latte, lemonade, liquor bottle, margarita, matcha, milk bottle, milk carton, milkshake, mojito, moka pot, mug, no alcohol, protein shake, sake, shot glass, smoothie, sparkling water, straw, tea bag, tea cup, tea leaves, vacuum flask, water dispenser, water glass half, water jug, whiskey, wine barrel, wine bottle
 
 </details>
 
@@ -335,9 +335,9 @@ bunker, emergency blanket, emergency exit, emergency food, emergency kit, emerge
 </details>
 
 <details>
-<summary>Emotions: 68</summary>
+<summary>Emotions: 67</summary>
 
-face bandage, face blushing, face cold, face confused, face cool, face cowboy, face crazy, face devil, face disappointed, face dizzy, face drooling, face exploding, face expressionless, face flushed, face furious, face grimace, face grin, face halo, face hand over mouth, face hot, face hugging, face kiss, face lying, face mask ill, face melting, face money, face monocle, face nerd, face no mouth, face party, face peeking, face pleading, face raised eyebrow, face relieved, face robot smile, face rolling eyes, face saluting, face scared, face shocked, face sick, face sleeping, face smirk, face sneezing, face sobbing, face star eyes, face swearing, face tears joy, face thinking, face tired, face tongue, face upside down, face vomiting, face worried, face yawning, face yummy, face zipper, heart arrow, heart beating, heart broken, heart growing, heart half, heart hands held, heart letter beads, heart mended, heart puzzle, heart revolving, heart sparkling, heart speech
+face bandage, face blushing, face cold, face confused, face cool, face cowboy, face crazy, face devil, face disappointed, face dizzy, face drooling, face exploding, face expressionless, face flushed, face furious, face grimace, face grin, face halo, face hand over mouth, face hot, face hugging, face kiss, face lying, face mask ill, face melting, face money, face monocle, face nerd, face no mouth, face party, face peeking, face pleading, face raised eyebrow, face relieved, face robot smile, face rolling eyes, face saluting, face scared, face shocked, face sick, face sleeping, face smirk, face sneezing, face sobbing, face star eyes, face swearing, face tears joy, face thinking, face tired, face tongue, face upside down, face vomiting, face worried, face yawning, face yummy, face zipper, heart arrow, heart beating, heart growing, heart half, heart hands held, heart letter beads, heart mended, heart puzzle, heart revolving, heart sparkling, heart speech
 
 </details>
 
@@ -349,9 +349,9 @@ battery storage, battery swap, biofuel, biomass, button cell, car battery, carbo
 </details>
 
 <details>
-<summary>Events: 73</summary>
+<summary>Events: 71</summary>
 
-advent calendar, award ceremony, awareness ribbon, baby shower, balloons, beer festival, birthday cake slice, bumper car, carnival mask, carousel horse, champagne pop, christmas ball, christmas lights, christmas sleigh, christmas stocking, christmas wreath, circus tent, confetti, cornucopia, dragon dance, easter basket, easter bunny, easter egg, event pass, event wristband, exhibition, festival, firework rocket, funeral, guest list, halloween candy, halloween cauldron, halloween ghost, halloween pumpkin, halloween tombstone, halloween witch hat, hand puppet, harvest festival, lantern festival, magic hat, magic trick, maypole, memorial candle, open day, opera, party dj, party garland, party horn, party invitation, proposal ring box, puppet, red carpet, red envelope, roller coaster, rope barrier, santa hat, seating banquet, seating boardroom, seating cabaret, seating classroom, seating cocktail, seating hollow square, seating plan, seating theater, seating u shape, sky lantern, snow globe, snowman, sparkler, thanksgiving turkey, theater curtain, time capsule, toast glasses
+advent calendar, award ceremony, awareness ribbon, baby shower, balloons, beer festival, birthday cake slice, bumper car, carnival mask, carousel horse, champagne pop, christmas ball, christmas lights, christmas sleigh, christmas stocking, christmas wreath, circus tent, confetti, cornucopia, dragon dance, easter basket, easter bunny, easter egg, event pass, event wristband, exhibition, festival, firework rocket, funeral, guest list, halloween candy, halloween cauldron, halloween ghost, halloween pumpkin, halloween tombstone, halloween witch hat, hand puppet, harvest festival, lantern festival, magic trick, maypole, memorial candle, open day, opera, party dj, party garland, party horn, party invitation, proposal ring box, puppet, red carpet, red envelope, roller coaster, rope barrier, santa hat, seating banquet, seating boardroom, seating cabaret, seating classroom, seating cocktail, seating hollow square, seating plan, seating theater, seating u shape, sky lantern, snow globe, sparkler, thanksgiving turkey, theater curtain, time capsule, toast glasses
 
 </details>
 
@@ -363,16 +363,16 @@ bow arrow set, cannon, cannonball, catapult, crossbow, dragon, fairy, frog princ
 </details>
 
 <details>
-<summary>Fashion: 118</summary>
+<summary>Fashion: 117</summary>
 
-backpack, ballet shoe, bandana, baseball cap, beanie, belt, beret, bikini, blazer, boot ankle, boot cowboy, boot hiking, boot winter, bow tie, bowler hat, boxer shorts, bra, bracelet, brooch, bucket hat, button sewing, cardigan, clog, clothes label, clothes rack, clutch bag, coat, contact lens, cowboy hat, cufflinks, dress shoe, duffel bag, earmuffs, earrings, eyewear aviator, eyewear cat eye, eyewear half rim, eyewear rimless, eyewear square, fabric, fan hand, fanny pack, fedora, flip flop, glasses case, glasses round, headband, jeans, kimono, leather, leggings, mannequin, mittens, monocle, neckline boat, neckline crew, neckline halter, neckline off shoulder, neckline scoop, neckline square, neckline sweetheart, neckline turtle, neckline v, overalls denim, pearl necklace, pocket watch, polo shirt, puffer jacket, pyjamas, raincoat, ring diamond, running shoe, runway, safety pin, sandal, shawl, shirt, shoe laces, shoe material coated, shoe material leather, shoe material other, shoe material textile, shoe part lining, shoe part sole, shoe part upper, shoe polish, shorts, skirt, slipper, sneaker high, sock, stone baguette, stone cushion, stone emerald, stone heart, stone marquise, stone oval, stone pear, stone princess, stone round, stone trillion, suit tie, suspenders, sweater, swim trunks, swimsuit, tank top, tie, top hat, tote bag, tuxedo, umbrella folded, underpants, vest, wedding dress, wool yarn, wristwatch, zipper
+backpack, ballet shoe, bandana, baseball cap, beanie, belt, beret, bikini, blazer, boot ankle, boot cowboy, boot hiking, boot winter, bowler hat, boxer shorts, bra, bracelet, brooch, bucket hat, button sewing, cardigan, clog, clothes label, clothes rack, clutch bag, coat, contact lens, cowboy hat, cufflinks, dress shoe, duffel bag, earmuffs, earrings, eyewear aviator, eyewear cat eye, eyewear half rim, eyewear rimless, eyewear square, fabric, fan hand, fanny pack, fedora, flip flop, glasses case, glasses round, headband, jeans, kimono, leather, leggings, mannequin, mittens, monocle, neckline boat, neckline crew, neckline halter, neckline off shoulder, neckline scoop, neckline square, neckline sweetheart, neckline turtle, neckline v, overalls denim, pearl necklace, pocket watch, polo shirt, puffer jacket, pyjamas, raincoat, ring diamond, running shoe, runway, safety pin, sandal, shawl, shirt, shoe laces, shoe material coated, shoe material leather, shoe material other, shoe material textile, shoe part lining, shoe part sole, shoe part upper, shoe polish, shorts, skirt, slipper, sneaker high, sock, stone baguette, stone cushion, stone emerald, stone heart, stone marquise, stone oval, stone pear, stone princess, stone round, stone trillion, suit tie, suspenders, sweater, swim trunks, swimsuit, tank top, tie, top hat, tote bag, tuxedo, umbrella folded, underpants, vest, wedding dress, wool yarn, wristwatch, zipper
 
 </details>
 
 <details>
-<summary>Food: 164</summary>
+<summary>Food: 160</summary>
 
-baby food, bacon, bagel, baguette, bento box, boiled egg, bread brioche, bread naan, bread pita, bread roll, bread rye, bread tin loaf, breakfast tray, brown bag, brownie, bubble gum, buffet, burrito, butter, cake slice, calories, candy, candy cane, canned food, cereal, cheese wheel, cheesecake, chocolate bar, cinnamon roll, cookie chocolate, cotton candy, crackers, cream, crepe, croissant, cupcake, curry, cut slices, cut strips, cut wedges, dairy free, dumpling, eclair, egg free, falafel, fish free, flatbread, flour, fortune cookie, french fries, fried egg, gingerbread man, gluten free, granola bar, gum stick, gummy bear, ham, honey jar, hot dog, hot sauce, hummus, ice pop, jam jar, jelly, kebab, ketchup, lasagna, lollipop, lunch box, macaron, marshmallow, meal prep, meatballs, menu card, milkshake food, muffin, mustard, nachos, nuggets, nut free, nutrition label, olive oil, omelette, onigiri, order ticket, organic food, pancakes, pasta, pasta cannelloni, pasta farfalle, pasta fusilli, pasta gnocchi, pasta macaroni, pasta orecchiette, pasta penne, pasta rigatoni, pasta shells, pasta tagliatelle, pasta tortellini, pasta wheels, peanut butter, pepper mill, pet food, picnic basket, pie, pie slice, pizza box, pizza whole, plate, plate half, poke bowl, popcorn, porridge, potato chips, pretzel, protein, pudding, quiche, ramen, ravioli, recipe, recipe book, reserved table, ribs, rice bowl, roast chicken, salad dressing, salt shaker, sandwich, sardines, sausage, skewer, soft serve, soup, soy sauce, spaghetti, spices, spicy hot, spicy mild, spring roll, steak, stew, sub sandwich, sugar, sugar free, sundae, sushi maki, sushi nigiri, sushi platter, sushi roll, sushi sashimi, sushi temaki, taco, tip jar, tiramisu, toast, tofu, trail mix, vegan, vegetarian, vinegar, waffle, wrap food, yogurt
+baby food, bacon, bagel, baguette, bento box, boiled egg, bread brioche, bread naan, bread pita, bread roll, bread rye, bread tin loaf, breakfast tray, brown bag, brownie, bubble gum, buffet, burrito, butter, cake slice, calories, candy, canned food, cereal, cheese wheel, cheesecake, chocolate bar, cinnamon roll, cookie chocolate, cotton candy, crackers, cream, crepe, cupcake, curry, cut slices, cut strips, cut wedges, dairy free, dumpling, eclair, egg free, falafel, fish free, flatbread, flour, fortune cookie, french fries, fried egg, gingerbread man, gluten free, granola bar, gum stick, gummy bear, ham, honey jar, hot sauce, hummus, ice pop, jam jar, jelly, kebab, ketchup, lasagna, lollipop, lunch box, macaron, marshmallow, meal prep, meatballs, menu card, milkshake food, muffin, mustard, nachos, nuggets, nut free, nutrition label, olive oil, omelette, onigiri, order ticket, organic food, pancakes, pasta, pasta cannelloni, pasta farfalle, pasta fusilli, pasta gnocchi, pasta macaroni, pasta orecchiette, pasta penne, pasta rigatoni, pasta shells, pasta tagliatelle, pasta tortellini, pasta wheels, peanut butter, pepper mill, pet food, picnic basket, pie, pie slice, pizza box, pizza whole, plate, plate half, poke bowl, porridge, potato chips, pretzel, protein, pudding, quiche, ramen, ravioli, recipe, recipe book, reserved table, ribs, rice bowl, roast chicken, salad dressing, salt shaker, sandwich, sardines, sausage, skewer, soft serve, soup, soy sauce, spaghetti, spices, spicy hot, spicy mild, spring roll, steak, stew, sub sandwich, sugar, sugar free, sundae, sushi maki, sushi nigiri, sushi platter, sushi roll, sushi sashimi, sushi temaki, taco, tip jar, tiramisu, toast, tofu, trail mix, vegan, vegetarian, vinegar, waffle, wrap food, yogurt
 
 </details>
 
@@ -384,16 +384,16 @@ awning, bar stool, beanbag, bed single, bench, blanket, blinds, bookcase ladder,
 </details>
 
 <details>
-<summary>Games: 90</summary>
+<summary>Games: 88</summary>
 
-achievement, backgammon, bingo, board game, board game pawn, buttons face, card back, card draw, card game memory, card joker, casino, checkers, chess bishop, chess board, chess king, chess knight, chess pawn, chess queen, chess rook, claw machine, crossword, dice pair, dice twenty, domino, domino fall, dpad, dpad down, dpad left, dpad right, dpad up, esports, game cartridge, game controller retro, game developer, game dots and boxes, game four in a row, game go, game handheld, game hex board, game ludo, game mancala, game map, game meeple, game nine mens morris, game over, game peg solitaire, game reversi, game server, game shogi, game snakes ladders, game spinner, game star board, hangman, health bar, health potion, high score, hopscotch, inventory slots, jigsaw complete, jigsaw piece, leaderboard, level up, loot box, lottery ticket, mana potion, marbles, maze, multiplayer, pinball, pixel ghost, pixel heart, pixel invader, pixel sword, poker chip, puzzle blocks, quest, role play, roulette, scratch card, slot machine, stick move, stick press, sudoku, tic tac toe, twisty cube, versus, vr controller, wheel fortune, word search, yo yo
+achievement, backgammon, bingo, board game, board game pawn, buttons face, card back, card draw, card game memory, card joker, casino, checkers, chess bishop, chess board, chess king, chess knight, chess pawn, chess queen, chess rook, claw machine, crossword, dice pair, dice twenty, domino fall, dpad, dpad down, dpad left, dpad right, dpad up, esports, game cartridge, game controller retro, game developer, game dots and boxes, game four in a row, game go, game handheld, game hex board, game ludo, game mancala, game map, game meeple, game nine mens morris, game over, game peg solitaire, game reversi, game server, game shogi, game snakes ladders, game spinner, game star board, hangman, health bar, health potion, high score, hopscotch, inventory slots, jigsaw complete, jigsaw piece, leaderboard, level up, loot box, lottery ticket, mana potion, marbles, maze, multiplayer, pinball, pixel ghost, pixel heart, pixel invader, pixel sword, poker chip, puzzle blocks, quest, role play, roulette, scratch card, stick move, stick press, sudoku, tic tac toe, twisty cube, versus, vr controller, wheel fortune, word search, yo yo
 
 </details>
 
 <details>
-<summary>Garden: 52</summary>
+<summary>Garden: 50</summary>
 
-bird bath, bird feeder, chicken coop, combine harvester, compost, drone farming, fence wood, fertilizer, fountain, garden bench, garden fork, garden gate, garden gnome, garden hose, garden path, gazebo, greenhouse, hammock, hay bale, hedge trimmer, hoe, irrigation, lawn mower, leaf blower, lily pad, mailbox garden, milking, outdoor lamp, patio, pergola, pitchfork, plough, pond, pruning shears, raised bed, rake, robot mower, scarecrow, scythe, seed bag, seedling tray, sickle, soil layers, sprinkler, swing seat, trellis, trowel, vineyard, watering can, well, wheat sheaf, wheelbarrow
+bird bath, bird feeder, chicken coop, combine harvester, compost, drone farming, fence wood, fertilizer, fountain, garden bench, garden fork, garden gate, garden gnome, garden hose, garden path, gazebo, greenhouse, hammock, hay bale, hedge trimmer, hoe, irrigation, lawn mower, leaf blower, lily pad, mailbox garden, milking, outdoor lamp, patio, pergola, pitchfork, plough, pond, pruning shears, raised bed, rake, robot mower, scarecrow, scythe, seed bag, seedling tray, sickle, soil layers, sprinkler, swing seat, trellis, trowel, vineyard, well, wheat sheaf
 
 </details>
 
@@ -426,9 +426,9 @@ apartment, attic, balcony, basement, bathroom, bedroom, bulb candle, bulb capsul
 </details>
 
 <details>
-<summary>Kitchen: 83</summary>
+<summary>Kitchen: 81</summary>
 
-air fryer, aluminum foil, apron, baking tray, barbecue, blender, bowl, bread box, cake tin, can opener, candlelight dinner, casserole dish, charcoal, chef knife, chopsticks, cleaver, colander, cookie cutter, cutlery set, cutting board, deep fryer, dish rack, dish soap, egg carton, fire blanket, food processor, frying pan, funnel kitchen, garlic press, gas burner, grater, hand blender, hand mixer, induction hob, jar, juicer, kitchen cabinet, kitchen island, kitchen scale, kitchen sink, kitchen timer, kitchen towel, knife, knife block, ladle, lunch container, lunch tray, measuring cup, measuring spoons, mixing bowl, mortar pestle, napkin, nutcracker, oven mitt, paper towel, peeler, piping bag, place setting, pressure cooker, range hood, rice cooker, rolling pin, salad spinner, sandwich maker, saucepan, sieve, slow cooker, smoker grill, spatula, spice rack, sponge, spoon, stand mixer, steamer, stove, tablecloth, teaspoon, tongs, trash kitchen, waffle iron, whisk, wok, wooden spoon
+air fryer, aluminum foil, apron, baking tray, barbecue, bowl, bread box, cake tin, can opener, candlelight dinner, casserole dish, charcoal, chef knife, chopsticks, cleaver, colander, cookie cutter, cutlery set, cutting board, deep fryer, dish rack, dish soap, egg carton, fire blanket, food processor, frying pan, funnel kitchen, garlic press, gas burner, grater, hand blender, hand mixer, induction hob, jar, juicer, kitchen cabinet, kitchen island, kitchen scale, kitchen sink, kitchen timer, kitchen towel, knife, knife block, ladle, lunch container, lunch tray, measuring cup, measuring spoons, mixing bowl, mortar pestle, napkin, nutcracker, oven mitt, paper towel, peeler, piping bag, place setting, pressure cooker, range hood, rice cooker, rolling pin, salad spinner, sandwich maker, saucepan, sieve, slow cooker, smoker grill, spatula, spice rack, sponge, stand mixer, steamer, stove, tablecloth, teaspoon, tongs, trash kitchen, waffle iron, whisk, wok, wooden spoon
 
 </details>
 
@@ -461,16 +461,16 @@ altitude, compass rose, equator, gps signal, longitude, map distance, map fold, 
 </details>
 
 <details>
-<summary>Marine: 52</summary>
+<summary>Marine: 50</summary>
 
-anchor chain, boat fishing, boat inflatable, boat motor, boat paper, boat row, buoy, canoe, catamaran, container ship, cruise ship, diving helmet, ferry, fishing net, flag checkered, flag diver, flag pennant, flag swallowtail, gondola boat, harbor crane, icebreaker, life jacket, life ring, lobster trap, lock canal, nautical knot, oil tanker, paddle, pirate ship, sailing ship, seamark danger, seamark east, seamark north, seamark port, seamark safe water, seamark south, seamark special, seamark starboard, seamark west, sextant, ship porthole, ship wheel, shipwreck, sonar, submarine, submersible, tide high, tide low, tugboat, viking ship, water scooter, yacht
+anchor chain, boat fishing, boat inflatable, boat motor, boat paper, boat row, buoy, canoe, catamaran, container ship, cruise ship, diving helmet, ferry, fishing net, flag diver, flag pennant, flag swallowtail, gondola boat, harbor crane, icebreaker, life jacket, life ring, lobster trap, lock canal, nautical knot, oil tanker, paddle, pirate ship, sailing ship, seamark danger, seamark east, seamark north, seamark port, seamark safe water, seamark south, seamark special, seamark starboard, seamark west, sextant, ship porthole, ship wheel, shipwreck, sonar, submersible, tide high, tide low, tugboat, viking ship, water scooter, yacht
 
 </details>
 
 <details>
-<summary>Medicine: 95</summary>
+<summary>Medicine: 92</summary>
 
-acupuncture, allergy, ampoule, antibiotic, antibody, bandage cross, bandage roll, blood bag, blood pressure, blood sugar, blood test, bone broken, capsule, covid test, cpr, crutch, crutches, defibrillator, dentist, diagnosis, doctor, drip, endoscope, epidemic, eye chart, eye drops, fever, forceps, health insurance card, heart rate monitor, herbal medicine, homeopathy, hypnosis, incubation, infection spread, inhaler, insulin pen, joint bones, medical appointment, medical bracelet, medical id, medical report, medical waste, medicine dropper, medicine spoon, midwife, mri scan, nasal spray, neck brace, nurse, ointment, organ donation, otoscope, oxygen mask, oxygen tank, paramedic, patient, pharmacist, pharmacy, pill organizer, pills blister, plaster cast, pregnancy test, prescription, prosthetic arm, prosthetic leg, psychologist, quarantine home, recovery position, reflex hammer, respirator mask, rollator, scalpel, sling arm, stitches, stretcher, surgeon, surgery, surgical gloves, surgical scissors, swab, telemedicine, thermometer forehead, thermometer medical, ultrasound, urine sample, vaccine, ventilator, veterinarian, vial, waiting room, walking frame, walking stick, wheelchair electric, x ray
+acupuncture, allergy, ampoule, antibiotic, antibody, bandage cross, bandage roll, blood bag, blood pressure, blood sugar, blood test, bone broken, capsule, covid test, cpr, crutch, crutches, defibrillator, dentist, diagnosis, drip, endoscope, epidemic, eye chart, eye drops, fever, forceps, health insurance card, heart rate monitor, herbal medicine, homeopathy, hypnosis, incubation, infection spread, insulin pen, joint bones, medical appointment, medical bracelet, medical id, medical report, medical waste, medicine dropper, medicine spoon, midwife, mri scan, nasal spray, neck brace, ointment, organ donation, otoscope, oxygen mask, oxygen tank, paramedic, patient, pharmacist, pharmacy, pill organizer, pills blister, plaster cast, pregnancy test, prescription, prosthetic arm, prosthetic leg, psychologist, quarantine home, recovery position, reflex hammer, respirator mask, rollator, scalpel, sling arm, stitches, stretcher, surgeon, surgery, surgical gloves, surgical scissors, swab, telemedicine, thermometer forehead, thermometer medical, ultrasound, urine sample, vaccine, ventilator, veterinarian, vial, waiting room, walking frame, walking stick, wheelchair electric, x ray
 
 </details>
 
@@ -510,9 +510,9 @@ afghani, bank statement, bank teller, bank transfer, blockchain, card pin entry,
 </details>
 
 <details>
-<summary>People: 39</summary>
+<summary>People: 38</summary>
 
-baby bath, baby bib, baby bottle, baby car seat, baby carriage, baby carrier, baby cradle, baby crawling, baby diaper, baby height, baby mobile, baby onesie, baby pacifier, baby rattle, baby shoes, baby stroller, babysitter, breast pump, breastfeeding, child, child balloon, child running, childcare, couple, couple holding hands, custody, family, family large, family single parent, family tree, grandchild, grandparents, pocket money, siblings, teenager, twins, wedding, wedding arch, wedding couple
+baby bath, baby bib, baby bottle, baby car seat, baby carriage, baby carrier, baby cradle, baby crawling, baby diaper, baby height, baby mobile, baby onesie, baby pacifier, baby rattle, baby shoes, babysitter, breast pump, breastfeeding, child, child balloon, child running, childcare, couple, couple holding hands, custody, family, family large, family single parent, family tree, grandchild, grandparents, pocket money, siblings, teenager, twins, wedding, wedding arch, wedding couple
 
 </details>
 
@@ -531,16 +531,16 @@ airport, assembly point, bakery, bank building, bookstore, bus station, butcher 
 </details>
 
 <details>
-<summary>Plants: 61</summary>
+<summary>Plants: 60</summary>
 
-acorn, algae, aloe vera, bamboo, bonsai, bouquet, bush, cactus barrel, cactus prickly pear, cherry blossom, christmas tree, clover, daisy, dandelion, dead tree, fallen leaves, fern, firewood, flower pot, flower wreath, forest, four leaf clover, ginkgo leaf, grass, hanging plant, hedge, ivy, laurel wreath, lavender, leaf compound, leaf lance, leaf lobed, leaf needle, leaf oval, leaf palmate, log, lotus, maple leaf, moss, mushroom, oak leaf, orchid, pine cone, roots, rose, seaweed, seed packet, seedling, seeds, succulent, sunflower, topiary, tree columnar, tree stump, tree umbrella, tree weeping, tulip, tumbleweed, venus flytrap, vine, willow
+acorn, algae, aloe vera, bamboo, bonsai, bouquet, bush, cactus barrel, cactus prickly pear, cherry blossom, christmas tree, clover, daisy, dandelion, dead tree, fallen leaves, fern, firewood, flower pot, flower wreath, forest, four leaf clover, ginkgo leaf, grass, hanging plant, hedge, ivy, laurel wreath, lavender, leaf compound, leaf lance, leaf lobed, leaf needle, leaf oval, leaf palmate, log, lotus, maple leaf, moss, oak leaf, orchid, pine cone, roots, rose, seaweed, seed packet, seedling, seeds, succulent, sunflower, topiary, tree columnar, tree stump, tree umbrella, tree weeping, tulip, tumbleweed, venus flytrap, vine, willow
 
 </details>
 
 <details>
-<summary>Produce: 78</summary>
+<summary>Produce: 69</summary>
 
-almond, artichoke, asparagus, avocado, banana, barley, basil, beans, beetroot, blackberry fruit, blueberry, broccoli, cabbage, cauliflower, celery, chestnut, cocoa bean, coconut, coffee bean, corn, cranberry, cucumber, date fruit, dragon fruit, eggplant, fennel, fig, fruit bowl, garlic, ginger, grapefruit, grapes, hazelnut, herbs, kale, kiwi fruit, leek, lentils, lettuce, lime, mango, melon, mint, nuts, oats, olive, onion, orange fruit, orange slice, papaya, peach, peanut, pear, peas, pepper bell, pickle, pineapple, plum, pomegranate, potato, pumpkin, radish, raspberry, rice plant, rosemary, smoothie fruit, soybean, spinach, strawberry, sugar beet, sugar cane, sweet potato, tomato, turnip, vegetable basket, walnut, watermelon, zucchini
+almond, artichoke, asparagus, barley, basil, beans, beetroot, blackberry fruit, blueberry, broccoli, cabbage, cauliflower, celery, chestnut, cocoa bean, coconut, coffee bean, corn, cranberry, cucumber, date fruit, dragon fruit, eggplant, fennel, fig, fruit bowl, garlic, ginger, grapefruit, hazelnut, herbs, kale, kiwi fruit, leek, lentils, lettuce, lime, mango, melon, mint, nuts, oats, olive, onion, orange fruit, orange slice, papaya, peach, peanut, peas, pepper bell, pickle, plum, pomegranate, potato, radish, raspberry, rice plant, rosemary, smoothie fruit, soybean, spinach, sugar beet, sugar cane, sweet potato, turnip, vegetable basket, walnut, zucchini
 
 </details>
 
@@ -566,9 +566,9 @@ car parking sensor, fuel nozzle, road closed, road curve, road detour, road high
 </details>
 
 <details>
-<summary>Security: 57</summary>
+<summary>Security: 56</summary>
 
-access card, access denied, access granted, authenticator, barbed wire, bike lock, botnet, brute force, burglar, captcha, combination lock, data breach, decryption, detective, encryption, end to end, eye scan off, fingerprint lock, gate closed, hacker, hand scan, handcuffs, id card scan, key hotel, key old, malware, padlock round, panic button, parental control, password manager, password reset, password strength, penetration test, phishing, phishing hook, prison, quarantine, ransomware, retina scan, safe open, secure connection, secure payment, security camera dome, security guard, shield crack, shield half, shield home, shield person, shield virus, spy, spyware, thief mask, trojan horse, vault door, voice id, vulnerability, worm computer
+access card, access denied, access granted, authenticator, barbed wire, bike lock, botnet, brute force, burglar, captcha, combination lock, data breach, decryption, detective, encryption, end to end, eye scan off, fingerprint lock, gate closed, hacker, hand scan, id card scan, key hotel, key old, malware, padlock round, panic button, parental control, password manager, password reset, password strength, penetration test, phishing, phishing hook, prison, quarantine, ransomware, retina scan, safe open, secure connection, secure payment, security camera dome, security guard, shield crack, shield half, shield home, shield person, shield virus, spy, spyware, thief mask, trojan horse, vault door, voice id, vulnerability, worm computer
 
 </details>
 
@@ -580,9 +580,9 @@ alien, alien ship, asteroid, astronaut helmet, black hole, comet, constellation,
 </details>
 
 <details>
-<summary>Sports: 155</summary>
+<summary>Sports: 152</summary>
 
-archery, badminton, bases empty, bases first, bases loaded, bases second, basketball hoop, bench press, bicycle helmet, bicycle pump, bicycle wheel, billiard cue, billiards, boomerang, bowling ball, bowling pins, bungee jump, carabiner, cheerleader, climbing hold, coach person, corner flag, court badminton, court handball, court squash, court table tennis, cricket, cross country skiing, curling, darts, discus, diving board, diving fins, elliptical, exercise battle rope, exercise biceps curl, exercise bike, exercise box jump, exercise burpee, exercise crunch, exercise deadlift, exercise dip, exercise glute bridge, exercise high knees, exercise jumping jack, exercise kettlebell, exercise lat pulldown, exercise leg press, exercise leg raise, exercise lunge, exercise mountain climber, exercise plank, exercise shoulder press, exercise side plank, exercise step up, fan foam finger, fencing, field cricket, field hockey, field rugby, finish line, fishing rod, flying disc, foam roller, goal net, goalkeeper glove, golf ball, golf club, gymnastics, handball, hang glider, high jump, hockey stick, hole golf, horse race, horse riding, hurdles, ice axe, ice skate, inline skate, javelin, jump rope, karate belt, kayaking, kitesurfing, lane bowling, long jump, marathon, martial arts, mountain bike, paddleboard, padel, parachute, paragliding, parkour, pilates ball, pole vault, pool lanes, pull ups, punching bag, push ups, referee card, relay race, resistance band, rock climbing, roller skate, rowing, rowing machine, rugby ball, sailing sport, scuba tank, sheet curling, shot put, sit ups, skate ramp, skateboard, ski goggles, skis, slackline, sled, snorkel, snowboard, snowboarding, sports bottle, sports jersey, squash, squats, starting blocks, stopwatch sport, stretching, surfboard, surfing, swimming goggles, table tennis, tactics board, tennis racket, trampoline, treadmill, velodrome, water polo, weightlifting, windsurfing, wrestling, yoga boat, yoga bridge, yoga camel, yoga child, yoga cobra, yoga downward dog, yoga headstand, yoga mat, yoga pose, yoga seated twist, yoga triangle, yoga warrior
+archery, badminton, bases empty, bases first, bases loaded, bases second, basketball hoop, bench press, bicycle helmet, bicycle pump, bicycle wheel, billiard cue, billiards, boomerang, bowling ball, bowling pins, bungee jump, carabiner, cheerleader, climbing hold, coach person, corner flag, court badminton, court handball, court squash, court table tennis, cricket, cross country skiing, curling, darts, discus, diving board, diving fins, elliptical, exercise battle rope, exercise biceps curl, exercise bike, exercise box jump, exercise burpee, exercise crunch, exercise deadlift, exercise dip, exercise glute bridge, exercise high knees, exercise jumping jack, exercise kettlebell, exercise lat pulldown, exercise leg press, exercise leg raise, exercise lunge, exercise mountain climber, exercise plank, exercise shoulder press, exercise side plank, exercise step up, fan foam finger, fencing, field cricket, field hockey, field rugby, finish line, flying disc, foam roller, goal net, goalkeeper glove, golf ball, golf club, gymnastics, handball, hang glider, high jump, hockey stick, hole golf, horse race, horse riding, hurdles, ice axe, ice skate, inline skate, javelin, jump rope, karate belt, kayaking, kitesurfing, lane bowling, long jump, marathon, martial arts, mountain bike, paddleboard, padel, parachute, paragliding, parkour, pilates ball, pole vault, pool lanes, pull ups, punching bag, push ups, referee card, relay race, resistance band, rock climbing, roller skate, rowing, rowing machine, rugby ball, sailing sport, scuba tank, sheet curling, shot put, sit ups, skate ramp, ski goggles, skis, slackline, sled, snorkel, snowboard, snowboarding, sports bottle, sports jersey, squash, squats, starting blocks, stopwatch sport, stretching, surfboard, surfing, swimming goggles, table tennis, tactics board, tennis racket, trampoline, velodrome, water polo, weightlifting, windsurfing, wrestling, yoga boat, yoga bridge, yoga camel, yoga child, yoga cobra, yoga downward dog, yoga headstand, yoga mat, yoga pose, yoga seated twist, yoga triangle, yoga warrior
 
 </details>
 
@@ -594,9 +594,9 @@ beta, deprecated, draft stamp, legacy, new label, progress complete, progress ha
 </details>
 
 <details>
-<summary>Tools: 90</summary>
+<summary>Tools: 89</summary>
 
-adjustable wrench, allen key, anchor bolt, angle grinder, bearing, blowtorch, bolt nut, caliper, cap nut, carpet tack, chain, chain broken, chainsaw, chisel, circular saw, clamp, crowbar, drill bit, drive bolt head, drive cross, drive hexagon, drive one way, drive slot, drive square, drive star, drive three wing, drive two hole, duct tape, eye bolt, file tool, glue, glue gun, grease, hacksaw, hammer drill, hand plane, hinge, hook tool, inspection lamp, jack car, jigsaw tool, knot, laser level, mallet, multitool, nail, oil can, paint brush wide, paint can, pipe wrench, pliers, plumb bob, pocket knife, putty knife, rivet, rope, sander, sandpaper, saw blade, screw countersunk, screw grub, screw round head, screw self drilling, screwdriver cross, sledgehammer, socket wrench, split pin, spray gun, spring, spring washer, square nut, staple, staple gun, stud finder, threaded rod, tool belt, tool wall, toothed washer, torque wrench, utility knife, vise, wall plug, wallpaper, washer, welding, welding mask, winch, wing nut, wire cutter, workbench
+adjustable wrench, allen key, anchor bolt, angle grinder, bearing, blowtorch, bolt nut, caliper, cap nut, carpet tack, chain, chain broken, chainsaw, chisel, circular saw, clamp, crowbar, drill bit, drive bolt head, drive cross, drive hexagon, drive one way, drive slot, drive square, drive star, drive three wing, drive two hole, duct tape, eye bolt, file tool, glue, glue gun, grease, hacksaw, hammer drill, hand plane, hinge, hook tool, inspection lamp, jack car, jigsaw tool, knot, laser level, mallet, multitool, oil can, paint brush wide, paint can, pipe wrench, pliers, plumb bob, pocket knife, putty knife, rivet, rope, sander, sandpaper, saw blade, screw countersunk, screw grub, screw round head, screw self drilling, screwdriver cross, sledgehammer, socket wrench, split pin, spray gun, spring, spring washer, square nut, staple, staple gun, stud finder, threaded rod, tool belt, tool wall, toothed washer, torque wrench, utility knife, vise, wall plug, wallpaper, washer, welding, welding mask, winch, wing nut, wire cutter, workbench
 
 </details>
 
