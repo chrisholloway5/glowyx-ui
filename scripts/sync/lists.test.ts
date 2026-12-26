@@ -315,7 +315,9 @@ export type { Side } from "./lib/types.js";
     expect(groups).toContain(
       '  ai: { title: "AI", count: 1 },\n  arrows: { title: "Arrows", count: 1 },',
     );
-    expect(groups).toContain('  components: { title: "Components", count: 1 },');
+    expect(groups).toContain(
+      '  "components-forms": { title: "Components: Forms and inputs", count: 1 },',
+    );
   });
 
   it("aren't made at all while a piece is wrong", async () => {
@@ -380,7 +382,8 @@ describe("what people wrote in a file", () => {
   });
 });
 
+// It reads every piece, so it gets slower with each one that comes.
 // The same as `npm run sync -- --check`. To make it pass, run `npm run sync`.
-it("the lists of this repository are up to date", async () => {
+it("the lists of this repository are up to date", { timeout: 180_000 }, async () => {
   expect([...(await lists()).outOfDate.keys()]).toEqual([]);
 });
