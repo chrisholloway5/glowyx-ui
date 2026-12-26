@@ -324,6 +324,8 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
   const domain = sourceHost(safe?.href);
   const address = shortAddress(href);
   const name = title?.trim() || address;
+  // From right to left "163.com/…/bank.example" would begin with the bank. So an address never is.
+  const nameDir = title?.trim() ? undefined : "ltr";
   // An address of your own site has no name to show. One that isn't safe shows what it is.
   const place = domain || (safe && !/^mailto:/i.test(safe.href) ? "" : address);
   const inline = layout === "inline";
@@ -367,10 +369,12 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
   if (failed) {
     content = safe ? (
       <Link {...link} className="wrap-anywhere min-w-0">
-        {address}
+        <bdi dir="ltr">{address}</bdi>
       </Link>
     ) : (
-      <span className="wrap-anywhere min-w-0">{address}</span>
+      <span data-slot="link-preview-address" className="wrap-anywhere min-w-0">
+        <bdi dir="ltr">{address}</bdi>
+      </span>
     );
   } else if (loading) {
     content = inline ? (
@@ -387,14 +391,14 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
         />
         {/* A word joiner: no line ends between the icon and the title. */}
         <span aria-hidden="true">{"\u2060"}</span>
-        <bdi data-slot="link-preview-title" className="font-medium">
+        <bdi dir={nameDir} data-slot="link-preview-title" className="font-medium">
           {name}
         </bdi>
         {title?.trim() && place && (
           <>
             {" "}
             <span data-slot="link-preview-domain" className="wrap-anywhere text-muted-foreground">
-              {place}
+              <bdi dir="ltr">{place}</bdi>
             </span>
           </>
         )}
@@ -437,7 +441,7 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
                     aria-hidden={safe ? true : undefined}
                     className="wrap-anywhere min-w-0"
                   >
-                    {place}
+                    <bdi dir="ltr">{place}</bdi>
                   </span>
                 )}
                 {site && (
@@ -463,11 +467,11 @@ export const LinkPreview = forwardRef<HTMLElement, LinkPreviewProps>(function Li
           >
             {safe ? (
               <LinkOverlay {...link} className="block font-medium">
-                <bdi>{name}</bdi>
+                <bdi dir={nameDir}>{name}</bdi>
               </LinkOverlay>
             ) : (
-              <span className="block font-medium">
-                <bdi>{name}</bdi>
+              <span data-slot="link-preview-title" className="block font-medium">
+                <bdi dir={nameDir}>{name}</bdi>
               </span>
             )}
             {description && lines > 0 && (

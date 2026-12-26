@@ -43,6 +43,22 @@ describe("LinkPreview", () => {
     expect(screen.getByRole("link")).toHaveAccessibleName("Your Bank evil.example");
   });
 
+  it("reads an address from left to right in every form, wherever it stands", () => {
+    // In a page from right to left this one would else read "bank.example/\u05d0/com.163".
+    const href = "https://163.com/%D7%90/bank.example";
+    const { rerender } = render(<LinkPreview href={href} />);
+    const directions = (text: string) =>
+      screen.getAllByText(text).map((el) => el.closest("[dir]")?.getAttribute("dir"));
+    expect(directions("163.com")).toEqual(["ltr"]);
+    expect(directions("163.com/\u05d0/bank.example")).toEqual(["ltr"]);
+    rerender(<LinkPreview href={href} status="error" />);
+    expect(directions("163.com/\u05d0/bank.example")).toEqual(["ltr"]);
+    rerender(<LinkPreview href={href} title="News" layout="inline" />);
+    expect(directions("163.com")).toEqual(["ltr"]);
+    // A title has the direction of its own words.
+    expect(directions("News")).toEqual([undefined]);
+  });
+
   it("has the address for a title where there is none", () => {
     const { rerender } = render(<LinkPreview href={page.href} title="  " />);
     expect(screen.getByRole("link", { name: "harbour.example/tides" })).toBeInTheDocument();
