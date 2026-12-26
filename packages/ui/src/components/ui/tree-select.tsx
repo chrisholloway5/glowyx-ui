@@ -266,16 +266,13 @@ export function TreeSelect({
     value: nothing,
     ticks: new Set(),
   });
-  const given = isSame(kept.value, value) ? kept.ticks : new Set(listOf(value));
-  // Also turns one whose children have come into these.
-  const ticks = useMemo(
-    () => (isLinked ? checkedLeaves(options, given) : given),
-    [isLinked, options, given],
-  );
-  if (
-    !isSame(kept.value, value) ||
-    (ticks !== kept.ticks && !isSame([...ticks], [...kept.ticks]))
-  ) {
+  const fresh = isSame(kept.value, value) ? undefined : value;
+  const ticks = useMemo(() => {
+    const given = fresh === undefined ? kept.ticks : new Set(listOf(fresh));
+    // Also turns one whose children have come into these.
+    return isLinked ? checkedLeaves(options, given) : given;
+  }, [isLinked, options, fresh, kept.ticks]);
+  if (fresh !== undefined || (ticks !== kept.ticks && !isSame([...ticks], [...kept.ticks]))) {
     setKept({ value, ticks });
   }
 
@@ -647,7 +644,7 @@ function Tree({
     const way = tops.flatMap((one) => index.pathOf(one).slice(0, -1).map(idOf));
     const next = new Set([...open, ...way]);
     if (next.size > open.length) setOpen([...next]);
-    // eslint-disable-next-line -- as said above
+    // Only as it opens: whoever closes a branch later wants it closed.
   }, []);
   const isPlaced = useRef(tops.length === 0);
   useIsomorphicLayoutEffect(() => {
