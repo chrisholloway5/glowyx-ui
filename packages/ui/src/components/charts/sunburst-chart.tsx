@@ -5,6 +5,7 @@ import {
   type CSSProperties,
   type ForwardedRef,
   forwardRef,
+  type KeyboardEvent,
   type MouseEvent,
   useMemo,
   useRef,
@@ -323,6 +324,15 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
     onValueChange?.(next, next === null ? null : slice.record.node);
   };
 
+  /** Backspace goes up. At the top it does nothing, for there are browsers that go back a page with it. */
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    props.onKeyDown?.(event);
+    const { key, altKey, ctrlKey, metaKey, defaultPrevented } = event;
+    if (!drill || key !== "Backspace" || defaultPrevented || altKey || ctrlKey || metaKey) return;
+    event.preventDefault();
+    up();
+  };
+
   const step = ringStep(
     slices.map(({ level, place }) => ({ level, start: place.from, end: place.to })),
   );
@@ -343,11 +353,7 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
         .filter(Boolean)
         .join(", ")}`;
     },
-    step: (at, key) => {
-      if (key !== "Backspace") return step(at, key);
-      up();
-      return null;
-    },
+    step,
     onPick: drill || canPick ? press : undefined,
   });
 
@@ -400,6 +406,7 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
   return (
     <ChartFigure
       {...props}
+      onKeyDown={onKeyDown}
       ref={ref}
       slot={slot}
       empty={!(top.value > 0)}

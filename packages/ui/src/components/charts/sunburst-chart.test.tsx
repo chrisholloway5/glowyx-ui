@@ -123,7 +123,8 @@ describe("SunburstChart", () => {
     expect(said()).toBe("Bills: 10, 10% of all, Parts: 2");
     press("Backspace");
     expect(onRootIdChange).toHaveBeenLastCalledWith(null);
-    press("Backspace");
+    // At the top it stays on the page too: there are browsers that go back one with it.
+    expect(press("Backspace")).toBe(false);
     expect(onRootIdChange).toHaveBeenCalledTimes(3);
   });
 

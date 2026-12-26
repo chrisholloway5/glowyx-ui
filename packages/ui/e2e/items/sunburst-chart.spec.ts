@@ -61,6 +61,10 @@ test("the keys go round and outwards, open and come back", everywhere, async ({ 
   await page.keyboard.press("Backspace");
   await expect(slider(page)).toHaveAttribute("aria-valuetext", /^Bills: 22,/);
   await expect(slider(page)).toBeFocused();
+  // Once more than there are levels: some browsers go back a page with it.
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  await expect(slider(page)).toHaveAttribute("aria-valuetext", /^Home: 137,/);
 });
 
 for (const { width, dir, scene } of [

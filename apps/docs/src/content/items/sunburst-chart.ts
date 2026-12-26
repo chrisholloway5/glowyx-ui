@@ -193,7 +193,10 @@ export default {
       action: "Moves to the first or the last slice of the ring, and with Ctrl of the chart.",
     },
     { keys: "Enter or Space", action: "Opens the slice, or picks it where drill is false." },
-    { keys: "Backspace", action: "Goes up a level, to the slice you came from." },
+    {
+      keys: "Backspace",
+      action: "Goes up a level, to the slice you came from, also from the path.",
+    },
     { keys: "Escape", action: "Lets go of the slice: the middle names the open branch again." },
   ],
   accessibility:
