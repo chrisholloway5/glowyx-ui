@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { site } from "@/content/site";
 import { isWay, type WayId } from "@/content/ways";
 
 /** What somebody has set for themselves. It is kept in this browser. */
@@ -22,7 +23,8 @@ export const usual: Settings = {
   pretend: "",
 };
 
-const KEY = "settings";
+const KEY = `${site.keptAs}-settings`;
+/** In an address, and for as long as the tab is open. */
 const PRETEND = "pretend";
 let now: Settings | undefined;
 const listeners = new Set<() => void>();

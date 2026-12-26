@@ -76,7 +76,6 @@ function Choose<Value extends string>({ items, value, onChange }: ChooseProps<Va
       size="sm"
       value={value ?? null}
       onValueChange={(next) => next !== null && onChange(next as Value)}
-      className="max-sm:grid-flow-row max-sm:rounded-xl"
     >
       {items.map((item) => (
         <SegmentedControlItem key={item.value} value={item.value}>

@@ -60,7 +60,7 @@ const SHORT = 1200;
 
 function statusOf(answer: Answer | undefined): ChatStatus {
   if (answer?.state === "running") return answer.text ? "streaming" : "submitted";
-  return answer?.state === "failed" ? "error" : "idle";
+  return answer?.state === "failed" && answer.trouble !== "length" ? "error" : "idle";
 }
 
 /** What a screen reader hears of an answer once it is there. */
@@ -172,7 +172,10 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
 
   return (
     <SourcesContext.Provider value={opens}>
-      <main id="main" className="mx-auto flex min-h-0 w-full max-w-[80rem] flex-1 flex-col">
+      <main
+        id="main"
+        className="@container/talk mx-auto flex min-h-0 w-full max-w-[80rem] flex-1 flex-col"
+      >
         <DeskBar
           size="line"
           title={
@@ -184,9 +187,9 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
             />
           }
           actions={
-            <div className="flex shrink-0 items-center gap-0.5 md:pe-12 xl:pe-52">
+            <div className="flex shrink-0 items-center gap-0.5 @2xl/talk:pe-12 @min-[60rem]/talk:pe-52">
               {chat.sample && (
-                <Badge variant="outline" className="me-1 border-current max-sm:hidden">
+                <Badge variant="outline" className="me-1 border-current @max-lg/talk:hidden">
                   Sample
                 </Badge>
               )}
@@ -197,7 +200,7 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
                     label="Question before"
                     shortcut={keys.before}
                     onClick={() => step(-1)}
-                    className="max-sm:hidden"
+                    className="@max-lg/talk:hidden"
                   >
                     <ChevronUp />
                   </IconButton>
@@ -206,7 +209,7 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
                     label="Next question"
                     shortcut={keys.after}
                     onClick={() => step(1)}
-                    className="max-sm:hidden"
+                    className="@max-lg/talk:hidden"
                   >
                     <ChevronDown />
                   </IconButton>
@@ -269,7 +272,7 @@ function Inside({ chat, turns, status, viewport }: InsideProps) {
                 />
               )}
             </div>
-            <div className="mx-auto w-full max-w-[52rem] px-3 pt-1 pb-[max(0.5rem,calc(env(safe-area-inset-bottom)-var(--glowyx-keyboard-inset,0px)))] sm:px-6">
+            <div className="w-full max-w-[53rem] px-3 pt-1 pb-[max(0.5rem,calc(env(safe-area-inset-bottom)-var(--glowyx-keyboard-inset,0px)))] @lg/talk:px-6 @2xl/talk:ps-16 @2xl/talk:pe-10">
               <ChatNotice kind="offline" variant="bar">
                 <ChatNoticeTitle />
                 <ChatNoticeDescription>

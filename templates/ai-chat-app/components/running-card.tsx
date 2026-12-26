@@ -22,11 +22,11 @@ export function RunningCard({ entry, isShown, onGo }: RunningCardProps) {
       aria-hidden={!isShown}
       tabIndex={isShown ? 0 : -1}
       aria-label={`Back to question ${entry.number}: ${entry.question}`}
-      className={`absolute inset-x-0 top-0 z-2 flex h-11 items-center gap-3 rounded-t-2xl bg-(--paint) px-4 text-start text-ink outline-none transition-[translate,visibility] duration-200 ease-out focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none sm:px-8 forced-colors:border ${
+      className={`absolute inset-x-0 top-0 z-2 flex h-11 items-center gap-3 rounded-t-2xl bg-(--paint) px-4 text-start text-ink outline-none transition-[translate,visibility] duration-200 ease-out focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 motion-reduce:transition-none @lg/talk:px-8 forced-colors:border ${
         isShown ? "" : "invisible -translate-y-full"
       }`}
     >
-      <span className="font-extrabold font-heading tabular-nums lg:w-9">{entry.number}</span>
+      <span className="font-extrabold font-heading tabular-nums @2xl/talk:w-9">{entry.number}</span>
       <span className="min-w-0 flex-1 truncate font-bold font-heading">{entry.question}</span>
     </button>
   );

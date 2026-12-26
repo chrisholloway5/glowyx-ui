@@ -45,7 +45,7 @@ export function QuestionCard({ chat, turn: { question, questions }, place }: Que
       // A short question is its own heading. Of a long one it is how it begins.
       headingLabel={() => `${place + 1}. ${isShort ? text : titleOf(text)}`}
       style={paint(place)}
-      className="mt-0! bg-(--paint) px-4 py-4 text-ink sm:px-8 sm:py-5 lg:ps-20 lg:pe-12"
+      className="mt-0! bg-(--paint) px-4 py-4 text-ink @lg/talk:px-8 @lg/talk:py-5 @2xl/talk:ps-20 @2xl/talk:pe-12"
     >
       {isEditing ? (
         <MessageEditor
@@ -66,7 +66,7 @@ export function QuestionCard({ chat, turn: { question, questions }, place }: Que
         <div className="flex w-full items-start gap-3">
           <span
             aria-hidden="true"
-            className="shrink-0 font-extrabold font-heading text-xl tabular-nums leading-tight sm:text-2xl lg:-ms-12 lg:w-9"
+            className="shrink-0 font-extrabold font-heading text-xl tabular-nums leading-tight @lg/talk:text-2xl @2xl/talk:-ms-12 @2xl/talk:w-9"
           >
             {place + 1}
           </span>
@@ -75,7 +75,7 @@ export function QuestionCard({ chat, turn: { question, questions }, place }: Que
             aria-hidden={isShort || undefined}
             className={
               text.length <= 160
-                ? "text-balance font-extrabold font-heading text-ink text-xl leading-tight tracking-tight sm:text-2xl"
+                ? "text-balance font-extrabold font-heading text-ink text-xl leading-tight tracking-tight @lg/talk:text-2xl"
                 : "max-w-2xl font-medium text-base text-ink"
             }
           >

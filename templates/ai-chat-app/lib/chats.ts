@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { site } from "@/content/site";
 import { ask } from "./ask";
 import { readAll, readOne, remove, removeAll, write } from "./database";
 import { filesReady, forgetFiles, ownFile } from "./files";
@@ -17,7 +18,7 @@ const ALONG = 40;
 /** How often the page is drawn while an answer comes, and how often it is stored, in milliseconds. */
 const DRAWN = 40;
 const STORED = 1000;
-const SEEDED = "samples";
+const SEEDED = `${site.keptAs}-samples`;
 
 interface State {
   /** Whether it is known which conversations there are. */

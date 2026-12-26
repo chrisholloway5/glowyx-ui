@@ -120,7 +120,11 @@ export function PromptBox({
         <PromptInputTextarea
           ref={field}
           label="Your question"
-          placeholder={placeholder}
+          placeholder={
+            files.length > 0
+              ? `Ask something about ${files.length === 1 ? "this file" : "these files"}`
+              : placeholder
+          }
           autoFocus={autoFocus}
           minRows={minRows}
         />

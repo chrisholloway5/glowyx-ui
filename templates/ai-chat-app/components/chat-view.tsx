@@ -53,12 +53,15 @@ export function ChatView() {
 /** Stands there until the browser has looked the conversation up. */
 export function ChatWaiting() {
   return (
-    <main id="main" className="mx-auto flex h-dvh w-full max-w-[80rem] flex-1 flex-col">
+    <main
+      id="main"
+      className="@container/talk mx-auto flex h-dvh w-full max-w-[80rem] flex-1 flex-col"
+    >
       <DeskBar size="line" title={pages.chat.title} />
       <div className="flex min-h-0 flex-1">
         <div aria-busy="true" className="min-w-0 flex-1 overflow-clip rounded-t-2xl bg-background">
           <div style={paint(0)} className="h-18 bg-(--paint)" />
-          <div className="grid max-w-3xl gap-3 px-4 py-6 sm:px-8 lg:ps-20">
+          <div className="grid max-w-3xl gap-3 px-4 py-6 @lg/talk:px-8 @2xl/talk:ps-20">
             <noscript>
               A conversation is kept by your browser, and a script has to fetch it from there.
             </noscript>
@@ -67,7 +70,7 @@ export function ChatWaiting() {
             ))}
           </div>
         </div>
-        <div className="hidden w-12 shrink-0 md:block xl:w-52" />
+        <div className="hidden w-12 shrink-0 @2xl/talk:block @min-[60rem]/talk:w-52" />
       </div>
     </main>
   );

@@ -3,14 +3,14 @@
 import { Heading, SidebarTrigger } from "glowyx-ui";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useRef } from "react";
-import { chatHref, pathOf } from "@/content/site";
+import { chatHref, pathOf, site } from "@/content/site";
 import { starters } from "@/content/starters";
 import { beginChat } from "@/lib/chats";
 import { paint } from "@/lib/paint";
 import { PromptBox } from "./prompt-box";
 import { StandInNote } from "./stand-in-note";
 
-/** The first page: a box of cards, each with a question to begin with, and in front the sheet to write one on. */
+/** The first page: a box of cards, each with a question to begin with, and in front the sheet to write one on, always in view. */
 export function Start() {
   const router = useRouter();
   const ask = (question: string, files?: readonly string[]) => {
@@ -36,7 +36,7 @@ export function Start() {
               <button
                 type="button"
                 onClick={() => ask(question)}
-                className="group flex flex-col items-stretch text-start text-ink outline-none transition-transform duration-200 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 motion-reduce:transition-none"
+                className="group flex scroll-mb-40 flex-col items-stretch text-start text-ink outline-none transition-transform duration-200 ease-out hover:-translate-y-1.5 focus-visible:-translate-y-1.5 motion-reduce:transition-none"
               >
                 <span
                   style={{ marginInlineStart: `calc(${place} * 19%)` }}
@@ -51,7 +51,7 @@ export function Start() {
             </li>
           ))}
         </ul>
-        <div className="relative rounded-t-2xl bg-background px-3 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-5 lg:rounded-b-2xl">
+        <div className="sticky bottom-[min(0px,calc(100dvh-22rem))] z-1 rounded-t-2xl bg-background px-3 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-5 lg:rounded-b-2xl">
           <Suspense fallback={<PromptBox onAsk={ask} minRows={2} />}>
             <WithFile ask={ask} />
           </Suspense>
@@ -72,10 +72,9 @@ function WithFile({ ask }: { ask: (text: string, files: readonly string[]) => bo
       onAsk={ask}
       field={field}
       files={file ? [file] : []}
-      placeholder={file ? "Ask something about this file" : undefined}
       autoFocus={Boolean(file)}
       minRows={2}
-      draftKey="new"
+      draftKey={`${site.keptAs}-new`}
     />
   );
 }

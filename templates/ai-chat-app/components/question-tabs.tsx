@@ -27,11 +27,11 @@ interface QuestionTabsProps {
 export function QuestionTabs({ chat, entries, current, onGo, onRegister }: QuestionTabsProps) {
   const ref = useRef<HTMLElement>(null);
   const { width = 0, height = 0 } = useElementSize(ref) ?? {};
-  const hasWords = width > 100;
   const rem =
     typeof document === "undefined"
       ? 16
       : Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const hasWords = width > 6 * rem;
   const each = HEIGHTS[hasWords ? "words" : "number"] * rem;
   // Two piles take a tab's room each.
   const all = Math.max(1, Math.floor(height / each));
@@ -48,7 +48,7 @@ export function QuestionTabs({ chat, entries, current, onGo, onRegister }: Quest
     <nav
       ref={ref}
       aria-label="Questions"
-      className="hidden min-h-0 w-12 shrink-0 flex-col items-start pt-3 md:flex xl:w-52"
+      className="hidden min-h-0 w-12 shrink-0 flex-col items-start pt-3 @2xl/talk:flex @min-[60rem]/talk:w-52"
     >
       {width > 0 && (
         <>
@@ -57,13 +57,13 @@ export function QuestionTabs({ chat, entries, current, onGo, onRegister }: Quest
             {shown.map(({ id, number, question, marks }) => {
               const isCurrent = id === entries[at]?.id;
               return (
-                <li key={id} style={paint(number - 1)} className="h-10 pb-1 xl:h-15">
+                <li key={id} style={paint(number - 1)} className="h-10 pb-1 @min-[60rem]/talk:h-15">
                   <FollowLink
                     href={chatHref(chat, id)}
                     aria-current={isCurrent ? "true" : undefined}
                     aria-label={hasWords ? undefined : `${number}. ${question}`}
                     onFollow={() => onGo(id)}
-                    className="flex h-full w-[calc(100%-0.75rem)] gap-2 overflow-hidden rounded-e-lg bg-(--paint) px-2 text-ink text-xs leading-tight outline-ring transition-[width] duration-200 ease-out hover:w-full focus-visible:w-full focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current]:w-full motion-reduce:transition-none max-xl:items-center max-xl:justify-center xl:px-3 xl:py-1.5 forced-colors:border forced-colors:aria-[current]:border-[Highlight]"
+                    className="flex h-full w-[calc(100%-0.75rem)] gap-2 overflow-hidden rounded-e-lg bg-(--paint) px-2 text-ink text-xs leading-tight outline-ring transition-[width] duration-200 ease-out hover:w-full focus-visible:w-full focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current]:w-full motion-reduce:transition-none @max-[60rem]/talk:items-center @max-[60rem]/talk:justify-center @min-[60rem]/talk:px-3 @min-[60rem]/talk:py-1.5 forced-colors:border forced-colors:aria-[current]:border-[Highlight]"
                   >
                     <span className="font-extrabold font-heading text-sm tabular-nums leading-tight">
                       {number}
@@ -117,10 +117,10 @@ function Pile({ count, place, words, onClick }: PileProps) {
     >
       <span
         style={paint(place)}
-        className="flex h-6 w-full items-center rounded-e-md bg-(--paint) px-2 xl:px-3 forced-colors:border"
+        className="flex h-6 w-full items-center rounded-e-md bg-(--paint) px-2 @min-[60rem]/talk:px-3 forced-colors:border"
       >
         {count}
-        <span className="max-xl:hidden">&nbsp;more</span>
+        <span className="@max-[60rem]/talk:hidden">&nbsp;more</span>
       </span>
       {[1, 2].slice(0, count - 1).map((deep) => (
         <span

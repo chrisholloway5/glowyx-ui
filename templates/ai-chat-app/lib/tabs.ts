@@ -1,3 +1,5 @@
+import { site } from "@/content/site";
+
 /** What the tabs of one browser tell each other, so that all of them show the same. */
 export type News =
   { kind: "changed" | "gone" | "stop"; id: string } | { kind: "files" } | { kind: "cleared" };
@@ -10,7 +12,7 @@ export function tell(news: News) {
 
 export function hear(listener: (news: News) => void) {
   if (typeof BroadcastChannel === "undefined") return;
-  channel ??= new BroadcastChannel("conversations");
+  channel ??= new BroadcastChannel(site.keptAs);
   channel.addEventListener("message", ({ data }: MessageEvent<News>) => listener(data));
 }
 

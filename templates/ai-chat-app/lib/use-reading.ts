@@ -3,12 +3,14 @@ import { type RefObject, useEffect, useState } from "react";
 export interface Reading {
   /** The question whose answer is in view, by id. */
   id: string | null;
-  /** Whether the question itself is above the view by now. */
+  /** Whether so little is left of the question that the running card can take its place. */
   isPast: boolean;
 }
 
 /** How far below the upper edge a question counts as the one that is read, in px. */
 const LINE = 120;
+/** The height of the running card, in rem. */
+const RUNNING = 2.75;
 
 /** Which question of a conversation somebody is reading. `count` is how many there are. */
 export function useReading(viewport: RefObject<HTMLElement | null>, count: number): Reading {
@@ -19,6 +21,8 @@ export function useReading(viewport: RefObject<HTMLElement | null>, count: numbe
     const box = viewport.current;
     if (!box) return;
     let frame = 0;
+    const running =
+      RUNNING * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
     const look = () => {
       frame = 0;
       const cards = box.querySelectorAll<HTMLElement>("[data-message-id][data-from=user]");
@@ -36,7 +40,7 @@ export function useReading(viewport: RefObject<HTMLElement | null>, count: numbe
       const isSeen = isEnd && last && last.getBoundingClientRect().top >= top;
       const card = isSeen ? last : cards[Math.max(0, from - 1)];
       const id = card?.dataset.messageId ?? null;
-      const isPast = card ? card.getBoundingClientRect().bottom < top + 8 : false;
+      const isPast = card ? card.getBoundingClientRect().bottom < top + running : false;
       setReading((last) => (last.id === id && last.isPast === isPast ? last : { id, isPast }));
     };
     const plan = () => {

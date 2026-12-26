@@ -3,7 +3,9 @@
  * server in the place of these five functions if people should find their conversations on every device.
  */
 
-const NAME = "conversations";
+import { site } from "@/content/site";
+
+const NAME = site.keptAs;
 const PARTS = ["heads", "chats", "files"] as const;
 type Part = (typeof PARTS)[number];
 

@@ -12,6 +12,8 @@ export const site = {
   description: `Ask the papers of ${name}, an orchard that sixty people look after together.`,
   /** Of the pictures that stand beside a shared link, and of the bar around the page on a phone. */
   colour: "#a81c4a",
+  /** The name under which browsers keep conversations and settings. With another one, people start with nothing. */
+  keptAs: "tabbershaw",
   /** How numbers, sums and days are written. */
   locale: "en-GB",
   /**

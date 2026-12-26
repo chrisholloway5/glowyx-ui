@@ -18,18 +18,19 @@ export function DeskBar({ title, children, actions, size = "page" }: DeskBarProp
     <header
       className={
         isLine
-          ? "flex min-h-14 items-center gap-2 px-2 lg:px-1"
-          : "grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2 px-2 pt-2 pb-5 sm:pb-6 lg:px-1 lg:pt-6"
+          ? "flex min-h-14 flex-wrap items-center gap-x-2 px-2 lg:px-1"
+          : "flex flex-wrap items-start gap-x-2 px-2 pt-2 pb-5 sm:pb-6 lg:px-1 lg:pt-6"
       }
     >
       <SidebarTrigger label="Conversations and pages" />
-      <div className="min-w-0 flex-1">
+      {/* With large letters on a narrow screen it takes a line of its own. */}
+      <div className={`min-w-0 flex-1 ${isLine ? "basis-24" : "basis-56"}`}>
         <Heading
           level={1}
           className={
             isLine
-              ? "truncate font-extrabold text-lg"
-              : "wrap-break-word pt-0.5 font-extrabold text-3xl leading-tight tracking-tight sm:text-4xl"
+              ? "truncate text-nowrap font-extrabold text-lg"
+              : "wrap-break-word pt-0.5 font-extrabold text-[min(1.875rem,12vw)] leading-tight tracking-tight sm:text-4xl"
           }
         >
           {title}

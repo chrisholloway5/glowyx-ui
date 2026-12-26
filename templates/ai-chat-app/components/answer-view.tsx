@@ -67,9 +67,10 @@ export function AnswerView({ chat, answer, answers, isNew }: AnswerViewProps) {
       <Message
         from="assistant"
         messageId={id}
-        status={statusOf[state]}
+        // An answer that has reached its greatest length hasn't failed: the notice below says what it is.
+        status={answer.trouble === "length" ? "done" : statusOf[state]}
         statusLabels={{ pending: "Waiting for a connection" }}
-        className="mt-0! px-4 pt-5 pb-3 sm:px-8 lg:ps-20 lg:pe-12"
+        className="mt-0! px-4 pt-5 pb-3 @lg/talk:px-8 @2xl/talk:ps-20 @2xl/talk:pe-12"
       >
         {thought && (
           <Reasoning
