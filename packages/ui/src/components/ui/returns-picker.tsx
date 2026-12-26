@@ -822,10 +822,7 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
           {/* With large text the words go below the picture, and the price below the words. */}
           <span data-slot="returns-picker-product" className={beside}>
             <Picture image={item.image} density={density} faded={isBlocked} />
-            <span
-              data-slot="returns-picker-text"
-              className={cn(beside, "basis-24 justify-between")}
-            >
+            <span data-slot="returns-picker-text" className={cn(beside, "basis-24")}>
               <span
                 data-slot="returns-picker-words"
                 className="flex min-w-0 flex-1 basis-32 flex-col"
@@ -909,10 +906,11 @@ export const ReturnsPickerItem = forwardRef<HTMLDivElement, ReturnsPickerItemPro
               aria-labelledby={`${id}-name`}
               data-slot="returns-picker-details"
               className={cn(
-                "flex min-w-0 flex-col gap-4 ps-3 pe-3 pt-1 pb-4 not-has-[>:not(input)]:hidden",
+                "flex min-w-0 flex-col gap-4 px-3 pt-1 pb-4 not-has-[>:not(input)]:hidden",
+                // Below the name: past the checkbox, the picture (10 or 14) and three gaps of 3.
                 density === "compact"
-                  ? "@md:ps-[calc(--spacing(3)+1rem+--spacing(3)+--spacing(10)+--spacing(3))]"
-                  : "@md:ps-[calc(--spacing(3)+1rem+--spacing(3)+--spacing(14)+--spacing(3))]",
+                  ? "@md:ps-[calc(1rem+--spacing(19))]"
+                  : "@md:ps-[calc(1rem+--spacing(23))]",
               )}
             >
               <ItemContext.Provider value={context}>
