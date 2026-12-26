@@ -6,6 +6,7 @@
  *   jobs=["detect","lint",…]     the ids of the jobs to run. "CI passed" (passed.ts) holds the run to it
  *   only=button dialog           the pieces to check one by one, "all" or "none": ONLY_PIECES of the tests
  *   shards=2, parts=[1,2]        in how many jobs the pieces' pages are checked, and so on for the others
+ *   templates=["portfolio"]      the whole templates to build and check, a job for each
  */
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -22,6 +23,7 @@ const JOBS = {
   pieces: ["react18", "server", "browser"],
   pages: ["pieces"],
   site: ["docs", "docs-browser"],
+  templates: ["templates"],
 } as const;
 
 /** Every job of ci.yml but the last one. */
@@ -34,6 +36,8 @@ export interface Plan {
   shards: number;
   browserShards: number;
   testShards: number;
+  /** The whole templates to check. */
+  templates: readonly string[];
   /** The same in words, for whoever opens the run. */
   words: string;
 }
@@ -43,7 +47,10 @@ const some = (names: readonly string[], most: number) =>
     ? `${names.slice(0, most).join(", ")} and ${names.length - most} more`
     : names.join(", ");
 
-export function planFor(library: Library, { pieces, site, only, because }: Touched): Plan {
+export function planFor(
+  library: Library,
+  { pieces, site, only, templates, because }: Touched,
+): Plan {
   const all = library.items.length;
   const items =
     only === "all" ? library.items : library.items.filter(({ id }) => only.includes(id));
@@ -56,6 +63,7 @@ export function planFor(library: Library, { pieces, site, only, because }: Touch
     ...(items.length > 0 ? JOBS.pieces : []),
     ...(pages > 0 ? JOBS.pages : []),
     ...(site ? JOBS.site : []),
+    ...(templates.length > 0 ? JOBS.templates : []),
   ];
   const words =
     only === "all"
@@ -69,12 +77,14 @@ export function planFor(library: Library, { pieces, site, only, because }: Touch
     shards: shardsFor(pages),
     browserShards: browserShardsFor(specsOf(ids).length),
     testShards: testShardsFor(drawn.length),
+    templates,
     words,
   };
 }
 
 /** The lines that GitHub reads. */
-export function outputsOf({ jobs, only, shards, browserShards, testShards }: Plan): string {
+export function outputsOf(plan: Plan): string {
+  const { jobs, only, shards, browserShards, testShards, templates } = plan;
   const split = (name: string, count: number) => {
     const parts = Array.from({ length: count }, (_, at) => at + 1);
     return [`${name}shards=${count}`, `${name}parts=${JSON.stringify(parts)}`];
@@ -85,6 +95,7 @@ export function outputsOf({ jobs, only, shards, browserShards, testShards }: Pla
     ...split("", shards),
     ...split("browser_", browserShards),
     ...split("test_", testShards),
+    `templates=${JSON.stringify(templates)}`,
   ].join("\n");
 }
 

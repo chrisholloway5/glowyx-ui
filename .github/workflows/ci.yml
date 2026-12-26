@@ -34,6 +34,7 @@ jobs:
       browser_parts: ${{ steps.check.outputs.browser_parts }}
       test_shards: ${{ steps.check.outputs.test_shards }}
       test_parts: ${{ steps.check.outputs.test_parts }}
+      templates: ${{ steps.check.outputs.templates }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -371,6 +372,46 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
 
+  # A whole template as a site: every page of it, in a browser, by the checks of the pieces and its own.
+  templates:
+    name: Template (${{ matrix.id }})
+    needs: detect
+    if: contains(fromJSON(needs.detect.outputs.jobs), 'templates')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ONLY_PIECES: ${{ matrix.id }}
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.detect.outputs.templates) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/glowyx-fonts
+          key: glowyx-fonts-${{ hashFiles('scripts/docs/font-files.json') }}
+          restore-keys: glowyx-fonts-
+      - run: npm run build
+      - run: node scripts/templates/build.ts "$ONLY_PIECES"
+      - run: bash scripts/repo/browsers.sh chromium
+      - run: npx playwright test --project=templates --workers=2
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: traces-template-${{ matrix.id }}
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 3
+
   # The one check to ask for in the rules of a branch: its name stays, whatever the jobs above become.
   passed:
     name: CI passed
@@ -388,6 +429,7 @@ jobs:
         browser,
         docs,
         docs-browser,
+        templates,
       ]
     if: always()
     runs-on: ubuntu-latest

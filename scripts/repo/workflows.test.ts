@@ -109,7 +109,7 @@ describe("ci.yml", () => {
     const [, outputs = ""] = /^ {4}outputs:\n((?: {6}.+\n)+)/m.exec(choosing) ?? [];
     const names = ["shards", "parts"].flatMap((name) => [name, `browser_${name}`, `test_${name}`]);
     expect(outputs.trim().split(/\n */).sort()).toEqual(
-      ["jobs", "only", ...names]
+      ["jobs", "only", "templates", ...names]
         .map((name) => `${name}: ${expression(`steps.check.outputs.${name}`)}`)
         .sort(),
     );
@@ -131,7 +131,10 @@ describe("ci.yml", () => {
   });
 
   it("takes the pieces to check from the first job, in every job that checks them one by one", () => {
-    const having = [...jobs].filter(([, job]) => job.includes("ONLY_PIECES: "));
+    // A whole template has a job of its own.
+    const having = [...jobs].filter(
+      ([id, job]) => id !== "templates" && job.includes("ONLY_PIECES: "),
+    );
     expect(having.map(([id]) => id).sort()).toEqual(["browser", "pieces", "react18", "test"]);
     for (const [id, job] of having) {
       expect(job, id).toContain(
@@ -151,6 +154,15 @@ describe("ci.yml", () => {
     expect(jobs.get("react18")).toContain("- run: npx vitest run --project ui\n");
     const { scripts } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
     expect(scripts.test).toBe("vitest run");
+  });
+
+  it("builds and checks each whole template that the first job names, in a job of its own", () => {
+    const job = jobs.get("templates") ?? "";
+    expect(job).toContain(
+      `        id: ${expression("fromJSON(needs.detect.outputs.templates)")}\n`,
+    );
+    expect(job).toContain(`      ONLY_PIECES: ${expression("matrix.id")}\n`);
+    expect(job).toContain('- run: node scripts/templates/build.ts "$ONLY_PIECES"\n');
   });
 
   it("splits each kind of test into the parts that the first job counted", () => {
@@ -203,7 +215,8 @@ describe("ci.yml", () => {
     const asked = Array.from(runs.join("\n").matchAll(/--project=([\w-]+)/g), ([, name]) => name);
     const projects = config.projects
       ?.map(({ name }) => name)
-      .filter((name) => name !== "pieces-app");
+      // They get ready what the tests of the same name need.
+      .filter((name) => !name?.endsWith("-app"));
     expect(asked.sort()).toEqual(projects?.sort());
   });
 });

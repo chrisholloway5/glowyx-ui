@@ -37,7 +37,7 @@ describe("what a pull request touches", () => {
   const words = ["wiki/Home.md", "docs/releasing.md", "SECURITY.md", ".changeset/card.md"];
 
   it("is the site, or only words, when every file is", () => {
-    const none = { pieces: false, only: [], because: [] };
+    const none = { pieces: false, only: [], templates: [], because: [] };
     expect(touched(words, library)).toEqual({ ...none, site: false });
     expect(touched(site, library)).toEqual({ ...none, site: true });
     expect(touched([...words, ...site], library)).toEqual({ ...none, site: true });
@@ -93,7 +93,7 @@ describe("what a pull request touches", () => {
 
   it("is a drawing of the icon set without any piece, and the whole library with it", () => {
     expect(touched(["packages/ui/icons/alarm.json"], library)).toEqual({
-      ...{ pieces: true, site: true, only: [], because: [] },
+      ...{ pieces: true, site: true, only: [], templates: [], because: [] },
     });
   });
 
@@ -120,7 +120,7 @@ describe("the pieces that a pull request touches", () => {
     expect(only(path).length).toBeLessThan(100);
   });
 
-  it("are a template, for each file of its folder", () => {
+  it("are a section, for each file of its folder", () => {
     expect(only(`${docs}/blocks/analytics-dashboard/analytics-dashboard-data.ts`)).toEqual([
       "analytics-dashboard",
     ]);
@@ -278,8 +278,9 @@ describe("the jobs that are left out", () => {
   // The scripts' own tests always run.
   it("read nothing of the site but what is on the list", () => {
     // They load every entry, example, block and table of variants by its folder, so nobody imports those by name.
+    // The checks of the whole templates run with the site's.
     const first =
-      /^packages\/ui\/|^(?:scripts\/(?:icons|package|registry)|apps\/docs\/src\/(?:content\/items|examples|blocks|variants))\/(?!.*\.test\.tsx?$)/;
+      /^packages\/ui\/(?!e2e\/templates\/)|^(?:scripts\/(?:icons|package|registry)|apps\/docs\/src\/(?:content\/items|examples|blocks|variants))\/(?!.*\.test\.tsx?$)/;
     expect(readers(first, (path) => isOfTheSite(path) || isWords(path))).toEqual([]);
   });
 

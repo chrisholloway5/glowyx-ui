@@ -16,6 +16,8 @@ import { BLOCKS, FOLDERS, type Library, loadLibrary, SOURCES } from "../items/li
 import { ENTRIES, repo } from "../items/load.ts";
 import { usersIn } from "../items/users.ts";
 import { byHand, isBySync } from "../sync/lists.ts";
+import { folderOf } from "../templates/files.ts";
+import { usesOf } from "../templates/uses.ts";
 
 /** What people read on GitHub. Only unit tests open it, and no job leaves those out. */
 const WORDS: readonly string[] = [
@@ -27,11 +29,14 @@ const WORDS: readonly string[] = [
   "wiki/",
 ];
 
+/** What every whole template is made with and checked by. Nothing else is. */
+const TEMPLATES: readonly string[] = ["scripts/templates/", "packages/ui/e2e/templates/"];
+
 /** A note for the changelog, which a release reads. */
 const NOTE = /^\.changeset\/[\w-]+\.md$/;
 
-/** The docs site and its scripts. */
-const SITE: readonly string[] = ["apps/docs/", "scripts/docs/"];
+/** The docs site and its scripts. It shows the whole templates too. */
+const SITE: readonly string[] = ["apps/docs/", "scripts/docs/", "templates/", ...TEMPLATES];
 
 /** What the other jobs read of the site all the same. touched.test.ts finds out when one is missing. */
 export const SHARED: readonly string[] = [
@@ -93,12 +98,32 @@ export interface Touched {
   site: boolean;
   /** The pieces to check one by one, in the lists' order. */
   only: "all" | readonly string[];
+  /** The whole templates to build and check, by their ids. */
+  templates: readonly string[];
   /** The files that touch every piece. */
   because: readonly string[];
 }
 
-/** Without any file nobody knows, so then it is everything. */
-const EVERYTHING: Touched = { pieces: true, site: true, only: "all", because: [] };
+/** The templates whose own files changed, or that are made of something that did. */
+function touchedTemplates(
+  library: Library,
+  paths: readonly string[],
+  only: ReadonlySet<string> | "all",
+): string[] {
+  const all = library.items.filter((item) => item.kind === "template");
+  if (only === "all" || paths.some((path) => isIn(path, TEMPLATES))) return all.map(({ id }) => id);
+  const uses = usesOf(library);
+  return all
+    .filter((item) => {
+      const folder = `${folderOf(item.id)}/`;
+      return (
+        only.has(item.id) ||
+        paths.some((path) => path.startsWith(folder)) ||
+        [...uses(item)].some((id) => only.has(id))
+      );
+    })
+    .map(({ id }) => id);
+}
 
 /**
  * What these files touch. `written` are those among them in which only what `npm run sync` writes is
@@ -109,7 +134,11 @@ export function touched(
   library: Library,
   written: ReadonlySet<string> = new Set(),
 ): Touched {
-  if (paths.length === 0) return EVERYTHING;
+  // Without any file nobody knows, so then it is everything.
+  if (paths.length === 0) {
+    const templates = touchedTemplates(library, [], "all");
+    return { pieces: true, site: true, only: "all", templates, because: [] };
+  }
   const matter = paths.filter((path) => !isWords(path) && !isOfTheSite(path));
   const sorted = {
     pieces: matter.length > 0,
@@ -128,13 +157,15 @@ export function touched(
       for (const id of owners) ids.add(id);
     }
   }
-  if (because.length > 0) return { ...sorted, only: "all", because };
+  if (because.length > 0) {
+    return { ...sorted, only: "all", templates: touchedTemplates(library, paths, "all"), because };
+  }
   for (const path of usersIn(library)(own)) {
     const id = isOwn(path) ? owner(path) : undefined;
     if (id !== undefined) ids.add(id);
   }
   const only = library.items.filter(({ id }) => ids.has(id)).map(({ id }) => id);
-  return { ...sorted, only, because };
+  return { ...sorted, only, templates: touchedTemplates(library, paths, ids), because };
 }
 
 /** The pieces whose own file this is: none when it left with its piece, `undefined` when nobody knows. */
@@ -175,7 +206,7 @@ export function changesSince(before: string, root = repo): Changes {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [before = "HEAD^1"] = process.argv.slice(2);
   const changes = changesSince(before);
-  const { pieces, site, only, because } = touched(
+  const { pieces, site, only, templates, because } = touched(
     changes.paths,
     await loadLibrary(),
     changes.written,
@@ -184,4 +215,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   if (only === "all")
     console.log(`every piece, because of:\n${because.join("\n") || "nothing known"}`);
   else console.log(`${only.length} pieces: ${only.join(" ")}`);
+  console.log(`${templates.length} templates: ${templates.join(" ")}`);
 }
