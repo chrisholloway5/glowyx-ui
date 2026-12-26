@@ -89,9 +89,34 @@ describe("the journey", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("writes the days where you ask for them", () => {
+  it("writes the days where you ask for them, and says the first in the sentence", () => {
     render(card({ showDate: true }));
     expect(texts("day")).toEqual(["Thu 24 Dec", "Fri 25 Dec"]);
+    expect(heading()).toMatch(
+      /^Vienna to Hamburg, Thursday 24 December, 21:10 to 08:25 the next day, /,
+    );
+  });
+
+  it("keeps a time together in a page that is read from the right", () => {
+    render(card({ locale: "en-US", showDate: true, legs: [{ ...day, delay: 5 }, night] }));
+    // Without it "9:10 PM" turns into "PM 9:10" there, and "11 hr 15 min" into "hr 15 min 11".
+    for (const name of ["expected", "planned", "day", "days", "length", "changes"])
+      for (const each of slots(name))
+        expect(each.closest("bdi") ?? each.querySelector("bdi")).not.toBeNull();
+  });
+
+  it("takes a walk between two stations for no change of its own", () => {
+    const walk: JourneyCardLeg = {
+      ...{ mode: "walk", from: "Linz", to: "Linz West" },
+      leaves: "2026-12-24T22:25:00+01:00",
+      arrives: "2026-12-24T22:33:00+01:00",
+    };
+    render(card({ legs: [day, walk, { ...night, from: "Linz West" }], defaultOpen: true }));
+    expect(heading()).toMatch(/, 1 change$/);
+    expect(slots("change-dot")).toHaveLength(1);
+    expect(texts("change-text")).toEqual(["Change in Linz West, 17 minutes"]);
+    expect(texts("problem")).toEqual([]);
+    expect(texts("mode")).toEqual(["Train RJX 42", "Walk", "Train NJ 490"]);
   });
 });
 

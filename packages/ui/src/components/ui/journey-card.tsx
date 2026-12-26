@@ -72,6 +72,8 @@ export interface JourneyCardLeg {
 export interface JourneySentence {
   from: string;
   to: string;
+  /** The day it leaves on, or "" without `showDate`. */
+  day: string;
   leaves: string;
   arrives: string;
   /** How many days later it arrives by the calendar. */
@@ -129,6 +131,7 @@ const english: JourneyCardLabels = {
   sentence: (journey) =>
     [
       `${journey.from} to ${journey.to}`,
+      journey.day,
       `${journey.leaves} to ${journey.arrives}${journey.days ? ` ${days(journey.days)}` : ""}`,
       journey.length,
       journey.isCancelled ? "cancelled" : changes(journey.changes).toLowerCase(),
@@ -277,10 +280,10 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
   const Heading = `h${headingLevel}` as const;
 
   const clock = (time: string) => formatTimeOfDay(time, { locale, hourCycle });
-  const day = (time: string) =>
+  const day = (time: string, style: "long" | "short" = "short") =>
     formatDate(time.slice(0, 10), {
       locale,
-      parts: { weekday: "short", day: "numeric", month: "short" },
+      parts: { weekday: style, day: "numeric", month: style },
     });
   const length = (minutes: number, style: "long" | "short" = "short") =>
     formatDuration(minutes, {
@@ -296,7 +299,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
   /** The time as it will be, with the one by plan struck out beside it. */
   const time = (value: JourneyTime, isStruck: boolean, size = "") => (
     <span data-slot="journey-card-time" className="inline-flex flex-wrap items-baseline gap-x-1.5">
-      <span
+      <bdi
         data-slot="journey-card-expected"
         data-late={value.late > 0 ? "" : undefined}
         className={cn(
@@ -307,7 +310,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
         )}
       >
         {clock(value.expected)}
-      </span>
+      </bdi>
       {value.late > 0 && (
         <s
           data-slot="journey-card-planned"
@@ -316,7 +319,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
           <span data-slot="journey-card-instead" className="sr-only">
             {`${words.insteadOf} `}
           </span>
-          {clock(value.planned)}
+          <bdi>{clock(value.planned)}</bdi>
         </s>
       )}
     </span>
@@ -328,9 +331,9 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
       className={cn("flex min-w-0 flex-col", which === "arrives" && "items-end text-end")}
     >
       {showDate && (
-        <span data-slot="journey-card-day" className="text-muted-foreground text-xs">
+        <bdi data-slot="journey-card-day" className="text-muted-foreground text-xs">
           {day(value.expected)}
-        </span>
+        </bdi>
       )}
       <span data-slot="journey-card-clock" className="flex max-w-full items-start gap-0.5">
         {time(
@@ -341,9 +344,9 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
             : "text-lg leading-6 @min-[22rem]:text-2xl @min-[22rem]:leading-8",
         )}
         {extra !== 0 && (
-          <span data-slot="journey-card-days" className="font-medium text-xs tabular-nums">
+          <bdi data-slot="journey-card-days" className="font-medium text-xs tabular-nums">
             {plus(extra)}
-          </span>
+          </bdi>
         )}
       </span>
       <bdi
@@ -405,7 +408,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
     </div>
   );
 
-  const states = facts?.changes.map(({ state }) => state) ?? [];
+  const states = facts?.changes.flatMap((change) => change?.state ?? []) ?? [];
   const problem = states.includes("missed")
     ? words.missed
     : states.includes("tight")
@@ -428,10 +431,11 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
           <Heading id={`${id}name`} data-slot="journey-card-heading" className="sr-only">
             {words.sentence({
               ...{ from: first.from, to: last.to, days: facts.days, isCancelled },
+              day: showDate ? day(facts.leaves.expected, "long") : "",
               leaves: clock(facts.leaves.expected),
               arrives: clock(facts.arrives.expected),
               length: length(facts.minutes, "long"),
-              changes: facts.changes.length,
+              changes: states.length,
               leavesLate: late(facts.leaves),
               arrivesLate: late(facts.arrives),
             })}
@@ -471,12 +475,12 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
                 data-slot="journey-card-line"
                 className="order-last col-span-2 flex min-w-0 flex-col items-center gap-1 text-center text-muted-foreground text-xs leading-4 @min-[22rem]:order-none @min-[22rem]:col-span-1"
               >
-                <span data-slot="journey-card-length">{length(facts.minutes)}</span>
+                <bdi data-slot="journey-card-length">{length(facts.minutes)}</bdi>
                 <span
                   data-slot="journey-card-track"
                   className="flex h-2 w-full items-center justify-evenly bg-[linear-gradient(currentColor,currentColor)] bg-[length:100%_1px] bg-center bg-no-repeat [print-color-adjust:exact] forced-colors:border-t"
                 >
-                  {facts.changes.map(({ state }, index) => (
+                  {states.map((state, index) => (
                     <span
                       // biome-ignore lint/suspicious/noArrayIndexKey: a change has nothing but its place
                       key={index}
@@ -488,7 +492,7 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
                     />
                   ))}
                 </span>
-                <span data-slot="journey-card-changes">{words.changes(facts.changes.length)}</span>
+                <bdi data-slot="journey-card-changes">{words.changes(states.length)}</bdi>
               </span>
               {end("arrives", last.to, facts.arrives, facts.days)}
             </div>
@@ -573,14 +577,19 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
                       // biome-ignore lint/suspicious/noArrayIndexKey: the same line can come twice
                       key={index}
                       data-slot="journey-card-mode"
-                      className="inline-flex min-w-0 items-center gap-1.5 wrap-anywhere"
+                      className="relative inline-flex min-w-0 items-center gap-1.5 wrap-anywhere"
                     >
                       <Icon
                         aria-hidden="true"
                         data-slot="journey-card-mode-icon"
                         className="size-4 shrink-0"
                       />
-                      <bdi>{line ?? words.modes[mode]}</bdi>
+                      {line && (
+                        <span data-slot="journey-card-mode-name" className="sr-only">
+                          {`${words.modes[mode]} `}
+                        </span>
+                      )}
+                      <bdi>{line || words.modes[mode]}</bdi>
                     </span>
                   );
                 })}
@@ -611,7 +620,12 @@ export const JourneyCard = forwardRef<HTMLElement, JourneyCardProps>(function Jo
               </p>
             )}
             <CollapsibleContent>
-              <ol data-slot="journey-card-legs" className="flex list-none flex-col pt-3">
+              <ol
+                // biome-ignore lint/a11y/noRedundantRoles: Safari takes a list without marks for no list
+                role="list"
+                data-slot="journey-card-legs"
+                className="flex list-none flex-col pt-3"
+              >
                 {legs.map((leg, index) => {
                   const known = facts.legs[index];
                   const next = legs[index + 1];

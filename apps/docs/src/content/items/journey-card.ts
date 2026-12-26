@@ -165,7 +165,7 @@ export default {
     {
       id: "changes",
       title: "Changes",
-      text: "The time between two legs is worked out with their delays. Fewer than ten minutes are marked “Little time to change”, and before and after a flight fewer than sixty. When the next one leaves before the last one is there, the card says so without being opened. How much time a station really takes you know better: set `tightBelow`.",
+      text: "The time between two legs is worked out with their delays. Fewer than ten minutes are marked “Little time to change”, and before and after a flight fewer than sixty. When the next one leaves before the last one is there, the card says so without being opened. A leg with the mode `walk` is no change: it begins once you have got off, however late that is, and the time that is left after it is what counts. How much time a station really takes you know better: set `tightBelow`.",
     },
     {
       id: "late",
@@ -201,7 +201,7 @@ export default {
     why: "It draws a journey twice, as a line and leg by leg, with delays, changes and seven ways to travel.",
   },
   accessibility:
-    "An article whose heading says the whole journey in a sentence: “Vienna to Hamburg, 21:10 to 08:25 the next day, 11 hours 15 minutes, 1 change”. The line with the large times says the same to the eye, and is left out for screen readers. The legs are a list behind a button that says whether it is open. A time that isn't true any more is read as “instead of 21:10”. The button says Choose or Chosen, and the heading describes it, so ten of them can be told apart.",
+    "An article whose heading says the whole journey in a sentence: “Vienna to Hamburg, 21:10 to 08:25 the next day, 11 hours 15 minutes, 1 change”, with the date where `showDate` writes it. The line with the large times says the same to the eye, and is left out for screen readers. The legs are a list behind a button that says whether it is open. A time that isn't true any more is read as “instead of 21:10”. The button says Choose or Chosen, and the heading describes it, so ten of them can be told apart.",
   keyboard: [
     { keys: "Tab", action: "Goes to Choose, and then to Details." },
     { keys: "Enter, Space", action: "Chooses the journey, or opens and closes its legs." },

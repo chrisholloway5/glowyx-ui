@@ -61,6 +61,38 @@ describe("journeyFacts", () => {
     expect(journeyFacts(legs, 30)?.changes).toEqual([{ minutes: 45, state: "fine" }]);
   });
 
+  it("takes a walk for no change, and the time after it for the next one", () => {
+    const at = (time: string) => `2026-12-24T${time}:00+01:00`;
+    const walk = { mode: "walk" };
+    const ride = (delay?: number) =>
+      journeyFacts([
+        leg(at("09:50"), at("10:00"), walk),
+        leg(at("10:02"), at("12:00"), { mode: "train", delay }),
+        leg(at("12:00"), at("12:08"), walk),
+        leg(at("12:20"), at("14:00"), { mode: "bus" }),
+        leg(at("14:00"), at("14:05"), walk),
+      ]);
+    expect(ride()?.changes).toEqual([null, null, { minutes: 12, state: "fine" }, null]);
+    // Whoever is late walks later.
+    const late = ride(20);
+    expect(late?.legs[2]).toMatchObject({
+      leaves: { expected: "2026-12-24T12:20", late: 20 },
+      arrives: { expected: "2026-12-24T12:28" },
+      minutes: 8,
+    });
+    expect(late?.changes).toEqual([null, null, { minutes: -8, state: "missed" }, null]);
+    expect(late?.arrives).toMatchObject({ expected: "2026-12-24T14:05", late: 0 });
+  });
+
+  it("wants more time after a flight when one walks to the train, too", () => {
+    const facts = journeyFacts([
+      leg("2026-12-24T08:00:00+01:00", "2026-12-24T09:00:00+01:00", { mode: "plane" }),
+      leg("2026-12-24T09:00:00+01:00", "2026-12-24T09:10:00+01:00", { mode: "walk" }),
+      leg("2026-12-24T09:50:00+01:00", "2026-12-24T11:00:00+01:00", { mode: "train" }),
+    ]);
+    expect(facts?.changes).toEqual([null, { minutes: 40, state: "tight" }]);
+  });
+
   it("counts a delay into the length, the day and the change after it", () => {
     const facts = journeyFacts([
       leg("2026-12-24T22:10:00+01:00", "2026-12-24T23:45:00+01:00", { delay: 25 }),

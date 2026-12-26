@@ -17,7 +17,7 @@ export interface JourneyLegTimes {
   /** In minutes. */
   delay?: number | undefined;
   arrivalDelay?: number | undefined;
-  /** By plane there has to be more time for a change. */
+  /** By plane there has to be more time for a change, and a "walk" is none. */
   mode?: string | undefined;
 }
 
@@ -46,8 +46,8 @@ export interface JourneyFacts {
   minutes: number;
   /** How many days later the calendar at the end is: 1 for the next day, -1 over the date line. */
   days: number;
-  /** One less than there are legs. */
-  changes: readonly JourneyChange[];
+  /** One less than there are legs: `null` where one only starts to walk, or walks to the first of them. */
+  changes: readonly (JourneyChange | null)[];
 }
 
 /** The minutes that a text says it is ahead of UTC: 60 for "+01:00". */
@@ -81,16 +81,24 @@ export function journeyFacts(
   legs: readonly JourneyLegTimes[],
   tightBelow?: number | undefined,
 ): JourneyFacts | null {
-  const all = legs.map((leg) => {
-    const leaves = timeOf(leg.leaves, leg.fromZone, leg.delay);
-    const arrives = timeOf(leg.arrives, leg.toZone, leg.arrivalDelay ?? leg.delay);
-    return { leaves, arrives, minutes: Math.max(0, minutesFrom(leaves, arrives)) };
-  });
+  const all: { leaves: JourneyTime; arrives: JourneyTime; minutes: number }[] = [];
+  for (const leg of legs) {
+    // Nobody misses a walk: it begins once one has got off, however late that is.
+    const off = leg.mode === "walk" ? all.at(-1)?.arrives.at : undefined;
+    const waits = off === undefined ? 0 : (off - epochOf(leg.leaves)) / MINUTE;
+    const delay = Math.max(leg.delay || 0, waits);
+    const leaves = timeOf(leg.leaves, leg.fromZone, delay);
+    const arrives = timeOf(leg.arrives, leg.toZone, leg.arrivalDelay ?? delay);
+    all.push({ leaves, arrives, minutes: Math.max(0, minutesFrom(leaves, arrives)) });
+  }
   const [first, last] = [all[0], all.at(-1)];
   if (!first || !last) return null;
-  const changes = all.slice(1).map((next, index): JourneyChange => {
+  const changes = all.slice(1).map((next, index): JourneyChange | null => {
+    const mode = legs[index + 1]?.mode;
+    const ridden = legs.slice(0, index + 1).filter((leg) => leg.mode !== "walk");
+    if (mode === "walk" || ridden.length === 0) return null;
     const minutes = minutesFrom((all[index] ?? next).arrives, next.leaves);
-    const flies = legs[index]?.mode === "plane" || legs[index + 1]?.mode === "plane";
+    const flies = mode === "plane" || ridden.at(-1)?.mode === "plane";
     const least = tightBelow ?? (flies ? 60 : 10);
     return { minutes, state: minutes < 0 ? "missed" : minutes < least ? "tight" : "fine" };
   });
