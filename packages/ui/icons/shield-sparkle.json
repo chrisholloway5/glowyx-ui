@@ -1,0 +1,17 @@
+{
+  "id": "shield-sparkle",
+  "title": "Shield with spark",
+  "category": "security",
+  "tags": [
+    "protection with ai",
+    "generate protection",
+    "smart protection",
+    "magic protection",
+    "security with ai",
+    "generate security"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-sparkle", "inside": true, "move": [-6.75, -7.5] }
+  ]
+}

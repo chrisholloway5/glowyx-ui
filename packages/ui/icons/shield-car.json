@@ -1,0 +1,14 @@
+{
+  "id": "shield-car",
+  "title": "Shield with car",
+  "category": "security",
+  "tags": [
+    "protection by car",
+    "protection for drivers",
+    "car protection",
+    "protection ride",
+    "security by car",
+    "security for drivers"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-car", "inside": true, "move": [-6.75, -7.5] }]
+}

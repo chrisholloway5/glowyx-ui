@@ -1,0 +1,17 @@
+{
+  "id": "shield-down",
+  "title": "Shield with arrow down",
+  "category": "security",
+  "tags": [
+    "download protection",
+    "protection down",
+    "save protection",
+    "lower protection",
+    "download security",
+    "security down"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -7.5] }
+  ]
+}

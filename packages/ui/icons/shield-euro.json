@@ -1,0 +1,14 @@
+{
+  "id": "shield-euro",
+  "title": "Shield with euro sign",
+  "category": "security",
+  "tags": [
+    "protection in euro",
+    "euro protection",
+    "protection price",
+    "protection cost",
+    "security in euro",
+    "euro security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-euro", "inside": true, "move": [-6.75, -7.5] }]
+}

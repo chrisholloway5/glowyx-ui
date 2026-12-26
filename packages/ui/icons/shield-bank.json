@@ -1,0 +1,14 @@
+{
+  "id": "shield-bank",
+  "title": "Shield with bank",
+  "category": "security",
+  "tags": [
+    "bank protection",
+    "financial protection",
+    "protection branch",
+    "protection loan",
+    "bank security",
+    "financial security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-bank", "inside": true, "move": [-6.75, -7.5] }]
+}

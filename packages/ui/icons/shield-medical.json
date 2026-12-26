@@ -1,0 +1,17 @@
+{
+  "id": "shield-medical",
+  "title": "Shield with medical cross",
+  "category": "security",
+  "tags": [
+    "medical protection",
+    "health protection",
+    "protection for patients",
+    "emergency protection",
+    "medical security",
+    "health security"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-medical", "inside": true, "move": [-6.75, -7.5] }
+  ]
+}

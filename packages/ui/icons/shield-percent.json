@@ -1,0 +1,17 @@
+{
+  "id": "shield-percent",
+  "title": "Shield with percent sign",
+  "category": "security",
+  "tags": [
+    "protection discount",
+    "protection rate",
+    "protection offer",
+    "protection sale",
+    "security discount",
+    "security rate"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-percent", "inside": true, "move": [-6.75, -7.5] }
+  ]
+}

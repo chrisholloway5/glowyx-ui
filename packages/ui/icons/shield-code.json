@@ -1,0 +1,14 @@
+{
+  "id": "shield-code",
+  "title": "Shield with angle brackets",
+  "category": "security",
+  "tags": [
+    "protection code",
+    "protection source",
+    "embed protection",
+    "developer protection",
+    "security code",
+    "security source"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-code", "inside": true, "move": [-6.75, -7.5] }]
+}

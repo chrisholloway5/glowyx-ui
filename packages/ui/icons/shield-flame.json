@@ -1,0 +1,14 @@
+{
+  "id": "shield-flame",
+  "title": "Shield with flame",
+  "category": "security",
+  "tags": [
+    "hot protection",
+    "protection heat",
+    "popular protection",
+    "trending protection",
+    "hot security",
+    "security heat"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-flame", "inside": true, "move": [-6.75, -7.5] }]
+}

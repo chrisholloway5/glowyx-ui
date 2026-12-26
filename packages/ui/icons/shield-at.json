@@ -1,0 +1,14 @@
+{
+  "id": "shield-at",
+  "title": "Shield with at sign",
+  "category": "security",
+  "tags": [
+    "protection mention",
+    "protection address",
+    "protection handle",
+    "tag in protection",
+    "security mention",
+    "security address"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-at", "inside": true, "move": [-6.75, -7.5] }]
+}

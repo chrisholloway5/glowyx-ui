@@ -1,0 +1,17 @@
+{
+  "id": "shield-dollar",
+  "title": "Shield with dollar sign",
+  "category": "security",
+  "tags": [
+    "protection price",
+    "protection cost",
+    "paid protection",
+    "protection payment",
+    "security price",
+    "security cost"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-dollar", "inside": true, "move": [-6.75, -7.5] }
+  ]
+}

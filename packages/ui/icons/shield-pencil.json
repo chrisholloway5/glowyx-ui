@@ -1,0 +1,17 @@
+{
+  "id": "shield-pencil",
+  "title": "Shield edit",
+  "category": "security",
+  "tags": [
+    "edit protection",
+    "change protection",
+    "rename protection",
+    "write protection",
+    "edit security",
+    "change security"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-pencil", "inside": true, "move": [-6.75, -7.5] }
+  ]
+}

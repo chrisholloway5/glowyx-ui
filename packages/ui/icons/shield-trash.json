@@ -1,0 +1,14 @@
+{
+  "id": "shield-trash",
+  "title": "Shield with bin",
+  "category": "security",
+  "tags": [
+    "delete protection",
+    "throw away protection",
+    "remove protection",
+    "discard protection",
+    "delete security",
+    "throw away security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-trash", "inside": true, "move": [-6.75, -7.5] }]
+}

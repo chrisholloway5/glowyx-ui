@@ -1,0 +1,14 @@
+{
+  "id": "shield-eye",
+  "title": "Shield with eye",
+  "category": "security",
+  "tags": [
+    "view protection",
+    "preview protection",
+    "watch protection",
+    "visible protection",
+    "view security",
+    "preview security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-eye", "inside": true, "move": [-6.75, -7.5] }]
+}

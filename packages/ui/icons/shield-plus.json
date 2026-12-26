@@ -1,0 +1,14 @@
+{
+  "id": "shield-plus",
+  "title": "Shield with plus",
+  "category": "security",
+  "tags": [
+    "add protection",
+    "new protection",
+    "create protection",
+    "extra protection",
+    "add security",
+    "new security"
+  ],
+  "shapes": [{ "part": "shield" }, { "part": "badge-plus", "inside": true, "move": [-6.75, -7.5] }]
+}

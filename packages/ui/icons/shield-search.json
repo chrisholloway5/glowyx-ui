@@ -1,0 +1,17 @@
+{
+  "id": "shield-search",
+  "title": "Shield search",
+  "category": "security",
+  "tags": [
+    "find protection",
+    "look for protection",
+    "browse protection",
+    "protection lookup",
+    "find security",
+    "look for security"
+  ],
+  "shapes": [
+    { "part": "shield" },
+    { "part": "badge-search", "inside": true, "move": [-6.75, -7.5] }
+  ]
+}
