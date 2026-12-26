@@ -1,9 +1,9 @@
-import { addDays, type InstantLike, type PlainDate, toInstant } from "glowyx-ui";
+import { addDays, type PlainDate, toInstant } from "glowyx-ui";
 import { hours, kitchen, tables } from "@/content/house";
 import { dayOf } from "./moments";
 import { drivesTo, type Line, type Sums, sumsOf, timesFor, type Way } from "./orders";
 import { priceOf } from "./prices";
-import { chairsOf, type FreeTime, freeTimes, type Sitting } from "./tables";
+import { chairsOf, type FreeTime, freeTimes, openTimes, type Sitting } from "./tables";
 
 /**
  * Stands in for your server. Put a request into each of the functions below, and take out the rest. `addressOf`
@@ -16,7 +16,7 @@ import { chairsOf, type FreeTime, freeTimes, type Sitting } from "./tables";
  * Until then every booking and every order stays in this browser, and nobody hears of it. Two addresses show
  * what else can happen: slow@example.com waits for five seconds, and offline@example.com gets no answer.
  *
- * On your server, call `freeTimes` and `sumsOf` again with what you know there. A page can be changed by whoever
+ * On your server, call `openTimes`, `freeTimes` and `sumsOf` again with what you know there. A page can be changed by whoever
  * looks at it, so neither its prices nor its tables may be believed.
  */
 
@@ -122,9 +122,6 @@ const sittingsOn = (day: PlainDate, except?: string): Sitting[] => [
     })),
 ];
 
-const timesOn = (day: PlainDate, people: number, now: InstantLike, except?: string) =>
-  freeTimes(day, people, sittingsOn(day, except), now);
-
 /**
  * The free times by day. A day that is full has none, and one on which nobody can book isn't in it: the house is
  * closed, or an evening takes every table. `except` is a booking that is to be moved.
@@ -137,10 +134,12 @@ export async function findTables(
   await answer("", signal);
   const now = Date.now();
   const today = dayOf(now);
+  const open = openTimes(today, addDays(today, tables.ahead), now);
   return Object.fromEntries(
-    Array.from({ length: tables.ahead + 1 }, (_, i) => addDays(today, i))
-      .filter((day) => freeTimes(day, people, [], now).length > 0)
-      .map((day) => [day, timesOn(day, people, now, except)]),
+    Object.entries(open).map(([day, times]) => [
+      day,
+      freeTimes(times, people, sittingsOn(day, except)),
+    ]),
   );
 }
 
@@ -151,7 +150,8 @@ export async function bookTable(request: BookingRequest, code?: string): Promise
   await answer(request.email);
   const day = dayOf(request.start);
   const wanted = new Date(request.start).getTime();
-  const free = timesOn(day, request.people, Date.now(), code).find(
+  const open = openTimes(day, day, Date.now())[day] ?? [];
+  const free = freeTimes(open, request.people, sittingsOn(day, code)).find(
     ({ start }) => new Date(start).getTime() === wanted,
   );
   if (!free) return null;

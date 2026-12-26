@@ -42,7 +42,7 @@ Those for phones are called `table-phone-dark.webp` and so on. Other sizes go in
 
 Both work as they stand: tables run out, a booking can be moved and given back by its link, and an order adds up. But nobody hears of them, and every page that asks for something says so. In `lib/server.ts` stand six functions, `findTables`, `bookTable`, `findBooking`, `cancelBooking`, `placeOrder` and `findOrder`. Put a request to your server into each, and then delete `isPretend`.
 
-- On your server, work out tables and prices once more: `freeTimes` in `lib/tables.ts` and `sumsOf` in `lib/orders.ts` run there too. What a browser sends can be changed by whoever sends it.
+- On your server, work out tables and prices once more: `openTimes` and `freeTimes` in `lib/tables.ts` and `sumsOf` in `lib/orders.ts` run there too. What a browser sends can be changed by whoever sends it.
 - The other guests who take tables in the sample are made up in the same file, in `others`. Take them out with the rest.
 - Once `isPretend` is gone, the form of a booking says that its link comes by mail. Your server has to send that.
 - An order is paid at the door. To take money before, `components/order-checkout.tsx` has the button for it.

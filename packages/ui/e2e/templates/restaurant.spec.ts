@@ -318,11 +318,14 @@ test.describe("a table", () => {
   });
 
   test("that somebody else took in the meantime is said, and the rest shown", async ({ page }) => {
-    await open(page, "/book/?day=2027-03-05");
+    await open(page, "/book/");
     await page.getByRole("radio", { name: "8", exact: true }).click();
     await times(page).first().click();
     await fillGuest(page);
-    await takeBigTable(page, [`2027-03-05T${await firstTime(page)}:00Z`]);
+    const day = page.locator("[data-date][aria-label*=selected]");
+    await takeBigTable(page, [
+      `${await day.getAttribute("data-date")}T${await firstTime(page)}:00Z`,
+    ]);
     await button(page, "Take this table").click();
     await expect(page.getByText("Somebody was quicker")).toBeVisible();
     await expect(button(page, "Take this table")).toBeDisabled();

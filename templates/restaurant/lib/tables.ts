@@ -1,4 +1,5 @@
 import {
+  type AvailableSpan,
   addDays,
   availableSpans,
   type InstantLike,
@@ -73,32 +74,45 @@ export function nextEvenings(now: InstantLike, days: number): Night[] {
 }
 
 /**
- * The times at which so many people can still have a table on a day. It follows the hours of the house, its
- * holidays, the evenings that take every table, and who sits where already.
+ * When people can sit down between two days, by day, as if every table were free. It follows the hours of the
+ * house, its holidays and the evenings that take every table. A day on which nobody can isn't in it.
  */
+export function openTimes(
+  first: PlainDate,
+  last: PlainDate,
+  now: InstantLike,
+): Record<PlainDate, AvailableSpan[]> {
+  const { stay, every, notice, ahead } = tables;
+  const farthest = addDays(dayOf(now), ahead);
+  const range = { start: first, end: last < farthest ? last : farthest };
+  const busy = nextEvenings(now, ahead)
+    .filter((night) => night.wholeHouse)
+    .map(({ start, end }) => ({ start, end }));
+  const open: Record<PlainDate, AvailableSpan[]> = {};
+  const options = { duration: stay, step: every, now, notice, busy };
+  for (const span of availableSpans(hours, range, options)) {
+    const day = dayOf(span.start);
+    open[day] = [...(open[day] ?? []), span];
+  }
+  return open;
+}
+
+/** Those of the open times at which so many people can still have a table, with who sits where already. */
 export function freeTimes(
-  day: PlainDate,
+  open: readonly AvailableSpan[],
   people: number,
   taken: readonly Sitting[],
-  now: InstantLike,
 ): FreeTime[] {
-  const { stay, every, notice, ahead } = tables;
-  if (day > addDays(dayOf(now), ahead)) return [];
-  const busy = nextEvenings(now, ahead)
-    .filter((night) => night.wholeHouse && night.day === day)
-    .map(({ start, end }) => ({ start, end }));
-  const spans = availableSpans(
-    hours,
-    { start: day, end: day },
-    { duration: stay, step: every, now, notice, busy },
-  );
-  return spans.flatMap(({ start, end }) => {
+  const sittings = taken.map(({ table, start, end }) => ({
+    table,
+    start: time(start),
+    end: time(end),
+  }));
+  return open.flatMap(({ start, end }) => {
     const free = chairsOf.flatMap((chairs, table) => {
-      const isTaken = taken.some(
+      const isTaken = sittings.some(
         (sitting) =>
-          sitting.table === table &&
-          time(sitting.start) < time(end) &&
-          time(sitting.end) > time(start),
+          sitting.table === table && sitting.start < time(end) && sitting.end > time(start),
       );
       return suits(chairs, people) && !isTaken ? [table] : [];
     });
