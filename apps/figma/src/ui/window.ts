@@ -48,6 +48,16 @@ function offer(head: KitHead): void {
       .filter(({ components }) => components.length > 0)
       .map(({ id, title, components }) => row(`category:${id}`, title, components.length)),
   );
+  const all = byId<HTMLInputElement>("all");
+  const boxes = [...byId("parts").querySelectorAll<HTMLInputElement>("[name=part]")];
+  all.addEventListener("change", () => {
+    for (const box of boxes) box.checked = all.checked;
+  });
+  byId("parts").addEventListener("change", () => {
+    const chosen = boxes.filter(({ checked }) => checked).length;
+    all.checked = chosen === boxes.length;
+    all.indeterminate = chosen > 0 && chosen < boxes.length;
+  });
   go.disabled = false;
 }
 
@@ -125,4 +135,7 @@ window.onmessage = ({ data }: MessageEvent<{ pluginMessage?: ToWindow }>) => {
   }
 };
 
-void start();
+start().catch((error: unknown) => {
+  byId("summary").textContent = `The kit in this window can't be read: ${String(error)}`;
+  show("outcome");
+});
