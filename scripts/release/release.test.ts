@@ -232,7 +232,7 @@ describe("release.yml", () => {
   // The limit is six hours otherwise, and no other release can start in that time.
   it("stops a job that hangs", () => {
     const own = jobs.filter((text) => text.includes("    runs-on: "));
-    expect(own.length).toBe(3);
+    expect(own.length).toBe(5);
     for (const text of own) expect(text).toMatch(/^ {4}timeout-minutes: \d\d$/m);
   });
 
@@ -242,5 +242,33 @@ describe("release.yml", () => {
     expect(job("stage")).toContain(
       "\n    if: github.event_name == 'release' && needs.check.outputs.stage == 'true'\n",
     );
+  });
+
+  // attach.test.ts runs the commands of the last one.
+  it("signs the packed file once npm has it, and then adds both files to the release", () => {
+    expect(job("sign")).toContain("\n    needs: [pack, stage]\n");
+    expect(job("sign")).toMatch(
+      /uses: actions\/attest@[0-9a-f]{40} # v.+\n {8}with:\n {10}subject-name: \$\{\{ needs\.pack\.outputs\.file \}\}\n {10}subject-digest: \$\{\{ needs\.pack\.outputs\.digest \}\}\n/,
+    );
+    expect(job("attach")).toContain("\n    needs: [pack, sign]\n");
+    // GitHub leaves out a job when one that it needs failed or was left out, unless it has an if.
+    for (const name of ["sign", "attach"])
+      expect(job(name)).not.toMatch(/^ +(if|continue-on-error):/m);
+  });
+
+  it("gives each right to one small job, and only the job that npm trusts its environment", () => {
+    const rights = jobs.flatMap((text) => {
+      const [, list = ""] = /^ {4}permissions:\n((?: {6}.+\n)+)/m.exec(text) ?? [];
+      return list ? [[text.slice(0, text.indexOf(":")), list.replace(/ *#.*$/gm, "").trim()]] : [];
+    });
+    expect(workflow).toContain("\npermissions:\n  contents: read\n\n");
+    expect(Object.fromEntries(rights)).toEqual({
+      stage: "contents: read\n      id-token: write",
+      sign: "id-token: write\n      attestations: write",
+      attach: "contents: write",
+    });
+    expect(jobs.filter((text) => text.includes("environment:"))).toEqual([job("stage")]);
+    // What lies in the repository isn't there to be run.
+    for (const name of ["sign", "attach"]) expect(job(name)).not.toContain("actions/checkout");
   });
 });
