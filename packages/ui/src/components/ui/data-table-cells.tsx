@@ -693,7 +693,11 @@ export const TrendCell = forwardRef<HTMLElement, TrendCellProps>(function TrendC
                 <NumberText value={change} percent signed label={null} locale={locale} />
               </span>
             )}
-            <span data-slot="trend-cell-label" className="sr-only select-none">
+            <span
+              data-slot="trend-cell-label"
+              className="sr-only select-none"
+              suppressHydrationWarning
+            >
               {words}
             </span>
           </>
