@@ -1,5 +1,6 @@
 import type { EmailAvatarRowOwnProps, EmailImageOwnProps, EmailLogoOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { emailPartNote } from "../shared/emails.ts";
 import type { PropDocs, PropRow } from "../types.ts";
 
 const space: PropRow = {
@@ -112,17 +113,17 @@ export default {
     {
       component: "EmailImage",
       rows: image,
-      inherits: { text: "Renders a table with the picture, and also takes any attribute of it." },
+      inherits: emailPartNote("table"),
     },
     {
       component: "EmailLogo",
       rows: logo,
-      inherits: { text: "Renders a table with the logo, and also takes any attribute of it." },
+      inherits: emailPartNote("table"),
     },
     {
       component: "EmailAvatarRow",
       rows: row,
-      inherits: { text: "Renders a table with the people, and also takes any attribute of it." },
+      inherits: emailPartNote("table"),
     },
   ],
   variants: {

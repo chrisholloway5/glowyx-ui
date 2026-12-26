@@ -85,7 +85,7 @@ export interface EmailImageOwnProps {
 }
 
 export type EmailImageProps = EmailImageOwnProps &
-  Omit<ComponentPropsWithoutRef<"table">, keyof EmailImageOwnProps | "children">;
+  Omit<ComponentPropsWithoutRef<"table">, keyof EmailImageOwnProps | "children" | "align">;
 
 /** A picture in a mail. While a program blocks it, its words stand in its place. */
 export function EmailImage({
@@ -140,7 +140,7 @@ export interface EmailLogoOwnProps {
 }
 
 export type EmailLogoProps = EmailLogoOwnProps &
-  Omit<ComponentPropsWithoutRef<"table">, keyof EmailLogoOwnProps | "children">;
+  Omit<ComponentPropsWithoutRef<"table">, keyof EmailLogoOwnProps | "children" | "align">;
 
 /** Whose mail it is: a logo, and the name where there is none. */
 export function EmailLogo({
@@ -197,7 +197,7 @@ export interface EmailAvatarRowOwnProps {
 }
 
 export type EmailAvatarRowProps = EmailAvatarRowOwnProps &
-  Omit<ComponentPropsWithoutRef<"table">, keyof EmailAvatarRowOwnProps | "children">;
+  Omit<ComponentPropsWithoutRef<"table">, keyof EmailAvatarRowOwnProps | "children" | "align">;
 
 /** Who is in it: small round pictures beside each other. */
 export function EmailAvatarRow({

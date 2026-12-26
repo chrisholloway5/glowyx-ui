@@ -1,5 +1,6 @@
 import type { EmailFrameOwnProps, EmailSectionOwnProps, EmailTheme } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { emailPartNote } from "../shared/emails.ts";
 import type { PropDocs } from "../types.ts";
 
 const frame: PropDocs<EmailFrameOwnProps> = {
@@ -43,6 +44,7 @@ const frame: PropDocs<EmailFrameOwnProps> = {
     type: "ReactNode",
     description: "What stands below the card, on the ground: an EmailFoot.",
   },
+  children: { type: "ReactNode", description: "The sections of the mail." },
 };
 
 const section: PropDocs<EmailSectionOwnProps> = {
@@ -62,6 +64,7 @@ const section: PropDocs<EmailSectionOwnProps> = {
     default: '"start"',
     description: "Where its text and pictures stand.",
   },
+  children: { type: "ReactNode", description: "The parts of the mail that stand in it." },
 };
 
 const theme: PropDocs<EmailTheme> = {
@@ -147,12 +150,12 @@ export default {
     {
       component: "EmailFrame",
       rows: frame,
-      inherits: { text: "Renders a div, and also takes any attribute of it." },
+      inherits: emailPartNote("div"),
     },
     {
       component: "EmailSection",
       rows: section,
-      inherits: { text: "Renders a table, and also takes any attribute of it." },
+      inherits: emailPartNote("table"),
     },
     { component: "EmailTheme", rows: theme },
   ],

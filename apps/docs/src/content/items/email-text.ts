@@ -5,6 +5,7 @@ import type {
   EmailTextOwnProps,
 } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { emailPartNote } from "../shared/emails.ts";
 import type { PropDocs, PropRow } from "../types.ts";
 
 const space: PropRow = {
@@ -85,7 +86,7 @@ export default {
     {
       id: "frame",
       title: "Inside an Email Frame",
-      text: "The colours, the font and the corners come from the [Email Frame](/docs/components/email-frame/) around them. Each part says them all again on its own element, since many programs let nothing through a table. `renderEmail` writes what is sent.",
+      text: "The colours, the font and the corners come from the `EmailFrame` around them. Each part says them all again on its own element, since many programs let nothing through a table. `renderEmail` writes what is sent.",
     },
     {
       id: "links",
@@ -97,22 +98,22 @@ export default {
     {
       component: "EmailHeading",
       rows: heading,
-      inherits: { text: "Renders a heading from h1 to h6, and also takes any attribute of it." },
+      inherits: emailPartNote("Heading_Elements", "heading from h1 to h6"),
     },
     {
       component: "EmailText",
       rows: text,
-      inherits: { text: "Renders a p, and also takes any attribute of it." },
+      inherits: emailPartNote("p"),
     },
     {
       component: "EmailLink",
       rows: link,
-      inherits: { text: "Renders an a, and also takes any attribute of it." },
+      inherits: emailPartNote("a", "link"),
     },
     {
       component: "EmailList",
       rows: list,
-      inherits: { text: "Renders a ul or an ol, and also takes any attribute of it." },
+      inherits: emailPartNote("ul", "ul, or an ol with ordered"),
     },
     {
       component: "EmailDivider",

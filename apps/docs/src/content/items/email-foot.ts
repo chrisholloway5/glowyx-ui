@@ -1,5 +1,6 @@
 import type { EmailFootOwnProps } from "glowyx-ui";
 import type { Item } from "../item.ts";
+import { emailPartNote } from "../shared/emails.ts";
 import type { PropDocs } from "../types.ts";
 
 const foot: PropDocs<EmailFootOwnProps> = {
@@ -68,7 +69,7 @@ export default {
     {
       component: "EmailFoot",
       rows: foot,
-      inherits: { text: "Renders a table, and also takes any attribute of it." },
+      inherits: emailPartNote("table"),
     },
   ],
   variants: {
