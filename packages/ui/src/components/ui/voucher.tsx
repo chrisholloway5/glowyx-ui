@@ -527,6 +527,8 @@ export const VoucherValue = forwardRef<HTMLDivElement, VoucherValueProps>(functi
         className={cn(
           "font-semibold tabular-nums tracking-tight",
           size === "sm" ? "text-[1.375rem] leading-7" : "text-[1.75rem] leading-9",
+          // On the narrow card of a phone the figure is smaller, rather than in two lines.
+          isCard && size !== "sm" && "text-[clamp(1.25rem,20cqi,1.75rem)]",
           !isCard && (isOver ? "text-muted-foreground" : "text-primary"),
         )}
       >
@@ -564,7 +566,8 @@ export const VoucherValue = forwardRef<HTMLDivElement, VoucherValueProps>(functi
         <span
           data-slot="voucher-face"
           // White on the veil keeps 4.5:1 also where the picture behind it is white, and so does the gradient.
-          className="relative isolate flex aspect-[1.586] w-full max-w-72 flex-col justify-end overflow-hidden rounded-lg p-3 text-white shadow-sm [print-color-adjust:exact] forced-colors:border"
+          // Clip, not hidden: only so does it grow where its words need more height than a card has.
+          className="@container relative isolate flex aspect-[1.586] w-full max-w-72 flex-col justify-end overflow-clip rounded-lg p-3 text-white shadow-sm [print-color-adjust:exact] forced-colors:border"
         >
           <span
             aria-hidden="true"
