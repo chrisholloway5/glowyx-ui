@@ -1,0 +1,14 @@
+{
+  "id": "hammer-check",
+  "title": "Hammer with check",
+  "category": "tools",
+  "tags": [
+    "hammer done",
+    "approved hammer",
+    "confirmed hammer",
+    "hammer complete",
+    "building work done",
+    "approved building work"
+  ],
+  "shapes": [{ "part": "hammer" }, { "part": "badge-check" }]
+}

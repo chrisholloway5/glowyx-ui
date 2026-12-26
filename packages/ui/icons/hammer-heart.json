@@ -1,0 +1,14 @@
+{
+  "id": "hammer-heart",
+  "title": "Hammer with heart",
+  "category": "tools",
+  "tags": [
+    "loved hammer",
+    "liked hammer",
+    "hammer wishlist",
+    "health hammer",
+    "loved building work",
+    "liked building work"
+  ],
+  "shapes": [{ "part": "hammer" }, { "part": "badge-heart" }]
+}

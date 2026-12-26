@@ -1,0 +1,14 @@
+{
+  "id": "hammer-star",
+  "title": "Hammer with star",
+  "category": "tools",
+  "tags": [
+    "favorite hammer",
+    "featured hammer",
+    "best hammer",
+    "rate hammer",
+    "favorite building work",
+    "featured building work"
+  ],
+  "shapes": [{ "part": "hammer" }, { "part": "badge-star" }]
+}

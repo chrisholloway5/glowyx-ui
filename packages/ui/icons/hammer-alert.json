@@ -1,0 +1,14 @@
+{
+  "id": "hammer-alert",
+  "title": "Hammer with alert",
+  "category": "tools",
+  "tags": [
+    "hammer warning",
+    "hammer problem",
+    "hammer error",
+    "check hammer",
+    "building work warning",
+    "building work problem"
+  ],
+  "shapes": [{ "part": "hammer" }, { "part": "badge-alert" }]
+}

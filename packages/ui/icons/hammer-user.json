@@ -1,0 +1,14 @@
+{
+  "id": "hammer-user",
+  "title": "Hammer with person",
+  "category": "tools",
+  "tags": [
+    "my hammer",
+    "assigned hammer",
+    "hammer owner",
+    "personal hammer",
+    "my building work",
+    "assigned building work"
+  ],
+  "shapes": [{ "part": "hammer" }, { "part": "badge-user" }]
+}

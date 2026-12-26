@@ -1,0 +1,14 @@
+{
+  "id": "hammer-x",
+  "title": "Hammer with cross",
+  "category": "tools",
+  "tags": [
+    "delete hammer",
+    "cancel hammer",
+    "hammer failed",
+    "close hammer",
+    "delete building work",
+    "cancel building work"
+  ],
+  "shapes": [{ "part": "hammer" }, { "part": "badge-cross" }]
+}

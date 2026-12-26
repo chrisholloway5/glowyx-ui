@@ -1,0 +1,14 @@
+{
+  "id": "hammer-dollar",
+  "title": "Hammer with dollar sign",
+  "category": "tools",
+  "tags": [
+    "hammer price",
+    "hammer cost",
+    "paid hammer",
+    "hammer payment",
+    "building work price",
+    "building work cost"
+  ],
+  "shapes": [{ "part": "hammer" }, { "part": "badge-dollar" }]
+}
