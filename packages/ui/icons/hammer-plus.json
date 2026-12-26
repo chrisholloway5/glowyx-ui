@@ -1,0 +1,14 @@
+{
+  "id": "hammer-plus",
+  "title": "Hammer with plus",
+  "category": "tools",
+  "tags": [
+    "add hammer",
+    "new hammer",
+    "create hammer",
+    "extra hammer",
+    "add building work",
+    "new building work"
+  ],
+  "shapes": [{ "part": "hammer" }, { "part": "badge-plus" }]
+}

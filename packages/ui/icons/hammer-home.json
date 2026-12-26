@@ -1,0 +1,14 @@
+{
+  "id": "hammer-home",
+  "title": "Hammer with house",
+  "category": "tools",
+  "tags": [
+    "home hammer",
+    "hammer at home",
+    "household hammer",
+    "house hammer",
+    "home building work",
+    "building work at home"
+  ],
+  "shapes": [{ "part": "hammer" }, { "part": "badge-home" }]
+}
