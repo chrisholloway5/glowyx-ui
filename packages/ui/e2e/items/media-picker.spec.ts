@@ -228,3 +228,30 @@ for (const [what, host] of [
     await expect(page.locator("#cover")).toHaveText("f4");
   });
 }
+
+test("runs nothing that stands in a name, an address or a description", async ({ page }) => {
+  await open(page);
+  await start(page, "Strangers");
+  const markup = dialog(page).locator("[data-id=markup]");
+  await expect(markup).toHaveAccessibleName(
+    /^<img src=x onerror=window.ran=1>\.mp4, Video, "><script>/,
+  );
+  await markup.click();
+  await expect(dialog(page).getByRole("group", { name: "Details" }).locator("video")).toBeVisible();
+  expect(await page.evaluate(() => "ran" in window)).toBe(false);
+});
+
+test("the focus stays in the window when the upload that has it ends", async ({ page }) => {
+  await open(page);
+  await start(page, "Cover");
+  await drop(page, "sea.jpg", "image/jpeg");
+  const cancel = dialog(page).getByRole("button", { name: "Cancel the upload of sea.jpg" });
+  for (let i = 0; i < 12; i++) {
+    if (await cancel.evaluate((button) => button === document.activeElement)) break;
+    await page.keyboard.press("Tab");
+  }
+  await expect(cancel).toBeFocused();
+  await finish(page);
+  await expect(cancel).toHaveCount(0);
+  await expect(files(page).locator(":focus")).toHaveCount(1);
+});

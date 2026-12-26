@@ -28,12 +28,32 @@ const folders = [
   { id: "odd", name: "Odd", count: 6 },
 ];
 
-/** Uploads end when the test says so, by `finish()`. */
-const waiting: (() => void)[] = [];
-Object.assign(window, { finish: () => waiting.shift()?.() });
+/** What strangers have uploaded: nothing of it may run, and nothing may push the window apart. */
+const strange: MediaAsset[] = [
+  { id: "latin", name: `First${"verylongname".repeat(20)}.jpg`, src: picture(20) },
+  { id: "arabic", name: `${"صورة الميناء عند الغروب ".repeat(8)}.jpg`, src: picture(90) },
+  {
+    id: "markup",
+    name: "<img src=x onerror=window.ran=1>.mp4",
+    src: "javascript:window.ran=1",
+    preview: "javascript:window.ran=1",
+    alt: '"><script>window.ran=1</script>',
+  },
+  ...few,
+];
+
+/** Uploads end when the test says so, by `finish()` or `fail()`. */
+const waiting: { finish: () => void; fail: () => void }[] = [];
+Object.assign(window, {
+  finish: () => waiting.shift()?.finish(),
+  fail: () => waiting.shift()?.fail(),
+});
 const upload = ({ file }: MediaUploadTask) =>
-  new Promise<MediaAsset>((resolve) => {
-    waiting.push(() => resolve({ id: file.name, name: file.name, src: picture(200) }));
+  new Promise<MediaAsset>((resolve, reject) => {
+    waiting.push({
+      finish: () => resolve({ id: file.name, name: file.name, src: picture(200) }),
+      fail: () => reject(new Error("There is no room left for it. ".repeat(6))),
+    });
   });
 
 function One() {
@@ -74,6 +94,10 @@ createRoot(root).render(
   <div style={{ display: "flex", flexDirection: "column", gap: 16, padding: 8 }}>
     <One />
     <Several />
+    <MediaPicker multiple assets={strange} folders={folders} onUpload={upload} maxSize={10}>
+      <MediaPickerTrigger>Strangers</MediaPickerTrigger>
+      <MediaPickerContent />
+    </MediaPicker>
     <MediaPickerBrowser multiple assets={few} folders={folders} id="page" layout="list" />
   </div>,
 );
