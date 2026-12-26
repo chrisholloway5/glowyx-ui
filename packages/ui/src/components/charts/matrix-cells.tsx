@@ -626,7 +626,12 @@ export function MatrixCells({
               ref={headRef}
               data-slot={`${slot}-head`}
               data-held=""
-              className={cn(held, "top-0 z-3 grid min-w-0 items-end pb-1 text-muted-foreground")}
+              className={cn(
+                held,
+                // The names have no say in how wide the grid is. Chrome would lay out upright ones to ask them, and then
+                // forget to draw the cells whose numbers have just got enough room.
+                "top-0 z-3 grid min-w-0 items-end pb-1 text-muted-foreground contain-inline-size",
+              )}
               style={{
                 gridRow: 1,
                 gridColumn: `2 / span ${n}`,
@@ -655,8 +660,10 @@ export function MatrixCells({
                     data-active={column === activeColumn ? "" : undefined}
                     className={cn(
                       "min-w-0 overflow-hidden whitespace-nowrap leading-4 data-active:text-foreground",
+                      // As narrow as the letters are high, but with room for the tail of a "g", which would be cut off. In
+                      // turned text my and py are the left and the right side.
                       upright
-                        ? "max-h-32 rotate-180 justify-self-center text-ellipsis leading-none [writing-mode:vertical-rl]"
+                        ? "-my-0.5 max-h-32 rotate-180 justify-self-center text-ellipsis py-0.5 leading-none [writing-mode:vertical-rl]"
                         : stride > 1
                           ? "text-ellipsis text-start"
                           : "text-ellipsis text-center",

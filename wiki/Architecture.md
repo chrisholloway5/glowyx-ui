@@ -86,21 +86,26 @@ A static export of Next.js. `npm run docs:build` builds the package, the registr
 
 ## What CI checks
 
-The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/workflows/ci.yml) runs on every pull request and on `main`, in jobs side by side. The longest are split into as many parts as the number of pieces needs (`packages/ui/e2e/pieces/shards.ts`). A pull request that touches only the docs site, or only words such as this page, leaves out the jobs that it can't change anything for (`scripts/repo/touched.ts`).
+The [CI workflow](https://github.com/chrisholloway5/glowyx-ui/blob/main/.github/workflows/ci.yml) runs on every pull request, on each push to `main` and before a release, in jobs side by side. The longest are split into as many parts as the number of pieces needs (`packages/ui/e2e/pieces/shards.ts`).
+
+**A pull request checks the pieces that it touches.** Those are the ones with a changed file of their own, and every piece that uses one of them: in its source, its tests, its examples or its variants, and through any number of files between (`scripts/repo/touched.ts`). A file that isn't clearly one piece's own touches every piece: shared test helpers, the theme, the build, the scripts, CI itself. A drawing of the icon set belongs to no piece, so it runs the jobs that look at the library as a whole. A change to the docs site, or only to words such as this page, leaves out the jobs that it can't change anything for. The first job of a run chooses, and says on the run's page what it chose (`scripts/repo/jobs.ts`).
+
+**On `main` and before a release every piece is checked.** So a fault that a pull request missed shows on `main`: the commit gets a red cross, the badge in the README turns red, and GitHub tells whoever merged it. It may have come with an earlier merge than the last one.
 
 | Job | What it does |
 |---|---|
 | Lint and types | Biome and TypeScript |
-| Tests | Unit tests on Node 22 and 24 |
+| Choose the jobs | Finds what a pull request touches, and how many parts each job needs |
+| Tests | Unit tests on Node 22 and 24: those of the touched pieces, and all of the scripts and the site |
 | Icons | Every drawing against the rules and against the others |
-| Component tests (React 18) | The package's tests and its types with React 18 |
+| Component tests (React 18) | The touched pieces' tests with React 18, and the package's types |
 | Package | Builds and checks the packed file, on Node 22 and 24 |
 | Copy registry | Installs items into fresh apps |
 | Pieces on a server | Renders and hydrates every example with React 18 and 19 |
-| Pieces | The same browser checks for every example, template and table of variants: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
-| Browser tests | The prebuilt stylesheet, and each piece's own tests; some also in Firefox and WebKit |
+| Pieces | The same browser checks for every example, template and table of variants of the touched pieces: console, accessibility, narrow screens, large text, right to left, focus, reduced motion, forced colours and more |
+| Browser tests | The prebuilt stylesheet, and the touched pieces' own tests; some also in Firefox and WebKit |
 | Docs site, and in a browser | Builds the site as it goes online, weighs it and tests it |
-| CI passed | One result for all of the above |
+| CI passed | One result for all of the above. It is red when a job that had to run failed or was left out (`scripts/repo/passed.ts`) |
 
 ## Other automation
 
