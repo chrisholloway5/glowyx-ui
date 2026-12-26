@@ -1,0 +1,14 @@
+{
+  "id": "invoice-clock",
+  "title": "Invoice with clock",
+  "category": "billing",
+  "tags": [
+    "bill history",
+    "recent bill",
+    "scheduled bill",
+    "bill time",
+    "invoice history",
+    "recent invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-clock" }]
+}

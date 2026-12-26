@@ -1,0 +1,17 @@
+{
+  "id": "invoice-minus",
+  "title": "Invoice with minus",
+  "category": "billing",
+  "tags": [
+    "credit note",
+    "remove bill",
+    "take away bill",
+    "fewer bill",
+    "less bill",
+    "remove invoice",
+    "refund",
+    "correction",
+    "invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-minus" }]
+}

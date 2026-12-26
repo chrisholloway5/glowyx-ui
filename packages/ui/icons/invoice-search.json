@@ -1,0 +1,14 @@
+{
+  "id": "invoice-search",
+  "title": "Invoice search",
+  "category": "billing",
+  "tags": [
+    "find bill",
+    "look for bill",
+    "browse bill",
+    "bill lookup",
+    "find invoice",
+    "look for invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-search" }]
+}

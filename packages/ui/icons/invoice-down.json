@@ -1,0 +1,14 @@
+{
+  "id": "invoice-down",
+  "title": "Invoice with arrow down",
+  "category": "billing",
+  "tags": [
+    "download bill",
+    "bill down",
+    "save bill",
+    "lower bill",
+    "download invoice",
+    "invoice down"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-arrow-down" }]
+}

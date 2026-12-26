@@ -1,0 +1,14 @@
+{
+  "id": "invoice-shield",
+  "title": "Invoice with shield",
+  "category": "billing",
+  "tags": [
+    "bill protection",
+    "safe bill",
+    "bill security",
+    "insured bill",
+    "invoice protection",
+    "safe invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-shield" }]
+}

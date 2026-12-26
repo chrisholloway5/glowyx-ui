@@ -1,0 +1,14 @@
+{
+  "id": "invoice-user",
+  "title": "Invoice with person",
+  "category": "billing",
+  "tags": [
+    "my bill",
+    "assigned bill",
+    "bill owner",
+    "personal bill",
+    "my invoice",
+    "assigned invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "invoice-alert",
+  "title": "Invoice with alert",
+  "category": "billing",
+  "tags": [
+    "bill warning",
+    "bill problem",
+    "bill error",
+    "check bill",
+    "invoice warning",
+    "invoice problem"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-alert" }]
+}

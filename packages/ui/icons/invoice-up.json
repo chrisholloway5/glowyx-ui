@@ -1,0 +1,7 @@
+{
+  "id": "invoice-up",
+  "title": "Invoice with arrow up",
+  "category": "billing",
+  "tags": ["upload bill", "bill up", "send bill", "raise bill", "upload invoice", "invoice up"],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-arrow-up" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "invoice-sync",
+  "title": "Invoice with round arrow",
+  "category": "billing",
+  "tags": [
+    "invoice recurring",
+    "refresh bill",
+    "sync bill",
+    "update bill",
+    "renew bill",
+    "refresh invoice",
+    "subscription",
+    "automatic",
+    "monthly"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-sync" }]
+}

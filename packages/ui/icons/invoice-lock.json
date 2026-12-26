@@ -1,0 +1,14 @@
+{
+  "id": "invoice-lock",
+  "title": "Invoice with lock",
+  "category": "billing",
+  "tags": [
+    "private bill",
+    "locked bill",
+    "protected bill",
+    "secure bill",
+    "private invoice",
+    "locked invoice"
+  ],
+  "shapes": [{ "part": "invoice-beside" }, { "part": "badge-lock" }]
+}
