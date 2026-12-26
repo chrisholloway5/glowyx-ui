@@ -2,7 +2,7 @@
 
 import { SignupForm } from "glowyx-ui";
 
-async function subscribe({ email, consent }: { email: string; consent?: boolean }) {
+async function subscribe({ email, consent }: { email: string; consent?: boolean | undefined }) {
   await new Promise((resolve) => setTimeout(resolve, 700));
   // Keep the sentence they agreed to and the time beside the address.
   return consent && email ? { confirm: true } : { error: "Tick the box to go on." };
