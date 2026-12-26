@@ -84,15 +84,13 @@ function eachLink(blocks: readonly Block[], change: (link: Inline & { kind: "lin
 function readVersion(version: VersionId): Chapter[] {
   const folder = `${ROOT}/${version}`;
   let place = 0;
-  const files = new Map<string, Sheet>();
+  const files = new Map<string, { sheet: Sheet; source: string }>();
   const chapters = numbered(folder, "").map(([name, own], i): Chapter => {
     const chapter = titleOf(name);
     const sheets = numbered(`${folder}/${own}`, ".md").map(([rest, file], j): Sheet => {
       const from = `${folder}/${own}/${file}`;
-      const { head, text, blocks } = readMarkdown(
-        readFileSync(join(process.cwd(), from), "utf8"),
-        from,
-      );
+      const source = readFileSync(join(process.cwd(), from), "utf8");
+      const { head, text, blocks } = readMarkdown(source, from);
       const { title, description, changed } = head;
       if (!title || !description || !changed) {
         throw new MarkdownError(from, 2, "its head needs title, description and changed");
@@ -120,14 +118,14 @@ function readVersion(version: VersionId): Chapter[] {
         blocks,
         text,
       };
-      files.set(from, sheet);
+      files.set(from, { sheet, source });
       return sheet;
     });
     return { number: `${i + 1}`, title: chapter, sheets };
   });
 
   // Only now is it known where the links lead.
-  for (const [from, sheet] of files) {
+  for (const [from, { sheet, source }] of files) {
     /** Where a link leads: on the site, and among the plain texts. */
     const target = (href: string): [string, string] => {
       if (/^(?:https?:|mailto:)/.test(href)) return [href, href];
@@ -136,17 +134,26 @@ function readVersion(version: VersionId): Chapter[] {
         const own = addressOf(path as `/${string}`) + (place ? `#${place}` : "");
         return [own, new URL(own, url).href];
       }
-      const other = path ? files.get(posix.join(posix.dirname(from), path)) : sheet;
-      if (!other) throw new Error(`${from}: the link to ${href} leads to no file`);
+      const other = path ? files.get(posix.join(posix.dirname(from), path))?.sheet : sheet;
+      const line = source.slice(0, source.indexOf(`](${href})`)).split("\n").length;
+      if (!other) throw new MarkdownError(from, line, `the link to ${href} leads to no file`);
       const hash = place ? `#${place}` : "";
       const isThere = other.blocks.some((block) => block.kind === "heading" && block.id === place);
-      if (place && !isThere) throw new Error(`${from}: ${other.path} has no heading #${place}`);
+      if (place && !isThere) {
+        throw new MarkdownError(from, line, `${other.path} has no heading #${place}`);
+      }
       return [(path ? other.href : "") + hash, path ? new URL(other.textHref, url).href : hash];
     };
-    sheet.text = sheet.text.replace(
-      /(?<!!)(\[(?:\\.|`[^`]*`|[^\]\\`])+\])\(([^()\s]+)\)/g,
-      (_, words: string, href: string) => `${words}(${target(href)[1]})`,
-    );
+    sheet.text = sheet.text
+      .replace(
+        /(?<!!)(\[(?:\\.|`[^`]*`|[^\]\\`])+\])\(([^()\s]+)\)/g,
+        (_, words: string, href: string) => `${words}(${target(href)[1]})`,
+      )
+      // A drawing is made by code, so what it shows stands there in words.
+      .replace(/!\[([^\]]+)\]\(drawing:\S+(?: "([^"]*)")?\)/g, "[$1]\n\n$2")
+      .replace(/(!\[[^\]]+\]\()([^/:)\s]+)(?=[\s)])/g, (_, before: string, src: string) => {
+        return before + new URL(addressOf(`/pictures/${src}`), url).href;
+      });
     eachLink(sheet.blocks, (link) => {
       link.href = target(link.href)[0];
     });
