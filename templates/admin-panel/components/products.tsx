@@ -90,7 +90,9 @@ function ProductsAt({
     getRowId: ({ sku }) => sku,
     selectionMode: "none",
     state: asked,
-    onStateChange: (next) => setSearch((last) => writeProducts(next, last)),
+    onStateChange: (next, change) =>
+      // Back leads to the list as it was before, but not through each letter of a search.
+      setSearch((last) => writeProducts(next, last), { push: change !== "search" }),
   });
 
   async function count(product: ProductRow, text: string) {

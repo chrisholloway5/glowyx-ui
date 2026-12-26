@@ -68,6 +68,12 @@ function ask<T>(key: string, load: Load<T>, again = false) {
 /** Asks ahead of time, for what somebody is about to open. */
 export const prepare = <T>(key: string, load: Load<T>) => ask(key, load);
 
+/** What the server has just been told is known already, and stands there until it is asked again. */
+export function put<T>(key: string, data: T) {
+  answers.set(key, { ...(answers.get(key) ?? waiting), data, error: undefined });
+  tell();
+}
+
 /** Something was changed: what stands on the page is asked for again, and the rest when it is next opened. */
 export function refresh() {
   round++;

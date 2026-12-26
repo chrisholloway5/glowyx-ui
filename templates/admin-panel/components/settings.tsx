@@ -28,7 +28,7 @@ import { act } from "@/lib/act";
 import { people } from "@/lib/pretend";
 import { getSettings, saveSettings } from "@/lib/server";
 import type { Settings } from "@/lib/types";
-import { useAnswer } from "@/lib/use-answer";
+import { put, useAnswer } from "@/lib/use-answer";
 import { useMe } from "@/lib/use-me";
 import { usual } from "@/lib/use-settings";
 import { Failure } from "./failure";
@@ -157,6 +157,7 @@ function ForEverybody({ saved }: { saved: Settings | undefined }) {
         onDiscard={() => setDraft({})}
         onSave={async () => {
           if (!(await act(() => saveSettings(now)))) throw new Error("It wasn’t saved. Try again.");
+          put("settings", now);
           setDraft({});
         }}
       />

@@ -59,17 +59,24 @@ export function FindAnything({
     { label: "Take the last change back", words: "undo", run: () => void undoLast() },
     { label: "Show the keys", words: "keyboard shortcuts help", run: onKeys },
   ];
+  const typed = query.trim().toLowerCase();
   const fits = ({ label, words = "", right }: Entry) =>
-    (!right || me.may(right)) &&
-    `${label} ${words}`.toLowerCase().includes(query.trim().toLowerCase());
-  const found = query.trim() ? data : undefined;
+    (!right || me.may(right)) && `${label} ${words}`.toLowerCase().includes(typed);
+  const found = typed ? data : undefined;
+  const orders = (found?.orders ?? []).map(
+    ({ id, customer }): Entry => ({ label: `${id} ${customer}`, href: orderHref(id) }),
+  );
+  const loading = query.trim() !== text || (text !== "" && (status === "pending" || refetching));
+  // A whole number and the name of a page are known before the server has answered, so Enter needn't wait.
+  const isNumber = /^\d{5}$/.test(typed) && me.may("orders");
+  if (isNumber && loading)
+    orders.splice(0, orders.length, { label: typed, href: orderHref(typed) });
+  const fitting = places.filter(fits);
+  const isPage = typed !== "" && fitting.some(({ label }) => label.toLowerCase().startsWith(typed));
+  const placesFound = { label: "Pages", items: fitting };
   const groups = [
-    {
-      label: "Orders",
-      items: (found?.orders ?? []).map(
-        ({ id, customer }): Entry => ({ label: `${id} ${customer}`, href: orderHref(id) }),
-      ),
-    },
+    ...(isPage ? [placesFound] : []),
+    { label: "Orders", items: orders },
     {
       label: "Customers",
       items: (found?.customers ?? []).map(
@@ -88,7 +95,7 @@ export function FindAnything({
         }),
       ),
     },
-    { label: "Pages", items: places.filter(fits) },
+    ...(isPage ? [] : [placesFound]),
     { label: "Do", items: actions.filter(fits) },
   ].filter(({ items }) => items.length > 0);
 
@@ -101,7 +108,7 @@ export function FindAnything({
         filter={null}
         query={query}
         onQueryChange={setQuery}
-        loading={query.trim() !== text || (text !== "" && (status === "pending" || refetching))}
+        loading={loading && !isNumber && !isPage}
         error={status === "error" && text ? String((error as Error).message) : undefined}
         onItemClick={({ href, run }) => {
           if (href) go(href);

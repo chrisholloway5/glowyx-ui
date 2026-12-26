@@ -123,6 +123,7 @@ function OrderAt({ id, list }: { id: string | null; list: string | null }) {
     if (!order) return;
     const { id: mine } = order;
     const done = await act(work, {
+      again: () => void change(work, moves),
       onUndone: () => {
         if (!list || !moves) return;
         markDone(list, mine, false);

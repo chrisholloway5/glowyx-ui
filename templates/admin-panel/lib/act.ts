@@ -47,6 +47,8 @@ export interface ActOptions {
   onUndone?: (() => void) | undefined;
   /** What is said of those that stayed as they were. */
   left?: ((count: number) => string) | undefined;
+  /** Tries again after a refusal, with all that follows it. A form needs none: it keeps what was written. */
+  again?: (() => void) | undefined;
 }
 
 /** Asks the server for a change, says what came of it, and gives it back. `null` when it was refused. */
@@ -60,7 +62,7 @@ export async function act(
   } catch (error) {
     toast.error("Nothing was changed", {
       description: messageOf(error),
-      action: { label: "Try again", onClick: () => void act(work, options) },
+      ...(options.again && { action: { label: "Try again", onClick: options.again } }),
     });
     return null;
   }

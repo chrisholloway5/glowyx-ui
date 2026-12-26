@@ -109,12 +109,16 @@ function OrdersAt({
     state: { ...asked, pageSize },
     onStateChange: (next, change) => {
       if (change === "selected" || change === "allMatching") return;
-      setSearch((last) => {
-        const params = new URLSearchParams(writeOrders(next, last));
-        // The size of the settings stands in no address, and another one always does.
-        if (change === "pageSize") params.set("size", String(next.pageSize));
-        return params.toString().replaceAll("%2C", ",");
-      });
+      setSearch(
+        (last) => {
+          const params = new URLSearchParams(writeOrders(next, last));
+          // The size of the settings stands in no address, and another one always does.
+          if (change === "pageSize") params.set("size", String(next.pageSize));
+          return params.toString().replaceAll("%2C", ",");
+        },
+        // Back leads to the list as it was before, but not through each letter of a search.
+        { push: change !== "search" },
+      );
     },
   });
 
@@ -127,8 +131,8 @@ function OrdersAt({
   // From the top, on whichever page of it somebody stands.
   const work = () => go(orderHref(FIRST, list));
   /** What was refused, or not agreed to, leaves the orders picked. */
-  async function change(...asked: Parameters<typeof act>) {
-    const done = await act(...asked);
+  async function change(...[work, options]: Parameters<typeof act>) {
+    const done = await act(work, { ...options, again: () => void change(work, options) });
     if (done && isPicked) table.clearSelection();
   }
   const step = (target: OrderTarget) =>

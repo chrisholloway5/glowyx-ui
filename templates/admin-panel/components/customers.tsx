@@ -307,18 +307,14 @@ function CustomerOpen({ id }: { id: string }) {
     <article>
       <div className="px-4 pt-4 pb-4 lg:px-6">
         {back}
-        <div>
-          <div>
-            <h2 className="font-semibold text-xl leading-7">{customer.name}</h2>
-            <p className="text-muted-foreground text-sm">
-              {customer.kind} in {customer.town}, since{" "}
-              {formatDate(customer.since, {
-                locale: site.locale,
-                parts: { month: "long", year: "numeric" },
-              })}
-            </p>
-          </div>
-        </div>
+        <h2 className="font-semibold text-xl leading-7">{customer.name}</h2>
+        <p className="text-muted-foreground text-sm">
+          {customer.kind} in {customer.town}, since{" "}
+          {formatDate(customer.since, {
+            locale: site.locale,
+            parts: { month: "long", year: "numeric" },
+          })}
+        </p>
       </div>
       <section className={line} aria-label="Contact">
         <DescriptionList
