@@ -102,7 +102,8 @@ const drawingsAt = (path: string) =>
 function ownMarkdown(page: SitePage, items: readonly Item[]): string | undefined {
   if (page.group === "guides") return undefined;
   if (page.path === "/docs/icons/") return iconsMarkdown(page);
-  if (page.path.startsWith("/docs/icons/")) return iconCategoryMarkdown(page, drawingsAt(page.path));
+  if (page.path.startsWith("/docs/icons/"))
+    return iconCategoryMarkdown(page, drawingsAt(page.path));
   if (page.path === "/docs/variables/")
     return variablesMarkdown(page, variableRows(items), variableGroups);
   return listMarkdown(page, listedOn(page, items.filter(hasPage)));
