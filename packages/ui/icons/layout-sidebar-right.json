@@ -1,0 +1,10 @@
+{
+  "id": "layout-sidebar-right",
+  "title": "Layout sidebar right",
+  "category": "layout",
+  "tags": ["details right", "app shell", "page", "template"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 3.75, 13.5, 16.5, 2.25] },
+    { "role": "dot", "rect": [18, 3, 4.5, 18, 1.5] }
+  ]
+}

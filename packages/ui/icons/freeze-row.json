@@ -1,0 +1,11 @@
+{
+  "id": "freeze-row",
+  "title": "Freeze row",
+  "category": "layout",
+  "tags": ["spreadsheet", "pin header", "scroll", "table"],
+  "shapes": [
+    { "role": "dot", "rect": [3, 1.5, 18, 3, 1] },
+    { "role": "body", "rect": [3.75, 6.75, 16.5, 15, 2.25] },
+    { "role": "cut", "line": [12, 10.5, 12, 18], "repeat": [3, 12, 14.25] }
+  ]
+}

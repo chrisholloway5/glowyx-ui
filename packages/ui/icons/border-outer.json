@@ -1,0 +1,13 @@
+{
+  "id": "border-outer",
+  "title": "Border outer",
+  "category": "layout",
+  "tags": ["frame only", "cells", "table lines", "outline"],
+  "shapes": [
+    { "role": "line", "rect": [3.75, 3.75, 16.5, 16.5, 0.75] },
+    {
+      "role": "dot",
+      "path": "M11 12a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM11 8a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM11 16a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM7 12a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM15 12a1 1 0 1 1 2 0a1 1 0 1 1-2 0z"
+    }
+  ]
+}
