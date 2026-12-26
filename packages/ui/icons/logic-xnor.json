@@ -1,0 +1,15 @@
+{
+  "id": "logic-xnor",
+  "title": "XNOR gate",
+  "category": "electronics",
+  "tags": ["logic xnor", "digital circuit", "boolean", "equal"],
+  "shapes": [
+    { "role": "line", "path": "M2.25 5.25c2.25 4.25 2.25 9.25 0 13.5" },
+    {
+      "role": "body",
+      "path": "M5.25 5.25h2.75c4 0 6.5 3 7.75 6.75c-1.25 3.75-3.75 6.75-7.75 6.75h-2.75c2.25-4.25 2.25-9.25 0-13.5z"
+    },
+    { "role": "line", "circle": [18, 12, 2.25] },
+    { "role": "line", "line": [20.25, 12, 21.75, 12] }
+  ]
+}

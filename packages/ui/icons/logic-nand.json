@@ -1,0 +1,13 @@
+{
+  "id": "logic-nand",
+  "title": "NAND gate",
+  "category": "electronics",
+  "tags": ["logic nand", "digital circuit", "boolean", "schematic"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 8.25, 5.25, 8.25] },
+    { "role": "line", "line": [2.25, 15.75, 5.25, 15.75] },
+    { "role": "body", "path": "M5.25 5.25H9a6.75 6.75 0 0 1 0 13.5H5.25z" },
+    { "role": "line", "circle": [18, 12, 2.25] },
+    { "role": "line", "line": [20.25, 12, 21.75, 12] }
+  ]
+}
