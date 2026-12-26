@@ -672,6 +672,7 @@ import phoneNumberItem from "../content/items/phone-number.ts";
 import photoCollageItem from "../content/items/photo-collage.ts";
 import pickerPartsItem from "../content/items/picker-parts.ts";
 import pickupPickerItem from "../content/items/pickup-picker.ts";
+import pictureFrameItem from "../content/items/picture-frame.ts";
 import pieChartItem from "../content/items/pie-chart.ts";
 import pieChartLayoutItem from "../content/items/pie-chart-layout.ts";
 import placeFactsItem from "../content/items/place-facts.ts";
@@ -684,6 +685,7 @@ import popoverItem from "../content/items/popover.ts";
 import popoverLayoutItem from "../content/items/popover-layout.ts";
 import popoverLayoutContextItem from "../content/items/popover-layout-context.ts";
 import popupStylesItem from "../content/items/popup-styles.ts";
+import portraitFiguresItem from "../content/items/portrait-figures.ts";
 import preferenceMatrixItem from "../content/items/preference-matrix.ts";
 import presenceItem from "../content/items/presence.ts";
 import presetBrandItem from "../content/items/preset-brand.ts";
@@ -771,6 +773,8 @@ import sampleGoodsItem from "../content/items/sample-goods.ts";
 import sampleLogoItem from "../content/items/sample-logo.ts";
 import samplePeopleItem from "../content/items/sample-people.ts";
 import samplePicturesItem from "../content/items/sample-pictures.ts";
+import samplePicturesAdditionsItem from "../content/items/sample-pictures-additions.ts";
+import samplePortraitsItem from "../content/items/sample-portraits.ts";
 import sampleScenesItem from "../content/items/sample-scenes.ts";
 import sampleSeriesItem from "../content/items/sample-series.ts";
 import sampleTasksItem from "../content/items/sample-tasks.ts";
@@ -2104,12 +2108,14 @@ export const items = listOf(
   phoneEntryItem,
   phoneNumberItem,
   pickerPartsItem,
+  pictureFrameItem,
   pieChartLayoutItem,
   placeFactsItem,
   planPartsItem,
   polarGridItem,
   popoverLayoutContextItem,
   popupStylesItem,
+  portraitFiguresItem,
   pricingMathItem,
   printAreaItem,
   promptTemplatePartsItem,
@@ -2136,6 +2142,8 @@ export const items = listOf(
   sampleLogoItem,
   samplePeopleItem,
   samplePicturesItem,
+  samplePicturesAdditionsItem,
+  samplePortraitsItem,
   sampleScenesItem,
   sampleSeriesItem,
   sampleTasksItem,

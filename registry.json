@@ -12309,6 +12309,18 @@
       ]
     },
     {
+      "name": "picture-frame",
+      "type": "registry:lib",
+      "title": "Picture Frame",
+      "description": "The shades, the light and the svg that every drawn sample picture is made of.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/picture-frame.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "pie-chart-layout",
       "type": "registry:lib",
       "title": "Pie Chart Layout",
@@ -12376,6 +12388,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/popup-styles.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "portrait-figures",
+      "type": "registry:lib",
+      "title": "Portrait Figures",
+      "description": "The twelve people that Sample Portraits draws.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/portrait-figures.tsx",
           "type": "registry:lib"
         }
       ]
@@ -12688,6 +12712,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/sample-pictures.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sample-pictures-additions",
+      "type": "registry:lib",
+      "title": "Sample Pictures Additions",
+      "description": "Ten more scenes for Sample Pictures, and the arrangements that a seed chooses from.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/sample-pictures-additions.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sample-portraits",
+      "type": "registry:component",
+      "title": "Sample Portraits",
+      "description": "Twelve drawn people who don't exist, in the place of portrait photographs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/sample-portraits.tsx",
           "type": "registry:ui"
         }
       ]

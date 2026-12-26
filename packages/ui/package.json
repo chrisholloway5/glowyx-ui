@@ -1809,6 +1809,10 @@
       "types": "./dist/components/ui/sample-pictures.d.ts",
       "default": "./dist/components/ui/sample-pictures.js"
     },
+    "./sample-portraits": {
+      "types": "./dist/components/ui/sample-portraits.d.ts",
+      "default": "./dist/components/ui/sample-portraits.js"
+    },
     "./sample-scenes": {
       "types": "./dist/components/ui/sample-scenes.d.ts",
       "default": "./dist/components/ui/sample-scenes.js"

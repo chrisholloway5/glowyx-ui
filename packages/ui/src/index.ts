@@ -4164,6 +4164,11 @@ export {
   type SampleScene,
 } from "./components/ui/sample-pictures.js";
 export {
+  SamplePortrait,
+  type SamplePortraitOwnProps,
+  type SamplePortraitProps,
+} from "./components/ui/sample-portraits.js";
+export {
   type PhoneSceneProps,
   SceneBoard,
   SceneCalendar,
