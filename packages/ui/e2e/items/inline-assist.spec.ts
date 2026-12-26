@@ -37,6 +37,20 @@ test("changes the marked words with the keys, and Undo in the field takes it bac
   await expect(page.locator("output")).toHaveText("One two three");
 });
 
+test("puts all of a suggestion into a field with a limit", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Limited");
+  await page.getByRole("button", { name: "Assistant" }).click();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Insert below" }).click();
+  await expect(field(page)).toHaveValue("One two three\n\nONE TWO THREE");
+  await expect(field(page)).toHaveAttribute("maxlength", "14");
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect(field(page)).toHaveValue("One two three");
+});
+
 test("Escape gives the focus back, with the same words marked", {
   tag: "@engines",
 }, async ({ page }) => {

@@ -19,6 +19,20 @@ test("a press on the card moves the focus in, and closing brings it back", {
   await expect(card(page)).toBeFocused();
 });
 
+test("the preview takes the focus over from the source", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Beside");
+  await card(page).click();
+  await page.getByRole("button", { name: "Begin" }).click();
+  await content(page).focus();
+  // By a script, as a press would take the focus.
+  const go = page.getByRole("button", { name: "Go on" });
+  await go.evaluate((button: HTMLElement) => button.click());
+  await go.evaluate((button: HTMLElement) => button.click());
+  await expect(page.getByRole("tabpanel", { name: "Preview" })).toBeFocused();
+});
+
 test("each view is found where it was left", { tag: "@engines" }, async ({ page }) => {
   await open(page, "Beside");
   await card(page).click();

@@ -6,7 +6,15 @@ const commands = [
   { value: "spelling", label: "Fix spelling" },
 ];
 
-export function InTextarea({ width = 420, rtl = false }: { width?: number; rtl?: boolean }) {
+export function InTextarea({
+  width = 420,
+  rtl = false,
+  limit,
+}: {
+  width?: number;
+  rtl?: boolean;
+  limit?: number;
+}) {
   const field = useRef<HTMLTextAreaElement>(null);
   const [text, setText] = useState("One two three");
   return (
@@ -14,6 +22,7 @@ export function InTextarea({ width = 420, rtl = false }: { width?: number; rtl?:
       <textarea
         ref={field}
         aria-label="Note"
+        maxLength={limit}
         style={{ width: "100%", height: 80 }}
         value={text}
         onChange={(event) => setText(event.target.value)}
@@ -30,5 +39,7 @@ export function InTextarea({ width = 420, rtl = false }: { width?: number; rtl?:
     </div>
   );
 }
+
+export const Limited = () => <InTextarea limit={14} />;
 
 export const Narrow = () => <InTextarea width={260} rtl />;
