@@ -842,7 +842,8 @@
           "path": "packages/ui/src/components/ui/share-actions.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "registryDependencies": ["share-menu"]
     },
     {
       "name": "signature-pad",
@@ -20608,6 +20609,18 @@
       ]
     },
     {
+      "name": "date-time-picker-times",
+      "type": "registry:component",
+      "title": "Date Time Picker Times",
+      "description": "A calendar with the times of a day beside it, for the pieces that ask for both.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-time-picker-times.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "date-time-picker-value",
       "type": "registry:lib",
       "title": "Date Time Picker Value",
@@ -23087,6 +23100,30 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/settings-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "share-frame",
+      "type": "registry:lib",
+      "title": "Share Frame",
+      "description": "How a Share Menu tells the Share Actions in it that they stand in a menu.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/share-frame.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "share-menu",
+      "type": "registry:component",
+      "title": "Share Menu",
+      "description": "Share Actions in a menu that one button opens.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/share-menu.tsx",
           "type": "registry:ui"
         }
       ]

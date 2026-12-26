@@ -4,9 +4,10 @@ import { type FeedbackAnswer, FeedbackPrompt } from "glowyx-ui";
 import type { labels as ourLabels } from "./article-end-data";
 
 /** It runs with the first press, and again with the same `id` when somebody writes or thinks again. */
-async function send(_answer: FeedbackAnswer & { article: string }) {
-  // Yours: await fetch("/api/feedback", { method: "POST", body: JSON.stringify(_answer) });
-}
+const send: (answer: FeedbackAnswer & { article: string }) => Promise<void> = async () => {
+  // Yours: take the `answer`, and
+  // await fetch("/api/feedback", { method: "POST", body: JSON.stringify(answer) });
+};
 
 export interface ArticleEndQuestionProps {
   article: string;

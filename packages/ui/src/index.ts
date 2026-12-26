@@ -5919,6 +5919,7 @@ export {
   type UseShareReturn,
   useShare,
 } from "./components/ui/share-actions.js";
+export { ShareMenu, type ShareMenuProps } from "./components/ui/share-menu.js";
 export {
   type ShippingDay,
   ShippingOption,

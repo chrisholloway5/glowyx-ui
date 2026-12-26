@@ -2472,6 +2472,10 @@
       "types": "./dist/components/charts/share-bar.d.ts",
       "default": "./dist/components/charts/share-bar.js"
     },
+    "./share-menu": {
+      "types": "./dist/components/ui/share-menu.d.ts",
+      "default": "./dist/components/ui/share-menu.js"
+    },
     "./shimmer-text": {
       "types": "./dist/components/effects/shimmer-text.d.ts",
       "default": "./dist/components/effects/shimmer-text.js"

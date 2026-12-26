@@ -303,6 +303,7 @@ import dateTextInputItem from "../content/items/date-text-input.ts";
 import dateTileItem from "../content/items/date-tile.ts";
 import dateTimePickerItem from "../content/items/date-time-picker.ts";
 import dateTimePickerPartsItem from "../content/items/date-time-picker-parts.ts";
+import dateTimePickerTimesItem from "../content/items/date-time-picker-times.ts";
 import dateTimePickerValueItem from "../content/items/date-time-picker-value.ts";
 import dateUtilsItem from "../content/items/date-utils.ts";
 import dayHeadingItem from "../content/items/day-heading.ts";
@@ -1444,6 +1445,8 @@ import settingsPartsItem from "../content/items/settings-parts.ts";
 import setupChecklistItem from "../content/items/setup-checklist.ts";
 import shareActionsItem from "../content/items/share-actions.ts";
 import shareBarItem from "../content/items/share-bar.ts";
+import shareFrameItem from "../content/items/share-frame.ts";
+import shareMenuItem from "../content/items/share-menu.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
 import shippingOptionsItem from "../content/items/shipping-options.ts";
@@ -3308,6 +3311,7 @@ export const items = listOf(
   dateRangeTextItem,
   dateSegmentsItem,
   dateTimePickerPartsItem,
+  dateTimePickerTimesItem,
   dateTimePickerValueItem,
   dateUtilsItem,
   rateLimitItem,
@@ -3516,6 +3520,8 @@ export const items = listOf(
   sequenceDiagramRowsItem,
   settingsFormsItem,
   settingsPartsItem,
+  shareFrameItem,
+  shareMenuItem,
   sheetHeightsItem,
   shopDataItem,
   shopQueryItem,
