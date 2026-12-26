@@ -999,8 +999,15 @@ const stripSizes: Record<Size, { row: string; button: string }> = {
   lg: { row: "min-h-15 gap-x-4 px-4 py-2.5 text-base", button: "h-10 px-5 text-sm" },
 };
 
+interface StripProps {
+  wayOutId: string;
+  /** Whether a press on the screen brings up a phone's keyboard. */
+  typing: boolean;
+  onKeyboard: () => void;
+}
+
 /** Below the picture: who is in control, and the one button that changes it. It has the same height in every state. */
-function Strip({ wayOutId, onKeyboard }: { wayOutId: string; onKeyboard: () => void }) {
+function Strip({ wayOutId, typing, onKeyboard }: StripProps) {
   const { state, active, variant, size, past, look, asked, ask, open, ...rest } =
     useScreen("AgentScreenView");
   const { request, labels, button } = rest;
@@ -1088,8 +1095,12 @@ function Strip({ wayOutId, onKeyboard }: { wayOutId: string; onKeyboard: () => v
         <Button
           size="sm"
           variant="outline"
+          aria-pressed={typing}
           data-slot="agent-screen-keyboard"
-          className={cn("hidden pointer-coarse:inline-flex", sizes.button)}
+          className={cn(
+            "hidden aria-pressed:border-primary aria-pressed:bg-primary/10 pointer-coarse:inline-flex forced-colors:aria-pressed:border-[Highlight]",
+            sizes.button,
+          )}
           onClick={onKeyboard}
         >
           <KeyboardIcon aria-hidden="true" />
@@ -1134,6 +1145,7 @@ export const AgentScreenView = forwardRef<HTMLElement, AgentScreenViewProps>(
     const { shown, failed } = useSteadyPicture(target, past?.id ?? null);
     const wayOutId = `${useId()}-way-out`;
     const [typing, setTyping] = useState(false);
+    if (typing && !open) setTyping(false);
     const stage = useRef<HTMLSpanElement>(null);
 
     const isMissing = !shown && !(hasOwn && isLive);
@@ -1270,6 +1282,7 @@ export const AgentScreenView = forwardRef<HTMLElement, AgentScreenViewProps>(
         {!isThumbnail && (
           <Strip
             wayOutId={wayOutId}
+            typing={typing}
             onKeyboard={() => {
               const field = stage.current?.querySelector("textarea");
               // An iPhone looks at this only when the field takes the focus, and only during the press.

@@ -364,6 +364,21 @@ describe("AgentScreen", () => {
     expect(screen.getByRole("button", { name: "Hand back" })).toHaveFocus();
   });
 
+  it("shows whether the phone's keyboard is on, and begins without it each time", async () => {
+    render(<App />);
+    const user = userEvent.setup();
+    const press = (name: string) => user.click(screen.getByRole("button", { name, hidden: true }));
+    await press("Take over");
+    const keyboard = () => screen.getByRole("button", { name: "Keyboard", hidden: true });
+    expect(keyboard()).toHaveAttribute("aria-pressed", "false");
+    await press("Keyboard");
+    expect(keyboard()).toHaveAttribute("aria-pressed", "true");
+    expect(field()).toHaveAttribute("inputmode", "text");
+    await press("Hand back");
+    await press("Take over");
+    expect(field()).toHaveAttribute("inputmode", "none");
+  });
+
   it("shows an earlier action in place of the live screen, without letting anything out", async () => {
     const onValueChange = vi.fn();
     render(<App actions={actions} onValueChange={onValueChange} />);
