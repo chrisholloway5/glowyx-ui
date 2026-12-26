@@ -34,8 +34,8 @@ export default {
     },
   ],
   keyboard: [
-    { keys: ["Tab"], does: "Moves through the letters and the links to the last of each." },
-    { keys: ["Space"], does: "Chooses the letter, or takes it away again." },
+    { keys: "Tab", action: "Moves through the letters and the links to the last of each." },
+    { keys: "Space", action: "Chooses the letter, or takes it away again." },
   ],
   accessibility:
     "The letters are checkboxes in a named group, each with how often it comes as part of its name. The sum is a polite status, and the picture of the month only repeats it. A press on the button with nothing chosen leads to the letters and says what is missing.",

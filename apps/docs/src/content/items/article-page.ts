@@ -34,9 +34,9 @@ export default {
     },
   ],
   keyboard: [
-    { keys: ["Tab"], does: "Moves through the contents, the links and the notes in the text." },
-    { keys: ["Enter"], does: "Opens a footnote where it stands, or goes to a part of the text." },
-    { keys: ["Escape"], does: "Closes the footnote or the contents on a phone." },
+    { keys: "Tab", action: "Moves through the contents, the links and the notes in the text." },
+    { keys: "Enter", action: "Opens a footnote where it stands, or goes to a part of the text." },
+    { keys: "Escape", action: "Closes the footnote or the contents on a phone." },
   ],
   accessibility:
     "One article with the title as its `h1`, and no level left out below it. The contents are a navigation with a name. Footnotes are links there and back, a table that is too wide can be scrolled with the keys, and the line on top is decoration. On paper the contents and the buttons are gone, and links show their addresses.",
