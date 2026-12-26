@@ -55,6 +55,17 @@ function Held({ onChange }: { onChange: (value: RequestValue) => void }) {
   );
 }
 
+/** Shows another request when the app says so, and keeps what is changed in it. */
+function Followed({ value: given }: { value: RequestValue }) {
+  const [value, setValue] = useState(given);
+  const [last, setLast] = useState(given);
+  if (given !== last) {
+    setLast(given);
+    setValue(given);
+  }
+  return <RequestBuilder tabs={["auth"]} value={value} onValueChange={setValue} />;
+}
+
 describe("the address and its rows", () => {
   it("makes rows of what is typed, and leaves the text as it was typed", async () => {
     const { onSend, sent } = sender();
@@ -180,6 +191,47 @@ describe("sending", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
+  it("leaves a request alone that is on its way when the builder goes, and says nothing of its answer", async () => {
+    const faults = vi.spyOn(console, "error");
+    let signal: AbortSignal | undefined;
+    let answer = () => {};
+    const { unmount } = render(
+      <RequestBuilder
+        defaultValue={get()}
+        onSend={(_, details) => {
+          signal = details.signal;
+          return new Promise<void>((done) => {
+            answer = done;
+          });
+        }}
+      />,
+    );
+    await userEvent.click(send());
+    unmount();
+    expect(signal?.aborted).toBe(false);
+    await act(async () => answer());
+    expect(faults).not.toHaveBeenCalled();
+  });
+
+  it("takes no late answer of a request that was stopped for one of the next", async () => {
+    const fails: ((why: Error) => void)[] = [];
+    render(
+      <RequestBuilder
+        defaultValue={get()}
+        onSend={() => new Promise((_, fail) => fails.push(fail))}
+      />,
+    );
+    const stop = () => screen.queryByRole("button", { name: /^Stop / });
+    await userEvent.click(send());
+    await userEvent.click(stop() as HTMLElement);
+    await userEvent.click(send());
+    await act(async () => fails[0]?.(new Error("too late")));
+    expect(stop()).toBeVisible();
+    expect(screen.queryByRole("alert")).toBeNull();
+    await act(async () => fails[1]?.(new Error("in time")));
+    expect(screen.getByRole("alert")).toHaveTextContent("in time");
+  });
+
   it("says why no answer came, until the next one is asked for", async () => {
     let fails = true;
     render(
@@ -271,6 +323,106 @@ describe("secrets", () => {
     expect(container.innerHTML).not.toContain("hush");
     await userEvent.click(send());
     expect(sent().url).toBe("https://a.example/hush-3/{{who}}");
+  });
+
+  it("stay out of the reason for a failure, where a browser writes the whole address", async () => {
+    const fail = (request: ReadyRequest) => {
+      // As Chromium and Firefox say it.
+      throw new TypeError(
+        `Request cannot be constructed from a URL that includes credentials: ${request.url}`,
+      );
+    };
+    const { container } = render(
+      <RequestBuilder
+        onSend={fail}
+        variables={{ pass: { value: "hush-1", secret: true } }}
+        defaultValue={get({
+          url: "https://ada:{{pass}}@a.example/v1",
+          query: [pair("api_key", "hush-2")],
+        })}
+      />,
+    );
+    await userEvent.click(send());
+    const said = await screen.findByRole("alert");
+    expect(said).toHaveTextContent("https://ada:<secret>@a.example/v1?api_key=<secret>");
+    expect(container).not.toHaveTextContent("hush");
+    // It is about the request that was sent, also when this one is another by now.
+    await userEvent.clear(address());
+    expect(container).not.toHaveTextContent("hush");
+  });
+
+  it("stay covered when somebody changes the name, and follow a name that is typed", async () => {
+    render(
+      <RequestBuilder
+        tabs={["headers"]}
+        defaultValue={get({ headers: [pair("X-Api-Key", "hush"), pair("X-Us", "ada")] })}
+      />,
+    );
+    await userEvent.type(field("Name, row 1"), "{Backspace}{Backspace}{Backspace}Mine");
+    expect(field("Value of X-Api-Mine")).toHaveAttribute("type", "password");
+    // Out of the list of names, which hides the page behind it.
+    await userEvent.tab();
+    await userEvent.click(screen.getByRole("button", { name: "Copy as cURL" }));
+    expect(clipboard).toContain("X-Api-Mine: <secret>");
+    // "auth" on the way to "author" covers nothing for good.
+    await userEvent.clear(field("Name, row 2"));
+    await userEvent.type(field("Name, row 2"), "auth");
+    expect(field("Value of auth")).toHaveAttribute("type", "password");
+    await userEvent.type(field("Name, row 2"), "or");
+    expect(field("Value of author")).toHaveAttribute("type", "text");
+    // The lock still counts for more.
+    await userEvent.tab();
+    await userEvent.click(screen.getByRole("button", { name: "Keep X-Api-Mine secret" }));
+    expect(field("Value of X-Api-Mine")).toHaveAttribute("type", "text");
+  });
+
+  it("stay secrets when another parameter is typed before them", async () => {
+    const query = [pair("who", "hush", { secret: true })];
+    render(<RequestBuilder defaultValue={get({ query })} />);
+    await userEvent.type(address(), "page=2&", { initialSelectionStart: `${url}?`.length });
+    expect(address()).toHaveValue(`${url}?page=2&who=hush`);
+    await userEvent.click(screen.getByRole("button", { name: "Copy as cURL" }));
+    expect(clipboard).toContain("page=2&who=<secret>");
+  });
+
+  it("of one request aren't offered to the next", async () => {
+    const auth = { type: "bearer", token: "hush" } as const;
+    const { rerender } = render(<Followed value={get({ auth })} />);
+    const kind = () => screen.getByRole("combobox", { name: "Kind" });
+    await userEvent.selectOptions(kind(), "basic");
+    rerender(<Followed value={get({ url: "https://b.example" })} />);
+    await userEvent.selectOptions(kind(), "bearer");
+    expect(field("Token")).toHaveValue("");
+  });
+
+  it("in a plain text can't all be found, and a copy says so", async () => {
+    const body = { kind: "text", text: "<password>hush</password>" } as const;
+    render(<RequestBuilder defaultValue={{ method: "POST", url, body }} />);
+    const said = () =>
+      document.querySelector("[data-slot=request-builder-left-out]") as HTMLElement;
+    expect(said()).toBeEmptyDOMElement();
+    await userEvent.click(screen.getByRole("button", { name: "Copy as cURL" }));
+    await waitFor(() =>
+      expect(said()).toHaveTextContent(/^Look through the body before you share it/),
+    );
+    expect(screen.queryByRole("button", { name: "Copy with secrets" })).toBeNull();
+    await open(/^Body/);
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Kind" }), "json");
+    await userEvent.clear(field("JSON"));
+    await userEvent.type(field("JSON"), '{{"a": 1}');
+    await userEvent.click(screen.getByRole("button", { name: "Copy as fetch" }));
+    await waitFor(() => expect(clipboard).toContain("a"));
+    expect(said()).toBeEmptyDOMElement();
+  });
+
+  it("in the address get a warning, also those that a variable brings", async () => {
+    render(
+      <RequestBuilder
+        variables={{ bot: { value: "hush", secret: true } }}
+        defaultValue={get({ url: "https://a.example/{{bot}}/send" })}
+      />,
+    );
+    expect(address()).toHaveAccessibleDescription(/bot stands in the address/);
   });
 
   it("in the address get a warning", async () => {

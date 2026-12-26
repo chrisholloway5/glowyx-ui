@@ -120,17 +120,17 @@ export default {
     {
       id: "secrets",
       title: "Secrets",
-      text: "Tokens and passwords are covered, and so are headers and fields of a form whose names say that they hold one, such as `Authorization`, `Cookie` or `api_key`. The lock beside a row changes that. Copied text has `<secret>` in their place and names what is missing; a second button copies all of it. A secret in the address gets a warning, since servers and browsers write addresses down. It goes by the names alone: a secret under another name, or in a body of plain text, is copied as it is. Nothing is stored. `onValueChange` hands you the secrets as they are, so keep them out of an address and out of `localStorage`.",
+      text: "Tokens and passwords are covered, and so are headers and fields of a form whose names say that they hold one, such as `Authorization`, `Cookie` or `api_key`. The lock beside a row changes that. Copied text has `<secret>` in their place and names what is missing; a second button copies all of it. A secret in the address gets a warning, since servers and browsers write addresses down. It goes by names alone, also in JSON and in lines such as `password: …` or `TOKEN=…`. A secret under another name, in the path of an address or in the middle of a sentence is copied as it is, so read a copy before you share it: after one with a body of plain text, or of JSON that is wrong, a line says so. A value that is covered stays so when its name is changed. Nothing is stored. `onValueChange` hands you the secrets as they are, so keep them out of an address and out of `localStorage`.",
     },
     {
       id: "variables",
       title: "Variables",
-      text: "`{{host}}` stands for `variables.host` in every field. One without a value is named below the address and sent as it is written. A variable with `secret` is filled in only when the request is sent, and so is any other where a secret belongs, such as a token.",
+      text: "`{{host}}` stands for `variables.host` in every field. One without a value is named below the address and sent as it is written. A variable with `secret` is filled in only when the request is sent. So is one whose own name says that it holds one, such as `apiKey`, and any other where a secret belongs, such as a token.",
     },
     {
       id: "sending",
       title: "Sending",
-      text: "It sends nothing by itself. `onSend` gets the method, the address, the headers and the body as `fetch` takes them. A body with GET or HEAD is left out, as no browser sends one, and a line says so. Wrong JSON is marked and can be sent, as that may be what you want to try. A page can't reach every API: servers have to allow it, so send through your own server where they don't, and check there which addresses are allowed.",
+      text: "It sends nothing by itself. `onSend` gets the method, the address, the headers and the body as `fetch` takes them. A body with GET or HEAD is left out, as no browser sends one, and a line says so. Wrong JSON is marked and can be sent, as that may be what you want to try. A page can't reach every API: servers have to allow it, so send through your own server where they don't, and check there which addresses are allowed. When `onSend` fails, the message of its error is shown, without the secrets of the request: some browsers write the whole address into theirs. A request that is on its way when the builder goes from the page isn't stopped.",
     },
     {
       id: "text",
@@ -148,8 +148,8 @@ export default {
     { component: "RequestValue", rows: value },
   ],
   size: {
-    limit: 5_200,
-    why: "Four panels with their own fields, an address that is read and written, variables, secrets and copies are one form.",
+    limit: 5_600,
+    why: "Four panels with their own fields, an address that is read and written, variables and copies are one form, and so is the care for secrets: covered, kept with their rows, and left out of copies and errors.",
   },
   variants: {
     axes: {
@@ -164,5 +164,5 @@ export default {
     { keys: "Arrow keys", action: "Go from tab to tab." },
   ],
   accessibility:
-    "It is a form, and the button's name says what it does: “Send GET /v1/orders”. The number behind a tab is read with its name. What is wrong with the address is read with its field, and a failure is spoken. What a copy has left out is spoken as well. An address and its code run from left to right in every language.",
+    "It is a form, and the button's name says what it does: “Send GET /v1/orders”. The number behind a tab is read with its name. What is wrong with the address is read with its field, and a failure is spoken. What a copy has left out, and that a body should be read again, is spoken as well. An address and its code run from left to right in every language.",
 } as const satisfies Item;

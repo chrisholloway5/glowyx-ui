@@ -2,6 +2,7 @@
 
 import { SendIcon, SquareIcon, TriangleAlertIcon } from "lucide-react";
 import {
+  type FocusEvent,
   type FormEvent,
   forwardRef,
   type KeyboardEvent,
@@ -16,6 +17,8 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import {
   hasNoBody,
+  hideSecrets,
+  isSecretName,
   isSecretPair,
   joinAddress,
   pathInAddress,
@@ -117,6 +120,8 @@ export interface RequestBuilderLabels {
   leftOut: (names: readonly string[]) => string;
   /** The button beside that. Default "Copy with secrets". */
   copySecrets: string;
+  /** After a copy with a body of plain text, or of JSON that is wrong: not all secrets are found in it. */
+  checkBody: string;
   /** When `onSend` fails. Default "No answer came." */
   failed: string;
 }
@@ -166,6 +171,7 @@ const english: RequestBuilderLabels = {
   copyAs: { curl: "Copy as cURL", fetch: "Copy as fetch" },
   leftOut: (names) => `Copied without ${list(names)}.`,
   copySecrets: "Copy with secrets",
+  checkBody: "Look through the body before you share it: secrets in plain text aren't all found.",
   failed: "No answer came.",
 };
 
@@ -251,17 +257,26 @@ const countOf = (pairs: readonly RequestPair[]) => pairs.filter(isUsed).length;
 /** Puts the parameters of a typed address into the rows. Those that are switched off keep their places. */
 function mergeRows(
   rows: readonly RequestPair[],
-  pairs: readonly { key: string; value: string }[],
+  pairs: readonly Omit<RequestPair, "id">[],
   newId: () => string,
 ): RequestPair[] {
   const left = [...pairs];
   const kept = rows.flatMap((row): RequestPair[] => {
     if (!isUsed(row)) return [row];
     const next = left.shift();
-    return next ? [{ ...row, ...next, ...(next.key !== row.key && { secret: undefined }) }] : [];
+    return next ? [{ ...row, ...next }] : [];
   });
   return [...kept, ...left.map((pair) => ({ id: newId(), ...pair }))];
 }
+
+/** What a builder remembers of its request beside the request itself. */
+interface Memory {
+  /** What was put aside when somebody chose another kind, to be there when they come back. */
+  kinds: { [Kind in string]?: RequestAuth | RequestBody };
+  /** Whether a parameter is a secret, by "name=" and by "=value": rows come and go while an address is typed. */
+  marks: Map<string, boolean>;
+}
+const noMemory = (): Memory => ({ kinds: {}, marks: new Map() });
 
 /** A line below the address, or below what it is about. */
 function Note({ children, isWarning = false }: { children: ReactNode; isWarning?: boolean }) {
@@ -307,6 +322,7 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
     size = "md",
     labels,
     onKeyDown,
+    onFocus,
     ...props
   },
   ref,
@@ -336,7 +352,22 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
       : (given.query ?? none);
   const value: RequestValue = { ...given, url, query };
   const { method, headers = none, auth = { type: "none" }, body } = value;
-  const change = (part: Partial<RequestValue>) => setGiven({ ...value, ...part });
+
+  const memory = useRef<Memory | null>(null);
+  /** The request as it was changed here the last time. */
+  const own = useRef<RequestValue | null>(null);
+  /** Empty when the page has put another request here since: the token of one is no business of the next. */
+  const recall = (): Memory => {
+    const last = own.current;
+    const isOther = last && last !== given && JSON.stringify(last) !== JSON.stringify(given);
+    if (!memory.current || isOther) memory.current = noMemory();
+    return memory.current;
+  };
+  const change = (part: Partial<RequestValue>) => {
+    recall();
+    own.current = { ...value, ...part };
+    setGiven(own.current);
+  };
 
   // ---- The address, as it was typed. It is written anew only when the rows say something else.
 
@@ -347,7 +378,17 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
   const [isMissing, setMissing] = useState(false);
   const typeAddress = (text: string) => {
     const next = splitAddress(text);
-    const rows = mergeRows(query, next.pairs, newId);
+    const { marks } = recall();
+    for (const { key, value, secret } of query) {
+      if (secret === undefined) continue;
+      if (key) marks.set(`${key}=`, secret);
+      if (value) marks.set(`=${value}`, secret);
+    }
+    const pairs = next.pairs.map((pair) => ({
+      ...pair,
+      secret: marks.get(`${pair.key}=`) ?? marks.get(`=${pair.value}`),
+    }));
+    const rows = mergeRows(query, pairs, newId);
     setTyped({ text, meant: joinAddress(next.url, rows) });
     setMissing(false);
     change({ url: next.url, query: rows });
@@ -361,8 +402,17 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
 
   // ---- Sending.
 
-  const action = useAsyncAction<unknown, [ReadyRequest, RequestValue]>(({ signal }, ready, sent) =>
-    onSend?.(ready, { signal, value: sent }),
+  const action = useAsyncAction<unknown, [ReadyRequest, RequestValue]>(
+    async ({ signal }, ready, sent) => {
+      try {
+        await onSend?.(ready, { signal, value: sent });
+      } catch (error) {
+        // A browser may write the whole address into it, with the password and what a variable stands for.
+        throw new Error(
+          error instanceof Error ? hideSecrets(error.message, sent, variables) : undefined,
+        );
+      }
+    },
   );
   const pending = ownPending ?? action.pending;
   const send = () => {
@@ -394,21 +444,22 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
       </>
     ));
 
-  // ---- What was put aside when somebody chose another kind, to be there when they come back.
+  // ---- Another kind.
 
-  const aside = useRef<{ [Kind in string]?: RequestAuth | RequestBody }>({});
   const chooseAuth = (type: RequestAuth["type"]) => {
-    aside.current[auth.type] = auth;
+    const { kinds } = recall();
+    kinds[auth.type] = auth;
     const fresh: Record<RequestAuth["type"], RequestAuth> = {
       none: { type: "none" },
       bearer: { type: "bearer", token: "" },
       basic: { type: "basic", username: "", password: "" },
       key: { type: "key", name: "X-Api-Key", value: "" },
     };
-    change({ auth: (aside.current[type] as RequestAuth | undefined) ?? fresh[type] });
+    change({ auth: (kinds[type] as RequestAuth | undefined) ?? fresh[type] });
   };
   const chooseBody = (kind: BodyKind | "none") => {
-    if (body) aside.current[body.kind] = body;
+    const { kinds } = recall();
+    if (body) kinds[body.kind] = body;
     if (kind === "none") return change({ body: undefined });
     const text = body && "text" in body ? body.text : "";
     const fresh: Record<BodyKind, RequestBody> = {
@@ -417,20 +468,27 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
       form: { kind: "form", pairs: [] },
       file: { kind: "file", file: null },
     };
-    change({ body: (aside.current[kind] as RequestBody | undefined) ?? fresh[kind] });
+    change({ body: (kinds[kind] as RequestBody | undefined) ?? fresh[kind] });
   };
 
   // ---- Copying.
 
-  const [copied, setCopied] = useState<{ kind: CopyKind; names: string[]; of: string } | null>(
-    null,
-  );
+  const [copied, setCopied] = useState<{ kind: CopyKind; of: string } | null>(null);
+  const mark = () => JSON.stringify([value, variables]);
   /** What was copied belongs to this request only. */
-  const mark = JSON.stringify([value, variables]);
+  const copiedAs = copied && copied.of === mark() ? copied.kind : null;
+  const leftOut = copiedAs ? secretsOf(value, variables) : [];
+  const isUnsure =
+    copiedAs !== null &&
+    !hasNoBody(method) &&
+    (body?.kind === "text"
+      ? body.text.trim() !== ""
+      : body?.kind === "json" && checkJson(body.text).length > 0);
 
   const unknown = unknownVariables(value, variables);
-  const exposed = secretsInAddress(value);
-  const filled = readyRequest(value, variables, { secrets: false }).url;
+  const exposed = secretsInAddress(value, variables);
+  // Without the body, which may be long.
+  const filled = readyRequest({ method, url, query }, variables, { secrets: false }).url;
   const hasVariables = /\{\{/.test(address);
   const notesId = `${uid}-notes`;
   const ownHeader =
@@ -445,12 +503,19 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
   /** Which values are covered: by their names, unless somebody has said otherwise. */
   const covered = (pairs: readonly RequestPair[]): KeyValuePair[] =>
     pairs.map((pair) => ({ ...pair, secret: isSecretPair(pair) }));
-  /** Keeps in mind only what somebody has said with the lock, and not what the name says. */
+  /** The rows whose values were covered when the focus last came to a field. */
+  const hidden = useRef(new Set<string>());
+  /**
+   * Keeps in mind only what somebody has said with the lock, and not what the name says. But a value that was
+   * covered stays so when its name is changed, or it would stand there for all to see.
+   */
   const uncover = (before: readonly RequestPair[], next: readonly KeyValuePair[]): RequestPair[] =>
     next.map((pair) => {
       const old = before.find(({ id }) => id === pair.id);
       if (!old) return { ...pair, secret: pair.secret || undefined };
-      return { ...pair, secret: pair.secret === isSecretPair(old) ? old.secret : pair.secret };
+      if (pair.secret !== isSecretPair(old)) return pair;
+      const isKept = hidden.current.has(pair.id) && !isSecretName(pair.key);
+      return { ...pair, secret: old.secret ?? (isKept || undefined) };
     });
 
   const secretWords = (name: string) => ({
@@ -650,6 +715,13 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
         event.stopPropagation();
         send();
       },
+      onFocus: (event: FocusEvent<HTMLElement>) => {
+        (onFocus as ((event: FocusEvent<HTMLElement>) => void) | undefined)?.(event);
+        const pairs = [...headers, ...(body?.kind === "form" ? body.pairs : none)];
+        hidden.current = new Set(
+          pairs.filter((pair) => pair.value !== "" && isSecretPair(pair)).map(({ id }) => id),
+        );
+      },
       onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
         (onKeyDown as ((event: KeyboardEvent<HTMLElement>) => void) | undefined)?.(event);
         if (event.key !== "Enter" || event.defaultPrevented || event.nativeEvent.isComposing)
@@ -772,7 +844,7 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
             </Tabs>
           )}
           {copyAs.length > 0 && (
-            <div data-slot="request-builder-copy" className="grid gap-1">
+            <div data-slot="request-builder-copy" className="grid">
               <div data-slot="request-builder-copy-line" className="-ms-2 flex flex-wrap gap-1">
                 {copyAs.map((kind) => (
                   <CopyButton
@@ -781,28 +853,32 @@ export const RequestBuilder = forwardRef<HTMLElement, RequestBuilderProps>(funct
                     showLabel
                     label={words.copyAs[kind]}
                     value={() => requestToText(value, kind, { variables })}
-                    onCopied={() =>
-                      setCopied({ kind, names: secretsOf(value, variables), of: mark })
-                    }
+                    onCopied={() => setCopied({ kind, of: mark() })}
                   />
                 ))}
               </div>
               <div
-                role="status"
-                data-slot="request-builder-left-out"
-                className="flex flex-wrap items-center gap-x-2 text-muted-foreground text-xs empty:hidden"
+                data-slot="request-builder-copied"
+                className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground text-xs/5"
               >
-                {copied && copied.of === mark && copied.names.length > 0 && (
-                  <>
-                    <span>{words.leftOut(copied.names)}</span>
-                    <CopyButton
-                      size="xs"
-                      variant="outline"
-                      showLabel
-                      label={words.copySecrets}
-                      value={() => requestToText(value, copied.kind, { variables, secrets: true })}
-                    />
-                  </>
+                {/* It is there from the start, or a screen reader wouldn't hear what comes into it. */}
+                <p
+                  role="status"
+                  data-slot="request-builder-left-out"
+                  className="wrap-anywhere m-0 min-w-0 not-empty:mt-1"
+                >
+                  {[leftOut.length > 0 && words.leftOut(leftOut), isUnsure && words.checkBody]
+                    .filter(Boolean)
+                    .join(" ")}
+                </p>
+                {copiedAs && leftOut.length > 0 && (
+                  <CopyButton
+                    size="xs"
+                    variant="outline"
+                    showLabel
+                    label={words.copySecrets}
+                    value={() => requestToText(value, copiedAs, { variables, secrets: true })}
+                  />
                 )}
               </div>
             </div>
