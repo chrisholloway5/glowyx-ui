@@ -71,7 +71,11 @@ export function abroad(data: unknown): unknown {
   if (isValidElement(data)) return <svg aria-hidden="true" />;
   if (Array.isArray(data)) return data.map(abroad);
   return Object.fromEntries(
-    Object.entries(data).map(([name, one]) => [name, name === "locale" ? "ru-RU" : abroad(one)]),
+    Object.entries(data).map(([name, one]) => [
+      name,
+      // "Europe/Lisbon" is the name of a clock, in every language.
+      name === "locale" ? "ru-RU" : name === "timeZone" ? one : abroad(one),
+    ]),
   );
 }
 
@@ -115,11 +119,11 @@ export function leftInEnglish(root: Element, known: readonly string[] = []): str
 /**
  * The texts that stay as they are. A counter knows only in the browser how much is typed already. What stands
  * in a drawing is a picture and no text, and the picture of a closed panel may come with the script: some weigh
- * more than all the words of their section.
+ * more than all the words of their section. A script that a server sends along, as with a slider, is code.
  */
 export function lastingTextsOf(root: Element): string[] {
   const copy = root.cloneNode(true) as Element;
-  for (const part of copy.querySelectorAll("[data-slot=character-count], [role=img]"))
+  for (const part of copy.querySelectorAll("[data-slot=character-count], [role=img], script"))
     part.remove();
   return textsOf(copy);
 }
