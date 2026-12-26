@@ -21,9 +21,7 @@ test("marks in the contents what one reads, and leads there", { tag: "@engines" 
   );
 });
 
-test("scrolls a table and code by themselves, and never the page", { tag: "@engines" }, async ({
-  page,
-}) => {
+test("scrolls a table by itself, and never the page", { tag: "@engines" }, async ({ page }) => {
   await openPiece(page, show);
   for (const width of [320, 390, 768, 1024, 1920]) {
     await page.setViewportSize({ width, height: 800 });

@@ -10,7 +10,7 @@ export default {
   keywords: ["article page", "blog post", "long read", "essay", "story", "footnotes", "mdx"],
   makeItYours: [
     {
-      text: "The text stands in `article-page-data.tsx` by its headings, and the contents beside it come from the same list. Each part may hold whatever Prose sets, and every component.",
+      text: "The text stands in `article-page-data.tsx` by its headings, and the contents beside it come from the same list. Each part may hold whatever Prose sets, and every component. The words around it are in `article-page-words.ts`.",
     },
     {
       text: "A text from MDX or a CMS goes in as children. Pass its headings as `contents`, so that the list is there before the script is. With an `article` of your own nothing of the sample is left: pass the picture, the corrections and the parts before and after it, too.",
@@ -30,7 +30,8 @@ export default {
       code: "<ArticlePage progress={false} />",
     },
     {
-      text: "Who wrote it stands below the title, with links to them. Put more about them below the page, and Article: Read Next after that.",
+      text: "Who wrote it stands below the title, with links to them. Below the page, Article: About the Author takes the same `authors` and says more about them, and Article: Read Next comes after that.",
+      code: "<ArticlePage article={post} />\n<ArticleAuthor authors={post.authors} checker={null} />",
     },
   ],
   keyboard: [

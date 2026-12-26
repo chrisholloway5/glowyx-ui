@@ -3,8 +3,10 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
 import { ArticlePage } from "./article-page";
-import * as data from "./article-page-data";
+import * as sample from "./article-page-data";
+import * as words from "./article-page-words";
 
+const data = { ...words, ...sample };
 const { labels, article, parts } = data;
 const { id } = article;
 const short = {
@@ -48,7 +50,6 @@ testSectionContract(ArticlePage, {
     "what-went-wrong",
     "the-second-plank",
     "what-went-wrong-2",
-    "the-cutting-plan",
     "what-it-came-to",
     "one",
     "two",

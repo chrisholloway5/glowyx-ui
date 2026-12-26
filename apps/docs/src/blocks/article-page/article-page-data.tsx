@@ -7,7 +7,6 @@ import {
   BlockquoteText,
   Callout,
   CalloutContent,
-  CodeBlock,
   Figure,
   FigureCaption,
   FootnoteRef,
@@ -25,42 +24,6 @@ import {
 } from "glowyx-ui";
 import type { ReactNode } from "react";
 
-export const labels = {
-  /** The name of the list of headings, beside the text or above it. */
-  contents: "In this piece",
-  part: (part: number, parts: number) => `Part ${part} of ${parts}`,
-  /** Before the day of the last change, which shows if that was more than a day after the first. */
-  updated: "Updated",
-  minutes: (minutes: number) => `${minutes} min read`,
-  /** Beside the title, for a piece that something had to be put right in. It leads to the foot. */
-  corrected: "What we put right",
-  /** The name of a list of several topics, for a screen reader. */
-  topics: "Topics",
-  /** Above the footnotes, and what a screen reader hears at them. */
-  notes: "Notes",
-  note: "Note",
-  allNotes: "All notes",
-  backToText: (note: string, place: number | undefined) =>
-    place === undefined
-      ? `Back to note ${note} in the text`
-      : `Back to note ${note}, place ${place}`,
-  corrections: "Put right",
-  /** The name of the buttons, for a screen reader, and what each of them does. */
-  share: "Share this piece",
-  shareDevice: "Share",
-  copy: "Copy link",
-  copied: "Link copied",
-  notCopied: "Not copied",
-  email: "Send by email",
-  /** The sign beside a heading. */
-  copyHeading: "Copy link to this part",
-  /** The name of the two links to the parts before and after, for a screen reader. */
-  series: "The other parts",
-};
-
-/** The language of the dates. */
-export const locale = "en-GB";
-
 /** As your blog has it. The time to read comes from `words`, their number in the text. */
 export const article: Article = {
   id: "two-new-planks",
@@ -75,7 +38,7 @@ export const article: Article = {
   ],
   published: "2026-04-09",
   updated: "2026-05-28",
-  words: 1300,
+  words: 1100,
   series: { id: "barn", title: "The boat in the barn", part: 4, parts: 5 },
 };
 
@@ -132,17 +95,6 @@ const boards = [
   ["Scots pine", "510 kg", "£6", "4.80 m", "Good for a shed"],
   ["Sapele", "640 kg", "£31", "4.20 m", "Comes four thousand miles, to be painted"],
 ] as const;
-
-const plan = `{
-  "wood": "larch",
-  "thickness": 18,
-  "boards": [
-    { "plank": "third from the keel", "cut": 4400, "spare": 200 },
-    { "plank": "fourth from the keel", "cut": 4180, "spare": 200 },
-    { "plank": "whichever breaks", "cut": 4400, "spare": 200 }
-  ],
-  "holes": { "drill": "after bending", "every": 140, "size": 3.2 }
-}`;
 
 /** What comes before the first heading. */
 export const opening: ReactNode = (
@@ -356,22 +308,6 @@ export const parts: readonly ArticlePart[] = [
         </FootnoteRef>{" "}
         Bend first, then drill. It says so in every book, and now it says so here.
       </p>
-    ),
-  },
-  {
-    title: "The cutting plan",
-    content: (
-      <>
-        <p>
-          If you have a boat like her, this may save you a board. It is what we gave to the saw,
-          with all lengths in millimetres. <code>spare</code> is what we cut too much on purpose.
-        </p>
-        <CodeBlock code={plan} language="json" className="mt-6" />
-        <p>
-          Saw along the outer edge of the pencil line. Taking more away is easier than the other
-          thing.
-        </p>
-      </>
     ),
   },
   {
