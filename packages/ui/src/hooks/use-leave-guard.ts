@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { linkClick } from "../lib/link-click.js";
 import { useStableCallback } from "./use-stable-callback.js";
 
 /** What the guard needs of a router: Next.js's `useRouter()` fits as it is. */
@@ -50,31 +51,6 @@ const GRACE = 1000;
 const pathOf = (url: URL) =>
   url.origin === location.origin ? url.pathname + url.search + url.hash : url.href;
 
-/** Where a click goes, if it leaves this page in this tab. */
-function leavesFor(event: MouseEvent): { link: HTMLElement; to: string } | undefined {
-  if (event.defaultPrevented || event.button !== 0) return;
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  // The path, since from here a link in a shadow root can't be seen.
-  const link = event
-    .composedPath()
-    .find((node) => node instanceof Element && node.matches("a[href],area[href]")) as
-    | HTMLElement
-    | undefined;
-  // In an editor a click only sets the cursor.
-  if (!link || link.isContentEditable || link.hasAttribute("download")) return;
-  if (!/^(_self|_top|_parent)?$/i.test(link.getAttribute("target") ?? "")) return;
-  let url: URL;
-  try {
-    url = new URL(link.getAttribute("href") ?? "", link.baseURI);
-  } catch {
-    return;
-  }
-  if (!/^https?:$/.test(url.protocol)) return;
-  // Not url.hash, which is empty for "#", the top of the page.
-  if (url.href.includes("#") && url.href.split("#")[0] === location.href.split("#")[0]) return;
-  return { link, to: pathOf(url) };
-}
-
 /**
  * Holds back whoever is about to leave a page with unsaved work, so that you can ask them first. While
  * `when` is true it holds clicks on links, what a router with `block` does, and lets the browser ask
@@ -111,9 +87,11 @@ export function useLeaveGuard(
     if (!when || !links) return;
     const onClick = (event: MouseEvent) => {
       if (performance.now() < freeUntil.current) return;
-      const found = leavesFor(event);
-      if (!found || allow(found.to)) return;
-      const { link, to } = found;
+      const found = linkClick(event);
+      if (!found) return;
+      const { link } = found;
+      const to = pathOf(found.url);
+      if (allow(to)) return;
       // On the window and in the capture phase: before the router's own handler, wherever it listens.
       event.preventDefault();
       event.stopImmediatePropagation();
