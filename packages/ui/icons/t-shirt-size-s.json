@@ -1,0 +1,7 @@
+{
+  "id": "t-shirt-size-s",
+  "title": "Size S",
+  "category": "fashion",
+  "tags": ["small", "s", "clothing size", "t-shirt size", "fit"],
+  "shapes": [{ "part": "t-shirt-blank" }, { "role": "cut", "letters": ["S", 12, 9.75, 7.5] }]
+}
