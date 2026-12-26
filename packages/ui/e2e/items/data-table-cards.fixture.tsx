@@ -180,6 +180,23 @@ export function One() {
   return <DataTableCards table={table} label="One" surface="lines" />;
 }
 
+/** A title and a state in every size. */
+export function Named() {
+  return (["sm", "md", "lg"] as const).map((size) => <NamedCard key={size} size={size} />);
+}
+const oneEach = ["sm", "md", "lg"].map((size) => ({
+  size,
+  rows: [{ ...(eight[0] as Row), name: `Title ${size}`, town: `State ${size}` }],
+}));
+function NamedCard({ size }: { size: "sm" | "md" | "lg" }) {
+  const table = useDataTable({
+    rows: oneEach.find((each) => each.size === size)?.rows ?? [],
+    columns,
+    getRowId: ({ id }) => id,
+  });
+  return <DataTableCards table={table} label={size} size={size} columns={{ meta: ["town"] }} />;
+}
+
 /** A record opens from a row or from a card, whichever is there. */
 export function Records() {
   const table = useDataTable({ rows: eight, columns, getRowId: ({ id }) => id });

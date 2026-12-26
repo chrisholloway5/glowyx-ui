@@ -89,6 +89,69 @@ for (const [part, find] of [
   });
 }
 
+const isIn = (page: Page, slot: string) =>
+  page.evaluate((name) => document.activeElement?.closest(`[data-slot=${name}]`) !== null, slot);
+
+test("the focus doesn't fall to the page from what stands above the rows", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Both");
+  await table(page).getByRole("button", { name: "Name" }).focus();
+  await wide(page, 400);
+  await expect(cards(page)).toBeVisible();
+  expect(await isIn(page, "data-table-cards")).toBe(true);
+  await page.getByRole("combobox", { name: "Sort by" }).focus();
+  await wide(page, 900);
+  await expect(table(page)).toBeVisible();
+  expect(await isIn(page, "table-container")).toBe(true);
+});
+
+test("a menu that is open goes with its table, and the focus is on its button in the card", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Both");
+  const button = page.getByRole("button", { name: "Menu of Lin 3" });
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitem", { name: "Delete" })).toBeFocused();
+  await wide(page, 400);
+  await expect(page.getByRole("menuitem")).toHaveCount(0);
+  await expect(button).toBeFocused();
+  await expect(cards(page)).toBeVisible();
+});
+
+test("a chosen card keeps to the round corners of a list with lines", async ({ page }) => {
+  await open(page, "One");
+  await page.getByRole("radio", { name: "Select Rue 1" }).click();
+  const corners = (locator: Locator) =>
+    locator.evaluate((el) => {
+      const { borderTopLeftRadius, borderBottomLeftRadius } = getComputedStyle(el);
+      return [borderTopLeftRadius, borderBottomLeftRadius];
+    });
+  const [round] = await corners(page.getByRole("list", { name: "One" }));
+  expect(round).not.toBe("0px");
+  expect(await corners(card(page, "Rue 1"))).toEqual([round, "0px"]);
+  expect(await corners(card(page, "Ada 2"))).toEqual(["0px", "0px"]);
+  expect(await corners(card(page, "Zoe 8"))).toEqual(["0px", round]);
+});
+
+test("a state stands on one line with its title", async ({ page }) => {
+  await open(page, "Named");
+  const bottom = (text: string) =>
+    page.getByText(text, { exact: true }).evaluate((el) => {
+      // Its foot is where the letters stand.
+      const foot = document.createElement("span");
+      foot.style.display = "inline-block";
+      el.append(foot);
+      const { bottom } = foot.getBoundingClientRect();
+      foot.remove();
+      return bottom;
+    });
+  for (const size of ["sm", "md", "lg"]) {
+    expect(await bottom(`Title ${size}`)).toBeCloseTo(await bottom(`State ${size}`), 0);
+  }
+});
+
 test("takes no focus that is elsewhere", async ({ page }) => {
   await open(page, "Both");
   await wide(page, 400);

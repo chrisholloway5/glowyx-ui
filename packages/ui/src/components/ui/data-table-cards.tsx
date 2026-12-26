@@ -187,8 +187,9 @@ const surfaces: Record<Surface, { list: string; card: string }> = {
   },
   outline: { list: "", card: cn(corners, border) },
   lines: {
+    // The first and the last card have its corners, or their fill would cover them.
     list: cn(corners, border, "bg-card text-card-foreground"),
-    card: "",
+    card: "rounded-[inherit]",
   },
 };
 
@@ -371,7 +372,7 @@ function OneCard({
             isSelected && [
               "bg-[color-mix(in_oklab,--theme(--color-primary)_6%,--theme(--color-card))]",
               surface === "lines"
-                ? "before:pointer-events-none before:absolute before:inset-y-0 before:start-0 before:border-primary before:border-s-2 before:content-['']"
+                ? "before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:border-primary before:border-s-2 before:content-['']"
                 : "border-primary forced-colors:border-[Highlight]",
             ],
             (isLink || hasAction) && pressed,
@@ -393,7 +394,7 @@ function OneCard({
             <div data-slot="data-table-cards-names" className="min-w-0 flex-1">
               <div
                 data-slot="data-table-cards-line"
-                className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1"
+                className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"
               >
                 {title}
                 {states.length > 0 && (
@@ -644,7 +645,11 @@ const Cards = forwardRef<HTMLDivElement, DataTableCardsProps>(function DataTable
             <li
               key={table.getRowId(row)}
               data-slot="data-table-cards-item"
-              className={cn("min-w-0", isLines && "border-border not-first:border-t")}
+              className={cn(
+                "min-w-0",
+                isLines &&
+                  "border-border not-first:border-t first:rounded-t-[inherit] last:rounded-b-[inherit]",
+              )}
             >
               <OneCard
                 table={table}
@@ -797,9 +802,9 @@ const SCROLLBAR = 20;
 
 const rem = () => Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 
-/** Which row the focus is in, and on what of it. */
+/** Which row the focus is in, and on what of it. Above the rows there is none. */
 interface Place {
-  row: string;
+  row?: string | undefined;
   part: "select" | "actions" | "name";
 }
 
@@ -809,19 +814,15 @@ const partSelectors = {
   name: ":is([data-slot=link-overlay],[data-slot=data-table-row-button])",
 };
 
-function placeIn(box: HTMLElement): Place | null {
-  const active = box.ownerDocument.activeElement;
-  if (!active || !box.contains(active)) return null;
-  const row = active.closest<HTMLElement>("[data-row]");
-  if (!row?.dataset.row) return null;
+function placeOf(active: Element): Place {
   const isIn = (selector: string) => active.closest(selector) !== null;
   return {
-    row: row.dataset.row,
+    row: active.closest<HTMLElement>("[data-row]")?.dataset.row,
     part: isIn("[data-select]") ? "select" : isIn(partSelectors.actions) ? "actions" : "name",
   };
 }
 
-/** Puts the focus on the same thing of the same row, or else on the first thing in it. */
+/** Puts the focus on the same thing of the same row, or else on the first thing in it, or in the box. */
 function goTo(box: HTMLElement, { row: id, part }: Place) {
   const page = box.ownerDocument;
   if (page.activeElement !== page.body) return;
@@ -842,18 +843,34 @@ function Shown({
   children: ReactNode;
 }) {
   const box = useRef<HTMLDivElement>(null);
+  /** Where the focus came to last, and whether it is still there or in what was opened from there, such as a menu. */
+  const last = useRef<Place | null>(null);
+  const isHere = useRef(false);
   useIsomorphicLayoutEffect(() => {
     const element = box.current;
     if (!element) return;
     if (placeRef.current) goTo(element, placeRef.current);
     placeRef.current = null;
     return () => {
-      // It is still in the page here.
-      placeRef.current = placeIn(element);
+      placeRef.current = isHere.current ? last.current : null;
     };
   }, [placeRef]);
   return (
-    <div ref={box} data-slot="data-table-layout-view" className="min-w-0">
+    // biome-ignore lint/a11y/noStaticElementInteractions: it only looks where the focus goes.
+    <div
+      ref={box}
+      data-slot="data-table-layout-view"
+      className="min-w-0"
+      onFocus={({ target }) => {
+        isHere.current = true;
+        // React sends the events of a row's menu here too, which stands elsewhere in the page.
+        if (box.current?.contains(target)) last.current = placeOf(target);
+      }}
+      onBlur={({ target }) => {
+        // A window that is left keeps its focus for later.
+        isHere.current = target.ownerDocument.activeElement === target;
+      }}
+    >
       {children}
     </div>
   );

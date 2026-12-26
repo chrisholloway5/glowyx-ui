@@ -229,7 +229,7 @@ export default {
     },
   ],
   accessibility:
-    "The cards are a list. Each is an article named by its title, and its facts are names with their values. A state beside the title has its column's name before it for screen readers. The switch is a radio group. When the width changes the one for the other while the focus is in a row, the focus goes to the same place of the same row.",
+    "The cards are a list. Each is an article named by its title, and its facts are names with their values. A state beside the title has its column's name before it for screen readers. The switch is a radio group. When the width changes the one for the other while the focus is in a row, the focus goes to the same place of the same row. From a heading or the sort list it goes to the first thing of the other view, and a menu that is open closes with the focus on its button.",
   motion:
     "Only the colour of a card fades as it is chosen. With reduced motion it changes at once.",
 } as const satisfies Item;
