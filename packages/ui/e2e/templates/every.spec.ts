@@ -8,7 +8,7 @@ import { onlyPieces } from "../../../../scripts/items/only.ts";
 import { builtOf, pathOf, SITE } from "../../../../scripts/templates/build.ts";
 import { checks } from "../pieces/checks.ts";
 import type { Shown } from "../pieces/list.ts";
-import { openTemplate, pagesOfTemplate } from "./page.ts";
+import { isBuilt, needsBuild, openTemplate, pagesOfTemplate } from "./page.ts";
 
 const only = onlyPieces();
 const templates = (await loadItems())
@@ -38,6 +38,12 @@ const attributes = (page: Page, selector: string, name: string) =>
     .evaluateAll((all, name) => all.map((each) => each.getAttribute(name) ?? ""), name);
 
 for (const { id, pages, size } of templates) {
+  if (!isBuilt(id)) {
+    // To throw here would stop the tests of all other projects too.
+    test(`${id} is built`, () => needsBuild(id));
+    continue;
+  }
+
   test.describe(id, () => {
     const paths = pagesOfTemplate(id);
 
