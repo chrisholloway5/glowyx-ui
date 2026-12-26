@@ -28,7 +28,7 @@ test("nothing moves when the figures come, and hardly anything when they are spl
 }) => {
   for (const width of [390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    const heightOf = async (props: object) => {
+    const heightOf = async (props: Record<string, unknown>) => {
       await openPiece(page, show, { props });
       await page.waitForTimeout(400);
       return (await page.locator("[data-slot=chart-panel]").boundingBox())?.height ?? 0;

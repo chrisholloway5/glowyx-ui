@@ -160,7 +160,7 @@ export function WaitingList({
         <Button
           variant="ghost"
           size="sm"
-          className="mt-1 -ml-2 self-start"
+          className="mt-1 -ms-2 self-start"
           onClick={() => {
             setShowsAll(true);
             requestAnimationFrame(() => rowAt(limit)?.focus());

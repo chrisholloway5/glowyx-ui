@@ -25,7 +25,7 @@ test("a done row stays where it is, and the next one gets the focus", async ({ p
 
 test("a part that comes late moves nothing below it by more than a line", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1200 });
-  const topOf = async (props: object) => {
+  const topOf = async (props: Record<string, unknown>) => {
     await openPiece(page, show, { props });
     await page.waitForTimeout(400);
     const box = await page.getByRole("heading", { name: "Shortcuts" }).boundingBox();
