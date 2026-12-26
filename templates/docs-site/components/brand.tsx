@@ -1,5 +1,9 @@
 import { name } from "@/content/product";
 
+/** A long name stands in two lines, as the strip has no room for more in one. */
+const size =
+  name.length > 16 ? "line-clamp-2 text-xl/none wrap-anywhere" : "truncate text-[1.75rem]/none";
+
 /** The sign and the name, in the strip at the top. The browser's tab has the same sign, in app/icon.svg. */
 export function Brand() {
   return (
@@ -17,7 +21,7 @@ export function Brand() {
           strokeLinecap="round"
         />
       </svg>
-      <span className="lettering truncate py-1 text-[1.75rem]/none">{name}</span>
+      <span className={`lettering py-1 ${size}`}>{name}</span>
     </span>
   );
 }
