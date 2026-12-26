@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createRef, type Ref, StrictMode, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -129,12 +129,7 @@ function Own({ panelRef }: { panelRef: Ref<HTMLElement> }) {
   );
 }
 
-/** Not the frames: Base UI has one queue of them for the whole page, and would wait for a lost one. */
-const stopClock = () =>
-  vi.useFakeTimers({
-    shouldAdvanceTime: true,
-    toFake: ["setTimeout", "clearTimeout", "performance"],
-  });
+const stopClock = () => vi.useFakeTimers({ shouldAdvanceTime: true });
 
 const region = (name: string) => screen.getByRole("region", { name });
 const noPanel = () => expect(document.querySelector("[data-slot=record-panel]")).toBeNull();
@@ -146,6 +141,10 @@ beforeEach(() => {
   history.replaceState(null, "", "/orders");
 });
 afterEach(() => {
+  if (!vi.isFakeTimers()) return;
+  // jsdom books its frames with the same clock, and would wait for a lost one for ever.
+  cleanup();
+  vi.runAllTimers();
   vi.useRealTimers();
 });
 
