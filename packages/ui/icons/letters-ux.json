@@ -1,0 +1,10 @@
+{
+  "id": "letters-ux",
+  "title": "User experience",
+  "category": "design",
+  "tags": ["ux", "research", "usability", "flow"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 5.25, 19.5, 13.5, 3] },
+    { "role": "cut", "letters": ["UX", 12, 8.25, 7.5] }
+  ]
+}
