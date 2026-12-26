@@ -1,0 +1,14 @@
+{
+  "id": "inbox-filter",
+  "title": "Inbox with funnel",
+  "category": "mail",
+  "tags": [
+    "filter inbox",
+    "sort inbox",
+    "narrow inbox",
+    "inbox criteria",
+    "filter incoming mail",
+    "sort incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-filter" }]
+}

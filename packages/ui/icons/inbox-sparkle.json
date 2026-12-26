@@ -1,0 +1,14 @@
+{
+  "id": "inbox-sparkle",
+  "title": "Inbox with spark",
+  "category": "mail",
+  "tags": [
+    "inbox with ai",
+    "generate inbox",
+    "smart inbox",
+    "magic inbox",
+    "incoming mail with ai",
+    "generate incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-sparkle" }]
+}

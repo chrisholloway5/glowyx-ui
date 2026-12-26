@@ -1,0 +1,29 @@
+{
+  "id": "inbox",
+  "title": "Inbox",
+  "category": "mail",
+  "names": ["inbox", "incoming mail"],
+  "shapes": [{ "part": "inbox" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "left",
+    "minus",
+    "question",
+    "search",
+    "filter",
+    "clock",
+    "zap",
+    "user",
+    "sparkle",
+    "lock",
+    "pencil",
+    "share",
+    "sync",
+    "down",
+    "undo",
+    "heart"
+  ]
+}

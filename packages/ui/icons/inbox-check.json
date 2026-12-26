@@ -1,0 +1,14 @@
+{
+  "id": "inbox-check",
+  "title": "Inbox with check",
+  "category": "mail",
+  "tags": [
+    "inbox done",
+    "approved inbox",
+    "confirmed inbox",
+    "inbox complete",
+    "incoming mail done",
+    "approved incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-check" }]
+}

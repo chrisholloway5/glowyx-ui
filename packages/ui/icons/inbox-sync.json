@@ -1,0 +1,14 @@
+{
+  "id": "inbox-sync",
+  "title": "Inbox with round arrow",
+  "category": "mail",
+  "tags": [
+    "refresh inbox",
+    "sync inbox",
+    "update inbox",
+    "renew inbox",
+    "refresh incoming mail",
+    "sync incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-sync" }]
+}

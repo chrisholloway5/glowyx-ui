@@ -1,0 +1,15 @@
+{
+  "id": "inbox-left",
+  "title": "Inbox with arrow left",
+  "category": "mail",
+  "tags": [
+    "previous inbox",
+    "inbox back",
+    "incoming inbox",
+    "receive inbox",
+    "previous incoming mail",
+    "incoming mail back"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "inbox" }, { "part": "badge-arrow-left" }]
+}

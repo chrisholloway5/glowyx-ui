@@ -1,0 +1,14 @@
+{
+  "id": "inbox-plus",
+  "title": "Inbox with plus",
+  "category": "mail",
+  "tags": [
+    "add inbox",
+    "new inbox",
+    "create inbox",
+    "extra inbox",
+    "add incoming mail",
+    "new incoming mail"
+  ],
+  "shapes": [{ "part": "inbox" }, { "part": "badge-plus" }]
+}
