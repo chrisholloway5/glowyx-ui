@@ -13,6 +13,7 @@ import { dirname, join, posix } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { loadLibrary } from "../items/library.ts";
 import { readModule } from "../items/modules.ts";
+import { past } from "./past.ts";
 import { changesSince, isOfTheSite, isWords, SHARED, touched } from "./touched.ts";
 
 const repo = join(import.meta.dirname, "..", "..");
@@ -144,6 +145,17 @@ describe("the pieces that a pull request touches", () => {
 
   it("are none for a piece that left with all its files", () => {
     expect(only(`${ui}/left.tsx`, `${docs}/content/items/left.ts`)).toEqual([]);
+  });
+});
+
+/** Pull requests and merges of the past, with the files that they changed. */
+describe("the past", () => {
+  it.each(past)("$commit $what", ({ paths, written, pieces, without }) => {
+    const { only: found } = touched(paths, library, new Set(written));
+    if (pieces === "all" || found === "all") return expect(found).toBe(pieces);
+    if (!without) return expect([...found].sort()).toEqual(pieces);
+    expect(found).toEqual(expect.arrayContaining(pieces));
+    expect(found.filter((id) => without.includes(id))).toEqual([]);
   });
 });
 
