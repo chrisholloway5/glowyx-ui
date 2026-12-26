@@ -22,6 +22,8 @@ testSectionContract(SettingsPassword, {
   data,
   addresses: ["password"],
   later: [
+    // The strength is judged, and has a name, once something is typed.
+    data.strength.name,
     ...Object.values(data.strength.advice),
     ...data.strength.levels,
     ...[labels.firstTitle, labels.submitFirst, labels.doneFirst, labels.again, labels.sample],
