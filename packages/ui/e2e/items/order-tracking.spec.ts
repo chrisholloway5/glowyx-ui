@@ -19,7 +19,7 @@ test("the first screen of a phone says when it comes and where it is", async ({ 
 test("each parcel has an address of its own, and Back brings the one before", async ({ page }) => {
   await open(page);
   await parcel(page, "Parcel 1 of 2").click();
-  await expect(title(page)).toHaveText("Delivered yesterday");
+  await expect(title(page)).toHaveText("Delivered Monday, 12 January");
   await expect(page).toHaveURL(/[?&]parcel=1\b/);
   await expect(parcel(page, "Parcel 1 of 2")).toHaveAttribute("aria-pressed", "true");
   await page.goBack();
@@ -32,7 +32,9 @@ test("an order is found by its number and email, and is shown whole", async ({ p
   const email = page.getByRole("textbox", { name: "The email you ordered with" });
   await email.fill("ida@example.org");
   await email.press("Enter");
-  await expect(page.getByText("There is no order 5306 with this email.")).toBeVisible();
+  await expect(page.locator("[data-slot=field-error]")).toContainText(
+    "There is no order 5306 with this email.",
+  );
   await expect(email).toBeFocused();
   await email.fill("ida@example.com");
   await email.press("Enter");

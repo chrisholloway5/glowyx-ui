@@ -53,8 +53,7 @@ test("money and credit are as large as each other", async ({ page }) => {
   await next(page);
   const box = async (name: RegExp) =>
     page
-      .locator("label", { has: page.getByRole("radio", { name }) })
-      .first()
+      .locator("[data-slot=choice-card]", { has: page.getByRole("radio", { name }) })
       .boundingBox();
   const money = await box(/^Money back/);
   const credit = await box(/^Credit/);

@@ -25,7 +25,7 @@ test("older orders come with a press, below those that are there", async ({ page
   await expect(orders(page)).toHaveCount(12);
   await page.getByRole("button", { name: "Show older orders" }).click();
   await expect(orders(page)).toHaveCount(14);
-  await expect(page.getByRole("heading", { name: "2024" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "2024", exact: true })).toBeVisible();
 });
 
 test("the kinds are chosen with the keys, and Back brings the one before", async ({ page }) => {
