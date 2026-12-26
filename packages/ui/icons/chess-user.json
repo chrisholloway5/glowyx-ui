@@ -1,0 +1,14 @@
+{
+  "id": "chess-user",
+  "title": "Chess piece with person",
+  "category": "games",
+  "tags": [
+    "my chess",
+    "assigned chess",
+    "chess owner",
+    "personal chess",
+    "my strategy",
+    "assigned strategy"
+  ],
+  "shapes": [{ "part": "chess" }, { "part": "badge-user" }]
+}
