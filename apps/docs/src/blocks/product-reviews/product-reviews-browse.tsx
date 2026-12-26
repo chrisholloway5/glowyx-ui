@@ -81,6 +81,12 @@ export interface ProductReviewsBrowseProps {
   headingLevel?: SectionProps["headingLevel"];
 }
 
+/** With large text what is chosen takes a second line, and isn't cut. */
+const wraps = {
+  trigger: "h-auto min-h-(--glowyx-control-sm,--spacing(8)) w-auto min-w-0 max-w-full py-1",
+  value: "min-w-0 whitespace-normal text-start wrap-anywhere",
+};
+
 /** Fewer than this many make no spread that says anything. */
 const FEW = 5;
 
@@ -279,12 +285,8 @@ export function ProductReviewsBrowse({
                     value={choice.same ?? ""}
                     onValueChange={(same) => choose({ same: same || null })}
                   >
-                    <SelectTrigger
-                      aria-label={sameAs}
-                      size="sm"
-                      className="w-auto min-w-0 max-w-full"
-                    >
-                      <SelectValue />
+                    <SelectTrigger aria-label={sameAs} size="sm" className={wraps.trigger}>
+                      <SelectValue className={wraps.value} />
                     </SelectTrigger>
                     <SelectContent align="end">
                       <SelectItem value="">{labels.anySame(sameAs)}</SelectItem>
@@ -301,12 +303,8 @@ export function ProductReviewsBrowse({
                   value={order}
                   onValueChange={(next) => next && setOrder(next)}
                 >
-                  <SelectTrigger
-                    aria-label={labels.sort}
-                    size="sm"
-                    className="w-auto min-w-0 max-w-full"
-                  >
-                    <SelectValue />
+                  <SelectTrigger aria-label={labels.sort} size="sm" className={wraps.trigger}>
+                    <SelectValue className={wraps.value} />
                   </SelectTrigger>
                   <SelectContent align="end">
                     {orders.map((value) => (

@@ -96,3 +96,17 @@ test("size and order are chosen below each other on a phone, and nothing sticks 
   await expect(page.getByRole("article").first()).toContainText("Good coat, small pockets");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+test("with text twice as large what is chosen can still be read on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 280, height: 800 });
+  await openPiece(page, show);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  for (const name of ["Size bought", "Order"]) {
+    const value = page.getByRole("combobox", { name }).locator("[data-slot=select-value]");
+    await expect(value).toBeVisible();
+    expect(await value.evaluate((one) => one.scrollWidth - one.clientWidth)).toBeLessThanOrEqual(1);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(280);
+});
