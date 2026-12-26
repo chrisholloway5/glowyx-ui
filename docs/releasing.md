@@ -50,12 +50,14 @@ The last command works out the next version from the notes in `.changeset/`. Wit
 - the new version in `packages/ui/package.json` and `package-lock.json`
 - a new section at the top of `packages/ui/CHANGELOG.md`
 - the notes gone from `.changeset/`
-- the version's numbers in `wiki/Roadmap.md` as plain text, so that they stay as they are when the library grows
+- the version's section in `ROADMAP.md` moved from **What comes next** to **What is out**, with its numbers as plain text, so that they stay as they are when the library grows. `wiki/Roadmap.md` is a copy of that file, which `npm run sync` writes.
 - its pieces in `scripts/release/released.json`, from which the next version counts what is new. Nobody edits that list by hand.
 
 If the version isn't the one you expect, look at the notes: one `minor` makes 0.1.0 into 0.2.0, and `patch` alone makes it 0.1.1. Before 1.0 no note may say `major`, because that makes 1.0.0. To start again, run `git restore .`, correct the note and repeat the command.
 
-Read the new section as someone who uses the library, and edit it until it reads well.
+If it stops with "0.2.0 has entries without a tick", the plan in `ROADMAP.md` doesn't fit what you release. Run `git restore .`, tick what is in the version, move the rest to a later one, commit that, and repeat the command.
+
+Read the new section of the changelog as someone who uses the library, and edit it until it reads well. Do the same with the version's section in `ROADMAP.md`, then run `npm run sync`.
 
 - Up to twelve notes are a plain list. More of them get headings: **Before you update** for the notes that start with "Breaking:", **New** by group, and **Changes and fixes**.
 - Replace the line `### Minor Changes` with a few sentences of your own: what this version is, and what somebody who updates has to know that no note says, such as a stylesheet that has grown a lot.
