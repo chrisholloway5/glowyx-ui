@@ -1,0 +1,14 @@
+{
+  "id": "paint-roller-heart",
+  "title": "Paint roller with heart",
+  "category": "construction",
+  "tags": [
+    "loved painting",
+    "liked painting",
+    "painting wishlist",
+    "health painting",
+    "loved decorating",
+    "liked decorating"
+  ],
+  "shapes": [{ "part": "paint-roller" }, { "part": "badge-heart" }]
+}

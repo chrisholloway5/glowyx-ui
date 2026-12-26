@@ -1,0 +1,14 @@
+{
+  "id": "paint-roller-user",
+  "title": "Paint roller with person",
+  "category": "construction",
+  "tags": [
+    "my painting",
+    "assigned painting",
+    "painting owner",
+    "personal painting",
+    "my decorating",
+    "assigned decorating"
+  ],
+  "shapes": [{ "part": "paint-roller" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "paint-roller-check",
+  "title": "Paint roller with check",
+  "category": "construction",
+  "tags": [
+    "painting done",
+    "approved painting",
+    "confirmed painting",
+    "painting complete",
+    "decorating done",
+    "approved decorating"
+  ],
+  "shapes": [{ "part": "paint-roller" }, { "part": "badge-check" }]
+}
