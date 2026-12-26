@@ -1,0 +1,19 @@
+{
+  "id": "crown",
+  "title": "Crown",
+  "category": "interface",
+  "names": ["crown", "premium"],
+  "shapes": [{ "part": "crown" }],
+  "badges": ["plus", "check", "x", "alert", "minus", "star", "heart", "dollar", "search"],
+  "own": {
+    "plus": { "category": "favorites" },
+    "check": { "category": "favorites" },
+    "x": { "category": "favorites" },
+    "alert": { "category": "favorites" },
+    "minus": { "category": "favorites" },
+    "star": { "category": "favorites" },
+    "heart": { "category": "favorites" },
+    "dollar": { "category": "favorites" },
+    "search": { "category": "favorites" }
+  }
+}

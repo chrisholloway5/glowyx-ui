@@ -1,0 +1,14 @@
+{
+  "id": "crown-heart",
+  "title": "Crown with heart",
+  "category": "favorites",
+  "tags": [
+    "loved crown",
+    "liked crown",
+    "crown wishlist",
+    "health crown",
+    "loved premium",
+    "liked premium"
+  ],
+  "shapes": [{ "part": "crown" }, { "part": "badge-heart" }]
+}
