@@ -289,6 +289,54 @@ describe("InlineAssist", () => {
     expect(suggestion()).toHaveTextContent(/^One two three!$/);
   });
 
+  it("tries that request again whose suggestion is on the screen", async () => {
+    const onRequest = vi.fn(({ text }: InlineAssistRequest) => `${text}!`);
+    render(<Note onRequest={onRequest} />);
+    await open();
+    await ask("louder");
+    await ask("and friendlier");
+    await press(button("One step back"));
+    await press(button("Try again"));
+    expect(onRequest.mock.calls[2]?.[0]).toMatchObject({ prompt: "louder", text: "One two three" });
+  });
+
+  it("keeps the space around a marked word, whatever the model puts round its own", async () => {
+    render(<Note onRequest={() => "\nTwo\n"} />);
+    field().setSelectionRange(4, 8);
+    await open();
+    await ask("bigger");
+    await press(button(/^Accept/));
+    expect(field()).toHaveValue("One Two three");
+  });
+
+  it("stays when somebody presses beside it while it writes", async () => {
+    const { call, onRequest } = slow();
+    render(<Note onRequest={onRequest} />);
+    await open();
+    await ask("longer");
+    await press(field());
+    fireEvent.pointerDown(document.body);
+    fireEvent.click(document.body);
+    await pass();
+    expect(popup()).toBeInTheDocument();
+    expect(call(0).request.signal.aborted).toBe(false);
+  });
+
+  it("only stops at Escape while it changes a suggestion", async () => {
+    const { call, onRequest } = slow();
+    render(<Note onRequest={onRequest} />);
+    await open();
+    await ask("longer");
+    call(0).push("One two three four");
+    call(0).end();
+    await pass();
+    await ask("and longer");
+    await key(line(), "Escape");
+    expect(call(1).request.signal.aborted).toBe(true);
+    expect(suggestion()).toHaveTextContent("One two three four");
+    expect(screen.queryByText("Drop this suggestion?")).toBeNull();
+  });
+
   it("doesn't write over a text that has changed meanwhile", async () => {
     render(<Note />);
     await open();

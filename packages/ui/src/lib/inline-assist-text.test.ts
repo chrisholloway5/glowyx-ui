@@ -54,7 +54,39 @@ describe("readPassage", () => {
   });
 });
 
+describe("readPassage, with space around what is marked", () => {
+  it("leaves it out, as Windows marks the space after a word with it", () => {
+    const element = field("textarea", "One two three\n");
+    element.setSelectionRange(3, 8);
+    expect(readPassage(element)).toMatchObject({ text: "two", start: 4, end: 7, isMarked: true });
+    element.setSelectionRange(0, 0);
+    expect(readPassage(element)).toMatchObject({ text: "One two three", start: 0, end: 13 });
+    expect(readPassage(field("textarea", " \n"))).toMatchObject({ text: "", start: 0, end: 2 });
+  });
+});
+
 describe("typeInto", () => {
+  it("lets no limit of the field cut the text off, and puts the limit back", () => {
+    const element = field("textarea", "One two three");
+    element.maxLength = 15;
+    let limit: number | undefined;
+    document.execCommand = () => {
+      limit = element.maxLength;
+      return true;
+    };
+    typeInto(element, 4, 7, "two and a half");
+    expect(limit).toBe(-1);
+    expect(element.maxLength).toBe(15);
+    // @ts-expect-error jsdom has none of its own
+    delete document.execCommand;
+  });
+
+  it("puts one space between the lines of a text for one line", () => {
+    const element = field("input", "A title");
+    typeInto(element, 0, 7, "First line\n\nSecond line");
+    expect(element.value).toBe("First line Second line");
+  });
+
   it("types it, so that Undo knows of it", () => {
     const element = field("textarea", "One two three");
     const typed = vi.fn(() => true);

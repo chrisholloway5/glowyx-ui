@@ -26,6 +26,7 @@ import {
   type InlineAssistAnswer,
   piecesOf,
   readPassage,
+  tidied,
   typeInto,
 } from "../../lib/inline-assist-text.js";
 import { isSubmitKey } from "../../lib/submit-key.js";
@@ -183,13 +184,19 @@ interface SessionProps
   insertable: boolean;
   words: InlineAssistLabels;
   line: RefObject<HTMLInputElement | null>;
-  /** What Escape does while there is something to lose. */
+  /** What Escape does while there is something to lose. Nothing else closes it then. */
   guard: { current: (() => void) | null };
   onClose: () => void;
 }
 
 /** What was asked last, to ask it again. */
 type Asked = Pick<InlineAssistRequest, "prompt" | "command">;
+
+/** A suggestion, and the request that it answers. */
+interface Step {
+  text: string;
+  asked: Asked;
+}
 
 /** Lives as long as the popover is open. */
 function Session({
@@ -233,7 +240,7 @@ function Session({
   /** The text it began with. */
   const [passage, setPassage] = useState<AssistPassage | null>(null);
   /** Each suggestion was made from the one before it. */
-  const [steps, setSteps] = useState<readonly string[]>([]);
+  const [steps, setSteps] = useState<readonly Step[]>([]);
   const [draft, setDraft] = useState<string | null>(null);
   const [hasFailed, setFailed] = useState(false);
   const [isLeaving, setLeaving] = useState(false);
@@ -242,7 +249,7 @@ function Session({
   const asked = useRef<Asked>({ prompt: "", command: null });
 
   const isWriting = draft !== null;
-  const last = steps.at(-1);
+  const last = steps.at(-1)?.text;
   const hasResult = last !== undefined && !isWriting;
   const isChanged = passage !== null && passage.whole !== whole;
   const kind = whole.trim() === "" ? "empty" : "text";
@@ -259,22 +266,16 @@ function Session({
   useEffect(() => {
     if (isLeaving) stay.current?.focus();
   }, [isLeaving]);
-  useEffect(() => {
-    // The first Escape asks, the next one takes the question back.
-    guardRef.current = hasResult ? () => setLeaving((was) => !was) : null;
-    return () => {
-      guardRef.current = null;
-    };
-  }, [guardRef, hasResult]);
 
-  const finish = (text: string, before: readonly string[]) => {
+  const finish = (given: string, before: readonly Step[]) => {
+    const text = tidied(given);
     running.current = null;
     setDraft(null);
     if (text.trim() === "") {
       setFailed(true);
       return;
     }
-    setSteps([...before, text]);
+    setSteps([...before, { text, asked: asked.current }]);
     setPrompt("");
     announce(words.ready);
   };
@@ -296,7 +297,7 @@ function Session({
     let text = "";
     try {
       const { signal } = control;
-      const answer = onRequest({ ...request, text: before.at(-1) ?? from.text, signal });
+      const answer = onRequest({ ...request, text: before.at(-1)?.text ?? from.text, signal });
       for await (const piece of piecesOf(answer)) {
         // A late one of a request that nobody waits for.
         if (signal.aborted) return;
@@ -318,6 +319,14 @@ function Session({
     if (draft) finish(draft, steps);
     else setDraft(null);
   };
+  useEffect(() => {
+    if (isWriting) guardRef.current = steps.length > 0 ? stop : onClose;
+    // The first Escape asks, the next one takes the question back.
+    else guardRef.current = hasResult ? () => setLeaving((was) => !was) : null;
+    return () => {
+      guardRef.current = null;
+    };
+  });
 
   const accept = (mode: InlineAssistMode) => {
     if (last === undefined || !passage) return;
@@ -555,7 +564,12 @@ function Session({
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => ask(asked.current, hasFailed ? steps : steps.slice(0, -1))}
+                  onClick={() => {
+                    // What is on the screen may be older than the last request.
+                    const shown = steps.at(-1);
+                    if (hasFailed || !shown) ask(asked.current);
+                    else ask(shown.asked, steps.slice(0, -1));
+                  }}
                 >
                   {words.again}
                 </Button>
@@ -631,7 +645,7 @@ export const InlineAssist = forwardRef<HTMLDivElement, InlineAssistProps>(functi
       <Popover
         open={open}
         onOpenChange={(next, details) => {
-          // The field can be read and changed beside a suggestion. Only Escape means to leave it.
+          // The field can be read and changed beside it. Only Escape means to leave.
           if (!next && guard.current) {
             details.cancel();
             if (details.reason === "escape-key") guard.current();
