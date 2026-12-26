@@ -1,0 +1,14 @@
+{
+  "id": "traffic-cone-search",
+  "title": "Traffic cone search",
+  "category": "roads",
+  "tags": [
+    "find roadworks",
+    "look for roadworks",
+    "browse roadworks",
+    "roadworks lookup",
+    "find under construction",
+    "look for under construction"
+  ],
+  "shapes": [{ "part": "traffic-cone" }, { "part": "badge-search" }]
+}

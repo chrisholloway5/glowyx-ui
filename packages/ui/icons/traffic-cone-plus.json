@@ -1,0 +1,14 @@
+{
+  "id": "traffic-cone-plus",
+  "title": "Traffic cone with plus",
+  "category": "roads",
+  "tags": [
+    "add roadworks",
+    "new roadworks",
+    "create roadworks",
+    "extra roadworks",
+    "add under construction",
+    "new under construction"
+  ],
+  "shapes": [{ "part": "traffic-cone" }, { "part": "badge-plus" }]
+}

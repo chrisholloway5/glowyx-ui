@@ -1,0 +1,14 @@
+{
+  "id": "traffic-cone-zap",
+  "title": "Traffic cone with bolt",
+  "category": "roads",
+  "tags": [
+    "fast roadworks",
+    "instant roadworks",
+    "roadworks power",
+    "roadworks automation",
+    "fast under construction",
+    "instant under construction"
+  ],
+  "shapes": [{ "part": "traffic-cone" }, { "part": "badge-bolt" }]
+}

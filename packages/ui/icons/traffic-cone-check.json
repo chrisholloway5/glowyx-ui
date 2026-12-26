@@ -1,0 +1,14 @@
+{
+  "id": "traffic-cone-check",
+  "title": "Traffic cone with check",
+  "category": "roads",
+  "tags": [
+    "roadworks done",
+    "approved roadworks",
+    "confirmed roadworks",
+    "roadworks complete",
+    "under construction done",
+    "approved under construction"
+  ],
+  "shapes": [{ "part": "traffic-cone" }, { "part": "badge-check" }]
+}

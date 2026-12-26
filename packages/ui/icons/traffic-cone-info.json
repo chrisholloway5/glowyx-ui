@@ -1,0 +1,14 @@
+{
+  "id": "traffic-cone-info",
+  "title": "Traffic cone with info",
+  "category": "roads",
+  "tags": [
+    "about roadworks",
+    "roadworks details",
+    "roadworks information",
+    "more about roadworks",
+    "about under construction",
+    "under construction details"
+  ],
+  "shapes": [{ "part": "traffic-cone" }, { "part": "badge-info" }]
+}

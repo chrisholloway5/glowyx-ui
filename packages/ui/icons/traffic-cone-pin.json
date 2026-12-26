@@ -1,0 +1,14 @@
+{
+  "id": "traffic-cone-pin",
+  "title": "Traffic cone with map pin",
+  "category": "roads",
+  "tags": [
+    "roadworks location",
+    "roadworks place",
+    "nearby roadworks",
+    "track roadworks",
+    "under construction location",
+    "under construction place"
+  ],
+  "shapes": [{ "part": "traffic-cone" }, { "part": "badge-pin" }]
+}
