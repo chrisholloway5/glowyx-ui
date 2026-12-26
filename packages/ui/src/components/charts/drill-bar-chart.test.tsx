@@ -124,6 +124,17 @@ describe("DrillBarChart", () => {
     expect(path()).toEqual(["World"]);
   });
 
+  // There are browsers that go back a page with it.
+  it("keeps Backspace from the browser at the top too, but no other key and no shortcut", async () => {
+    render(chart());
+    act(() => slider().focus());
+    // False: the chart has prevented what the browser does.
+    expect(fireEvent.keyDown(slider(), { key: "Backspace" })).toBe(false);
+    expect(path()).toEqual(["World"]);
+    expect(fireEvent.keyDown(slider(), { key: "Backspace", altKey: true })).toBe(true);
+    expect(fireEvent.keyDown(slider(), { key: "Delete" })).toBe(true);
+  });
+
   it("goes up by the path, with the focus on where one is", async () => {
     const user = userEvent.setup();
     render(chart({ defaultRootId: "/Europe/France" }));

@@ -32,6 +32,30 @@ for (const width of [320, 1280]) {
   });
 }
 
+test("one Backspace too many stays on the page", { tag: "@engines" }, async ({ page }) => {
+  await page.route("http://localhost/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "<!doctype html>" }),
+  );
+  // A page to go back to: there are browsers that do so with this key.
+  await page.goto("http://localhost/before");
+  await page.goto("http://localhost/chart");
+  await open(page);
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await answer(page);
+  await expect(slider(page)).toHaveAttribute("aria-valuetext", /^A place with a long name/);
+  await page.keyboard.press("Backspace");
+  await expect(slider(page)).toHaveAttribute("aria-valuetext", /^Europe/);
+  const left = page.waitForEvent("framenavigated", { timeout: 1000 }).then(
+    () => true,
+    () => false,
+  );
+  await page.keyboard.press("Backspace");
+  expect(await left).toBe(false);
+  expect(page.url()).toBe("http://localhost/chart");
+  await expect(slider(page)).toBeFocused();
+});
+
 test("the bars stay under the pointer, however long a name is", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await open(page);

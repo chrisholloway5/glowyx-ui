@@ -203,7 +203,11 @@ export default {
     },
     { keys: "Home or End", action: "Moves to the first or the last bar." },
     { keys: "Enter or Space", action: "Opens the bar, and moves to the first one in it." },
-    { keys: "Backspace", action: "Goes up to the level around it, to the bar one came from." },
+    {
+      keys: "Backspace",
+      action:
+        "Goes up to the level around it, to the bar one came from. At the top it does nothing.",
+    },
     { keys: "Escape", action: "Hides the tooltip." },
   ],
   accessibility: `${chartAccessibility} The slider also says which bars can be opened, and a press on one is announced with the name of the branch, its sum and its number of bars. While a branch is fetched the focus waits in its place, and goes on to the first bar. The button below the chart opens a bar where a slider can't be pressed, as with a screen reader on a phone.`,

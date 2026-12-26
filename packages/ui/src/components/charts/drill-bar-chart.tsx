@@ -537,15 +537,15 @@ export const DrillBarChart = forwardRef<HTMLElement, DrillBarChartProps>(functio
   });
   Object.assign(icons, indexAxis?.icons);
 
+  /** Backspace goes up. At the top it does nothing, for there are browsers that go back a page with it. */
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     props.onKeyDown?.(event);
     const { target, key, altKey, ctrlKey, metaKey, defaultPrevented } = event;
     if (key !== "Backspace" || defaultPrevented || altKey || ctrlKey || metaKey) return;
     // Not where it takes a letter away, in something that was added to the chart.
     if ((target as Element).closest("input:not([type=range]), textarea, [contenteditable]")) return;
-    if (!view.parent) return;
     event.preventDefault();
-    up();
+    if (view.parent) up();
   };
 
   const retry: ReactNode = failed ? (
