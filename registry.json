@@ -10332,7 +10332,7 @@
       "name": "focus-after-menu",
       "type": "registry:lib",
       "title": "Focus After Menu",
-      "description": "Whether the focus has gone on from a menu that closes, such as into a dialog.",
+      "description": "Whether the focus has gone on from a menu or another popup that closes, such as into a dialog.",
       "files": [
         {
           "path": "packages/ui/src/lib/focus-after-menu.ts",

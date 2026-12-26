@@ -31,6 +31,7 @@ import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-eff
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useStableCallback } from "../../hooks/use-stable-callback.js";
+import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { navItemClasses } from "../../lib/nav-item-classes.js";
 import { MenuCloseIcon } from "../icons/menu-close-icon.js";
@@ -412,7 +413,12 @@ const DrawerPanel = forwardRef<HTMLDivElement, PanelProps & { full: boolean }>(f
         data-slot="mobile-nav-content"
         data-from={full ? "full" : "side"}
         showCloseButton={false}
-        finalFocus={() => !isJumping() && (trigger.current ?? true)}
+        // An app may have put it into its new page by now.
+        finalFocus={() =>
+          !isJumping() &&
+          !hasFocusGoneOn("[data-slot=mobile-nav-content]") &&
+          (trigger.current ?? true)
+        }
         className={cn(drawerClasses, full && fullClasses, className)}
       >
         <div

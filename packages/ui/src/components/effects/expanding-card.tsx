@@ -24,6 +24,7 @@ import { cardClasses } from "../../lib/card-classes.js";
 import { dialogClasses } from "../../lib/dialog-frame.js";
 import { safeSeconds } from "../../lib/effect-numbers.js";
 import { createFlight } from "../../lib/expanding-card-flight.js";
+import { hasFocusGoneOn } from "../../lib/focus-after-menu.js";
 import { keepOpenOnToastPress } from "../../lib/keep-open-on-toast-press.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { popupClasses } from "../../lib/popup-styles.js";
@@ -236,7 +237,10 @@ export const ExpandingCardContent = forwardRef<HTMLDivElement, ExpandingCardCont
             data-slot="expanding-card-content"
             data-size={size}
             // Home to the card, also when something else opened the view.
-            finalFocus={() => (trigger.current?.isConnected ? trigger.current : true)}
+            finalFocus={() =>
+              !hasFocusGoneOn("[data-slot=expanding-card-content]") &&
+              (trigger.current?.isConnected ? trigger.current : true)
+            }
             className={mergeClassName(
               cn(
                 "relative isolate box-border flex w-full min-w-0 flex-col overflow-clip rounded-xl text-card-foreground outline-none forced-colors:border",
