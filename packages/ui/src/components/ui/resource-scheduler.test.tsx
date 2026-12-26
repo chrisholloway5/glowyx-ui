@@ -187,9 +187,21 @@ describe("ResourceScheduler", () => {
   });
 
   it("draws the times of a roomy bar", () => {
-    render(<Frame plan={{ rowHeight: "roomy" }} />);
-    expect(within(bar("early")).getByText("06:00–14:00")).toBeVisible();
-    expect(bar("leave").querySelector("bdi")).toBeNull();
+    const late = at("Late", "bo", "2026-12-14T12:30", "2026-12-14T20:00");
+    const { rerender } = render(
+      <Frame events={[early, late, leave]} plan={{ rowHeight: "roomy" }} />,
+    );
+    const times = (id: string) =>
+      bar(id)
+        .querySelector("[data-slot=resource-scheduler-bar-times]")
+        ?.textContent?.replace(/\s/g, " ");
+    expect(["early", "late", "leave"].map(times)).toEqual([
+      "06:00–14:00",
+      "12:30–20:00",
+      undefined,
+    ]);
+    rerender(<Frame events={[early, late, leave]} locale="en-US" plan={{ rowHeight: "roomy" }} />);
+    expect(["early", "late"].map(times)).toEqual(["6 AM–2 PM", "12:30–8 PM"]);
   });
 
   it("says what lies behind the days, for all and for one", () => {

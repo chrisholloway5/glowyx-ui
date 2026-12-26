@@ -13,7 +13,9 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
+  memo,
   type ReactNode,
+  type RefObject,
   useId,
   useMemo,
   useRef,
@@ -58,6 +60,7 @@ import {
   type ResourceScale,
   type ScheduleAxis,
   type ScheduleBar,
+  type ScheduleLine,
   type ScheduleRowLayout,
   type ScheduleUnit,
   scheduleAxis,
@@ -215,6 +218,9 @@ export type ResourceSchedulerProps = ResourceSchedulerOwnProps &
 /** In rem and px: a bar, and the room between two of them. */
 const BAR = { compact: 1.5, default: 1.75, roomy: 2.75 };
 const GAP = 4;
+/** A row's, in px, before the browser has measured it. */
+const heightOf = (rowHeight: keyof typeof BAR, lanes: number) =>
+  lanes * (BAR[rowHeight] * 16 + GAP) + GAP;
 const WIDTH = { hour: 56, day: 44, week: 88 };
 const SPAN = {
   hour: { unit: "day" },
@@ -302,6 +308,14 @@ interface Scheduler {
   behind: (unit: ScheduleUnit, resourceId: string) => string[];
   background: readonly (ResourceSchedulerBackground & { key: string; bar: ScheduleBar })[];
   press: (event: CalendarEvent) => void;
+  rows: {
+    eventsOf: (id: string) => readonly CalendarEvent[];
+    layoutOf: (id: string) => ScheduleRowLayout;
+  };
+  folded: readonly string[];
+  fold: (id: string, isFolded: boolean) => void;
+  renderTotal: ResourceSchedulerOwnProps["renderTotal"];
+  renderResource: ResourceSchedulerOwnProps["renderResource"];
 }
 
 const percent = (part: number, { size }: ScheduleAxis) => `${(100 * part) / size}%`;
@@ -357,9 +371,12 @@ function Cells({
     const { allDay, startMinute, endMinute } = eventSpan(event, timeZone);
     if (allDay) return null;
     // The name of the event has them in words.
-    return [startMinute, endMinute]
-      .map((minute) => shortTime(minutesToTime(minute), settings))
-      .join("–");
+    const [from = "", to = ""] = [startMinute, endMinute].map((minute) =>
+      shortTime(minutesToTime(minute), settings),
+    );
+    // "12:30–8 PM": what both end with is written once.
+    const [half = ""] = /\P{Nd}*$/u.exec(to) ?? [];
+    return `${half && from.endsWith(half) ? from.slice(0, -half.length) : from}–${to}`;
   };
 
   const drawBar = (bar: ScheduleBar & { isOver?: boolean }) => {
@@ -543,6 +560,204 @@ function Cells({
             </div>
           ),
       )}
+    </div>
+  );
+}
+
+/** One row: the head of a group, or a name with its cells. Scrolling draws only those that come. */
+const Row = memo(function Row({
+  scheduler,
+  line,
+  index,
+  gap,
+  measure: rowRef,
+  active,
+}: {
+  scheduler: Scheduler;
+  line: ScheduleLine<ResourceSchedulerResource>;
+  index: number;
+  gap: number;
+  measure: (element: Element | null) => void;
+  /** The cell that the Tab key comes to, when it is in this row. */
+  active: number | null;
+}) {
+  const { axis, rows, calendar } = scheduler;
+  const { locale } = calendar.settings;
+  const { resource, depth, count } = line;
+  const shared = {
+    ...{ role: "row", "data-row": index, "aria-rowindex": index + 2, ref: rowRef },
+    style: { marginTop: gap || undefined },
+  };
+  const inset = depth > 0 ? { paddingInlineStart: `${0.75 + depth}rem` } : undefined;
+  if (count !== null) {
+    const isFolded = scheduler.folded.includes(resource.id);
+    return (
+      <div
+        {...shared}
+        data-slot="resource-scheduler-group"
+        className="relative z-[6] border-border border-b bg-muted last:border-b-0"
+      >
+        <div
+          role="rowheader"
+          aria-colindex={1}
+          aria-colspan={axis.units.length + 1}
+          data-slot="resource-scheduler-group-head"
+          className="sticky start-0 z-10 w-[calc(100cqi-1rem)]"
+        >
+          <button
+            type="button"
+            aria-expanded={!isFolded}
+            tabIndex={active === null ? -1 : 0}
+            data-slot="resource-scheduler-fold"
+            onClick={() => scheduler.fold(resource.id, !isFolded)}
+            className={cn(
+              "flex min-h-8 w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-1.5 px-3 py-1 text-start font-medium text-xs",
+              ring,
+              "focus-visible:ring-inset",
+            )}
+            style={inset}
+          >
+            <ChevronRightIcon
+              aria-hidden="true"
+              data-slot="resource-scheduler-chevron"
+              className={cn(
+                "size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none",
+                isFolded ? "rtl:rotate-180" : "rotate-90",
+              )}
+            />
+            <span data-slot="resource-scheduler-group-label" className="wrap-anywhere min-w-0">
+              <bdi>{resource.label}</bdi>
+            </span>
+            <span
+              data-slot="resource-scheduler-group-count"
+              className="text-muted-foreground tabular-nums"
+            >
+              {new Intl.NumberFormat(locale).format(count)}
+            </span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+  const booked = rows.eventsOf(resource.id);
+  const total = scheduler.renderTotal?.(resource, {
+    ...{ events: booked, minutes: bookedMinutes(booked, axis) },
+  });
+  return (
+    <div
+      {...shared}
+      data-slot="resource-scheduler-row"
+      className="group/row flex border-border border-b last:border-b-0 @max-[40rem]/resource-scheduler:flex-col"
+    >
+      <div
+        role="rowheader"
+        aria-colindex={1}
+        data-slot="resource-scheduler-name"
+        className={cn(
+          names,
+          // Its own line at the end, since a holiday passes over the row's.
+          "-mb-px border-b group-last/row:mb-0 group-last/row:border-b-0 @max-[40rem]/resource-scheduler:mb-0 @max-[40rem]/resource-scheduler:border-b-0",
+          "flex items-center gap-2.5 px-3 py-1.5 @max-[40rem]/resource-scheduler:w-[calc(100cqi-1rem)] @max-[40rem]/resource-scheduler:pb-0",
+        )}
+        style={inset}
+      >
+        {scheduler.renderResource?.(resource) ?? (
+          <>
+            {resource.media && (
+              <span
+                aria-hidden="true"
+                data-slot="resource-scheduler-media"
+                className="flex shrink-0 items-center"
+              >
+                {resource.media}
+              </span>
+            )}
+            <span data-slot="resource-scheduler-words" className="min-w-0 flex-1">
+              <span
+                data-slot="resource-scheduler-label"
+                className="wrap-anywhere block font-medium text-sm leading-5"
+              >
+                <bdi>{resource.label}</bdi>
+              </span>
+              {resource.description && (
+                <span
+                  data-slot="resource-scheduler-description"
+                  className="wrap-anywhere block text-muted-foreground text-xs"
+                >
+                  <bdi>{resource.description}</bdi>
+                </span>
+              )}
+            </span>
+          </>
+        )}
+        {total != null && total !== false && (
+          <span
+            data-slot="resource-scheduler-total"
+            className="ms-auto shrink-0 text-muted-foreground text-xs tabular-nums"
+          >
+            {total}
+          </span>
+        )}
+      </div>
+      <Cells
+        scheduler={scheduler}
+        resource={resource}
+        layout={rows.layoutOf(resource.id)}
+        active={active}
+      />
+    </div>
+  );
+});
+
+/** The rows near the view. */
+function Rows({
+  scheduler,
+  lines,
+  keep,
+  scroller,
+  onReady,
+  activeRow,
+  activeUnit,
+  children,
+}: {
+  scheduler: Scheduler;
+  lines: readonly ScheduleLine<ResourceSchedulerResource>[];
+  /** Those that stay in the page, wherever the view is. */
+  keep: readonly number[];
+  scroller: RefObject<HTMLElement | null>;
+  /** Is given what brings a row into view. */
+  onReady: (toRow: (index: number) => void) => void;
+  activeRow: number;
+  activeUnit: number;
+  children: ReactNode;
+}) {
+  const { rows, rowHeight } = scheduler;
+  // Laying out the rows of thousands takes longer than a scrollbar that mends itself.
+  const isMany = lines.length > 300;
+  const { items, before, after, scrollToIndex } = useVirtualRows({
+    ...{ count: lines.length, scroller, keep },
+    getKey: (index) => lines[index]?.resource.id ?? index,
+    estimate: (index) => {
+      const line = lines[index];
+      const isKnown = line?.count === null && !isMany;
+      return heightOf(rowHeight, isKnown ? rows.layoutOf(line.resource.id).lanes : 1);
+    },
+  });
+  useIsomorphicLayoutEffect(() => {
+    onReady((index) => scrollToIndex(index, { align: "nearest" }));
+  }, [onReady, scrollToIndex]);
+  return (
+    <div
+      role="rowgroup"
+      data-slot="resource-scheduler-rows"
+      style={{ paddingTop: before, paddingBottom: after }}
+    >
+      {items.map(({ index, key, gap, measure }) => {
+        const line = lines[index];
+        const active = index === activeRow ? activeUnit : null;
+        return line && <Row key={key} {...{ scheduler, line, index, gap, measure, active }} />;
+      })}
+      {children}
     </div>
   );
 }
@@ -879,22 +1094,6 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
     const heldRow = rowOf.get(calendar.events.find(({ id }) => id === held)?.resourceId ?? "");
     const liftedRow = rowOf.get(drag.lifted?.resourceId ?? "");
 
-    const heightOf = (lanes: number) => lanes * (BAR[rowHeight] * 16 + GAP) + GAP;
-    const virtual = useVirtualRows({
-      count: lines.length,
-      getKey: (index) => lines[index]?.resource.id ?? index,
-      estimate: (index) => {
-        const line = lines[index];
-        // Laying out the rows of thousands takes longer than a scrollbar that mends itself.
-        const isMany = lines.length > 300;
-        return line?.count === null && !isMany
-          ? heightOf(rows.layoutOf(line.resource.id).lanes)
-          : heightOf(1);
-      },
-      scroller,
-      keep: [activeRow, heldRow, liftedRow].filter((index) => index !== undefined),
-    });
-
     // ---- Which part of the line is drawn, and where the view stands.
 
     const [seen, setSeen] = useState<{ from: number; to: number } | null>(null);
@@ -974,12 +1173,15 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
         `[role=row][data-row="${index}"] :is([data-slot=resource-scheduler-fold],[role=gridcell][data-unit="${activeUnit}"])`,
       );
     const isWanted = useRef(false);
+    const toRow = useRef<((index: number) => void) | null>(null);
     useIsomorphicLayoutEffect(() => {
       if (!isWanted.current) return;
       isWanted.current = false;
       const cell = cellAt(activeRow);
       cell?.focus({ preventScroll: true });
       cell?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+      // Rows on the way that were never drawn may be higher than thought. This waits for them.
+      toRow.current?.(activeRow);
     });
     // The row of an event that was put down may be another one now, and the focus was on it.
     useFocusHandover(root, drag.events, () => cellAt(activeRow));
@@ -1057,7 +1259,8 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
     const page = () => {
       const box = scroller.current;
       const heads = box?.querySelector("[data-slot=resource-scheduler-heads]")?.clientHeight ?? 0;
-      const height = cellAt(activeRow)?.closest("[role=row]")?.clientHeight || heightOf(1);
+      const height =
+        cellAt(activeRow)?.closest("[role=row]")?.clientHeight || heightOf(rowHeight, 1);
       return Math.max(1, Math.floor(((box?.clientHeight ?? 0) - heads) / height) - 1);
     };
     const onKeyDown = (key: KeyboardEvent<HTMLElement>) => {
@@ -1131,6 +1334,7 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
       return bar ? [{ ...one, key: `${i}`, bar }] : [];
     });
     const forAll = background.filter(({ resourceId }) => resourceId === undefined);
+    const legend = forAll.filter(({ label }) => label);
     const named = new Map<ScheduleUnit, string>();
     const nameOf = (one: ScheduleUnit) => {
       const known = named.get(one);
@@ -1161,6 +1365,7 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
           : daysBetween(start, wallNow.slice(0, 10)) + minuteNow / DAY;
     const scheduler: Scheduler = {
       ...{ calendar, drag, axis, words, rowHeight, held, nameOf, background },
+      ...{ rows, folded, fold, renderTotal, renderResource },
       options: { nights, least },
       view: seen ?? { from: 0, to: axis.units[isHours ? 1 : FIRST - 1]?.to ?? axis.size },
       extra: reach && {
@@ -1220,7 +1425,8 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
           onKeyDown={onKeyDown}
           onFocus={onFocus}
           className={cn(
-            "relative max-h-(--glowyx-resource-scheduler-height,min(40rem,85dvh)) scroll-ps-(--glowyx-resource-scheduler-side) scroll-pt-21 overflow-auto overscroll-x-contain rounded-b-xl print:max-h-none",
+            "relative max-h-(--glowyx-resource-scheduler-height,min(40rem,85dvh)) scroll-ps-(--glowyx-resource-scheduler-side) scroll-pt-21 overflow-auto overscroll-x-contain print:max-h-none",
+            legend.length === 0 && "rounded-b-xl",
             "[--glowyx-resource-scheduler-side:var(--glowyx-resource-scheduler-names,13rem)] @max-[40rem]/resource-scheduler:[--glowyx-resource-scheduler-side:0px]",
           )}
           style={
@@ -1252,144 +1458,13 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
                   />
                 ))}
               </div>
-              <div
-                role="rowgroup"
-                data-slot="resource-scheduler-rows"
-                style={{ paddingTop: virtual.before, paddingBottom: virtual.after }}
+              <Rows
+                {...{ scheduler, lines, scroller, activeRow, activeUnit }}
+                onReady={(scroll) => {
+                  toRow.current = scroll;
+                }}
+                keep={[activeRow, heldRow, liftedRow].filter((index) => index !== undefined)}
               >
-                {virtual.items.map(({ index, key, gap, measure: rowRef }) => {
-                  const line = lines[index];
-                  if (!line) return null;
-                  const { resource, depth, count } = line;
-                  const isActive = index === activeRow;
-                  const shared = {
-                    ...{ role: "row", "data-row": index, "aria-rowindex": index + 2, ref: rowRef },
-                    style: { marginTop: gap || undefined },
-                  };
-                  const inset =
-                    depth > 0 ? { paddingInlineStart: `${0.75 + depth}rem` } : undefined;
-                  if (count !== null) {
-                    const isFolded = folded.includes(resource.id);
-                    return (
-                      <div
-                        key={key}
-                        {...shared}
-                        data-slot="resource-scheduler-group"
-                        className="relative z-[6] border-border border-b bg-muted last:border-b-0"
-                      >
-                        <div
-                          role="rowheader"
-                          aria-colindex={1}
-                          aria-colspan={axis.units.length + 1}
-                          data-slot="resource-scheduler-group-head"
-                          className="sticky start-0 z-10 w-[calc(100cqi-1rem)]"
-                        >
-                          <button
-                            type="button"
-                            aria-expanded={!isFolded}
-                            tabIndex={isActive ? 0 : -1}
-                            data-slot="resource-scheduler-fold"
-                            onClick={() => fold(resource.id, !isFolded)}
-                            className={cn(
-                              "flex min-h-8 w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-1.5 px-3 py-1 text-start font-medium text-xs",
-                              ring,
-                              "focus-visible:ring-inset",
-                            )}
-                            style={inset}
-                          >
-                            <ChevronRightIcon
-                              aria-hidden="true"
-                              data-slot="resource-scheduler-chevron"
-                              className={cn(
-                                "size-4 shrink-0 text-muted-foreground transition-transform duration-150 motion-reduce:transition-none",
-                                isFolded ? "rtl:rotate-180" : "rotate-90",
-                              )}
-                            />
-                            <span
-                              data-slot="resource-scheduler-group-label"
-                              className="wrap-anywhere min-w-0"
-                            >
-                              <bdi>{resource.label}</bdi>
-                            </span>
-                            <span
-                              data-slot="resource-scheduler-group-count"
-                              className="text-muted-foreground tabular-nums"
-                            >
-                              {new Intl.NumberFormat(locale).format(count)}
-                            </span>
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  }
-                  const booked = rows.eventsOf(resource.id);
-                  const total = renderTotal?.(resource, {
-                    ...{ events: booked, minutes: bookedMinutes(booked, axis) },
-                  });
-                  return (
-                    <div
-                      key={key}
-                      {...shared}
-                      data-slot="resource-scheduler-row"
-                      className="flex border-border border-b last:border-b-0 @max-[40rem]/resource-scheduler:flex-col"
-                    >
-                      <div
-                        role="rowheader"
-                        aria-colindex={1}
-                        data-slot="resource-scheduler-name"
-                        className={cn(
-                          names,
-                          "flex items-center gap-2.5 px-3 py-1.5 @max-[40rem]/resource-scheduler:w-[calc(100cqi-1rem)] @max-[40rem]/resource-scheduler:pb-0",
-                        )}
-                        style={inset}
-                      >
-                        {renderResource?.(resource) ?? (
-                          <>
-                            {resource.media && (
-                              <span
-                                aria-hidden="true"
-                                data-slot="resource-scheduler-media"
-                                className="flex shrink-0 items-center"
-                              >
-                                {resource.media}
-                              </span>
-                            )}
-                            <span data-slot="resource-scheduler-words" className="min-w-0 flex-1">
-                              <span
-                                data-slot="resource-scheduler-label"
-                                className="wrap-anywhere block font-medium text-sm leading-5"
-                              >
-                                <bdi>{resource.label}</bdi>
-                              </span>
-                              {resource.description && (
-                                <span
-                                  data-slot="resource-scheduler-description"
-                                  className="wrap-anywhere block text-muted-foreground text-xs"
-                                >
-                                  <bdi>{resource.description}</bdi>
-                                </span>
-                              )}
-                            </span>
-                          </>
-                        )}
-                        {total != null && total !== false && (
-                          <span
-                            data-slot="resource-scheduler-total"
-                            className="ms-auto shrink-0 text-muted-foreground text-xs tabular-nums"
-                          >
-                            {total}
-                          </span>
-                        )}
-                      </div>
-                      <Cells
-                        scheduler={scheduler}
-                        resource={resource}
-                        layout={rows.layoutOf(resource.id)}
-                        active={isActive ? activeUnit : null}
-                      />
-                    </div>
-                  );
-                })}
                 {lines.length === 0 && !isSkeleton && (
                   <div role="row" aria-rowindex={2} data-slot="resource-scheduler-empty">
                     <div
@@ -1422,7 +1497,7 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
                       />
                     </div>
                   ))}
-              </div>
+              </Rows>
               {nowPlace !== null && lines.length > 0 && (
                 <div
                   aria-hidden="true"
@@ -1439,14 +1514,13 @@ export const ResourceScheduler = forwardRef<HTMLDivElement, ResourceSchedulerPro
             </div>
           </div>
         </div>
-        {forAll.some(({ label }) => label) && (
+        {legend.length > 0 && (
           <ul
             aria-label={words.background}
             data-slot="resource-scheduler-legend"
             className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 border-border border-t px-3 py-2 text-muted-foreground text-xs"
           >
-            {forAll.map(({ key, bar, label, tone = "default" }) => {
-              if (!label) return null;
+            {legend.map(({ key, bar, label, tone = "default" }) => {
               const { startDate, endDate } = eventSpan(bar.event, zone);
               const parts = { day: "numeric", month: "short" } as const;
               const when =

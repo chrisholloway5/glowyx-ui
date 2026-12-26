@@ -201,8 +201,6 @@ export default {
     "booking calendar",
     "dispatch board",
     "resource timeline",
-    "capacity",
-    "tape chart",
   ],
   imports: [
     "EventCalendar",
@@ -333,7 +331,7 @@ export function Rota() {
   accessibility:
     "It is a grid with one stop for Tab. Each cell is named by its row, its day, what lies behind it and how many events it has, and an event is in the cell in which it begins. The number of rows and columns is given, also of those that aren't in the page. While an event is moved, its day and its row are said, and the reason where it can't be. What a drag does can be done with keys and with fields. Holidays have their names in a list below the grid, so that colour isn't all there is.",
   size: {
-    limit: 9900,
+    limit: 10_600,
     why: "It draws two directions of a grid only near the view, has three scales with their heads, groups, backgrounds and nights, keeps the day in place when the scale changes, and has the panel to move without dragging.",
   },
   motion:
