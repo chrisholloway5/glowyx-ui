@@ -17,10 +17,10 @@ Wickersloe doesn't exist, and nor do its street, its town and its suppliers. In 
 2. **Hours and holidays:** `content/house.ts`, at the top. They decide what can be booked and ordered, and search engines read them too. A holiday that comes each year goes into `everyYear`, and one that moves into `once`.
 3. **Tables:** the same file says how many tables have how many chairs, how long a table is taken, and how far ahead people can book.
 4. **The card:** below that, each dish with its price, what is in it of the fourteen allergens, and whether it goes home. A dish with `home` can be ordered, with the sizes and extras that you name there. Write `contains: []` only where the kitchen has said that none of them are in it.
-5. **What goes home:** `kitchen` in the same file has the minutes for cooking and driving, the price of a delivery, where you drive, and the tips to choose from.
+5. **What goes home:** `kitchen` in the same file has the minutes for cooking and driving, the price of a delivery, where you drive, how many of one dish an order can have, and the tips to choose from.
 6. **Evenings:** `content/evenings.ts`. Each has a rule, such as the last Thursday of a month, and the pages show its next dates by themselves. One with `wholeHouse` takes every table, so nobody can book the card for then.
 7. **Where things come from:** `content/larder.ts`.
-8. **All other words:** `content/words.ts`, page by page.
+8. **All other words:** `content/words.ts`, page by page. For a site in another language, change `locale` in `money` in `content/house.ts` first: the days, the dates, the prices and the `lang` of every page follow. Then translate the files in `content/` and the two that points 11 and 12 name. The components bring words of their own, such as “Open now” and “Remove”. They are English until you give them yours, as `labels` where they stand in `components/`.
 9. **Look:** `content/look.ts` names the settings, and `app/look.css` has their colours, corners and typefaces. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes a new one for you. A new colour goes into two more places by hand: `colour` in `content/site.ts`, for the pictures beside shared links and the bar on a phone, and `app/icon.svg`. The lamp is drawn in `components/lamp.tsx`.
 10. **Night first:** the site begins by lamplight, and the lamp is the switch. Take `defaultMode` out of `app/layout.tsx`, and the visitor's device decides how it begins.
 11. **Terms and privacy:** `components/legal-page/legal-page-data.tsx` and `content/privacy.tsx`. Both are samples for a house that doesn't exist, and a notice above each says so. They show how such a text can be built. They are no legal advice, and nobody has checked whether they are enough anywhere. Put your own in their place, have a lawyer read them, and then empty `notices`, which stands in the first of the two files.
@@ -43,6 +43,8 @@ Those for phones are called `table-phone-dark.webp` and so on. Other sizes go in
 Both work as they stand: tables run out, a booking can be moved and given back by its link, and an order adds up. But nobody hears of them, and every page that asks for something says so. In `lib/server.ts` stand six functions, `findTables`, `bookTable`, `findBooking`, `cancelBooking`, `placeOrder` and `findOrder`. Put a request to your server into each, and then delete `isPretend`.
 
 - On your server, work out tables and prices once more: `openTimes` and `freeTimes` in `lib/tables.ts` and `sumsOf` in `lib/orders.ts` run there too. What a browser sends can be changed by whoever sends it.
+- Whoever has the code of a booking or an order sees it, name and note included. Make codes that nobody can guess, as `newCode` does, and answer only a few wrong ones a minute.
+- When your server can't answer, let the function throw. The page says so then, and offers to try again. `null` means that there is no such booking.
 - The other guests who take tables in the sample are made up in the same file, in `others`. Take them out with the rest.
 - Once `isPretend` is gone, the form of a booking says that its link comes by mail. Your server has to send that.
 - An order is paid at the door. To take money before, `components/order-checkout.tsx` has the button for it.
