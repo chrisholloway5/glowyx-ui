@@ -218,7 +218,8 @@ export function Wordmark({ name, short = name, look = "filled", reveals = true }
           { "--long": long.height, "--short": (isShorter ? other : long).height } as CSSProperties
         }
         className={cn(
-          "[--high:calc(98.5cqi*var(--long))] @max-2xl/name:[--high:calc(98.5cqi*var(--short))]",
+          // Two pixels more, as browsers put a line of letters on a whole one.
+          "[--high:calc(98.5cqi*var(--long)+2px)] @max-2xl/name:[--high:calc(98.5cqi*var(--short)+2px)]",
           // Twice as high, with the upper half cut off: so much way has what sticks to the window's foot. A
           // padding would be no way for it.
           reveals &&

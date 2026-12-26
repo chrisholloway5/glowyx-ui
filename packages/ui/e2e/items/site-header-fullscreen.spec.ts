@@ -6,12 +6,6 @@ const piece = { id: "site-header-fullscreen", show: "block" };
 const menuButton = (page: Page) => page.getByRole("button", { name: "Menu" });
 const stage = (page: Page) => page.getByRole("dialog", { name: "Menu" });
 
-/** Safari goes to links only with this one. */
-const tab = (page: Page) =>
-  page.keyboard.press(
-    page.context().browser()?.browserType().name() === "webkit" ? "Alt+Tab" : "Tab",
-  );
-
 const open = async (page: Page) => {
   await menuButton(page).click();
   await expect(stage(page)).toBeVisible();
@@ -63,12 +57,12 @@ test("the button that closes lies exactly over the one that opens, in any langua
 
 test("the focus stays in the stage, and Escape and Back give it back to the button", {
   tag: "@engines",
-}, async ({ page }) => {
+}, async ({ page, browserName }) => {
   await openPiece(page, piece);
   await open(page);
   const reached = new Set<string>();
   for (let step = 0; step < 14; step++) {
-    await tab(page);
+    await page.keyboard.press("Tab");
     const where = await page.evaluate(() => {
       const { activeElement } = document;
       if (!activeElement?.closest("[role=dialog]")) return "outside";
@@ -77,7 +71,9 @@ test("the focus stays in the stage, and Escape and Back give it back to the butt
     reached.add(where);
   }
   expect([...reached]).not.toContain("outside");
-  expect([...reached]).toEqual(expect.arrayContaining(["#work", "#contact", "#letter", "Close"]));
+  // Safari's Tab leaves links out unless people set it otherwise, and no key reaches one in Playwright's WebKit.
+  const links = browserName === "webkit" ? [] : ["#work", "#contact", "#letter"];
+  expect([...reached]).toEqual(expect.arrayContaining(["Close", ...links]));
   await page.keyboard.press("Escape");
   await expect(stage(page)).toHaveCount(0);
   await expect(menuButton(page)).toBeFocused();
@@ -155,7 +151,9 @@ test("a picture belongs to the link under the pointer or with the focus, on wide
       .locator("[aria-hidden=true] > div")
       .evaluateAll((all) => all.findIndex((one) => getComputedStyle(one).opacity === "1"));
   await expect.poll(shown).toBe(0);
-  await tab(page);
+  await stage(page)
+    .getByRole("link", { name: /^Services/ })
+    .focus();
   await expect.poll(shown).toBe(1);
   await stage(page).getByRole("link", { name: /^Jobs/ }).hover();
   await expect.poll(shown).toBe(3);
