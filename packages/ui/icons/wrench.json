@@ -3,11 +3,5 @@
   "title": "Wrench",
   "category": "tools",
   "tags": ["spanner", "repair", "maintenance", "fix", "tool"],
-  "shapes": [
-    {
-      "role": "body",
-      "path": "M10 1.25A5.5 5.5 0 0 0 9.75 11.25V22.5a2.25 2.25 0 0 0 4.5 0V11.25A5.5 5.5 0 0 0 14 1.25V5.25a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z",
-      "turn": 45
-    }
-  ]
+  "shapes": [{ "part": "wrench" }]
 }

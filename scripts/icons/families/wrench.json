@@ -1,0 +1,8 @@
+{
+  "id": "wrench",
+  "title": "Wrench",
+  "category": "tools",
+  "names": ["repair", "maintenance"],
+  "shapes": [{ "part": "wrench" }],
+  "badges": ["plus", "check", "x", "alert", "pencil", "minus", "zap", "search", "sync"]
+}

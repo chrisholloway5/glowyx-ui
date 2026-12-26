@@ -1,0 +1,14 @@
+{
+  "id": "wrench-plus",
+  "title": "Wrench with plus",
+  "category": "tools",
+  "tags": [
+    "add repair",
+    "new repair",
+    "create repair",
+    "extra repair",
+    "add maintenance",
+    "new maintenance"
+  ],
+  "shapes": [{ "part": "wrench" }, { "part": "badge-plus" }]
+}
