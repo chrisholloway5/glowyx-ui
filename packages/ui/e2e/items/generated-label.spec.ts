@@ -91,7 +91,9 @@ test("who selects everything gets the text without the labels", async ({ page })
 
 test("a long sentence breaks its line within a narrow column @engines", async ({ page }) => {
   await open(page, "Narrow");
-  for (const label of await page.locator("[data-slot=generated-label]").all()) {
+  const sentences = page.locator("[data-slot=generated-label][data-variant=sentence]");
+  await expect(sentences).toHaveCount(2);
+  for (const label of await sentences.all()) {
     expect((await boxOf(label)).width).toBeLessThanOrEqual(220);
     for (const child of await label.locator("*").all()) {
       const { x, width } = await boxOf(child);
@@ -99,6 +101,18 @@ test("a long sentence breaks its line within a narrow column @engines", async ({
     }
   }
   expect((await boxOf(part(page, "words").first())).height).toBeGreaterThanOrEqual(40);
+});
+
+test("a long word of your own is cut in the tag, with its state and the way back whole @engines", async ({
+  page,
+}) => {
+  await open(page, "Narrow");
+  const label = page.locator("[data-slot=generated-label][data-variant=text]");
+  for (const name of ["tag", "mark", "revert"]) {
+    const { x, width } = await boxOf(label.locator(`[data-slot=generated-label-${name}]`));
+    expect(x + width, name).toBeLessThanOrEqual(220.5);
+    expect(width, name).toBeGreaterThan(10);
+  }
 });
 
 test("the surface has no light in a wireframe @engines", async ({ page }) => {

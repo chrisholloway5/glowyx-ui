@@ -196,7 +196,13 @@ export const GeneratedLabel = forwardRef<HTMLElement, GeneratedLabelProps>(funct
     </>
   ) : (
     <>
-      {variant === "icon" ? spark : <span aria-hidden="true">{label ?? "AI"}</span>}
+      {variant === "icon" ? (
+        spark
+      ) : (
+        <span aria-hidden="true" data-slot="generated-label-text" className="min-w-0 truncate">
+          {label ?? "AI"}
+        </span>
+      )}
       {state !== "generated" && (
         <Mark
           aria-hidden="true"
@@ -220,7 +226,11 @@ export const GeneratedLabel = forwardRef<HTMLElement, GeneratedLabelProps>(funct
         "relative inline-flex min-w-0 items-start rounded-xs text-start text-muted-foreground [&>svg]:mt-0.5 [&>svg]:shrink-0",
         sentences[size],
       )
-    : cn("relative py-0", tags[size], isEdited ? "text-muted-foreground" : "border-transparent");
+    : cn(
+        "relative min-w-0 shrink py-0",
+        tags[size],
+        isEdited ? "text-muted-foreground" : "border-transparent",
+      );
 
   return usePart(
     "span",

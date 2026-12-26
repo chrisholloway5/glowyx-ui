@@ -53,6 +53,7 @@ import articleDataItem from "../content/items/article-data.ts";
 import articlePartsItem from "../content/items/article-parts.ts";
 import aspectRatioItem from "../content/items/aspect-ratio.ts";
 import asyncComboboxItem from "../content/items/async-combobox.ts";
+import attachmentItem from "../content/items/attachment.ts";
 import audioPeaksItem from "../content/items/audio-peaks.ts";
 import audioPlayerItem from "../content/items/audio-player.ts";
 import audioRecorderItem from "../content/items/audio-recorder.ts";
@@ -537,6 +538,7 @@ import freeShippingMeterItem from "../content/items/free-shipping-meter.ts";
 import funnelChartItem from "../content/items/funnel-chart.ts";
 import funnelChartStepsItem from "../content/items/funnel-chart-steps.ts";
 import generatedImageItem from "../content/items/generated-image.ts";
+import generatedLabelItem from "../content/items/generated-label.ts";
 import geoProjectionItem from "../content/items/geo-projection.ts";
 import giftOptionsItem from "../content/items/gift-options.ts";
 import globeLandItem from "../content/items/globe-land.ts";
@@ -548,6 +550,7 @@ import graphDataItem from "../content/items/graph-data.ts";
 import gridItem from "../content/items/grid.ts";
 import gridLoaderItem from "../content/items/grid-loader.ts";
 import gridPatternItem from "../content/items/grid-pattern.ts";
+import handFocusOnItem from "../content/items/hand-focus-on.ts";
 import headingItem from "../content/items/heading.ts";
 import heatmapItem from "../content/items/heatmap.ts";
 import heatmapValuesItem from "../content/items/heatmap-values.ts";
@@ -1018,6 +1021,7 @@ import themeScopeContextItem from "../content/items/theme-scope-context.ts";
 import themeScriptItem from "../content/items/theme-script.ts";
 import themeSettingsItem from "../content/items/theme-settings.ts";
 import themeToggleItem from "../content/items/theme-toggle.ts";
+import thinkingIndicatorItem from "../content/items/thinking-indicator.ts";
 import tidyTextItem from "../content/items/tidy-text.ts";
 import tileMapItem from "../content/items/tile-map.ts";
 import tileMapLayoutsItem from "../content/items/tile-map-layouts.ts";
@@ -1724,11 +1728,13 @@ export const items = listOf(
   agentQuestionItem,
   agentRunListItem,
   agentScreenItem,
+  attachmentItem,
   chatNoticeItem,
   conversationItem,
   conversationListItem,
   conversationMarkerItem,
   generatedImageItem,
+  generatedLabelItem,
   linkGuardItem,
   maskPainterItem,
   messageItem,
@@ -1747,6 +1753,7 @@ export const items = listOf(
   responseComparisonItem,
   sourcesItem,
   streamingTextItem,
+  thinkingIndicatorItem,
   toolApprovalItem,
   toolCallItem,
   toolPickerItem,
@@ -2276,6 +2283,7 @@ export const items = listOf(
   glowItem,
   gradientCssItem,
   graphDataItem,
+  handFocusOnItem,
   heatmapValuesItem,
   heroPartsItem,
   hierarchyDataItem,

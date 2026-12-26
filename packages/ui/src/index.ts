@@ -1399,6 +1399,22 @@ export {
   type AsyncComboboxProps,
 } from "./components/ui/async-combobox.js";
 export {
+  Attachment,
+  AttachmentInfo,
+  type AttachmentInfoProps,
+  type AttachmentLabels,
+  AttachmentList,
+  type AttachmentListOwnProps,
+  type AttachmentListProps,
+  AttachmentMedia,
+  type AttachmentMediaProps,
+  type AttachmentOwnProps,
+  type AttachmentProps,
+  AttachmentRemove,
+  type AttachmentRemoveOwnProps,
+  type AttachmentRemoveProps,
+} from "./components/ui/attachment.js";
+export {
   AudioPlayer,
   type AudioPlayerLabels,
   type AudioPlayerOwnProps,
@@ -2942,6 +2958,18 @@ export {
   type GeneratedImageOwnProps,
   type GeneratedImageProps,
 } from "./components/ui/generated-image.js";
+export {
+  GeneratedLabel,
+  GeneratedLabelContent,
+  type GeneratedLabelContentOwnProps,
+  type GeneratedLabelContentProps,
+  type GeneratedLabelLabels,
+  type GeneratedLabelOwnProps,
+  type GeneratedLabelProps,
+  GeneratedSurface,
+  type GeneratedSurfaceOwnProps,
+  type GeneratedSurfaceProps,
+} from "./components/ui/generated-label.js";
 export {
   GiftOptions,
   type GiftOptionsLabels,
@@ -5753,6 +5781,11 @@ export {
   type ThemeToggleOwnProps,
   type ThemeToggleProps,
 } from "./components/ui/theme-toggle.js";
+export {
+  ThinkingIndicator,
+  type ThinkingIndicatorOwnProps,
+  type ThinkingIndicatorProps,
+} from "./components/ui/thinking-indicator.js";
 export {
   TimeField,
   type TimeFieldLabels,

@@ -25,7 +25,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 
 | | Released | Ready for 0.3.0 | Goal | Planned for |
 |:---|---:|---:|---:|:---|
-| **React components**, with sections and pages to copy | 417 | 573 | 2,000 or more | 0.6.0 |
+| **React components**, with sections and pages to copy | 417 | 576 | 2,000 or more | 0.6.0 |
 | **Whole templates**: a finished website or app to start from | 0 | 0 | 10 or more | 0.3.0 |
 | **Icons**, each in five styles and counted once | 1,245 | 1,245 | 10,000 or more | 0.5.0 |
 | **Fonts** | 130 | 130 | 500 or more | 0.3.0 |
@@ -161,18 +161,18 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [x] **Help inside an app:** a search for every page and command, a list of the keyboard shortcuts, a help panel, and a corner that shows what is still running.
 - [x] **Movement:** more icons that move, signs that something is loading, and a button that stops everything moving on a page.
 
-**Ready so far, and not released yet: 156 more React components, 8 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
+**Ready so far, and not released yet: 159 more React components, 8 more CSS variables and 2 more hooks.** Until it is out, `npm install glowyx-ui` gives you 0.2.1.
 
 | In 0.3.0 | In all | New | What they are |
 |:---|---:|---:|:---|
-| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 555 | 139 | Each with a live preview, its code, its props and accessibility notes |
-| The same in every variant, size and state | 26,768 | 6,584 | Every combination that you can ask for with props |
+| [Components, charts, effects and animated icons](https://glowyx-ui.com/docs/components/) | 558 | 142 | Each with a live preview, its code, its props and accessibility notes |
+| The same in every variant, size and state | 26,899 | 6,715 | Every combination that you can ask for with props |
 | [Hooks](https://glowyx-ui.com/docs/hooks/) | 104 | 2 | Among the new ones: useEventDrag, useRouterLinks |
 | [Sections](https://glowyx-ui.com/docs/blocks/) | 18 | 17 | Parts of a page and whole pages, to copy |
 | [CSS variables to set](https://glowyx-ui.com/docs/variables/) | 644 | 8 | Colours, sizes, corners, shadows and motion, for the whole theme or for one component |
 
 <details>
-<summary>The 555 by group</summary>
+<summary>The 558 by group</summary>
 
 | Group | In all | New | Among the new ones |
 |:---|---:|---:|:---|
@@ -189,7 +189,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 | [Background effects](https://glowyx-ui.com/docs/categories/background-effects/) | 7 | 1 | Pause Motion |
 | [Interactive effects](https://glowyx-ui.com/docs/categories/interactive-effects/) | 26 | 3 | Preview List, Scroll Stage, Floating Reactions |
 | [Animated icons](https://glowyx-ui.com/docs/categories/icons/) | 33 | 13 | Level Icons, Cart Fill Icon, Animated Alerts, Animated Arrows, Animated Actions, Cloud State Icon |
-| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 34 | 12 | Tool Call, Agent Question, Reasoning, Chat Notice, Agent Screen, Conversation |
+| [Chat and AI](https://glowyx-ui.com/docs/categories/ai/) | 37 | 15 | Tool Call, Attachment, Agent Question, Reasoning, Chat Notice, Agent Screen |
 | [Commerce](https://glowyx-ui.com/docs/categories/commerce/) | 45 | 13 | Cart, Voucher, Product Grid, Review Form, Address Form, Store Credit |
 | [Typography](https://glowyx-ui.com/docs/categories/typography/) | 16 | 5 | Blockquote, Text, Heading, Icon Text, Inline Code |
 

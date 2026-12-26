@@ -180,6 +180,10 @@
       "types": "./dist/components/ui/async-combobox.d.ts",
       "default": "./dist/components/ui/async-combobox.js"
     },
+    "./attachment": {
+      "types": "./dist/components/ui/attachment.d.ts",
+      "default": "./dist/components/ui/attachment.js"
+    },
     "./audio-peaks": {
       "types": "./dist/lib/audio-peaks.d.ts",
       "default": "./dist/lib/audio-peaks.js"
@@ -1103,6 +1107,10 @@
     "./generated-image": {
       "types": "./dist/components/ui/generated-image.d.ts",
       "default": "./dist/components/ui/generated-image.js"
+    },
+    "./generated-label": {
+      "types": "./dist/components/ui/generated-label.d.ts",
+      "default": "./dist/components/ui/generated-label.js"
     },
     "./geo-projection": {
       "types": "./dist/lib/geo-projection.d.ts",
@@ -2523,6 +2531,10 @@
     "./theme-toggle": {
       "types": "./dist/components/ui/theme-toggle.d.ts",
       "default": "./dist/components/ui/theme-toggle.js"
+    },
+    "./thinking-indicator": {
+      "types": "./dist/components/ui/thinking-indicator.d.ts",
+      "default": "./dist/components/ui/thinking-indicator.js"
     },
     "./tidy-text": {
       "types": "./dist/lib/tidy-text.d.ts",

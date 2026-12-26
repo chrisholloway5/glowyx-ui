@@ -5582,6 +5582,18 @@
       ]
     },
     {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file in a prompt or a message, with its picture, its upload and a way out.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "chat-notice",
       "type": "registry:ui",
       "title": "Chat Notice",
@@ -5637,6 +5649,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/generated-image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "generated-label",
+      "type": "registry:ui",
+      "title": "Generated Label",
+      "description": "Marks what a machine wrote, explains how it came about, and can put it back.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/generated-label.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5853,6 +5877,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/streaming-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thinking-indicator",
+      "type": "registry:ui",
+      "title": "Thinking Indicator",
+      "description": "Says what the assistant is doing right now, and for how long, until the answer comes.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/thinking-indicator.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12886,6 +12922,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/graph-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "hand-focus-on",
+      "type": "registry:lib",
+      "title": "Hand Focus On",
+      "description": "Gives the focus to what follows when the box that holds it goes.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/hand-focus-on.ts",
           "type": "registry:lib"
         }
       ]

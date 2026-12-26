@@ -67,6 +67,11 @@ export const Narrow = () => (
       reviewedAt="2026-12-12T09:30:00Z"
     />
     <GeneratedLabel variant="sentence" state="edited" onRevert={() => {}} />
+    <GeneratedLabel
+      label="Mit künstlicher Intelligenz geschrieben"
+      state="edited"
+      onRevert={() => {}}
+    />
   </div>
 );
 
