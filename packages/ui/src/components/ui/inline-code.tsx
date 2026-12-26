@@ -83,7 +83,7 @@ export const Code = forwardRef<HTMLElement, CodeProps>(function Code(
       // Its own line is lower than that of any text style, so that it never pushes the text's lines apart.
       "font-[number:inherit] leading-[1.2]",
       // Never one name alone: browsers make text in a bare `monospace` smaller, by a rule from the nineties.
-      "[font-family:var(--glowyx-font-mono,var(--font-mono,ui-monospace)),ui-monospace,monospace] [font-size-adjust:0.53]",
+      "[font-family:var(--glowyx-font-mono,var(--font-mono,ui-monospace,monospace)),ui-monospace,monospace] [font-size-adjust:0.53]",
       // What people have to type is shown sign by sign: != stays two, and no line adds a hyphen.
       "normal-case hyphens-none [font-variant-ligatures:none]",
       wrap === "none" ? "whitespace-pre" : "wrap-anywhere min-w-0 whitespace-pre-wrap",
