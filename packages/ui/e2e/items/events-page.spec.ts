@@ -121,7 +121,7 @@ test("puts all dates of an event under it, and counts no cancelled one", { tag }
   await page.getByRole("radio", { name: "By event" }).click();
   await expect(row(page, "repair")).toHaveCount(1);
   await row(page, "repair")
-    .getByRole("button", { name: /more: Repair café$/ })
+    .getByRole("button", { name: /more ?: Repair café$/ })
     .click();
   await expect(row(page, "repair").getByRole("listitem").nth(4)).toBeFocused();
 });

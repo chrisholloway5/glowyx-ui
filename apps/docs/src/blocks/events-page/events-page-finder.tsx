@@ -124,6 +124,7 @@ export function EventsPageFinder({
   const now = at === null ? clock : epochOf(at);
   const [more, setMore] = useState(0);
   const [isOpen, setOpen] = useState(false);
+  const [jumps, setJumps] = useState(0);
   const list = useRef<HTMLDivElement>(null);
   const Heading = `h${Math.min(headingLevel, 6)}` as "h2";
   const today = now === null ? null : todayIn(zone, now);
@@ -153,6 +154,12 @@ export function EventsPageFinder({
     }
     grown.current = more;
   }, [more, first]);
+
+  // Beside a long list the calendar stays where it is, so the list comes back to its top. Only once the new
+  // one is there: what goes from above it moves the page in a browser that doesn't make up for it.
+  useEffect(() => {
+    if (jumps > 0) list.current?.scrollIntoView({ block: "start" });
+  }, [jumps]);
 
   if (now === null || today === null || state !== "ready") {
     return state === "failed" ? (
@@ -203,9 +210,7 @@ export function EventsPageFinder({
   };
   const goTo = (value: PlainDate | null) => {
     change({ day: value === today ? null : value, when: null });
-    // Beside a long list the calendar stays where it is, so the list comes back to its top.
-    const box = list.current?.getBoundingClientRect();
-    if (box && box.top < 0) list.current?.scrollIntoView({ block: "start" });
+    if ((list.current?.getBoundingClientRect().top ?? 0) < 0) setJumps(jumps + 1);
   };
   const clear = () => change({ when: null, day: null, free: false, kind: [], place: "", need: [] });
 
