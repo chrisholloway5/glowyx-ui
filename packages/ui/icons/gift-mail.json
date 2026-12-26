@@ -1,0 +1,17 @@
+{
+  "id": "gift-mail",
+  "title": "Gift with envelope",
+  "category": "offers",
+  "tags": [
+    "present by mail",
+    "email present",
+    "present newsletter",
+    "send present by post",
+    "gift by mail",
+    "email gift"
+  ],
+  "shapes": [{ "part": "gift" }, { "part": "badge-mail" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

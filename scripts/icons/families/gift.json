@@ -1,0 +1,75 @@
+{
+  "id": "gift",
+  "title": "Gift",
+  "category": "commerce",
+  "names": ["present", "gift"],
+  "shapes": [{ "part": "gift" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "mail",
+    "minus",
+    "search",
+    "zap",
+    "clock",
+    "music",
+    "star",
+    "leaf",
+    "heart"
+  ],
+  "own": {
+    "plus": { "category": "offers" },
+    "check": { "category": "offers" },
+    "x": { "category": "offers" },
+    "alert": {
+      "category": "offers",
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "mail": {
+      "category": "offers",
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "minus": { "category": "offers" },
+    "search": { "category": "offers" },
+    "zap": { "category": "offers" },
+    "clock": {
+      "category": "offers",
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "music": { "category": "offers" },
+    "star": {
+      "category": "offers",
+      "tags": [
+        "giveaway",
+        "favorite present",
+        "featured present",
+        "best present",
+        "rate present",
+        "favorite gift",
+        "win",
+        "contest",
+        "prize"
+      ]
+    },
+    "leaf": {
+      "category": "offers",
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "heart": {
+      "category": "offers",
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    }
+  }
+}
