@@ -155,4 +155,16 @@ describe("findText", () => {
     ]);
     expect(performance.now() - began).toBeLessThan(1000);
   });
+
+  it("goes on with the next word when a place is in the middle of one", () => {
+    const segments = Object.getPrototypeOf(new Intl.Segmenter().segment("")) as Intl.Segments;
+    const asked = vi.spyOn(segments, "containing");
+    const text = `${"à".repeat(10_000)} à, àà`;
+    const places = findText(text, "à", { wholeWords: true });
+    const times = asked.mock.calls.length;
+    asked.mockRestore();
+    expect(places).toEqual([{ start: 10_001, end: 10_002, term: "à" }]);
+    // Not once for each of the letters.
+    expect(times).toBeLessThan(50);
+  });
 });
