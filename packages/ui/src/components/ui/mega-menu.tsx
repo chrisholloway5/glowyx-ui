@@ -487,16 +487,11 @@ export const MegaMenuTabs = forwardRef<HTMLElement, MegaMenuTabsProps>(function 
   });
   useEffect(() => () => clearTimeout(rest.current), []);
 
-  // A section that closes with the focus in it would drop it. Its button takes it, without a scroll.
+  // A section that closes with the focus in it would drop it. Its button, just before it, takes it.
   const measure = useRef<HTMLDivElement>(null);
   useIsomorphicLayoutEffect(() => {
-    const section = measure.current?.querySelector(
-      "[data-slot=mega-menu-section][hidden]:focus-within",
-    );
-    const button = section?.parentElement?.querySelector<HTMLElement>(
-      "[data-slot=mega-menu-trigger]",
-    );
-    button?.focus({ preventScroll: true });
+    const section = measure.current?.querySelector("[role=group][hidden]:focus-within");
+    (section?.previousElementSibling as HTMLElement | undefined)?.focus({ preventScroll: true });
   }, [open]);
   const onPointerMove = (event: PointerEvent<HTMLElement>, value: string) => {
     const { currentTarget: button, clientX: x } = event;

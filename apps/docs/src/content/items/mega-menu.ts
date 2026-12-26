@@ -213,7 +213,7 @@ export default {
   motion:
     "The panel glides and changes its size as in Navigation Menu, when a section opens too. With reduced motion it is there at once.",
   size: {
-    limit: 3_600,
-    why: "Seven parts, with sections that let the mouse pass and that become a list in a narrow panel.",
+    limit: 3_700,
+    why: "Seven parts, with sections that let the mouse pass, keep the focus and become a list in a narrow panel.",
   },
 } as const satisfies Item;

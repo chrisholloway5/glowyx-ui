@@ -1570,6 +1570,7 @@ export {
   type AvatarUploadOwnProps,
   type AvatarUploadProps,
 } from "./components/ui/avatar-upload.js";
+export { BackLink, type BackLinkOwnProps, type BackLinkProps } from "./components/ui/back-link.js";
 export {
   BackToTop,
   type BackToTopOwnProps,
@@ -3751,6 +3752,29 @@ export {
   type MediaSpeedOwnProps,
   type MediaSpeedProps,
 } from "./components/ui/media-player-options.js";
+export {
+  MegaMenuColumn,
+  type MegaMenuColumnOwnProps,
+  type MegaMenuColumnProps,
+  MegaMenuFeature,
+  type MegaMenuFeatureOwnProps,
+  type MegaMenuFeatureProps,
+  MegaMenuFooter,
+  type MegaMenuFooterProps,
+  MegaMenuHeading,
+  type MegaMenuHeadingOwnProps,
+  type MegaMenuHeadingProps,
+  MegaMenuLink,
+  type MegaMenuLinkOwnProps,
+  type MegaMenuLinkProps,
+  MegaMenuPanel,
+  type MegaMenuPanelOwnProps,
+  type MegaMenuPanelProps,
+  MegaMenuTabs,
+  type MegaMenuTabsItem,
+  type MegaMenuTabsOwnProps,
+  type MegaMenuTabsProps,
+} from "./components/ui/mega-menu.js";
 export {
   formatMention,
   type Mention,
@@ -6159,6 +6183,23 @@ export {
   type TagsInputTagProps,
   type TagsInputTagState,
 } from "./components/ui/tags-input.js";
+export {
+  TaskList,
+  TaskListGroup,
+  type TaskListGroupOwnProps,
+  type TaskListGroupProps,
+  TaskListItem,
+  type TaskListItemData,
+  type TaskListItemOwnProps,
+  type TaskListItemProps,
+  type TaskListLabels,
+  type TaskListOwnProps,
+  type TaskListProps,
+  type TaskListStatus,
+  TaskListSummary,
+  type TaskListSummaryOwnProps,
+  type TaskListSummaryProps,
+} from "./components/ui/task-list.js";
 export {
   TaskTray,
   type TaskTrayAction,

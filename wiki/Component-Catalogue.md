@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->594 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->597 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -14,7 +14,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Dates and times](#dates-and-times) (39) ·
 [Data display](#data-display) (50) ·
 [Media](#media) (31) ·
-[Navigation](#navigation) (39) ·
+[Navigation](#navigation) (42) ·
 [Layout](#layout) (21) ·
 [Overlays](#overlays) (24) ·
 [Feedback](#feedback) (43) ·
@@ -268,6 +268,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Accordion](https://glowyx-ui.com/docs/components/accordion/) | A stack of sections that each open to show more. |
 | [App Shell](https://glowyx-ui.com/docs/components/app-shell/) | The frame of an app: header, sidebar, page, details and footer in their places. |
+| [Back Link](https://glowyx-ui.com/docs/components/back-link/) | A link to the page above that brings back the list as people left it. |
 | [Back to Top](https://glowyx-ui.com/docs/components/back-to-top/) | A button that shows up on long pages and brings people back to the start. |
 | [Bottom Nav](https://glowyx-ui.com/docs/components/bottom-nav/) | The three to five main places of an app, at the bottom of a phone's screen. |
 | [Breadcrumbs](https://glowyx-ui.com/docs/components/breadcrumbs/) | The trail of pages that leads to the current one. |
@@ -277,6 +278,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Command Palette](https://glowyx-ui.com/docs/components/command-palette/) | Opens over an app at a key press to find a page or run a command. |
 | [Language Switcher](https://glowyx-ui.com/docs/components/language-switcher/) | Lets people read the same page in another language, each named in itself. |
 | [Load More](https://glowyx-ui.com/docs/components/load-more/) | Brings the next entries of a long list, by a button or as people reach the end. |
+| [Mega Menu](https://glowyx-ui.com/docs/components/mega-menu/) | Wide panels for a Navigation Menu: columns of links, a picture, a last row. |
 | [Menubar](https://glowyx-ui.com/docs/components/menubar/) | File, Edit, View: a row of menus for apps that work like a desktop program. |
 | [Mobile Nav](https://glowyx-ui.com/docs/components/mobile-nav/) | A website's navigation on a phone: a menu button and a panel with every link. |
 | [Nav Levels](https://glowyx-ui.com/docs/components/nav-levels/) | Goes through a deep navigation one level at a time, with a way back. |
@@ -301,6 +303,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Tab Nav](https://glowyx-ui.com/docs/components/tab-nav/) | Links that look like tabs, for the pages of one thing: overview, activity, settings. |
 | [Table of Contents](https://glowyx-ui.com/docs/components/table-of-contents/) | Lists a page's headings beside the text and marks the one being read. |
 | [Tabs](https://glowyx-ui.com/docs/components/tabs/) | Panels of content shown one at a time, chosen from a row of tabs. |
+| [Task List](https://glowyx-ui.com/docs/components/task-list/) | The parts of a long application, each a link with its state, done in any order. |
 | [Toolbar](https://glowyx-ui.com/docs/components/toolbar/) | A row of tools with one Tab stop, for editors, tables and canvases. |
 | [User Menu](https://glowyx-ui.com/docs/components/user-menu/) | The signed-in person's picture and name, with account, theme and sign out. |
 | [Wizard](https://glowyx-ui.com/docs/components/wizard/) | Leads through a long form one step at a time and checks each before the next. |

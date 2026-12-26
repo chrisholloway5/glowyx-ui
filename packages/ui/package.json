@@ -240,6 +240,10 @@
       "types": "./dist/components/ui/avatar-upload.d.ts",
       "default": "./dist/components/ui/avatar-upload.js"
     },
+    "./back-link": {
+      "types": "./dist/components/ui/back-link.d.ts",
+      "default": "./dist/components/ui/back-link.js"
+    },
     "./back-to-top": {
       "types": "./dist/components/ui/back-to-top.d.ts",
       "default": "./dist/components/ui/back-to-top.js"
@@ -1544,6 +1548,10 @@
       "types": "./dist/lib/media-time.d.ts",
       "default": "./dist/lib/media-time.js"
     },
+    "./mega-menu": {
+      "types": "./dist/components/ui/mega-menu.d.ts",
+      "default": "./dist/components/ui/mega-menu.js"
+    },
     "./mention-text": {
       "types": "./dist/components/ui/mention-text.d.ts",
       "default": "./dist/components/ui/mention-text.js"
@@ -2615,6 +2623,10 @@
     "./tags-input": {
       "types": "./dist/components/ui/tags-input.d.ts",
       "default": "./dist/components/ui/tags-input.js"
+    },
+    "./task-list": {
+      "types": "./dist/components/ui/task-list.d.ts",
+      "default": "./dist/components/ui/task-list.js"
     },
     "./task-status-icon": {
       "types": "./dist/components/icons/task-status-icon.d.ts",

@@ -75,6 +75,7 @@ import avatarInitialsItem from "../content/items/avatar-initials.ts";
 import avatarUploadItem from "../content/items/avatar-upload.ts";
 import axisRangeItem from "../content/items/axis-range.ts";
 import axisRangeMathItem from "../content/items/axis-range-math.ts";
+import backLinkItem from "../content/items/back-link.ts";
 import backToTopItem from "../content/items/back-to-top.ts";
 import backdropItem from "../content/items/backdrop.ts";
 import backgroundFrameItem from "../content/items/background-frame.ts";
@@ -1131,6 +1132,7 @@ import mediaPlayerOptionsItem from "../content/items/media-player-options.ts";
 import mediaStoreItem from "../content/items/media-store.ts";
 import mediaTextItem from "../content/items/media-text.ts";
 import mediaTimeItem from "../content/items/media-time.ts";
+import megaMenuItem from "../content/items/mega-menu.ts";
 import memberRulesItem from "../content/items/member-rules.ts";
 import mentionTextItem from "../content/items/mention-text.ts";
 import mentionsInputItem from "../content/items/mentions-input.ts";
@@ -1494,6 +1496,7 @@ import tabsSyncItem from "../content/items/tabs-sync.ts";
 import tabsVariantsItem from "../content/items/tabs-variants.ts";
 import tagItem from "../content/items/tag.ts";
 import tagsInputItem from "../content/items/tags-input.ts";
+import taskListItem from "../content/items/task-list.ts";
 import taskPartsItem from "../content/items/task-parts.ts";
 import taskStatusIconItem from "../content/items/task-status-icon.ts";
 import taskTrayItem from "../content/items/task-tray.ts";
@@ -1974,6 +1977,7 @@ export const items = listOf(
   waveformItem,
   accordionItem,
   appShellItem,
+  backLinkItem,
   backToTopItem,
   bottomNavItem,
   breadcrumbsItem,
@@ -1983,6 +1987,7 @@ export const items = listOf(
   commandPaletteItem,
   languageSwitcherItem,
   loadMoreItem,
+  megaMenuItem,
   menubarItem,
   mobileNavItem,
   navLevelsItem,
@@ -2007,6 +2012,7 @@ export const items = listOf(
   tabNavItem,
   tableOfContentsItem,
   tabsItem,
+  taskListItem,
   toolbarItem,
   userMenuItem,
   wizardItem,

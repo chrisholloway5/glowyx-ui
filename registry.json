@@ -2490,6 +2490,18 @@
       ]
     },
     {
+      "name": "back-link",
+      "type": "registry:ui",
+      "title": "Back Link",
+      "description": "A link to the page above that brings back the list as people left it.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/back-link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "back-to-top",
       "type": "registry:ui",
       "title": "Back to Top",
@@ -2593,6 +2605,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/load-more.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mega-menu",
+      "type": "registry:ui",
+      "title": "Mega Menu",
+      "description": "Wide panels for a Navigation Menu: columns of links, a picture, a last row.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/mega-menu.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2883,6 +2907,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "task-list",
+      "type": "registry:ui",
+      "title": "Task List",
+      "description": "The parts of a long application, each a link with its state, done in any order.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/task-list.tsx",
           "type": "registry:ui"
         }
       ]
