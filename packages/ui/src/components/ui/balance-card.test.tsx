@@ -129,7 +129,8 @@ describe("covered", () => {
       const { container, unmount } = render(card({ balance, covered: true }));
       const { innerHTML } = container;
       unmount();
-      return innerHTML.replaceAll(/_r_\w+_/g, "");
+      // The ids of React 19 and of React 18.
+      return innerHTML.replaceAll(/_r_\w+_|:r\w+:/g, "");
     };
     expect(htmlOf(5)).toBe(htmlOf("-123456789.12"));
     expect(htmlOf(5)).toBe(htmlOf(null));

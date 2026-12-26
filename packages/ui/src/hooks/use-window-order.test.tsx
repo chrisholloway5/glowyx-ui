@@ -124,7 +124,8 @@ describe("useWindowOrder", () => {
   it("leaves out one that a modal dialog has taken out of use, and F6 alone without any", () => {
     render(
       <>
-        <div inert>
+        {/* By hand, as React 18 doesn't know the attribute. */}
+        <div ref={(box) => void box?.toggleAttribute("inert", true)}>
           <Win name="a" />
         </div>
         <Win name="b" />
