@@ -1,0 +1,14 @@
+{
+  "id": "user-key",
+  "title": "User with key",
+  "category": "people",
+  "tags": [
+    "person access",
+    "person permission",
+    "unlock person",
+    "person credentials",
+    "account access",
+    "account permission"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-key" }]
+}

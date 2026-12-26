@@ -1,0 +1,14 @@
+{
+  "id": "user-info",
+  "title": "User with info",
+  "category": "people",
+  "tags": [
+    "about person",
+    "person details",
+    "person information",
+    "more about person",
+    "about account",
+    "account details"
+  ],
+  "shapes": [{ "part": "user" }, { "part": "badge-info" }]
+}
