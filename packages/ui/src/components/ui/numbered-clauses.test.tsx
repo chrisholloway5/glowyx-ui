@@ -199,6 +199,25 @@ describe("a reference", () => {
 });
 
 describe("the page", () => {
+  it("keeps clauses in a fragment in the list around them", () => {
+    render(
+      <Clauses>
+        <Clause>
+          <>
+            Before
+            <Clause id="first">1</Clause>
+            <>
+              <Clause>2</Clause>
+              <Clause>3</Clause>
+            </>
+          </>
+        </Clause>
+      </Clauses>,
+    );
+    expect(numbers()).toEqual(["1", "1.1", "1.2", "1.3"]);
+    expect(screen.getAllByRole("list")).toHaveLength(2);
+  });
+
   it("has lists in lists, titles by their depth, and no link without an address", () => {
     render(terms({ headingLevel: 2 }));
     const [list] = screen.getAllByRole("list");

@@ -3,7 +3,9 @@
 import { cn } from "cn";
 import {
   Children,
+  cloneElement,
   createContext,
+  Fragment,
   forwardRef,
   isValidElement,
   type JSX,
@@ -222,9 +224,17 @@ interface Group {
   clauses: boolean;
   nodes: ReactNode[];
 }
+/** The children one by one, with those of a fragment, which stands for nothing in the page. */
+const partsOf = (children: ReactNode, key = ""): ReactNode[] =>
+  Children.toArray(children).flatMap((node) => {
+    if (!isValidElement<{ children?: ReactNode }>(node)) return [node];
+    const own = `${key}${node.key}`;
+    if (node.type === Fragment) return partsOf(node.props.children, own);
+    return [key ? cloneElement(node, { key: own }) : node];
+  });
 function groupsOf(children: ReactNode): Group[] {
   const groups: Group[] = [];
-  for (const node of Children.toArray(children)) {
+  for (const node of partsOf(children)) {
     const clauses = isValidElement(node) && typeOf(node) === Clause;
     const last = groups.at(-1);
     // The space between two of them, as a formatter leaves it.
