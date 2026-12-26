@@ -292,7 +292,7 @@ export class Drafter {
       return false;
     const apart = (side: "left" | "right") => Number.parseFloat(said(look.light, `margin-${side}`));
     if (Math.abs(apart("left")) + Math.abs(apart("right")) > 0.1) return false;
-    if (look.colour("background-color") || look.of("background-image") !== "none") return false;
+    if (this.paints(look, kid.box)) return false;
     if (this.#pseudos(kid.key).length > 0 || look.opacity() < 1) return false;
     if (has(look.filtered(() => {}))) return false;
     return kid.kids.every((inner) => this.#isPlain(inner));

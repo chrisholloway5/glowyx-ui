@@ -454,6 +454,17 @@ describe("words", () => {
     ]);
   });
 
+  it("have a box where a line goes round some of them", async () => {
+    const from = page();
+    const line = { "outline-style": "solid", "outline-width": "3px" };
+    const look = { display: "inline", ...line, "outline-color": "rgb(0, 0, 255)" };
+    const link = from.box([24, 1, 30, 17], { look }, [from.text("now", [24, 1, 30])]);
+    const root = from.box([0, 0, 60, 20], {}, [from.text("Pay ", [0, 1, 24]), link]);
+    const { kit } = await layersOf(from, root);
+    expect(kit.children.map(({ kind }) => kind)).toEqual(["text", "frame"]);
+    expect(JSON.stringify(kit)).toContain('"weight":3,"align":"OUTSIDE"');
+  });
+
   it("are shared out between their lines as the sheet says, where they can break", async () => {
     const from = page();
     const look = { "text-wrap-style": "balance" };
