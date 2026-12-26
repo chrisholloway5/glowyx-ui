@@ -367,6 +367,11 @@ import effectNumbersItem from "../content/items/effect-numbers.ts";
 import effectShadowsItem from "../content/items/effect-shadows.ts";
 import emailFieldItem from "../content/items/email-field.ts";
 import emailFieldSuggestItem from "../content/items/email-field-suggest.ts";
+import emailFootItem from "../content/items/email-foot.ts";
+import emailFrameItem from "../content/items/email-frame.ts";
+import emailImageItem from "../content/items/email-image.ts";
+import emailPartsItem from "../content/items/email-parts.ts";
+import emailTextItem from "../content/items/email-text.ts";
 import emojiEnItem from "../content/items/emoji-en.ts";
 import emptyIllustrationsItem from "../content/items/empty-illustrations.ts";
 import emptyStateItem from "../content/items/empty-state.ts";
@@ -1395,6 +1400,7 @@ import regionSearchItem from "../content/items/region-search.ts";
 import relativeFormatItem from "../content/items/relative-format.ts";
 import relativeTimeItem from "../content/items/relative-time.ts";
 import rememberedItem from "../content/items/remembered.ts";
+import renderEmailItem from "../content/items/render-email.ts";
 import repeatModeIconItem from "../content/items/repeat-mode-icon.ts";
 import repeaterItem from "../content/items/repeater.ts";
 import resizablePanelsItem from "../content/items/resizable-panels.ts";
@@ -2057,6 +2063,7 @@ export const items = listOf(
   carouselItem,
   deviceFrameItem,
   documentViewerItem,
+  emailImageItem,
   figureItem,
   filePreviewItem,
   imageItem,
@@ -2090,6 +2097,7 @@ export const items = listOf(
   commandItem,
   commandPaletteItem,
   courseOutlineItem,
+  emailFootItem,
   examNavigatorItem,
   languageSwitcherItem,
   loadMoreItem,
@@ -2127,6 +2135,7 @@ export const items = listOf(
   backdropItem,
   bentoGridItem,
   containerItem,
+  emailFrameItem,
   gridItem,
   labelledSeparatorItem,
   layoutItemItem,
@@ -2683,6 +2692,7 @@ export const items = listOf(
   fontPairingEditorialItem,
   fontElMessiriItem,
   fontPairingElegantItem,
+  emailTextItem,
   fontPairingEnterpriseItem,
   fontEpilogueItem,
   fontPairingEssayItem,
@@ -3399,6 +3409,7 @@ export const items = listOf(
   editableChartValuesItem,
   effectNumbersItem,
   emailFieldSuggestItem,
+  emailPartsItem,
   emojiEnItem,
   emptyStateAnnouncerItem,
   useEventCalendarDragItem,
@@ -3558,6 +3569,7 @@ export const items = listOf(
   regionSearchItem,
   relativeFormatItem,
   rememberedItem,
+  renderEmailItem,
   retryItem,
   rowFocusItem,
   runStatusItem,

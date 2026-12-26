@@ -33,7 +33,7 @@ interface Open {
   silent: boolean;
   /** Whether the table around it only places things. */
   layout: boolean;
-  done?: () => void;
+  done?: (() => void) | undefined;
 }
 
 /**
@@ -277,7 +277,7 @@ function textWriter() {
       const address = href
         .replace(/[\t\r\n]+/g, "")
         .trim()
-        .replace(/^mailto:([^?]*).*$/is, "$1")
+        .replace(/^mailto:([^?]*)[\s\S]*$/i, "$1")
         .replace(/^tel:/i, "");
       const words = said
         .slice(from)
@@ -421,7 +421,7 @@ export async function renderEmail(mail: ReactElement): Promise<RenderedEmail> {
       (written, address?: string) =>
         address === undefined
           ? plainColor(written)
-          : goes(address.trim().replace(/^(["'])(.*)\1$/s, "$2"), true)
+          : goes(address.trim().replace(/^(["'])([\s\S]*)\1$/, "$2"), true)
             ? written
             : "none",
     );

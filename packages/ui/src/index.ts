@@ -2979,6 +2979,52 @@ export {
   type EmailFieldProps,
 } from "./components/ui/email-field.js";
 export {
+  EmailFoot,
+  type EmailFootLabels,
+  type EmailFootLink,
+  type EmailFootOwnProps,
+  type EmailFootProps,
+} from "./components/ui/email-foot.js";
+export {
+  EmailFrame,
+  type EmailFrameOwnProps,
+  type EmailFrameProps,
+  EmailPreviewText,
+  type EmailPreviewTextProps,
+  EmailSection,
+  type EmailSectionOwnProps,
+  type EmailSectionProps,
+  type EmailTheme,
+} from "./components/ui/email-frame.js";
+export {
+  EmailAvatarRow,
+  type EmailAvatarRowOwnProps,
+  type EmailAvatarRowProps,
+  EmailImage,
+  type EmailImageOwnProps,
+  type EmailImageProps,
+  EmailLogo,
+  type EmailLogoOwnProps,
+  type EmailLogoProps,
+  type EmailPerson,
+} from "./components/ui/email-image.js";
+export {
+  EmailDivider,
+  type EmailDividerProps,
+  EmailHeading,
+  type EmailHeadingOwnProps,
+  type EmailHeadingProps,
+  EmailLink,
+  type EmailLinkOwnProps,
+  type EmailLinkProps,
+  EmailList,
+  type EmailListOwnProps,
+  type EmailListProps,
+  EmailText,
+  type EmailTextOwnProps,
+  type EmailTextProps,
+} from "./components/ui/email-text.js";
+export {
   EmptyCartIllustration,
   type EmptyIllustrationProps,
   EmptyInboxIllustration,
@@ -8572,6 +8618,7 @@ export {
   readRemembered,
   rememberedScript,
 } from "./lib/remembered.js";
+export { type RenderedEmail, renderEmail } from "./lib/render-email.js";
 export { backoffDelay, type RetryOptions, retry, wait } from "./lib/retry.js";
 export {
   type ChatStatus,

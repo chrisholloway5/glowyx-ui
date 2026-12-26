@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "counts": {
-    "components": 675,
+    "components": 679,
     "templates": 3,
     "icons": 7085,
     "fonts": 532,
@@ -86,6 +86,7 @@
     "media": {
       "audio-recorder": "Audio Recorder | Records a voice note, plays it back and hands over the file.",
       "carousel": "Carousel | A row of slides to swipe, press or key through, one or several at a time.",
+      "email-image": "Email Image | A picture in a mail that still says something while pictures are blocked.",
       "file-preview": "File Preview | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it.",
       "image-cover": "Image Cover | Puts words on a picture so that they can be read whatever the picture shows.",
       "image-gallery": "Image Gallery | One large picture with thumbnails to switch it, as on a product page.",
@@ -97,6 +98,7 @@
       "back-link": "Back Link | A link to the page above that brings back the list as people left it.",
       "command-palette": "Command Palette | Opens over an app at a key press to find a page or run a command.",
       "course-outline": "Course Outline | The chapters and lessons of a course, how long they take and what is left.",
+      "email-foot": "Email Foot | The end of a mail: who sent it and why, an address, and the way out of the list.",
       "exam-navigator": "Exam Navigator | All questions of a test as numbers: answered, open, or marked to look at again.",
       "language-switcher": "Language Switcher | Lets people read the same page in another language, each named in itself.",
       "mega-menu": "Mega Menu | Wide panels for a Navigation Menu: columns of links, a picture, a last row.",
@@ -114,6 +116,7 @@
     "layout": {
       "backdrop": "Backdrop | A part of a page with an effect or a picture behind its content.",
       "bento-grid": "Bento Grid | Tiles of different sizes that always close to a full rectangle.",
+      "email-frame": "Email Frame | The outer page of a mail, and the function that writes the HTML to send.",
       "masonry": "Masonry | Packs cards of different heights into columns without holes between them.",
       "section-parts": "Section Parts | The width, space, ground and heading that every section of a website shares."
     },
@@ -255,6 +258,7 @@
     },
     "typography": {
       "blockquote": "Blockquote | A quotation with its source, from a short line to several paragraphs.",
+      "email-text": "Email Text | Headings, paragraphs, links and lists for a mail, and a line between two parts.",
       "font-pairing-picker": "Font Pairing Picker | Shows headings and text in matched fonts to choose from, as small page samples.",
       "font-specimen": "Font Specimen | A page about one font: its weights, sizes, letters and a line to type in.",
       "footnotes": "Footnotes | Numbered notes in a text, readable in place and listed at the end.",

@@ -2359,6 +2359,19 @@
       ]
     },
     {
+      "name": "email-image",
+      "type": "registry:ui",
+      "title": "Email Image",
+      "description": "A picture in a mail that still says something while pictures are blocked.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/email-image.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["email-frame"]
+    },
+    {
       "name": "figure",
       "type": "registry:ui",
       "title": "Figure",
@@ -2753,6 +2766,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "email-foot",
+      "type": "registry:ui",
+      "title": "Email Foot",
+      "description": "The end of a mail: who sent it and why, an address, and the way out of the list.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/email-foot.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["email-frame"]
     },
     {
       "name": "exam-navigator",
@@ -3201,6 +3227,19 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "email-frame",
+      "type": "registry:ui",
+      "title": "Email Frame",
+      "description": "The outer page of a mail, and the function that writes the HTML to send.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/email-frame.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["render-email"]
     },
     {
       "name": "grid",
@@ -10708,6 +10747,19 @@
         "selector": "h1, h2, h3, h4, h5, h6",
         "dependency": "@fontsource-variable/cormorant-garamond"
       }
+    },
+    {
+      "name": "email-text",
+      "type": "registry:ui",
+      "title": "Email Text",
+      "description": "Headings, paragraphs, links and lists for a mail, and a line between two parts.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/email-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["email-frame"]
     },
     {
       "name": "font-pairing-enterprise",
@@ -21209,6 +21261,18 @@
       ]
     },
     {
+      "name": "email-parts",
+      "type": "registry:lib",
+      "title": "Email Parts",
+      "description": "The colours, the type and the tables that the parts of a mail share.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/email-parts.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "emoji-en",
       "type": "registry:lib",
       "title": "Emoji Names",
@@ -23112,6 +23176,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/remembered.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "render-email",
+      "type": "registry:lib",
+      "title": "Render Email",
+      "description": "Writes a mail out of React elements: HTML for mail programs, and the same as text.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/render-email.ts",
           "type": "registry:lib"
         }
       ]

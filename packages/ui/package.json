@@ -1036,6 +1036,22 @@
       "types": "./dist/lib/email-field-suggest.d.ts",
       "default": "./dist/lib/email-field-suggest.js"
     },
+    "./email-foot": {
+      "types": "./dist/components/ui/email-foot.d.ts",
+      "default": "./dist/components/ui/email-foot.js"
+    },
+    "./email-frame": {
+      "types": "./dist/components/ui/email-frame.d.ts",
+      "default": "./dist/components/ui/email-frame.js"
+    },
+    "./email-image": {
+      "types": "./dist/components/ui/email-image.d.ts",
+      "default": "./dist/components/ui/email-image.js"
+    },
+    "./email-text": {
+      "types": "./dist/components/ui/email-text.d.ts",
+      "default": "./dist/components/ui/email-text.js"
+    },
     "./empty-illustrations": {
       "types": "./dist/components/ui/empty-illustrations.d.ts",
       "default": "./dist/components/ui/empty-illustrations.js"
@@ -2287,6 +2303,10 @@
     "./remembered": {
       "types": "./dist/lib/remembered.d.ts",
       "default": "./dist/lib/remembered.js"
+    },
+    "./render-email": {
+      "types": "./dist/lib/render-email.d.ts",
+      "default": "./dist/lib/render-email.js"
     },
     "./repeat-mode-icon": {
       "types": "./dist/components/icons/repeat-mode-icon.d.ts",

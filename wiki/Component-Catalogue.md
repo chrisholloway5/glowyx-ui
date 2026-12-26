@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->638 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->642 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->105 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->7,085 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -13,9 +13,9 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Forms and inputs](#forms-and-inputs) (86) ·
 [Dates and times](#dates-and-times) (44) ·
 [Data display](#data-display) (56) ·
-[Media](#media) (32) ·
-[Navigation](#navigation) (44) ·
-[Layout](#layout) (21) ·
+[Media](#media) (33) ·
+[Navigation](#navigation) (45) ·
+[Layout](#layout) (22) ·
 [Overlays](#overlays) (25) ·
 [Feedback](#feedback) (44) ·
 [Charts](#charts) (68) ·
@@ -29,7 +29,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Website sections](#website-sections) (36) ·
 [App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
-[Typography](#typography) (23) ·
+[Typography](#typography) (24) ·
 [Fonts and pairings](#fonts-and-pairings) (586) ·
 [Hooks](#hooks) (105)
 
@@ -252,6 +252,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Carousel](https://glowyx-ui.com/docs/components/carousel/) | A row of slides to swipe, press or key through, one or several at a time. |
 | [Device Frame](https://glowyx-ui.com/docs/components/device-frame/) | Puts a screen of yours in a plain drawn phone, tablet, laptop, monitor or watch. |
 | [Document Viewer](https://glowyx-ui.com/docs/components/document-viewer/) | Pages of a document to read, enlarge, turn and leaf through. |
+| [Email Image](https://glowyx-ui.com/docs/components/email-image/) | A picture in a mail that still says something while pictures are blocked. |
 | [Figure](https://glowyx-ui.com/docs/components/figure/) | A picture, chart or video with its caption and the credit it needs. |
 | [File Preview](https://glowyx-ui.com/docs/components/file-preview/) | Shows what is in a file: a picture, video, sound, PDF or text, or how to get it. |
 | [Image](https://glowyx-ui.com/docs/components/image/) | A picture that keeps its place while it loads and fails without a broken icon. |
@@ -290,6 +291,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Command](https://glowyx-ui.com/docs/components/command/) | A search field over a list of commands or pages, worked from the keyboard. |
 | [Command Palette](https://glowyx-ui.com/docs/components/command-palette/) | Opens over an app at a key press to find a page or run a command. |
 | [Course Outline](https://glowyx-ui.com/docs/components/course-outline/) | The chapters and lessons of a course, how long they take and what is left. |
+| [Email Foot](https://glowyx-ui.com/docs/components/email-foot/) | The end of a mail: who sent it and why, an address, and the way out of the list. |
 | [Exam Navigator](https://glowyx-ui.com/docs/components/exam-navigator/) | All questions of a test as numbers: answered, open, or marked to look at again. |
 | [Language Switcher](https://glowyx-ui.com/docs/components/language-switcher/) | Lets people read the same page in another language, each named in itself. |
 | [Load More](https://glowyx-ui.com/docs/components/load-more/) | Brings the next entries of a long list, by a button or as people reach the end. |
@@ -332,6 +334,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Backdrop](https://glowyx-ui.com/docs/components/backdrop/) | A part of a page with an effect or a picture behind its content. |
 | [Bento Grid](https://glowyx-ui.com/docs/components/bento-grid/) | Tiles of different sizes that always close to a full rectangle. |
 | [Container](https://glowyx-ui.com/docs/components/container/) | Keeps a page's content at a readable width, with a margin at the sides. |
+| [Email Frame](https://glowyx-ui.com/docs/components/email-frame/) | The outer page of a mail, and the function that writes the HTML to send. |
 | [Grid](https://glowyx-ui.com/docs/components/grid/) | Puts things in equal columns, or in as many as fit, with one gap for all. |
 | [Labelled Separator](https://glowyx-ui.com/docs/components/labelled-separator/) | A line with a word in it: "or" between two ways to sign in, or a date in a chat. |
 | [Layout Item](https://glowyx-ui.com/docs/components/layout-item/) | A child of Stack or Grid that hugs its content, fills the space or keeps a size. |
@@ -810,6 +813,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 |---|---|
 | [Blockquote](https://glowyx-ui.com/docs/components/blockquote/) | A quotation with its source, from a short line to several paragraphs. |
 | [Drop Cap](https://glowyx-ui.com/docs/components/drop-cap/) | A large first letter over several lines at the start of an article. |
+| [Email Text](https://glowyx-ui.com/docs/components/email-text/) | Headings, paragraphs, links and lists for a mail, and a line between two parts. |
 | [Fit Text](https://glowyx-ui.com/docs/components/fit-text/) | Sizes a headline, name or number so that it just fills its width or box. |
 | [Font Pairing Picker](https://glowyx-ui.com/docs/components/font-pairing-picker/) | Shows headings and text in matched fonts to choose from, as small page samples. |
 | [Font Specimen](https://glowyx-ui.com/docs/components/font-specimen/) | A page about one font: its weights, sizes, letters and a line to type in. |
