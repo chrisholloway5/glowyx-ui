@@ -2,6 +2,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { pathOf } from "../../../../scripts/templates/build.ts";
 import { prices, priceText } from "../../../../templates/software-site/content/prices.ts";
+import { site } from "../../../../templates/software-site/content/site.ts";
 import { openTemplate } from "./page.ts";
 
 const id = "software-site";
@@ -62,4 +63,21 @@ test("marks the page that is open in the menu", async ({ page }) => {
   const current = page.locator("header [aria-current=page]");
   await expect(current).toHaveText("Prices");
   await expect(current).toHaveAttribute("href", `${pathOf(id)}/pricing`);
+});
+
+test("keeps to one address for mail, and says that the message of a sample goes nowhere", async ({
+  page,
+}) => {
+  await open(page, "/contact/");
+  const mails = await page
+    .locator('a[href^="mailto:"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(mails.length).toBeGreaterThan(1);
+  expect(new Set(mails)).toEqual(new Set([`mailto:${site.email}`]));
+  const message = page.locator("main form");
+  await message.getByLabel("Name").fill("Ines Moreau");
+  await message.getByLabel("Email").fill("ines@example.com");
+  await message.getByLabel("Message").fill("Can we bring our own chairs?");
+  await message.getByRole("button", { name: "Send message" }).click();
+  await expect(page.locator("main")).toContainText("This is a sample, and nothing was sent.");
 });

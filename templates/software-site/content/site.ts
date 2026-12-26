@@ -38,6 +38,11 @@ export const pages = {
     "Prices",
     "Free for two events a year. Every plan holds as many people as you have.",
   ),
+  contact: page(
+    "/contact",
+    "Contact",
+    "Ask before you start, or when something is stuck. We answer within one working day.",
+  ),
 };
 
 const featurePage = ({ id, title, description }: Feature) =>

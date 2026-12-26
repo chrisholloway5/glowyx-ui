@@ -1,5 +1,5 @@
 import type { Question } from "glowyx-ui";
-import { site } from "@/content/site";
+import { pages, site } from "@/content/site";
 
 export interface HelpLine {
   text: string;
@@ -17,7 +17,7 @@ export const text = {
 export const help: HelpLine = {
   text: "Something else?",
   label: "Write to us",
-  href: `mailto:${site.email}`,
+  href: pages.contact.href,
 };
 
 /**
