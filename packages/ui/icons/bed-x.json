@@ -1,0 +1,18 @@
+{
+  "id": "bed-x",
+  "title": "Bed with cross",
+  "category": "furniture",
+  "tags": [
+    "delete bed",
+    "cancel bed",
+    "bed failed",
+    "close bed",
+    "delete bedroom",
+    "cancel bedroom"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bed" },
+    { "part": "badge-cross", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

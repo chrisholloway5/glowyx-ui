@@ -1,0 +1,18 @@
+{
+  "id": "bed-minus",
+  "title": "Bed with minus",
+  "category": "furniture",
+  "tags": [
+    "remove bed",
+    "take away bed",
+    "fewer bed",
+    "less bed",
+    "remove bedroom",
+    "take away bedroom"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bed" },
+    { "part": "badge-minus", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

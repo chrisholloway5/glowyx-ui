@@ -1,0 +1,18 @@
+{
+  "id": "bed-clock",
+  "title": "Bed with clock",
+  "category": "furniture",
+  "tags": [
+    "bed history",
+    "recent bed",
+    "scheduled bed",
+    "bed time",
+    "bedroom history",
+    "recent bedroom"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bed" },
+    { "part": "badge-clock", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}

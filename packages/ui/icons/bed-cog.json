@@ -1,0 +1,18 @@
+{
+  "id": "bed-cog",
+  "title": "Bed settings",
+  "category": "furniture",
+  "tags": [
+    "bed settings",
+    "configure bed",
+    "manage bed",
+    "bed options",
+    "bedroom settings",
+    "configure bedroom"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "bed" },
+    { "part": "badge-gear", "move": [0, -13.5], "clear": { "rect": [13.5, 12, 12, 12, 3.75] } }
+  ]
+}
