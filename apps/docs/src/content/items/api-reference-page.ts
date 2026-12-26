@@ -46,7 +46,7 @@ export default function Page() {
     },
     {
       text: "`languages` in `api-reference-page-code.ts` has cURL, JavaScript, Python and PHP. Another one is a name and a function that writes a request. Put your own library in place of `fetch` there.",
-      code: 'const ruby = { name: "Ruby", write: ({ method, url }) => `Oskerry.${method.toLowerCase()}("${url}")` };',
+      code: 'const http = { name: "HTTP", write: ({ method, url }) => [method, url].join(" ") };',
     },
     {
       text: "A large interface has a page for each resource. Give each its `href` and name the one to draw: the list keeps all of them and leads to the others.",
