@@ -38,7 +38,7 @@ import {
 import { pageIn, partsIn, placeIn } from "./site-header-docs-places";
 import { DocsSearch } from "./site-header-docs-search";
 
-export interface SiteHeaderDocsProps extends Omit<NavbarProps, "children"> {
+export interface SiteHeaderDocsProps extends Omit<NavbarProps, "children" | "results"> {
   brand?: ReactNode;
   /** Where the logo leads. */
   home?: string;

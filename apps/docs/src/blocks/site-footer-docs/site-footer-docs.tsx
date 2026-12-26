@@ -33,7 +33,7 @@ export interface SiteFooterDocsProps extends Omit<SiteFooterProps, "children"> {
   /** Where the text of this page is written. */
   edit?: string | null;
   /** The day of the last change to the text, such as "2026-11-30". */
-  changed?: string | Date | null;
+  changed?: string | null;
   locale?: string;
   links?: readonly FooterLink[];
   version?: string | null;
@@ -107,10 +107,7 @@ export function SiteFooterDocs({
               {changed && (
                 <span className="text-muted-foreground">
                   {labels.changed}{" "}
-                  <time
-                    dateTime={typeof changed === "string" ? changed : changed.toISOString()}
-                    className="whitespace-nowrap"
-                  >
+                  <time dateTime={changed} className="whitespace-nowrap">
                     {formatDate(changed, { locale, dateStyle: "long" })}
                   </time>
                 </span>
