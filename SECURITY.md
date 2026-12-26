@@ -61,7 +61,7 @@ This is yours to do:
 
 ## Check the package you have
 
-Every version comes with its provenance: a signed record of the workflow and the commit that built it. A file that somebody changed doesn't fit it.
+Every version since 0.1.0 comes with its provenance: a signed record of the workflow and the commit that built it. A file that somebody changed doesn't fit it.
 
 In your project, npm checks the signature of every package you have installed, and its provenance if it has one:
 
@@ -76,7 +76,7 @@ gh release download v0.2.1 --repo chrisholloway5/glowyx-ui --pattern "glowyx-ui-
 gh attestation verify glowyx-ui-0.2.1.tgz --bundle glowyx-ui-0.2.1.tgz.intoto.jsonl --digest-alg sha512 --repo chrisholloway5/glowyx-ui
 ```
 
-It should say "Verification succeeded!" and name `release.yml@refs/tags/v0.2.1`.
+It should say "Verification succeeded!" and name `release.yml@refs/tags/v0.2.1`. You need no key for either check: `npm` and `gh` fetch the public ones themselves.
 
 `--digest-alg sha512` is for a provenance that comes from npm. The releases up to 0.2.1 have one of those, and so has any later one whose description says so. For the others, leave that option out: their provenance comes from GitHub, and with the option even a good file fails.
 
