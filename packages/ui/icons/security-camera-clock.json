@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-clock",
+  "title": "Security camera with clock",
+  "category": "security",
+  "tags": [
+    "surveillance camera history",
+    "recent surveillance camera",
+    "scheduled surveillance camera",
+    "surveillance camera time",
+    "cctv history",
+    "recent cctv"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-clock" }]
+}

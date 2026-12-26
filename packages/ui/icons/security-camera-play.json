@@ -1,0 +1,14 @@
+{
+  "id": "security-camera-play",
+  "title": "Security camera with play",
+  "category": "security",
+  "tags": [
+    "start surveillance camera",
+    "run surveillance camera",
+    "play surveillance camera",
+    "resume surveillance camera",
+    "start cctv",
+    "run cctv"
+  ],
+  "shapes": [{ "part": "security-camera" }, { "part": "badge-play" }]
+}
