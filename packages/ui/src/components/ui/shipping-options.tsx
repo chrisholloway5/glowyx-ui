@@ -198,6 +198,9 @@ function useShippingOptions(part: string): Shared {
 
 const contentsOnly = (props: { children?: ReactNode }) => <>{props.children}</>;
 
+/** `isHeavy && "With two people"` is false for all others. */
+const isThere = (node: ReactNode) => node != null && typeof node !== "boolean" && node !== "";
+
 /**
  * The options among the children, so that a server knows already whether there is a choice at all.
  * `null` stands for a component of the page's own, which can't be looked into.
@@ -591,11 +594,11 @@ export const ShippingOption = forwardRef<HTMLElement, ShippingOptionProps>(funct
     price === undefined ? undefined : Number(price) === 0 ? words.free : money.format(price);
   const why = disabled ? reason : undefined;
   const isSmall = size === "sm";
-  const hasPanel = children != null && children !== false;
+  const hasPanel = isThere(children);
 
   const body = (
     <>
-      {icon != null && <ChoiceCardMedia>{icon}</ChoiceCardMedia>}
+      {isThere(icon) && <ChoiceCardMedia>{icon}</ChoiceCardMedia>}
       <div
         data-slot="shipping-option-head"
         // Where there is no room for both, the price goes below the name.
@@ -627,13 +630,13 @@ export const ShippingOption = forwardRef<HTMLElement, ShippingOptionProps>(funct
           />
         )}
       </div>
-      {(why ?? note) != null && (
+      {(isThere(why) || isThere(note)) && (
         <ChoiceCardDescription
           render={<div />}
           className={cn("col-end-5 mt-1", isSmall ? "text-xs" : "text-[0.8125rem]")}
         >
-          {why != null && <div data-slot="shipping-option-reason">{why}</div>}
-          {note != null && <div data-slot="shipping-option-note">{note}</div>}
+          {isThere(why) && <div data-slot="shipping-option-reason">{why}</div>}
+          {isThere(note) && <div data-slot="shipping-option-note">{note}</div>}
         </ChoiceCardDescription>
       )}
     </>

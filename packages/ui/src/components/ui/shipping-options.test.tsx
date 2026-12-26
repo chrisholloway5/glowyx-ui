@@ -359,6 +359,13 @@ it("says why an option can't be had", async () => {
   expect(chosen()).toEqual([]);
 });
 
+it("leaves no line for a note that isn't there", () => {
+  render(<Options options={[{ ...standard, note: false, icon: false }, collect]} />);
+  expect(radio(/Standard/)).not.toHaveAccessibleDescription();
+  expect(document.querySelector("[data-slot=choice-card-media]")).toBeNull();
+  expect(document.querySelector("[data-slot=choice-card-description]")).toBeNull();
+});
+
 it("is one choice over several groups", async () => {
   render(
     <Options>
