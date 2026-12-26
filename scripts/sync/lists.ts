@@ -75,6 +75,26 @@ function withKey(library: Library, path: string, key: string, value: unknown): s
   return JSON.stringify({ ...json, [key]: value }, null, 2);
 }
 
+const keys: Readonly<Record<string, string>> = { [MANIFEST]: "exports", [REGISTRY]: "items" };
+
+/**
+ * What people wrote in a file, without what sync writes into it: nothing of a list, and all of a file that
+ * isn't one. Two versions with the same differ in nothing that isn't written again.
+ */
+export function byHand(path: string, text: string): string {
+  if (!written.includes(path)) return text;
+  if (Object.hasOwn(whole, path) || Object.hasOwn(sheets, path)) return "";
+  const key = keys[path];
+  if (key === undefined) {
+    return text.replace(/(<!-- *sync:(.*?) *-->)[\s\S]*?(<!-- *\/sync:\2 *-->)/g, "$1$3");
+  }
+  try {
+    return JSON.stringify({ ...JSON.parse(text), [key]: undefined });
+  } catch {
+    return text;
+  }
+}
+
 export interface Lists {
   /** Pieces with a page. */
   pieces: number;
