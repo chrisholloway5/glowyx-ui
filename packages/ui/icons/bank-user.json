@@ -1,0 +1,14 @@
+{
+  "id": "bank-user",
+  "title": "Bank with person",
+  "category": "payments",
+  "tags": [
+    "my bank",
+    "assigned bank",
+    "bank owner",
+    "personal bank",
+    "my financial institution",
+    "assigned financial institution"
+  ],
+  "shapes": [{ "part": "bank" }, { "part": "badge-user" }]
+}
