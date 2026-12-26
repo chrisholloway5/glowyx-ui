@@ -193,7 +193,7 @@ describe("FloatingWindow", () => {
     fireEvent.pointerDown(grip, { ...at(400), button: 0, pointerType: "mouse" });
     for (const x of [410, 430, 450]) {
       fireEvent.pointerMove(grip, { ...at(x), pointerType: "mouse" });
-      await act(() => new Promise((resolve) => requestAnimationFrame(() => resolve())));
+      await act(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
     }
     expect(onMove).toHaveBeenCalledTimes(3);
     expect(onPositionChange).not.toHaveBeenCalled();
@@ -248,7 +248,11 @@ describe("FloatingWindow", () => {
         open
         labels={{ close: "Schließen", width: "Breite" }}
         content={
-          { ref, keepMounted: true, style: ({ open }) => ({ opacity: open ? 0.9 : 0 }) } as never
+          {
+            ref,
+            keepMounted: true,
+            style: ({ open }: { open: boolean }) => ({ opacity: open ? 0.9 : 0 }),
+          } as never
         }
       />,
     );

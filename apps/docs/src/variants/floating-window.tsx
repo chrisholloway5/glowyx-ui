@@ -19,7 +19,8 @@ export default function FloatingWindowVariant({ form, stage, resizable, state }:
   return (
     <div
       ref={room}
-      data-state={state}
+      // The window itself is only drawn in the browser. These tell the pictures apart before that.
+      data-look={[form, stage, resizable, state].join(" ")}
       className="relative h-64 w-72 overflow-hidden rounded-lg border border-border border-dashed"
     >
       <FloatingWindow

@@ -459,6 +459,7 @@ export interface FloatingWindowContentProps
   extends BaseDialog.Popup.Props,
     Pick<BaseDialog.Portal.Props, "container" | "keepMounted"> {}
 
+// Physical sides: left-0. The place that a window has moved to is counted from the left.
 const contentClasses = {
   popup: [
     "flex flex-col border border-border bg-popover text-popover-foreground text-sm focus-visible:outline-hidden [--glowyx-overlay-pad:--spacing(4)] print:hidden",
