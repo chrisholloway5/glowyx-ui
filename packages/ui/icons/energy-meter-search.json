@@ -1,0 +1,14 @@
+{
+  "id": "energy-meter-search",
+  "title": "Energy meter search",
+  "category": "energy",
+  "tags": [
+    "find electricity meter",
+    "look for electricity meter",
+    "browse electricity meter",
+    "electricity meter lookup",
+    "find consumption",
+    "look for consumption"
+  ],
+  "shapes": [{ "part": "energy-meter-beside" }, { "part": "badge-search" }]
+}
