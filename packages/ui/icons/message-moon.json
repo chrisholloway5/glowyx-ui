@@ -1,0 +1,14 @@
+{
+  "id": "message-moon",
+  "title": "Message with moon",
+  "category": "communication",
+  "tags": [
+    "comment at night",
+    "night comment",
+    "sleeping comment",
+    "comment do not disturb",
+    "chat at night",
+    "night chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-moon", "inside": true, "move": [-6.75, -9] }]
+}

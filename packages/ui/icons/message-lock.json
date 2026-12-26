@@ -1,0 +1,14 @@
+{
+  "id": "message-lock",
+  "title": "Message with lock",
+  "category": "communication",
+  "tags": [
+    "private comment",
+    "locked comment",
+    "protected comment",
+    "secure comment",
+    "private chat",
+    "locked chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-lock", "inside": true, "move": [-6.75, -9] }]
+}

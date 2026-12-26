@@ -1,0 +1,15 @@
+{
+  "id": "message-flame",
+  "title": "Message with flame",
+  "category": "communication",
+  "tags": [
+    "hot comment",
+    "comment heat",
+    "popular comment",
+    "trending comment",
+    "hot chat",
+    "chat heat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-flame", "inside": true, "move": [-6.75, -9] }],
+  "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" }
+}

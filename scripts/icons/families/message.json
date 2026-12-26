@@ -1,0 +1,113 @@
+{
+  "id": "message",
+  "title": "Message",
+  "category": "communication",
+  "names": ["comment", "chat"],
+  "shapes": [{ "part": "message" }],
+  "badges": [
+    "minus",
+    "pencil",
+    "search",
+    "clock",
+    "down",
+    "up",
+    "share",
+    "info",
+    "shield",
+    "cog",
+    "right",
+    "dollar",
+    "key",
+    "eye",
+    "bell",
+    "flag",
+    "zap",
+    "percent",
+    "ban",
+    "crown",
+    "dot",
+    "lock",
+    "sync",
+    "pin",
+    "medical",
+    "moon",
+    "play",
+    "mail",
+    "filter",
+    "music",
+    "flame",
+    "home",
+    "pause"
+  ],
+  "inside": [12, 9.75],
+  "own": {
+    "right": {
+      "tags": [
+        "chat forward",
+        "next comment",
+        "forward comment",
+        "outgoing comment",
+        "move comment",
+        "next chat",
+        "send on",
+        "share message",
+        "pass along"
+      ]
+    },
+    "zap": {
+      "tags": [
+        "quick reply",
+        "fast comment",
+        "instant comment",
+        "comment power",
+        "comment automation",
+        "fast chat",
+        "canned answer",
+        "fast response",
+        "chat"
+      ]
+    },
+    "dot": {
+      "tags": [
+        "chat unread",
+        "new comment",
+        "unread comment",
+        "comment active",
+        "comment update",
+        "new chat",
+        "new message",
+        "not opened",
+        "badge"
+      ]
+    },
+    "pin": {
+      "tags": [
+        "chat location",
+        "comment location",
+        "comment place",
+        "nearby comment",
+        "track comment",
+        "send place",
+        "share position",
+        "meet",
+        "where"
+      ]
+    },
+    "play": {
+      "tags": [
+        "video comment",
+        "start comment",
+        "run comment",
+        "play comment",
+        "resume comment",
+        "start chat",
+        "reaction",
+        "discussion",
+        "clip"
+      ]
+    },
+    "crown": { "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" } },
+    "flame": { "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" } },
+    "medical": { "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" } }
+  }
+}

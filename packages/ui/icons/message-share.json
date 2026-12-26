@@ -1,0 +1,17 @@
+{
+  "id": "message-share",
+  "title": "Message with arrow out",
+  "category": "communication",
+  "tags": [
+    "share comment",
+    "open comment",
+    "export comment",
+    "external comment",
+    "share chat",
+    "open chat"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-arrow-out", "inside": true, "move": [-6.75, -9] }
+  ]
+}

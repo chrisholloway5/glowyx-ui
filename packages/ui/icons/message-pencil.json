@@ -1,0 +1,14 @@
+{
+  "id": "message-pencil",
+  "title": "Message edit",
+  "category": "communication",
+  "tags": [
+    "edit comment",
+    "change comment",
+    "rename comment",
+    "write comment",
+    "edit chat",
+    "change chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-pencil", "inside": true, "move": [-6.75, -9] }]
+}

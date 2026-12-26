@@ -1,0 +1,14 @@
+{
+  "id": "message-mail",
+  "title": "Message with envelope",
+  "category": "communication",
+  "tags": [
+    "comment by mail",
+    "email comment",
+    "comment newsletter",
+    "send comment by post",
+    "chat by mail",
+    "email chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-mail", "inside": true, "move": [-6.75, -9] }]
+}

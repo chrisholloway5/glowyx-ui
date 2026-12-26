@@ -1,0 +1,14 @@
+{
+  "id": "message-shield",
+  "title": "Message with shield",
+  "category": "communication",
+  "tags": [
+    "comment protection",
+    "safe comment",
+    "comment security",
+    "insured comment",
+    "chat protection",
+    "safe chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-shield", "inside": true, "move": [-6.75, -9] }]
+}

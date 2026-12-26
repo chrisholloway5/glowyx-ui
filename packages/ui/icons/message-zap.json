@@ -1,0 +1,17 @@
+{
+  "id": "message-zap",
+  "title": "Message with bolt",
+  "category": "communication",
+  "tags": [
+    "quick reply",
+    "fast comment",
+    "instant comment",
+    "comment power",
+    "comment automation",
+    "fast chat",
+    "canned answer",
+    "fast response",
+    "chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-bolt", "inside": true, "move": [-6.75, -9] }]
+}

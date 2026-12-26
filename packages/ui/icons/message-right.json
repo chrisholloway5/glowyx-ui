@@ -1,0 +1,21 @@
+{
+  "id": "message-right",
+  "title": "Message with arrow right",
+  "category": "communication",
+  "tags": [
+    "chat forward",
+    "next comment",
+    "forward comment",
+    "outgoing comment",
+    "move comment",
+    "next chat",
+    "send on",
+    "share message",
+    "pass along"
+  ],
+  "mirror": true,
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-arrow-right", "inside": true, "move": [-6.75, -9] }
+  ]
+}

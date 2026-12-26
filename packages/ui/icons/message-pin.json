@@ -1,0 +1,17 @@
+{
+  "id": "message-pin",
+  "title": "Message with map pin",
+  "category": "communication",
+  "tags": [
+    "chat location",
+    "comment location",
+    "comment place",
+    "nearby comment",
+    "track comment",
+    "send place",
+    "share position",
+    "meet",
+    "where"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-pin", "inside": true, "move": [-6.75, -9] }]
+}

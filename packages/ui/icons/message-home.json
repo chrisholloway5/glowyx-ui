@@ -1,0 +1,14 @@
+{
+  "id": "message-home",
+  "title": "Message with house",
+  "category": "communication",
+  "tags": [
+    "home comment",
+    "comment at home",
+    "household comment",
+    "house comment",
+    "home chat",
+    "chat at home"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-home", "inside": true, "move": [-6.75, -9] }]
+}
