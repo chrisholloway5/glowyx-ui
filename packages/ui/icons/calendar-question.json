@@ -1,0 +1,14 @@
+{
+  "id": "calendar-question",
+  "title": "Calendar with question mark",
+  "category": "time",
+  "tags": [
+    "event help",
+    "unknown event",
+    "event missing",
+    "which event",
+    "date help",
+    "unknown date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-question" }]
+}

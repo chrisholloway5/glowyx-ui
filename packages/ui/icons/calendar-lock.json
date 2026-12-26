@@ -1,0 +1,14 @@
+{
+  "id": "calendar-lock",
+  "title": "Calendar with lock",
+  "category": "time",
+  "tags": [
+    "private event",
+    "locked event",
+    "protected event",
+    "secure event",
+    "private date",
+    "locked date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-lock" }]
+}

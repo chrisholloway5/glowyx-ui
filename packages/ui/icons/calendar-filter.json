@@ -1,0 +1,14 @@
+{
+  "id": "calendar-filter",
+  "title": "Calendar with funnel",
+  "category": "time",
+  "tags": [
+    "filter event",
+    "sort event",
+    "narrow event",
+    "event criteria",
+    "filter date",
+    "sort date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-filter" }]
+}

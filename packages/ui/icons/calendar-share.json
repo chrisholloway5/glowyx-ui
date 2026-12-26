@@ -1,0 +1,17 @@
+{
+  "id": "calendar-share",
+  "title": "Calendar with arrow out",
+  "category": "time",
+  "tags": [
+    "check out",
+    "share event",
+    "open event",
+    "export event",
+    "external event",
+    "share date",
+    "depart",
+    "hotel",
+    "key"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-arrow-out" }]
+}

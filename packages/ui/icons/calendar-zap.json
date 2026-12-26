@@ -1,0 +1,14 @@
+{
+  "id": "calendar-zap",
+  "title": "Calendar with bolt",
+  "category": "time",
+  "tags": [
+    "fast event",
+    "instant event",
+    "event power",
+    "event automation",
+    "fast date",
+    "instant date"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-bolt" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "calendar-pause",
+  "title": "Calendar with pause",
+  "category": "time",
+  "tags": [
+    "pause event",
+    "event on hold",
+    "hold event",
+    "suspended event",
+    "pause date",
+    "date on hold"
+  ],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-pause" }]
+}

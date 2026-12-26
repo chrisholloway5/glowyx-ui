@@ -1,0 +1,7 @@
+{
+  "id": "calendar-dollar",
+  "title": "Calendar with dollar sign",
+  "category": "time",
+  "tags": ["event price", "event cost", "paid event", "event payment", "date price", "date cost"],
+  "shapes": [{ "part": "calendar" }, { "part": "badge-dollar" }]
+}
