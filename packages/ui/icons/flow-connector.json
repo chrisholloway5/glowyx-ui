@@ -1,0 +1,11 @@
+{
+  "id": "flow-connector",
+  "title": "Connector",
+  "category": "diagrams",
+  "tags": ["flowchart", "on-page link", "jump", "joint"],
+  "shapes": [
+    { "role": "line", "line": [12, 2.25, 12, 7.5] },
+    { "role": "body", "circle": [12, 12, 4.5] },
+    { "role": "line", "line": [12, 16.5, 12, 21.75] }
+  ]
+}
