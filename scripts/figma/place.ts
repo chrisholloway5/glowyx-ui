@@ -680,17 +680,10 @@ export class Placer {
       one.inner && edge > 0 ? { ...one, spread: one.spread + edge } : one,
     );
     const style = soft.every((one, at) => one === shadows[at]) ? named : undefined;
-    const radius = (["top-left", "top-right", "bottom-right", "bottom-left"] as const).map(
-      (corner) => {
-        // Figma has no corner that is wider than high, so a share is one of the shorter side.
-        const share = /^([\d.]+)%/.exec(look.of(`border-${corner}-radius`))?.[1];
-        const own = share
-          ? (Number(share) / 100) * Math.min(width, height)
-          : look.px(`border-${corner}-radius`);
-        // Tailwind's endless corner is a number that nobody could read.
-        return round(Math.min(ROUND, own));
-      },
-    ) as [number, number, number, number];
+    // Tailwind's endless corner is a number that nobody could read.
+    const radius = look.corners(box).map((corner) => round(Math.min(ROUND, corner))) as [
+      ...[number, number, number, number],
+    ];
     const bound: Record<string, string> = {};
     const bind = (field: string, variable: string | undefined) => {
       if (variable) bound[field] = variable;

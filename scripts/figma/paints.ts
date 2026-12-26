@@ -250,6 +250,17 @@ export class Look {
     return Number.isNaN(value) ? undefined : value * this.scale;
   }
 
+  /** How round the corners of its box are: top left, top right, bottom right, bottom left. */
+  corners([, , width, height]: Rect): [number, number, number, number] {
+    return (["top-left", "top-right", "bottom-right", "bottom-left"] as const).map((corner) => {
+      // Figma has no corner that is wider than high, so a share is one of the shorter side.
+      const share = /^([\d.]+)%/.exec(this.of(`border-${corner}-radius`))?.[1];
+      return share
+        ? (Number(share) / 100) * Math.min(width, height)
+        : this.px(`border-${corner}-radius`);
+    }) as [number, number, number, number];
+  }
+
   #runs(name: Prop) {
     return this.#reading.coats.map(
       ({ sizes: [a, b] }) => [px(a[this.key], name), px(b[this.key], name)] as const,

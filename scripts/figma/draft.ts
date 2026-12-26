@@ -566,6 +566,13 @@ export class Drafter {
         "padding-box": [left, top, width - left - right, height - top - bottom],
         "content-box": [roomX - x, roomY - y, wide, high],
       },
+      // Within a round corner its parts are round too, by as much less as they lie further in.
+      {
+        "padding-box": inner(look.corners(box), [top, right, bottom, left]),
+        "content-box": inner(look.corners(box), [
+          ...[roomY - y, x + width - roomX - wide, y + height - roomY - high, roomX - x],
+        ] as [number, number, number, number]),
+      },
     );
     if (!mask) this.#odd("a mask");
     return mask ?? "all";
@@ -1039,6 +1046,15 @@ function inkOf({ x, y, width, height, stroke }: KitVector, left: number, top: nu
 /** Whether a box holds another, but for less than a pixel that nobody misses. */
 const holds = ([x, y, width, height]: Rect, [left, top, wide, high]: Rect): boolean =>
   x <= left + 1 && y <= top + 1 && x + width >= left + wide - 1 && y + height >= top + high - 1;
+
+type Four = readonly [number, number, number, number];
+/** The corners of what lies in a box with these, so far from its top, right, bottom and left. */
+const inner = ([a, b, c, d]: Four, [top, right, bottom, left]: Four): Four => [
+  Math.max(0, a - Math.max(top, left)),
+  Math.max(0, b - Math.max(top, right)),
+  Math.max(0, c - Math.max(bottom, right)),
+  Math.max(0, d - Math.max(bottom, left)),
+];
 
 /** What two boxes have in common. */
 const shared = (a: Rect, b: Rect): Rect => {

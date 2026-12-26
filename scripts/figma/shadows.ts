@@ -3,12 +3,11 @@
  * one inside the box could not be seen at all.
  */
 import type { KitFrame, KitNode, KitShadow } from "../../apps/figma/src/kit.ts";
-import { type Mask, maskLayer, plateOf, shapeMask } from "./masks.ts";
+import { type Mask, maskLayer, NO_CORNERS, plateOf, shapeMask } from "./masks.ts";
 import type { Rect } from "./page/read.ts";
 import { moved, pathData } from "./shapes.ts";
 
 const round = (x: number) => Math.round(x * 100) / 100 + 0;
-const NO_CORNERS = [0, 0, 0, 0] as const;
 type Corners = readonly [number, number, number, number];
 
 /** A frame over all of a box whose first layer hides a part of the second. */

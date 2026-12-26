@@ -27,10 +27,15 @@ export interface MaskCss {
   clip: string;
 }
 
+type Corners = readonly [number, number, number, number];
+
 /** The parts of a box that a mask can be laid out in, by the sheet's word for them, from the box's corner. */
 export type Rooms = Readonly<Record<string, Rect>>;
+/** How round their corners are, where the box has round ones. */
+export type Rounds = Readonly<Record<string, Corners>>;
 
 const ink = (alpha: number): SolidPaint => ({ kind: "solid", color: [0, 0, 0, alpha] });
+export const NO_CORNERS: Corners = [0, 0, 0, 0];
 
 const both = (a: Mask, b: Mask): Mask => {
   if (a === "none" || b === "none") return "none";
@@ -90,7 +95,7 @@ function not(mask: Mask, size: Spot): Mask | undefined {
 }
 
 /** One of a mask's pictures by itself. */
-function pictureOf(css: MaskCss, at: number, rooms: Rooms): Mask | undefined {
+function pictureOf(css: MaskCss, at: number, rooms: Rooms, rounds: Rounds): Mask | undefined {
   // A list that is too short begins again.
   const own = (text: string) => {
     const list = listed(text);
@@ -128,22 +133,28 @@ function pictureOf(css: MaskCss, at: number, rooms: Rooms): Mask | undefined {
             return { ...patch, part: [left + x, top + y, wide, high] };
           }),
         };
+  const isSame = origin.join() === clip.join();
+  const corners = rounds[own(css.clip)] ?? NO_CORNERS;
+  if (corners.some((corner) => corner > 0)) {
+    const plate = shapeMask(plateOf(clip, corners), "NONZERO", whole);
+    return isSame && patches.some(isAll) ? plate : both(painted, plate);
+  }
   const cut: Mask = within(whole, clip)
     ? "all"
     : { is: "painted", patches: [{ part: clip, fill: ink(1) }] };
   // What is laid out in a room and cut off at its edges is in it already.
-  return origin.join() === clip.join() ? painted : both(painted, cut);
+  return isSame ? painted : both(painted, cut);
 }
 
 /** The mask of a box, or nothing when it is of a kind that has no equal in Figma. */
-export function maskOf(css: MaskCss, rooms: Rooms): Mask | undefined {
+export function maskOf(css: MaskCss, rooms: Rooms, rounds: Rounds = {}): Mask | undefined {
   const [, , width = 0, height = 0] = rooms["border-box"] ?? [];
   const size: Spot = [width, height];
   const count = listed(css.image).length;
   const ways = listed(css.composite);
-  let found = pictureOf(css, count - 1, rooms);
+  let found = pictureOf(css, count - 1, rooms, rounds);
   for (let at = count - 2; at >= 0; at--) {
-    const own = pictureOf(css, at, rooms);
+    const own = pictureOf(css, at, rooms, rounds);
     if (!own || !found) return undefined;
     const way = ways[at % (ways.length || 1)] ?? "add";
     if (way === "add") found = either(own, found);
@@ -159,10 +170,7 @@ export function maskOf(css: MaskCss, rooms: Rooms): Mask | undefined {
 }
 
 /** A box with round corners, as path data. Corners that are too large for it shrink. */
-export function plateOf(
-  [x, y, width, height]: Rect,
-  corners: readonly [number, number, number, number],
-): string {
+export function plateOf([x, y, width, height]: Rect, corners: Corners): string {
   const most = Math.min(width, height) / 2;
   const [a, b, c, d] = corners.map((corner) => Math.max(0, Math.min(corner, most))) as [
     ...[number, number, number, number],

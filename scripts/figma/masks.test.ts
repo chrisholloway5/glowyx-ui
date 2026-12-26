@@ -65,6 +65,11 @@ describe("a mask", () => {
         { rule: "EVENODD", data: "M 0 0 L 50 0 L 50 40 L 0 40 Z M 2 2 L 48 2 L 48 38 L 2 38 Z" },
       ],
     });
+    const rounds = { "content-box": [6, 0, 0, 0] } as const;
+    const css = { ...plain, ...ring, clip: ring.origin, composite: "exclude, add" };
+    expect(maskOf(css, rooms, rounds)).toMatchObject({
+      patches: [{ data: expect.stringContaining("Z M 8 2 L 48 2 L 48 38 L 2 38 L 2 8 A 6 6") }],
+    });
     const round = "radial-gradient(circle at 50% 50%, rgb(0, 0, 0) 9px, rgba(0, 0, 0, 0) 10px)";
     const found = mask({ image: [black, round].join(), composite: "exclude, add" });
     const [patch] = typeof found === "object" && found.is === "painted" ? found.patches : [];
