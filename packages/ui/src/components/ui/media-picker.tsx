@@ -626,14 +626,6 @@ function useLibrary(
   }
 
   const [added, setAdded] = useState<readonly MediaAsset[]>([]);
-  /** Chosen files as they were last seen: a server may not send them with the next search. */
-  const [kept, setKept] = useState<ReadonlyMap<string, MediaAsset>>(() => {
-    // Whole from the start: a state that is set while the first drawing goes on makes React 18 draw once
-    // more, and then in the language of the browser, while the page still has that of the server.
-    const all = new Map([...(known ?? []), ...assets].map((asset) => [asset.id, asset]));
-    return new Map([...all].filter(([id]) => chosen.includes(id)));
-  });
-
   // From then on the owner says whether it is there: one that is deleted would come back otherwise.
   const owned = useMemo(() => new Set(assets.map(({ id }) => id)), [assets]);
   if (added.some(({ id }) => owned.has(id))) setAdded(added.filter(({ id }) => !owned.has(id)));
@@ -649,10 +641,14 @@ function useLibrary(
     };
   }, [assets, owned, added, known, kindList]);
 
-  const news = chosen.filter((id) => byId.has(id) && kept.get(id) !== byId.get(id));
-  if (news.length > 0) {
-    setKept(new Map([...kept, ...news.map((id) => [id, byId.get(id) as MediaAsset] as const)]));
-  }
+  const seen = chosen.filter((id) => byId.has(id));
+  const keep = (before: Iterable<readonly [string, MediaAsset]>) =>
+    new Map([...before, ...seen.map((id) => [id, byId.get(id) as MediaAsset] as const)]);
+  // Chosen files as they were last seen: a server may not send them with the next search. Whole from the
+  // start: a state that is set during the first drawing makes React 18 draw once more, and then in the
+  // language of the browser, while the page still has that of the server.
+  const [kept, setKept] = useState(() => keep([]));
+  if (seen.some((id) => kept.get(id) !== byId.get(id))) setKept(keep(kept));
   const find = (id: string) => byId.get(id) ?? kept.get(id);
   /** What has just been uploaded: it is told about before the next render knows it. */
   const arrived = useRef(new Map<string, MediaAsset>());
@@ -914,7 +910,7 @@ const Tile = memo(function Tile({
         {isGrid && clock && (
           <span
             data-slot="media-picker-duration"
-            className="absolute end-1 bottom-1 rounded-sm bg-background/85 px-1 text-foreground text-xs tabular-nums"
+            className="absolute end-1 bottom-1 rounded-sm bg-background px-1 text-foreground text-xs tabular-nums"
           >
             {clock}
           </span>
@@ -1378,7 +1374,6 @@ function View({ library, search, onUse }: ViewProps) {
   const asset = shown.find(({ id }) => id === active) ?? library.find(library.chosen.at(-1) ?? "");
   const { uploads, refused } = uploading;
   const named = refused.length > NAMED ? NAMED - 1 : refused.length;
-  const hasFailed = Boolean(library.error) && shown.length > 0;
   const reasons = refused
     .slice(0, named)
     .map(({ name, problem }) => words.refused(name, problem, library.maxSize));
@@ -1553,10 +1548,7 @@ function View({ library, search, onUse }: ViewProps) {
           {/* At most half of the room, however much there is to say: the rest is for the files. */}
           <div
             data-slot="media-picker-news"
-            className={cn(
-              "flex max-h-[min(12rem,50%)] shrink-0 flex-col gap-2 overflow-y-auto overscroll-contain",
-              (reasons.length > 0 || uploads.length > 0 || hasFailed) && "pb-2",
-            )}
+            className="flex max-h-[min(12rem,50%)] shrink-0 flex-col overflow-y-auto overscroll-contain *:mb-2"
           >
             <InlineMessage tone="error" live="polite" className="empty:hidden">
               {reasons.length > 0 &&
@@ -1578,7 +1570,7 @@ function View({ library, search, onUse }: ViewProps) {
                 ))}
               </ul>
             )}
-            {hasFailed && (
+            {Boolean(library.error) && shown.length > 0 && (
               <span data-slot="media-picker-error" className="flex flex-wrap items-center gap-2">
                 <InlineMessage tone="error" live="polite">
                   {library.error === true ? words.failed : library.error}
