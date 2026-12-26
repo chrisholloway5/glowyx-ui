@@ -1093,7 +1093,7 @@ export interface KanbanColumnHeaderOwnProps {
   /** Takes the place of the number of cards, as when only some of them are loaded. `null` shows none. */
   count?: number | null | undefined;
   /** What stands at the end, such as a menu. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export type KanbanColumnHeaderProps = KanbanColumnHeaderOwnProps &
@@ -1235,9 +1235,9 @@ const guesses = { sm: 72, md: 88, lg: 108 };
 
 export interface KanbanCardsOwnProps {
   /** A KanbanCard for each of the cards that Kanban gave you, in the same order. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
   /** What stands here while there are none. Default "No cards". */
-  empty?: ReactNode;
+  empty?: ReactNode | undefined;
 }
 
 export type KanbanCardsProps = KanbanCardsOwnProps &
@@ -1393,7 +1393,7 @@ export interface KanbanCardOwnProps {
   /** The address of the card's own page. Its title is then a link, and a press anywhere on the card follows it. */
   href?: string | undefined;
   /** What stands below the title. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export type KanbanCardProps = KanbanCardOwnProps & Omit<PartProps<"div">, keyof KanbanCardOwnProps>;
@@ -1482,7 +1482,7 @@ export interface KanbanAddOwnProps {
    */
   onAdd: (column: string, text: string, lane: string | undefined) => unknown;
   /** The words on the button. Default "Add a card". */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export type KanbanAddProps = KanbanAddOwnProps & Omit<PartProps<"div">, keyof KanbanAddOwnProps>;

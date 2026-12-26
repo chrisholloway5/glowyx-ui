@@ -3440,6 +3440,30 @@ export {
   type ItemTitleOwnProps,
   type ItemTitleProps,
 } from "./components/ui/item-list.js";
+export {
+  Kanban,
+  KanbanAdd,
+  type KanbanAddOwnProps,
+  type KanbanAddProps,
+  KanbanCard,
+  type KanbanCardOwnProps,
+  type KanbanCardProps,
+  KanbanCards,
+  type KanbanCardsOwnProps,
+  type KanbanCardsProps,
+  KanbanColumn,
+  type KanbanColumnData,
+  KanbanColumnHeader,
+  type KanbanColumnHeaderOwnProps,
+  type KanbanColumnHeaderProps,
+  type KanbanColumnMove,
+  type KanbanColumnOwnProps,
+  type KanbanColumnProps,
+  type KanbanLabels,
+  type KanbanLaneData,
+  type KanbanOwnProps,
+  type KanbanProps,
+} from "./components/ui/kanban.js";
 export { Kbd, type KbdProps } from "./components/ui/kbd.js";
 export {
   KeyValueEditor,
@@ -4319,6 +4343,23 @@ export {
   type PaginationProps,
   type PaginationStepOwnProps,
 } from "./components/ui/pagination.js";
+export {
+  PanZoom,
+  type PanZoomActions,
+  PanZoomContent,
+  type PanZoomContentOwnProps,
+  type PanZoomContentProps,
+  type PanZoomControl,
+  PanZoomControls,
+  type PanZoomControlsOwnProps,
+  type PanZoomControlsProps,
+  type PanZoomLabels,
+  PanZoomMinimap,
+  type PanZoomMinimapOwnProps,
+  type PanZoomMinimapProps,
+  type PanZoomOwnProps,
+  type PanZoomProps,
+} from "./components/ui/pan-zoom.js";
 export {
   PasswordField,
   type PasswordFieldLabels,
@@ -6619,6 +6660,13 @@ export {
   type VoicePickerVoice,
 } from "./components/ui/voice-picker.js";
 export {
+  Vote,
+  type VoteLabels,
+  type VoteOwnProps,
+  type VoteProps,
+  type VoteValue,
+} from "./components/ui/vote.js";
+export {
   Voucher,
   VoucherAction,
   type VoucherActionOwnProps,
@@ -7755,6 +7803,12 @@ export {
   paintMarks,
 } from "./lib/image-marks.js";
 export type { JourneyMapMoodPoint } from "./lib/journey-map-mood.js";
+export {
+  type KanbanCardData,
+  type KanbanMove,
+  type KanbanPlace,
+  moveCard,
+} from "./lib/kanban-moves.js";
 export { joinsLetters, needsLineRoom } from "./lib/language-styles.js";
 export {
   type LayeredBox,

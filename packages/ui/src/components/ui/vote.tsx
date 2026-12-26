@@ -171,7 +171,7 @@ interface SideProps extends IconProps {
   reason: ReactNode;
   onPress: (isOn: boolean) => void;
   className: string;
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 function Side({

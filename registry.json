@@ -1830,6 +1830,18 @@
       ]
     },
     {
+      "name": "kanban",
+      "type": "registry:ui",
+      "title": "Kanban",
+      "description": "A board of columns with cards that move from one to the next.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/kanban.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
@@ -2065,6 +2077,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/virtual-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vote",
+      "type": "registry:ui",
+      "title": "Vote",
+      "description": "Votes up, or up and down, with their sum, for ideas, answers and comments.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/vote.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2341,6 +2365,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/media-player-options.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pan-zoom",
+      "type": "registry:ui",
+      "title": "Pan Zoom",
+      "description": "A frame in which a plan, a diagram or a large picture can be moved and enlarged.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pan-zoom.tsx",
           "type": "registry:ui"
         }
       ]
@@ -13662,6 +13698,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/journey-map-mood.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "kanban-moves",
+      "type": "registry:lib",
+      "title": "Kanban Moves",
+      "description": "Puts a card of a Kanban in its new place, on a server too.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/kanban-moves.ts",
           "type": "registry:lib"
         }
       ]

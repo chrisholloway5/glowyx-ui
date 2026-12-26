@@ -623,6 +623,8 @@ import invoiceCheckItem from "../content/items/invoice-check.ts";
 import itemListItem from "../content/items/item-list.ts";
 import journeyMapItem from "../content/items/journey-map.ts";
 import journeyMapMoodItem from "../content/items/journey-map-mood.ts";
+import kanbanItem from "../content/items/kanban.ts";
+import kanbanMovesItem from "../content/items/kanban-moves.ts";
 import kbdItem from "../content/items/kbd.ts";
 import keepOpenOnToastPressItem from "../content/items/keep-open-on-toast-press.ts";
 import keyValueEditorItem from "../content/items/key-value-editor.ts";
@@ -758,6 +760,7 @@ import pageLookItem from "../content/items/page-look.ts";
 import pagerItem from "../content/items/pager.ts";
 import paginationItem from "../content/items/pagination.ts";
 import paginationRangeItem from "../content/items/pagination-range.ts";
+import panZoomItem from "../content/items/pan-zoom.ts";
 import panelSizesItem from "../content/items/panel-sizes.ts";
 import parcelStateIconItem from "../content/items/parcel-state-icon.ts";
 import paretoChartItem from "../content/items/pareto-chart.ts";
@@ -1290,6 +1293,7 @@ import voiceInputItem from "../content/items/voice-input.ts";
 import voiceOrbItem from "../content/items/voice-orb.ts";
 import voicePickerItem from "../content/items/voice-picker.ts";
 import volumeIconItem from "../content/items/volume-icon.ts";
+import voteItem from "../content/items/vote.ts";
 import voucherItem from "../content/items/voucher.ts";
 import waffleCellsItem from "../content/items/waffle-cells.ts";
 import waffleChartItem from "../content/items/waffle-chart.ts";
@@ -1469,6 +1473,7 @@ export const items = listOf(
   illustrationItem,
   indicatorItem,
   itemListItem,
+  kanbanItem,
   kbdItem,
   meterItem,
   personPartsItem,
@@ -1489,6 +1494,7 @@ export const items = listOf(
   tagItem,
   timelineItem,
   virtualListItem,
+  voteItem,
   audioPlayerItem,
   audioRecorderItem,
   avatarExtrasItem,
@@ -1512,6 +1518,7 @@ export const items = listOf(
   logoItem,
   mediaPlayerItem,
   mediaPlayerOptionsItem,
+  panZoomItem,
   photoCollageItem,
   photoGridItem,
   transcriptItem,
@@ -2397,6 +2404,7 @@ export const items = listOf(
   inputGroupContextItem,
   invoiceCheckItem,
   journeyMapMoodItem,
+  kanbanMovesItem,
   keepOpenOnToastPressItem,
   keyValueEditorPairsItem,
   labelClassesItem,

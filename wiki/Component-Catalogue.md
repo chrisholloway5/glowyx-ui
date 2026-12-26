@@ -1,6 +1,6 @@
 # Component catalogue
 
-This page lists the <!-- sync:components -->588 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
+This page lists the <!-- sync:components -->591 components<!-- /sync:components --> of Glowyx UI by what they are for, and its templates, themes, fonts and <!-- sync:hooks -->104 hooks<!-- /sync:hooks -->. Each name links to its page in the docs, with the code. The [Roadmap](Roadmap) says what comes next.
 
 The <!-- sync:icons -->1,245 icons<!-- /sync:icons --> aren't here. [The docs](https://glowyx-ui.com/docs/icons/) let you find one by its name or by what it is for.
 
@@ -12,8 +12,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 
 [Forms and inputs](#forms-and-inputs) (85) ·
 [Dates and times](#dates-and-times) (39) ·
-[Data display](#data-display) (48) ·
-[Media](#media) (30) ·
+[Data display](#data-display) (50) ·
+[Media](#media) (31) ·
 [Navigation](#navigation) (39) ·
 [Layout](#layout) (20) ·
 [Overlays](#overlays) (24) ·
@@ -203,6 +203,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Illustration](https://glowyx-ui.com/docs/components/illustration/) | The frame for a picture beside a message: its size, colours and movement. |
 | [Indicator](https://glowyx-ui.com/docs/components/indicator/) | A number or dot on the corner of an icon, a button or an avatar. |
 | [Item List](https://glowyx-ui.com/docs/components/item-list/) | Rows with a picture or icon, a title, a line of detail and actions. |
+| [Kanban](https://glowyx-ui.com/docs/components/kanban/) | A board of columns with cards that move from one to the next. |
 | [Kbd](https://glowyx-ui.com/docs/components/kbd/) | A key or a shortcut, drawn as a small key. |
 | [Meter](https://glowyx-ui.com/docs/components/meter/) | A thin bar for a level within known limits: disk space, a quota, a score. |
 | [Person Parts](https://glowyx-ui.com/docs/components/person-parts/) | A colleague's picture, name, role and links, for team pages of every shape. |
@@ -223,6 +224,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Tag](https://glowyx-ui.com/docs/components/tag/) | A small label for a topic or a person that can be a link or be removed. |
 | [Timeline](https://glowyx-ui.com/docs/components/timeline/) | Events in order along a line: an order's journey, a history, a plan. |
 | [Virtual List](https://glowyx-ui.com/docs/components/virtual-list/) | Shows thousands of rows smoothly by drawing only those near the view. |
+| [Vote](https://glowyx-ui.com/docs/components/vote/) | Votes up, or up and down, with their sum, for ideas, answers and comments. |
 
 ## Media
 
@@ -251,6 +253,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Logo](https://glowyx-ui.com/docs/components/logo/) | Shows your own logo: light or dark, whole or only its sign. |
 | [Media Player](https://glowyx-ui.com/docs/components/media-player/) | The parts of a video or audio player, to put together in your own order. |
 | [Media Player Options](https://glowyx-ui.com/docs/components/media-player-options/) | Captions, settings, chapters, live, casting and picture in picture for a player. |
+| [Pan Zoom](https://glowyx-ui.com/docs/components/pan-zoom/) | A frame in which a plan, a diagram or a large picture can be moved and enlarged. |
 | [Photo Collage](https://glowyx-ui.com/docs/components/photo-collage/) | The photos of a post or a message as one tidy block, however many there are. |
 | [Photo Grid](https://glowyx-ui.com/docs/components/photo-grid/) | Many photos in even rows or squares, laid out before any of them loads. |
 | [Transcript](https://glowyx-ui.com/docs/components/transcript/) | The words of a video or recording, marked as they are said and pressed to jump. |
