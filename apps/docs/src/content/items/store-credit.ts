@@ -199,7 +199,9 @@ export default {
       component: "StoreCreditSource",
       rows: source,
       inherits: {
-        text: "className and style go to its frame, and every other attribute to the checkbox.",
+        text: "className and style go to its frame, and to the checkbox every other prop of",
+        label: "Checkbox",
+        href: "/docs/components/checkbox",
       },
     },
     {
