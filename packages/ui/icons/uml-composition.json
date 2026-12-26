@@ -1,0 +1,10 @@
+{
+  "id": "uml-composition",
+  "title": "Composition",
+  "category": "diagrams",
+  "tags": ["uml", "owns", "part of", "class relation"],
+  "shapes": [
+    { "role": "line", "line": [2.25, 12, 8.25, 12] },
+    { "role": "dot", "points": [[7.5, 12], [15, 6], [22.5, 12], [15, 18]], "close": true }
+  ]
+}
