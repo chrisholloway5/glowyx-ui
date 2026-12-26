@@ -36,6 +36,7 @@ import { useAnswer } from "@/lib/use-answer";
 import { useMe } from "@/lib/use-me";
 import { useSearchText } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
+import { LinkButton } from "./link-button";
 import { Money, moneyText, numberText } from "./money";
 import { gutter, PageTop } from "./page-top";
 import { RecordsTable } from "./records-table";
@@ -173,9 +174,9 @@ function ProductsAt({
         }
       >
         {mayChange && (
-          <Button size="sm" render={<a href={pages.newProduct.href} />}>
+          <LinkButton size="sm" href={pages.newProduct.href}>
             <Plus /> New product
-          </Button>
+          </LinkButton>
         )}
       </PageTop>
       <div className={`${gutter} border-border border-b print:hidden`}>
@@ -246,9 +247,9 @@ function ProductsAt({
               </EmptyStateDescription>
               {mayChange && (
                 <EmptyStateActions>
-                  <Button size="sm" render={<a href={pages.newProduct.href} />}>
+                  <LinkButton size="sm" href={pages.newProduct.href}>
                     New product
-                  </Button>
+                  </LinkButton>
                 </EmptyStateActions>
               )}
             </EmptyState>

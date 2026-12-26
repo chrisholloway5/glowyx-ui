@@ -48,6 +48,7 @@ import { useGo } from "@/lib/use-go";
 import { useMe } from "@/lib/use-me";
 import { useSettings } from "@/lib/use-settings";
 import { NotOpen } from "./failure";
+import { LinkButton } from "./link-button";
 import { gutter, PageTop } from "./page-top";
 
 /** Sums are texts here, "12.90", as people type them. */
@@ -338,9 +339,9 @@ function ProductForm() {
         <Button type="submit" loading={saving}>
           Add the product
         </Button>
-        <Button variant="outline" render={<a href={pages.products.href} />}>
+        <LinkButton variant="outline" href={pages.products.href}>
           Cancel
-        </Button>
+        </LinkButton>
       </FormActions>
       <ConfirmDialog
         open={blocked !== null}

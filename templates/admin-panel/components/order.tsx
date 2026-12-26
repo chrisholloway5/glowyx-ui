@@ -46,6 +46,7 @@ import { useSettings } from "@/lib/use-settings";
 import { END, FIRST, listIn, markDone, useWalk } from "@/lib/walk";
 import { entryOf } from "./change-entry";
 import { Failure } from "./failure";
+import { LinkButton } from "./link-button";
 import { Money } from "./money";
 import { DueText, OrderStatus } from "./order-parts";
 import { gutter } from "./page-top";
@@ -201,9 +202,9 @@ function OrderAt({ id, list }: { id: string | null; list: string | null }) {
                 : "This page shows one order, and its address names none."}
             </EmptyStateDescription>
             <EmptyStateActions>
-              <Button size="sm" variant="outline" render={<a href={pages.orders.href} />}>
+              <LinkButton size="sm" variant="outline" href={pages.orders.href}>
                 All orders
-              </Button>
+              </LinkButton>
             </EmptyStateActions>
           </EmptyState>
         )}

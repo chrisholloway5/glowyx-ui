@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Button,
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
@@ -17,6 +16,7 @@ import { orderViews } from "@/lib/orders";
 import { getPiles } from "@/lib/server";
 import { useAnswer } from "@/lib/use-answer";
 import { FIRST, listOfView, type Walk } from "@/lib/walk";
+import { LinkButton } from "./link-button";
 import { numberText } from "./money";
 
 /** The next one after this order that nobody has dealt with. */
@@ -63,9 +63,9 @@ export function WalkBar({
   return (
     <div className="relative border-border border-b bg-muted/50 print:hidden">
       <nav aria-label="Work through the list" className="flex h-10 items-center gap-1 px-2 lg:px-4">
-        <Button variant="ghost" size="sm" render={<a href={back} />} className="min-w-0">
+        <LinkButton variant="ghost" size="sm" href={back} className="min-w-0">
           <ArrowLeft className="rtl:-scale-x-100" /> <span className="truncate">{name}</span>
-        </Button>
+        </LinkButton>
         <p className="min-w-0 flex-1 truncate text-muted-foreground text-sm tabular-nums">
           {walk &&
             (at < 0
@@ -152,22 +152,18 @@ export function WalkEnd({
       </EmptyStateDescription>
       <EmptyStateActions>
         {more && (
-          <Button
-            render={
-              <a href={`${pages.orders.href}?${listOfView(more.view)}&view=${more.view.id}`} />
-            }
-          >
+          <LinkButton href={`${pages.orders.href}?${listOfView(more.view)}&view=${more.view.id}`}>
             On to “{more.view.name}”: {numberText(more.count)}
-          </Button>
+          </LinkButton>
         )}
         {first && (
-          <Button variant="outline" render={<a href={orderHref(first, list)} />}>
+          <LinkButton variant="outline" href={orderHref(first, list)}>
             Look at what is left
-          </Button>
+          </LinkButton>
         )}
-        <Button variant="ghost" render={<a href={pages.start.href} />}>
+        <LinkButton variant="ghost" href={pages.start.href}>
           Start
-        </Button>
+        </LinkButton>
       </EmptyStateActions>
     </EmptyState>
   );

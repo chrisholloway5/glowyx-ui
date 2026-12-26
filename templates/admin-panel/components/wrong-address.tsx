@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Button,
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
@@ -10,6 +9,7 @@ import {
 } from "glowyx-ui";
 import { MapPinOff } from "lucide-react";
 import { pages } from "@/content/site";
+import { LinkButton } from "./link-button";
 
 export function WrongAddress() {
   return (
@@ -23,10 +23,10 @@ export function WrongAddress() {
         its name.
       </EmptyStateDescription>
       <EmptyStateActions>
-        <Button render={<a href={pages.start.href} />}>Start</Button>
-        <Button variant="outline" render={<a href={pages.orders.href} />}>
+        <LinkButton href={pages.start.href}>Start</LinkButton>
+        <LinkButton variant="outline" href={pages.orders.href}>
           Orders
-        </Button>
+        </LinkButton>
       </EmptyStateActions>
     </EmptyState>
   );

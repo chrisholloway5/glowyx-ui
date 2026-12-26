@@ -2,7 +2,6 @@
 
 import {
   ActivityFeed,
-  Button,
   formatDate,
   formatDateRange,
   Select,
@@ -34,6 +33,7 @@ import { useSearchText } from "@/lib/use-search-text";
 import { endWalks, FIRST, listOfView, writeOrders } from "@/lib/walk";
 import { entryOf } from "./change-entry";
 import { Failure } from "./failure";
+import { LinkButton } from "./link-button";
 import { numberText } from "./money";
 import { dayText } from "./order-parts";
 import { gutter, PageTop } from "./page-top";
@@ -142,14 +142,14 @@ function Piles() {
               {mayChange && (
                 <span className="relative w-28 shrink-0 text-end @max-xl/piles:hidden">
                   {pile && pile.count > 0 && (
-                    <Button
+                    <LinkButton
                       size="sm"
                       variant={view.id === most ? "default" : "outline"}
-                      render={<a href={orderHref(FIRST, list)} />}
+                      href={orderHref(FIRST, list)}
                     >
                       Work through
                       <span className="sr-only">: {view.name}</span>
-                    </Button>
+                    </LinkButton>
                   )}
                 </span>
               )}
