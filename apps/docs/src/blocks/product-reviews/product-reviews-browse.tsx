@@ -116,10 +116,15 @@ export function ProductReviewsBrowse({
   const found = findReviews(reviews, choice, { topics, sameAs }, order);
   const shown = found.slice(0, count);
   const isNarrowed = Object.values(choice).some((one) => one !== null);
-  const values = valuesOf(reviews, sameAs);
+  const values = valuesOf(reviews, sameAs, locale);
+  // Beside each topic stands what a press on it leaves of the stars and the size that are chosen. One
+  // that comes to nothing by them stays, or the row would jump under the mouse.
   const used = topics
-    .map((topic) => ({ ...topic, count: reviews.filter((one) => isAbout(one, topic)).length }))
-    .filter(({ count }) => count > 0);
+    .filter((topic) => reviews.some((one) => isAbout(one, topic)))
+    .map(({ label }) => ({
+      label,
+      count: findReviews(reviews, { ...choice, topic: label }, { topics, sameAs }, order).length,
+    }));
 
   // One row of pictures for all reviews, the most helpful first, and in large the review beside each.
   const photos = findReviews(reviews, everything, { topics, sameAs }, "helpful").flatMap((review) =>
@@ -261,7 +266,7 @@ export function ProductReviewsBrowse({
                   ref={status}
                   role="status"
                   tabIndex={-1}
-                  className="m-0 min-w-0 grow text-muted-foreground text-sm focus-visible:outline-hidden"
+                  className="m-0 min-w-0 grow basis-full text-muted-foreground text-sm focus-visible:outline-hidden @2xl:basis-auto"
                 >
                   {labels.shown(found.length)}
                 </p>

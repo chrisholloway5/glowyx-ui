@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { testSectionContract, textsIn } from "../../../../../packages/ui/test/section-contract";
 import { ProductReviews } from "./product-reviews";
 import * as data from "./product-reviews-data";
-import { everything, findReviews } from "./product-reviews-filter";
+import { everything, findReviews, valuesOf } from "./product-reviews-filter";
 
 afterEach(cleanup);
 
@@ -50,6 +50,27 @@ it("narrows by a row of stars, says how many are left, and takes that back with 
   expect(articles()).toHaveLength(2);
   await user.click(one);
   expect(status()).toBe("7 reviews");
+});
+
+it("counts for each topic what a press on it leaves, also once stars and a size are set", async () => {
+  const user = userEvent.setup();
+  render(<ProductReviews />);
+  const compare = async () => {
+    const chips = screen.getAllByRole("checkbox");
+    expect(chips).toHaveLength(data.topics.length);
+    for (const chip of chips) {
+      const said = Number(chip.querySelector("[data-slot=choice-chip-count]")?.textContent);
+      await user.click(chip);
+      expect([chip.textContent, status()]).toEqual([chip.textContent, data.labels.shown(said)]);
+      await user.click(chip);
+    }
+  };
+  await compare();
+  await user.click(screen.getByRole("button", { name: /^5 stars,/ }));
+  await compare();
+  await user.click(screen.getByRole("combobox", { name: "Size bought" }));
+  await user.click(screen.getByRole("option", { name: "Size bought: M" }));
+  await compare();
 });
 
 it("leads out of a choice that nobody wrote about", async () => {
@@ -101,4 +122,23 @@ it("finds a topic in every language that it has words for, and a size", () => {
   expect(ids({ topic: "Rain" })).toEqual(["review-1", "review-3"]);
   expect(ids({ same: "M" })).toEqual(["review-1", "review-4"]);
   expect(ids({ topic: "Rain", same: "M" })).toEqual(["review-1"]);
+});
+
+it("lists sizes from the smallest on, and numbers by what they are worth", () => {
+  const listed = (values: string[]) =>
+    valuesOf(
+      values.map((value, at) => ({
+        ...(first as (typeof data.reviews)[number]),
+        id: `${at}`,
+        facts: [{ label: "Size", value }],
+      })),
+      "Size",
+      "en",
+    );
+  expect(listed(["M", "XXL", "XS", "L", "M", "S", "XL"])).toEqual([
+    ...["XS", "S", "M", "L", "XL", "XXL"],
+  ]);
+  expect(listed(["3XL", "xs", "One size", "L"])).toEqual(["xs", "L", "3XL", "One size"]);
+  expect(listed(["10", "39", "9", "39.5"])).toEqual(["9", "10", "39", "39.5"]);
+  expect(listed(["100 ml", "50 ml"])).toEqual(["50 ml", "100 ml"]);
 });

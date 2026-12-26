@@ -47,6 +47,42 @@ test("the pictures of all reviews are one row, in large with the review beside e
   await expect(row.locator(":focus")).toHaveCount(1);
 });
 
+test("from a picture in a review the focus comes back to the reviews, not to the row above them", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openPiece(page, show);
+  const card = page.getByRole("article").first();
+  await card.getByRole("link").first().click();
+  const viewer = page.getByRole("dialog", { name: "Pictures from buyers" });
+  await expect(viewer).toContainText("Dry after an hour in the hills");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  await expect(card.getByRole("link").nth(1)).toBeFocused();
+  // And on to the review of somebody else, which has its picture too.
+  await card.getByRole("link").first().click();
+  for (let press = 0; press < 2; press++) await page.keyboard.press("ArrowRight");
+  await expect(viewer).toContainText("A button came off in the first week");
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  const next = page.getByRole("article").nth(1).getByRole("link");
+  await expect(next).toBeFocused();
+  await expect(next).toBeInViewport();
+});
+
+test("on a phone the number stands above the two choices, which share a line", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await openPiece(page, show);
+  const box = async (at: ReturnType<Page["locator"]>) =>
+    (await at.boundingBox()) as { y: number; height: number };
+  const said = await box(count(page));
+  const size = await box(page.getByRole("combobox", { name: "Size bought" }));
+  const order = await box(page.getByRole("combobox", { name: "Order" }));
+  expect(size.y).toBe(order.y);
+  expect(size.y).toBeGreaterThanOrEqual(said.y + said.height);
+});
+
 test("size and order are chosen below each other on a phone, and nothing sticks out", async ({
   page,
 }) => {

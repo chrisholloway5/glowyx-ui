@@ -10,7 +10,7 @@ export default {
   keywords: ["ratings", "customer reviews", "stars", "testimonials", "feedback", "review photos"],
   makeItYours: [
     {
-      text: "`distribution` has the stars of everybody, `reviews` those who also wrote something, and a line says how many of them did. Stars, topics and sizes narrow the reviews in the browser, which goes well with some hundreds. With more of them, hand in the most helpful ones.",
+      text: "`distribution` has the stars of everybody, `reviews` those who also wrote something, and a line says how many of them did. Stars, topics and sizes narrow the reviews in the browser, which goes well with some hundreds, and the number beside a topic is what a press on it leaves. With more of them, hand in the most helpful ones.",
       code: "<ProductReviews distribution={product.distribution} reviews={reviews} />",
     },
     {

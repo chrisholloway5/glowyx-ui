@@ -32,10 +32,27 @@ export const isAbout = ({ title = "", text }: ShopReview, { words }: ReviewTopic
 const valueOfFact = ({ facts }: ShopReview, fact: string | null) =>
   facts.find(({ label }) => label === fact)?.value;
 
-/** The values of a fact, each once: the sizes that were bought, in the order of the reviews. */
-export const valuesOf = (reviews: readonly ShopReview[], fact: string | null): string[] => [
-  ...new Set(reviews.flatMap((review) => valueOfFact(review, fact) ?? [])),
-];
+/** How far a size in letters is from M: S is one below it, and XXL, or 2XL, is three above. */
+function stepsFromM(value: string): number | undefined {
+  const [, times, xs = "", letter] = /^(?:(\d+)X|(X*))([SML])$/i.exec(value.trim()) ?? [];
+  if (!letter) return undefined;
+  const steps = 1 + (times ? Number(times) : xs.length);
+  return { S: -steps, M: 0, L: steps }[letter.toUpperCase()];
+}
+
+/** The values of a fact, each once: sizes from the smallest on, then all others by number and name. */
+export function valuesOf(
+  reviews: readonly ShopReview[],
+  fact: string | null,
+  locale?: string,
+): string[] {
+  const { compare } = new Intl.Collator(locale, { numeric: true });
+  return [...new Set(reviews.flatMap((review) => valueOfFact(review, fact) ?? []))].sort((a, b) => {
+    const [one, other] = [stepsFromM(a), stepsFromM(b)];
+    if (one !== undefined && other !== undefined) return one - other;
+    return Number(one === undefined) - Number(other === undefined) || compare(a, b);
+  });
+}
 
 export function findReviews(
   reviews: readonly ShopReview[],
