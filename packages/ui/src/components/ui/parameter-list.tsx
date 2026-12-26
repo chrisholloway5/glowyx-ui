@@ -482,11 +482,11 @@ export type ParameterTypeProps = ParameterTypeOwnProps &
 
 /** Texts, arrows, names, numbers, spaces, and each other sign alone. */
 const sign =
-  /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`|=>|[\p{L}_$][\p{L}\p{N}_$]*|\d[\d._]*|\s+|./gsu;
+  /"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|`(?:[^`\\]|\\[\s\S])*`|=>|[\p{L}_$][\p{L}\p{N}_$]*|\d[\d._]*|\s+|[\s\S]/gu;
 const plainWords = new Set(["true", "false", "null", "undefined", "void", "never"]);
 
 const kindOf = (text: string): CodeTokenKind => {
-  if (/^["'`]./su.test(text)) return "string";
+  if (/^["'`][\s\S]/u.test(text)) return "string";
   if (plainWords.has(text)) return "keyword";
   if (/^\d/.test(text)) return "number";
   return /^[\p{L}_$]/u.test(text) ? "type" : "punctuation";
