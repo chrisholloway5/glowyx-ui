@@ -27,6 +27,9 @@ it("opens with the first press, also when that comes before the popover", async 
   expect((await screen.findByRole("dialog", { name: "About delivery" })).textContent).toContain(
     "It depends on the country.",
   );
+  // One press opens it. A second one, for the second time it was asked for, would shut it again.
+  await new Promise((done) => setTimeout(done, 50));
+  expect(screen.getByRole("dialog", { name: "About delivery" })).toBeTruthy();
   await user.keyboard("{Escape}");
   await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   expect(document.activeElement).toBe(screen.getByRole("button", { name: "Why?" }));

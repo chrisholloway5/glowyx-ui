@@ -24,6 +24,9 @@ export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<H
     late.load().then(
       (loaded) => {
         late.parts = loaded;
+        const wasPressed = isPressed.current;
+        // A press has asked for them once more, and the second answer mustn't press again.
+        isPressed.current = false;
         if (!isHere.current) return;
         const { current } = button;
         // Asked of its own tree: in a shadow root, the document knows only the host.
@@ -31,7 +34,7 @@ export function useLateParts<Parts>(late: LateParts<Parts>, own?: ForwardedRef<H
         const hadFocus = current !== null && current === tree?.activeElement;
         flushSync(() => setParts(() => loaded));
         if (hadFocus) button.current?.focus({ preventScroll: true });
-        if (isPressed.current) button.current?.click();
+        if (wasPressed) button.current?.click();
       },
       // As without a network: the next press tries again.
       () => {
