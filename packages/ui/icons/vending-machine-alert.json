@@ -1,0 +1,17 @@
+{
+  "id": "vending-machine-alert",
+  "title": "Vending machine with alert",
+  "category": "commerce",
+  "tags": [
+    "vending machine warning",
+    "vending machine problem",
+    "vending machine error",
+    "check vending machine",
+    "snacks warning",
+    "snacks problem"
+  ],
+  "shapes": [{ "part": "vending-machine" }, { "part": "badge-alert" }],
+  "allow": {
+    "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "vending-machine",
+  "title": "Vending machine",
+  "category": "commerce",
+  "names": ["vending machine", "snacks"],
+  "shapes": [{ "part": "vending-machine" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "dollar",
+    "search",
+    "pin",
+    "clock",
+    "snow",
+    "lock",
+    "flame",
+    "cog",
+    "wifi",
+    "off"
+  ],
+  "own": {
+    "alert": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "clock": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    },
+    "lock": {
+      "allow": {
+        "weight": "the badge weighs more than the thing, which stays clear beside it at 16 px"
+      }
+    }
+  }
+}
