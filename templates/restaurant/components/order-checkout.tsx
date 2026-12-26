@@ -243,7 +243,13 @@ export function OrderCheckout({ lines, titleRef, onBack, onDone }: OrderCheckout
             amount={sums.total}
             status={status}
             message={message}
-            blocked={isTooLittle ? words.tooLittle(priceOf(sums.missing)) : undefined}
+            blocked={
+              isTooLittle
+                ? words.tooLittle(priceOf(sums.missing))
+                : first
+                  ? undefined
+                  : words.closed
+            }
             labels={{ order: words.pay }}
           />
           {isPretend && (
