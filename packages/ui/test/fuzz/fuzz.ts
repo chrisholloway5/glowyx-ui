@@ -65,17 +65,21 @@ export function holds<Values extends [unknown, ...unknown[]]>(
       }
     });
     let found: fc.RunDetails<Values> | undefined;
-    const keep: fc.Plugin<Values> = () => ({
-      onAllRunsComplete(details) {
-        found = details;
-      },
-    });
+    const plugins: fc.Plugin<Values>[] = [
+      () => ({
+        onAllRunsComplete(details) {
+          found = details;
+        },
+      }),
+      // An input that hangs takes long to be made shorter. After a minute it is short enough.
+      fc.interruptAfterTimeLimit((seconds || 60) * 1000),
+    ];
     try {
       await fc.assert(property, {
         seed,
         ...(FUZZ_PATH && { path: FUZZ_PATH }),
         numRuns: seconds ? 1_000_000_000 : runs,
-        plugins: [keep, ...(seconds ? [fc.interruptAfterTimeLimit(seconds * 1000)] : [])],
+        plugins,
       });
     } catch (error) {
       if (!found?.failed || !(error instanceof Error)) throw error;
@@ -116,8 +120,8 @@ export const textOf = (pieces: readonly string[], maxLength = 24): fc.Arbitrary<
     maxLength,
   });
 
-/** How long a long text is. What takes the square of this is a page that hangs. */
-const LONG = 60_000;
+/** How long a long text is. What takes the square of this in steps is a page that hangs. */
+const LONG = 100_000;
 
 /** Says what it repeats when it is shown, and not all of itself. */
 function longText(begin: string, unit: string, end: string) {
@@ -137,7 +141,11 @@ export const longTextOf = (pieces: readonly string[]): fc.Arbitrary<{ text: stri
   fc
     .tuple(
       textOf(pieces, 3),
-      fc.string({ unit: fc.constantFrom(...pieces), minLength: 1, maxLength: 5 }),
+      // Mostly it is one sign or word that goes on for too long, such as a row of spaces.
+      fc.oneof(
+        fc.constantFrom(...pieces),
+        fc.string({ unit: fc.constantFrom(...pieces), minLength: 1, maxLength: 5 }),
+      ),
       textOf(pieces, 3),
     )
     .filter(([, unit]) => unit !== "")
@@ -156,6 +164,7 @@ export function reads(
     ({ text }) => {
       read(text);
     },
-    { runs: 20, limit: 2000 },
+    // Each takes a while. The long round tries hundreds of them.
+    { runs: 10, limit: 2000 },
   );
 }
