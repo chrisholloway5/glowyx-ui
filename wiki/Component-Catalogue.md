@@ -25,8 +25,8 @@ The npm package has all of this but the fonts and the templates. Copy a template
 [Animated icons](#animated-icons) (33) ·
 [Chat and AI](#chat-and-ai) (34) ·
 [Commerce](#commerce) (39) ·
-[Website templates](#website-templates) (15) ·
-[App templates](#app-templates) (1) ·
+[Website sections](#website-sections) (16) ·
+[App sections](#app-sections) (1) ·
 [Themes and styles](#themes-and-styles) (17) ·
 [Typography](#typography) (16) ·
 [Fonts and pairings](#fonts-and-pairings) (150) ·
@@ -634,12 +634,13 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Voucher](https://glowyx-ui.com/docs/components/voucher/) | A coupon or gift card as a thing: its worth, code, terms and until when it holds. |
 | [Wishlist Button](https://glowyx-ui.com/docs/components/wishlist-button/) | Saves a product for later with one press, to one list or to a list of your choice. |
 
-## Website templates
+## Website sections
 
 | Name | What it is |
 |---|---|
 | [Call to Action in One Row](https://glowyx-ui.com/docs/blocks/cta-bar/) | A slim band with a sentence at one end and the button at the other. |
 | [Centred Call to Action](https://glowyx-ui.com/docs/blocks/cta-centered/) | One sentence and one button in a panel in the middle: the usual end of a page. |
+| [Contact Form and Facts](https://glowyx-ui.com/docs/blocks/contact-split/) | The ways to reach you on one side, and a form on the other. |
 | [Feature Beside a Picture](https://glowyx-ui.com/docs/blocks/features-split/) | One benefit told in full: the words and a checklist beside a large picture. |
 | [Features in a Grid](https://glowyx-ui.com/docs/blocks/features-grid/) | Three to nine short features with an icon each, in a calm grid. |
 | [Features in Rows](https://glowyx-ui.com/docs/blocks/features-rows/) | Three or four features in turn, picture and text changing sides from row to row. |
@@ -654,7 +655,7 @@ The npm package has all of this but the fonts and the templates. Copy a template
 | [Site Header with Menus](https://glowyx-ui.com/docs/blocks/site-header-menus/) | Links that open small panels of pages, each with an icon and a line of text. |
 | [Testimonials in a Grid](https://glowyx-ui.com/docs/blocks/testimonials-grid/) | Three to nine customer quotes in cards of equal height, each with a name and a role. |
 
-## App templates
+## App sections
 
 | Name | What it is |
 |---|---|

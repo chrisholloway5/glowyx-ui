@@ -206,6 +206,7 @@ import confirmPopoverItem from "../content/items/confirm-popover.ts";
 import connectionNoticeItem from "../content/items/connection-notice.ts";
 import consentRecordItem from "../content/items/consent-record.ts";
 import contactDetailsItem from "../content/items/contact-details.ts";
+import contactSplitItem from "../content/items/contact-split.ts";
 import containerItem from "../content/items/container.ts";
 import contextMenuItem from "../content/items/context-menu.ts";
 import contrastCheckItem from "../content/items/contrast-check.ts";
@@ -1763,6 +1764,7 @@ export const items = listOf(
   wishlistButtonItem,
   ctaBarItem,
   ctaCenteredItem,
+  contactSplitItem,
   featuresSplitItem,
   featuresGridItem,
   featuresRowsItem,

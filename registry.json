@@ -6321,6 +6321,26 @@
       ]
     },
     {
+      "name": "contact-split",
+      "type": "registry:block",
+      "title": "Contact Form and Facts",
+      "description": "The ways to reach you on one side, and a form on the other.",
+      "files": [
+        {
+          "path": "apps/docs/src/blocks/contact-split/contact-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-split/contact-split-data.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "apps/docs/src/blocks/contact-split/contact-split-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "features-split",
       "type": "registry:block",
       "title": "Feature Beside a Picture",
