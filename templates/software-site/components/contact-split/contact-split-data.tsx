@@ -6,8 +6,8 @@ export const text = {
   title: "Ask somebody who has carried the chairs",
   description:
     "A question before you start, help with a plan, a wrong invoice: it all comes to the same few people.",
-  /** Written once: it stands under the title, beside the button and in the answer. */
-  reply: "We answer within one working day.",
+  /** It stands under the title, beside the button and in the answer. */
+  reply: site.reply,
   privacy: "Your address is only for the answer.",
   hours: "Monday to Friday, 9 to 6 in New York",
   formTitle: "Write to us",
