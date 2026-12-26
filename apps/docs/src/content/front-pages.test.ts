@@ -403,12 +403,13 @@ describe("the front pages", () => {
     },
   );
 
-  it("the FAQ says that shadcn/ui has only what the library still lacks", () => {
-    const [, list] =
-      read("wiki/FAQ.md").match(/shadcn\/ui has (.+), which Glowyx UI doesn't/) ?? [];
-    expect(list).toBeDefined();
+  // Nothing at the moment. A sentence such as "MUI has a rating, which Glowyx UI doesn't" is out of date
+  // as soon as the piece is there.
+  it.each(pages)("%s says that others have only what the library still lacks", (page) => {
     const there = new Set(pieces.map(({ title }) => title.toLowerCase()));
-    expect(names(list).filter((name) => there.has(name.replace(/^an? /, "")))).toEqual([]);
+    const lacks = [...read(page).matchAll(/ has ([^.]+), which Glowyx UI doesn't/g)];
+    const lacking = lacks.flatMap(([, list]) => names(list));
+    expect(lacking.filter((name) => there.has(name.replace(/^an? /, "")))).toEqual([]);
   });
 
   // A new Next.js app has Tailwind CSS set up for Turbopack only.
