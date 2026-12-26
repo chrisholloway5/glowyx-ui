@@ -357,6 +357,9 @@ export const TableHeader = forwardRef<HTMLElement, TableHeaderProps>(
             "[&>tr>*]:bg-(--glowyx-table-surface) [:where(&)>:where(tr)>*]:relative",
             "[&>tr:last-child>:where(td,th)]:before:pointer-events-none [&>tr:last-child>:where(td,th)]:before:absolute [&>tr:last-child>:where(td,th)]:before:inset-x-0 [&>tr:last-child>:where(td,th)]:before:top-full [&>tr:last-child>:where(td,th)]:before:h-2 [&>tr:last-child>:where(td,th)]:before:content-['']",
             "[&>tr:last-child>:where(td,th)]:before:bg-linear-to-b [&>tr:last-child>:where(td,th)]:before:from-(--glowyx-table-shadow) [&>tr:last-child>:where(td,th)]:before:to-transparent [&>tr:last-child>:where(td,th)]:before:opacity-(--glowyx-table-top-edge,0)",
+            // A name that reaches down over two rows ends where the header does, too.
+            "[&>tr>:where([rowspan])]:before:pointer-events-none [&>tr>:where([rowspan])]:before:absolute [&>tr>:where([rowspan])]:before:inset-x-0 [&>tr>:where([rowspan])]:before:top-full [&>tr>:where([rowspan])]:before:h-2 [&>tr>:where([rowspan])]:before:content-['']",
+            "[&>tr>:where([rowspan])]:before:bg-linear-to-b [&>tr>:where([rowspan])]:before:from-(--glowyx-table-shadow) [&>tr>:where([rowspan])]:before:to-transparent [&>tr>:where([rowspan])]:before:opacity-(--glowyx-table-top-edge,0)",
             shadow,
           )
         : "",

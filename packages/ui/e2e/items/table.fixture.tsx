@@ -136,3 +136,33 @@ export function OnThePage() {
     </main>
   );
 }
+
+/** The first and the last name reach down beside the one that two columns share. */
+export const TwoRows = () => (
+  <div data-testid="two-rows">
+    <Table aria-label="Rain" stickyHeader maxHeight={200}>
+      <TableHeader>
+        <TableRow>
+          <TableHead rowSpan={2}>Station</TableHead>
+          <TableHead colSpan={2} scope="colgroup">
+            Rain
+          </TableHead>
+          <TableHead rowSpan={2}>Sum</TableHead>
+        </TableRow>
+        <TableRow>
+          <TableHead>May</TableHead>
+          <TableHead>June</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row}>
+            {["Station", "May", "June", "Sum"].map((name) => (
+              <TableCell key={name}>{row}</TableCell>
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  </div>
+);
