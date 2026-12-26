@@ -38,7 +38,7 @@ export default {
     {
       id: "neighbours",
       title: "Icons that say something about a file",
-      text: "These are for what people do with files. What kind of file it is says File Type Icon, how far a document is says Document State Icon, and a folder that opens and stays open is Folder Toggle Icon.",
+      text: "These are for what people do with files. What kind of file it is says File Type Icon, how far a document is says Document State Icon, and a folder that opens and stays open is `FolderToggleIcon`, one of the Open Close Icons.",
     },
     {
       id: "right-to-left",

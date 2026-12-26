@@ -38,7 +38,7 @@ export default {
     {
       id: "neighbours",
       title: "Icons that keep a state",
-      text: "These play and end as they began. A lock that opens and stays open is Lock Toggle Icon, and a face that goes from sad to happy is Mood Face Icon. A picture of one certain person belongs in Avatar.",
+      text: "These play and end as they began. A lock that opens and stays open is `LockToggleIcon`, one of the Open Close Icons, and a face that goes from sad to happy is Mood Face Icon. A picture of one certain person belongs in Avatar.",
     },
   ],
   props: [{ component: "Every icon", rows: animatedIconRows, inherits: svgNote }],

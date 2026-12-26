@@ -23,10 +23,10 @@ export default function AnimatedPeopleSignIn() {
 
   // Stands for the device, which knows the person after a moment.
   useEffect(() => {
-    if (!asking) return;
+    if (step !== "finger" && step !== "face") return;
     const timer = setTimeout(() => setStep("done"), 3000);
     return () => clearTimeout(timer);
-  }, [asking]);
+  }, [step]);
 
   return (
     <div className="flex w-full max-w-xs flex-col items-center gap-4 rounded-xl border border-border p-6 text-center">
