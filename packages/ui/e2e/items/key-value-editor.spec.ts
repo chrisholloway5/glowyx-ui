@@ -28,11 +28,10 @@ async function box(locator: Locator) {
 async function paste(page: Page, text: string, into: Locator) {
   await into.click();
   const isLeft = await into.evaluate((field, copied) => {
-    const clipboardData = new DataTransfer();
-    clipboardData.setData("text/plain", copied);
-    return field.dispatchEvent(
-      new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
-    );
+    const event = new Event("paste", { bubbles: true, cancelable: true });
+    // Firefox makes a ClipboardEvent of a script's without what is in it.
+    Object.defineProperty(event, "clipboardData", { value: { getData: () => copied } });
+    return field.dispatchEvent(event);
   }, text);
   if (isLeft) await page.keyboard.insertText(text);
   return isLeft;

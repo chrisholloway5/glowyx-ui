@@ -182,7 +182,12 @@ export type NotificationListProps = NotificationListOwnProps &
   Omit<PartProps<"div">, keyof NotificationListOwnProps>;
 
 const listClasses = "m-0 flex min-w-0 list-none flex-col p-0";
-const rowPadding: Record<Density, string> = { comfortable: "px-4 py-3", compact: "px-4 py-2" };
+/** What the edges leave to the words in a narrow list. */
+const sides = "px-3 @sm/notifications:px-4";
+const rowPadding: Record<Density, string> = {
+  comfortable: cn(sides, "py-3"),
+  compact: cn(sides, "py-2"),
+};
 
 /** Rows of what happened: who, what and when, and what to do about it. */
 export const NotificationList = forwardRef<HTMLElement, NotificationListProps>(
@@ -333,7 +338,10 @@ export const NotificationGroup = forwardRef<HTMLElement, NotificationGroupProps>
             <Heading
               id={id}
               data-slot="notification-group-heading"
-              className="m-0 px-4 pt-4 pb-1.5 font-medium text-muted-foreground text-xs/4 wrap-anywhere"
+              className={cn(
+                sides,
+                "wrap-anywhere m-0 pt-4 pb-1.5 font-medium text-muted-foreground text-xs/4",
+              )}
             >
               {heading}
             </Heading>
@@ -472,7 +480,7 @@ export const NotificationItem = forwardRef<HTMLElement, NotificationItemProps>(
       "li",
       "notification-item",
       cn(
-        "group/notification relative grid min-w-0 grid-rows-[1fr] [contain-intrinsic-block-size:auto_5rem] [content-visibility:auto]",
+        "group/notification relative grid min-w-0 grid-rows-[1fr] nth-[n+31]:[contain-intrinsic-block-size:auto_5rem] nth-[n+31]:[content-visibility:auto] print:[content-visibility:visible]",
         // It folds, and the rows below move up with it.
         "transition-[grid-template-rows,opacity] duration-200 ease-out data-ending-style:grid-rows-[0fr] data-starting-style:grid-rows-[0fr] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
       ),
@@ -495,7 +503,7 @@ export const NotificationItem = forwardRef<HTMLElement, NotificationItemProps>(
                 "relative grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-start border-border border-t [li:first-child>*>&]:border-t-0",
                 rowPadding[density],
                 density === "compact" && "min-h-10",
-                "has-data-[slot=notification-more]:pe-12",
+                "has-data-[slot=notification-more]:pe-10 @sm/notifications:has-data-[slot=notification-more]:pe-12",
                 unread && "bg-primary/5",
                 state.isPressed && [
                   // The row shows the focus, inside itself. The line under the sentence says whose it is.
@@ -514,7 +522,8 @@ export const NotificationItem = forwardRef<HTMLElement, NotificationItemProps>(
                 data-slot="notification-dot"
                 aria-hidden="true"
                 className={cn(
-                  "col-start-4 row-start-1 ms-3 mt-1.5 size-2 rounded-full bg-primary [print-color-adjust:exact] forced-colors:border-4",
+                  "col-start-4 row-start-1 ms-2 size-2 rounded-full bg-primary @sm/notifications:ms-3 [print-color-adjust:exact] forced-colors:border-4",
+                  density === "compact" ? "mt-2" : "mt-1.5",
                   !unread && "invisible",
                 )}
               />
@@ -632,7 +641,7 @@ export const NotificationContent = forwardRef<HTMLElement, NotificationContentPr
         isCompact && "line-clamp-2 @md/notifications:line-clamp-1",
         isPressed &&
           // Over all of the row. The buttons lie above that.
-          "static cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent p-0 text-inherit no-underline [font:inherit] after:absolute after:inset-0 after:content-[''] focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-hidden",
+          "static cursor-(--glowyx-cursor-action,pointer) border-0 bg-transparent p-0 text-inherit no-underline [font:inherit] after:absolute after:inset-0 after:content-[''] focus-visible:underline focus-visible:underline-offset-4 focus-visible:outline-none",
       ),
       {
         ...(href && (renderLink ? { render: renderLink({ href }) } : { href })),
@@ -674,7 +683,6 @@ export const NotificationContent = forwardRef<HTMLElement, NotificationContentPr
             {isThere(quote) && (
               <blockquote
                 data-slot="notification-quote"
-                dir="auto"
                 className={cn(
                   "m-0 min-w-0 text-muted-foreground wrap-anywhere",
                   isCompact
@@ -682,7 +690,8 @@ export const NotificationContent = forwardRef<HTMLElement, NotificationContentPr
                     : "mt-1 line-clamp-3",
                 )}
               >
-                {quote}
+                {/* In the page's column, whichever way it runs itself. */}
+                <span dir="auto">{quote}</span>
               </blockquote>
             )}
           </>
@@ -738,8 +747,11 @@ export const NotificationTime = forwardRef<HTMLTimeElement, NotificationTimeProp
         className={cn(
           "min-w-0 text-muted-foreground text-xs/4",
           isCompact
-            ? // As wide as most: the date that a server writes is longer than what follows it.
-              "col-start-3 row-start-1 ms-3 mt-1 min-w-18 whitespace-nowrap text-end"
+            ? cn(
+                "col-start-2 row-start-2 justify-self-start whitespace-nowrap",
+                // As wide as most: the date that a server writes is longer than what follows it.
+                "@xs/notifications:col-start-3 @xs/notifications:row-start-1 @xs/notifications:ms-3 @xs/notifications:mt-1 @xs/notifications:min-w-18 @xs/notifications:text-end",
+              )
             : "col-start-2 mt-1 justify-self-start",
         )}
       >
@@ -778,6 +790,7 @@ export type NotificationActionsProps = NotificationActionsOwnProps &
 /** What can be done about it, in buttons and in a menu. A press on them doesn't open the row. */
 export const NotificationActions = forwardRef<HTMLElement, NotificationActionsProps>(
   function NotificationActions({ menu, children, ...props }, ref) {
+    const { density } = useList("NotificationActions");
     const words = useWords("NotificationActions");
     const { mark, archive, unread, text, afterMenu } = useRow("NotificationActions");
     const id = useId();
@@ -805,7 +818,10 @@ export const NotificationActions = forwardRef<HTMLElement, NotificationActionsPr
               aria-labelledby={`${id} ${text}`}
               render={<Button variant="ghost" size="icon-sm" />}
               data-slot="notification-more"
-              className="absolute end-2 top-1.5 z-1 text-muted-foreground"
+              className={cn(
+                "absolute end-1 z-1 text-muted-foreground @sm/notifications:end-2",
+                density === "compact" ? "top-1" : "top-1.5",
+              )}
             >
               <EllipsisIcon aria-hidden="true" />
             </MenuTrigger>
