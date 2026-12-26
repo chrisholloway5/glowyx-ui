@@ -93,6 +93,15 @@ function Page({
   const heading = useRef<HTMLHeadingElement>(null);
   const project = projects.find(({ id }) => id === openId);
 
+  const say = (next: Done | null) => {
+    setDone(next);
+    next?.place?.current?.focus({ preventScroll: true });
+  };
+  const closeDone = () => {
+    setDone(null);
+    (done?.place?.current ?? heading.current)?.focus({ preventScroll: true });
+  };
+
   // Another page of it: the focus goes to its heading, as on a page that is loaded.
   const shown = useRef(openId);
   useLayoutEffect(() => {
@@ -154,7 +163,7 @@ function Page({
               onPutAway={away?.putAway}
               onBringBack={away?.bringBack}
               onDelete={deleteProject && setDoomed}
-              onDone={setDone}
+              onDone={say}
               level={headingLevel}
               locale={locale}
               timeZone={timeZone}
@@ -178,18 +187,13 @@ function Page({
                   variant="secondary"
                   onClick={() => {
                     done.undo?.(space);
-                    setDone(null);
+                    closeDone();
                   }}
                 >
                   {labels.undo}
                 </Button>
               )}
-              <IconButton
-                label={labels.close}
-                size="sm"
-                variant="ghost"
-                onClick={() => setDone(null)}
-              >
+              <IconButton label={labels.close} size="sm" variant="ghost" onClick={closeDone}>
                 <XIcon />
               </IconButton>
             </div>

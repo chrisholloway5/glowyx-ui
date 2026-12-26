@@ -179,7 +179,9 @@ test("a deleted conversation comes back with Undo, for as long as one likes", as
   await page.getByRole("button", { name: "Options for Names for a loaf with seeds" }).click();
   await page.getByRole("menuitem", { name: "Delete" }).click();
   await expect(row).toBeHidden();
+  await expect(page.getByRole("status").getByText(/^“?Names for a loaf/)).toBeAttached();
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(row).toBeVisible();
+  await expect(page.locator("body")).not.toBeFocused();
   await expect(talk(page)).toContainText("You stopped this answer");
 });

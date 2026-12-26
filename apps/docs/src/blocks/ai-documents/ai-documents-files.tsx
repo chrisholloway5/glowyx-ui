@@ -20,7 +20,7 @@ import {
   RotateCcwIcon,
   XIcon,
 } from "lucide-react";
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import type { Labels } from "./ai-documents-data";
 import type { Desk, DocFile } from "./ai-documents-types";
 
@@ -58,6 +58,7 @@ export function Files({
   labels,
 }: FilesProps) {
   const [gone, setGone] = useState<Pick<DocFile, "id" | "name"> | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   const headingId = useId();
   const Heading = `h${level}` as "h2";
   const ready = files.filter(({ status }) => status === "ready").map(({ id }) => id);
@@ -66,7 +67,12 @@ export function Files({
     <div className="flex min-h-full flex-col">
       <div className="truncate px-4 pt-3 font-semibold">{brand}</div>
       <div className="sticky top-0 z-2 flex min-h-13 items-center gap-2 bg-(--desk-side) ps-4 pe-2 [@media(max-height:26rem)]:static">
-        <Heading id={headingId} className="m-0 min-w-0 flex-1 font-medium text-sm">
+        <Heading
+          ref={heading}
+          id={headingId}
+          tabIndex={-1}
+          className="m-0 min-w-0 flex-1 rounded-sm font-medium text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+        >
           {labels.files}
         </Heading>
         {onAdd && (
@@ -104,6 +110,8 @@ export function Files({
               (() => {
                 removeFile(file.id);
                 setGone({ id: file.id, name: file.name });
+                // The row goes, and its button with it.
+                heading.current?.focus();
               })
             }
             locale={locale}
@@ -111,10 +119,13 @@ export function Files({
           />
         ))}
       </ul>
+      <p role="status" className="sr-only">
+        {gone && labels.removed(gone.name)}
+      </p>
       {gone && restoreFile && (
         // It stays until it is closed: nobody has to be quick to have a file back.
         <div className="sticky bottom-0 z-2 flex min-w-0 items-center gap-1 border-border border-t bg-(--desk-side) py-2 ps-4 pe-2 text-sm">
-          <p role="status" className="wrap-anywhere m-0 min-w-0 flex-1">
+          <p aria-hidden="true" className="wrap-anywhere m-0 min-w-0 flex-1">
             {labels.removed(gone.name)}
           </p>
           <Button
@@ -123,11 +134,20 @@ export function Files({
             onClick={() => {
               restoreFile(gone.id);
               setGone(null);
+              heading.current?.focus();
             }}
           >
             {labels.undo}
           </Button>
-          <IconButton label={labels.close} size="sm" variant="ghost" onClick={() => setGone(null)}>
+          <IconButton
+            label={labels.close}
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              setGone(null);
+              heading.current?.focus();
+            }}
+          >
             <XIcon />
           </IconButton>
         </div>

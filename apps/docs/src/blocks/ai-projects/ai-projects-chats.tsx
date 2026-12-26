@@ -14,7 +14,7 @@ import {
   Spinner,
 } from "glowyx-ui";
 import { CircleAlertIcon, EllipsisIcon, FolderInputIcon, FolderOutputIcon } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { type RefObject, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { isFound, MANY } from "./ai-projects-all";
 import type { Labels } from "./ai-projects-data";
@@ -24,6 +24,7 @@ import type { Project, ProjectChat } from "./ai-projects-types";
 const FIRST = 10;
 
 export interface ChatsProps {
+  heading: RefObject<HTMLHeadingElement | null>;
   project: Project;
   /** Where a chat can go. */
   others: readonly Project[];
@@ -35,6 +36,7 @@ export interface ChatsProps {
 
 /** The chats of a project, the newest first. */
 export function Chats({
+  heading,
   project: { chats, instructionsAt, people = [], isAway },
   others,
   onMove,
@@ -56,7 +58,12 @@ export function Chats({
   return (
     <section aria-labelledby={headingId} className="mt-10">
       <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <Heading id={headingId} className="m-0 font-semibold text-lg">
+        <Heading
+          ref={heading}
+          id={headingId}
+          tabIndex={-1}
+          className="m-0 rounded-sm font-semibold text-lg focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring"
+        >
           {labels.chats}
         </Heading>
         {chats.length > MANY && (

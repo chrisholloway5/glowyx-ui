@@ -276,7 +276,11 @@ describe("the sample", () => {
     );
     await userEvent.click(await screen.findByRole("menuitem", { name: "Take it out" }));
     expect(screen.queryByRole("button", { name: "Open Quote for the roof.pdf" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    const heading = screen.getByRole("heading", { name: "Files" });
+    // The row with the button that was pressed is gone.
+    await waitFor(() => expect(document.activeElement).toBe(heading));
+    await userEvent.click(screen.getByRole("button", { name: "Undo" }));
     expect(screen.getByRole("button", { name: "Open Quote for the roof.pdf" })).toBeTruthy();
+    expect(document.activeElement).toBe(heading);
   });
 });

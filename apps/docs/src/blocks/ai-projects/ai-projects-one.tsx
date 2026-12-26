@@ -40,6 +40,8 @@ export interface Done {
   text: string;
   /** It gets the projects as they are by then. */
   undo?: ((space: Space) => void) | undefined;
+  /** Takes the focus: what was pressed goes, and later the button that takes it back. */
+  place?: RefObject<HTMLElement | null> | undefined;
 }
 
 export interface OneProjectProps {
@@ -85,6 +87,7 @@ export function OneProject({
   const box = useRef<UsePromptInputReturn>(null);
   const instructions = useRef<HTMLHeadingElement>(null);
   const shelf = useRef<HTMLHeadingElement>(null);
+  const list = useRef<HTMLHeadingElement>(null);
   const Title = `h${level}` as "h1";
   const next = level === 1 ? 2 : 3;
 
@@ -282,6 +285,7 @@ export function OneProject({
             </>
           )}
           <Chats
+            heading={list}
             project={project}
             others={space.projects.filter((one) => one.id !== id && !one.isAway)}
             onMove={
@@ -291,6 +295,7 @@ export function OneProject({
                 onDone({
                   text: to ? labels.isIn(chat.title, to.name) : labels.isOut(chat.title),
                   undo: ({ moveChat }) => moveChat?.(chat.id, to?.id ?? null, id),
+                  place: list,
                 });
               })
             }
@@ -328,6 +333,7 @@ export function OneProject({
                     onDone({
                       text: labels.isOut(file.name),
                       undo: space.restoreFile && (({ restoreFile }) => restoreFile?.(id, file.id)),
+                      place: shelf,
                     });
                   }
             }

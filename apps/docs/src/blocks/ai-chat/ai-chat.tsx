@@ -348,6 +348,12 @@ function History({
 }: HistoryProps) {
   const [query, setQuery] = useState("");
   const [gone, setGone] = useState<Pick<Summary, "id" | "title"> | null>(null);
+  const first = useRef<HTMLButtonElement>(null);
+  /** Its buttons go with it, and the focus must be somewhere. */
+  const closeUndo = () => {
+    setGone(null);
+    first.current?.focus();
+  };
   const words = query.split(/\s+/).filter(Boolean);
   const found = chats.filter(({ id, title }) =>
     words.every(
@@ -363,7 +369,7 @@ function History({
     <div className="flex min-h-full flex-col">
       <div className="sticky top-0 z-2 flex h-13 items-center gap-2 bg-(--chat-side) px-3 [@media(max-height:26rem)]:static">
         <div className="min-w-0 flex-1 truncate px-1 font-semibold">{brand}</div>
-        <IconButton label={labels.newChat} variant="ghost" onClick={onNew}>
+        <IconButton ref={first} label={labels.newChat} variant="ghost" onClick={onNew}>
           <SquarePenIcon />
         </IconButton>
       </div>
@@ -417,10 +423,13 @@ function History({
           </ConversationListGroup>
         ))}
       </ConversationList>
+      <p role="status" className="sr-only">
+        {gone && labels.deleted(gone.title || labels.newChat)}
+      </p>
       {gone && (
         // It stays until it is closed: nobody has to be quick to have a conversation back.
         <div className="sticky bottom-0 z-2 flex min-w-0 items-center gap-1 border-border border-t bg-(--chat-side) py-2 ps-4 pe-2 text-sm">
-          <p className="wrap-anywhere m-0 min-w-0 flex-1">
+          <p aria-hidden="true" className="wrap-anywhere m-0 min-w-0 flex-1">
             {labels.deleted(gone.title || labels.newChat)}
           </p>
           <Button
@@ -428,13 +437,13 @@ function History({
             variant="secondary"
             onClick={() => {
               restoreChat(gone.id);
-              setGone(null);
+              closeUndo();
               onOpen(gone.id);
             }}
           >
             {labels.undo}
           </Button>
-          <IconButton label={labels.close} size="sm" variant="ghost" onClick={() => setGone(null)}>
+          <IconButton label={labels.close} size="sm" variant="ghost" onClick={closeUndo}>
             <XIcon />
           </IconButton>
         </div>

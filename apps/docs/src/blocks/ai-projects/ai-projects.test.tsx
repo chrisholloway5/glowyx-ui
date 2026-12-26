@@ -238,10 +238,13 @@ describe("the files", () => {
   it("come back with Undo", async () => {
     render(<AiProjects />);
     await press("Take Budget 2027.xlsx out");
+    // The button that was pressed is gone.
+    expect(document.activeElement).toBe(within(files()).getByRole("heading"));
     expect(within(files()).queryByText("Budget 2027.xlsx")).toBeNull();
     expect(screen.getByRole("button", { name: "4 files" })).toBeTruthy();
     await press("Undo");
     expect(within(files()).getByText("Budget 2027.xlsx")).toBeTruthy();
+    expect(document.activeElement).toBe(within(files()).getByRole("heading"));
   });
 });
 

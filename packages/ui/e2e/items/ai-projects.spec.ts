@@ -71,8 +71,11 @@ test("one of a hundred chats with the same title is found, moved and brought bac
   await page.getByRole("menuitem", { name: "Move to" }).press("Enter");
   await page.getByRole("menuitem", { name: "Roof" }).press("Enter");
   await expect(rows).toHaveCount(0);
+  const heading = page.getByRole("heading", { name: "Chats" });
+  await expect(heading).toBeFocused();
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(rows).toHaveCount(1);
+  await expect(heading).toBeFocused();
 });
 
 test("a question begins a chat, which says that nobody has read it", async ({ page }) => {
