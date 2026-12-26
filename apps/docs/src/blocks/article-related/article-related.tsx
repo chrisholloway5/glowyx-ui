@@ -106,10 +106,10 @@ export function ArticleRelated({
       {...dates}
       authors={piece.authors}
       published={piece.published}
-      minutes={piece.words === undefined ? undefined : readingMinutes(piece.words)}
-      labels={{ minutes: labels.minutes }}
       className={className}
-    />
+    >
+      {piece.words !== undefined && <span>{labels.minutes(readingMinutes(piece.words))}</span>}
+    </ArticleByline>
   );
   const picture = (piece: NextPiece, ratio: "16/9" | "3/2" | "1/1", className?: string) => (
     <ArticleMedia article={piece} ratio={ratio} className={className}>

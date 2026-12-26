@@ -3,7 +3,6 @@ import {
   formatArticleDate,
   formatDate,
   Link,
-  PersonLinks,
   PersonMedia,
   Section,
   type SectionProps,
@@ -20,6 +19,7 @@ import {
   pieces as ourPieces,
   type Writer,
 } from "./blog-author-data";
+import { BlogAuthorLinks } from "./blog-author-links";
 import { BlogAuthorList } from "./blog-author-list";
 
 export interface BlogAuthorProps extends Omit<SectionProps, "title" | "children"> {
@@ -106,7 +106,7 @@ export function BlogAuthor({
           {!hasLeft && (links.length > 0 || feed) && (
             <div className="col-span-full flex flex-wrap items-center gap-x-4 gap-y-2 @5xl:mt-5">
               {links.length > 0 && (
-                <PersonLinks person={person} labels={labels} className="-ms-2" />
+                <BlogAuthorLinks person={person} labels={ownLabels} className="-ms-2" />
               )}
               {feed && (
                 <Link href={feed} className="min-w-0 text-sm/6">
