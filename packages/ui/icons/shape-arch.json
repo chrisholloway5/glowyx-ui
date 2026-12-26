@@ -1,0 +1,12 @@
+{
+  "id": "shape-arch",
+  "title": "Shape arch",
+  "category": "shapes",
+  "tags": ["door", "window", "geometry", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M6.75 21.75a1.5 1.5 0 0 1-1.5-1.5V9a6.75 6.75 0 0 1 13.5 0v11.25a1.5 1.5 0 0 1-1.5 1.5z"
+    }
+  ]
+}

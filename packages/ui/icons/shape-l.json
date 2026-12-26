@@ -1,0 +1,21 @@
+{
+  "id": "shape-l",
+  "title": "L shape",
+  "category": "shapes",
+  "tags": ["corner", "angle", "layout", "geometry"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [3.75, 3.75],
+        [11.25, 3.75],
+        [11.25, 12.75],
+        [20.25, 12.75],
+        [20.25, 20.25],
+        [3.75, 20.25]
+      ],
+      "close": true,
+      "r": 1.5
+    }
+  ]
+}

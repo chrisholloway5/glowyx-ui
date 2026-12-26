@@ -1,0 +1,12 @@
+{
+  "id": "shape-quarter",
+  "title": "Quarter circle",
+  "category": "shapes",
+  "tags": ["geometry", "form", "round", "pie"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M5.25 20.25a1.5 1.5 0 0 1-1.5-1.5V5.25a1.5 1.5 0 0 1 1.5-1.5a15 15 0 0 1 15 15a1.5 1.5 0 0 1-1.5 1.5z"
+    }
+  ]
+}

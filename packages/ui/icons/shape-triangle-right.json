@@ -1,0 +1,14 @@
+{
+  "id": "shape-triangle-right",
+  "title": "Right triangle",
+  "category": "shapes",
+  "tags": ["geometry", "ninety degrees", "corner", "form"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[3.75, 2.75], [21.25, 20.25], [3.75, 20.25]],
+      "close": true,
+      "r": 0.75
+    }
+  ]
+}

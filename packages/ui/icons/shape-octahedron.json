@@ -1,0 +1,16 @@
+{
+  "id": "shape-octahedron",
+  "title": "Shape octahedron",
+  "category": "shapes",
+  "tags": ["3d", "double pyramid", "geometry", "solid"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[12, 2.25], [20.25, 12], [12, 21.75], [3.75, 12]],
+      "close": true,
+      "r": 1
+    },
+    { "role": "cut", "points": [[3.75, 12], [10.5, 14.25], [20.25, 12]] },
+    { "role": "cut", "points": [[12, 2.25], [10.5, 14.25], [12, 21.75]] }
+  ]
+}
