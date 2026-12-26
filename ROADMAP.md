@@ -316,7 +316,7 @@ This needs no version.
 - [x] A release adds the same files by itself, and [the security page](SECURITY.md#check-the-package-you-have) says how to check one.
 - [ ] The first release that does it, which is 0.2.2.
 - [x] Once a week, a long round of tests with inputs that nobody thought of.
-- [ ] That round without a fault: the first one found the three above.
+- [x] That round without a fault, on 26 December 2026. The first one had found three, which 0.2.2 mends.
 - [ ] The [OpenSSF Best Practices](https://www.bestpractices.dev/projects/18728) badge: the project is registered. All answers but two are written, and none is sent.
 
 ### Easier to find and to try
