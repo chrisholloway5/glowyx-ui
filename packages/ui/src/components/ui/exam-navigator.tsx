@@ -3,6 +3,7 @@
 import { cn } from "cn";
 import { FlagIcon } from "lucide-react";
 import { forwardRef, useEffect, useId, useRef } from "react";
+import { useAnnounce } from "../../hooks/use-announce.js";
 import { useControllableState } from "../../hooks/use-controllable-state.js";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useReducedMotion } from "../../hooks/use-reduced-motion.js";
@@ -119,6 +120,7 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
     onValueChange,
   });
   const at = items.findIndex((item) => item.id === value);
+  const isThere = at >= 0;
   const go = (next: string | undefined) => {
     if (next !== undefined && next !== value) setValue(next);
   };
@@ -129,19 +131,42 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
   useEffect(() => {
     const box = row.current;
     const here = box?.querySelector(`[data-question="${CSS.escape(value)}"]`);
-    if (layout !== "row" || !box || !here) return;
+    if (layout !== "row" || !isThere || !box || !here) return;
     const [outer, inner] = [box.getBoundingClientRect(), here.getBoundingClientRect()];
     // Only this row, never the page. The distance has the right sign in both directions of writing.
     const left = inner.left + inner.width / 2 - (outer.left + outer.width / 2);
     box.scrollBy({ left, behavior: isPlaced.current && !isStill ? "smooth" : "instant" });
     isPlaced.current = true;
-  }, [layout, value, isStill]);
+  }, [layout, value, isThere, isStill]);
+
+  /** Where "open" or "marked" leads: the focus stays on them, so it is said. */
+  const led = useRef<string | null>(null);
+  const { announce, region } = useAnnounce();
+  const labelOf = (item: ExamNavigatorItem, index: number) => item.label ?? String(index + 1);
+  const nameOf = (item: ExamNavigatorItem, index: number) =>
+    [
+      words.question(labelOf(item, index)),
+      item.status === "answered" ? words.answered : words.open,
+      item.flagged && words.flagged,
+    ]
+      .filter(Boolean)
+      .join(", ");
+  const current = items[at];
+  const name = current ? nameOf(current, at) : "";
+  useEffect(() => {
+    if (led.current === value) announce(name);
+    led.current = null;
+  }, [value, name, announce]);
 
   const answered = items.filter(({ status }) => status === "answered").length;
   const flagged = items.filter((item) => item.flagged).length;
-  /** The next one after the current, and round to the start. */
-  const next = (fits: (item: ExamNavigatorItem) => boolean) =>
-    [...items.slice(at + 1), ...items.slice(0, at + 1)].find(fits)?.id;
+  /** To the next one after the current, and round to the start. */
+  const lead = (fits: (item: ExamNavigatorItem) => boolean) => {
+    const next = [...items.slice(at + 1), ...items.slice(0, at + 1)].find(fits)?.id;
+    if (next === value) return announce(name);
+    led.current = next ?? null;
+    go(next);
+  };
   const sections: { name: string | undefined; from: number; items: ExamNavigatorItem[] }[] = [];
   items.forEach((item, from) => {
     const last = sections.at(-1);
@@ -157,19 +182,12 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
   );
   const question = (item: ExamNavigatorItem, index: number) => {
     const isCurrent = index === at;
-    const label = item.label ?? String(index + 1);
-    const isAnswered = item.status === "answered";
-    const name = [
-      words.question(label),
-      isAnswered ? words.answered : words.open,
-      item.flagged && words.flagged,
-    ]
-      .filter(Boolean)
-      .join(", ");
+    const label = labelOf(item, index);
+    const name = nameOf(item, index);
     const shared = {
       "data-slot": "exam-navigator-question",
       "data-question": item.id,
-      "data-answered": isAnswered ? "" : undefined,
+      "data-answered": item.status === "answered" ? "" : undefined,
       "data-flagged": item.flagged ? "" : undefined,
     };
     return (
@@ -204,7 +222,6 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
 
   const swatch = "size-3 rounded-[3px] data-answered:before:hidden";
   const link = "h-auto min-h-6 gap-1.5 px-0 py-0 text-foreground underline-offset-4";
-  const current = items[at];
   return usePart(
     "nav",
     "exam-navigator",
@@ -214,6 +231,7 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
       ...props,
       children: (
         <>
+          {region}
           <div
             ref={row}
             data-slot="exam-navigator-questions"
@@ -296,7 +314,7 @@ export const ExamNavigator = forwardRef<HTMLElement, ExamNavigatorProps>(functio
                     variant="link"
                     size="sm"
                     className={cn(link, "text-xs")}
-                    onClick={() => go(next(fits))}
+                    onClick={() => lead(fits)}
                   >
                     {content}
                   </Button>

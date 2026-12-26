@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { type ComponentProps, createRef, useState } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -76,6 +76,27 @@ describe("ExamNavigator", () => {
     expect(onValueChange.mock.calls.flat().slice(4)).toEqual(["d", "b"]);
   });
 
+  it("says to a screen reader which question open and marked have led to", () => {
+    vi.useFakeTimers();
+    const said = () => {
+      act(() => vi.advanceTimersByTime(1000));
+      return document.querySelector("[role=status]")?.textContent;
+    };
+    const { rerender } = render(<Made />);
+    press("3 open");
+    expect(said()).toBe("Question 3, not answered");
+    press("2 marked");
+    expect(said()).toBe("Question 4, not answered, marked");
+    fireEvent.click(question(1));
+    act(() => vi.advanceTimersByTime(10_000));
+    expect(said()).toBe("");
+    // The only one that is left may be the one that is there.
+    rerender(<Made items={[{ id: "a" }, { id: "b", status: "answered" }]} />);
+    press("1 open");
+    expect(said()).toBe("Question 1, not answered");
+    vi.useRealTimers();
+  });
+
   it("leaves out what there is none of", () => {
     render(<Made items={[{ id: "a", status: "answered" }]} />);
     expect(screen.getByText("1 of 1 answered")).toBeInTheDocument();
@@ -142,8 +163,15 @@ describe("ExamNavigator", () => {
     rerender(<Made layout="row" value="e" />);
     expect(scrollBy).toHaveBeenLastCalledWith({ left: 0, behavior: "smooth" });
     expect(scrollBy).toHaveBeenCalledTimes(2);
+    // An answer doesn't take somebody back who has scrolled on.
+    rerender(<Made layout="row" value="e" items={[...items]} />);
     rerender(<Made value="a" />);
     expect(scrollBy).toHaveBeenCalledTimes(2);
+    // The questions may come after the row.
+    rerender(<Made layout="row" value="c" items={[]} />);
+    expect(scrollBy).toHaveBeenCalledTimes(2);
+    rerender(<Made layout="row" value="c" />);
+    expect(scrollBy).toHaveBeenCalledTimes(3);
     expect(page).not.toHaveBeenCalled();
     page.mockRestore();
     Reflect.deleteProperty(Element.prototype, "scrollBy");
