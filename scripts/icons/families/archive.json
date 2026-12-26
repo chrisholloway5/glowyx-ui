@@ -1,0 +1,31 @@
+{
+  "id": "archive",
+  "title": "Archive box",
+  "category": "files",
+  "names": ["archive", "stored files"],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 6.75, 16.5, 13.5, 3] },
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 4.5, 1.5], "clear": 1.5 }
+  ],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "search",
+    "clock",
+    "lock",
+    "user",
+    "down",
+    "share",
+    "question",
+    "star",
+    "info",
+    "sync",
+    "shield",
+    "heart",
+    "cog"
+  ],
+  "inside": [12, 14.25]
+}

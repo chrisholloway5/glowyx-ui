@@ -1,0 +1,18 @@
+{
+  "id": "archive-share",
+  "title": "Archive box with arrow out",
+  "category": "files",
+  "tags": [
+    "share archive",
+    "open archive",
+    "export archive",
+    "external archive",
+    "share stored files",
+    "open stored files"
+  ],
+  "shapes": [
+    { "role": "body", "rect": [3.75, 6.75, 16.5, 13.5, 3] },
+    { "role": "body", "rect": [2.25, 3.75, 19.5, 4.5, 1.5], "clear": 1.5 },
+    { "part": "badge-arrow-out", "inside": true, "move": [-6.75, -4.5] }
+  ]
+}
