@@ -1,0 +1,14 @@
+{
+  "id": "code-clock",
+  "title": "Code with clock",
+  "category": "development",
+  "tags": [
+    "code history",
+    "recent code",
+    "scheduled code",
+    "code time",
+    "source history",
+    "recent source"
+  ],
+  "shapes": [{ "part": "code-beside" }, { "part": "badge-clock" }]
+}
