@@ -1,37 +1,13 @@
 {
   "goals": {
-    "components": [
-      6000,
-      "0.6.0"
-    ],
-    "templates": [
-      30,
-      "0.6.0"
-    ],
-    "icons": [
-      30000,
-      "0.6.0"
-    ],
-    "fonts": [
-      1500,
-      "0.6.0"
-    ],
-    "variables": [
-      6000,
-      "0.6.0"
-    ],
-    "themes": [
-      180,
-      "0.6.0"
-    ],
-    "hooks": [
-      600,
-      "0.6.0"
-    ],
-    "kits": [
-      1,
-      "0.3.0"
-    ]
+    "components": [6000, "0.6.0"],
+    "templates": [30, "0.6.0"],
+    "icons": [30000, "0.6.0"],
+    "fonts": [1500, "0.6.0"],
+    "variables": [6000, "0.6.0"],
+    "themes": [180, "0.6.0"],
+    "hooks": [600, "0.6.0"],
+    "kits": [1, "0.3.0"]
   },
   "steps": {
     "components": {
@@ -59,7 +35,7 @@
       "0.6.0": 1500
     },
     "variables": {
-      "0.3.0": 1450,
+      "0.3.0": 1250,
       "0.4.0": 2500,
       "0.5.0": 4200,
       "0.6.0": 6000
@@ -3139,42 +3115,15 @@
     }
   },
   "additions": {
-    "split-text-order": [
-      "split-text",
-      "scattered"
-    ],
-    "menu-options": [
-      "menu",
-      "MenuPages"
-    ],
-    "scramble-text-hover": [
-      "scramble-text",
-      "trigger"
-    ],
-    "tilt-layers": [
-      "tilt-card",
-      "TiltCardLayer"
-    ],
-    "gradient-text-patterns": [
-      "gradient-text",
-      "\"foil\""
-    ],
-    "tabs-swipe": [
-      "tabs",
-      "TabsSwipe"
-    ],
-    "color-wheel": [
-      "color-picker",
-      "ColorWheel"
-    ],
-    "vertical-dock": [
-      "dock",
-      "\"start\" | \"end\""
-    ],
-    "use-reveal-invalid-additions": [
-      "use-reveal-invalid",
-      "glowyx-reveal"
-    ]
+    "split-text-order": ["split-text", "scattered"],
+    "menu-options": ["menu", "MenuPages"],
+    "scramble-text-hover": ["scramble-text", "trigger"],
+    "tilt-layers": ["tilt-card", "TiltCardLayer"],
+    "gradient-text-patterns": ["gradient-text", "\"foil\""],
+    "tabs-swipe": ["tabs", "TabsSwipe"],
+    "color-wheel": ["color-picker", "ColorWheel"],
+    "vertical-dock": ["dock", "\"start\" | \"end\""],
+    "use-reveal-invalid-additions": ["use-reveal-invalid", "glowyx-reveal"]
   },
   "variables": {
     "0.3.0": {
