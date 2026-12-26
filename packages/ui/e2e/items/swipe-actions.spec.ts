@@ -190,6 +190,37 @@ test("while the row is out at the start, nobody comes to the button past the oth
   await expect(more).toBeInViewport({ ratio: 1 });
 });
 
+test("the focus goes to the next row, too, when the menu and the row are gone in one moment", {
+  tag: "@engines",
+}, async ({ page }) => {
+  // On a slow device they are: here the row has folded as soon as the menu has.
+  await page.addInitScript(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (frames, options) {
+      const motion = animate.call(this, frames, options);
+      if (!frames || !("height" in frames)) return motion;
+      const menuGone = async () => {
+        const menu = document.querySelector("[role=menu]");
+        while (menu && !menu.matches("[data-ending-style]")) {
+          await new Promise(requestAnimationFrame);
+        }
+        await Promise.allSettled(menu?.getAnimations().map(({ finished }) => finished) ?? []);
+        return motion;
+      };
+      Object.defineProperty(motion, "finished", { value: menuGone() });
+      return motion;
+    };
+  });
+  await open(page, "Mail");
+  await page.getByRole("button", { name: "Actions for Ben" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("menuitem", { name: "Read" })).toBeFocused();
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  await expect(letter(page, "Ben")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Actions for Chloé" })).toBeFocused();
+});
+
 test("with reduced motion it is there at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, "Mail");
