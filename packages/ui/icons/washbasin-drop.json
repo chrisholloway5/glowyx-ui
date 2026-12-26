@@ -1,0 +1,7 @@
+{
+  "id": "washbasin-drop",
+  "title": "Washbasin with drop",
+  "category": "bathroom",
+  "tags": ["sink water", "wet sink", "sink moisture", "sink liquid", "basin water", "wet basin"],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-drop" }]
+}

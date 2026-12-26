@@ -1,0 +1,14 @@
+{
+  "id": "washbasin-alert",
+  "title": "Washbasin with alert",
+  "category": "bathroom",
+  "tags": [
+    "sink warning",
+    "sink problem",
+    "sink error",
+    "check sink",
+    "basin warning",
+    "basin problem"
+  ],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-alert" }]
+}

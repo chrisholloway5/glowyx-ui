@@ -1,0 +1,14 @@
+{
+  "id": "washbasin-x",
+  "title": "Washbasin with cross",
+  "category": "bathroom",
+  "tags": [
+    "delete sink",
+    "cancel sink",
+    "sink failed",
+    "close sink",
+    "delete basin",
+    "cancel basin"
+  ],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-cross" }]
+}

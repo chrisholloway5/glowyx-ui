@@ -1,0 +1,14 @@
+{
+  "id": "washbasin-clock",
+  "title": "Washbasin with clock",
+  "category": "bathroom",
+  "tags": [
+    "sink history",
+    "recent sink",
+    "scheduled sink",
+    "sink time",
+    "basin history",
+    "recent basin"
+  ],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-clock" }]
+}

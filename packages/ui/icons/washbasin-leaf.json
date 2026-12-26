@@ -1,0 +1,14 @@
+{
+  "id": "washbasin-leaf",
+  "title": "Washbasin with leaf",
+  "category": "bathroom",
+  "tags": [
+    "green sink",
+    "eco sink",
+    "sustainable sink",
+    "natural sink",
+    "green basin",
+    "eco basin"
+  ],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-leaf" }]
+}

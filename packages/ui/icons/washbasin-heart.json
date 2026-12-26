@@ -1,0 +1,14 @@
+{
+  "id": "washbasin-heart",
+  "title": "Washbasin with heart",
+  "category": "bathroom",
+  "tags": [
+    "loved sink",
+    "liked sink",
+    "sink wishlist",
+    "health sink",
+    "loved basin",
+    "liked basin"
+  ],
+  "shapes": [{ "part": "washbasin" }, { "part": "badge-heart" }]
+}
