@@ -1,0 +1,15 @@
+{
+  "id": "milestone-check",
+  "title": "Milestone with check",
+  "category": "work",
+  "tags": [
+    "milestone done",
+    "approved milestone",
+    "confirmed milestone",
+    "milestone complete",
+    "checkpoint done",
+    "approved checkpoint"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "milestone" }, { "part": "badge-check" }]
+}
