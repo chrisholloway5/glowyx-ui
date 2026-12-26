@@ -1,0 +1,23 @@
+{
+  "id": "plant-cyclone",
+  "title": "Cyclone separator",
+  "category": "manufacturing",
+  "tags": ["dust", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [
+        [3.75, 5.25],
+        [15.75, 5.25],
+        [15.75, 11.25],
+        [11.25, 21.75, 1],
+        [8.25, 21.75, 1],
+        [3.75, 11.25]
+      ],
+      "close": true
+    },
+    { "role": "cut", "line": [3.75, 11.25, 15.75, 11.25] },
+    { "role": "line", "line": [9.75, 2.25, 9.75, 5.25] },
+    { "role": "line", "line": [15.75, 8.25, 21.75, 8.25] }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "plant-vessel",
+  "title": "Pressure vessel",
+  "category": "manufacturing",
+  "tags": ["tank", "process plant", "piping diagram", "machine", "flow"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M3.75 7.5c0-3.25 2.25-5.25 5.25-5.25s5.25 2 5.25 5.25v9c0 3.25-2.25 5.25-5.25 5.25s-5.25-2-5.25-5.25z"
+    },
+    { "role": "cut", "line": [3.75, 8.25, 14.25, 8.25] },
+    { "role": "cut", "line": [3.75, 15.75, 14.25, 15.75] },
+    { "role": "line", "line": [14.25, 12, 20.25, 12] },
+    { "role": "line", "line": [20.25, 8.25, 20.25, 15.75] }
+  ]
+}
