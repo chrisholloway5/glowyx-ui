@@ -53,6 +53,7 @@ const eventOf = (booking: Booking) => ({
   description: linkTo(booking.code),
   location: whereWeAre,
   alarmMinutes: 120,
+  sequence: booking.moves,
 });
 
 /** A booking as its link shows it: when, for how many, and how to move it or give it back. */
