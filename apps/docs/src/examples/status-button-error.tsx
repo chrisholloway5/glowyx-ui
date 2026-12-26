@@ -16,7 +16,7 @@ export default function StatusButtonError() {
   }
 
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="flex w-full max-w-sm flex-col items-start gap-2">
       <StatusButton
         variant="outline"
         action={send}
@@ -29,9 +29,10 @@ export default function StatusButtonError() {
       >
         Send message
       </StatusButton>
-      <InlineMessage tone="error" className="min-h-6">
-        {reason}
-      </InlineMessage>
+      {/* Its line is kept free, so that nothing moves when there is a reason. */}
+      <div className="min-h-5">
+        <InlineMessage tone="error">{reason}</InlineMessage>
+      </div>
     </div>
   );
 }
