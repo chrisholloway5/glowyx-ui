@@ -307,6 +307,15 @@ describe("the templates of this repository", () => {
     expect(files.filter((path) => /\.(avif|jxl|heic|tiff?)$/i.test(path))).toEqual([]);
   });
 
+  it.each(all)("$id fetches early only typefaces that its look has", ({ id }) => {
+    const early = join(repo, `templates/${id}/app/fonts.ts`);
+    if (!existsSync(early)) return;
+    const look = readFileSync(join(repo, `templates/${id}/app/look.css`), "utf8");
+    const fonts = [...readFileSync(early, "utf8").matchAll(/"(@fontsource[^"]+)\/files\//g)];
+    expect(fonts.length).toBeGreaterThan(0);
+    for (const [, font = ""] of fonts) expect(look).toContain(`@import "${font}`);
+  });
+
   it.each(all)("$id uses each of its sections", ({ id, pages }) => {
     const code = filesIn(repo, `templates/${id}`)
       .filter((path) => /\.tsx?$/.test(path))

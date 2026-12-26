@@ -20,7 +20,7 @@ Wenna Tarrock doesn't exist, and nor do the works, their customers and the place
 5. **Notes:** `content/notes.tsx`. They stand by their dates, the newest first. If you don't write, leave the list empty: the menu, the first page and the sitemap then go without them.
 6. **Letters:** `content/contact.ts` has what people can choose in the form, which files they can add, and what happens after they have written.
 7. **Small words:** `content/words.ts` has what stands on buttons, above lists and in the margin. For a site in another language, change `language`, `locale` and `inText` at its top, then the words, and at last `labels` at its foot: there go the words that the form and the large pictures bring along, such as “optional” and “Enter your name.”, which are English until you write your own.
-8. **Look:** `content/look.ts` names the settings, and `app/look.css` has their colours, corners and typefaces. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes a new one for you. A new colour goes into two more places by hand: `colour` in `content/site.ts`, for the pictures beside shared links and the bar on a phone, and `app/icon.svg`.
+8. **Look:** `content/look.ts` names the settings, and `app/look.css` has their colours, corners and typefaces. The [theme maker](https://glowyx-ui.com/theme/) of Glowyx UI writes a new one for you. Other typefaces also go into `app/fonts.ts`, so that a browser asks for them early. A new colour goes into two more places by hand: `colour` in `content/site.ts`, for the pictures beside shared links and the bar on a phone, and `app/icon.svg`.
 9. **Privacy:** `content/privacy.tsx` is a sample, and a notice above it says so. It shows how such a text can be built. It is no legal advice, and nobody has checked whether it is enough anywhere. Put your own in its place, have a lawyer read it, and then empty `notices`. The small words of that page, such as “Contents”, are in `components/legal-page/legal-page-data.tsx`.
 10. **A wrong address:** `components/not-found-page/not-found-page-data.tsx` has the words of that page. If you take a work down, write it into `removed` there, and an old link still leads on.
 
@@ -58,4 +58,4 @@ It works as it stands, sends nothing, and says so to whoever tries it. No letter
 - [ ] `app/icon.svg` is yours.
 - [ ] Your own privacy notice is there, a lawyer has read it, and the notice above it is gone. The site as it comes sets no cookies and loads nothing from other servers. Statistics, a film from elsewhere or a form that reaches your server change that.
 
-`npm run build` writes a site that any host for Next.js can serve. If it stands below a path, such as `/shop`, set `NEXT_PUBLIC_BASE_PATH=/shop` when you build it.
+`npm run build` writes a site that any host for Next.js can serve. If it stands below a path, such as `/shop`, set `NEXT_PUBLIC_BASE_PATH=/shop` both when you build it and when you start it with `npm start`.
