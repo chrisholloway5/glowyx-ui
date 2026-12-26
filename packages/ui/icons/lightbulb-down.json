@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-down",
+  "title": "Light bulb with arrow down",
+  "category": "business",
+  "tags": [
+    "download idea",
+    "idea down",
+    "save idea",
+    "lower idea",
+    "download suggestion",
+    "suggestion down"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-arrow-down" }]
+}

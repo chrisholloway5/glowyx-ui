@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-info",
+  "title": "Light bulb with info",
+  "category": "business",
+  "tags": [
+    "about idea",
+    "idea details",
+    "idea information",
+    "more about idea",
+    "about suggestion",
+    "suggestion details"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-info" }]
+}

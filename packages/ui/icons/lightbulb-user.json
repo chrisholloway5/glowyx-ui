@@ -1,0 +1,14 @@
+{
+  "id": "lightbulb-user",
+  "title": "Light bulb with person",
+  "category": "business",
+  "tags": [
+    "my idea",
+    "assigned idea",
+    "idea owner",
+    "personal idea",
+    "my suggestion",
+    "assigned suggestion"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-user" }]
+}

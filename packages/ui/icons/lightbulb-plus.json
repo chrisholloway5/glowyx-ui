@@ -1,0 +1,7 @@
+{
+  "id": "lightbulb-plus",
+  "title": "Light bulb with plus",
+  "category": "business",
+  "tags": ["add idea", "new idea", "create idea", "extra idea", "add suggestion", "new suggestion"],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-plus" }]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "lightbulb-leaf",
+  "title": "Light bulb with leaf",
+  "category": "business",
+  "tags": [
+    "energy saving",
+    "green idea",
+    "eco idea",
+    "sustainable idea",
+    "natural idea",
+    "green suggestion",
+    "efficient",
+    "eco",
+    "lower bill"
+  ],
+  "shapes": [{ "part": "lightbulb" }, { "part": "badge-leaf" }]
+}
