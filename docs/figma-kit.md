@@ -42,7 +42,7 @@ The plugin has only ever run in a stand-in for Figma, so this is its first real 
 
 **If something is wrong,** write down the component and what you see, and don't publish. It is mended in the code, and the plugin is run again in the same file.
 
-**If the memory is over 60 %,** make the plugin again with fewer variants, `npm run figma:kit -- --layers 150`, and draw it into a new file. Every value of every property stays, only fewer combinations.
+**If the memory is over 60 %,** make a new file, and in the plugin's window take away the tick at "A dark copy of each component". The file is then half as large. It has no dark components on the free plan, and the dark colours are still there as variables.
 
 ## 4. Publish it
 

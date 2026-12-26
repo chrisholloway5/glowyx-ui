@@ -123,8 +123,10 @@ export const guide: Guide = {
             or dark by the mode of the frame around it.
           </P>
           <P>
-            With two of each component the file is large. If Figma warns you that it is running out
-            of memory, make two files, each with half of the ticks.
+            With two of each component the file is large, so a component with very many variants has
+            fewer combinations of them there. If Figma still warns you that it is running out of
+            memory, take away the tick at "A dark copy of each component", or make two files, each
+            with half of the ticks.
           </P>
         </>
       ),
