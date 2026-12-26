@@ -645,7 +645,9 @@ describe("what Figma has nothing for", () => {
   it("is said, so that the component is left out", async () => {
     const from = page();
     const canvas = from.box([0, 0, 40, 20], { look: fill }, [], { tag: "canvas" });
-    const slider = from.box([0, 0, 40, 20], { look: fill }, [], { tag: "input", native: true });
+    const slider = from.box([0, 0, 40, 20], { look: fill }, [], {
+      ...{ tag: "input", odd: ["a control that the browser draws"] },
+    });
     const { odd } = await layersOf(
       from,
       from.box([0, 0, 40, 20], { look: { filter: "blur(4px)" } }, [canvas, slider]),

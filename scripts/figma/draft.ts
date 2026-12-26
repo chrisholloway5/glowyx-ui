@@ -455,7 +455,7 @@ export class Drafter {
     if (look.of("mix-blend-mode") !== "normal") this.#odd("a blend mode");
     if (look.of("background-clip") === "text") this.#odd("letters with a gradient");
     if (look.of("writing-mode") !== "horizontal-tb") this.#odd("upright text");
-    if (raw.native) this.#odd("a control that the browser draws");
+    for (const what of raw.odd ?? []) this.#odd(what);
   }
 
   /** What an element is as something to draw: often one thing, several when it is only a wrapper. */

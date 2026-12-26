@@ -39,8 +39,8 @@ export interface RawBox {
   };
   /** The address of an image. */
   image?: string;
-  /** Set for a control that the browser draws by itself, whatever the sheet says of its box. */
-  native?: true;
+  /** What of it the browser draws in a way that nothing here says. */
+  odd?: string[];
   kids: RawKid[];
 }
 
@@ -350,8 +350,24 @@ const dated = ["date", "datetime-local", "month", "time", "week"];
 function isNative(element: Element, { appearance }: CSSStyleDeclaration): boolean {
   if (element instanceof HTMLProgressElement || element instanceof HTMLMeterElement)
     return appearance !== "none";
+  if (element instanceof HTMLSelectElement) return element.multiple || element.size > 1;
   if (!(element instanceof HTMLInputElement)) return false;
   return dated.includes(element.type) || (drawn.includes(element.type) && appearance !== "none");
+}
+
+/** Whether the first letter of a text stands apart, so that the lines run round it. */
+function hasInitial(element: Element): boolean {
+  if (!Array.from(element.childNodes).some((child) => child instanceof Text)) return false;
+  const style = getComputedStyle(element, "::first-letter");
+  const lines = style.getPropertyValue("initial-letter");
+  return style.float !== "none" || (lines !== "" && lines !== "normal");
+}
+
+function oddOf(element: Element, style: CSSStyleDeclaration): string[] {
+  return [
+    ...(isNative(element, style) ? ["a control that the browser draws"] : []),
+    ...(hasInitial(element) ? ["a first letter that the lines run round"] : []),
+  ];
 }
 
 /** What stands on each line of a text that takes several. */
@@ -450,6 +466,7 @@ function readBox(element: Element, around: number): RawBox | undefined {
   const slot = element.getAttribute("data-slot");
   const role = element.getAttribute("role");
   const classes = element instanceof SVGElement ? element.getAttribute("class") : null;
+  const odd = oddOf(element, style);
   const pieces =
     style.display === "inline"
       ? Array.from(element.getClientRects(), rectOf).filter(([, , width]) => width > 0)
@@ -465,7 +482,7 @@ function readBox(element: Element, around: number): RawBox | undefined {
     ...(pieces.length > 1 && { pieces }),
     ...(turned && { turned }),
     ...(field && { field }),
-    ...(isNative(element, style) && { native: true }),
+    ...(odd.length > 0 && { odd }),
     ...(element instanceof HTMLImageElement && { image: element.currentSrc || element.src }),
     kids,
   };
