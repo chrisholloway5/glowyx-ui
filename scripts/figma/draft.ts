@@ -807,7 +807,8 @@ export class Drafter {
     const { pieces, ...whole } = raw;
     if (!pieces || this.look(raw.key).of("display") !== "inline") return [raw];
     if (!raw.kids.every((kid) => this.#isPlain(kid))) {
-      this.#odd("a box on several lines");
+      // One that shows nothing itself may break wherever it does.
+      if (this.paints(this.look(raw.key), raw.box)) this.#odd("a box on several lines");
       return [raw];
     }
     const words = (raw.kids as (RawText | RawBox)[]).flatMap((kid) => this.#texts(kid));
