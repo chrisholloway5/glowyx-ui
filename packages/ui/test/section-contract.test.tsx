@@ -82,6 +82,11 @@ describe("leftInEnglish", () => {
     const html = '<p>Ctrl</p><kbd aria-label="Control key">Ctrl</kbd><kbd>Press space</kbd>';
     expect(leftInEnglish(holds(html))).toEqual(["Control key", "Ctrl", "Press space"]);
   });
+
+  it("leaves out lines of code, and not the words beside them", () => {
+    const html = "<p>Request</p><pre><code>const paid = true;</code></pre>";
+    expect(leftInEnglish(holds(html))).toEqual(["Request"]);
+  });
 });
 
 describe("speakGerman", () => {
