@@ -152,7 +152,11 @@ test("on a phone the list opens at the page people are on, and gives the focus b
   await page.setViewportSize({ width: 390, height: 800 });
   await openPiece(page, show, { props: { tree, path: "/docs/2/40" } });
   const button = page.getByRole("button", { name: "Guide: Write together" });
+  await page.evaluate(() => scrollTo(0, 600));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(600);
   await button.focus();
+  // Going into the bar moves nothing.
+  expect(await page.evaluate(() => scrollY)).toBe(600);
   await page.keyboard.press("Enter");
   const own = page.getByRole("dialog").getByRole("link", { name: "Publish 40" });
   await expect(own).toBeFocused();

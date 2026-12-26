@@ -266,7 +266,8 @@ export function DocsTreeButton({ title, ...props }: DocsTreeProps & { title: str
     <div
       ref={inset}
       data-slot="docs-page-bar"
-      className="sticky top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-20 -mx-(--glowyx-container-side) h-11 border-border border-b bg-background has-[~[data-slot=table-of-contents]]:h-0 has-[~[data-slot=table-of-contents]]:border-0 lg:hidden noscript:hidden print:hidden"
+      // The page keeps clear of what is under the bar, and would jump for its own button without this.
+      className="*:scroll-mt-[calc(-1rem-var(--glowyx-inset-top,0px))] sticky top-[var(--glowyx-inset-before,var(--glowyx-sticky-top,var(--glowyx-inset-top,0px)))] z-20 -mx-(--glowyx-container-side) h-11 border-border border-b bg-background has-[~[data-slot=table-of-contents]]:h-0 has-[~[data-slot=table-of-contents]]:border-0 lg:hidden noscript:hidden print:hidden"
     >
       <Drawer
         open={isShown}
