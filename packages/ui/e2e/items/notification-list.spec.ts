@@ -28,7 +28,8 @@ test("the row is one link, and its buttons work by themselves", everywhere, asyn
   expect(page.url()).not.toContain("#");
 
   // Anywhere else in the row opens it: in the quote, and at its very edge.
-  await page.getByText("A long word").click();
+  const quote = await box(page.locator("[data-slot=notification-quote]"));
+  await page.mouse.click(quote.x + 20, quote.y + quote.height / 2);
   await expect(page).toHaveURL(/#Ana$/);
   await expect(link(page, "Ana")).toHaveAccessibleName("Ana wrote to you");
   const row = await box(rows(page).nth(1));

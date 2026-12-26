@@ -480,7 +480,7 @@ export const NotificationItem = forwardRef<HTMLElement, NotificationItemProps>(
       "li",
       "notification-item",
       cn(
-        "group/notification relative grid min-w-0 grid-rows-[1fr] nth-[n+31]:[contain-intrinsic-block-size:auto_5rem] nth-[n+31]:[content-visibility:auto] print:[content-visibility:visible]",
+        "group/notification relative grid min-w-0 grid-rows-[1fr] nth-[n+31]:[contain-intrinsic-block-size:auto_5rem] nth-[n+31]:[content-visibility:auto] print:nth-[n+31]:[content-visibility:visible]",
         // It folds, and the rows below move up with it.
         "transition-[grid-template-rows,opacity] duration-200 ease-out data-ending-style:grid-rows-[0fr] data-starting-style:grid-rows-[0fr] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
       ),
