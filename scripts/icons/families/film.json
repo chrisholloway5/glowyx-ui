@@ -1,0 +1,8 @@
+{
+  "id": "film",
+  "title": "Film",
+  "category": "video",
+  "names": ["movie", "film"],
+  "shapes": [{ "part": "film" }],
+  "badges": ["plus", "check", "x", "alert", "play", "minus", "pause", "search", "stop"]
+}
