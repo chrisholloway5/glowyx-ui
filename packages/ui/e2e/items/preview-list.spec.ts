@@ -92,6 +92,29 @@ test("goes when the list is scrolled away from under a pointer that lies still",
   await expect.poll(async () => (await look(page)).gone).toBe(true);
 });
 
+test("never covers its row when the focus is there before its frame", { tag: "@engines" }, async ({
+  page,
+}) => {
+  // The browser says late that the list is near, as it does while a page is still busy.
+  await page.addInitScript(() => {
+    const Real = IntersectionObserver;
+    window.IntersectionObserver = class extends Real {
+      constructor(tell: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+        super((...all) => setTimeout(() => tell(...all), 800), options);
+      }
+    };
+  });
+  await page.setViewportSize({ width: 1000, height: 900 });
+  await open(page, "Plain");
+  await page.keyboard.press("Tab");
+  await row(page, 4).focus();
+  await expect.poll(async () => (await look(page)).right).toBeGreaterThan(0);
+  const box = await row(page, 4).boundingBox();
+  const { top, bottom } = await look(page);
+  if (!box) throw new Error("no row");
+  expect(top >= box.y + box.height || bottom <= box.y, `${top} to ${bottom}`).toBe(true);
+});
+
 test("for the keyboard it stands under the row, or above it, and never over its words", {
   tag: "@engines",
 }, async ({ page }) => {
