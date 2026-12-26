@@ -12,7 +12,6 @@ import {
   CalloutContent,
   CalloutTitle,
   Code,
-  CodeBlock,
   Figure,
   FigureCaption,
   FootnoteRef,
@@ -87,7 +86,12 @@ function BlockOf({ block, notes }: { block: Block; notes?: Notes }): ReactNode {
       return block.ordered ? <ol start={block.start}>{items}</ol> : <ul>{items}</ul>;
     }
     case "code":
-      return <CodeBlock code={block.text} />;
+      // Its lines break: a box to be pushed sideways can't be reached by keyboard everywhere.
+      return (
+        <pre className="whitespace-pre-wrap wrap-anywhere">
+          <code>{block.text}</code>
+        </pre>
+      );
     case "note":
       return (
         <Callout tone={tones[block.tone]} variant="plain">

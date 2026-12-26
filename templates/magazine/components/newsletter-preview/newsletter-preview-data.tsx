@@ -1,8 +1,9 @@
-import { type PlainDate, SamplePicture } from "glowyx-ui";
+import type { PlainDate } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { sampleNote } from "@/components/sample-note";
+import { paper } from "@/content/paper";
 
-/** What people read. The magazine, its town and everybody in it are made up. */
+/** What people read. */
 export const text = {
   title: "Read one before you sign up",
   description:
@@ -41,7 +42,7 @@ export const labels = {
 };
 
 /** The language of the days. */
-export const locale = "en-GB";
+export const locale: string = paper.locale;
 
 export interface SentLetter {
   number: number;
@@ -60,36 +61,14 @@ export interface LastLetter extends SentLetter {
   /** A picture after the second paragraph. */
   picture?: ReactNode;
 }
-export const latest: LastLetter | null = {
-  number: 41,
-  subject: "A boat that has to drink first",
-  sent: "2026-06-07",
-  href: "#letter-41",
-  from: "Ruth Ansbury",
-  paragraphs: [
-    "Good morning from Varrowby, where it rains sideways.",
-    "On Friday the boat from the barn went back into the water. She leaked, as she should: a hull that has stood dry for eleven weeks has to drink before it closes. Ines sat in her with a bucket until half past six, and then came ashore and wrote it down. The paper is still damp.",
-    "Noor has baked for the people who work nights. It is a loaf that can be left alone between two and six in the morning, which is more than can be said of most of us at that hour.",
-    "And the letters on how to coil a rope have come to an end. There is a right way. It depends on the rope, and on who is watching.",
-    "The photo below shows the crane on the east quay. It comes down in August, so look up while you can.",
-  ],
-  picture: <SamplePicture scene="harbour" label="" />,
-};
+
+export const latest: LastLetter | null = null;
 
 /** Up to four before it, the newest first. */
-export const earlier: readonly SentLetter[] = [
-  { number: 40, subject: "Smoke, and rope by the metre", sent: "2026-05-03", href: "#letter-40" },
-  {
-    number: 39,
-    subject: "How to do nothing to a boat for eleven weeks",
-    sent: "2026-04-05",
-    href: "#letter-39",
-  },
-  { number: 38, subject: "The chisel, and other promises", sent: "2026-03-01", href: "#letter-38" },
-];
+export const earlier: readonly SentLetter[] = [];
 
 /** The day of the first one, for as long as there is none: it takes the place of the sheet. */
 export const first: PlainDate | null = null;
 
 /** The page about what happens to addresses, or `null`. */
-export const privacyHref: string | null = "#privacy";
+export const privacyHref: string | null = null;

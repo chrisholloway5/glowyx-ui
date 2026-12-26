@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import { paper } from "@/content/paper";
 import { isPretend } from "@/lib/server";
 
-/** What people read. The magazine, its town and everybody in it are made up. */
+/** What people read. */
 export const text = {
   title: "Five letters, and you choose",
   description:
@@ -54,7 +55,7 @@ export const labels = {
 };
 
 /** The language of the weekdays. */
-export const locale = "en-GB";
+export const locale: string = paper.locale;
 
 export interface Letter {
   /** It stands in a link that chooses it: `?letter=kitchen`. */
@@ -78,4 +79,4 @@ export interface Letter {
 export const letters: readonly Letter[] = [];
 
 /** The page about what happens to addresses, or `null`. */
-export const privacyHref: string | null = "#privacy";
+export const privacyHref: string | null = null;

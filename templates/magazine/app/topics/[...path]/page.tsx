@@ -58,7 +58,7 @@ export default async function TopicRoute(props: Props) {
         description={description}
         trail={trail}
         follow={{
-          text: words.follow(name),
+          text: words.follow,
           mail: { label: words.letter, href: pages.letters.href },
           feed: { label: words.feed(name), href: feeds.of(id) },
         }}

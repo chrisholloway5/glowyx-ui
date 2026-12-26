@@ -66,12 +66,14 @@ export interface SearchAction {
   /** What the words are called in its address: `q` for `/search?q=lights`. */
   name: string;
 }
+
 export const search: SearchAction = { action: addressOf("/archive"), name: "q" };
 
 export interface Action {
   label: string;
   href: string;
 }
+
 export const action: Action = { label: "To the front page", href: addressOf("/") };
 /** For somebody who came by a link of yours. A letter begins with both addresses. */
 export const report: Action = { label: "Tell us", href: `mailto:${paper.email}` };

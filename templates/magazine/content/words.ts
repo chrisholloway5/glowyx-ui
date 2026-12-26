@@ -24,14 +24,14 @@ export const article = {
 export const topic = {
   /** The way to a page of a subject, for a screen reader: the first is in the trail. */
   trail: "Subjects",
-  follow: (name: string) =>
-    `Everything new on ${name.toLocaleLowerCase(paper.locale)} comes with the feed. The Sunday letter has the best of all subjects.`,
+  follow:
+    "Everything new on this subject comes with the feed. The Sunday letter has the best of all of them.",
   letter: "The Sunday letter",
   feed: (name: string) => `${name} as a feed`,
   /** For a search engine, from the second page of a subject on. */
   page: (name: string, page: number) => `${name}, page ${page}`,
   older: (name: string, page: number) =>
-    `Older pieces on ${name.toLocaleLowerCase(paper.locale)}, page ${page}, with the day of each and how long it takes.`,
+    `${name}: the older pieces, page ${page}, with the day of each and how long it takes.`,
 };
 
 export const briefs = {
@@ -48,6 +48,12 @@ export const letters = {
   mail: "The same as a mail",
   before: "The one before",
   after: "The one after",
+};
+
+export const archive = {
+  text: "Everything since the first issue, in the order it came out. We take nothing down. Where we were wrong, the piece says so at its foot.",
+  /** What to say of a year in which nothing came out. Without a word here it isn't mentioned. */
+  gaps: { "2020": "Nothing came out. The harbour stood in our printing room." },
 };
 
 export const about = {

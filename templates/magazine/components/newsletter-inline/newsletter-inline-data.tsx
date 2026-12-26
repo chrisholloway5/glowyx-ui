@@ -1,8 +1,9 @@
 import type { PlainDate } from "glowyx-ui";
 import type { ReactNode } from "react";
 import { sampleNote } from "@/components/sample-note";
+import { paper } from "@/content/paper";
 
-/** What people read. The magazine, its town and everybody in it are made up. */
+/** What people read. */
 export const text = {
   title: "One letter, on the first Sunday",
   description:
@@ -19,6 +20,7 @@ export interface LetterRhythm {
   /** The day of the next one. Change it with each letter, or leave it out. */
   next?: PlainDate;
 }
+
 export const rhythm: LetterRhythm = {
   often: "Once a month",
   length: "Five minutes",
@@ -51,13 +53,10 @@ export const labels = {
 };
 
 /** The language of the day. */
-export const locale = "en-GB";
+export const locale: string = paper.locale;
 
 /** Lets people see what they agree to, or `null`. */
-export const last: { label: string; href: string } | null = {
-  label: "Read number 41",
-  href: "#letter-41",
-};
+export const last: { label: string; href: string } | null = null;
 
 /** The page about what happens to addresses, or `null`. */
-export const privacyHref: string | null = "#privacy";
+export const privacyHref: string | null = null;
