@@ -1,0 +1,14 @@
+{
+  "id": "flower-check",
+  "title": "Flower with check",
+  "category": "plants",
+  "tags": [
+    "flower done",
+    "approved flower",
+    "confirmed flower",
+    "flower complete",
+    "blossom done",
+    "approved blossom"
+  ],
+  "shapes": [{ "part": "flower" }, { "part": "badge-check" }]
+}

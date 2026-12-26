@@ -1,0 +1,8 @@
+{
+  "id": "flower",
+  "title": "Flower",
+  "category": "plants",
+  "names": ["flower", "blossom"],
+  "shapes": [{ "part": "flower" }],
+  "badges": ["plus", "check", "x", "alert", "leaf", "heart", "home", "star", "dollar"]
+}

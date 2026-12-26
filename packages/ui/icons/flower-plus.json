@@ -1,0 +1,14 @@
+{
+  "id": "flower-plus",
+  "title": "Flower with plus",
+  "category": "plants",
+  "tags": [
+    "add flower",
+    "new flower",
+    "create flower",
+    "extra flower",
+    "add blossom",
+    "new blossom"
+  ],
+  "shapes": [{ "part": "flower" }, { "part": "badge-plus" }]
+}

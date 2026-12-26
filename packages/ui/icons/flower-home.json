@@ -1,0 +1,14 @@
+{
+  "id": "flower-home",
+  "title": "Flower with house",
+  "category": "plants",
+  "tags": [
+    "home flower",
+    "flower at home",
+    "household flower",
+    "house flower",
+    "home blossom",
+    "blossom at home"
+  ],
+  "shapes": [{ "part": "flower" }, { "part": "badge-home" }]
+}
