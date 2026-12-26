@@ -1,10 +1,7 @@
 "use client";
 
 import {
-  ActiveFilters,
   Button,
-  DataTableExport,
-  DataTableFilters,
   DataTableSearch,
   DataTableToolbar,
   DataTableViews,
@@ -36,6 +33,7 @@ import { useAnswer } from "@/lib/use-answer";
 import { useMe } from "@/lib/use-me";
 import { useSearchText } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
+import { LateActiveFilters, LateExport, LateFilters } from "./late-tools";
 import { LinkButton } from "./link-button";
 import { Money, moneyText, numberText } from "./money";
 import { gutter, PageTop } from "./page-top";
@@ -203,20 +201,20 @@ function ProductsAt({
           placeholder="Name, number"
           className="@xl/data-table-toolbar:max-w-52 @xl/data-table-toolbar:basis-40"
         />
-        <DataTableFilters
+        <LateFilters
           table={table}
           locale={site.locale}
           counts={data?.counts ?? "none"}
           className="w-auto flex-1 basis-40"
         />
-        <DataTableExport
+        <LateExport
           table={table}
           locale={site.locale}
           fileName="products"
           formats={["csv", "copy"]}
         />
       </DataTableToolbar>
-      <ActiveFilters
+      <LateActiveFilters
         table={table}
         locale={site.locale}
         size="sm"

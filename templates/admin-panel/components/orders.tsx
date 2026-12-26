@@ -1,11 +1,8 @@
 "use client";
 
 import {
-  ActiveFilters,
   Button,
   type DataTableBulkSelection,
-  DataTableExport,
-  DataTableFilters,
   DataTablePagination,
   DataTableSearch,
   DataTableToolbar,
@@ -42,6 +39,7 @@ import { useMe } from "@/lib/use-me";
 import { useSearchText } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
 import { endWalks, FIRST, listOf, readOrders, writeOrders } from "@/lib/walk";
+import { LateActiveFilters, LateExport, LateFilters } from "./late-tools";
 import { Money, moneyText, numberText } from "./money";
 import { DueText, OrderStatus } from "./order-parts";
 import { gutter, PageTop } from "./page-top";
@@ -236,7 +234,7 @@ function OrdersAt({
           placeholder="Number, customer"
           className="@xl/data-table-toolbar:max-w-52 @xl/data-table-toolbar:basis-40"
         />
-        <DataTableFilters
+        <LateFilters
           table={table}
           locale={site.locale}
           counts={data?.counts ?? "none"}
@@ -246,7 +244,7 @@ function OrdersAt({
               (await findCustomers()).map(({ name }) => ({ value: name, label: name })),
           }}
         />
-        <DataTableExport
+        <LateExport
           table={table}
           locale={site.locale}
           fileName="orders"
@@ -258,10 +256,9 @@ function OrdersAt({
               ? all.filter(({ id }) => picked.has(id))
               : all;
           }}
-          className="ms-auto"
         />
       </DataTableToolbar>
-      <ActiveFilters
+      <LateActiveFilters
         table={table}
         locale={site.locale}
         size="sm"
