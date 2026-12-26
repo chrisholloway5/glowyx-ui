@@ -57,6 +57,18 @@ export default {
       does: "Says what has changed and what it means for people's next event. They can search it, look at one kind of change, and follow it by feed.",
       sections: ["changelog-page"],
     },
+    {
+      path: "/terms",
+      title: "Terms of use",
+      does: "Can be read, quoted by number and printed, with a summary that leads to the parts. A sample text, which says so until yours stands there.",
+      sections: ["legal-page"],
+    },
+    {
+      path: "/privacy",
+      title: "Privacy",
+      does: "Says what the product knows about people, what for and for how long, in the same way. A sample too.",
+      sections: ["legal-page"],
+    },
   ],
   libs: ["feed-xml"],
   look: {
@@ -75,6 +87,9 @@ export default {
     },
     {
       text: "The news stands in `components/changelog-page/changelog-page-data.tsx`, the newest release first. The page and its feed, `/changelog/feed.xml`, are both written from it.",
+    },
+    {
+      text: "The terms and the privacy notice are samples for a company that doesn't exist, and a notice above both says so. They are no legal advice. Put your own into `components/legal-page/legal-page-data.tsx` and `content/privacy.tsx`, and have a lawyer read them.",
     },
     {
       text: "The pictures of the product lie in `public/product/`, by day and by night, and with a part of each for phones. Put yours there under the same names, and say in `content/pictures.ts` what they show.",

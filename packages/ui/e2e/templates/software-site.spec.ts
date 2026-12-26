@@ -15,7 +15,12 @@ import {
   prices,
   priceText,
 } from "../../../../templates/software-site/content/prices.ts";
-import { newsFeed, pages, site } from "../../../../templates/software-site/content/site.ts";
+import {
+  allPages,
+  newsFeed,
+  pages,
+  site,
+} from "../../../../templates/software-site/content/site.ts";
 import { serve } from "../pieces/page.ts";
 import { needsBuild, openTemplate } from "./page.ts";
 
@@ -260,6 +265,45 @@ test("tells feed readers the news of the page, each at its own place there", asy
     expect(href?.startsWith(`${site.url}${pathOf(id)}${pages.news.href}#`)).toBe(true);
     expect(content).toMatch(/^<p>.*<li>/s);
   }
+});
+
+test("says above its terms and its privacy notice that they are samples and no legal advice", async ({
+  page,
+}) => {
+  await open(page, "/pricing/");
+  for (const [label, { href, title }] of [
+    ["Terms", pages.terms],
+    ["Privacy", pages.privacy],
+  ] as const) {
+    await page.locator("footer").getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${href}/?$`));
+    await expect(page.locator("h1")).toHaveText(title);
+    const notice = page.locator("main").getByText("This is a sample text for a company that");
+    await expect(notice).toContainText("It is no legal advice");
+    await expect(notice).toContainText("have a lawyer read it");
+    // Before the text itself, where nobody can miss it.
+    const below = await page.locator("main h2, main h3").first().boundingBox();
+    expect((await notice.boundingBox())?.y).toBeLessThan(below?.y ?? 0);
+  }
+});
+
+test("keeps to what its privacy notice says of the site: no cookies, and nothing stored", async ({
+  page,
+}) => {
+  const asked: string[] = [];
+  page.on("request", (request) => asked.push(request.url()));
+  for (const { href } of allPages()) {
+    await open(page, `${href.replace(/\/$/, "")}/`);
+    await page.locator("footer").scrollIntoViewIfNeeded();
+    const kept = await page.evaluate(() => [
+      document.cookie,
+      ...Object.keys(localStorage),
+      ...Object.keys(sessionStorage),
+    ]);
+    expect(kept).toEqual([""]);
+  }
+  const own = new URL(page.url()).origin;
+  expect(asked.filter((url) => /^https?:/.test(url) && !url.startsWith(own))).toEqual([]);
 });
 
 test("has each picture of the product by day and by night, in its size and light", async () => {

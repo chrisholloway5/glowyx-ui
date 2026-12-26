@@ -64,8 +64,7 @@ export const questions: readonly Question[] = [
   {
     id: "leave",
     question: "How do we leave?",
-    answer:
-      "With one button in the settings, at the end of any month. You get a file with all your plans, people and costs, which opens in any spreadsheet.\n\nThirty days later we delete our copy. If you need it gone sooner, say so, and it is gone the same day.",
+    answer: `With one button in the settings, at the end of any month. You get a file with all your plans, people and costs, which opens in any spreadsheet.\n\nWe delete our copy after ${site.keptFor}. If you need it gone sooner, say so, and it is gone the same day.`,
   },
   {
     id: "who-sees",

@@ -14,6 +14,8 @@ export const site = {
   email: "hello@loomferry.example",
   /** When you answer, on whichever plan: the page to write to you says it, and the table of the plans. */
   reply: "We answer within one working day.",
+  /** How long you keep the plans of somebody who has left. The questions, the terms and the privacy notice say it. */
+  keptFor: "thirty days",
   /** Of the pictures that stand beside a shared link, and of the bar around the page on a phone. */
   colour: "#6a3fd6",
 };
@@ -51,6 +53,16 @@ export const pages = {
     "/changelog",
     "What's new",
     `What has changed in ${name}, release by release, and what it means for your next event.`,
+  ),
+  terms: page(
+    "/terms",
+    "Terms of use",
+    `What you can count on when you plan with ${name}, and what we count on.`,
+  ),
+  privacy: page(
+    "/privacy",
+    "Privacy",
+    `What ${name} knows about you and your helpers, what for, and when it is deleted.`,
   ),
 };
 

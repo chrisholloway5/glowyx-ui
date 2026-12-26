@@ -61,4 +61,7 @@ export const places: readonly FooterPlace[] = [
   { label: "Write us a mail", href: `mailto:${site.email}`, icon: <MailIcon /> },
 ];
 
-export const legal: readonly FooterLink[] = [];
+export const legal: readonly FooterLink[] = [
+  { label: "Terms", href: pages.terms.href },
+  { label: "Privacy", href: pages.privacy.href },
+];
