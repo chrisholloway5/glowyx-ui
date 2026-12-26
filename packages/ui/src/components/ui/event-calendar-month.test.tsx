@@ -171,6 +171,23 @@ describe("the days", () => {
     expect(numbers()).toEqual(["49", "50", "51", "52", "1"]);
   });
 
+  it("have plain numbers in every language, and letters for long names where it is narrow", () => {
+    const { rerender } = render(<Frame locale="ja-JP" />);
+    const number = () =>
+      cellOf("2026-12-24").querySelector("[data-slot=event-calendar-month-number]")?.textContent;
+    expect(number()).toBe("24");
+    rerender(<Frame locale="ar-EG" />);
+    expect(number()).toBe("٢٤");
+    const heads = () =>
+      within(grid())
+        .getAllByRole("columnheader")
+        .map(({ textContent }) => textContent?.length ?? 0);
+    expect(Math.max(...heads())).toBeGreaterThan(4);
+    rerender(<Frame locale="ar-EG" month={{ density: "compact" }} />);
+    expect(Math.max(...heads())).toBe(1);
+    expect(within(grid()).getAllByRole("columnheader")[0]).toHaveAccessibleName("السبت");
+  });
+
   it("say what is on them, and which one is today", () => {
     render(<Frame events={[lunch, fair, hour("a", "2026-12-24")]} />);
     const busy = cellOf("2026-12-24");

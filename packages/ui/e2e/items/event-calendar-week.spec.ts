@@ -210,7 +210,7 @@ test(
   everywhere,
   async ({ page }) => {
     await open(page);
-    await drag(page, await at(page, "2026-12-14", 16.5), await at(page, "2026-12-14", 18.5));
+    await drag(page, await at(page, "2026-12-14", 16.5), await at(page, "2026-12-14", 14.5));
     await expect(page.locator("[data-dragging]")).toHaveCount(0);
     await page.mouse.up();
     await expect(event(page, "Added")).toHaveCount(0);

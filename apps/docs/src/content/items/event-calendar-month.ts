@@ -176,10 +176,10 @@ export function Diary() {
     },
   ],
   accessibility:
-    "The view is one grid with one stop for Tab, named by its month. The name of a day has its date and how many events it has. A long event is in the cell of its first day in a week, and on the days after it is said which of its days they are. It can be reached from each of them. In the narrow form the list of the chosen day is a group named by the day.",
+    "The view is one grid with one stop for Tab, named by its month. What is read for a day begins with its date and how many events it has, and goes on with the events themselves. A long event is in the cell of its first day in a week, and on the days after it is said which of its days they are. It can be reached from each of them. In the narrow form the list of the chosen day is a group named by the day.",
   motion: null,
   size: {
-    limit: 6500,
+    limit: 6750,
     why: "It has two forms, events that lie over many days, a count that knows the height, and its own way for the keys.",
   },
 } as const satisfies Item;

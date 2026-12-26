@@ -203,7 +203,7 @@ export function Diary() {
   motion:
     "An event that others cover grows to the full width after a moment. With reduced motion it does so in one step.",
   size: {
-    limit: 6900,
+    limit: 6700,
     why: "It joins the frame, the grid and the dragging, cuts events at midnight and at the hours, and has the second zone and the strips for what is outside the hours.",
   },
 } as const satisfies Item;

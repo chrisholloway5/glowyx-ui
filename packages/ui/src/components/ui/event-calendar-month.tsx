@@ -360,6 +360,7 @@ function Day({
   const { calendar, drag, words, isCompact, least, own, active, dayName, choose, open } = month;
   const { locale, timeZone } = calendar.settings;
   const { dragOptions, today } = calendar;
+  const digits = new Intl.NumberFormat(locale);
   const isToday = date === today;
   const isOutside = own !== null && monthOf(date) !== own;
   const name = dayName(date);
@@ -392,10 +393,9 @@ function Day({
         isToday ? todayClasses : isOutside && "text-muted-foreground",
       )}
     >
-      {formatDate(date, {
-        locale,
-        parts: isFirst && !isCompact ? { day: "numeric", month: "short" } : { day: "numeric" },
-      })}
+      {isFirst && !isCompact
+        ? formatDate(date, { locale, parts: { day: "numeric", month: "short" } })
+        : digits.format(Number(date.slice(8)))}
     </span>
   );
 
@@ -881,6 +881,10 @@ export const EventCalendarMonth = forwardRef<HTMLDivElement, EventCalendarMonthP
     const tracks = showWeekNumbers
       ? "grid grid-cols-[2rem_repeat(var(--glowyx-event-calendar-month-days),minmax(0,1fr))]"
       : "grid grid-cols-[repeat(var(--glowyx-event-calendar-month-days),minmax(0,1fr))]";
+    const weekday = (day: PlainDate, style: "long" | "short" | "narrow") =>
+      formatDate(day, { locale, parts: { weekday: style } });
+    // In a narrow column a letter has to do where the short names are long, as in Arabic.
+    const isLong = rows[0]?.some((day) => weekday(day, "short").length > 4);
     // All months are as high as each other, so what stands below keeps its place.
     const height = rolls ? rows.length * 8.5 + 2 : 45;
 
@@ -916,19 +920,44 @@ export const EventCalendarMonth = forwardRef<HTMLDivElement, EventCalendarMonthP
             } as CSSProperties
           }
         >
-          <div role="row" data-slot="event-calendar-month-weekdays" className={cn(tracks, "h-8")}>
+          <div
+            role="row"
+            data-slot="event-calendar-month-weekdays"
+            className={cn(tracks, "h-8 shrink-0")}
+          >
             {rows[0]?.map((day) => (
               <div
                 key={day}
                 role="columnheader"
-                aria-label={formatDate(day, { locale, parts: { weekday: "long" } })}
+                aria-label={weekday(day, "long")}
                 data-slot="event-calendar-month-weekday"
                 className={cn(
-                  "min-w-0 self-center truncate px-1 text-center text-muted-foreground text-xs",
+                  "min-w-0 self-center truncate text-center text-muted-foreground text-xs",
                   showWeekNumbers && "first:col-start-2",
                 )}
               >
-                {formatDate(day, { locale, parts: { weekday: "short" } })}
+                {isLong && isCompact !== false ? (
+                  <>
+                    {isCompact === null && (
+                      <span
+                        data-slot="event-calendar-month-short"
+                        className="@max-[40rem]/event-calendar-month:hidden"
+                      >
+                        {weekday(day, "short")}
+                      </span>
+                    )}
+                    <span
+                      data-slot="event-calendar-month-letter"
+                      className={cn(
+                        isCompact === null && "@min-[40rem]/event-calendar-month:hidden",
+                      )}
+                    >
+                      {weekday(day, "narrow")}
+                    </span>
+                  </>
+                ) : (
+                  weekday(day, "short")
+                )}
               </div>
             ))}
           </div>

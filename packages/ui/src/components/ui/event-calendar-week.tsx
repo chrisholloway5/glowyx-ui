@@ -748,7 +748,7 @@ export const EventCalendarWeek = forwardRef<HTMLDivElement, EventCalendarWeekPro
                 "bg-primary text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
             )}
           >
-            {formatDate(day, { locale, parts: { day: "numeric" } })}
+            {new Intl.NumberFormat(locale).format(Number(day.slice(8)))}
           </span>
         </>
       );

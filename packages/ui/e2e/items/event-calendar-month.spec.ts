@@ -4,6 +4,9 @@ import { fixture } from "../support.js";
 const load = fixture("../items/event-calendar-month.fixture");
 const everywhere = { tag: "@engines" };
 
+// The whole month is in sight, as a drag near the edge of the window scrolls the page.
+test.use({ viewport: { width: 1280, height: 1000 } });
+
 /** On another day than those that are shown, whose names would say that they are today. */
 async function open(page: Page) {
   await page.clock.setFixedTime("2026-11-01T09:00:00Z");
