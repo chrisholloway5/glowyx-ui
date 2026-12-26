@@ -285,7 +285,8 @@ const List = forwardRef<HTMLElement, OverflowListProps>(function OverflowList(
           more(gone)
         ) : (
           <Badge variant="outline">
-            <span aria-hidden="true">{`+${gone.length}`}</span>
+            {/* Or a page from right to left writes "3+". */}
+            <span aria-hidden="true" dir="ltr">{`+${gone.length}`}</span>
             <span data-slot="overflow-list-more-label" className="sr-only">
               {labels?.more?.(gone.length) ?? `${gone.length} more`}
             </span>

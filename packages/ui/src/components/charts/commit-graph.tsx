@@ -20,6 +20,7 @@ import { seriesStyle, toneStyle } from "../../lib/chart-marks.js";
 import { fillTemplate } from "../../lib/chart-summary.js";
 import { colorOf } from "../../lib/chart-utils.js";
 import { type CommitLane, commitLanes } from "../../lib/commit-graph-lanes.js";
+import { linkTo } from "../../lib/script-address.js";
 import { Badge } from "../ui/badge.js";
 import { LoadMore, type LoadMoreLabels, type LoadMoreProps } from "../ui/load-more.js";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table.js";
@@ -274,7 +275,12 @@ function Refs({
       })}
       {rest.length > 0 ? (
         <Badge variant="outline">
-          <span data-slot={`${slot}-ref-count`} aria-hidden="true">{`+${rest.length}`}</span>
+          {/* Or a page from right to left writes "3+". */}
+          <span
+            data-slot={`${slot}-ref-count`}
+            aria-hidden="true"
+            dir="ltr"
+          >{`+${rest.length}`}</span>
           <span data-slot={`${slot}-ref-rest`} className="sr-only">
             {rest.map(({ name, kind = "branch" }) => `${text[kind]} ${name}`).join(", ")}
           </span>
@@ -418,7 +424,7 @@ export const CommitGraph = forwardRef<HTMLElement, CommitGraphProps>(function Co
             {href !== undefined ? (
               <a
                 data-slot={`${slot}-link`}
-                href={href}
+                {...linkTo(href)}
                 aria-current={isPicked || undefined}
                 className={cn(fill, control, "hover:underline")}
               >

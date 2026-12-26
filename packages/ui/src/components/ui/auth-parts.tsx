@@ -1,6 +1,7 @@
 import { cn } from "cn";
 import { Children, type ForwardedRef, forwardRef, type ReactNode, useId } from "react";
 import { type PartProps, usePart } from "../../hooks/use-part.js";
+import { linkTo } from "../../lib/script-address.js";
 import { Avatar, AvatarFallback } from "./avatar.js";
 import { Callout } from "./callout.js";
 import { Separator } from "./separator.js";
@@ -319,7 +320,7 @@ export const AuthIdentity = forwardRef<HTMLElement, AuthIdentityProps>(function 
               </button>
             ) : (
               changeHref !== undefined && (
-                <a href={changeHref} {...change}>
+                <a {...linkTo(changeHref)} {...change}>
                   {changeLabel}
                 </a>
               )
@@ -372,7 +373,7 @@ export const AuthSwitch = forwardRef<HTMLElement, AuthSwitchProps>(function Auth
           {href === undefined ? (
             action
           ) : (
-            <a href={href} data-slot="auth-switch-action" className={linkClasses}>
+            <a {...linkTo(href)} data-slot="auth-switch-action" className={linkClasses}>
               {action}
             </a>
           )}
@@ -392,7 +393,7 @@ export const AuthLegal = forwardRef<HTMLElement, AuthLegalProps>(function AuthLe
     "auth-legal",
     cn(
       "wrap-anywhere max-w-88 text-pretty text-start text-muted-foreground text-xs leading-5 group-data-[align=center]/auth-page:text-balance group-data-[align=center]/auth-page:text-center",
-      "[:where(&_a:not([data-slot],.glowyx))]:text-inherit [:where(&_a:not([data-slot],.glowyx))]:underline [:where(&_a:not([data-slot],.glowyx))]:underline-offset-4",
+      "[:where(&)_:where(a:not([data-slot],.glowyx))]:text-inherit [:where(&)_:where(a:not([data-slot],.glowyx))]:underline [:where(&)_:where(a:not([data-slot],.glowyx))]:underline-offset-4",
     ),
     props,
     ref,

@@ -180,6 +180,15 @@ describe("on a server", () => {
 });
 
 describe("with a tooltip", () => {
+  it("has a little room at its ends, which a class can take away", () => {
+    const { rerender } = render(<Time value={NOW} tooltip />);
+    const margins = () =>
+      [...screen.getByTestId("time").classList].filter((name) => /^-?m[a-z]-/.test(name));
+    expect(margins()).toEqual(["-ms-0.5", "me-(--glowyx-relative-time-end)"]);
+    rerender(<Time value={NOW} tooltip className="mx-0 px-0" />);
+    expect(margins()).toEqual(["mx-0"]);
+  });
+
   it("can be focused, and says the full date to eyes and ears", async () => {
     vi.useRealTimers();
     const { container } = render(<Time value="2026-12-24T09:30:00Z" format="always" tooltip />);

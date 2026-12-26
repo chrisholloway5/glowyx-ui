@@ -766,7 +766,8 @@ export const MultiSelectField = forwardRef<HTMLInputElement, MultiSelectFieldPro
                 "shrink-0 cursor-(--glowyx-cursor-action,pointer) px-2 tabular-nums hover:border-input disabled:cursor-(--glowyx-cursor-disabled,not-allowed)",
               )}
             >
-              +{cut.length}
+              {/* Or a page from right to left writes "3+". */}
+              <span dir="ltr">+{cut.length}</span>
             </button>
           )}
           {isRow && (

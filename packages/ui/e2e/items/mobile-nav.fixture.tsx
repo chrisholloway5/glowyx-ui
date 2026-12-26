@@ -1,5 +1,6 @@
 import {
   Button,
+  buttonVariants,
   DirectionProvider,
   MobileNav,
   MobileNavContent,
@@ -11,10 +12,15 @@ import {
   type MobileNavProps,
   MobileNavTrigger,
 } from "glowyx-ui";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 const many = Array.from({ length: 12 }, (_, at) => at);
 
-const Site = ({ from, ...props }: MobileNavProps & Pick<MobileNavContentProps, "from">) => (
+const Site = ({
+  from,
+  action = <Button size="lg">Book a journey through the north</Button>,
+  ...props
+}: MobileNavProps & Pick<MobileNavContentProps, "from"> & { action?: ReactNode }) => (
   <main>
     <header
       style={{ position: "sticky", top: 0, height: 56, display: "flex", background: "Canvas" }}
@@ -34,9 +40,7 @@ const Site = ({ from, ...props }: MobileNavProps & Pick<MobileNavContentProps, "
               <MobileNavLink key={at} href={`/${at}`}>{`Page ${at}`}</MobileNavLink>
             ))}
           </MobileNavList>
-          <MobileNavFooter>
-            <Button size="lg">Book a journey through the north</Button>
-          </MobileNavFooter>
+          <MobileNavFooter>{action}</MobileNavFooter>
         </MobileNavContent>
       </MobileNav>
     </header>
@@ -49,7 +53,52 @@ const Site = ({ from, ...props }: MobileNavProps & Pick<MobileNavContentProps, "
   </main>
 );
 
+/** As an app does without a Route Announcer. */
+function OrdersPage() {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
+  return (
+    <h1 ref={heading} tabIndex={-1}>
+      Your orders
+    </h1>
+  );
+}
+
+export function App() {
+  const [page, setPage] = useState("home");
+  return (
+    <main>
+      <MobileNav>
+        <MobileNavTrigger />
+        <MobileNavContent>
+          <MobileNavList>
+            <MobileNavLink
+              href="/orders"
+              onClick={(event) => {
+                event.preventDefault();
+                setPage("orders");
+              }}
+            >
+              Orders
+            </MobileNavLink>
+          </MobileNavList>
+        </MobileNavContent>
+      </MobileNav>
+      {page === "orders" && <OrdersPage />}
+    </main>
+  );
+}
+
 export const Side = () => <Site />;
+export const Linked = () => (
+  <Site
+    action={
+      <a href="/book" className={buttonVariants({ size: "lg" })}>
+        Book a journey through the north
+      </a>
+    }
+  />
+);
 export const Full = () => <Site from="full" />;
 export const Top = () => <Site from="top" />;
 export const Drill = () => <Site levels="drill" />;

@@ -1,5 +1,6 @@
 import { expect, type Locator, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { seenFromLeft } from "./page.js";
 
 const open = fixture("../items/field-trigger.fixture");
 
@@ -28,6 +29,12 @@ for (const dir of ["ltr", "rtl"] as const) {
     }
   });
 }
+
+test("the plus stands before its number from right to left too", async ({ page }) => {
+  await open(page, { dir: "rtl" });
+  const trigger = page.getByRole("combobox", { name: "chips md" });
+  expect(await seenFromLeft(trigger.locator("[data-slot=field-trigger-more]"))).toMatch(/^\+\d$/);
+});
 
 test("its popup is as wide as the field, and the clear button opens nothing", async ({ page }) => {
   await open(page);

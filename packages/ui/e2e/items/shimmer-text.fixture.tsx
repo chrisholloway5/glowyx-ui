@@ -1,5 +1,6 @@
 import { Badge, Kbd, ShimmerText } from "glowyx-ui";
 import { type CSSProperties, useState } from "react";
+import { FittedWords } from "./fitted.js";
 
 export function Status() {
   const [paused, setPaused] = useState(false);
@@ -67,6 +68,22 @@ export function Tails() {
         jumpy gig <em>f</em>
       </div>
     </div>
+  );
+}
+
+const fitted = "Working on it now";
+
+export function Fitted() {
+  return (
+    <FittedWords
+      ways={[
+        <ShimmerText key="as it is">{fitted}</ShimmerText>,
+        <ShimmerText key="without its room" className="mx-0 px-0">
+          {fitted}
+        </ShimmerText>,
+      ]}
+      plain={fitted}
+    />
   );
 }
 

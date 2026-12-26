@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { fixture } from "../support.js";
+import { seenFromLeft } from "./page.js";
 
 const open = fixture("../items/overflow-list.fixture");
 
@@ -57,6 +58,13 @@ for (const dir of ["ltr", "rtl"] as const) {
     );
   });
 }
+
+test("the plus stands before its number from right to left too", async ({ page }) => {
+  await open(page, { dir: "rtl" });
+  await setWidth(page, 300);
+  const more = page.getByTestId("one").locator("[data-slot=overflow-list-more] [aria-hidden]");
+  expect(await seenFromLeft(more)).toMatch(/^\+\d+$/);
+});
 
 test("a line more holds more", async ({ page }) => {
   await open(page);

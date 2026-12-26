@@ -19,6 +19,11 @@ function Page() {
       <Link href="#jobs" variant="quiet" standalone>
         FAQ
       </Link>
+      <div data-testid="small" style={{ width: 160 }}>
+        <Link href="#rules" standalone>
+          Datenschutzgrundverordnung
+        </Link>
+      </div>
       <div data-testid="scroller" style={{ height: 60, overflow: "auto" }}>
         <p style={{ height: 300 }}>Above</p>
         <Link href="https://example.org" newTab>

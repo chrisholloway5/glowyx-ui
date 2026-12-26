@@ -77,10 +77,13 @@ describe("ShimmerText", () => {
 
   // The gradient is painted inside the box alone.
   it("has room for tails and slanted letters", () => {
-    render(<ShimmerText>x</ShimmerText>);
-    expect(root()).toHaveClass("px-[0.22em]", "-mx-[0.22em]", "py-[0.15em]");
-    // On a heading a margin of ours would take the place of its own, without Tailwind.
-    expect([...root().classList].filter((name) => name.startsWith("-my-"))).toEqual([]);
+    const { rerender } = render(<ShimmerText>x</ShimmerText>);
+    const margins = () => [...root().classList].filter((name) => /^-?m[a-z]-/.test(name));
+    expect(root()).toHaveClass("px-[0.22em]", "py-[0.15em]");
+    // None above and below: on a heading it would take the place of its own, without Tailwind.
+    expect(margins()).toEqual(["-ms-[0.22em]", "me-(--glowyx-shimmer-text-end)"]);
+    rerender(<ShimmerText className="mx-0 px-0">x</ShimmerText>);
+    expect(margins()).toEqual(["mx-0"]);
   });
 
   it("moves only when nobody has asked for less motion", () => {

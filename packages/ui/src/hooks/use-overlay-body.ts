@@ -1,7 +1,7 @@
 "use client";
 
 import { type HTMLAttributes, type RefObject, useEffect, useRef, useState } from "react";
-import { tabbableIn } from "../lib/tabbable.js";
+import { isFocusable, tabbableIn } from "../lib/tabbable.js";
 import { useScrollState } from "./use-scroll-state.js";
 
 export interface UseOverlayBodyOptions {
@@ -67,7 +67,7 @@ export function useOverlayBody<E extends HTMLElement = HTMLDivElement>({
     const look = () => {
       frame = 0;
       // Taken away from a body that has the focus, the focus would be nowhere.
-      if (body !== focusedIn(body)) setIsStop(tabbableIn(body).length === 0);
+      if (body !== focusedIn(body)) setIsStop(!holdsStop(body));
     };
     /** Once a frame, however fast the content comes in. */
     const lookSoon = () => {
@@ -97,6 +97,14 @@ export function useOverlayBody<E extends HTMLElement = HTMLDivElement>({
       }),
     },
   };
+}
+
+/** Whether Tab stops at anything in it. A long list has a button near its top, and isn't read to its end. */
+function holdsStop(body: Element): boolean {
+  for (const element of body.querySelectorAll<HTMLElement>("button, a[href], input, [tabindex]")) {
+    if (element.tabIndex >= 0 && isFocusable(element)) return true;
+  }
+  return tabbableIn(body).length > 0;
 }
 
 /** What has the focus in the document or the shadow root that `element` is in. */

@@ -464,7 +464,11 @@ const Time = forwardRef<HTMLElement, TimeProps>(function Time(
           "tabular-nums",
           sizeClasses[size],
           hasTooltip && [
-            "-mx-0.5 cursor-default rounded-sm px-0.5 underline decoration-muted-foreground decoration-dotted underline-offset-4",
+            // Firefox takes the padding off the line before the margin gives it back, so in a box that is as wide
+            // as its words the last one went onto a second line. A percentage is nothing while a box looks for
+            // its width: there the box takes the padding in, and everywhere else the end is as the start.
+            "[--glowyx-local-time-end:--spacing(-0.5)] supports-[-moz-appearance:none]:[--glowyx-local-time-end:max(--spacing(-0.5),-100%)]",
+            "-ms-0.5 me-(--glowyx-local-time-end) cursor-default rounded-sm px-0.5 underline decoration-muted-foreground decoration-dotted underline-offset-4",
             "focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           ],
         ),

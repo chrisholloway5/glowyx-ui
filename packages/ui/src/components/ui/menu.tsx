@@ -8,6 +8,7 @@ import { type PartProps, usePart } from "../../hooks/use-part.js";
 import { useThemeScope } from "../../hooks/use-theme-scope.js";
 import { mergeClassName } from "../../lib/merge-class-name.js";
 import { menuContentClasses, popupClasses } from "../../lib/popup-styles.js";
+import { withoutScript } from "../../lib/script-address.js";
 
 /** Holds the open state of a menu and the button that opens it. */
 export const Menu = BaseMenu.Root;
@@ -132,7 +133,7 @@ export const MenuLinkItem = forwardRef<HTMLAnchorElement, MenuLinkItemProps>(fun
       data-slot="menu-link-item"
       closeOnClick={closeOnClick}
       className={mergeClassName(itemClasses, className)}
-      {...props}
+      {...withoutScript(props, "menuitem")}
     />
   );
 });

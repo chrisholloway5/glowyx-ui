@@ -50,7 +50,7 @@ export const fieldTriggerClasses = {
   value: [
     "min-w-0 flex-1 truncate",
     // An icon or a picture beside the words.
-    "has-[>*]:flex has-[>*]:items-center has-[>*]:gap-2 [:where(&>svg)]:size-4 [:where(&>span:last-child)]:min-w-0 [:where(&>span:last-child)]:truncate",
+    "has-[>*]:flex has-[>*]:items-center has-[>*]:gap-2 [:where(&)>:where(svg)]:size-4 [:where(&)>:where(span:last-child)]:min-w-0 [:where(&)>:where(span:last-child)]:truncate",
   ].join(" "),
   placeholder: "text-muted-foreground forced-colors:text-[GrayText]",
   /** Keeps the clear button's place in the row, whether it is there or not. */

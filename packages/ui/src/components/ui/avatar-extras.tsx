@@ -103,7 +103,7 @@ const holes = {
   // A mask cuts off what stands outside its box, such as a ring the avatar has of its own. So the box
   // is 6px larger all round, which moves nothing and takes no clicks. `mask-clip: no-clip` isn't
   // enough: Safari always clips all the same, Chrome at times.
-  room: "-m-1.5 p-1.5 pointer-events-none [:where(&>*)]:pointer-events-auto [mask-origin:border-box,content-box,content-box] [mask-repeat:no-repeat]",
+  room: "-m-1.5 p-1.5 pointer-events-none [:where(&)>*]:pointer-events-auto [mask-origin:border-box,content-box,content-box] [mask-repeat:no-repeat]",
   // The whole, and a circle taken from it.
   round:
     "[mask-image:linear-gradient(#000,#000),radial-gradient(circle_at_var(--glowyx-avatar-mark-x)_var(--glowyx-avatar-mark-y),#000_calc(var(--glowyx-avatar-mark-hole)-0.5px),#0000_var(--glowyx-avatar-mark-hole))] [mask-composite:exclude,add]",

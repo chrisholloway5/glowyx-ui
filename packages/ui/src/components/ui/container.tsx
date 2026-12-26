@@ -38,9 +38,11 @@ const containerClasses = cn(
   // For a bleed to the screen it becomes a grid, whose outer columns are the room at the sides. Not
   // 100vw, which counts the scrollbar in and makes the page scroll sideways.
   "has-[>[data-reach=screen]]:grid has-[>[data-reach=screen]]:max-w-none has-[>[data-reach=screen]]:gap-x-0 has-[>[data-reach=screen]]:px-0",
-  "has-[>[data-reach=screen]]:*:col-[content] has-[>[data-reach=screen]]:*:data-[reach=screen]:col-[screen]",
+  // What stands beside such a bleed is told by its sibling and not by the Container, or the browser
+  // would look at all of the page in it again whenever anything comes or goes.
+  "[&>:where(&>*):is([data-reach=screen]~*,:has(~[data-reach=screen]))]:col-[content] [&>[data-reach=screen][data-reach]]:col-[screen]",
   // In an inner Container the room of the outer one is beyond the grid.
-  "has-[>[data-reach=screen]]:*:data-[reach=screen]:mx-[calc(var(--glowyx-container-side)-var(--glowyx-container-reach,0px))]",
+  "[&>[data-reach=screen][data-reach]]:mx-[calc(var(--glowyx-container-side)-var(--glowyx-container-reach,0px))]",
 );
 
 const sizes = {

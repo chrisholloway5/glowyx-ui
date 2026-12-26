@@ -199,6 +199,32 @@ export function animations(root: Locator) {
 export const states = async (root: Locator) =>
   (await animations(root)).map((animation) => animation.state);
 
+/** On how many lines the words of each element stand. */
+export const linesOf = (elements: Locator): Promise<number[]> =>
+  elements.evaluateAll((all) =>
+    all.map((el) => {
+      const words = document.createRange();
+      words.selectNodeContents(el);
+      return new Set([...words.getClientRects()].map(({ top }) => Math.round(top))).size;
+    }),
+  );
+
+/** The letters of a text as they are seen from left to right: a page from right to left makes "3+" of "+3". */
+export const seenFromLeft = (element: Locator): Promise<string> =>
+  element.evaluate((el) => {
+    const text = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode() as Text;
+    const letters = [...text.data].map((letter, at) => {
+      const place = document.createRange();
+      place.setStart(text, at);
+      place.setEnd(text, at + 1);
+      return { letter, x: place.getBoundingClientRect().x };
+    });
+    return letters
+      .sort((a, b) => a.x - b.x)
+      .map(({ letter }) => letter)
+      .join("");
+  });
+
 /** Pauses a CSS effect a while after its start, and expects it to hold its frame and go on from there. */
 export async function expectGoesOnFromPause(page: Page, root: Locator): Promise<void> {
   await expect.poll(async () => (await animations(root))[0]?.at ?? 0).toBeGreaterThan(300);
@@ -255,6 +281,17 @@ export async function picture(
     height: data.length / 4 / width,
     at: (x: number, y: number) => data.slice((y * width + x) * 4, (y * width + x) * 4 + 3),
   };
+}
+
+/** On a page of `FittedWords`: no words go onto a second line, and what follows them stands where it would. */
+export async function expectFitted(page: Page): Promise<void> {
+  const lines = await linesOf(page.locator("[data-fitted] > *"));
+  expect(lines.length).toBeGreaterThan(0);
+  expect(lines).toEqual(lines.map(() => 1));
+  const [after, plain] = await page
+    .locator("[data-after]")
+    .evaluateAll((dots) => dots.map((dot) => dot.getBoundingClientRect().x));
+  expect(after).toBeCloseTo(plain ?? Number.NaN, 0);
 }
 
 /** Sets `paused`, waits, and expects no running animation under the root; then resizes the page and looks again. */

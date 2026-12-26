@@ -4,6 +4,7 @@ import {
   contrastNextToText,
   expectNothingMoves,
   itemPage,
+  linesOf,
   picture,
   pieces,
 } from "./page.js";
@@ -108,6 +109,13 @@ for (const dark of [false, true]) {
     expect(Math.min(...worst)).toBeGreaterThan(4.5);
   });
 }
+
+test("stays on one line in a box that is as wide as its words", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Fitted");
+  expect(await linesOf(page.locator("[data-glowyx-text-highlight]"))).toEqual(Array(12).fill(1));
+});
 
 test("doesn't add up where the lines of a heading are close together", async ({ page }) => {
   const root = await open(page, "Tight", { dark: true });

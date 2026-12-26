@@ -19,5 +19,6 @@ export const limits = {
  */
 export const effects: Readonly<Record<string, number>> = {
   aurora: 1_900,
-  "gradient-text": 1_600,
+  // 1,700 until it looked at the address of a link in `render`, which is 380 bytes.
+  "gradient-text": 2_100,
 };

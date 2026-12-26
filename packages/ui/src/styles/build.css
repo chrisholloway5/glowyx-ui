@@ -108,6 +108,60 @@
   border-style: solid;
 }
 
+/* The lines of divide-x between parts of ours, which the above takes away. */
+:where(.divide-x) > :not(br):where([data-slot]:not(:last-child)) {
+  border-inline-end-width: 1px;
+}
+
+/*
+ * A Table with a pinned cell gives the cells of its other rows a line, whose width goes by the above. Not
+ * those of a table inside it that is an app's own, or that has no lines.
+ */
+:where([data-slot="table"][data-lines]:not([data-lines="none"]))
+  > :where(thead)
+  > :where(tr)
+  > :where(td, th):where(:not(:not([data-slot]))),
+:where([data-slot="table"][data-lines]:not([data-lines="none"]))
+  > :where(tbody, tfoot)
+  > :where(tr:not(:last-child))
+  > :where(td, th):where(:not(:not([data-slot]))) {
+  border-bottom-width: var(--glowyx-table-cell-line, 0);
+}
+
+:where([data-slot="table"][data-lines]:not([data-lines="none"]))
+  > :where(tfoot)
+  > :where(tr:first-child)
+  > :where(td, th):where(:not(:not([data-slot]))) {
+  border-top-width: var(--glowyx-table-cell-line, 0);
+}
+
+/*
+ * The colour of that line, instead of Table's two classes for it, in a layer. Where no cell is pinned they
+ * go back to the layer below: from outside of all layers, that would undo an app's `*{border-color}`.
+ */
+@source not inline("[:where(&)>*>:where(thead>tr,tr:not(:last-child))>:where(td,th)]:[border-bottom-color:var(--glowyx-table-cell-color,revert-layer)]");
+@source not inline("[:where(&)>:where(tfoot)>:where(tr:first-child)>:where(td,th)]:[border-top-color:var(--glowyx-table-cell-color,revert-layer)]");
+
+@layer glowyx-table {
+  :where([data-slot="table"][data-lines]:not([data-lines="none"]))
+    > :where(thead)
+    > :where(tr)
+    > :where(td, th):where(:not(:not([data-slot]))),
+  :where([data-slot="table"][data-lines]:not([data-lines="none"]))
+    > :where(tbody, tfoot)
+    > :where(tr:not(:last-child))
+    > :where(td, th):where(:not(:not([data-slot]))) {
+    border-bottom-color: var(--glowyx-table-cell-color, revert-layer);
+  }
+
+  :where([data-slot="table"][data-lines]:not([data-lines="none"]))
+    > :where(tfoot)
+    > :where(tr:first-child)
+    > :where(td, th):where(:not(:not([data-slot]))) {
+    border-top-color: var(--glowyx-table-cell-color, revert-layer);
+  }
+}
+
 /* Room for the shadow of a card in `depth-hard`, which preset-shadow.css can only ask for in a layer. */
 :where([data-slot][class~="bg-card"][class~="shadow-xs"]) {
   margin-inline-end: var(--glowyx-depth-room, 0);
