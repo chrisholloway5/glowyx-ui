@@ -487,13 +487,17 @@ describe("a press", () => {
       });
     render(<Frame events={[]} onEventCreate={saving} />);
     await userEvent.click(slot("Thursday 24 December, 10:30"));
-    const text = named("New event, Thursday 24 December, 10:30 to 11:00");
-    expect(screen.getByText(text).closest("[data-event-id]")).toHaveAttribute("data-pending");
+    // The same words are read out a moment later.
+    const drawn = () =>
+      screen.queryByText(named("New event, Thursday 24 December, 10:30 to 11:00"), {
+        selector: "[data-event-id] *",
+      });
+    expect(drawn()?.closest("[data-event-id]")).toHaveAttribute("data-pending");
     await act(async () => {
       fail(new Error("offline"));
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
-    expect(screen.queryByText(text)).toBeNull();
+    expect(drawn()).toBeNull();
     await waitFor(() => expect(said()).toContain("New event couldn't be saved"));
     expect(heard).toHaveBeenCalledTimes(1);
   });
