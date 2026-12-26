@@ -21,7 +21,7 @@ test("changes a role from the keyboard, and takes one back that the server refus
   const refused = page.getByRole("combobox", { name: /^Role of Wilhelmina/ });
   await refused.click();
   await page.getByRole("option", { name: /^Editor/ }).click();
-  await expect(page.getByText("They approve a plan right now.")).toBeVisible();
+  await expect(page.getByRole("alert")).toHaveText("They approve a plan right now.");
   await expect(refused).toHaveText("Admin");
 });
 

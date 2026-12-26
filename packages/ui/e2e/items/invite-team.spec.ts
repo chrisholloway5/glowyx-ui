@@ -31,9 +31,10 @@ test("takes three hundred rows out of a table at once, also on a phone", {
     (box, text) => {
       const clipboardData = new DataTransfer();
       clipboardData.setData("text/plain", text);
-      box.dispatchEvent(
-        new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
-      );
+      const event = new ClipboardEvent("paste", { bubbles: true, cancelable: true });
+      // Firefox takes none from a script.
+      Object.defineProperty(event, "clipboardData", { value: clipboardData });
+      box.dispatchEvent(event);
     },
     `Name\tMail\tTown\n${rows.join("\n")}`,
   );
