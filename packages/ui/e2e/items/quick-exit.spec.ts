@@ -16,7 +16,7 @@ async function slowWeather(page: Page) {
     await waiting;
     await route.fulfill({
       contentType: "text/html",
-      body: '<title>Weather</title><link rel="icon" href="data:,">Sunny',
+      body: '<!doctype html><title>Weather</title><link rel="icon" href="data:,">Sunny',
     });
   });
   return answer;
@@ -34,6 +34,7 @@ test("the page is gone at once, also on a slow network, and Back doesn't lead to
 }, async ({ page }) => {
   const answer = await slowWeather(page);
   await open(page, "Plain");
+  const here = page.url();
   // The page says itself what it shows one frame later: Playwright waits for the next page by then.
   await page.evaluate(() => {
     const text = document.querySelector("p");
@@ -46,7 +47,8 @@ test("the page is gone at once, also on a slow network, and Back doesn't lead to
   answer();
   await expect(page.getByText("Sunny")).toBeVisible();
   await page.goBack();
-  expect(page.url()).toBe("about:blank");
+  // One browser goes back to its empty tab from here, and another has nothing to go back to.
+  expect(page.url()).not.toBe(here);
 });
 
 for (const way of ["click", "keys"] as const) {
