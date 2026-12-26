@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-down",
+  "title": "Thermostat with arrow down",
+  "category": "appliances",
+  "tags": [
+    "download thermostat",
+    "thermostat down",
+    "save thermostat",
+    "lower thermostat",
+    "download room temperature",
+    "room temperature down"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-arrow-down" }]
+}

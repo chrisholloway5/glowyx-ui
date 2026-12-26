@@ -1,0 +1,14 @@
+{
+  "id": "thermostat-wifi",
+  "title": "Thermostat with wireless signal",
+  "category": "appliances",
+  "tags": [
+    "wireless thermostat",
+    "connected thermostat",
+    "smart thermostat",
+    "thermostat online",
+    "wireless room temperature",
+    "connected room temperature"
+  ],
+  "shapes": [{ "part": "thermostat" }, { "part": "badge-wifi" }]
+}
