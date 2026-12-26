@@ -170,16 +170,16 @@ export default {
       title: "Links to a branch",
       text: "Hold `rootId` yourself and keep it in the address. Nodes with an `id` of their own keep their links when a name changes. While the data has no such branch, the nearest one around it that was there shows, or the top.",
     },
-    layoutNote(
-      "The chart is as high as wide, up to what `size` allows, and stands in the middle of its place. Names show where they have room in the slice, so a narrow chart has fewer of them. The width of a name is an estimate, on the safe side for the usual fonts. The line with the way back is there from the start, so nothing moves when a branch opens.",
-      "In a right-to-left page the rings still go round clockwise, as a clock does.",
-    ),
-    chartColoursNote,
     {
       id: "own-colours",
       title: "Colours of parts",
       text: "The first ring takes the chart colours in order, and each ring outwards a lighter shade of the same one. A node with a `color` gives it to everything in it. In forced colours slices have an outline and no fill, and the one you are on is highlighted.",
     },
+    layoutNote(
+      "The chart is as high as wide, up to what `size` allows, and stands in the middle of its place. Names show where they have room in the slice, so a narrow chart has fewer of them. The width of a name is an estimate, on the safe side for the usual fonts. The line with the way back is there from the start, so nothing moves when a branch opens.",
+      "In a right-to-left page the rings still go round clockwise, as a clock does.",
+    ),
+    chartColoursNote,
   ],
   keyboard: [
     {

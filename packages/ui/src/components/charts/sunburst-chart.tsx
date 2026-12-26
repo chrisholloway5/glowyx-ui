@@ -569,7 +569,7 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
               data-slot={`${slot}-middle`}
               aria-hidden="true"
               className={cn(
-                "absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center overflow-hidden rounded-full text-center",
+                "absolute inset-0 m-auto flex flex-col items-center justify-center overflow-hidden rounded-full text-center",
                 view.parent && drill
                   ? "cursor-(--glowyx-cursor-action,pointer) hover:bg-muted"
                   : "pointer-events-none",
