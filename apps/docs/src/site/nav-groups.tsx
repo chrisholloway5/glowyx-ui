@@ -4,6 +4,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "glowyx-ui";
 import { type MouseEventHandler, useState } from "react";
 import { wear } from "./looks";
 import {
+  beside,
   categoryAt,
   docsHref,
   isCurrent,
@@ -114,7 +115,7 @@ export function NavGroups({
     // biome-ignore lint/a11y/useKeyWithClickEvents: Enter on a link is a click
     <div className="docs-nav" onClick={onClick}>
       {guides.length > 0 ? group(GUIDES, "Guides", guides) : null}
-      <Links pages={doors} pathname={pathname} />
+      <Links pages={[...doors, ...beside]} pathname={pathname} />
       {categories.map(({ id, title, pages, all }) => group(id, title, pages, all))}
     </div>
   );

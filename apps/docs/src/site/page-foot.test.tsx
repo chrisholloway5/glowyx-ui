@@ -10,10 +10,9 @@ function linksOf(id: string): Record<string, string> {
   if (!item) throw new Error(`no piece "${id}"`);
   const html = renderToString(<PageFoot item={item} />).replaceAll("<!-- -->", "");
   return Object.fromEntries(
-    [...html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href = "", words = ""]) => [
-      words,
-      href.replaceAll("&amp;", "&"),
-    ]),
+    [...html.matchAll(/<a [^>]*?href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(
+      ([, href = "", words = ""]) => [words, href.replaceAll("&amp;", "&")],
+    ),
   );
 }
 const GITHUB = "https://github.com/chrisholloway5/glowyx-ui";
@@ -29,7 +28,8 @@ describe("the foot of a piece's page", () => {
       "This page as Markdown": "/glowyx-ui/docs/components/dialog/index.md",
       "Source on GitHub": `${GITHUB}/blob/main/packages/ui/src/components/ui/dialog.tsx`,
       "Report a problem": `${GITHUB}/issues/new?template=bug_report.yml&title=Dialog%3A%20`,
-      "On npm: 0.2.0": `${GITHUB}/blob/main/packages/ui/CHANGELOG.md`,
+      // A build of the site puts the slash at its end.
+      "On npm: 0.2.0": "/changelog",
     });
   });
 

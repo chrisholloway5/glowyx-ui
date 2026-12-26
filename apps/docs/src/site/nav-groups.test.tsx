@@ -60,6 +60,16 @@ describe("NavGroups", () => {
     expect(document.querySelectorAll("[aria-current]")).toHaveLength(1);
   });
 
+  it("leads to the changelog, which stands beside the docs, and marks it on the page of a version", () => {
+    render(at("/changelog/0-2-0/"));
+    const marked = [...document.querySelectorAll("[aria-current]")];
+    expect(marked.map((link) => link.getAttribute("href"))).toEqual(["/changelog/"]);
+    expect(marked[0]?.getAttribute("aria-current")).toBe("true");
+    cleanup();
+    render(at("/changelog/"));
+    expect([...current()].map((link) => link.textContent)).toEqual(["Changelog"]);
+  });
+
   it("says how many there are of each kind", () => {
     render(at("/docs/"));
     for (const [path, title, count] of doors) {

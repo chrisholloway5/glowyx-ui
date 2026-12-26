@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CHANGELOG } from "../../content/changelog.ts";
 import { npmVersion } from "../../content/on-npm.ts";
 import { GITHUB_URL, REGISTRY_URL } from "../../content/site.ts";
 import { counts } from "../../lists/counts.ts";
@@ -103,6 +104,7 @@ export function Footer() {
         <To href="/docs/components/">All components</To>
         <MakerLink>Theme maker</MakerLink>
         <To href="/docs/accessibility/">Accessibility</To>
+        <To href={CHANGELOG}>Changelog</To>
         <a href={GITHUB_URL} className={outside}>
           GitHub
         </a>

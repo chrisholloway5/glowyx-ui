@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
+import { CHANGELOG } from "../content/changelog.ts";
 import type { PageItem } from "../content/item.ts";
 import { isDrawn, itemHref } from "../content/kinds.ts";
 import { isReleased, npmVersion, onNpm } from "../content/on-npm.ts";
 import { GITHUB_URL, sourceUrl } from "../content/site.ts";
 import { sourceOf } from "../content/source-file.ts";
 import { withBasePath } from "./base-path";
+import { SiteLink } from "./site-link";
 
 /**
- * A plain link: none of these leads to a page of the site. The rest of its look is in app/styles/page.css;
+ * A plain link, to what is no page of the site. The rest of its look is in app/styles/page.css;
  * the mode with more contrast underlines what has this class.
  */
 function FootLink({ href, children }: { href: string; children: ReactNode }) {
@@ -45,9 +47,9 @@ export function PageFoot({ item }: { item: PageItem }) {
       </li>
       {inPackage ? (
         <li className="sm:ms-auto">
-          <FootLink href={sourceUrl("packages/ui/CHANGELOG.md")}>
+          <SiteLink href={CHANGELOG} className="hover:underline">
             {onNpm(item.id) ? `On npm: ${version}` : newer}
-          </FootLink>
+          </SiteLink>
         </li>
       ) : null}
     </ul>

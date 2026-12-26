@@ -21,7 +21,7 @@ const all: readonly MainLink[] = [
     under: ["/docs/themes/", "/docs/fonts/", "/docs/variables/", "/theme/"],
   },
   // Every other page of the docs is a guide. The link leads to the first.
-  { href: "/docs/getting-started/", title: "Guides", under: ["/docs/"] },
+  { href: "/docs/getting-started/", title: "Guides", under: ["/docs/", "/changelog/"] },
 ];
 
 /** Without those whose page is still to come. */
