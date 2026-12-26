@@ -48,6 +48,30 @@ it("writes numbers, units and currencies as the language has them", () => {
   expect(container.querySelector("dd")?.textContent?.replace(/\s/g, " ")).toBe("1.234,50 €");
 });
 
+it("counts to the same words that stand there without a count", () => {
+  const ways: [number, Intl.NumberFormatOptions, string, string][] = [
+    [0.982, { style: "percent", maximumFractionDigits: 1 }, "en-US", "98.2%"],
+    [31_000_000, { notation: "compact" }, "de-DE", "31 Mio."],
+    [1_900_000, { notation: "compact", style: "currency", currency: "EUR" }, "de-DE", "1,9 Mio. €"],
+    [2015, { useGrouping: false }, "en-US", "2015"],
+    [12, { style: "unit", unit: "percent", signDisplay: "always" }, "en-US", "+12%"],
+    [-5, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }, "en-US", "-€5"],
+  ];
+  for (const [value, format, locale, written] of ways) {
+    for (const animate of [false, true]) {
+      const { container, unmount } = render(
+        <NumbersRow figures={[{ label: "a", value, format }]} {...{ animate, locale }} />,
+      );
+      const drawn = container.querySelector("dd bdi")?.cloneNode(true) as HTMLElement;
+      for (const other of drawn.querySelectorAll(".sr-only, style, [data-count-up-reel]")) {
+        other.remove();
+      }
+      expect(drawn.textContent?.replace(/\s/g, " "), `${locale}, ${animate}`).toBe(written);
+      unmount();
+    }
+  }
+});
+
 it("holds the final numbers in the server's HTML when they are to be counted", () => {
   const html = renderToString(<NumbersRow animate />);
   document.body.innerHTML = html;

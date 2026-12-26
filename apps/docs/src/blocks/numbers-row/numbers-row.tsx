@@ -28,8 +28,8 @@ interface Written {
   after: string;
   /** The whole of it in words, for a screen reader: "31 million", "6 minutes". */
   spoken: string;
-  /** How to write the number alone, for the count. */
-  format: Intl.NumberFormatOptions;
+  /** How a count arrives at the same number. Not there where a sign stands within it, as in "-€5". */
+  count?: { value: number; format: Intl.NumberFormatOptions };
 }
 
 const isSign = (type: string) => /^(?:unit|percentSign|currency|literal)$/.test(type);
@@ -38,22 +38,34 @@ const isSign = (type: string) => /^(?:unit|percentSign|currency|literal)$/.test(
 function write({ value, format = {} }: Figure, locale: string): Written {
   const formatter = new Intl.NumberFormat(locale, format);
   const parts = formatter.formatToParts(value);
-  const first = parts.findIndex(({ type }) => !isSign(type));
-  const signs = parts.slice(first).findIndex(({ type }) => isSign(type));
-  const end = signs < 0 ? parts.length : first + signs;
+  // "31 Mio." is one number, with the space in it.
+  const own = parts.map(({ type }) => !isSign(type));
+  const first = own.indexOf(true);
+  const end = own.lastIndexOf(true) + 1;
   const say = (some: Intl.NumberFormatPart[]) => some.map((part) => part.value).join("");
+  const number = say(parts.slice(first, end));
   const isCompact = format.notation === "compact";
-  const { minimumFractionDigits, maximumFractionDigits } = formatter.resolvedOptions();
+  const { style, minimumFractionDigits, maximumFractionDigits } = formatter.resolvedOptions();
+  const count = {
+    value: style === "percent" ? value * 100 : value,
+    format: {
+      ...format,
+      style: "decimal" as const,
+      // A currency brings its own number of digits. A short number has none that are fixed.
+      ...(!isCompact && { minimumFractionDigits, maximumFractionDigits }),
+    },
+  };
+  const isSame = new Intl.NumberFormat(locale, count.format).format(count.value) === number;
   return {
     before: say(parts.slice(0, first)),
-    number: say(parts.slice(first, end)),
+    number,
     after: say(parts.slice(end)),
     spoken: new Intl.NumberFormat(locale, {
       ...format,
       ...(format.unit && { unitDisplay: "long" }),
       ...(isCompact && { compactDisplay: "long" }),
     }).format(value),
-    format: isCompact ? { notation: "compact" } : { minimumFractionDigits, maximumFractionDigits },
+    ...(isSame && { count }),
   };
 }
 
@@ -166,22 +178,21 @@ export function NumbersRow({
 
 /** What is written, and beside it what is read out, if a short form stands for a long one. */
 function Amount({
-  value,
   before,
   number,
   after,
   spoken,
-  format,
+  count,
   animate,
   locale,
-}: Written & { value: number; animate: boolean; locale: string }) {
+}: Written & { animate: boolean; locale: string }) {
   const sign = (words: string) =>
     words && <span className="text-[0.5em] text-muted-foreground tracking-normal">{words}</span>;
   const drawn = (
     // The language of the number says which way it goes, and not the page.
     <bdi>
       {sign(before)}
-      {animate ? <CountUp value={value} format={format} locale={locale} /> : number}
+      {animate && count ? <CountUp {...count} locale={locale} /> : number}
       {sign(after)}
     </bdi>
   );
