@@ -32,7 +32,7 @@ const image: PropDocs<EmailImageOwnProps> = {
   height: {
     type: "number",
     description:
-      "How high it is then. With it, the place keeps its size while the picture is blocked.",
+      "How high it is then. With it, the place keeps its size while the picture is blocked, in programs that know aspect-ratio. In others, such as Gmail, it may be as high as its words.",
   },
   href: {
     type: "string",
@@ -106,7 +106,7 @@ export default {
     {
       id: "dark",
       title: "In the dark",
-      text: "`srcDark` shows where a program heeds `prefers-color-scheme`, as Apple Mail does. Gmail shows `src` there too. So a logo needs a thin light edge, or a ground of its own, to be seen on both.",
+      text: "`srcDark` is for programs that heed `prefers-color-scheme`, such as Apple Mail. Gmail shows `src` there too. So a logo needs a thin light edge, or a ground of its own, to be seen on both.",
     },
   ],
   props: [
@@ -133,5 +133,5 @@ export default {
     },
   },
   accessibility:
-    'Every picture has to say what it shows. With `alt=""` it is decoration, which a screen reader skips and which is never a link. Of two pictures for light and dark, only the one in sight is read out. Initials are read as the whole name.',
+    'Every picture has to say what it shows. With `alt=""` it is decoration, which a screen reader skips and which is never a link. Of two pictures for light and dark, only the one in sight is read out. Initials are read as the whole name where a program keeps `aria-label`, as Gmail and Apple Mail do.',
 } as const satisfies Item;

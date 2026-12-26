@@ -125,19 +125,29 @@ export default {
     {
       id: "send",
       title: "Send it",
-      text: "Mail programs know no classes and no variables, so a mail is never sent as React draws it. `renderEmail` writes a whole document with plain values on every element, and the same mail as text. Hand both to whatever sends your mails. It works in a route, a server action, a script or a test. The mail is drawn once, without effects and without waiting for data: load that first.",
+      text: "Gmail and Outlook know no variables, and some programs drop a stylesheet, so a mail is never sent as React draws it. `renderEmail` writes a whole document with plain values on every element, and the same mail as text. Hand both to whatever sends your mails. It works in a route, a server action, a script or a test. The mail is drawn once, without effects and without waiting for data: load that first.",
       code: 'import { EmailFrame, EmailSection, EmailText, renderEmail } from "glowyx-ui";\n\nconst { html, text, problems } = await renderEmail(\n  <EmailFrame title="Your order is on its way" preview="It arrives on Friday.">\n    <EmailSection>\n      <EmailText>Two loaves of rye are on their way to you.</EmailText>\n    </EmailSection>\n  </EmailFrame>,\n);\n\nawait send({ to: "ines@example.com", subject: "Your order is on its way", html, text });',
     },
     {
       id: "problems",
       title: "What would go wrong",
-      text: "`problems` has a sentence for each thing that people would meet: an address without its site, a picture without words, colours that are hard to read by day or by night, news without a way out, a mail so long that Gmail cuts it off. In development they stand in the console too. A test of yours can ask that there are none.",
+      text: "`problems` has a sentence for each thing that people would meet: an address without its site or with a script in it, a picture without words, a value that Gmail and Outlook don't know, colours that are hard to read by day or by night, news without a way out, a mail so long that Gmail cuts it off. In development they stand in the console too. A test of yours can ask that there are none.",
       code: 'it("has nothing that goes wrong in a mail", async () => {\n  expect((await renderEmail(<OrderMail order={sample} />)).problems).toEqual([]);\n});',
+    },
+    {
+      id: "tested",
+      title: "Where it was tried",
+      text: "What is sent was opened in Chromium, Firefox and WebKit, also narrow, dark and with a blocked picture. It is written after what caniemail.com says of mail programs, and none of them has shown it yet. So send a mail to yourself, and look at it in the programs that your readers have.",
+    },
+    {
+      id: "strangers",
+      title: "Words from strangers",
+      text: "A name or a message that somebody typed goes in as text, as everywhere in React: signs of HTML in it stay signs. `renderEmail` leaves out scripts, and links that begin with `javascript:` or `data:`, but it doesn't clean HTML. What you put in with `dangerouslySetInnerHTML` has to be yours, or cleaned before.",
     },
     {
       id: "dark",
       title: "In the dark",
-      text: 'With `mode="auto"` the mail brings a second set of colours. Apple Mail and other programs that heed `prefers-color-scheme` show it. Gmail doesn\'t: it leaves the mail light, or turns its colours by a way of its own. So a logo or a picture has to be good on both grounds.',
+      text: 'With `mode="auto"` the mail brings a second set of colours. Programs that heed `prefers-color-scheme`, such as Apple Mail, take it. Gmail doesn\'t: it leaves the mail light, or turns its colours in a way of its own. So a logo or a picture has to be good on both grounds.',
     },
     {
       id: "own-parts",
