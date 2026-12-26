@@ -488,7 +488,7 @@ interface RowProps extends Pick<TransactionOwnProps, "selected"> {
 
 /** Drawn again only when its own payment changes: a list may have thousands. */
 const Row = memo(function Row({ item, selected, onClick }: RowProps) {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- they are only kept out of the rest
+  // eslint-disable-next-line -- they are only kept out of the rest
   const { id: _id, balance: _balance, ...own } = item;
   return (
     <Transaction
