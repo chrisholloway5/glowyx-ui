@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-play",
+  "title": "Megaphone with play",
+  "category": "marketing",
+  "tags": [
+    "start announcement",
+    "run announcement",
+    "play announcement",
+    "resume announcement",
+    "start campaign",
+    "run campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-play" }]
+}

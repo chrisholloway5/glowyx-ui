@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-minus",
+  "title": "Megaphone with minus",
+  "category": "marketing",
+  "tags": [
+    "remove announcement",
+    "take away announcement",
+    "fewer announcement",
+    "less announcement",
+    "remove campaign",
+    "take away campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-minus" }]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-plus",
+  "title": "Megaphone with plus",
+  "category": "marketing",
+  "tags": [
+    "add announcement",
+    "new announcement",
+    "create announcement",
+    "extra announcement",
+    "add campaign",
+    "new campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-plus" }]
+}

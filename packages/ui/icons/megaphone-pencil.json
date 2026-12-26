@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-pencil",
+  "title": "Megaphone edit",
+  "category": "marketing",
+  "tags": [
+    "edit announcement",
+    "change announcement",
+    "rename announcement",
+    "write announcement",
+    "edit campaign",
+    "change campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-pencil" }]
+}

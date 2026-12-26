@@ -1,0 +1,15 @@
+{
+  "id": "megaphone-check",
+  "title": "Megaphone with check",
+  "category": "marketing",
+  "tags": [
+    "announcement done",
+    "approved announcement",
+    "confirmed announcement",
+    "announcement complete",
+    "campaign done",
+    "approved campaign"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "megaphone" }, { "part": "badge-check" }]
+}
