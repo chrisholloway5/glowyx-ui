@@ -497,6 +497,21 @@ describe("AgentScreen", () => {
     expect(screen.getByRole("button")).toHaveAccessibleName("The agent’s screen Working");
   });
 
+  it("doesn't write the log again for each picture, and writes nothing while it is closed", async () => {
+    const written = vi.spyOn(Intl.DateTimeFormat.prototype, "format");
+    // New objects each time, as most apps make them.
+    const at = (src: string) => (
+      <AgentScreen src={src} locale="en-GB" actions={actions.map((action) => ({ ...action }))} />
+    );
+    const { rerender } = render(at("/1.png"));
+    expect(written).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: /3 actions/ }));
+    expect(written).toHaveBeenCalled();
+    written.mockClear();
+    rerender(at("/2.png"));
+    expect(written).not.toHaveBeenCalled();
+  });
+
   it("takes a video in place of pictures, and keeps it while an earlier action is shown", () => {
     const parts = (value: string | null) => (
       <AgentScreen actions={actions} value={value} label="Browser">

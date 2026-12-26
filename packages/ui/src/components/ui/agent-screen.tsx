@@ -20,6 +20,7 @@ import {
   forwardRef,
   type KeyboardEvent,
   type MouseEvent,
+  memo,
   type PointerEvent,
   type ReactNode,
   type RefObject,
@@ -1311,29 +1312,26 @@ export const AgentScreenView = forwardRef<HTMLElement, AgentScreenViewProps>(
   },
 );
 
-export type AgentScreenLogProps = Omit<CollapsibleProps, "children">;
+interface ActionRowProps extends AgentScreenAction, ReturnType<typeof useDateSettings> {
+  isShown: boolean;
+  look: (id: string | null) => void;
+}
 
-/**
- * What the agent did, as a list that opens below the screen. The head says the last of it. An action with
- * a picture is a button that shows it. What people do while they are in control is never written here.
- */
-export const AgentScreenLog = forwardRef<HTMLDivElement, AgentScreenLogProps>(
-  function AgentScreenLog({ className, ...props }, ref) {
-    const { actions, past, look, labels, variant, size, ...rest } = useScreen("AgentScreenLog");
-    const { locale, timeZone, hourCycle } = useDateSettings({
-      locale: rest.locale,
-      timeZone: rest.timeZone,
-    });
-    const { viewportRef, contentRef } = useStickToBottom({ enabled: past === undefined });
-    const latest = actions[actions.length - 1];
-    const text = size === "sm" ? "text-xs" : size === "lg" ? "text-base" : "text-sm";
-    const head = labels.actions(actions.length);
-
-    const timeOf = (time: AgentScreenAction["time"]) => {
-      const moment = momentOf(time);
-      if (moment === null) return null;
-      const wall = toWallTime(moment, timeZone, { seconds: true });
-      return (
+/** One action. Drawn again only when it changes: pictures come many times a second, and the log may be long. */
+const ActionRow = memo(function ActionRow({
+  id,
+  label,
+  src,
+  isShown,
+  look,
+  ...rest
+}: ActionRowProps) {
+  const { time, locale, timeZone, hourCycle } = rest;
+  const moment = momentOf(time);
+  const wall = moment === null ? null : toWallTime(moment, timeZone, { seconds: true });
+  const words = (
+    <>
+      {moment !== null && wall && (
         <time
           dateTime={new Date(moment).toISOString()}
           title={formatDate(wall, { locale, hourCycle, dateStyle: "full", timeStyle: "medium" })}
@@ -1342,9 +1340,81 @@ export const AgentScreenLog = forwardRef<HTMLDivElement, AgentScreenLogProps>(
         >
           {formatTimeOfDay(wall, { locale, hourCycle, seconds: true })}
         </time>
-      );
-    };
-    const row = "flex w-full items-baseline gap-x-3 rounded-md px-2 py-1.5 text-start";
+      )}
+      <span data-slot="agent-screen-action-label" className="wrap-anywhere min-w-0">
+        {label}
+      </span>
+    </>
+  );
+  const row = "flex w-full items-baseline gap-x-3 rounded-md px-2 py-1.5 text-start";
+  return (
+    <li data-slot="agent-screen-action">
+      {src ? (
+        <button
+          type="button"
+          aria-pressed={isShown}
+          data-slot="agent-screen-action-button"
+          className={cn(
+            row,
+            "cursor-pointer border-0 bg-transparent text-inherit hover:bg-muted focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+            isShown &&
+              "bg-muted font-medium inset-ring inset-ring-input forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:outline-solid",
+          )}
+          onClick={() => look(isShown ? null : id)}
+        >
+          {words}
+          <ImageIcon
+            data-slot="agent-screen-icon"
+            aria-hidden="true"
+            className="ms-auto size-4 shrink-0 self-center text-muted-foreground"
+          />
+        </button>
+      ) : (
+        <span data-slot="agent-screen-action-text" className={row}>
+          {words}
+        </span>
+      )}
+    </li>
+  );
+});
+
+/** The open list. A part of its own, so that nothing is done for it while it is closed. */
+function ActionList({ label }: { label: string }) {
+  const { actions, past, look, ...rest } = useScreen("AgentScreenLog");
+  const settings = useDateSettings({ locale: rest.locale, timeZone: rest.timeZone });
+  const { viewportRef, contentRef } = useStickToBottom({ enabled: past === undefined });
+  return (
+    <ScrollBox axis="y" label={label} ref={viewportRef} className="max-h-56 px-1.5 pb-1.5">
+      <ol ref={contentRef} data-slot="agent-screen-actions" className="m-0 list-none p-0">
+        {actions.map((action) => (
+          <ActionRow
+            key={action.id}
+            id={action.id}
+            label={action.label}
+            time={action.time}
+            src={action.src}
+            isShown={action === past}
+            look={look}
+            {...settings}
+          />
+        ))}
+      </ol>
+    </ScrollBox>
+  );
+}
+
+export type AgentScreenLogProps = Omit<CollapsibleProps, "children">;
+
+/**
+ * What the agent did, as a list that opens below the screen. The head says the last of it. An action with
+ * a picture is a button that shows it. What people do while they are in control is never written here.
+ */
+export const AgentScreenLog = forwardRef<HTMLDivElement, AgentScreenLogProps>(
+  function AgentScreenLog({ className, ...props }, ref) {
+    const { actions, labels, variant, size } = useScreen("AgentScreenLog");
+    const latest = actions[actions.length - 1];
+    const text = size === "sm" ? "text-xs" : size === "lg" ? "text-base" : "text-sm";
+    const head = labels.actions(actions.length);
 
     return (
       <Collapsible
@@ -1386,50 +1456,7 @@ export const AgentScreenLog = forwardRef<HTMLDivElement, AgentScreenLogProps>(
           )}
         </CollapsibleTrigger>
         <CollapsibleContent className={text}>
-          <ScrollBox axis="y" label={head} ref={viewportRef} className="max-h-56 px-1.5 pb-1.5">
-            <ol ref={contentRef} data-slot="agent-screen-actions" className="m-0 list-none p-0">
-              {actions.map((action) => {
-                const words = (
-                  <>
-                    {timeOf(action.time)}
-                    <span data-slot="agent-screen-action-label" className="wrap-anywhere min-w-0">
-                      {action.label}
-                    </span>
-                  </>
-                );
-                const isShown = action === past;
-                return (
-                  <li key={action.id} data-slot="agent-screen-action">
-                    {action.src ? (
-                      <button
-                        type="button"
-                        aria-pressed={isShown}
-                        data-slot="agent-screen-action-button"
-                        className={cn(
-                          row,
-                          "cursor-pointer border-0 bg-transparent text-inherit hover:bg-muted focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
-                          isShown &&
-                            "bg-muted font-medium inset-ring inset-ring-input forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:outline-solid",
-                        )}
-                        onClick={() => look(isShown ? null : action.id)}
-                      >
-                        {words}
-                        <ImageIcon
-                          data-slot="agent-screen-icon"
-                          aria-hidden="true"
-                          className="ms-auto size-4 shrink-0 self-center text-muted-foreground"
-                        />
-                      </button>
-                    ) : (
-                      <span data-slot="agent-screen-action-text" className={row}>
-                        {words}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </ScrollBox>
+          <ActionList label={head} />
         </CollapsibleContent>
       </Collapsible>
     );
