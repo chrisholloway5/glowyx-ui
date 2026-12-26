@@ -123,6 +123,7 @@ const onKeys = /^(?:Ctrl|Alt|Shift|Meta|Enter|Esc|Tab|Space|Backspace|Del|Ins|Ho
  * Each text of the element that has an English word in it, but for what is in a `known` one. A known code,
  * such as the "NY" of an address, may stand in a line with other words. The name of a key is no word of the
  * section where it stands on a key. Anything else in a `kbd` is, and so is a name that only a screen reader gets.
+ * Lines of code in a `pre` aren't.
  */
 export function leftInEnglish(root: Element, known: readonly string[] = []): string[] {
   const codes = known.filter((one) => /^\p{Lu}[\p{Lu}\d]+$/u.test(one));
@@ -132,6 +133,8 @@ export function leftInEnglish(root: Element, known: readonly string[] = []): str
   for (const key of copy.querySelectorAll("kbd")) {
     if (onKeys.test(oneLine(key.textContent ?? ""))) key.textContent = "";
   }
+  // Code is the same in every language.
+  for (const code of copy.querySelectorAll("pre")) code.remove();
   return [...new Set(textsOf(copy))].filter(
     (text) => isEnglish(text) && !known.some((one) => one.includes(text)),
   );
