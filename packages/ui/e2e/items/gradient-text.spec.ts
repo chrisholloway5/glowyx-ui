@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   animations,
+  expectFitted,
   expectGoesOnFromPause,
   itemPage,
   picture,
@@ -45,6 +46,13 @@ test("Gradient Text paints the whole of a slanted word and moves nothing beside 
   expect(slanted.after).toBe(solid.after);
   expect(Math.abs((slanted.from ?? Number.NaN) - (solid.from ?? 0))).toBeLessThanOrEqual(1);
   expect(Math.abs((slanted.to ?? Number.NaN) - (solid.to ?? 0))).toBeLessThanOrEqual(1);
+});
+
+test("Gradient Text stays on one line in a box that is as wide as its words", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Fitted");
+  await expectFitted(page);
 });
 
 // Browsers leave backgrounds out of a printed page, and on screen these words are nothing else.

@@ -1,5 +1,6 @@
 import { GradientText } from "glowyx-ui";
 import { type CSSProperties, useState } from "react";
+import { FittedWords } from "./fitted.js";
 
 export function Headline() {
   const [paused, setPaused] = useState(false);
@@ -36,5 +37,21 @@ export function Solid() {
       <span style={{ color: "black" }}>jeff</span>
       <i />
     </p>
+  );
+}
+
+const fitted = "Build something brilliant";
+
+export function Fitted() {
+  return (
+    <FittedWords
+      ways={[
+        <GradientText key="as it is">{fitted}</GradientText>,
+        <GradientText key="without its room" className="mx-0 px-0">
+          {fitted}
+        </GradientText>,
+      ]}
+      plain={fitted}
+    />
   );
 }

@@ -67,6 +67,21 @@ describe("GradientText", () => {
     expect(screen.getByText("brilliant").tagName).toBe("SPAN");
   });
 
+  // The gradient is painted inside the box alone.
+  it("has room for slanted letters, which a class can take away", () => {
+    const { rerender } = render(<GradientText data-testid="g">x</GradientText>);
+    const root = () => screen.getByTestId("g");
+    const margins = () => [...root().classList].filter((name) => /^-?m[a-z]-/.test(name));
+    expect(root()).toHaveClass("px-[0.22em]");
+    expect(margins()).toEqual(["-ms-[0.22em]", "me-(--glowyx-gradient-text-end)"]);
+    rerender(
+      <GradientText data-testid="g" className="mx-0 px-0">
+        x
+      </GradientText>,
+    );
+    expect(margins()).toEqual(["mx-0"]);
+  });
+
   it("defaults to the cobalt and coral glow tokens with fallbacks, looping back to the first", () => {
     render(<GradientText data-testid="g">x</GradientText>);
     expect(colorsOf(screen.getByTestId("g"))).toMatch(
