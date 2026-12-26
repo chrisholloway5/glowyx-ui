@@ -205,6 +205,7 @@ export async function draw(
         });
         gl.viewport(0, 0, width, height);
         const set = (program: WebGLProgram, name: string) => gl.getUniformLocation(program, name);
+        // biome-ignore lint/correctness/useHookAtTopLevel: WebGL names it so, and it is no hook of React.
         gl.useProgram(tracer);
         gl.uniform2f(set(tracer, "size"), width, height);
         gl.uniform1i(set(tracer, "DAY"), day ? 1 : 0);
@@ -219,6 +220,7 @@ export async function draw(
             await new Promise((done) => setTimeout(done));
           }
         }
+        // biome-ignore lint/correctness/useHookAtTopLevel: WebGL names it so, and it is no hook of React.
         gl.useProgram(shower);
         gl.uniform1f(set(shower, "exposure"), exposure);
         gl.bindTexture(gl.TEXTURE_2D, buffers[passes % 2]?.texture ?? null);
