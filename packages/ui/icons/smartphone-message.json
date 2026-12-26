@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-message",
+  "title": "Smartphone with speech bubble",
+  "category": "devices",
+  "tags": [
+    "mobile phone comment",
+    "mobile phone chat",
+    "mobile phone feedback",
+    "discuss mobile phone",
+    "cell phone comment",
+    "cell phone chat"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-message", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "smartphone-phone",
+  "title": "Smartphone with phone",
+  "category": "devices",
+  "tags": [
+    "call mobile phone",
+    "mobile phone by phone",
+    "mobile phone hotline",
+    "ring mobile phone",
+    "call cell phone",
+    "cell phone by phone"
+  ],
+  "shapes": [
+    { "part": "smartphone" },
+    { "part": "badge-phone", "inside": true, "scale": 1.25, "move": [-6.75, -6] }
+  ]
+}
