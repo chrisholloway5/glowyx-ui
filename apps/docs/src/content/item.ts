@@ -17,6 +17,7 @@ export type Item =
   | IconItem
   | HookItem
   | BlockItem
+  | TemplateItem
   | ThemeItem
   | StylesItem
   | FontItem
@@ -235,6 +236,42 @@ export interface BlockItem extends WithPage {
   accessibility: string;
   motion?: string;
   exceptions?: readonly CheckException[];
+}
+
+/**
+ * A whole website or app to start a project with, in templates/<id>/ of the repository: a Next.js app that
+ * stands on the published package. The files of its sections are those of the sections' own pages, and
+ * `npm run sync` keeps them so. It's no component, so no count of components has it.
+ */
+export interface TemplateItem extends WithPage {
+  kind: "template";
+  category: "templates";
+  trades?: Filled<Trade>;
+  /** Its pages, the first one first, then as its menu has them. */
+  pages: Filled<TemplatePage>;
+  look: TemplateLook;
+  /** What to change, and where. What stands between backticks is shown as code. */
+  makeItYours: Filled<{ text: string; code?: string; lang?: "css" }>;
+  accessibility: string;
+  motion?: string;
+}
+
+export interface TemplatePage {
+  /** Its address, or for one of a kind that of an example: "/work/harbour-house". */
+  path: `/${string}`;
+  title: string;
+  /** What people can do there, in a sentence. */
+  does: string;
+  /** The ids of its sections, from the top down. */
+  sections: Filled<string>;
+}
+
+/** What makes it look like itself: classes of the presets on `html`, and the fonts of a pairing. */
+export interface TemplateLook {
+  /** The id of a pairing. */
+  pairing: `font-pairing-${string}`;
+  /** Classes such as "brand-violet", one for each preset that isn't left at its default. */
+  classes: readonly string[];
 }
 
 /**
