@@ -1,0 +1,20 @@
+{
+  "id": "ticket-star",
+  "title": "Ticket with star",
+  "category": "travel",
+  "tags": [
+    "event ticket",
+    "favorite ticket",
+    "featured ticket",
+    "best ticket",
+    "rate ticket",
+    "favorite admission",
+    "entry",
+    "admission",
+    "concert"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-star", "inside": true, "move": [-6, -6.75] }
+  ]
+}

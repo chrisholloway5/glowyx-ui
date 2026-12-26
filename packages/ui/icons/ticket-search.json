@@ -1,0 +1,17 @@
+{
+  "id": "ticket-search",
+  "title": "Ticket search",
+  "category": "travel",
+  "tags": [
+    "find ticket",
+    "look for ticket",
+    "browse ticket",
+    "ticket lookup",
+    "find admission",
+    "look for admission"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-search", "inside": true, "move": [-6, -6.75] }
+  ]
+}

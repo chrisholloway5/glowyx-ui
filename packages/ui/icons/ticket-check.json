@@ -1,0 +1,17 @@
+{
+  "id": "ticket-check",
+  "title": "Ticket with check",
+  "category": "travel",
+  "tags": [
+    "ticket done",
+    "approved ticket",
+    "confirmed ticket",
+    "ticket complete",
+    "admission done",
+    "approved admission"
+  ],
+  "shapes": [
+    { "part": "ticket-stub" },
+    { "part": "badge-check", "inside": true, "move": [-6, -6.75] }
+  ]
+}
