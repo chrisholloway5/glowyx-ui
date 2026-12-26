@@ -1,0 +1,14 @@
+{
+  "id": "warehouse-x",
+  "title": "Warehouse with cross",
+  "category": "logistics",
+  "tags": [
+    "delete warehouse",
+    "cancel warehouse",
+    "warehouse failed",
+    "close warehouse",
+    "delete stock",
+    "cancel stock"
+  ],
+  "shapes": [{ "part": "warehouse" }, { "part": "badge-cross" }]
+}
