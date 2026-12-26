@@ -1,0 +1,7 @@
+{
+  "id": "flame-down",
+  "title": "Flame with arrow down",
+  "category": "energy",
+  "tags": ["download fire", "fire down", "save fire", "lower fire", "download gas", "gas down"],
+  "shapes": [{ "part": "flame" }, { "part": "badge-arrow-down" }]
+}

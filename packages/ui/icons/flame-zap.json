@@ -1,0 +1,7 @@
+{
+  "id": "flame-zap",
+  "title": "Flame with bolt",
+  "category": "energy",
+  "tags": ["fast fire", "instant fire", "fire power", "fire automation", "fast gas", "instant gas"],
+  "shapes": [{ "part": "flame" }, { "part": "badge-bolt" }]
+}

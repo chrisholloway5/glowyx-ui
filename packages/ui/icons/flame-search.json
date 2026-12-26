@@ -1,0 +1,7 @@
+{
+  "id": "flame-search",
+  "title": "Flame search",
+  "category": "energy",
+  "tags": ["find fire", "look for fire", "browse fire", "fire lookup", "find gas", "look for gas"],
+  "shapes": [{ "part": "flame" }, { "part": "badge-search" }]
+}

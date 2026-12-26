@@ -1,0 +1,14 @@
+{
+  "id": "flame-alert",
+  "title": "Flame with alert",
+  "category": "energy",
+  "tags": [
+    "fire warning",
+    "fire problem",
+    "fire error",
+    "check fire",
+    "gas warning",
+    "gas problem"
+  ],
+  "shapes": [{ "part": "flame" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "flame-check",
+  "title": "Flame with check",
+  "category": "energy",
+  "tags": [
+    "fire done",
+    "approved fire",
+    "confirmed fire",
+    "fire complete",
+    "gas done",
+    "approved gas"
+  ],
+  "shapes": [{ "part": "flame" }, { "part": "badge-check" }]
+}

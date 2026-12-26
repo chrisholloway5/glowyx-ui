@@ -1,0 +1,7 @@
+{
+  "id": "flame-x",
+  "title": "Flame with cross",
+  "category": "energy",
+  "tags": ["delete fire", "cancel fire", "fire failed", "close fire", "delete gas", "cancel gas"],
+  "shapes": [{ "part": "flame" }, { "part": "badge-cross" }]
+}

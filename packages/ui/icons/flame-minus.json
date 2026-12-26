@@ -1,0 +1,14 @@
+{
+  "id": "flame-minus",
+  "title": "Flame with minus",
+  "category": "energy",
+  "tags": [
+    "remove fire",
+    "take away fire",
+    "fewer fire",
+    "less fire",
+    "remove gas",
+    "take away gas"
+  ],
+  "shapes": [{ "part": "flame" }, { "part": "badge-minus" }]
+}
