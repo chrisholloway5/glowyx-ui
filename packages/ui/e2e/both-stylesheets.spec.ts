@@ -26,11 +26,11 @@ const boxes = (page: Page) =>
       const style = getComputedStyle(el);
       const sides = ["top", "right", "bottom", "left"].map((side) => {
         const [margin, padding, line, look] = [
-          "margin-$",
-          "padding-$",
-          "border-$-width",
-          "border-$-style",
-        ].map((name) => style.getPropertyValue(name.replace("$", side)));
+          `margin-${side}`,
+          `padding-${side}`,
+          `border-${side}-width`,
+          `border-${side}-style`,
+        ].map((name) => style.getPropertyValue(name));
         return `${side} ${margin} ${padding} ${line} ${look}`;
       });
       found[`${slot} ${at + 1}`] = sides.join(", ");
