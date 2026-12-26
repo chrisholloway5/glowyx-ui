@@ -1,0 +1,69 @@
+/** Keeps what was read, a file for each piece, so that only what has changed is read again. */
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import type {
+  KitComponent,
+  KitEffectStyle,
+  KitTextStyle,
+  KitVariable,
+} from "../../apps/figma/src/kit.ts";
+import { repo } from "../items/load.ts";
+import type { Spot } from "./piece.ts";
+
+/** In no commit: it can always be made again. */
+export const STORE = join(repo, "node_modules", ".cache", "glowyx", "figma");
+
+/** A piece as it was read. */
+export interface Kept {
+  /** Of everything it was made from. */
+  hash: string;
+  /** Why it isn't in the kit, if it isn't. */
+  left?: string;
+  component?: KitComponent;
+  /** Colours without a name in the library that it needs. */
+  made: KitVariable[];
+  /** PNG files as base64. */
+  pictures: Record<string, string>;
+  odd: Record<string, number>;
+  gave: Record<string, number>;
+  /** Where each variant was on its page, in the order of the page. */
+  spots: Spot[];
+}
+
+/** The library's variables and the styles made of them. */
+export interface KeptVariables {
+  hash: string;
+  variables: KitVariable[];
+  /** Colours without a name in the library that the styles need. */
+  made: KitVariable[];
+  textStyles: KitTextStyle[];
+  effectStyles: KitEffectStyle[];
+}
+
+function read<T>(name: string, folder: string): T | undefined {
+  const file = join(folder, `${name}.json`);
+  if (!existsSync(file)) return undefined;
+  try {
+    return JSON.parse(readFileSync(file, "utf8")) as T;
+  } catch {
+    // It was cut off as it was written. It is read from the library again.
+    return undefined;
+  }
+}
+
+/** In one step, for another run may read it at this moment. */
+function write(name: string, value: unknown, folder: string): void {
+  mkdirSync(folder, { recursive: true });
+  const file = join(folder, `${name}.json`);
+  writeFileSync(`${file}.${process.pid}`, JSON.stringify(value));
+  renameSync(`${file}.${process.pid}`, file);
+}
+
+export const readKept = (id: string, folder = STORE) => read<Kept>(id, folder);
+export const keep = (id: string, kept: Kept, folder = STORE) => write(id, kept, folder);
+
+/** No piece is called so. */
+const VARIABLES = "_variables";
+export const readKeptVariables = (folder = STORE) => read<KeptVariables>(VARIABLES, folder);
+export const keepVariables = (kept: KeptVariables, folder = STORE) =>
+  write(VARIABLES, kept, folder);

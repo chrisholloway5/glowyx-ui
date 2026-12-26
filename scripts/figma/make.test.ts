@@ -1,0 +1,337 @@
+import { describe, expect, it } from "vitest";
+import type { SolidPaint } from "../../apps/figma/src/api.ts";
+import type { Kit } from "../../apps/figma/src/kit.ts";
+import { makeKit, type Wish } from "../../apps/figma/src/make.ts";
+import { markOf } from "../../apps/figma/src/marks.ts";
+import { sourceOf } from "./gather.ts";
+import { button, buttonSet, icon, smallKit, variant, words } from "./small-kit.ts";
+import { type Document, plans } from "./stand-in/document.ts";
+import { makeStandIn, type StandIn, type StandInOptions } from "./stand-in/figma.ts";
+import {
+  type StandInComponent,
+  StandInComponentSet,
+  type StandInFrame,
+  type StandInNode,
+  StandInSection,
+  type StandInText,
+} from "./stand-in/nodes.ts";
+
+const all: Wish = { icons: true, components: "all" };
+const run = ({ figma }: StandIn, kit: Kit = smallKit(), wish: Wish = all) =>
+  makeKit(figma, sourceOf(kit), wish);
+async function made(options: StandInOptions = {}, kit?: Kit) {
+  const standIn = makeStandIn(options);
+  const report = await run(standIn, kit);
+  return { ...standIn, report };
+}
+
+/** Every layer of a file, from the outside in. */
+function layers({ pages }: Document): StandInNode[] {
+  const under = (nodes: readonly StandInNode[]): StandInNode[] =>
+    nodes.flatMap((node) => [
+      node,
+      ...("children" in node ? under((node as StandInFrame).children) : []),
+    ]);
+  return pages.flatMap(({ children }) => under(children));
+}
+const marked = (document: Document, is: string) => {
+  const found = layers(document).filter((node) => markOf(node) === is);
+  if (found.length !== 1) throw new Error(`${found.length} layers are marked "${is}"`);
+  return found[0] as StandInComponentSet;
+};
+/** A set's variants by their names. */
+const variants = (set: StandInComponentSet) =>
+  new Map(set.children.map((child) => [child.name, child as StandInComponent]));
+/** Everything there is, as a person sees it: names, and how it lies together. */
+const outline = (document: Document) =>
+  JSON.stringify([
+    layers(document).map(({ id, type, name, x, y, width, height }) => [
+      ...[id, type, name],
+      ...[x, y, width, height].map(Math.round),
+    ]),
+    document.pages.map(({ id, name }) => [id, name]),
+    document.variables.map(({ id, name }) => [id, name]),
+    document.textStyles.map(({ id, name }) => [id, name]),
+    document.effectStyles.map(({ id, name }) => [id, name]),
+  ]);
+
+describe("where a plan has modes and pages enough", () => {
+  it("makes one collection of colours with a mode for the day and one for the night", async () => {
+    const { document, report } = await made();
+    expect(document.collections.map(({ name }) => name)).toEqual([
+      ...["Colours", "Sizes", "Corners", "Type"],
+    ]);
+    const [colours] = document.collections;
+    expect(colours?.modes.map(({ name }) => name)).toEqual(["Light", "Dark"]);
+    const primary = document.variables.find(({ name }) => name === "core/primary");
+    expect(primary?.value("Light")).toMatchObject({ r: 0.2 });
+    expect(primary?.value("Dark")).toMatchObject({ r: 0.8 });
+    expect(primary?.codeSyntax.WEB).toBe("var(--primary)");
+    expect(report.notes).toEqual([]);
+  });
+
+  it("lets a variable follow the one that it repeats", async () => {
+    const { document } = await made();
+    const [ring, primary] = ["core/ring", "core/primary"].map((name) =>
+      document.variables.find((one) => one.name === name),
+    );
+    expect([...(ring?.values.values() ?? [])]).toEqual([
+      { type: "VARIABLE_ALIAS", id: primary?.id },
+      { type: "VARIABLE_ALIAS", id: primary?.id },
+    ]);
+  });
+
+  it("makes a page for each category, with one set for each component", async () => {
+    const { document } = await made();
+    expect(document.pages.map(({ name }) => name)).toEqual([
+      ...["Glowyx UI", "Icons", "Forms", "Layout"],
+    ]);
+    const set = marked(document, "set:button");
+    expect(set).toBeInstanceOf(StandInComponentSet);
+    expect(set.name).toBe("Button");
+    expect(set.description).toBe("Starts something.");
+    expect([...variants(set).keys()]).toEqual([
+      ...["variant=default, size=md", "variant=default, size=sm"],
+      ...["variant=outline, size=md", "variant=outline, size=sm"],
+    ]);
+  });
+
+  it("puts what nobody chooses at the top left, for Figma takes that for the default", async () => {
+    const { document } = await made();
+    const [first, ...others] = marked(document, "set:button").children;
+    if (!first) throw new Error("the set is empty");
+    expect(first.name).toBe("variant=default, size=md");
+    for (const { x, y } of others) expect(y > first.y || (y === first.y && x > first.x)).toBe(true);
+  });
+
+  it("makes a component without variants a component of its own", async () => {
+    const { document } = await made();
+    expect(marked(document, "set:card").type).toBe("COMPONENT");
+  });
+
+  it("ties colours, sizes and corners to their variables", async () => {
+    const { document } = await made();
+    const node = variants(marked(document, "set:button")).get("variant=default, size=md");
+    const [fill] = (node?.fills ?? []) as SolidPaint[];
+    const nameOf = (id = "") => document.variable(id)?.name;
+    expect(nameOf(fill?.boundVariables?.color?.id)).toBe("core/primary");
+    expect(node?.bound.get("height")?.name).toBe("sizes/control");
+    expect(node?.bound.get("topLeftRadius")?.name).toBe("sizes/corner");
+    expect(node?.effectStyleId).toBe(document.effectStyles[0]?.id);
+  });
+
+  it("offers words that are the same in every variant as a property", async () => {
+    const { document } = await made();
+    const set = marked(document, "set:button");
+    const [[name, about] = []] = Object.entries(set.componentPropertyDefinitions).filter(
+      ([, { type }]) => type === "TEXT",
+    );
+    expect(name).toMatch(/^label#/);
+    expect(about?.defaultValue).toBe("Save");
+    for (const node of set.children) {
+      const [text] = (node as StandInFrame).children as unknown as StandInText[];
+      expect(text?.componentPropertyReferences).toEqual({ characters: name });
+    }
+  });
+
+  it("makes a set for each icon with its styles, and its words for the search", async () => {
+    const { document } = await made();
+    const set = marked(document, "icon:square");
+    expect(set.children.map(({ name }) => name)).toEqual(
+      ["outline", "thin", "bold", "solid", "duotone"].map((style) => `style=${style}`),
+    );
+    expect(set.description).toBe("square, shape");
+    const duotone = set.children[4] as unknown as StandInFrame;
+    expect(duotone.children.map(({ name, opacity }) => [name, opacity])).toEqual([
+      ["tone", 0.3],
+      ["ink", 1],
+    ]);
+  });
+});
+
+describe("on the free plan", () => {
+  const starter = { plan: plans.starter };
+
+  it("gives the night variables of its own, for a collection has one mode there", async () => {
+    const { document, report } = await made(starter);
+    expect(document.collections.map(({ name }) => name)).toContain("Colours, dark");
+    const both = document.variables.filter(({ name }) => name === "core/primary");
+    expect(both.map((one) => (one.value("Light") as { r: number }).r).sort()).toEqual([0.2, 0.8]);
+    expect(report.notes.join(" ")).toMatch(/one mode/);
+  });
+
+  it("gives the night components of its own, tied to the night's variables", async () => {
+    const { document } = await made(starter);
+    const set = marked(document, "set:button/dark");
+    expect(set.name).toBe("Button, dark");
+    const [node] = set.children as unknown as StandInComponent[];
+    const [fill] = (node?.fills ?? []) as SolidPaint[];
+    expect(fill?.color).toEqual({ r: 0.8, g: 0.8, b: 0.8 });
+    const variable = document.variable(fill?.boundVariables?.color?.id ?? "");
+    expect(variable?.collection.name).toBe("Colours, dark");
+  });
+
+  it("puts everything on three pages, with a section for each category", async () => {
+    const { document, report } = await made(starter);
+    expect(document.pages.map(({ name }) => name)).toEqual(["Glowyx UI", "Icons", "Components"]);
+    const sections = document.pages[2]?.children.filter((node) => node instanceof StandInSection);
+    expect(sections?.map(({ name }) => name)).toEqual(["Forms", "Layout"]);
+    expect(report.components).toBe(2);
+    expect(report.notes.join(" ")).toMatch(/too few pages/);
+  });
+
+  it("stays with what it began with when the plan gets better", async () => {
+    const standIn = await made(starter);
+    const better = Object.assign(standIn.document, { plan: plans.professional });
+    const before = layers(better).length;
+    await run(standIn);
+    expect(layers(better)).toHaveLength(before);
+    expect(better.collections.map(({ name }) => name)).toContain("Colours, dark");
+  });
+});
+
+describe("a second run", () => {
+  it.each([["professional"], ["starter"]] as const)(
+    "changes nothing when nothing has changed, on the %s plan",
+    async (plan) => {
+      const standIn = await made({ plan: plans[plan] });
+      const before = outline(standIn.document);
+      const report = await run(standIn);
+      expect(report.drawn).toBe(0);
+      expect(outline(standIn.document)).toBe(before);
+    },
+  );
+
+  it("draws only the variant that has changed, in its place", async () => {
+    const standIn = await made();
+    const { document } = standIn;
+    const name = "variant=outline, size=sm";
+    const before = variants(marked(document, "set:button")).get(name);
+    const [text] = before?.children ?? [];
+    const kit = smallKit();
+    const set = buttonSet();
+    const changed = set.variants.map((one) =>
+      one.values.variant === "outline" && one.values.size === "sm"
+        ? variant(one.values, { ...one.node, height: 28, radius: [4, 4, 4, 4] })
+        : one,
+    );
+    const component = { ...kit.parts.button?.component, sets: [{ ...set, variants: changed }] };
+    const parts = { ...kit.parts, button: { component, pictures: {} } } as Kit["parts"];
+    const report = await run(standIn, smallKit({ parts }));
+    expect(report.drawn).toBe(1);
+    const after = variants(marked(document, "set:button")).get(name);
+    expect(after?.id).toBe(before?.id);
+    expect(after?.children[0]?.id).toBe(text?.id);
+    expect(after?.bottomRightRadius).toBe(4);
+  });
+
+  it("adds a variant and takes away one that is gone, and leaves a designer's own alone", async () => {
+    const standIn = await made();
+    const { document, figma } = standIn;
+    const set = marked(document, "set:button");
+    const own = figma.createComponent() as unknown as StandInComponent;
+    set.appendChild(own);
+    own.name = "variant=mine, size=md";
+    const node = button([words("Save", { property: "label" })]);
+    const kept = buttonSet().variants.filter(({ values }) => values.size === "md");
+    const next = buttonSet({
+      variants: [...kept, variant({ variant: "ghost", size: "md" }, node)],
+    });
+    const kit = smallKit();
+    const component = { ...kit.parts.button?.component, sets: [next] };
+    const parts = { ...kit.parts, button: { component, pictures: {} } } as Kit["parts"];
+    await run(standIn, smallKit({ parts }));
+    expect([...variants(set).keys()].sort()).toEqual([
+      ...["variant=default, size=md", "variant=ghost, size=md"],
+      ...["variant=mine, size=md", "variant=outline, size=md"],
+    ]);
+  });
+
+  it("keeps the variants there were when a component gets one more property", async () => {
+    const standIn = await made();
+    const { document } = standIn;
+    const before = [...variants(marked(document, "set:button")).values()].map(({ id }) => id);
+    const grown = buttonSet().variants.flatMap(({ values, node }) =>
+      ["default", "disabled"].map((state) => variant({ ...values, state }, node)),
+    );
+    const kit = smallKit();
+    const component = { ...kit.parts.button?.component, sets: [buttonSet({ variants: grown })] };
+    const parts = { ...kit.parts, button: { component, pictures: {} } } as Kit["parts"];
+    await run(standIn, smallKit({ parts }));
+    const after = variants(marked(document, "set:button"));
+    expect(after.size).toBe(8);
+    expect(after.get("variant=default, size=md, state=default")?.id).toBe(before[0]);
+    expect(before.every((id) => [...after.values()].some((node) => node.id === id))).toBe(true);
+  });
+
+  it("finds its work again under another name and on another page", async () => {
+    const standIn = await made();
+    const { document } = standIn;
+    const set = marked(document, "set:button");
+    const count = layers(document).length;
+    set.name = "Our button";
+    document.pages[0]?.appendChild(set);
+    await run(standIn);
+    expect(layers(document)).toHaveLength(count);
+    expect(set.name).toBe("Button");
+    expect(document.variables).toHaveLength(8);
+  });
+
+  it("draws an icon again only when its drawing has changed", async () => {
+    const standIn = await made();
+    const iconSets = { shapes: [icon("square"), icon("box", "M 0 0 L 9 0 L 9 9 Z")] };
+    const report = await run(standIn, smallKit({ iconSets }));
+    expect(report.drawn).toBe(1);
+    expect(report.kept).toBe(2 + 5 - 1);
+  });
+
+  it("makes only what is asked for, and the rest later", async () => {
+    const standIn = makeStandIn();
+    const first = await run(standIn, smallKit(), { icons: false, components: ["button"] });
+    expect(first).toMatchObject({ icons: 0, components: 1 });
+    const second = await run(standIn);
+    expect(second).toMatchObject({ icons: 2, components: 2 });
+    expect(() => marked(standIn.document, "set:button")).not.toThrow();
+  });
+});
+
+describe("when something is in the way", () => {
+  it("stops where it is told to and goes on from there", async () => {
+    const standIn = makeStandIn();
+    const source = sourceOf(smallKit());
+    const report = await makeKit(
+      standIn.figma,
+      source,
+      all,
+      async (what) => !what.startsWith("Layout"),
+    );
+    expect(report).toMatchObject({ stopped: true, components: 1 });
+    const rest = await run(standIn);
+    expect(rest).toMatchObject({ stopped: false, components: 2, drawn: 1 });
+  });
+
+  it("names a component that fails and makes the others", async () => {
+    const kit = smallKit();
+    const parts = { button: kit.parts.button } as Kit["parts"];
+    const { report } = await made({}, smallKit({ parts }));
+    expect(report.components).toBe(1);
+    expect(report.notes).toEqual([expect.stringMatching(/^card could not be made: /)]);
+  });
+
+  it("shows another font's texts in Inter and says so", async () => {
+    const mono = variant({}, button([words("npm")]));
+    const [text] = mono.node.children as [ReturnType<typeof words>];
+    const run = { ...(text.runs[0] as (typeof text.runs)[number]), family: "mono" as const };
+    const node = { ...mono.node, children: [{ ...text, runs: [run] }] };
+    const kit = smallKit();
+    const [set] = kit.parts.card?.component.sets ?? [];
+    const component = {
+      ...kit.parts.card?.component,
+      sets: [{ ...set, variants: [{ ...mono, node }] }],
+    };
+    const parts = { ...kit.parts, card: { component, pictures: {} } } as Kit["parts"];
+    const fonts = makeStandIn().document.fonts.filter(({ family }) => family === "Inter");
+    const { report } = await made({ fonts }, smallKit({ parts }));
+    expect(report.notes.join(" ")).toMatch(/JetBrains Mono isn't there/);
+  });
+});
