@@ -8,6 +8,7 @@ import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { name, newest, url, versions } from "../../../../templates/docs-site/content/product.ts";
 import { words } from "../../../../templates/docs-site/content/words.ts";
 import { type Entry, search } from "../../../../templates/docs-site/lib/search.ts";
+import { test as withClipboard } from "../clipboard.ts";
 import { needsBuild, openTemplate, pagesOfTemplate } from "./page.ts";
 
 const id = "docs-site";
@@ -362,21 +363,23 @@ test("changes the language of all code at once, and has it on the next sheet and
   await expect(tabs).toHaveCount(await page.getByRole("tab", { name: "Python" }).count());
 });
 
-test("copies code as it stands in the file, without the numbers of its lines", async ({
-  page,
-  context,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "Only Chromium lets a test read what was copied.");
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await open(page, "/docs/reference/settings/");
-  await page.getByRole("button", { name: /copy/i }).first().click();
-  const copied = await page.evaluate(() => navigator.clipboard.readText());
-  const [, code] = /```json[^\n]*\n([\s\S]*?)\n```/.exec(
-    readFileSync(filesOf(newest.id).at(-1)?.file ?? "", "utf8"),
-  ) as RegExpExecArray;
-  expect(copied.replaceAll("\r", "").trim()).toBe(code);
-});
+withClipboard(
+  "copies code as it stands in the file, without the numbers of its lines",
+  async ({ page, context, browserName }) => {
+    withClipboard.skip(
+      browserName !== "chromium",
+      "Only Chromium lets a test read what was copied.",
+    );
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await open(page, "/docs/reference/settings/");
+    await page.getByRole("button", { name: /copy/i }).first().click();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    const [, code] = /```json[^\n]*\n([\s\S]*?)\n```/.exec(
+      readFileSync(filesOf(newest.id).at(-1)?.file ?? "", "utf8"),
+    ) as RegExpExecArray;
+    expect(copied.replaceAll("\r", "").trim()).toBe(code);
+  },
+);
 
 test("asks whether a sheet helped, says that nothing is sent, and says when it didn't get through", async ({
   page,
