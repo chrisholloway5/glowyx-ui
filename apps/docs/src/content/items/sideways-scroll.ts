@@ -77,7 +77,7 @@ export default {
     {
       id: "edges",
       title: "From edge to edge",
-      text: "Give the section the page's margin as padding, and the same length to `--glowyx-sideways-scroll-bleed`. The panels then come from one edge of the window and leave at the other, and the first one still lines up with the heading.",
+      text: "Give the section the page's margin as padding, and the same length to `--glowyx-sideways-scroll-bleed`. The panels then come from one edge of the window and leave at the other, and the first one still lines up with the heading. In a section without a margin, set it to `0px`, or the page is a little wider than the window.",
     },
     {
       id: "amount",

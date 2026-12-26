@@ -29,6 +29,7 @@ import {
   type SidewaysSizes,
   type Spot,
   shareAt,
+  shareGone,
   viewOf,
   watchSizes,
 } from "../../lib/sideways-scroll-way.js";
@@ -125,14 +126,10 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
   /** What a server drew stays as it is until nobody sees it change. Until then, how it was at first. */
   const isHydrated = useHydrated();
   const fresh = useRef<{ offset: number; room: number } | boolean>(!isHydrated);
-  /** The last link that was followed. `null` for that of a page from a server, which the browser follows. */
+  /** The last link that was followed. `null` when the browser follows the one that is there already. */
   const gone = useRef(isHydrated ? "" : null);
 
-  /** How much of its way the row has gone, from 0 to 1. */
-  const shareNow = (offset: number) => {
-    if (way) return within((offset - way.start) / way.length, 0, 1, 0);
-    return overflows ? Math.min(1, Math.abs(frame.current?.scrollLeft ?? 0) / over) : 0;
-  };
+  const shareNow = (offset: number) => shareGone(way, offset, frame.current, over);
 
   const measure = useStableCallback(() => {
     const boxes = {
@@ -160,11 +157,14 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
   const tell = useStableCallback(() => {
     const seen = track.current && viewOf(track.current);
     if (!seen || !list.current) return;
+    // Something above it has another height now, which not every page shows in a size of its own.
+    if (way && Math.abs(way.start + way.top - seen.from) > 1) return measure();
     if (fresh.current && able) measure();
-    const share = shareNow(seen.offset);
+    const { offset } = seen;
+    const share = shareNow(offset);
     moveRow(list.current, way && share * over);
     if (light.current) moveLight(light.current, share, part);
-    last.current = { offset: seen.offset, way };
+    last.current = { offset, way };
     const [index] = mark.current;
     mark.current = markAt(spots.current, share, length);
     if (mark.current[0] !== index) onIndexChange?.(mark.current[0]);
@@ -177,6 +177,8 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
   const settle = useStableCallback(() => {
     const seen = track.current && viewOf(track.current);
     if (!seen || !frame.current || !list.current || length === 0) return;
+    // A link of that time was followed long ago.
+    if (!way) gone.current = null;
     const share = shareAt(spots.current, mark.current, length);
     // A row that was swiped before has kept its place by itself.
     if (!way && last.current.way) {
@@ -207,9 +209,10 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
     const known = gone.current;
     gone.current = hash;
     // Without a link there is no id, and Firefox warns of an empty one.
-    const target = hash && known !== null && known !== hash && document.getElementById(hash);
+    if (!hash || known === null || known === hash) return;
+    const target = document.getElementById(hash);
     const top = target && placeOf(target, true);
-    if (target && top !== null) viewOf(target)?.page.scrollTo({ top: Number(top) });
+    if (target && top !== null) viewOf(target)?.page.scrollTo({ top });
   });
 
   const watch = useCallback(
@@ -223,7 +226,7 @@ export const SidewaysScroll = forwardRef<HTMLElement, SidewaysScrollProps>(funct
     "data-glowyx-sideways-scroll": "",
     "data-moved": way ? "" : undefined,
     "aria-label": label,
-    className: cn("glowyx relative box-border min-w-0", className),
+    className: cn("glowyx relative box-border min-w-0 wrap-break-word", className),
     children: (
       <div ref={track} className="glowyx print:h-auto!" style={{ height: way?.height }}>
         <div
@@ -309,7 +312,7 @@ export const SidewaysScrollItem = forwardRef<HTMLElement, SidewaysScrollItemProp
     const own: Record<string, unknown> = {
       "data-sideways-scroll-item": "",
       className: cn(
-        "glowyx box-border max-w-[calc(100cqi-2*var(--glowyx-sideways-scroll-bleed,0.375rem))] shrink-0 snap-start wrap-break-word",
+        "glowyx box-border max-w-[calc(100cqi-2*var(--glowyx-sideways-scroll-bleed,0.375rem))] shrink-0 snap-start",
         fill && "w-[calc(100cqi-2*var(--glowyx-sideways-scroll-bleed,0.375rem))]",
         className,
       ),

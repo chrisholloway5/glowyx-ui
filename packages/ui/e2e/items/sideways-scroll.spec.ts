@@ -189,6 +189,57 @@ test("another size of the window keeps the item", { tag: "@engines" }, async ({ 
   }
 });
 
+test("the row waits until it is held, also when more has come above it", {
+  tag: "@engines",
+}, async ({ page }) => {
+  await open(page, "Grows");
+  await expect(moved(page)).toHaveCount(1);
+  await page.getByRole("button", { name: "More" }).click();
+  // 400 more than `start` in a page with 700 before the row.
+  const begin = 700 + 400 - 105;
+  for (const [top, left] of [
+    [begin - 300, 24],
+    [begin, 24],
+    [begin + 500, 24 - 500],
+  ] as const) {
+    await jump(page, top);
+    expect((await boxOf(page, "#item-1")).left, `at ${top}`).toBeCloseTo(left, 0);
+  }
+});
+
+test("more above it leaves people at their item", { tag: "@engines" }, async ({ page }) => {
+  await open(page, "Grows");
+  await jump(page, 700 - 105);
+  await jump(page, 700 - 105 + 500);
+  await page.getByRole("button", { name: "More" }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1400);
+  await frames(page);
+  expect((await boxOf(page, "#item-1")).left).toBeCloseTo(24 - 500, 0);
+  expect((await boxOf(page, stage)).top).toBeCloseTo(105, 0);
+});
+
+test("a link that was followed in the swiped row isn't followed again in the moved one", {
+  tag: "@engines",
+}, async ({ page }) => {
+  // The row is below the window at the start, so that nobody is at an item of it then.
+  await open(page, "Below");
+  await expect(moved(page)).toHaveCount(1);
+  await page.setViewportSize({ width: 700, height: 600 });
+  await expect(moved(page)).toHaveCount(0);
+  await page.getByRole("link", { name: "To item 4" }).click();
+  await jump(page, 0);
+  await page.setViewportSize({ width: 1000, height: 600 });
+  await expect(moved(page)).toHaveCount(1);
+  await frames(page);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
+test("a heading without a space breaks", { tag: "@engines" }, async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 600 });
+  await open(page, "LongWord");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
 test("nothing jumps when the script comes", { tag: "@engines" }, async ({ page }) => {
   for (const [width, scene, holds] of [
     [320, "Row", false],

@@ -98,5 +98,25 @@ export function Opened() {
   );
 }
 
+/** A page as high as the window, whose boxes keep their size while more comes into them. */
+export function Grows() {
+  const [more, setMore] = useState(false);
+  return (
+    <>
+      <style>{"html,body,#root{height:100%}"}</style>
+      <button
+        type="button"
+        onClick={() => setMore(true)}
+        style={{ position: "fixed", insetBlockStart: 0, insetInlineEnd: 0, zIndex: 1 }}
+      >
+        More
+      </button>
+      {more && <div style={{ height: 400 }}>More of it</div>}
+      <Page before={700} />
+    </>
+  );
+}
+export const LongWord = () => <Page header={<h2>{"w".repeat(200)}</h2>} />;
+
 /** A page with a bar at its top. */
 export const Bar = () => <style>{"html{--glowyx-inset-top:80px;scroll-padding-top:80px}"}</style>;

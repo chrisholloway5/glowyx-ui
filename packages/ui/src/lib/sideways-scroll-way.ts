@@ -128,6 +128,17 @@ export function viewOf(track: Element): SidewaysView | null {
   return { ...place, scroller, page, from: offset + box.start - view.start };
 }
 
+/** How much of its way the row has gone, from 0 to 1: by the page, or in `frame` where people swipe it. */
+export function shareGone(
+  way: SidewaysWay | null,
+  offset: number,
+  frame: Element | null,
+  over: number,
+): number {
+  if (way) return within((offset - way.start) / way.length, 0, 1, 0);
+  return over > 1 ? Math.min(1, Math.abs(frame?.scrollLeft ?? 0) / over) : 0;
+}
+
 /** The boxes of the row, from the outside in. */
 export interface SidewaysBoxes {
   /** As high as the way is long. */
