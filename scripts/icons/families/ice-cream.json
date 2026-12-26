@@ -1,0 +1,8 @@
+{
+  "id": "ice-cream",
+  "title": "Ice cream",
+  "category": "food",
+  "names": ["ice cream", "dessert"],
+  "shapes": [{ "part": "ice-cream" }],
+  "badges": ["plus", "check", "x", "alert", "snow", "star", "ban", "heart", "percent"]
+}

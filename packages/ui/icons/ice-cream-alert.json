@@ -1,0 +1,14 @@
+{
+  "id": "ice-cream-alert",
+  "title": "Ice cream with alert",
+  "category": "food",
+  "tags": [
+    "ice cream warning",
+    "ice cream problem",
+    "ice cream error",
+    "check ice cream",
+    "dessert warning",
+    "dessert problem"
+  ],
+  "shapes": [{ "part": "ice-cream" }, { "part": "badge-alert" }]
+}
