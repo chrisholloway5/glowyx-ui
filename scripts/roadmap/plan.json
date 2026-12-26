@@ -309,7 +309,6 @@
       "sections-assistants": {
         "ai-documents": "AI: ask your documents | Questions about your own files, with answers that point to the exact passage.",
         "ai-chat": "AI: chat | A complete assistant: earlier chats, the conversation, sources and a box to ask in.",
-        "ai-canvas": "AI: chat with a canvas | A chat beside the thing it makes: a document you edit yourself or let it change.",
         "ai-projects": "AI: project space | Chats, files and standing instructions for one piece of work, kept together.",
         "ai-start": "AI: start | The first screen of an assistant: a greeting, a box to ask in and ideas to begin."
       },
@@ -1420,7 +1419,8 @@
         "request-catalogue": "Request Catalogue | What staff can ask for, from a laptop to a parking space: what it needs, who agrees, how long it takes."
       },
       "sections-assistants": {
-        "ai-agent-console": "AI: agent console | All agents at work: who needs you, who is running, what is done, and the one you open."
+        "ai-agent-console": "AI: agent console | All agents at work: who needs you, who is running, what is done, and the one you open.",
+        "ai-canvas": "AI: chat with a canvas | A chat beside the thing it makes: a document you edit yourself or let it change."
       },
       "sections-social": {
         "call-room": "Call: meeting room | A video call: the people, who speaks, the buttons, and a chat at the side.",
@@ -3554,12 +3554,12 @@
         "pages": {
           "Start": "Ideas to begin, files to drop in.",
           "Chat": "Streams, stops, asks again, edits a question, sources, tools that ask for leave; no network, too long, refused.",
-          "Beside a document": "Changes are proposed, taken or left, with versions.",
+          "Beside a document": "Changes are proposed, taken or left, with versions. Comes with 0.4.0.",
           "Projects": "Standing instructions and files for many chats.",
           "Your files": "Answers point to the exact passage.",
           "How it behaves": "What it remembers, and what it has used."
         },
-        "parts": "shell-sidebar ai-start ai-chat ai-canvas ai-projects ai-documents settings-shell settings-assistant settings-usage workspace-switcher user-menu command-palette notification-center notification-list prompt-suggestions model-picker chat-notice conversation message-actions streaming-text sources citation message-versions artifact change-review inline-assist ask-selection rich-text-editor sandbox-preview avatar-group route-announcer period-stepper"
+        "parts": "shell-sidebar ai-start ai-chat ai-projects ai-documents settings-shell settings-assistant settings-usage workspace-switcher user-menu command-palette notification-center notification-list prompt-suggestions model-picker chat-notice conversation message-actions streaming-text sources citation message-versions artifact change-review inline-assist ask-selection rich-text-editor sandbox-preview avatar-group route-announcer period-stepper"
       },
       "account-area": {
         "title": "Accounts and Billing",
