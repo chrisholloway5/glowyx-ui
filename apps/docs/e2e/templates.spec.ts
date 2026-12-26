@@ -10,7 +10,7 @@ test("the block page has its sections in order, with names from the code set as 
   const sections = page.locator("main section[aria-labelledby]");
   await expect(sections.first()).toBeVisible();
   const titles = await sections.locator("> h2").allTextContents();
-  // The last one is there as soon as another template of its kind is.
+  // The last one is there as soon as another section of its kind is.
   expect(titles.filter((title) => title !== "More like it")).toEqual([
     "Installation",
     "Usage",
@@ -80,7 +80,7 @@ test("the block page shows three ways to install it, and its files by name", asy
     "npx shadcn@latest add https://glowyx-ui.com/r/analytics-dashboard.json",
   );
   // With shadcn/ui's own Card, Table and the rest it doesn't compile, so say so before the CLI asks.
-  await expect(cli).toContainText("the CLI asks before replacing it. The template needs ours");
+  await expect(cli).toContainText("the CLI asks before replacing it. The section needs ours");
   await expect(cli.getByRole("link", { name: "Coming from shadcn/ui" })).toHaveAttribute(
     "href",
     /\/docs\/getting-started\/#coming-from-shadcn-ui$/,
@@ -102,7 +102,7 @@ test("the block page shows three ways to install it, and its files by name", asy
   ).toBeVisible();
 });
 
-test("the block page carries none of the template's code", async ({ page }) => {
+test("the block page carries none of the section's code", async ({ page }) => {
   const answer = await page.goto("/docs/blocks/analytics-dashboard/");
   // A line of its file, and a word of its data.
   expect(await answer?.text()).not.toMatch(/Cast-iron casserole|const recentOrders/);
@@ -116,7 +116,7 @@ const columnsOf = (frame: FrameLocator) =>
       (cards) => new Set(cards.map((card) => Math.round(card.getBoundingClientRect().left))).size,
     );
 
-test("the preview shows a template as a desktop, a tablet or a phone does", async ({ page }) => {
+test("the preview shows a section as a desktop, a tablet or a phone does", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/docs/blocks/analytics-dashboard/");
   const box = page.locator("iframe");
@@ -149,7 +149,7 @@ test("the preview shows a template as a desktop, a tablet or a phone does", asyn
   await expect.poll(inner).toBe(360);
 });
 
-test("the frame of a low template is no higher than it needs", async ({ page }) => {
+test("the frame of a low section is no higher than it needs", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.route(/\/blocks\/analytics-dashboard\/$/, async (route) => {
     if (new URL(route.request().url()).pathname.includes("/docs/")) return route.fallback();
@@ -165,7 +165,7 @@ test("the frame of a low template is no higher than it needs", async ({ page }) 
 });
 
 withClipboard(
-  "the command to install a template is one press away from its preview",
+  "the command to install a section is one press away from its preview",
   async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/docs/blocks/analytics-dashboard/");
@@ -186,7 +186,7 @@ for (const path of ["/docs/blocks/", "/docs/blocks/analytics-dashboard/"])
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 
-test("a template in its frame has no header of the site's, and alone on a page it has", async ({
+test("a section in its frame has no header of the site's, and alone on a page it has", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -256,10 +256,10 @@ test("on a phone the preview is as wide as the page, without a choice of screens
   expect(await frame.locator("html").evaluate((html) => html.clientWidth)).toBeGreaterThan(300);
 });
 
-test("the gallery runs the templates in view, and nothing gets stuck in one", async ({ page }) => {
+test("the gallery runs the sections in view, and nothing gets stuck in one", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/docs/blocks/");
-  await expect(page.locator("main h1")).toHaveText("Templates");
+  await expect(page.locator("main h1")).toHaveText("Sections");
   const frames = page.locator("[data-card] iframe");
   await expect(frames.first()).toBeVisible();
   await expect(
@@ -277,7 +277,7 @@ test("the gallery runs the templates in view, and nothing gets stuck in one", as
   await expect(page).toHaveURL(/\/docs\/blocks\/[a-z\d-]+\/$/);
 });
 
-test("the gallery shows every template on a phone's screen, and its address says so", async ({
+test("the gallery shows every section on a phone's screen, and its address says so", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -302,7 +302,7 @@ test("on a phone the gallery shows a phone's screens, and runs none of them", as
     "aria-pressed",
     "true",
   );
-  // Longer than a card in a wider window waits before it runs its template.
+  // Longer than a card in a wider window waits before it runs its section.
   await page.waitForTimeout(400);
   await expect(page.locator("main iframe")).toHaveCount(0);
 });
