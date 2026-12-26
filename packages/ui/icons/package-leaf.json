@@ -1,0 +1,14 @@
+{
+  "id": "package-leaf",
+  "title": "Package with leaf",
+  "category": "logistics",
+  "tags": [
+    "green parcel",
+    "eco parcel",
+    "sustainable parcel",
+    "natural parcel",
+    "green box",
+    "eco box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-leaf" }]
+}

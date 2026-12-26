@@ -1,0 +1,14 @@
+{
+  "id": "package-list",
+  "title": "Package with list",
+  "category": "logistics",
+  "tags": [
+    "parcel list",
+    "parcel contents",
+    "all parcel",
+    "parcel index",
+    "box list",
+    "box contents"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-list" }]
+}

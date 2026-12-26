@@ -1,0 +1,7 @@
+{
+  "id": "package-up",
+  "title": "Package with arrow up",
+  "category": "logistics",
+  "tags": ["upload parcel", "parcel up", "send parcel", "raise parcel", "upload box", "box up"],
+  "shapes": [{ "part": "package" }, { "part": "badge-arrow-up" }]
+}

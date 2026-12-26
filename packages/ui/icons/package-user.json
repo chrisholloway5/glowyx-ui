@@ -1,0 +1,14 @@
+{
+  "id": "package-user",
+  "title": "Package with person",
+  "category": "logistics",
+  "tags": [
+    "my parcel",
+    "assigned parcel",
+    "parcel owner",
+    "personal parcel",
+    "my box",
+    "assigned box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-user" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "package-swap",
+  "title": "Package with two arrows",
+  "category": "logistics",
+  "tags": [
+    "transfer parcel",
+    "exchange parcel",
+    "swap parcel",
+    "replace parcel",
+    "transfer box",
+    "exchange box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-swap" }]
+}

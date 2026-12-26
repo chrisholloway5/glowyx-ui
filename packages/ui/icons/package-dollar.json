@@ -1,0 +1,7 @@
+{
+  "id": "package-dollar",
+  "title": "Package with dollar sign",
+  "category": "logistics",
+  "tags": ["parcel price", "parcel cost", "paid parcel", "parcel payment", "box price", "box cost"],
+  "shapes": [{ "part": "package" }, { "part": "badge-dollar" }]
+}

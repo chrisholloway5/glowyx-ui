@@ -1,0 +1,7 @@
+{
+  "id": "package-flame",
+  "title": "Package with flame",
+  "category": "logistics",
+  "tags": ["hot parcel", "parcel heat", "popular parcel", "trending parcel", "hot box", "box heat"],
+  "shapes": [{ "part": "package" }, { "part": "badge-flame" }]
+}

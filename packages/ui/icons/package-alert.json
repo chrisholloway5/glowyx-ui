@@ -1,0 +1,14 @@
+{
+  "id": "package-alert",
+  "title": "Package with alert",
+  "category": "logistics",
+  "tags": [
+    "parcel warning",
+    "parcel problem",
+    "parcel error",
+    "check parcel",
+    "box warning",
+    "box problem"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-alert" }]
+}

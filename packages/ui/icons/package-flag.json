@@ -1,0 +1,14 @@
+{
+  "id": "package-flag",
+  "title": "Package with flag",
+  "category": "logistics",
+  "tags": [
+    "report parcel",
+    "mark parcel",
+    "flagged parcel",
+    "important parcel",
+    "report box",
+    "mark box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-flag" }]
+}

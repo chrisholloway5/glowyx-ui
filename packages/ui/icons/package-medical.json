@@ -1,0 +1,14 @@
+{
+  "id": "package-medical",
+  "title": "Package with medical cross",
+  "category": "logistics",
+  "tags": [
+    "medical parcel",
+    "health parcel",
+    "parcel for patients",
+    "emergency parcel",
+    "medical box",
+    "health box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-medical" }]
+}

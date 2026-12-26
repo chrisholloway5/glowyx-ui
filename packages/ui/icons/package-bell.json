@@ -1,0 +1,14 @@
+{
+  "id": "package-bell",
+  "title": "Package with bell",
+  "category": "logistics",
+  "tags": [
+    "parcel reminder",
+    "parcel notification",
+    "parcel alarm",
+    "notify about parcel",
+    "box reminder",
+    "box notification"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-bell" }]
+}

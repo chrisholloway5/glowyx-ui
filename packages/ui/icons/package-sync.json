@@ -1,0 +1,17 @@
+{
+  "id": "package-sync",
+  "title": "Package with round arrow",
+  "category": "logistics",
+  "tags": [
+    "subscription box",
+    "refresh parcel",
+    "sync parcel",
+    "update parcel",
+    "renew parcel",
+    "refresh box",
+    "monthly",
+    "surprise",
+    "delivery"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-sync" }]
+}

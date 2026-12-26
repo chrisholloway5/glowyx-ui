@@ -1,0 +1,14 @@
+{
+  "id": "package-shield",
+  "title": "Package with shield",
+  "category": "logistics",
+  "tags": [
+    "parcel protection",
+    "safe parcel",
+    "parcel security",
+    "insured parcel",
+    "box protection",
+    "safe box"
+  ],
+  "shapes": [{ "part": "package" }, { "part": "badge-shield" }]
+}
