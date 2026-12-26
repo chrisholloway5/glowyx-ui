@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-crown",
+  "title": "Boarding pass with crown",
+  "category": "aviation",
+  "tags": [
+    "premium boarding pass",
+    "vip boarding pass",
+    "boarding pass leader",
+    "top boarding pass",
+    "premium flight ticket",
+    "vip flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-crown" }]
+}

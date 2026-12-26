@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-x",
+  "title": "Boarding pass with cross",
+  "category": "aviation",
+  "tags": [
+    "delete boarding pass",
+    "cancel boarding pass",
+    "boarding pass failed",
+    "close boarding pass",
+    "delete flight ticket",
+    "cancel flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-cross" }]
+}

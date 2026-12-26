@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-heart",
+  "title": "Boarding pass with heart",
+  "category": "aviation",
+  "tags": [
+    "loved boarding pass",
+    "liked boarding pass",
+    "boarding pass wishlist",
+    "health boarding pass",
+    "loved flight ticket",
+    "liked flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-heart" }]
+}

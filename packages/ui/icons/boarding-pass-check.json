@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-check",
+  "title": "Boarding pass with check",
+  "category": "aviation",
+  "tags": [
+    "boarding pass done",
+    "approved boarding pass",
+    "confirmed boarding pass",
+    "boarding pass complete",
+    "flight ticket done",
+    "approved flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-check" }]
+}

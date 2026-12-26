@@ -1,0 +1,14 @@
+{
+  "id": "boarding-pass-zap",
+  "title": "Boarding pass with bolt",
+  "category": "aviation",
+  "tags": [
+    "fast boarding pass",
+    "instant boarding pass",
+    "boarding pass power",
+    "boarding pass automation",
+    "fast flight ticket",
+    "instant flight ticket"
+  ],
+  "shapes": [{ "part": "boarding-pass" }, { "part": "badge-bolt" }]
+}
