@@ -107,17 +107,22 @@ export function textsOf(root: Element): string[] {
   return found.filter(Boolean).sort();
 }
 
+/** What the library prints on the keys of a shortcut, in every language. */
+const onKeys = /^(?:Ctrl|Alt|Shift|Meta|Enter|Esc|Tab|Space|Backspace|Del|Ins|Home|End|PgUp|PgDn)$/;
+
 /**
  * Each text of the element that has an English word in it, but for what is in a `known` one. A known code,
- * such as the "NY" of an address, may stand in a line with other words. What is printed on a key, as in the
- * hint of a shortcut, is no word of the section.
+ * such as the "NY" of an address, may stand in a line with other words. The name of a key is no word of the
+ * section where it stands on a key. Anything else in a `kbd` is, and so is a name that only a screen reader gets.
  */
 export function leftInEnglish(root: Element, known: readonly string[] = []): string[] {
   const codes = known.filter((one) => /^\p{Lu}[\p{Lu}\d]+$/u.test(one));
   const isEnglish = (text: string) =>
     /[a-z]{2}/i.test(codes.reduce((rest, code) => rest.split(code).join(""), text));
   const copy = root.cloneNode(true) as Element;
-  for (const key of copy.querySelectorAll("kbd")) key.remove();
+  for (const key of copy.querySelectorAll("kbd")) {
+    if (onKeys.test(oneLine(key.textContent ?? ""))) key.textContent = "";
+  }
   return [...new Set(textsOf(copy))].filter(
     (text) => isEnglish(text) && !known.some((one) => one.includes(text)),
   );

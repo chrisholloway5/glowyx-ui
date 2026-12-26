@@ -77,8 +77,10 @@ describe("leftInEnglish", () => {
     expect(leftInEnglish(holds(html))).toEqual(["Any NY", "Москва, NY 10013"]);
   });
 
-  it("leaves out what is printed on a key", () => {
+  it("leaves out the name of a key on a key, and nothing else that stands there", () => {
     expect(leftInEnglish(holds("<button>Искать <kbd>Ctrl</kbd></button>"))).toEqual([]);
+    const html = '<p>Ctrl</p><kbd aria-label="Control key">Ctrl</kbd><kbd>Press space</kbd>';
+    expect(leftInEnglish(holds(html))).toEqual(["Control key", "Ctrl", "Press space"]);
   });
 });
 
