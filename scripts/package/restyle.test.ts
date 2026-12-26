@@ -1,6 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { compile, optimize } from "@tailwindcss/node";
+import { Scanner } from "@tailwindcss/oxide";
 import { describe, expect, it } from "vitest";
+import { type Shape, shapes, slowSelectors } from "./restyle.ts";
+import { scopeStyles } from "./scope-css.ts";
 
 const source = join(import.meta.dirname, "../../packages/ui/src");
 
@@ -41,9 +45,88 @@ describe("what makes a page be looked at again as a text or an inline style chan
     const found = files.filter((file) =>
       insidesOfHas(readFileSync(join(source, file), "utf8")).some((inside) =>
         // What `:nth-child(1 of …)` names costs nothing: Chrome doesn't watch it.
-        inside.split("_of_")[0]?.includes(part),
+        inside.split(/[_ ]of[_ ]/)[0]?.includes(part),
       ),
     );
     expect(found).toEqual([]);
   });
+});
+
+const ours = ":where([data-slot],.glowyx)";
+
+/** The shapes of one selector. In a class, `&` is written out as CSS has it: `\&`. */
+const shapesOf = (selector: string) =>
+  slowSelectors(`${selector}{color:red}`).map(({ shape }) => shape);
+
+describe("slowSelectors", () => {
+  it.each<[Shape, slow: string, instead: string]>([
+    ["brackets", ":where(.\\[\\:where\\(\\&\\>p\\)\\]\\:mt-0>p)", ":where(.x)>:where(p)"],
+    ["brackets", ":is(.\\[\\:is\\(\\&_p\\)\\]\\:mt-0 p):hover", ".x p:hover"],
+    ["counted", ".x>:nth-child(even of :is(p,:has(p)))", ".x>:nth-child(even of [data-note])"],
+    ["style", ".x[style*=contents]>p", ".x.contents>p"],
+    [
+      "style",
+      ".x :is([style*=contents]>*)",
+      ".x:has(>:nth-child(n of :where([style*=contents]>*)))",
+    ],
+    ["place", ".x>tr:last-child>*", ".x>tr:last-child>:where(td,th)"],
+    ["place", ".x>li:nth-child(-n+3)>[data-slot=swatch]", ".x>li:nth-child(-n+3)"],
+    [
+      "place",
+      ":first-child>[data-slot=y][data-size]",
+      ":first-child>:where([data-size])[data-slot=y]",
+    ],
+    ["sibling", ".x>*+*", ".x>:where(:not(:first-child))"],
+    ["sibling", ".x>p~*", ".x>:nth-child(n+2 of p)"],
+    ["sibling", `.x${ours}~*`, ".x~*"],
+    ["sibling", `.x${ours}+[data-slot=y]`, `[data-slot=y]+.x${ours}`],
+    [
+      "sibling",
+      ".x:is(:first-child,[data-slot=y]+*)",
+      ".x:is(:first-child,[data-slot=y]+:where(.x))",
+    ],
+  ])("finds %s in %s, and not in %s", (shape, slow, instead) => {
+    expect(shapesOf(slow)).toEqual([shape]);
+    expect(shapesOf(instead)).toEqual([]);
+  });
+
+  it("leaves the brackets that Tailwind writes for *: and group-*:", () => {
+    expect(shapesOf(":is(.\\*\\:p-0>*)")).toEqual([]);
+    expect(
+      shapesOf(":is(:where(.group):hover .group-hover\\:\\[\\&\\>svg\\]\\:hidden)>svg"),
+    ).toEqual([]);
+  });
+
+  it("names the class, and has the selector as it stands in the stylesheet", () => {
+    expect(slowSelectors("@media print{.flex,.x>*+*{margin:0}}")).toEqual([
+      { selector: ".x>*+*", utility: "x", shape: "sibling" },
+    ]);
+  });
+});
+
+/** Rules that can't be written another way without another markup. */
+const left: Partial<Record<string, Shape>> = {
+  "components/ui/sidenote.tsx": "counted",
+};
+
+describe("the stylesheet", () => {
+  it("has no selector that makes a browser slow", async () => {
+    const base = join(source, "styles");
+    const input = readFileSync(join(base, "build.css"), "utf8");
+    const compiler = await compile(input, { base, onDependency: () => {} });
+    const css = compiler.build(new Scanner({ sources: compiler.sources }).scan());
+    const { code } = optimize(css, { minify: true });
+    const texts = files.map((file) => [file, readFileSync(join(source, file), "utf8")] as const);
+    // An app with Tailwind has the first, and one that loads styles.css the second.
+    const found = [...slowSelectors(code), ...slowSelectors(scopeStyles(code))].flatMap(
+      ({ selector, utility, shape }) => {
+        const from = texts.filter(([, text]) => utility && text.includes(utility));
+        const names = from.length > 0 ? from.map(([file]) => file) : ["styles/build.css"];
+        return names
+          .filter((file) => left[file] !== shape)
+          .map((file) => `${file}: ${utility ?? selector} has ${shapes[shape]}`);
+      },
+    );
+    expect([...new Set(found)]).toEqual([]);
+  }, 60_000);
 });
