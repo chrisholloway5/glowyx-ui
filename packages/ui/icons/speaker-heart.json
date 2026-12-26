@@ -1,0 +1,14 @@
+{
+  "id": "speaker-heart",
+  "title": "Speaker with heart",
+  "category": "audio",
+  "tags": [
+    "loved loudspeaker",
+    "liked loudspeaker",
+    "loudspeaker wishlist",
+    "health loudspeaker",
+    "loved sound box",
+    "liked sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-heart" }]
+}

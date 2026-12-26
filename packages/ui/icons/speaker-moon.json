@@ -1,0 +1,14 @@
+{
+  "id": "speaker-moon",
+  "title": "Speaker with moon",
+  "category": "audio",
+  "tags": [
+    "loudspeaker at night",
+    "night loudspeaker",
+    "sleeping loudspeaker",
+    "loudspeaker do not disturb",
+    "sound box at night",
+    "night sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-moon" }]
+}

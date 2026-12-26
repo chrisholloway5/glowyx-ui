@@ -1,0 +1,14 @@
+{
+  "id": "speaker-lock",
+  "title": "Speaker with lock",
+  "category": "audio",
+  "tags": [
+    "private loudspeaker",
+    "locked loudspeaker",
+    "protected loudspeaker",
+    "secure loudspeaker",
+    "private sound box",
+    "locked sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-lock" }]
+}

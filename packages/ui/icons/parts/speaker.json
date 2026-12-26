@@ -1,0 +1,9 @@
+{
+  "title": "Speaker",
+  "shapes": [
+    { "role": "body", "rect": [5.25, 2.25, 13.5, 19.5, 3] },
+    { "role": "dot", "circle": [12, 6.75, 1.25] },
+    { "role": "cut", "circle": [12, 14.25, 3.75] },
+    { "role": "dot", "circle": [12, 14.25, 1.25] }
+  ]
+}

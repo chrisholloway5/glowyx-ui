@@ -1,0 +1,17 @@
+{
+  "id": "speaker-wifi",
+  "title": "Speaker with wireless signal",
+  "category": "audio",
+  "tags": [
+    "speaker bluetooth",
+    "wireless loudspeaker",
+    "connected loudspeaker",
+    "smart loudspeaker",
+    "loudspeaker online",
+    "wireless sound box",
+    "portable",
+    "wireless",
+    "party"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-wifi" }]
+}

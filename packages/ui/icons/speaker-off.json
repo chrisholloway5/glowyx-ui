@@ -1,0 +1,14 @@
+{
+  "id": "speaker-off",
+  "title": "Speaker off",
+  "category": "audio",
+  "tags": [
+    "no loudspeaker",
+    "loudspeaker disabled",
+    "turn off loudspeaker",
+    "without loudspeaker",
+    "no sound box",
+    "sound box disabled"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "slash" }]
+}

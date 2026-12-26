@@ -1,0 +1,14 @@
+{
+  "id": "speaker-check",
+  "title": "Speaker with check",
+  "category": "audio",
+  "tags": [
+    "loudspeaker done",
+    "approved loudspeaker",
+    "confirmed loudspeaker",
+    "loudspeaker complete",
+    "sound box done",
+    "approved sound box"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-check" }]
+}

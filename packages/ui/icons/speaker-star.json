@@ -1,0 +1,17 @@
+{
+  "id": "speaker-star",
+  "title": "Speaker with star",
+  "category": "audio",
+  "tags": [
+    "sound effect",
+    "favorite loudspeaker",
+    "featured loudspeaker",
+    "best loudspeaker",
+    "rate loudspeaker",
+    "favorite sound box",
+    "noise",
+    "sample",
+    "game"
+  ],
+  "shapes": [{ "part": "speaker" }, { "part": "badge-star" }]
+}
