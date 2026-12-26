@@ -216,7 +216,8 @@ export function DashboardStart({
       }}
     >
       <DashboardHeader>
-        <DashboardTitle>
+        {/* The server and the browser may write a date differently. */}
+        <DashboardTitle suppressHydrationWarning>
           {today === null
             ? labels.today
             : formatDate(today, {
@@ -243,7 +244,9 @@ export function DashboardStart({
               {labels.waiting}
               {open > 0 && (
                 <span className="font-normal text-base text-muted-foreground tabular-nums">
-                  <span aria-hidden="true">{new Intl.NumberFormat(locale).format(open)}</span>
+                  <span aria-hidden="true" suppressHydrationWarning>
+                    {new Intl.NumberFormat(locale).format(open)}
+                  </span>
                   <span className="sr-only">{labels.open(open)}</span>
                 </span>
               )}
@@ -526,7 +529,11 @@ function CardLink({ href, title, kind, text, when }: CardLinkProps) {
         {title}
       </span>
       {text && <span className="mt-1 text-muted-foreground">{text}</span>}
-      {when && <span className="mt-auto pt-3 text-muted-foreground">{when}</span>}
+      {when && (
+        <span className="mt-auto pt-3 text-muted-foreground" suppressHydrationWarning>
+          {when}
+        </span>
+      )}
     </a>
   );
 }

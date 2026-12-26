@@ -427,6 +427,8 @@ export function PanelTrend({
                   // Its room, so that what stands below the panel stays where it is.
                   known === "loading" && "min-h-10 @md/panel:min-h-5",
                 )}
+                // The server and the browser may write its numbers differently.
+                suppressHydrationWarning
               >
                 {known === "loading" ? <span className="invisible">{note}</span> : note}
               </p>

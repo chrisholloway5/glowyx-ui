@@ -150,6 +150,7 @@ export function WaitingList({
                           "inline-block",
                           isLate ? "text-destructive" : "text-foreground",
                         )}
+                        suppressHydrationWarning
                       >
                         {dueOf(item.due)}
                       </span>
@@ -244,7 +245,11 @@ function RowText({
       <span className="block font-medium underline decoration-foreground/25 underline-offset-4 group-hover:decoration-foreground">
         {title}
       </span>{" "}
-      <span className="mt-0.5 block text-pretty text-muted-foreground">
+      <span
+        className="mt-0.5 block text-pretty text-muted-foreground"
+        // The server and the browser may write the time differently.
+        suppressHydrationWarning
+      >
         {from} <span aria-hidden="true">·</span> {since}
         {due && (
           <>
@@ -347,7 +352,10 @@ export function DayList({ plan, today, labels, locale }: DayListProps) {
               isOver && "text-muted-foreground",
             )}
           >
-            <span className={cn("min-w-0 tabular-nums", !isOver && "font-medium")}>
+            <span
+              className={cn("min-w-0 tabular-nums", !isOver && "font-medium")}
+              suppressHydrationWarning
+            >
               {from === null
                 ? labels.allDay
                 : begins
@@ -375,7 +383,9 @@ export function DayList({ plan, today, labels, locale }: DayListProps) {
                 {isOver && <span className="sr-only"> ({labels.over})</span>}
               </p>
               {about.length > 0 && (
-                <p className="mt-0.5 text-muted-foreground">{about.join(" · ")}</p>
+                <p className="mt-0.5 text-muted-foreground" suppressHydrationWarning>
+                  {about.join(" · ")}
+                </p>
               )}
             </div>
             {phase === "running" && from !== null && (

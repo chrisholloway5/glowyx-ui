@@ -288,7 +288,9 @@ export function PanelAttention({
             </CardTitle>
             {open > 0 && (
               <Badge variant="secondary">
-                <span aria-hidden="true">{new Intl.NumberFormat(locale).format(open)}</span>
+                <span aria-hidden="true" suppressHydrationWarning>
+                  {new Intl.NumberFormat(locale).format(open)}
+                </span>
                 <span className="sr-only">{labels.open(open)}</span>
               </Badge>
             )}
@@ -341,7 +343,9 @@ export function PanelAttention({
                 <CircleCheckIcon aria-hidden="true" className="size-4 shrink-0 text-success" />
                 <span className="min-w-0 font-medium">{labels.nothing}</span>
                 {checked && (
-                  <span className="text-muted-foreground">{labels.checked(checked)}</span>
+                  <span className="text-muted-foreground" suppressHydrationWarning>
+                    {labels.checked(checked)}
+                  </span>
                 )}
               </p>
             </LoadStateEmpty>
@@ -353,7 +357,9 @@ export function PanelAttention({
                   </EmptyStateMedia>
                   <EmptyStateTitle render={<p />}>{labels.notChecked}</EmptyStateTitle>
                   {checked && (
-                    <EmptyStateDescription>{labels.checked(checked)}</EmptyStateDescription>
+                    <EmptyStateDescription suppressHydrationWarning>
+                      {labels.checked(checked)}
+                    </EmptyStateDescription>
                   )}
                   {onRetry && (
                     <EmptyStateActions>
@@ -545,7 +551,11 @@ function RowContent({
             title
           )}
         </p>
-        <p className="min-w-0 text-muted-foreground first-letter:uppercase">
+        <p
+          className="min-w-0 text-muted-foreground first-letter:uppercase"
+          // The server and the browser may write the time differently.
+          suppressHydrationWarning
+        >
           {(isOver && over.line) || (
             <>
               {detail && (
