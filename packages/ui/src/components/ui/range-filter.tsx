@@ -21,6 +21,7 @@ import {
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormReset, useResetValue } from "../../hooks/use-form-reset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
+import { useHydrated } from "../../hooks/use-hydrated.js";
 import { useIsomorphicLayoutEffect } from "../../hooks/use-isomorphic-layout-effect.js";
 import { useMergedRefs } from "../../hooks/use-merged-refs.js";
 import { changeDetails } from "../../lib/change-details.js";
@@ -414,6 +415,9 @@ export const RangeFilterFields = forwardRef<HTMLDivElement, RangeFilterFieldsPro
               if (!reason.startsWith("input")) settle(reason, event, false);
             }}
             // Two numbers in the width of a side bar leave no room for four buttons. The arrow keys stay.
+            // Nobody hears the names of what is hidden, so they are signs that need no translation.
+            decrementLabel="−"
+            incrementLabel="+"
             className="px-0 text-start [&_[data-slot=number-field-decrement]]:hidden [&_[data-slot=number-field-increment]]:hidden [&_[data-slot=number-field-input]]:px-3"
           />
         </BaseField.Root>
@@ -497,9 +501,14 @@ export const RangeFilterSlider = forwardRef<HTMLDivElement, RangeFilterSliderPro
     const filter = useRangeFilter("RangeFilterSlider");
     const { value, shown, min, max, labels, format, locale: localeProp } = filter;
     const noteId = useId();
+    const hydrated = useHydrated();
     const locale = useFormatLocale(localeProp);
     const formatted = (one: number) => new Intl.NumberFormat(locale, format).format(one);
     const isEqual = min === max;
+    const ends = {
+      from: labels.open(formatted(min), "from"),
+      to: labels.open(formatted(max), "to"),
+    };
     const shared = {
       size: filter.size,
       format,
@@ -534,22 +543,25 @@ export const RangeFilterSlider = forwardRef<HTMLDivElement, RangeFilterSliderPro
             step={filter.step}
             largeStep={filter.largeStep}
             scale={filter.scale}
+            // The slider learns the words of its marks from the script. Until then Base UI would say its own, in English.
+            getAriaValueText={
+              hydrated
+                ? undefined
+                : (text, one) => (one === min ? ends.from : one === max ? ends.to : text)
+            }
             onValueChange={(next, details) => {
               const limits = [min, max];
               // A thumb that didn't move keeps its value, which may lie outside the slider.
-              const ends = (isCrossed(value) ? [value[1], value[0]] : value).map((one, end) => {
+              const chosen = (isCrossed(value) ? [value[1], value[0]] : value).map((one, end) => {
                 if (next[end] === shown[end]) return one;
                 return next[end] === limits[end] ? null : next[end];
               });
-              if (!filter.change(ends as Ends, details)) details.cancel();
+              if (!filter.change(chosen as Ends, details)) details.cancel();
             }}
             onValueCommitted={(_, details) => filter.commit(details)}
           >
             {children}
-            <OpenEnds
-              from={labels.open(formatted(min), "from")}
-              to={labels.open(formatted(max), "to")}
-            />
+            <OpenEnds {...ends} />
           </Slider>
         )}
         {isEqual && (

@@ -88,6 +88,18 @@ describe("names", () => {
     expect(box("To")).toHaveAttribute("placeholder", "500+");
   });
 
+  it("says the same words on a server, and none of its own", () => {
+    const page = document.createElement("div");
+    page.innerHTML = renderToString(
+      <Price locale="de-DE" value={[50, null]} labels={{ open: (limit) => `ab ${limit}` }} />,
+    );
+    const said = [...page.querySelectorAll("[type=range]")].map((one) =>
+      one.getAttribute("aria-valuetext"),
+    );
+    expect(said).toEqual(["50", "ab 500"]);
+    expect(page.innerHTML).not.toMatch(/ range"|Decrease|Increase/);
+  });
+
   it("promises nothing about the end of a filter that has no limits", () => {
     render(
       <RangeFilter>
