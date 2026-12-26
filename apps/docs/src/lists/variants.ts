@@ -13,6 +13,7 @@ export const drawings = {
   "agent-plan": () => import("../variants/agent-plan.tsx"),
   "agent-question": () => import("../variants/agent-question.tsx"),
   "agent-run-list": () => import("../variants/agent-run-list.tsx"),
+  "agent-screen": () => import("../variants/agent-screen.tsx"),
   alert: () => import("../variants/alert.tsx"),
   "alert-actions": () => import("../variants/alert-actions.tsx"),
   "anchored-toast": () => import("../variants/anchored-toast.tsx"),

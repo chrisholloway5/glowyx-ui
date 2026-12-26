@@ -4920,6 +4920,18 @@
       ]
     },
     {
+      "name": "agent-screen",
+      "type": "registry:ui",
+      "title": "Agent Screen",
+      "description": "Watches an agent use a browser or a computer, and lets people take over.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/agent-screen.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "conversation-list",
       "type": "registry:ui",
       "title": "Conversation List",

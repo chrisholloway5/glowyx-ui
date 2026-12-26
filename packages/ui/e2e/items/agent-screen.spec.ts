@@ -70,9 +70,9 @@ test("keeps its round corners in the colour of a person's control", async ({ pag
   expect(await radius(view.locator("[data-slot=agent-screen-view]"))).toBe(await radius(view));
 });
 
-test("takes keys, presses and the wheel once control has come, and gives them back", async ({
-  page,
-}) => {
+test("takes keys, presses and the wheel once control has come, and gives them back", {
+  tag: "@engines",
+}, async ({ page }) => {
   await render(page);
   const screen = page.getByTestId("ltr");
   const field = screen.getByRole("textbox", { name: "Remote screen" });
@@ -160,8 +160,18 @@ test("opens the large one from the small one, and Escape on the screen doesn't c
 
 test.describe("on a phone", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 640 } });
-  test("a tap presses, and the keyboard comes when it is asked for", async ({ page }) => {
+  test("a tap presses, and the keyboard comes when it is asked for", {
+    tag: "@engines",
+  }, async ({ page }) => {
     await render(page);
+    // Without this, a phone lays the page out 980 pixels wide and makes it small.
+    await page.evaluate(() => {
+      const viewport = document.createElement("meta");
+      viewport.name = "viewport";
+      viewport.content = "width=device-width, initial-scale=1";
+      document.head.append(viewport);
+    });
+    await expect.poll(() => page.evaluate(() => window.innerWidth)).toBe(320);
     const screen = page.getByTestId("ltr");
     // The host of the page can be read beside the buttons.
     const host = await screen.locator("[data-slot=browser-frame-address]").boundingBox();

@@ -1052,6 +1052,21 @@ export {
   type AgentRunStatusProps,
 } from "./components/ui/agent-run-list.js";
 export {
+  AgentScreen,
+  type AgentScreenAction,
+  AgentScreenBar,
+  type AgentScreenBarProps,
+  type AgentScreenInput,
+  type AgentScreenLabels,
+  AgentScreenLog,
+  type AgentScreenLogProps,
+  type AgentScreenOwnProps,
+  type AgentScreenPointer,
+  type AgentScreenProps,
+  AgentScreenView,
+  type AgentScreenViewProps,
+} from "./components/ui/agent-screen.js";
+export {
   Alert,
   AlertDescription,
   type AlertDescriptionProps,
