@@ -374,10 +374,16 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
   const at = stopOf(stops, index);
 
   const go = (to: number, atOnce: boolean) => {
+    if (to === index) {
+      bring(to, atOnce);
+      return;
+    }
     setIsInstant(atOnce);
-    if (to === index) bring(to, atOnce);
-    else setValue(to);
+    setValue(to);
   };
+  // Only this once: the next number may come from whoever keeps it, and glides again.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: it is over once there is another number
+  useEffect(() => setIsInstant(false), [index]);
   const advance = useAutoAdvance({
     count: stops.length,
     value: at,
@@ -393,8 +399,9 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
     const goal = Math.min(Math.max(0, Math.floor(to) || 0), Math.max(0, count - 1));
     stop();
     go(goal, instant);
-    // Where one slide takes the place of another, that one is read out. Here nothing is.
-    if (!isAlone) announce(words.position(stopOf(stops, goal) + 1, stops.length));
+    // Where one slide takes the place of another, that one is read out. Here nothing is, so it says the
+    // name that the slide and its dot have.
+    if (!isAlone) announce(words.position(goal + 1, count));
   });
   const previous = useStableCallback(() => {
     if (before !== undefined) goTo(before);

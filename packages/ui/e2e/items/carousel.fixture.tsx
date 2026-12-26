@@ -8,6 +8,7 @@ import {
   CarouselRotation,
   CarouselSlide,
   CarouselViewport,
+  useCarousel,
 } from "../../src/components/ui/carousel.js";
 
 const card: CSSProperties = {
@@ -114,6 +115,31 @@ export const Fade = () => (
     </Told>
   </Frame>
 );
+
+function AtOnce() {
+  const { goTo } = useCarousel();
+  return (
+    <button type="button" onClick={() => goTo(1, { instant: true })}>
+      The second at once
+    </button>
+  );
+}
+
+/** A jump from inside, and a number from outside. */
+export function Jumps() {
+  const [index, setIndex] = useState(0);
+  return (
+    <Frame width={640}>
+      <Carousel label="Rooms" index={index} onIndexChange={setIndex}>
+        <CarouselViewport>{slides(5)}</CarouselViewport>
+        <AtOnce />
+      </Carousel>
+      <button type="button" onClick={() => setIndex(3)}>
+        The fourth
+      </button>
+    </Frame>
+  );
+}
 
 /** Whoever keeps the number says no to everything but the button. */
 export function Held() {

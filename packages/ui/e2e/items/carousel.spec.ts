@@ -180,6 +180,24 @@ test("shows what whoever keeps the number says, and nothing else", {
   await expect.poll(() => shown(page)).toBe("4");
 });
 
+test("a jump is for once, and the next number glides again", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page, "Jumps");
+  /** At how many places the row has been on its way. */
+  const places = await view(page).evaluateHandle((box) => {
+    const seen = new Set<number>();
+    box.addEventListener("scroll", () => seen.add(box.scrollLeft));
+    return seen;
+  });
+  await page.getByRole("button", { name: "The second at once" }).click();
+  await shows(page, "2");
+  expect(await places.evaluate((seen) => seen.size)).toBe(1);
+  await page.getByRole("button", { name: "The fourth" }).click();
+  await shows(page, "4");
+  expect(await places.evaluate((seen) => seen.size)).toBeGreaterThan(3);
+});
+
 test("the controls go when all slides fit, and come back", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 700 });
   await open(page, "Fits");

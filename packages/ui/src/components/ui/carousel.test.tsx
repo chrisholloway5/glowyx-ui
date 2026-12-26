@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { createElement, Fragment, type ReactNode, useState } from "react";
 import { hydrateRoot } from "react-dom/client";
@@ -165,6 +165,15 @@ describe("Carousel", () => {
     await userEvent.click(next());
     expect(current()).toBe(5);
     expect(next()).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("says which slide leads the row, by the name that its dot has", () => {
+    vi.useFakeTimers();
+    render(rooms(8, { perView: 3, perMove: "page" }));
+    fireEvent.click(screen.getByRole("button", { name: "Go to 4 of 8" }));
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByRole("status")).toHaveTextContent("4 of 8");
+    vi.useRealTimers();
   });
 
   it("takes the arrow keys, Home and End when the row has the focus", async () => {
