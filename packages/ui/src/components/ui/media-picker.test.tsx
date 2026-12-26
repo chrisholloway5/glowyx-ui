@@ -277,6 +277,17 @@ describe("MediaPickerBrowser", () => {
     expect(change).toHaveBeenLastCalledWith(["b", "c"], expect.anything());
   });
 
+  it("counts truly when more are chosen than may be, and takes none away by itself", async () => {
+    const change = vi.fn();
+    render(<Page multiple max={2} defaultValue={["a", "b", "c"]} onValueChange={change} />);
+    expect(screen.getByText("3 of 2 chosen")).toBeInTheDocument();
+    fireEvent.click(option(/^menu/));
+    expect(change).not.toHaveBeenCalled();
+    expect(chosen()).toEqual(["a", "b", "c"]);
+    await userEvent.click(option(/^hills/));
+    expect(change).toHaveBeenCalledExactlyOnceWith(["a", "c"], [assets[0], assets[2]]);
+  });
+
   it("keeps what is chosen while the search and the folder hide it", async () => {
     const change = vi.fn();
     render(<Page multiple folders={folders} defaultValue={["a"]} onValueChange={change} />);

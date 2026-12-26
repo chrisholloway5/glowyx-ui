@@ -917,6 +917,10 @@ const Tile = memo(function Tile({
   );
 });
 
+/** How many are chosen, and once no more may be, what to do about it. */
+const tally = (words: MediaPickerLabels, count: number, max: number | undefined) =>
+  count === max ? words.full(count) : words.chosen(count, max);
+
 interface TilesProps {
   library: Library;
   /** Uses what is chosen at once, in the window. */
@@ -957,12 +961,14 @@ function Tiles({ library, onUse, onActiveChange }: TilesProps) {
     const isGoing = from < 0 && orders.has(id);
     const news = run.filter((each) => !orders.has(each));
     if (!isGoing && max !== undefined && chosen.length + news.length > max) {
-      announce(words.full(max));
+      announce(tally(words, Math.max(chosen.length, max), max));
     }
     change((last) => {
       if (isGoing) return last.filter((each) => each !== id);
-      const next = [...last, ...news.filter((each) => !last.includes(each))].slice(0, max);
-      return next.length === last.length ? last : next;
+      // More than `max` may have been chosen before: then there is no room, and all of them stay.
+      const room = Math.max(0, (max ?? Number.POSITIVE_INFINITY) - last.length);
+      const more = news.filter((each) => !last.includes(each)).slice(0, room);
+      return more.length === 0 ? last : [...last, ...more];
     });
   };
 
@@ -1261,7 +1267,7 @@ function Preview({ asset, kind }: { asset: MediaAsset; kind: MediaKind }) {
 
 /** How many are chosen, and what can be done with them. */
 function Bar({ library, className }: { library: Library; className?: string | undefined }) {
-  const { words, chosen, max, isFull, missing, change } = library;
+  const { words, chosen, max, missing, change } = library;
   const count = chosen.length;
   return (
     <div
@@ -1269,7 +1275,7 @@ function Bar({ library, className }: { library: Library; className?: string | un
       className={cn("flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm", className)}
     >
       <span data-slot="media-picker-count" className="me-1 text-muted-foreground tabular-nums">
-        {isFull && max !== undefined ? words.full(max) : words.chosen(count, max)}
+        {tally(words, count, max)}
       </span>
       {library.multiple && (
         <Toggle
