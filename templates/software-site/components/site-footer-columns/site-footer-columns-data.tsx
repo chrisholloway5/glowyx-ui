@@ -38,12 +38,10 @@ export const labels = {
 
 export { brand } from "@/content/brand";
 
-const { board, calendar, checklists, places: ofPlaces } = features;
-
 export const groups: readonly FooterGroup[] = [
   {
     heading: "What it does",
-    links: [board, calendar, checklists, ofPlaces].map(({ id, name }) => ({
+    links: Object.values(features).map(({ id, name }) => ({
       label: name,
       href: featurePages[id].href,
     })),

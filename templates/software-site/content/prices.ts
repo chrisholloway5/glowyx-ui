@@ -1,5 +1,6 @@
 import type { PlanPriceOwnProps } from "glowyx-ui";
 import { formatMoney, type MoneyAmount } from "glowyx-ui/money";
+import { features } from "./features";
 import { startWith } from "./site";
 
 type Plan = PlanPriceOwnProps["plan"];
@@ -64,7 +65,10 @@ export const contents: readonly { name: string; lines: readonly PlanLine[] }[] =
         values: { room: String(freeEvents), house: "No limit", town: "No limit" },
       },
       { name: "Houses", values: { room: "1", house: "1", town: "12" } },
-      { name: "Board and checklists", values: { room: true, house: true, town: true } },
+      {
+        name: `${features.board.name} and ${features.checklists.name}`,
+        values: { room: true, house: true, town: true },
+      },
       {
         name: "Last year's plan as a start",
         about:

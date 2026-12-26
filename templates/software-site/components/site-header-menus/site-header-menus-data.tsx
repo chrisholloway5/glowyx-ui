@@ -39,8 +39,6 @@ export const labels = {
 
 export { brand } from "@/content/brand";
 
-const { board, calendar, checklists, places: ofPlaces } = features;
-
 const icons: Record<Feature["id"], ReactNode> = {
   board: <SquareKanbanIcon />,
   calendar: <CalendarDaysIcon />,
@@ -52,7 +50,7 @@ export const entries: readonly (HeaderLink | HeaderGroup)[] = [
   {
     label: "What it does",
     columns: 2,
-    pages: [board, calendar, checklists, ofPlaces].map(({ id, name, title }) => ({
+    pages: Object.values(features).map(({ id, name, title }) => ({
       label: name,
       href: featurePages[id].href,
       description: title,

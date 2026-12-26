@@ -47,16 +47,13 @@ export const pages = {
   ),
 };
 
-const featurePage = ({ id, title, description }: Feature) =>
-  page(`/features/${id}`, title, description);
-
 /** The page of each feature in features.ts. */
-export const featurePages = {
-  board: featurePage(features.board),
-  calendar: featurePage(features.calendar),
-  checklists: featurePage(features.checklists),
-  places: featurePage(features.places),
-} satisfies Record<Feature["id"], Page>;
+export const featurePages = Object.fromEntries(
+  Object.values(features).map(({ id, title, description }) => [
+    id,
+    page(`/features/${id}`, title, description),
+  ]),
+) as Record<Feature["id"], Page>;
 
 /** For the sitemap and the pictures of shared links. */
 export const allPages = (): Page[] => [...Object.values(pages), ...Object.values(featurePages)];
