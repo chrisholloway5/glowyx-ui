@@ -3,10 +3,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { repo } from "../../../../scripts/items/load.ts";
-import { pathOf } from "../../../../scripts/templates/build.ts";
+import { pathOf, SITE } from "../../../../scripts/templates/build.ts";
 import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { contents, prices, priceText } from "../../../../templates/software-site/content/prices.ts";
 import { site } from "../../../../templates/software-site/content/site.ts";
+import { serve } from "../pieces/page.ts";
 import { openTemplate } from "./page.ts";
 
 const id = "software-site";
@@ -87,6 +88,27 @@ test("takes the yearly price along to the form", async ({ page }) => {
 test("begins with the free plan, also for a plan that nobody has heard of", async ({ page }) => {
   await open(page, "/?plan=castle#start");
   await expect(page.locator("#start")).toContainText("Room, free.");
+});
+
+test("keeps an address that was typed before the scripts were there", async ({ page }) => {
+  const origin = await serve(page, SITE);
+  let arrive = () => {};
+  const arrived = new Promise<void>((done) => {
+    arrive = done;
+  });
+  await page.route(/\.js$/, async (route) => {
+    await arrived;
+    await route.fallback();
+  });
+  await page.goto(`${origin}${pathOf(id)}/?plan=house#start`, { waitUntil: "commit" });
+  const field = form(page).getByLabel("Your email address");
+  await field.fill("ines@example.com");
+  arrive();
+  await expect(page.locator("#start")).toContainText(`House, ${priceText(prices.house)}.`);
+  // Until then the browser itself says what is missing.
+  await expect(form(page)).toHaveAttribute("novalidate");
+  await expect(field).toHaveValue("ines@example.com");
+  await expect(field).toBeFocused();
 });
 
 test("the form checks an address, says what is wrong, and what happens next", async ({ page }) => {
