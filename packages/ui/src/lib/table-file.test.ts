@@ -84,6 +84,12 @@ describe("toCsv", () => {
     expect(toTsv([0], columns, { header: false })).toBe(expected);
   });
 
+  it("leaves a number behind a byte order mark a number", () => {
+    const columns = [{ value: () => "\ufeff-12.50" }];
+    expect(toTsv([0], columns, { header: false })).not.toContain("'");
+    expect(toCsv([0], columns, { header: false, bom: false })).not.toContain("'");
+  });
+
   it("makes a label harmless too", () => {
     expect(toCsv([], [{ label: "=A1", value: () => 1 }], { bom: false })).toBe("'=A1\r\n");
   });

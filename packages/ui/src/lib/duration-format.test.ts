@@ -162,6 +162,11 @@ describe("parseDuration", () => {
     }
   });
 
+  it("doesn't join rows pasted together to one length", () => {
+    for (const end of ["\n", "\r\n", "\u2028", "\u2029"])
+      expect(read(`7${end}8:00`, { unit: "minute" }), JSON.stringify(end)).toBe("unknown");
+  });
+
   it.each([":1", "."])("is quick with a long row of %s", (part) => {
     const start = performance.now();
     expect(read(`1${part.repeat(200_000)}h9`)).toBe("unknown");
