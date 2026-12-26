@@ -312,7 +312,7 @@ function DrawerEdge({ drawer, side, width, min, max, label, onDraft, onWidth }: 
       className={cn(
         "absolute inset-y-0 z-10 flex w-6 items-center justify-center focus-visible:outline-hidden max-sm:hidden",
         "after:h-10 after:w-(--glowyx-drawer-handle,--spacing(1)) after:rounded-full after:bg-input after:transition-[background-color,box-shadow] after:duration-150 after:content-[''] motion-reduce:after:transition-none forced-colors:after:bg-[CanvasText]",
-        "hover:after:bg-ring focus-visible:after:bg-ring focus-visible:after:ring-(length:--glowyx-ring-width,3px) focus-visible:after:ring-ring data-dragging:after:bg-ring forced-colors:focus-visible:after:bg-[Highlight] forced-colors:focus-visible:after:outline-2 forced-colors:focus-visible:after:outline-[Highlight] forced-colors:focus-visible:after:outline-solid",
+        "hover:after:bg-ring focus-visible:after:bg-ring focus-visible:after:ring-(length:--glowyx-ring-width,3px) focus-visible:after:ring-ring data-dragging:after:bg-ring forced-colors:hover:after:bg-[Highlight] forced-colors:focus-visible:after:bg-[Highlight] forced-colors:data-dragging:after:bg-[Highlight] forced-colors:focus-visible:after:outline-2 forced-colors:focus-visible:after:outline-[Highlight] forced-colors:focus-visible:after:outline-solid",
         side === "right" ? "left-0 -translate-x-1/2" : "right-0 translate-x-1/2",
       )}
     />

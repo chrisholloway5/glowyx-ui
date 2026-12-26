@@ -1017,7 +1017,7 @@ export const Comment = forwardRef<HTMLElement, CommentProps>(function Comment(
                 >
                   <span
                     data-slot="comment-line-mark"
-                    className="h-full w-px bg-border transition-colors duration-150 group-hover/line:w-0.5 group-hover/line:bg-primary motion-reduce:transition-none forced-colors:bg-[CanvasText]"
+                    className="h-full w-px bg-border transition-colors duration-150 group-hover/line:w-0.5 group-hover/line:bg-primary motion-reduce:transition-none forced-colors:bg-[CanvasText] forced-colors:group-hover/line:bg-[Highlight]"
                   />
                 </button>
               )}

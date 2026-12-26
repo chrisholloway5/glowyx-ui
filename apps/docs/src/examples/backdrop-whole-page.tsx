@@ -11,7 +11,8 @@ import {
 export default function BackdropWholePage() {
   return (
     // The frame stands for the window here. On a page, Backdrop goes around everything else.
-    <div className="h-80 w-full overflow-hidden rounded-lg border border-border contain-paint">
+    // Its padding is the room for the ring that shows the focus of what scrolls.
+    <div className="h-80 w-full overflow-hidden rounded-lg border border-border p-1 contain-paint">
       <ScrollArea aria-label="A long page" className="h-full">
         <Backdrop fixed>
           <BackdropLayer>

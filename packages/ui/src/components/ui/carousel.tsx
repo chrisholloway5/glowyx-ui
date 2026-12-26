@@ -989,7 +989,8 @@ export const CarouselIndicator = forwardRef<HTMLElement, CarouselIndicatorProps>
         isVertical && isWide && "h-auto self-stretch",
         variant === "progress" && [
           "overflow-clip rounded-full forced-colors:border",
-          isVertical ? "w-0.5" : "h-0.5 w-full",
+          // The border alone is as thick as the line, and would leave the fill no room.
+          isVertical ? "w-0.5 forced-colors:w-1" : "h-0.5 w-full forced-colors:h-1",
           isOver ? "bg-white/40" : "bg-border",
         ],
         !isKnown && [unsure, "invisible"],

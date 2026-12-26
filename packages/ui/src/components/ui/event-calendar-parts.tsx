@@ -60,7 +60,7 @@ export function EventCalendarPiece({
           data-edge={edge}
           {...drag.getHandleProps(event, edge)}
           className={cn(
-            "absolute after:absolute after:inset-x-0 after:mx-auto after:h-0.5 after:w-5 after:rounded-full after:bg-current after:opacity-0 group-hover/event:after:opacity-50",
+            "absolute after:absolute after:inset-x-0 after:mx-auto after:h-0.5 after:w-5 after:rounded-full after:bg-current after:opacity-0 group-hover/event:after:opacity-50 forced-colors:after:bg-[CanvasText]",
             handles[along][edge],
           )}
         />

@@ -616,7 +616,7 @@ const Mark = forwardRef<HTMLSpanElement, { of: Bar; className?: string }>(functi
       className={cn(
         "pointer-events-none absolute z-1 h-0.5 rounded-full bg-(--glowyx-navigation-menu-fill,--theme(--color-primary)) opacity-0 shadow-[0_0_8px_color-mix(in_oklab,var(--glow-1,transparent)_calc(var(--glow-dark,0)*80%),transparent)] [[data-active]>&]:opacity-100",
         // The current link is drawn as a selection there. A trigger that holds it isn't.
-        "forced-colors:bg-[Highlight] forced-colors:[[aria-current]>&]:opacity-0",
+        "forced-colors:bg-[Highlight] forced-colors:[[data-active][aria-current]>&]:opacity-0",
         variant === "line" ? "bottom-0" : "bottom-0.5",
         wordInsets[size],
         className,

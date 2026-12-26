@@ -42,8 +42,9 @@ export default function RouteAnnouncerSpokenOnly() {
           return title;
         }}
       />
-      <div className="grid gap-5 p-3 sm:grid-cols-[13rem_1fr]">
-        <NavList label="Letters" path={path}>
+      {/* The letter goes below the list where both have no room, also when the text is set larger. */}
+      <div className="flex flex-wrap gap-5 p-3">
+        <NavList label="Letters" path={path} className="min-w-0 flex-[1_1_13rem]">
           {letters.map((each) => (
             <NavListItem key={each.path}>
               <NavListLink href={each.path} render={<Link onFollow={setPath} />}>
@@ -52,7 +53,7 @@ export default function RouteAnnouncerSpokenOnly() {
             </NavListItem>
           ))}
         </NavList>
-        <article className="grid content-start gap-2 px-3 py-2">
+        <article className="grid min-w-0 flex-[999_1_14rem] content-start gap-2 px-3 py-2">
           <Heading level={1} size="title-md">
             {letter?.from}
           </Heading>

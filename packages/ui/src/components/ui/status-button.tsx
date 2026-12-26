@@ -280,6 +280,8 @@ export const StatusButton = forwardRef<HTMLElement, StatusButtonProps>(function 
               data-slot="status-button-progress-fill"
               className={cn(
                 "absolute inset-0 origin-left transition-[scale] duration-200 ease-out motion-reduce:transition-none rtl:origin-right",
+                // A line along the foot there, since the words have the button's own ground.
+                "forced-colors:top-auto forced-colors:h-1 forced-colors:bg-[Highlight]",
                 progressFills[variant],
               )}
               style={{ scale: `${done} 1` }}

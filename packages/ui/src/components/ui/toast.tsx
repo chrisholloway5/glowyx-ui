@@ -137,7 +137,7 @@ const toastClasses = {
   // The two quieter greys, the bar and the line are made for a popover's surface.
   solid: [
     "[&_[data-slot=toast-description]]:text-inherit [&_[data-slot=toast-figure]]:text-inherit [&_[data-slot=toast-text]]:[--ring:currentColor]",
-    "[&_[data-slot=progress-track]]:bg-current/25 [&_[data-slot=progress-indicator]]:bg-current [&>[data-slot=toast-timer]]:text-current/60",
+    "[&_[data-slot=progress-track]]:bg-current/25 [&_[data-slot=progress-indicator]]:bg-current forced-colors:[&_[data-slot=progress-indicator]]:bg-[Highlight] [&>[data-slot=toast-timer]]:text-current/60",
     quietButtonsOnSolid,
   ].join(" "),
 };

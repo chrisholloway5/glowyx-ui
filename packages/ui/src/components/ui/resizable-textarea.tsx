@@ -136,7 +136,8 @@ const lineClasses = [
   "group-hover/handle:bg-[color-mix(in_oklab,var(--input)_50%,var(--foreground))]",
   "group-focus-visible/handle:bg-primary group-focus-visible/handle:ring-(length:--glowyx-ring-width,3px) group-focus-visible/handle:ring-ring",
   "group-data-dragging/handle:bg-primary",
-  "forced-colors:bg-[ButtonText] forced-colors:group-focus-visible/handle:bg-[Highlight] forced-colors:group-focus-visible/handle:outline-2 forced-colors:group-focus-visible/handle:outline-offset-2",
+  "forced-colors:bg-[ButtonText] forced-colors:group-hover/handle:bg-[Highlight] forced-colors:group-data-dragging/handle:bg-[Highlight]",
+  "forced-colors:group-focus-visible/handle:bg-[Highlight] forced-colors:group-focus-visible/handle:outline-2 forced-colors:group-focus-visible/handle:outline-offset-2",
 ];
 
 /** A press on these is meant for them. Anywhere else in the frame it is meant for the text. */

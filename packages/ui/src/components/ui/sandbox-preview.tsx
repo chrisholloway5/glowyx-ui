@@ -623,7 +623,7 @@ export const SandboxPreviewConsole = forwardRef<HTMLDivElement, SandboxPreviewCo
           className,
         )}
       >
-        <CollapsibleTrigger className="group/console flex min-h-10 w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-2 px-3 text-start font-medium text-sm hover:bg-muted focus-visible:ring-inset">
+        <CollapsibleTrigger className="group/console flex min-h-10 w-full cursor-(--glowyx-cursor-action,pointer) items-center gap-2 px-3 text-start font-medium text-sm hover:bg-muted focus-visible:ring-inset forced-colors:focus-visible:-outline-offset-2">
           <span data-slot="sandbox-preview-console-name">{labels.console}</span>{" "}
           {errors > 0 && (
             <span data-slot="sandbox-preview-errors" className="text-destructive">
@@ -671,7 +671,7 @@ function Lines({ lines, labels }: Pick<Preview, "lines" | "labels">) {
       onScroll={({ currentTarget: { scrollTop, scrollHeight, clientHeight } }) => {
         isAtEnd.current = scrollHeight - scrollTop - clientHeight < 8;
       }}
-      className="relative m-0 max-h-48 list-none overflow-y-auto border-border border-t p-0 font-mono text-[0.8125rem]/5 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset"
+      className="relative m-0 max-h-48 list-none overflow-y-auto border-border border-t p-0 font-mono text-[0.8125rem]/5 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring focus-visible:ring-inset forced-colors:focus-visible:-outline-offset-2"
     >
       {lines.map(({ level, text, line, column }, index) => (
         <li

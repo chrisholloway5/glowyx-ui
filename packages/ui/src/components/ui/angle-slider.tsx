@@ -294,7 +294,11 @@ function Face({
               "rounded-full forced-colors:border-[Canvas] forced-colors:bg-[ButtonText] forced-colors:group-data-disabled/angle:bg-[GrayText]",
               gripSize[variant === "knob" ? "knob" : "other"][size],
               variant === "knob"
-                ? "bg-primary group-data-invalid/angle:bg-destructive group-data-readonly/angle:bg-muted-foreground"
+                ? [
+                    "bg-primary group-data-invalid/angle:bg-destructive group-data-readonly/angle:bg-muted-foreground",
+                    // A state's colour outranks the one above, and would come out as the page's own.
+                    "forced-colors:group-data-invalid/angle:bg-[ButtonText] forced-colors:group-data-readonly/angle:bg-[ButtonText]",
+                  ]
                 : [
                     "border-2 border-primary bg-background shadow-xs group-data-invalid/angle:border-destructive group-data-readonly/angle:border-muted-foreground",
                     // Forced colours paint over the red, so the thumb itself changes.
