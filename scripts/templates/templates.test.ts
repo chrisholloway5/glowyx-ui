@@ -1,13 +1,15 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import type { TemplateItem } from "../../apps/docs/src/content/item.ts";
 import { loadLibrary } from "../items/library.ts";
 import { repo } from "../items/load.ts";
 import { entry, folderOf as folder, shell } from "../items/made-up.ts";
 import { writeFiles } from "../sync/files.ts";
 import { byHand, lists, written } from "../sync/lists.ts";
 import { Problems } from "../sync/problems.ts";
-import { filesIn, isWritten, packagesIn, sectionsOf } from "./files.ts";
+import { BASE, filesIn, isWritten, packagesIn, SHARED_FILES, sectionsOf } from "./files.ts";
+import { templateProblems } from "./problems.ts";
 
 const blocks = "apps/docs/src/blocks";
 const site = "templates/shop";
@@ -206,6 +208,27 @@ describe("what is wrong with a template", () => {
     ).toEqual([
       "apps/docs/src/content/items/shop.ts: it has no templates/shop/README.md",
       "templates/lost: has no entry of a template: apps/docs/src/content/items/lost.ts",
+    ]);
+  });
+});
+
+describe("a file that all templates have in common", () => {
+  it("is on the list of them, on which its name stays", () => {
+    const now = filesIn(repo, BASE).map((path) => path.slice(BASE.length + 1));
+    expect(now.filter((path) => !SHARED_FILES.includes(path))).toEqual([]);
+  });
+
+  it("is said to be left over where it still is, once base/ hasn't got it", async () => {
+    const library = await loadLibrary(folder({ ...files, [`${site}/lib/old.ts`]: "export {};\n" }));
+    const said: string[] = [];
+    templateProblems(
+      library,
+      library.byId.get("shop") as TemplateItem,
+      (path, what) => said.push(`${path}: ${what}`),
+      ["lib/older.ts", "lib/old.ts", "lib/metadata.ts"],
+    );
+    expect(said).toEqual([
+      "templates/shop/lib/old.ts: is left from scripts/templates/base, which hasn't got it any more",
     ]);
   });
 });
