@@ -62,7 +62,6 @@ export const ways: readonly TalkWay[] = [
 const picker: Partial<AppointmentPickerLabels & DateStripLabels> = {
   day: "Day",
   time: "Time",
-  timeZone: "Your time zone",
   free: (count) => (count ? `${count} free ${count === 1 ? "time" : "times"}` : "no free times"),
   freeOn: (count, date) => `${count} free ${count === 1 ? "time" : "times"} on ${date}`,
   none: (days) => `No free times on ${days}.`,
@@ -126,6 +125,8 @@ export const labels = {
   times: "Choose a time",
   /** Before the choice of the time zone. */
   zone: "All times in",
+  /** The name of that choice, for a screen reader. */
+  zoneName: "Your time zone",
   findZone: "Search a city or country",
   showZones: "Show all time zones",
   /** The form, for a screen reader. */

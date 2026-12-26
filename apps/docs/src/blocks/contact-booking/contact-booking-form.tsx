@@ -377,7 +377,7 @@ export function ContactBookingForm({
             {labels.zone}
           </p>
           <TimeZoneSelect
-            aria-label={labels.picker.timeZone}
+            aria-label={labels.zoneName}
             value={viewer}
             // An emptied field changes nothing.
             onValueChange={(chosen) => chosen && setZone(chosen)}
