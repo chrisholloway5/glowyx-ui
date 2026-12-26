@@ -1,0 +1,17 @@
+{
+  "id": "message-down",
+  "title": "Message with arrow down",
+  "category": "communication",
+  "tags": [
+    "download comment",
+    "comment down",
+    "save comment",
+    "lower comment",
+    "download chat",
+    "chat down"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-arrow-down", "inside": true, "move": [-6.75, -9] }
+  ]
+}

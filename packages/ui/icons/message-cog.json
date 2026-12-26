@@ -1,0 +1,14 @@
+{
+  "id": "message-cog",
+  "title": "Message settings",
+  "category": "communication",
+  "tags": [
+    "comment settings",
+    "configure comment",
+    "manage comment",
+    "comment options",
+    "chat settings",
+    "configure chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-gear", "inside": true, "move": [-6.75, -9] }]
+}

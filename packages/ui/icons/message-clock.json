@@ -1,0 +1,14 @@
+{
+  "id": "message-clock",
+  "title": "Message with clock",
+  "category": "communication",
+  "tags": [
+    "comment history",
+    "recent comment",
+    "scheduled comment",
+    "comment time",
+    "chat history",
+    "recent chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-clock", "inside": true, "move": [-6.75, -9] }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "message-eye",
+  "title": "Message with eye",
+  "category": "communication",
+  "tags": [
+    "view comment",
+    "preview comment",
+    "watch comment",
+    "visible comment",
+    "view chat",
+    "preview chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-eye", "inside": true, "move": [-6.75, -9] }]
+}

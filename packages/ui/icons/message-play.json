@@ -1,0 +1,17 @@
+{
+  "id": "message-play",
+  "title": "Message with play",
+  "category": "communication",
+  "tags": [
+    "video comment",
+    "start comment",
+    "run comment",
+    "play comment",
+    "resume comment",
+    "start chat",
+    "reaction",
+    "discussion",
+    "clip"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-play", "inside": true, "move": [-6.75, -9] }]
+}

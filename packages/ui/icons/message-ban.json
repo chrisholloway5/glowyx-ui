@@ -1,0 +1,14 @@
+{
+  "id": "message-ban",
+  "title": "Message with stop sign",
+  "category": "communication",
+  "tags": [
+    "blocked comment",
+    "no comment",
+    "forbidden comment",
+    "not allowed comment",
+    "blocked chat",
+    "no chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-ban", "inside": true, "move": [-6.75, -9] }]
+}

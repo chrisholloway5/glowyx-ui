@@ -1,0 +1,14 @@
+{
+  "id": "message-minus",
+  "title": "Message with minus",
+  "category": "communication",
+  "tags": [
+    "remove comment",
+    "take away comment",
+    "fewer comment",
+    "less comment",
+    "remove chat",
+    "take away chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-minus", "inside": true, "move": [-6.75, -9] }]
+}

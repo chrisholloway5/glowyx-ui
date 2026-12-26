@@ -1,0 +1,17 @@
+{
+  "id": "message-percent",
+  "title": "Message with percent sign",
+  "category": "communication",
+  "tags": [
+    "comment discount",
+    "comment rate",
+    "comment offer",
+    "comment sale",
+    "chat discount",
+    "chat rate"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-percent", "inside": true, "move": [-6.75, -9] }
+  ]
+}

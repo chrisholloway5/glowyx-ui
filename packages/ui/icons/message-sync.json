@@ -1,0 +1,14 @@
+{
+  "id": "message-sync",
+  "title": "Message with round arrow",
+  "category": "communication",
+  "tags": [
+    "refresh comment",
+    "sync comment",
+    "update comment",
+    "renew comment",
+    "refresh chat",
+    "sync chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-sync", "inside": true, "move": [-6.75, -9] }]
+}

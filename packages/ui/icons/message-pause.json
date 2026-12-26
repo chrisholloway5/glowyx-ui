@@ -1,0 +1,14 @@
+{
+  "id": "message-pause",
+  "title": "Message with pause",
+  "category": "communication",
+  "tags": [
+    "pause comment",
+    "comment on hold",
+    "hold comment",
+    "suspended comment",
+    "pause chat",
+    "chat on hold"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-pause", "inside": true, "move": [-6.75, -9] }]
+}

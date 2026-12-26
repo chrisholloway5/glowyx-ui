@@ -1,0 +1,17 @@
+{
+  "id": "message-up",
+  "title": "Message with arrow up",
+  "category": "communication",
+  "tags": [
+    "upload comment",
+    "comment up",
+    "send comment",
+    "raise comment",
+    "upload chat",
+    "chat up"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-arrow-up", "inside": true, "move": [-6.75, -9] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "message-crown",
+  "title": "Message with crown",
+  "category": "communication",
+  "tags": [
+    "premium comment",
+    "vip comment",
+    "comment leader",
+    "top comment",
+    "premium chat",
+    "vip chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-crown", "inside": true, "move": [-6.75, -9] }],
+  "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" }
+}

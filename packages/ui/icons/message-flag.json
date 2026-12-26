@@ -1,0 +1,14 @@
+{
+  "id": "message-flag",
+  "title": "Message with flag",
+  "category": "communication",
+  "tags": [
+    "report comment",
+    "mark comment",
+    "flagged comment",
+    "important comment",
+    "report chat",
+    "mark chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-flag", "inside": true, "move": [-6.75, -9] }]
+}

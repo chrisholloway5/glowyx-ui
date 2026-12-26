@@ -1,0 +1,18 @@
+{
+  "id": "message-medical",
+  "title": "Message with medical cross",
+  "category": "communication",
+  "tags": [
+    "medical comment",
+    "health comment",
+    "comment for patients",
+    "emergency comment",
+    "medical chat",
+    "health chat"
+  ],
+  "shapes": [
+    { "part": "message" },
+    { "part": "badge-medical", "inside": true, "move": [-6.75, -9] }
+  ],
+  "allow": { "double": "what stands in the bubble sets them apart, at 16 px too" }
+}

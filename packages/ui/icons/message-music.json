@@ -1,0 +1,14 @@
+{
+  "id": "message-music",
+  "title": "Message with note",
+  "category": "communication",
+  "tags": [
+    "comment music",
+    "comment song",
+    "comment sound",
+    "comment audio",
+    "chat music",
+    "chat song"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-music", "inside": true, "move": [-6.75, -9] }]
+}

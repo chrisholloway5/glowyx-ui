@@ -1,0 +1,14 @@
+{
+  "id": "message-filter",
+  "title": "Message with funnel",
+  "category": "communication",
+  "tags": [
+    "filter comment",
+    "sort comment",
+    "narrow comment",
+    "comment criteria",
+    "filter chat",
+    "sort chat"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-filter", "inside": true, "move": [-6.75, -9] }]
+}

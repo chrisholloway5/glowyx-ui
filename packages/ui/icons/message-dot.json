@@ -1,0 +1,17 @@
+{
+  "id": "message-dot",
+  "title": "Message with dot",
+  "category": "communication",
+  "tags": [
+    "chat unread",
+    "new comment",
+    "unread comment",
+    "comment active",
+    "comment update",
+    "new chat",
+    "new message",
+    "not opened",
+    "badge"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-dot" }]
+}

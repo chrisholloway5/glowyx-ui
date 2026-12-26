@@ -1,0 +1,14 @@
+{
+  "id": "message-info",
+  "title": "Message with info",
+  "category": "communication",
+  "tags": [
+    "about comment",
+    "comment details",
+    "comment information",
+    "more about comment",
+    "about chat",
+    "chat details"
+  ],
+  "shapes": [{ "part": "message" }, { "part": "badge-info", "inside": true, "move": [-6.75, -9] }]
+}
