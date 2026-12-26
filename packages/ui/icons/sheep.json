@@ -1,0 +1,14 @@
+{
+  "id": "sheep",
+  "title": "Sheep",
+  "category": "animals",
+  "tags": ["wool", "farm animal", "flock", "lamb"],
+  "shapes": [
+    { "role": "body", "star": [12, 12, 10.25, 8.25, 9], "r": 2.25 },
+    { "role": "hole", "rect": [7.5, 8.25, 9, 8.25, 4] },
+    {
+      "role": "dot",
+      "path": "M9.5 12a1 1 0 1 1 2 0a1 1 0 1 1-2 0zM12.5 12a1 1 0 1 1 2 0a1 1 0 1 1-2 0z"
+    }
+  ]
+}

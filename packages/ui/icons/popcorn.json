@@ -1,0 +1,20 @@
+{
+  "id": "popcorn",
+  "title": "Popcorn",
+  "category": "food",
+  "tags": ["cinema", "movie snack", "salty", "bucket"],
+  "shapes": [
+    {
+      "role": "body",
+      "path": "M5.25 9.75a3 3 0 0 1 .75-5.25 3.75 3.75 0 0 1 6-1 3.75 3.75 0 0 1 6 1 3 3 0 0 1 .75 5.25z",
+      "move": [0, 0.25]
+    },
+    {
+      "role": "body",
+      "points": [[3.75, 9.75, 1], [20.25, 9.75, 1], [18, 21.75, 1.5], [6, 21.75, 1.5]],
+      "close": true
+    },
+    { "role": "cut", "line": [9, 9.75, 9.75, 21.75] },
+    { "role": "cut", "line": [15, 9.75, 14.25, 21.75] }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "soap",
+  "title": "Soap",
+  "category": "bathroom",
+  "tags": ["wash hands", "hygiene", "clean", "bar"],
+  "shapes": [
+    { "role": "body", "rect": [2.25, 12.75, 19.5, 9, 3.75] },
+    { "role": "cut", "line": [7.5, 17.25, 16.5, 17.25] },
+    { "role": "line", "circle": [8.25, 6, 3] },
+    { "role": "line", "circle": [16.5, 7.5, 2.25] },
+    { "role": "dot", "circle": [13.5, 2.75, 1.25] }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "wheelbarrow",
+  "title": "Wheelbarrow",
+  "category": "garden",
+  "tags": ["garden cart", "soil", "construction", "barrow"],
+  "shapes": [
+    {
+      "role": "body",
+      "points": [[2.25, 5.25, 0.75], [17.25, 5.25, 0.75], [14.25, 12.75, 1.5], [6.75, 12.75, 1.5]],
+      "close": true
+    },
+    { "role": "line", "points": [[14.75, 11.25], [21.75, 7.5]] },
+    { "role": "line", "points": [[12.75, 12.75], [15.75, 20.25]] },
+    { "role": "body", "circle": [6.75, 18, 2.25] }
+  ]
+}

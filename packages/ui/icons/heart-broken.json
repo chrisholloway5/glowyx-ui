@@ -1,0 +1,10 @@
+{
+  "id": "heart-broken",
+  "title": "Heart broken",
+  "category": "emotions",
+  "tags": ["breakup", "sad", "love lost", "crack"],
+  "shapes": [
+    { "part": "heart" },
+    { "role": "cut", "points": [[12, 8.25], [9.75, 11.25], [14.25, 13.5], [11.25, 17.25]] }
+  ]
+}

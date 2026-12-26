@@ -8,7 +8,9 @@
     "household desk",
     "house desk",
     "home workplace",
-    "workplace at home"
+    "workplace at home",
+    "remote work",
+    "home office"
   ],
   "shapes": [
     { "part": "desk" },

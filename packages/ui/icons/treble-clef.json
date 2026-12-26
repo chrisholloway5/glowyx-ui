@@ -2,7 +2,7 @@
   "id": "treble-clef",
   "title": "Treble clef",
   "category": "music",
-  "tags": ["notation", "violin key", "music", "score"],
+  "tags": ["notation", "violin key", "music", "score", "sheet music"],
   "shapes": [
     {
       "role": "line",
