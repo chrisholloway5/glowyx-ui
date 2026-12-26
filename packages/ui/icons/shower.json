@@ -1,7 +1,7 @@
 {
   "id": "shower",
   "title": "Shower",
-  "category": "home",
+  "category": "bathroom",
   "tags": ["bathroom", "wash", "spray", "water"],
   "shapes": [
     {

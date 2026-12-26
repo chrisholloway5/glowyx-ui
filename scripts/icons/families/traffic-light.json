@@ -1,7 +1,7 @@
 {
   "id": "traffic-light",
   "title": "Traffic light",
-  "category": "transport",
+  "category": "roads",
   "names": ["traffic light", "signal"],
   "shapes": [{ "part": "traffic-light-beside" }],
   "badges": ["plus", "check", "x", "alert", "pin", "search", "zap", "clock", "camera"],

@@ -1,7 +1,7 @@
 {
   "id": "package-search",
   "title": "Package search",
-  "category": "commerce",
+  "category": "logistics",
   "tags": ["track order", "tracking", "find shipment", "where is my order", "quality control"],
   "shapes": [
     {

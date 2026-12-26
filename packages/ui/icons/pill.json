@@ -1,7 +1,7 @@
 {
   "id": "pill",
   "title": "Pill",
-  "category": "health",
+  "category": "medicine",
   "tags": ["medicine", "medication", "drug", "tablet", "pharmacy"],
   "shapes": [{ "part": "pill" }],
   "allow": { "lucide": "a capsule on a diagonal is plain geometry; the glint is this set's own" }

@@ -1,7 +1,7 @@
 {
   "id": "zodiac-pisces",
   "title": "Pisces",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["fish", "march", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "path": "M4.5 3.75c2.75 2.25 4 5 4 8.25s-1.25 6-4 8.25" },

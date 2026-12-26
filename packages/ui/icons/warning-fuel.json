@@ -1,7 +1,7 @@
 {
   "id": "warning-fuel",
   "title": "Low fuel",
-  "category": "signs",
+  "category": "status",
   "tags": ["tank nearly empty", "petrol", "gas", "range"],
   "shapes": [
     { "part": "warning-sign" },

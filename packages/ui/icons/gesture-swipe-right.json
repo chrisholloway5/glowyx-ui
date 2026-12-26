@@ -1,7 +1,7 @@
 {
   "id": "gesture-swipe-right",
   "title": "Swipe right",
-  "category": "interface",
+  "category": "gestures",
   "tags": ["gesture", "like", "touch", "back"],
   "shapes": [
     { "role": "line", "line": [3.75, 5.25, 21.75, 5.25] },

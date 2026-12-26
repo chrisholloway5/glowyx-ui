@@ -1,7 +1,7 @@
 {
   "id": "power-socket",
   "title": "Power socket",
-  "category": "electricity",
+  "category": "energy",
   "names": ["outlet", "wall socket"],
   "shapes": [{ "part": "power-socket" }],
   "badges": ["plus", "check", "x", "alert", "zap", "heart", "wifi", "clock", "leaf"],

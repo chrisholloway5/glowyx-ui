@@ -1,7 +1,7 @@
 {
   "id": "like-counter",
   "title": "Like counter",
-  "category": "social",
+  "category": "communication",
   "tags": ["heart count", "reactions", "popular", "number"],
   "shapes": [
     {

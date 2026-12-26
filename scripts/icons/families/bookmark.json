@@ -1,7 +1,7 @@
 {
   "id": "bookmark",
   "title": "Bookmark",
-  "category": "interface",
+  "category": "favorites",
   "names": ["saved item", "reading list"],
   "shapes": [{ "part": "bookmark" }],
   "badges": [

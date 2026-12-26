@@ -1,7 +1,7 @@
 {
   "id": "crown",
   "title": "Crown",
-  "category": "people",
+  "category": "favorites",
   "tags": ["owner", "premium", "king", "vip", "leader"],
   "shapes": [{ "part": "crown" }]
 }

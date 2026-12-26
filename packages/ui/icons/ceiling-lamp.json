@@ -1,7 +1,7 @@
 {
   "id": "ceiling-lamp",
   "title": "Ceiling lamp",
-  "category": "home",
+  "category": "furniture",
   "tags": ["pendant", "light", "lighting", "kitchen", "lamp"],
   "shapes": [
     { "role": "line", "line": [12, 2.25, 12, 7.5] },

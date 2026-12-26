@@ -1,7 +1,7 @@
 {
   "id": "warning",
   "title": "Warning",
-  "category": "signs",
+  "category": "status",
   "names": ["warning"],
   "shapes": [{ "part": "warning-sign" }],
   "inside": [12, 14.25],

@@ -1,7 +1,7 @@
 {
   "id": "zodiac-capricorn",
   "title": "Capricorn",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["goat", "january", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "path": "M3.75 3.75c1.5 0 3 1.25 3 3.5V15" },

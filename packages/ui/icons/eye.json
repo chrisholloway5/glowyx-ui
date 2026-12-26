@@ -1,7 +1,7 @@
 {
   "id": "eye",
   "title": "Eye",
-  "category": "security",
+  "category": "interface",
   "tags": ["view", "show", "visible", "preview", "watch", "show password", "reveal", "sight"],
   "shapes": [
     {

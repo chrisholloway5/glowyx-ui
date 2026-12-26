@@ -1,7 +1,7 @@
 {
   "id": "toll-gate",
   "title": "Barrier",
-  "category": "transport",
+  "category": "roads",
   "names": ["barrier", "gate"],
   "shapes": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "gift",
   "title": "Gift",
-  "category": "commerce",
+  "category": "offers",
   "names": ["present", "gift"],
   "shapes": [{ "part": "gift" }],
   "badges": [

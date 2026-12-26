@@ -1,7 +1,7 @@
 {
   "id": "plane-off",
   "title": "Airplane off",
-  "category": "travel",
+  "category": "aviation",
   "tags": ["flight cancelled", "no flights", "canceled flight", "flight mode off"],
   "shapes": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "hospital-bed",
   "title": "Hospital bed",
-  "category": "health",
+  "category": "buildings",
   "tags": ["ward", "patient", "inpatient", "care"],
   "mirror": true,
   "shapes": [

@@ -1,7 +1,7 @@
 {
   "id": "presentation",
   "title": "Presentation",
-  "category": "communication",
+  "category": "work",
   "tags": ["slides", "slideshow", "pitch", "deck", "keynote"],
   "shapes": [
     { "role": "body", "rect": [2.25, 3.75, 19.5, 12, 2.25] },

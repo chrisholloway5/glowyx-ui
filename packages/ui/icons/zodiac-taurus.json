@@ -1,7 +1,7 @@
 {
   "id": "zodiac-taurus",
   "title": "Taurus",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["bull", "april", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "circle": [12, 15, 5.25] },

@@ -1,7 +1,7 @@
 {
   "id": "warning-wifi",
   "title": "Radio waves",
-  "category": "signs",
+  "category": "status",
   "tags": ["radiation", "antenna", "transmitter", "radio field"],
   "shapes": [
     { "part": "warning-sign" },

@@ -1,7 +1,7 @@
 {
   "id": "heart-plus",
   "title": "Heart with plus",
-  "category": "interface",
+  "category": "favorites",
   "tags": ["add to favorites", "add to favourites", "save", "wishlist"],
   "shapes": [{ "part": "heart" }, { "part": "badge-plus" }]
 }

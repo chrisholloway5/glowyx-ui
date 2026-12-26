@@ -1,7 +1,7 @@
 {
   "id": "warning-cog",
   "title": "Moving parts",
-  "category": "signs",
+  "category": "status",
   "tags": ["machine", "gears", "crush", "keep clear"],
   "shapes": [
     { "part": "warning-sign" },

@@ -1,7 +1,7 @@
 {
   "id": "school",
   "title": "School",
-  "category": "education",
+  "category": "buildings",
   "names": ["school", "campus"],
   "shapes": [{ "part": "school-beside" }],
   "badges": ["plus", "check", "x", "alert", "message", "down", "search", "home", "clock", "flame"]

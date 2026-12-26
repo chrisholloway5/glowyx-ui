@@ -1,7 +1,7 @@
 {
   "id": "perfume",
   "title": "Perfume",
-  "category": "fashion",
+  "category": "beauty",
   "tags": ["fragrance", "scent", "cosmetics", "beauty"],
   "shapes": [{ "part": "perfume" }]
 }

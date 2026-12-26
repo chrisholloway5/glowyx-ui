@@ -1,7 +1,7 @@
 {
   "id": "bucket",
   "title": "Bucket",
-  "category": "home",
+  "category": "cleaning",
   "tags": ["clean", "mop", "wash", "water", "storage bucket", "cleaning"],
   "shapes": [
     { "role": "line", "path": "M5.25 8.25a6.75 6 0 0 1 13.5 0" },

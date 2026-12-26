@@ -1,7 +1,7 @@
 {
   "id": "washing-machine",
   "title": "Washing machine",
-  "category": "home",
+  "category": "appliances",
   "tags": ["laundry", "wash clothes", "appliance", "washer"],
   "shapes": [
     { "role": "body", "rect": [3.75, 2.25, 16.5, 19.5, 3] },

@@ -1,7 +1,7 @@
 {
   "id": "delivery-scooter",
   "title": "Delivery scooter",
-  "category": "commerce",
+  "category": "logistics",
   "tags": ["courier", "food delivery", "takeaway", "rider"],
   "mirror": true,
   "shapes": [

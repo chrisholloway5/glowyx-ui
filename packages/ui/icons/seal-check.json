@@ -1,7 +1,7 @@
 {
   "id": "seal-check",
   "title": "Verified seal",
-  "category": "security",
+  "category": "shapes",
   "tags": ["verified", "official", "certified", "trusted account", "checkmark badge"],
   "shapes": [{ "part": "seal" }, { "part": "mark-check" }]
 }

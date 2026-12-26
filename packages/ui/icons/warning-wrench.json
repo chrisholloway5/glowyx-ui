@@ -1,7 +1,7 @@
 {
   "id": "warning-wrench",
   "title": "Work ahead",
-  "category": "signs",
+  "category": "status",
   "tags": ["road works", "maintenance", "repair", "under construction"],
   "shapes": [
     { "part": "warning-sign" },

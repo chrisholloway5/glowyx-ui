@@ -1,7 +1,7 @@
 {
   "id": "cooking-pot",
   "title": "Cooking pot",
-  "category": "food",
+  "category": "kitchen",
   "tags": ["cook", "recipe", "soup", "stew", "kitchen", "pot", "cooking"],
   "shapes": [
     { "role": "line", "line": [12, 2.25, 12, 4.5] },

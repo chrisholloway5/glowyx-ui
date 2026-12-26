@@ -1,7 +1,7 @@
 {
   "id": "mic",
   "title": "Microphone",
-  "category": "media",
+  "category": "audio",
   "tags": ["record", "voice", "speak", "dictate", "audio input", "recording"],
   "shapes": [{ "part": "mic" }]
 }

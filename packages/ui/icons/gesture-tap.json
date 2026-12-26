@@ -1,7 +1,7 @@
 {
   "id": "gesture-tap",
   "title": "Tap",
-  "category": "people",
+  "category": "gestures",
   "tags": ["touch", "press", "click", "interactive"],
   "shapes": [{ "role": "line", "arc": [11.25, 9.75, 6, 170, 370] }, { "part": "finger" }]
 }

@@ -1,7 +1,7 @@
 {
   "id": "hand-coin",
   "title": "Hand with coin",
-  "category": "business",
+  "category": "payments",
   "tags": ["pay", "donate", "funding", "loan", "tip", "payout", "donation"],
   "shapes": [
     { "role": "body", "circle": [13.5, 6.75, 4.5] },

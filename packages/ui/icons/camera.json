@@ -1,7 +1,7 @@
 {
   "id": "camera",
   "title": "Camera",
-  "category": "media",
+  "category": "photography",
   "tags": ["photo", "take picture", "snapshot", "photography", "photo camera", "photos"],
   "shapes": [{ "part": "camera" }]
 }

@@ -1,7 +1,7 @@
 {
   "id": "lipstick",
   "title": "Lipstick",
-  "category": "fashion",
+  "category": "beauty",
   "tags": ["makeup", "make-up", "cosmetics", "beauty"],
   "shapes": [{ "part": "lipstick" }]
 }

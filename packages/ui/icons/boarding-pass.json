@@ -1,7 +1,7 @@
 {
   "id": "boarding-pass",
   "title": "Boarding pass",
-  "category": "travel",
+  "category": "aviation",
   "tags": ["flight ticket", "check-in", "gate", "seat"],
   "shapes": [{ "part": "boarding-pass" }]
 }

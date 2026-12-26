@@ -1,7 +1,7 @@
 {
   "id": "flower",
   "title": "Flower",
-  "category": "nature",
+  "category": "plants",
   "tags": ["bloom", "garden", "spring", "florist", "blossom"],
   "shapes": [{ "part": "flower" }]
 }

@@ -1,7 +1,7 @@
 {
   "id": "warning-plane",
   "title": "Low-flying aircraft",
-  "category": "signs",
+  "category": "status",
   "tags": ["airport", "jets", "noise", "road sign"],
   "shapes": [
     { "part": "warning-sign" },

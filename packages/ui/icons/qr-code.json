@@ -1,7 +1,7 @@
 {
   "id": "qr-code",
   "title": "QR code",
-  "category": "security",
+  "category": "commerce",
   "tags": ["scan", "code", "ticket", "two-dimensional code", "link", "scan code"],
   "shapes": [
     { "role": "body", "rect": [3.75, 3.75, 6, 6, 1.5] },

@@ -1,7 +1,7 @@
 {
   "id": "heart",
   "title": "Heart",
-  "category": "interface",
+  "category": "favorites",
   "names": ["like", "love"],
   "shapes": [{ "part": "heart" }],
   "badges": [

@@ -1,7 +1,7 @@
 {
   "id": "metro",
   "title": "Metro",
-  "category": "transport",
+  "category": "rail",
   "tags": ["subway", "underground", "tube", "rapid transit"],
   "shapes": [{ "part": "metro" }]
 }

@@ -1,7 +1,7 @@
 {
   "id": "party-popper",
   "title": "Party popper",
-  "category": "games",
+  "category": "events",
   "tags": ["celebrate", "confetti", "congratulations", "success", "tada", "celebration"],
   "shapes": [{ "part": "party-popper" }]
 }

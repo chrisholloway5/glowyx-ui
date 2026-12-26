@@ -1,7 +1,7 @@
 {
   "id": "memory-card",
   "title": "Memory card",
-  "category": "devices",
+  "category": "hardware",
   "tags": ["sd card", "camera storage", "removable", "flash memory", "memory"],
   "shapes": [{ "part": "memory-card" }]
 }

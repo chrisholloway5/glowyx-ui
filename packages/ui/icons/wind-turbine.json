@@ -1,7 +1,7 @@
 {
   "id": "wind-turbine",
   "title": "Wind turbine",
-  "category": "home",
+  "category": "energy",
   "tags": ["renewable", "wind power", "green energy", "windmill", "wind energy"],
   "allow": { "gap": "the blades and the mast all end on the hub" },
   "shapes": [

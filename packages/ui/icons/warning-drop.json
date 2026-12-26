@@ -1,7 +1,7 @@
 {
   "id": "warning-drop",
   "title": "Wet floor",
-  "category": "signs",
+  "category": "status",
   "tags": ["slippery", "spill", "leak", "cleaning"],
   "shapes": [
     { "part": "warning-sign" },

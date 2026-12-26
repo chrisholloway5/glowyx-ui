@@ -1,7 +1,7 @@
 {
   "id": "window",
   "title": "Window",
-  "category": "layout",
+  "category": "interface",
   "tags": ["browser", "application", "program", "web page", "browser window"],
   "shapes": [{ "part": "window" }]
 }

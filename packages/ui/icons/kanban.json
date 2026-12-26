@@ -1,7 +1,7 @@
 {
   "id": "kanban",
   "title": "Kanban",
-  "category": "layout",
+  "category": "work",
   "tags": ["board", "project board", "tasks", "agile", "scrum", "sprint"],
   "shapes": [{ "part": "kanban" }]
 }

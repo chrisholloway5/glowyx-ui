@@ -1,7 +1,7 @@
 {
   "id": "broom",
   "title": "Broom",
-  "category": "home",
+  "category": "cleaning",
   "tags": ["clean", "sweep", "housekeeping", "clear cache", "clean up"],
   "shapes": [{ "part": "broom" }]
 }

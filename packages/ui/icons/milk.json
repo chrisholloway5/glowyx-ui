@@ -1,7 +1,7 @@
 {
   "id": "milk",
   "title": "Milk",
-  "category": "food",
+  "category": "drinks",
   "tags": ["dairy", "carton", "drink", "lactose"],
   "shapes": [{ "part": "milk" }]
 }

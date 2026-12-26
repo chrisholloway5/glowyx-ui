@@ -1,7 +1,7 @@
 {
   "id": "card-terminal",
   "title": "Card terminal",
-  "category": "business",
+  "category": "payments",
   "tags": ["pos", "card reader", "chip and pin", "payment", "payment terminal"],
   "allow": { "pixels": "the lower edge of the screen makes room for two rows of keys" },
   "shapes": [{ "part": "card-terminal" }]

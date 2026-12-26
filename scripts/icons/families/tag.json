@@ -1,7 +1,7 @@
 {
   "id": "tag",
   "title": "Tag",
-  "category": "commerce",
+  "category": "offers",
   "names": ["label", "price tag"],
   "shapes": [{ "part": "tag" }],
   "badges": [

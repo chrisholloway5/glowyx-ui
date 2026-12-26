@@ -1,7 +1,7 @@
 {
   "id": "drone",
   "title": "Drone",
-  "category": "transport",
+  "category": "aviation",
   "tags": ["quadcopter", "aerial photo", "delivery", "flying camera"],
   "shapes": [
     { "role": "line", "line": [7.5, 7.5, 9.5, 9.5], "repeat": [4, 12, 12] },

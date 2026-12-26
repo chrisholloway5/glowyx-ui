@@ -1,7 +1,7 @@
 {
   "id": "server",
   "title": "Server",
-  "category": "data",
+  "category": "cloud",
   "tags": ["hosting", "backend", "rack", "machine", "host"],
   "shapes": [{ "part": "server" }]
 }

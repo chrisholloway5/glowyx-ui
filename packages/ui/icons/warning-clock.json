@@ -1,7 +1,7 @@
 {
   "id": "warning-clock",
   "title": "Time is running out",
-  "category": "signs",
+  "category": "status",
   "tags": ["deadline", "last minutes", "session ending", "hurry"],
   "shapes": [
     { "part": "warning-sign" },

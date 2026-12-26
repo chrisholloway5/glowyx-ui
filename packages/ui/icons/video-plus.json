@@ -1,7 +1,7 @@
 {
   "id": "video-plus",
   "title": "Video camera with plus",
-  "category": "media",
+  "category": "video",
   "tags": ["add video", "new recording", "upload clip", "start meeting"],
   "shapes": [
     {

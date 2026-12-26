@@ -1,7 +1,7 @@
 {
   "id": "banknote",
   "title": "Banknote",
-  "category": "commerce",
+  "category": "payments",
   "tags": ["cash", "money", "bill", "pay", "currency"],
   "shapes": [{ "part": "banknote" }]
 }

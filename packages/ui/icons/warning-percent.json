@@ -1,7 +1,7 @@
 {
   "id": "warning-percent",
   "title": "Steep hill",
-  "category": "signs",
+  "category": "status",
   "tags": ["gradient", "slope", "descent", "road sign"],
   "shapes": [
     { "part": "warning-sign" },

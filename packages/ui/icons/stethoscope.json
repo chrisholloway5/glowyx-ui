@@ -1,7 +1,7 @@
 {
   "id": "stethoscope",
   "title": "Stethoscope",
-  "category": "health",
+  "category": "medicine",
   "tags": ["doctor", "checkup", "check-up", "physician", "diagnosis"],
   "shapes": [
     {

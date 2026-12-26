@@ -1,7 +1,7 @@
 {
   "id": "floor-lamp",
   "title": "Floor lamp",
-  "category": "home",
+  "category": "furniture",
   "tags": ["light", "living room", "furniture", "lighting", "lamp", "reading light"],
   "shapes": [{ "part": "floor-lamp" }]
 }

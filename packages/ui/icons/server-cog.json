@@ -1,7 +1,7 @@
 {
   "id": "server-cog",
   "title": "Server settings",
-  "category": "data",
+  "category": "cloud",
   "tags": ["configure", "administration", "devops", "maintenance"],
   "shapes": [{ "part": "server" }, { "part": "badge-gear" }]
 }

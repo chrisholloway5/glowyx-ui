@@ -1,7 +1,7 @@
 {
   "id": "image-down",
   "title": "Image download",
-  "category": "media",
+  "category": "photography",
   "tags": ["save image", "export picture", "download photo", "save photo"],
   "shapes": [{ "part": "image" }, { "part": "badge-arrow-down" }]
 }

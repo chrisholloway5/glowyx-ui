@@ -1,7 +1,7 @@
 {
   "id": "train",
   "title": "Train",
-  "category": "transport",
+  "category": "rail",
   "tags": ["railway", "railroad", "rail", "station", "commute"],
   "shapes": [{ "part": "train" }]
 }

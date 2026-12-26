@@ -1,7 +1,7 @@
 {
   "id": "warning-utensils",
   "title": "Allergy warning",
-  "category": "signs",
+  "category": "status",
   "tags": ["allergens", "food", "ingredients", "nuts"],
   "shapes": [
     { "part": "warning-sign" },

@@ -1,7 +1,7 @@
 {
   "id": "warning-globe",
   "title": "Travel warning",
-  "category": "signs",
+  "category": "status",
   "tags": ["unsafe region", "foreign office", "trip", "advice"],
   "shapes": [
     { "part": "warning-sign" },

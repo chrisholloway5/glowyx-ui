@@ -1,7 +1,7 @@
 {
   "id": "paw",
   "title": "Paw",
-  "category": "nature",
+  "category": "animals",
   "tags": ["pet", "animal", "dog", "cat", "veterinary"],
   "shapes": [{ "part": "paw" }]
 }

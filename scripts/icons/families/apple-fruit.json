@@ -1,7 +1,7 @@
 {
   "id": "apple-fruit",
   "title": "Apple",
-  "category": "food",
+  "category": "produce",
   "names": ["fruit", "healthy snack"],
   "shapes": [{ "part": "apple-fruit" }],
   "badges": ["plus", "check", "x", "alert", "leaf", "star", "ban", "heart", "percent"],

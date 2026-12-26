@@ -1,7 +1,7 @@
 {
   "id": "wheelbarrow",
   "title": "Wheelbarrow",
-  "category": "garden",
+  "category": "plants",
   "tags": ["garden cart", "soil", "construction", "barrow"],
   "shapes": [
     {

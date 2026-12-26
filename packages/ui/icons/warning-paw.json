@@ -1,7 +1,7 @@
 {
   "id": "warning-paw",
   "title": "Beware of the dog",
-  "category": "signs",
+  "category": "status",
   "tags": ["guard dog", "animals", "wildlife", "pets"],
   "shapes": [
     { "part": "warning-sign" },

@@ -1,7 +1,7 @@
 {
   "id": "container",
   "title": "Container",
-  "category": "data",
+  "category": "logistics",
   "tags": ["image", "shipping container", "deploy", "freight"],
   "shapes": [{ "part": "container" }]
 }

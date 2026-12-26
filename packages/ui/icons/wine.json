@@ -1,7 +1,7 @@
 {
   "id": "wine",
   "title": "Wine",
-  "category": "food",
+  "category": "drinks",
   "tags": ["red wine", "alcohol", "bar", "drink", "restaurant"],
   "shapes": [{ "part": "wine" }]
 }

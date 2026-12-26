@@ -1,7 +1,7 @@
 {
   "id": "warning-school",
   "title": "School ahead",
-  "category": "signs",
+  "category": "status",
   "tags": ["children crossing", "slow down", "pupils", "road sign"],
   "shapes": [
     { "part": "warning-sign" },

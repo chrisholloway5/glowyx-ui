@@ -1,7 +1,7 @@
 {
   "id": "warning-cloud",
   "title": "Weather warning",
-  "category": "signs",
+  "category": "status",
   "tags": ["storm", "severe weather", "forecast", "alert"],
   "shapes": [
     { "part": "warning-sign" },

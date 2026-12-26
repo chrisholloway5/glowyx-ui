@@ -1,7 +1,7 @@
 {
   "id": "beer",
   "title": "Beer",
-  "category": "food",
+  "category": "drinks",
   "tags": ["pub", "bar", "alcohol", "brewery", "drink"],
   "shapes": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "leaf",
   "title": "Leaf",
-  "category": "nature",
+  "category": "plants",
   "tags": ["plant", "eco", "green", "organic", "vegan", "nature"],
   "shapes": [{ "part": "leaf" }]
 }

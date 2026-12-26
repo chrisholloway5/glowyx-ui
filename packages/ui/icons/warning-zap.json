@@ -1,7 +1,7 @@
 {
   "id": "warning-zap",
   "title": "High voltage",
-  "category": "signs",
+  "category": "status",
   "tags": ["electric shock", "danger", "electricity", "power line"],
   "shapes": [
     { "part": "warning-sign" },

@@ -1,7 +1,7 @@
 {
   "id": "piggy-bank",
   "title": "Piggy bank",
-  "category": "business",
+  "category": "payments",
   "tags": ["savings", "save money", "budget", "deposit", "money box"],
   "mirror": true,
   "shapes": [{ "part": "piggy-bank" }]

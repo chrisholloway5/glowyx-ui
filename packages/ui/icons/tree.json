@@ -1,7 +1,7 @@
 {
   "id": "tree",
   "title": "Tree",
-  "category": "nature",
+  "category": "plants",
   "tags": ["forest", "nature", "park", "oak", "environment"],
   "shapes": [{ "part": "tree" }]
 }

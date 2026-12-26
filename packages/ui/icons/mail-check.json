@@ -1,7 +1,7 @@
 {
   "id": "mail-check",
   "title": "Mail with check",
-  "category": "communication",
+  "category": "mail",
   "tags": ["email sent", "verified email", "delivered", "confirmed"],
   "shapes": [
     {

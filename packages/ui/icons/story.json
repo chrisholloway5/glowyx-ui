@@ -1,7 +1,7 @@
 {
   "id": "story",
   "title": "Story",
-  "category": "social",
+  "category": "communication",
   "tags": ["ephemeral post", "24 hours", "highlight", "share"],
   "shapes": [
     { "role": "line", "arc": [12, 12, 9.75, -107, -73], "repeat": [3, 12, 12] },

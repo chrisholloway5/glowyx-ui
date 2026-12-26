@@ -1,7 +1,7 @@
 {
   "id": "tram",
   "title": "Tram",
-  "category": "transport",
+  "category": "rail",
   "tags": ["streetcar", "light rail", "public transport", "transit"],
   "shapes": [{ "part": "tram" }]
 }

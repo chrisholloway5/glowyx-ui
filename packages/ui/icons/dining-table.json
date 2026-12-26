@@ -1,7 +1,7 @@
 {
   "id": "dining-table",
   "title": "Dining table",
-  "category": "home",
+  "category": "furniture",
   "tags": ["dining room", "reservation", "furniture", "eat in"],
   "shapes": [
     {

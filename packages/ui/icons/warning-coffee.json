@@ -1,7 +1,7 @@
 {
   "id": "warning-coffee",
   "title": "Caution, hot",
-  "category": "signs",
+  "category": "status",
   "tags": ["hot drink", "burn", "scald", "cup"],
   "shapes": [
     { "part": "warning-sign" },

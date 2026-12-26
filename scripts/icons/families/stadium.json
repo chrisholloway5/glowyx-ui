@@ -1,7 +1,7 @@
 {
   "id": "stadium",
   "title": "Stadium",
-  "category": "sports",
+  "category": "buildings",
   "names": ["stadium", "arena"],
   "shapes": [{ "part": "stadium" }],
   "badges": [

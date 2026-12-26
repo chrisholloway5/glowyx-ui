@@ -1,7 +1,7 @@
 {
   "id": "gesture-swipe-up",
   "title": "Swipe up",
-  "category": "interface",
+  "category": "gestures",
   "tags": ["gesture", "more", "touch", "story"],
   "shapes": [
     { "role": "line", "line": [5.25, 2.75, 5.25, 12.75] },

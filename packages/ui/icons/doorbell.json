@@ -1,7 +1,7 @@
 {
   "id": "doorbell",
   "title": "Doorbell",
-  "category": "home",
+  "category": "security",
   "tags": ["ring", "visitor", "intercom", "smart home"],
   "shapes": [
     { "role": "body", "rect": [6.75, 2.25, 10.5, 19.5, 3] },

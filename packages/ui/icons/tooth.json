@@ -1,7 +1,7 @@
 {
   "id": "tooth",
   "title": "Tooth",
-  "category": "health",
+  "category": "medicine",
   "tags": ["dentist", "dental", "teeth", "oral care"],
   "shapes": [{ "part": "tooth" }]
 }

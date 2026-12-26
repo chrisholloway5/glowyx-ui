@@ -1,7 +1,7 @@
 {
   "id": "warning-snow",
   "title": "Danger of ice",
-  "category": "signs",
+  "category": "status",
   "tags": ["slippery", "frost", "cold", "winter road"],
   "shapes": [
     { "part": "warning-sign" },

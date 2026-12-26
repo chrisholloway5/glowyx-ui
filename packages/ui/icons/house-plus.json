@@ -1,7 +1,7 @@
 {
   "id": "house-plus",
   "title": "House with plus",
-  "category": "buildings",
+  "category": "home",
   "tags": ["add property", "new listing", "new address", "new home"],
   "shapes": [{ "part": "home-beside" }, { "part": "badge-plus" }]
 }

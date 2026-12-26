@@ -1,7 +1,7 @@
 {
   "id": "package-plus",
   "title": "Package with plus",
-  "category": "commerce",
+  "category": "logistics",
   "tags": ["new shipment", "add product", "create order", "prepare parcel"],
   "shapes": [
     {

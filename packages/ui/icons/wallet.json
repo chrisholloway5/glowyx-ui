@@ -1,7 +1,7 @@
 {
   "id": "wallet",
   "title": "Wallet",
-  "category": "commerce",
+  "category": "payments",
   "tags": ["money", "balance", "payment", "funds", "purse"],
   "shapes": [
     { "role": "body", "rect": [2.25, 3.75, 19.5, 16.5, 3.75] },

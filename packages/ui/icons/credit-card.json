@@ -1,7 +1,7 @@
 {
   "id": "credit-card",
   "title": "Credit card",
-  "category": "commerce",
+  "category": "payments",
   "tags": ["payment", "pay", "debit", "billing", "checkout", "bank card", "payment card"],
   "shapes": [{ "part": "card" }]
 }

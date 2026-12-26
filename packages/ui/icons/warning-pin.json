@@ -1,7 +1,7 @@
 {
   "id": "warning-pin",
   "title": "Danger zone",
-  "category": "signs",
+  "category": "status",
   "tags": ["accident spot", "unsafe area", "avoid", "map warning"],
   "shapes": [
     { "part": "warning-sign" },

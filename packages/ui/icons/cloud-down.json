@@ -1,7 +1,7 @@
 {
   "id": "cloud-down",
   "title": "Cloud download",
-  "category": "connectivity",
+  "category": "cloud",
   "tags": ["download", "get", "restore", "fetch"],
   "shapes": [
     {

@@ -1,7 +1,7 @@
 {
   "id": "house-plant",
   "title": "House plant",
-  "category": "home",
+  "category": "plants",
   "tags": ["potted plant", "decoration", "garden", "green", "pot plant", "indoor plant"],
   "shapes": [
     { "role": "body", "path": "M12 14.25C7 14.25 3.5 11 2.75 6 8 6.25 11.5 9.5 12 14.25z" },

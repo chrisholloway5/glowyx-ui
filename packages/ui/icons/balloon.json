@@ -1,7 +1,7 @@
 {
   "id": "balloon",
   "title": "Balloon",
-  "category": "games",
+  "category": "events",
   "tags": ["party", "birthday", "celebration", "decoration"],
   "shapes": [{ "part": "balloon" }]
 }

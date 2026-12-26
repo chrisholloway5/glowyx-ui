@@ -1,7 +1,7 @@
 {
   "id": "fuel",
   "title": "Fuel pump",
-  "category": "transport",
+  "category": "roads",
   "names": ["petrol", "gas station"],
   "shapes": [{ "part": "fuel" }],
   "badges": [

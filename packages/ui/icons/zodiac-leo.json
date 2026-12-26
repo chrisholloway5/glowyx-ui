@@ -1,7 +1,7 @@
 {
   "id": "zodiac-leo",
   "title": "Leo",
-  "category": "fantasy",
+  "category": "space",
   "tags": ["lion", "august", "star sign", "horoscope"],
   "shapes": [
     { "role": "line", "circle": [6.75, 13.5, 2.25] },

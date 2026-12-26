@@ -1,7 +1,7 @@
 {
   "id": "cloud-alert",
   "title": "Cloud with alert",
-  "category": "connectivity",
+  "category": "cloud",
   "tags": ["sync error", "not saved", "service issue", "warning"],
   "shapes": [
     {

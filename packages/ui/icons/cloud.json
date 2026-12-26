@@ -1,7 +1,7 @@
 {
   "id": "cloud",
   "title": "Cloud",
-  "category": "weather",
+  "category": "cloud",
   "tags": ["sky", "overcast", "storage", "online", "sync", "hosting", "online storage"],
   "shapes": [{ "part": "cloud" }]
 }
