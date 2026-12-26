@@ -7,6 +7,7 @@ import { forwardRef, type RefObject, useEffect, useRef } from "react";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { type PeriodValue, periodOf } from "../../lib/date-periods.js";
 import { growingHeights, PeriodText, usePeriodStepper } from "../../lib/period-stepper-state.js";
+import { runsScript } from "../../lib/script-address.js";
 import { Button, type ButtonProps } from "./button.js";
 import { Calendar, type CalendarProps } from "./calendar.js";
 import { MonthGrid, type MonthGridProps } from "./month-picker.js";
@@ -71,7 +72,8 @@ export const PeriodStepperPicker = forwardRef<HTMLButtonElement, PeriodStepperPi
         stepper.goTo(next, "picker", press);
         // Here is no link that would go there.
         const href = stepper.hrefFor?.(next);
-        if (href !== undefined && !press.defaultPrevented) window.location.assign(href);
+        const leads = href !== undefined && !runsScript(href) && !press.defaultPrevented;
+        if (leads) window.location.assign(href);
       }
       actions.current?.close();
     };

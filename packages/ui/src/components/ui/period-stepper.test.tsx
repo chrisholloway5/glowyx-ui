@@ -687,6 +687,27 @@ describe("the picker", () => {
     await closed();
   });
 
+  it("goes to the address of the month that was pressed, but to none that runs a script", async () => {
+    const onValueChange = vi.fn();
+    // In jsdom such an address runs.
+    const hrefFor = (value: string) =>
+      value === "2026-02" ? "java\nscript:void(document.title='It ran')" : `#archive-${value}`;
+    render(<Picking hrefFor={hrefFor} onValueChange={onValueChange} />);
+    const pick = async (month: RegExp) => {
+      await press(button(/^Change month/));
+      const popup = within(await screen.findByRole("dialog"));
+      await press(popup.getByRole("button", { name: month }));
+      await closed();
+    };
+    await pick(/March 2026/);
+    await waitFor(() => expect(location.hash).toBe("#archive-2026-03"));
+    await pick(/February 2026/);
+    await new Promise((done) => setTimeout(done, 50));
+    expect(document.title).toBe("");
+    expect(onValueChange).toHaveBeenLastCalledWith("2026-02", expect.anything());
+    location.hash = "";
+  });
+
   it("closes at a press on the period that is chosen already", async () => {
     const onValueChange = vi.fn();
     render(<Picking onValueChange={onValueChange} />);
