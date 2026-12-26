@@ -4,8 +4,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { runJob } from "./run-job.ts";
 
-const root = join(import.meta.dirname, "..", "..");
 const script = join(import.meta.dirname, "stage.ts");
 const hash = (name: string, text: string, encoding: "hex" | "base64") =>
   createHash(name).update(text).digest(encoding);
@@ -85,11 +85,16 @@ const tarball = () => join(folder, "glowyx-ui-0.1.0.tgz");
 const expected = ["--tag=v0.1.0", `--integrity=${integrityOf("the package")}`];
 
 describe("stage.ts", () => {
-  it("describes the file and hands on its checksum", () => {
+  it("describes the file and hands on its name and checksums", () => {
     pack("the package");
     const { status, output, summary } = run();
     expect(status).toBe(0);
-    expect(output).toBe(`integrity=${integrityOf("the package")}\n`);
+    expect(output.split("\n")).toEqual([
+      "file=glowyx-ui-0.1.0.tgz",
+      `digest=sha256:${hash("sha256", "the package", "hex")}`,
+      `integrity=${integrityOf("the package")}`,
+      "",
+    ]);
     expect(summary).toContain(hash("sha1", "the package", "hex"));
   });
 
@@ -149,55 +154,12 @@ describe("stage.ts", () => {
   });
 });
 
-/** The bash that GitHub's commands are for. On Windows the first one found may be another system's. */
-function bash(): string {
-  if (process.platform !== "win32") return "bash";
-  const { stdout } = spawnSync("git", ["--exec-path"], { encoding: "utf8" });
-  return join(stdout.trim(), "..", "..", "..", "bin", "bash.exe");
-}
-
-/** Runs the commands of release.yml's stage job as GitHub does, one after the other. */
 function stageJob() {
-  const workflow = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
-  const [, job = ""] = workflow.split(/^ {2}stage:$/m);
-  const known: Record<string, string> = {
+  const known = {
     "github.event.release.tag_name": "v0.1.0",
     "needs.pack.outputs.integrity": integrityOf("the package"),
   };
-  const outcomes: string[] = [];
-  for (const step of job.split(/^ {2}(?=[\w-]+:$)/m)[0]?.split(/^ {6}- /m) ?? []) {
-    const [, command] = /^ {8}run: (.+)$/m.exec(step) ?? [];
-    if (!command) continue;
-    const [, id = ""] = /^id: (.+)$/m.exec(step) ?? [];
-    const [, condition] = /^ {8}if: (.+)$/m.exec(step) ?? [];
-    if (condition) expect(condition).toContain("!cancelled() && steps.npm.outcome != 'skipped'");
-    const runs = condition
-      ? known["steps.npm.outcome"] !== "skipped"
-      : !outcomes.includes("failure");
-    let outcome = "skipped";
-    if (runs) {
-      const variables = Array.from(
-        step.matchAll(/^ {10}(\w+): \$\{\{ (.+) \}\}$/gm),
-        ([, name, value = ""]) => [name, known[value] ?? ""],
-      );
-      // These are the two ways GitHub starts bash: without a name, and with it.
-      const options = step.includes("\n        shell: bash\n")
-        ? ["--noprofile", "--norc", "-eo", "pipefail"]
-        : ["-e"];
-      const { status } = spawnSync(bash(), [...options, "-c", command], {
-        cwd: root,
-        env: { ...environment(), ...Object.fromEntries(variables) },
-        stdio: "ignore",
-      });
-      outcome = status === 0 ? "success" : "failure";
-    }
-    outcomes.push(outcome);
-    known[`steps.${id}.outcome`] = outcome;
-    for (const [, name, value = ""] of left("output").matchAll(/^(\w+)=(.*)$/gm)) {
-      known[`steps.${id}.outputs.${name}`] = value;
-    }
-    rmSync(join(temp, "output"), { force: true });
-  }
+  const outcomes = runJob("stage", known, environment());
   const asked = left("asked.json");
   return { outcomes, summary: left("summary"), asked: asked && JSON.parse(asked) };
 }

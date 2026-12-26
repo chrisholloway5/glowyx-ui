@@ -3,8 +3,8 @@
  * command in release.yml itself, where everybody can see it.
  *
  * `node scripts/release/stage.ts <folder>`, with the folder `package:check -- --out` filled,
- * describes the file and hands on its checksum. Then, in another job:
- * - `... <folder> --check --tag=v0.1.0 --integrity=<that checksum>` lets that file through and no
+ * describes the file and hands on its name and checksums. Then, in another job:
+ * - `... <folder> --check --tag=v0.1.0 --integrity=<its checksum>` lets that file through and no
  *   other, and hands on where it is.
  * - `... <folder> --said=<file with npm's output> --outcome=success` puts what npm said, or why the
  *   staging failed, into plain words.
@@ -53,6 +53,9 @@ else if (values.said !== undefined) report(readFileSync(values.said, "utf8"));
 else describe();
 
 function describe() {
+  setOutput("file", packed.filename);
+  // The provenance names the file by this one, as GitHub looks it up.
+  setOutput("digest", `sha256:${createHash("sha256").update(bytes).digest("hex")}`);
   setOutput("integrity", packed.integrity);
   summarize(
     `## glowyx-ui ${packed.version} is packed and checked\n\nThis is the file that a release stages on npm.\n\n${packedTable(packed)}`,
