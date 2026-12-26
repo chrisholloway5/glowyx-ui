@@ -296,12 +296,12 @@ export const PromptSuggestion = forwardRef<HTMLElement, PromptSuggestionProps>(
           }}
           className={mergeClassName(
             [
-              "m-0 box-border flex min-w-0 flex-1 cursor-pointer select-none border text-start text-foreground",
+              "m-0 box-border flex min-w-0 flex-1 cursor-(--glowyx-cursor-action,pointer) select-none border text-start text-foreground",
               "transition-[color,background-color,border-color,box-shadow] duration-150 motion-reduce:transition-none",
-              "focus-visible:border-ring focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+              "focus-visible:border-ring focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
               "[:where(&:not(:disabled,[data-disabled]))]:active:inset-shadow-[0_0_0_999px_--theme(--color-foreground/8%)]",
               "[:where(&:not(:disabled,[data-disabled]))]:hover:forced-colors:border-[Highlight]",
-              "data-disabled:cursor-not-allowed data-disabled:opacity-50 disabled:cursor-not-allowed disabled:opacity-50",
+              "data-disabled:cursor-(--glowyx-cursor-disabled,not-allowed) data-disabled:opacity-50 disabled:cursor-(--glowyx-cursor-disabled,not-allowed) disabled:opacity-50",
               "forced-colors:data-disabled:border-[GrayText] forced-colors:data-disabled:text-[GrayText] forced-colors:data-disabled:opacity-100",
               "[&_svg]:pointer-events-none [&_svg]:shrink-0",
               variantClasses[variant],

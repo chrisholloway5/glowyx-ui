@@ -262,7 +262,7 @@ export const PageDots = forwardRef<HTMLElement, PageDotsProps>(function PageDots
         onBlur={() => setNear(null)}
         className={cn(
           classes,
-          "cursor-pointer rounded-full border-0 bg-transparent p-0 aria-disabled:cursor-default aria-selected:cursor-default focus-visible:outline-hidden focus-visible:ring-[3px]",
+          "cursor-(--glowyx-cursor-action,pointer) rounded-full border-0 bg-transparent p-0 aria-disabled:cursor-default aria-selected:cursor-default focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px)",
           variant === "line" && "rounded-sm",
           ring,
         )}

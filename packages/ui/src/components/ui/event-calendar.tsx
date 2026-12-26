@@ -917,8 +917,10 @@ export const EventCalendarEvent = forwardRef<HTMLButtonElement, EventCalendarEve
         look === "soft" && "ps-2.5",
         startsBefore && "rounded-s-none",
         endsAfter && "rounded-e-none",
-        isPressed ? "cursor-pointer" : calendar.canEdit(event) && "cursor-grab",
-        "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+        isPressed
+          ? "cursor-(--glowyx-cursor-action,pointer)"
+          : calendar.canEdit(event) && "cursor-grab",
+        "focus-visible:z-10 focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
         "data-dragging:z-20 data-dragging:cursor-grabbing data-dragging:shadow-lg data-pending:opacity-70",
         // Hatched, and dashed for eyes and modes that don't see the hatching.
         "data-refused:bg-[image:repeating-linear-gradient(-45deg,transparent_0_6px,--theme(--color-destructive/30%)_6px_8px)] data-refused:outline-2 data-refused:outline-destructive data-refused:outline-dashed data-refused:-outline-offset-2",

@@ -446,10 +446,10 @@ export type NavRailItemProps = NavRailItemOwnProps &
   Omit<PartProps<"a">, keyof NavRailItemOwnProps | "children">;
 
 const itemClasses = cn(
-  "group/nav-rail-item relative box-border flex w-full min-w-0 shrink-0 cursor-pointer select-none font-medium text-muted-foreground no-underline",
+  "group/nav-rail-item relative box-border flex w-full min-w-0 shrink-0 cursor-(--glowyx-cursor-action,pointer) select-none font-medium text-muted-foreground no-underline",
   "transition-colors duration-150 motion-reduce:transition-none hover:text-foreground aria-expanded:text-foreground [&[aria-current]:not([aria-current=false])]:text-foreground",
   // Inside it: the rail cuts off what is outside.
-  "rounded-md focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring",
+  "rounded-md focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-inset focus-visible:ring-ring",
   "[&_svg:not([class*='size-'])]:size-5.5 [&_svg]:pointer-events-none [&_svg]:shrink-0",
 );
 

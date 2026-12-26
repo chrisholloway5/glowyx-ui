@@ -222,7 +222,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadialBarChart(
           : {})}
         className={cn(
           canPick &&
-            "group/label min-h-6 min-w-6 cursor-pointer rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
+            "group/label min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
           className,
         )}
         style={
@@ -335,7 +335,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function RadialBarChart(
                   data-dimmed={dimmed ? "" : undefined}
                   className={cn(
                     "transition-opacity duration-150 data-dimmed:opacity-35 motion-reduce:transition-none",
-                    canPick && "cursor-pointer",
+                    canPick && "cursor-(--glowyx-cursor-action,pointer)",
                   )}
                   onClick={canPick ? () => pick(ringId) : undefined}
                 >

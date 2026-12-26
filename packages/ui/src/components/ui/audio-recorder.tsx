@@ -544,7 +544,7 @@ export const AudioRecorder = forwardRef<HTMLElement, AudioRecorderProps>(functio
           tabIndex={-1}
           data-slot="audio-recorder-done"
           className={cn(
-            "flex items-center gap-2 rounded-sm font-medium text-sm focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring",
+            "flex items-center gap-2 rounded-sm font-medium text-sm focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-ring",
             text,
           )}
         >

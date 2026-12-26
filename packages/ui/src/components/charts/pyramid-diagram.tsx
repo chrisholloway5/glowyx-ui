@@ -220,7 +220,7 @@ export const PyramidDiagram = forwardRef<HTMLElement, PyramidDiagramProps>(funct
                   d={path}
                   className={cn(
                     "fill-(--chart-color) transition-opacity duration-150 data-dimmed:opacity-35 motion-reduce:transition-none forced-colors:fill-[Canvas] forced-colors:stroke-[CanvasText]",
-                    canPick && "cursor-pointer",
+                    canPick && "cursor-(--glowyx-cursor-action,pointer)",
                   )}
                   style={colorOf(lookOf(i).color)}
                   onClick={canPick ? () => pick(id) : undefined}
@@ -321,7 +321,7 @@ export const PyramidDiagram = forwardRef<HTMLElement, PyramidDiagramProps>(funct
                   className={cn(
                     "wrap-break-word min-w-0",
                     canPick &&
-                      "group/label pointer-events-auto min-h-6 min-w-6 cursor-pointer rounded-sm [text-align:inherit] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-current",
+                      "group/label pointer-events-auto min-h-6 min-w-6 cursor-(--glowyx-cursor-action,pointer) rounded-sm [text-align:inherit] focus-visible:outline-hidden focus-visible:ring-(length:--glowyx-ring-width,3px) focus-visible:ring-current",
                   )}
                 >
                   <span

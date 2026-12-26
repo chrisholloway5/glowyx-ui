@@ -247,7 +247,7 @@ function Openers({ opens }: { opens: readonly boolean[] }) {
         key={row}
         data-slot={`${slot}-opener`}
         aria-hidden="true"
-        className="pointer-events-auto absolute cursor-pointer"
+        className="pointer-events-auto absolute cursor-(--glowyx-cursor-action,pointer)"
         style={
           level
             ? { top: start, height: size, left: "calc(-1 * var(--chart-gutter))", right: 0 }

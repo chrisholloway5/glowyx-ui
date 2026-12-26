@@ -508,7 +508,7 @@ function Labels({
             dir="ltr"
             className={cn(
               "absolute flex w-max -translate-y-1/2 items-center gap-1.5 text-foreground leading-4",
-              pick && "cursor-pointer",
+              pick && "cursor-(--glowyx-cursor-action,pointer)",
               kept.has(i) ? "pointer-events-auto" : "invisible",
               end
                 ? "left-full max-w-(--glowyx-slope-chart-end) pl-2.5"

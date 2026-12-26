@@ -322,7 +322,7 @@ const Chart = forwardRef<HTMLElement, ErasedProps>(function ShareBar(
               className={cn(
                 "@container relative flex min-w-1 basis-0 items-center justify-center overflow-hidden",
                 ends,
-                canPick && "cursor-pointer",
+                canPick && "cursor-(--glowyx-cursor-action,pointer)",
               )}
               style={grow(i)}
               onClick={canPick ? () => pick(id) : undefined}
