@@ -168,7 +168,7 @@ export default {
 }`,
   clientUsage: true,
   size: {
-    limit: 5600,
+    limit: 5900,
     why: "Dragging in two directions, the rules for a place, the menu, the keys and the folding of branches are all in the one component.",
   },
   examples: ["sortable-tree-menu", "sortable-tree-with-fields", "sortable-tree-rules"],
@@ -203,6 +203,11 @@ export default {
       id: "fields",
       title: "What is typed in a row",
       text: "Among its siblings a row keeps its element, and all that is typed or played in it. In another branch it is a new element: keep what it holds in your own state.",
+    },
+    {
+      id: "many",
+      title: "Many rows",
+      text: "Only the rows in which something changes are drawn again, so a drag stays quick with 1,000 of them. When your own component is drawn, all are, unless `children` is the same function as before: keep it outside of your component, or in `useCallback`.",
     },
     {
       id: "arrange",
