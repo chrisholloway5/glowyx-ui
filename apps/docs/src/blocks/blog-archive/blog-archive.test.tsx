@@ -1,0 +1,86 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { testSectionContract } from "../../../../../packages/ui/test/section-contract";
+import { BlogArchive } from "./blog-archive";
+import * as data from "./blog-archive-data";
+
+const years = Array.from({ length: 11 }, (_, at) => `year-${2016 + at}`);
+
+testSectionContract(BlogArchive, {
+  level: 1,
+  optional: { description: null, topics: [], gaps: {} },
+  data,
+  addresses: years,
+  later: [data.labels.none, data.labels.clear],
+});
+
+afterEach(() => {
+  // What was typed last is still on its way into the address.
+  fireEvent.click(document.body);
+  cleanup();
+  window.history.replaceState(null, "", "/");
+});
+const about = [{ id: "boats", name: "Boats", href: "#boats" }];
+const one = (published: string, title: string): data.ArchivePiece => ({
+  id: title,
+  href: `#${title}`,
+  title,
+  published,
+  topics: about,
+});
+const heads = (level: number) =>
+  screen.getAllByRole("heading", { level }).map((heading) => heading.textContent);
+
+describe("BlogArchive", () => {
+  it("keeps every piece in its year and its month, in every zone", () => {
+    render(
+      <BlogArchive
+        gaps={{}}
+        pieces={[
+          one("2019-01-01", "New Year"),
+          one("2018-12-31", "Old Year"),
+          one("2018-03-02", "March"),
+        ]}
+      />,
+    );
+    expect(heads(2)).toEqual(["2019", "2018"]);
+    // No month without a piece.
+    expect(heads(3)).toEqual(["January", "December", "March"]);
+    const newest = screen.getByRole("region", { name: "2019" });
+    expect(within(newest).getByRole("listitem").textContent).toContain("New Year");
+    expect(newest.querySelector("time")?.dateTime).toBe("2019-01-01");
+  });
+
+  it("says why a year is empty, and doesn't mention one of which nothing is known", () => {
+    const pieces = [one("2021-03-07", "We are back"), one("2018-12-15", "The highest water")];
+    render(<BlogArchive pieces={pieces} />);
+    expect(heads(2)).toEqual(["2021", "2020", "2018"]);
+    expect(screen.getByText(data.gaps["2020"] as string)).toBeTruthy();
+  });
+
+  it("finds words in the titles, and leaves out the years without one", () => {
+    render(<BlogArchive />);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "boat kitchen" } });
+    expect(screen.getByText("1 piece", { selector: "[role=status]" })).toBeTruthy();
+    expect(heads(2)).toEqual(["2025"]);
+    expect(screen.getByRole("link", { name: "A boat in the kitchen" })).toBeTruthy();
+    // The years stay where they are, and only one of them still leads anywhere.
+    const nav = screen.getByRole("navigation", { name: "Years" });
+    expect(within(nav).getAllByRole("listitem")).toHaveLength(11);
+    expect(within(nav).getAllByRole("link")).toHaveLength(1);
+  });
+
+  it("shows one subject, and everything again", () => {
+    render(<BlogArchive />);
+    const all = document.querySelectorAll("main time, time").length;
+    expect(all).toBe(data.pieces.length);
+    fireEvent.click(screen.getByRole("radio", { name: "Books" }));
+    const books = data.pieces.filter(({ topics }) => topics[0]?.id === "books").length;
+    expect(document.querySelectorAll("time")).toHaveLength(books);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zebra" } });
+    expect(screen.getByText(data.labels.none, { selector: "[role=status]" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: data.labels.clear }));
+    expect(document.querySelectorAll("time")).toHaveLength(all);
+  });
+});
