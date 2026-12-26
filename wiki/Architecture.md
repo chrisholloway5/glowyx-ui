@@ -92,7 +92,7 @@ Nobody draws it by hand. `npm run figma:kit` opens the table of variants of ever
 - **Which variable a colour came from** is found out by dyeing: every variable gets a value that nothing else has, the page is read again, and what comes out names the variable.
 - **The plugin** (`apps/figma/src/`) makes variables, styles, icons and component sets. It marks what it makes, so a second run changes the same layers and leaves a designer's own alone. It has no access to the network.
 - **A stand-in for Figma** (`scripts/figma/stand-in/`) refuses what Figma refuses, such as text in a font that isn't loaded. The tests run the plugin in it, and `npm run figma:check` draws a picture of what the plugin made and lays it beside one of the real component, by day and by night.
-- What Figma can't show, such as a canvas or a mask, is left out, and the script says why.
+- What Figma can't show, such as a canvas or a video, is left out, and the script says why.
 
 It isn't a part of the npm package. [Figma kit](https://glowyx-ui.com/docs/figma-kit/) is the page for designers.
 
