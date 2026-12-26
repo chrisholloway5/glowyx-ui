@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-sparkle",
+  "title": "Briefcase with spark",
+  "category": "business",
+  "tags": [
+    "job with ai",
+    "generate job",
+    "smart job",
+    "magic job",
+    "portfolio with ai",
+    "generate portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-sparkle" }]
+}

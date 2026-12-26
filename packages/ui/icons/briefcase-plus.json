@@ -1,0 +1,7 @@
+{
+  "id": "briefcase-plus",
+  "title": "Briefcase with plus",
+  "category": "business",
+  "tags": ["add job", "new job", "create job", "extra job", "add portfolio", "new portfolio"],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-plus" }]
+}

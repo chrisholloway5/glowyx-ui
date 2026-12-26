@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-minus",
+  "title": "Briefcase with minus",
+  "category": "business",
+  "tags": [
+    "remove job",
+    "take away job",
+    "fewer job",
+    "less job",
+    "remove portfolio",
+    "take away portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-minus" }]
+}

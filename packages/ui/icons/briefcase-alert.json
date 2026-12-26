@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-alert",
+  "title": "Briefcase with alert",
+  "category": "business",
+  "tags": [
+    "job warning",
+    "job problem",
+    "job error",
+    "check job",
+    "portfolio warning",
+    "portfolio problem"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-alert" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-x",
+  "title": "Briefcase with cross",
+  "category": "business",
+  "tags": [
+    "delete job",
+    "cancel job",
+    "job failed",
+    "close job",
+    "delete portfolio",
+    "cancel portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-cross" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "briefcase-star",
+  "title": "Briefcase with star",
+  "category": "business",
+  "tags": [
+    "favorite job",
+    "featured job",
+    "best job",
+    "rate job",
+    "favorite portfolio",
+    "featured portfolio"
+  ],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-star" }]
+}

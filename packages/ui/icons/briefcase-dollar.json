@@ -1,0 +1,7 @@
+{
+  "id": "briefcase-dollar",
+  "title": "Briefcase with dollar sign",
+  "category": "business",
+  "tags": ["job price", "job cost", "paid job", "job payment", "portfolio price", "portfolio cost"],
+  "shapes": [{ "part": "briefcase-beside" }, { "part": "badge-dollar" }]
+}

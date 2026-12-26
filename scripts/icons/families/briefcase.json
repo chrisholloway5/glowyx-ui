@@ -1,0 +1,28 @@
+{
+  "id": "briefcase",
+  "title": "Briefcase",
+  "category": "business",
+  "names": ["job", "portfolio"],
+  "shapes": [{ "part": "briefcase-beside" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "pencil",
+    "minus",
+    "question",
+    "info",
+    "clock",
+    "home",
+    "user",
+    "medical",
+    "star",
+    "dollar",
+    "lock",
+    "code",
+    "share",
+    "sparkle",
+    "down"
+  ]
+}
