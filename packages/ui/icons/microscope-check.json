@@ -1,0 +1,14 @@
+{
+  "id": "microscope-check",
+  "title": "Microscope with check",
+  "category": "science",
+  "tags": [
+    "microscope done",
+    "approved microscope",
+    "confirmed microscope",
+    "microscope complete",
+    "research done",
+    "approved research"
+  ],
+  "shapes": [{ "part": "microscope-beside" }, { "part": "badge-check" }]
+}
