@@ -124,9 +124,9 @@ export default async function ArticleRoute(props: Props) {
       >
         <Updates updates={updates} />
         <Blocks blocks={blocks} notes={notes} />
-        <p className="hidden text-sm print:block">
+        <div className="hidden text-sm print:block">
           {words.printed(paper.name, new URL(href, paper.url).href)}
-        </p>
+        </div>
       </ArticlePage>
       <ArticleAuthor
         authors={authors.flatMap(({ id: writer }) => {
