@@ -133,6 +133,14 @@ export interface TableEntry<Row> {
   depth?: number | undefined;
 }
 
+/** What a feature's `body` tells of an entry that it draws while others aren't in the page. */
+export interface TablePlace {
+  /** The entry's place among all of them, from 0. A screen reader hears of it. */
+  index: number;
+  /** Gets the entry's element. */
+  ref?: ((element: Element | null) => void) | undefined;
+}
+
 /**
  * An addition to a table, such as groups or panels below the rows. A plain object: the table calls
  * what is in it at fixed places, for each feature in turn.
@@ -161,9 +169,14 @@ export interface TableFeature<Row, Table extends TableSnapshot<Row> = TableSnaps
   /** Draws the body in another way, such as a `tbody` for each group. `draw` draws one entry. */
   body?(
     entries: readonly TableEntry<Row>[],
-    draw: (entry: TableEntry<Row>) => ReactNode,
+    draw: (entry: TableEntry<Row>, place?: TablePlace) => ReactNode,
+    table: Table,
   ): ReactNode;
-  tableProps?(table: Table): TableHTMLAttributes<HTMLTableElement> | undefined;
+  /** Attributes of the `table`. An `aria-rowcount` counts the entries: those of the header are added to it. */
+  tableProps?(
+    table: Table,
+    entries: readonly TableEntry<Row>[],
+  ): TableHTMLAttributes<HTMLTableElement> | undefined;
 }
 
 export interface TableTextOptions {
@@ -190,9 +203,46 @@ export const defaultTableState: DataTableState = {
 
 // ---- Columns.
 
+/** What stands above each column that is drawn: the columns it belongs to, the outermost first. */
+export function columnGroups<Row>(
+  columns: readonly DataColumn<Row>[],
+  above: readonly DataColumn<Row>[] = [],
+): Map<string, readonly DataColumn<Row>[]> {
+  return new Map(
+    columns.flatMap((column) =>
+      column.columns
+        ? [...columnGroups(column.columns, [...above, column])]
+        : [[column.id, above] as const],
+    ),
+  );
+}
+
 /** The columns that have cells, in order: of those with columns below them, only these. */
 export function leafColumns<Row>(columns: readonly DataColumn<Row>[]): DataColumn<Row>[] {
   return columns.flatMap((column) => (column.columns ? leafColumns(column.columns) : [column]));
+}
+
+/**
+ * All columns in the order they stand in, hidden ones too: those pinned to the start, the others as
+ * people have arranged them, and those pinned to the end.
+ */
+export function arrangeColumns<Row>(
+  columns: readonly DataColumn<Row>[],
+  { order, pinned }: Pick<DataTableState, "order" | "pinned">,
+): Record<"start" | "middle" | "end", DataColumn<Row>[]> {
+  const leaves = leafColumns(columns);
+  const find = (id: string) => leaves.filter((column) => column.id === id).slice(0, 1);
+  const arranged = [...new Set(order)].flatMap(find);
+  leaves.forEach((column, i) => {
+    if (arranged.includes(column)) return;
+    // A column that came later stands behind the one that it follows by itself.
+    const before = leaves[i - 1];
+    arranged.splice(before ? arranged.indexOf(before) + 1 : 0, 0, column);
+  });
+  const start = [...new Set(pinned.start)].flatMap(find);
+  const end = [...new Set(pinned.end)].flatMap(find).filter((column) => !start.includes(column));
+  const middle = arranged.filter((column) => !start.includes(column) && !end.includes(column));
+  return { start, middle, end };
 }
 
 /** The plain name of a column, for a button, a menu or a message. */

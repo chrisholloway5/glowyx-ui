@@ -1,7 +1,9 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import {
+  arrangeColumns,
   columnField,
+  columnGroups,
   columnLabel,
   compareValues,
   type DataColumn,
@@ -270,6 +272,36 @@ describe("columns", () => {
     expect(columnLabel({ id: "total", header: "Total" })).toBe("Total");
     expect(columnLabel({ id: "total", header: "Total", label: "Amount" })).toBe("Amount");
     expect(columnLabel({ id: "total", header: createElement("b") })).toBe("total");
+  });
+
+  it("know what stands above them", () => {
+    const groups = columnGroups([
+      { id: "a", header: "A" },
+      {
+        id: "year",
+        header: "2026",
+        columns: [{ id: "q1", header: "Q1", columns: [{ id: "jan", header: "January" }] }],
+      },
+    ]);
+    expect([...groups].map(([id, above]) => [id, ...above.map((each) => each.id)])).toEqual([
+      ["a"],
+      ["jan", "year", "q1"],
+    ]);
+  });
+
+  it("stand in three parts, hidden ones too, and a new one beside the one it follows", () => {
+    const ids = (order: string[], start: string[], end: string[]) =>
+      Object.values(arrangeColumns(columns, { order, pinned: { start, end } })).map((part) =>
+        part.map(({ id }) => id),
+      );
+    const all = leafColumns(columns).map(({ id }) => id);
+    expect(ids([], [], [])).toEqual([[], all, []]);
+    const [start, middle, end] = ids(["status", "id"], ["total", "nobody"], ["total", "id"]);
+    expect(start).toEqual(["total"]);
+    expect(end).toEqual(["id"]);
+    expect(middle?.[0]).toBe("status");
+    // It isn't in the order, and belongs behind "id", which stands last.
+    expect(middle?.at(-1)).toBe("customer");
   });
 
   it("finds the columns with cells", () => {
