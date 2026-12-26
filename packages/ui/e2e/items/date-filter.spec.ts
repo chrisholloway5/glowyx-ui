@@ -4,7 +4,8 @@ import { fixture } from "../support.js";
 const open = fixture("../items/date-filter.fixture");
 
 const trigger = (page: Page) => page.getByRole("button", { name: /^Created/ });
-const condition = (page: Page) => page.getByRole("combobox", { name: "Condition" });
+const form = (page: Page) => page.getByRole("dialog", { name: "Created" });
+const condition = (page: Page) => form(page).getByRole("combobox", { name: "Condition" });
 
 test("by keyboard: another condition, its date, Enter, and back on the button", {
   tag: "@engines",
@@ -19,7 +20,9 @@ test("by keyboard: another condition, its date, Enter, and back on the button", 
   await page.keyboard.press("Enter");
   // The focus stays on the condition, and the date is still there.
   await expect(condition(page)).toBeFocused();
-  await expect(page.locator("[data-slot=date-filter-matches]")).toHaveText("From 25 December 2026");
+  await expect(form(page).locator("[data-slot=date-filter-matches]")).toHaveText(
+    "From 25 December 2026",
+  );
   await page.keyboard.press("Tab");
   await page.keyboard.type("20");
   await page.keyboard.press("Enter");
@@ -72,4 +75,15 @@ test("a condition too long for its place is cut, and the button to clear it stay
   expect((at?.x ?? 0) + (at?.width ?? 0)).toBeLessThanOrEqual(right);
   await clear.click();
   await expect(page.getByRole("button", { name: "Shipped: any" })).toBeFocused();
+});
+
+test("in a side panel all of the longest amount shows, and its unit", { tag: "@engines" }, async ({
+  page,
+}) => {
+  await open(page);
+  const panel = page.getByTestId("panel");
+  const cut = (el: Element) => el.scrollWidth - el.clientWidth;
+  expect(await panel.getByRole("textbox", { name: "Number" }).evaluate(cut)).toBe(0);
+  expect(await panel.locator("[data-slot=select-value]").nth(1).evaluate(cut)).toBe(0);
+  expect(await panel.evaluate(cut)).toBe(0);
 });

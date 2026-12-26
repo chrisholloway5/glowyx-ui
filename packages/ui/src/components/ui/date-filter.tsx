@@ -379,10 +379,11 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
           />
         )}
         {(operator === "last" || operator === "next" || operator === "older") && (
-          <div data-slot="date-filter-period" className="flex gap-2">
+          // Below each other in a narrow panel, where the amount would be cut.
+          <div data-slot="date-filter-period" className="flex flex-wrap gap-2">
             <NumberField
               {...shared}
-              className="min-w-0 flex-1"
+              className="min-w-[min(8rem,100%)] flex-1"
               aria-label={words.amount ?? english.amount}
               aria-invalid={isWrong || undefined}
               aria-describedby={describedBy}
@@ -399,7 +400,7 @@ export const DateFilterContent = forwardRef<HTMLDivElement, DateFilterContentPro
             >
               <SelectTrigger
                 size={size}
-                className="min-w-0 flex-1"
+                className="w-auto min-w-[min(7rem,100%)] flex-1"
                 aria-label={words.unit ?? english.unit}
               >
                 <SelectValue />
