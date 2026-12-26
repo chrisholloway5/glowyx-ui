@@ -64,7 +64,7 @@ export interface GoodsShelfOwnProps {
   sizes: readonly (GoodsShelfSize | null | undefined)[];
   /** How high the boards stand above each other, and how many goods find room on one. Default `"md"`. */
   size?: "sm" | "md" | "lg" | undefined;
-  /** Leaves the end of a board free that isn't full, or spreads what is there over all of it. Default `"start"`. */
+  /** Leaves the end of a board free that isn't full, or spreads what is there over whole boards. Default `"start"`. */
   arrange?: "start" | "spread" | undefined;
   /** A GoodsShelfItem for each, with a `key`. */
   children?: ReactNode | undefined;
@@ -79,7 +79,29 @@ const roomFor = {
 };
 
 // Two beside each other on a phone, and one where the text is so large that two would have no room.
-const column = "minmax(min(100%,max(6.5rem,min(50%,var(--goods-shelf-column)))),1fr)";
+const least = "max(6.5rem,min(50%,var(--goods-shelf-column)))";
+const tracks = (kind: "fill" | "fit", width: string) =>
+  `repeat(auto-${kind},minmax(min(100%,${width}),1fr))`;
+
+/**
+ * All on one board where they fit, else half of them or a third, so that no thing stands alone on the
+ * last one: the width of a column is that of the first number of columns that has room.
+ */
+function spread(count: number): string {
+  const [last = 1, ...more] = [count, Math.ceil(count / 2), Math.ceil(count / 3)]
+    .filter((columns, at, all) => columns > 1 && all.indexOf(columns) === at)
+    .reverse();
+  // A little less than its share, or a browser that rounds up finds room for one less.
+  const share = (columns: number) => `99.9%/${columns}`;
+  return tracks(
+    "fit",
+    more.reduce(
+      (narrower, columns) =>
+        `max(${share(columns)},min((${columns}*${least} - 100%)*9999,${narrower}))`,
+      `max(${share(last)},${least})`,
+    ),
+  );
+}
 
 /**
  * Goods on boards that run from edge to edge, each as large beside the others as it is in life. The wall
@@ -106,7 +128,8 @@ export const GoodsShelf = forwardRef<HTMLElement, GoodsShelfProps>(function Good
       style: {
         "--goods-shelf-tallest": scale.tallest,
         "--goods-shelf-widest": scale.widest,
-        "--goods-shelf-columns": `repeat(${arrange === "spread" ? "auto-fit" : "auto-fill"},${column})`,
+        "--goods-shelf-columns":
+          arrange === "spread" ? spread(sizes.length) : tracks("fill", least),
         ...style,
       } as CSSProperties,
     },

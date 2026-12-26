@@ -19,7 +19,7 @@ const props: PropDocs<GoodsShelfOwnProps> = {
     type: '"start" | "spread"',
     default: '"start"',
     description:
-      "Leaves the end of a board free that isn't full, or spreads what is there over all of it, for one board with a few things.",
+      "start leaves the end of a board free that isn't full. spread sets a few things on one board, or on two or three that are equally full.",
   },
   children: {
     type: "ReactNode",
