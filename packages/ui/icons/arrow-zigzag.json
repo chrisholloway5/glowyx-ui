@@ -1,6 +1,6 @@
 {
   "id": "arrow-zigzag",
-  "title": "Arrow zigzag",
+  "title": "Zigzag arrow",
   "category": "arrows",
   "tags": ["jagged", "bounce", "direction", "path"],
   "mirror": true,

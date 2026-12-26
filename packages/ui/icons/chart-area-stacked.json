@@ -1,6 +1,6 @@
 {
   "id": "chart-area-stacked",
-  "title": "Chart area stacked",
+  "title": "Stacked area chart",
   "category": "charts",
   "tags": ["layers", "composition", "trend", "graph"],
   "shapes": [

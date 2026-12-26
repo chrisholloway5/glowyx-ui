@@ -1,6 +1,6 @@
 {
   "id": "video-3d",
-  "title": "Video 3D",
+  "title": "3D video",
   "category": "video",
   "tags": ["stereo", "depth", "cinema", "glasses"],
   "shapes": [

@@ -1,6 +1,6 @@
 {
   "id": "drag-drop",
-  "title": "Drag drop",
+  "title": "Drag and drop",
   "category": "interface",
   "tags": ["move item", "arrange", "kanban", "upload"],
   "shapes": [

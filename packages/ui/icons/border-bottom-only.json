@@ -1,6 +1,6 @@
 {
   "id": "border-bottom-only",
-  "title": "Border bottom",
+  "title": "Bottom border",
   "category": "layout",
   "tags": ["line below", "cells", "table lines", "edge"],
   "shapes": [

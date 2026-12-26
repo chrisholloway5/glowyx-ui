@@ -1,6 +1,6 @@
 {
   "id": "row-add",
-  "title": "Row add",
+  "title": "Add row",
   "category": "layout",
   "tags": ["table", "insert row", "below", "cells"],
   "shapes": [

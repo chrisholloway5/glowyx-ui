@@ -1,6 +1,6 @@
 {
   "id": "border-left-only",
-  "title": "Border left",
+  "title": "Left border",
   "category": "layout",
   "tags": ["line at left", "cells", "table lines", "edge"],
   "shapes": [

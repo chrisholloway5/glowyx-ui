@@ -1,6 +1,6 @@
 {
   "id": "border-none",
-  "title": "Border none",
+  "title": "No border",
   "category": "layout",
   "tags": ["no lines", "cells", "table", "clear"],
   "shapes": [

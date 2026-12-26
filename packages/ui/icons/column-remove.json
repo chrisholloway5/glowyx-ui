@@ -1,6 +1,6 @@
 {
   "id": "column-remove",
-  "title": "Column remove",
+  "title": "Remove column",
   "category": "layout",
   "tags": ["table", "delete column", "cells", "edit"],
   "shapes": [

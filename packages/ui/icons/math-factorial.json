@@ -1,6 +1,6 @@
 {
   "id": "math-factorial",
-  "title": "Math factorial",
+  "title": "Factorial",
   "category": "math",
   "tags": ["sign", "product", "calculate", "n"],
   "shapes": [

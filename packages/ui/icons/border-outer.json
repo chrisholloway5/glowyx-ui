@@ -1,6 +1,6 @@
 {
   "id": "border-outer",
-  "title": "Border outer",
+  "title": "Outer border",
   "category": "layout",
   "tags": ["frame only", "cells", "table lines", "outline"],
   "shapes": [

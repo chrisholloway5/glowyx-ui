@@ -1,6 +1,6 @@
 {
   "id": "tab-new",
-  "title": "Tab new",
+  "title": "New tab",
   "category": "interface",
   "tags": ["open tab", "browser", "add", "page"],
   "mirror": true,

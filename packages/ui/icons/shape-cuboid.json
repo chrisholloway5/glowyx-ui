@@ -1,6 +1,6 @@
 {
   "id": "shape-cuboid",
-  "title": "Shape cuboid",
+  "title": "Cuboid",
   "category": "shapes",
   "tags": ["3d", "block", "geometry", "solid", "deployment node"],
   "shapes": [

@@ -1,6 +1,6 @@
 {
   "id": "quote-block",
-  "title": "Quote block",
+  "title": "Block quote",
   "category": "text",
   "tags": ["citation", "testimonial", "editor", "indent"],
   "mirror": true,

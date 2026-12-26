@@ -1,6 +1,6 @@
 {
   "id": "dry-clean-none",
-  "title": "Dry clean none",
+  "title": "Do not dry clean",
   "category": "cleaning",
   "tags": ["not dry cleaned", "laundry", "label", "care"],
   "shapes": [{ "role": "body", "circle": [12, 12, 8.25] }, { "part": "slash" }]

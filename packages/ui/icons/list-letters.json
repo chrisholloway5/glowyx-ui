@@ -1,6 +1,6 @@
 {
   "id": "list-letters",
-  "title": "List letters",
+  "title": "Lettered list",
   "category": "text",
   "tags": ["ordered", "a b c", "editor", "format"],
   "mirror": true,

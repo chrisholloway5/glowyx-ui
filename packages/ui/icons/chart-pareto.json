@@ -1,6 +1,6 @@
 {
   "id": "chart-pareto",
-  "title": "Chart pareto",
+  "title": "Pareto chart",
   "category": "charts",
   "tags": ["80 20", "cause", "quality", "graph"],
   "shapes": [

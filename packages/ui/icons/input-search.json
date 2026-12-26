@@ -1,6 +1,6 @@
 {
   "id": "input-search",
-  "title": "Input search",
+  "title": "Search field",
   "category": "interface",
   "tags": ["find", "query", "search bar", "filter"],
   "mirror": true,

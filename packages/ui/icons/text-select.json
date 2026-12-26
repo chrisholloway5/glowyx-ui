@@ -1,6 +1,6 @@
 {
   "id": "text-select",
-  "title": "Text select",
+  "title": "Select text",
   "category": "text",
   "tags": ["highlight", "copy", "mark", "cursor"],
   "shapes": [
