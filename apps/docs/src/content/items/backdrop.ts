@@ -158,4 +158,13 @@ export default {
     'Screen readers pass over the layers, so say in words what a picture tells. Make it a section with a name if it is a part of the page of its own: `render={<section aria-labelledby="…" />}`. Muted words keep a contrast of 4.5:1 over each of our effects in its quiet zone; over a picture put them on a panel. What moves needs a way to stop it: BackdropPause, or one button for the whole page.',
   motion:
     "Only its effects move, and they wait while nobody sees them. With reduced motion they stand still.",
+  variables: [
+    {
+      name: "--glowyx-backdrop-panel-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 1.25)",
+      description: "The corner of the panel of glass.",
+      part: "backdrop-content",
+    },
+  ],
 } as const satisfies Item;

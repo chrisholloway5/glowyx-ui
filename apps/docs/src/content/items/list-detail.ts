@@ -205,4 +205,25 @@ export default {
     "The two parts are regions, so give each a `label`. In a narrow box the hidden one is out of reach for everybody. Opening an entry there moves the focus to its first heading, which is then read out, so begin each entry with one. Back returns the focus to the entry people came from, or to the marked one or the list when that has gone. Beside each other nothing takes the focus away from the list. Mark the chosen entry with `aria-current`.",
   motion:
     "In a narrow box the entry slides in from the end over 200 ms while the list moves a little, and out again. A page that opens with an entry shows it at once, and resizing never slides. With reduced motion nothing does.",
+  variables: [
+    {
+      name: "--glowyx-list-detail-radius",
+      type: "radius",
+      default: "var(--glowyx-radius-card, calc(var(--radius) * 1.25))",
+      description: "The corner of a card.",
+      part: ["list-detail-list-pane", "list-detail-content-pane"],
+    },
+    {
+      name: "--glowyx-list-detail-gap",
+      default: "0.5rem",
+      description: "The space between two cards.",
+      part: "list-detail-track",
+    },
+    {
+      name: "--glowyx-list-detail-aside-width",
+      default: "18rem",
+      description: "How wide the third column is.",
+      part: "list-detail-aside",
+    },
+  ],
 } as const satisfies Item;

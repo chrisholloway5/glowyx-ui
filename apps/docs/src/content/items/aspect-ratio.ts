@@ -92,4 +92,12 @@ export default {
   },
   accessibility:
     'It has no role of its own. The picture inside brings its `alt`, and a frame its `title`. While a picture loads, or when it fails, its alternative text wraps inside the box. Words over a picture need a shade behind them, as in the example, since nobody can promise the contrast of a photograph. As a link, with `render={<a href="…" />}`, it shows its focus ring outside the clipped corners.',
+  variables: [
+    {
+      name: "--glowyx-aspect-ratio-radius",
+      type: "radius",
+      default: "calc(var(--radius) * 0.875)",
+      description: "The corner.",
+    },
+  ],
 } as const satisfies Item;

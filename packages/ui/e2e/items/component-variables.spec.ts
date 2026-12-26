@@ -245,6 +245,10 @@ const opens: Readonly<
   ],
   "mobile-nav": ["mobile-nav-basic", press],
   "model-picker": ["model-picker-basic", press],
+  "resizable-panels": [
+    "resizable-panels-basic",
+    (page) => page.locator("[data-slot=resizable-handle]").first().hover(),
+  ],
   "setup-checklist": ["setup-checklist-floating", press],
   // The keys go to the first action at once.
   "speed-dial": ["speed-dial-basic", (page) => page.locator("[aria-haspopup]").press("Enter")],

@@ -174,7 +174,7 @@ const variants = {
   surface:
     "before:pointer-events-none before:absolute before:inset-x-0 before:-z-1 before:border-border before:bg-background/92 before:opacity-0 before:backdrop-blur-md before:transition-opacity before:duration-150 data-stuck:before:opacity-100 motion-reduce:before:transition-none forced-colors:before:bg-[Canvas]",
   floating: cn(
-    "rounded-[calc(var(--radius)*1.5)] border border-border bg-popover text-popover-foreground [--glowyx-sticky-bar-clear:0.75rem]",
+    "rounded-(--glowyx-sticky-bar-radius,calc(var(--radius)*1.5)) border border-border bg-popover text-popover-foreground [--glowyx-sticky-bar-clear:0.75rem]",
     popupClasses.shadow,
   ),
 };

@@ -126,7 +126,7 @@ const panels = {
     "forced-colors:before:hidden",
   ].join(" "),
   glass:
-    "rounded-xl border border-border bg-popover/75 p-6 text-popover-foreground backdrop-blur-md sm:p-8",
+    "rounded-(--glowyx-backdrop-panel-radius,--theme(--radius-xl)) border border-border bg-popover/75 p-6 text-popover-foreground backdrop-blur-md sm:p-8",
 } as const;
 
 /**
