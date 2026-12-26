@@ -174,9 +174,12 @@ export interface ShippingOptionsOwnProps extends Pick<MoneySettings, "currency">
 export type ShippingOptionsProps = ShippingOptionsOwnProps &
   Omit<HTMLAttributes<HTMLDivElement>, keyof ShippingOptionsOwnProps>;
 
-interface Shared
-  extends Required<Pick<ShippingOptionsOwnProps, "variant" | "size">>,
-    Pick<ShippingOptionsOwnProps, "currency" | "locale"> {
+interface Looks {
+  variant: "cards" | "rows";
+  size: "sm" | "md";
+}
+
+interface Shared extends Looks, Pick<ShippingOptionsOwnProps, "currency" | "locale"> {
   /** What shows as chosen. */
   current: string | null;
   /** There is one way only, and nothing to choose. */
@@ -456,11 +459,7 @@ const rowClasses =
   "[[data-slot=choice-card]+&]:-mt-px [[data-slot=choice-card]+&]:rounded-t-none [&:has(+[data-slot=choice-card])]:rounded-b-none after:hidden has-[>[data-checked]]:z-1";
 
 /** Rows of the size that the options will have. */
-function Placeholder({
-  variant,
-  size,
-  label,
-}: Required<Pick<ShippingOptionsOwnProps, "variant" | "size">> & { label: string }) {
+function Placeholder({ variant, size, label }: Looks & { label: string }) {
   const line = "flex h-lh items-center";
   return (
     <>

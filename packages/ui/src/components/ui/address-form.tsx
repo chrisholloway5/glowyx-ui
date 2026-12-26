@@ -162,7 +162,7 @@ export interface AddressFormOwnProps extends Pick<BaseCombobox.Portal.Props, "co
   /** The likely ones, on top of the list. */
   first?: readonly CountryCode[] | undefined;
   /** The name of the group, above the fields. */
-  legend?: ReactNode;
+  legend?: ReactNode | undefined;
   /**
    * What the browser may fill in: a delivery address, a billing address, either (`"on"`) or nothing.
    * Default `"on"`.
@@ -205,7 +205,7 @@ export interface AddressFormOwnProps extends Pick<BaseCombobox.Portal.Props, "co
   /** The words, for another language. */
   labels?: Partial<AddressFormLabels> | undefined;
   /** Your own layout of `AddressFormField`s in place of the country's. */
-  children?: ReactNode;
+  children?: ReactNode | undefined;
 }
 
 export type AddressFormProps = AddressFormOwnProps &
@@ -824,9 +824,9 @@ export interface AddressFormFieldOwnProps {
   /** The part of the address. Where its country has no use for it, nothing is drawn. */
   field: AddressField;
   /** Its name. Default: what the country calls it. */
-  label?: ReactNode;
+  label?: ReactNode | undefined;
   /** A line below it. The postcode has one of its own: an example. */
-  description?: ReactNode;
+  description?: ReactNode | undefined;
   /** Whether it has to be filled in. Default: the name, and what the country's mail needs. */
   required?: boolean | undefined;
 }

@@ -10,6 +10,8 @@ import addToCartButtonItem from "../content/items/add-to-cart-button.ts";
 import addressCheckItem from "../content/items/address-check.ts";
 import addressCheckDiffItem from "../content/items/address-check-diff.ts";
 import addressDisplayItem from "../content/items/address-display.ts";
+import addressFormItem from "../content/items/address-form.ts";
+import addressFormFieldsItem from "../content/items/address-form-fields.ts";
 import addressFormatsItem from "../content/items/address-formats.ts";
 import adjacencyMatrixItem from "../content/items/adjacency-matrix.ts";
 import adjacencyMatrixViewItem from "../content/items/adjacency-matrix-view.ts";
@@ -686,6 +688,7 @@ import payButtonItem from "../content/items/pay-button.ts";
 import paymentCardItem from "../content/items/payment-card.ts";
 import paymentFieldFrameItem from "../content/items/payment-field-frame.ts";
 import paymentMarkItem from "../content/items/payment-mark.ts";
+import paymentMethodPickerItem from "../content/items/payment-method-picker.ts";
 import pdfSourceItem from "../content/items/pdf-source.ts";
 import periodPickerItem from "../content/items/period-picker.ts";
 import permissionPromptItem from "../content/items/permission-prompt.ts";
@@ -849,6 +852,7 @@ import setupChecklistItem from "../content/items/setup-checklist.ts";
 import shareBarItem from "../content/items/share-bar.ts";
 import sheetHeightsItem from "../content/items/sheet-heights.ts";
 import shimmerTextItem from "../content/items/shimmer-text.ts";
+import shippingOptionsItem from "../content/items/shipping-options.ts";
 import shopDataItem from "../content/items/shop-data.ts";
 import shopQueryItem from "../content/items/shop-query.ts";
 import shortcutsHelpItem from "../content/items/shortcuts-help.ts";
@@ -1635,6 +1639,7 @@ export const items = listOf(
   addOnPickerItem,
   addressCheckItem,
   addressDisplayItem,
+  addressFormItem,
   appStoreButtonItem,
   bundlePickerItem,
   cartButtonItem,
@@ -1650,6 +1655,7 @@ export const items = listOf(
   paymentCardItem,
   paymentFieldFrameItem,
   paymentMarkItem,
+  paymentMethodPickerItem,
   pickupPickerItem,
   priceItem,
   priceTiersItem,
@@ -1659,6 +1665,7 @@ export const items = listOf(
   returnsPickerItem,
   reviewCardItem,
   seatPickerItem,
+  shippingOptionsItem,
   stickyBuyBarItem,
   stockStatusItem,
   subscriptionOptionsItem,
@@ -1959,6 +1966,7 @@ export const items = listOf(
   accountDataItem,
   addOnRulesItem,
   addressCheckDiffItem,
+  addressFormFieldsItem,
   addressFormatsItem,
   adjacencyMatrixViewItem,
   agentPlanTasksItem,

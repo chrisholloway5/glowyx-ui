@@ -133,7 +133,9 @@ export interface PaymentMethodPickerOwnProps extends Pick<MoneySettings, "curren
 export type PaymentMethodPickerProps = PaymentMethodPickerOwnProps &
   Omit<HTMLAttributes<HTMLDivElement>, keyof PaymentMethodPickerOwnProps>;
 
-interface Shared extends Required<Pick<PaymentMethodPickerOwnProps, "variant" | "size">> {
+interface Shared {
+  variant: "cards" | "rows";
+  size: "sm" | "md";
   /** What shows as chosen. */
   current: string | null;
   /** There is one method only, and nothing to choose. */

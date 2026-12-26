@@ -5544,6 +5544,18 @@
       ]
     },
     {
+      "name": "address-form",
+      "type": "registry:ui",
+      "title": "Address Form",
+      "description": "Address fields that follow the chosen country: their order, names and what is needed.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/address-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "app-store-button",
       "type": "registry:ui",
       "title": "App Store Button",
@@ -5724,6 +5736,18 @@
       ]
     },
     {
+      "name": "payment-method-picker",
+      "type": "registry:ui",
+      "title": "Payment Method Picker",
+      "description": "Chooses how to pay: a saved card, a new one, a bank, a wallet or later.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/payment-method-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pickup-picker",
       "type": "registry:ui",
       "title": "Pickup Picker",
@@ -5827,6 +5851,18 @@
       "files": [
         {
           "path": "packages/ui/src/components/ui/seat-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shipping-options",
+      "type": "registry:ui",
+      "title": "Shipping Options",
+      "description": "Chooses how and when an order arrives, by the day it comes and what it costs.",
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/shipping-options.tsx",
           "type": "registry:ui"
         }
       ]
@@ -10048,6 +10084,18 @@
       "files": [
         {
           "path": "packages/ui/src/lib/address-check-diff.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "address-form-fields",
+      "type": "registry:lib",
+      "title": "Address Form Fields",
+      "description": "Which fields a form for a country's addresses has, and what a change of it keeps.",
+      "files": [
+        {
+          "path": "packages/ui/src/lib/address-form-fields.ts",
           "type": "registry:lib"
         }
       ]
