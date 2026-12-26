@@ -13,7 +13,7 @@ Glowyx UI is a free set of ready-made parts for websites and apps that are built
 | Version | Where it stands |
 |:---|:---|
 | [0.2.2: fixes](#022-fixes) | 5 of 8 points finished |
-| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 8 of 16 points finished |
+| [0.3.0: whole templates, sections, fonts and a Figma kit](#030-whole-templates-sections-fonts-and-a-figma-kit) | 9 of 16 points finished |
 | [0.4.0: boards, data grids, effects and colour themes](#040-boards-data-grids-effects-and-colour-themes) | planned |
 | [0.5.0: maps, networks and 10,000 icons](#050-maps-networks-and-10000-icons) | planned |
 | [0.6.0: 2,000 React components](#060-2000-react-components) | planned |
@@ -71,10 +71,10 @@ For 0.3.0.
 
 6,000 or more for 0.3.0, all of them for 0.5.0.
 
-- [x] More than 7,000 icons are drawn on [a branch](https://github.com/chrisholloway5/glowyx-ui/tree/icons-10000), in the same five styles.
-- [ ] A look at every new drawing: is it right, and does it look like one of the set?
-- [ ] Search words for all of them, so that people find an icon by what they call it.
-- [ ] A docs page that stays quick with that many.
+- [x] More than 7,000 icons are drawn, in the same five styles.
+- [x] A look at every new drawing: is it right, and does it look like one of the set?
+- [x] Search words for all of them, so that people find an icon by what they call it.
+- [x] A docs page that stays quick with that many.
 - [ ] The rest up to 10,000.
 
 ### The Figma kit
@@ -150,7 +150,7 @@ No new components, and an app that uses 0.2.0 or 0.2.1 doesn't have to change.
 - [ ] **About 150 sections and pages to copy:** for websites, such as menus, prices and questions; for apps, such as sign-in, settings and dashboards; and for shops, such as product, cart and checkout.
 - [ ] **A Figma kit,** made from the components themselves: the colours, sizes and corners as variables for light and dark, the text and shadow styles, the icons, and the components with their variants.
 - [ ] **500 or more fonts,** also for more of the world's scripts, with more pairings that go well together.
-- [ ] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
+- [x] **6,000 or more icons,** many of them in families, such as files, folders, people and calendars with the marks that apps need.
 - [ ] **1,450 or more CSS variables,** to change single components and not only the whole theme.
 - [ ] **A smaller stylesheet:** a command that tells Tailwind CSS which components an app uses, so that it loads the styles of those alone.
 - [ ] **More components,** among them a carousel, an image gallery and a notification center.
