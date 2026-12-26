@@ -304,6 +304,21 @@ describe("SunburstChart", () => {
     expect(document.querySelectorAll('[data-slot="chart-legend-item"]')).toHaveLength(2);
   });
 
+  it("names the first ring in a legend, whose button everybody reaches when there are many", async () => {
+    const { rerender } = render(chart({ legend: true }));
+    const names = () =>
+      Array.from(
+        document.querySelectorAll('[data-slot="chart-legend-item"]'),
+        (item) => item.textContent,
+      );
+    // Not the part without a value, which has no slice.
+    expect(names()).toEqual(["Home", "Food", "Fun"]);
+    const children = Array.from({ length: 10 }, (_, i) => ({ name: `Part ${i}`, value: 1 }));
+    rerender(chart({ legend: true, data: { name: "Year", children } }));
+    await userEvent.click(screen.getByRole("button", { name: "Show all 10" }));
+    expect(names()).toHaveLength(10);
+  });
+
   it("writes names only where they can have room", () => {
     const { rerender } = render(chart({ size: "lg" }));
     expect(slots("name").map((name) => name.textContent)).toEqual(

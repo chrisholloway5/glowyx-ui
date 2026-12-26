@@ -473,13 +473,13 @@ export const SunburstChart = forwardRef<HTMLElement, SunburstChartProps>(functio
       {legend ? (
         <ChartLegend
           swatch="dot"
-          // The table for screen readers says the same.
-          aria-hidden
-          series={top.children.map((child) => ({
-            key: child.id,
-            label: nameOf(child),
-            color: paint(child, 1).fill,
-          }))}
+          series={top.children
+            .filter((child) => child.value > 0)
+            .map((child) => ({
+              key: child.id,
+              label: nameOf(child),
+              color: paint(child, 1).fill,
+            }))}
         />
       ) : null}
       <div data-slot={`${slot}-room`} className={cn("mx-auto w-full", widths[size].most)}>
