@@ -108,7 +108,7 @@ export default function Home() {
       <Section spacing="lg" width="sm">
         <SectionHeader align="center">
           <SectionTitle className="text-4xl md:text-5xl">{home.larder.title}</SectionTitle>
-          <p className="mt-3 text-muted-foreground">{home.larder.text}</p>
+          <p className="mt-3 text-balance text-muted-foreground">{home.larder.text}</p>
         </SectionHeader>
         <ul className="grid gap-5">
           {larder.map(({ what, where, way }) => (
