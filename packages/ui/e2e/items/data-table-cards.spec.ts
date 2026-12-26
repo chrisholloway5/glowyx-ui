@@ -16,6 +16,12 @@ const wide = (page: Page, width: number) =>
     el.style.width = `${to}px`;
   }, width);
 const hash = (page: Page) => page.evaluate(() => location.hash);
+/** Only WebKit writes a loop of a ResizeObserver into the console. The others tell the window alone. */
+test.beforeEach(({ page }) =>
+  page.addInitScript(() =>
+    window.addEventListener("error", ({ message }) => console.error(message)),
+  ),
+);
 const isWider = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
 
@@ -125,7 +131,7 @@ test("the bar for what is ticked goes on over the cards, and gives the focus bac
 test("a new page begins at its first card", async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 500 });
   await open(page, "Both");
-  const next = page.getByRole("button", { name: /next page/i });
+  const next = page.getByRole("button", { name: "Next", exact: true });
   await next.scrollIntoViewIfNeeded();
   await next.click();
   await expect(card(page, "Kai 6")).toBeVisible();
