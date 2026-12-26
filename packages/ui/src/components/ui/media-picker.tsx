@@ -671,6 +671,8 @@ function useLibrary(
   const max = multiple ? ownMax : undefined;
   const isFull = max !== undefined && chosen.length >= max;
 
+  /** Whether people have chosen since they last added files: an upload doesn't take the place of that. */
+  const hasChosen = useRef(false);
   const accept = ownAccept ?? acceptOf(ownKinds);
   const uploading = useUploads(onUpload, { accept, maxSize }, (asset, name) => {
     arrived.current.set(asset.id, asset);
@@ -679,7 +681,7 @@ function useLibrary(
     if (!takesUploads) return;
     change((last) => {
       if (last.includes(asset.id)) return last;
-      if (!multiple) return [asset.id];
+      if (!multiple) return hasChosen.current ? last : [asset.id];
       return max !== undefined && last.length >= max ? last : [...last, asset.id];
     });
   });
@@ -708,6 +710,10 @@ function useLibrary(
     maxSize: maxSize === undefined ? "" : formatBytes(maxSize, { locale }),
     canUpload: onUpload !== undefined,
     uploading,
+    upload(files: readonly File[], others?: readonly File[]) {
+      hasChosen.current = false;
+      uploading.add(files, others);
+    },
     loading,
     error,
     onRetry,
@@ -750,7 +756,11 @@ function useLibrary(
     limit: drawn.place === place ? drawn.limit : STEP,
     drawMore: () => setDrawn({ place, limit: drawn.limit + STEP }),
     chosen,
-    change,
+    /** What people ask for themselves. */
+    change(make: (last: readonly string[]) => readonly string[]) {
+      hasChosen.current = true;
+      change(make);
+    },
     find,
     filesOf,
     missing,
@@ -1426,7 +1436,7 @@ function View({ library, search, onUse }: ViewProps) {
               multiple
               accept={library.accept}
               onChange={({ currentTarget }) => {
-                uploading.add(Array.from(currentTarget.files ?? []));
+                library.upload(Array.from(currentTarget.files ?? []));
                 // The same file once more is a change too.
                 currentTarget.value = "";
               }}
@@ -1577,13 +1587,13 @@ const Frame = forwardRef<HTMLElement, PartProps<"div"> & { library: Library }>(f
   { library, children, className, ...props },
   forwardedRef,
 ) {
-  const { words, uploading, accept, canUpload } = library;
+  const { words, accept, canUpload } = library;
   const root = useRef<HTMLElement>(null);
   const { over, fits } = useFileDrop(root, {
     accept,
     enabled: canUpload,
     onFiles: (files, { refused }) =>
-      uploading.add(
+      library.upload(
         files,
         // Those that fit are folders, which a picker can't take.
         refused.filter((file) => file.size > 0 || !acceptsFile(file, accept)),

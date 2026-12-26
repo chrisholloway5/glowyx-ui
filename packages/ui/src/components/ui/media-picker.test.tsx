@@ -498,6 +498,21 @@ describe("MediaPickerBrowser: uploads", () => {
     expect(names()).toEqual(["harbour.jpg", "sea.jpg"]);
   });
 
+  it("leaves the only file that people have chosen while it was on its way", async () => {
+    const { tasks, onUpload } = byHand();
+    const change = vi.fn();
+    render(<Page defaultValue="a" onUpload={onUpload} onValueChange={change} />);
+    choose(file("sea.jpg"));
+    await userEvent.click(option(/^dish/));
+    await act(async () => tasks[0]?.done(sea));
+    expect(names()[0]).toBe("sea.jpg");
+    expect(chosen()).toEqual(["c"]);
+    expect(change).toHaveBeenCalledExactlyOnceWith("c", [assets[2]]);
+    choose(file("lake.jpg"));
+    await act(async () => tasks[1]?.done({ id: "l", name: "lake.jpg", src: "" }));
+    expect(chosen()).toEqual(["l"]);
+  });
+
   it("stops one that is cancelled, and all when the picker goes", () => {
     const { tasks, onUpload } = byHand();
     const { unmount } = render(<Page onUpload={onUpload} />);
