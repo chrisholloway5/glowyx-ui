@@ -23804,6 +23804,18 @@
       ]
     },
     {
+      "name": "use-after-press",
+      "type": "registry:hook",
+      "title": "useAfterPress",
+      "description": "Waits until the mouse is let go, so that nothing moves away from under a press.",
+      "files": [
+        {
+          "path": "packages/ui/src/hooks/use-after-press.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-appointment-slots",
       "type": "registry:hook",
       "title": "useAppointmentSlots",

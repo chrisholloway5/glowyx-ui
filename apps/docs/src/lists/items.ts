@@ -1618,6 +1618,7 @@ import unitInputItem from "../content/items/unit-input.ts";
 import unwrapElementItem from "../content/items/unwrap-element.ts";
 import useActivePlaceItem from "../content/items/use-active-place.ts";
 import useAddressStateItem from "../content/items/use-address-state.ts";
+import useAfterPressItem from "../content/items/use-after-press.ts";
 import useAnnounceItem from "../content/items/use-announce.ts";
 import useAppointmentSlotsItem from "../content/items/use-appointment-slots.ts";
 import useAppointmentViewItem from "../content/items/use-appointment-view.ts";
@@ -3566,6 +3567,7 @@ export const items = listOf(
   useActivePlaceItem,
   useHeatmapPlaceItem,
   useSortableTreeDragItem,
+  useAfterPressItem,
   useAppointmentSlotsItem,
   useAppointmentViewItem,
   useAttachItem,

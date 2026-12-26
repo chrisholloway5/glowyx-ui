@@ -5,13 +5,12 @@ import {
   type FocusEvent,
   forwardRef,
   type KeyboardEvent,
-  type RefObject,
-  useCallback,
   useEffect,
   useId,
   useRef,
   useState,
 } from "react";
+import { useAfterPress } from "../../hooks/use-after-press.js";
 import { useAnnounce } from "../../hooks/use-announce.js";
 import { useFormReset } from "../../hooks/use-form-reset.js";
 import { useFormatLocale } from "../../hooks/use-format-locale.js";
@@ -145,42 +144,6 @@ function writeInto(input: HTMLInputElement, text: string) {
 }
 
 /**
- * Runs something once no button of the mouse is down. A press on Save takes the focus away first: a
- * second line that came at that moment would move Save from under the mouse, and the press be lost.
- */
-function useAfterPress(input: RefObject<HTMLInputElement>) {
-  const isDown = useRef(false);
-  const waiting = useRef<(() => void) | null>(null);
-  useEffect(() => {
-    const page = input.current?.ownerDocument;
-    if (!page) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const press = () => {
-      isDown.current = true;
-    };
-    const release = () => {
-      // The click comes right behind it.
-      timer = setTimeout(() => {
-        isDown.current = false;
-        waiting.current?.();
-        waiting.current = null;
-      });
-    };
-    page.addEventListener("mousedown", press, true);
-    page.addEventListener("mouseup", release, true);
-    return () => {
-      clearTimeout(timer);
-      page.removeEventListener("mousedown", press, true);
-      page.removeEventListener("mouseup", release, true);
-    };
-  }, [input]);
-  return useCallback((run: (() => void) | null) => {
-    waiting.current = isDown.current ? run : null;
-    if (!isDown.current) run?.();
-  }, []);
-}
-
-/**
  * An input for a company's VAT or tax number. It tidies the number after the field is left, says when
  * the shape is wrong for the country, and has your server ask the register. Only a register's "no"
  * marks it as wrong, and nothing holds the form back. `className` styles the box around it all; `ref`
@@ -217,7 +180,7 @@ export const TaxIdField = forwardRef<HTMLInputElement, TaxIdFieldProps>(function
   const input = useRef<HTMLInputElement>(null);
   const ref = useMergedRefs(input, resetRef);
   const isCleaning = useRef(false);
-  const afterPress = useAfterPress(input as RefObject<HTMLInputElement>);
+  const afterPress = useAfterPress(input);
   const { announce, region } = useAnnounce();
 
   const [typed, setTyped] = useState(defaultValue);
