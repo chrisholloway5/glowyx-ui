@@ -52,11 +52,12 @@ const content: PropDocs<ConversationContentOwnProps> = {
 };
 
 const history: PropDocs<ConversationHistoryOwnProps> = {
-  hasMore: { type: "boolean", description: "Required. Whether there are older messages." },
+  hasMore: { type: "boolean", required: true, description: "Whether there are older messages." },
   onLoadMore: {
     type: "(options: { signal: AbortSignal }) => Promise<unknown>",
+    required: true,
     description:
-      "Required. Fetches older messages and puts them before the others. The promise settles when that is done, and a rejection shows the error.",
+      "Fetches older messages and puts them before the others. The promise settles when that is done, and a rejection shows the error.",
   },
   auto: {
     type: "boolean | number",
