@@ -29,7 +29,7 @@ export default function CurtainRevealTitle() {
           <SamplePicture
             scene="hills"
             label=""
-            className="absolute inset-0 -z-1 size-full opacity-60"
+            className="absolute inset-0 -z-1 size-full opacity-50"
           />
           <h4 className="text-balance font-semibold text-4xl tracking-tight sm:text-5xl">
             Four days in the village

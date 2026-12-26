@@ -33,7 +33,7 @@ const rim =
 const edgeOf = (at: "bottom" | "top", down: 1 | -1) => {
   const here = `${front}[data-at=${at}]`;
   return [
-    `${here}:not([data-edge=straight]){box-shadow:0 ${1.5 * down}rem 3rem -1.5rem rgb(0 0 0/.4)}`,
+    `${here}:not([data-edge=straight]){box-shadow:0 ${1.5 * down}rem 3rem -1.5rem rgb(0 0 0/.3)}`,
     `${here}:not([data-edge=straight])::after{box-shadow:inset 0 ${-down}px 0 ${rim}}`,
     `${here}[data-edge=rounded]{margin-${at}:calc(-1*${radius});border-${at}-left-radius:${radius};border-${at}-right-radius:${radius}}`,
     // The back lies as far below the front, or the round corners would show the page.
@@ -55,7 +55,7 @@ const styles = [
   `${back}[data-at=top][data-held=yes]{position:sticky;top:min(${bar},var(--glowyx-curtain-reveal-room))}`,
   // Until the script is there. The browser takes one that is held for one in view, and a link to it goes nowhere.
   `${back}:not([data-held]):target,${back}:not([data-held]):has(:target){position:relative;top:auto;bottom:auto}`,
-  `${shade}{display:block;position:absolute;inset:calc(-1*${radius}) 0;z-index:1;background:oklch(.2 .05 265);opacity:0;pointer-events:none}}`,
+  `${shade}{display:block;position:absolute;inset:calc(-1*${radius}) 0;z-index:1;background:oklch(.06 .03 265);opacity:0;pointer-events:none}}`,
   // A colour of the system paints all of them, so a line has to part the two.
   `@media (forced-colors:active){${shade}{display:none}${back}{border-color:Canvas}${front}[data-at=bottom]::after{border-bottom:1px solid}${front}[data-at=top]::after{border-top:1px solid}}`,
 ].join("");
@@ -106,8 +106,12 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
   const backRef = useRef<HTMLElement>(null);
   const shadeRef = useRef<HTMLSpanElement>(null);
   /** Between which shares of the whole's way through the view the back is uncovered. */
-  const [way, setWay] = useState<{ from: number; to: number; spare: number } | null>(null);
+  const [way, setWay] = useState<{ from: number; to: number; all: number; spare: number } | null>(
+    null,
+  );
   const progress = useRef(0);
+  /** How far the back is held from its own place, in px. */
+  const away = useRef(0);
 
   const measure = useStableCallback(() => {
     const [element, under] = [root.current, backRef.current];
@@ -117,14 +121,15 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
     const height = under.offsetHeight;
     const room = view - height;
     under.style.setProperty("--glowyx-curtain-reveal-room", `${room}px`);
-    const top = read(getComputedStyle(under).scrollMarginTop);
+    // The room for bars is written there, and what `hold` has added.
+    const top = read(getComputedStyle(under).scrollMarginTop) - away.current;
     const all = view + place.box.size;
     const from = at === "bottom" ? place.box.size - height : view - Math.min(top, room);
     const to = at === "bottom" ? from + view - Math.max(top, room) : view + height;
-    const next = { from: from / all, to: to / all, spare: view / 4 / all };
+    const next = { from: from / all, to: to / all, all, spare: view / 4 / all };
     progress.current = rangeProgress(place.box, place.view, "enter", "leave");
     setWay((now) =>
-      now && now.from === next.from && now.to === next.to && now.spare === next.spare ? now : next,
+      now && now.from === next.from && now.to === next.to && now.all === all ? now : next,
     );
   });
 
@@ -134,9 +139,14 @@ export const CurtainReveal = forwardRef<HTMLElement, CurtainRevealProps>(functio
    */
   const hold = useStableCallback((now: number) => {
     progress.current = now;
-    if (!way || !backRef.current) return;
+    const under = backRef.current;
+    if (!way || !under) return;
     const held = at === "bottom" ? now > way.from - way.spare : now < way.to + way.spare;
-    backRef.current.setAttribute("data-held", held ? "yes" : "no");
+    const off = at === "bottom" ? Math.min(0, now - way.to) : Math.max(0, now - way.from);
+    away.current = held ? Math.round(off * way.all) : 0;
+    under.dataset.held = held ? "yes" : "no";
+    // Browsers scroll to where it is held, which is the wrong place. This moves the aim to its own.
+    under.style.scrollMarginBlock = `calc(${bar} + ${away.current}px) ${-away.current}px`;
   });
   useIsomorphicLayoutEffect(measure, [measure, at, edge]);
   useIsomorphicLayoutEffect(() => hold(progress.current), [hold, way]);
