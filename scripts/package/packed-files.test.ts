@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { type PackageFiles, packedProblems } from "./packed-files.ts";
 
 const manifest = {
+  bin: { x: "bin/x.js" },
   types: "./dist/index.d.ts",
   exports: {
     ".": { types: "./dist/index.d.ts", default: "./dist/index.js" },
@@ -17,6 +18,8 @@ function pack(change: Record<string, string | null> = {}): PackageFiles {
     ["README.md", "# x"],
     ["LICENSE", "MIT"],
     ["CHANGELOG.md", "# x"],
+    ["bin/x.js", ""],
+    ["bin/other.js", ""],
     ["dist/index.js", 'export * from "./lib/a.js";'],
     ["dist/index.d.ts", ""],
     ["dist/lib/a.js", ""],
@@ -48,6 +51,16 @@ describe("packedProblems", () => {
     ]);
   });
 
+  it("misses the package's command, and wants none where there is none", () => {
+    expect(packedProblems(pack({ "bin/x.js": null }), manifest)).toEqual([
+      "bin/x.js is missing, and package.json points to it",
+    ]);
+    const { bin: _, ...without } = manifest;
+    expect(packedProblems(pack({ "bin/other.js": null }), without)).toEqual([
+      "bin/x.js should not be there",
+    ]);
+  });
+
   it("misses the types of a module", () => {
     expect(packedProblems(pack({ "dist/lib/a.d.ts": null }), manifest)).toEqual([
       "dist/lib/a.js has no dist/lib/a.d.ts beside it",
@@ -61,6 +74,7 @@ describe("packedProblems", () => {
     "dist/tsconfig.tsbuildinfo",
     "dist/lib/tokens.json",
     "test/setup.ts",
+    "bin/x.test.ts",
   ])("refuses %s", (path) => {
     expect(packedProblems(pack({ [path]: "" }), manifest)).toEqual([`${path} should not be there`]);
   });

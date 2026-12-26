@@ -7,6 +7,9 @@
   "sideEffects": [
     "*.css"
   ],
+  "bin": {
+    "glowyx-ui": "bin/glowyx-ui.js"
+  },
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
@@ -3254,6 +3257,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "bin",
     "dist",
     "CHANGELOG.md"
   ],

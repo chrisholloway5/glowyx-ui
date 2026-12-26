@@ -4,6 +4,8 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
+    // For the types of the package's command, which is plain JavaScript.
+    "allowJs": true,
     "types": ["node"],
     // The package's source, so the picture's page type-checks without a build.
     "paths": { "glowyx-ui": ["../packages/ui/src/index.ts"] }
