@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-n",
+  "title": "Letter N in a circle",
+  "category": "letters",
+  "tags": ["n", "capital n", "option n", "answer n"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["N", 12, 8.25, 7.5] }
+  ]
+}

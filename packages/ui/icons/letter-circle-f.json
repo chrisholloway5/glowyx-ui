@@ -1,0 +1,10 @@
+{
+  "id": "letter-circle-f",
+  "title": "Letter F in a circle",
+  "category": "letters",
+  "tags": ["f", "capital f", "option f", "answer f"],
+  "shapes": [
+    { "role": "body", "circle": [12, 12, 9.75] },
+    { "role": "cut", "letters": ["F", 12, 8.25, 7.5] }
+  ]
+}
