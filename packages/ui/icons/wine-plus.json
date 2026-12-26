@@ -1,0 +1,7 @@
+{
+  "id": "wine-plus",
+  "title": "Wine glass with plus",
+  "category": "drinks",
+  "tags": ["add wine", "new wine", "create wine", "extra wine", "add drink", "new drink"],
+  "shapes": [{ "part": "wine" }, { "part": "badge-plus" }]
+}

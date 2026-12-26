@@ -1,0 +1,14 @@
+{
+  "id": "wine-alert",
+  "title": "Wine glass with alert",
+  "category": "drinks",
+  "tags": [
+    "wine warning",
+    "wine problem",
+    "wine error",
+    "check wine",
+    "drink warning",
+    "drink problem"
+  ],
+  "shapes": [{ "part": "wine" }, { "part": "badge-alert" }]
+}

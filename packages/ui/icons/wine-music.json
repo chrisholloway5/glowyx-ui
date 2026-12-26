@@ -1,0 +1,7 @@
+{
+  "id": "wine-music",
+  "title": "Wine glass with note",
+  "category": "drinks",
+  "tags": ["wine music", "wine song", "wine sound", "wine audio", "drink music", "drink song"],
+  "shapes": [{ "part": "wine" }, { "part": "badge-music" }]
+}

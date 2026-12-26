@@ -1,0 +1,14 @@
+{
+  "id": "wine-heart",
+  "title": "Wine glass with heart",
+  "category": "drinks",
+  "tags": [
+    "loved wine",
+    "liked wine",
+    "wine wishlist",
+    "health wine",
+    "loved drink",
+    "liked drink"
+  ],
+  "shapes": [{ "part": "wine" }, { "part": "badge-heart" }]
+}

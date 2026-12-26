@@ -1,0 +1,15 @@
+{
+  "title": "Ice cream",
+  "shapes": [
+    { "role": "body", "path": "M6 12.75h12l-6 9z" },
+    {
+      "role": "body",
+      "path": "M6 12.75a2.25 2.25 0 0 1-.75-4.25a6.75 6.25 0 0 1 13.5 0a2.25 2.25 0 0 1-.75 4.25z"
+    },
+    { "role": "cut", "line": [12, 12.75, 8.5, 16.5], "only": "lines" },
+    { "role": "cut", "line": [12, 12.75, 15.5, 16.5], "only": "lines" },
+    { "role": "cut", "line": [6, 12.75, 18, 12.75], "only": "solid" },
+    { "role": "cut", "line": [12, 13.5, 8.75, 17.25], "only": "solid" },
+    { "role": "cut", "line": [12, 13.5, 15.25, 17.25], "only": "solid" }
+  ]
+}
