@@ -8,6 +8,7 @@ import { filesIn, folderOf } from "../../../../scripts/templates/files.ts";
 import { features } from "../../../../templates/software-site/content/features.ts";
 import {
   contents,
+  eventsAYear,
   isFree,
   prices,
   priceText,
@@ -96,6 +97,12 @@ test("knows a free plan by its price, and not by the word for it, which may chan
   expect(Object.values(prices).filter((plan) => isFree(plan))).toEqual([prices.room]);
   expect(isFree({ prices: { month: 0 } })).toBe(true);
   expect(isFree({ price: "custom" })).toBe(false);
+});
+
+test("counts the events of the free plan as people say it, also if there is only one", () => {
+  expect(eventsAYear(1)).toBe("1 event a year");
+  expect(eventsAYear(2)).toBe("2 events a year");
+  expect(filesWith("events a year")).toEqual([]);
 });
 
 test("goes from the button of a plan to the form, which knows the plan", async ({ page }) => {
