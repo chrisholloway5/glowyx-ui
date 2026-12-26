@@ -7,12 +7,8 @@ import {
   EmptyStateDescription,
   EmptyStateMedia,
   EmptyStateTitle,
-  LockedContent,
-  LockedContentDescription,
-  LockedContentMessage,
-  LockedContentTitle,
 } from "glowyx-ui";
-import { ServerOff } from "lucide-react";
+import { Lock, ServerOff } from "lucide-react";
 import { people } from "@/lib/pretend";
 import { NotAllowed } from "@/lib/rights";
 import type { Answer } from "@/lib/use-answer";
@@ -47,20 +43,14 @@ export function Failure({
 /** For a page or a part of it that whoever is signed in may not see. */
 export function NotOpen({ size = "md" }: { size?: "sm" | "md" }) {
   return (
-    <LockedContent
-      variant="replace"
-      reason="permission"
-      reasonLabel="Not allowed"
-      size={size}
-      className="py-6"
-      message={
-        <LockedContentMessage>
-          <LockedContentTitle>This isn’t open to you</LockedContentTitle>
-          <LockedContentDescription>
-            {people.owner.name} decides who sees what. Ask there if you need it for your work.
-          </LockedContentDescription>
-        </LockedContentMessage>
-      }
-    />
+    <EmptyState size={size}>
+      <EmptyStateMedia>
+        <Lock />
+      </EmptyStateMedia>
+      <EmptyStateTitle>This isn’t open to you</EmptyStateTitle>
+      <EmptyStateDescription>
+        {people.owner.name} decides who sees what. Ask there if you need it for your work.
+      </EmptyStateDescription>
+    </EmptyState>
   );
 }

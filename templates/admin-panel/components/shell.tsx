@@ -7,7 +7,6 @@ import {
   AppShellMain,
   Button,
   DateSettingsProvider,
-  DialogHost,
   NavList,
   NavListBadge,
   NavListIcon,
@@ -49,8 +48,9 @@ import { AccountMenu } from "./account-menu";
 import { Brand } from "./brand";
 import { SampleMenu } from "./sample-menu";
 
-/** Both open now and then, so their code comes when somebody asks for them. */
+/** What opens now and then comes after the page, or when somebody asks for it. */
 const FindAnything = dynamic(() => import("./find-anything").then((file) => file.FindAnything));
+const Dialogs = dynamic(() => import("./dialogs").then((file) => file.Dialogs), { ssr: false });
 const KeysHelp = dynamic(() => import("./keys-help").then((file) => file.KeysHelp));
 
 const menu: { page: (typeof pages)[keyof typeof pages]; icon: ReactNode; right: Right }[] = [
@@ -178,7 +178,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {helping !== undefined && <KeysHelp open={helping} onOpenChange={setHelping} />}
       <RouteAnnouncer path={path} />
       <Toaster position="bottom-center" />
-      <DialogHost />
+      <Dialogs />
     </DateSettingsProvider>
   );
 }

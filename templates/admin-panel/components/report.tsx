@@ -189,11 +189,12 @@ function ReportAt({
           <div className={`${gutter} py-4`}>
             <h2 className="mb-1 font-medium text-sm">{title}</h2>
             {/* On paper the title of the page isn't there. */}
-            <p className="hidden text-sm print:block">
-              {site.name},{" "}
-              {data?.start &&
-                formatDateRange({ start: data.start, end: data.end }, { locale: site.locale })}
-            </p>
+            {data?.start && (
+              <p className="hidden text-sm print:block">
+                {site.name},{" "}
+                {formatDateRange({ start: data.start, end: data.end }, { locale: site.locale })}
+              </p>
+            )}
             <div className="mt-3 min-h-64">
               {data && (
                 <ReportChart
@@ -362,16 +363,14 @@ function Rows({
               </TableRow>
             ))}
       </TableBody>
-      {total && (
-        <TableFooter>
-          <TableRow className="font-semibold">
-            <TableHead scope="row" className={`${edges} font-semibold text-foreground`}>
-              Together
-            </TableHead>
-            {cells(total, true)}
-          </TableRow>
-        </TableFooter>
-      )}
+      <TableFooter>
+        <TableRow className="font-semibold">
+          <TableHead scope="row" className={`${edges} font-semibold text-foreground`}>
+            Together
+          </TableHead>
+          {total ? cells(total, true) : <TableCell colSpan={5} />}
+        </TableRow>
+      </TableFooter>
     </Table>
   );
 }

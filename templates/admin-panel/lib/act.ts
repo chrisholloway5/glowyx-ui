@@ -58,7 +58,7 @@ export async function act(
   try {
     done = await work();
   } catch (error) {
-    toast.error("That didn't work", {
+    toast.error("Nothing was changed", {
       description: messageOf(error),
       action: { label: "Try again", onClick: () => void act(work, options) },
     });

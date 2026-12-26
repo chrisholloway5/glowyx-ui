@@ -86,7 +86,7 @@ export default {
   },
   makeItYours: [
     {
-      text: "Everything that the pages ask for and change goes through the functions in `lib/server.ts`, which answer from a sample. Put a request to your server in place of each and keep the names: no page has to change. Then `lib/sample/`, `lib/pretend.ts` and `components/sample-menu.tsx` can go.",
+      text: "Everything that the pages ask for and change goes through the functions in `lib/server.ts`, which answer from a sample. Put a request to your server in place of each and keep the names: no page has to change. Then `lib/sample/`, `lib/pretend.ts` and the two `components/sample-…` files can go.",
     },
     {
       text: "What an order can be, which step comes next and what it is called stands in `lib/orders.ts`, with the columns, the filters and the views of the list.",
@@ -104,6 +104,10 @@ export default {
       text: "The company, its people, customers, parts and numbers are invented. There is no sign-in: put yours in front of it before anybody else can reach the address.",
     },
   ],
+  size: {
+    limit: 450_000,
+    why: "The list of orders has its search, filters, views, export and pages at hand from the first moment, in a frame with a menu, an account and what takes a step back. What only a press brings to light, such as the drawer to edit, the bar for picked orders and every question, comes after the page.",
+  },
   accessibility:
     "Every list works with the keyboard alone, and single letters can be switched off in the settings. Each page has one h1, which a new order takes the focus to.",
 } as const satisfies Item;

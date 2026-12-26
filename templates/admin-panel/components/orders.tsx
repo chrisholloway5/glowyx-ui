@@ -3,8 +3,6 @@
 import {
   ActiveFilters,
   Button,
-  confirm,
-  DataTableBulkBar,
   type DataTableBulkSelection,
   DataTableExport,
   DataTableFilters,
@@ -18,20 +16,16 @@ import {
   EmptyStateMedia,
   EmptyStateTitle,
   LocalTime,
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuTrigger,
-  SelectionBarAction,
   useDataTable,
   useHotkey,
   useSavedViews,
 } from "glowyx-ui";
-import { Ban, CirclePause, ListChecks, Play, SearchX } from "lucide-react";
+import { ListChecks, Play, SearchX } from "lucide-react";
+import dynamic from "next/dynamic";
 import { Suspense, useEffect } from "react";
 import { orderHref, pages } from "@/content/site";
 import { act } from "@/lib/act";
-import { holdReasons, orderColumns, orderViews, pageSizes, whenOf } from "@/lib/orders";
+import { orderColumns, orderViews, pageSizes, whenOf } from "@/lib/orders";
 import {
   allOrders,
   cancelOrders,
@@ -52,6 +46,11 @@ import { Money, moneyText, numberText } from "./money";
 import { DueText, OrderStatus } from "./order-parts";
 import { gutter, PageTop } from "./page-top";
 import { OPENS, RecordsTable } from "./records-table";
+
+/** What can be done to the rows that are picked. It comes after the page. */
+const OrdersBulk = dynamic(() => import("./orders-bulk").then((file) => file.OrdersBulk), {
+  ssr: false,
+});
 
 const none: Order[] = [];
 /** On a phone, a row has its number with the customer below, its state and its total. */
@@ -127,26 +126,22 @@ function OrdersAt({
 
   // From the top, on whichever page of it somebody stands.
   const work = () => go(orderHref(FIRST, list));
-  async function step(target: OrderTarget) {
-    const done = await act(() => stepOrders(target), {
-      left: (count) => `${numberText(count)} had no step to do`,
-    });
+  /** What was refused, or not agreed to, leaves the orders picked. */
+  async function change(...asked: Parameters<typeof act>) {
+    const done = await act(...asked);
     if (done && isPicked) table.clearSelection();
   }
+  const step = (target: OrderTarget) =>
+    change(() => stepOrders(target), {
+      left: (count) => `${numberText(count)} had no step to do`,
+    });
   const hold = (target: OrderTarget, reason: HoldReason) =>
-    act(() => holdOrders(target, reason), {
+    change(() => holdOrders(target, reason), {
       left: (count) => `${numberText(count)} have left already, or are on hold for that`,
     });
   async function cancel(target: OrderTarget, count: number) {
-    const yes = await confirm({
-      title: count === 1 ? "Cancel this order?" : `Cancel ${numberText(count)} orders?`,
-      description:
-        "Those that have left already stay as they are. You can take it back afterwards.",
-      action: "Cancel them",
-      cancel: "Keep them",
-      variant: "destructive",
-    });
-    if (yes) await act(() => cancelOrders(target));
+    const { askToCancel } = await import("./ask-to-cancel");
+    if (await askToCancel({ count })) await change(() => cancelOrders(target));
   }
 
   useHotkey(letters && mayChange ? "e" : null, () => {
@@ -305,41 +300,13 @@ function OrdersAt({
       />
 
       {mayChange && (
-        <DataTableBulkBar table={table} clearAfter>
-          {(selection) => (
-            <>
-              <SelectionBarAction
-                icon={<ListChecks />}
-                shortcut={letters ? "E" : undefined}
-                onClick={() => step(targetOf(selection))}
-              >
-                Do the next step
-              </SelectionBarAction>
-              <Menu>
-                <MenuTrigger render={<SelectionBarAction icon={<CirclePause />} />}>
-                  Hold
-                </MenuTrigger>
-                <MenuContent side="top">
-                  {Object.entries(holdReasons).map(([reason, words]) => (
-                    <MenuItem
-                      key={reason}
-                      onClick={() => void hold(targetOf(selection), reason as HoldReason)}
-                    >
-                      {words}
-                    </MenuItem>
-                  ))}
-                </MenuContent>
-              </Menu>
-              <SelectionBarAction
-                icon={<Ban />}
-                variant="destructive"
-                onClick={() => cancel(targetOf(selection), selection.count ?? 0)}
-              >
-                Cancel
-              </SelectionBarAction>
-            </>
-          )}
-        </DataTableBulkBar>
+        <OrdersBulk
+          table={table}
+          letters={letters}
+          onStep={(selection) => step(targetOf(selection))}
+          onHold={(selection, reason) => hold(targetOf(selection), reason)}
+          onCancel={(selection) => cancel(targetOf(selection), selection.count ?? 0)}
+        />
       )}
 
       {data && data.count > 0 && (

@@ -2,7 +2,6 @@
 
 import {
   Button,
-  confirm,
   Menu,
   MenuCheckboxItem,
   MenuContent,
@@ -13,11 +12,9 @@ import {
   MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
-  toast,
 } from "glowyx-ui";
 import { ChevronDown, FlaskConical } from "lucide-react";
 import { type Pretending, people, pretend } from "@/lib/pretend";
-import { resetSample } from "@/lib/server";
 import { forget } from "@/lib/use-answer";
 import { usePretending } from "@/lib/use-me";
 import { endWalks } from "@/lib/walk";
@@ -51,19 +48,8 @@ export function SampleMenu({ plain = false }: { plain?: boolean }) {
     now.role !== "owner" && people[now.role].name.split(" ")[0],
   ].filter(Boolean);
 
-  async function anew() {
-    const yes = await confirm({
-      title: "Put the sample back?",
-      description: "Everything that was changed in this tab goes. This can't be undone.",
-      action: "Put it back",
-      variant: "destructive",
-    });
-    if (!yes) return;
-    resetSample();
-    endWalks();
-    forget();
-    toast.success("The sample is as it was");
-  }
+  // Its question comes with it, since hardly anybody asks for it.
+  const anew = () => import("./sample-anew").then((file) => file.putBack());
 
   return (
     <Menu>
@@ -73,15 +59,12 @@ export function SampleMenu({ plain = false }: { plain?: boolean }) {
           <ChevronDown />
         </MenuTrigger>
       ) : (
-        <MenuTrigger
-          aria-label="Sample: what the pretend server does"
-          className="flex w-full items-start gap-2 rounded-sm px-2 py-1.5 text-start text-muted-foreground text-xs hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-folded/sidebar:justify-center group-data-folded/sidebar:px-0"
-        >
+        <MenuTrigger className="flex w-full items-start gap-2 rounded-sm px-2 py-1.5 text-start text-muted-foreground text-xs hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring group-data-folded/sidebar:justify-center group-data-folded/sidebar:px-0">
           <FlaskConical aria-hidden="true" className="mt-px size-4 shrink-0" />
-          <span className="group-data-folded/sidebar:hidden">
+          <span className="group-data-folded/sidebar:sr-only">
             <b className="block font-medium text-foreground">
               {isUsual ? "Sample data" : `Sample: ${said.join(", ")}`}
-            </b>
+            </b>{" "}
             Changes stay in this tab
           </span>
         </MenuTrigger>

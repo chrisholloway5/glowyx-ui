@@ -109,7 +109,8 @@ export function useAnswer<T>(
 
   const [last, setLast] = useState(state);
   if (state.data !== undefined && state !== last) setLast(state);
-  const data = state.data ?? (keep ? last.data : undefined);
+  // `null` is an answer too: that there is nothing of the kind.
+  const data = state.data !== undefined ? state.data : keep ? last.data : undefined;
   return {
     status: state.error !== undefined ? "error" : data === undefined ? "pending" : "success",
     data,

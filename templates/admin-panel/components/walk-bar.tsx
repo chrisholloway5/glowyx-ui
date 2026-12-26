@@ -19,7 +19,7 @@ import { useAnswer } from "@/lib/use-answer";
 import { FIRST, listOfView, type Walk } from "@/lib/walk";
 import { numberText } from "./money";
 
-/** The next order nobody has dealt with, after this one or else before it. */
+/** The next one after this order that nobody has dealt with. */
 export function nextOf({ ids, done }: Walk, from: string): string | undefined {
   const at = ids.indexOf(from);
   const isOpen = (id: string) => id !== from && !done.has(id);

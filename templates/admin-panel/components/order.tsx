@@ -3,7 +3,6 @@
 import {
   ActivityFeed,
   Button,
-  confirm,
   DescriptionList,
   EmptyState,
   EmptyStateActions,
@@ -44,7 +43,7 @@ import { useGo } from "@/lib/use-go";
 import { useMe } from "@/lib/use-me";
 import { useSearchText } from "@/lib/use-search-text";
 import { useSettings } from "@/lib/use-settings";
-import { END, FIRST, listOf, markDone, readOrders, useWalk } from "@/lib/walk";
+import { END, FIRST, listIn, markDone, useWalk } from "@/lib/walk";
 import { entryOf } from "./change-entry";
 import { Failure } from "./failure";
 import { Money } from "./money";
@@ -68,10 +67,7 @@ function OrderHere() {
   const [search] = useSearchText();
   const params = new URLSearchParams(search);
   const id = params.get("id") ?? "";
-  params.delete("id");
-  // Read and written again, so that what isn't a list's isn't taken for one.
-  const list = params.size > 0 ? listOf(readOrders(params.toString())) : null;
-  return <OrderAt id={id} list={list} />;
+  return <OrderAt id={id} list={listIn(params)} />;
 }
 
 function OrderAt({ id, list }: { id: string | null; list: string | null }) {
@@ -149,14 +145,9 @@ function OrderAt({ id, list }: { id: string | null; list: string | null }) {
     order && change(() => holdOrders({ ids: [order.id] }, reason), true);
   async function cancel() {
     if (!order) return;
-    const yes = await confirm({
-      title: `Cancel order ${order.id}?`,
-      description: "It leaves the lists of what waits. You can take it back afterwards.",
-      action: "Cancel the order",
-      cancel: "Keep it",
-      variant: "destructive",
-    });
-    if (yes) await change(() => cancelOrders({ ids: [order.id] }), true);
+    const { askToCancel } = await import("./ask-to-cancel");
+    if (await askToCancel({ id: order.id }))
+      await change(() => cancelOrders({ ids: [order.id] }), true);
   }
 
   const back = `${pages.orders.href}${list ? `?${list}` : ""}`;

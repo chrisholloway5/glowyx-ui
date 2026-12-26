@@ -14,17 +14,7 @@ import { holdReasons, isHere, orderColumns, states } from "./orders";
 import { people, pretending } from "./pretend";
 import { productColumns } from "./products";
 import { may, NotAllowed, type Right } from "./rights";
-import {
-  type Database,
-  database,
-  type Entry,
-  emptyDatabase,
-  keep,
-  layAll,
-  type Part,
-  pastOf,
-  startAnew,
-} from "./sample/database";
+import type { Database, Entry, Part } from "./sample/database";
 import type {
   Change,
   Customer,
@@ -52,6 +42,9 @@ import type {
 /** What a server says of its own accord, for people to read. */
 export class ServerError extends Error {}
 
+/** It comes with the first question, and no page has to carry it. */
+let sample: typeof import("./sample/database");
+
 /** Waits as a server would, asks who is there, and answers from the sample. */
 async function ask<T>(
   right: Right | null,
@@ -60,12 +53,13 @@ async function ask<T>(
 ): Promise<T> {
   const { slow, answers, role } = pretending();
   await new Promise((done) => setTimeout(done, slow ? 2500 : 120));
+  sample ??= await import("./sample/database");
   signal?.throwIfAborted();
   if (answers === "fails") {
-    throw new ServerError("The server didn't answer. Nothing was changed.");
+    throw new ServerError("The server didn't answer.");
   }
   if (right && !may(role, right)) throw new NotAllowed(right);
-  return answer(answers === "nothing" ? emptyDatabase() : database());
+  return answer(answers === "nothing" ? sample.emptyDatabase() : sample.database());
 }
 
 const me = (): Person => people[pretending().role];
@@ -143,7 +137,7 @@ export const getOrder = (id: string, signal?: AbortSignal): Promise<OrderDetail 
       .filter((part) => part.table === "orders" && part.id === id)
       .at(-1);
     const original = Object.assign({}, order, first?.before);
-    const past = pastOf(original).map((entry) => ({ ...entry, count: 1, canUndo: false }));
+    const past = sample.pastOf(original).map((entry) => ({ ...entry, count: 1, canUndo: false }));
     return {
       order,
       customer: customers.find((each) => each.id === order.customerId) ?? null,
@@ -174,9 +168,9 @@ function write(
     undone: false,
     parts,
   };
-  layAll(data, parts, "after");
+  sample.layAll(data, parts, "after");
   data.entries.unshift(whole);
-  keep();
+  sample.keep();
   return shown(whole);
 }
 
@@ -223,7 +217,7 @@ export const stepOrders = (target: OrderTarget, only?: OrderState): Promise<Done
     // Several states at once have no word in common.
     const did = seen.size === 1 ? ([...seen][0] ?? "") : "took one step further";
     entry.did = did;
-    keep();
+    sample.keep();
     return { ...done, change: { ...done.change, did } };
   });
 
@@ -567,7 +561,7 @@ export const getChanges = (signal?: AbortSignal): Promise<Change[]> =>
     const earlier = orders
       .slice(0, 90)
       .filter(({ id }) => !touched.has(id))
-      .flatMap((order) => pastOf(order))
+      .flatMap((order) => sample.pastOf(order))
       .filter(({ by }) => by)
       .map((entry) => ({
         ...entry,
@@ -594,9 +588,9 @@ export const undoChange = (id: string): Promise<void> =>
     ) {
       throw new ServerError("It was changed again since. Take the later change back first.");
     }
-    layAll(data, entry.parts, "before");
+    sample.layAll(data, entry.parts, "before");
     entry.undone = true;
-    keep();
+    sample.keep();
   });
 
 export const getSettings = (signal?: AbortSignal): Promise<Settings> =>
@@ -670,4 +664,4 @@ export const searchAll = (text: string, signal?: AbortSignal): Promise<Found> =>
   });
 
 /** Forgets what was changed in the sample. */
-export const resetSample = startAnew;
+export const resetSample = () => sample?.startAnew();

@@ -239,7 +239,7 @@ function Row({ row, by, open, href }: { row: CustomerRow; by: By; open: boolean;
       <a
         href={href}
         aria-current={open || undefined}
-        className="flex min-h-13 items-center gap-3 px-4 py-1.5 outline-hidden hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-current:bg-primary/12 lg:ps-6"
+        className="flex min-h-13 items-center gap-3 px-4 py-1.5 hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-current:bg-primary/12 lg:ps-6"
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium text-sm">{row.name}</span>

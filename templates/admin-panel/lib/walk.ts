@@ -26,6 +26,14 @@ export const writeOrders = (state: Parameters<typeof tableToSearch>[0], search =
 export const listOf = ({ search, filters, sort }: OrderQuery) =>
   writeOrders({ search, filters, sort }) || "sort=-id";
 
+/** The list that an order's address names, or `null` for an order that was opened alone. */
+export function listIn(params: URLSearchParams): string | null {
+  const asked = readOrders(params.toString());
+  const { search, filters } = asked;
+  // Read and written again, so that what isn't a list's isn't taken for one.
+  return params.has("sort") || search || filters.length > 0 ? listOf(asked) : null;
+}
+
 /** The query of a saved view. */
 export const listOfView = ({ state }: TableView) =>
   listOf({ search: "", filters: [], sort: orderDefaults.sort, ...state });
