@@ -24,7 +24,7 @@ export interface UseEventCalendarDragReturn<Data> extends UseEventDragReturn<Dat
   hasLeft: (event: CalendarEvent) => boolean;
   /** Whether it was made with a press and is being saved. */
   isSaving: (event: CalendarEvent) => boolean;
-  /** Makes a new event of a slot that was pressed, unless the same press has drawn something. */
+  /** Makes a new event of a slot that was pressed, unless the press has done something else. */
   press: (slot: EventSlot, cause: Event) => void;
   /** For the element round the slots, which hears of presses and keys before they do. */
   rootProps: Pick<HTMLAttributes<HTMLElement>, "onPointerDownCapture" | "onKeyDownCapture">;
@@ -47,12 +47,13 @@ export function useEventCalendarDrag<Data>(
   const [made, setMade] = useState<readonly CalendarEvent<Data>[]>([]);
   const count = useRef(0);
 
-  // A pointer that has drawn an event comes up on a slot, as in a press.
-  const pointer = useRef<"none" | "down" | "drawn">("none");
+  // Two presses come up on a slot and mean none: one that has drawn an event, and one that closes the
+  // list behind a count.
+  const pointer = useRef<"none" | "down" | "done">("none");
   /** The event that had the focus while it was on its way. */
   const held = useRef<string | null>(null);
   useIsomorphicLayoutEffect(() => {
-    if (preview && pointer.current === "down") pointer.current = "drawn";
+    if (preview && pointer.current === "down") pointer.current = "done";
     const page = root.current?.getRootNode() as Document | undefined;
     const now = page?.activeElement as HTMLElement | null | undefined;
     if (preview) {
@@ -71,7 +72,7 @@ export function useEventCalendarDrag<Data>(
 
   const press = (slot: EventSlot, cause: Event) => {
     const { onCreate, canDrop, timeZone = "UTC", labels: words } = dragOptions;
-    if (!onCreate || pointer.current === "drawn") return;
+    if (!onCreate || pointer.current === "done") return;
     const spot = (minute: number | undefined) => ({ slot, minute: minute ?? null });
     const rules = { snap: snapMinutes, zone: timeZone };
     const change = drawEvent(spot(slot.startMinute), spot(slot.endMinute), rules);
@@ -119,7 +120,8 @@ export function useEventCalendarDrag<Data>(
     press,
     rootProps: {
       onPointerDownCapture: () => {
-        pointer.current = "down";
+        const isOpen = root.current?.querySelector("[data-popup-open]");
+        pointer.current = isOpen ? "done" : "down";
       },
       onKeyDownCapture: () => {
         pointer.current = "none";

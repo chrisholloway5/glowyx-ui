@@ -52,13 +52,15 @@ import {
 } from "../../lib/time-zone.js";
 import { type Tone, toneRing } from "../../lib/tone-styles.js";
 import {
-  EventCalendarEvent,
-  type EventCalendarEventProps,
   type EventCalendarSpan,
   type UseEventCalendarReturn,
   useEventCalendar,
 } from "./event-calendar.js";
-import { EventCalendarMore } from "./event-calendar-more.js";
+import {
+  EventCalendarMore,
+  EventCalendarOrigin,
+  EventCalendarPiece,
+} from "./event-calendar-parts.js";
 import {
   TimeGrid,
   TimeGridAllDay,
@@ -244,69 +246,6 @@ interface Week {
   widen: (events: readonly CalendarEvent[], date: PlainDate) => void;
 }
 
-type Edge = "start" | "end";
-const handles = {
-  hours: {
-    start: "inset-x-0 top-0 h-1.5 cursor-ns-resize after:top-0.5",
-    end: "inset-x-0 bottom-0 h-1.5 cursor-ns-resize after:bottom-0.5",
-  },
-  days: {
-    start: "inset-y-0 start-0 w-1.5 cursor-ew-resize",
-    end: "inset-y-0 end-0 w-1.5 cursor-ew-resize",
-  },
-};
-
-/** An event with all that a pointer and the keys do to it. */
-function WeekEvent({
-  week: { calendar, drag },
-  event,
-  edges,
-  along = "hours",
-  children,
-  ...props
-}: {
-  week: Week;
-  event: CalendarEvent;
-  /** The ends that can be taken hold of. */
-  edges?: readonly Edge[] | undefined;
-  along?: keyof typeof handles | undefined;
-} & Omit<EventCalendarEventProps, "event">) {
-  // One that is only being drawn or saved is no event of the app yet, so nobody can open it.
-  const isNew = !calendar.events.some(({ id }) => id === event.id);
-  return (
-    <EventCalendarEvent
-      event={event}
-      {...props}
-      {...drag.getEventProps(event)}
-      {...(drag.isSaving(event) && { "data-pending": "" })}
-      {...(isNew && { onClick: (press) => press.preventDefault() })}
-    >
-      {children}
-      {edges?.map((edge) => (
-        <span
-          key={edge}
-          data-slot="event-calendar-week-handle"
-          data-edge={edge}
-          {...drag.getHandleProps(event, edge)}
-          className={cn(
-            "absolute after:absolute after:inset-x-0 after:mx-auto after:h-0.5 after:w-5 after:rounded-full after:bg-current after:opacity-0 group-hover/event:after:opacity-50",
-            handles[along][edge],
-          )}
-        />
-      ))}
-    </EventCalendarEvent>
-  );
-}
-
-/** What is left in the old place of an event that is on its way. */
-const origin = (
-  <div
-    aria-hidden="true"
-    data-slot="event-calendar-week-origin"
-    className="rounded-md border border-muted-foreground/60 border-dashed"
-  />
-);
-
 /** The height of a line of text in an event, in px at a root font size of 16 px. */
 const LINE = 16;
 
@@ -357,8 +296,8 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
         onPointerLeave: () => setIsNear(false),
       })}
     >
-      <WeekEvent
-        week={week}
+      <EventCalendarPiece
+        drag={drag}
         event={event}
         layout={isLine ? "line" : "block"}
         // It began elsewhere, so that isn't the time at which it stands here.
@@ -370,7 +309,7 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
         className={cn(
           "min-h-0",
           isLine
-            ? "py-0 pointer-coarse:[&_[data-slot=event-calendar-week-handle]]:hidden [&_[data-slot=event-calendar-event-time]]:hidden @min-[9rem]/event:[&_[data-slot=event-calendar-event-time]]:inline"
+            ? "py-0 pointer-coarse:[&_[data-slot=event-calendar-handle]]:hidden [&_[data-slot=event-calendar-event-time]]:hidden @min-[9rem]/event:[&_[data-slot=event-calendar-event-time]]:inline"
             : "[&_[data-slot=event-calendar-event-time]]:max-w-full [&_[data-slot=event-calendar-event-time]]:truncate [&_[data-slot=event-calendar-event-title]]:line-clamp-(--glowyx-event-calendar-week-lines)",
           // "10:0…" says less than its place among the hours.
           !isLine &&
@@ -389,7 +328,7 @@ function HourEvent({ week, box }: { week: Week; box: DayEventBox }) {
             {timesOf(event)}
           </bdi>
         )}
-      </WeekEvent>
+      </EventCalendarPiece>
     </div>
   );
 }
@@ -447,9 +386,9 @@ function DayColumn({ week, date }: { week: Week; date: PlainDate }) {
       node: another ? (
         <Outside week={week} events={events} date={date} side={side} />
       ) : isLeft ? (
-        origin
+        <EventCalendarOrigin />
       ) : (
-        <WeekEvent week={week} event={event} layout="line" className="min-h-0 py-0" />
+        <EventCalendarPiece drag={drag} event={event} layout="line" className="min-h-0 py-0" />
       ),
     });
   };
@@ -461,7 +400,7 @@ function DayColumn({ week, date }: { week: Week; date: PlainDate }) {
     items.push({
       ...{ top, height, column, columns, span },
       id: isLeft ? `${box.event.id}/from` : box.event.id,
-      node: isLeft ? origin : <HourEvent week={week} box={box} />,
+      node: isLeft ? <EventCalendarOrigin /> : <HourEvent week={week} box={box} />,
     });
   }
   for (const box of moved.inside) {
@@ -498,10 +437,10 @@ function AllDay({
     return {
       ...{ column, span, id: isLeft ? `${event.id}/from` : event.id },
       node: isLeft ? (
-        origin
+        <EventCalendarOrigin />
       ) : (
-        <WeekEvent
-          week={week}
+        <EventCalendarPiece
+          drag={drag}
           event={event}
           layout="line"
           startsBefore={startsBefore}

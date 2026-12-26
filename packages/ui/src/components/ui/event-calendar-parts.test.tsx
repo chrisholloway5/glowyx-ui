@@ -4,7 +4,7 @@ import { expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/a11y.js";
 import type { CalendarEvent } from "../../lib/event-layout.js";
 import { EventCalendar, type EventCalendarProps } from "./event-calendar.js";
-import { EventCalendarMore } from "./event-calendar-more.js";
+import { EventCalendarMore } from "./event-calendar-parts.js";
 
 const events: CalendarEvent[] = [
   { id: "fair", title: "Book fair", start: "2026-12-23", end: "2026-12-25" },

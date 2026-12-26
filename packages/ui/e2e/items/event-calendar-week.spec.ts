@@ -40,7 +40,7 @@ test("moves an event with its times, and opens nothing", everywhere, async ({ pa
   // It is there before it is let go, with an outline where it was.
   await expect(lunch).toHaveCount(1);
   await expect(lunch).toContainText("10:00 – 11:00");
-  await expect(page.locator("[data-slot=event-calendar-week-origin]")).toHaveCount(1);
+  await expect(page.locator("[data-slot=event-calendar-origin]")).toHaveCount(1);
   await expect(told(page)).toContainText("lunch 2026-12-15T12:00");
   await page.mouse.up();
   await expect(told(page)).toContainText("lunch 2026-12-17T10:00 2026-12-17T11:00");
@@ -187,6 +187,23 @@ test("the list behind a count is its own place", everywhere, async ({ page }) =>
   await expect(page.getByText("Pressed: Move")).toBeVisible();
   await expect(event(page, "Added")).toHaveCount(0);
 });
+
+test(
+  "a press beside the open list closes it, and makes no event there",
+  everywhere,
+  async ({ page }) => {
+    await open(page);
+    await page.getByRole("button", { name: /^2 more/ }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    const free = await at(page, "2026-12-14", 9.25);
+    await page.mouse.click(free.x, free.y);
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(event(page, "Added")).toHaveCount(0);
+    // The next one is meant for the slot.
+    await page.mouse.click(free.x, free.y);
+    await expect(event(page, "Added")).toHaveCount(1);
+  },
+);
 
 test("the hours open for an event outside them, below the heads", async ({ page }) => {
   await open(page);

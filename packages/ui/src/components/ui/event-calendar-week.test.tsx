@@ -423,7 +423,7 @@ describe("the keyboard", () => {
     await userEvent.keyboard(" {ArrowUp}");
     // It stands in the row above, and an outline where it was.
     expect(pieces("lunch")[0]).toHaveAttribute("data-slot", "time-grid-bar");
-    expect(grid().querySelectorAll("[data-slot=event-calendar-week-origin]")).toHaveLength(1);
+    expect(grid().querySelectorAll("[data-slot=event-calendar-origin]")).toHaveLength(1);
     await userEvent.keyboard("{Enter}");
     expect(onEventChange.mock.calls[0]?.[1]).toMatchObject({
       start: "2026-12-24",
