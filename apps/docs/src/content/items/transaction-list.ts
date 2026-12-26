@@ -300,7 +300,7 @@ export default {
     {
       id: "ground",
       title: "On a card",
-      text: "The days stick to the top and hide what passes under them, in the page's colour. On another surface set `--glowyx-transaction-list-ground` to its colour.",
+      text: "The days stick to the top and hide what passes under them, in the page's colour. On another surface set `--glowyx-transaction-list-ground` to its colour: in a Section that is `var(--glowyx-section-ground)`.",
       code: '<Card className="[--glowyx-transaction-list-ground:var(--card)]">\n  <TransactionList items={items} />\n</Card>',
     },
     {

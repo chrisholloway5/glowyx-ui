@@ -401,7 +401,7 @@ export const Transaction = forwardRef<HTMLElement, TransactionProps>(function Tr
             "max-w-full font-semibold",
             money.way === "in" &&
               isBooked({ status }) &&
-              "text-(--glowyx-transaction-list-in,--theme(--color-success))",
+              "text-(color:--glowyx-transaction-list-in,--theme(--color-success))",
             status === "declined" && "text-muted-foreground line-through",
           )}
         />
@@ -431,8 +431,7 @@ export interface TransactionListDayOwnProps {
 
 export type TransactionListDayProps = TransactionListDayOwnProps & PartProps<"div">;
 
-const ground =
-  "bg-(--glowyx-transaction-list-ground,var(--glowyx-section-ground,--theme(--color-background)))";
+const ground = "bg-(--glowyx-transaction-list-ground,--theme(--color-background))";
 
 /** `Transaction`s of one day under its heading: Today, Yesterday, a weekday or the date. */
 export const TransactionListDay = forwardRef<HTMLElement, TransactionListDayProps>(
