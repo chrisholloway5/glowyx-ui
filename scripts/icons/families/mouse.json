@@ -1,0 +1,24 @@
+{
+  "id": "mouse",
+  "title": "Mouse",
+  "category": "devices",
+  "names": ["computer mouse", "pointer"],
+  "shapes": [{ "part": "mouse" }],
+  "badges": [
+    "plus",
+    "check",
+    "x",
+    "alert",
+    "wifi",
+    "search",
+    "zap",
+    "clock",
+    "question",
+    "lock",
+    "sync",
+    "cog",
+    "left",
+    "off",
+    "right"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "mouse-right",
+  "title": "Mouse with arrow right",
+  "category": "devices",
+  "tags": [
+    "next computer mouse",
+    "forward computer mouse",
+    "outgoing computer mouse",
+    "move computer mouse",
+    "next pointer",
+    "forward pointer"
+  ],
+  "mirror": true,
+  "shapes": [{ "part": "mouse" }, { "part": "badge-arrow-right" }]
+}

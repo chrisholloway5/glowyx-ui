@@ -1,0 +1,14 @@
+{
+  "id": "mouse-lock",
+  "title": "Mouse with lock",
+  "category": "devices",
+  "tags": [
+    "private computer mouse",
+    "locked computer mouse",
+    "protected computer mouse",
+    "secure computer mouse",
+    "private pointer",
+    "locked pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-lock" }]
+}

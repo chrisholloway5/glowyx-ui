@@ -1,0 +1,14 @@
+{
+  "id": "mouse-check",
+  "title": "Mouse with check",
+  "category": "devices",
+  "tags": [
+    "computer mouse done",
+    "approved computer mouse",
+    "confirmed computer mouse",
+    "computer mouse complete",
+    "pointer done",
+    "approved pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-check" }]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "mouse-search",
+  "title": "Mouse search",
+  "category": "devices",
+  "tags": [
+    "find computer mouse",
+    "look for computer mouse",
+    "browse computer mouse",
+    "computer mouse lookup",
+    "find pointer",
+    "look for pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-search" }]
+}

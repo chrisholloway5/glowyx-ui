@@ -1,0 +1,14 @@
+{
+  "id": "mouse-plus",
+  "title": "Mouse with plus",
+  "category": "devices",
+  "tags": [
+    "add computer mouse",
+    "new computer mouse",
+    "create computer mouse",
+    "extra computer mouse",
+    "add pointer",
+    "new pointer"
+  ],
+  "shapes": [{ "part": "mouse" }, { "part": "badge-plus" }]
+}
