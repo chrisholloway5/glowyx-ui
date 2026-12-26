@@ -154,7 +154,7 @@ export function InstructionsCard({
             <FieldError match="customError" />
             {chats.length > 0 && <FieldDescription>{labels.instructionsHint}</FieldDescription>}
           </Field>
-          <p role="status" className="wrap-anywhere m-0 text-destructive text-sm empty:hidden">
+          <p role="status" className="wrap-anywhere m-0 text-destructive text-sm empty:absolute">
             {hasFailed ? labels.notSaved : ""}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -290,10 +290,7 @@ export function FilesCard({
           <p className="mt-1.5 mb-0 text-muted-foreground text-xs/5">{inWords}</p>
         </>
       )}
-      <p
-        role="status"
-        className="wrap-anywhere m-0 text-destructive text-sm not-empty:mt-3 empty:hidden"
-      >
+      <p role="status" className="wrap-anywhere m-0 text-destructive text-sm not-empty:mt-3">
         {trouble}
       </p>
       <ul ref={list} className="m-0 mt-2 list-none p-0 empty:hidden">

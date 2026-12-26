@@ -128,7 +128,7 @@ export function DetailsDialog({ project, onClose, onSave, onLate, labels }: Deta
             </FieldLabel>
             <Textarea autoGrow rows={2} defaultValue={project?.description} />
           </Field>
-          <p role="status" className="m-0 text-destructive text-sm empty:hidden">
+          <p role="status" className="m-0 text-destructive text-sm empty:absolute">
             {hasFailed ? labels.notSaved : ""}
           </p>
           <DialogFooter>
@@ -187,7 +187,7 @@ export function DeleteDialog({
                 {onPutAway && ` ${labels.putAwayInstead}`}
               </AlertDialogDescription>
             </AlertDialogHeader>
-            <p role="status" className="m-0 text-destructive text-sm empty:hidden">
+            <p role="status" className="m-0 text-destructive text-sm empty:absolute">
               {hasFailed ? labels.notDeleted : ""}
             </p>
             <AlertDialogFooter>
