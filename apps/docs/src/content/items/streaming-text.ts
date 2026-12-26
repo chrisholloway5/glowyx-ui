@@ -126,7 +126,8 @@ export default {
       },
     ],
   },
-  keyboard: null,
+  // What split changes can't be seen, and plain text has no blocks.
+  panel: { controls: { StreamingText: { split: false } } },
   accessibility:
     "Nothing is announced while the words arrive: a screen reader would read every piece. Say when the answer begins and when it is done, for example with useAnnounce. The caret is left out for screen readers. A selection stays while the answer grows: in plain text everywhere, with an engine in the blocks that are done. Plain paragraphs begin at the side of their own language.",
   motion:

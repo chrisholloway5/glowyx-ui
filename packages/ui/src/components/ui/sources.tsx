@@ -370,7 +370,7 @@ export const SourceItem = forwardRef<HTMLElement, SourceItemProps>(
     const { variant, size, labels } = useContext(SourcesContext);
     const { locale } = useDateSettings();
     const place = useContext(PlaceContext);
-    const { safe, site, name } = factsOf(source);
+    const { safe, site, name } = factsOf({ title, href, host, icon });
     const heading = name || labels.untitled;
     const cards = variant === "cards";
     // An address that was refused isn't handed to somebody else's link either.

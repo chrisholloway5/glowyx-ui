@@ -198,6 +198,10 @@ export default {
       },
     ],
   },
+  size: {
+    limit: 3_600,
+    why: "Three looks, addresses that are checked, passages that open and scores are one list.",
+  },
   keyboard: [
     { keys: "Enter, Space", action: "On the button: opens the list, and closes it." },
     { keys: "Tab", action: "Goes from source to source while the list is open." },

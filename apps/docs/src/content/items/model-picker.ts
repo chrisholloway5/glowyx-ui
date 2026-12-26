@@ -296,6 +296,10 @@ export default {
       state: ["default", "loading", "disabled"],
     },
   },
+  size: {
+    limit: 4_000,
+    why: "The button, the list with its own search, the sheet on a phone and the row for the effort are one control.",
+  },
   keyboard: [
     { keys: "Enter, Space, Down Arrow or Up Arrow", action: "Opens the list." },
     { keys: "A letter or digit", action: "Opens the list and starts the search with it." },
