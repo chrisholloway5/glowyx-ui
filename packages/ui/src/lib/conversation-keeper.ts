@@ -229,6 +229,8 @@ export function createConversationKeeper() {
         if (!arrived) pinned = null;
         fill(view);
         remember(view);
+        // It may not be drawn yet, and then something below it was noted. But this is what somebody came for.
+        if (arrived && !pinned) places = [[next.to, topOf(view, next.to)]];
       }
       next.done?.(arrived);
     },

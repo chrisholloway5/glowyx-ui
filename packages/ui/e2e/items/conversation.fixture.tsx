@@ -56,6 +56,9 @@ function Tools() {
       >
         To message 4
       </button>
+      <button type="button" onClick={async () => setArrived(String(await scrollToMessage("m10")))}>
+        To message 10
+      </button>
       <output data-testid="where">{atEnd ? "at the end" : "away"}</output>
       <output data-testid="arrived">{arrived}</output>
     </p>
@@ -65,10 +68,14 @@ function Tools() {
 interface ChatProps extends Omit<ConversationProps, "children"> {
   start?: number;
   history?: boolean;
+  /** What stands at the end of the last message. */
+  end?: string;
 }
 
-function Chat({ start = 20, history = false, ...props }: ChatProps) {
-  const [messages, setMessages] = useState(() => turns(0, start));
+function Chat({ start = 20, history = false, end = "", ...props }: ChatProps) {
+  const [messages, setMessages] = useState(() =>
+    turns(0, start).map((turn, i) => (i === start - 1 ? { ...turn, text: turn.text + end } : turn)),
+  );
   const [status, setStatus] = useState<ConversationProps["status"]>("idle");
   const [isOpen, setOpen] = useState(true);
   const [height, setHeight] = useState(400);
@@ -160,6 +167,7 @@ const scenes: Record<string, () => ReactElement> = {
   still: () => <Chat follow={false} />,
   history: () => <Chat history />,
   empty: () => <Chat start={0} follow="turn" />,
+  "long end": () => <Chat start={30} end={line.repeat(300)} />,
   long: () => <Chat start={400} />,
 };
 

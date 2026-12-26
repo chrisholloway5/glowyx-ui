@@ -245,6 +245,21 @@ test("goes to a message, and stays there while an answer grows @engines", async 
   await expect.poll(() => left(page)).toBe(0);
 });
 
+test("stops at a message that wasn't drawn before, right above one that was @engines", async ({
+  page,
+}) => {
+  // At once, so that nothing is drawn on the way.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  // The last message is so long that the browser leaves the tenth out. The last nineteen are always drawn.
+  await open(page, "long end");
+  await expect.poll(() => left(page)).toBe(0);
+  await press(page, "To message 10");
+  await expect(page.getByTestId("arrived")).toHaveText("true");
+  // It gets its true height only now, and so do those above it.
+  await page.waitForTimeout(300);
+  expect(Math.round(await topOf(message(page, "m10")))).toBe(16);
+});
+
 test("the way to a message can be left for the end", async ({ page }) => {
   await open(page, "long");
   await expect.poll(() => left(page)).toBe(0);
