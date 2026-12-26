@@ -165,7 +165,7 @@ export const labels = {
   restored: "What you entered before is filled in again.",
 
   picker: {
-    title: "What are you sending back?",
+    title: "What was in the order",
     returnAll: "All of it",
     chosen: ({ chosen, of }: { chosen: number; of: number }) => `${chosen} of ${of} chosen`,
     bought: (quantity: number) => `${quantity} bought`,

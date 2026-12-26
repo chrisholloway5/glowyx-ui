@@ -230,6 +230,10 @@ it("exchanges for a size that is there, and names what was not chosen", async ()
   expect(
     within(size).getByRole<HTMLOptionElement>("option", { name: "XL, sold out" }).disabled,
   ).toBe(true);
+  // What is still to be exchanged isn't money, so the sum has the shoes alone.
+  expect(document.querySelector("[data-slot=return-request-summary]")?.textContent).not.toContain(
+    "€239.00",
+  );
   await user.click(button("Continue"));
   expect((await screen.findAllByText(labels.want.missingSize("Rain coat"))).length).toBeGreaterThan(
     0,

@@ -217,7 +217,10 @@ export function ReturnRequestSteps({
     if (outcome !== "exchange" || !size || size === none) return undefined;
     return lineOf(id)?.exchanges?.find(({ value, soldOut }) => value === size && !soldOut);
   };
-  const paidBack = picks.filter(({ id }) => !instead(id));
+  const isOpen = (id: string) =>
+    outcome === "exchange" && !entered.sizes[id] && swaps.some((swap) => swap.id === id);
+  // What is still to be exchanged for something isn't money yet.
+  const paidBack = picks.filter(({ id }) => !instead(id) && !isOpen(id));
   const isFault = (reason: string | undefined) =>
     reasons.some(({ value, fault }) => fault && value === reason);
   const way = ways.find(({ value }) => value === entered.way);
@@ -381,7 +384,11 @@ export function ReturnRequestSteps({
               )}
             </InlineMessage>
           )}
-          <Notes notes={[problem, withdraw]} fill={fill} />
+          {(problem || withdraw) && (
+            <div className="mt-2 grid grid-cols-1 gap-3">
+              <Notes notes={[problem, withdraw]} fill={fill} />
+            </div>
+          )}
         </WizardStep>
 
         <WizardStep value="want" validate={() => faultOf("want")}>
@@ -532,7 +539,7 @@ function Notes({ notes, fill }: NotesProps) {
   return notes.map(
     (note) =>
       note && (
-        <p key={note.href} className="m-0 mt-5 text-muted-foreground text-sm leading-6">
+        <p key={note.href} className="m-0 text-muted-foreground text-sm leading-6">
           {note.text}{" "}
           <Link href={fill(note.href)} tone="default">
             {note.label}
